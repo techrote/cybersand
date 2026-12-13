@@ -1,0 +1,31 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+MAINLINE_FEATURE_WATER_PHASE controls
+MAINLINE_FEATURE_WATER_PHASE strata
+ERROR: WORKBENCH_WAVE_RENDER: retain raw screenshot B-strata-water
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/test_workbench_wave_render.gd:21)
+       [1] save_capture (res://tests/test_workbench_wave_render.gd:163)
+ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed E_confirmation
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/test_workbench_wave_render.gd:21)
+       [1] finish (res://tests/test_mainline_feature_water.gd:312)
+       [2] run (res://tests/test_mainline_feature_water.gd:303)
+       [3] strata_water (res://tests/test_mainline_feature_water.gd:220)
+       [4] save_capture (res://tests/test_workbench_wave_render.gd:164)
+ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed C
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/test_workbench_wave_render.gd:21)
+       [1] finish (res://tests/test_mainline_feature_water.gd:312)
+       [2] run (res://tests/test_mainline_feature_water.gd:303)
+       [3] strata_water (res://tests/test_mainline_feature_water.gd:220)
+       [4] save_capture (res://tests/test_workbench_wave_render.gd:164)
+MAINLINE_FEATURE_WATER {"assertions":122,"failures":3,"witnesses":["E_inventory","B_native_water_paint","B"]}

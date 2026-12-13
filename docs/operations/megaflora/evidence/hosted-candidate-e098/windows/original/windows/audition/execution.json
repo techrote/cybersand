@@ -1,0 +1,1078 @@
+{
+  "candidate_sha256": "a8412ea798231b787e797f631eccd1c587be580d5b8ffe34ac1158551523b95d",
+  "cases": [
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--editor",
+        "--quit"
+      ],
+      "elapsed_seconds": 13.937999999999988,
+      "exit_code": 0,
+      "log_sha256": "3dadab692f15e6997e0915c2478016d56b9222f27251415adc7a327f1a73e6d5",
+      "name": "import",
+      "process_id": 2984,
+      "status": "passed",
+      "timeout_seconds": 900
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--rendering-method",
+        "gl_compatibility",
+        "--max-fps",
+        "30",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--script",
+        "res://tests/test_material_audition.gd"
+      ],
+      "completion": {
+        "checks": 4233,
+        "display": "Windows",
+        "failures": 0,
+        "frames": [
+          {
+            "file": "current-scene-density.png",
+            "height": 689,
+            "name": "current-scene-density",
+            "sha256": "6253b2df9510b7585d37a38ee61c0a54665cf07b4ed77c0689d355fd40d6d374",
+            "width": 1008
+          },
+          {
+            "file": "density-sorter.png",
+            "height": 900,
+            "name": "density-sorter",
+            "sha256": "309c1a72c78a026122ee53efc00a50feeec76f494d887c57a46d0f842434973e",
+            "width": 1600
+          },
+          {
+            "file": "viscosity-channel.png",
+            "height": 900,
+            "name": "viscosity-channel",
+            "sha256": "aada733a04383f0e5c3779ae60b6323d72a394803f77f166004942016f104088",
+            "width": 1600
+          },
+          {
+            "file": "reaction-contact.png",
+            "height": 900,
+            "name": "reaction-contact",
+            "sha256": "969b8480890f87b3c449bdbb06aba2eb9ef5ae247e8256546dd006d01d7e0bb0",
+            "width": 1600
+          },
+          {
+            "file": "industrial-loop.png",
+            "height": 900,
+            "name": "industrial-loop",
+            "sha256": "f78491f3297a4651773098954b4d46f3dceb57f2bb38a9c16f1b299f3751f540",
+            "width": 1600
+          },
+          {
+            "file": "material-industrial-bench.png",
+            "height": 900,
+            "name": "material-industrial-bench",
+            "sha256": "003e93acf090afadb9b16c6e9d3b98f4a75762f8b4c79c298646064a5f7c1554",
+            "width": 1600
+          },
+          {
+            "file": "material-programmable-garden.png",
+            "height": 900,
+            "name": "material-programmable-garden",
+            "sha256": "3870077409e1b9ad8b6b74999798453ca857008074ff0c0e4ccef686204b42eb",
+            "width": 1600
+          },
+          {
+            "file": "material-living-terrarium.png",
+            "height": 900,
+            "name": "material-living-terrarium",
+            "sha256": "9c81718da0dd6dabf2c53a215bf20a9bc0dd470f294b0dfa1b33432c53d3c0a6",
+            "width": 1600
+          },
+          {
+            "file": "material-mixed-playground.png",
+            "height": 900,
+            "name": "material-mixed-playground",
+            "sha256": "1ef170e0e8798958e1744bbd7f07df49f942017e5f3643b50961c1bb25b1dc04",
+            "width": 1600
+          },
+          {
+            "file": "mr002-capillary-orchard.png",
+            "height": 900,
+            "name": "mr002-capillary-orchard",
+            "sha256": "973aad572037c1161f305eb075b675528f1cf1d2fe1dcab6817232d9bba3dcbe",
+            "width": 1600
+          },
+          {
+            "file": "mr002-crystal-garden.png",
+            "height": 900,
+            "name": "mr002-crystal-garden",
+            "sha256": "2dc477eb20eb9b64df0fc6f169041eb32e5047f540d69c4db61f8cae6c55a32f",
+            "width": 1600
+          },
+          {
+            "file": "mr002-foam-foundry.png",
+            "height": 900,
+            "name": "mr002-foam-foundry",
+            "sha256": "ef4483571e550310db20594677ba599290d01b3779daf3861b29516496f3c5fe",
+            "width": 1600
+          },
+          {
+            "file": "mr002-boundary-atelier.png",
+            "height": 900,
+            "name": "mr002-boundary-atelier",
+            "sha256": "558334cef74eac492486edd2a9cf4c15646ef458d632f81f0723c8731b4f98bb",
+            "width": 1600
+          },
+          {
+            "file": "mr002-nutrient-conservatory.png",
+            "height": 900,
+            "name": "mr002-nutrient-conservatory",
+            "sha256": "c54680c42aa874ba7b24d5d0b39c7e0708550b5109bc206472904dfaac50e87f",
+            "width": 1600
+          },
+          {
+            "file": "mr002-remembering-arbor.png",
+            "height": 900,
+            "name": "mr002-remembering-arbor",
+            "sha256": "6c494aeafd2ac33c13a661124e3cab60927cc7e6a959b3f672fe17a3bb061750",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-young-woodland.png",
+            "height": 900,
+            "name": "megaflora-young-woodland",
+            "sha256": "c6e3cee6b6505d4dbdc4a2570f813826a5f180af3ebd714b9070459d06582f4e",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-forest-succession.png",
+            "height": 900,
+            "name": "megaflora-forest-succession",
+            "sha256": "89ac9acbb190bc3ccc2c3a677e4749e479566b0764f1130fba4e687913764eb8",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-scrubland.png",
+            "height": 900,
+            "name": "megaflora-scrubland",
+            "sha256": "88604dcfbb5c4503645f2aa6dd636d61c71f09a7934e9d746cdfa2eba4b67a4e",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-reed-marsh.png",
+            "height": 900,
+            "name": "megaflora-reed-marsh",
+            "sha256": "7c9e297138c2a89e91548ff1c4b9dbbda6cfbdd65cd5c822613b4df1e70f66e8",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-mangrove-bank.png",
+            "height": 900,
+            "name": "megaflora-mangrove-bank",
+            "sha256": "7b4f92c2dd725ac6fcc09056970d8f3f80a4c3955219a800c826356c30f43a26",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-kelp-forest.png",
+            "height": 900,
+            "name": "megaflora-kelp-forest",
+            "sha256": "6ce61096e8a62e1fef9eb416fe0bb7947ae51fd20b950074ae35ccec45c5d1e9",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-fungal-cavern.png",
+            "height": 900,
+            "name": "megaflora-fungal-cavern",
+            "sha256": "6bd8d693d38b64d5b4633c5a565493c98a5cef7e95bdb638c889fef1ab8c6081",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-alien-garden.png",
+            "height": 900,
+            "name": "megaflora-alien-garden",
+            "sha256": "e1cfbc3adf980280fb83b28dfa4b317ebbe9989d553f75556d5b14a3eb29d0a6",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-burned-landscape.png",
+            "height": 900,
+            "name": "megaflora-burned-landscape",
+            "sha256": "b19ce3c2eb863bffeb8a1a0972b1258e999b9e293834444d57a2f0d265317d6e",
+            "width": 1600
+          },
+          {
+            "file": "megaflora-recovering-landscape.png",
+            "height": 900,
+            "name": "megaflora-recovering-landscape",
+            "sha256": "0a5aad22cded91ec8a8362f6da9729c3165aa4f0603b58f3b12e1acf1aea1ee6",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-redwood-forest.png",
+            "height": 900,
+            "name": "megaflora002-redwood-forest",
+            "sha256": "38f510f50dcef31b719f3bf41310ba6bd0ac12ae69464e0e18c239ac0c5e0730",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-tree-sanctuary.png",
+            "height": 900,
+            "name": "megaflora002-tree-sanctuary",
+            "sha256": "ea36a34948827d7de71c44e1e96c6d93bad96179ee6153e2cb038e49b8111efe",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-temperate-woodland.png",
+            "height": 900,
+            "name": "megaflora002-temperate-woodland",
+            "sha256": "ae17dcb0e3e9b683c1c7457e09396c98e98ba86dc6917eab19dfc85923b99621",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-tropical-megaforest.png",
+            "height": 900,
+            "name": "megaflora002-tropical-megaforest",
+            "sha256": "4c317e5116b3944cc7b52e519fb3d21031fcd0d0d4f63089d114bd3d46e773a4",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-prehistoric-understory.png",
+            "height": 900,
+            "name": "megaflora002-prehistoric-understory",
+            "sha256": "88034f8dbd7c588015a1584e778decbee2ed1187367a11a3bdb444668e40da1c",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-overgrown-cloister.png",
+            "height": 900,
+            "name": "megaflora002-overgrown-cloister",
+            "sha256": "38ce560d0f0ba2e3fcdd54037bbbc812ccb07ae55767f6454359ce0cf0f45392",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-wetland-mosaic.png",
+            "height": 900,
+            "name": "megaflora002-wetland-mosaic",
+            "sha256": "74a75c3ae2faa17f3033e4a26c84abfb41ee0c23896f591d3c9a4000ecdb4707",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-shoreline-kelp.png",
+            "height": 900,
+            "name": "megaflora002-shoreline-kelp",
+            "sha256": "d161c89180eda70aa59a8347d48f55606fcd16e4c976edd2d2553e4bd3f8b16d",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-fungal-undercity.png",
+            "height": 900,
+            "name": "megaflora002-fungal-undercity",
+            "sha256": "bd8d47129a5486ef7b70d587bc22e8f288102d43ce829e4ac10be01e5b082c84",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-alien-biosphere.png",
+            "height": 900,
+            "name": "megaflora002-alien-biosphere",
+            "sha256": "de666c6a1f55e86a1f02168e8fcf98d5378f71cc8e130bbf912999ab5c81aee7",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-lantern-grotto.png",
+            "height": 900,
+            "name": "megaflora002-lantern-grotto",
+            "sha256": "857456add9a4f175e0e105236191292e64b3eb2551f8051511e4d14113c9fea2",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-megatransect.png",
+            "height": 900,
+            "name": "megaflora002-megatransect",
+            "sha256": "0a6e7600357cdaf4faed937287d02153793e6660a1efa3c439e9354bcfc07663",
+            "width": 1600
+          },
+          {
+            "file": "megaflora002-recovery-nursery.png",
+            "height": 900,
+            "name": "megaflora002-recovery-nursery",
+            "sha256": "7d95fd1b2f6a522eb191f72472ed066c3ca2bcf3b34a5ff332bfa8d4cf511aaa",
+            "width": 1600
+          },
+          {
+            "file": "current-scene-1000x650.png",
+            "height": 650,
+            "name": "current-scene-1000x650",
+            "sha256": "50676e005af84d4a35c54202eeb7e444cd62816560a4bb755365ad578023cf9d",
+            "width": 1000
+          },
+          {
+            "file": "current-scene-1280x720.png",
+            "height": 720,
+            "name": "current-scene-1280x720",
+            "sha256": "47828af3bb4759e2c50708ba40ae7eb594d621c4fbb9ac4538d1e1b44c2c21ec",
+            "width": 1280
+          }
+        ],
+        "godot": "4.7-stable (official)",
+        "native_witnesses": [
+          {
+            "density_1600_sinks": true,
+            "density_3000_sinks": true,
+            "density_500_sinks": false,
+            "kind": "density",
+            "reverted_sinks": true,
+            "ticks": 16,
+            "workers": 1,
+            "world_id": "19"
+          },
+          {
+            "bays": 96,
+            "kind": "viscosity",
+            "material_id": 20,
+            "moved_bays": [
+              96,
+              46,
+              0
+            ],
+            "ticks": 1,
+            "values": [
+              0,
+              128,
+              255
+            ],
+            "workers": 1
+          },
+          {
+            "bays": 96,
+            "completed_brine_pairs": [
+              1,
+              41,
+              96
+            ],
+            "kind": "reaction",
+            "slot": 2,
+            "thresholds": [
+              0,
+              63,
+              255
+            ],
+            "ticks": 4,
+            "witness": "actual stored products; native standalone test independently checks pair event ledger",
+            "workers": 1
+          },
+          {
+            "density_1600_sinks": true,
+            "density_3000_sinks": true,
+            "density_500_sinks": false,
+            "kind": "density",
+            "reverted_sinks": true,
+            "ticks": 16,
+            "workers": 4,
+            "world_id": "49"
+          },
+          {
+            "bays": 96,
+            "kind": "viscosity",
+            "material_id": 20,
+            "moved_bays": [
+              96,
+              46,
+              0
+            ],
+            "ticks": 1,
+            "values": [
+              0,
+              128,
+              255
+            ],
+            "workers": 4
+          },
+          {
+            "bays": 96,
+            "completed_brine_pairs": [
+              1,
+              41,
+              96
+            ],
+            "kind": "reaction",
+            "slot": 2,
+            "thresholds": [
+              0,
+              63,
+              255
+            ],
+            "ticks": 4,
+            "witness": "actual stored products; native standalone test independently checks pair event ledger",
+            "workers": 4
+          },
+          {
+            "backend": "actual native World, synchronous existing worker mailbox; no worker thread in this fixture",
+            "cancelled_before_commit": true,
+            "kind": "owner-adversaries",
+            "replacement_retired_pending": true,
+            "stale_and_session_refused": true
+          },
+          {
+            "authored_rectangles": 43,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 17,
+            "scene_id": "density-sorter"
+          },
+          {
+            "authored_rectangles": 54,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 34,
+            "scene_id": "viscosity-channel"
+          },
+          {
+            "authored_rectangles": 27,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 17,
+            "scene_id": "reaction-contact"
+          },
+          {
+            "authored_rectangles": 82,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 17,
+            "scene_id": "industrial-loop"
+          },
+          {
+            "authored_rectangles": 129,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 24,
+            "scene_id": "material-industrial-bench"
+          },
+          {
+            "authored_rectangles": 100,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 31,
+            "scene_id": "material-programmable-garden"
+          },
+          {
+            "authored_rectangles": 162,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 23,
+            "scene_id": "material-living-terrarium"
+          },
+          {
+            "authored_rectangles": 159,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 24,
+            "scene_id": "material-mixed-playground"
+          },
+          {
+            "authored_rectangles": 486,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 20,
+            "scene_id": "mr002-capillary-orchard"
+          },
+          {
+            "authored_rectangles": 83,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 23,
+            "scene_id": "mr002-crystal-garden"
+          },
+          {
+            "authored_rectangles": 77,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 28,
+            "scene_id": "mr002-foam-foundry"
+          },
+          {
+            "authored_rectangles": 40,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 21,
+            "scene_id": "mr002-boundary-atelier"
+          },
+          {
+            "authored_rectangles": 46,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 33,
+            "scene_id": "mr002-nutrient-conservatory"
+          },
+          {
+            "authored_rectangles": 38,
+            "extent": [
+              512,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 30,
+            "scene_id": "mr002-remembering-arbor"
+          },
+          {
+            "authored_rectangles": 78,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 24,
+            "scene_id": "megaflora-young-woodland"
+          },
+          {
+            "authored_rectangles": 164,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 25,
+            "scene_id": "megaflora-forest-succession"
+          },
+          {
+            "authored_rectangles": 50,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 52,
+            "scene_id": "megaflora-scrubland"
+          },
+          {
+            "authored_rectangles": 79,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 22,
+            "scene_id": "megaflora-reed-marsh"
+          },
+          {
+            "authored_rectangles": 38,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 30,
+            "scene_id": "megaflora-mangrove-bank"
+          },
+          {
+            "authored_rectangles": 44,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 27,
+            "scene_id": "megaflora-kelp-forest"
+          },
+          {
+            "authored_rectangles": 61,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 36,
+            "scene_id": "megaflora-fungal-cavern"
+          },
+          {
+            "authored_rectangles": 82,
+            "extent": [
+              1024,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 42,
+            "scene_id": "megaflora-alien-garden"
+          },
+          {
+            "authored_rectangles": 33,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 22,
+            "scene_id": "megaflora-burned-landscape"
+          },
+          {
+            "authored_rectangles": 64,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 24,
+            "scene_id": "megaflora-recovering-landscape"
+          },
+          {
+            "authored_rectangles": 64,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 26,
+            "scene_id": "megaflora002-redwood-forest"
+          },
+          {
+            "authored_rectangles": 16,
+            "extent": [
+              1024,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 37,
+            "scene_id": "megaflora002-tree-sanctuary"
+          },
+          {
+            "authored_rectangles": 39,
+            "extent": [
+              1024,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 26,
+            "scene_id": "megaflora002-temperate-woodland"
+          },
+          {
+            "authored_rectangles": 76,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 26,
+            "scene_id": "megaflora002-tropical-megaforest"
+          },
+          {
+            "authored_rectangles": 130,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 26,
+            "scene_id": "megaflora002-prehistoric-understory"
+          },
+          {
+            "authored_rectangles": 209,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 21,
+            "scene_id": "megaflora002-overgrown-cloister"
+          },
+          {
+            "authored_rectangles": 246,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 17,
+            "scene_id": "megaflora002-wetland-mosaic"
+          },
+          {
+            "authored_rectangles": 75,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 15,
+            "scene_id": "megaflora002-shoreline-kelp"
+          },
+          {
+            "authored_rectangles": 271,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 15,
+            "scene_id": "megaflora002-fungal-undercity"
+          },
+          {
+            "authored_rectangles": 108,
+            "extent": [
+              2048,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 21,
+            "scene_id": "megaflora002-alien-biosphere"
+          },
+          {
+            "authored_rectangles": 145,
+            "extent": [
+              1024,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 25,
+            "scene_id": "megaflora002-lantern-grotto"
+          },
+          {
+            "authored_rectangles": 121,
+            "extent": [
+              8192,
+              1024
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 14,
+            "scene_id": "megaflora002-megatransect"
+          },
+          {
+            "authored_rectangles": 21,
+            "extent": [
+              1024,
+              512
+            ],
+            "kind": "ordinary-demo",
+            "native_ticks_observed": 67,
+            "scene_id": "megaflora002-recovery-nursery"
+          },
+          {
+            "configuration_revert_preserves_cells": true,
+            "graphical": true,
+            "kind": "ordinary-workbench",
+            "native_apply_while_running": true,
+            "ordinary_paint_save_reopen": true,
+            "original_world_id": "82",
+            "separate_profile_saved_and_reloaded": true
+          }
+        ],
+        "status": "passed"
+      },
+      "elapsed_seconds": 261.35900000000004,
+      "exit_code": 0,
+      "log_sha256": "e80c7b7daf8b4b14bbd1c1c4803e9cc768594a75003a154e53aeafcbb7bd7018",
+      "name": "test_material_audition",
+      "process_id": 5048,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_audition_authored_scenes.gd"
+      ],
+      "completion": {
+        "checks": 111,
+        "failures": 0,
+        "native_file_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+        "trials": 12
+      },
+      "elapsed_seconds": 50.202999999999975,
+      "exit_code": 0,
+      "log_sha256": "f704b4b6bbf33cedaa9d92d5b3b4cbe402e24fb51dbcff870c5d479fec0c7820",
+      "name": "test_material_audition_authored_scenes",
+      "process_id": 7504,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_audition_profile.gd"
+      ],
+      "completion": {
+        "checks": 215,
+        "failures": 0
+      },
+      "elapsed_seconds": 3.375,
+      "exit_code": 0,
+      "log_sha256": "4d418285c90b3b0eec041e93d37a244612a2cde211ad085d22acdb87a361f1f7",
+      "name": "test_material_audition_profile",
+      "process_id": 7832,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_audition_ui_contract.gd"
+      ],
+      "completion": {
+        "checks": 127,
+        "failures": 0
+      },
+      "elapsed_seconds": 1.8909999999999627,
+      "exit_code": 0,
+      "log_sha256": "bad71e9ac538b43e62967c90e48288cebfda2bb72126c18fac3a2151ecf7b4e0",
+      "name": "test_material_audition_ui_contract",
+      "process_id": 4084,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_audition_layout.gd"
+      ],
+      "completion": {
+        "checks": 23,
+        "failures": 0
+      },
+      "elapsed_seconds": 1.6090000000000373,
+      "exit_code": 0,
+      "log_sha256": "5648d78f4d9e2f784826c77c7de76927cd933a5934e3bf05920600e7e016163f",
+      "name": "test_material_audition_layout",
+      "process_id": 6648,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_lab_ui.gd",
+        "--",
+        "--workbench-mount-only"
+      ],
+      "completion": {
+        "checks": 33,
+        "failures": 0
+      },
+      "elapsed_seconds": 9.422000000000025,
+      "exit_code": 0,
+      "log_sha256": "ac6d698d119c73e0f43e0dbf59b7d6493c430d1d2a6a7650ecea915a2989e1e6",
+      "name": "test_material_lab_ui",
+      "process_id": 3092,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_lab_catalogue.gd"
+      ],
+      "completion": {
+        "checks": 1757,
+        "failures": 0
+      },
+      "elapsed_seconds": 1.530999999999949,
+      "exit_code": 0,
+      "log_sha256": "b88ea4525ff492c3936bc4a8b396cf16a340095025404f87527d4a3e40ef3df9",
+      "name": "test_material_lab_catalogue",
+      "process_id": 5664,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_lab_experiment.gd"
+      ],
+      "completion": {
+        "checks": 141,
+        "failures": 0
+      },
+      "elapsed_seconds": 12.156000000000063,
+      "exit_code": 0,
+      "log_sha256": "858d143fa6b5e8a6680921d19532064da94d8d8924c8d52c5258f8735e5581e6",
+      "name": "test_material_lab_experiment",
+      "process_id": 1816,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_lab_diagnostics.gd"
+      ],
+      "completion": {
+        "checks": 193,
+        "failures": 0
+      },
+      "elapsed_seconds": 5.515999999999963,
+      "exit_code": 0,
+      "log_sha256": "1fe74736cba3226a0e4a2e2e5f54a82850937dddc33cb28f152f2005324e2bd2",
+      "name": "test_material_lab_diagnostics",
+      "process_id": 2704,
+      "status": "passed",
+      "timeout_seconds": 1200
+    }
+  ],
+  "files_sha256": {
+    "authored-scenes/authored-scene-readback.json": "a14bcca68793b0a67f0bc70ca80c7cb8dc1e64b17b7c6c2e07af23d46ac25b7f",
+    "frames/current-scene-1000x650.png": "50676e005af84d4a35c54202eeb7e444cd62816560a4bb755365ad578023cf9d",
+    "frames/current-scene-1280x720.png": "47828af3bb4759e2c50708ba40ae7eb594d621c4fbb9ac4538d1e1b44c2c21ec",
+    "frames/current-scene-density.png": "6253b2df9510b7585d37a38ee61c0a54665cf07b4ed77c0689d355fd40d6d374",
+    "frames/density-sorter.png": "309c1a72c78a026122ee53efc00a50feeec76f494d887c57a46d0f842434973e",
+    "frames/industrial-loop.png": "f78491f3297a4651773098954b4d46f3dceb57f2bb38a9c16f1b299f3751f540",
+    "frames/material-industrial-bench.png": "003e93acf090afadb9b16c6e9d3b98f4a75762f8b4c79c298646064a5f7c1554",
+    "frames/material-living-terrarium.png": "9c81718da0dd6dabf2c53a215bf20a9bc0dd470f294b0dfa1b33432c53d3c0a6",
+    "frames/material-mixed-playground.png": "1ef170e0e8798958e1744bbd7f07df49f942017e5f3643b50961c1bb25b1dc04",
+    "frames/material-programmable-garden.png": "3870077409e1b9ad8b6b74999798453ca857008074ff0c0e4ccef686204b42eb",
+    "frames/megaflora-alien-garden.png": "e1cfbc3adf980280fb83b28dfa4b317ebbe9989d553f75556d5b14a3eb29d0a6",
+    "frames/megaflora-burned-landscape.png": "b19ce3c2eb863bffeb8a1a0972b1258e999b9e293834444d57a2f0d265317d6e",
+    "frames/megaflora-forest-succession.png": "89ac9acbb190bc3ccc2c3a677e4749e479566b0764f1130fba4e687913764eb8",
+    "frames/megaflora-fungal-cavern.png": "6bd8d693d38b64d5b4633c5a565493c98a5cef7e95bdb638c889fef1ab8c6081",
+    "frames/megaflora-kelp-forest.png": "6ce61096e8a62e1fef9eb416fe0bb7947ae51fd20b950074ae35ccec45c5d1e9",
+    "frames/megaflora-mangrove-bank.png": "7b4f92c2dd725ac6fcc09056970d8f3f80a4c3955219a800c826356c30f43a26",
+    "frames/megaflora-recovering-landscape.png": "0a5aad22cded91ec8a8362f6da9729c3165aa4f0603b58f3b12e1acf1aea1ee6",
+    "frames/megaflora-reed-marsh.png": "7c9e297138c2a89e91548ff1c4b9dbbda6cfbdd65cd5c822613b4df1e70f66e8",
+    "frames/megaflora-scrubland.png": "88604dcfbb5c4503645f2aa6dd636d61c71f09a7934e9d746cdfa2eba4b67a4e",
+    "frames/megaflora-young-woodland.png": "c6e3cee6b6505d4dbdc4a2570f813826a5f180af3ebd714b9070459d06582f4e",
+    "frames/megaflora002-alien-biosphere.png": "de666c6a1f55e86a1f02168e8fcf98d5378f71cc8e130bbf912999ab5c81aee7",
+    "frames/megaflora002-fungal-undercity.png": "bd8d47129a5486ef7b70d587bc22e8f288102d43ce829e4ac10be01e5b082c84",
+    "frames/megaflora002-lantern-grotto.png": "857456add9a4f175e0e105236191292e64b3eb2551f8051511e4d14113c9fea2",
+    "frames/megaflora002-megatransect.png": "0a6e7600357cdaf4faed937287d02153793e6660a1efa3c439e9354bcfc07663",
+    "frames/megaflora002-overgrown-cloister.png": "38ce560d0f0ba2e3fcdd54037bbbc812ccb07ae55767f6454359ce0cf0f45392",
+    "frames/megaflora002-prehistoric-understory.png": "88034f8dbd7c588015a1584e778decbee2ed1187367a11a3bdb444668e40da1c",
+    "frames/megaflora002-recovery-nursery.png": "7d95fd1b2f6a522eb191f72472ed066c3ca2bcf3b34a5ff332bfa8d4cf511aaa",
+    "frames/megaflora002-redwood-forest.png": "38f510f50dcef31b719f3bf41310ba6bd0ac12ae69464e0e18c239ac0c5e0730",
+    "frames/megaflora002-shoreline-kelp.png": "d161c89180eda70aa59a8347d48f55606fcd16e4c976edd2d2553e4bd3f8b16d",
+    "frames/megaflora002-temperate-woodland.png": "ae17dcb0e3e9b683c1c7457e09396c98e98ba86dc6917eab19dfc85923b99621",
+    "frames/megaflora002-tree-sanctuary.png": "ea36a34948827d7de71c44e1e96c6d93bad96179ee6153e2cb038e49b8111efe",
+    "frames/megaflora002-tropical-megaforest.png": "4c317e5116b3944cc7b52e519fb3d21031fcd0d0d4f63089d114bd3d46e773a4",
+    "frames/megaflora002-wetland-mosaic.png": "74a75c3ae2faa17f3033e4a26c84abfb41ee0c23896f591d3c9a4000ecdb4707",
+    "frames/mr002-boundary-atelier.png": "558334cef74eac492486edd2a9cf4c15646ef458d632f81f0723c8731b4f98bb",
+    "frames/mr002-capillary-orchard.png": "973aad572037c1161f305eb075b675528f1cf1d2fe1dcab6817232d9bba3dcbe",
+    "frames/mr002-crystal-garden.png": "2dc477eb20eb9b64df0fc6f169041eb32e5047f540d69c4db61f8cae6c55a32f",
+    "frames/mr002-foam-foundry.png": "ef4483571e550310db20594677ba599290d01b3779daf3861b29516496f3c5fe",
+    "frames/mr002-nutrient-conservatory.png": "c54680c42aa874ba7b24d5d0b39c7e0708550b5109bc206472904dfaac50e87f",
+    "frames/mr002-remembering-arbor.png": "6c494aeafd2ac33c13a661124e3cab60927cc7e6a959b3f672fe17a3bb061750",
+    "frames/native-readback.json": "e755baddd13c71cedb96459972121f5977fbf14c62853356782043c57e2d0174",
+    "frames/reaction-contact.png": "969b8480890f87b3c449bdbb06aba2eb9ef5ae247e8256546dd006d01d7e0bb0",
+    "frames/viscosity-channel.png": "aada733a04383f0e5c3779ae60b6323d72a394803f77f166004942016f104088",
+    "import.log": "3dadab692f15e6997e0915c2478016d56b9222f27251415adc7a327f1a73e6d5",
+    "import.receipt.json": "3806e7fd05728684e54e88f79643713db9618fc030a9a6a12fc3a67e7fb8588f",
+    "test_material_audition.log": "e80c7b7daf8b4b14bbd1c1c4803e9cc768594a75003a154e53aeafcbb7bd7018",
+    "test_material_audition.receipt.json": "5a542db4b947074dfc75e25fa496042c2e5e54b4ba32312329924f6d67c8ce76",
+    "test_material_audition_authored_scenes.log": "f704b4b6bbf33cedaa9d92d5b3b4cbe402e24fb51dbcff870c5d479fec0c7820",
+    "test_material_audition_authored_scenes.receipt.json": "67985a335196dd561b598a9103e25dc226b36c27bca52454ccdb2a11f51a76d4",
+    "test_material_audition_layout.log": "5648d78f4d9e2f784826c77c7de76927cd933a5934e3bf05920600e7e016163f",
+    "test_material_audition_layout.receipt.json": "464182ac56ade6eaa4506a9d556db082ee8204f3824b6f15bb092afcb43d0a66",
+    "test_material_audition_profile.log": "4d418285c90b3b0eec041e93d37a244612a2cde211ad085d22acdb87a361f1f7",
+    "test_material_audition_profile.receipt.json": "249f67bc874264b2b9a78ab14bec86243d8bcd65d67397c2a81901530e71147b",
+    "test_material_audition_ui_contract.log": "bad71e9ac538b43e62967c90e48288cebfda2bb72126c18fac3a2151ecf7b4e0",
+    "test_material_audition_ui_contract.receipt.json": "6284752b36ebb0c6e1ad0bac704333b4e5f7b5f72462a8be311f767960c66a29",
+    "test_material_lab_catalogue.log": "b88ea4525ff492c3936bc4a8b396cf16a340095025404f87527d4a3e40ef3df9",
+    "test_material_lab_catalogue.receipt.json": "219669a76d29d3908b62869d5b813e2d4087f62c318dddf8c0e7cec93d3877ce",
+    "test_material_lab_diagnostics.log": "1fe74736cba3226a0e4a2e2e5f54a82850937dddc33cb28f152f2005324e2bd2",
+    "test_material_lab_diagnostics.receipt.json": "6769642612e07971b77a23026b5327f8274e2218ce0bfb51759a22bfccd16311",
+    "test_material_lab_experiment.log": "858d143fa6b5e8a6680921d19532064da94d8d8924c8d52c5258f8735e5581e6",
+    "test_material_lab_experiment.receipt.json": "dfdd5cf1eb1ab7d985cb933255ed453b6fc8d6309642ec46d109bb5bfe15f1b2",
+    "test_material_lab_ui.log": "ac6d698d119c73e0f43e0dbf59b7d6493c430d1d2a6a7650ecea915a2989e1e6",
+    "test_material_lab_ui.receipt.json": "c63e012062a7ae097bd048d5d42830d99539e2b1fc2b894792ef08875dc4a260"
+  },
+  "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "graphical": true,
+  "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+  "platform": "windows",
+  "platform_detail": "Windows-2022Server-10.0.20348-SP0",
+  "schema": "cybersand.material-audition.execution",
+  "schema_version": 1,
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "status": "passed"
+}

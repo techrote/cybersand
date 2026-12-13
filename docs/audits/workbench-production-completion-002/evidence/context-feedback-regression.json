@@ -1,0 +1,186 @@
+{
+  "schema": "workbench-context-feedback-regression-v1",
+  "disposition": "Focused local Linux native correction passed; fresh full source and Windows package qualification required",
+  "discovery": {
+    "source_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+    "artifact_id": 15671797401,
+    "frame": "source/creative-displayed/test_art_workflow_extension/06-art-menu-arcology-verified.png",
+    "observation": "Paint retained art_context queued progress after verified native readback."
+  },
+  "before": {
+    "scope": "Focused local headless native feedback regression with added assertions; not a full A+B+C campaign",
+    "source": {
+      "source_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+      "source_tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def"
+    },
+    "patch_sha256": "af29e259264ed1f9918523e9cc8720060d5dedb18dda92c15de5e47f351a9cdb",
+    "inputs": {
+      "godot/scripts/workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+      "godot/tests/test_art_collaboration_authority.gd": "7fcd5b839f26fdd3f5171b38e556f0632b8100ece58770a2104eb40a4886c64b"
+    },
+    "runtime": {
+      "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+        "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "bytes": 5633848,
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "unchanged_source_inputs": 115
+      },
+      "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+        "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "bytes": 117275416,
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "unchanged_source_inputs": 4
+      }
+    },
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "process": {
+      "argv": [
+        "/home/agent/workbench-godot47/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/agent/cybersand-wpc002/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_art_collaboration_authority.gd"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "cleanup_confirmed": true,
+      "pid": 43,
+      "seconds": 6.928,
+      "log_sha256": "1b19b43c8b82e6c8fc3f1d008ed66ef216b3021234fe353037858de5d68f840a"
+    },
+    "result": {
+      "checks": 54,
+      "evidence_kind": "ordinary Workbench and real native operations",
+      "failures": [
+        "completed native context replaces queued feedback before its response owner runs",
+        "cancelled context replaces queued feedback before its response owner runs",
+        "first context callback sees terminal feedback before choosing its next action",
+        "successor callback receives its own terminal feedback",
+        "owner invalidation publishes its reason before returning the context callback"
+      ],
+      "model_requests": 0,
+      "observations": [
+        {
+          "changed": 128,
+          "checked": 128,
+          "excluded": 0,
+          "human_admitted": 0,
+          "human_pending": 0,
+          "human_refused": 0,
+          "reason": "",
+          "refused": 0,
+          "status": "completed",
+          "unchanged": 0
+        },
+        {
+          "changed": 4096,
+          "checked": 4096,
+          "excluded": 0,
+          "human_admitted": 0,
+          "human_pending": 0,
+          "human_refused": 0,
+          "reason": "Approved native source changed; inspect and approve a fresh preview.",
+          "refused": 4096,
+          "status": "partial",
+          "unchanged": 0
+        }
+      ]
+    },
+    "original_result_reader": "rejected",
+    "reader_error": "Fixture reports failures: ['completed native context replaces queued feedback before its response owner runs', 'cancelled context replaces queued feedback before its response owner runs', 'first context callback sees terminal feedback before choosing its next action', 'successor callback receives its own terminal feedback', 'owner invalidation publishes its reason before returning the context callback']"
+  },
+  "after": {
+    "scope": "Focused local headless native feedback regression with added assertions; not a full A+B+C campaign",
+    "source": {
+      "source_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+      "source_tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def"
+    },
+    "patch_sha256": "1bde497f2af8072b88ba0352fd851e7623f563975e7eb5d73924a91cfe0458f8",
+    "inputs": {
+      "godot/scripts/workbench_paint_editor_controller.gd": "c74baf17fff6cee60126aa5373f696e55476c668e27175806865faeacf4f9602",
+      "godot/tests/test_art_collaboration_authority.gd": "7fcd5b839f26fdd3f5171b38e556f0632b8100ece58770a2104eb40a4886c64b"
+    },
+    "runtime": {
+      "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+        "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "bytes": 5633848,
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "unchanged_source_inputs": 115
+      },
+      "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+        "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "bytes": 117275416,
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "unchanged_source_inputs": 4
+      }
+    },
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "process": {
+      "argv": [
+        "/home/agent/workbench-godot47/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/agent/cybersand-wpc002/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_art_collaboration_authority.gd"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "cleanup_confirmed": true,
+      "pid": 27,
+      "seconds": 7.699,
+      "log_sha256": "2afcc151600c4b2aa54d9a64869dce12e5be6a39e2d03ff16faf40f1e0a2002a"
+    },
+    "result": {
+      "checks": 54,
+      "evidence_kind": "ordinary Workbench and real native operations",
+      "failures": [],
+      "model_requests": 0,
+      "observations": [
+        {
+          "changed": 128,
+          "checked": 128,
+          "excluded": 0,
+          "human_admitted": 0,
+          "human_pending": 0,
+          "human_refused": 0,
+          "reason": "",
+          "refused": 0,
+          "status": "completed",
+          "unchanged": 0
+        },
+        {
+          "changed": 4096,
+          "checked": 4096,
+          "excluded": 0,
+          "human_admitted": 0,
+          "human_pending": 0,
+          "human_refused": 0,
+          "reason": "Approved native source changed; inspect and approve a fresh preview.",
+          "refused": 4096,
+          "status": "partial",
+          "unchanged": 0
+        }
+      ]
+    },
+    "original_result_reader": "passed"
+  },
+  "scope_limits": [
+    "Headless execution does not certify graphical or physical owner usability.",
+    "Owner-retirement hook coverage does not claim that this added subcase replaces a native World.",
+    "No native runtime, material authority, disclosure permission or construction admission change."
+  ]
+}

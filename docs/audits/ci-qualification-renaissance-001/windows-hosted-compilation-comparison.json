@@ -1,0 +1,653 @@
+{
+  "schema": "ci-renaissance-windows-corrected-hosted-comparison-v1",
+  "run_id": 46997812612,
+  "run_attempt": 1,
+  "workflow_conclusion": "success",
+  "actual_source": "83a1a61086c1371ad1133ddfdc469b64e7325f9b",
+  "actual_tree": "988b2d465f00e907ee6033df9f0a521ba2d67d34",
+  "reviewed_local_source": "f7ee3dfbd",
+  "artifact_id": 15667748251,
+  "artifact_sha256": "f360487121e0e6ed206ed54fdbcbdab3b021cd99a7d7d3438cd14a00c9106910",
+  "artifact_bytes": 10683769,
+  "independently_verified": {
+    "original_log_count": 39,
+    "source_build_file_hash_count": 384,
+    "runtime_count": 4,
+    "complete_runtime_bytes_equal": true,
+    "registered_runtime_basename": "cybersand_native.windows.x86_64.dll",
+    "source_run_attempt_bound": true,
+    "raw_resource_samples_verified": true,
+    "required_arms": [
+      1,
+      2,
+      2,
+      1
+    ]
+  },
+  "host": {
+    "architecture": "x86_64",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "hardware_cohort": "github-hosted",
+    "logical_cpu_count": 4,
+    "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+    "platform": "Linux",
+    "runner_class": "github-hosted",
+    "runner_environment": "github-hosted",
+    "runner_image": "ubuntu24",
+    "runner_image_version": "20261129.29.1"
+  },
+  "arms": [
+    {
+      "index": 1,
+      "jobs": 1,
+      "elapsed_seconds": 72.86028849500002,
+      "user_cpu_seconds": 70.202836,
+      "system_cpu_seconds": 2.579882,
+      "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+      "runtime_size": 6901760,
+      "memory": {
+        "error": null,
+        "minimum_host_memavailable_bytes": 15395225600,
+        "peak_observed_processes_by_program": {
+          "bash": 1,
+          "clang": 1,
+          "clang-23": 1,
+          "x86_64-w64-ming": 1
+        },
+        "peak_sampled_tree_rss_bytes": 506224640,
+        "raw_samples_sha256": "a3f62e7bb8dfc1ad3c3f10193579f8bfed41a275e04830bc65e7c68bac7ad327",
+        "sample_interval_seconds": 0.25,
+        "samples": 269,
+        "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+      },
+      "pe": {
+        "machine": "AMD64",
+        "timestamp": 0,
+        "checksum": 0,
+        "export_dll_name": "cybersand_native.windows.x86_64.dll",
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 4159974,
+            "size": 4160000,
+            "offset": 1024,
+            "sha256": "22986e7894877ef94399f7b314a39afd854bb7339404ab091f51b3224fde842e"
+          },
+          {
+            "name": ".rdata",
+            "rva": 4165632,
+            "virtual_size": 873556,
+            "size": 873984,
+            "offset": 4161024,
+            "sha256": "9075da644d91d4dc01864f0703cbda3002518582da26ee103206d0e263ce2727"
+          },
+          {
+            "name": ".buildid",
+            "rva": 5042176,
+            "virtual_size": 53,
+            "size": 512,
+            "offset": 5035008,
+            "sha256": "9b60369f601b4ca239e3a857e8a5283b166343ca092285f178b2d53d6efb3907"
+          },
+          {
+            "name": ".data",
+            "rva": 5046272,
+            "virtual_size": 108064,
+            "size": 1536,
+            "offset": 5035520,
+            "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+          },
+          {
+            "name": ".pdata",
+            "rva": 5156864,
+            "virtual_size": 81636,
+            "size": 81920,
+            "offset": 5037056,
+            "sha256": "e06e4f9938cb910eb22dc4bab094d1d862a6b24a0425755e9b5de544a88e91b5"
+          },
+          {
+            "name": ".tls",
+            "rva": 5238784,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5118976,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 5242880,
+            "virtual_size": 19120,
+            "size": 19456,
+            "offset": 5119488,
+            "sha256": "e4e414e1af7d7b065084d002d0c9e873cd3db0a77427ca47bdd96ab1dbce4d84"
+          },
+          {
+            "name": "/4",
+            "rva": 5263360,
+            "virtual_size": 15847,
+            "size": 15872,
+            "offset": 5138944,
+            "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+          },
+          {
+            "name": "/18",
+            "rva": 5279744,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5154816,
+            "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+          },
+          {
+            "name": "/58",
+            "rva": 5283840,
+            "virtual_size": 73099,
+            "size": 73216,
+            "offset": 5155328,
+            "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+          },
+          {
+            "name": "/70",
+            "rva": 5357568,
+            "virtual_size": 60214,
+            "size": 60416,
+            "offset": 5228544,
+            "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+          },
+          {
+            "name": "/82",
+            "rva": 5419008,
+            "virtual_size": 131654,
+            "size": 132096,
+            "offset": 5288960,
+            "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+          },
+          {
+            "name": "/33",
+            "rva": 5554176,
+            "virtual_size": 11824,
+            "size": 12288,
+            "offset": 5421056,
+            "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+          },
+          {
+            "name": "/47",
+            "rva": 5566464,
+            "virtual_size": 34898,
+            "size": 35328,
+            "offset": 5433344,
+            "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "jobs": 2,
+      "elapsed_seconds": 43.664065788000016,
+      "user_cpu_seconds": 90.72583399999999,
+      "system_cpu_seconds": 8.931979,
+      "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+      "runtime_size": 6901760,
+      "memory": {
+        "error": null,
+        "minimum_host_memavailable_bytes": 15032598528,
+        "peak_observed_processes_by_program": {
+          "bash": 1,
+          "clang": 2,
+          "python3": 1,
+          "x86_64-w64-ming": 2
+        },
+        "peak_sampled_tree_rss_bytes": 907456512,
+        "raw_samples_sha256": "7a3e03e9c8a4babc12bd35ce22594ac411c1c7ce29f03ce22114ee9340d12ea0",
+        "sample_interval_seconds": 0.25,
+        "samples": 154,
+        "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+      },
+      "pe": {
+        "machine": "AMD64",
+        "timestamp": 0,
+        "checksum": 0,
+        "export_dll_name": "cybersand_native.windows.x86_64.dll",
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 4159974,
+            "size": 4160000,
+            "offset": 1024,
+            "sha256": "22986e7894877ef94399f7b314a39afd854bb7339404ab091f51b3224fde842e"
+          },
+          {
+            "name": ".rdata",
+            "rva": 4165632,
+            "virtual_size": 873556,
+            "size": 873984,
+            "offset": 4161024,
+            "sha256": "9075da644d91d4dc01864f0703cbda3002518582da26ee103206d0e263ce2727"
+          },
+          {
+            "name": ".buildid",
+            "rva": 5042176,
+            "virtual_size": 53,
+            "size": 512,
+            "offset": 5035008,
+            "sha256": "9b60369f601b4ca239e3a857e8a5283b166343ca092285f178b2d53d6efb3907"
+          },
+          {
+            "name": ".data",
+            "rva": 5046272,
+            "virtual_size": 108064,
+            "size": 1536,
+            "offset": 5035520,
+            "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+          },
+          {
+            "name": ".pdata",
+            "rva": 5156864,
+            "virtual_size": 81636,
+            "size": 81920,
+            "offset": 5037056,
+            "sha256": "e06e4f9938cb910eb22dc4bab094d1d862a6b24a0425755e9b5de544a88e91b5"
+          },
+          {
+            "name": ".tls",
+            "rva": 5238784,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5118976,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 5242880,
+            "virtual_size": 19120,
+            "size": 19456,
+            "offset": 5119488,
+            "sha256": "e4e414e1af7d7b065084d002d0c9e873cd3db0a77427ca47bdd96ab1dbce4d84"
+          },
+          {
+            "name": "/4",
+            "rva": 5263360,
+            "virtual_size": 15847,
+            "size": 15872,
+            "offset": 5138944,
+            "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+          },
+          {
+            "name": "/18",
+            "rva": 5279744,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5154816,
+            "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+          },
+          {
+            "name": "/58",
+            "rva": 5283840,
+            "virtual_size": 73099,
+            "size": 73216,
+            "offset": 5155328,
+            "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+          },
+          {
+            "name": "/70",
+            "rva": 5357568,
+            "virtual_size": 60214,
+            "size": 60416,
+            "offset": 5228544,
+            "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+          },
+          {
+            "name": "/82",
+            "rva": 5419008,
+            "virtual_size": 131654,
+            "size": 132096,
+            "offset": 5288960,
+            "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+          },
+          {
+            "name": "/33",
+            "rva": 5554176,
+            "virtual_size": 11824,
+            "size": 12288,
+            "offset": 5421056,
+            "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+          },
+          {
+            "name": "/47",
+            "rva": 5566464,
+            "virtual_size": 34898,
+            "size": 35328,
+            "offset": 5433344,
+            "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "jobs": 2,
+      "elapsed_seconds": 43.78337802500005,
+      "user_cpu_seconds": 91.014544,
+      "system_cpu_seconds": 9.062380000000001,
+      "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+      "runtime_size": 6901760,
+      "memory": {
+        "error": null,
+        "minimum_host_memavailable_bytes": 15030546432,
+        "peak_observed_processes_by_program": {
+          "bash": 1,
+          "clang": 2,
+          "python3": 1,
+          "x86_64-w64-ming": 2
+        },
+        "peak_sampled_tree_rss_bytes": 910241792,
+        "raw_samples_sha256": "ace6c7f2a297fb1190543b8af84a2720bddec1a87d20702fc1ed2aba05217f88",
+        "sample_interval_seconds": 0.25,
+        "samples": 154,
+        "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+      },
+      "pe": {
+        "machine": "AMD64",
+        "timestamp": 0,
+        "checksum": 0,
+        "export_dll_name": "cybersand_native.windows.x86_64.dll",
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 4159974,
+            "size": 4160000,
+            "offset": 1024,
+            "sha256": "22986e7894877ef94399f7b314a39afd854bb7339404ab091f51b3224fde842e"
+          },
+          {
+            "name": ".rdata",
+            "rva": 4165632,
+            "virtual_size": 873556,
+            "size": 873984,
+            "offset": 4161024,
+            "sha256": "9075da644d91d4dc01864f0703cbda3002518582da26ee103206d0e263ce2727"
+          },
+          {
+            "name": ".buildid",
+            "rva": 5042176,
+            "virtual_size": 53,
+            "size": 512,
+            "offset": 5035008,
+            "sha256": "9b60369f601b4ca239e3a857e8a5283b166343ca092285f178b2d53d6efb3907"
+          },
+          {
+            "name": ".data",
+            "rva": 5046272,
+            "virtual_size": 108064,
+            "size": 1536,
+            "offset": 5035520,
+            "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+          },
+          {
+            "name": ".pdata",
+            "rva": 5156864,
+            "virtual_size": 81636,
+            "size": 81920,
+            "offset": 5037056,
+            "sha256": "e06e4f9938cb910eb22dc4bab094d1d862a6b24a0425755e9b5de544a88e91b5"
+          },
+          {
+            "name": ".tls",
+            "rva": 5238784,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5118976,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 5242880,
+            "virtual_size": 19120,
+            "size": 19456,
+            "offset": 5119488,
+            "sha256": "e4e414e1af7d7b065084d002d0c9e873cd3db0a77427ca47bdd96ab1dbce4d84"
+          },
+          {
+            "name": "/4",
+            "rva": 5263360,
+            "virtual_size": 15847,
+            "size": 15872,
+            "offset": 5138944,
+            "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+          },
+          {
+            "name": "/18",
+            "rva": 5279744,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5154816,
+            "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+          },
+          {
+            "name": "/58",
+            "rva": 5283840,
+            "virtual_size": 73099,
+            "size": 73216,
+            "offset": 5155328,
+            "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+          },
+          {
+            "name": "/70",
+            "rva": 5357568,
+            "virtual_size": 60214,
+            "size": 60416,
+            "offset": 5228544,
+            "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+          },
+          {
+            "name": "/82",
+            "rva": 5419008,
+            "virtual_size": 131654,
+            "size": 132096,
+            "offset": 5288960,
+            "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+          },
+          {
+            "name": "/33",
+            "rva": 5554176,
+            "virtual_size": 11824,
+            "size": 12288,
+            "offset": 5421056,
+            "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+          },
+          {
+            "name": "/47",
+            "rva": 5566464,
+            "virtual_size": 34898,
+            "size": 35328,
+            "offset": 5433344,
+            "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "jobs": 1,
+      "elapsed_seconds": 72.82794987,
+      "user_cpu_seconds": 70.22982399999998,
+      "system_cpu_seconds": 2.5174129999999977,
+      "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+      "runtime_size": 6901760,
+      "memory": {
+        "error": null,
+        "minimum_host_memavailable_bytes": 15388049408,
+        "peak_observed_processes_by_program": {
+          "bash": 1,
+          "clang": 1,
+          "clang-23": 1,
+          "x86_64-w64-ming": 1
+        },
+        "peak_sampled_tree_rss_bytes": 506163200,
+        "raw_samples_sha256": "59a3ef5de1effc8cbf7b07c089a388ef5dbfd185587dc54ff271e21e07cd041f",
+        "sample_interval_seconds": 0.25,
+        "samples": 269,
+        "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+      },
+      "pe": {
+        "machine": "AMD64",
+        "timestamp": 0,
+        "checksum": 0,
+        "export_dll_name": "cybersand_native.windows.x86_64.dll",
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "virtual_size": 4159974,
+            "size": 4160000,
+            "offset": 1024,
+            "sha256": "22986e7894877ef94399f7b314a39afd854bb7339404ab091f51b3224fde842e"
+          },
+          {
+            "name": ".rdata",
+            "rva": 4165632,
+            "virtual_size": 873556,
+            "size": 873984,
+            "offset": 4161024,
+            "sha256": "9075da644d91d4dc01864f0703cbda3002518582da26ee103206d0e263ce2727"
+          },
+          {
+            "name": ".buildid",
+            "rva": 5042176,
+            "virtual_size": 53,
+            "size": 512,
+            "offset": 5035008,
+            "sha256": "9b60369f601b4ca239e3a857e8a5283b166343ca092285f178b2d53d6efb3907"
+          },
+          {
+            "name": ".data",
+            "rva": 5046272,
+            "virtual_size": 108064,
+            "size": 1536,
+            "offset": 5035520,
+            "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+          },
+          {
+            "name": ".pdata",
+            "rva": 5156864,
+            "virtual_size": 81636,
+            "size": 81920,
+            "offset": 5037056,
+            "sha256": "e06e4f9938cb910eb22dc4bab094d1d862a6b24a0425755e9b5de544a88e91b5"
+          },
+          {
+            "name": ".tls",
+            "rva": 5238784,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5118976,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 5242880,
+            "virtual_size": 19120,
+            "size": 19456,
+            "offset": 5119488,
+            "sha256": "e4e414e1af7d7b065084d002d0c9e873cd3db0a77427ca47bdd96ab1dbce4d84"
+          },
+          {
+            "name": "/4",
+            "rva": 5263360,
+            "virtual_size": 15847,
+            "size": 15872,
+            "offset": 5138944,
+            "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+          },
+          {
+            "name": "/18",
+            "rva": 5279744,
+            "virtual_size": 48,
+            "size": 512,
+            "offset": 5154816,
+            "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+          },
+          {
+            "name": "/58",
+            "rva": 5283840,
+            "virtual_size": 73099,
+            "size": 73216,
+            "offset": 5155328,
+            "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+          },
+          {
+            "name": "/70",
+            "rva": 5357568,
+            "virtual_size": 60214,
+            "size": 60416,
+            "offset": 5228544,
+            "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+          },
+          {
+            "name": "/82",
+            "rva": 5419008,
+            "virtual_size": 131654,
+            "size": 132096,
+            "offset": 5288960,
+            "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+          },
+          {
+            "name": "/33",
+            "rva": 5554176,
+            "virtual_size": 11824,
+            "size": 12288,
+            "offset": 5421056,
+            "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+          },
+          {
+            "name": "/47",
+            "rva": 5566464,
+            "virtual_size": 34898,
+            "size": 35328,
+            "offset": 5433344,
+            "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+          }
+        ]
+      }
+    }
+  ],
+  "observed": {
+    "serial_mean_seconds": 72.84411918250001,
+    "parallel_mean_seconds": 43.72372190650003,
+    "extension_wall_reduction_seconds": 29.120397275999977,
+    "extension_wall_reduction_percent": 39.97631875133693,
+    "extension_runner_minutes_saved_per_build": 0.4853399545999996,
+    "serial_child_cpu_seconds": 72.76497749999999,
+    "parallel_child_cpu_seconds": 99.8673685,
+    "child_cpu_increase_percent": 37.246477537906216,
+    "common_dependency_seconds": 316.16462959,
+    "peak_sampled_parallel_tree_rss_bytes": 910241792,
+    "minimum_parallel_host_memavailable_bytes": 15030546432
+  },
+  "original_failed_evidence": {
+    "run_id": 46994186488,
+    "artifact_id": 15666258475,
+    "disposition": "Original full-byte equality failure retained; no normalization or reclassification"
+  },
+  "limits": [
+    "One same-worker fixed ABBA population; OS caches not cleared.",
+    "Windows target is cross-compiled on Ubuntu; this is not Windows behavioral execution.",
+    "Dependency preparation, queueing, artifact transfer and full workflow performance are excluded from the reported extension saving.",
+    "Child CPU includes helper/driver/compiler descendants; no per-process CPU attribution was recorded.",
+    "Memory is sampled tree RSS sum, shared pages counted per process; it is not a physical high-water bound.",
+    "The archive/toolchain payloads themselves are not in this extension artifact; original same-worker before/after identity records and pinned setup are retained.",
+    "Fresh complete applicable qualification at the final integration source remains required; no runtime pointer or feature promotion is authorized."
+  ],
+  "classification": "PERFORMANCE GO \u2014 CORRECTNESS AND BENEFIT ESTABLISHED.",
+  "classification_scope": "Measured unchanged-source two-driver compilation mechanism only; complete final-candidate behavioral qualification and production admission remain independent.",
+  "original_comparison_sha256": "d766a5fb5ccb14a01b3af44cd446e0eba4cdf2f567f146a9f99602a8e5cce313",
+  "producer_job": {
+    "id": 143881894898,
+    "conclusion": "success",
+    "started_at": "2026-12-02T23:47:49Z",
+    "completed_at": "2026-12-02T23:57:42Z"
+  }
+}

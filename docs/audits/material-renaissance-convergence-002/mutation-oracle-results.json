@@ -1,0 +1,80 @@
+{
+  "schema": "cybersand.material-convergence.mutation-oracle.v1",
+  "native_source_commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+  "apparatus": "native/tests/test_botanical_cache_mutations.cpp",
+  "apparatus_sha256": "35897a522b58cae79ca51add9b8500be6803c87a8e206fb65bd40dd1403b1f0f",
+  "execution": "local Linux GCC 14.2 development regression; test source was a working-tree increment",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "normal": {
+    "binary_sha256": "ad00b76a5d2b1806d46f1314ff0a534e76919eb0581291d1c79262fdab3e4617",
+    "input_key": "85d9cbbb9761876cddd4f9e9e04b5032459993de837f8d70439a01188b3c1029",
+    "flags": [
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "-pthread",
+      "-Inative/include",
+      "-Wall",
+      "-Wextra"
+    ],
+    "result": "BOTANICAL_MUTATION PASS checks=17481 cache_hits=0 certificates=0",
+    "observations": [
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=1 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=2 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=4 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=6 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=1 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=2 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=4 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=6 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=1 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=2 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=4 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=6 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=serial chunk=48 workers=1 content=7850444665474220684 physical=1133741529298831485"
+    ]
+  },
+  "internal_oracles": {
+    "binary_sha256": "ade1a10018054d70ce9cf2a1d8a21822ffafc6c763653890c81b45f73e653bcd",
+    "flags": [
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "-pthread",
+      "-Inative/include",
+      "-Wall",
+      "-Wextra",
+      "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+      "-DCYBERSAND_BOTANICAL_NOOP_CENSUS",
+      "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+      "-DCYBERSAND_VERIFY_LOCAL_NEIGHBOUR"
+    ],
+    "result": "BOTANICAL_MUTATION PASS checks=17482 cache_hits=1967682 certificates=906920",
+    "observations": [
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=1 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=2 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=4 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=32 workers=6 content=4094128590093120807 physical=11598565733243398394",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=1 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=2 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=4 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=48 workers=6 content=3268457615555291999 physical=717918672775211668",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=1 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=2 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=4 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=phased chunk=128 workers=6 content=5324023467183042635 physical=15262830631927067730",
+      "BOTANICAL_MUTATION family=serial chunk=48 workers=1 content=7850444665474220684 physical=1133741529298831485"
+    ]
+  },
+  "broken_invalidation_negative": {
+    "purpose": "deliberately broken coordinator invalidation; must be rejected by fresh-restore oracle without internal verification macros",
+    "source": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "original_world_sha256": "b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6",
+    "negative_world_sha256": "8a41385b7199d77f7c3b329815d5557b67a0db25ccc8b25dd85b20a251d9d91e",
+    "apparatus_sha256": "35897a522b58cae79ca51add9b8500be6803c87a8e206fb65bd40dd1403b1f0f",
+    "returncode": 1,
+    "output": "BOTANICAL_MUTATION FAIL checks=249 reason=cache changed native work or activity trajectory\n"
+  },
+  "normal_internal_oracle_observations_equal": true
+}

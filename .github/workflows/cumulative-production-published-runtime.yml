@@ -1,0 +1,264 @@
+name: Cumulative committed runtime checkout qualification
+
+# Only the eight already-admitted publication paths trigger this direct-checkout
+# gate. Application qualification and portable archive execution stay separate.
+on:
+  push:
+    branches: [integration/cumulative-production-admission-closure-001, integration/cumulative-production-admission-recovery-002, integration/cumulative-production-delivery-closure-003, integration/cumulative-foundation-performance-closure-002]
+    paths:
+      - 'godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'
+      - 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+      - 'godot/addons/cybersand_native/runtime-provenance.linux.json'
+      - 'godot/addons/cybersand_native/runtime-provenance.json'
+      - 'godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+      - 'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll'
+      - 'godot/addons/godot-rapier2d/runtime-provenance.linux.json'
+      - 'godot/addons/godot-rapier2d/runtime-provenance.windows.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cumulative-published-runtime-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  committed-checkout-linux:
+    name: committed checkout (linux)
+    runs-on: ubuntu-24.04
+    # Both unchanged 1800-second gate runs fit their 35-minute steps. The
+    # complete explicit step sum is 142 minutes; eight minutes remain for job teardown.
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET_PLATFORM: linux
+      ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      NATIVE_RUNTIME: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+      BACKEND_RUNTIME: godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      AUTHORING_TOOL: godot/tools/gentek_reciprocal
+    steps:
+      - name: Admit exact line endings and repository paths before checkout
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the exact published source
+        timeout-minutes: 10
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Preserve publication admission controls
+        timeout-minutes: 5
+        run: python -m unittest discover -s tools/rapier_production -p test_runtime_publication.py
+      - name: Materialize only exact committed runtime and ordinary tool identities
+        id: lfs
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/cumulative-published/lfs \
+            --include "$NATIVE_RUNTIME" --include "$BACKEND_RUNTIME" --include "$AUTHORING_TOOL"
+          if test "$TARGET_PLATFORM" = linux; then chmod +x "$AUTHORING_TOOL"; fi
+      - name: Prepare the independently pinned Godot engine
+        id: engine
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" "$ENGINE_URL"
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/cumulative-published').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Prepare hosted Linux Compatibility rendering
+        if: env.TARGET_PLATFORM == 'linux'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+      - name: Authenticate the publication frontier before engine execution
+        id: frontier
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/prepare_documentation_companions.py --output build/cumulative-published/documentation-companions.json
+          python - <<'PYFRONTIER'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_production')
+          import runtime_publication as publication
+          root = Path.cwd()
+          platform = os.environ['TARGET_PLATFORM']
+          observed = {}
+          for kind in ('backend', 'native'):
+              manifest = publication.admission.strict_json(root / publication.PROVENANCE[kind][platform])
+              identity = publication.verify_provenance(root, manifest, platform, kind)
+              publication.require(identity['application_qualification_matches_current'],
+                                  'Published checkout has later unqualified application changes')
+              publication.require(identity['materialization'] == 'materialized and hash-verified',
+                                  'Actual committed runtime bytes required before execution')
+              observed[kind] = publication.publication_frontier(root, identity['qualified_application_source'])
+          Path('build/cumulative-published/frontier.json').write_text(json.dumps(observed, indent=2) + '\n')
+          PYFRONTIER
+      - name: Execute the unchanged twelve-case committed headless gate
+        timeout-minutes: 35
+        run: python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" --output build/cumulative-published/headless
+      - name: Execute the unchanged twelve-case committed graphical gate
+        if: always() && steps.frontier.outcome == 'success' && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          if test "$TARGET_PLATFORM" = linux; then
+            LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1920x1080x24' \
+              python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" --graphical --output build/cumulative-published/graphical
+          else
+            python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" --graphical --output build/cumulative-published/graphical
+          fi
+      - name: Preserve every original committed-checkout receipt and process log
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-published-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-published/
+          if-no-files-found: error
+          retention-days: 90
+
+  committed-checkout-windows:
+    name: committed checkout (windows)
+    runs-on: windows-2022
+    # Both unchanged 1800-second gate runs fit their 35-minute steps. The
+    # complete explicit step sum is 142 minutes; eight minutes remain for job teardown.
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET_PLATFORM: windows
+      ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      NATIVE_RUNTIME: godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+      BACKEND_RUNTIME: godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      AUTHORING_TOOL: godot/tools/gentek_reciprocal.exe
+    steps:
+      - name: Admit exact line endings and repository paths before checkout
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the exact published source
+        timeout-minutes: 10
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Preserve publication admission controls
+        timeout-minutes: 5
+        run: python -m unittest discover -s tools/rapier_production -p test_runtime_publication.py
+      - name: Materialize only exact committed runtime and ordinary tool identities
+        id: lfs
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/cumulative-published/lfs \
+            --include "$NATIVE_RUNTIME" --include "$BACKEND_RUNTIME" --include "$AUTHORING_TOOL"
+          if test "$TARGET_PLATFORM" = linux; then chmod +x "$AUTHORING_TOOL"; fi
+      - name: Prepare the independently pinned Godot engine
+        id: engine
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" "$ENGINE_URL"
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/cumulative-published').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Prepare hosted Linux Compatibility rendering
+        if: env.TARGET_PLATFORM == 'linux'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+      - name: Authenticate the publication frontier before engine execution
+        id: frontier
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/prepare_documentation_companions.py --output build/cumulative-published/documentation-companions.json
+          python - <<'PYFRONTIER'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_production')
+          import runtime_publication as publication
+          root = Path.cwd()
+          platform = os.environ['TARGET_PLATFORM']
+          observed = {}
+          for kind in ('backend', 'native'):
+              manifest = publication.admission.strict_json(root / publication.PROVENANCE[kind][platform])
+              identity = publication.verify_provenance(root, manifest, platform, kind)
+              publication.require(identity['application_qualification_matches_current'],
+                                  'Published checkout has later unqualified application changes')
+              publication.require(identity['materialization'] == 'materialized and hash-verified',
+                                  'Actual committed runtime bytes required before execution')
+              observed[kind] = publication.publication_frontier(root, identity['qualified_application_source'])
+          Path('build/cumulative-published/frontier.json').write_text(json.dumps(observed, indent=2) + '\n')
+          PYFRONTIER
+      - name: Execute the unchanged twelve-case committed headless gate
+        timeout-minutes: 35
+        run: python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" --output build/cumulative-published/headless
+      - name: Execute the unchanged twelve-case committed graphical gate
+        if: always() && steps.frontier.outcome == 'success' && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          if test "$TARGET_PLATFORM" = linux; then
+            LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1920x1080x24' \
+              python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" --graphical --output build/cumulative-published/graphical
+          else
+            python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" --graphical --output build/cumulative-published/graphical
+          fi
+      - name: Preserve every original committed-checkout receipt and process log
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-published-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-published/
+          if-no-files-found: error
+          retention-days: 90

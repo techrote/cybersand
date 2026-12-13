@@ -1,0 +1,2354 @@
+{
+  "command": "CYBERSAND_DEV_DISPLAY_NUMBER=93 /workspace/scratch/dcb732bf28af/toolchain/with-display.sh python -u build/mainline-feature-authoring/gallery-context-driver.py",
+  "complete_receipts": [
+    {
+      "name": "test_creative_procedural_gallery_author",
+      "receipt": {
+        "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "checks": 238,
+        "failures": [],
+        "renderer": "opengl3",
+        "reopen": false,
+        "specimens": [
+          {
+            "authoritative_changed_cells": 2633,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 2633,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-0",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 2636,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 1475,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (40, 40), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 1814,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1814,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-1",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 4450,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 1018,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (146, 40), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 1296,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1296,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-2",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 5746,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 644,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (252, 40), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 1080,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1080,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-3",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 6826,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 604,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (358, 40), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 1912,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1912,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-4",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 8738,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 1062,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (40, 130), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 1054,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1054,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-5",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 9792,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 603,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (146, 130), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 2640,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 2640,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-6",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 12432,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 1161,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (252, 130), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 1984,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1984,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "specimen-7",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 14416,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 1100,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (358, 130), S: (64, 48)]"
+          },
+          {
+            "authoritative_changed_cells": 109,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 109,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "curve",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 14525,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 62,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (32, 258), S: (50, 31)]"
+          },
+          {
+            "authoritative_changed_cells": 148,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 186,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "mirror-line",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 14673,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 79,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (40, 266), S: (78, 21)]"
+          },
+          {
+            "authoritative_changed_cells": 1242,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1242,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "gradient",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 15915,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 700,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (324, 260), S: (46, 27)]"
+          },
+          {
+            "authoritative_changed_cells": 1242,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1242,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "texture",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 17157,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 700,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (34, 330), S: (46, 27)]"
+          },
+          {
+            "authoritative_changed_cells": 1242,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 1242,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "pattern",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 18399,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 700,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (179, 330), S: (46, 27)]"
+          },
+          {
+            "authoritative_changed_cells": 826,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 826,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "contour",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 19225,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 459,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (324, 330), S: (46, 27)]"
+          },
+          {
+            "authoritative_changed_cells": 75,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 192,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "flip-h",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 19300,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 43,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (40, 440), S: (16, 12)]"
+          },
+          {
+            "authoritative_changed_cells": 75,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 192,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "flip-v",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 19375,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 40,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (140, 440), S: (16, 12)]"
+          },
+          {
+            "authoritative_changed_cells": 75,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 192,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "rotate-90",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 19450,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 43,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (240, 440), S: (12, 16)]"
+          },
+          {
+            "authoritative_changed_cells": 150,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 384,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "repeat-stamp",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 19600,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 86,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (340, 440), S: (32, 12)]"
+          }
+        ]
+      }
+    },
+    {
+      "name": "test_creative_procedural_gallery_reopen",
+      "receipt": {
+        "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "checks": 46,
+        "failures": [],
+        "renderer": "opengl3",
+        "reopen": true,
+        "specimens": [
+          {
+            "authoritative_changed_cells": 2640,
+            "camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "cells": 2640,
+            "content_rect": "[P: (312.5, 0.0), S: (775.0, 775.0)]",
+            "framebuffer_size": "(1440, 1000)",
+            "image_camera_mapping": "[X: (1.513672, 0.0), Y: (0.0, 1.513672), O: (332.5, 209.0)]",
+            "name": "continued-after-reopen",
+            "screen_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+            "uploaded_generation": 3,
+            "uploaded_revision": 2643,
+            "viewport_texture_offset": "(0.0, 0.0)",
+            "visible_samples": 1145,
+            "window_size": "(1440, 1000)",
+            "world_bounds": "[P: (425, 365), S: (64, 48)]"
+          }
+        ]
+      }
+    }
+  ],
+  "controls": {
+    "command": "python tools/ci/test_creative_gallery_context.py",
+    "focused_tests": 13,
+    "latest_control_commit": "6493f632392b6ce4ad5d6fbb55f5de5c76caf6ad",
+    "prior_failed_control_attempts": [
+      {
+        "cause": "Test expected Windows ANGLE command without actual shared registry membership in isolated checkout.",
+        "state": "superseded"
+      },
+      {
+        "cause": "First unit boundary mock targeted windows_applicable; case_command actually consumes GRAPHICAL_CASES. Corrected mock explicitly isolates registry boundary; shared registration remains C-owned.",
+        "state": "superseded"
+      }
+    ],
+    "scope": "Synthetic registration and custody controls; application pair is recorded separately"
+  },
+  "deadline_followup": {
+    "actual_execution_seconds_per_phase": 780,
+    "constants_commit": "6493f632392b6ce4ad5d6fbb55f5de5c76caf6ad",
+    "linux_required_seconds_per_phase": 780,
+    "note": "Constants added only after frozen application execution. Shared discovery must select intended target platform explicitly; adapter preserves incoming deadline.",
+    "windows_required_seconds_per_phase": 600
+  },
+  "development_only": true,
+  "driver": {
+    "path": "build/mainline-feature-authoring/gallery-context-driver.py",
+    "sha256": "7b889a7f83876653c3c867a33e795ef3c29e48590642e7f49034665b3dbf0115",
+    "source": "\"\"\"Execute the unchanged retained gallery through the committed adapter.\"\"\"\nfrom pathlib import Path\nimport importlib\nimport json\nimport os\nimport sys\n\nROOT = Path(__file__).resolve().parents[2]\nsys.path.insert(0, str(ROOT / \"tools/ci\"))\nsys.path.insert(0, str(ROOT / \"tools/mainline_feature\"))\nimport creative_gallery_context as gallery\nimport run_interactions as custody\nimport run_godot_regressions as runner\nimport run_windows_godot_regressions as windows\nimport qualify_strata_workbench as pins\n\noutput = ROOT / \"build/mainline-feature-authoring/gallery-context-q1\"\noutput.mkdir(exist_ok=False)\ngodot = Path(\"/workspace/scratch/dcb732bf28af/toolchain/engine/Godot_v4.7-stable_linux.x86_64\")\nprovenance = ROOT / \"build/mainline-feature-authoring/q6/development-native-provenance.json\"\nreport = {\"schema\": \"creative-gallery-context-development-v1\", \"status\": \"running\", \"completed\": False,\n          \"scope\": \"Original 18+1 graphical donor fixture through new adapter; no shared broad-runner registration claim\",\n          \"toolchain_claim\": \"Development only: GCC14.2 native drift\", \"results\": [], \"errors\": [],\n          \"windows_execution\": False, \"physical_owner_acceptance\": False}\ntry:\n    runtime = custody.runtime_identity(ROOT, godot, provenance, windows.native_input_paths, pins)\n    source = gallery.source_identity(ROOT, runtime[\"native_path\"])\n    source_hash = custody.canonical_sha(custody.stable_identity(source))\n    driver_hash = custody.sha(Path(__file__))\n    report.update(source_commit=source[\"source_commit\"], source_tree=source[\"source_tree\"],\n                  source_fingerprint=source_hash, driver_sha256=driver_hash, runtime=runtime)\n    custody.write_json(output / \"source-inputs.json\", source)\n    cases = gallery.expand_cases([runner.Case(gallery.SCRIPT, (\"--script\", \"res://tests/\" + gallery.SCRIPT + \".gd\"),\n                                             780, 120.0, requires_display=True)])\n    contexts = gallery.prepare_contexts(cases, output)\n    rapier = next(name for name in runtime[\"files\"] if \"/godot-rapier2d/\" in name)\n    gallery.bind_suite_identity(contexts, {\"source_commit\": source[\"source_commit\"], \"source_tree\": source[\"source_tree\"],\n        \"cybersand_runtime\": {\"path\": runtime[\"native_path\"], \"sha256\": runtime[\"native_sha256\"]},\n        \"rapier_runtime\": {\"path\": rapier, \"sha256\": runtime[\"files\"][rapier][\"sha256\"]}})\n    writer = None\n    for case in cases:\n        assert custody.sha(Path(__file__)) == driver_hash\n        assert custody.runtime_identity(ROOT, godot, provenance, windows.native_input_paths, pins) == runtime\n        env = {**os.environ, **contexts[case.name], \"CYBERSAND_SOURCE_REVISION\": source[\"source_commit\"]}\n        before = gallery.begin(case.name, env, output, ROOT, writer)\n        process, failed = runner.run_case(str(godot), case, output, \"case\", env=env, observe_process_tree=True)\n        report[\"results\"].append(process)\n        custody.write_json(output / \"register.json\", report)\n        assert not failed, \"Original graphical process failed: \" + case.name\n        process[\"creative_gallery\"] = gallery.capture(case.name, process, output, ROOT, before, writer)\n        assert custody.runtime_identity(ROOT, godot, provenance, windows.native_input_paths, pins) == runtime\n        assert custody.canonical_sha(custody.stable_identity(gallery.source_identity(ROOT, runtime[\"native_path\"]))) == source_hash\n        assert custody.sha(Path(__file__)) == driver_hash\n        if case.name == gallery.AUTHOR:\n            writer = process\n        custody.write_json(output / \"register.json\", report)\n        print(\"GALLERY_CONTEXT_CASE \" + json.dumps({\"name\": case.name, \"status\": process[\"status\"],\n              \"receipt\": process[\"creative_gallery\"][\"receipt\"]}), flush=True)\n    assert len(report[\"results\"]) == 2\n    report.update(status=\"passed\", completed=True)\nexcept Exception as error:\n    report.update(status=\"failed\", completed=False)\n    report[\"errors\"].append(type(error).__name__ + \": \" + str(error))\nfinally:\n    custody.write_json(output / \"register.json\", report)\nprint(\"GALLERY_CONTEXT_DEVELOPMENT \" + json.dumps({\"status\": report[\"status\"], \"completed\": report[\"completed\"],\n      \"errors\": report[\"errors\"], \"register\": str(output / \"register.json\")}), flush=True)\nraise SystemExit(0 if report[\"completed\"] else 1)\n"
+  },
+  "executed_helper_inputs_sha256": {
+    "godot/tests/test_creative_procedural_gallery.gd": "61a6d4b49e66cac1c875e1f8a0bc6bf056896f1b9b1cabbf5833234f3ce3ba62",
+    "tools/ci/creative_gallery_context.py": "646e2196166b5152eb2478394288cf97bb703efc471f17d1b01ac1ac3ba12350",
+    "tools/ci/run_godot_regressions.py": "15cc11ed054e8d19181cf47b8a87abfb6a0ec9ed84c967be39aa9a8031cc1f27",
+    "tools/ci/test_creative_gallery_context.py": "d18ef84f67f6921ce5f62f312258ea8e5fe249b5e7b40dcc9f1c8cf58008544c",
+    "tools/ci/workbench_restart_context.py": "9162024f2d749da68f02ea41941be90733b713c808cb7d050022d22c75075fd3",
+    "tools/mainline_feature/run_interactions.py": "1fe4bb241286042f8fadf28466c83e0ad3ec4aaeb5f1b4df1fba494fbf2d4a64"
+  },
+  "fixture": {
+    "byte_identical_to_selected_donor": true,
+    "donor_commit": "7fe1c1c20c7dab08f81397cd5e6d6b8ba43091f9",
+    "path": "godot/tests/test_creative_procedural_gallery.gd",
+    "sha256": "61a6d4b49e66cac1c875e1f8a0bc6bf056896f1b9b1cabbf5833234f3ce3ba62"
+  },
+  "original_register": {
+    "completed": true,
+    "driver_sha256": "7b889a7f83876653c3c867a33e795ef3c29e48590642e7f49034665b3dbf0115",
+    "errors": [],
+    "physical_owner_acceptance": false,
+    "results": [
+      {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/dcb732bf28af/toolchain/engine/Godot_v4.7-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/scratch/dcb732bf28af/feature-authoring/godot",
+          "--script",
+          "res://tests/test_creative_procedural_gallery.gd"
+        ],
+        "creative_gallery": {
+          "captures": {
+            "complete-gallery.png": {
+              "bytes": 143988,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "d5cf7606f5e4a1a83d10dea2e905f2256aa63ff3f280a02b20f65095f1114826"
+            },
+            "contour-applied.png": {
+              "bytes": 129940,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "0a6fcb329e5f5bf13147a3bd44b1406e47d3fbf96d0fc7a9dbe6b7ce4ec5c887"
+            },
+            "contour-before.png": {
+              "bytes": 125340,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "50d5192b2ac3425b935f56f93b250304d99c939e535036d53f31ed27e27cfd6a"
+            },
+            "contour-preview.png": {
+              "bytes": 126966,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "177c588bd355bce642b16aea09f99a03915818788e1d7dd1c4d2966919ece620"
+            },
+            "curve-applied.png": {
+              "bytes": 110366,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b415aad64412dcfe797787b3524d5f85f337f8bed624253ce5edc0f038f5b2f3"
+            },
+            "curve-before.png": {
+              "bytes": 109839,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "2e1f5760cfb641525288159c40cb1ff12a8824ed71e451866aa063e05fd3be70"
+            },
+            "curve-preview.png": {
+              "bytes": 110926,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "0fdcbe9bc6053a4d0c501dc29335e3c80e5d1a10772353d84391bf23d8a95dd5"
+            },
+            "flip-h-applied.png": {
+              "bytes": 129436,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b7004bd7c84236ab116bdd4bd11519011d2eb007bb64f83a634dc07ff26395e7"
+            },
+            "flip-h-before.png": {
+              "bytes": 129141,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "dd5515faf82f11fc6cdf6e30c3523ed7cd544100b2711523998d60081c278170"
+            },
+            "flip-h-preview.png": {
+              "bytes": 130045,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "9fd637b4f64d45ccf6532c523d9308c56d1f3bd8ca518fec3cb02bd30cf8aed5"
+            },
+            "flip-v-applied.png": {
+              "bytes": 128577,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "abef0aa8d5c81382eca71d9b6e156b3fa1c71b9548ce9b6367a739affe42c0b4"
+            },
+            "flip-v-before.png": {
+              "bytes": 129531,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "e652ca3763e077811d63c38f8c47dc8d2770077da1a5526e9bb495dec5c899d6"
+            },
+            "flip-v-preview.png": {
+              "bytes": 130451,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "f211f98647b160e9787a88ba348620bd2d5d32838fa759d152dbf24225b6c35d"
+            },
+            "gradient-applied.png": {
+              "bytes": 116521,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "bf949b127604aa555a7e23ad2f7252715461f4188258801ef6b59dfd2201502f"
+            },
+            "gradient-before.png": {
+              "bytes": 112416,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "94a28561351a1338d2fdc3474e6404ee842b9f283cc4628bde254ff79411dea4"
+            },
+            "gradient-preview.png": {
+              "bytes": 114298,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "a7282262196003d69c144cf343fad6a73b84a81d3f67a5ebf01473fd7f76f3d8"
+            },
+            "mirror-line-applied.png": {
+              "bytes": 111120,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "3a37d460d618247780672b83c61b35726efa07c370bed00b59527d99d54c2359"
+            },
+            "mirror-line-before.png": {
+              "bytes": 112014,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "cbd7d01445d3b3602265d613d12f92c05c62b088ab675dea06d545726e019c34"
+            },
+            "mirror-line-preview.png": {
+              "bytes": 113235,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "df9487a1209b142dd4e5d71c2d1f1172a67fec3695b596d6a147e3b4427c3117"
+            },
+            "pattern-applied.png": {
+              "bytes": 124338,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "9778c22a1d44071e322941cd222acf7d3d6f40b9d349c00c44d17b1ccbc44175"
+            },
+            "pattern-before.png": {
+              "bytes": 122165,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "e543cececec2886400b146ba969469200728812ce2406c2da5dc81d912749cc2"
+            },
+            "pattern-preview.png": {
+              "bytes": 123245,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "a2a527b58216f6ce5d9a2c59c2c12296537243df1a6fd71626528e69a17dd4cd"
+            },
+            "repeat-stamp-applied.png": {
+              "bytes": 133479,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "1138a37f9389bdd579d0f28cbfc03defdcd112fd0ae9ed39338e69c5033c6e97"
+            },
+            "repeat-stamp-before.png": {
+              "bytes": 132062,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "12df2353ad4a9508cbd0adee007f4d7b23a517401c9451b53230a55530420023"
+            },
+            "repeat-stamp-preview.png": {
+              "bytes": 133207,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b00481abd5b26054d7b9c641cb646824c1494e7f62031668bf3897d0f6cd882a"
+            },
+            "rotate-90-applied.png": {
+              "bytes": 130754,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "4a570e6b477a406a58739896f41e0649475e630ed7adf44454e44ea0c1621f53"
+            },
+            "rotate-90-before.png": {
+              "bytes": 130435,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "262319ee29b6e632d6df68d943d6563172a1efc8593d3ef02890c1abeaabe055"
+            },
+            "rotate-90-preview.png": {
+              "bytes": 131450,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "26d998650173bad7de608fcd0261155a61b8bdce475bb72d2d853a4fd1c91527"
+            },
+            "specimen-0-applied.png": {
+              "bytes": 69197,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "55906c8b43b5ac1cf01e100a93760b8d6eaa2f76569d202e1cf6dbe808883e3f"
+            },
+            "specimen-0-before.png": {
+              "bytes": 57669,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "f90cab892fc5bfa55e5b9abe21577c226d2bb00b0488f7ea4eb03bae767a88e4"
+            },
+            "specimen-0-preview.png": {
+              "bytes": 58329,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "d862ed7fd24e716ef8b77c9ac371652aab6dfe7c463f3853fada5b9efdbb90ef"
+            },
+            "specimen-1-applied.png": {
+              "bytes": 72623,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "77a7247e27042cedddebd2b3a84664dd52caefdbfd30ba32f406d4db8662d52e"
+            },
+            "specimen-1-before.png": {
+              "bytes": 66062,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b1429e030d2c5b8e552dba9b8e608af7c941999b0f3faf617b07d37336c7375f"
+            },
+            "specimen-1-preview.png": {
+              "bytes": 67427,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "ff17c56d8b7e11b544837c156a69703182099e7e27ba0d626ecf495cf8e06a41"
+            },
+            "specimen-2-applied.png": {
+              "bytes": 80549,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "8a281cbb33bca8513b78af83bc9caeb501a85ecb7902697fe1a35f9618b8eda6"
+            },
+            "specimen-2-before.png": {
+              "bytes": 72352,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "87af944cb1f1d439b69e6c62b79727e7e25cf3ad3a96dc38a37eb6c3a7dc30f5"
+            },
+            "specimen-2-preview.png": {
+              "bytes": 73892,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b6e37c10c0e9f4dc969be2402d06b1fab4c6ad375b9e28f25f3289201eeb8911"
+            },
+            "specimen-3-applied.png": {
+              "bytes": 84298,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "60e97abdb998300d8ff80db0118bd188293dc5616b3a53dd44257e980e04587e"
+            },
+            "specimen-3-before.png": {
+              "bytes": 78765,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "ba6898b8ccd19881fe505bbf88efc374fa131e92e2920a9243d64a3be1bbe06b"
+            },
+            "specimen-3-preview.png": {
+              "bytes": 80227,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "09e0fadad803d336fee9a00843daf7a3aa7382338ef419c8cddbc54c8e29ddb7"
+            },
+            "specimen-4-applied.png": {
+              "bytes": 91600,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "aea537294c1682032ce043b699842ec16e00b7870394e0895c3daa00d4971aa7"
+            },
+            "specimen-4-before.png": {
+              "bytes": 82421,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "5ec2a5fe89cc94cad3c7e0547c8393903228681e03c1f0d96e743ddc8d0629a5"
+            },
+            "specimen-4-preview.png": {
+              "bytes": 84697,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "da6d0eccdf432dddff025fb5228b3a3b4786c74b1c014bfa99f0b688c6c8a753"
+            },
+            "specimen-5-applied.png": {
+              "bytes": 95838,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b89deab2fad0be768484dda82512f438f89b921ec9a6201ab067973f7e3a8031"
+            },
+            "specimen-5-before.png": {
+              "bytes": 89812,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "bd0213e80845b11ab37201c1042e333b5c211fd1101e0c3afe50236f07125feb"
+            },
+            "specimen-5-preview.png": {
+              "bytes": 91435,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "3af88dc034092948ec2d29cac92a611894c13a6f2cd12ea88d8f25194665fb70"
+            },
+            "specimen-6-applied.png": {
+              "bytes": 104836,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "0a0a18e85938a499a48e3c2497d003a63e0403ba5ed2e325d2be9bf544790606"
+            },
+            "specimen-6-before.png": {
+              "bytes": 95309,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "db25cc069b13f18b7214e73adaa77c47700a9d71a0e5cf79181f53cb16faf14c"
+            },
+            "specimen-6-preview.png": {
+              "bytes": 97372,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "fdcb3a2c262bf443cc5ec08e3e3dfc2472952acf78d27a0ec72da53a2a869b6c"
+            },
+            "specimen-7-applied.png": {
+              "bytes": 111617,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "234b3ae96e9ea795dbea442deb7f8cb72cba02e9d560134985396d7257a1a6e1"
+            },
+            "specimen-7-before.png": {
+              "bytes": 103247,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "628edda475db4017ec52ae51642cf4d08d29218ad4bcdd6354171eb204cf849a"
+            },
+            "specimen-7-preview.png": {
+              "bytes": 104911,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "5477cb7bb6beb06b59e013887b86685bbad29281b059844a36f9261b9e2a16de"
+            },
+            "texture-applied.png": {
+              "bytes": 122479,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b34ff843b9622913beac9532f6ad502e7646f2f63b4c48221b2b0692aceea9ca"
+            },
+            "texture-before.png": {
+              "bytes": 117349,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "d1a1aac6f3eddbcdb2e4d554c9db2cefb5c33cac6c6d4ea527177127ff71a909"
+            },
+            "texture-preview.png": {
+              "bytes": 118553,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "4eedaccc4ec1a76dcc8068831da7a895a2491deb827c2cd9eb7a605b6c1c8239"
+            }
+          },
+          "engine_identity": [
+            80,
+            1037106
+          ],
+          "native_sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+          "phase": "author",
+          "receipt": "/workspace/scratch/dcb732bf28af/feature-authoring/build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/gallery-author.json",
+          "receipt_sha256": "d0da6cbc48e61c2226b3585032481bc962078c270d13441def7ffffda14d036b",
+          "retained_inputs": {
+            "native-witness.bin": {
+              "bytes": 1048576,
+              "sha256": "b5d55e385cf2fd9f2197b37353d3546fc5000993975f5017c88806ec1e30a281"
+            },
+            "saved-start.json": {
+              "bytes": 45678,
+              "sha256": "d87263a5f58ea30b8a3f8fbbb5d106364fadb09b9f9b4eca13532b6b2501cbe3"
+            }
+          },
+          "saved_inputs": {
+            "creative-gallery-witness.bin": {
+              "bytes": 1048576,
+              "sha256": "b5d55e385cf2fd9f2197b37353d3546fc5000993975f5017c88806ec1e30a281"
+            },
+            "workbench/setup-native-creative-gallery-003.json": {
+              "bytes": 45678,
+              "sha256": "d87263a5f58ea30b8a3f8fbbb5d106364fadb09b9f9b4eca13532b6b2501cbe3"
+            }
+          },
+          "schema": "creative-gallery-broad-case-v1",
+          "source_and_runtime_unchanged": true,
+          "source_commit": "5c867dec7dedc4bf559d94cdf1cec25cf26e6588",
+          "source_fingerprint": "d816013d3b11fb2dc37262d7538ea90cce6daeb76fe8ab01227f348c7f8704a3",
+          "source_ledger": "/workspace/scratch/dcb732bf28af/feature-authoring/build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/context-source.json",
+          "source_tree": "084166fdbe11c27ab1d458cce6757e1f2d25040f",
+          "status": "passed"
+        },
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "engine_process": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "test_creative_procedural_gallery_author.log",
+        "log_sha256": "2475648100d0b31d2f3d566f76dde3da9a2c838bf0a73f684543004b8223ecbb",
+        "name": "test_creative_procedural_gallery_author",
+        "natural_completion": true,
+        "pid": 80,
+        "process_tree_resources": {
+          "available": true,
+          "case_elapsed_at_sampler_origin_seconds": 0.0008043409998208517,
+          "observation_errors": [],
+          "observed_cpu_seconds": 52.59,
+          "observer_wall_seconds": 0.015857321996008977,
+          "observer_wall_seconds_scope": "Sampling only; excludes import, constructor and receipt construction",
+          "original_acceptance_unchanged": true,
+          "peak_observed_tree_rss_bytes": 968265728,
+          "process_identities": [
+            [
+              80,
+              1037106
+            ]
+          ],
+          "root_pid": 80,
+          "root_start_id": 1037106,
+          "sample_clock_origin": "Sampler construction after subprocess launch",
+          "sample_count": 30,
+          "sample_interval_seconds": 0.65,
+          "samples": [
+            {
+              "elapsed_seconds": 0.000527,
+              "processes": [
+                {
+                  "cpu_seconds": 0.0,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 720896,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 524288,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 0.0,
+              "tree_rss_bytes": 524288
+            },
+            {
+              "elapsed_seconds": 0.704506,
+              "processes": [
+                {
+                  "cpu_seconds": 0.54,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 237862912,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 237035520,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 0.54,
+              "tree_rss_bytes": 237035520
+            },
+            {
+              "elapsed_seconds": 1.408831,
+              "processes": [
+                {
+                  "cpu_seconds": 1.25,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 356229120,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 355393536,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 1.25,
+              "tree_rss_bytes": 355393536
+            },
+            {
+              "elapsed_seconds": 2.127776,
+              "processes": [
+                {
+                  "cpu_seconds": 2.0,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 411668480,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 410836992,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 2.0,
+              "tree_rss_bytes": 410836992
+            },
+            {
+              "elapsed_seconds": 2.83594,
+              "processes": [
+                {
+                  "cpu_seconds": 2.72,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 446066688,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 445177856,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 2.72,
+              "tree_rss_bytes": 445177856
+            },
+            {
+              "elapsed_seconds": 3.542226,
+              "processes": [
+                {
+                  "cpu_seconds": 3.45,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 448380928,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 447537152,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 3.45,
+              "tree_rss_bytes": 447537152
+            },
+            {
+              "elapsed_seconds": 4.246704,
+              "processes": [
+                {
+                  "cpu_seconds": 4.17,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 482119680,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 481353728,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 4.17,
+              "tree_rss_bytes": 481353728
+            },
+            {
+              "elapsed_seconds": 4.950347,
+              "processes": [
+                {
+                  "cpu_seconds": 4.92,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 545882112,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 543961088,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 4.92,
+              "tree_rss_bytes": 543961088
+            },
+            {
+              "elapsed_seconds": 5.654397,
+              "processes": [
+                {
+                  "cpu_seconds": 5.66,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 545882112,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 543961088,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 5.66,
+              "tree_rss_bytes": 543961088
+            },
+            {
+              "elapsed_seconds": 6.358579,
+              "processes": [
+                {
+                  "cpu_seconds": 6.41,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 545882112,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 543961088,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 6.41,
+              "tree_rss_bytes": 543961088
+            },
+            {
+              "elapsed_seconds": 7.062571,
+              "processes": [
+                {
+                  "cpu_seconds": 7.16,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 570572800,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 569389056,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 7.16,
+              "tree_rss_bytes": 569389056
+            },
+            {
+              "elapsed_seconds": 7.77571,
+              "processes": [
+                {
+                  "cpu_seconds": 7.89,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 582840320,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 581832704,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 7.89,
+              "tree_rss_bytes": 581832704
+            },
+            {
+              "elapsed_seconds": 8.479896,
+              "processes": [
+                {
+                  "cpu_seconds": 10.26,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 788090880,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 786894848,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 10.26,
+              "tree_rss_bytes": 786894848
+            },
+            {
+              "elapsed_seconds": 9.184181,
+              "processes": [
+                {
+                  "cpu_seconds": 12.36,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 825270272,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 824254464,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 12.36,
+              "tree_rss_bytes": 824254464
+            },
+            {
+              "elapsed_seconds": 9.895097,
+              "processes": [
+                {
+                  "cpu_seconds": 14.55,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 895352832,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 894509056,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 14.55,
+              "tree_rss_bytes": 894509056
+            },
+            {
+              "elapsed_seconds": 10.600034,
+              "processes": [
+                {
+                  "cpu_seconds": 17.51,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 967327744,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 966336512,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 17.51,
+              "tree_rss_bytes": 966336512
+            },
+            {
+              "elapsed_seconds": 11.303995,
+              "processes": [
+                {
+                  "cpu_seconds": 19.37,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 966336512,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 897318912,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 19.37,
+              "tree_rss_bytes": 897318912
+            },
+            {
+              "elapsed_seconds": 12.018763,
+              "processes": [
+                {
+                  "cpu_seconds": 21.86,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 966393856,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 920518656,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 21.86,
+              "tree_rss_bytes": 920518656
+            },
+            {
+              "elapsed_seconds": 12.7233,
+              "processes": [
+                {
+                  "cpu_seconds": 24.54,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 967823360,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 967307264,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 24.54,
+              "tree_rss_bytes": 967307264
+            },
+            {
+              "elapsed_seconds": 13.434349,
+              "processes": [
+                {
+                  "cpu_seconds": 26.8,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 967307264,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 898273280,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 26.8,
+              "tree_rss_bytes": 898273280
+            },
+            {
+              "elapsed_seconds": 14.14783,
+              "processes": [
+                {
+                  "cpu_seconds": 29.52,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 967610368,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 944803840,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 29.52,
+              "tree_rss_bytes": 944803840
+            },
+            {
+              "elapsed_seconds": 14.85351,
+              "processes": [
+                {
+                  "cpu_seconds": 31.84,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968118272,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 967802880,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 31.84,
+              "tree_rss_bytes": 967802880
+            },
+            {
+              "elapsed_seconds": 15.557989,
+              "processes": [
+                {
+                  "cpu_seconds": 34.21,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 967933952,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 921845760,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 34.21,
+              "tree_rss_bytes": 921845760
+            },
+            {
+              "elapsed_seconds": 16.263605,
+              "processes": [
+                {
+                  "cpu_seconds": 36.99,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968265728,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 968036352,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 36.99,
+              "tree_rss_bytes": 968036352
+            },
+            {
+              "elapsed_seconds": 16.972081,
+              "processes": [
+                {
+                  "cpu_seconds": 39.45,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968114176,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 899096576,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 39.45,
+              "tree_rss_bytes": 899096576
+            },
+            {
+              "elapsed_seconds": 17.695163,
+              "processes": [
+                {
+                  "cpu_seconds": 42.08,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968114176,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 924655616,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 42.08,
+              "tree_rss_bytes": 924655616
+            },
+            {
+              "elapsed_seconds": 18.405539,
+              "processes": [
+                {
+                  "cpu_seconds": 44.72,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968171520,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 945172480,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 44.72,
+              "tree_rss_bytes": 945172480
+            },
+            {
+              "elapsed_seconds": 19.111218,
+              "processes": [
+                {
+                  "cpu_seconds": 47.12,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968323072,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 968265728,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 47.12,
+              "tree_rss_bytes": 968265728
+            },
+            {
+              "elapsed_seconds": 19.821406,
+              "processes": [
+                {
+                  "cpu_seconds": 49.59,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968265728,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 899297280,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 49.59,
+              "tree_rss_bytes": 899297280
+            },
+            {
+              "elapsed_seconds": 20.533239,
+              "processes": [
+                {
+                  "cpu_seconds": 52.59,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 968265728,
+                  "parent_pid": 8,
+                  "pid": 80,
+                  "rss_bytes": 923021312,
+                  "start_id": 1037106
+                }
+              ],
+              "tree_cpu_seconds_observed": 52.59,
+              "tree_rss_bytes": 923021312
+            }
+          ],
+          "schema": "cybersand.cumulative-recovery.process-tree-observation.v1",
+          "scope": "Observed launched process and OS-bound descendants; CPU lower bounds and sampled working sets, no GPU attribution",
+          "semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement."
+        },
+        "requires_display": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 53.16,
+          "peak_rss_bytes": 968265728,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "case",
+        "seconds": 21.0,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 780
+      },
+      {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/dcb732bf28af/toolchain/engine/Godot_v4.7-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/scratch/dcb732bf28af/feature-authoring/godot",
+          "--script",
+          "res://tests/test_creative_procedural_gallery.gd"
+        ],
+        "creative_gallery": {
+          "captures": {
+            "continued-after-reopen-applied.png": {
+              "bytes": 143713,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "b32839070dafb65f2fa30baf326f2513f4a1390b45f6c103ccfd907b315185d1"
+            },
+            "continued-after-reopen-before.png": {
+              "bytes": 131986,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "47cd4189c4a2171f0792288832372a66dd20454dda9d5baacf13dc1b64c37364"
+            },
+            "continued-after-reopen-preview.png": {
+              "bytes": 134194,
+              "pixels": [
+                1440,
+                1000
+              ],
+              "sha256": "ae7da031c2ac9404bd42ba7d96c14ec0455c240dbfdff47ad70ee9e1efb859ad"
+            }
+          },
+          "engine_identity": [
+            452,
+            1039878
+          ],
+          "native_sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+          "phase": "reopen",
+          "receipt": "/workspace/scratch/dcb732bf28af/feature-authoring/build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/gallery-reopen.json",
+          "receipt_sha256": "663545b03e220ebcd789de20d857ea285b248394f0aed38adfc37833ea8a9e4f",
+          "retained_inputs": {
+            "native-witness.bin": {
+              "bytes": 1048576,
+              "sha256": "b5d55e385cf2fd9f2197b37353d3546fc5000993975f5017c88806ec1e30a281"
+            },
+            "saved-start.json": {
+              "bytes": 45678,
+              "sha256": "d87263a5f58ea30b8a3f8fbbb5d106364fadb09b9f9b4eca13532b6b2501cbe3"
+            }
+          },
+          "saved_inputs": {
+            "creative-gallery-witness.bin": {
+              "bytes": 1048576,
+              "sha256": "b5d55e385cf2fd9f2197b37353d3546fc5000993975f5017c88806ec1e30a281"
+            },
+            "workbench/setup-native-creative-gallery-003.json": {
+              "bytes": 45678,
+              "sha256": "d87263a5f58ea30b8a3f8fbbb5d106364fadb09b9f9b4eca13532b6b2501cbe3"
+            }
+          },
+          "schema": "creative-gallery-broad-case-v1",
+          "source_and_runtime_unchanged": true,
+          "source_commit": "5c867dec7dedc4bf559d94cdf1cec25cf26e6588",
+          "source_fingerprint": "d816013d3b11fb2dc37262d7538ea90cce6daeb76fe8ab01227f348c7f8704a3",
+          "source_ledger": "/workspace/scratch/dcb732bf28af/feature-authoring/build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/context-source.json",
+          "source_tree": "084166fdbe11c27ab1d458cce6757e1f2d25040f",
+          "status": "passed"
+        },
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "engine_process": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "test_creative_procedural_gallery_reopen.log",
+        "log_sha256": "fe22267d69dd1c9f04b8fb57ba9e89cfa980a00d11b8cf8c63fe9e3a277a6e51",
+        "name": "test_creative_procedural_gallery_reopen",
+        "natural_completion": true,
+        "pid": 452,
+        "process_tree_resources": {
+          "available": true,
+          "case_elapsed_at_sampler_origin_seconds": 0.0005633189994114218,
+          "observation_errors": [],
+          "observed_cpu_seconds": 18.62,
+          "observer_wall_seconds": 0.008299213997815968,
+          "observer_wall_seconds_scope": "Sampling only; excludes import, constructor and receipt construction",
+          "original_acceptance_unchanged": true,
+          "peak_observed_tree_rss_bytes": 956985344,
+          "process_identities": [
+            [
+              452,
+              1039878
+            ]
+          ],
+          "root_pid": 452,
+          "root_start_id": 1039878,
+          "sample_clock_origin": "Sampler construction after subprocess launch",
+          "sample_count": 14,
+          "sample_interval_seconds": 0.65,
+          "samples": [
+            {
+              "elapsed_seconds": 0.000185,
+              "processes": [
+                {
+                  "cpu_seconds": 0.0,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 360448,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 262144,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 0.0,
+              "tree_rss_bytes": 262144
+            },
+            {
+              "elapsed_seconds": 0.720835,
+              "processes": [
+                {
+                  "cpu_seconds": 0.61,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 328925184,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 328245248,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 0.61,
+              "tree_rss_bytes": 328245248
+            },
+            {
+              "elapsed_seconds": 1.425964,
+              "processes": [
+                {
+                  "cpu_seconds": 1.33,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 425480192,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 424845312,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 1.33,
+              "tree_rss_bytes": 424845312
+            },
+            {
+              "elapsed_seconds": 2.131003,
+              "processes": [
+                {
+                  "cpu_seconds": 2.06,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 437133312,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 436510720,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 2.06,
+              "tree_rss_bytes": 436510720
+            },
+            {
+              "elapsed_seconds": 2.870019,
+              "processes": [
+                {
+                  "cpu_seconds": 2.82,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 450740224,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 450142208,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 2.82,
+              "tree_rss_bytes": 450142208
+            },
+            {
+              "elapsed_seconds": 3.57485,
+              "processes": [
+                {
+                  "cpu_seconds": 3.54,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 513421312,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 512569344,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 3.54,
+              "tree_rss_bytes": 512569344
+            },
+            {
+              "elapsed_seconds": 4.279044,
+              "processes": [
+                {
+                  "cpu_seconds": 4.3,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 535900160,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 534011904,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 4.3,
+              "tree_rss_bytes": 534011904
+            },
+            {
+              "elapsed_seconds": 5.000706,
+              "processes": [
+                {
+                  "cpu_seconds": 5.09,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 535900160,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 534011904,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 5.09,
+              "tree_rss_bytes": 534011904
+            },
+            {
+              "elapsed_seconds": 5.705619,
+              "processes": [
+                {
+                  "cpu_seconds": 5.83,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 560304128,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 559439872,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 5.83,
+              "tree_rss_bytes": 559439872
+            },
+            {
+              "elapsed_seconds": 6.409251,
+              "processes": [
+                {
+                  "cpu_seconds": 6.49,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 571666432,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 566530048,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 6.49,
+              "tree_rss_bytes": 566530048
+            },
+            {
+              "elapsed_seconds": 7.084524,
+              "processes": [
+                {
+                  "cpu_seconds": 9.51,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 784453632,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 783564800,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 9.51,
+              "tree_rss_bytes": 783564800
+            },
+            {
+              "elapsed_seconds": 7.789378,
+              "processes": [
+                {
+                  "cpu_seconds": 11.32,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 835125248,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 834158592,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 11.32,
+              "tree_rss_bytes": 834158592
+            },
+            {
+              "elapsed_seconds": 8.496341,
+              "processes": [
+                {
+                  "cpu_seconds": 15.28,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 901906432,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 901148672,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 15.28,
+              "tree_rss_bytes": 901148672
+            },
+            {
+              "elapsed_seconds": 9.20733,
+              "processes": [
+                {
+                  "cpu_seconds": 18.62,
+                  "image_name": "Godot_v4.7-stab",
+                  "os_peak_rss_bytes": 957550592,
+                  "parent_pid": 8,
+                  "pid": 452,
+                  "rss_bytes": 956985344,
+                  "start_id": 1039878
+                }
+              ],
+              "tree_cpu_seconds_observed": 18.62,
+              "tree_rss_bytes": 956985344
+            }
+          ],
+          "schema": "cybersand.cumulative-recovery.process-tree-observation.v1",
+          "scope": "Observed launched process and OS-bound descendants; CPU lower bounds and sampled working sets, no GPU attribution",
+          "semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement."
+        },
+        "requires_display": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 19.19,
+          "peak_rss_bytes": 980054016,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "case",
+        "seconds": 9.811,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 780
+      }
+    ],
+    "runtime": {
+      "files": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+          "sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+          "size": 6564720
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "size": 117219088
+        }
+      },
+      "godot": {
+        "path": "/workspace/scratch/dcb732bf28af/toolchain/engine/Godot_v4.7-stable_linux.x86_64",
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_build": {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "native_sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+        "scope": "local development; source inputs unchanged since three-feature merge; final pinned compilation pending foundation admission",
+        "source_commit": "10ec43b303fc76bd9fb53186c3e3ae0ba0268543",
+        "source_inputs": {
+          "godot/native_extension/README.md": "2b590c9ae7790650a0a1505b22c7236e10dfdff221fa0506533ee9d0f607232e",
+          "godot/native_extension/cyber_demo_bridge.hpp": "83d9757eaffd14e19c8dd77ff26c66bfc1c4b5606279b0d7d4b884816295a241",
+          "godot/native_extension/cyber_native_cell_world.cpp": "38f0b7b91eed7fe500694377cb61ebbfeb532c2e0f319f1db2c760780db8ca9f",
+          "godot/native_extension/cyber_native_cell_world.hpp": "de15c1ac964c6c67145e4e0fbc172db7fa5cbd2451717e4e7cd6cb88309924be",
+          "godot/native_extension/cyber_native_paint_planner.hpp": "ebd43289791d4638619600b5c5256f86c7625a950f4fda8dc39ca7ce4c364ccd",
+          "godot/native_extension/cyber_object_shard_lab.cpp": "8c35948bcc85dbca5b79b3dd4c8877bf9f47136a863fb2bc829b08532efe2506",
+          "godot/native_extension/cyber_object_shard_lab.hpp": "691bbcaaf692ab751b6dc4e85b22e27e330647bbf92f46282b95fae227c189f9",
+          "godot/native_extension/cyber_observation_values.hpp": "47af553dafed4129aa689fef0e33214d3612148bbcb6b2c10dd6164dbcc3768f",
+          "godot/native_extension/cyber_persistent_area_continuation.hpp": "b9af6264cfe3dc7f96e777fa9fa6b58c615da2827ba371286414cc18399d55fa",
+          "godot/native_extension/cyber_persistent_area_residency.hpp": "41e36c139571bb4252f08f95152bbebc3c9a2aa5ccba229d0980055970aa6ae3",
+          "godot/native_extension/cyber_prepared_level_payload.hpp": "bb414a0f5d2b6272dec3c9f386cee99eb70e1c2f1b5ce74b23fd5953f06c1b5a",
+          "godot/native_extension/cyber_prepared_liquid_world.hpp": "c5f15d19ae2388d0698d7a1dcbdf4cde4882976b2b37374d2967c4078d3e8c05",
+          "godot/native_extension/cyber_world_generator.cpp": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+          "godot/native_extension/cyber_world_generator.hpp": "8be2561cb5e81dee79b55fbe6431f3f50fca1ba89e4ec693fe12f4bed71e0822",
+          "godot/native_extension/generation_grammar_adapter.inc": "363255bf521f90435b620052ee8be288da5cefc4e7afe18f6871512949716b53",
+          "godot/native_extension/generation_grammar_inspection.inc": "5557ce1ef75f72862315ea69a196fd8c8449b7a6c9748e9bf57ee42dbfd3664c",
+          "godot/native_extension/generation_planes_adapter.inc": "f4b2eeba64b57140fb8e9f4f1ca5830cb12fc19b27c2b60367d65d51ff0e4d6b",
+          "godot/native_extension/generation_planes_inspection.inc": "299e87cf74bac6a4ace81e78e8ee052d4be8487f34be2e4c419680a07f9b0f72",
+          "godot/native_extension/generation_planes_methods.inc": "fcbffa284c0d2955bfcbf4ec40961f4ac4432400803470fa6f5f2984df6bf051",
+          "godot/native_extension/generation_workbench_inspection.inc": "13efa68f55fe2273ecf07a041ffcd5b4a274f808c9cb8f18fd260c4302c4e3cf",
+          "godot/native_extension/generation_workbench_methods.inc": "a7b74a41d6282777bd77220e6480258720dfde698938d3bef75d68a2841ae0d8",
+          "godot/native_extension/material_audition_adapter.inc": "fdc62b64654a32cbaf1770e1d4c24107d60fd7c6011ad7cabcc63c1bd2f00076",
+          "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+          "godot/native_extension/material_baseline_file.hpp": "414558d0ebbdc73fcc43e216dd497a91d47ba142ef008cf7bbdd3352825a829f",
+          "godot/native_extension/material_lab_inspection.inc": "4cbab3fc8ddd9d7b513eac5c5524272148d15360d80f34d8c308f179ac210d74",
+          "godot/native_extension/mechanical_native_interval.inc": "ede2790c46ad9cfd3e0e60bb233341ef3a81821c0cd89d48aa3b1de02706ffc6",
+          "godot/native_extension/persistent_area_storage.cpp": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+          "godot/native_extension/persistent_area_storage.hpp": "004bbd028c7a9f298f0f322111830977fbd5f3875e5011bffc1d74d178a9e0a8",
+          "godot/native_extension/presentation_particle_bounds.hpp": "662e11fcd932df057d8a81819f41ae5a67c33c35acb3c43a64da653842526743",
+          "godot/native_extension/pressure_optimization_inspection.inc": "d1d3044c05a50cddcae90fc96f46a3e04656e0ce034f650de50ecd431dc66b67",
+          "godot/native_extension/register_types.cpp": "da84bb0defb433a358e3a9d5c2fbb5ca5975b9451a95da77250e3980584fd40d",
+          "godot/native_extension/water_spray_coupling.inc": "90cd999cf1b0e4de911b369e7b7d6866e7b9129e1c51d4258311921e7f0a2362",
+          "godot/native_extension/workbench_extent.hpp": "06ca918ee048c17850d72aaac59970c6c1fabded3688bc817db872847b7d1e56",
+          "godot/native_extension/workbench_granular_coupling.inc": "8aa4b4b70cac834e8fb8bae248a75216722114b9bde9fec791bed62b3ec585ea",
+          "godot/native_extension/workbench_retained_setup.hpp": "a73e5e4fd51def3268cd1d02c413a2631a779d111e8ee5f9cfba42e9ff05aff3",
+          "godot/native_extension/worker_poll_wait.hpp": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b",
+          "native/include/cybersand/ballistic_water.hpp": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+          "native/include/cybersand/bit_rows.hpp": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08",
+          "native/include/cybersand/botanical_noop_cache.hpp": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939",
+          "native/include/cybersand/bounded_ordered_index.hpp": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+          "native/include/cybersand/c_api.h": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+          "native/include/cybersand/default_demo_recipe.hpp": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+          "native/include/cybersand/demo_snapshot.hpp": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d",
+          "native/include/cybersand/fnv_zero_run.hpp": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d",
+          "native/include/cybersand/generation_fields.hpp": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+          "native/include/cybersand/generation_grammar.hpp": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+          "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+          "native/include/cybersand/generation_planes.hpp": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+          "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+          "native/include/cybersand/generation_typed_fields.hpp": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+          "native/include/cybersand/granular_contact_response.hpp": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+          "native/include/cybersand/hard_surface_rectangles.hpp": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123",
+          "native/include/cybersand/inertial_cellular.hpp": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+          "native/include/cybersand/interaction_policy.hpp": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+          "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+          "native/include/cybersand/liquid_comparison.hpp": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+          "native/include/cybersand/liquid_construction_refusal.hpp": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+          "native/include/cybersand/liquid_policy_catalogue.hpp": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+          "native/include/cybersand/liquid_run_receipt.hpp": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+          "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde",
+          "native/include/cybersand/liquid_solver_policy.hpp": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+          "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+          "native/include/cybersand/material_appearance.hpp": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e",
+          "native/include/cybersand/material_audition.hpp": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+          "native/include/cybersand/material_baseline.hpp": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+          "native/include/cybersand/material_capabilities.hpp": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+          "native/include/cybersand/material_lifecycle.hpp": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75",
+          "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+          "native/include/cybersand/megaflora.hpp": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+          "native/include/cybersand/megaflora_colonies.hpp": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+          "native/include/cybersand/megaflora_fungal.hpp": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604",
+          "native/include/cybersand/megaflora_woody.hpp": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469",
+          "native/include/cybersand/megaflora_work_census.hpp": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558",
+          "native/include/cybersand/native_work_profile.hpp": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441",
+          "native/include/cybersand/object_shard.hpp": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+          "native/include/cybersand/object_shard_contact.hpp": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc",
+          "native/include/cybersand/object_shard_coordinator.hpp": "c04b930bfb7ebab313987c5fed97e2f0d9a1c11f043c33dd8f9749b384187065",
+          "native/include/cybersand/object_shard_discovery.hpp": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd",
+          "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3",
+          "native/include/cybersand/object_shard_mutation.hpp": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266",
+          "native/include/cybersand/paint_fill_planner.hpp": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e",
+          "native/include/cybersand/persistent_area_continuation.hpp": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+          "native/include/cybersand/physics_diagnostics.hpp": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+          "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+          "native/include/cybersand/prepared_setup_identity.hpp": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e",
+          "native/include/cybersand/prepared_world.hpp": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311",
+          "native/include/cybersand/pressure_flow.hpp": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d",
+          "native/include/cybersand/pressure_optimization.hpp": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd",
+          "native/include/cybersand/pressure_setup_capacity.hpp": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461",
+          "native/include/cybersand/quantity_ledger.hpp": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+          "native/include/cybersand/render_snapshot.hpp": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+          "native/include/cybersand/scheduler_geometry.hpp": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+          "native/include/cybersand/settled_discovery.hpp": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+          "native/include/cybersand/settled_regions.hpp": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+          "native/include/cybersand/settled_world_discovery.hpp": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+          "native/include/cybersand/sha256.hpp": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1",
+          "native/include/cybersand/soliding_lifecycle.hpp": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+          "native/include/cybersand/transport_policy.hpp": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+          "native/include/cybersand/water_cellular_yield.hpp": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+          "native/include/cybersand/water_experiment_policy.hpp": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+          "native/include/cybersand/water_normalization.hpp": "0256d21a1439620fb0c0d5837f790265adad62c1a459b743f5b74a6e5dcb3b21",
+          "native/include/cybersand/wave_flow.hpp": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b",
+          "native/include/cybersand/workbench_authoring_patch.hpp": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+          "native/include/cybersand/world.hpp": "9d123db254a69f83c17373ecad012d7d076e0c9b1f58056d7aa29d0abe4c96d2",
+          "native/include/cybersand/world_generation.hpp": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+          "native/src/c_api.cpp": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+          "native/src/generation_architecture_classic.inc": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+          "native/src/generation_architecture_megablock.inc": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+          "native/src/generation_architecture_metabolist.inc": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+          "native/src/generation_architecture_modules.inc": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+          "native/src/generation_architecture_rosework.inc": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+          "native/src/generation_fields.cpp": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+          "native/src/generation_grammar.cpp": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+          "native/src/generation_interlaced_viaduct.inc": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+          "native/src/generation_interlock_brutalism.inc": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+          "native/src/generation_megablock_programme.hpp": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+          "native/src/generation_planes.cpp": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+          "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+          "native/src/generation_suspended_arcology.inc": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+          "native/src/generation_typed_fields.cpp": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+          "native/src/material_renaissance002_artistic.inc": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+          "native/src/material_renaissance002_living.inc": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+          "native/src/material_renaissance_exotic.inc": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+          "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+          "native/src/object_shard.cpp": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+          "native/src/object_shard_coordinator.cpp": "2936142721df8588fefea108c8876317a75a90b511bed0334059eb5db5d3ab38",
+          "native/src/object_shard_fire.inc": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20",
+          "native/src/object_shard_lava.inc": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa",
+          "native/src/persistent_worker_pool.hpp": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+          "native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+          "native/src/render_snapshot_internal.hpp": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+          "native/src/scheduler_geometry.cpp": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+          "native/src/settled_world_discovery.cpp": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+          "native/src/world.cpp": "40b3244bee55bc67dd2a19ef8fd7ba4a950c4448673923cfdf1b8821688c916c",
+          "native/src/world_ballistic.inc": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11",
+          "native/src/world_base_kernels.inc": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df",
+          "native/src/world_generation.cpp": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+          "native/src/world_inertial.inc": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+          "native/src/world_living_kernels.inc": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+          "native/src/world_material_audition.inc": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+          "native/src/world_megaflora.inc": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12",
+          "native/src/world_pair_reaction.inc": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5",
+          "native/src/world_pressure.inc": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33",
+          "native/src/world_pressure_bulk.inc": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126",
+          "native/src/world_pressure_cache.inc": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5",
+          "native/src/world_pressure_cache_state.inc": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230",
+          "native/src/world_pressure_column_failure.inc": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+          "native/src/world_pressure_gas_cache.inc": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7",
+          "native/src/world_pressure_state.inc": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324",
+          "native/src/world_quantity.inc": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1",
+          "native/src/world_rule_prelude.inc": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478",
+          "native/src/world_water_rule.inc": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70",
+          "native/src/world_wave.inc": "5d6939f3b8a6c4a8fcf520e610bc379168439ac79371f67c29d1795bbf16c6f7"
+        },
+        "source_tree": "8acc94f3526c0fc960657136960f9fe51fe6cc29"
+      },
+      "native_path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "native_provenance_path": "/workspace/scratch/dcb732bf28af/feature-authoring/build/mainline-feature-authoring/q6/development-native-provenance.json",
+      "native_provenance_sha256": "b10d3901be15b0a3af4f508c4cb0bab707eed382f810c793489c6edb05202376",
+      "native_sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+      "provenance_kind": "development",
+      "toolchain_qualification_claim": false
+    },
+    "schema": "creative-gallery-context-development-v1",
+    "scope": "Original 18+1 graphical donor fixture through new adapter; no shared broad-runner registration claim",
+    "source_commit": "5c867dec7dedc4bf559d94cdf1cec25cf26e6588",
+    "source_fingerprint": "d816013d3b11fb2dc37262d7538ea90cce6daeb76fe8ab01227f348c7f8704a3",
+    "source_tree": "084166fdbe11c27ab1d458cce6757e1f2d25040f",
+    "status": "passed",
+    "toolchain_claim": "Development only: GCC14.2 native drift",
+    "windows_execution": false
+  },
+  "original_register_sha256": "a40fc77c4375571d238f77b35541b79b648c237e461705e562b3083cd2c5900e",
+  "physical_owner_acceptance": false,
+  "pinned_production_native_qualification": false,
+  "raw_evidence_files": {
+    "build/mainline-feature-authoring/gallery-context-driver.py": {
+      "bytes": 4325,
+      "sha256": "7b889a7f83876653c3c867a33e795ef3c29e48590642e7f49034665b3dbf0115"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/register.json": {
+      "bytes": 69345,
+      "sha256": "a40fc77c4375571d238f77b35541b79b648c237e461705e562b3083cd2c5900e"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/source-inputs.json": {
+      "bytes": 673406,
+      "sha256": "5db3af3112fe5bb1ea2510a5471c3bec7bc6b7367d0847ed41c30fb2d1b48960"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/complete-gallery.png": {
+      "bytes": 143988,
+      "sha256": "d5cf7606f5e4a1a83d10dea2e905f2256aa63ff3f280a02b20f65095f1114826"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/context-source.json": {
+      "bytes": 673406,
+      "sha256": "5db3af3112fe5bb1ea2510a5471c3bec7bc6b7367d0847ed41c30fb2d1b48960"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/contour-applied.png": {
+      "bytes": 129940,
+      "sha256": "0a6fcb329e5f5bf13147a3bd44b1406e47d3fbf96d0fc7a9dbe6b7ce4ec5c887"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/contour-before.png": {
+      "bytes": 125340,
+      "sha256": "50d5192b2ac3425b935f56f93b250304d99c939e535036d53f31ed27e27cfd6a"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/contour-preview.png": {
+      "bytes": 126966,
+      "sha256": "177c588bd355bce642b16aea09f99a03915818788e1d7dd1c4d2966919ece620"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/curve-applied.png": {
+      "bytes": 110366,
+      "sha256": "b415aad64412dcfe797787b3524d5f85f337f8bed624253ce5edc0f038f5b2f3"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/curve-before.png": {
+      "bytes": 109839,
+      "sha256": "2e1f5760cfb641525288159c40cb1ff12a8824ed71e451866aa063e05fd3be70"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/curve-preview.png": {
+      "bytes": 110926,
+      "sha256": "0fdcbe9bc6053a4d0c501dc29335e3c80e5d1a10772353d84391bf23d8a95dd5"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/flip-h-applied.png": {
+      "bytes": 129436,
+      "sha256": "b7004bd7c84236ab116bdd4bd11519011d2eb007bb64f83a634dc07ff26395e7"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/flip-h-before.png": {
+      "bytes": 129141,
+      "sha256": "dd5515faf82f11fc6cdf6e30c3523ed7cd544100b2711523998d60081c278170"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/flip-h-preview.png": {
+      "bytes": 130045,
+      "sha256": "9fd637b4f64d45ccf6532c523d9308c56d1f3bd8ca518fec3cb02bd30cf8aed5"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/flip-v-applied.png": {
+      "bytes": 128577,
+      "sha256": "abef0aa8d5c81382eca71d9b6e156b3fa1c71b9548ce9b6367a739affe42c0b4"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/flip-v-before.png": {
+      "bytes": 129531,
+      "sha256": "e652ca3763e077811d63c38f8c47dc8d2770077da1a5526e9bb495dec5c899d6"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/flip-v-preview.png": {
+      "bytes": 130451,
+      "sha256": "f211f98647b160e9787a88ba348620bd2d5d32838fa759d152dbf24225b6c35d"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/gallery-author.json": {
+      "bytes": 12696,
+      "sha256": "d0da6cbc48e61c2226b3585032481bc962078c270d13441def7ffffda14d036b"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/gradient-applied.png": {
+      "bytes": 116521,
+      "sha256": "bf949b127604aa555a7e23ad2f7252715461f4188258801ef6b59dfd2201502f"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/gradient-before.png": {
+      "bytes": 112416,
+      "sha256": "94a28561351a1338d2fdc3474e6404ee842b9f283cc4628bde254ff79411dea4"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/gradient-preview.png": {
+      "bytes": 114298,
+      "sha256": "a7282262196003d69c144cf343fad6a73b84a81d3f67a5ebf01473fd7f76f3d8"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/mirror-line-applied.png": {
+      "bytes": 111120,
+      "sha256": "3a37d460d618247780672b83c61b35726efa07c370bed00b59527d99d54c2359"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/mirror-line-before.png": {
+      "bytes": 112014,
+      "sha256": "cbd7d01445d3b3602265d613d12f92c05c62b088ab675dea06d545726e019c34"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/mirror-line-preview.png": {
+      "bytes": 113235,
+      "sha256": "df9487a1209b142dd4e5d71c2d1f1172a67fec3695b596d6a147e3b4427c3117"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/native-witness.bin": {
+      "bytes": 1048576,
+      "sha256": "b5d55e385cf2fd9f2197b37353d3546fc5000993975f5017c88806ec1e30a281"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/pattern-applied.png": {
+      "bytes": 124338,
+      "sha256": "9778c22a1d44071e322941cd222acf7d3d6f40b9d349c00c44d17b1ccbc44175"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/pattern-before.png": {
+      "bytes": 122165,
+      "sha256": "e543cececec2886400b146ba969469200728812ce2406c2da5dc81d912749cc2"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/pattern-preview.png": {
+      "bytes": 123245,
+      "sha256": "a2a527b58216f6ce5d9a2c59c2c12296537243df1a6fd71626528e69a17dd4cd"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/repeat-stamp-applied.png": {
+      "bytes": 133479,
+      "sha256": "1138a37f9389bdd579d0f28cbfc03defdcd112fd0ae9ed39338e69c5033c6e97"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/repeat-stamp-before.png": {
+      "bytes": 132062,
+      "sha256": "12df2353ad4a9508cbd0adee007f4d7b23a517401c9451b53230a55530420023"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/repeat-stamp-preview.png": {
+      "bytes": 133207,
+      "sha256": "b00481abd5b26054d7b9c641cb646824c1494e7f62031668bf3897d0f6cd882a"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/rotate-90-applied.png": {
+      "bytes": 130754,
+      "sha256": "4a570e6b477a406a58739896f41e0649475e630ed7adf44454e44ea0c1621f53"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/rotate-90-before.png": {
+      "bytes": 130435,
+      "sha256": "262319ee29b6e632d6df68d943d6563172a1efc8593d3ef02890c1abeaabe055"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/rotate-90-preview.png": {
+      "bytes": 131450,
+      "sha256": "26d998650173bad7de608fcd0261155a61b8bdce475bb72d2d853a4fd1c91527"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/saved-start.json": {
+      "bytes": 45678,
+      "sha256": "d87263a5f58ea30b8a3f8fbbb5d106364fadb09b9f9b4eca13532b6b2501cbe3"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-0-applied.png": {
+      "bytes": 69197,
+      "sha256": "55906c8b43b5ac1cf01e100a93760b8d6eaa2f76569d202e1cf6dbe808883e3f"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-0-before.png": {
+      "bytes": 57669,
+      "sha256": "f90cab892fc5bfa55e5b9abe21577c226d2bb00b0488f7ea4eb03bae767a88e4"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-0-preview.png": {
+      "bytes": 58329,
+      "sha256": "d862ed7fd24e716ef8b77c9ac371652aab6dfe7c463f3853fada5b9efdbb90ef"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-1-applied.png": {
+      "bytes": 72623,
+      "sha256": "77a7247e27042cedddebd2b3a84664dd52caefdbfd30ba32f406d4db8662d52e"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-1-before.png": {
+      "bytes": 66062,
+      "sha256": "b1429e030d2c5b8e552dba9b8e608af7c941999b0f3faf617b07d37336c7375f"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-1-preview.png": {
+      "bytes": 67427,
+      "sha256": "ff17c56d8b7e11b544837c156a69703182099e7e27ba0d626ecf495cf8e06a41"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-2-applied.png": {
+      "bytes": 80549,
+      "sha256": "8a281cbb33bca8513b78af83bc9caeb501a85ecb7902697fe1a35f9618b8eda6"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-2-before.png": {
+      "bytes": 72352,
+      "sha256": "87af944cb1f1d439b69e6c62b79727e7e25cf3ad3a96dc38a37eb6c3a7dc30f5"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-2-preview.png": {
+      "bytes": 73892,
+      "sha256": "b6e37c10c0e9f4dc969be2402d06b1fab4c6ad375b9e28f25f3289201eeb8911"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-3-applied.png": {
+      "bytes": 84298,
+      "sha256": "60e97abdb998300d8ff80db0118bd188293dc5616b3a53dd44257e980e04587e"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-3-before.png": {
+      "bytes": 78765,
+      "sha256": "ba6898b8ccd19881fe505bbf88efc374fa131e92e2920a9243d64a3be1bbe06b"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-3-preview.png": {
+      "bytes": 80227,
+      "sha256": "09e0fadad803d336fee9a00843daf7a3aa7382338ef419c8cddbc54c8e29ddb7"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-4-applied.png": {
+      "bytes": 91600,
+      "sha256": "aea537294c1682032ce043b699842ec16e00b7870394e0895c3daa00d4971aa7"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-4-before.png": {
+      "bytes": 82421,
+      "sha256": "5ec2a5fe89cc94cad3c7e0547c8393903228681e03c1f0d96e743ddc8d0629a5"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-4-preview.png": {
+      "bytes": 84697,
+      "sha256": "da6d0eccdf432dddff025fb5228b3a3b4786c74b1c014bfa99f0b688c6c8a753"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-5-applied.png": {
+      "bytes": 95838,
+      "sha256": "b89deab2fad0be768484dda82512f438f89b921ec9a6201ab067973f7e3a8031"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-5-before.png": {
+      "bytes": 89812,
+      "sha256": "bd0213e80845b11ab37201c1042e333b5c211fd1101e0c3afe50236f07125feb"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-5-preview.png": {
+      "bytes": 91435,
+      "sha256": "3af88dc034092948ec2d29cac92a611894c13a6f2cd12ea88d8f25194665fb70"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-6-applied.png": {
+      "bytes": 104836,
+      "sha256": "0a0a18e85938a499a48e3c2497d003a63e0403ba5ed2e325d2be9bf544790606"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-6-before.png": {
+      "bytes": 95309,
+      "sha256": "db25cc069b13f18b7214e73adaa77c47700a9d71a0e5cf79181f53cb16faf14c"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-6-preview.png": {
+      "bytes": 97372,
+      "sha256": "fdcb3a2c262bf443cc5ec08e3e3dfc2472952acf78d27a0ec72da53a2a869b6c"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-7-applied.png": {
+      "bytes": 111617,
+      "sha256": "234b3ae96e9ea795dbea442deb7f8cb72cba02e9d560134985396d7257a1a6e1"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-7-before.png": {
+      "bytes": 103247,
+      "sha256": "628edda475db4017ec52ae51642cf4d08d29218ad4bcdd6354171eb204cf849a"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/specimen-7-preview.png": {
+      "bytes": 104911,
+      "sha256": "5477cb7bb6beb06b59e013887b86685bbad29281b059844a36f9261b9e2a16de"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/texture-applied.png": {
+      "bytes": 122479,
+      "sha256": "b34ff843b9622913beac9532f6ad502e7646f2f63b4c48221b2b0692aceea9ca"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/texture-before.png": {
+      "bytes": 117349,
+      "sha256": "d1a1aac6f3eddbcdb2e4d554c9db2cefb5c33cac6c6d4ea527177127ff71a909"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author-artifacts/texture-preview.png": {
+      "bytes": 118553,
+      "sha256": "4eedaccc4ec1a76dcc8068831da7a895a2491deb827c2cd9eb7a605b6c1c8239"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_author.log": {
+      "bytes": 11005,
+      "sha256": "2475648100d0b31d2f3d566f76dde3da9a2c838bf0a73f684543004b8223ecbb"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/context-source.json": {
+      "bytes": 673406,
+      "sha256": "5db3af3112fe5bb1ea2510a5471c3bec7bc6b7367d0847ed41c30fb2d1b48960"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/continued-after-reopen-applied.png": {
+      "bytes": 143713,
+      "sha256": "b32839070dafb65f2fa30baf326f2513f4a1390b45f6c103ccfd907b315185d1"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/continued-after-reopen-before.png": {
+      "bytes": 131986,
+      "sha256": "47cd4189c4a2171f0792288832372a66dd20454dda9d5baacf13dc1b64c37364"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/continued-after-reopen-preview.png": {
+      "bytes": 134194,
+      "sha256": "ae7da031c2ac9404bd42ba7d96c14ec0455c240dbfdff47ad70ee9e1efb859ad"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/gallery-reopen.json": {
+      "bytes": 862,
+      "sha256": "663545b03e220ebcd789de20d857ea285b248394f0aed38adfc37833ea8a9e4f"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/native-witness.bin": {
+      "bytes": 1048576,
+      "sha256": "b5d55e385cf2fd9f2197b37353d3546fc5000993975f5017c88806ec1e30a281"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen-artifacts/saved-start.json": {
+      "bytes": 45678,
+      "sha256": "d87263a5f58ea30b8a3f8fbbb5d106364fadb09b9f9b4eca13532b6b2501cbe3"
+    },
+    "build/mainline-feature-authoring/gallery-context-q1/test_creative_procedural_gallery_reopen.log": {
+      "bytes": 1245,
+      "sha256": "fe22267d69dd1c9f04b8fb57ba9e89cfa980a00d11b8cf8c63fe9e3a277a6e51"
+    },
+    "build/mainline-feature-authoring/q6/development-native-provenance.json": {
+      "bytes": 18847,
+      "sha256": "b10d3901be15b0a3af4f508c4cb0bab707eed382f810c793489c6edb05202376"
+    }
+  },
+  "remaining_scope": [
+    "Cumulative shared discovery, sharding and Windows route integration controls",
+    "Exact final cumulative source on pinned Linux and Windows CI",
+    "Corrected accepted foundation and portable evaluator gates",
+    "Physical owner evaluation and explicit admission"
+  ],
+  "schema": "cybersand-creative-gallery-routing-development-evidence-v1",
+  "scope": "Standalone committed adapter with actual original graphical author/fresh-reopen; shared broad-discovery execution remains separately qualified",
+  "source_commit": "5c867dec7dedc4bf559d94cdf1cec25cf26e6588",
+  "source_equivalent_development_native": {
+    "all_inputs_match_executed_source": true,
+    "input_count": 153,
+    "production_promotion": false
+  },
+  "source_fingerprint": "d816013d3b11fb2dc37262d7538ea90cce6daeb76fe8ab01227f348c7f8704a3",
+  "source_ledger": {
+    "file_count": 4240,
+    "path": "build/mainline-feature-authoring/gallery-context-q1/source-inputs.json",
+    "sha256": "5db3af3112fe5bb1ea2510a5471c3bec7bc6b7367d0847ed41c30fb2d1b48960"
+  },
+  "source_tree": "084166fdbe11c27ab1d458cce6757e1f2d25040f",
+  "status": "passed",
+  "visual_review": {
+    "observations": "Retained native material gallery is visible in the ordinary toolbar viewport; the fresh process contains the retained arrangement plus the additional lower-right stained-glass stamp. Screenshots supplement actual native and framebuffer predicates.",
+    "reviewed_captures": [
+      "complete-gallery.png",
+      "continued-after-reopen-applied.png"
+    ]
+  },
+  "windows_execution": false
+}

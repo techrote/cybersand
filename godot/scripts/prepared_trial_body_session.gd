@@ -23,9 +23,13 @@ static func valid_input(value: PackedFloat32Array, trial: String) -> bool:
 func prepare_trial(parent: Node, template: RigidBody2D, trial: String,
 		identity_epoch: int, state: PackedFloat32Array) -> bool:
 	if viewport!=null or not is_instance_valid(template) or identity_epoch<1 or not valid_input(state,trial) \
+		or (_retirement != null and not _retirement.rows().complete) \
 		or not is_finite(template.mass) or template.mass<=0 \
 		or not is_equal_approx(template.mass,state[Coupling.INPUT_MASS]):
 		last_error="Prepared trial requires one valid actual rectangle and mass";return false
+	_retirement = null
+	_adopted = false
+	_verified_physics_frames = 0
 	arm=trial;epoch=identity_epoch
 	viewport=SubViewport.new();viewport.name="PreparedTrialBodySpace"
 	viewport.size=Vector2i(2,2);viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
@@ -82,4 +86,7 @@ func pose_unchanged() -> bool:
 	return true
 
 func _close_prepared_owner() -> void:
-	bridge.shutdown();_bodies.clear()
+	if _retirement == null:
+		_retirement = Session.RetirementCustody.new(bridge,viewport.world_2d if viewport != null else null)
+	_retirement.retry()
+	_bodies.clear()

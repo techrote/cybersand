@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+  "mode": "reuse",
+  "deliver": true,
+  "canonical_registry": true,
+  "additional_application_cases": [
+    {
+      "name": "mechanical-contact-roster-frontier",
+      "script": "test_mechanical_contact_roster_frontier.gd",
+      "marker": "MECHANICAL_CONTACT_ROSTER_FRONTIER ",
+      "graphical": false
+    },
+    {
+      "name": "mechanical-persistence-boundaries",
+      "script": "test_mechanical_persistence_boundaries.gd",
+      "marker": "MECHANICAL_PERSISTENCE_BOUNDARIES ",
+      "graphical": false
+    },
+    {
+      "name": "workbench-engine-lab",
+      "script": "test_workbench_engine_lab.gd",
+      "marker": "ENGINE_LAB_RESULT ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-mechanical-workbench",
+      "script": "test_cumulative_mechanical_workbench.gd",
+      "marker": "CUMULATIVE_MECHANICAL_WORKBENCH ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-navigation",
+      "script": "test_cumulative_vehicle_navigation.gd",
+      "marker": "CUMULATIVE_VEHICLE_NAVIGATION ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-water-controls",
+      "script": "test_cumulative_vehicle_water_controls.gd",
+      "marker": "CUMULATIVE_VEHICLE_WATER_CONTROLS ",
+      "graphical": true
+    },
+    {
+      "name": "pixeltanks-cumulative-water",
+      "script": "pixeltanks/test_cumulative_water_configuration.gd",
+      "marker": "PIXELTANKS_CUMULATIVE_WATER ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-fixture",
+      "script": "test_water_original_fixture.gd",
+      "marker": "WATER_ORIGINAL_FIXTURE ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-access",
+      "script": "test_water_original_access.gd",
+      "marker": "WATER_ORIGINAL_ACCESS ",
+      "graphical": false
+    },
+    {
+      "name": "m5-native-contact-support",
+      "script": "test_object_shard_m5_native_contact_support.gd",
+      "marker": "M5_RENAISSANCE_NATIVE_CONTACT ",
+      "graphical": false
+    },
+    {
+      "name": "m5-cut-geometry-boundaries",
+      "script": "test_object_shard_m5_cut_geometry_boundaries.gd",
+      "marker": "M5_RENAISSANCE_CUT_GEOMETRY_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "m5-continuing-mixed",
+      "script": "test_object_shard_m5_continuing_mixed.gd",
+      "marker": "M5_RENAISSANCE_MIXED_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-saves",
+      "script": "test_water_original_saves.gd",
+      "marker": "WATER_ORIGINAL_SAVES_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "cumulative-vehicle-water-restore",
+      "script": "test_cumulative_vehicle_water_restore.gd",
+      "marker": "CUMULATIVE_VEHICLE_WATER_CONTROLS ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-native-admission",
+      "script": "test_cumulative_vehicle_native_admission.gd",
+      "marker": "CUMULATIVE_VEHICLE_NATIVE_ADMISSION ",
+      "graphical": false
+    },
+    {
+      "name": "mechanical-boat-boundaries",
+      "script": "test_mechanical_boat_boundaries.gd",
+      "marker": "MECHANICAL_BOAT_BOUNDARIES ",
+      "graphical": false
+    },
+    {
+      "name": "strata-palette-handoff",
+      "script": "test_strata_palette_handoff.gd",
+      "marker": "STRATA_PALETTE_HANDOFF_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "palette-baseline010-policy",
+      "script": "test_palette_baseline010_policy.gd",
+      "marker": "PALETTE_BASELINE010_POLICY_RESULT ",
+      "graphical": false
+    }
+  ],
+  "disposition": "FINAL-REPOSITORY-ADMISSION-013 guarded qualification and publication. Reuse the genuine source 5f588bd3814366ba01bdc3ed602711acd4841ceb Linux/Windows producer 49037959067, attempt 1, independently authenticated by read-only inspection 49041874468 with complete original archive/member/custody and 299 compiled/build plus 52 definition input equality. Preserve the prior S3 producer, all historical Q9 failures and the retained backend bytes. Execute both unchanged complete canonical registries, full application/native/palette populations and independent Windows extraction/launcher checks before the existing guarded eight-path runtime publication and final resulting-source repository admission. Owner authority for the normal history-preserving expected-head merge is conditional on genuine applicable requirements passing. Preserve Q9 rendering, accessible controls, both vehicle systems, experimental M5 and all capacities; Q10 and compact-v2 remain excluded. Successor application qualification includes the source-backed Water composition fixture correction through 98907f3a51f4a215a76dc8ecd13600238d300526: observe through the unchanged Main-owned pre-draw guard when connected, retain the original observer for explicit profiles without that guard, and default only an unset ordinary profile to accepted baseline010-compact. Preserve the original 90-second startup, 60-second operation predicates, all five framebuffer controls, actual-submission full-path reversals and the foreign-callback refusal adverse control. Read back the actual selected program after the fixture's existing initial rendered-frame stage, without adding a wait or prewarming. This fixture changes canonical and package source inventories, so retain source37e41ca campaign history and execute fresh complete application qualification/package; only the already-authenticated native binaries are reused by unchanged compiled/build inputs. Final apparatus reconciliation integrates exact Water assessor successors from 2913be7ad89d03c53709975d152d13331a536e1c while retaining the original immutable review and all eight original process/configuration/trajectory predicates. The source proof independently derives the complete genuine-producer predecessor/successor input delta and permits only the four previously reviewed M5 changes; Main is accepted only through the exact reviewed STRATA and canonical-pose transformations, with full SHA256 and Git-blob authentication. Original 14 historical/adverse tests, actual eight-process readback and new coherent refusal controls pass; the strict historical comparison remains FAIL and is never relabelled as owner acceptance. The narrowly reviewed 0ff4891136bc65e2dc4a32d1ae12b1ff3d4a2965 harness correction places only test_pixelboats_large_world under the existing complex-process allowance so its unchanged 1800-second inner fixture can finish; world size, journey, tick/physical/harbour/paint/keyboard predicates and all execution-policy values are unchanged. Focused Windows run49047403618 passed all three original 10b Water/actor/retained fixtures with the authentic producer; that is correction evidence, not a substitute for the complete final-source population. These apparatus paths change canonical source custody, therefore execute fresh complete final-source application, registry, palette, publication and extracted Windows qualification; native binaries remain input-equivalent and are reused only after the original exact checks.",
+  "publish_runtime": true,
+  "paint_trace": false,
+  "previous_qualified_producer": {
+    "run_id": 48937988579,
+    "run_attempt": 1,
+    "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "manifest_sha256": {
+      "linux": "534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086",
+      "windows": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad"
+    }
+  },
+  "producer": {
+    "run_id": 49037959067,
+    "run_attempt": 1,
+    "source_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+    "manifest_sha256": {
+      "linux": "2840b9bee6bc19e610125161c0d4d7b39454cf393361b31ecee90c45025c2547",
+      "windows": "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af"
+    }
+  }
+}

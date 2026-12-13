@@ -1,0 +1,23 @@
+{
+  "all_original_zip_bytes_reconstructed_and_verified": true,
+  "archive_bytes": 20286444,
+  "archive_sha256": "cc6f0dcdd5055629a3408a523bdf72e8629f52fe3d22cdd122b9dc9aaf6b62f2",
+  "members": {
+    "maturity-15700394171.zip": {
+      "bytes": 30118482,
+      "sha256": "393da3e4251ee66fea3d5f087dbbc8554e143a1c158ff1ec8eac86ff54565519"
+    },
+    "monumental-15700529049.zip": {
+      "bytes": 26808153,
+      "sha256": "d9f0234a6e59bb0a45df88b9b99b359a7104f4fdcb7b1dd9e7cb790b76b75db5"
+    },
+    "residency-15701101501.zip": {
+      "bytes": 3042773,
+      "sha256": "2e9a24d00e4119a10bb86663074335214009fe6d4aeec3042e5a63cf48af2430"
+    }
+  },
+  "native_execution_repeated": false,
+  "outer_member_inventory_complete": true,
+  "schema": "cybersand.material-closure-003.original-hosted-zip-seal.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

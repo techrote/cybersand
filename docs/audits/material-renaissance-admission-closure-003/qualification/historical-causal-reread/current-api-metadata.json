@@ -1,0 +1,320 @@
+{
+  "jobs": {
+    "total_count": 3,
+    "jobs": [
+      {
+        "id": 143946519634,
+        "run_id": 47016308236,
+        "workflow_name": "MATERIAL-CONVERGENCE-002 auxiliary tail causality",
+        "head_branch": "experiments/material-convergence-002-tail-causality",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47016308236",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhg-GUUg",
+        "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143946519634",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47016308236/job/143946519634",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T02:01:09Z",
+        "started_at": "2026-12-03T02:01:31Z",
+        "completed_at": "2026-12-03T02:05:26Z",
+        "name": "Collect unchanged ordinary-tail evidence on host 2",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T02:01:32Z",
+            "completed_at": "2026-12-03T02:01:34Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T02:01:34Z",
+            "completed_at": "2026-12-03T02:02:12Z"
+          },
+          {
+            "name": "Execute original windows with exact source and worker custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T02:02:12Z",
+            "completed_at": "2026-12-03T02:05:20Z"
+          },
+          {
+            "name": "Retain every original observation including adverse results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T02:05:20Z",
+            "completed_at": "2026-12-03T02:05:23Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T02:05:23Z",
+            "completed_at": "2026-12-03T02:05:23Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-03T02:05:23Z",
+            "completed_at": "2026-12-03T02:05:23Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143946519634",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000182670,
+        "runner_name": "GitHub Actions 1000182670",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 143946519913,
+        "run_id": 47016308236,
+        "workflow_name": "MATERIAL-CONVERGENCE-002 auxiliary tail causality",
+        "head_branch": "experiments/material-convergence-002-tail-causality",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47016308236",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhg-GVaQ",
+        "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143946519913",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47016308236/job/143946519913",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T02:01:09Z",
+        "started_at": "2026-12-03T02:01:26Z",
+        "completed_at": "2026-12-03T02:05:32Z",
+        "name": "Collect unchanged ordinary-tail evidence on host 1",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T02:01:27Z",
+            "completed_at": "2026-12-03T02:01:30Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T02:01:30Z",
+            "completed_at": "2026-12-03T02:02:11Z"
+          },
+          {
+            "name": "Execute original windows with exact source and worker custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T02:02:11Z",
+            "completed_at": "2026-12-03T02:05:26Z"
+          },
+          {
+            "name": "Retain every original observation including adverse results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T02:05:26Z",
+            "completed_at": "2026-12-03T02:05:29Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T02:05:29Z",
+            "completed_at": "2026-12-03T02:05:29Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-03T02:05:29Z",
+            "completed_at": "2026-12-03T02:05:29Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143946519913",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000182669,
+        "runner_name": "GitHub Actions 1000182669",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 143946519927,
+        "run_id": 47016308236,
+        "workflow_name": "MATERIAL-CONVERGENCE-002 auxiliary tail causality",
+        "head_branch": "experiments/material-convergence-002-tail-causality",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47016308236",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAhg-GVdw",
+        "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143946519927",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47016308236/job/143946519927",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T02:01:09Z",
+        "started_at": "2026-12-03T02:01:42Z",
+        "completed_at": "2026-12-03T02:05:30Z",
+        "name": "Collect unchanged ordinary-tail evidence on host 3",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T02:01:43Z",
+            "completed_at": "2026-12-03T02:01:45Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T02:01:45Z",
+            "completed_at": "2026-12-03T02:02:17Z"
+          },
+          {
+            "name": "Execute original windows with exact source and worker custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T02:02:17Z",
+            "completed_at": "2026-12-03T02:05:26Z"
+          },
+          {
+            "name": "Retain every original observation including adverse results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T02:05:26Z",
+            "completed_at": "2026-12-03T02:05:28Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T02:05:28Z",
+            "completed_at": "2026-12-03T02:05:28Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-03T02:05:28Z",
+            "completed_at": "2026-12-03T02:05:28Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143946519927",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000182671,
+        "runner_name": "GitHub Actions 1000182671",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "artifacts": {
+    "total_count": 4,
+    "artifacts": [
+      {
+        "id": 15682466234,
+        "node_id": "MDg6QXJ0aWZhY3QxNTY4MjQ2NjIzNA==",
+        "name": "material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-2-1",
+        "size_in_bytes": 4097190,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682466234",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682466234/zip",
+        "expired": false,
+        "digest": "sha256:049b78f5f89748d2f5248c638e89a5c4fcc14309ebeb0f181631d2e16f5de2b9",
+        "created_at": "2026-12-03T03:22:20Z",
+        "updated_at": "2026-12-03T03:22:20Z",
+        "expires_at": "2027-03-03T03:18:26Z",
+        "workflow_run": {
+          "id": 47016308236,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "experiments/material-convergence-002-tail-causality",
+          "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203"
+        }
+      },
+      {
+        "id": 15677516432,
+        "node_id": "MDg6QXJ0aWZhY3QxNTY3NzUxNjQzMg==",
+        "name": "material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-1-2",
+        "size_in_bytes": 4096753,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15677516432",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15677516432/zip",
+        "expired": false,
+        "digest": "sha256:dd1c3b35a77695cf4eb0804f52672e1c2f2b72cf075f88e3cde2960153a22d48",
+        "created_at": "2026-12-03T02:05:23Z",
+        "updated_at": "2026-12-03T02:05:23Z",
+        "expires_at": "2027-03-03T02:01:09Z",
+        "workflow_run": {
+          "id": 47016308236,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "experiments/material-convergence-002-tail-causality",
+          "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203"
+        }
+      },
+      {
+        "id": 15677497622,
+        "node_id": "MDg6QXJ0aWZhY3QxNTY3NzQ5NzYyMg==",
+        "name": "material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-1-1",
+        "size_in_bytes": 4096895,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15677497622",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15677497622/zip",
+        "expired": false,
+        "digest": "sha256:2f50a53836a9542297405c9868b295bc9f20e2bc938a3bb67a257884f8509edb",
+        "created_at": "2026-12-03T02:05:29Z",
+        "updated_at": "2026-12-03T02:05:29Z",
+        "expires_at": "2027-03-03T02:01:09Z",
+        "workflow_run": {
+          "id": 47016308236,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "experiments/material-convergence-002-tail-causality",
+          "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203"
+        }
+      },
+      {
+        "id": 15676896316,
+        "node_id": "MDg6QXJ0aWZhY3QxNTY3Njg5NjMxNg==",
+        "name": "material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-1-3",
+        "size_in_bytes": 4097225,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676896316",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676896316/zip",
+        "expired": false,
+        "digest": "sha256:309ed35428972edf465a7a43db6a56abbbcaaf9c720a7494abbbdcbe4e255431",
+        "created_at": "2026-12-03T02:05:28Z",
+        "updated_at": "2026-12-03T02:05:28Z",
+        "expires_at": "2027-03-03T02:01:09Z",
+        "workflow_run": {
+          "id": 47016308236,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "experiments/material-convergence-002-tail-causality",
+          "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203"
+        }
+      }
+    ]
+  }
+}

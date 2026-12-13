@@ -1,0 +1,2 @@
+# Preserve original Windows receipt and log bytes without newline conversion.
+original/** -text whitespace=cr-at-eol

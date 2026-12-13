@@ -74,7 +74,7 @@ func run() -> void:
 		match str(brief.fixture_case):
 			"unresolved":
 				raw.unresolved = ["Name or select the important structure before changing it."]
-				expected = "refused"
+				expected = "needs_decision"
 			"single_stage":
 				raw.stages = [raw.stages[0]]
 			"remove_stage":
@@ -129,6 +129,12 @@ func run() -> void:
 			else:
 				result = await predict(compiled,context)
 		check(str(result.status)==expected,"retained creative outcome "+brief.id+" / "+str(result.get("error","")))
+		if brief.fixture_case == "unresolved":
+			check(result.get("geometry_ok",false) and int(result.get("conflict_count",-1))==0,
+				"unresolved owner decision is distinguished from hard native conflicts")
+			check(result.get("decision_required",false) and compiled.get("requires_resolution",false) and not result.ok,
+				"unresolved owner decision cannot satisfy the construction approval gate")
+			check(result.get("zero_native_writes",false),"owner-decision preview retains zero-write semantics")
 		if result.status!="ready": retained_refusals += 1
 		if not previous.is_empty() and compiled.ok:
 			check(compiled.diff.parent_digest==previous.proposal_digest,"revised proposal retains exact lineage "+brief.id)

@@ -933,7 +933,12 @@ func _process(_delta: float) -> void:
 	if _dirty and Time.get_ticks_msec() >= _last_refresh_ms + 100:
 		_last_refresh_ms = Time.get_ticks_msec()
 		refresh()
-	if visible and render_toggle.button_pressed and not _rendering and not _render_queue.is_empty() and DisplayServer.get_name() != "headless":
+	# A first material draw can synchronously compile on the render driver.
+	# Keep that work outside active native capture/commit leases: their original
+	# deadlines must not expire while the main thread waits for a preview. Tiles
+	# retain their native material-ID image until the complete grid is quiescent.
+	if visible and render_toggle.button_pressed and not controller.is_running() and not _source_pending \
+			and not _rendering and not _render_queue.is_empty() and DisplayServer.get_name() != "headless":
 		_render_one(_render_queue.pop_front())
 
 

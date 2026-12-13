@@ -1,0 +1,996 @@
+{
+  "schema": "ci-renaissance-dependency-distribution-observations-v1",
+  "run_id": 46772438207,
+  "source": "7b991938a2b66e3d82e062873eac654eada02282",
+  "attempt": 1,
+  "source_job_pages_sha256": {
+    "gd1-jobs1.json": "880b9154ae328f73c22a3b7ad61360ec4f08304107f5007ee0ff8c95656c3838",
+    "gd1-jobs2.json": "910e8635d671d3de55a418946c9371a908b89fa761deaa64e47846d55faeb82a",
+    "gd1-jobs3.json": "05f9e23812dcd77da7de0eaa7d52ad40704c9a6bd42c13ef5112831e8e74fb2a"
+  },
+  "complete_attempt_job_count": 79,
+  "time_resolution": "GitHub job-step wall timestamps, one-second resolution; zero does not mean no work. No transfer throughput, CPU partition or queue inference.",
+  "phases": {
+    "Install pinned SCons": {
+      "rows": [
+        {
+          "job_id": 143089163476,
+          "job_name": "windows x86_64",
+          "seconds": 4.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143089163642,
+          "job_name": "linux build x86_64",
+          "seconds": 3.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 2,
+      "sum_seconds": 7.0,
+      "median_seconds": 3.5,
+      "min_seconds": 3.0,
+      "max_seconds": 4.0
+    },
+    "Check out exact godot-cpp source": {
+      "rows": [
+        {
+          "job_id": 143089163476,
+          "job_name": "windows x86_64",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143089163642,
+          "job_name": "linux build x86_64",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 2,
+      "sum_seconds": 3.0,
+      "median_seconds": 1.5,
+      "min_seconds": 1.0,
+      "max_seconds": 2.0
+    },
+    "Prepare exact LLVM-MinGW": {
+      "rows": [
+        {
+          "job_id": 143089163476,
+          "job_name": "windows x86_64",
+          "seconds": 5.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 1,
+      "sum_seconds": 5.0,
+      "median_seconds": 5.0,
+      "min_seconds": 5.0,
+      "max_seconds": 5.0
+    },
+    "Download official Windows Godot archive": {
+      "rows": [
+        {
+          "job_id": 143091553135,
+          "job_name": "windows regression shard 1",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553156,
+          "job_name": "windows regression shard 14",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553166,
+          "job_name": "windows regression shard 7",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553183,
+          "job_name": "windows regression shard 0",
+          "seconds": 0.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553185,
+          "job_name": "windows regression shard 3",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553187,
+          "job_name": "windows regression shard 5",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553192,
+          "job_name": "windows regression shard 12",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553200,
+          "job_name": "windows regression shard 2",
+          "seconds": 0.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553213,
+          "job_name": "windows regression shard 13",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553216,
+          "job_name": "windows regression shard 6",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553219,
+          "job_name": "windows regression shard 10",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553232,
+          "job_name": "windows regression shard 4",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553264,
+          "job_name": "windows regression shard 16",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553275,
+          "job_name": "windows regression shard 11",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553344,
+          "job_name": "windows regression shard 9",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553350,
+          "job_name": "windows regression shard 8",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553374,
+          "job_name": "windows regression shard 15",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553405,
+          "job_name": "windows regression shard 17",
+          "seconds": 0.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555529,
+          "job_name": "windows regression shard 18",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555729,
+          "job_name": "windows regression shard 19",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555824,
+          "job_name": "windows regression shard 20",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555930,
+          "job_name": "windows regression shard 21",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555964,
+          "job_name": "windows regression shard 23",
+          "seconds": 0.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556084,
+          "job_name": "windows regression shard 22",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556277,
+          "job_name": "windows regression shard 24",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556384,
+          "job_name": "windows regression shard 26",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556418,
+          "job_name": "windows regression shard 25",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556479,
+          "job_name": "windows regression shard 27",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091557809,
+          "job_name": "windows regression shard 28",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558143,
+          "job_name": "windows regression shard 29",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558153,
+          "job_name": "windows regression shard 30",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558210,
+          "job_name": "windows regression shard 32",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558255,
+          "job_name": "windows regression shard 31",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558538,
+          "job_name": "windows regression shard 33",
+          "seconds": 0.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 34,
+      "sum_seconds": 32.0,
+      "median_seconds": 1.0,
+      "min_seconds": 0.0,
+      "max_seconds": 2.0
+    },
+    "Prepare exact Godot runtime": {
+      "rows": [
+        {
+          "job_id": 143092445369,
+          "job_name": "linux regression shard 0",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445380,
+          "job_name": "linux regression shard 16",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445415,
+          "job_name": "linux regression shard 8",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445480,
+          "job_name": "linux regression shard 11",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445492,
+          "job_name": "linux regression shard 4",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445494,
+          "job_name": "linux regression shard 5",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445523,
+          "job_name": "linux regression shard 2",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445540,
+          "job_name": "linux regression shard 12",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445541,
+          "job_name": "linux regression shard 1",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445590,
+          "job_name": "linux regression shard 15",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445596,
+          "job_name": "linux regression shard 9",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445617,
+          "job_name": "linux regression shard 13",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445628,
+          "job_name": "linux regression shard 17",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445667,
+          "job_name": "linux regression shard 10",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445715,
+          "job_name": "linux regression shard 7",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445757,
+          "job_name": "linux regression shard 3",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445816,
+          "job_name": "linux regression shard 14",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092445991,
+          "job_name": "linux regression shard 6",
+          "seconds": 3.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092447887,
+          "job_name": "linux regression shard 18",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092447915,
+          "job_name": "linux regression shard 19",
+          "seconds": 4.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092448087,
+          "job_name": "linux regression shard 22",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092448124,
+          "job_name": "linux regression shard 20",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092448132,
+          "job_name": "linux regression shard 21",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092448201,
+          "job_name": "linux regression shard 23",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092448223,
+          "job_name": "linux regression shard 25",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092448268,
+          "job_name": "linux regression shard 24",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092448518,
+          "job_name": "linux regression shard 26",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092449401,
+          "job_name": "linux regression shard 27",
+          "seconds": 5.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450153,
+          "job_name": "linux regression shard 28",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450371,
+          "job_name": "linux regression shard 30",
+          "seconds": 3.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450391,
+          "job_name": "linux regression shard 29",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450527,
+          "job_name": "linux regression shard 35",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450564,
+          "job_name": "linux regression shard 31",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450633,
+          "job_name": "linux regression shard 32",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450654,
+          "job_name": "linux regression shard 34",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143092450697,
+          "job_name": "linux regression shard 33",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 36,
+      "sum_seconds": 77.0,
+      "median_seconds": 2.0,
+      "min_seconds": 1.0,
+      "max_seconds": 5.0
+    },
+    "Prepare pinned Godot runtime": {
+      "rows": [
+        {
+          "job_id": 143092444287,
+          "job_name": "art workbench graphical smoke",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 1,
+      "sum_seconds": 2.0,
+      "median_seconds": 2.0,
+      "min_seconds": 2.0,
+      "max_seconds": 2.0
+    },
+    "Download exact Windows Rapier producer payload": {
+      "rows": [
+        {
+          "job_id": 143091553135,
+          "job_name": "windows regression shard 1",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553156,
+          "job_name": "windows regression shard 14",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553166,
+          "job_name": "windows regression shard 7",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553183,
+          "job_name": "windows regression shard 0",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553185,
+          "job_name": "windows regression shard 3",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553187,
+          "job_name": "windows regression shard 5",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553192,
+          "job_name": "windows regression shard 12",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553200,
+          "job_name": "windows regression shard 2",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553213,
+          "job_name": "windows regression shard 13",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553216,
+          "job_name": "windows regression shard 6",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553219,
+          "job_name": "windows regression shard 10",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553232,
+          "job_name": "windows regression shard 4",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553264,
+          "job_name": "windows regression shard 16",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553275,
+          "job_name": "windows regression shard 11",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553344,
+          "job_name": "windows regression shard 9",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553350,
+          "job_name": "windows regression shard 8",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553374,
+          "job_name": "windows regression shard 15",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553405,
+          "job_name": "windows regression shard 17",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555529,
+          "job_name": "windows regression shard 18",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555729,
+          "job_name": "windows regression shard 19",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555824,
+          "job_name": "windows regression shard 20",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555930,
+          "job_name": "windows regression shard 21",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555964,
+          "job_name": "windows regression shard 23",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556084,
+          "job_name": "windows regression shard 22",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556277,
+          "job_name": "windows regression shard 24",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556384,
+          "job_name": "windows regression shard 26",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556418,
+          "job_name": "windows regression shard 25",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556479,
+          "job_name": "windows regression shard 27",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091557809,
+          "job_name": "windows regression shard 28",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558143,
+          "job_name": "windows regression shard 29",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558153,
+          "job_name": "windows regression shard 30",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558210,
+          "job_name": "windows regression shard 32",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558255,
+          "job_name": "windows regression shard 31",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558538,
+          "job_name": "windows regression shard 33",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 34,
+      "sum_seconds": 47.0,
+      "median_seconds": 1.0,
+      "min_seconds": 1.0,
+      "max_seconds": 2.0
+    },
+    "Download same-run source-built Windows candidate": {
+      "rows": [
+        {
+          "job_id": 143091553135,
+          "job_name": "windows regression shard 1",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553156,
+          "job_name": "windows regression shard 14",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553166,
+          "job_name": "windows regression shard 7",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553183,
+          "job_name": "windows regression shard 0",
+          "seconds": 0.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553185,
+          "job_name": "windows regression shard 3",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553187,
+          "job_name": "windows regression shard 5",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553192,
+          "job_name": "windows regression shard 12",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553200,
+          "job_name": "windows regression shard 2",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553213,
+          "job_name": "windows regression shard 13",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553216,
+          "job_name": "windows regression shard 6",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553219,
+          "job_name": "windows regression shard 10",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553232,
+          "job_name": "windows regression shard 4",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553264,
+          "job_name": "windows regression shard 16",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553275,
+          "job_name": "windows regression shard 11",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553344,
+          "job_name": "windows regression shard 9",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553350,
+          "job_name": "windows regression shard 8",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553374,
+          "job_name": "windows regression shard 15",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091553405,
+          "job_name": "windows regression shard 17",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555529,
+          "job_name": "windows regression shard 18",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555729,
+          "job_name": "windows regression shard 19",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555824,
+          "job_name": "windows regression shard 20",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555930,
+          "job_name": "windows regression shard 21",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091555964,
+          "job_name": "windows regression shard 23",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556084,
+          "job_name": "windows regression shard 22",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556277,
+          "job_name": "windows regression shard 24",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556384,
+          "job_name": "windows regression shard 26",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556418,
+          "job_name": "windows regression shard 25",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091556479,
+          "job_name": "windows regression shard 27",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091557809,
+          "job_name": "windows regression shard 28",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558143,
+          "job_name": "windows regression shard 29",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558153,
+          "job_name": "windows regression shard 30",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558210,
+          "job_name": "windows regression shard 32",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558255,
+          "job_name": "windows regression shard 31",
+          "seconds": 1.0,
+          "step_conclusion": "success"
+        },
+        {
+          "job_id": 143091558538,
+          "job_name": "windows regression shard 33",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 34,
+      "sum_seconds": 47.0,
+      "median_seconds": 1.0,
+      "min_seconds": 0.0,
+      "max_seconds": 2.0
+    },
+    "Publish Linux runtime for isolated regression shards": {
+      "rows": [
+        {
+          "job_id": 143089163642,
+          "job_name": "linux build x86_64",
+          "seconds": 2.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 1,
+      "sum_seconds": 2.0,
+      "median_seconds": 2.0,
+      "min_seconds": 2.0,
+      "max_seconds": 2.0
+    },
+    "Retain source-matched Linux GDExtension candidate": {
+      "rows": [
+        {
+          "job_id": 143089163642,
+          "job_name": "linux build x86_64",
+          "seconds": 3.0,
+          "step_conclusion": "success"
+        }
+      ],
+      "count": 1,
+      "sum_seconds": 3.0,
+      "median_seconds": 3.0,
+      "min_seconds": 3.0,
+      "max_seconds": 3.0
+    }
+  },
+  "two_linux_publications": [
+    {
+      "id": 15553413819,
+      "name": "native-candidate-linux-46772438207-1",
+      "size_in_bytes": 22397961,
+      "digest": "sha256:25598e35dc1d4727f0a39b321376d0adaab44972d9fd83ec9cd4627c49bb91cb"
+    },
+    {
+      "id": 15553328787,
+      "name": "linux-runtime-46772438207-1",
+      "size_in_bytes": 22397961,
+      "digest": "sha256:8af18047f0cafc81552ea1ef605b04958cdb15d9bdf731ce65414ca515933104"
+    }
+  ],
+  "recommended_disposition": "PERFORMANCE HOLD for additional acquisition/distribution architecture; retain current verification and names pending a measured end-to-end candidate."
+}

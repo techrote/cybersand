@@ -1,0 +1,90 @@
+diff --git a/native/include/cybersand/world.hpp b/native/include/cybersand/world.hpp
+index fa585f0e5a..231c0abb43 100644
+--- a/native/include/cybersand/world.hpp
++++ b/native/include/cybersand/world.hpp
+@@ -748,7 +748,8 @@ private:
+         std::int32_t direction, bool swap, JobEffects* effects);
+     [[nodiscard]] bool try_move(Material material, std::int64_t x, std::int64_t y, std::int64_t target_x,
+                                 std::int64_t target_y, bool allow_swap, JobEffects* effects);
+-    [[nodiscard]] bool update_cell(std::int64_t x, std::int64_t y, JobEffects* effects = nullptr);
++    [[nodiscard]] bool update_cell(std::int64_t x, std::int64_t y, Chunk& source_chunk,
++                                   const Address& source_address, JobEffects* effects = nullptr);
+     [[nodiscard]] bool update_water(std::int64_t x, std::int64_t y, JobEffects* effects);
+     [[nodiscard]] bool update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffects* effects);
+     [[nodiscard]] bool update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* effects);
+diff --git a/native/src/world.cpp b/native/src/world.cpp
+index deac619a23..a174e93083 100644
+--- a/native/src/world.cpp
++++ b/native/src/world.cpp
+@@ -4445,26 +4445,32 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
+     }
+ }
+ 
+-bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
+-    const auto source_address = address(x, y);
+-    auto* source_chunk = find_chunk(source_address.chunk);
+-    if (source_chunk == nullptr ||
+-        source_chunk->cells[source_address.index].epoch_value() == update_epoch_) {
+-        return false;
+-    }
++bool World::update_cell(std::int64_t x, std::int64_t y, Chunk& source_chunk,
++                         const Address& source_address, JobEffects* effects) {
++    // The scan has already admitted this live source. Reuse its address and
++    // stable chunk object without caching any mutable cell state. Serial and
++    // phased scans retain their original order and epoch admission checks.
++#if defined(CYBERSAND_VERIFY_ADMITTED_SOURCE)
++    const auto ordinary = address(x, y);
++    if (ordinary.chunk != source_address.chunk ||
++        ordinary.local_x != source_address.local_x || ordinary.local_y != source_address.local_y ||
++        ordinary.index != source_address.index || find_chunk(ordinary.chunk) != &source_chunk)
++        std::terminate();
++#endif
++    if (source_chunk.cells[source_address.index].epoch_value() == update_epoch_) return false;
+ 
+-    const auto material = source_chunk->cells[source_address.index].material_value();
++    const auto material = source_chunk.cells[source_address.index].material_value();
+     // A retained authoritative cell under a transient body mask is reconciled by
+     // the bounded body/cell overlap path. It must not execute a cellular kernel
+     // using the body occupancy proxy as source or contact authority.
+     if (transient_obstacle_at(x, y) != 0U) return false;
+     const auto& definition = MaterialRules::descriptor(material);
+-    const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
++    const KernelReadCursor cursor{*this, &source_chunk, source_address, x, y};
+     const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor);
+     // Source writes/motion already keep their block active. A neighbour-only
+     // success can leave this source unchanged, so the kernel result alone is
+     // insufficient to decide whether its next opportunity survives sleep.
+-    if (source_chunk->cells[source_address.index].epoch_value() != update_epoch_) {
++    if (source_chunk.cells[source_address.index].epoch_value() != update_epoch_) {
+         schedule_pending_reaction_wake(material, x, y, effects, cursor);
+     }
+     return changed;
+@@ -4713,7 +4719,8 @@ TickStats World::tick_serial() {
+ #endif
+                 const auto world_x = coord.x * config_.chunk_size + local_x;
+                 const auto world_y = coord.y * config_.chunk_size + local_y;
+-                if (update_cell(world_x, world_y)) {
++                const Address source{coord, local_x, local_y, index};
++                if (update_cell(world_x, world_y, *chunk, source)) {
+                     ++stats.moved_cells;
+                 }
+             }
+@@ -4819,7 +4826,8 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
+                 stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+ #endif
+                 const auto world_x = first_address.chunk.x * config_.chunk_size + local_x;
+-                if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
++                const Address source{first_address.chunk, local_x, local_y, index};
++                if (update_cell(world_x, world_y, *chunk, source, effects)) ++stats.moved_cells;
+             }
+         }
+         return;
+@@ -4845,7 +4853,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
+ #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+             stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+ #endif
+-            if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
++            if (update_cell(world_x, world_y, *chunk, source, effects)) ++stats.moved_cells;
+         }
+     }
+ }

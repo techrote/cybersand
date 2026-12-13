@@ -1,0 +1,358 @@
+{
+  "schema": "cybersand.cumulative-recovery.delivery-critical-path.v1",
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "run_id": 47327522673,
+  "retrieved_utc": "2026-12-04T15:12:27.539Z",
+  "method": "Elapsed intervals from first and last timestamped original job-log lines fetched independently from GitHub; queue time and unlogged overhead excluded. Durations are historical observations, not future guarantees.",
+  "jobs": [
+    {
+      "job_id": 145022406531,
+      "name": "windows",
+      "first_log": "2026-12-04T11:41:55.6551693Z",
+      "last_log": "2026-12-04T12:07:04.1931615Z",
+      "observed_seconds": 1508.538,
+      "groups": [
+        {
+          "at": "2026-12-04T11:41:56.7218035Z",
+          "command": "##[group]Run git config --global core.autocrlf false"
+        },
+        {
+          "at": "2026-12-04T11:41:57.7110872Z",
+          "command": "##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+        },
+        {
+          "at": "2026-12-04T11:42:43.9669071Z",
+          "command": "##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "at": "2026-12-04T11:42:44.1651799Z",
+          "command": "##[group]Run set -euo pipefail"
+        },
+        {
+          "at": "2026-12-04T11:42:48.7900915Z",
+          "command": "##[group]Run python tools/ci/materialize_lfs.py --expected-source \"$GITHUB_SHA\" --output build/rapier-production-app/lfs \\"
+        },
+        {
+          "at": "2026-12-04T11:42:51.0240350Z",
+          "command": "##[group]Run python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json"
+        },
+        {
+          "at": "2026-12-04T11:42:51.2860948Z",
+          "command": "##[group]Run python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'"
+        },
+        {
+          "at": "2026-12-04T11:42:52.2602769Z",
+          "command": "##[group]Run python tools/rapier_production/fetch_builds.py --selection tools/cumulative_mechanical/runtime-selection.json --platform windows --output build/rapier-production-app/candidates"
+        },
+        {
+          "at": "2026-12-04T11:42:55.9261606Z",
+          "command": "##[group]Run python tools/rapier_production/qualify_application.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T11:52:08.4286482Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        {
+          "at": "2026-12-04T11:52:09.9790520Z",
+          "command": "##[group]Run python tools/rapier_mechanical_consumers/replay_donor.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T11:52:51.2411432Z",
+          "command": "##[group]Run python tools/rapier_mechanical_consumers/run_owned_legacy.py --target-root \"$GITHUB_WORKSPACE\" --source \"$GITHUB_SHA\" \\"
+        },
+        {
+          "at": "2026-12-04T11:57:15.8959583Z",
+          "command": "##[group]Run python - <<'PYREADBACK'"
+        },
+        {
+          "at": "2026-12-04T11:57:21.7914980Z",
+          "command": "##[group]Run python tools/rapier_mechanical_consumers/run_interval_cost.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T12:01:18.5401980Z",
+          "command": "##[group]Run python tools/rapier_production/run_candidate_adversarial.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T12:01:32.6724533Z",
+          "command": "##[group]Run python tools/rapier_production/run_candidate_adversarial.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T12:01:43.2167029Z",
+          "command": "##[group]Run python tools/rapier_production/qualify_application.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T12:06:44.8245387Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ],
+      "run_id": 47327522673,
+      "api_decoded_utf8_log_sha256": "40a0b624efec7020e166bc61a22befd74813196f256c1c45233aebc9c91994e4",
+      "api_decoded_utf8_log_bytes": 256995
+    },
+    {
+      "job_id": 145022406570,
+      "name": "linux",
+      "first_log": "2026-12-04T11:41:56.3755561Z",
+      "last_log": "2026-12-04T11:57:57.2294445Z",
+      "observed_seconds": 960.854,
+      "groups": [
+        {
+          "at": "2026-12-04T11:41:57.8005554Z",
+          "command": "##[group]Run git config --global core.autocrlf false"
+        },
+        {
+          "at": "2026-12-04T11:41:57.8453169Z",
+          "command": "##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+        },
+        {
+          "at": "2026-12-04T11:42:54.7890702Z",
+          "command": "##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "at": "2026-12-04T11:42:55.0107041Z",
+          "command": "##[group]Run set -euo pipefail"
+        },
+        {
+          "at": "2026-12-04T11:43:20.7896061Z",
+          "command": "##[group]Run python tools/ci/materialize_lfs.py --expected-source \"$GITHUB_SHA\" --output build/rapier-production-app/lfs \\"
+        },
+        {
+          "at": "2026-12-04T11:43:34.0556079Z",
+          "command": "##[group]Run python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json"
+        },
+        {
+          "at": "2026-12-04T11:43:34.1211848Z",
+          "command": "##[group]Run python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'"
+        },
+        {
+          "at": "2026-12-04T11:43:34.8287657Z",
+          "command": "##[group]Run python tools/rapier_production/fetch_builds.py --selection tools/cumulative_mechanical/runtime-selection.json --platform linux --output build/rapier-production-app/candidates"
+        },
+        {
+          "at": "2026-12-04T11:43:39.4506555Z",
+          "command": "##[group]Run python tools/rapier_production/qualify_application.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T11:49:52.9798592Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        {
+          "at": "2026-12-04T11:49:54.9757183Z",
+          "command": "##[group]Run python tools/rapier_mechanical_consumers/replay_donor.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T11:50:16.8903222Z",
+          "command": "##[group]Run python tools/rapier_mechanical_consumers/run_owned_legacy.py --target-root \"$GITHUB_WORKSPACE\" --source \"$GITHUB_SHA\" \\"
+        },
+        {
+          "at": "2026-12-04T11:53:30.2810888Z",
+          "command": "##[group]Run python - <<'PYREADBACK'"
+        },
+        {
+          "at": "2026-12-04T11:53:31.8196953Z",
+          "command": "##[group]Run python tools/rapier_mechanical_consumers/run_interval_cost.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T11:56:02.8409962Z",
+          "command": "##[group]Run python tools/rapier_production/run_candidate_adversarial.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T11:56:08.5707236Z",
+          "command": "##[group]Run python tools/rapier_production/run_candidate_adversarial.py --godot \"$GODOT_BIN\" \\"
+        },
+        {
+          "at": "2026-12-04T11:56:12.7247689Z",
+          "command": "##[group]Run xvfb-run -a -s '-screen 0 1920x1080x24' python tools/rapier_production/qualify_application.py \\"
+        },
+        {
+          "at": "2026-12-04T11:57:39.3798425Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ],
+      "run_id": 47327522673,
+      "api_decoded_utf8_log_sha256": "5407c93c43fe05923fb93d628a7b6a3a057ccec34ce2714dcb3afc6234395cb6",
+      "api_decoded_utf8_log_bytes": 261850
+    },
+    {
+      "job_id": 145035220466,
+      "name": "windows-evaluator",
+      "first_log": "2026-12-04T12:07:09.0242007Z",
+      "last_log": "2026-12-04T12:12:11.9974776Z",
+      "observed_seconds": 302.973,
+      "groups": [
+        {
+          "at": "2026-12-04T12:07:10.2992696Z",
+          "command": "##[group]Run git config --global core.autocrlf false"
+        },
+        {
+          "at": "2026-12-04T12:07:10.9895511Z",
+          "command": "##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+        },
+        {
+          "at": "2026-12-04T12:07:57.0116818Z",
+          "command": "##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "at": "2026-12-04T12:07:57.4991153Z",
+          "command": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "at": "2026-12-04T12:08:04.4596311Z",
+          "command": "##[group]Run curl --fail --location --retry 3 --max-time 300 --output \"$RUNNER_TEMP/godot.zip\" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip"
+        },
+        {
+          "at": "2026-12-04T12:08:08.2955148Z",
+          "command": "##[group]Run python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/package-documentation-companions.json"
+        },
+        {
+          "at": "2026-12-04T12:08:08.5339502Z",
+          "command": "##[group]Run ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output build/rapier-production-app/dependencies"
+        },
+        {
+          "at": "2026-12-04T12:08:10.3346178Z",
+          "command": "##[group]Run set -euo pipefail"
+        },
+        {
+          "at": "2026-12-04T12:12:07.0150254Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        {
+          "at": "2026-12-04T12:12:09.4197349Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ],
+      "run_id": 47327522673,
+      "api_decoded_utf8_log_sha256": "5b514782d89e065bb64947660f572a9a5a0f64af1c5ecbd8bb8e37c482526ec9",
+      "api_decoded_utf8_log_bytes": 195423
+    },
+    {
+      "job_id": 145037913158,
+      "name": "windows-independent-archive-review",
+      "first_log": "2026-12-04T12:12:17.4984938Z",
+      "last_log": "2026-12-04T12:19:06.4460661Z",
+      "observed_seconds": 408.948,
+      "groups": [
+        {
+          "at": "2026-12-04T12:12:18.6001421Z",
+          "command": "##[group]Run git config --global core.autocrlf false"
+        },
+        {
+          "at": "2026-12-04T12:12:19.5414262Z",
+          "command": "##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+        },
+        {
+          "at": "2026-12-04T12:13:02.8619757Z",
+          "command": "##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "at": "2026-12-04T12:13:03.0229820Z",
+          "command": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "at": "2026-12-04T12:13:04.8354056Z",
+          "command": "##[group]Run set -euo pipefail"
+        },
+        {
+          "at": "2026-12-04T12:19:03.5867238Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ],
+      "run_id": 47327522673,
+      "api_decoded_utf8_log_sha256": "92881a0fc1c679d3cd3800f1e283d74950857f93025a80a7f2e988f4626847b9",
+      "api_decoded_utf8_log_bytes": 178727
+    },
+    {
+      "job_id": 145037913222,
+      "name": "windows-independent-registry",
+      "first_log": "2026-12-04T12:12:17.0674180Z",
+      "last_log": "2026-12-04T12:19:08.9608150Z",
+      "observed_seconds": 411.893,
+      "groups": [
+        {
+          "at": "2026-12-04T12:12:17.7301975Z",
+          "command": "##[group]Run git config --global core.autocrlf false"
+        },
+        {
+          "at": "2026-12-04T12:12:18.4839872Z",
+          "command": "##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+        },
+        {
+          "at": "2026-12-04T12:12:53.3468807Z",
+          "command": "##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "at": "2026-12-04T12:12:53.5468017Z",
+          "command": "##[group]Run python tools/rapier_production_extracted/test_replay.py"
+        },
+        {
+          "at": "2026-12-04T12:12:55.0045074Z",
+          "command": "##[group]Run python tools/rapier_production_extracted/pin_current.py --profile cumulative-mechanical --source-named \\"
+        },
+        {
+          "at": "2026-12-04T12:13:00.4106737Z",
+          "command": "##[group]Run python tools/rapier_production_extracted/replay.py \\"
+        },
+        {
+          "at": "2026-12-04T12:19:06.5366705Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ],
+      "run_id": 47327522673,
+      "api_decoded_utf8_log_sha256": "5938c406e12ca9b0a6e7fe6daafb3c1be66139727e28a51ff8959e88b9aa4fe7",
+      "api_decoded_utf8_log_bytes": 182983
+    },
+    {
+      "job_id": 145048401836,
+      "name": "corrected-D3-independent-delivery-review",
+      "first_log": "2026-12-04T12:32:05.7299958Z",
+      "last_log": "2026-12-04T12:43:20.7798781Z",
+      "observed_seconds": 675.05,
+      "groups": [
+        {
+          "at": "2026-12-04T12:32:06.9514960Z",
+          "command": "##[group]Run git config --global core.autocrlf false"
+        },
+        {
+          "at": "2026-12-04T12:32:07.8228738Z",
+          "command": "##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+        },
+        {
+          "at": "2026-12-04T12:33:11.1026634Z",
+          "command": "##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+        },
+        {
+          "at": "2026-12-04T12:34:13.3635837Z",
+          "command": "##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "at": "2026-12-04T12:34:13.5576573Z",
+          "command": "##[group]Run set -euo pipefail"
+        },
+        {
+          "at": "2026-12-04T12:34:16.7530462Z",
+          "command": "##[group]Run set -euo pipefail"
+        },
+        {
+          "at": "2026-12-04T12:34:25.1606076Z",
+          "command": "##[group]Run python \"$GITHUB_WORKSPACE/observer/tools/rapier_production/review_evaluator.py\" \\"
+        },
+        {
+          "at": "2026-12-04T12:43:14.0274664Z",
+          "command": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ],
+      "run_id": 47335119954,
+      "api_decoded_utf8_log_sha256": "c9bc9e6c95be94b644b5757a630102cabb6f37d1c72f60056918a44cd8e0325b",
+      "api_decoded_utf8_log_bytes": 350601
+    }
+  ],
+  "planning": {
+    "original_zip_ready_after_seconds": 1816.342,
+    "original_full_registry_complete_after_seconds": 2233.305,
+    "corrected_independent_review_job_seconds": 675.05,
+    "expected_order": "Windows application/performance gate; evaluator assembly; independent archive review and complete extracted registry in parallel. Linux/native/strict biology remain required parallel lanes.",
+    "planning_allowance_minutes": 45,
+    "allowance_is_guarantee": false,
+    "workload_or_deadline_changes": false
+  }
+}

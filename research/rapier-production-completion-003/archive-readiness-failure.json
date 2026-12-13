@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand.rapier-production.archive-readiness-failure.v1",
+  "original_source": "0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8",
+  "original_run": 46965942733,
+  "artifact_id": 15654708162,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46965942733/artifacts/15654708162",
+  "artifact_sha256": "9f1e87526b2169444e9712bbee2c8c5b71b227d395a0154133cd4aec215ef597",
+  "original_process_receipt": {
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\a\\cybersand\\cybersand\\build\\rapier-production-archive-review\\review\\fresh physics ZIP with spaces\\Open Ordinary Workbench.cmd"
+    ],
+    "cwd": "D:\\a\\cybersand\\cybersand\\build\\rapier-production-archive-review\\review\\unrelated physics working directory",
+    "diagnostics": [],
+    "error": "ValueError: Terminal report did not affirm success: WORKBENCH_LAUNCH_READY",
+    "forced_cleanup": true,
+    "joined": true,
+    "log_sha256": "1b2061d5114cea933cb7d403e4902022dd2cc1168915ee5ff046c6a1336eb70e",
+    "mode": "actual no-argument owner CMD",
+    "ok": false,
+    "owner_physical_acceptance": false,
+    "pid": 6180,
+    "returncode": 1,
+    "scope": "Hosted default-window launch/WM_CLOSE; owner Windows 11 GPU evaluation remains pending",
+    "seconds": 65.10899999999992,
+    "timed_out": false,
+    "timeout_seconds": 90,
+    "tree_cleanup_returncode": 0,
+    "unsupported_renderer_reported": false,
+    "wm_close": []
+  },
+  "original_ready_line": "WORKBENCH_LAUNCH_READY {\"authored_actor_count\":0,\"executable_path\":\"D:/a/cybersand/cybersand/build/rapier-production-archive-review/review/fresh physics ZIP with spaces/Godot_v4.7-stable_win64.exe\",\"material_publication\":{\"backend\":\"full\",\"backend_submit_usec\":493,\"byte_scope\":\"submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth\",\"candidate_tiles\":1,\"content_cache_usec\":1226,\"driver\":\"opengl3_angle\",\"fallback_reason\":\"\",\"full_image_slots\":2,\"full_image_slots_requested\":\"\",\"gpu_storage_format\":\"RG8\",\"image_patch_usec\":29,\"logical_source_format\":\"RG8\",\"mode\":\"full\",\"policy\":\"\",\"requested_mode\":\"full\",\"submitted_bytes\":8388608,\"tile_assembly_usec\":0,\"tile_count\":1,\"timing_aliases\":\"tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice\",\"timing_scope\":\"elapsed wall calls including possible waits/descheduling; not GPU completion\",\"updated_tiles\":1},\"native_rendezvous\":{\"enabled\":false,\"fixed_physics_delta\":0.0166666666666667,\"max_frame_wait_usec\":16667,\"mode\":\"off\",\"poll_usec\":250,\"render_marker_meaning\":\"Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.\",\"render_overlap_available\":false,\"separate_render_thread\":false,\"waits_for_native_sample\":true},\"native_tick\":0,\"pending_hard_chunks\":0,\"physics_publication\":\"combined\",\"physics_required\":false,\"production_owned_requested\":true,\"project_path\":\"D:/a/cybersand/cybersand/build/rapier-production-archive-review/review/fresh physics ZIP with spaces/godot/\",\"rapier_initialized\":false,\"scene_path\":\"res://main.tscn\",\"snapshot_serial\":2844,\"source\":\"0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8\",\"uploaded_revision\":2,\"workbench_installed\":true,\"world_generation\":2}",
+  "original_verdict": "FAIL",
+  "cause": "Workbench produced an installed native World and correct source/engine/project/scene/route readiness, but its pre-existing readiness schema did not contain ok:true. The unchanged strict terminal parser correctly refused it; no WM_CLOSE witness ran and forced cleanup is not natural exit.",
+  "corrective_scope": "Add explicit ok:true only after the existing readiness checks and two-frame condition; exercise this real receipt in both ordinary-route fixtures. Do not relax strict terminal parsing or reinterpret the original failed job. Fresh actual Windows execution remains required."
+}

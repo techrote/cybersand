@@ -1,0 +1,94 @@
+{
+  "schema": "cybersand-010a-palette-source-review-v1",
+  "original_source": "8976cc81968f7ef3cbf41d024580e59879a71f61",
+  "cumulative_source": "9676e70e6c35315555765a4ef255e77e1a41eb7a",
+  "source_path": "godot/shaders/material_palette.gdshader",
+  "original_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+  "cumulative_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+  "original_bytes": 161017,
+  "cumulative_bytes": 162154,
+  "family_bodies_and_calls": [
+    {
+      "name": "apply_building_finish",
+      "material_interval": [
+        81,
+        131
+      ],
+      "body_sha256": "a9998b43c4962bc65a3cefbfc018fa6a0c3e60ac65eb4a09506651d3a9974b1d",
+      "body_identical": true,
+      "definition_and_callsite": [
+        "vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, float condition) {",
+        "colour = apply_building_finish(colour, material_id, world_pixel, geometry, condition);"
+      ],
+      "calls_identical": true
+    },
+    {
+      "name": "apply_exotic_material_finish",
+      "material_interval": [
+        132,
+        149
+      ],
+      "body_sha256": "a7233affa851f62cac4d6b3336b6c9072e7398426ea01714b9fabab85766b99b",
+      "body_identical": true,
+      "definition_and_callsite": [
+        "vec4 apply_exotic_material_finish(vec4 colour, int id, vec2 pixel, float condition) {",
+        "colour = apply_exotic_material_finish(colour, material_id, pixel, condition);"
+      ],
+      "calls_identical": true
+    },
+    {
+      "name": "apply_living_material_finish",
+      "material_interval": [
+        150,
+        160
+      ],
+      "body_sha256": "e24679be56536e1c773ee2a68fca18b755ce26cf7dba94cc3576a5dfa9802f85",
+      "body_identical": true,
+      "definition_and_callsite": [
+        "vec4 apply_living_material_finish(vec4 colour, int id, vec2 pixel, float condition) {",
+        "colour = apply_living_material_finish(colour, material_id, pixel, condition);"
+      ],
+      "calls_identical": true
+    },
+    {
+      "name": "apply_laboratory_finish",
+      "material_interval": [
+        161,
+        166
+      ],
+      "body_sha256": "e597131570292927abf82e24f349ed2298b754fcb3370218db08dee2df1fa09a",
+      "body_identical": true,
+      "definition_and_callsite": [
+        "vec4 apply_laboratory_finish(vec4 colour, int id, vec2 pixel, float condition) {",
+        "colour = apply_laboratory_finish(colour, material_id, pixel, condition);"
+      ],
+      "calls_identical": true
+    },
+    {
+      "name": "apply_megaflora_finish",
+      "material_interval": [
+        167,
+        197
+      ],
+      "body_sha256": "99a9c1ce2bfcf909ca5cc09026aba27fd34f0a22c60c797ffef3b9f4c7c9c97d",
+      "body_identical": true,
+      "definition_and_callsite": [
+        "vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {",
+        "colour = apply_megaflora_finish(colour, material_id, pixel, condition);"
+      ],
+      "calls_identical": true
+    }
+  ],
+  "absorption_material_ids": [
+    2,
+    14,
+    26
+  ],
+  "absorption_ids_outside_all_removed_families": true,
+  "shader_bytes_changed_by_repair": false,
+  "measured_mask_policy_unchanged": [
+    31,
+    7
+  ],
+  "scope": "Exact existing source registration; no new shader arithmetic or family predicate. Graphical execution and cold-start improvement require the next actual Windows campaign."
+}

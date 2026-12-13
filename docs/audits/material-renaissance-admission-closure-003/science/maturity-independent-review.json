@@ -1,0 +1,880 @@
+{
+  "admission_changed": false,
+  "apparatus_ref": "179bfeb8958bc257d151f72f0c99b2a5c7bea9bf",
+  "candidate": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "comparisons": [
+    {
+      "complete_work_equal": true,
+      "kind": "source",
+      "left": [
+        "observe",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "2799e1507338c8941b64b8d466092cb4017293e0f1aca2336ac01fffd88723a1"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "f736be048f7127d45921bebf1aa7b3fefa653181576a4e4950dfbf36a9672d16"
+        }
+      ],
+      "right": [
+        "observe",
+        "candidate",
+        1
+      ]
+    },
+    {
+      "complete_work_equal": true,
+      "kind": "source",
+      "left": [
+        "observe",
+        "control",
+        4
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "2799e1507338c8941b64b8d466092cb4017293e0f1aca2336ac01fffd88723a1"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "f736be048f7127d45921bebf1aa7b3fefa653181576a4e4950dfbf36a9672d16"
+        }
+      ],
+      "right": [
+        "observe",
+        "candidate",
+        4
+      ]
+    },
+    {
+      "complete_work_equal": true,
+      "kind": "worker",
+      "left": [
+        "observe",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "2799e1507338c8941b64b8d466092cb4017293e0f1aca2336ac01fffd88723a1"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "f736be048f7127d45921bebf1aa7b3fefa653181576a4e4950dfbf36a9672d16"
+        }
+      ],
+      "right": [
+        "observe",
+        "control",
+        4
+      ]
+    },
+    {
+      "complete_work_equal": true,
+      "kind": "worker",
+      "left": [
+        "observe",
+        "candidate",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "2799e1507338c8941b64b8d466092cb4017293e0f1aca2336ac01fffd88723a1"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "f736be048f7127d45921bebf1aa7b3fefa653181576a4e4950dfbf36a9672d16"
+        }
+      ],
+      "right": [
+        "observe",
+        "candidate",
+        4
+      ]
+    },
+    {
+      "complete_work_equal": true,
+      "kind": "source",
+      "left": [
+        "rested-successor",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "rested-successor",
+        "candidate",
+        1
+      ]
+    },
+    {
+      "complete_work_equal": true,
+      "kind": "source",
+      "left": [
+        "rested-successor",
+        "control",
+        4
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "rested-successor",
+        "candidate",
+        4
+      ]
+    },
+    {
+      "complete_work_equal": true,
+      "kind": "worker",
+      "left": [
+        "rested-successor",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "rested-successor",
+        "control",
+        4
+      ]
+    },
+    {
+      "complete_work_equal": true,
+      "kind": "worker",
+      "left": [
+        "rested-successor",
+        "candidate",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "rested-successor",
+        "candidate",
+        4
+      ]
+    }
+  ],
+  "control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "execution_repeated": false,
+  "literal_pairs": 112,
+  "observer_processes_verified": 8,
+  "original_failure_processes_verified": 4,
+  "original_requirement_disposition": "failed",
+  "owner_adjudication_required": true,
+  "physical_owner_acceptance": false,
+  "report_sha256": "1234535240146ec053658e3018729dac1dbaae9698bdf9e1a93c1364c3ef1cd0",
+  "results": [
+    {
+      "mode": "observe",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "52f6e6b27da9272a",
+        "final_consecutive_zero_work_rest_ticks": 8091,
+        "final_flora": 130711,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1351259,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "last_active_tick_after_cut": 0,
+        "removed_flora_cells": 0,
+        "supplementary_cut_before_tick": 0
+      },
+      "role": "control",
+      "workers": 1
+    },
+    {
+      "mode": "observe",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "52f6e6b27da9272a",
+        "final_consecutive_zero_work_rest_ticks": 8091,
+        "final_flora": 130711,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1351259,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "last_active_tick_after_cut": 0,
+        "removed_flora_cells": 0,
+        "supplementary_cut_before_tick": 0
+      },
+      "role": "candidate",
+      "workers": 1
+    },
+    {
+      "mode": "observe",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "52f6e6b27da9272a",
+        "final_consecutive_zero_work_rest_ticks": 8091,
+        "final_flora": 130711,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1351259,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "last_active_tick_after_cut": 0,
+        "removed_flora_cells": 0,
+        "supplementary_cut_before_tick": 0
+      },
+      "role": "candidate",
+      "workers": 4
+    },
+    {
+      "mode": "observe",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "52f6e6b27da9272a",
+        "final_consecutive_zero_work_rest_ticks": 8091,
+        "final_flora": 130711,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1351259,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "last_active_tick_after_cut": 0,
+        "removed_flora_cells": 0,
+        "supplementary_cut_before_tick": 0
+      },
+      "role": "control",
+      "workers": 4
+    },
+    {
+      "mode": "rested-successor",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "75e66f723d8c37ff",
+        "final_consecutive_zero_work_rest_ticks": 7143,
+        "final_flora": 58255,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1215217,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "independent_damage_endpoint": {
+          "endpoint_verified_from_dense_bytes": true,
+          "erased_sites_with_flora_after_first_post_cut_tick": 471,
+          "erased_sites_with_flora_at_end": 2010,
+          "peak_over_intermediate_ticks_independently_reduced": false,
+          "removed_flora_cells": 2670
+        },
+        "last_active_tick_after_cut": 9241,
+        "removed_flora_cells": 2670,
+        "supplementary_cut_before_tick": 8550
+      },
+      "role": "control",
+      "workers": 1
+    },
+    {
+      "mode": "rested-successor",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "75e66f723d8c37ff",
+        "final_consecutive_zero_work_rest_ticks": 7143,
+        "final_flora": 58255,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1215217,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "independent_damage_endpoint": {
+          "endpoint_verified_from_dense_bytes": true,
+          "erased_sites_with_flora_after_first_post_cut_tick": 471,
+          "erased_sites_with_flora_at_end": 2010,
+          "peak_over_intermediate_ticks_independently_reduced": false,
+          "removed_flora_cells": 2670
+        },
+        "last_active_tick_after_cut": 9241,
+        "removed_flora_cells": 2670,
+        "supplementary_cut_before_tick": 8550
+      },
+      "role": "candidate",
+      "workers": 1
+    },
+    {
+      "mode": "rested-successor",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "75e66f723d8c37ff",
+        "final_consecutive_zero_work_rest_ticks": 7143,
+        "final_flora": 58255,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1215217,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "independent_damage_endpoint": {
+          "endpoint_verified_from_dense_bytes": true,
+          "erased_sites_with_flora_after_first_post_cut_tick": 471,
+          "erased_sites_with_flora_at_end": 2010,
+          "peak_over_intermediate_ticks_independently_reduced": false,
+          "removed_flora_cells": 2670
+        },
+        "last_active_tick_after_cut": 9241,
+        "removed_flora_cells": 2670,
+        "supplementary_cut_before_tick": 8550
+      },
+      "role": "candidate",
+      "workers": 4
+    },
+    {
+      "mode": "rested-successor",
+      "reduced": {
+        "completed_ticks": 16384,
+        "content_hash": "75e66f723d8c37ff",
+        "final_consecutive_zero_work_rest_ticks": 7143,
+        "final_flora": 58255,
+        "final_funded_candidate_frontier_cells": 0,
+        "final_stored_resource": 1215217,
+        "first_inactive_boundary": 8293,
+        "first_zero_work_rest_tick": 8294,
+        "independent_damage_endpoint": {
+          "endpoint_verified_from_dense_bytes": true,
+          "erased_sites_with_flora_after_first_post_cut_tick": 471,
+          "erased_sites_with_flora_at_end": 2010,
+          "peak_over_intermediate_ticks_independently_reduced": false,
+          "removed_flora_cells": 2670
+        },
+        "last_active_tick_after_cut": 9241,
+        "removed_flora_cells": 2670,
+        "supplementary_cut_before_tick": 8550
+      },
+      "role": "control",
+      "workers": 4
+    }
+  ],
+  "schema": "cybersand.material-closure-003.independent-maturity-review.v1",
+  "status": "reviewed-supplement-original-failure-retained"
+}

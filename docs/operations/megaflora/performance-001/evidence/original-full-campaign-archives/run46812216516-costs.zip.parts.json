@@ -1,0 +1,30 @@
+{
+  "original_bytes": 14086594,
+  "original_name": "run46812216516-costs.zip",
+  "original_sha256": "7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+  "part_bytes": 4194304,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "file": "run46812216516-costs.zip.part-0001",
+      "sha256": "008be234adf2f3cfaa2fd18311c253d6ec2e31e2e5a2b1dbc1b628fc379f81d8"
+    },
+    {
+      "bytes": 4194304,
+      "file": "run46812216516-costs.zip.part-0002",
+      "sha256": "7f55fe835344dc442f63d5b76a7b1eea20070d2eeb92aaba54e96146336c1d73"
+    },
+    {
+      "bytes": 4194304,
+      "file": "run46812216516-costs.zip.part-0003",
+      "sha256": "86ad99f7f2485b667efd0c636f73f3aa76b5d7a3479aa3ea52314001a103f0b6"
+    },
+    {
+      "bytes": 1503682,
+      "file": "run46812216516-costs.zip.part-0004",
+      "sha256": "f86f6ea779135097d79d077e02b666e541863860c840a216cb1fffd8b85da1f0"
+    }
+  ],
+  "schema": "cybersand.megaflora-performance.multipart-archive.v1",
+  "scope": "Transport representation only; concatenated original archive bytes are unchanged."
+}

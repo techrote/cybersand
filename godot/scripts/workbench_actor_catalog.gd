@@ -6,6 +6,7 @@ const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const Physical = preload("res://scripts/physical_actor_catalog.gd")
 const Player = preload("res://scripts/player_actor_catalog.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
+const Boats = preload("res://scripts/pixelboat_profile.gd")
 const Equipment = preload("res://scripts/physical_usable_equipment.gd")
 const Loadouts = preload("res://scripts/physical_usable_loadouts.gd")
 const Usables = preload("res://scripts/usable_catalog.gd")
@@ -25,7 +26,7 @@ const SOURCES := ["human", "scripted", "policy", "passive"]
 const FAMILY_NAMES := {"setA":"Ground and hover", "setB":"Survey and excavation",
 	"setF":"Flight and leaps", "setY":"Climbing and ropes", "setU":"Mechanical utilities",
 	"setV":"Hybrid mechanisms", "setX":"Articulated machines", "setP":"Player movement",
-	"set4LY":"4LY assisted flight"}
+	"set4LY":"4LY assisted flight", "setBoats":"Pixelboats"}
 
 
 static func ids() -> Array[String]:
@@ -34,6 +35,7 @@ static func ids() -> Array[String]:
 	result.append(BARREL)
 	for model: StringName in Physical.RIG_IDS: result.append(str(model))
 	for model: StringName in Flight.IDS: result.append(str(model))
+	for model: StringName in Boats.IDS: result.append(str(model))
 	return result
 
 
@@ -86,7 +88,11 @@ static func part_count(model: String) -> int:
 
 static func proxy_count(model: String) -> int:
 	var index := Fleet.index_for_id(model)
-	return Fleet.collision_rects(index).size() if index >= 0 else part_count(model)
+	if index >= 0: return Fleet.collision_rects(index).size()
+	var result := 0
+	for part: Dictionary in definition(model).get("parts",[]):
+		result += part.get("collision_rects",[{}]).size()
+	return result
 
 
 static func supports(model: String, source: String) -> bool:
@@ -106,7 +112,7 @@ static func supports_producer(model: String, producer: String) -> bool:
 static func default_control(model: String) -> Dictionary:
 	var source := "scripted"
 	if model == BARREL: source = "passive"
-	elif Fleet.index_for_id(model) >= 0 or Player.has_rig(StringName(model)): source = "human"
+	elif Fleet.index_for_id(model) >= 0 or Player.has_rig(StringName(model)) or StringName(model) in Boats.IDS: source = "human"
 	return {"version":VERSION, "source":source, "enabled":true, "decision_ticks":6,
 		"policy":"fixture", "usable_index":int(Loadouts.entry(StringName(model)).get("usable_index", -1))}
 

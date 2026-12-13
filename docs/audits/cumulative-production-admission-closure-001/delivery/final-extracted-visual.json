@@ -1,0 +1,29 @@
+{
+  "schema": "cybersand.cumulative-admission.independent-delivery-visual-readback.v1",
+  "artifact": 15842032665,
+  "observer_source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+  "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "reviewed_images": [
+    {
+      "path": "/workspace/scratch/b768da0f1685/c_windows_evidence/D3-independent-delivery-review/review/execution/cumulative-workbench-images/cumulative-mechanical-authoring.png",
+      "bytes": 88014,
+      "sha256": "3a4fac111f87dbd2abf8d4165a552b9594b648a3a0af8eba68d7cc63cfc0b3da"
+    },
+    {
+      "path": "/workspace/scratch/b768da0f1685/c_windows_evidence/D3-independent-delivery-review/review/execution/cumulative-workbench-images/cumulative-mechanical-fragments.png",
+      "bytes": 88031,
+      "sha256": "9facecb439ae6b5c3fe0098f0e2adde5bf26b403a39f886dae7b7f79b66a4e81"
+    }
+  ],
+  "observations": [
+    "Both original 1920x1080 screenshots show the ordinary Workbench toolbar and canvas, with Structures ON / Mechanics visible during the admitted mechanical specimen.",
+    "The ordinary Paint & save controls remain visible and Acid material identity12 is selected. Four Wood block locations and a selected outlined structural region are rendered inside the native boundary.",
+    "The visible authored-save status explicitly states that moving material, evolved chemistry and mechanical state are not captured and that Structures reopens off.",
+    "The later fragments image shows continued rendered body movement while the same ordinary controls remain available. Physical splitting and exact material custody are established by original executed predicates rather than screenshot appearance alone."
+  ],
+  "limitations": [
+    "Still images do not establish interaction latency or owner GPU performance.",
+    "Current-archive cold-start failure and mandatory full-regression/scientific/performance failures are retained separately."
+  ],
+  "physical_owner_acceptance": false
+}

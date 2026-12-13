@@ -1,0 +1,110 @@
+name: Foundation presentation isolated measurements
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/cumulative-foundation-performance-closure-002]
+    paths:
+      - '.github/workflows/foundation-presentation-002.yml'
+      - 'godot/shaders/**'
+      - 'godot/scripts/palette_presentation_cache.gd'
+      - 'godot/tests/probe_foundation_palette_hotpath.gd'
+      - 'godot/tests/probe_foundation_palette_prepass.gd'
+      - 'godot/tests/probe_foundation_emission_hotpath.gd'
+      - 'godot/tests/probe_foundation_palette_sampling.gd'
+      - 'godot/tests/probe_foundation_viewport_history.gd'
+      - 'tools/ci/probe_foundation_display_split.py'
+      - '.github/foundation-full-002-request.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundation-presentation-002-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  windows-palette:
+    name: Pinned Windows ordinary palette comparison
+    runs-on: windows-2022
+    timeout-minutes: 85
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve source text and allow repository paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact source and historical shader controls
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download pinned Godot 4.7 archive
+        timeout-minutes: 15
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Smoke then corrected candidate equality against original and F2
+        timeout-minutes: 30
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-palette \
+            --standalone-palette --candidate-palette
+      - name: Independently compare direct and cached first frames and steady draws
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-cache \
+            --cache-probe
+      - name: Preserve explicit sampling across previous and current palette transitions
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-sampling \
+            --sampling-probe
+      - name: Preserve exact emission output and live program behavior
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-emission \
+            --emission-probe
+      - name: Preserve current-draw vapour history through the palette cache
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-viewport-history \
+            --history-probe
+      - name: Retain actual measurements and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: foundation-palette-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/foundation-palette/
+            build/foundation-cache/
+            build/foundation-emission/
+            build/foundation-sampling/
+            build/foundation-viewport-history/
+          if-no-files-found: error
+          retention-days: 90

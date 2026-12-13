@@ -1,0 +1,187 @@
+{
+  "archives": {
+    "application": {
+      "archive_bytes": 51022762,
+      "archive_sha256": "dae073798c42f52667be4c9f38ca52448264e19c1a905e03d4dcd933b5b2a783",
+      "artifact_id": 15706041043,
+      "artifact_name": "megaflora-performance-001-linux-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part001",
+          "sha256": "fd526b7ace9e7106fda491ebfb3dbec157cce229d37afef7c1e77c7f6e557d09"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part002",
+          "sha256": "9c29346fcc592f0a6e59b0bd8db643ae6ad628aef1a63208277619bbe581fa3e"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part003",
+          "sha256": "7ac8f916c6a6058ef2467a0a938ccb36b5a4fa3752a91669bddd9ccb4d97f410"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part004",
+          "sha256": "a4e0e8a82e60853dfa4135280801339cbcceffa722f3637e04496e506001725d"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part005",
+          "sha256": "dd3a6ed328848c94a15c53dd9f01d92440efd28be904d15444f8951184c9f45f"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part006",
+          "sha256": "8d4d2ce7d4b3dd1b0cea7f425f3e185797f346df021cfa14904a24484e0b8721"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part007",
+          "sha256": "cccd3719aae67710d087231b4d8b8e272f0c02450fb4071fe8d5e3b82622ebdf"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part008",
+          "sha256": "48da9025b00550cdb49d37c412685cabb9a247e783c2d6d2fe30831be5b948b1"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part009",
+          "sha256": "c33639deb55ae0a3c6e9bf497acb8c74c111d1bd5bff36479f30ca3013ac7ae1"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part010",
+          "sha256": "5c2e63fd0ea49289f698b98f9258f1a90d1e84dd987b18ef460cdd0af96f655f"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part011",
+          "sha256": "c8f0a9495153062631cc1b9d7b3b15b7fb80f498c6e7114b3f38ef39d3a92d50"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part012",
+          "sha256": "e6422da04ad9f7588b1b8a4e96f9e20f2c5cfcd5322cabab03426fc69f23ea81"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part013",
+          "sha256": "8f21d450b14e8418fb0fef81e809277ed5f59a464cfdeadd95bc3d7f22acd8e7"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part014",
+          "sha256": "cef9a72a8eff062e04e9a27f5a8d92e806afa2dcb0c64e6d9410ff95199c0097"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part015",
+          "sha256": "2be689573cb74427ac4736bed29c3cdc244873de43baae4d7a5be06b4189ec59"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part016",
+          "sha256": "becc95a04c2003925974323874ad4c7c927ae5f2b223dbf5b228fcbea2b954b7"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part017",
+          "sha256": "7d8b8c0c1b078d24f562aa9d6fe442192c83f25de08a64f3e6c34dfdb854f39e"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part018",
+          "sha256": "ed0fbbf2d29848b830df280de385e1164a9996a1c24d78e68d20fb739cbbf1d4"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part019",
+          "sha256": "1b051c98f2a563ec3abf2bb57d05a43545984c78be2d653945945537ded60930"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part020",
+          "sha256": "777acc9ea10c17d5c0eccc0c4757459b3c1c3aec3574fdc2fef0c26086228f0a"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part021",
+          "sha256": "1411edd540102e927ff60c7a215c558f08343d2cec8acd46501b920de7d7ef5b"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part022",
+          "sha256": "262c554260717ab3ab02e7de48853d301040fe8413243af115050fcd0618aab7"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part023",
+          "sha256": "256666d2cb775b4f760595606e60640d96144a682c0fe31281f51f03c164d23e"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part024",
+          "sha256": "1dce5bc522f4a2ddc95e5dc553d064a7d63d30968aa14f8d7fa78198ca9af5da"
+        },
+        {
+          "bytes": 691114,
+          "path": "original-application-artifact.zip.part025",
+          "sha256": "84c95739c42a8d93c9e693bb8cf75bf09403c5b5a7db1e7055500e155665afe6"
+        }
+      ]
+    },
+    "legacy": {
+      "archive_bytes": 6392032,
+      "archive_sha256": "0a272ea93e780095617044d0ebed46c4fe712615c56dc14636d889b75d9e4ec1",
+      "artifact_id": 15701360473,
+      "artifact_name": "megaflora-performance-001-linux-legacy-botanical-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-legacy-artifact.zip.part001",
+          "sha256": "e365a077af33b6af19b4768e2491f9267378f3ce8fffbcec6707ccd58dc43b42"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-legacy-artifact.zip.part002",
+          "sha256": "4226cf7ec35b8dc7c82624bc1d8380e9da422e0e0a9e4854998601ff6ca03ff7"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-legacy-artifact.zip.part003",
+          "sha256": "6314bb2cd2a6cc07b8f70e68bf6b88e628460fed195e22d25d61170c54a2f1a5"
+        },
+        {
+          "bytes": 100576,
+          "path": "original-legacy-artifact.zip.part004",
+          "sha256": "73bbf4857c593f51d1bd194aee8d16aa1c79f1c7074e00beab5c7d9f3c831d10"
+        }
+      ]
+    },
+    "runtime": {
+      "archive_bytes": 2329169,
+      "archive_sha256": "dbf45d40b7c37a44d7e44044e660f7ca592fb439d6b4bf0cc4ede8eae3c232cc",
+      "artifact_id": 15700096071,
+      "artifact_name": "megaflora-performance-001-linux-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-runtime-artifact.zip.part001",
+          "sha256": "cef21770ca5423e5a154d59992b4d4b61dd043f540d1beffcb83d3d40156c995"
+        },
+        {
+          "bytes": 232017,
+          "path": "original-runtime-artifact.zip.part002",
+          "sha256": "23afa03a07e2003227915949a5eb83fb257654fb8bf437172a1ee6ad17ce7d6a"
+        }
+      ]
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "material-closure-003-original-desktop-zip-parts/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

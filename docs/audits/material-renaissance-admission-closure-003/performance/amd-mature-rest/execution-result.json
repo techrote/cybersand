@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "/home/runner/work/cybersand/cybersand/tools/megaflora_performance/timing.py",
+    "--control-ref",
+    "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "--candidate-ref",
+    "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "--compiler",
+    "g++-13",
+    "--case",
+    "botanical-rested-cut-recovery-2048x1024",
+    "--workers",
+    "1",
+    "2",
+    "4",
+    "6",
+    "--blocks",
+    "1",
+    "--captures",
+    "--output",
+    "evidence/matched"
+  ],
+  "source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "host_screen_sha256": "9b22e08449f2f7b7dc14203ad9cb1a52ce1dd05c9967efa62ebd910de4789314",
+  "status": "completed-original-population",
+  "ordinary_tail_requirement_claimed": false,
+  "physical_owner_acceptance": false,
+  "returncode": 0,
+  "wall_seconds": 1187.1906139500002,
+  "report_sha256": "10d7066949948c1dad4fe6c202017f3c686bf454a25edfd9086f628050d4f7d6"
+}

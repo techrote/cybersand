@@ -1,0 +1,195 @@
+{
+  "baseline_source": "4a2a0c978469ac1dff45cf0b848047ed44cd963f",
+  "selected_source": "0fc8029ba0b0b3def5fd0e0316d7cdba0761b2a6",
+  "qualification_source": "3600339e99279518b2978fd4ac5b05f10061fdbd",
+  "unchanged_native_core_files": 35,
+  "changed_production_native_inputs": [
+    "native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+    "native/include/cybersand/prepared_world.hpp"
+  ],
+  "scalar_builder_header_identical_except_capture_call": true,
+  "generic_two_pass_capture_identical": true,
+  "generic_capture_sha256": "295a79a2b45d1458bb9fe565caf435021bf7082aef86892697881f8ce6e848c4",
+  "new_header_sha256": {
+    "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde",
+    "native/include/cybersand/prepared_world.hpp": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311"
+  },
+  "world_layout_and_protected_native_sources_unchanged": true,
+  "selection": "one-pass prepared payload capture only; bulk installer and writer extraction are not selected",
+  "actual_readback": "every domain cell, stored authority, row-major stream, independently counted before returning digest",
+  "guards": "immutable PreparedSetup supplies header count; mismatch refuses; existing complete payload digest comparison remains",
+  "qualification_overlay": "unchanged A23b oracle harness and its opt-in build support, no production native overlay",
+  "principal_integration_checkpoint": "d9782280cdfc90e8e251c37a9374b012642b70cb",
+  "complete_native_subtree_equal_to_principal_checkpoint": true,
+  "test_sources_inventory_equal_to_principal_checkpoint": true,
+  "makefile_whole_file_equal_to_principal_checkpoint": false,
+  "principal_remote_source_object": "c673c1b5226ce1892cad4049785c518d6198b12f",
+  "build": {
+    "configuration": "local bounded-memory full Makefile native tests; fixture TUs O0/g0, identical normal core O2/g1, per-byte physical hash oracle throughout; no NDEBUG",
+    "test_flags": [
+      "-std=c++20",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-I/home/agent/mainline-build-a/capture-source/native/include",
+      "-O0",
+      "-g0",
+      "-DCYBERSAND_PHYSICAL_HASH_ORACLE"
+    ],
+    "compiler_gc_options": [
+      "--param",
+      "ggc-min-expand=1",
+      "--param",
+      "ggc-min-heapsize=4096"
+    ],
+    "core_objects": {
+      "world.o": "f7efbdb18aab7a744035718a602fc5c3394e03651edf2d7c7a8a31e147e4f542",
+      "material_rules.o": "c94e77c730214ae409eb0230ee7220493060a88388c17456ea4c923776126c54",
+      "scheduler_geometry.o": "b188b166f3e61ab57655f4ec9d98cf7928a371068348efbc8ca6a57c64adeca2",
+      "settled_world_discovery.o": "6b17c37bdcab1969f59750e397aff6d1a381e0d31a87408355c17d06ab0b6a83",
+      "render_snapshot.o": "69ec061d47e75f780255caf8004e95228042e343fa0ecd5177f754c00cf5ccf9",
+      "c_api.o": "c5ce605678fd716515c8ebc64d1ac605daf739eef126464e22625020bc5c2088"
+    },
+    "binary_sha256": "169f705397a1b5d6e9ef9243fa5876b8774bedc96b1bd344c10fd9d987a12d4b",
+    "elapsed_seconds": 246.15018691899968,
+    "test_units": 15,
+    "core_dependency_count": 53,
+    "compiler_peak_rss_kib": 334376
+  },
+  "isolated_execution": {
+    "source_commit": "3600339e99279518b2978fd4ac5b05f10061fdbd",
+    "build_manifest_sha256": "852902954e6be00fb5f4386d2b1a9b031ed12cfb07437638a6be3896b1227665",
+    "binary_sha256": "169f705397a1b5d6e9ef9243fa5876b8774bedc96b1bd344c10fd9d987a12d4b",
+    "configuration": "local bounded-memory full Makefile native tests; fixture TUs O0/g0, identical normal core O2/g1, per-byte physical hash oracle throughout; no NDEBUG",
+    "execution": "complete source-derived inventory in disjoint substring-filter processes; default allocator environment",
+    "expected_cases": 197,
+    "expected_processes": 191,
+    "complete": true,
+    "passed": false,
+    "elapsed_seconds": 135.24913497099988,
+    "process_peak_rss_kib": 941060,
+    "observed_unique_cases": 196,
+    "production_hashes_compared": 43592,
+    "failed_groups": 1
+  },
+  "failed_groups": [
+    {
+      "filter": "extended material families",
+      "expected": [
+        "extended material families"
+      ],
+      "observed": [],
+      "returncode": -9,
+      "passed": false,
+      "elapsed_seconds": 1.3679828589993122,
+      "production_hashes_compared": 0,
+      "log": "/home/agent/mainline-build-a/capture-only/isolated/000.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "attempts": [
+    {
+      "source_commit": "3600339e99279518b2978fd4ac5b05f10061fdbd",
+      "command": [
+        "/usr/bin/stdbuf",
+        "-oL",
+        "-eL",
+        "/home/agent/mainline-build-a/capture-only/full-bounded-tests"
+      ],
+      "configuration": "local bounded-memory full Makefile native tests; fixture TUs O0/g0, identical normal core O2/g1, per-byte physical hash oracle throughout; no NDEBUG",
+      "build_manifest_sha256": "852902954e6be00fb5f4386d2b1a9b031ed12cfb07437638a6be3896b1227665",
+      "binary_sha256": "169f705397a1b5d6e9ef9243fa5876b8774bedc96b1bd344c10fd9d987a12d4b",
+      "expected_cases_from_source": 197,
+      "complete": true,
+      "passed": false,
+      "returncode": -9,
+      "elapsed_seconds": 25.01804231300048,
+      "process_peak_rss_kib": 1248644,
+      "log_sha256": "5a759ce8d85cc86dcd3ebeaa0a3aeea9ec4885b64d55c4c57fd799ca95389307",
+      "pass_lines": 74,
+      "fail_lines": 0
+    },
+    {
+      "source_commit": "3600339e99279518b2978fd4ac5b05f10061fdbd",
+      "command": [
+        "/usr/bin/stdbuf",
+        "-oL",
+        "-eL",
+        "/home/agent/mainline-build-a/capture-only/full-bounded-tests"
+      ],
+      "configuration": "local bounded-memory full Makefile native tests; fixture TUs O0/g0, identical normal core O2/g1, per-byte physical hash oracle throughout; no NDEBUG",
+      "build_manifest_sha256": "852902954e6be00fb5f4386d2b1a9b031ed12cfb07437638a6be3896b1227665",
+      "binary_sha256": "169f705397a1b5d6e9ef9243fa5876b8774bedc96b1bd344c10fd9d987a12d4b",
+      "expected_cases_from_source": 197,
+      "allocator_environment": {
+        "MALLOC_ARENA_MAX": "2",
+        "MALLOC_TRIM_THRESHOLD_": "0"
+      },
+      "complete": true,
+      "passed": false,
+      "returncode": -9,
+      "elapsed_seconds": 24.885720922000473,
+      "process_peak_rss_kib": 1245704,
+      "log_sha256": "5a759ce8d85cc86dcd3ebeaa0a3aeea9ec4885b64d55c4c57fd799ca95389307",
+      "pass_lines": 74,
+      "fail_lines": 0
+    }
+  ],
+  "receipt_assertions": 91,
+  "sha256_parity": "x86_sha_extensions (dual-path parity)",
+  "unchanged_test_world_object": {
+    "original_sha256": "1cef30aafc5814c1f0b0bac6e88d49b97bcd5b6bb6d64262577cfc3b2ea0bf2b",
+    "selected_sha256": "1cef30aafc5814c1f0b0bac6e88d49b97bcd5b6bb6d64262577cfc3b2ea0bf2b"
+  },
+  "raw_evidence": {
+    "source-boundary-review.json": {
+      "path": "/home/agent/mainline-build-a/capture-only/source-boundary-review.json",
+      "sha256": "0099f48b3d06a97bc1e0124bb21a47fd8266597edfc5684c2950e5910a0b9051"
+    },
+    "full-bounded-build.json": {
+      "path": "/home/agent/mainline-build-a/capture-only/full-bounded-build.json",
+      "sha256": "852902954e6be00fb5f4386d2b1a9b031ed12cfb07437638a6be3896b1227665"
+    },
+    "isolated/results.json": {
+      "path": "/home/agent/mainline-build-a/capture-only/isolated/results.json",
+      "sha256": "3559ca6e28007c7e2e2474ee8f7bd96a1d20aab8ab8af8e890929ce220bf9491"
+    },
+    "full-bounded-run-attempt1.json": {
+      "path": "/home/agent/mainline-build-a/capture-only/full-bounded-run-attempt1.json",
+      "sha256": "761e191227aedd88448f08441565c98a10daeb8067bbde7a079b7bd952bdca48"
+    },
+    "full-bounded-run-attempt1.log": {
+      "path": "/home/agent/mainline-build-a/capture-only/full-bounded-run-attempt1.log",
+      "sha256": "5a759ce8d85cc86dcd3ebeaa0a3aeea9ec4885b64d55c4c57fd799ca95389307"
+    },
+    "full-bounded-run-attempt2.json": {
+      "path": "/home/agent/mainline-build-a/capture-only/full-bounded-run-attempt2.json",
+      "sha256": "a4dff1dea66e269e9195eafcb48cb2c3c7179e4bf1b530d3417f767d06c7704d"
+    },
+    "full-bounded-run-attempt2.log": {
+      "path": "/home/agent/mainline-build-a/capture-only/full-bounded-run-attempt2.log",
+      "sha256": "5a759ce8d85cc86dcd3ebeaa0a3aeea9ec4885b64d55c4c57fd799ca95389307"
+    },
+    "fixture-object-comparison.json": {
+      "path": "/home/agent/mainline-build-a/capture-only/fixture-object-comparison.json",
+      "sha256": "8589690e80d162262cca6954ccab674dd139cd4aef8a28cc092135c61d09f014"
+    },
+    "runner-initial-apparatus-refusal.json": {
+      "path": "/home/agent/mainline-build-a/capture-only/runner-initial-apparatus-refusal.json",
+      "sha256": "d9f339c865675b05dfa76c48da580fcc249211c2d073d452d4befce829deb8b7"
+    },
+    "build-capture-only.py": {
+      "path": "/home/agent/mainline-build-a/build-capture-only.py",
+      "sha256": "db88f6ff9474b73df2807e00ce3aca22cd132cd5b23276d00a4dabb8e899de13"
+    },
+    "run-capture-isolated.py": {
+      "path": "/home/agent/mainline-build-a/run-capture-isolated.py",
+      "sha256": "e2a80d9c26b6838ed1be18690ec45a4dbeef5328520b2340a65c52f79e70186d"
+    },
+    "normal-core-dependencies.json": {
+      "path": "/home/agent/mainline-build-a/normal-core-dependencies.json",
+      "sha256": "611cce691124443e6507eebd3c1cee22b806dde0a95952ed65db77c3f2ec5ef9"
+    }
+  },
+  "limitations": "196/197 selected cases completed; one unchanged fixture was resource-killed. All43592 physical hash comparisons completed with zero differences. Hosted monolithic qualification remains mandatory. No selected full-pass, release-performance, Windows or physical-owner claim."
+}

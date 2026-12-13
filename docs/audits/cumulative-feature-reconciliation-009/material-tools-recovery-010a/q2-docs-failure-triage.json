@@ -1,0 +1,99 @@
+{
+  "schema": "cybersand-010a-q2-docs-failure-triage-v1",
+  "source_commit": "9676e70e6c35315555765a4ef255e77e1a41eb7a",
+  "run_id": 48934619412,
+  "job_id": 150504901722,
+  "status": "FAIL",
+  "raw_log_bytes": 413683,
+  "raw_log_sha256": "d5ad10481cfe396f5b9f9e787e6bf4d260ecdad7243d99d896cb9cd60a416735",
+  "tests": 446,
+  "seconds": 1557.091,
+  "failures": 6,
+  "errors": 12,
+  "failed_controls": [
+    {
+      "test": "ERROR: test_combustible_state_is_a_real_burn_counter (test_reaction_effects.NativeReactionEffectsTests.test_combustible_state_is_a_real_burn_counter)",
+      "classification": "exact-endpoint-adapter-source-refusal"
+    },
+    {
+      "test": "ERROR: test_declared_first_state_endpoint_is_applied_from_reverse_source (test_reaction_effects.NativeReactionEffectsTests.test_declared_first_state_endpoint_is_applied_from_reverse_source)",
+      "classification": "exact-endpoint-adapter-source-refusal"
+    },
+    {
+      "test": "ERROR: test_keep_existing_retains_native_state_temperature_and_partial_quantity (test_reaction_effects.NativeReactionEffectsTests.test_keep_existing_retains_native_state_temperature_and_partial_quantity)",
+      "classification": "exact-endpoint-adapter-source-refusal"
+    },
+    {
+      "test": "ERROR: test_selected_same_value_effect_uses_bounded_sleep_wake_without_fake_motion (test_reaction_effects.NativeReactionEffectsTests.test_selected_same_value_effect_uses_bounded_sleep_wake_without_fake_motion)",
+      "classification": "exact-endpoint-adapter-source-refusal"
+    },
+    {
+      "test": "ERROR: test_set_state_reaches_native_charge_consumer_and_survives_persistence (test_reaction_effects.NativeReactionEffectsTests.test_set_state_reaches_native_charge_consumer_and_survives_persistence)",
+      "classification": "exact-endpoint-adapter-source-refusal"
+    },
+    {
+      "test": "ERROR: test_shared_world_adapter_changes_one_pair_block_for_both_dispatchers (test_reaction_effects.ReactionEffectsValidationTests.test_shared_world_adapter_changes_one_pair_block_for_both_dispatchers)",
+      "classification": "exact-endpoint-adapter-source-refusal"
+    },
+    {
+      "test": "ERROR: test_density_changes_movement_and_exports_replayable_sources (test_world_candidate.NativeWorldCandidateTests.test_density_changes_movement_and_exports_replayable_sources)",
+      "classification": "native-strict-range-loop"
+    },
+    {
+      "test": "ERROR: test_last_megaflora_identity_reaches_real_native_world_probe (test_world_candidate.NativeWorldCandidateTests.test_last_megaflora_identity_reaches_real_native_world_probe)",
+      "classification": "native-strict-range-loop"
+    },
+    {
+      "test": "ERROR: test_pair_products_are_applied_by_world_with_quantity_accounting (test_world_candidate.NativeWorldCandidateTests.test_pair_products_are_applied_by_world_with_quantity_accounting)",
+      "classification": "native-strict-range-loop"
+    },
+    {
+      "test": "ERROR: test_short_static_persistence_uses_complete_physical_owner (test_world_candidate.NativeWorldCandidateTests.test_short_static_persistence_uses_complete_physical_owner)",
+      "classification": "native-strict-range-loop"
+    },
+    {
+      "test": "ERROR: test_unchanged_tables_match_untouched_world (test_world_candidate.NativeWorldCandidateTests.test_unchanged_tables_match_untouched_world)",
+      "classification": "native-strict-range-loop"
+    },
+    {
+      "test": "ERROR: test_extended_effect_staging_is_explicit_and_reference_stays_original (test_world_candidate.WorldCandidateAdmissionTests.test_extended_effect_staging_is_explicit_and_reference_stays_original)",
+      "classification": "exact-endpoint-adapter-source-refusal"
+    },
+    {
+      "test": "FAIL: test_botanical_cache_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_botanical_cache_change_after_validation_before_toolchain_cannot_be_qualified)",
+      "classification": "copied-custody-fixture-rejected-before-toolchain"
+    },
+    {
+      "test": "FAIL: test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified) (fragment='native/src/world_base_kernels.inc')",
+      "classification": "copied-custody-fixture-rejected-before-toolchain"
+    },
+    {
+      "test": "FAIL: test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified) (fragment='native/src/world_pair_reaction.inc')",
+      "classification": "copied-custody-fixture-rejected-before-toolchain"
+    },
+    {
+      "test": "FAIL: test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified) (fragment='native/src/world_rule_prelude.inc')",
+      "classification": "copied-custody-fixture-rejected-before-toolchain"
+    },
+    {
+      "test": "FAIL: test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified) (fragment='native/src/world_water_rule.inc')",
+      "classification": "copied-custody-fixture-rejected-before-toolchain"
+    },
+    {
+      "test": "FAIL: test_source_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_source_change_after_validation_before_toolchain_cannot_be_qualified)",
+      "classification": "copied-custody-fixture-rejected-before-toolchain"
+    }
+  ],
+  "count_by_classification": {
+    "copied-custody-fixture-rejected-before-toolchain": 6,
+    "exact-endpoint-adapter-source-refusal": 7,
+    "native-strict-range-loop": 5
+  },
+  "minimum_corrections_proposed": {
+    "native-strict-range-loop": "A owns changing exactly two range structured bindings to const auto& and genuine new native producers/source reconciliation. Retain warnings and flags.",
+    "exact-endpoint-adapter-source-refusal": "Retain original paired fragment pins and explicitly review existing 009 absorption/quench fragment tuple from a7de13f81f6663a246010b802200387a88931887, already source-admitted in 009. Mixed/drifted tuples must still refuse; retain all unique include/legacy block/caller anchors. No native fragment replacement.",
+    "copied-custody-fixture-rejected-before-toolchain": "Include both exact admitted M5 capability reader files in lab.SOURCE_FILES so copied validation reaches intended race and both source hashes participate in before/after custody. Original test predicates remain unchanged."
+  },
+  "source_edits_at_triage": false,
+  "scope": "Actual complete Q2 material unittest failure, separate from prior source-admission PASS. No reset of historical hashes, no weakened warning flags or negative controls, no native qualification inferred."
+}

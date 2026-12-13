@@ -1,0 +1,19 @@
+{
+  "schema": "cybersand.m5.actual-package-contract-fixture.v1",
+  "workflow_run_id": 47541022004,
+  "artifact_id": 15942908656,
+  "artifact_sha256": "36d2816a28e3223bb6b32d9215698358d2b64d4812494bfd965996f9519a1c77",
+  "member": "windows-original-compact-rest/original-compact-rest-campaign.json",
+  "report_bytes": 2286,
+  "report_sha256": "dff2c646afc2dc122fb172ea2fd1f3b64fb84e357e8e568330f6c4fda8748944",
+  "report_normalized_sha256": "9f6811f370a6290ab2c8efa862e0a34476a8b424cc335ade810e117428c4fe84",
+  "identity": {
+    "commit": "94de261f2f44d287f3f4f984d6c8b7986ba6dd93",
+    "tree": "0acc14a2ef97536394365b2a4ce85704ee246cd6"
+  },
+  "qualification": {
+    "native_runtime_sha256": "0c4045672d212fe772044e079c57b28d03950111d1ea9018185fce7ad5fdcaa1",
+    "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+  },
+  "scope": "Exact actual R2 producer report retained as a package-consumer regression fixture. COMPLETED records execution completion; acceptance remains false and physical equivalence inconclusive. This does not qualify any later runtime."
+}

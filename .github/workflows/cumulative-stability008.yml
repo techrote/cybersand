@@ -1,0 +1,136 @@
+name: CyberSand 008 cumulative stability portable
+on:
+  push:
+    branches: [integration/cumulative-stability-and-merge-closure-008]
+    paths:
+      - .github/workflows/cumulative-stability008.yml
+      - .github/stability008-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: stability008-portable-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  native-capacity:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/cumulative-stability-and-merge-closure-008'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact native and apparatus source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            native
+            tools/admission_003/stability008
+      - name: Reproduce the owner boundary and sustained exact C2048 at one four and six workers
+        run: |
+          python3 tools/admission_003/stability008/test_read_campaign.py
+          python3 tools/admission_003/stability008/native_regression.py --repo . --output build/stability008-native --compiler g++-13 --workers 1,4,6 --ticks 900
+      - name: Preserve original pressure construction and CYPS contract controls
+        if: always()
+        run: |
+          mkdir -p build/stability008-native
+          g++-13 -std=c++20 -O2 -DNDEBUG -pthread -DCYBERSAND_PRESSURE_SETUP_CAPACITY_STANDALONE -Inative/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/tests/test_pressure_setup_capacity.cpp -o build/stability008-native/pressure-setup-capacity
+          build/stability008-native/pressure-setup-capacity > build/stability008-native/pressure-setup-capacity.log
+          cat build/stability008-native/pressure-setup-capacity.log
+      - name: Retain complete native observations including historical failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand008-native-evidence-${{ github.run_id }}
+          path: |
+            build/stability008-native/*.json
+            build/stability008-native/*.jsonl
+            build/stability008-native/*.log
+            build/stability008-native/*.txt
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
+  portable:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/cumulative-stability-and-merge-closure-008'
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Preserve Windows source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out exact application and existing delivery infrastructure
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            .github
+            godot
+            native
+            examples/worldgen
+            materials/catalogue/generated
+            third_party
+            tools/ci
+            tools/toolchains
+            tools/rapier_production
+            tools/cumulative_runtime_preflight
+            tools/admission_003/performance_purge_007
+            tools/admission_003/stability008
+      - name: Set up retained Python runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check provider policy and helper syntax
+        shell: pwsh
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          python -m py_compile tools/admission_003/stability008/package_windows.py tools/admission_003/stability008/qualify_windows.py tools/admission_003/stability008/read_campaign.py
+          if ($LASTEXITCODE -ne 0) { throw 'Helper syntax failed' }
+      - name: Build authenticated cumulative portable
+        timeout-minutes: 15
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/admission_003/stability008/package_windows.py --repo . --output build/stability008
+          if ($LASTEXITCODE -ne 0) { throw 'Source-matched portable construction failed' }
+      - name: Execute actual fresh extracted Windows package and independent fixtures
+        timeout-minutes: 60
+        shell: pwsh
+        run: |
+          python tools/admission_003/stability008/qualify_windows.py --construction build/stability008
+          if ($LASTEXITCODE -ne 0) { throw 'Actual portable functional qualification failed; retain all independent evidence' }
+      - name: Retain complete construction and Windows observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand008-functional-evidence-${{ github.run_id }}
+          path: |
+            build/stability008/receipts/
+            build/stability008/qualification/
+            build/stability008/fresh-extracted/results/
+            build/stability008/fresh-extracted/logs/
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
+      - name: Retain exact evaluator and qualification disposition
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-008-Cumulative-Stability-Windows-${{ github.run_id }}
+          path: build/stability008/product/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 90

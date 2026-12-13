@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "GCC14.2 Linux development only; not pinned hosted qualification or physical Windows acceptance.",
+  "tested_source_commit": "240d56ff07b2a0a57d237ce60183d6eb2123a212",
+  "source_inputs_match_current_head": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "all125_native_adapter_inputs_unchanged": true,
+  "normal": {
+    "status": "passed",
+    "suites": 6,
+    "receipt": "normal/run/native-execution.json"
+  },
+  "asan_ubsan_without_leaks": {
+    "status": "passed-without-leak-qualification",
+    "suites": 6,
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "receipt": "asan-ubsan-no-leak/run/partial-sanitizer-execution.json"
+  },
+  "inherited_required_leak_enabled": {
+    "status": "failed-environment-blocked",
+    "first_suite": "test_material_renaissance_quality",
+    "exit_code": 1,
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "exact_diagnostic": [
+      "==5==LeakSanitizer: checking for leaks==10==Could not attach to thread 5 (errno 1).",
+      "==10==Failed suspending threads.",
+      "==5==LeakSanitizer has encountered a fatal error.",
+      "==5==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+    ],
+    "receipt": "required-leak/run/native-execution.json",
+    "acceptance_gate_unchanged": true,
+    "locally_qualified": false
+  },
+  "test_or_runtime_edits": [],
+  "reported_assertions_excluding_unreported_quality_count": 11891,
+  "binary_archival": {
+    "receipt": "sanitizers/build/binary-lossless-consolidation.json",
+    "authenticated_binaries": 6,
+    "original_sha256_reconstructed_and_verified": true,
+    "bytes_reclaimed": 267583205
+  },
+  "optional_compilation_stopped": true
+}

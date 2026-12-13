@@ -1,0 +1,173 @@
+{
+  "schema": "cybersand.foundation.integration.v2",
+  "mission": "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002",
+  "selected_checkpoint": "P5 startup publication and isolated palette smoke",
+  "disposition": "Experimental / Draft / HOLD",
+  "principal_mandate_complete": false,
+  "physical_owner_acceptance": false,
+  "recorded_utc": "2026-12-06T11:05:00Z",
+  "source_identity": "This file is part of the selected source; authoritative exact source commit and tree are the Git commit containing it and each workflow github.sha. Comparison anchors below never qualify a different source.",
+  "application_parent": {
+    "commit": "d00f03f8bfa3d4990d19ee26f94a0b34847c9795",
+    "tree": "18008ae1b16e076680704c794e6f30caf94fa920",
+    "run": 47638148055
+  },
+  "prior_selected": {
+    "commit": "72cbe312f2dbb7b979719e94571031677084a03c",
+    "tree": "20031bcbbbc5c121ded42e81a6935e904ae58772",
+    "run": 47630455193,
+    "original_unique_jobs": 104,
+    "success": 96,
+    "failure": 5,
+    "skipped": 3,
+    "full_cumulative_qualification_passed": false
+  },
+  "changes": [
+    "Preserve Q ordinary presentation cache, immutable particle sampling classification, explicit non-mip LOD, exact zero-emission endpoint fast paths and current-frame vapour dependency order.",
+    "Delay graphical startup world material submission until requested world generation is installed; report readiness only after that generation actually returns from drawing. Preserve visible input/layout and provide a startup status label.",
+    "Run each palette diagnostic smoke arm in its own fresh process/profile under the unchanged individual 180-second limit, followed by the complete original 14-case/1200-second proof. No pixel predicate is relaxed."
+  ],
+  "source_inputs_sha256": {
+    "godot/shaders/material_palette.gdshader": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f",
+    "godot/tests/probe_foundation_palette_hotpath.gd": "50b04ba6c25e73901bd4dbcbaf7d9194799fccb8880c790331a04e1ea14a0a1d",
+    "tools/ci/probe_foundation_display_split.py": "74e34bb8362686d2f1335a5fc48e0770dd5bcb97a812238d0193bbb6ce2ee1b6",
+    "native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+    "godot/scripts/main.gd": "a516fd6333920f6f68829f0af493d4947dd42d4d8da6e0857c7e51c35f207bbf",
+    "godot/scripts/palette_presentation_cache.gd": "1d50c661d8119fcf643394b979b2fe42e7fdaf8e6bdc2868fc49d024e6667e5d",
+    "godot/shaders/material_emission.gdshader": "6ad5101682fa0aa7ca6586c36422c7a8dfeaa72a4b49013049fa873a5d71f581"
+  },
+  "preserved_contracts": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "rectangle_cap": 32768,
+    "architecture_route_watchdog_seconds": 180,
+    "water_case_watchdog_seconds": 1200,
+    "mature_case_watchdog_seconds": 1200,
+    "portable_cold_watchdog_seconds": 90,
+    "archive_main_initializes_watchdog_seconds": 60,
+    "native_material_ids_storage_save_laws": "unchanged by P5",
+    "runtime_pointer_promotion": false
+  },
+  "original_population_disposition": {
+    "architecture": "Original Windows population passed three independent exact-Q repetitions; original Linux passed. Final-source repetition requested.",
+    "water": "Original Windows and Linux Water composition passed at Q, including literal paused 280-frame and 2056-history witnesses. Final-source repetition requested.",
+    "mature": "Windows P4 focused original population passed 1884 checks in 1158.388 seconds. Q local Linux passed 1884 checks in 887.566 seconds. Exact-Q hosted Windows and Linux full populations timed out at 1200 seconds; no complete cumulative admission.",
+    "retained_water": "Q full Windows shard 2 failed original 90-second startup. Startup source d00f passed original 45 checks including actual graphical probes; final-source repetition requested.",
+    "aggregates": "Q both original aggregate custody jobs failed through genuine prerequisites; not bypassed.",
+    "skips": "Three original skips retained: two ready-validation scopes require ready_for_review event; optional physical-actor-stress dispatch input was not requested."
+  },
+  "startup_parent_evidence": {
+    "fresh_native_windows_linux": "PASS",
+    "application_registries_windows_linux": "PASS 99 cases each with independent raw-log validation",
+    "original_retained_water": "PASS 45, job 146048639926",
+    "evaluator_assembly": "PASS, artifact 15984250343",
+    "cold_90_second_portable": "PASS job 146054641209; full receipt audit pending at manifest freeze",
+    "independent_archive_review": "FAILED job146054641119: original 60-second Workbench smoke passed; separate fresh no-argument owner Workbench missed original 90-second READY/WM_CLOSE deadline after installed-gen2 first draw blocked72.625seconds.",
+    "extracted_99_registry": "running at manifest freeze",
+    "portable_fully_qualified": false,
+    "evaluator_archive_sha256": "f53516bfd5f5786f8af4533b824003e9d7e01d4a86f94a15b6daf7a949beea34"
+  },
+  "not_selected": [
+    {
+      "source": "7700d421bca977d2a78cca529e46be9558b7f9d8",
+      "experiment": "full previous-material side passes",
+      "visual": "Windows 106 cases and local populations passed bounded contract",
+      "performance": "Rejected V1: natural Windows architecture 35.323 to 95.068 ms, water 92.975 to 141.0225, botany 50.0765 to 121.9345 at endpoint. Cost successor remains isolated."
+    },
+    {
+      "source": "40faccdbb693c2e08de97c468a9d4b67b62735b9",
+      "experiment": "live uniform Air LUT certificate",
+      "visual": "44 Windows first/steady byte-exact cases; live in-place edits and fallback",
+      "performance": "1152 natural direct-shader draws: neighbour median 96.981 to 95.4385 ms, catalogue 214.948 to 216.277. Small mixed result, not adopted."
+    },
+    {
+      "source": "a7c21de515c2f8505e0d6106ba52a1b6d50fcf5b",
+      "experiment": "defer sole nonblocking paused Step observation",
+      "result": "128 exact native acknowledgements and corresponding actual material draws passed, but every Step still required three draw intervals. No demonstrated causal pacing gain."
+    },
+    {
+      "source": "2e973a40b61e828e33370745ca9b26844ddfba44",
+      "experiment": "phase-corrected emission prefilter",
+      "result": "Full proof failed six existing bounds; no bound relaxation or selection."
+    }
+  ],
+  "known_open_gates": [
+    "Final-source complete original 104-job campaign and both aggregate custody jobs.",
+    "Robust hosted original mature Windows and Linux success within unchanged 1200-second cases.",
+    "Complete ordinary ANGLE previous/current finish semantics at acceptable performance; selected source retains inherited bounded previous finish.",
+    "Robust original 90-second cold/no-argument owner readiness, archive review and complete source-matched portable delivery; startup-parent 60-second smoke passed but separate no-argument 90-second case failed.",
+    "Sustained owner-platform median and tail performance; physical owner evaluation outstanding."
+  ],
+  "donor_boundaries": {
+    "958": "F4 authenticated cd72696cf560958e88d12083ad8349548fe56699 retained as comparison anchor.",
+    "932": "Cumulative liquid foundation compatibility retained; no new liquid law imported.",
+    "957": "Source-build, custody and packaging apparatus reused with exact workflow/source identities.",
+    "956": "Presentation overlap reviewed; experimental mechanical changes not imported.",
+    "960": "Botanical programme overlap reviewed; no unqualified botanical implementation imported.",
+    "948": "Shared presentation contract reviewed; no ObjectShard or adaptive publication experiments imported."
+  },
+  "independent_review_index": [
+    {
+      "name": "p4q-full-original-failures-independent-review-v2.json",
+      "bytes": 20505,
+      "sha256": "9d5af0fbe962387e20ad9e722a186d74613acf7dbf1c45d50e77da27571abc2b"
+    },
+    {
+      "name": "p4q-full-linux-independent-review.json",
+      "bytes": 6920,
+      "sha256": "c2aa9731fa50d55df2e7bc7abbbcad58257d89a7a1ef7f5760d9b4bf58629299"
+    },
+    {
+      "name": "p4q-linux-originals-independent-review.json",
+      "bytes": 7617,
+      "sha256": "b3df3c4065b816762b02ba3b9bdc091a96b1e5d7f5a8b2321cfcd26de7d350f0"
+    },
+    {
+      "name": "historical-main-selected-pinned-independent-review.json",
+      "bytes": 21969,
+      "sha256": "c8b0308b9874af4c1bcd43ae0b082ca362d5ff338d4d065bb34eebbdc37bc9e1"
+    },
+    {
+      "name": "p4q-windows-focused-independent-review.json",
+      "bytes": 24201,
+      "sha256": "750aaf310802159a18ee5140b0dc19de8860bf0afdf2cbee2a090c45f3f3f122"
+    },
+    {
+      "name": "p4q-portable-independent-review.json",
+      "bytes": 25115,
+      "sha256": "17263987ad3ffbc6f480f04e5ade97c9106edc322af13f1119a93d33abf2a1ca"
+    },
+    {
+      "name": "startup-retained-water-independent-review.json",
+      "bytes": 8286,
+      "sha256": "0034489fc6c7d26d043591852df498f0411b7046d3faba29797527326abda931"
+    },
+    {
+      "name": "startup-source-native-independent-review.json",
+      "bytes": 3539,
+      "sha256": "61a2de6fd781b281fc920b4cbe968af9161ae2d23dea74be279a04206ae4acd7"
+    },
+    {
+      "name": "startup-runtime-registries-independent-review.json",
+      "bytes": 71328,
+      "sha256": "b91e05772b989ce7356d147c510cc4a622fb3d8f6857756fbb6f31bc4dcfa839"
+    },
+    {
+      "name": "full-history-windows-visual-independent-review.json",
+      "bytes": 5635,
+      "sha256": "c938999f7db3422a9384130b54c311a35a803e1f532dde9493882abe2735c9c7"
+    },
+    {
+      "name": "air-prefetch-windows-independent-review.json",
+      "bytes": 2086,
+      "sha256": "9684644d3a3cefea3b93e1000e086b8b718ea36542bb1c472465b8b18eaaf870"
+    }
+  ],
+  "external_raw_evidence": {
+    "file": "cybersand-foundation-specialist-b-evidence-2026-12-06.zip",
+    "sha256": "77994561bc3a47538d2c4221d6722f9ea46cb385d79a25cda6c0ac0ba9aad0a2",
+    "bytes": 12223108,
+    "manifest_hashed_files": 326
+  },
+  "performance_scope": "Hosted Windows ANGLE/WARP and local llvmpipe only. No owner FPS claim; no ratio between unmatched F3/F4 hosts or differently defined measurements. Active historical arms share starts and draw counts but native evolution diverges; paused comparison is cleaner."
+}

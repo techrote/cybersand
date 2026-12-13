@@ -1,0 +1,666 @@
+{
+  "base_source_commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+  "bounds": {
+    "all14_pass_numeric_bound": true,
+    "all14_scene_edit_counts": {
+      "density-sorter": 43,
+      "industrial-loop": 82,
+      "material-industrial-bench": 129,
+      "material-living-terrarium": 162,
+      "material-mixed-playground": 159,
+      "material-programmable-garden": 100,
+      "mr002-boundary-atelier": 40,
+      "mr002-capillary-orchard": 486,
+      "mr002-crystal-garden": 83,
+      "mr002-foam-foundry": 77,
+      "mr002-nutrient-conservatory": 46,
+      "mr002-remembering-arbor": 38,
+      "reaction-contact": 27,
+      "viscosity-channel": 54
+    },
+    "legacy_counts_source": "authenticated first hosted native ordinary-demo receipts; successor counts from exact JSON",
+    "maximum_exclusive": 512,
+    "minimum_exclusive": 10,
+    "test_sha256": "f52e0616ce217506fd4242aeb6526fdfc540ee50ea077df814b20829fef150b6",
+    "test_unchanged": true
+  },
+  "coalescing_analysis": {
+    "incompatible_pairs_independently_checked": 355746,
+    "positive_rectangle_lower_bound": 844,
+    "scope": "Each pair spans at least one non-Felt cell; equivalent positive same-material rectangle coalescing needs at least844 Felt rectangles. This is not a lower bound on arbitrary overpainting programs.",
+    "witness_coordinates_sha256": "ea43fa00c197c041313a3ee6052c2f7e68d7382e07a6226f015029e92cd8171f"
+  },
+  "diagnostic_raster": {
+    "file": "orchard-before-after.png",
+    "kind": "static material-ID illustration; not a Godot framebuffer",
+    "sha256": "353562d3b6ac041705be4ec27ba47620d045f2773c4908ca525b23830430eb55"
+  },
+  "geometry": {
+    "changed_cells": 816,
+    "changed_pairs": {
+      "162\u21920": 816
+    },
+    "cut_all_empty": true,
+    "directed_upward": [
+      {
+        "center": 95,
+        "endpoints": [
+          {
+            "base": 160,
+            "side": -1,
+            "terminal_cells": [
+              [
+                58,
+                124
+              ],
+              [
+                59,
+                124
+              ],
+              [
+                58,
+                125
+              ],
+              [
+                59,
+                125
+              ]
+            ],
+            "upward_reachable": false
+          },
+          {
+            "base": 160,
+            "side": 1,
+            "terminal_cells": [
+              [
+                132,
+                124
+              ],
+              [
+                133,
+                124
+              ],
+              [
+                132,
+                125
+              ],
+              [
+                133,
+                125
+              ]
+            ],
+            "upward_reachable": false
+          },
+          {
+            "base": 224,
+            "side": -1,
+            "terminal_cells": [
+              [
+                58,
+                188
+              ],
+              [
+                59,
+                188
+              ],
+              [
+                58,
+                189
+              ],
+              [
+                59,
+                189
+              ]
+            ],
+            "upward_reachable": false
+          },
+          {
+            "base": 224,
+            "side": 1,
+            "terminal_cells": [
+              [
+                132,
+                188
+              ],
+              [
+                133,
+                188
+              ],
+              [
+                132,
+                189
+              ],
+              [
+                133,
+                189
+              ]
+            ],
+            "upward_reachable": false
+          },
+          {
+            "base": 288,
+            "side": -1,
+            "terminal_cells": [
+              [
+                58,
+                252
+              ],
+              [
+                59,
+                252
+              ],
+              [
+                58,
+                253
+              ],
+              [
+                59,
+                253
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 288,
+            "side": 1,
+            "terminal_cells": [
+              [
+                132,
+                252
+              ],
+              [
+                133,
+                252
+              ],
+              [
+                132,
+                253
+              ],
+              [
+                133,
+                253
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 352,
+            "side": -1,
+            "terminal_cells": [
+              [
+                58,
+                316
+              ],
+              [
+                59,
+                316
+              ],
+              [
+                58,
+                317
+              ],
+              [
+                59,
+                317
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 352,
+            "side": 1,
+            "terminal_cells": [
+              [
+                132,
+                316
+              ],
+              [
+                133,
+                316
+              ],
+              [
+                132,
+                317
+              ],
+              [
+                133,
+                317
+              ]
+            ],
+            "upward_reachable": true
+          }
+        ],
+        "reachable_cells": 704,
+        "top_reachable": false
+      },
+      {
+        "center": 255,
+        "endpoints": [
+          {
+            "base": 160,
+            "side": -1,
+            "terminal_cells": [
+              [
+                218,
+                124
+              ],
+              [
+                219,
+                124
+              ],
+              [
+                218,
+                125
+              ],
+              [
+                219,
+                125
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 160,
+            "side": 1,
+            "terminal_cells": [
+              [
+                292,
+                124
+              ],
+              [
+                293,
+                124
+              ],
+              [
+                292,
+                125
+              ],
+              [
+                293,
+                125
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 224,
+            "side": -1,
+            "terminal_cells": [
+              [
+                218,
+                188
+              ],
+              [
+                219,
+                188
+              ],
+              [
+                218,
+                189
+              ],
+              [
+                219,
+                189
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 224,
+            "side": 1,
+            "terminal_cells": [
+              [
+                292,
+                188
+              ],
+              [
+                293,
+                188
+              ],
+              [
+                292,
+                189
+              ],
+              [
+                293,
+                189
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 288,
+            "side": -1,
+            "terminal_cells": [
+              [
+                218,
+                252
+              ],
+              [
+                219,
+                252
+              ],
+              [
+                218,
+                253
+              ],
+              [
+                219,
+                253
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 288,
+            "side": 1,
+            "terminal_cells": [
+              [
+                292,
+                252
+              ],
+              [
+                293,
+                252
+              ],
+              [
+                292,
+                253
+              ],
+              [
+                293,
+                253
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 352,
+            "side": -1,
+            "terminal_cells": [
+              [
+                218,
+                316
+              ],
+              [
+                219,
+                316
+              ],
+              [
+                218,
+                317
+              ],
+              [
+                219,
+                317
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 352,
+            "side": 1,
+            "terminal_cells": [
+              [
+                292,
+                316
+              ],
+              [
+                293,
+                316
+              ],
+              [
+                292,
+                317
+              ],
+              [
+                293,
+                317
+              ]
+            ],
+            "upward_reachable": true
+          }
+        ],
+        "reachable_cells": 1414,
+        "top_reachable": true
+      },
+      {
+        "center": 415,
+        "endpoints": [
+          {
+            "base": 160,
+            "side": -1,
+            "terminal_cells": [
+              [
+                378,
+                124
+              ],
+              [
+                379,
+                124
+              ],
+              [
+                378,
+                125
+              ],
+              [
+                379,
+                125
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 160,
+            "side": 1,
+            "terminal_cells": [
+              [
+                452,
+                124
+              ],
+              [
+                453,
+                124
+              ],
+              [
+                452,
+                125
+              ],
+              [
+                453,
+                125
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 224,
+            "side": -1,
+            "terminal_cells": [
+              [
+                378,
+                188
+              ],
+              [
+                379,
+                188
+              ],
+              [
+                378,
+                189
+              ],
+              [
+                379,
+                189
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 224,
+            "side": 1,
+            "terminal_cells": [
+              [
+                452,
+                188
+              ],
+              [
+                453,
+                188
+              ],
+              [
+                452,
+                189
+              ],
+              [
+                453,
+                189
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 288,
+            "side": -1,
+            "terminal_cells": [
+              [
+                378,
+                252
+              ],
+              [
+                379,
+                252
+              ],
+              [
+                378,
+                253
+              ],
+              [
+                379,
+                253
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 288,
+            "side": 1,
+            "terminal_cells": [
+              [
+                452,
+                252
+              ],
+              [
+                453,
+                252
+              ],
+              [
+                452,
+                253
+              ],
+              [
+                453,
+                253
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 352,
+            "side": -1,
+            "terminal_cells": [
+              [
+                378,
+                316
+              ],
+              [
+                379,
+                316
+              ],
+              [
+                378,
+                317
+              ],
+              [
+                379,
+                317
+              ]
+            ],
+            "upward_reachable": true
+          },
+          {
+            "base": 352,
+            "side": 1,
+            "terminal_cells": [
+              [
+                452,
+                316
+              ],
+              [
+                453,
+                316
+              ],
+              [
+                452,
+                317
+              ],
+              [
+                453,
+                317
+              ]
+            ],
+            "upward_reachable": true
+          }
+        ],
+        "reachable_cells": 1414,
+        "top_reachable": true
+      }
+    ],
+    "new_edits": 486,
+    "new_material_counts": {
+      "0": 224649,
+      "16": 20320,
+      "162": 4656,
+      "62": 7872,
+      "71": 2949,
+      "77": 1180,
+      "78": 220,
+      "79": 298
+    },
+    "old_edits": 894,
+    "old_material_counts": {
+      "0": 223833,
+      "16": 20320,
+      "162": 5472,
+      "62": 7872,
+      "71": 2949,
+      "77": 1180,
+      "78": 220,
+      "79": 298
+    },
+    "same_metadata": true
+  },
+  "initialization": {
+    "authoring_normalization": "workbench_setup.gd rectangles() rasterizes all edits in Godot, then emits sorted nonoverlapping row runs before native installation. Equivalent final fields therefore yield identical native preparation input; authoring rectangle order itself does not reach native initialization.",
+    "native_default_rule": "World::set_with_quantity_kind uses Chunk::Cell::for_material on a real material transition; no simulation tick is inserted during authored preparation. This revision changes816 initial Felt cells to Empty and leaves other authored cells unchanged; it makes no exact-native-state or continuation equivalence claim.",
+    "runtime_qualification": "New hosted qualification required for this revised source/recipe. Earlier14-demo, cost and graphical receipts remain original-source historical evidence."
+  },
+  "original": {
+    "bytes": 56810,
+    "edits": 894,
+    "git_blob": "4e4403d4b19a036fe7eef4d4ec648f72fa0e2545",
+    "material_field_sha256": "1982b0b636da9f255841cc929eb8d31cd48931aec2fb3ae3bb443b5077ea6a61",
+    "sha256": "891c74aa6f580cd76a9f50cafc27f573c148ba73865fb66fdddab0bcfe3c42d6"
+  },
+  "path": "godot/data/material_renaissance002/artistic/mr002-capillary-orchard.json",
+  "revised": {
+    "bytes": 31178,
+    "edits": 486,
+    "git_blob": "a65768f62d7f784e09b06ef1c38d4586bf1a76de",
+    "material_field_sha256": "4ce885faeb6cf37df6958070d254e952358c372a65d40d5ad11fcb01149be909",
+    "sha256": "3755656160a1abc152635b41ea1fe73099d8825e346e999393949dae92dc8d4d"
+  },
+  "revision": "Keep branch step1 and even steps2,4,...36:19 original2x2 squares per branch,24 branches; retain every nonbranch edit in its original order. This is a disclosed geometry refinement, not exact-field compaction.",
+  "schema": "cybersand.material-renaissance-002.orchard-bound-refinement",
+  "schema_version": 1
+}

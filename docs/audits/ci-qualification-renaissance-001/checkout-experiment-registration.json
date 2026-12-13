@@ -1,0 +1,225 @@
+{
+  "archive_exclusions": [
+    {
+      "bytes": 10420224,
+      "git_blob": "3e3d3ebaad002799bf5828a5ba2b253a97c8493c",
+      "path": "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "5f025eaf10545fed7d77a9ba74f0acad67891631",
+      "path": "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001"
+    },
+    {
+      "bytes": 4750346,
+      "git_blob": "a1d263728449a03cdf6bb078b7d7220fa3ea9c43",
+      "path": "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "0d078a3c6a0dc05c544a07d76010a2338d6fe357",
+      "path": "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "344905762bde1676253d887086e8af4f55c16f5f",
+      "path": "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "ded30042c9ae57ad0a37b5c365403d95c8a3db4f",
+      "path": "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "a85d5ffc887b668812b268bd0e75349eda72b2fa",
+      "path": "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04"
+    },
+    {
+      "bytes": 1115610,
+      "git_blob": "8e08282b5e9b4713c75f09038d52bc00cf48fbc1",
+      "path": "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "fd9eec1defe8ea99d32374c80d7ffce43b8df845",
+      "path": "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "fb816b3e9e222c146bcab188faaa4b4ba58dfb52",
+      "path": "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "64a9e1caf75ff6e64993785220ef082372208c75",
+      "path": "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "17a9a087acca5a466f176ee72bcf53cfb78de413",
+      "path": "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04"
+    },
+    {
+      "bytes": 1093385,
+      "git_blob": "82b3c5ea0f22ecc836c5c1fba20c3b1132bdea8c",
+      "path": "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "84f22398143336aab20b3952bdbd43d93891137e",
+      "path": "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01"
+    },
+    {
+      "bytes": 10388330,
+      "git_blob": "97ae0ab10ff90b5681f19f69a3c69d2506f04570",
+      "path": "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "c36d6e39c119a6abb578bb32b8c43c46c26f5355",
+      "path": "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "4a2b3a93fb485bb1f8a2b569cdcccdfe6b1cc216",
+      "path": "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "6fd490a722d710050f1d34102489df2c64bb5046",
+      "path": "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "07a385b6952dd765596144ed6fc50bc9037c2e81",
+      "path": "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "5011afc4583cb3fa74e53d1db32b95c34d9bd702",
+      "path": "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "0880653cf2a144fd96c987df3f4f6095964e1feb",
+      "path": "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005"
+    },
+    {
+      "bytes": 3961931,
+      "git_blob": "05efac8c4e20e09e644605312b58c200a3ecc40d",
+      "path": "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "5c21a48f9b3a0aa1aec221520929117a3c5c6bd5",
+      "path": "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000"
+    },
+    {
+      "bytes": 10420224,
+      "git_blob": "86853e4a8ace4ed5afbe7e6b356b2d9061c0773b",
+      "path": "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001"
+    },
+    {
+      "bytes": 7428252,
+      "git_blob": "1e01462a4cd614df5fdae8849458466864bfa1a6",
+      "path": "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+    }
+  ],
+  "base_source": "7b991938a2b66e3d82e062873eac654eada02282",
+  "candidate_filter": "blob:limit=1073741824; fail if any reachable object is missing",
+  "confounders": [
+    "Fresh working directories do not reset OS page cache, network/cache state or hosted server state.",
+    "Sparse action automatically uses blob:none unless filter explicitly overrides it; chosen bounded filter must prove no omitted objects.",
+    "Full control remains current unfiltered fetch; server-side filter/pack work may differ despite identical reachable object inventory.",
+    "Three trials per arm per platform on one hosted worker do not establish a broad machine distribution.",
+    "The pinned depth-zero action fetches all branches/tags. Unrelated branch changes can change extra acquisition; per-arm fetched-ref hashes and Git-directory bytes are retained."
+  ],
+  "excluded_file_count": 25,
+  "excluded_materialized_bytes": 226722110,
+  "execution_source_contract": "All trial arms check out the same frozen experiment-branch GITHUB_SHA; receipt binds exact commit and tree.",
+  "measurement_details": {
+    "memory": "Point-in-time physical availability snapshots; no peak-memory claim.",
+    "object_completeness": "No missing Git objects reachable from frozen HEAD; omitted objects cause failure before compatibility.",
+    "object_retrieval": "Original masked provider group Fetching the repository; reduced after hosted completion.",
+    "total_validated_preparation": "Monotonic arm-start through complete-history, materialization, compatibility, plan and protected-input controls.",
+    "working_tree_checkout": "Original masked provider group Checking out the ref; reduced after hosted completion."
+  },
+  "metrics": [
+    "Checkout step wall time and job API step boundaries",
+    "Guard/object-completeness overhead",
+    "Material compatibility overhead and result",
+    "Plan preparation time and exact inventory digest",
+    "Git object count, on-disk object bytes and working-tree materialized bytes",
+    "Host CPU/logical CPU/memory/disk snapshots",
+    "All original logs, receipts, failures and experiment reduction"
+  ],
+  "pinned_checkout": "11bd71901bbe5b1630ceea73d27597364c9af683",
+  "pinned_checkout_intake": [
+    {
+      "path": "action.yml",
+      "sha256": "e2d1e22d3413e01fc30173baea1fe24800e1674433537a4091eb71a11e19cce1"
+    },
+    {
+      "path": "src_git-command-manager.ts",
+      "sha256": "2ddbaa8a9f1152196f785da62b8bb0acc12090765e76d944af37864feeff62b9"
+    },
+    {
+      "path": "src_git-source-provider.ts",
+      "sha256": "b9b4bc58c429c5cad8ee775037f7440c19581d3ba23b92972680c957941977de"
+    }
+  ],
+  "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+  "preserved": [
+    "Full commit ancestry at fetch-depth 0",
+    "Every Git object reachable from HEAD, checked with --missing=print",
+    "All current executable/source/asset/fixture files outside the exact25 archive chunks",
+    "All docs/audits, docs/images, Markdown, JSON, compressed JSON and ordinary ZIP receipts",
+    "Material compatibility baseline, committed transition records and all source blobs",
+    "Original complete565/533 case inventory, execution flags, watchdogs and coverage reducers"
+  ],
+  "production_default": "unchanged; candidate on PERFORMANCE HOLD",
+  "registered_at_utc_date": "2026-12-02",
+  "required_controls": [
+    "Exact HEAD/tree and clean tracked worktree/index",
+    "Full ancestry and no missing historical Git objects before compatibility checks",
+    "Exact skip-worktree inventory; every nonexcluded tracked file materialized",
+    "Source-derived two-platform plan and protected input digest equal across arms",
+    "Actual material compatibility source/ancestry check in every arm",
+    "No game success inferred from input preparation; prospective full game qualification remains required"
+  ],
+  "sample_population": {
+    "fresh_checkouts_per_platform": 6,
+    "orders": {
+      "ubuntu-24.04": [
+        "full",
+        "sparse",
+        "sparse",
+        "full",
+        "full",
+        "sparse"
+      ],
+      "windows-2022": [
+        "sparse",
+        "full",
+        "full",
+        "sparse",
+        "sparse",
+        "full"
+      ]
+    },
+    "platforms": [
+      "ubuntu-24.04",
+      "windows-2022"
+    ],
+    "shared_hosted_peak": 1,
+    "trials_per_arm": 3
+  },
+  "schema": "ci-renaissance-checkout-experiment-registration-v1",
+  "storage": {
+    "cleanup": "Only named checkout-trial-01 through checkout-trial-06 children; original evidence is a sibling outside every removed checkout. Final checkout retained through reduction and artifact upload.",
+    "maximum_simultaneous_experiment_repositories": 1,
+    "minimum_free_bytes_before_each_arm": 4294967296,
+    "platform_sequencing": "Literal ubuntu-24.04 job; literal windows-2022 job needs Linux. No provider-policy exception."
+  }
+}

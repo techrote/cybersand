@@ -1,0 +1,56 @@
+{
+  "fixture_before_sha256": "ff7bc47998a41089a0814fdf6c0b215cfb7cc2403b7117a61856aeef075d0529",
+  "fixture_after_sha256": "05c3cc51be2322b1972110e2eef27af64d90866cec915afca37b96a6e7d79a12",
+  "all_original_lines_retained_in_order": true,
+  "changed_original_sections": [
+    "",
+    "func gesture",
+    "func run"
+  ],
+  "original_until_settled_author_reopen_and_all_assertion_function_bytes_unchanged": true,
+  "full_main_certificate_selector_native_bytes_unchanged": true,
+  "scope": "Opt-in read-only gesture/Main/owned pre-draw boundaries. No GPU attribution, additional worker query, render subscriber, publication, policy, assertion, deadline, or clock-origin change. Existing certificate profiling is separately enabled by an existing environment switch.",
+  "headless_observation_writer_execution": {
+    "command": [
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/q4-paint-diagnosis/parse-source/godot",
+      "--script",
+      "res://tests/test_paint_editor_workbench.gd"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "elapsed": 12.783078908920288,
+    "fixture_sha256": "05c3cc51be2322b1972110e2eef27af64d90866cec915afca37b96a6e7d79a12",
+    "script_errors": false,
+    "scope": "Headless observation-writer execution only; not Windows graphics or operation latency qualification",
+    "events": 189,
+    "gestures": 17,
+    "checks": 81,
+    "failures": []
+  },
+  "initial_diagnostic_failure": {
+    "fixture_sha256": "915cd4f6872a39068573a76c29decc8f5f4c2b2b72d334d01359f810f542d9fd",
+    "error": "Attempted a script constant as a Main instance property; actual trace had SCRIPT ERROR and zero observations despite unrelated81 native predicates passing. Replaced with explicit selector preload and repeated controlled headless execution.",
+    "passed": false
+  },
+  "evidence": {
+    "trace-headless.log": {
+      "sha256": "70d8eefe6091c691cd4e06a50de8d10da218482f69dda23872bc6fbe15ac039d",
+      "bytes": 250945
+    },
+    "trace-headless-2.log": {
+      "sha256": "3c8a0c787cc20b10cdceb1970dbd851a54384ef308f16293a40829b1bee15fa3",
+      "bytes": 632555
+    },
+    "operations-headless-2.json": {
+      "sha256": "695e2bcc2c2359d5029c06267bf96de11c6aa1b8d85112eeadb21efff6f4a7b9",
+      "bytes": 1418033
+    },
+    "startup-headless-2.json": {
+      "sha256": "310a0ee2956650c1881fc7fe5fcb109f3785b8e62dbcc6b44255fb7b02aaad50",
+      "bytes": 132128
+    }
+  }
+}

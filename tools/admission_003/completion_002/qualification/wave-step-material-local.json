@@ -1,0 +1,566 @@
+{
+  "added_fixture_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+  "baseline_worker_sha256": "36e0b453e03150646e6a7fa3f5f59ec7743d2295c423054a4e00e555e4cb91e9",
+  "candidate_worker_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "expected_negative_labels": [
+    "material-baseline",
+    "material-candidate",
+    "material-baseline-final"
+  ],
+  "limitations": [
+    "No Windows acceptance or graphical/cold/performance claim.",
+    "Unchanged registered case watchdogs used by original run_case: original Wave3940 seconds, additional material and existing paused controls1200 seconds.",
+    "The final baseline and candidate use identical33-check fixture; baseline remains failed.",
+    "The first candidate retained here is an insufficient paused-intent-only trigger, superseded by exact successful ordinary Step completion."
+  ],
+  "observations": [
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_step_material_completion.gd"
+        ],
+        "name": "test_workbench_step_material_completion",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "failed": true,
+      "fixture_sha256": null,
+      "label": "material-baseline",
+      "logs": [
+        {
+          "bytes": 17955,
+          "path": "wave-refusal/material-baseline/test_workbench_step_material_completion.log",
+          "sha256": "8cdd1eac08446a964ef2738cbb21e9a0537175020fae90cefb626d7de5c00013"
+        }
+      ],
+      "receipt_path": "wave-refusal/material-baseline/execution.json",
+      "receipt_sha256": "da3974b0681d9b2325a9ac08e6edffe1ff4e8c037a54c09bdba31f6da1044412",
+      "seconds": 8.022,
+      "status": "failed",
+      "terminal": {
+        "checks": 31,
+        "failures": [
+          "moving_wave Step acknowledges the current material image",
+          "moving_wave material image changes with the completed Step"
+        ],
+        "marker": "WORKBENCH_STEP_MATERIAL_RESULT",
+        "publication_rows": [
+          {
+            "generation": 3,
+            "image_sha256": "acff62d1c58c88a128dfa026f6f42adb6d298c37ee6f11c72572cb75eb60621f",
+            "label": "moving_wave_before",
+            "render_revision": 3,
+            "simulation_revision": 3,
+            "tick": 0,
+            "time_usec": 6608348,
+            "uploaded_revision": 3,
+            "uploaded_serial": 3
+          },
+          {
+            "generation": 3,
+            "image_sha256": "acff62d1c58c88a128dfa026f6f42adb6d298c37ee6f11c72572cb75eb60621f",
+            "label": "moving_wave_acknowledged",
+            "render_revision": 3,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 6645374,
+            "uploaded_revision": 3,
+            "uploaded_serial": 3
+          },
+          {
+            "generation": 3,
+            "image_sha256": "ab0d2178cdb2c5c45b61f3afb3138d62b7415ac0bd8909cac9c410ef6c91d196",
+            "label": "moving_wave_published",
+            "render_revision": 4,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 7610465,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_before",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 0,
+            "time_usec": 7696410,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_acknowledged",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 7725396,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_published",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 7730834,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          }
+        ]
+      },
+      "worker_sha256": null
+    },
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_step_material_completion.gd"
+        ],
+        "name": "test_workbench_step_material_completion",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "failed": true,
+      "fixture_sha256": null,
+      "label": "material-candidate",
+      "logs": [
+        {
+          "bytes": 17955,
+          "path": "wave-refusal/material-candidate/test_workbench_step_material_completion.log",
+          "sha256": "c1e047e919b180fd9c0b79b6b8dae658d35e89d6bcbf3b6f3622c88beef9b812"
+        }
+      ],
+      "receipt_path": "wave-refusal/material-candidate/execution.json",
+      "receipt_sha256": "40360d044115df813a8f5502240f707dfdc2bf3d82f0c2a332f1bae448ad015f",
+      "seconds": 8.283,
+      "status": "failed",
+      "terminal": {
+        "checks": 31,
+        "failures": [
+          "moving_wave Step acknowledges the current material image",
+          "moving_wave material image changes with the completed Step"
+        ],
+        "marker": "WORKBENCH_STEP_MATERIAL_RESULT",
+        "publication_rows": [
+          {
+            "generation": 3,
+            "image_sha256": "acff62d1c58c88a128dfa026f6f42adb6d298c37ee6f11c72572cb75eb60621f",
+            "label": "moving_wave_before",
+            "render_revision": 3,
+            "simulation_revision": 3,
+            "tick": 0,
+            "time_usec": 6862518,
+            "uploaded_revision": 3,
+            "uploaded_serial": 3
+          },
+          {
+            "generation": 3,
+            "image_sha256": "acff62d1c58c88a128dfa026f6f42adb6d298c37ee6f11c72572cb75eb60621f",
+            "label": "moving_wave_acknowledged",
+            "render_revision": 3,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 6877318,
+            "uploaded_revision": 3,
+            "uploaded_serial": 3
+          },
+          {
+            "generation": 3,
+            "image_sha256": "ab0d2178cdb2c5c45b61f3afb3138d62b7415ac0bd8909cac9c410ef6c91d196",
+            "label": "moving_wave_published",
+            "render_revision": 4,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 7845131,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_before",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 0,
+            "time_usec": 7970161,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_acknowledged",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 7983874,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_published",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 7993169,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          }
+        ]
+      },
+      "worker_sha256": null
+    },
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_step_material_completion.gd"
+        ],
+        "name": "test_workbench_step_material_completion",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "failed": true,
+      "fixture_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+      "label": "material-baseline-final",
+      "logs": [
+        {
+          "bytes": 18742,
+          "path": "wave-refusal/material-baseline-final/test_workbench_step_material_completion.log",
+          "sha256": "e9accb8f628e237bd5e396634b0d2f200374bfce218dd87c6875119b2eb52190"
+        }
+      ],
+      "receipt_path": "wave-refusal/material-baseline-final/execution.json",
+      "receipt_sha256": "82c8313bbf7370d169084e45d367813f0258afbf45032b1223c12669fcd619a6",
+      "seconds": 8.536,
+      "status": "failed",
+      "terminal": {
+        "checks": 33,
+        "failures": [
+          "moving_wave Step acknowledges the current material image",
+          "moving_wave material image changes with the completed Step"
+        ],
+        "marker": "WORKBENCH_STEP_MATERIAL_RESULT",
+        "publication_rows": [
+          {
+            "generation": 3,
+            "image_sha256": "acff62d1c58c88a128dfa026f6f42adb6d298c37ee6f11c72572cb75eb60621f",
+            "label": "moving_wave_before",
+            "render_revision": 3,
+            "simulation_revision": 3,
+            "tick": 0,
+            "time_usec": 6982348,
+            "uploaded_revision": 3,
+            "uploaded_serial": 3
+          },
+          {
+            "generation": 3,
+            "image_sha256": "acff62d1c58c88a128dfa026f6f42adb6d298c37ee6f11c72572cb75eb60621f",
+            "label": "moving_wave_acknowledged",
+            "render_revision": 3,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 7015002,
+            "uploaded_revision": 3,
+            "uploaded_serial": 3
+          },
+          {
+            "generation": 3,
+            "image_sha256": "ab0d2178cdb2c5c45b61f3afb3138d62b7415ac0bd8909cac9c410ef6c91d196",
+            "label": "moving_wave_published",
+            "render_revision": 4,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 7968741,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_before",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 0,
+            "time_usec": 8151603,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_acknowledged",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 8193810,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_published",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 8204181,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          }
+        ]
+      },
+      "worker_sha256": "36e0b453e03150646e6a7fa3f5f59ec7743d2295c423054a4e00e555e4cb91e9"
+    },
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_step_material_completion.gd"
+        ],
+        "name": "test_workbench_step_material_completion",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "failed": false,
+      "fixture_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+      "label": "material-candidate2",
+      "logs": [
+        {
+          "bytes": 17855,
+          "path": "wave-refusal/material-candidate2/test_workbench_step_material_completion.log",
+          "sha256": "d0f7b26c54a5dae3bad425c58ad21c3188dbe4f2b99a5364fd24faf8f32829d0"
+        }
+      ],
+      "receipt_path": "wave-refusal/material-candidate2/execution.json",
+      "receipt_sha256": "8dc0b7d1595c504fb1fd0ca6529f75dfba45b36d59c81c1617690096f702d809",
+      "seconds": 6.949,
+      "status": "passed",
+      "terminal": {
+        "checks": 33,
+        "failures": [],
+        "marker": "WORKBENCH_STEP_MATERIAL_RESULT",
+        "publication_rows": [
+          {
+            "generation": 3,
+            "image_sha256": "acff62d1c58c88a128dfa026f6f42adb6d298c37ee6f11c72572cb75eb60621f",
+            "label": "moving_wave_before",
+            "render_revision": 3,
+            "simulation_revision": 3,
+            "tick": 0,
+            "time_usec": 6409740,
+            "uploaded_revision": 3,
+            "uploaded_serial": 3
+          },
+          {
+            "generation": 3,
+            "image_sha256": "ab0d2178cdb2c5c45b61f3afb3138d62b7415ac0bd8909cac9c410ef6c91d196",
+            "label": "moving_wave_acknowledged",
+            "render_revision": 4,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 6439943,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4
+          },
+          {
+            "generation": 3,
+            "image_sha256": "ab0d2178cdb2c5c45b61f3afb3138d62b7415ac0bd8909cac9c410ef6c91d196",
+            "label": "moving_wave_published",
+            "render_revision": 4,
+            "simulation_revision": 4,
+            "tick": 1,
+            "time_usec": 6445188,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_before",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 0,
+            "time_usec": 6529265,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_acknowledged",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 6565029,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          },
+          {
+            "generation": 4,
+            "image_sha256": "12a381ea25fe3e2daa78842f34b3dd82d6e38c9a0c3520f2c8c46025572e0966",
+            "label": "unchanged_wall_published",
+            "render_revision": 5,
+            "simulation_revision": 5,
+            "tick": 1,
+            "time_usec": 6581809,
+            "uploaded_revision": 5,
+            "uploaded_serial": 5
+          }
+        ]
+      },
+      "worker_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7"
+    },
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_wave.gd"
+        ],
+        "name": "test_workbench_wave",
+        "requires_display": false,
+        "timeout_seconds": 3940.0
+      },
+      "failed": false,
+      "fixture_sha256": "e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812",
+      "label": "candidate2-test_workbench_wave",
+      "logs": [
+        {
+          "bytes": 78148,
+          "path": "wave-refusal/candidate2-test_workbench_wave/test_workbench_wave.log",
+          "sha256": "1ed155f5a3d90188a61129d8ef164aec7f5ac627f4dd5b4a633ab578867b0336"
+        }
+      ],
+      "receipt_path": "wave-refusal/candidate2-test_workbench_wave/execution.json",
+      "receipt_sha256": "c628b2b1f8f0e687deda72fe19710d115c35d3a2c3a8ccdfea7462bd5906e3a1",
+      "seconds": 18.971,
+      "status": "passed",
+      "terminal": {
+        "checks": 1274,
+        "failures": 0,
+        "marker": "WORKBENCH_WAVE_RESULT"
+      },
+      "worker_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7"
+    },
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_paused_step_adoption.gd"
+        ],
+        "name": "test_workbench_paused_step_adoption",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "failed": false,
+      "fixture_sha256": "1fbd5165265f10f2432380d3d79933bfa2e687c537f80bbba4c20b11f1c76bea",
+      "label": "candidate2-test_workbench_paused_step_adoption",
+      "logs": [
+        {
+          "bytes": 407,
+          "path": "wave-refusal/candidate2-test_workbench_paused_step_adoption/test_workbench_paused_step_adoption.log",
+          "sha256": "468a8ca75184580388cfe100da1910e77a998a288e2240466f67486da1d3f97b"
+        }
+      ],
+      "receipt_path": "wave-refusal/candidate2-test_workbench_paused_step_adoption/execution.json",
+      "receipt_sha256": "da39ed917fb1c9a3c3b1e5aae0d8423190f1ddb98e5a1ecb99ffc6756c1370c3",
+      "seconds": 5.736,
+      "status": "passed",
+      "terminal": {
+        "checks": 157,
+        "failures": 0,
+        "marker": "PAUSED_STEP_ADOPTION_RESULT"
+      },
+      "worker_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7"
+    },
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_paused_step_intent.gd"
+        ],
+        "name": "test_workbench_paused_step_intent",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "failed": false,
+      "fixture_sha256": "3475c6972a56743c88c6d0e2995525f609eae169e01d5c7301a87068a9dae28c",
+      "label": "candidate2-test_workbench_paused_step_intent",
+      "logs": [
+        {
+          "bytes": 416,
+          "path": "wave-refusal/candidate2-test_workbench_paused_step_intent/test_workbench_paused_step_intent.log",
+          "sha256": "692c6eb18a9f56e1ba3fd731d82b8d621127027e1ae5a6eae2855a511cb208e1"
+        }
+      ],
+      "receipt_path": "wave-refusal/candidate2-test_workbench_paused_step_intent/execution.json",
+      "receipt_sha256": "6752644483316e839470635c271b0e2181173ad3051c8746e017e2691d727d6d",
+      "seconds": 5.042,
+      "status": "passed",
+      "terminal": {
+        "checks": 302,
+        "failures": 0,
+        "marker": "PAUSED_STEP_INTENT_RESULT"
+      },
+      "worker_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7"
+    },
+    {
+      "case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_step_completion_admission.gd"
+        ],
+        "name": "test_workbench_step_completion_admission",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "failed": false,
+      "fixture_sha256": "0f2fbce31b91d1c498dd652c8b1840903fcad4099f7b17076ab5b65a37649035",
+      "label": "candidate2-test_workbench_step_completion_admission",
+      "logs": [
+        {
+          "bytes": 832,
+          "path": "wave-refusal/candidate2-test_workbench_step_completion_admission/test_workbench_step_completion_admission.log",
+          "sha256": "136840e2a976e997c11dc2ef4ce9b289b1341ddbf79949114b49b6b08643c6b8"
+        }
+      ],
+      "receipt_path": "wave-refusal/candidate2-test_workbench_step_completion_admission/execution.json",
+      "receipt_sha256": "b8eb3791d33e46d13d0113b1ca133f563d81c198727e48a64840b0a83bc7e73e",
+      "seconds": 6.45,
+      "status": "passed",
+      "terminal": {
+        "checks": 268,
+        "failures": 0,
+        "marker": "STEP_COMPLETION_ADMISSION_RESULT"
+      },
+      "worker_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7"
+    }
+  ],
+  "prerequisite_source": "1829b110b649e54169fe10c781e7e6254b8afbac",
+  "prerequisite_tree": "535bd16c875cc80da04a6b59bd47b26c97eeee59",
+  "production_paths": [
+    "godot/scripts/simulation_worker.gd"
+  ],
+  "qualification_credit": false,
+  "runtime_input_custody_sha256": "a8db7a93980b0ebd943a7366cef25e369ae51bf68c10468e46de3a4391e956f3",
+  "runtime_scope": "Original hosted source3 native; original native_runtime.verify authenticated identical source6 native build inputs. Supplementary Linux functional observations, not a fresh candidate producer. Production Rapier retained.",
+  "schema": "cybersand.completion-002.step-material-repair.v1",
+  "unchanged_original_wave_sha256": "e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812"
+}

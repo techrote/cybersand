@@ -1,0 +1,111 @@
+{
+  "actual_web_execution": false,
+  "captures": [
+    {
+      "bytes": 83802,
+      "filename": "cumulative-mechanical-authoring.png",
+      "principal_visual_review": true,
+      "sha256": "cbc300a1d5c70fde360301c67d801db603eb547c0a2f3067ee385e4f06efc542"
+    },
+    {
+      "bytes": 88458,
+      "filename": "cumulative-mechanical-fragments.png",
+      "principal_visual_review": false,
+      "sha256": "3f1f9d15b879d519c8c20a79dd492d3b62b5dd3434daa13bcdcdff32ab615779"
+    }
+  ],
+  "complete": true,
+  "complete_case_registry": false,
+  "custody": {
+    "clean_against_head": true,
+    "file_count": 2714,
+    "head": "d7d7744dd88639694c5e797e5e20636099bfb512",
+    "required_clean": true,
+    "tree": "a77dbc3eb7864d91e41daceae14bbc8d00f79ee2"
+  },
+  "custody_after": {
+    "clean_against_head": true,
+    "file_count": 2714,
+    "head": "d7d7744dd88639694c5e797e5e20636099bfb512",
+    "required_clean": true,
+    "tree": "a77dbc3eb7864d91e41daceae14bbc8d00f79ee2"
+  },
+  "custody_exactly_unchanged": true,
+  "disposition": "Draft/HOLD",
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "graphical_requested": true,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "immutable_project_unchanged": true,
+  "native_source": {
+    "accepted_runtime_publication": false,
+    "candidate_source": "d7d7744dd88639694c5e797e5e20636099bfb512",
+    "candidate_tree": "a77dbc3eb7864d91e41daceae14bbc8d00f79ee2",
+    "library": "/workspace/scratch/b768da0f1685/native-evidence/U-native-linux-47323908455/libcybersand_native.linux.x86_64.so",
+    "manifest_sha256": "37b18f893f362ca56b7d7ae3dbcb587b99c2017d053e5331049ef503e6b99f3b",
+    "runtime_path": "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "runtime_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+    "runtime_size": 6561184,
+    "source_inputs_match": true
+  },
+  "ok": true,
+  "owner_physical_acceptance": false,
+  "qualification_receipt_sha256": "c90c7ff789e995ef086c07bb04e1ab0ba73f1e0a913e20b324f143ae90c78890",
+  "rows": [
+    {
+      "cwd": "/workspace/scratch/b768da0f1685/cybersand",
+      "joined": true,
+      "label": "import",
+      "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+      "marker_present": true,
+      "pid": 367,
+      "returncode": 0,
+      "seconds": 15.254773677999765,
+      "status": "pass",
+      "timeout_seconds": 590.6626811790011
+    },
+    {
+      "cwd": "/workspace/scratch/b768da0f1685/cybersand",
+      "joined": true,
+      "label": "cumulative-ordinary-workbench",
+      "log_sha256": "608156281400a36d1df16cb9b63a495f8715be225540a92c20fcff1498877a14",
+      "marker_present": true,
+      "pid": 1135,
+      "returncode": 0,
+      "seconds": 20.123404283000127,
+      "status": "pass",
+      "terminal_summary": {
+        "checks": 125,
+        "display": "X11",
+        "engine": "4.7-stable (official)",
+        "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+        "ok": true,
+        "platform": "Linux",
+        "renderer": "gl_compatibility"
+      },
+      "timeout_seconds": 575.4021896539998
+    }
+  ],
+  "runtime_admission": {
+    "accepted_runtime_publication": false,
+    "backend_build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "backend_build_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+    "candidate_source": "d7d7744dd88639694c5e797e5e20636099bfb512",
+    "candidate_tree": "a77dbc3eb7864d91e41daceae14bbc8d00f79ee2",
+    "library": "/workspace/scratch/b768da0f1685/native-evidence/original-linux/candidates/backend/backend/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "manifest_sha256": "53704c1242e0d2297e4da86a0db03e18481e30f5f723a5ddf3aa6e2bd5bd8304",
+    "owner_physical_acceptance": false,
+    "platform": "linux",
+    "runtime_path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "runtime_size": 117219088,
+    "schema": "cybersand.rapier-production.runtime-admission.v1",
+    "variant": "production-repair"
+  },
+  "schema": "cybersand.rapier-production.application-qualification.v1",
+  "scope": "committed-source",
+  "scope_note": "Principal independent actual graphical execution of one cumulative ordinary Workbench case on the pre-freeze combined implementation. Not the full application registry, extracted Windows delivery or physical owner acceptance.",
+  "source": "d7d7744dd88639694c5e797e5e20636099bfb512"
+}

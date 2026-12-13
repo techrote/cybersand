@@ -1,0 +1,81 @@
+{
+  "byte_identical_to_scientific_specialist_review": true,
+  "control_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "historical_zero_regrowth_record_replaced": false,
+  "independent_reader_affinity": [
+    3,
+    4
+  ],
+  "literal_pairs_rechecked": 72,
+  "native_processes_rechecked": 4,
+  "new_native_execution": false,
+  "observer_local_commit": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+  "observer_published_commit": "edab20ee2be63fd824251c189bdde858443fc2b2",
+  "observer_tree": "09d1664f6770bef54ba05f8cd254d89d6985da4a",
+  "original_early_cut_requirement_changed": false,
+  "original_native_archive_sha256": "ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8",
+  "original_non_time_work_rows_rechecked": 196608,
+  "performance_claimed": false,
+  "physical_owner_acceptance": false,
+  "reader_sha256": "42fc8dfce88df4b31fbb7cb36c9143421799cd780e9daa36cf729fc17097784b",
+  "review_bytes": 74846,
+  "review_scope": "Independent replay of the frozen reviewed reader against all four actual completed process outputs; no new native execution",
+  "review_sha256": "eb2fa95fbd3a0283c40c1d8f74121d25dd9c703dc17f53207037906fce1ad8e0",
+  "schema": "cybersand.material-closure-003.late-cut-independent-peer-reread.v1",
+  "site_observation": {
+    "checkpoint_observations": [
+      {
+        "different_original_species": 9,
+        "occupied_flora": 471,
+        "stored_credit": 3113,
+        "tick": 32768
+      },
+      {
+        "different_original_species": 18,
+        "occupied_flora": 861,
+        "stored_credit": 2710,
+        "tick": 32769
+      },
+      {
+        "different_original_species": 55,
+        "occupied_flora": 2005,
+        "stored_credit": 9536,
+        "tick": 33458
+      },
+      {
+        "different_original_species": 55,
+        "occupied_flora": 2005,
+        "stored_credit": 9536,
+        "tick": 33459
+      },
+      {
+        "different_original_species": 55,
+        "occupied_flora": 2005,
+        "stored_credit": 9536,
+        "tick": 49152
+      }
+    ],
+    "empty_to_flora_boundary_transitions": 2057,
+    "endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+    "erased_flora_sites": 2670,
+    "erased_sites_sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d",
+    "erased_stored_credit": 10900,
+    "final_different_original_species": 55,
+    "final_occupied_sites": 2005,
+    "final_site_stored_credit": 9536,
+    "first_post_cut_occupied_sites": 471,
+    "flora_species_replacement_boundary_transitions": 0,
+    "flora_to_empty_boundary_transitions": 0,
+    "material_transitions_sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+    "occupancy_sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b",
+    "other_material_boundary_transitions": 1980,
+    "peak_occupied_sites": 2005,
+    "post_mutation_update_rows": 16385,
+    "tick_label_span_after_cut": 16384,
+    "total_material_transition_rows": 4037,
+    "unique_sites_observed_occupied": 2064
+  },
+  "site_tick_rows_reconstructed": 65540,
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed"
+}

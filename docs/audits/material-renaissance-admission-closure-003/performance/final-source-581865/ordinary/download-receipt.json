@@ -1,0 +1,57 @@
+{
+  "archive_bytes": 185210,
+  "archive_sha256": "10e47639604e2c402538a7dd70ef4e86c394d69d6e758d85842f35fe61828027",
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701189590/zip",
+    "created_at": "2026-12-03T08:52:18Z",
+    "digest": "sha256:10e47639604e2c402538a7dd70ef4e86c394d69d6e758d85842f35fe61828027",
+    "expired": false,
+    "expires_at": "2027-03-03T08:25:30Z",
+    "id": 15701189590,
+    "name": "megaflora-performance-001-performance-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "size_in_bytes": 185210,
+    "updated_at": "2026-12-03T08:52:18Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701189590",
+    "workflow_run": {
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_repository_id": 1350077435,
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "id": 47066389080,
+      "repository_id": 1350077435
+    }
+  },
+  "members": {
+    "accepted-source.txt": {
+      "bytes": 41,
+      "sha256": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51"
+    },
+    "baseline-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-source.txt": {
+      "bytes": 41,
+      "sha256": "f52696bbc949ac228be9091e5d3836c78d230b894d2b017690554d89457c2ae0"
+    },
+    "performance.json": {
+      "bytes": 35065,
+      "sha256": "219d9cfa9f2b089bcb3c1407d7637bf7f25f20d4f0a0b730126be15de0448582"
+    },
+    "performance.runs.jsonl": {
+      "bytes": 1662706,
+      "sha256": "987a682cb9df209a45100f8f98eee77c1e946a5f78d120bda2f4d90c7579328f"
+    },
+    "probe-binaries.sha256": {
+      "bytes": 321,
+      "sha256": "c06f699f08ba9d80df041321b80e89f047532f1f895a3914193820ad4a539b71"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure-003.independent-artifact-custody.v1",
+  "source": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

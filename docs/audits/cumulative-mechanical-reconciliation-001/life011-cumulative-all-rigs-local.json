@@ -1,0 +1,2267 @@
+{
+  "disposition": "Draft/HOLD",
+  "identity": {
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "build_elapsed_seconds": 129.9823582379977,
+    "build_jobs": 2,
+    "build_manifest_sha256": "02db9477f0f4015b25f2593a67a57835ffd7f7fb62490862cc7264aa95811c2e",
+    "compiler": "GCC14.2 development build; toolchain drift explicitly enabled",
+    "godot": "4.7-stable official 5b4e0cb0f",
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "qualification": "local development execution, not pinned hosted publication or physical owner acceptance",
+    "rapier_addon": "0.35.2 selected deferred-BVH backend",
+    "runtime_bytes": 6400576,
+    "runtime_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+    "source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+    "tree": "527c5b9a9be4e9138287791edcda78a4252d27fc"
+  },
+  "physical_owner_acceptance": false,
+  "prior_apparatus_failures_retained": [
+    {
+      "attempt": "trialsbike001",
+      "cause": "Independent reader retained55-word policy extent despite16-liquid engine success"
+    },
+    {
+      "attempt": "trialsbike002",
+      "cause": "Shared runner expected37 adverse controls after43 were individually verified"
+    },
+    {
+      "attempt": "remaining004",
+      "cause": "Local harness omitted CYBERSAND_SOURCE_REVISION; all4 engines passed671 but all independent readers correctly refused. Aggregate remained failed.",
+      "raw": {
+        "gzip_sha256": "965e9b839f16ed6f3b997dc6d43f244aa583568a197dd05e1977e1f5c18bb1d2",
+        "original_bytes": 7857,
+        "original_sha256": "90c0b8d3f9a0a831b34663a7ce2bc36a3938802687c950fdd6aecce68fe468ab",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/life011-missing-source-control.log.gz"
+      }
+    }
+  ],
+  "rigs": [
+    {
+      "execution": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/tmp/cmr001-specialist-a/godot",
+          "--script",
+          "res://tests/test_play_life011_trialsbike.gd"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "independent_evidence": {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/tmp/cmr001-specialist-a/tools/ci/verify_play_life011.py",
+            "--result",
+            "/tmp/cmr001-a-life011-trialsbike003/test_play_life011_trialsbike-artifacts/trialsbike-life011.json",
+            "--log",
+            "/tmp/cmr001-a-life011-trialsbike003/test_play_life011_trialsbike.log",
+            "--process-json",
+            "/tmp/cmr001-a-life011-trialsbike003/test_play_life011_trialsbike-readback/engine-process.json",
+            "--source",
+            "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85",
+            "--platform",
+            "Linux",
+            "--self-test",
+            "--output",
+            "/tmp/cmr001-a-life011-trialsbike003/test_play_life011_trialsbike-readback/verified.json"
+          ],
+          "error": null,
+          "input_sha256": {
+            "log": "1d9b59c4f9d15c50d38d35791e7a9e449104e2ac6481bbf1e3365cc54554ee64",
+            "process": "e127365b2ab3a3446a0989c803fe423511bdfa2a52690766a82cbfd7a9f5bbba",
+            "result": "e83901bfcdfefc867fbc68a14b304abfdfbc1960ec48c5c57c1da8f86226e04a"
+          },
+          "output": "test_play_life011_trialsbike-readback/verified.json",
+          "output_sha256": "1c40566e91e7541e9b5b655539eccabda4c097c0e9a1a537a69c26f02db4b3ca",
+          "receipt": "test_play_life011_trialsbike-readback/engine-process.json",
+          "receipt_sha256": "e127365b2ab3a3446a0989c803fe423511bdfa2a52690766a82cbfd7a9f5bbba",
+          "returncode": 0,
+          "seconds": 1.410323,
+          "source_input_identity": {
+            "docs/reference/liquid-solver-capability-matrix.json": {
+              "actual_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "canonical_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "path": "docs/reference/liquid-solver-capability-matrix.json",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "godot/scripts/liquid_comparison_panel.gd": {
+              "actual_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "canonical_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "path": "godot/scripts/liquid_comparison_panel.gd",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "godot/tests/play_life001_shared_host_case.gd": {
+              "actual_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "canonical_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "path": "godot/tests/play_life001_shared_host_case.gd",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "godot/tests/play_life011_solver_case.gd": {
+              "actual_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "canonical_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "path": "godot/tests/play_life011_solver_case.gd",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "godot/tests/support/ci_execution_policy.gd": {
+              "actual_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "canonical_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "path": "godot/tests/support/ci_execution_policy.gd",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "godot/tests/support/ci_execution_policy.json": {
+              "actual_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "canonical_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "path": "godot/tests/support/ci_execution_policy.json",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "godot/tests/test_play_life011_trialsbike.gd": {
+              "actual_sha256": "53fe2013006d0a04a4d7619351afdd91012e35f8daf642a8db21e290b62a2477",
+              "canonical_sha256": "53fe2013006d0a04a4d7619351afdd91012e35f8daf642a8db21e290b62a2477",
+              "path": "godot/tests/test_play_life011_trialsbike.gd",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "native/include/cybersand/interaction_rules.hpp": {
+              "actual_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "canonical_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "path": "native/include/cybersand/interaction_rules.hpp",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "native/include/cybersand/material.hpp": {
+              "actual_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "canonical_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "path": "native/include/cybersand/material.hpp",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "tools/ci/execution_policy.py": {
+              "actual_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "canonical_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "path": "tools/ci/execution_policy.py",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "tools/ci/play_execution_contract.py": {
+              "actual_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "canonical_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "path": "tools/ci/play_execution_contract.py",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "tools/lcb/inertial_parameter_contract.py": {
+              "actual_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "canonical_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "path": "tools/lcb/inertial_parameter_contract.py",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            },
+            "tools/lcb/policy_contract.py": {
+              "actual_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "canonical_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "path": "tools/lcb/policy_contract.py",
+              "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+            }
+          },
+          "status": "passed",
+          "timeout_seconds": 300.0,
+          "verifier_identity": {
+            "actual_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "canonical_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "path": "tools/ci/verify_play_life011.py",
+            "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85"
+          },
+          "verifier_log": "test_play_life011_trialsbike-readback/verifier-output.txt",
+          "verifier_log_sha256": "25aa29bd0f1f8d7cc14a6a10654fbc494c7c308e54bbed4cdc216d80f236b8a8"
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "test_play_life011_trialsbike.log",
+        "log_sha256": "1d9b59c4f9d15c50d38d35791e7a9e449104e2ac6481bbf1e3365cc54554ee64",
+        "name": "test_play_life011_trialsbike",
+        "natural_completion": true,
+        "pid": 7,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 12.76,
+          "peak_rss_bytes": 536248320,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "case",
+        "seconds": 10.31,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 3940.0
+      },
+      "independent_verifier": {
+        "adverse_controls": [
+          {
+            "name": "wrong_source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "wrong_fixture",
+            "rejected_for": "fixture_identity"
+          },
+          {
+            "name": "wrong_platform",
+            "rejected_for": "platform_scope"
+          },
+          {
+            "name": "wrong_engine",
+            "rejected_for": "engine_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "late_fixture",
+            "rejected_for": "fixture_deadline"
+          },
+          {
+            "name": "missing_wait",
+            "rejected_for": "wait_inventory"
+          },
+          {
+            "name": "timed_out_wait",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_preset",
+            "rejected_for": "preset_inventory"
+          },
+          {
+            "name": "relabeled_preset",
+            "rejected_for": "requested_policy_identity"
+          },
+          {
+            "name": "wrong_assignment",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "missing_material",
+            "rejected_for": "material_inventory"
+          },
+          {
+            "name": "wrong_variant",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_generation",
+            "rejected_for": "applied_world_generation"
+          },
+          {
+            "name": "wrong_geometry",
+            "rejected_for": "applied_construction_setup"
+          },
+          {
+            "name": "caller_inertial_claim",
+            "rejected_for": "applied_inertial_parameters"
+          },
+          {
+            "name": "altered_canonical",
+            "rejected_for": "canonical_receipt_digest"
+          },
+          {
+            "name": "inactive_canonical_plane",
+            "rejected_for": "canonical_receipt_header"
+          },
+          {
+            "name": "legacy_policy_length",
+            "rejected_for": "canonical_policy_length"
+          },
+          {
+            "name": "wrong_workers",
+            "rejected_for": "canonical_native_configuration"
+          },
+          {
+            "name": "no_native_progress",
+            "rejected_for": "no_completed_native_rapier_progress"
+          },
+          {
+            "name": "no_rapier_step",
+            "rejected_for": "physical_sample_not_completed"
+          },
+          {
+            "name": "neutral_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "unadmitted_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "stale_physics_generation",
+            "rejected_for": "physical_sample_generation"
+          },
+          {
+            "name": "wrong_physics_owner",
+            "rejected_for": "physical_sample_owner_changed"
+          },
+          {
+            "name": "old_owner_accepted",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "wrong_generation_reason",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "stale_packet_mutation",
+            "rejected_for": "stale_packet_mutated_owner"
+          },
+          {
+            "name": "no_generation_change",
+            "rejected_for": "generation_not_revoked"
+          },
+          {
+            "name": "fresh_refused",
+            "rejected_for": "fresh_control_not_admitted"
+          },
+          {
+            "name": "missing_refusal",
+            "rejected_for": "refusal_inventory"
+          },
+          {
+            "name": "timeout_as_refusal",
+            "rejected_for": "native_refusal_wrong_reason"
+          },
+          {
+            "name": "refusal_replaced_owner",
+            "rejected_for": "refusal_replaced_valid_owner"
+          },
+          {
+            "name": "refusal_changed_policy",
+            "rejected_for": "refusal_changed_valid_context"
+          },
+          {
+            "name": "old_bodies_live",
+            "rejected_for": "incomplete_graph_retirement"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "native_adapter_live",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "wrong_renaissance_assignment_135",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_142",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_144",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_149",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_161",
+            "rejected_for": "requested_applied_assignment"
+          }
+        ],
+        "assertions": 671,
+        "constructions": 8,
+        "elapsed_usec": 6308193,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "first_main_ack_usec": 585461,
+        "fixture_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+        "fresh_observation_admissions": 8,
+        "graphical_qualification": false,
+        "inertial_radius_refusals": 3,
+        "log_sha256": "1d9b59c4f9d15c50d38d35791e7a9e449104e2ac6481bbf1e3365cc54554ee64",
+        "maximum_operation_usec": 320655,
+        "nonneutral_completed_physical_samples": 72,
+        "old_generation_refusals": 8,
+        "old_owner_refusals": 8,
+        "physical_device_qualification": false,
+        "platform": "Linux",
+        "preset_source_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+        "presets": 8,
+        "process_sha256": "e127365b2ab3a3446a0989c803fe423511bdfa2a52690766a82cbfd7a9f5bbba",
+        "resets": 8,
+        "result_sha256": "e83901bfcdfefc867fbc68a14b304abfdfbc1960ec48c5c57c1da8f86226e04a",
+        "retired_graphs": 16,
+        "rig": "trialsbike",
+        "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85",
+        "teardown_usec": 80044,
+        "unsupported_oil_refusals": 8,
+        "waits": 75
+      },
+      "raw": {
+        "gzip_sha256": "2b905c15ca591efc92f5dd911476ec29f0ef2dad5f946404485ee0e68bcecb6e",
+        "original_bytes": 1548,
+        "original_sha256": "1d9b59c4f9d15c50d38d35791e7a9e449104e2ac6481bbf1e3365cc54554ee64",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/life011-trialsbike.log.gz"
+      },
+      "rig": "trialsbike",
+      "runtime": {
+        "compiled_source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+        "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+        "qualification": "Pinned hosted build"
+      }
+    },
+    {
+      "execution": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/tmp/cmr001-specialist-a/godot",
+          "--script",
+          "res://tests/test_play_life011_acrobat.gd"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "independent_evidence": {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/tmp/cmr001-specialist-a/tools/ci/verify_play_life011.py",
+            "--result",
+            "/tmp/cmr001-a-life011-remaining005/acrobat/test_play_life011_acrobat-artifacts/acrobat-life011.json",
+            "--log",
+            "/tmp/cmr001-a-life011-remaining005/acrobat/test_play_life011_acrobat.log",
+            "--process-json",
+            "/tmp/cmr001-a-life011-remaining005/acrobat/test_play_life011_acrobat-readback/engine-process.json",
+            "--source",
+            "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+            "--platform",
+            "Linux",
+            "--self-test",
+            "--output",
+            "/tmp/cmr001-a-life011-remaining005/acrobat/test_play_life011_acrobat-readback/verified.json"
+          ],
+          "error": null,
+          "input_sha256": {
+            "log": "9204c68e1c7014b1e809d5dce86dc44184678d530740fb8550e95129c83e744b",
+            "process": "fbecca5f0ca6613625844e77458aba093c058f16b7b67cfc8fd1aca49d7625bd",
+            "result": "0d23fc1ec200bb52216ae5628d88fad282ce39b34e0817e3123afec30a631070"
+          },
+          "output": "test_play_life011_acrobat-readback/verified.json",
+          "output_sha256": "a84bcb88df4ef0f76d8de557f934906468da8b2ae600a606c8cee686917dd3d1",
+          "receipt": "test_play_life011_acrobat-readback/engine-process.json",
+          "receipt_sha256": "fbecca5f0ca6613625844e77458aba093c058f16b7b67cfc8fd1aca49d7625bd",
+          "returncode": 0,
+          "seconds": 1.48835,
+          "source_input_identity": {
+            "docs/reference/liquid-solver-capability-matrix.json": {
+              "actual_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "canonical_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "path": "docs/reference/liquid-solver-capability-matrix.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/scripts/liquid_comparison_panel.gd": {
+              "actual_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "canonical_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "path": "godot/scripts/liquid_comparison_panel.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life001_shared_host_case.gd": {
+              "actual_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "canonical_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "path": "godot/tests/play_life001_shared_host_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life011_solver_case.gd": {
+              "actual_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "canonical_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "path": "godot/tests/play_life011_solver_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.gd": {
+              "actual_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "canonical_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "path": "godot/tests/support/ci_execution_policy.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.json": {
+              "actual_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "canonical_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "path": "godot/tests/support/ci_execution_policy.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/test_play_life011_acrobat.gd": {
+              "actual_sha256": "e4549bc559864b1d6ed1a95e5f61ff16c576eb40a179ace99ba2c88267ff199a",
+              "canonical_sha256": "e4549bc559864b1d6ed1a95e5f61ff16c576eb40a179ace99ba2c88267ff199a",
+              "path": "godot/tests/test_play_life011_acrobat.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/interaction_rules.hpp": {
+              "actual_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "canonical_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "path": "native/include/cybersand/interaction_rules.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/material.hpp": {
+              "actual_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "canonical_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "path": "native/include/cybersand/material.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/execution_policy.py": {
+              "actual_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "canonical_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "path": "tools/ci/execution_policy.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/play_execution_contract.py": {
+              "actual_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "canonical_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "path": "tools/ci/play_execution_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/inertial_parameter_contract.py": {
+              "actual_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "canonical_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "path": "tools/lcb/inertial_parameter_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/policy_contract.py": {
+              "actual_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "canonical_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "path": "tools/lcb/policy_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            }
+          },
+          "status": "passed",
+          "timeout_seconds": 300.0,
+          "verifier_identity": {
+            "actual_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "canonical_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "path": "tools/ci/verify_play_life011.py",
+            "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+          },
+          "verifier_log": "test_play_life011_acrobat-readback/verifier-output.txt",
+          "verifier_log_sha256": "7a3848c9c43264d74808931a2480f2a93afcdb2094c8039e24f5887461f975b0"
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "test_play_life011_acrobat.log",
+        "log_sha256": "9204c68e1c7014b1e809d5dce86dc44184678d530740fb8550e95129c83e744b",
+        "name": "test_play_life011_acrobat",
+        "natural_completion": true,
+        "pid": 7,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 15.74,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "case",
+        "scope": "actual selected-engine ordinary Main; original eight presets; cumulative sixteen-liquid policy",
+        "seconds": 12.331,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 3940.0
+      },
+      "independent_verifier": {
+        "adverse_controls": [
+          {
+            "name": "wrong_source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "wrong_fixture",
+            "rejected_for": "fixture_identity"
+          },
+          {
+            "name": "wrong_platform",
+            "rejected_for": "platform_scope"
+          },
+          {
+            "name": "wrong_engine",
+            "rejected_for": "engine_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "late_fixture",
+            "rejected_for": "fixture_deadline"
+          },
+          {
+            "name": "missing_wait",
+            "rejected_for": "wait_inventory"
+          },
+          {
+            "name": "timed_out_wait",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_preset",
+            "rejected_for": "preset_inventory"
+          },
+          {
+            "name": "relabeled_preset",
+            "rejected_for": "requested_policy_identity"
+          },
+          {
+            "name": "wrong_assignment",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "missing_material",
+            "rejected_for": "material_inventory"
+          },
+          {
+            "name": "wrong_variant",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_generation",
+            "rejected_for": "applied_world_generation"
+          },
+          {
+            "name": "wrong_geometry",
+            "rejected_for": "applied_construction_setup"
+          },
+          {
+            "name": "caller_inertial_claim",
+            "rejected_for": "applied_inertial_parameters"
+          },
+          {
+            "name": "altered_canonical",
+            "rejected_for": "canonical_receipt_digest"
+          },
+          {
+            "name": "inactive_canonical_plane",
+            "rejected_for": "canonical_receipt_header"
+          },
+          {
+            "name": "legacy_policy_length",
+            "rejected_for": "canonical_policy_length"
+          },
+          {
+            "name": "wrong_workers",
+            "rejected_for": "canonical_native_configuration"
+          },
+          {
+            "name": "no_native_progress",
+            "rejected_for": "no_completed_native_rapier_progress"
+          },
+          {
+            "name": "no_rapier_step",
+            "rejected_for": "physical_sample_not_completed"
+          },
+          {
+            "name": "neutral_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "unadmitted_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "stale_physics_generation",
+            "rejected_for": "physical_sample_generation"
+          },
+          {
+            "name": "wrong_physics_owner",
+            "rejected_for": "physical_sample_owner_changed"
+          },
+          {
+            "name": "old_owner_accepted",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "wrong_generation_reason",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "stale_packet_mutation",
+            "rejected_for": "stale_packet_mutated_owner"
+          },
+          {
+            "name": "no_generation_change",
+            "rejected_for": "generation_not_revoked"
+          },
+          {
+            "name": "fresh_refused",
+            "rejected_for": "fresh_control_not_admitted"
+          },
+          {
+            "name": "missing_refusal",
+            "rejected_for": "refusal_inventory"
+          },
+          {
+            "name": "timeout_as_refusal",
+            "rejected_for": "native_refusal_wrong_reason"
+          },
+          {
+            "name": "refusal_replaced_owner",
+            "rejected_for": "refusal_replaced_valid_owner"
+          },
+          {
+            "name": "refusal_changed_policy",
+            "rejected_for": "refusal_changed_valid_context"
+          },
+          {
+            "name": "old_bodies_live",
+            "rejected_for": "incomplete_graph_retirement"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "native_adapter_live",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "wrong_renaissance_assignment_135",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_142",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_144",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_149",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_161",
+            "rejected_for": "requested_applied_assignment"
+          }
+        ],
+        "assertions": 671,
+        "constructions": 8,
+        "elapsed_usec": 7359322,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "first_main_ack_usec": 623987,
+        "fixture_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+        "fresh_observation_admissions": 8,
+        "graphical_qualification": false,
+        "inertial_radius_refusals": 3,
+        "log_sha256": "9204c68e1c7014b1e809d5dce86dc44184678d530740fb8550e95129c83e744b",
+        "maximum_operation_usec": 381121,
+        "nonneutral_completed_physical_samples": 72,
+        "old_generation_refusals": 8,
+        "old_owner_refusals": 8,
+        "physical_device_qualification": false,
+        "platform": "Linux",
+        "preset_source_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+        "presets": 8,
+        "process_sha256": "fbecca5f0ca6613625844e77458aba093c058f16b7b67cfc8fd1aca49d7625bd",
+        "resets": 8,
+        "result_sha256": "0d23fc1ec200bb52216ae5628d88fad282ce39b34e0817e3123afec30a631070",
+        "retired_graphs": 16,
+        "rig": "acrobat",
+        "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+        "teardown_usec": 92881,
+        "unsupported_oil_refusals": 8,
+        "waits": 75
+      },
+      "raw": {
+        "gzip_sha256": "66a16610b298f5963306da2cd50fdce60c1d8165292d9af7d86797478539c319",
+        "original_bytes": 1542,
+        "original_sha256": "9204c68e1c7014b1e809d5dce86dc44184678d530740fb8550e95129c83e744b",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/life011-acrobat.log.gz"
+      },
+      "rig": "acrobat",
+      "runtime": {
+        "compiled_source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "qualification": "local development execution, not pinned hosted publication or physical owner acceptance"
+      }
+    },
+    {
+      "execution": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/tmp/cmr001-specialist-a/godot",
+          "--script",
+          "res://tests/test_play_life011_arcadelander.gd"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "independent_evidence": {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/tmp/cmr001-specialist-a/tools/ci/verify_play_life011.py",
+            "--result",
+            "/tmp/cmr001-a-life011-remaining005/arcadelander/test_play_life011_arcadelander-artifacts/arcadelander-life011.json",
+            "--log",
+            "/tmp/cmr001-a-life011-remaining005/arcadelander/test_play_life011_arcadelander.log",
+            "--process-json",
+            "/tmp/cmr001-a-life011-remaining005/arcadelander/test_play_life011_arcadelander-readback/engine-process.json",
+            "--source",
+            "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+            "--platform",
+            "Linux",
+            "--self-test",
+            "--output",
+            "/tmp/cmr001-a-life011-remaining005/arcadelander/test_play_life011_arcadelander-readback/verified.json"
+          ],
+          "error": null,
+          "input_sha256": {
+            "log": "c7951ce309ee69d98411228a6c349aa107c169b4c30106d9127620eb11d5897c",
+            "process": "65d4aaf1be8647c67a2fcb557d92093ae98dd0e49b3bd4f12090e38d4f951baa",
+            "result": "d84691d3e12fbb969fc2bda40520cdffc93979f871b55f9a0dab71c838f154a3"
+          },
+          "output": "test_play_life011_arcadelander-readback/verified.json",
+          "output_sha256": "280d07b535aac3b73b313ad1cb4fdd311b1989a1657a5f97661206c6813f68f1",
+          "receipt": "test_play_life011_arcadelander-readback/engine-process.json",
+          "receipt_sha256": "65d4aaf1be8647c67a2fcb557d92093ae98dd0e49b3bd4f12090e38d4f951baa",
+          "returncode": 0,
+          "seconds": 2.163132,
+          "source_input_identity": {
+            "docs/reference/liquid-solver-capability-matrix.json": {
+              "actual_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "canonical_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "path": "docs/reference/liquid-solver-capability-matrix.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/scripts/liquid_comparison_panel.gd": {
+              "actual_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "canonical_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "path": "godot/scripts/liquid_comparison_panel.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life001_shared_host_case.gd": {
+              "actual_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "canonical_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "path": "godot/tests/play_life001_shared_host_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life011_solver_case.gd": {
+              "actual_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "canonical_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "path": "godot/tests/play_life011_solver_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.gd": {
+              "actual_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "canonical_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "path": "godot/tests/support/ci_execution_policy.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.json": {
+              "actual_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "canonical_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "path": "godot/tests/support/ci_execution_policy.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/test_play_life011_arcadelander.gd": {
+              "actual_sha256": "4cbdb57cc101b64149e6a4aa99cb7bc67dda08539db5313efdc255762459ea94",
+              "canonical_sha256": "4cbdb57cc101b64149e6a4aa99cb7bc67dda08539db5313efdc255762459ea94",
+              "path": "godot/tests/test_play_life011_arcadelander.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/interaction_rules.hpp": {
+              "actual_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "canonical_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "path": "native/include/cybersand/interaction_rules.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/material.hpp": {
+              "actual_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "canonical_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "path": "native/include/cybersand/material.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/execution_policy.py": {
+              "actual_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "canonical_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "path": "tools/ci/execution_policy.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/play_execution_contract.py": {
+              "actual_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "canonical_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "path": "tools/ci/play_execution_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/inertial_parameter_contract.py": {
+              "actual_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "canonical_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "path": "tools/lcb/inertial_parameter_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/policy_contract.py": {
+              "actual_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "canonical_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "path": "tools/lcb/policy_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            }
+          },
+          "status": "passed",
+          "timeout_seconds": 300.0,
+          "verifier_identity": {
+            "actual_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "canonical_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "path": "tools/ci/verify_play_life011.py",
+            "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+          },
+          "verifier_log": "test_play_life011_arcadelander-readback/verifier-output.txt",
+          "verifier_log_sha256": "ecfe8e7bdb22c244b6c5f0412800d794b1358740017972acf453728242b9f848"
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "test_play_life011_arcadelander.log",
+        "log_sha256": "c7951ce309ee69d98411228a6c349aa107c169b4c30106d9127620eb11d5897c",
+        "name": "test_play_life011_arcadelander",
+        "natural_completion": true,
+        "pid": 654,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 15.38,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "case",
+        "scope": "actual selected-engine ordinary Main; original eight presets; cumulative sixteen-liquid policy",
+        "seconds": 13.772,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 3940.0
+      },
+      "independent_verifier": {
+        "adverse_controls": [
+          {
+            "name": "wrong_source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "wrong_fixture",
+            "rejected_for": "fixture_identity"
+          },
+          {
+            "name": "wrong_platform",
+            "rejected_for": "platform_scope"
+          },
+          {
+            "name": "wrong_engine",
+            "rejected_for": "engine_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "late_fixture",
+            "rejected_for": "fixture_deadline"
+          },
+          {
+            "name": "missing_wait",
+            "rejected_for": "wait_inventory"
+          },
+          {
+            "name": "timed_out_wait",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_preset",
+            "rejected_for": "preset_inventory"
+          },
+          {
+            "name": "relabeled_preset",
+            "rejected_for": "requested_policy_identity"
+          },
+          {
+            "name": "wrong_assignment",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "missing_material",
+            "rejected_for": "material_inventory"
+          },
+          {
+            "name": "wrong_variant",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_generation",
+            "rejected_for": "applied_world_generation"
+          },
+          {
+            "name": "wrong_geometry",
+            "rejected_for": "applied_construction_setup"
+          },
+          {
+            "name": "caller_inertial_claim",
+            "rejected_for": "applied_inertial_parameters"
+          },
+          {
+            "name": "altered_canonical",
+            "rejected_for": "canonical_receipt_digest"
+          },
+          {
+            "name": "inactive_canonical_plane",
+            "rejected_for": "canonical_receipt_header"
+          },
+          {
+            "name": "legacy_policy_length",
+            "rejected_for": "canonical_policy_length"
+          },
+          {
+            "name": "wrong_workers",
+            "rejected_for": "canonical_native_configuration"
+          },
+          {
+            "name": "no_native_progress",
+            "rejected_for": "no_completed_native_rapier_progress"
+          },
+          {
+            "name": "no_rapier_step",
+            "rejected_for": "physical_sample_not_completed"
+          },
+          {
+            "name": "neutral_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "unadmitted_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "stale_physics_generation",
+            "rejected_for": "physical_sample_generation"
+          },
+          {
+            "name": "wrong_physics_owner",
+            "rejected_for": "physical_sample_owner_changed"
+          },
+          {
+            "name": "old_owner_accepted",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "wrong_generation_reason",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "stale_packet_mutation",
+            "rejected_for": "stale_packet_mutated_owner"
+          },
+          {
+            "name": "no_generation_change",
+            "rejected_for": "generation_not_revoked"
+          },
+          {
+            "name": "fresh_refused",
+            "rejected_for": "fresh_control_not_admitted"
+          },
+          {
+            "name": "missing_refusal",
+            "rejected_for": "refusal_inventory"
+          },
+          {
+            "name": "timeout_as_refusal",
+            "rejected_for": "native_refusal_wrong_reason"
+          },
+          {
+            "name": "refusal_replaced_owner",
+            "rejected_for": "refusal_replaced_valid_owner"
+          },
+          {
+            "name": "refusal_changed_policy",
+            "rejected_for": "refusal_changed_valid_context"
+          },
+          {
+            "name": "old_bodies_live",
+            "rejected_for": "incomplete_graph_retirement"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "native_adapter_live",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "wrong_renaissance_assignment_135",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_142",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_144",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_149",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_161",
+            "rejected_for": "requested_applied_assignment"
+          }
+        ],
+        "assertions": 671,
+        "constructions": 8,
+        "elapsed_usec": 8877670,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "first_main_ack_usec": 707616,
+        "fixture_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+        "fresh_observation_admissions": 8,
+        "graphical_qualification": false,
+        "inertial_radius_refusals": 3,
+        "log_sha256": "c7951ce309ee69d98411228a6c349aa107c169b4c30106d9127620eb11d5897c",
+        "maximum_operation_usec": 469216,
+        "nonneutral_completed_physical_samples": 72,
+        "old_generation_refusals": 8,
+        "old_owner_refusals": 8,
+        "physical_device_qualification": false,
+        "platform": "Linux",
+        "preset_source_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+        "presets": 8,
+        "process_sha256": "65d4aaf1be8647c67a2fcb557d92093ae98dd0e49b3bd4f12090e38d4f951baa",
+        "resets": 8,
+        "result_sha256": "d84691d3e12fbb969fc2bda40520cdffc93979f871b55f9a0dab71c838f154a3",
+        "retired_graphs": 16,
+        "rig": "arcadelander",
+        "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+        "teardown_usec": 94483,
+        "unsupported_oil_refusals": 8,
+        "waits": 75
+      },
+      "raw": {
+        "gzip_sha256": "805962cd854cb7269a460e0dc35d0d11bba5be5f7955ed9ba89a6fa298c322d7",
+        "original_bytes": 1552,
+        "original_sha256": "c7951ce309ee69d98411228a6c349aa107c169b4c30106d9127620eb11d5897c",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/life011-arcadelander.log.gz"
+      },
+      "rig": "arcadelander",
+      "runtime": {
+        "compiled_source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "qualification": "local development execution, not pinned hosted publication or physical owner acceptance"
+      }
+    },
+    {
+      "execution": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/tmp/cmr001-specialist-a/godot",
+          "--script",
+          "res://tests/test_play_life011_stuntbuggy.gd"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "independent_evidence": {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/tmp/cmr001-specialist-a/tools/ci/verify_play_life011.py",
+            "--result",
+            "/tmp/cmr001-a-life011-remaining005/stuntbuggy/test_play_life011_stuntbuggy-artifacts/stuntbuggy-life011.json",
+            "--log",
+            "/tmp/cmr001-a-life011-remaining005/stuntbuggy/test_play_life011_stuntbuggy.log",
+            "--process-json",
+            "/tmp/cmr001-a-life011-remaining005/stuntbuggy/test_play_life011_stuntbuggy-readback/engine-process.json",
+            "--source",
+            "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+            "--platform",
+            "Linux",
+            "--self-test",
+            "--output",
+            "/tmp/cmr001-a-life011-remaining005/stuntbuggy/test_play_life011_stuntbuggy-readback/verified.json"
+          ],
+          "error": null,
+          "input_sha256": {
+            "log": "736fbb12cf68d5a5bba61cb836d69138f13ec801db01b2ab2fe0a906e4298c24",
+            "process": "e6f083291943c767f0ea508f5afa722f091468bb553c81441416bcd674c62d9d",
+            "result": "141ff30712f36003738f9e55a52d569a12d184cf5a61fd77902ce57b2380a193"
+          },
+          "output": "test_play_life011_stuntbuggy-readback/verified.json",
+          "output_sha256": "0100dfe3cf1a816c604e699e9faed82a03d9a27f383cbb0188789964eb769e57",
+          "receipt": "test_play_life011_stuntbuggy-readback/engine-process.json",
+          "receipt_sha256": "e6f083291943c767f0ea508f5afa722f091468bb553c81441416bcd674c62d9d",
+          "returncode": 0,
+          "seconds": 1.911045,
+          "source_input_identity": {
+            "docs/reference/liquid-solver-capability-matrix.json": {
+              "actual_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "canonical_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "path": "docs/reference/liquid-solver-capability-matrix.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/scripts/liquid_comparison_panel.gd": {
+              "actual_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "canonical_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "path": "godot/scripts/liquid_comparison_panel.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life001_shared_host_case.gd": {
+              "actual_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "canonical_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "path": "godot/tests/play_life001_shared_host_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life011_solver_case.gd": {
+              "actual_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "canonical_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "path": "godot/tests/play_life011_solver_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.gd": {
+              "actual_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "canonical_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "path": "godot/tests/support/ci_execution_policy.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.json": {
+              "actual_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "canonical_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "path": "godot/tests/support/ci_execution_policy.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/test_play_life011_stuntbuggy.gd": {
+              "actual_sha256": "7c4405038ccac8221893706234bd07583c9c5679400bb6d347758d642693efab",
+              "canonical_sha256": "7c4405038ccac8221893706234bd07583c9c5679400bb6d347758d642693efab",
+              "path": "godot/tests/test_play_life011_stuntbuggy.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/interaction_rules.hpp": {
+              "actual_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "canonical_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "path": "native/include/cybersand/interaction_rules.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/material.hpp": {
+              "actual_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "canonical_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "path": "native/include/cybersand/material.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/execution_policy.py": {
+              "actual_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "canonical_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "path": "tools/ci/execution_policy.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/play_execution_contract.py": {
+              "actual_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "canonical_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "path": "tools/ci/play_execution_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/inertial_parameter_contract.py": {
+              "actual_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "canonical_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "path": "tools/lcb/inertial_parameter_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/policy_contract.py": {
+              "actual_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "canonical_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "path": "tools/lcb/policy_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            }
+          },
+          "status": "passed",
+          "timeout_seconds": 300.0,
+          "verifier_identity": {
+            "actual_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "canonical_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "path": "tools/ci/verify_play_life011.py",
+            "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+          },
+          "verifier_log": "test_play_life011_stuntbuggy-readback/verifier-output.txt",
+          "verifier_log_sha256": "8b70b8cb678791374c6ec1fcbbf342ad5821d942ae5d4e27f4f5edc0c832cad5"
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "test_play_life011_stuntbuggy.log",
+        "log_sha256": "736fbb12cf68d5a5bba61cb836d69138f13ec801db01b2ab2fe0a906e4298c24",
+        "name": "test_play_life011_stuntbuggy",
+        "natural_completion": true,
+        "pid": 1278,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 16.83,
+          "peak_rss_bytes": 537161728,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "case",
+        "scope": "actual selected-engine ordinary Main; original eight presets; cumulative sixteen-liquid policy",
+        "seconds": 14.789,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 3940.0
+      },
+      "independent_verifier": {
+        "adverse_controls": [
+          {
+            "name": "wrong_source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "wrong_fixture",
+            "rejected_for": "fixture_identity"
+          },
+          {
+            "name": "wrong_platform",
+            "rejected_for": "platform_scope"
+          },
+          {
+            "name": "wrong_engine",
+            "rejected_for": "engine_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "late_fixture",
+            "rejected_for": "fixture_deadline"
+          },
+          {
+            "name": "missing_wait",
+            "rejected_for": "wait_inventory"
+          },
+          {
+            "name": "timed_out_wait",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_preset",
+            "rejected_for": "preset_inventory"
+          },
+          {
+            "name": "relabeled_preset",
+            "rejected_for": "requested_policy_identity"
+          },
+          {
+            "name": "wrong_assignment",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "missing_material",
+            "rejected_for": "material_inventory"
+          },
+          {
+            "name": "wrong_variant",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_generation",
+            "rejected_for": "applied_world_generation"
+          },
+          {
+            "name": "wrong_geometry",
+            "rejected_for": "applied_construction_setup"
+          },
+          {
+            "name": "caller_inertial_claim",
+            "rejected_for": "applied_inertial_parameters"
+          },
+          {
+            "name": "altered_canonical",
+            "rejected_for": "canonical_receipt_digest"
+          },
+          {
+            "name": "inactive_canonical_plane",
+            "rejected_for": "canonical_receipt_header"
+          },
+          {
+            "name": "legacy_policy_length",
+            "rejected_for": "canonical_policy_length"
+          },
+          {
+            "name": "wrong_workers",
+            "rejected_for": "canonical_native_configuration"
+          },
+          {
+            "name": "no_native_progress",
+            "rejected_for": "no_completed_native_rapier_progress"
+          },
+          {
+            "name": "no_rapier_step",
+            "rejected_for": "physical_sample_not_completed"
+          },
+          {
+            "name": "neutral_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "unadmitted_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "stale_physics_generation",
+            "rejected_for": "physical_sample_generation"
+          },
+          {
+            "name": "wrong_physics_owner",
+            "rejected_for": "physical_sample_owner_changed"
+          },
+          {
+            "name": "old_owner_accepted",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "wrong_generation_reason",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "stale_packet_mutation",
+            "rejected_for": "stale_packet_mutated_owner"
+          },
+          {
+            "name": "no_generation_change",
+            "rejected_for": "generation_not_revoked"
+          },
+          {
+            "name": "fresh_refused",
+            "rejected_for": "fresh_control_not_admitted"
+          },
+          {
+            "name": "missing_refusal",
+            "rejected_for": "refusal_inventory"
+          },
+          {
+            "name": "timeout_as_refusal",
+            "rejected_for": "native_refusal_wrong_reason"
+          },
+          {
+            "name": "refusal_replaced_owner",
+            "rejected_for": "refusal_replaced_valid_owner"
+          },
+          {
+            "name": "refusal_changed_policy",
+            "rejected_for": "refusal_changed_valid_context"
+          },
+          {
+            "name": "old_bodies_live",
+            "rejected_for": "incomplete_graph_retirement"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "native_adapter_live",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "wrong_renaissance_assignment_135",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_142",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_144",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_149",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_161",
+            "rejected_for": "requested_applied_assignment"
+          }
+        ],
+        "assertions": 671,
+        "constructions": 8,
+        "elapsed_usec": 10050606,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "first_main_ack_usec": 612168,
+        "fixture_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+        "fresh_observation_admissions": 8,
+        "graphical_qualification": false,
+        "inertial_radius_refusals": 3,
+        "log_sha256": "736fbb12cf68d5a5bba61cb836d69138f13ec801db01b2ab2fe0a906e4298c24",
+        "maximum_operation_usec": 587642,
+        "nonneutral_completed_physical_samples": 72,
+        "old_generation_refusals": 8,
+        "old_owner_refusals": 8,
+        "physical_device_qualification": false,
+        "platform": "Linux",
+        "preset_source_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+        "presets": 8,
+        "process_sha256": "e6f083291943c767f0ea508f5afa722f091468bb553c81441416bcd674c62d9d",
+        "resets": 8,
+        "result_sha256": "141ff30712f36003738f9e55a52d569a12d184cf5a61fd77902ce57b2380a193",
+        "retired_graphs": 16,
+        "rig": "stuntbuggy",
+        "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+        "teardown_usec": 110397,
+        "unsupported_oil_refusals": 8,
+        "waits": 75
+      },
+      "raw": {
+        "gzip_sha256": "ed282f4847328e81ecf633fb92347e6e47d398fc7321015d8fb6fe6a0d148135",
+        "original_bytes": 1549,
+        "original_sha256": "736fbb12cf68d5a5bba61cb836d69138f13ec801db01b2ab2fe0a906e4298c24",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/life011-stuntbuggy.log.gz"
+      },
+      "rig": "stuntbuggy",
+      "runtime": {
+        "compiled_source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "qualification": "local development execution, not pinned hosted publication or physical owner acceptance"
+      }
+    },
+    {
+      "execution": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/tmp/cmr001-specialist-a/godot",
+          "--script",
+          "res://tests/test_play_life011_jetbarrel.gd"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "independent_evidence": {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/tmp/cmr001-specialist-a/tools/ci/verify_play_life011.py",
+            "--result",
+            "/tmp/cmr001-a-life011-remaining005/jetbarrel/test_play_life011_jetbarrel-artifacts/jetbarrel-life011.json",
+            "--log",
+            "/tmp/cmr001-a-life011-remaining005/jetbarrel/test_play_life011_jetbarrel.log",
+            "--process-json",
+            "/tmp/cmr001-a-life011-remaining005/jetbarrel/test_play_life011_jetbarrel-readback/engine-process.json",
+            "--source",
+            "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+            "--platform",
+            "Linux",
+            "--self-test",
+            "--output",
+            "/tmp/cmr001-a-life011-remaining005/jetbarrel/test_play_life011_jetbarrel-readback/verified.json"
+          ],
+          "error": null,
+          "input_sha256": {
+            "log": "fef274eb4e8452551abe059294cdcdf19b8e0337110ef284a5d472f831497329",
+            "process": "24713c17350096c506ebae91110a7c80f166238108cded740816d81cf11f7652",
+            "result": "a4183410a6bd02c935b7d50d3ec9a59127cd35afe7cd601d47676e310d35b0df"
+          },
+          "output": "test_play_life011_jetbarrel-readback/verified.json",
+          "output_sha256": "6f7f2045041a988015084482e46e06a009008c07d622b0da959fe787fc4d32b1",
+          "receipt": "test_play_life011_jetbarrel-readback/engine-process.json",
+          "receipt_sha256": "24713c17350096c506ebae91110a7c80f166238108cded740816d81cf11f7652",
+          "returncode": 0,
+          "seconds": 1.260242,
+          "source_input_identity": {
+            "docs/reference/liquid-solver-capability-matrix.json": {
+              "actual_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "canonical_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+              "path": "docs/reference/liquid-solver-capability-matrix.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/scripts/liquid_comparison_panel.gd": {
+              "actual_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "canonical_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+              "path": "godot/scripts/liquid_comparison_panel.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life001_shared_host_case.gd": {
+              "actual_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "canonical_sha256": "652e52c44087329fb8a2dc931fe60f942cdf8061cf3527c57b507d6ad2a2258f",
+              "path": "godot/tests/play_life001_shared_host_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/play_life011_solver_case.gd": {
+              "actual_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "canonical_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+              "path": "godot/tests/play_life011_solver_case.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.gd": {
+              "actual_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "canonical_sha256": "b4a72d161ed40b87732bb1adb2e9cb865617728938238326a7b439b352ce94f7",
+              "path": "godot/tests/support/ci_execution_policy.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/support/ci_execution_policy.json": {
+              "actual_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "canonical_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "path": "godot/tests/support/ci_execution_policy.json",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "godot/tests/test_play_life011_jetbarrel.gd": {
+              "actual_sha256": "cc4943616f320ac9241b81540b4031bc14015b36d7f94be4999390aded015604",
+              "canonical_sha256": "cc4943616f320ac9241b81540b4031bc14015b36d7f94be4999390aded015604",
+              "path": "godot/tests/test_play_life011_jetbarrel.gd",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/interaction_rules.hpp": {
+              "actual_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "canonical_sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+              "path": "native/include/cybersand/interaction_rules.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "native/include/cybersand/material.hpp": {
+              "actual_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "canonical_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+              "path": "native/include/cybersand/material.hpp",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/execution_policy.py": {
+              "actual_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "canonical_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+              "path": "tools/ci/execution_policy.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/ci/play_execution_contract.py": {
+              "actual_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "canonical_sha256": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+              "path": "tools/ci/play_execution_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/inertial_parameter_contract.py": {
+              "actual_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "canonical_sha256": "bc1092c5576eccbc0f2ba47e6650292fa60f0e3c8dd9c3cd3ce645040162d2ff",
+              "path": "tools/lcb/inertial_parameter_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            },
+            "tools/lcb/policy_contract.py": {
+              "actual_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "canonical_sha256": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+              "path": "tools/lcb/policy_contract.py",
+              "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+            }
+          },
+          "status": "passed",
+          "timeout_seconds": 300.0,
+          "verifier_identity": {
+            "actual_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "canonical_sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+            "path": "tools/ci/verify_play_life011.py",
+            "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+          },
+          "verifier_log": "test_play_life011_jetbarrel-readback/verifier-output.txt",
+          "verifier_log_sha256": "0434daba002cd34f430928bf170d05aa3d6838bcd1e82dd3ba2b84454d86bb6c"
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "test_play_life011_jetbarrel.log",
+        "log_sha256": "fef274eb4e8452551abe059294cdcdf19b8e0337110ef284a5d472f831497329",
+        "name": "test_play_life011_jetbarrel",
+        "natural_completion": true,
+        "pid": 1902,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 15.24,
+          "peak_rss_bytes": 536440832,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "role": "case",
+        "scope": "actual selected-engine ordinary Main; original eight presets; cumulative sixteen-liquid policy",
+        "seconds": 13.846,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 3940.0
+      },
+      "independent_verifier": {
+        "adverse_controls": [
+          {
+            "name": "wrong_source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "wrong_fixture",
+            "rejected_for": "fixture_identity"
+          },
+          {
+            "name": "wrong_platform",
+            "rejected_for": "platform_scope"
+          },
+          {
+            "name": "wrong_engine",
+            "rejected_for": "engine_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "late_fixture",
+            "rejected_for": "fixture_deadline"
+          },
+          {
+            "name": "missing_wait",
+            "rejected_for": "wait_inventory"
+          },
+          {
+            "name": "timed_out_wait",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_preset",
+            "rejected_for": "preset_inventory"
+          },
+          {
+            "name": "relabeled_preset",
+            "rejected_for": "requested_policy_identity"
+          },
+          {
+            "name": "wrong_assignment",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "missing_material",
+            "rejected_for": "material_inventory"
+          },
+          {
+            "name": "wrong_variant",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_generation",
+            "rejected_for": "applied_world_generation"
+          },
+          {
+            "name": "wrong_geometry",
+            "rejected_for": "applied_construction_setup"
+          },
+          {
+            "name": "caller_inertial_claim",
+            "rejected_for": "applied_inertial_parameters"
+          },
+          {
+            "name": "altered_canonical",
+            "rejected_for": "canonical_receipt_digest"
+          },
+          {
+            "name": "inactive_canonical_plane",
+            "rejected_for": "canonical_receipt_header"
+          },
+          {
+            "name": "legacy_policy_length",
+            "rejected_for": "canonical_policy_length"
+          },
+          {
+            "name": "wrong_workers",
+            "rejected_for": "canonical_native_configuration"
+          },
+          {
+            "name": "no_native_progress",
+            "rejected_for": "no_completed_native_rapier_progress"
+          },
+          {
+            "name": "no_rapier_step",
+            "rejected_for": "physical_sample_not_completed"
+          },
+          {
+            "name": "neutral_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "unadmitted_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "stale_physics_generation",
+            "rejected_for": "physical_sample_generation"
+          },
+          {
+            "name": "wrong_physics_owner",
+            "rejected_for": "physical_sample_owner_changed"
+          },
+          {
+            "name": "old_owner_accepted",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "wrong_generation_reason",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "stale_packet_mutation",
+            "rejected_for": "stale_packet_mutated_owner"
+          },
+          {
+            "name": "no_generation_change",
+            "rejected_for": "generation_not_revoked"
+          },
+          {
+            "name": "fresh_refused",
+            "rejected_for": "fresh_control_not_admitted"
+          },
+          {
+            "name": "missing_refusal",
+            "rejected_for": "refusal_inventory"
+          },
+          {
+            "name": "timeout_as_refusal",
+            "rejected_for": "native_refusal_wrong_reason"
+          },
+          {
+            "name": "refusal_replaced_owner",
+            "rejected_for": "refusal_replaced_valid_owner"
+          },
+          {
+            "name": "refusal_changed_policy",
+            "rejected_for": "refusal_changed_valid_context"
+          },
+          {
+            "name": "old_bodies_live",
+            "rejected_for": "incomplete_graph_retirement"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "native_adapter_live",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "wrong_renaissance_assignment_135",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_142",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_144",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_149",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_161",
+            "rejected_for": "requested_applied_assignment"
+          }
+        ],
+        "assertions": 671,
+        "constructions": 8,
+        "elapsed_usec": 9087390,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "first_main_ack_usec": 613214,
+        "fixture_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+        "fresh_observation_admissions": 8,
+        "graphical_qualification": false,
+        "inertial_radius_refusals": 3,
+        "log_sha256": "fef274eb4e8452551abe059294cdcdf19b8e0337110ef284a5d472f831497329",
+        "maximum_operation_usec": 491609,
+        "nonneutral_completed_physical_samples": 72,
+        "old_generation_refusals": 8,
+        "old_owner_refusals": 8,
+        "physical_device_qualification": false,
+        "platform": "Linux",
+        "preset_source_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+        "presets": 8,
+        "process_sha256": "24713c17350096c506ebae91110a7c80f166238108cded740816d81cf11f7652",
+        "resets": 8,
+        "result_sha256": "a4183410a6bd02c935b7d50d3ec9a59127cd35afe7cd601d47676e310d35b0df",
+        "retired_graphs": 16,
+        "rig": "jetbarrel",
+        "source_revision": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+        "teardown_usec": 122032,
+        "unsupported_oil_refusals": 8,
+        "waits": 75
+      },
+      "raw": {
+        "gzip_sha256": "b3a51a6fa65a73ea62222a1e7133a49f26278f5a5ddbe6c4b457270ab31bd1f6",
+        "original_bytes": 1546,
+        "original_sha256": "fef274eb4e8452551abe059294cdcdf19b8e0337110ef284a5d472f831497329",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/life011-jetbarrel.log.gz"
+      },
+      "rig": "jetbarrel",
+      "runtime": {
+        "compiled_source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "qualification": "local development execution, not pinned hosted publication or physical owner acceptance"
+      }
+    }
+  ],
+  "schema": "cmr001.life011-local.v1",
+  "scope": "All five original ordinary Main rigs, eight presets each; original11 liquid controls plus exact5 cumulative assignments; same actual physical sample obligations. Trialsbike uses pinned625 runtime from earlier receipt; other4 use new development planner build."
+}

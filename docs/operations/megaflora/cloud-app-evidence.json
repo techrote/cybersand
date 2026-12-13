@@ -1,0 +1,312 @@
+{
+  "source_sha": "3fe916bd53f6bb1dd14254d8f9583be878498e06",
+  "workflow_run": 46563934638,
+  "artifact_id": 15448430248,
+  "artifact_sha256": "c210c1f75eb6b7943a418b4115f9c00d82996a98bb762c974232e3a95c4127e2",
+  "native_sha256": "1e06b74887dfc6135d417429d6f8593d4e738263ab5534aa74bb5ef0af26a421",
+  "checks": 949,
+  "failures": [],
+  "frames_verified": 20,
+  "publication_witnesses_verified": 20,
+  "frames_visually_reviewed": 20,
+  "landscapes": [
+    {
+      "scene": "megaflora-young-woodland",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 1024,
+      "actual_ticks": 1026,
+      "seed_cells": 42,
+      "final_flora": 15836
+    },
+    {
+      "scene": "megaflora-forest-succession",
+      "extent": [
+        2048,
+        1024
+      ],
+      "target": 4096,
+      "actual_ticks": 4099,
+      "seed_cells": 104,
+      "final_flora": 60345
+    },
+    {
+      "scene": "megaflora-scrubland",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 512,
+      "actual_ticks": 512,
+      "seed_cells": 33,
+      "final_flora": 6736
+    },
+    {
+      "scene": "megaflora-reed-marsh",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 512,
+      "actual_ticks": 513,
+      "seed_cells": 37,
+      "final_flora": 4082
+    },
+    {
+      "scene": "megaflora-mangrove-bank",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 512,
+      "actual_ticks": 515,
+      "seed_cells": 16,
+      "final_flora": 11998
+    },
+    {
+      "scene": "megaflora-kelp-forest",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 2048,
+      "actual_ticks": 2050,
+      "seed_cells": 7,
+      "final_flora": 6528
+    },
+    {
+      "scene": "megaflora-fungal-cavern",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 2048,
+      "actual_ticks": 2048,
+      "seed_cells": 21,
+      "final_flora": 10956
+    },
+    {
+      "scene": "megaflora-alien-garden",
+      "extent": [
+        1024,
+        1024
+      ],
+      "target": 512,
+      "actual_ticks": 513,
+      "seed_cells": 8,
+      "final_flora": 3059
+    },
+    {
+      "scene": "megaflora-burned-landscape",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 512,
+      "actual_ticks": 517,
+      "seed_cells": 14,
+      "final_flora": 8811
+    },
+    {
+      "scene": "megaflora-recovering-landscape",
+      "extent": [
+        1024,
+        512
+      ],
+      "target": 512,
+      "actual_ticks": 513,
+      "seed_cells": 21,
+      "final_flora": 6468
+    }
+  ],
+  "observations": [
+    {
+      "completed_window": true,
+      "elapsed_seconds": 17.414263,
+      "frame_ms_max": 175.72,
+      "frame_ms_p50": 112.066,
+      "frame_ms_p95": 147.511,
+      "frames": 150,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-young-woodland",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 1025,
+      "semantic_ticks_per_second": 58.8597978565042,
+      "target_semantic_ticks": 1024,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 108.458533,
+      "frame_ms_max": 182.378,
+      "frame_ms_p50": 172.548,
+      "frame_ms_p95": 178.43,
+      "frames": 647,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-forest-succession",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4099,
+      "semantic_ticks_per_second": 37.7932458297219,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 8.537763,
+      "frame_ms_max": 120.002,
+      "frame_ms_p50": 104.314,
+      "frame_ms_p95": 116.609,
+      "frames": 83,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-scrubland",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 512,
+      "semantic_ticks_per_second": 59.9688700658475,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 9.782669,
+      "frame_ms_max": 123.291,
+      "frame_ms_p50": 116.634,
+      "frame_ms_p95": 121.648,
+      "frames": 85,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-reed-marsh",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 513,
+      "semantic_ticks_per_second": 52.4396767385261,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 9.075091,
+      "frame_ms_max": 124.73,
+      "frame_ms_p50": 118.369,
+      "frame_ms_p95": 122.109,
+      "frames": 78,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-mangrove-bank",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 514,
+      "semantic_ticks_per_second": 56.6385505115045,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 67.205932,
+      "frame_ms_max": 127.994,
+      "frame_ms_p50": 116.981,
+      "frame_ms_p95": 121.312,
+      "frames": 577,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-kelp-forest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2049,
+      "semantic_ticks_per_second": 30.4883801031135,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 34.140813,
+      "frame_ms_max": 128.682,
+      "frame_ms_p50": 105.517,
+      "frame_ms_p95": 119.394,
+      "frames": 325,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-fungal-cavern",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 59.9868550289063,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 8.828768,
+      "frame_ms_max": 114.239,
+      "frame_ms_p50": 101.095,
+      "frame_ms_p95": 109.776,
+      "frames": 89,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-alien-garden",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 513,
+      "semantic_ticks_per_second": 58.1055023758694,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 8.627972,
+      "frame_ms_max": 122.96,
+      "frame_ms_p50": 110.05,
+      "frame_ms_p95": 118.116,
+      "frames": 79,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-burned-landscape",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 517,
+      "semantic_ticks_per_second": 59.9213812933097,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 8.549918,
+      "frame_ms_max": 123.509,
+      "frame_ms_p50": 109.227,
+      "frame_ms_p95": 120.202,
+      "frames": 79,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-recovering-landscape",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 513,
+      "semantic_ticks_per_second": 60.0005754441154,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    }
+  ],
+  "visual_assessment": {
+    "forest": "Continuous terraced terrain, distinct broad crowns, blue conifers, very tall sparse spires, grass understory and visible roots; remains an open mixed grove rather than a closed canopy forest.",
+    "kelp": "Several substantial wet-grown frond columns; plants enclose and retain Water into tall columns. Shallow and sealed controls remain small. Stream-fed habitat, not dense fully submerged forest.",
+    "reed": "Long bank of visible culms/catkins and surface cover; repeated even spacing follows authored seeds.",
+    "fungal": "Large pink gilled fruiting roofs with pale stalks; two caps reach very far laterally, including across shelf gaps.",
+    "recovery": "Vines visibly climb timber trellises and hang briefly over tips; paired ground colonies expand. App window itself does not cut or prove subsequent recovery.",
+    "burn": "Finite initial fire has finished by mature snapshot; there is visible foliage and growth in both beds. Native damage suite carries the controlled fire/cut claims.",
+    "other": "Young woodland retains original specimen tray; scrub, mangrove and alien forms show distinct native morphology."
+  },
+  "cloud_only": true,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "source_script_pins_verified": [
+    "godot/scripts/art_batch_executor.gd",
+    "godot/scripts/art_batch_panel.gd",
+    "godot/scripts/material_appearance_lut.gd",
+    "godot/scripts/material_renaissance_help.gd",
+    "godot/scripts/megaflora_help.gd",
+    "godot/scripts/megaflora_starts.gd",
+    "godot/scripts/shared_workbench.gd",
+    "godot/scripts/simulation_worker.gd",
+    "godot/scripts/workbench_material_audition_scenes.gd",
+    "godot/scripts/workbench_paint_editor_controller.gd",
+    "godot/scripts/workbench_paint_editor_executor.gd",
+    "godot/scripts/workbench_paint_editor_history.gd",
+    "godot/scripts/workbench_setup.gd",
+    "godot/tests/test_megaflora_app.gd"
+  ],
+  "nonfatal_host_audio_error": "ALSA unavailable, followed by dummy-driver fallback; no script/import error",
+  "retained_selected_images_sha256": {
+    "app-mixed-forest.png": "61d2347d18e471504886c7866dd76e063cd765656615418703e47e562cd96c2f",
+    "app-fungal-cavern.png": "f0e9d79018d67cfe417dc5e5acfab89a7f4722fac782042c97875e6646256577",
+    "app-alien-garden.png": "5d3996072479e8490b2115d6de23e1f5d5b54aab0ba4596348dd0d014744bf09",
+    "app-stream-kelp.png": "446141abb29d3306f5e49699d64232f0521fb4fedc37c7359b20fbffd09769b4"
+  },
+  "original_readback_sha256": "09cc5c91164af9f4c094c0acaf607aba109233c2641180ba64d901d3adc13aeb"
+}

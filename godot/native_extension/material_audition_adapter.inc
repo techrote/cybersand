@@ -185,7 +185,7 @@ Dictionary CyberNativeCellWorld::get_material_audition_state() const try {
                     : "This material does not participate in the admitted directional density-exchange consumer.",1,65535));
         capabilities.append(property(id,"viscosity",d.viscosity_index,world_->material_audition_effective_viscosity(material),
             viscosity ? "live" : "unsupported","World generic yielding-liquid movement",
-            viscosity ? "Generic YieldingLiquid, Cement or MoltenGlass movement; thermal state and specialised kernels are unchanged. Diagnostic Mercury override conflicts are refused."
+            viscosity ? "Existing yielding movement, including Resin, MorphGel, RepairGel and GreyGoo; thermal and growth state are unchanged. Diagnostic Mercury override conflicts are refused."
                       : "The active kernel/solver or a diagnostic owner bypasses descriptor viscosity. Water and inertial families have separate policies.",0,255));
         capabilities.append(property(id,"physical_state",static_cast<int64_t>(d.state),static_cast<int64_t>(d.state),
             "restart","Material definition and native kernel dispatch","Identity/state/kernel migration requires separate source validation and reconstruction; no live control."));
@@ -220,6 +220,7 @@ Dictionary CyberNativeCellWorld::get_material_audition_state() const try {
 }
 
 Dictionary CyberNativeCellWorld::apply_material_audition(const Dictionary& request) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
     bool activated = false;
     std::uint64_t activated_world = 0, activated_revision = 0;
     try {

@@ -19,6 +19,7 @@ uniform vec4 ambient_source_bounds = vec4(0.0);
 uniform float sample_radius_px : hint_range(1.0, 12.0, 0.5) = 4.0;
 // Shared with the palette pass; negative keeps the engine TIME.
 uniform float presentation_time_override = -1.0;
+varying flat float neutral_rows_have_zero_emission;
 
 float presentation_time() {
 	return presentation_time_override >= 0.0 ? presentation_time_override : TIME;
@@ -72,13 +73,13 @@ float flair_emission_multiplier(int flair, vec2 pixel) {
 vec3 emission_at(vec2 world_pixel) {
 	vec2 clamped_pixel = clamp(world_pixel, vec2(0.0), world_size_px - vec2(1.0));
 	vec2 world_uv = (floor(clamped_pixel) + vec2(0.5)) / world_size_px;
-	vec2 cell = texture(world_texture, world_uv).rg;
+	vec2 cell = textureLod(world_texture, world_uv, 0.0).rg;
 	int material_id = int(floor(cell.r * 255.0 + 0.5));
 	float condition = cell.g * condition_projection_enabled;
 	float program_v = (float(material_id) + 0.5) / 256.0;
-	vec4 curve_value = texture(material_program_lut, vec2(0.375, program_v));
-	vec4 alpha_emission = texture(material_program_lut, vec2(0.625, program_v));
-	vec4 emission_program = texture(material_program_lut, vec2(0.875, program_v));
+	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
+	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
+	vec4 emission_program = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
 	float response = smoothstep(curve_value.x, curve_value.y, condition);
 	float intensity = mix(alpha_emission.z, alpha_emission.w, response);
 	int flair = int(floor(emission_program.a + 0.5));
@@ -90,8 +91,17 @@ vec3 emission_at(vec2 world_pixel) {
 }
 
 bool zero_emission_endpoints(float material_id) {
-	vec2 endpoints = texture(material_program_lut, vec2(0.625, (material_id + 0.5) / 256.0)).zw;
+	vec2 endpoints = textureLod(material_program_lut, vec2(0.625, (material_id + 0.5) / 256.0), 0.0).zw;
 	return all(equal(endpoints, vec2(0.0)));
+}
+
+void vertex() {
+	// The four-ID source certificate is uniform over the quad. Preserve the
+	// original live-LUT check, once per vertex instead of once per fragment.
+	// In-place program texture edits remain visible on the next actual draw.
+	neutral_rows_have_zero_emission = float(zero_emission_endpoints(0.0)
+		&& zero_emission_endpoints(2.0) && zero_emission_endpoints(3.0)
+		&& zero_emission_endpoints(58.0));
 }
 
 void fragment() {
@@ -102,8 +112,7 @@ void fragment() {
 	bool outside_sources = ambient_bounds_valid && (
 		any(lessThan(sample_origin, ambient_source_bounds.xy - reach)) ||
 		any(greaterThanEqual(sample_origin, ambient_source_bounds.zw + reach)));
-	if ((ambient_sources_absent || outside_sources) && zero_emission_endpoints(0.0) && zero_emission_endpoints(2.0)
-			&& zero_emission_endpoints(3.0) && zero_emission_endpoints(58.0)) {
+	if ((ambient_sources_absent || outside_sources) && neutral_rows_have_zero_emission > 0.5) {
 		COLOR = vec4(0.0);
 	} else {
 		float radius = sample_radius_px;

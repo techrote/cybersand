@@ -1,0 +1,8 @@
+{
+  "candidate_worker_sha256": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c",
+  "disposition": "Draft/HOLD",
+  "native_runtime": "Preserved U/R",
+  "original_workloads_and_deadlines_preserved": true,
+  "schema": "cybersand.cumulative-recovery.capture-request.v1",
+  "scope": "Original five-case Linux and Windows capture qualification"
+}

@@ -16,6 +16,8 @@ from unittest import mock
 
 import verify_native_shards as gate
 
+DOMAIN_RESULT = "MATERIAL_DOMAIN checks=66354 failures=0 full_2048x1024_scan_p50_ms=1.000000 p95_ms=2.000000\n"
+
 
 class NativeEvidenceTests(unittest.TestCase):
     def setUp(self):
@@ -37,6 +39,8 @@ class NativeEvidenceTests(unittest.TestCase):
             text = ""
             if suite in gate.CASE_SUITES:
                 text = "[pass] case A\n[pass] case B\n2 tests passed\n"
+            elif suite == "presentation-domain":
+                text = DOMAIN_RESULT * 2
             text += "Native family passed: " + suite + "\n"
             raw = text.encode()
             (folder / "run.log").write_bytes(raw)
@@ -49,7 +53,7 @@ class NativeEvidenceTests(unittest.TestCase):
             for directory, label, key, command in commands:
                 destination = folder / directory
                 destination.mkdir(parents=True)
-                log = b"original command output\n"
+                log = DOMAIN_RESULT.encode() if suite == "presentation-domain" and directory != "family" else b"original command output\n"
                 (destination / "command.log").write_bytes(log)
                 command_receipt = {
                     "schema": "execution-command-v1", "label": label, "command": command,
@@ -134,8 +138,59 @@ class NativeEvidenceTests(unittest.TestCase):
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["errors"], [])
         self.assertEqual(set(report["received_suites"]), gate.SUITES)
-        self.assertEqual(len(report["original_evidence"]), 6)
+        self.assertEqual(len(report["original_evidence"]), 7)
         self.assertEqual(report["expected_native_case_count"], 2)
+        self.assertEqual(report["expected_presentation_domain_checks_per_execution"], 66354)
+        self.assertEqual(report["expected_presentation_domain_executions"], 2)
+
+    def test_presentation_domain_family_is_mandatory_even_if_matrix_claims_success(self):
+        self.receipts["presentation-domain"].unlink()
+        self.assert_failed(self.verify(), "Missing Native families: presentation-domain")
+
+    def test_presentation_domain_both_commands_require_full_terminal_population(self):
+        for label in ("presentation-domain-test", "presentation-domain-sanitize"):
+            for malformed in ("", DOMAIN_RESULT * 2,
+                              DOMAIN_RESULT.replace("66354", "66353"),
+                              DOMAIN_RESULT.replace("failures=0", "failures=1"),
+                              DOMAIN_RESULT.replace("p95_ms=2.000000", "p95_ms=0.500000")):
+                with self.subTest(label=label, malformed=malformed):
+                    folder = self.receipts["presentation-domain"].parent
+                    log_path = folder / "commands" / label / "command.log"
+                    command_path = log_path.parent / "receipt.json"
+                    original_log, original_command = log_path.read_bytes(), command_path.read_bytes()
+                    original_family = self.receipts["presentation-domain"].read_bytes()
+                    log_path.write_text(malformed)
+                    command = json.loads(original_command)
+                    command["log_sha256"] = gate.digest(malformed.encode())
+                    command_path.write_text(json.dumps(command))
+                    family = json.loads(original_family)
+                    family["command_outputs"] = gate.command_inventory(folder)
+                    self.receipts["presentation-domain"].write_text(json.dumps(family))
+                    self.assert_failed(self.verify(), "Presentation-domain")
+                    log_path.write_bytes(original_log)
+                    command_path.write_bytes(original_command)
+                    self.receipts["presentation-domain"].write_bytes(original_family)
+
+    def test_presentation_domain_family_log_requires_both_original_results(self):
+        folder = self.receipts["presentation-domain"].parent
+        raw = (DOMAIN_RESULT + "Native family passed: presentation-domain\n").encode()
+        (folder / "run.log").write_bytes(raw)
+        receipt = json.loads(self.receipts["presentation-domain"].read_text())
+        receipt.update(log_bytes=len(raw), log_sha256=gate.digest(raw))
+        self.receipts["presentation-domain"].write_text(json.dumps(receipt))
+        self.assert_failed(self.verify(), "Presentation-domain oracle terminal population")
+
+    def test_windows_presentation_domain_cli_reuses_full_population_verifier(self):
+        log = self.root / "domain-msvc.log"
+        log.write_text(DOMAIN_RESULT)
+        with mock.patch("sys.argv", ["verify_native_shards.py", "presentation-domain-log", "--log", str(log)]), \
+                redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(gate.main(), 0)
+        self.assertIn("PRESENTATION_DOMAIN_VERIFIED checks=66354 executions=1", output.getvalue())
+        log.write_text(DOMAIN_RESULT.replace("failures=0", "failures=1"))
+        with mock.patch("sys.argv", ["verify_native_shards.py", "presentation-domain-log", "--log", str(log)]), \
+                self.assertRaisesRegex(ValueError, "complete oracle failed"):
+            gate.main()
 
     def test_missing_family_cannot_be_hidden_by_matrix_success(self):
         self.receipts["tsan"].unlink()

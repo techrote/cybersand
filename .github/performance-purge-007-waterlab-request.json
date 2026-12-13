@@ -1,0 +1,16 @@
+{
+  "schema": "cybersand007.waterlab-request.v1",
+  "checkpoint": 9,
+  "source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "package_artifact": 16474547187,
+  "package_run": 48687454983,
+  "package_sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb",
+  "case_count": 4,
+  "seconds": 10,
+  "helper_source": "35bc43e7d40d73a1dd12417939514e7202e67a69",
+  "ordinary_preparation": true,
+  "original_gates_replaced": false,
+  "retained_evidence_readback_only": true,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}

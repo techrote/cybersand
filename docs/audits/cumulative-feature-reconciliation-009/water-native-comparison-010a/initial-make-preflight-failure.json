@@ -1,0 +1,5 @@
+{
+  "returncode": 2,
+  "stage": "make dependency include preflight before compilation",
+  "reason": "Isolated materialization omitted native/tests/*.mk included by cumulative Makefile; no source alteration."
+}

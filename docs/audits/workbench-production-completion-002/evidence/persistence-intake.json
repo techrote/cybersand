@@ -1,0 +1,418 @@
+{
+  "authority": "historical-non-authoritative",
+  "cumulative_adoption": {
+    "changed_paths": [
+      "godot/scripts/workbench_file_transaction.gd",
+      "godot/tests/test_workbench_file_transaction.gd",
+      "tools/ci/run_workbench_save_qualification.py"
+    ],
+    "exact_donor_commit": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+    "fresh_cumulative_qualification": "reported separately in ../cumulative-qualification.json",
+    "method": "git cherry-pick -x",
+    "source_commit": "fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f"
+  },
+  "differing_declared_inputs": [
+    "godot/scripts/workbench_file_transaction.gd",
+    "godot/tests/test_workbench_file_transaction.gd",
+    "tools/ci/run_workbench_save_qualification.py"
+  ],
+  "limits": [
+    "Recovered historical reports preserve their original source identities.",
+    "The correction preserves application-level closed-byte verification and refusal semantics; no physical-media durability claim.",
+    "Failure and independent pass use identical recorded Windows engine and native binary bytes; the three declared source differences are explicit."
+  ],
+  "native_and_engine_bytes_match": true,
+  "recorded_at": "2026-12-02",
+  "records": [
+    {
+      "archive_bytes": 43721,
+      "archive_sha256": "d1c5c27d9d77c82154b6c5fe390dc3686e000dd1ba3bc386975e2d083fe27e6f",
+      "artifact_id": 15656682508,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46975307055/artifacts/15656682508",
+      "authored/concurrent-first.log": {
+        "after_sha256": "a0c007367a40af972cc524c69a640453afe0bd646795f04963197b18f77cfef6",
+        "pid": 5384,
+        "prior_sha256": "061935d5f213531e2c867577514f40fcd4c9d997145ff8eb5b04203a062367af",
+        "readable": true,
+        "sha256": "0191648c7ff469aad59d7dc6409794b5ba48d540f6c7ee7fb46b36696e7ac7b3",
+        "transaction": {
+          "committed": true,
+          "error": "",
+          "ok": true,
+          "phase": "committed",
+          "staging_retained": ""
+        },
+        "value": "first"
+      },
+      "authored/concurrent-second.log": {
+        "after_sha256": "a0c007367a40af972cc524c69a640453afe0bd646795f04963197b18f77cfef6",
+        "pid": 7692,
+        "prior_sha256": "061935d5f213531e2c867577514f40fcd4c9d997145ff8eb5b04203a062367af",
+        "readable": true,
+        "sha256": "618b57cf93cb8956431bb9aa94acd807a56979400beb8e24997e716d4a276346",
+        "transaction": {
+          "committed": false,
+          "error": "Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)",
+          "ok": false,
+          "phase": "replace",
+          "staging_retained": ""
+        },
+        "value": "first"
+      },
+      "authored_case_count": 9,
+      "authored_report_sha256": "e71c3a51d5114275255b3670a18df3d24c081b8171d964a7e4a20ad008aa6a52",
+      "completed": false,
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "error": "Concurrent complete replacement refused",
+      "functional_regression_case_count": 0,
+      "functional_regressions": [],
+      "helper_assertions": 75,
+      "helper_failures": [],
+      "input_sha256": {
+        "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+        "godot/scripts/architectural_generator_dialog.gd": "6f3cd8a09b17514d135bc68f99e2a29872f416088f7522757aee9c388bf7cbc7",
+        "godot/scripts/workbench_file_transaction.gd": "d4f7eb8b60247d24f1105c661ff7c431356101ee541ac5abfbd257660afea64a",
+        "godot/scripts/workbench_generated_map.gd": "733277021ea6f2c266949605595b459a5d47f7c51b2d1eb3d6aba3cd745d7d8a",
+        "godot/scripts/workbench_material_baseline.gd": "33ad72104cb233214526248fcb629e77c825dcb705c5ed32d1e45bc1551aab63",
+        "godot/scripts/workbench_setup.gd": "7361360ca5d5ce55f0c308517057a8fd53220dc362b38ee3611f861d22fa956a",
+        "godot/tests/test_workbench_file_transaction.gd": "61b22c7f53a12545acf3a55ae99e02e052f81110526d8aa31b288f28e98225f4",
+        "godot/tests/workbench_save_fault_child.gd": "d0c19e3610a3b60a584665ae28ebf33a6eba2cfb99a7701e0ee8a4571d105786",
+        "tools/ci/run_workbench_save_qualification.py": "b04555c68af6bad8ea0f695a3675f2814b1b0ffa96cdfe121f051aaec0c3864b"
+      },
+      "job_id": 143800948342,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46975307055/job/143800948342",
+      "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "platform": "win32",
+      "qualification_errors": [
+        "authored matrix failed"
+      ],
+      "qualification_sha256": "7108590ff18a3171980e3f8ae68dc095318ca7adb53736875125439e555463b2",
+      "run_id": 46975307055,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46975307055",
+      "source_head": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "source_tree": "008712b0d33157574132ec404091a1215051506e",
+      "status": "failed",
+      "verified_recorded_logs": {
+        "authored": 20,
+        "ordinary": 0
+      }
+    },
+    {
+      "archive_bytes": 134984,
+      "archive_sha256": "6c9a08b538f35855f4c43b5ff1972654bb72216efc97e9827d94049b2e4f0cb5",
+      "artifact_id": 15656099330,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46977152361/artifacts/15656099330",
+      "authored/concurrent-first.log": {
+        "after_sha256": "a0c007367a40af972cc524c69a640453afe0bd646795f04963197b18f77cfef6",
+        "pid": 4828,
+        "prior_sha256": "061935d5f213531e2c867577514f40fcd4c9d997145ff8eb5b04203a062367af",
+        "readable": true,
+        "sha256": "832f9940ec23eacc544eba34ea40e27162077097f7cadef635aec0461df08fb3",
+        "transaction": {
+          "committed": true,
+          "error": "",
+          "ok": true,
+          "phase": "committed",
+          "staging_retained": ""
+        },
+        "value": "first"
+      },
+      "authored/concurrent-second.log": {
+        "after_sha256": "45dcc8796bdeac31cdf53b769d9008be0530fd53ba11240c82a267661f21dcc2",
+        "pid": 4224,
+        "prior_sha256": "061935d5f213531e2c867577514f40fcd4c9d997145ff8eb5b04203a062367af",
+        "readable": true,
+        "sha256": "888a6872be18b1678ce8a4850ff86593fdf6c8eabb7070c70d37254402f15c5c",
+        "transaction": {
+          "committed": true,
+          "error": "",
+          "ok": true,
+          "phase": "committed",
+          "staging_retained": ""
+        },
+        "value": "second"
+      },
+      "authored_case_count": 10,
+      "authored_report_sha256": "4082bfd1e1fdf1a1cd86487768b3c1d78048dc0678aa4370209f50b55fe6237b",
+      "completed": true,
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "error": null,
+      "functional_regression_case_count": 9,
+      "functional_regressions": [
+        {
+          "name": "test_workbench_material_baseline",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_architectural_generator_ui",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_generator_discovery",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_paint_editor_history",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_paint_editor_history-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_canvas",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_canvas-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_explore001_generated_workbench",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_explore001_generated_workbench-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        }
+      ],
+      "helper_assertions": 153,
+      "helper_failures": [],
+      "input_sha256": {
+        "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+        "godot/scripts/architectural_generator_dialog.gd": "6f3cd8a09b17514d135bc68f99e2a29872f416088f7522757aee9c388bf7cbc7",
+        "godot/scripts/workbench_file_transaction.gd": "a48d50fabde5287eaf24af38a524e73daba736a314734c0970b7d9912ebac30e",
+        "godot/scripts/workbench_generated_map.gd": "733277021ea6f2c266949605595b459a5d47f7c51b2d1eb3d6aba3cd745d7d8a",
+        "godot/scripts/workbench_material_baseline.gd": "33ad72104cb233214526248fcb629e77c825dcb705c5ed32d1e45bc1551aab63",
+        "godot/scripts/workbench_setup.gd": "7361360ca5d5ce55f0c308517057a8fd53220dc362b38ee3611f861d22fa956a",
+        "godot/tests/test_workbench_file_transaction.gd": "b0e4471eb1ad38693aeddb2a5bf0bc10d48d2e7bf5eb22692114fe6850b3d092",
+        "godot/tests/workbench_save_fault_child.gd": "d0c19e3610a3b60a584665ae28ebf33a6eba2cfb99a7701e0ee8a4571d105786",
+        "tools/ci/run_workbench_save_qualification.py": "1b69ae286b102146bcb470c210bbabbd64e9b000d53f64f7e919edc48f101350"
+      },
+      "job_id": 143807738374,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46977152361/job/143807738374",
+      "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "platform": "win32",
+      "profile_case_count": 12,
+      "profile_report_sha256": "a19133da306b908b4071f6295b1f9b89c5fb2ac597cc09e95b5ac1a97b92d5fe",
+      "profile_status": "passed",
+      "qualification_errors": [],
+      "qualification_sha256": "1c6b0dc5e694b0c469e3c3e3546a34abf4b5d7859cc9a97ce7a48e6fc62cbe30",
+      "run_id": 46977152361,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46977152361",
+      "source_head": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "source_tree": "9272cfe35298a191edec5d665da2b9308e6ad165",
+      "status": "passed",
+      "verified_recorded_logs": {
+        "authored": 21,
+        "ordinary": 9,
+        "profiles": 32
+      }
+    },
+    {
+      "accepted_main_negative_control": {
+        "source_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "status": "reproduced"
+      },
+      "archive_bytes": 172765,
+      "archive_sha256": "af04de8a89b492178b7400f800e3d6c020be564bc2a41cedc9b218142fb5f12b",
+      "artifact_id": 15659160001,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46977152361/artifacts/15659160001",
+      "authored_case_count": 13,
+      "authored_report_sha256": "c37674f740706725c92b8b1682fe5f1b9449f004278fcd8f03092f2b27facab5",
+      "completed": true,
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "error": null,
+      "functional_regression_case_count": 9,
+      "functional_regressions": [
+        {
+          "name": "test_workbench_material_baseline",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_architectural_generator_ui",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_generator_discovery",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_paint_editor_history",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_paint_editor_history-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_canvas",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_canvas-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_explore001_generated_workbench",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_explore001_generated_workbench-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        }
+      ],
+      "helper_assertions": 162,
+      "helper_failures": [],
+      "input_sha256": {
+        "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+        "godot/scripts/architectural_generator_dialog.gd": "6f3cd8a09b17514d135bc68f99e2a29872f416088f7522757aee9c388bf7cbc7",
+        "godot/scripts/workbench_file_transaction.gd": "a48d50fabde5287eaf24af38a524e73daba736a314734c0970b7d9912ebac30e",
+        "godot/scripts/workbench_generated_map.gd": "733277021ea6f2c266949605595b459a5d47f7c51b2d1eb3d6aba3cd745d7d8a",
+        "godot/scripts/workbench_material_baseline.gd": "33ad72104cb233214526248fcb629e77c825dcb705c5ed32d1e45bc1551aab63",
+        "godot/scripts/workbench_setup.gd": "7361360ca5d5ce55f0c308517057a8fd53220dc362b38ee3611f861d22fa956a",
+        "godot/tests/test_workbench_file_transaction.gd": "b0e4471eb1ad38693aeddb2a5bf0bc10d48d2e7bf5eb22692114fe6850b3d092",
+        "godot/tests/workbench_save_fault_child.gd": "d0c19e3610a3b60a584665ae28ebf33a6eba2cfb99a7701e0ee8a4571d105786",
+        "tools/ci/run_workbench_save_qualification.py": "1b69ae286b102146bcb470c210bbabbd64e9b000d53f64f7e919edc48f101350"
+      },
+      "job_id": 143807738800,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46977152361/job/143807738800",
+      "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "platform": "linux",
+      "profile_case_count": 16,
+      "profile_report_sha256": "db1672cd01b787c659ff2d89c03c3dbdf077c297150837cad66ca4a1eee5cb5b",
+      "profile_status": "passed",
+      "qualification_errors": [],
+      "qualification_sha256": "4ace87745aad116b984bf1b6a418916f7e80c0e91077fef300dab038b82e0270",
+      "run_id": 46977152361,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46977152361",
+      "source_head": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "source_tree": "9272cfe35298a191edec5d665da2b9308e6ad165",
+      "status": "passed",
+      "verified_recorded_logs": {
+        "authored": 30,
+        "ordinary": 9,
+        "profiles": 44
+      }
+    },
+    {
+      "accepted_main_negative_control": {
+        "source_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "status": "reproduced"
+      },
+      "archive_bytes": 171925,
+      "archive_sha256": "72ba8cb8304d04def461e1319e33d98c6c5b1b8f7fa5a5c657f07ab420b7d5eb",
+      "artifact_id": 15658132116,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46975307055/artifacts/15658132116",
+      "authored_case_count": 13,
+      "authored_report_sha256": "f66b38f6a627832075484e164da9295f8a4bd63ae0ad5f8d614baee79069bee2",
+      "completed": true,
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "error": null,
+      "functional_regression_case_count": 9,
+      "functional_regressions": [
+        {
+          "name": "test_workbench_material_baseline",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_architectural_generator_ui",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_generator_discovery",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_paint_editor_history",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_paint_editor_history-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_canvas",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_workbench_canvas-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_explore001_generated_workbench",
+          "natural_completion": true,
+          "status": "passed"
+        },
+        {
+          "name": "test_explore001_generated_workbench-reopen",
+          "natural_completion": true,
+          "status": "passed"
+        }
+      ],
+      "helper_assertions": 84,
+      "helper_failures": [],
+      "input_sha256": {
+        "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+        "godot/scripts/architectural_generator_dialog.gd": "6f3cd8a09b17514d135bc68f99e2a29872f416088f7522757aee9c388bf7cbc7",
+        "godot/scripts/workbench_file_transaction.gd": "d4f7eb8b60247d24f1105c661ff7c431356101ee541ac5abfbd257660afea64a",
+        "godot/scripts/workbench_generated_map.gd": "733277021ea6f2c266949605595b459a5d47f7c51b2d1eb3d6aba3cd745d7d8a",
+        "godot/scripts/workbench_material_baseline.gd": "33ad72104cb233214526248fcb629e77c825dcb705c5ed32d1e45bc1551aab63",
+        "godot/scripts/workbench_setup.gd": "7361360ca5d5ce55f0c308517057a8fd53220dc362b38ee3611f861d22fa956a",
+        "godot/tests/test_workbench_file_transaction.gd": "61b22c7f53a12545acf3a55ae99e02e052f81110526d8aa31b288f28e98225f4",
+        "godot/tests/workbench_save_fault_child.gd": "d0c19e3610a3b60a584665ae28ebf33a6eba2cfb99a7701e0ee8a4571d105786",
+        "tools/ci/run_workbench_save_qualification.py": "b04555c68af6bad8ea0f695a3675f2814b1b0ffa96cdfe121f051aaec0c3864b"
+      },
+      "job_id": null,
+      "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "platform": "linux",
+      "profile_case_count": 16,
+      "profile_report_sha256": "c7ce103f340201177b3380bc26d3bca151f8aa2b166b34179fa66d1761b66993",
+      "profile_status": "passed",
+      "qualification_errors": [],
+      "qualification_sha256": "2060cc49f2ea5013eace34c71d990200f60b261089016963920b539a7b9234b5",
+      "run_id": 46975307055,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46975307055",
+      "source_head": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "source_tree": "008712b0d33157574132ec404091a1215051506e",
+      "status": "passed",
+      "verified_recorded_logs": {
+        "authored": 30,
+        "ordinary": 9,
+        "profiles": 44
+      }
+    }
+  ],
+  "schema": "workbench-persistence-intake-v1",
+  "source_ancestry": {
+    "correction_parent": "40784e1bd2086651d312ffad5cf56c6351ec679b",
+    "corrective_persistence_commit": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+    "cumulative": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+    "cumulative_persistence_parent": "40784e1bd2086651d312ffad5cf56c6351ec679b"
+  }
+}

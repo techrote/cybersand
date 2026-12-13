@@ -32,7 +32,9 @@ import inertial_parameter_contract as inertial_bytes
 
 RIG_BODIES = {"stuntbuggy": 8, "trialsbike": 8, "acrobat": 6,
               "arcadelander": 4, "jetbarrel": 2}
-MATERIALS = [3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36]
+ORIGINAL_MATERIALS = [3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36]
+RENAISSANCE_MATERIALS = [135, 142, 144, 149, 161]
+MATERIALS = ORIGINAL_MATERIALS + RENAISSANCE_MATERIALS
 # Pressure optimization execution identity (#201 P1 raised it from 3 to 4, PF renaissance O1b to 5); it
 # must equal native kPressureOptimizationExecutionVersion.
 PRESSURE_OPTIMIZATION_EXECUTION = 5
@@ -110,7 +112,7 @@ class Reader:
 
     def words(self) -> list[int]:
         count, = self.fields("I")
-        need(count == 55, "canonical_policy_length")
+        need(count == 20 + 3 * len(MATERIALS) + 2, "canonical_policy_length")
         return list(self.fields("i" * count))
 
 
@@ -470,6 +472,16 @@ def adverse_controls(record: dict, source: str, fixture_hash: str, preset_hash: 
         receipt["canonical_hex"] = data.hex()
         receipt["receipt_hash"] = hashlib.sha256(data).hexdigest()
 
+    def legacy_policy_length(value: dict) -> None:
+        receipt = value["cohorts"][0]["build"]["receipt"]
+        data = bytearray.fromhex(receipt["canonical_hex"])
+        # The cumulative receipt must carry all sixteen exact assignments;
+        # an eleven-assignment length cannot truncate the new policy domain.
+        offset = 4 + 24 + struct.calcsize("<HBBIQQ")
+        struct.pack_into("<I", data, offset, 20 + 3 * len(ORIGINAL_MATERIALS) + 2)
+        receipt["canonical_hex"] = data.hex()
+        receipt["receipt_hash"] = hashlib.sha256(data).hexdigest()
+
     controls = [
         ("wrong_source", "source_identity", lambda r: r.update(source_revision="0" * 40)),
         ("wrong_fixture", "fixture_identity", lambda r: r.update(fixture_sha256="0" * 64)),
@@ -493,6 +505,7 @@ def adverse_controls(record: dict, source: str, fixture_hash: str, preset_hash: 
         ("caller_inertial_claim", "applied_inertial_parameters", lambda r: r["cohorts"][5]["build"]["policy"]["family_parameters"]["inertial_cellular_v1"].update(readback_source="caller")),
         ("altered_canonical", "canonical_receipt_digest", lambda r: r["cohorts"][0]["build"]["receipt"].update(canonical_hex="00" + r["cohorts"][0]["build"]["receipt"]["canonical_hex"][2:])),
         ("inactive_canonical_plane", "canonical_receipt_header", inactive_canonical_plane),
+        ("legacy_policy_length", "canonical_policy_length", legacy_policy_length),
         ("wrong_workers", "canonical_native_configuration", lambda r: r["cohorts"][0]["build"]["receipt"].update(worker_threads=31)),
         ("no_native_progress", "no_completed_native_rapier_progress", lambda r: r["cohorts"][0]["build_progress"]["after"].update(native_tick=r["cohorts"][0]["build_progress"]["started"]["native_tick"])),
         ("no_rapier_step", "physical_sample_not_completed", lambda r: r["cohorts"][0]["build_progress"]["records"][0]["after"].update(bridge_step=0)),
@@ -513,6 +526,12 @@ def adverse_controls(record: dict, source: str, fixture_hash: str, preset_hash: 
         ("worker_unjoined", "incomplete_worker_teardown", lambda r: r["teardown"].update(worker_joined=False)),
         ("native_adapter_live", "incomplete_worker_teardown", lambda r: r["teardown"].update(adapter_destroyed=False)),
     ]
+    # Every new catalogue row must independently retain its registered
+    # cellular-yield/reference assignment in the actual applied receipt.
+    for material in RENAISSANCE_MATERIALS:
+        controls.append((f"wrong_renaissance_assignment_{material}", "requested_applied_assignment",
+                         lambda r, index=MATERIALS.index(material):
+                         r["cohorts"][0]["build"]["policy"]["assignments"][index].update(applied_family="freemass_v1")))
     outcomes = []
     for name, reason, mutation in controls:
         altered = deepcopy(record)

@@ -1,0 +1,38 @@
+{
+  "README.md": {
+    "bytes": 1786,
+    "sha256": "8d705a04aefba91a1a321414f2733b77cf62223a8dd93a69d26d8690ca5f0e91"
+  },
+  "effects-command-0.json": {
+    "bytes": 1220,
+    "sha256": "b028f78b4f27a2a922d5959600177755c16fc267ed1a8001a95e1f0175cd10d7"
+  },
+  "effects-receipt.json": {
+    "bytes": 752,
+    "sha256": "3d18ca2a33a3bc2f80eb9e27413ad59842a32de9c4a50e994c4333b97f3a11a9"
+  },
+  "original-tests.json": {
+    "bytes": 511,
+    "sha256": "f6df15eebb23bfee9e7571a490b0ee303cd2403a7013becaa4336492bf8c85c1"
+  },
+  "source-command-0.json": {
+    "bytes": 84513,
+    "sha256": "dd26befce8702b41020c040b1aa8e8b5e9a3f7e6e10aac9f2e7656233c6b4a76"
+  },
+  "source-command-1.json": {
+    "bytes": 1477,
+    "sha256": "0174c9c3d5fc638e371a088ef7f63ed6c51307ba1d1d918b3cdebaa919e0bfab"
+  },
+  "source-ownership-diagnostic.json": {
+    "bytes": 6243,
+    "sha256": "29952c3cb6a48b17bbf024a65212d49820ac1f1462c632cb3d9d0de2b93889b0"
+  },
+  "source-ownership-diagnostic.log.json": {
+    "bytes": 1477,
+    "sha256": "5bbc13c82d4e2ae9ac400dd8bc4192f75b45e5365f5a61c5064dd2496640bbba"
+  },
+  "source-receipt.json": {
+    "bytes": 1641,
+    "sha256": "8412d3b5c8a20a3f768abce2e750a97107937b665456f292baab4c7b756d9196"
+  }
+}

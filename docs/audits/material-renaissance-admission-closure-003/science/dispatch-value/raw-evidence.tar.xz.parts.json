@@ -1,0 +1,20 @@
+{
+  "actual_binaries_sources_and_build_objects_retained": true,
+  "bytes": 4798052,
+  "lossless_round_trip_verified": true,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "path": "raw-evidence.tar.xz.part-0001",
+      "sha256": "67193240fa3eb475a71a42323d9aa421caff07e3be54dc3cb6b972922458e724"
+    },
+    {
+      "bytes": 603748,
+      "path": "raw-evidence.tar.xz.part-0002",
+      "sha256": "04e3c9bdbe896dac8dd951e52d855622cf83aa2ba4ccca51268c140aece7a061"
+    }
+  ],
+  "raw_member_bytes": 30818321,
+  "raw_members": 1216,
+  "sha256": "c4d864ec06802849172037dffe0b6881672f7c9dfe71b3b72dc8376dc2b589a8"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "cybersand.material-closure.evidence-integration-mapping.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "evidence_head": "f3968876229a1920ed30cc33df554d113cae0d7a",
+  "scope": "Evidence-only normal merges; implementation ref and execution input trees remain frozen. Local raw commit headers preserve transport mappings.",
+  "commits": [
+    {
+      "local": "eb0c2472944aecc0bcd2c675a85185bbac6116dd",
+      "hosted": "2c1a550a06446d92f4990340141b52bb65d45f26",
+      "tree": "16fbe72d0175e3cdabdb8c468bc0dfd3c952c00b",
+      "parents": [
+        "86434cbe102d2194cf098909259960d22fffd62c",
+        "881177d0248fb5ef806f235e447bb0c97255849c"
+      ],
+      "raw_local_commit": "tree 16fbe72d0175e3cdabdb8c468bc0dfd3c952c00b\nparent 211e3ff42f863b0188b36ec1f761d8ffe461f531\nparent 881177d0248fb5ef806f235e447bb0c97255849c\nauthor Codex <codex@openai.com> 1796290242 +0000\ncommitter Codex <codex@openai.com> 1796290242 +0000\n\nmerge: retain independently reread final native and ordinary AMD evidence\n"
+    },
+    {
+      "local": "9fda9caf4bd3553296259ec40375e06f6f843760",
+      "hosted": "c5c7dbef8c6c81fa05de21433a223f5acf14239d",
+      "tree": "0606d0b6981047f0946a184717eb58eb26047d3c",
+      "parents": [
+        "2c1a550a06446d92f4990340141b52bb65d45f26",
+        "14b9051a8c2560d8e606fe4f87f9493f45a70b5b"
+      ],
+      "raw_local_commit": "tree 0606d0b6981047f0946a184717eb58eb26047d3c\nparent eb0c2472944aecc0bcd2c675a85185bbac6116dd\nparent 14b9051a8c2560d8e606fe4f87f9493f45a70b5b\nauthor Codex <codex@openai.com> 1796291558 +0000\ncommitter Codex <codex@openai.com> 1796291558 +0000\n\nmerge: retain original and repeated AMD tail investigation\n"
+    },
+    {
+      "local": "11070e586b2d9d798727bb0edcc06028765f70a7",
+      "hosted": "53a1d1ee03afced27601967b38d18913f8b3e208",
+      "tree": "4c405844ec31d95826f9a03f252a79a9a7c121c4",
+      "parents": [
+        "c5c7dbef8c6c81fa05de21433a223f5acf14239d",
+        "4d8155c9dd1641f47e53943514279be96e62a7ed"
+      ],
+      "raw_local_commit": "tree 4c405844ec31d95826f9a03f252a79a9a7c121c4\nparent 9fda9caf4bd3553296259ec40375e06f6f843760\nparent 4d8155c9dd1641f47e53943514279be96e62a7ed\nauthor Codex <codex@openai.com> 1796291558 +0000\ncommitter Codex <codex@openai.com> 1796291558 +0000\n\nmerge: retain independent runtime custody and exact-source documentation review\n"
+    },
+    {
+      "local": "7e6c471ecd1e3405e54ac1435b5edc04bbfd7b24",
+      "hosted": "f3968876229a1920ed30cc33df554d113cae0d7a",
+      "tree": "07229c9a62a0c22b2b0de0843888579bb2859545",
+      "parents": [
+        "53a1d1ee03afced27601967b38d18913f8b3e208",
+        "6c937d6bbb9a3d09bc09610c354917f738bc151b"
+      ],
+      "raw_local_commit": "tree 07229c9a62a0c22b2b0de0843888579bb2859545\nparent 11070e586b2d9d798727bb0edcc06028765f70a7\nparent 6c937d6bbb9a3d09bc09610c354917f738bc151b\nauthor Codex <codex@openai.com> 1796291566 +0000\ncommitter Codex <codex@openai.com> 1796291566 +0000\n\nmerge: preserve completed botanical science evidence and separate observer implementation\n\nRetain the reviewed scientific observer ancestry and complete raw evidence. Keep its eight supplementary execution inputs on the scientific branch so the integrated evidence tree retains the exact 581865 execution inputs. Original fixed-tick failures and original timed control incompleteness remain distinct from supplementary observations.\n"
+    }
+  ]
+}

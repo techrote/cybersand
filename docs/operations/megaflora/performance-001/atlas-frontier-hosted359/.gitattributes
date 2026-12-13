@@ -1,0 +1,4 @@
+*.svg -text -diff
+*.png -text -diff
+*.gz -text -diff
+*.json -text

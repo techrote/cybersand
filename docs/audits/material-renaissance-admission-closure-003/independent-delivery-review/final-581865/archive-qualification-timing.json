@@ -1,0 +1,939 @@
+{
+  "schema": "material-closure-003-archive-qualification-time-observation/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "run_id": 47066389080,
+  "run_attempt": 1,
+  "observed_utc": "2026-12-03T10:45:57.924Z",
+  "historical_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "historical_run_id": 47004333542,
+  "historical_jobs": [
+    {
+      "id": 143911157758,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhgcX__g",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143911157758",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143911157758",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T00:46:14Z",
+      "started_at": "2026-12-03T00:55:31Z",
+      "completed_at": "2026-12-03T02:34:38Z",
+      "name": "Windows source-bound botanical application qualification",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T00:55:32Z",
+          "completed_at": "2026-12-03T00:55:33Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T00:55:33Z",
+          "completed_at": "2026-12-03T00:56:17Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T00:56:17Z",
+          "completed_at": "2026-12-03T00:56:17Z"
+        },
+        {
+          "name": "Record target-OS artifact attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T00:56:17Z",
+          "completed_at": "2026-12-03T00:56:18Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T00:56:18Z",
+          "completed_at": "2026-12-03T00:56:18Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T00:56:18Z",
+          "completed_at": "2026-12-03T00:56:19Z"
+        },
+        {
+          "name": "Authenticate Windows engine and install the source candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T00:56:19Z",
+          "completed_at": "2026-12-03T00:56:27Z"
+        },
+        {
+          "name": "Execute target-OS native and graphical current-scene tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T00:56:27Z",
+          "completed_at": "2026-12-03T01:10:38Z"
+        },
+        {
+          "name": "Exercise all thirteen native botanical landscapes on Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T01:10:38Z",
+          "completed_at": "2026-12-03T01:58:29Z"
+        },
+        {
+          "name": "Exercise ordinary mature rest, cutting, live paint and authored reopening",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T01:58:29Z",
+          "completed_at": "2026-12-03T02:33:15Z"
+        },
+        {
+          "name": "Exercise all 198 material slots on the Windows renderer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T02:33:15Z",
+          "completed_at": "2026-12-03T02:34:31Z"
+        },
+        {
+          "name": "Retain original Windows application evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T02:34:31Z",
+          "completed_at": "2026-12-03T02:34:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T02:34:34Z",
+          "completed_at": "2026-12-03T02:34:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T02:34:35Z",
+          "completed_at": "2026-12-03T02:34:36Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T02:34:36Z",
+          "completed_at": "2026-12-03T02:34:36Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143911157758",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000182357,
+      "runner_name": "GitHub Actions 1000182357",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143961756172,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhhMoSDA",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143961756172",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143961756172",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:34:38Z",
+      "started_at": "2026-12-03T02:34:41Z",
+      "completed_at": "2026-12-03T02:43:20Z",
+      "name": "Assemble immutable cumulative Windows evaluator",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T02:34:41Z",
+          "completed_at": "2026-12-03T02:34:43Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T02:34:43Z",
+          "completed_at": "2026-12-03T02:35:23Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T02:35:23Z",
+          "completed_at": "2026-12-03T02:35:24Z"
+        },
+        {
+          "name": "Record target-OS artifact attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T02:35:24Z",
+          "completed_at": "2026-12-03T02:35:24Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T02:35:24Z",
+          "completed_at": "2026-12-03T02:35:24Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T02:35:24Z",
+          "completed_at": "2026-12-03T02:35:25Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T02:35:25Z",
+          "completed_at": "2026-12-03T02:35:26Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T02:35:26Z",
+          "completed_at": "2026-12-03T02:35:27Z"
+        },
+        {
+          "name": "Retain performance evidence even when its gate failed",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T02:35:27Z",
+          "completed_at": "2026-12-03T02:35:28Z"
+        },
+        {
+          "name": "Record explicit evaluator performance disposition",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T02:35:28Z",
+          "completed_at": "2026-12-03T02:35:30Z"
+        },
+        {
+          "name": "Authenticate Windows engine and install the source candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T02:35:30Z",
+          "completed_at": "2026-12-03T02:35:35Z"
+        },
+        {
+          "name": "Stage engine notices and signed release redistributable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T02:35:35Z",
+          "completed_at": "2026-12-03T02:35:37Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T02:35:37Z",
+          "completed_at": "2026-12-03T02:35:38Z"
+        },
+        {
+          "name": "Seal source-bound cumulative Windows evaluator",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-03T02:35:38Z",
+          "completed_at": "2026-12-03T02:42:06Z"
+        },
+        {
+          "name": "Retain sealed Draft evaluator for independent consumers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T02:42:06Z",
+          "completed_at": "2026-12-03T02:43:11Z"
+        },
+        {
+          "name": "Retain immutable package assembly evidence and failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-03T02:43:11Z",
+          "completed_at": "2026-12-03T02:43:16Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-03T02:43:16Z",
+          "completed_at": "2026-12-03T02:43:16Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-03T02:43:16Z",
+          "completed_at": "2026-12-03T02:43:17Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-03T02:43:17Z",
+          "completed_at": "2026-12-03T02:43:17Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143961756172",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000182949,
+      "runner_name": "GitHub Actions 1000182949",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143965664130,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhhQWzgg",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143965664130",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664130",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:43:20Z",
+      "started_at": "2026-12-03T02:46:29Z",
+      "completed_at": "2026-12-03T04:57:41Z",
+      "name": "Independently downloaded Windows archive and shipped commands",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T02:46:30Z",
+          "completed_at": "2026-12-03T02:46:31Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T02:46:31Z",
+          "completed_at": "2026-12-03T02:47:10Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T02:47:10Z",
+          "completed_at": "2026-12-03T02:47:11Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T02:47:11Z",
+          "completed_at": "2026-12-03T02:47:11Z"
+        },
+        {
+          "name": "Download the exact sealed owner artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T02:47:11Z",
+          "completed_at": "2026-12-03T02:47:46Z"
+        },
+        {
+          "name": "Verify and execute the exact published archive from a new machine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T02:47:46Z",
+          "completed_at": "2026-12-03T04:57:36Z"
+        },
+        {
+          "name": "Retain independent execution and original archive identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T04:57:36Z",
+          "completed_at": "2026-12-03T04:57:39Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T04:57:39Z",
+          "completed_at": "2026-12-03T04:57:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-03T04:57:39Z",
+          "completed_at": "2026-12-03T04:57:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T04:57:40Z",
+          "completed_at": "2026-12-03T04:57:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143965664130",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000183033,
+      "runner_name": "GitHub Actions 1000183033",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143965664230,
+      "run_id": 47004333542,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47004333542",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhhQWz5g",
+      "head_sha": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/143965664230",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/job/143965664230",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:43:20Z",
+      "started_at": "2026-12-03T02:43:39Z",
+      "completed_at": "2026-12-03T04:08:56Z",
+      "name": "Qualified Windows assembly and relocated offline evaluator",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T02:43:40Z",
+          "completed_at": "2026-12-03T02:43:41Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T02:43:41Z",
+          "completed_at": "2026-12-03T02:44:17Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T02:44:17Z",
+          "completed_at": "2026-12-03T02:44:18Z"
+        },
+        {
+          "name": "Record target-OS artifact attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T02:44:18Z",
+          "completed_at": "2026-12-03T02:44:18Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T02:44:18Z",
+          "completed_at": "2026-12-03T02:44:18Z"
+        },
+        {
+          "name": "Download the exact sealed owner artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T02:44:18Z",
+          "completed_at": "2026-12-03T02:45:56Z"
+        },
+        {
+          "name": "Verify the immutable archive in a relocated directory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T02:45:56Z",
+          "completed_at": "2026-12-03T04:08:49Z"
+        },
+        {
+          "name": "Retain original relocated execution and failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T04:08:49Z",
+          "completed_at": "2026-12-03T04:08:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T04:08:53Z",
+          "completed_at": "2026-12-03T04:08:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-03T04:08:53Z",
+          "completed_at": "2026-12-03T04:08:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T04:08:54Z",
+          "completed_at": "2026-12-03T04:08:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/143965664230",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000183017,
+      "runner_name": "GitHub Actions 1000183017",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "final_jobs": [
+    {
+      "id": 144117960504,
+      "run_id": 47066389080,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47066389080",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhjhmPOA",
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/144117960504",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144117960504",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:32:34Z",
+      "started_at": "2026-12-03T08:32:37Z",
+      "completed_at": "2026-12-03T10:35:52Z",
+      "name": "Windows source-bound botanical application qualification",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:32:38Z",
+          "completed_at": "2026-12-03T08:32:40Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:32:40Z",
+          "completed_at": "2026-12-03T08:33:20Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:33:20Z",
+          "completed_at": "2026-12-03T08:33:20Z"
+        },
+        {
+          "name": "Record target-OS artifact attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:33:20Z",
+          "completed_at": "2026-12-03T08:33:21Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T08:33:21Z",
+          "completed_at": "2026-12-03T08:33:21Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:33:21Z",
+          "completed_at": "2026-12-03T08:33:22Z"
+        },
+        {
+          "name": "Authenticate Windows engine and install the source candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T08:33:22Z",
+          "completed_at": "2026-12-03T08:33:29Z"
+        },
+        {
+          "name": "Execute target-OS native and graphical current-scene tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T08:33:29Z",
+          "completed_at": "2026-12-03T08:48:43Z"
+        },
+        {
+          "name": "Exercise all thirteen native botanical landscapes on Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T08:48:43Z",
+          "completed_at": "2026-12-03T09:50:19Z"
+        },
+        {
+          "name": "Exercise ordinary mature rest, cutting, live paint and authored reopening",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T09:50:19Z",
+          "completed_at": "2026-12-03T10:34:15Z"
+        },
+        {
+          "name": "Exercise all 198 material slots on the Windows renderer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T10:34:15Z",
+          "completed_at": "2026-12-03T10:35:45Z"
+        },
+        {
+          "name": "Retain original Windows application evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T10:35:45Z",
+          "completed_at": "2026-12-03T10:35:49Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T10:35:49Z",
+          "completed_at": "2026-12-03T10:35:49Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T10:35:49Z",
+          "completed_at": "2026-12-03T10:35:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T10:35:51Z",
+          "completed_at": "2026-12-03T10:35:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/144117960504",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000183857,
+      "runner_name": "GitHub Actions 1000183857",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144187846521,
+      "run_id": 47066389080,
+      "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47066389080",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAhkkPveQ",
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/144187846521",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144187846521",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-03T10:35:53Z",
+      "started_at": "2026-12-03T10:35:55Z",
+      "completed_at": null,
+      "name": "Assemble immutable cumulative Windows evaluator",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T10:35:56Z",
+          "completed_at": "2026-12-03T10:35:58Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T10:35:58Z",
+          "completed_at": "2026-12-03T10:36:54Z"
+        },
+        {
+          "name": "Retain scoped long-path checkout support",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T10:36:54Z",
+          "completed_at": "2026-12-03T10:36:54Z"
+        },
+        {
+          "name": "Record target-OS artifact attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T10:36:54Z",
+          "completed_at": "2026-12-03T10:36:55Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T10:36:55Z",
+          "completed_at": "2026-12-03T10:36:55Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T10:36:55Z",
+          "completed_at": "2026-12-03T10:36:56Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T10:36:56Z",
+          "completed_at": "2026-12-03T10:36:57Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T10:36:57Z",
+          "completed_at": "2026-12-03T10:37:00Z"
+        },
+        {
+          "name": "Retain performance evidence even when its gate failed",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T10:37:00Z",
+          "completed_at": "2026-12-03T10:37:00Z"
+        },
+        {
+          "name": "Record explicit evaluator performance disposition",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T10:37:00Z",
+          "completed_at": "2026-12-03T10:37:03Z"
+        },
+        {
+          "name": "Authenticate Windows engine and install the source candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T10:37:03Z",
+          "completed_at": "2026-12-03T10:37:08Z"
+        },
+        {
+          "name": "Stage engine notices and signed release redistributable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T10:37:08Z",
+          "completed_at": "2026-12-03T10:37:10Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T10:37:10Z",
+          "completed_at": "2026-12-03T10:37:11Z"
+        },
+        {
+          "name": "Seal source-bound cumulative Windows evaluator",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-03T10:37:11Z",
+          "completed_at": "2026-12-03T10:44:23Z"
+        },
+        {
+          "name": "Retain sealed Draft evaluator for independent consumers",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 15,
+          "started_at": "2026-12-03T10:44:23Z",
+          "completed_at": null
+        },
+        {
+          "name": "Retain immutable package assembly evidence and failures",
+          "status": "pending",
+          "conclusion": null,
+          "number": 16,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "pending",
+          "conclusion": null,
+          "number": 31,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "pending",
+          "conclusion": null,
+          "number": 32,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/144187846521",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000184091,
+      "runner_name": "GitHub Actions 1000184091",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "scope": "Historical durations support conditional planning only. The frozen final source retains every original watchdog and does not cancel or abbreviate any population.",
+  "historical_independent_receipt": {
+    "original_zip_bytes": 33029320,
+    "original_zip_sha256": "73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991",
+    "member": "evidence/independent-windows/independent-execution.json",
+    "member_sha256": "1b5efc723fc2512b97b8ebc6a6f2b35d183e886d81fa0e5befeb386beeddd7a0",
+    "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "status": "passed",
+    "processes": {
+      "botanical": {
+        "elapsed_seconds": 3707.9219999999996,
+        "exit_code": 0,
+        "timeout_seconds": 7800,
+        "log_sha256": "074737c72c9ec045bd18c0af8dfd046dc7c8002a7385a9d1e1b2871827546854"
+      },
+      "diagnostics": {
+        "elapsed_seconds": 6.6099999999999,
+        "exit_code": 0,
+        "timeout_seconds": 1200,
+        "log_sha256": "6e2496f6aba2ddf66064d8f9238d647aa5e9afba1e935674d3dd95b16b47f6dc"
+      },
+      "legacy_botanical": {
+        "elapsed_seconds": 672.796,
+        "exit_code": 0,
+        "timeout_seconds": 3000,
+        "log_sha256": "970d3b18bcea8a93d1e8a1426722366e3ee89e2e8c9db72ba1aee812f9a6cfb4"
+      },
+      "mature_application": {
+        "elapsed_seconds": 2650.219000000001,
+        "exit_code": 0,
+        "timeout_seconds": 4500,
+        "log_sha256": "8ab30a392cc930b78d2fc5cea0c6f37347dba94735710b6bc8cb99ae91fe0bee"
+      },
+      "native_comparison": {
+        "elapsed_seconds": 468.95300000000043,
+        "exit_code": 0,
+        "timeout_seconds": 7800,
+        "log_sha256": "a38185e4c0e28282bb7e2c17dfee03983e3d56be92fee9c99a39c9d7b05d6106"
+      },
+      "verify": {
+        "elapsed_seconds": 45.375,
+        "exit_code": 0,
+        "timeout_seconds": 1200,
+        "log_sha256": "87dbe101a022081afcb6d1abed429768bfbb2662d9e49f32c1dc4ef6da79614b"
+      }
+    },
+    "shipped_launcher": {
+      "elapsed_seconds": 86.59400000000005,
+      "exit_code": 0,
+      "timeout_seconds": 300,
+      "log_sha256": "8b6e6e395d5fbfbef0bcfec208eb103f2cb0671efbb21390a97cd1db027643ee"
+    }
+  },
+  "frozen_workflow_sha256": "264bd5ac816f44cedb3cdefcb0d574a00866758cc34402200ca94b03aa0c0365"
+}

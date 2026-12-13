@@ -1,0 +1,89 @@
+{
+  "schema": "workbench-adjacent-pr-followup-v1",
+  "checked_at": "2026-12-03 03:28:24 UTC",
+  "source": "GitHub current PR metadata; bounded local Git source comparison follows",
+  "pull_requests": [
+    {
+      "pr": 879,
+      "head": "acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "Workbench session reliability: navigation, settings and owned Engine Lab requests"
+    },
+    {
+      "pr": 878,
+      "head": "6235af5ef3ee9b15ceb16a2135870b34fd193ff8",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "MAINLINE-CONVERGENCE-002: cumulative native performance and exact Workbench admission"
+    },
+    {
+      "pr": 863,
+      "head": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 — selected backend and production-owned mechanics"
+    },
+    {
+      "pr": 851,
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]"
+    },
+    {
+      "pr": 876,
+      "head": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 — cumulative ecosystem and production qualification"
+    },
+    {
+      "pr": 816,
+      "head": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 — large worlds, hydromechanics and Physics Lab"
+    },
+    {
+      "pr": 860,
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "PIXELTANKS-MECHANOGENESIS-001 — playable environmental machinery [Draft/HOLD]"
+    },
+    {
+      "pr": 861,
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "PIXELFLYERS-AEROGENESIS-002 — shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]"
+    },
+    {
+      "pr": 875,
+      "head": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "base": "e0d87528017e79a7457cca60b883976281a433f0",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 — source-bound compatibility seams"
+    }
+  ],
+  "imported": false
+}

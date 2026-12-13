@@ -1,0 +1,25 @@
+{
+  "schema": "material-closure-003-historical-zero-attribution-peer-review/v1",
+  "reviewer": "Specialist B \u2014 Botanical Science, Exactness and Workload Qualification",
+  "method": "Independent decompression and hashing of six retained original members, followed by direct full cut-plane recomputation",
+  "reviewed_local_commit": "947e1596c84d85301d88c361dce75a237d6b4ee8",
+  "reviewed_hosted_commit": "d91867348de3631c6e707c9163ce0ecb928d6025",
+  "reviewed_report_sha256": "b555aeb40a2c853651d0613b1f28dc369a8a2e7ea7ba4823ac4dca1ae6629611",
+  "status": "passed",
+  "original_source_commit": "359ef65a8f754528cda3207ade903454ec6f436c",
+  "original_artifact_id": 15596079869,
+  "original_member_hashes": {
+    "execution.json": "65331f4d1e1fdcabd43a25656c2d818c117b824b9ccf4c3346282e4c4ea60155",
+    "app.receipt.json": "6385761136cafacb2283183020c1fd4751c9ff3c29787d65924b44b7e53bd89b",
+    "app.log": "a0fe5c8d5dc41ee4f6679ff2d51a235073b5d256e2fe1533cd36875372a4e64c",
+    "import.receipt.json": "6223aec1dd006f54bd01627c36a5d7dcdc55b00b065fd582afd7e1b7b3330f24",
+    "import.log": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+    "frames/megaflora-performance-app.json": "f2c57c2cfdb8f8bea152454d4fa4600560121384040e27ba1541843efb622dc2"
+  },
+  "independently_recomputed": {
+    "complete_cut_plane_cells": 4608,
+    "removed_botanical_cells": 2670,
+    "recolonized_previously_botanical_coordinates": 1968
+  },
+  "scope": "Confirms the exact historical application positive observation and unresolved raw attribution of the separate historical zero statements. No new target execution, native-zero inference or original early-cut waiver."
+}

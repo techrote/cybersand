@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/material_convergence/publication.py",
+    "check-source",
+    "--source-sha",
+    "58186571629d0eba0cd9616b14b04b60921c77a5"
+  ],
+  "exit_code": 1,
+  "log": "local-source-guard-refusal.log.gz",
+  "observed_result": "refused: Unexpected repository",
+  "raw_log_bytes": 970,
+  "raw_log_sha256": "5370dc655d64fb724d4a31869c8e95072bfe6768d0db320c54292d066b408201",
+  "scope": "Local read-only probe outside the hosted GitHub repository context. No environment values were forged and no publisher stage, commit or push was attempted. This is not the result of the hosted publication job."
+}

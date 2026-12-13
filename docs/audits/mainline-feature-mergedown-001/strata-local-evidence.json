@@ -1,0 +1,200 @@
+{
+  "artifact_sha256": {
+    "district-source.log": "5d52f6cac2e8f40643fa1b31eb97ee6a35825108ffd650ede369374f5e3cbe8d",
+    "gui5-report.json": "0bdd5d0559bbf7344fba17b97943d910c0b792d123344ebe57b3e101c1a83ae0",
+    "gui5.log": "f6c91b6f5748f179562bf1ed961a8fb73d582c8a96af540830e7365abffef028",
+    "gui5/confirmed-gallery.png": "a163303f0d91299de03b736367b87f440a6e4c7bd4fb791238b50a4deb4f98bd",
+    "gui5/confirmed-native-district.png": "6c520039f961701a633edbcc3157a78b789d6d6f359af1ea87c83803bb994e1b",
+    "gui5/scenes-controls.png": "4fb7edc3617c57b000f3041044949477053b59459134d98c7bc4132b01e78ada",
+    "import.log": "567c8ea91dda5b2d6b05e05affa0677a7cbd79f7887d143a733055d21f3a6d01",
+    "worldgen-source.log": "bcc69d02a7af6ece3cda21096859255008cbff057313d81bf0f6bc8698704fb4"
+  },
+  "base_revision": "2da9414c07d6222bd31d90256427aa1fc5585bd5",
+  "corrective_source_sha256": {
+    "godot/scripts/depth/workbench_strata_controller.gd": "749216f71564abcb52f0cda1befcafc90f996a69f8f184adc39ec1e2789ec67f",
+    "godot/scripts/depth/workbench_strata_district_panel.gd": "a2cabfda8f86f0270b496c5411215ebeab0dc0875c082b6836fc5ca8be75ccaf",
+    "godot/scripts/depth/workbench_strata_panel.gd": "990aa8e5433568c7292ab48cc376f9a3bf48c934f2f870382d8f387f01bc57d5",
+    "godot/tests/test_mainline_feature_strata_controls.gd": "af0911232e786f239ef8d86def78afc1505f96faf838b286207695e25de0fef7"
+  },
+  "disposition": "Experimental / Draft / HOLD; development evidence only; final qualification awaits corrected foundation main",
+  "graphical": {
+    "checks": 482,
+    "command": [
+      "<pinned-godot>",
+      "--path",
+      "godot",
+      "--audio-driver",
+      "Dummy",
+      "--rendering-method",
+      "gl_compatibility",
+      "--script",
+      "res://tests/test_mainline_feature_strata_controls.gd"
+    ],
+    "completed": true,
+    "deadline_seconds": 600,
+    "display_server": "X11",
+    "environment": {
+      "CYBERSAND_SOURCE_REVISION": "<actual-commit-or-file-hash-bound-label>",
+      "STRATA_EVIDENCE": "<absolute-output-dir>",
+      "STRATA_REPORT": "<absolute-report.json>",
+      "XDG_DATA_HOME": "<fresh-user-dir-on-Linux>"
+    },
+    "exit_code": 0,
+    "failures": [],
+    "final_plane_hashes": {
+      "background": "3e5db709169ac4ef7177bf4d27cd1fa7a303076b786640234e2903aa847a209f",
+      "effects": "e67d68b1b6cdae7012eb8d3db40088ccb810bd714feaceac023dab474a271d9f",
+      "play": "df77d8b55570799b580a69d1ce5125ce8cb7cde8624477fd44ba53be6a494d24",
+      "scripted": "c4970a0d6aceac4b529f485a10193e96408cf809a301a189a76ca9626a4235a4"
+    },
+    "framebuffers": {
+      "confirmed-gallery": {
+        "content_scale_factor": 1.0,
+        "pixels": [
+          1920,
+          1080
+        ],
+        "window_size": [
+          1920,
+          1080
+        ]
+      },
+      "confirmed-native-district": {
+        "content_scale_factor": 1.0,
+        "pixels": [
+          1920,
+          1080
+        ],
+        "window_size": [
+          1920,
+          1080
+        ]
+      }
+    },
+    "input_scope": "Actual Godot viewport mouse/keyboard dispatch; no physical owner input claim.",
+    "rendering_adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "rendering_method": "gl_compatibility",
+    "stdout_receipt_marker": "STRATA_WORKBENCH ",
+    "teardown": {
+      "cache_hits": 0,
+      "construction_usec": 293635,
+      "generation": 3,
+      "last_edit_usec": 9766,
+      "layers": {},
+      "native_snapshot_calls": 6,
+      "native_world_count": 0,
+      "owns_play_world": false,
+      "pending_native_world_count": 0,
+      "pending_token": -1,
+      "retired_worlds": 6,
+      "session_id": "5ba0f81a175f1f47690b15dac8c3c421"
+    }
+  },
+  "native_material_differential": [
+    {
+      "material_hashes_match": true,
+      "ordered_rectangle_hashes_match": true,
+      "regions": 3,
+      "scene": "industrial-canyon-metropolis"
+    },
+    {
+      "material_hashes_match": true,
+      "ordered_rectangle_hashes_match": true,
+      "regions": 3,
+      "scene": "subterranean-megastructure"
+    },
+    {
+      "material_hashes_match": true,
+      "ordered_rectangle_hashes_match": true,
+      "regions": 3,
+      "scene": "mountainside-transit-arcology"
+    },
+    {
+      "material_hashes_match": true,
+      "ordered_rectangle_hashes_match": true,
+      "regions": 3,
+      "scene": "flooded-industrial-underworks"
+    },
+    {
+      "material_hashes_match": true,
+      "ordered_rectangle_hashes_match": true,
+      "regions": 3,
+      "scene": "terraced-coastal-settlement"
+    },
+    {
+      "material_hashes_match": true,
+      "ordered_rectangle_hashes_match": true,
+      "regions": 3,
+      "scene": "suspension-bridge-complex"
+    }
+  ],
+  "provisional_foundation": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+  "retained_failed_attempt_logs": [
+    {
+      "path": "gui.log",
+      "sha256": "d24ade2cbfaefb0b750a28b217f04fdb7fa92570884a272f8ce27dda87f7006a"
+    },
+    {
+      "path": "gui2.log",
+      "sha256": "c70796a0c9dcdf0e4184e445e36eee380b46897da2c3f1fa4b5873e7c37a11bc"
+    },
+    {
+      "path": "gui3.log",
+      "sha256": "c3a66c6f14e327b8716c3999fe3695cf54e7256856e2cd9b957bb17145b63629"
+    },
+    {
+      "path": "gui4.log",
+      "sha256": "1b961629d61201d86d12555af531107410b96b6e9b0e56de708d205ac6b32577"
+    }
+  ],
+  "runtime": {
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "native_sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+    "native_toolchain": "GCC 14.2 development build, cumulative native sources; not pinned production toolchain",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "schema": "mainline-feature-strata-development-evidence-v1",
+  "scope_limits": [
+    "No Windows cumulative execution in this worktree.",
+    "No physical owner measurement.",
+    "No final corrected-foundation or portable package qualification.",
+    "Graphical witness supplements all-seventeen install/reopen campaign."
+  ],
+  "source_populations": [
+    {
+      "checks": 285,
+      "exit_code": 0,
+      "failures": [],
+      "scene_ids": [
+        "industrial-valley",
+        "ancient-mountain-citadel",
+        "flooded-underground-metropolis",
+        "coastal-megastructure",
+        "volcanic-foundry",
+        "alpine-viaduct",
+        "overgrown-botanical-temple",
+        "deep-geological-cavern",
+        "abandoned-research-city",
+        "grand-reservoir-aqueduct",
+        "native-architecture-quarter"
+      ],
+      "script": "test_strata_worldgen.gd"
+    },
+    {
+      "checks": 6402,
+      "exit_code": 0,
+      "failures": [],
+      "scene_ids": [
+        "industrial-canyon-metropolis",
+        "subterranean-megastructure",
+        "mountainside-transit-arcology",
+        "flooded-industrial-underworks",
+        "terraced-coastal-settlement",
+        "suspension-bridge-complex"
+      ],
+      "script": "test_strata_native_districts.gd"
+    }
+  ],
+  "tested_source_revision_label": "2da9414c07d6222bd31d90256427aa1fc5585bd5+strata-controls-dirty"
+}

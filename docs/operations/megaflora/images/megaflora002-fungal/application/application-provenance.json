@@ -1,0 +1,55 @@
+{
+  "kind": "actual ordinary Workbench framebuffer and native census evidence",
+  "scope": "local Linux development, Godot4.7.2/GCC14.2, X11 Mesa llvmpipe; concurrent workloads; not pinned hosted qualification",
+  "captured_on": "2026-12-02",
+  "physical_windows_acceptance": false,
+  "source_identity": {
+    "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+    "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+    "display": "X11",
+    "expected_native_sha256": "9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0",
+    "godot": "4.7.2-stable (official)",
+    "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+    "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+    "megaflora002_app_sha256": "ba40ae20010f3a494ac0d8a0728d587ce991ea3fed607729f8b86ed6cd298a22",
+    "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+    "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+    "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "megaflora_app_sha256": "76f125215b39de43605c3aa6ddf7f751fcf41c24b2d16387ab5936b46e2dcb1a",
+    "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+    "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+    "native_sha256": "9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0",
+    "os": "Linux",
+    "selected_scenes": "megaflora002-fungal-undercity,megaflora002-alien-biosphere,megaflora002-lantern-grotto",
+    "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+    "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+    "source_sha": "a7927aad8b0906006a44f928c56a4657d7662f69",
+    "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+    "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+    "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+    "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+    "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+    "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+  },
+  "raw_fixture_scope_note": "The inherited measurement label says hosted observation; this actual execution was local development. Raw fixture result is retained unchanged.",
+  "result_sha256": "a9c54f57f012a04c56e777bfaf6bd2249d3b24127e6fb42ec631e667503f9297",
+  "log_sha256": "49899ca923c2f3babda1604724fac99c0533a86503dcedaa37e7b5ef2313452e",
+  "runtime_receipt_sha256": "8caf560174ac41b04459289d0b19026032277f0ba3899fb9d2a3f282e439b00f",
+  "outputs": {
+    "fungal-workbench-comparison.png": "2292c594e3d04320ec1d91a3b250184e09bb0dbe004ed820076db5774d62a017",
+    "megaflora002-alien-biosphere-before.png": "81b63727470346a546c85f282ce13fb5ec7ed78a32b75c827d87ef09fca7c334",
+    "megaflora002-alien-biosphere.png": "f6db8356aa14b0be5922c174f028cfb01c6e3c31cb99615f949b287821b94566",
+    "megaflora002-fungal-undercity-before.png": "e41af14e466dcf9717e084c5d76e081bd0b89cf1460765264aa3dd1e998767e3",
+    "megaflora002-fungal-undercity.png": "739b4fdd4f044cdca9865863792d83becb7ebac0eaef8d8c7ebd6df9521d1e7c",
+    "megaflora002-lantern-grotto-before.png": "621ae4f1a05469fe037c22f7b17f312f7e6735a7c19971af6773c14f6f3f1e39",
+    "megaflora002-lantern-grotto.png": "cf26b52626d0aa7fa5bc39ceb3b6405b37ae19a4b6db2b2a7419a16f1277bedc"
+  },
+  "contact_sheet": {
+    "sampling": "original full-size1600x900 screenshots, labels outside pixels",
+    "columns": [
+      "authored tick0",
+      "grown paused tick2049"
+    ]
+  }
+}

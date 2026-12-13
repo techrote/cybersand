@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "programme": "PRODUCTION-CONVERGENCE-CLOSEOUT-001",
+  "lane": "resident-world-lifecycle",
+  "disposition": "Draft/HOLD; LW1–LW3 and LC1 hosted source qualification passed; owner physical acceptance pending",
+  "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "source_commit": "e05402a2f3a5d8b3c834546c2edc6375398c6047",
+  "test_commit": "6b34376c25bfbda955c21868fd923f17f5cf1e4c",
+  "platform": "Linux",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_defines": [
+    "CYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+    "CYBERSAND_VERIFY_RESIDENT_ORDER"
+  ],
+  "compile_attempts": [
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "--param",
+        "ggc-min-expand=5",
+        "--param",
+        "ggc-min-heapsize=16384",
+        "-pthread",
+        "-I",
+        "native/include",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+        "-c",
+        "native/src/world.cpp",
+        "-o",
+        "build/lifecycle-qualification/world.o"
+      ],
+      "exit_code": 1,
+      "seconds": 19.217911769002967,
+      "maxrss_kib": 365976
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O0",
+        "-g0",
+        "--param",
+        "ggc-min-expand=1",
+        "--param",
+        "ggc-min-heapsize=4096",
+        "-pthread",
+        "-I",
+        "native/include",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+        "-c",
+        "native/src/world.cpp",
+        "-o",
+        "build/lifecycle-qualification/world.o"
+      ],
+      "exit_code": 0,
+      "seconds": 59.55814265999652,
+      "maxrss_kib": 358416
+    }
+  ],
+  "focused_results": [
+    {
+      "test": "test_persistent_area_residency_lifetime",
+      "exit_code": 0,
+      "seconds": 0.46552157899714075
+    },
+    {
+      "test": "test_stage3b_sparse_activity_deadline",
+      "exit_code": 0,
+      "seconds": 0.11417810899729375
+    },
+    {
+      "test": "test_persistent_area_continuation",
+      "exit_code": 0,
+      "seconds": 35.257373811000434
+    }
+  ],
+  "lifetime_checks": 167,
+  "retirement_lifetimes": 32,
+  "injected_scratch_allocation_failures": 16,
+  "allocation_counter_scope": "C++ requested storage; excludes allocator metadata and OS thread stacks; ASan preserves its own allocator instead",
+  "sleeping_restore": [
+    {
+      "workers": 1,
+      "saved_tick": 1,
+      "excluded_ticks": 64,
+      "reaction_tick": 149,
+      "result": "PASS"
+    },
+    {
+      "workers": 4,
+      "saved_tick": 1,
+      "excluded_ticks": 64,
+      "reaction_tick": 149,
+      "result": "PASS"
+    },
+    {
+      "workers": 12,
+      "saved_tick": 1,
+      "excluded_ticks": 64,
+      "reaction_tick": 149,
+      "result": "PASS"
+    }
+  ],
+  "memory_growth": [
+    {
+      "workers": 1,
+      "reservation_bytes": 52942008,
+      "requested_bytes": 51955930,
+      "headroom_bytes": 986078
+    },
+    {
+      "workers": 4,
+      "reservation_bytes": 52942368,
+      "requested_bytes": 51956482,
+      "headroom_bytes": 985886
+    },
+    {
+      "workers": 32,
+      "reservation_bytes": 52942816,
+      "requested_bytes": 51958274,
+      "headroom_bytes": 984542
+    }
+  ],
+  "shared_immutable_object": {
+    "inputs": [
+      {
+        "path": "native/src/settled_world_discovery.cpp",
+        "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+        "identical": true
+      },
+      {
+        "path": "native/include/cybersand/settled_world_discovery.hpp",
+        "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+        "identical": true
+      },
+      {
+        "path": "native/include/cybersand/settled_discovery.hpp",
+        "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+        "identical": true
+      },
+      {
+        "path": "native/include/cybersand/settled_regions.hpp",
+        "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+        "identical": true
+      },
+      {
+        "path": "native/include/cybersand/bounded_ordered_index.hpp",
+        "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+        "identical": true
+      }
+    ]
+  },
+  "benchmark_smoke": {
+    "result": "PASS",
+    "cases": [
+      "512 square empty with temperature",
+      "1024 square active island with temperature",
+      "zero ticks",
+      "negative side refusal"
+    ],
+    "build": "unoptimized development; source explicitly unspecified; no performance claim"
+  },
+  "remaining": [
+    "owner physical acceptance and explicit merge approval",
+    "graphical cold/settled cadence and equal-wall-clock/equal-tick memory qualification"
+  ],
+  "combined_sanitizer_attempts": [
+    {
+      "mode": "ASan/UBSan",
+      "source_commit": "7ee5f22cb428e8d6e0ffe3b34aa95e17c0863a92",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O1",
+        "-g0",
+        "--param",
+        "ggc-min-expand=1",
+        "--param",
+        "ggc-min-heapsize=4096",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I",
+        "native/include",
+        "-DCYBERSAND_WAVE_VERIFY_NOWET",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+        "-c",
+        "native/src/world.cpp",
+        "-o",
+        "asan/world.o"
+      ],
+      "exit_code": 1,
+      "seconds": 51.37309275599546,
+      "maxrss_kib": 378240,
+      "inputs_unchanged": true,
+      "stderr": "g++: fatal error: Killed signal terminated program cc1plus\ncompilation terminated.",
+      "runtime_tests_executed": false
+    },
+    {
+      "mode": "ASan/UBSan",
+      "source_commit": "7ee5f22cb428e8d6e0ffe3b34aa95e17c0863a92",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O0",
+        "-g0",
+        "--param",
+        "ggc-min-expand=1",
+        "--param",
+        "ggc-min-heapsize=1024",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I",
+        "native/include",
+        "-DCYBERSAND_WAVE_VERIFY_NOWET",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+        "-c",
+        "native/src/world.cpp",
+        "-o",
+        "asan/world.o"
+      ],
+      "exit_code": 1,
+      "seconds": 22.932987355001387,
+      "maxrss_kib": 248516,
+      "inputs_unchanged": true,
+      "stderr": "g++: fatal error: Killed signal terminated program cc1plus\ncompilation terminated.",
+      "runtime_tests_executed": false
+    },
+    {
+      "mode": "TSan",
+      "source_commit": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O1",
+        "-g0",
+        "--param",
+        "ggc-min-expand=1",
+        "--param",
+        "ggc-min-heapsize=1024",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-fno-sanitize-recover=all",
+        "-I",
+        "native/include",
+        "-DCYBERSAND_WAVE_VERIFY_NOWET",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+        "-c",
+        "native/src/world.cpp",
+        "-o",
+        "tsan/world.o"
+      ],
+      "exit_code": 1,
+      "seconds": 57.74262145499961,
+      "maxrss_kib": 354116,
+      "inputs_unchanged": true,
+      "stderr": "g++: fatal error: Killed signal terminated program cc1plus\ncompilation terminated.",
+      "runtime_tests_executed": false
+    }
+  ],
+  "sanitizer_disposition": "Hosted combined optimized ASan/UBSan with leak scanning and TSan passed. Original local compiler-kill attempts remain historical evidence and are not represented as successful local sanitizer execution.",
+  "initial_checkpoint_disposition": "Draft/HOLD; focused Linux evidence only",
+  "initial_checkpoint_remaining": [
+    "combined sanitizer execution",
+    "hosted Windows/Linux comparison",
+    "combined exactness and application qualification",
+    "source-matched runtime and evaluator",
+    "owner physical acceptance"
+  ],
+  "initial_sanitizer_disposition": "Local qualification unavailable: compiler terminated externally before object generation; hosted combined gates required. No runtime or sanitizer failure inferred.",
+  "final_status_addendum": {
+    "date": "2026-12-01",
+    "native_production_source": "06807a3a484738f612015458c3f61bd2a154814a",
+    "full_qualification_source": "2bf2edad62f8d2eca96be9c54e81bdfb619f848c",
+    "combined_exactness": {
+      "record": "wave-native-results.json",
+      "run_id": 46527829427,
+      "eight_channel_comparisons": 111,
+      "compared_ticks": 37400,
+      "coordinate_epoch_comparisons": 30,
+      "result": "passed"
+    },
+    "optimized_sanitizers": {
+      "record": "wave-native-results.json",
+      "run_id": 46527829427,
+      "asan_ubsan_invocations": 24,
+      "tsan_invocations": 24,
+      "asan_leak_scanning": true,
+      "separate_continuation_residency_deadline_fixtures": true,
+      "production_shortcuts_enabled": true,
+      "result": "passed"
+    },
+    "full_native": {
+      "run_id": 46535817419,
+      "families_passed": 6,
+      "aggregate": "passed",
+      "result": "success"
+    },
+    "full_application": {
+      "run_id": 46535817442,
+      "windows_shards": 34,
+      "linux_shards": 36,
+      "source_builds_coverage_aggregates_and_art_smoke": "passed",
+      "result": "success"
+    },
+    "durable_invariants": {
+      "record": "simulation-derived-state-ci.json",
+      "run_id": 46535817465,
+      "modes": [
+        "normal",
+        "verify",
+        "fallback",
+        "asan",
+        "tsan"
+      ],
+      "case_executions": 105,
+      "independently_verified_evidence_digests": 171,
+      "result": "passed"
+    },
+    "native_performance": {
+      "record": "native-performance-qualified.json",
+      "completion_guarded_process_executions": 378,
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "scope": "Equal completed semantic ticks; native body masks and lifecycle, not full graphical actor performance"
+    },
+    "runtime_publication": {
+      "commit": "566953f0f8d1e800a6a431d2b9e0e9cb409d2203",
+      "application_source": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+      "result": "published",
+      "final_delivery_record": "README.md"
+    },
+    "later_checkpoint_ci": "The principal mission ledger owns terminal status for later publication-only checkpoints; this addendum cites the completed source runs above.",
+    "preserved_limits": [
+      "Original local raw logs were lost with the executor; retained hosted artifacts are separate evidence.",
+      "Local sanitizer compiler terminations remain preserved without reclassification.",
+      "LC1 timing covers complete World destruction; default value move assignment retains ordinary overwritten-map destruction order.",
+      "Immediate post-destruction RSS is not a live-allocation census; repeated large-cycle process-RSS growth was not measured.",
+      "No owner physical acceptance or merge authorization is inferred."
+    ]
+  }
+}

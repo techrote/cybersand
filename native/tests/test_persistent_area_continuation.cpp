@@ -215,6 +215,70 @@ void coarse_skip_counterexamples() {
         <<" requested_ticks=36000 credited_ticks=0 remaining_debt=36000\n";
 }
 
+void sleeping_deadline_restore() {
+    for (const auto workers : {1U,4U,12U}) {
+        auto config=configuration(workers);
+        config->sleep_after_quiet_ticks=1;
+        World reference(*config);
+        reference.set_simulation_region(cybersand::RectI64{0,0,512,512});
+        rect(reference,7,7,4,3,Material::Wall);
+        reference.set(8,8,Material::Ice);
+        reference.set(9,8,Material::Water);
+        bool sleeping=false;
+        for (int i=0;i<128 && reference.stored_material(9,8)==Material::Water;++i) {
+            (void)reference.tick();
+            if (reference.active_chunk_count()==0 &&
+                reference.stored_material(9,8)==Material::Water) {
+                sleeping=true;
+                break;
+            }
+        }
+        require(sleeping,"restore fixture did not reach a sleeping pending contact");
+        const auto saved=areas::capture(reference);
+        auto restored=areas::restore(*config,saved.bytes,saved.sha256,
+                                    saved.completed_tick,saved.physical_hash);
+        require_same(reference,*restored);
+        (void)reference.take_dirty_chunks();
+        (void)restored->take_dirty_chunks();
+        const auto frozen=reference.content_hash();
+        bool reacted=false;
+        for (int i=0;i<512;++i) {
+            if (i==0 || i==64) {
+                const auto region=i==0 ? cybersand::RectI64{512,512,64,64}
+                                      : cybersand::RectI64{0,0,512,512};
+                reference.set_simulation_region(region);
+                restored->set_simulation_region(region);
+            }
+            const auto left=reference.tick();
+            const auto right=restored->tick();
+            require_same(reference,*restored);
+            require(reference.state_hash()==restored->state_hash(),
+                    "restored sleeping deadline changed state hash");
+            for (const auto projection : {
+                    cybersand::LiquidStateProjection::PressureVariantEquivalenceV1,
+                    cybersand::LiquidStateProjection::QuiescentPhysicalContentV1})
+                require(reference.liquid_comparison_hash(projection)==restored->liquid_comparison_hash(projection),
+                        "restored sleeping deadline changed a liquid projection");
+            require(left.active_chunks_before==right.active_chunks_before &&
+                    left.active_chunks_after==right.active_chunks_after &&
+                    left.active_blocks_after==right.active_blocks_after &&
+                    left.scheduled_cores==right.scheduled_cores &&
+                    left.dirty_chunks==right.dirty_chunks,
+                    "restored sleeping deadline changed activity or dirtiness");
+            if (i<64) require(reference.content_hash()==frozen,
+                             "excluded sleeping deadline advanced material state");
+            if (reference.stored_material(9,8)==Material::Ice) {
+                reacted=true;
+                break;
+            }
+        }
+        require(reacted,"restored sleeping deadline did not resume after re-entry");
+        std::cout<<"GEN006_SLEEPING_DEADLINE_RESTORE_PASS workers="<<workers
+                 <<" saved_tick="<<saved.completed_tick
+                 <<" reaction_tick="<<reference.completed_tick_index()<<'\n';
+    }
+}
+
 void three_independent_areas() {
     std::array<std::unique_ptr<World>,3> worlds;
     std::array<areas::Capture,3> captures;
@@ -278,6 +342,7 @@ int main(int argc,char** argv) {
         }
         continuation_and_slices(argc==2?argv[1]:"");
         negative_domains_and_atomicity(); coarse_skip_counterexamples(); three_independent_areas();
+        sleeping_deadline_restore();
         residency_memory_and_render_lifetime();
         return 0;
     } catch (const std::exception& error) { std::cerr<<"GEN006_NATIVE_FAIL "<<error.what()<<'\n'; return 1; }

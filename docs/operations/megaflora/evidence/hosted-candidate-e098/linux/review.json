@@ -1,0 +1,637 @@
+{
+  "schema": "cybersand.megaflora002.linux-artifact-review.v1",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "native_sha256": "9b040bbaa55361787dcb5bbd7deabdec2037556fbbff28e1e6d80148dbc3b341",
+  "platform": "linux",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "execution_status": "passed",
+  "checks": 1976,
+  "scene_count": 13,
+  "full_frames": 13,
+  "before_frames": 13,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "original_execution_inventory_verified": true,
+  "exact_source_validator": "tools/megaflora002/qualification.py at e098bbf679189432328120f0b064029af3fe7bc0",
+  "artifact_id": 15576816185,
+  "artifact_bytes": 48780767,
+  "artifact_sha256": "7bfc91885cb21da966aca912ac4c3eb5ad2bb86ab992ef657d826a7fb0ea174f",
+  "execution_sha256": "61f29912bfac60f30ea0c3da0259ef97edff2094ec030a8833dd8f8655a73398",
+  "readback_sha256": "6f5ea5fe9fbf874b23d80df8a5e0d103248fd0ee08450ec8faf0e6fa488eadb0",
+  "candidate_manifest_sha256": "79395a588d5f67a39d0deff8d369748920193fa3f6f01e04f7a5dbb07df454dd",
+  "scenes": [
+    {
+      "id": "megaflora002-redwood-forest",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 4099,
+      "living_before": 28,
+      "living_after": 134788
+    },
+    {
+      "id": "megaflora002-tree-sanctuary",
+      "extent": [
+        1024,
+        1024
+      ],
+      "ticks": 4097,
+      "living_before": 7,
+      "living_after": 42976
+    },
+    {
+      "id": "megaflora002-temperate-woodland",
+      "extent": [
+        1024,
+        1024
+      ],
+      "ticks": 4098,
+      "living_before": 15,
+      "living_after": 70502
+    },
+    {
+      "id": "megaflora002-tropical-megaforest",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 4097,
+      "living_before": 36,
+      "living_after": 171623
+    },
+    {
+      "id": "megaflora002-prehistoric-understory",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 2052,
+      "living_before": 61,
+      "living_after": 61165
+    },
+    {
+      "id": "megaflora002-overgrown-cloister",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 2061,
+      "living_before": 60,
+      "living_after": 113656
+    },
+    {
+      "id": "megaflora002-wetland-mosaic",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 2051,
+      "living_before": 108,
+      "living_after": 62521
+    },
+    {
+      "id": "megaflora002-shoreline-kelp",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 2052,
+      "living_before": 28,
+      "living_after": 14199
+    },
+    {
+      "id": "megaflora002-fungal-undercity",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 2050,
+      "living_before": 84,
+      "living_after": 160148
+    },
+    {
+      "id": "megaflora002-alien-biosphere",
+      "extent": [
+        2048,
+        1024
+      ],
+      "ticks": 2049,
+      "living_before": 48,
+      "living_after": 105556
+    },
+    {
+      "id": "megaflora002-lantern-grotto",
+      "extent": [
+        1024,
+        1024
+      ],
+      "ticks": 2050,
+      "living_before": 76,
+      "living_after": 126631
+    },
+    {
+      "id": "megaflora002-megatransect",
+      "extent": [
+        8192,
+        1024
+      ],
+      "ticks": 2050,
+      "living_before": 71,
+      "living_after": 216817
+    },
+    {
+      "id": "megaflora002-recovery-nursery",
+      "extent": [
+        1024,
+        512
+      ],
+      "ticks": 2052,
+      "living_before": 9,
+      "living_after": 25924
+    }
+  ],
+  "presentation_status": "passed",
+  "scope": "Original pinned Linux graphical execution, with all13 required scenes and exact frame/native-publication receipts. This does not qualify Windows or physical owner acceptance.",
+  "catalogue": {
+    "process_count": 18,
+    "fixture_count": 13,
+    "source_inputs_verified_before_executor_reset": 1577,
+    "results": [
+      {
+        "label": "workbench-1-author",
+        "script": "test_material_lab_workbench_integration",
+        "phase": "author",
+        "workers": 1,
+        "status": "passed",
+        "checks": 102,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 107.36387004799963,
+        "log_sha256": "532c5c5bcd9510b8908c82d32553fc5590a84928771e44a7ae53995630e374a1"
+      },
+      {
+        "label": "workbench-1-reopen",
+        "script": "test_material_lab_workbench_integration",
+        "phase": "reopen",
+        "workers": 1,
+        "status": "passed",
+        "checks": 37,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 25.90670878200035,
+        "log_sha256": "322ead6244a878a382c907cec3b68c961e25fa16a737296252807bff6f8eb2de"
+      },
+      {
+        "label": "workbench-4-author",
+        "script": "test_material_lab_workbench_integration",
+        "phase": "author",
+        "workers": 4,
+        "status": "passed",
+        "checks": 102,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 106.17415479099964,
+        "log_sha256": "89b39be225e38abbc72c8b93ca14a0eb7316e4e2158a51ec45d3468a3a94fe3b"
+      },
+      {
+        "label": "workbench-4-reopen",
+        "script": "test_material_lab_workbench_integration",
+        "phase": "reopen",
+        "workers": 4,
+        "status": "passed",
+        "checks": 37,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 24.877939746000266,
+        "log_sha256": "dc1f3e58587c9be63bfced7fe839326a8122cd81ce1abc18b9282ad6fdfda201"
+      },
+      {
+        "label": "test_material_lab_ui",
+        "script": "test_material_lab_ui",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 286,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 190.64482432399927,
+        "log_sha256": "bbb8e7cf9dc94b2ffbf7b04fd1dc40af4468625b4c30c2adb7d47cae0c9e47c6"
+      },
+      {
+        "label": "test_material_appearance_lut",
+        "script": "test_material_appearance_lut",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": null,
+        "completion": {
+          "flair_classes": 50,
+          "marker": "Material appearance LUT regression passed; all 198 ID slots, 256 palette/program rows, 50 flair classes",
+          "material_slots": 198,
+          "palette_rows": 256
+        },
+        "elapsed_seconds": 70.41220014300052,
+        "log_sha256": "51ae3031f22ffe0e5fba27932534fce60a4f6e089cf9281729a1d405d9b2dbf1"
+      },
+      {
+        "label": "test_material_lab_catalogue",
+        "script": "test_material_lab_catalogue",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 1757,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 1.2539232569997694,
+        "log_sha256": "ee501279995e9c11b5bde32e8506fff242fa8281f33a5bcb14b5584032db8d6f"
+      },
+      {
+        "label": "material_renaissance_test",
+        "script": "material_renaissance_test",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 207,
+        "completion": {
+          "failures": []
+        },
+        "elapsed_seconds": 100.79398527600006,
+        "log_sha256": "61ecf2a654e512491df3050991a78660466c7eebb4f5f4f3090f9f3bc152a158"
+      },
+      {
+        "label": "material_renaissance_002_test",
+        "script": "material_renaissance_002_test",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 234,
+        "completion": {
+          "failures": []
+        },
+        "elapsed_seconds": 137.47929475300043,
+        "log_sha256": "71d5a13363e981afc44ec43d869d3215abc2c59bf9865f4353d31c65cbc0bd77"
+      },
+      {
+        "label": "test_material_lab_experiment",
+        "script": "test_material_lab_experiment",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 141,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 10.778453461000026,
+        "log_sha256": "1bcc0bcce92b1111b3649aff86fc6a52a1d7d31b8ce10bb476233358050d4da6"
+      },
+      {
+        "label": "paint-history-author",
+        "script": "test_paint_editor_history",
+        "phase": "author",
+        "workers": 0,
+        "status": "passed",
+        "checks": 1884,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 2.7815381209993575,
+        "log_sha256": "728e86b112c8b4352cfa74b03c77d5c5d5d0a0b598483b018bdbda8ff380acc2"
+      },
+      {
+        "label": "paint-history-reopen",
+        "script": "test_paint_editor_history",
+        "phase": "reopen",
+        "workers": 0,
+        "status": "passed",
+        "checks": 1920,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 2.2610877890001575,
+        "log_sha256": "6117ee431a58913c99b24fb46cf1c51f8ce60012ab1266ecd08aafd4257d85f5"
+      },
+      {
+        "label": "test_material_audition_profile",
+        "script": "test_material_audition_profile",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 215,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 4.477872254999966,
+        "log_sha256": "37a248692b717e9b03cfe697dd34aa9de5c2252f9e2d389902a3859cebd9f142"
+      },
+      {
+        "label": "paint-native-1",
+        "script": "test_paint_editor_native",
+        "phase": "",
+        "workers": 1,
+        "status": "passed",
+        "checks": 139,
+        "completion": {
+          "failures": []
+        },
+        "elapsed_seconds": 23.384281797999392,
+        "log_sha256": "2cf4189b4dd766347abe2ca9f797fa102e5c106a5bcc0f9ca85c537bc0cad97f"
+      },
+      {
+        "label": "paint-native-4",
+        "script": "test_paint_editor_native",
+        "phase": "",
+        "workers": 4,
+        "status": "passed",
+        "checks": 139,
+        "completion": {
+          "failures": []
+        },
+        "elapsed_seconds": 23.086247600000206,
+        "log_sha256": "83340a5ce70c1b4074ae44e799df68060c61cbdbb92c7e515ae51f68d5734880"
+      },
+      {
+        "label": "test_material_lab_diagnostics",
+        "script": "test_material_lab_diagnostics",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 200,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 6.382515246999901,
+        "log_sha256": "0085879c32ce5714f5139405209658ac9faf7a184d1feb0b943a95ad3904f155"
+      },
+      {
+        "label": "test_material_lab_world",
+        "script": "test_material_lab_world",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 209,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 142.97197727399998,
+        "log_sha256": "713a79c9f4d195146cb29c3cd86ab80d350a07a0d9685dbd429131a35208b69a"
+      },
+      {
+        "label": "test_paint_editor_shapes",
+        "script": "test_paint_editor_shapes",
+        "phase": "",
+        "workers": 0,
+        "status": "passed",
+        "checks": 171,
+        "completion": {
+          "failures": 0
+        },
+        "elapsed_seconds": 2.9447341750001215,
+        "log_sha256": "42eec6d0a16ee5d330fdd38e3605959fc820c78b57bb8b704d7b7ac8bebdc7b8"
+      }
+    ],
+    "owner_physical_acceptance": "NOT_EVALUATED",
+    "results_json_duplicate_of_receipt_results": true
+  },
+  "retained_tuple": {
+    "checks": 28,
+    "extent": [
+      512,
+      512
+    ],
+    "growth_ticks": 512,
+    "successful_post_install_ticks": 1,
+    "tuple_sha256": "5fe6bf7b7cf7d35ce9cae8b78602e44718f7d66646d1a234d7564598ad58399b",
+    "water_quantity": 15300,
+    "native_sha256": "9b040bbaa55361787dcb5bbd7deabdec2037556fbbff28e1e6d80148dbc3b341",
+    "scope": "Local actual native Workbench retained preparation; exact stored tuple preservation with Wave Flow disabled. No exact scheduler continuation or mounted UI claim.",
+    "note": "Hosted receipt reports 28 checks. The optional expected-native-hash environment assertion used by the 29-check local invocation was not supplied here; independent review matches the observed loaded runtime hash to the candidate."
+  },
+  "presentation": {
+    "slots": 198,
+    "dimensions": [
+      576,
+      408
+    ],
+    "sha256": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12",
+    "status": "passed"
+  },
+  "scene_windows": [
+    {
+      "completed_window": true,
+      "elapsed_seconds": 323.692263,
+      "frame_ms_max": 328.466,
+      "frame_ms_p50": 258.373,
+      "frame_ms_p95": 323.275,
+      "frames": 1153,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-redwood-forest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4098,
+      "semantic_ticks_per_second": 12.660172850656,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 106.976121,
+      "frame_ms_max": 205.49,
+      "frame_ms_p50": 159.528,
+      "frame_ms_p95": 200.694,
+      "frames": 624,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-tree-sanctuary",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4096,
+      "semantic_ticks_per_second": 38.2889187017727,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 203.686023,
+      "frame_ms_max": 218.243,
+      "frame_ms_p50": 158.675,
+      "frame_ms_p95": 201.3,
+      "frames": 1204,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-temperate-woodland",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4097,
+      "semantic_ticks_per_second": 20.1142912982301,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 431.447951,
+      "frame_ms_max": 329.559,
+      "frame_ms_p50": 256.993,
+      "frame_ms_p95": 323.566,
+      "frames": 1551,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-tropical-megaforest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4096,
+      "semantic_ticks_per_second": 9.49361328639153,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 68.629861,
+      "frame_ms_max": 329.888,
+      "frame_ms_p50": 267.473,
+      "frame_ms_p95": 325.777,
+      "frames": 240,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-prehistoric-understory",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2051,
+      "semantic_ticks_per_second": 29.8849505173848,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 147.724089,
+      "frame_ms_max": 330.565,
+      "frame_ms_p50": 259.584,
+      "frame_ms_p95": 326.526,
+      "frames": 523,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-overgrown-cloister",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2061,
+      "semantic_ticks_per_second": 13.9516852935204,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 124.554119,
+      "frame_ms_max": 329.33,
+      "frame_ms_p50": 257.856,
+      "frame_ms_p95": 324.037,
+      "frames": 442,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-wetland-mosaic",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2050,
+      "semantic_ticks_per_second": 16.458709005039,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 168.278166,
+      "frame_ms_max": 326.99,
+      "frame_ms_p50": 257.261,
+      "frame_ms_p95": 323.036,
+      "frames": 600,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-shoreline-kelp",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2051,
+      "semantic_ticks_per_second": 12.1881527993358,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 205.303578,
+      "frame_ms_max": 330.023,
+      "frame_ms_p50": 255.119,
+      "frame_ms_p95": 324.316,
+      "frames": 745,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-fungal-undercity",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2049,
+      "semantic_ticks_per_second": 9.98034237864086,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 164.285809,
+      "frame_ms_max": 329.163,
+      "frame_ms_p50": 259.479,
+      "frame_ms_p95": 325.273,
+      "frames": 581,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-alien-biosphere",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 12.4660797695557,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 160.334,
+      "frame_ms_max": 208.915,
+      "frame_ms_p50": 158.514,
+      "frame_ms_p95": 201.911,
+      "frames": 937,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-lantern-grotto",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2049,
+      "semantic_ticks_per_second": 12.7795726421096,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 419.653647,
+      "frame_ms_max": 612.964,
+      "frame_ms_p50": 471.872,
+      "frame_ms_p95": 603.597,
+      "frames": 832,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-megatransect",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2049,
+      "semantic_ticks_per_second": 4.88259786289907,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 1200
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 50.21902,
+      "frame_ms_max": 224.34,
+      "frame_ms_p50": 174.917,
+      "frame_ms_p95": 221.824,
+      "frames": 277,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-recovery-nursery",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2051,
+      "semantic_ticks_per_second": 40.8410996471058,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    }
+  ],
+  "frame_dimensions": [
+    1600,
+    900
+  ],
+  "verified_utc": "2026-12-02T06:44:23.422169+00:00",
+  "recovery": {
+    "executor_reset_observed_utc": "2026-12-02T06:37:00Z",
+    "original_unpublished_review_git_sha": "71bea1cb9f95c7d9c42e2c79cc3e54abf829cee0",
+    "original_unpublished_review_bytes": 19750,
+    "exact_old_review_recovered": false,
+    "before_reset_validation": "Candidate-exact botanical/presentation validators, all 18 catalogue completion validators, and all 1577 recorded source inputs were successfully verified against immutable e098 before the executor filesystem was lost.",
+    "recovery_validation": "Fresh download authenticated by original archive SHA256 and size. All recovered original members checked against surviving immutable path/Git-SHA assignments; execution inventory, all 26 PNG bytes/dimensions, all 18 original process/log bindings, targets, retained tuples and presentation hashes rechecked. This JSON is newly reconstructed metadata, not the lost original review bytes."
+  }
+}

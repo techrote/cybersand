@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "all_observations_exact": true,
+      "checks": 250584,
+      "host_contention_controlled": false,
+      "median_ratio": 0.9473118631106456,
+      "minimum_ratio": 0.881163038775526,
+      "native": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+      "natural_statuses": {
+        "pass": 304
+      },
+      "platform": "linux",
+      "processes": 304,
+      "profiles_below_0_95": 21,
+      "readback": "/workspace/scratch/b768da0f1685/c_windows_evidence/T2-owned-legacy-linux/independent-readback.json",
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "worst_profile": "w4-vehicle"
+    },
+    {
+      "all_observations_exact": true,
+      "checks": 250584,
+      "host_contention_controlled": false,
+      "median_ratio": 0.9226617686470464,
+      "minimum_ratio": 0.8055096288640635,
+      "native": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+      "natural_statuses": {
+        "pass": 304
+      },
+      "platform": "windows",
+      "processes": 304,
+      "profiles_below_0_95": 25,
+      "readback": "/workspace/scratch/b768da0f1685/c_windows_evidence/T2-owned-legacy-windows/independent-readback.json",
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "worst_profile": "w1-vehicle"
+    }
+  ],
+  "schema": "cybersand.cumulative-admission.mechanical-performance.v1",
+  "scope": "Original complete T2 source-bound CPU semantic workloads; host contention uncontrolled; not owner GPU performance or admission waiver."
+}

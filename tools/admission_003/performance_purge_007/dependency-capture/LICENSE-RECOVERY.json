@@ -1,0 +1,19 @@
+{
+  "schema": "cybersand007.original-licensed-byte-recovery.v1",
+  "carrier_archive": "CyberSand-Waterwall-Windows-6b48184b8c8f.zip",
+  "carrier_sha256": "50895acd5cb1dc0e1e3a681a1c54e71109db831d985cb68fa7b4344f38e7f97d",
+  "original_vc_provenance_sha256": "9baa598a890222330f1e97769c143b35eb014b59c0e4bb3157ddeb9c18f3ed57",
+  "files": {
+    "Microsoft-Visual-C-Runtime-LICENSE.docx": {
+      "size": 39644,
+      "sha256": "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1",
+      "capture_sha256": "45748d5ee597a37e89f41cf5b23228cece9762196a7dd34facaeebced40cb482"
+    },
+    "Microsoft-Visual-Studio-2022-LICENSE.docx": {
+      "size": 63513,
+      "sha256": "9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3",
+      "capture_sha256": "369d69304d9d7fa457d39604a9978b436c58db69fcfe4a2c81d94082dbe35b4a"
+    }
+  },
+  "reason": "Original Microsoft URL returned HTTP404 in run48669334482; exact previously captured bytes retained. Existing signature, licence size/hash and licensed-installation validation remain unchanged."
+}

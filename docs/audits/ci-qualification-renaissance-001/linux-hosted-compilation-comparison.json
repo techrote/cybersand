@@ -1,0 +1,88 @@
+{
+  "schema": "ci-renaissance-linux-hosted-build-comparison-v1",
+  "run_id": 46994186488,
+  "run_attempt": 1,
+  "artifact_id": 15665954256,
+  "original_comparison_sha256": "0c374e797d4be402221dd064dcd6121bd2ee67b25453a9c5876d147cf7c5eb7f",
+  "source": "598fee78337703965a68debdb2335954e8cabbc3",
+  "tree": "ee5cb22862270e6610eaa5adadcac8a47cf5cd80",
+  "host": {
+    "architecture": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "hardware_cohort": "github-hosted",
+    "logical_cpu_count": 4,
+    "os": "Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+    "platform": "Linux",
+    "runner_class": "github-hosted",
+    "runner_environment": "github-hosted",
+    "runner_image": "ubuntu24",
+    "runner_image_version": "20261122.23.1"
+  },
+  "original_status": "passed",
+  "original_complete": true,
+  "observed": {
+    "extension_runner_minutes_saved_per_build": 0.6572936463500009,
+    "extension_wall_reduction_percent": 45.28551249620356,
+    "parallel_mean_seconds": 47.64899370749998,
+    "scope": "Same-worker extension arms only, excluding common dependency/setup; not workflow savings",
+    "serial_mean_seconds": 87.08661248850004
+  },
+  "arms": [
+    {
+      "index": 1,
+      "jobs": 1,
+      "seconds": 87.14336333099999,
+      "user_cpu_seconds": 84.355609,
+      "system_cpu_seconds": 2.3165500000000003,
+      "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "peak_sampled_tree_rss_bytes": 766873600,
+      "minimum_host_memavailable_bytes": 14604275712,
+      "original_log_sha256": "0b1c5c921281c76dbd5d8194c8e26af4eced78be116a61967f7c8c812dcff79b"
+    },
+    {
+      "index": 2,
+      "jobs": 2,
+      "seconds": 47.34316623400002,
+      "user_cpu_seconds": 93.72659700000001,
+      "system_cpu_seconds": 5.868118000000001,
+      "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "peak_sampled_tree_rss_bytes": 1392300032,
+      "minimum_host_memavailable_bytes": 13968314368,
+      "original_log_sha256": "cbab8982ba065fe22902ab799b366e833124a458a138a73fa6c0d2c9664adfc2"
+    },
+    {
+      "index": 3,
+      "jobs": 2,
+      "seconds": 47.95482118099994,
+      "user_cpu_seconds": 95.13824299999999,
+      "system_cpu_seconds": 6.857809,
+      "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "peak_sampled_tree_rss_bytes": 1397280768,
+      "minimum_host_memavailable_bytes": 14096719872,
+      "original_log_sha256": "0a066aab685fe64eaeb26e28ed68c88388db5a9cdb4058d9ef05b4b019a9260e"
+    },
+    {
+      "index": 4,
+      "jobs": 1,
+      "seconds": 87.02986164600009,
+      "user_cpu_seconds": 84.59053499999999,
+      "system_cpu_seconds": 2.3586470000000013,
+      "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "peak_sampled_tree_rss_bytes": 766464000,
+      "minimum_host_memavailable_bytes": 14692925440,
+      "original_log_sha256": "4f34c7c7803ff10e0335641bb52e9a454ccfd4660f9a0a2eb968c04c466f8862"
+    }
+  ],
+  "cpu_tradeoff": {
+    "serial_mean_child_cpu_seconds": 86.8106705,
+    "parallel_mean_child_cpu_seconds": 100.7953835,
+    "child_cpu_increase_percent": 16.109440140771635
+  },
+  "limitations": [
+    "One counterbalanced same-worker population, not a distribution across hosted CPUs.",
+    "Runner-minute difference is extension command wall time only; dependency, acquisition, queue and artifact overhead excluded.",
+    "Child CPU includes waited descendants and possible apparatus queries. Sampled RSS sums may double-count shared pages and miss intersample peaks.",
+    "Fresh complete applicable behavioural qualification on the admitted source remains mandatory. Windows original population failed byte equality and is not included as a success."
+  ],
+  "original_zip_sha256": "08fd208f37c1f739217673576e0279a600a773d47dcd3335dbb040088c9425ed"
+}

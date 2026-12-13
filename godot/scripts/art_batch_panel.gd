@@ -802,6 +802,7 @@ func _process(_delta: float) -> void:
 		match str(provider.last_request_timing.get("status","")):
 			"preparing_request": status_text = "Preparing request · Stop available"
 			"preparing_response": status_text = "Preparing response · Stop available"
+			"publishing_response": status_text = "Saving completed response · Stop available"
 			_: status_text = "Waiting for model · Stop available"
 	elif waiting_until_ms > Time.get_ticks_msec():
 		status_text = "Waiting to send · %.1fs · Stop available" % ((waiting_until_ms-Time.get_ticks_msec())/1000.0)

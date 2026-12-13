@@ -1,0 +1,120 @@
+{
+  "schema": "cybersand.material-renaissance-convergence-002.performance-evidence.v1",
+  "selected_native_source": "5eb18cb3c217a26fe336eb7ccbedc5b1422faa50",
+  "selected_native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+  "public_identical_tree_source_reported_by_principal": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+  "scope": "Development source-bound correctness, allocation and matched timing. Shared Intel host; no AMD, MSVC, graphical, package, registered ordinary-material gate or physical owner acceptance inferred.",
+  "archives": [
+    {
+      "path": "header-layout.tar.gz",
+      "bytes": 1842,
+      "sha256": "4d9f7c9dec30adceffe968c411f03ce7fafc9b8ce6e333430fa668a94892d1a4",
+      "files": 46,
+      "scope": "Header-only synthetic rest diagnostic; no AMD causal claim.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "lazy-oracle.tar.gz",
+      "bytes": 17165,
+      "sha256": "0442e439590029bd5bc508ee25c9eb896483461e2dd03acf56731dc4548da08c",
+      "files": 775,
+      "scope": "First coordinator-only lazy byte candidate; exact frozen input scope.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "rejected-address.tar.gz",
+      "bytes": 2978,
+      "sha256": "129c7ebecc031e80a9256c78935e8cf252d01e57f8087c1e984bbc9350d43a99",
+      "files": 76,
+      "scope": "Unselected source-address experiment; eight original ABBA/BAAB forest windows, negative retention preserved.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "packed-oracle.tar.gz",
+      "bytes": 41453,
+      "sha256": "bd0c8c27878d9400068d50217e27e4bd7945c598d7913df6ca8b51b2c760bacf",
+      "files": 2511,
+      "scope": "Forty source/sixty worker comparisons for pre-warning-cleanup packed prototype, not relabelled 6ef.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "packed-abba.tar.gz",
+      "bytes": 3001,
+      "sha256": "7366524f52a9dad97936acbac2a64776c28aa6555c2d79b1dc29ed315cf07ce3",
+      "files": 76,
+      "scope": "Eight original forest windows for pre-warning-cleanup packed prototype; incomplete mature-rest improvement preserved.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "rest-abba.tar.gz",
+      "bytes": 2108,
+      "sha256": "8c9d04164bc1ceb368e6d1aec43943380eccade3ec574404aa54076ce3f1b74a",
+      "files": 43,
+      "scope": "Four original forest windows for separately committed resting metadata successor.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "selected-oracle.tar.gz",
+      "bytes": 41538,
+      "sha256": "ad050e0fc306222aee310b83107c5fd82e2069580c321dff7e21b57134cc2d1c",
+      "files": 2501,
+      "scope": "Selected 5eb exact native inputs, three independent oracles, forty source/sixty worker comparisons; restarted fresh after interruption.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "selected-abba.tar.gz",
+      "bytes": 2303,
+      "sha256": "e58fec6385d85268ae81fc8c1e566cf941fef156f4ef9fa329926eb4e048892c",
+      "files": 46,
+      "scope": "Selected 5eb exact native inputs, four original forest ABBA processes; no registered 95-percent ordinary-material claim.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "selected-largest.tar.gz",
+      "bytes": 1632,
+      "sha256": "b4f85bc5c879952d51084fee7cce9a2029287236186882318c7b3191d843f7e8",
+      "files": 25,
+      "scope": "Selected 5eb original8192x1024 one-worker32768-tick600-second window, natural exit; candidate-only without full-window ratio.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "interrupted.tar.gz",
+      "bytes": 6163,
+      "sha256": "204b670256dbae31b7e7186888bddd5e89c7dba6ebb7685f96d24047c82fadf2",
+      "files": 306,
+      "scope": "Original interrupted final-source executions retained as incomplete, including partial raw observations.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "storage-unit.tar.gz",
+      "bytes": 645,
+      "sha256": "642c333225bc7e1e0b29677a363a0166c3a906f265f6107223178c8c00c391f1",
+      "files": 4,
+      "scope": "Exhaustive interval/ownership and true allocation refusal; original LSan ptrace failure remains unsupported, not pass.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "memory-probe.tar.gz",
+      "bytes": 762,
+      "sha256": "c83287136893bed5a7e2280d80f8bf27da15b35db1024ac5886f0b8a7f3d7443",
+      "files": 6,
+      "scope": "Principal independent requested-allocation/lifetime/refusal observations. No working-set or allocator-retention claim.",
+      "requires": "raw-payloads.tar.gz"
+    },
+    {
+      "path": "source-levels.tar.gz",
+      "bytes": 717,
+      "sha256": "5da5d0c0da4992f9f259a28cf5c5a92c02e14ffee5ad66e738021e9135b9b62e",
+      "files": 5,
+      "scope": "Known native tree identities, v3 equality, and unavailable standalone historical A5 development ref.",
+      "requires": "raw-payloads.tar.gz"
+    }
+  ],
+  "payload_archive": {
+    "path": "raw-payloads.tar.gz",
+    "bytes": 14271216,
+    "sha256": "3ffbbdbd5ed8b557477cdc005d6f7e6c2aa2f941648f34909e77012dac80abd6",
+    "unique_files": 839,
+    "uncompressed_file_bytes": 48271400
+  }
+}

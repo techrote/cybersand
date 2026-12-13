@@ -1,0 +1,34 @@
+--- a/src/rapier_wrapper/physics_world.rs
++++ b/src/rapier_wrapper/physics_world.rs
+@@ -173,7 +173,7 @@
+ pub struct PhysicsWorld {
+     pub physics_objects: PhysicsObjects,
+     // Explicit, read-only query view. Never part of PhysicsObjects or a snapshot.
+-    query_view: Option<(DefaultBroadPhase, ColliderSet)>,
++    query_view: Option<(DefaultBroadPhase, ColliderSet, Real, Real)>,
+     pub physics_pipeline: PhysicsPipeline,
+     pub fluids_pipeline: FluidsPipeline,
+     #[cfg(feature = "parallel")]
+@@ -241,7 +241,7 @@
+             collider.set_position(pose);
+             broad_phase.set_aabb(params, handle, aabb);
+         }
+-        self.query_view = Some((broad_phase, colliders));
++        self.query_view = Some((broad_phase, colliders, params.length_unit, params.normalized_prediction_distance));
+         true
+     }
+ 
+@@ -752,7 +752,12 @@
+     }
+ 
+     pub fn world_update_queries(&mut self, world_handle: WorldHandle, length_unit: Real, prediction: Real) -> bool {
+-        let Some(world) = self.get_mut_world(world_handle) else { return false; };
++        // Requesting a read-only refresh is not an authoritative mutation.
++        // Keep a current view until an actual mutable-world access expires it.
++        let Some(world) = self.physics_worlds.get_mut(&world_handle) else { return false; };
++        if world.query_view.as_ref().is_some_and(|view| view.2 == length_unit && view.3 == prediction) {
++            return true;
++        }
+         let params = IntegrationParameters {
+             length_unit,
+             normalized_prediction_distance: prediction,

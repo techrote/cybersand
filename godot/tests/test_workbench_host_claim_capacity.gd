@@ -125,8 +125,8 @@ func _invalid_sources() -> void:
 	bad["hash"] = "0".repeat(64)
 	_refused(bad,"caller-supplied replacement for the validated complete-source digest")
 	bad = source.duplicate(true)
-	bad.extent = [2048,2112]
-	_refused(bad,"World dimensions beyond the unchanged Workbench limit")
+	bad.extent = [8192,1088]
+	_refused(bad,"World dimensions beyond the bounded Workbench area limit")
 	bad = source.duplicate(true)
 	bad.partial_water_fills = []
 	for i: int in range(Contract.MAX_RECORDS+1):

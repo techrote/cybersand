@@ -1,0 +1,28 @@
+{
+  "disposition": "Draft/HOLD",
+  "findings": [
+    "Control remains exact cumulative7794; candidate and control native sources are separately archived and hashed.",
+    "Apparatus bytes must equal unchanged control engine_bench.cpp; compiler/flags and produced binaries are recorded.",
+    "Eight workloads and workers1/2/4/6 receive ABBA or reverse-ABBA at both cold and128-tick warm frontiers.",
+    "Sixty-four-tick exact witness compares all eight original channels at every native interval.",
+    "Timing groups require all four natural-zero executions and exact final state/work observations; adverse or censored executions remain in report.",
+    "Original600-second process budget remains. The128 measured ticks are explicitly a diagnostic subset, not original scientific/performance admission closure."
+  ],
+  "inputs": {
+    "tools/cumulative_mechanical/native_comparison.py": "281462adb4fc6b0bcfc4ecf730f9f96b3310e804db64a518e96b46120860a696",
+    "tools/cumulative_mechanical/test_native_comparison.py": "cd6322970fa54023542b4168f79ac4f047bd77c90bafef9659e5eb35ac136576"
+  },
+  "native_campaign": "Parent owns actual source-matched campaign. This review does not claim that campaign completed.",
+  "own_execution": {
+    "raw": {
+      "gzip_sha256": "1aee8a3d84f36c65eaa832dda5b94a2e4086606dd9211ae3c7b992af84877194",
+      "original_bytes": 97,
+      "original_sha256": "7d0eb96eb6ef939cc3f577f13ddf752b324e55f206d93dea1a705753d32bf366",
+      "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/native-comparison-independent-controls.log.gz"
+    },
+    "returncode": 0,
+    "tests": 2
+  },
+  "schema": "cybersand.cmr001.native-comparison-independent-review.v1",
+  "status": "PASS_APPARATUS_REVIEW"
+}

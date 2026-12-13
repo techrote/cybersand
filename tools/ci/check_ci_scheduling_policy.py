@@ -40,6 +40,17 @@ ROUTINE_PREFIXES = {
 RUN_ISOLATED_CAMPAIGNS = {
     "physical-timeout-stress.yml", "play-busy001a-pool.yml",
     "play-busy001b-host.yml", "play-desktop-packet.yml", "play-life009.yml",
+    "cumulative-production-published-runtime.yml",
+    "cumulative-recovery-application-diagnostics.yml",
+    "cumulative-recovery-capture-qualification.yml",
+    "cumulative-delivery-provenance-003.yml",
+}
+# FINAL-REPOSITORY-ADMISSION-013 explicitly authorizes the existing broad
+# populations to use the owner's stated 40 hosted slots. Keep this bound local
+# to their two matrices; every other workflow retains its original 1..8 limit.
+MATRIX_PARALLEL_LIMITS = {
+    ("gdextension.yml", "linux-regression"): 20,
+    ("gdextension.yml", "windows-regression"): 20,
 }
 
 
@@ -151,14 +162,15 @@ def check(report: dict[str, Any]) -> list[str]:
             if strategy.get("fail-fast") != "false":
                 errors.append(f"{label}: independent evidence matrices must disable fail-fast")
             cap = strategy.get("max-parallel")
+            limit = MATRIX_PARALLEL_LIMITS.get((filename, job["id"]), 8)
             if cap is None:
                 # The unchanged, provenance-bound Rapier producer has only two
                 # literal variants per OS; this is already a hard fan-out bound.
                 count = job["literal_matrix_jobs"]
                 if filename != "rapier-bvh-build.yml" or count is None or count > 2:
                     errors.append(f"{label}: matrix requires an explicit max-parallel")
-            elif not isinstance(cap, str) or not cap.isdigit() or not 1 <= int(cap) <= 8:
-                errors.append(f"{label}: matrix max-parallel must be a literal integer in 1..8")
+            elif not isinstance(cap, str) or not cap.isdigit() or not 1 <= int(cap) <= limit:
+                errors.append(f"{label}: matrix max-parallel must be a literal integer in 1..{limit}")
     return errors
 
 

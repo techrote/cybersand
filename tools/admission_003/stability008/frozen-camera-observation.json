@@ -1,0 +1,82 @@
+{
+  "schema": "cybersand008.frozen-camera-failure-review.v1",
+  "overall_result": "FAIL",
+  "run": 48840238018,
+  "artifact": 16554235864,
+  "application_source": "5418b00bc9a997278a8f2eae5934d9c41676f2ca",
+  "checks": 1731,
+  "failure_messages": [
+    "Brush completes at fractional camera"
+  ],
+  "failed_waits": [
+    {
+      "completed": false,
+      "elapsed_ms": 55976,
+      "limit_ms": 30000,
+      "operation": "Brush completes at fractional camera",
+      "readiness_after": {
+        "applied": true,
+        "editor_busy": false,
+        "host_valid": true,
+        "microscenario_error": "",
+        "native_failed": false,
+        "native_generation": 3,
+        "native_revision": 22,
+        "native_tick": 0,
+        "owner_refusal": "",
+        "paint_busy": false,
+        "pending_apply": false,
+        "pending_route": "",
+        "pending_serial": -1,
+        "physical_frame_error": "",
+        "snapshot_failed": false,
+        "snapshot_tick_error": "",
+        "workbench_busy": false,
+        "workbench_message": "Brush completed \u00b7 1 cells confirmed and recorded."
+      },
+      "readiness_before": {
+        "applied": true,
+        "editor_busy": true,
+        "host_valid": true,
+        "microscenario_error": "",
+        "native_failed": false,
+        "native_generation": 3,
+        "native_revision": 21,
+        "native_tick": 0,
+        "owner_refusal": "",
+        "paint_busy": false,
+        "pending_apply": false,
+        "pending_route": "",
+        "pending_serial": -1,
+        "physical_frame_error": "",
+        "snapshot_failed": false,
+        "snapshot_tick_error": "",
+        "workbench_busy": true,
+        "workbench_message": "Planning Brush\u2026"
+      },
+      "stop_reason": "deadline",
+      "watchdog": "fixed_fixture_30000_ms"
+    }
+  ],
+  "exact_native_erase_sha_before": "868b2ab19b8a4bf2eeaea27d67cfe77015d4c43c5049aa311ddb14f4d432bd95",
+  "exact_native_erase_sha_after": "28e8e62b3adf6894bc6c690baac289104d7a10a90ac711ccee58264989131f2a",
+  "exact_native_erase_observed": [
+    "868b2ab19b8a4bf2eeaea27d67cfe77015d4c43c5049aa311ddb14f4d432bd95",
+    "28e8e62b3adf6894bc6c690baac289104d7a10a90ac711ccee58264989131f2a"
+  ],
+  "exact_native_erase_verified": true,
+  "source_hashes_match_frozen_package": true,
+  "root_stretch_phases": 6,
+  "moving_follow_samples": 12,
+  "moving_follow_distinct_steps": 12,
+  "native_failure_observed": false,
+  "scope": "Positive completed camera/erase observations are retained, but the original cold test remains FAIL due to its fixed30second first Brush wait. Cause not assigned from timing alone.",
+  "material": {
+    "id": 131,
+    "name": "heat-shield tile"
+  },
+  "qualification_source": "338b78608361aa11c10902493fcb967c9e308fe7",
+  "native_runtime_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "evidence_artifact_sha256": "61d3a0d830b2a81c0c49dea0ff45616010b041ec3bf43bb30795cf9d1e97073e",
+  "physical_owner_first_use_acceptance": "outstanding"
+}

@@ -808,7 +808,22 @@ func run() -> void:
 		"paint_editor_busy":editor.busy(),"worker_failed":worker.has_failed(),
 		"paint":worker.paint_state(),"art":worker.art_state(),"workbench_message":bench.message,"host_error":host.microscenario_error}))
 	if initial_ready:
-		check(bench._material.item_count==131 and editor.get_parent()==bench,"complete PAINT palette and toolbar mounted with art panel")
+		# Workbench completion moves the same toolbar into its Paint & save page.
+		# Retain every cumulative native ID. Category separators are UI rows,
+		# not materials; ID 10 remains deliberately reserved by the native ABI.
+		var native_palette: PackedInt32Array = worker.paint_materials()
+		var displayed_palette := PackedInt32Array()
+		for index: int in bench._material.item_count:
+			if bench._material.is_item_separator(index): continue
+			displayed_palette.append(bench._material.get_item_id(index))
+		var expected_palette := PackedInt32Array()
+		for material_id: int in 198:
+			if material_id != 10: expected_palette.append(material_id)
+		check(native_palette == expected_palette and displayed_palette == native_palette,
+			"complete PAINT palette retains every native material in order")
+		check(editor == bench.paint_editor and editor.bench == bench and bench.is_ancestor_of(editor)
+			and editor.get_parent() == bench.workspace_layout._paint_page,
+			"original PAINT toolbar mounted in the production Paint & save page with art panel")
 		if reopening: await reopen()
 		else: await author()
 	if reopening:

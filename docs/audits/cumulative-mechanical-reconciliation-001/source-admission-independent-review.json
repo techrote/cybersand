@@ -1,0 +1,27 @@
+{
+  "controls_raw": {
+    "gzip_sha256": "9276a0666b7a844f3658bb4ee2a7a9c15418d740d711dccf05b15a2d047cc8c4",
+    "original_bytes": 130,
+    "original_sha256": "7bae6621b676036c5787449cb638d481fc3a9ada113676c3f45d0699edb71b9e",
+    "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/source-admission-controls.log.gz"
+  },
+  "exact_current_guard_status": "PASS",
+  "executed_controls": 31,
+  "findings": [
+    "Mechanical donor fork is independently authenticated instead of concatenated with incompatible815/878 linear World chain.",
+    "Historical807 predecessor filtering still authenticates every later transition before selecting only actual ancestor targets.",
+    "Named cumulative native and mechanical scopes retain all prior mission restrictions, exact from/to hashes, retained source ancestry and committed review records.",
+    "Legacy Wave transition is separately checked before admitting exact cumulative sparse scheduling bytes."
+  ],
+  "guard_raw": {
+    "gzip_sha256": "45d8e99843b97fa93a8f9fe1c4e4650740cf9a962c7cfbcc685f815776d7bb63",
+    "original_bytes": 58577,
+    "original_sha256": "6170e0d7baee37df54cd04ad6e4a651015c32045beddd7013ab5c6592f68ba1e",
+    "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/source-admission-current.log.gz"
+  },
+  "reviewed_commit": "2a1a1d72c641c273db4316568bc82f8492eb163f",
+  "reviewer": "Specialist A",
+  "runtime_execution": false,
+  "schema": "cmr001.independent-source-admission-review.v1",
+  "status": "PASS"
+}

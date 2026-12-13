@@ -1,0 +1,44 @@
+{
+  "schema": "CYBERSAND-007-PADDED-PATCH-INDEPENDENT-REVIEW-V1",
+  "reviewer": "/root/native_publication",
+  "review_utc": "2026-12-10T23:31:46.117950+00:00",
+  "target_commit": "a3cc9d7331286bb229c016749a4e048f15685155",
+  "target_main_sha256": "274cf2740b6b08f91da5d0c4d8651268f5058244fb3ed7a2caded4ba9a6f39f5",
+  "base_commit": "aa122e9313f471bdef1f92ddba5a72bfe42965e6",
+  "base_main_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+  "exact_original_main_restored_after_removing_three_additions": true,
+  "scope": "Independent source semantics and genuine-native packet reachability; parent owns end-to-end performance selection",
+  "outcome": "SUPPORTED",
+  "findings": [
+    "All metadata and payload validation remains before previous-image capture or destination mutation",
+    "Compact full-image and compact partial paths unchanged",
+    "Padded rows append into an initially empty PackedByteArray",
+    "Slice end is exact visible row bytes, not original padded stride; final row need not contain trailing padding",
+    "Patch order, overlap behavior, R8/RG8 ordering and source immutability preserved",
+    "Literal fallback remains for row_bytes<16 and explicit selector",
+    "Original postcompaction length check and 32,768 rectangle cap unchanged",
+    "Native production inputs and runtime unchanged"
+  ],
+  "genuine_packet_evidence": {
+    "path": "native-patch-shapes.json",
+    "sha256": "3bb8db119d2c36e45f1e7dcf10c4e74e4425ce3b391ff51278fbbd34886700da",
+    "extent": [
+      317,
+      259
+    ],
+    "active_water_ticks": 8,
+    "patches_per_tick": 4,
+    "padded_patches_per_tick": 2,
+    "visible_row_bytes": 122,
+    "source_strides": [
+      124,
+      126,
+      128
+    ],
+    "frequency_across_gameplay_unmeasured": true
+  },
+  "unresolved": [
+    "End-to-end physical hardware benefit depends on actual patch incidence and rendering cost",
+    "This change does not resolve the inherited 121\u2013138ms ANGLE backend call"
+  ]
+}

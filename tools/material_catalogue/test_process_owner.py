@@ -46,7 +46,14 @@ def running(pid: int) -> bool:
     try:
         os.kill(pid, 0)
         status = Path(f"/proc/{pid}/stat")
-        return not (status.exists() and status.read_text().split(") ", 1)[1].startswith("Z"))
+        if not status.exists():
+            return True  # Preserve kill(0) liveness on POSIX without procfs.
+        try:
+            state = status.read_text()
+        except FileNotFoundError:
+            # The real process retired after the procfs existence observation.
+            return False
+        return not state.split(") ", 1)[1].startswith("Z")
     except ProcessLookupError:
         return False
 

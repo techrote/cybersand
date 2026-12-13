@@ -1,0 +1,126 @@
+{
+  "schema": "cybersand008.delivery-attempts.v1",
+  "disposition": "Qualified portable delivered; Draft/HOLD pending cumulative admission gates, physical owner acceptance and explicit merge authorization",
+  "attempts": [
+    {
+      "run": 48830019327,
+      "source": "3ff643510890361aca7ddc6ed50de65f9708e11f",
+      "result": "FAIL",
+      "cause": "Construction guard could not resolve tools/toolchains/g++ in sparse checkout",
+      "correction": "Restore required build-input path to Windows sparse checkout; keep original native guards unchanged",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48830019327"
+    },
+    {
+      "run": 48830530193,
+      "source": "bdb3eb092b55534f7d7e55917f8d88b13dacb066",
+      "result": "FAIL",
+      "cause": "Windows PowerShell5.1 Start-Process returned no retained exit code after successful first import",
+      "correction": "Own a System.Diagnostics.Process handle with concurrent output drains and explicit integer ExitCode",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48830530193"
+    },
+    {
+      "run": 48832095493,
+      "source": "73af6ff3f6158a2a570ecf0bd07d6e6cc9343f15",
+      "result": "FAIL",
+      "cause": "GDScript could not infer new capacity_matches UI variable type; ordinary Workbench did not mount",
+      "correction": "Explicit bool types for capacity_matches and pressure_requested",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48832095493"
+    },
+    {
+      "run": 48833141651,
+      "source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
+      "result": "FAIL",
+      "cause": "Two new ordinary recipes violated existing Workbench minimum512 per canvas side; all other mandatory exercised gates passed",
+      "correction": "Use512x512 only for new ordinary recipes; retain authored material populations and original stress recipe; classify refused construction as application_failure",
+      "functional_evidence_artifact": 16550042374,
+      "functional_evidence_bytes": 2163804,
+      "functional_evidence_sha256": "7867f39c183455e5baeec2e3e9e393aa24557b44f23754dd1de32a411244bcaa",
+      "portable_artifact": 16550346896,
+      "portable_inner_bytes": 110576144,
+      "portable_inner_sha256": "192d0361b5da342d10647d3253794ff441b43923f1cd483c323596d9964e1002",
+      "passed_gates": [
+        "fresh extraction and immutable integrity before/after",
+        "ordinary rendered candidate/literal/C1024 Workbench readiness with actual native capacity",
+        "original Workbench1277 assertions",
+        "owner transition42checks",
+        "numeric profile selection",
+        "exact Water C2048 sixworkers182ticks",
+        "C1024 boundary92 then independent empty",
+        "application failure sentinel then independent empty",
+        "natural process termination"
+      ],
+      "not_qualified": [
+        "new ordinary gameplay-water",
+        "new ordinary gameplay-mixed"
+      ],
+      "water_c2048": {
+        "completed_native_ticks": 182,
+        "native_observation_window_usec": 30841300,
+        "completed_intervals": 93,
+        "requested_workers": 6,
+        "effective_workers": 6,
+        "applied_capacity": 2048,
+        "native_ticks_per_second": 5.901177965909349,
+        "mean_fps": 3.0467662900273838,
+        "renderer": "opengl3_angle",
+        "adapter_class": "Microsoft Basic Render Driver software rendering",
+        "physical_acceptance": false
+      },
+      "c1024": {
+        "last_valid_tick": 91,
+        "failed_tick_index": 92,
+        "tick_failure_count": 1,
+        "last_tick_error": "simulation_tick failed: pressure gas compartment capacity exhausted",
+        "phase": "warmup",
+        "timed_frames": 0,
+        "process_exit_code": 1,
+        "next_fixture": "empty",
+        "next_fixture_outcome": "PASS"
+      },
+      "url": "https://github.com/techrote/cybersand/actions/runs/48833141651"
+    },
+    {
+      "run": 48835840905,
+      "source": "5418b00bc9a997278a8f2eae5934d9c41676f2ca",
+      "tree": "07239bc2816b1f0c9f92f45b212404232f484ff9",
+      "result": "PASS",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48835840905",
+      "portable_artifact": 16551429328,
+      "portable_inner_bytes": 110576310,
+      "portable_inner_sha256": "ba70913209c319239a03bd5afb4de68ae15cb6f71927522ebf5664f0a7631b3f",
+      "portable_outer_bytes": 110610622,
+      "portable_outer_sha256": "a02df9e4c36522f3bfd37d4f671b887b11fc476ac64eb08c63930307d4426819",
+      "functional_evidence_artifact": 16550768023,
+      "functional_evidence_bytes": 2591738,
+      "functional_evidence_sha256": "daedd942e4ff82d0076be49db803f571e387e475303975063e0ca2953c93ec8f",
+      "immutable_files_independently_verified": 1970,
+      "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+      "water_c2048": {
+        "completed_native_ticks": 182,
+        "native_observation_window_usec": 23108605,
+        "completed_intervals": 85,
+        "requested_workers": 6,
+        "effective_workers": 6,
+        "applied_capacity": 2048,
+        "native_ticks_per_second": 7.875854037922237,
+        "mean_fps": 3.7395178564837277,
+        "physical_acceptance": false
+      },
+      "ordinary_water_ticks": 304,
+      "ordinary_mixed_ticks": 290,
+      "workbench_original_assertions": 1277,
+      "owner_transition_original_checks": 42,
+      "campaigns": {
+        "ordinary": "PASS",
+        "water-c2048": "PASS",
+        "capacity-control": "FAIL; diagnostic evidence qualified",
+        "runner-control": "FAIL; diagnostic evidence qualified"
+      },
+      "all_qualifier_processes_natural": true,
+      "immutable_package_unchanged": true,
+      "owner_physical_acceptance": false,
+      "merge_authorized": false
+    }
+  ]
+}

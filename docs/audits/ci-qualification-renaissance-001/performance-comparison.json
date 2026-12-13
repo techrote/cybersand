@@ -1,0 +1,115 @@
+{
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "checkout": {
+    "both_fetched_ref_inventories_changed": true,
+    "classification": "PERFORMANCE HOLD",
+    "complete_trial_runner_seconds": 434,
+    "evidence": "checkout-observations.json",
+    "linux_validated_median_saved_seconds": 0.467607,
+    "run_id": 47001251488,
+    "source": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+    "trials": 12,
+    "windows_validated_median_saved_seconds": 1.437
+  },
+  "cpu_and_billing_limits": [
+    "Unweighted runner minutes are occupied worker intervals, not CPU time or prices.",
+    "Windows extension and godot-cpp cross-build proofs ran on Linux hosted workers.",
+    "Linux/Windows billing weights and account-specific prices were not observed.",
+    "No account-wide occupancy or current quota was independently authenticated.",
+    "Reported CPU increases are part of the evidence; no unmeasured causal attribution is made."
+  ],
+  "current_baseline": {
+    "accounting_correction_is_runtime_saving": false,
+    "core_unweighted_runner_minutes": 390.85,
+    "evidence": "current-baseline.json",
+    "gdextension_actual_execution_count_including_retry": 80,
+    "gdextension_unweighted_runner_minutes": 297.45,
+    "palette_same_source": false,
+    "retained_execution_double_count_avoided_minutes": 283.9
+  },
+  "disposition": "DRAFT/HOLD",
+  "modeled_scheduling": {
+    "classification": "PERFORMANCE HOLD",
+    "evidence": "scheduling-candidate-registration.json",
+    "fixed_order_candidate_finish_seconds": 1617.199,
+    "fixed_order_old_finish_seconds": 1696.0,
+    "fixed_order_reduction_percent": 4.65,
+    "longest_first_dispatch_reduction_percent": 0.85,
+    "main_trace_was_seen_during_development": true,
+    "runner_work_change_by_model": 0
+  },
+  "paired_component_observations": [
+    {
+      "admission_limit": "This classification applies to the measured component; full exact-source candidate qualification remains independently required.",
+      "attempt": 1,
+      "classification": "PERFORMANCE GO \u2014 CORRECTNESS AND BENEFIT ESTABLISHED",
+      "component": "linux-extension",
+      "evidence": "linux-hosted-compilation-comparison.json",
+      "evidence_sha256": "4d48d35edd645caf8784fbd75ed6bd5bd22ab449f088e22df3c35ec3c26c5511",
+      "observed": {
+        "extension_runner_minutes_saved_per_build": 0.6572936463500009,
+        "extension_wall_reduction_percent": 45.28551249620356,
+        "parallel_mean_seconds": 47.64899370749998,
+        "scope": "Same-worker extension arms only, excluding common dependency/setup; not workflow savings",
+        "serial_mean_seconds": 87.08661248850004
+      },
+      "run_id": 46994186488,
+      "scope": "One same-worker fixed counterbalanced population, two observations per configuration; component only. OS caches not reset. Fresh build outputs and original command results retained.",
+      "source": "598fee78337703965a68debdb2335954e8cabbc3"
+    },
+    {
+      "admission_limit": "This classification applies to the measured component; full exact-source candidate qualification remains independently required.",
+      "attempt": 1,
+      "classification": "PERFORMANCE GO \u2014 CORRECTNESS AND BENEFIT ESTABLISHED",
+      "component": "windows-cross-extension",
+      "evidence": "windows-hosted-compilation-comparison.json",
+      "evidence_sha256": "49c5ca4e7d44a2b7017bfc84808545f93450faefd1f2ee8a0d4aea3128d41d91",
+      "observed": {
+        "child_cpu_increase_percent": 37.246477537906216,
+        "common_dependency_seconds": 316.16462959,
+        "extension_runner_minutes_saved_per_build": 0.4853399545999996,
+        "extension_wall_reduction_percent": 39.97631875133693,
+        "extension_wall_reduction_seconds": 29.120397275999977,
+        "minimum_parallel_host_memavailable_bytes": 15030546432,
+        "parallel_child_cpu_seconds": 99.8673685,
+        "parallel_mean_seconds": 43.72372190650003,
+        "peak_sampled_parallel_tree_rss_bytes": 910241792,
+        "serial_child_cpu_seconds": 72.76497749999999,
+        "serial_mean_seconds": 72.84411918250001
+      },
+      "run_id": 46997812612,
+      "scope": "One same-worker fixed counterbalanced population, two observations per configuration; component only. OS caches not reset. Fresh build outputs and original command results retained.",
+      "source": "83a1a61086c1371ad1133ddfdc469b64e7325f9b"
+    },
+    {
+      "admission_limit": "This classification applies to the measured component; full exact-source candidate qualification remains independently required.",
+      "attempt": 1,
+      "classification": "PERFORMANCE GO \u2014 CORRECTNESS AND BENEFIT ESTABLISHED",
+      "component": "linux-godot-cpp",
+      "evidence": "linux-hosted-godot-cpp-comparison.json",
+      "evidence_sha256": "1d04731c9fba8266cccd77b335a45af319213269017f6ce9202888d9ea383ce9",
+      "observed": {
+        "child_cpu_increase_percent": 43.83089773848585,
+        "four_job_child_cpu_mean_seconds": 975.2904780000001,
+        "four_job_mean_seconds": 265.2212839345,
+        "four_job_minimum_host_memavailable_bytes": 14915772416,
+        "four_job_peak_sampled_tree_rss_bytes": 739332096,
+        "two_job_child_cpu_mean_seconds": 678.0813395,
+        "two_job_mean_seconds": 344.5115387999999,
+        "unweighted_runner_minutes_saved_per_build": 1.3215042477583325,
+        "wall_reduction_percent": 23.01526826697392,
+        "wall_reduction_seconds": 79.29025486549995
+      },
+      "run_id": 47000118979,
+      "scope": "One same-worker fixed counterbalanced population, two observations per configuration; component only. OS caches not reset. Fresh build outputs and original command results retained.",
+      "source": "ac41be10a748c51001e69922f3ef9ceeadef7990"
+    }
+  ],
+  "schema": "ci-renaissance-performance-comparison-v1",
+  "whole_workflow_candidate_comparison": {
+    "rule": "Do not sum component observations from different workers or describe uncontrolled baseline/candidate observations as causal.",
+    "runner_minutes_saving": null,
+    "status": "awaiting-frozen-source-campaign",
+    "turnaround_saving_seconds": null
+  }
+}

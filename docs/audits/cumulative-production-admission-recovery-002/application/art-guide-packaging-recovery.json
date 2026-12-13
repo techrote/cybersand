@@ -1,0 +1,63 @@
+{
+  "artifact": {
+    "bytes": 975,
+    "id": 15859430004,
+    "sha256": "a0dba4abed50ba317ffadc3fe965f401a4b82022cd23365b1486044b02dcdef1"
+  },
+  "cause": "New relative historical-audit link in shipped collaborative owner guide names a file outside its immutable package payload; existing committed-guide selfcontainment control correctly refuses it.",
+  "collaborative_only_request_path": "tools/fixtures/cumulative-recovery-art-collaborative-request.json",
+  "correction": "Replace optional audit navigation with immutable HTTPS repository link; retain all existing package containment/hash checks and original application predicates.",
+  "disposition": "Draft/HOLD",
+  "hosted_retry_qualified": false,
+  "local_test_total": 68,
+  "local_validation": [
+    {
+      "log_sha256": "c2eb66a00f1170b2c9082c55bc4c70480e82527380526e9385ce5b86a0d1e963",
+      "returncode": 0,
+      "seconds": 1.2360461030002625,
+      "test": "test_art_evaluator_qualification_scope.py"
+    },
+    {
+      "log_sha256": "bd93ae46262ee8f2c8370938ec67b2debcdd4a1d53d7846841c056868320f9f2",
+      "returncode": 0,
+      "seconds": 1.4489705140003935,
+      "test": "test_art_evaluator_packaging.py"
+    },
+    {
+      "log_sha256": "503358d416e24d6378bd47a248b9fc4b867391988052afa7d491893ca3252b6c",
+      "returncode": 0,
+      "seconds": 0.4446090160017775,
+      "test": "test_art_collaborative_packaging.py"
+    },
+    {
+      "log_sha256": "6c23c9471e0862a5d585b10ee4e3d7ab741d0509e78c50a4c8affa078d73a0c2",
+      "returncode": 0,
+      "seconds": 0.4278557709985762,
+      "test": "test_art_runtime_admission.py"
+    }
+  ],
+  "original_cases_executed": 0,
+  "original_classification": "infrastructure_blocked_before_application",
+  "original_logs": [
+    {
+      "bytes": 129,
+      "path": "application-qualification-tests.log",
+      "sha256": "67075932a42f449e01e3aa70042f04590f5aa873af90169775af62a8f327b764"
+    },
+    {
+      "bytes": 1082,
+      "path": "collaborative-packaging-tests.log",
+      "sha256": "8331bd7dc24ecf70851bb90655efe8ad0e8a852cb09a5ecf8576b6a43d7149b3"
+    },
+    {
+      "bytes": 105,
+      "path": "evaluator-packaging-tests.log",
+      "sha256": "6a0da5b18ee53bf3b36cca909b8f1337a6376e4bff38118baf035e4c87912599"
+    }
+  ],
+  "original_run": 47368876069,
+  "original_source": "c6fb494a5a67a055866bac5604774aaf503e8267",
+  "physical_owner_acceptance": false,
+  "recorded_date": "2026-12-04",
+  "schema": "cybersand.cumulative-recovery.art-guide-packaging.v1"
+}

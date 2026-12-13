@@ -1,0 +1,661 @@
+{
+  "schema": "cybersand.performance-purge007.regression-map.v1",
+  "as_of_utc": "2026-12-11T04:47:53Z",
+  "product_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "merge_authorized": false,
+  "physical_gpu_acceptance": false,
+  "claim_limit": "A mechanism's presence does not prove it introduced a regression. Unmeasured and untraced entries are explicit. CPU/submission/software-renderer/GPU timings are not interchangeable.",
+  "mechanisms": [
+    {
+      "mechanism": "Current/previous material histories",
+      "id": "dual-material-history",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "origin": "Inherited accepted-main source; exact earlier introduction not established in this bounded intake"
+      },
+      "actual_runtime_cost": "No isolated owner-GPU cost established; inherited direct rendering was expensive on llvmpipe",
+      "user_facing_benefit": "Supports interpolation and coherent current/previous presentation",
+      "recommendation": "RETAIN",
+      "qualification": "No removal or single-history default before physical and visual comparison"
+    },
+    {
+      "mechanism": "Material finishes and animated effects",
+      "id": "material-effects",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "origin": "Inherited material shader"
+      },
+      "actual_runtime_cost": "The 68.487ms direct simple-finish arm and 54.592ms cached full-effects arm change both material finish and cache architecture; this is a confounded software comparison, not isolated finish cost.",
+      "user_facing_benefit": "Distinct material appearance, animation and authored effects",
+      "recommendation": "RETAIN",
+      "qualification": "Preserve ablation as a comparison; no visual downgrade selected"
+    },
+    {
+      "mechanism": "HDR emission, glow and composition",
+      "id": "hdr-glow-composition",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "origin": "Inherited accepted-main rendering"
+      },
+      "actual_runtime_cost": "Accepted main already contains these mechanisms; 007 has not measured their isolated physical cost",
+      "user_facing_benefit": "Bright emissive material response and final visual composition",
+      "recommendation": "RETAIN",
+      "qualification": "Owner hardware and representative screenshots required for substantial scope changes"
+    },
+    {
+      "mechanism": "Bounded palette grid cache",
+      "id": "palette-grid-cache",
+      "introduction_source": {
+        "commit": "d362153a33058a6b570536745377053df045bd57"
+      },
+      "actual_runtime_cost": "Fixed-input llvmpipe Water: main direct145.340ms, B direct144.883ms, B cache54.592ms; not gameplay FPS",
+      "user_facing_benefit": "Avoids repeated expensive material evaluation over physical pixels",
+      "recommendation": "RETAIN",
+      "qualification": "This is a fixed-input software comparison with matched common material planes and appearance table, not gameplay or physical GPU evidence. Main/B actual normal-view and overview WARP observations are conditional and have different content rasters."
+    },
+    {
+      "mechanism": "Single RGBA16F palette cache storage",
+      "id": "compact-rgba",
+      "introduction_source": {
+        "paired_storage_commit": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd",
+        "alternative_commit": "546c6db3127be1846375a1e78c2ddbcdea758bb2"
+      },
+      "actual_runtime_cost": "The original 33 compact numerical cases passed on Linux and Windows ANGLE/WARP. Historical cb372 public Apply failed inherited native constructor options; 8eed installed all four correct mode1/2 worlds but failed the later Pause projection, with zero accepted timed frames. Those failures remain preserved. On selected311, the unchanged four-cell public Apply/reset campaign passed: coverage-paired33 frames/335 final native ticks, coverage-RGBA51/494, oriented-RGBA51/468, oriented-paired32/374. Paired cache declined before/after; compact RGBA was active at968×548 with its source-bound writer before/after. This demonstrates the actual comparison paths at the original480×270 Water Lab view. Completed work differs, and no final-trajectory equivalence or physical GPU speedup is established.",
+      "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
+      "recommendation": "OPTIONAL",
+      "qualification": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
+    },
+    {
+      "mechanism": "Vapour source seed classification",
+      "id": "vapour-seed-scan",
+      "introduction_source": {
+        "proof_introduction": "51e591b1d0e26e8fc6b20f52a06d1d9586268f6e",
+        "simplification_commit": "a88f1ac3261f6645af51a0662cc069588e5ba9e3"
+      },
+      "actual_runtime_cost": "1084 assertions/541 cases; roughly2.7x isolated scan improvement across512/1024/2048 extents",
+      "user_facing_benefit": "Preserves exact Smoke/Steam presence without duplicate RG8-to-R8 conversion",
+      "recommendation": "SIMPLIFY",
+      "qualification": "No native source change; old/refused helper andR8 paths retain literal behavior"
+    },
+    {
+      "mechanism": "Validated padded-row image compaction",
+      "id": "padded-row-copy",
+      "introduction_source": {
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "exact_original_introduction": "not established",
+        "simplification_commit": "a3cc9d7331286bb229c016749a4e048f15685155"
+      },
+      "actual_runtime_cost": "528 measured/oracle samples;16x1024rows560.88->108.67us;4096x128rows16824.54->490us; no gameplay-frequency estimate",
+      "user_facing_benefit": "Same patch bytes with less interpreted per-byte copying",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Independent source review, native packet occurrence and original264/264 upload+handoff controls passed"
+    },
+    {
+      "mechanism": "006A Water neighbour reuse",
+      "id": "006a-neighbours",
+      "introduction_source": {
+        "production": "097fff3b161694bce6f8ab658137e78035f8f13a",
+        "delivery": "7b787afcce87a8c0570496ccb218a2238affdd0e"
+      },
+      "actual_runtime_cost": "Original donor software Water mean improvement2.1783%; no physical acceleration established; combined numerical controls passed",
+      "user_facing_benefit": "Eliminates duplicate four-neighbour material-ID gather without visual change",
+      "recommendation": "OPTIONAL",
+      "qualification": "Integrated source guard and vapour hash overlap reconciled; Windows source OFF/ON108 assertions each and focused original numerical controls passed. Physical combined application comparison remains required."
+    },
+    {
+      "mechanism": "006C exact material upload reuse",
+      "id": "006c-upload",
+      "introduction_source": {
+        "production": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "delivery": "97ade22179d0e3bfbed51e735a467394b6e61ba2"
+      },
+      "actual_runtime_cost": "Original donor active-scene adverse results retained. Combined Windows exact-upload114 assertions/18actualreadbacks PASS; actual hardware cost/benefit unmeasured.",
+      "user_facing_benefit": "Can skip an identical owned texture transfer while preserving synchronous certification",
+      "recommendation": "OPTIONAL",
+      "qualification": "Complete ownership/bytes/callback guards retained; do not make universal default"
+    },
+    {
+      "mechanism": "006C emission reuse",
+      "id": "006c-emission",
+      "introduction_source": {
+        "production": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "delivery": "97ade22179d0e3bfbed51e735a467394b6e61ba2"
+      },
+      "actual_runtime_cost": "Combined Windows1081 assertions/86scenarios/362rawHDRfiles passed. Donor active botanical/mechanical overhead remains adverse evidence; no owner GPU result.",
+      "user_facing_benefit": "Can avoid repeated identical emission work",
+      "recommendation": "OPTIONAL",
+      "qualification": "Preserve all adverse evidence and retain literal rendering"
+    },
+    {
+      "mechanism": "Material-domain and vapour ownership certificates",
+      "id": "publication-certificates",
+      "introduction_source": {
+        "vapour": "51e591b1d0e26e8fc6b20f52a06d1d9586268f6e",
+        "material_domain": "589d697e1eee4e516347e899aae0bae21e1d0843"
+      },
+      "actual_runtime_cost": "New retained WARP Water profile: domain classification mean1.088ms, companion begin1.297ms, payloadduplicate2.789us, measured domain/companioncallbacks15.263/0.789us; these do not dominate the237.634msImageTexture.update interval.",
+      "user_facing_benefit": "Protects cached rendering against mutable images, shader changes, foreign and nested updates",
+      "recommendation": "RETAIN",
+      "qualification": "Preserve proofs. Callback spans inclusive/overlapping; current measurements do not isolate driver or physicalGPU work."
+    },
+    {
+      "mechanism": "Publication subcall clocks",
+      "id": "publication-diagnostics",
+      "introduction_source": {
+        "source": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35"
+      },
+      "actual_runtime_cost": "Exact-source WindowsOFF/ONfunctionalPASS;19one-to-one complete ONprofiles. Added status acquisition mean139.842us outsideouteruploadclock. Diagnostic remains optional and changes scheduling.",
+      "user_facing_benefit": "Distinguishes CPU duplication/classification/retirement/texture calls/callbacks",
+      "recommendation": "OPTIONAL",
+      "qualification": "Kit004 common observer lacks complete per-upload nested populations; separate executed a5observer retains all19. No OFF/ONFPS inference; CPU wall spans may overlap."
+    },
+    {
+      "mechanism": "Full-image texture publication and two texture slots",
+      "id": "full-image-publication",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "historical_application": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "engine": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
+      },
+      "actual_runtime_cost": "Inherited before006C. New WARP Water mean outerupload245.989ms; actualImageTexture.update237.634ms,96.60%outer. Payloadduplicate2.789us and measuredcallbacks are small. No ownerhardware measurement.",
+      "user_facing_benefit": "Presents exact completed images while retaining previous history",
+      "recommendation": "RETAIN",
+      "qualification": "Do not call update-call wall time GPUexecution. No texture set_image/allocation call occurred in these19samples; internaldriverallocation/waits remainunmeasured."
+    },
+    {
+      "mechanism": "Snapshot, generation and retirement authority",
+      "id": "snapshot-generation-ownership",
+      "introduction_source": {
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "origin": "Multiple inherited authorities; no single-introduction claim"
+      },
+      "actual_runtime_cost": "Snapshot/retirement subcosts not fully isolated; existing metrics should guide changes",
+      "user_facing_benefit": "Safe cancellation, replacement, completed-image identity and lifecycle",
+      "recommendation": "RETAIN",
+      "qualification": "Original generation,Step,retirement,reopen and mechanical lifecycle controls remain applicable"
+    },
+    {
+      "mechanism": "006B scoped owner_plus_one policy",
+      "id": "006b-owner-priority",
+      "introduction_source": {
+        "production": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "delivery": "940f9b4e5731da2df3831e94fc73f01db6d38406"
+      },
+      "actual_runtime_cost": "Donor ready-to-runningp9958.3314->0.0348ms, restored priority58.4104ms; throughput+3.94% in one fixed-work case; CPU/frame tails adverse",
+      "user_facing_benefit": "Can reduce runnable-owner scheduling delay",
+      "recommendation": "OPTIONAL",
+      "qualification": "Genuine02ee runtime required; combined physical rendering tradeoff pending"
+    },
+    {
+      "mechanism": "006B alternative remaining-deadline waiting",
+      "id": "006b-deadline-wait",
+      "introduction_source": {
+        "production": "02ee99eb882890301af2946c4566ab8b64e587eb"
+      },
+      "actual_runtime_cost": "No clear combined-product benefit established here",
+      "user_facing_benefit": "Alternative waiting behavior",
+      "recommendation": "OPTIONAL",
+      "qualification": "Original high-resolution timer is already functional; no timer redevelopment selected"
+    },
+    {
+      "mechanism": "006B copy/lock Step quiescence as default",
+      "id": "006b-quiescence-default",
+      "introduction_source": {
+        "production": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1"
+      },
+      "actual_runtime_cost": "Increases copying, locking and CPU; exact historic failing operands absent",
+      "user_facing_benefit": "Repairs immediate gallery status predicates",
+      "recommendation": "REJECT",
+      "qualification": "Reject default promotion, not status correctness; original implementation remains recoverable"
+    },
+    {
+      "mechanism": "007 authoritative completed-owner Step status view",
+      "id": "simple-step-owner-view",
+      "introduction_source": {
+        "source": "522210f43d8a803570e9b14239154c97ad7e88c6"
+      },
+      "actual_runtime_cost": "1024actualMainSteps retained identical work/physical/image digest; immediate predicates improved, but CPU/tails adverse and original copied-packet contract differs",
+      "user_facing_benefit": "Can reflect acknowledged paused owner without new image/snapshot copying",
+      "recommendation": "OPTIONAL",
+      "qualification": "Original268-check default contract remains unchanged;11unticketed cases not closed"
+    },
+    {
+      "mechanism": "Accepted native Water solvers and throughput paths",
+      "id": "native-water-solver",
+      "introduction_source": {
+        "accepted": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "cumulative": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
+      },
+      "actual_runtime_cost": "13440 measured native ticks across two campaigns; all matched physical/work identities; initial short Wave regression not reproduced in longer repeat",
+      "user_facing_benefit": "Accepted Water behavior and controls",
+      "recommendation": "RETAIN",
+      "qualification": "No speculative native rebuild or scheduling claim from noisy short runs"
+    },
+    {
+      "mechanism": "Active botanical and mechanical features",
+      "id": "botanical-mechanical-features",
+      "introduction_source": {
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "origin": "Multiple experimental families; earlier introduction attribution incomplete"
+      },
+      "actual_runtime_cost": "Donor active-scene adverse observations retained; feature-equivalent main comparisons may be unavailable",
+      "user_facing_benefit": "New growth and coupled-body functionality",
+      "recommendation": "RETAIN",
+      "qualification": "Preserve graphical features pending physical evidence. Original Mature Windows1200deadline failed during damage response after32768growth+257rest; originalgate remainsFAIL. Separate inherited mechanical snapshot copies have an isolated validatedsimplification."
+    },
+    {
+      "mechanism": "Regional presentation reuse",
+      "id": "regional-reuse",
+      "introduction_source": {
+        "commit": "1829b110b649e54169fe10c781e7e6254b8afbac"
+      },
+      "actual_runtime_cost": "Proof and active costs remain conditional; compactRGBA conservatively refuses static-region reuse",
+      "user_facing_benefit": "Potential reuse of unchanged bounded regions",
+      "recommendation": "OPTIONAL",
+      "qualification": "No weakened proof; literal path remains available"
+    },
+    {
+      "mechanism": "Existing native projection and inactive-feature shortcuts",
+      "id": "native-projection-shortcuts",
+      "introduction_source": {
+        "source": "c877383205797aab4408250f6c942867d93e702b",
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
+      },
+      "actual_runtime_cost": "Several proposed native shortcuts already present; no duplicate native change. Physical-usable snapshot overhead now separately measured in isolated C1/C2CPU experiment.",
+      "user_facing_benefit": "Skips authoritatively empty chunks/absent work where already proven",
+      "recommendation": "RETAIN",
+      "qualification": "Do not rebuild to duplicate existing optimizations; collect existing snapshot/projection counters first"
+    },
+    {
+      "id": "usable-discarded-snapshot",
+      "mechanism": "Discarded physical-usable Step snapshot",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "cumulative_comparison": "cb372da107f94e37d151ad29543889fec035fc38",
+        "simplification": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f"
+      },
+      "actual_runtime_cost": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
+      "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Inherited accepted-main inefficiency. The original baseline/C1/C2 experiment passed848 assertions per source and preserved complete detached owner snapshots/native revisions. The separate C2 source95016ff passed generation24, Step268, retirement118, mechanical156 and original Main125, plus both portable launch profiles. These are retained C2 observations, not newly executed311 cases. Selected311 keeps the structural source change; its actual affected controls and ordinary launch results have their own receipts. No solver or physical FPS claim. The C2 experiment required no native rebuild; the later Water constructor correction used genuine7e.",
+      "selected_product": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "product_artifact": 16485129541
+    },
+    {
+      "id": "usable-duplicate-publication",
+      "mechanism": "Duplicate base actor copy during physical snapshot publication",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "cumulative_comparison": "cb372da107f94e37d151ad29543889fec035fc38",
+        "simplification": "95016ffcb4cb6315a30498928ff9cd7ee1645e35"
+      },
+      "actual_runtime_cost": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
+      "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Inherited accepted-main inefficiency. The original baseline/C1/C2 experiment passed848 assertions per source and preserved complete detached owner snapshots/native revisions. The separate C2 source95016ff passed generation24, Step268, retirement118, mechanical156 and original Main125, plus both portable launch profiles. These are retained C2 observations, not newly executed311 cases. Selected311 keeps the structural source change; its actual affected controls and ordinary launch results have their own receipts. No solver or physical FPS claim. The C2 experiment required no native rebuild; the later Water constructor correction used genuine7e.",
+      "selected_product": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "product_artifact": 16485129541
+    },
+    {
+      "id": "consumer-needed-vapour-proof",
+      "mechanism": "Disabled-consumer vapour proof policy",
+      "introduction_source": {
+        "experimental": "d12b43948",
+        "default_enabled": false
+      },
+      "actual_runtime_cost": "Originalrendered58/59 retained, quality-toggle skipped-state assertionfails; independentactualpixel21/21passes. No ownerperformance established.",
+      "user_facing_benefit": "Can decline proof work while trail consumer disabled, retaining literalrendering onreenable",
+      "recommendation": "OPTIONAL",
+      "qualification": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
+    },
+    {
+      "id": "legacy-native-water-options",
+      "mechanism": "Legacy Water destination construction and native ownership",
+      "introduction_source": {
+        "four_bridge_builders_present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "exact_function_comparison": "WATERLAB-CONSTRUCTOR-SOURCE-REVIEW-007.json",
+        "native_correction": "7e7eb82e0294cef0bb77d38a621ee171d1de5427"
+      },
+      "actual_runtime_cost": "Original four public Apply/reset cases were rejected before any accepted frame population; no FPS or solver-throughput improvement claimed",
+      "user_facing_benefit": "Preserves valid PressureFlow construction while allowing admitted legacy Water destinations to replace the prior world safely",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained. Successor311 actual owner, original pause/Step and four public Water cells passed in run48712081208; predecessor8eed overall failure remains preserved.",
+      "selected": true,
+      "isolated_candidate": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "selected_source": "311da0ce40a1f18a0913cead9e554f1f259e0502"
+    },
+    {
+      "id": "water-request-completion",
+      "mechanism": "Public Water request completion and retained actor lifecycle",
+      "introduction_source": {
+        "observed_in": "cb372da107f94e37d151ad29543889fec035fc38",
+        "application_correction": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f"
+      },
+      "actual_runtime_cost": "Correctness and functional-access repair; no physical performance acceptance claimed",
+      "user_facing_benefit": "Uses existing request serial/generation authority, preserves previous actor and pause state on refusal, retires stale body/sample metadata only after success",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Original Water controller, pause/Step, generation, retirement, mechanical and Main obligations remain unchanged. Additive actual512-to1024transition and unchanged four-cell Water helper must pass before recommendation. Successor311 actual owner, original pause/Step and four public Water cells passed in run48712081208; predecessor8eed overall failure remains preserved.",
+      "selected": true,
+      "isolated_candidate": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "selected_source": "311da0ce40a1f18a0913cead9e554f1f259e0502"
+    },
+    {
+      "id": "generic-pause-ack-projection",
+      "mechanism": "Existing exclusive-owner pause acknowledgement in legacy Water snapshots",
+      "introduction_source": {
+        "accepted_main_present": true,
+        "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "worker_blob": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+        "first_introduction": "Not bisected"
+      },
+      "actual_runtime_cost": "Four public Water cells could not pass the unchanged pause acknowledgement predicate after retiring Workbench; no accepted timed population. The native context was already paused; this is a missing status export, not demonstrated GPU execution cost.",
+      "user_facing_benefit": "Makes already-authoritative generic Pause acknowledgement available after the old Workbench extent is correctly retired",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Authenticated8eed raw shows all4native contexts paused but ACK absent; exact old failures are retained. Fresh311 owner control records request4→5/ACK5 with native and snapshot paused. Existing ACK writers, generation/Step fences and strict helper predicates unchanged. Accepted-main already contains the conditional projection; first introduction was not bisected. The11historical unticketed observations remain unresolved.",
+      "selected_source": "311da0ce40a1f18a0913cead9e554f1f259e0502"
+    }
+  ],
+  "production_godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+  "observed_windows_presentation": {
+    "source_run": 48679567466,
+    "renderer": "ANGLE/D3D11 WARP",
+    "water_mean_ms": {
+      "normal_view": {
+        "main": 477.694,
+        "b": 326.245,
+        "main_ticks": 18,
+        "b_ticks": 18
+      },
+      "overview": {
+        "main": 725.965,
+        "b": 968.337,
+        "main_ticks": 19,
+        "b_ticks": 17
+      }
+    },
+    "claim_limit": "Post-draw intervals, not GPU execution or scanout. Different source-default toolbar/content rasters are recorded. No physical ranking; adverse B overview retained."
+  },
+  "latest_publication_readback": {
+    "status": "PASS",
+    "run": 48693528299,
+    "job": 149674742597,
+    "artifact": 16478466583,
+    "sha256": "c689c8fe65b8841fe2e880661627fa362c3a6bc43dad9b218afefb0abebb0a37",
+    "off_uploads": 21,
+    "on_uploads": 19,
+    "one_to_one_completed_on_profiles": 19,
+    "measured_seconds_per_arm": 6,
+    "callback_readback": {
+      "run": 48696967926,
+      "job": 149686542773,
+      "artifact": 16478159158,
+      "bytes": 562045,
+      "sha256": "ec181d340407fdaed6bf041bed952a446f969234412121ad69bf6b7ef3dab538",
+      "application_reexecuted": false
+    },
+    "observations": {
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "fixture": "water",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "raw_member": "build/control/on/observation/gameplay.json",
+      "raw_sha256": "cdd2f04e4852274e4dd7101c246eed2f13f96b5f55440cb0d98208c467b78e18",
+      "profile_fields": [
+        "accepted",
+        "companion_begin_usec",
+        "companion_callback_before_count",
+        "companion_callback_before_usec",
+        "companion_callback_count",
+        "companion_callback_usec",
+        "companion_finish_usec",
+        "complete",
+        "domain_callback_before_count",
+        "domain_callback_before_usec",
+        "domain_callback_count",
+        "domain_callback_usec",
+        "domain_classification_usec",
+        "exact_upload_final_check_usec",
+        "exact_upload_precheck_usec",
+        "identical_notify_usec",
+        "image_texture_set_image_usec",
+        "image_texture_update_usec",
+        "initializing",
+        "payload_duplicate_usec",
+        "postcheck_and_retention_usec",
+        "preflight_usec",
+        "publication_call_kind",
+        "publication_count",
+        "region_capture_usec",
+        "retain_binding_precheck_usec",
+        "retained_binding",
+        "retirement_and_invalidation_usec",
+        "scope",
+        "stage",
+        "texture_call_inclusive_usec",
+        "total_usec"
+      ],
+      "timers_usec": {
+        "companion_begin_usec": {
+          "count": 19,
+          "mean": 1297.3157894736842,
+          "p50": 1273,
+          "p95": 1656,
+          "p99": 1656,
+          "worst": 1656
+        },
+        "companion_callback_before_usec": {
+          "count": 19,
+          "mean": 34.78947368421053,
+          "p50": 36,
+          "p95": 41,
+          "p99": 41,
+          "worst": 41
+        },
+        "companion_callback_usec": {
+          "count": 19,
+          "mean": 0.7894736842105263,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1
+        },
+        "companion_finish_usec": {
+          "count": 19,
+          "mean": 294.10526315789474,
+          "p50": 301,
+          "p95": 378,
+          "p99": 378,
+          "worst": 378
+        },
+        "domain_callback_before_usec": {
+          "count": 19,
+          "mean": 678.9473684210526,
+          "p50": 680,
+          "p95": 814,
+          "p99": 814,
+          "worst": 814
+        },
+        "domain_callback_usec": {
+          "count": 19,
+          "mean": 15.263157894736842,
+          "p50": 15,
+          "p95": 19,
+          "p99": 19,
+          "worst": 19
+        },
+        "domain_classification_usec": {
+          "count": 19,
+          "mean": 1087.578947368421,
+          "p50": 1080,
+          "p95": 1183,
+          "p99": 1183,
+          "worst": 1183
+        },
+        "exact_upload_final_check_usec": {
+          "count": 19,
+          "mean": 0.7368421052631579,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1
+        },
+        "exact_upload_precheck_usec": {
+          "count": 19,
+          "mean": 1.8421052631578947,
+          "p50": 2,
+          "p95": 3,
+          "p99": 3,
+          "worst": 3
+        },
+        "identical_notify_usec": {
+          "count": 19,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "worst": 0
+        },
+        "image_texture_set_image_usec": {
+          "count": 19,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "worst": 0
+        },
+        "image_texture_update_usec": {
+          "count": 19,
+          "mean": 237633.7894736842,
+          "p50": 174003,
+          "p95": 560485,
+          "p99": 560485,
+          "worst": 560485
+        },
+        "payload_duplicate_usec": {
+          "count": 19,
+          "mean": 2.789473684210526,
+          "p50": 3,
+          "p95": 6,
+          "p99": 6,
+          "worst": 6
+        },
+        "postcheck_and_retention_usec": {
+          "count": 19,
+          "mean": 282.63157894736844,
+          "p50": 284,
+          "p95": 318,
+          "p99": 318,
+          "worst": 318
+        },
+        "preflight_usec": {
+          "count": 19,
+          "mean": 25,
+          "p50": 20,
+          "p95": 47,
+          "p99": 47,
+          "worst": 47
+        },
+        "region_capture_usec": {
+          "count": 19,
+          "mean": 1.368421052631579,
+          "p50": 1,
+          "p95": 2,
+          "p99": 2,
+          "worst": 2
+        },
+        "retain_binding_precheck_usec": {
+          "count": 19,
+          "mean": 230,
+          "p50": 219,
+          "p95": 491,
+          "p99": 491,
+          "worst": 491
+        },
+        "retirement_and_invalidation_usec": {
+          "count": 19,
+          "mean": 3.1052631578947367,
+          "p50": 3,
+          "p95": 4,
+          "p99": 4,
+          "worst": 4
+        },
+        "texture_call_inclusive_usec": {
+          "count": 19,
+          "mean": 237633.7894736842,
+          "p50": 174003,
+          "p95": 560485,
+          "p99": 560485,
+          "worst": 560485
+        },
+        "total_usec": {
+          "count": 19,
+          "mean": 240894.15789473685,
+          "p50": 177066,
+          "p95": 563941,
+          "p99": 563941,
+          "worst": 563941
+        }
+      },
+      "outer_upload_usec": {
+        "count": 19,
+        "mean": 245989,
+        "p50": 184009,
+        "p95": 567983,
+        "p99": 567983,
+        "worst": 567983
+      },
+      "observer_usec": {
+        "count": 19,
+        "mean": 139.8421052631579,
+        "p50": 134,
+        "p95": 172,
+        "p99": 172,
+        "worst": 172
+      },
+      "scope": "Inclusive CPU wall spans can overlap and include waits/descheduling. Callback spans are not additional disjoint work; no subtraction infers GPU time. Software renderer, no physical GPU or speedup claim."
+    },
+    "conclusion": "These payload duplication and measured callback spans do not dominate the retained WARP interval. ImageTexture.update inclusive wall time dominates. Driver wait, graphics execution, CPU scheduling and owner GPU effects remain unseparated.",
+    "no_off_on_speedup_claim": true
+  },
+  "waterlab_transition_adverse": {
+    "source": "cb372da107f94e37d151ad29543889fec035fc38",
+    "status": "public Apply refused",
+    "cause_operand": "Water Apply + Reset rejected; pressure bulk transport requires PressureFlow Water, no wave_flow and <= 4x4 activity blocks per chunk",
+    "frame_population": 0,
+    "report": "WATERLAB-FAILURE-OPERANDS-007.json",
+    "recommendation": "Correct scoped construction-policy transition; retain all Water solvers and controls."
+  },
+  "native_transition_results": "NATIVE-CONSTRUCTOR-TRANSITION-007.json",
+  "participation_semantics_review": "006B-PARTICIPATION-SOURCE-REVIEW-007.json",
+  "water_transition_application_adverse": {
+    "report": "WATER-APPLICATION-FAILURE-OPERANDS-007.json",
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "run": 48706916918,
+    "all_initial_installs_acknowledged": true,
+    "later_pause_ack_failed": true,
+    "accepted_timed_frames": 0,
+    "mechanism": "Common owner ACK is conditionally omitted for zero Workbench extent; after correct legacy owner retirement the consumer sees missing -1",
+    "attribution": "Source projection defect, not measured graphics cost; first original introduction not bisected",
+    "successor_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "successor_status": "PASS scoped owner/original pause/Step/all4public Water cells; prior8eed failure unchanged",
+    "native_rebuild_needed": false
+  },
+  "water_pause_followup": {
+    "report": "waterlab_lifecycle/PAUSE-FOLLOWUP-RESULT-007.json",
+    "run": 48712081208,
+    "job": 149737609904,
+    "status": "passed",
+    "artifact": {
+      "id": 16485813376,
+      "name": "cybersand007-water-pause-followup-48712081208",
+      "bytes": 10149844,
+      "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+      "control_member": "application-control/control.json",
+      "control_schema": "cybersand007.water-transition-pause-followup.v1",
+      "inner_control_sha256_scope": "Independently read back from the exact authenticated outer archive before the separate wrapper's bootstrap precondition; no extra application execution.",
+      "control_bytes": 689173,
+      "control_sha256": "a9cfda3825dc8e6a27f7def00c3cac66fc4e7dc3a092dae31524f8fc8d046446"
+    }
+  }
+}

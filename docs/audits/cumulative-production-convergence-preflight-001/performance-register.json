@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand-cumulative-performance-intake-v1",
+  "cumulative_measurements": [],
+  "status": "NO_CUMULATIVE_MEASUREMENTS",
+  "observations": [
+    {
+      "programme": "material",
+      "source": "4c0d9ef37e4f3581e23f52cfd9abf458a3ad31aa",
+      "fixture": "EPYC 9V45 allocation 4 one-worker 512/1024 ordinary",
+      "median_retention": 0.95817547,
+      "p99_ratios": [
+        1.1949106114,
+        1.5214945958
+      ],
+      "thresholds": {
+        "median_min": 0.95,
+        "p99_max": 1.1
+      },
+      "disposition": "FAIL",
+      "cause": "unestablished; matching ELF and counted work are not CPU interruption evidence",
+      "owner": "A"
+    },
+    {
+      "programme": "mechanical",
+      "source_label": "first #886 candidate 5ae644a939",
+      "run": 47216745428,
+      "fixture": "owned/compatibility",
+      "linux_median": 0.943932,
+      "windows_median": 0.922679,
+      "linux_profiles_below_095": 20,
+      "windows_profiles_below_095": 26,
+      "disposition": "adverse donor evidence, not cumulative",
+      "owner": "B"
+    },
+    {
+      "programme": "workbench",
+      "source_label": "#882 optional diagnostics",
+      "ordinary_p95_overhead_pct": [
+        29.615,
+        43.65
+      ],
+      "disposition": "HOLD deferred",
+      "owner": "C"
+    },
+    {
+      "programme": "ci",
+      "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "fresh_linux_extension_reduction_pct": 45.29,
+      "fresh_windows_cross_extension_reduction_pct": 39.98,
+      "linux_dependency_reduction_pct": 23.02,
+      "disposition": "stage improvements; whole workflow speedup unestablished",
+      "owner": "C"
+    }
+  ],
+  "next_campaign": "Matched control main / #878 / #887 / cumulative exact sources; same-host ABBA, 1/2/4/6 workers, cold/settled, p50/p95/p99, active chunks and residency. Native ticks, solver steps and rendered frames separately."
+}

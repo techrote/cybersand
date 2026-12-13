@@ -29,8 +29,12 @@
 // stacks, matching the explicitly documented scope of the residency estimate.
 namespace allocation_probe {
 std::atomic<std::size_t> outstanding{0};
+std::atomic<std::size_t> calls{0};
+std::atomic<bool> fail_next{false};
 struct Header { void* base; std::size_t size; };
 void* allocate(std::size_t size, std::size_t alignment) {
+    calls.fetch_add(1U,std::memory_order_relaxed);
+    if (fail_next.exchange(false,std::memory_order_relaxed)) throw std::bad_alloc();
     alignment=std::max(alignment,alignof(Header));
     void* base=std::malloc(size+alignment+sizeof(Header));
     if (!base) throw std::bad_alloc();
@@ -182,11 +186,98 @@ static void failure_lifetime() {
     require(bytes(*lease)==retained && lease->serial()==serial,"failed-World eviction invalidated the good retained lease");
     std::cout<<"INDEPENDENT_FAILED_WORLD_LEASE_RETIREMENT passed\n";
 }
+
+static void reserved_tick(World& world) {
+#if !defined(CYBERSAND_RESIDENCY_TEST_ASAN)
+    const auto before=allocation_probe::calls.load(std::memory_order_relaxed);
+#endif
+    const auto stats=world.tick();
+    require(stats.chunk_allocations==0 && stats.temperature_field_allocations==0,
+            "resident-order fixture unexpectedly grew cell storage during tick");
+#if !defined(CYBERSAND_RESIDENCY_TEST_ASAN)
+    require(allocation_probe::calls.load(std::memory_order_relaxed)==before,
+            "reserved tick allocated traversal or other hidden storage");
+#endif
+}
+
+static void resident_order_lifetime(std::uint32_t workers) {
+    auto c=configuration();
+    c->worker_threads=workers;
+    c->initial_chunk_reserve=1;
+    c->sleep_after_quiet_ticks=1;
+    World world(*c);
+    world.reserve_region({-128,-128,512,512});
+    world.set(64,64,Material::Wall);
+    // Exercise the very first cache population, not just warm steady state.
+    reserved_tick(world);
+    reserved_tick(world);
+    require(world.active_chunk_count()==0,"resident-order fixture did not sleep");
+    // A reserve with no membership change may still shrink/rehash the map.
+    world.reserve_region({0,0,128,128});
+    reserved_tick(world);
+    world.reserve_region({-256,-256,768,768});
+    reserved_tick(world);
+    world.set(-64,-64,Material::Wall);
+    reserved_tick(world);
+
+    // Default World moves must transfer both ownership and its cached view.
+    World moved(std::move(world));
+    reserved_tick(moved);
+    World replacement(*c);
+    replacement.reserve_region({0,0,256,256});
+    replacement.set(32,32,Material::Wall);
+    reserved_tick(replacement);
+    replacement=std::move(moved);
+    reserved_tick(replacement);
+    require(replacement.stored_material(-64,-64)==Material::Wall &&
+            replacement.stored_material(64,64)==Material::Wall,
+            "World move lost resident ownership");
+
+    replacement.clear();
+    require(replacement.chunk_count()==0,"clear retained resident chunk ownership");
+    replacement.reserve_region({-128,-128,512,512});
+    replacement.set(64,64,Material::Wall);
+    reserved_tick(replacement);
+    require(replacement.stored_material(-64,-64)==Material::Empty,
+            "clear reused a stale resident pointer");
+    std::cout<<"INDEPENDENT_RESIDENT_ORDER_LIFETIME workers="<<workers<<" passed\n";
+}
+
+static void synchronous_destruction() {
+    auto c=configuration();
+    c->active_core_capacity=128;
+    // Both ordinary retirement and scratch-allocation refusal must release all
+    // ownership synchronously. Keep ASan's own allocator interception intact.
+    for (int lifetime=0;lifetime<32;++lifetime) {
+#if !defined(CYBERSAND_RESIDENCY_TEST_ASAN)
+        const auto before=allocation_probe::outstanding.load(std::memory_order_relaxed);
+#endif
+        auto world=std::make_unique<World>(*c);
+        world->reserve_temperature_region({-128,-128,512,512});
+        world->set(64,64,Material::Sand);
+        (void)world->tick();
+#if !defined(CYBERSAND_RESIDENCY_TEST_ASAN)
+        const bool refuse_scratch=(lifetime%2)==1;
+        allocation_probe::fail_next.store(refuse_scratch,std::memory_order_relaxed);
+#endif
+        world.reset();
+#if !defined(CYBERSAND_RESIDENCY_TEST_ASAN)
+        require(!allocation_probe::fail_next.load(std::memory_order_relaxed),
+                "destruction scratch-allocation fallback was not exercised");
+        require(allocation_probe::outstanding.load(std::memory_order_relaxed)==before,
+                "World destruction retained owned allocations");
+#endif
+    }
+    std::cout<<"INDEPENDENT_SYNCHRONOUS_WORLD_DESTRUCTION lifetimes=32 passed\n";
+}
+
 int main() {
     try {
         for (const auto workers : {1U,4U,32U}) memory_growth(workers);
         backpressure_lifetime();
         failure_lifetime();
+        for (const auto workers : {1U,4U,12U}) resident_order_lifetime(workers);
+        synchronous_destruction();
         std::cout<<"GEN006_INDEPENDENT_NATIVE_LIFETIME checks="<<checks<<" failures=0\n";
         return 0;
     } catch(const std::exception& error) {

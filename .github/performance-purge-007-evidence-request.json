@@ -1,0 +1,9 @@
+{
+  "schema": "cybersand007.retained-evidence-request.v1",
+  "artifact": 16480313575,
+  "sha256": "dd18e093b584b269d17dcc312ecde42c1203f6c72cb27069d4cfb0d8942795ec",
+  "mode": "waterlab-only",
+  "application_execution": false,
+  "original_control_status": "FAIL",
+  "merge_authorized": false
+}

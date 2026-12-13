@@ -1,0 +1,98 @@
+{
+  "schema": "cybersand-cumulative-mechanical-worker-lease-evidence-v1",
+  "date": "2026-12-04",
+  "scope": "local development compiler cumulative native runtime; selected backend and Godot4.7; not hosted Windows or physical owner acceptance",
+  "native_source": "45f1ce8de6332f5cc5d480708dfe599608186018",
+  "implementation_source": "e7642b13b20f6011dd42e07aaddef629dd58fdd9 plus listed script delta",
+  "inputs": {
+    "godot/scripts/simulation_worker.gd": "0ef4967d05dab8803a244774c0331df2ade0d3c781cbb9f389fe67ce811a816e",
+    "godot/tests/test_cumulative_mechanical_worker_lease.gd": "d8ec03d91a0c86514afe27b06d9742062a522f9869855fb43ae9bca2fce3be44"
+  },
+  "runtime": {
+    "native_sha256": "a58cd16ec1e2ab2f8f2a2f69a48f6cf3c28df107906c98f36f346cb17190d60e",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "compiler": "development GCC14.2; pinned godot-cpp101ae; hosted pinned qualification remains separate"
+  },
+  "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/test_cumulative_mechanical_worker_lease.gd",
+  "exit_code": 0,
+  "original_log_sha256": "e77eb13d3ab7b7482c59fca5617de0ea056a9f1435c13e24d76a260a347f973b",
+  "result": {
+    "checks": 418,
+    "failures": [],
+    "ok": true,
+    "records": [
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371966088477042,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371964796631366,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371963538340130,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371962313603327,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371961088866523,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371959864129719,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      }
+    ],
+    "scope": "actual worker Thread, cumulative native World and selected Rapier owner; ordinary UI qualification is separate"
+  },
+  "changes": [
+    "Refuse an unstarted desktop owner without creating a new thread.",
+    "Publish Play/Pause acknowledgements without requiring material mutation or unnecessary roster synchronization.",
+    "Actor admission diagnostics read only after join, and reject a malformed nonempty state packet even when its body roster is empty."
+  ],
+  "prior_receipt": "worker-lease-local.json; candidate001 apparatus failure remains retained, candidate002 remains PASS380",
+  "acceptance_limits": [
+    "Headless local Linux seam witness only.",
+    "Ordinary application, hosted Windows and physical owner acceptance remain separate."
+  ]
+}

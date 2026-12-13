@@ -16,6 +16,8 @@ const OpticalProfiles = preload("res://scripts/depth/strata_optical_profiles.gd"
 const OpticalPresets = preload("res://scripts/depth/strata_optics_presets.gd")
 const OpticalShowcases = preload("res://scripts/depth/strata_optical_showcase_scenes.gd")
 const OpticalFixtures = preload("res://scripts/depth/strata_optics_fixtures.gd")
+const WorldgenScenes = preload("res://scripts/depth/strata_worldgen_scenes.gd")
+const NativeDistricts = preload("res://scripts/depth/strata_native_districts.gd")
 const MAX_EDIT_CELLS := 16384
 const MAX_STROKE_POINTS := 1024
 const NONPLAY := ["scripted", "effects", "background"]
@@ -33,6 +35,10 @@ var _layer_ready := false
 var _apply_serial := 0
 var _keep_on_apply := false
 var _demo_overview := false
+var _district_preview: Dictionary = {}
+var _district_preview_serial := 0
+var _scene_admission_metrics: Dictionary = {}
+var _scene_apply_started_us := 0
 var _window: Window
 var _panel: Control
 var _indicator: Label
@@ -73,6 +79,12 @@ func document() -> Dictionary:
 
 func has_document() -> bool:
 	return _layer_ready
+
+
+func borrows_play_palette() -> bool:
+	# A prepared or retained composition pins the ordinary play shader source,
+	# including while its layered display is temporarily switched off.
+	return _layer_ready or not _pending.is_empty()
 
 
 func active_layer() -> String:
@@ -155,16 +167,24 @@ func _prepare(doc: Dictionary) -> bool:
 	if not _host_admits_strata(): return false
 	if authoring_busy(): return _refuse("Finish or stop the native authoring prefix before replacing its scene.")
 	if not _pending.is_empty() or _apply_serial > 0: return _refuse("A scene replacement is already preparing.")
+	var started := Time.get_ticks_usec()
+	_scene_admission_metrics = {}
 	var error := Document.validate(doc)
 	if not error.is_empty(): return _refuse(error)
+	_scene_admission_metrics.document_validation_us = Time.get_ticks_usec()-started
+	started = Time.get_ticks_usec()
 	var admitted: Dictionary = layer_owner.prepare(doc,layer_owner.generation())
+	_scene_admission_metrics.decorative_native_prepare_us = Time.get_ticks_usec()-started
 	if not admitted.get("ok",false): return _refuse(str(admitted.get("error","Native decorative candidate refused.")))
 	var token := int(admitted.token)
 	var candidate: Control = Presentation.new()
+	started = Time.get_ticks_usec()
 	if not candidate.prepare(Document.extent_of(doc)):
 		layer_owner.cancel(token)
 		candidate.free()
 		return _refuse("The complete decorative presentation could not be prepared.")
+	_scene_admission_metrics.presentation_allocate_us = Time.get_ticks_usec()-started
+	started = Time.get_ticks_usec()
 	# All copied packets and textures must be admitted before requesting a play
 	# World replacement. Adoption below performs no native construction.
 	var packets: Dictionary = layer_owner.prepared_packets(token)
@@ -186,16 +206,28 @@ func _prepare(doc: Dictionary) -> bool:
 			layer_owner.cancel(token)
 			candidate.free()
 			return _refuse("Candidate " + id + " publication was refused before changing the play World.")
+	_scene_admission_metrics.decorative_packet_publication_us = Time.get_ticks_usec()-started
+	started = Time.get_ticks_usec()
+	# End the ordinary material-domain binding before pinning the borrowed play
+	# resource. Play replacement retires its texture certificate synchronously;
+	# without this handoff that retirement changes the pinned shader underneath
+	# mount's strict identity check. _prepare is synchronous through _pending.
+	if not wb.host.has_method("prepare_strata_palette_owner") or not wb.host.prepare_strata_palette_owner(self):
+		layer_owner.cancel(token)
+		candidate.free()
+		return _refuse("The ordinary play palette owner did not admit the layered handoff.")
 	if not candidate.prepare_host(wb.host):
 		layer_owner.cancel(token)
 		candidate.free()
 		return _refuse("The borrowed play drawable could not be prepared; the active scene is unchanged.")
+	_scene_admission_metrics.borrowed_play_prepare_us = Time.get_ticks_usec()-started
 	_pending = {"token":token,"presenter":candidate,"document":doc.duplicate(true),"sources":sources}
 	return true
 
 
 func _adopt() -> bool:
 	if _pending.is_empty(): return false
+	var started := Time.get_ticks_usec()
 	var candidate: Control = _pending.presenter
 	var previous: Control = presenter
 	if is_instance_valid(previous): previous.detach()
@@ -226,6 +258,7 @@ func _adopt() -> bool:
 	clipboard.clear()
 	set_process(enabled() or authoring_busy())
 	_refresh_panel()
+	_scene_admission_metrics.layer_adoption_us = Time.get_ticks_usec()-started
 	return true
 
 
@@ -313,6 +346,9 @@ func play_apply_submitted(serial: int, keep: bool) -> void:
 
 func play_installed() -> void:
 	if not _pending.is_empty():
+		if _scene_apply_started_us > 0:
+			_scene_admission_metrics.play_apply_to_install_us = Time.get_ticks_usec()-_scene_apply_started_us
+			_scene_apply_started_us = 0
 		_adopt()
 	elif not _keep_on_apply:
 		_clear_scene()
@@ -332,6 +368,7 @@ func _show_overview() -> void:
 
 
 func play_apply_failed() -> void:
+	_scene_apply_started_us = 0
 	cancel_candidate()
 	_apply_serial = 0
 	_keep_on_apply = false
@@ -349,23 +386,108 @@ func load_document(record: Dictionary) -> bool:
 	if not error.is_empty(): return _refuse(error)
 	if Setup.extent_of(record.setup) != Document.extent_of(record.document): return _refuse("Play and layer extents differ.")
 	if not _prepare(record.document): return false
+	_scene_apply_started_us = Time.get_ticks_usec()
 	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{})):
+		_scene_apply_started_us = 0
 		cancel_candidate()
 		return false
 	return _say("Preparing complete layered authored start… the current scene remains live until native admission.")
 
 
-func load_demo(id: String) -> bool:
+func scene_admission_metrics() -> Dictionary:
+	return _scene_admission_metrics.duplicate(true)
+
+
+func native_worldgen_catalogue() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for id: String in NativeDistricts.ids(): result.append(NativeDistricts.metadata(id))
+	return result
+
+
+func native_worldgen_defaults(id: String) -> Dictionary:
+	return NativeDistricts.defaults(id)
+
+
+func replacement_fence() -> String:
+	# Bind the copied proposal to the acknowledged authored start and layered
+	# document plus the ordinary Play owner. A retained Apply can replace Play
+	# without changing its setup or the decorative generation. Copies of the
+	# main-thread request/snapshot identities fence that case without reading a
+	# live native World. Progressing the same World does not invalidate a preview.
+	var play_generation: int = int(wb.host.latest_snapshot.render_world_generation) if wb.host.latest_snapshot != null else -1
+	return JSON.stringify({"setup":wb.applied,"document":_document,"generation":layer_owner.generation(),
+		"host":wb.host.get_instance_id(),"play_generation":play_generation,
+		"play_request":int(wb.host._microscenario_request_serial)}, "", true, true).sha256_text()
+
+
+func _district_fence() -> String:
+	return replacement_fence()
+
+
+func clear_native_worldgen_preview() -> void:
+	_district_preview.clear()
+
+
+func preview_native_worldgen(id: String, options: Dictionary) -> Dictionary:
+	clear_native_worldgen_preview()
+	if not _host_admits_strata(): return {"error":status_text()}
+	if wb.busy() or authoring_busy() or not _gesture.is_empty() or not _pending.is_empty() or _apply_serial>0:
+		return {"error":"Finish the current Workbench transaction before previewing a replacement."}
+	var fence := _district_fence()
+	var scene := NativeDistricts.make(id,PackedInt32Array(wb.applied.liquid_policy),options)
+	if scene.has("error"): return scene
+	var image := NativeDistricts.preview_image(scene)
+	_district_preview_serial += 1
+	var token := str(_district_preview_serial)+":"+fence
+	_district_preview = {"token":token,"fence":fence,"scene":scene}
+	return {"token":token,"image":image,"id":id,"title":scene.title,
+		"manifest":scene.composition.duplicate(true),"timing":scene.generation_metrics.duplicate(true)}
+
+
+func commit_native_worldgen(token: String) -> bool:
+	if not _host_admits_strata(): return false
+	if wb.busy() or authoring_busy() or not _gesture.is_empty() or not _pending.is_empty() or _apply_serial>0:
+		return _refuse("Finish the current transaction before installing the preview.")
+	if _district_preview.is_empty() or token != _district_preview.token:
+		return _refuse("Generate and review the current district preview first.")
+	if _district_preview.fence != _district_fence():
+		clear_native_worldgen_preview()
+		return _refuse("The current authored scene or Play owner changed after preview. Generate a new preview.")
+	var scene: Dictionary = _district_preview.scene
+	clear_native_worldgen_preview()
+	if not load_document(scene): return false
+	_demo_overview = true
+	wb._name.text = "strata-"+str(scene.id)+"-"+str(scene.composition.options.seed)
+	return _say(str(scene.title)+" · reviewed native district proposal installing in ordinary Workbench.")
+
+
+func load_demo(id: String, seed: int = -1) -> bool:
 	if not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
 	var policy := PackedInt32Array(wb.applied.liquid_policy)
 	var scene: Dictionary = OpticalShowcases.make(id,policy) if id in OpticalShowcases.ids() else Scenes.make(id,policy)
+	if id in WorldgenScenes.ids():
+		if authoring_busy(): return _refuse("Finish or stop the native authoring prefix before generating its replacement.")
+		scene = WorldgenScenes.make(id, policy, seed)
+	if id in NativeDistricts.ids():
+		# Fixed gallery Load is the explicit replacement request. The adjustable
+		# Native districts tab uses a separate review/commit token.
+		var options := NativeDistricts.defaults(id)
+		if seed != -1: options.seed = seed
+		var reviewed := preview_native_worldgen(id,options)
+		if reviewed.has("error"): return _refuse(str(reviewed.error))
+		return commit_native_worldgen(str(reviewed.token))
 	if id == OpticalFixtures.ID: scene = OpticalFixtures.make(policy)
 	if scene.has("error"): return _refuse(str(scene.error))
 	if not load_document(scene): return false
 	_demo_overview = true
 	wb._name.text = "strata-" + id
-	return _say(str(scene.get("title",id)) + " · installing the complete authored scene in Overview.")
+	var suffix := ""
+	if scene.has("generation_metrics"):
+		var actual_seed: int = int(scene.source_metadata.provenance.seed)
+		wb._name.text += "-" + str(actual_seed)
+		suffix = " · seed %d · recipe %.1f ms" % [actual_seed, float(scene.generation_metrics.recipe_us)/1000.0]
+	return _say(str(scene.get("title",id)) + suffix + " · installing the complete authored scene in Overview.")
 
 
 func save_named(label: String) -> bool:
@@ -804,6 +926,14 @@ func scene_catalogue() -> Array[Dictionary]:
 		var entry: Dictionary = Scenes.Showcase.metadata(id)
 		if entry.has("error"): continue
 		entry.label = "%s · %d × %d" % [entry.title, entry.extent[0], entry.extent[1]]
+		result.append(entry)
+	for id: String in WorldgenScenes.ids():
+		var entry := WorldgenScenes.metadata(id)
+		entry.label = "%s · procedural · %d × %d" % [entry.title, entry.extent[0], entry.extent[1]]
+		result.append(entry)
+	for id: String in NativeDistricts.ids():
+		var entry := NativeDistricts.metadata(id)
+		entry.label = "%s · native districts · %d × %d" % [entry.title,entry.extent[0],entry.extent[1]]
 		result.append(entry)
 	var labels := ["Industrial assembly hall", "Science-fiction arcology", "Organic / industrial cavern"]
 	for index: int in Scenes.IDS.size():

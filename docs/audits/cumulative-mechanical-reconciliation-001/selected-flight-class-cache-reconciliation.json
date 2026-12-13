@@ -1,0 +1,53 @@
+{
+  "schema": "cybersand.cumulative-mechanical.selected-flight-class-cache-reconciliation.v1",
+  "workflow_source": "289a9da23663783ce0017e4fc0a414ce17b17867",
+  "run_id": 47269697940,
+  "scope": "One existing selected mechanical-consumer class was missing from the tracked portable Godot bootstrap registry. Register the actual class; preserve the unchanged-source gate and all original outcomes. No backend or consumer implementation migration.",
+  "selected_script": {
+    "path": "godot/scripts/pixelflyers/flight_model.gd",
+    "sha256": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+    "class_name": "CyberPixelFlyersFlightModel",
+    "base": "RefCounted"
+  },
+  "old_cache_blob_actual": "d6bda20f25815ecb5b264f4f89d975dca36f274f",
+  "generated_cache_blob": "1a64f58e106fbeb9f4698a46255145f6dc2eaad0",
+  "generated_cache_sha256": "a060b06ccc7ac2b197ca0a445720106c049e6a3c796419764d8946d3808996c1",
+  "qualified_import": {
+    "command": [
+      "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/tmp/cmr001-specialist-b/godot",
+      "--editor",
+      "--quit"
+    ],
+    "returncode": 0,
+    "wall_seconds": 9.971502259002591,
+    "cache_sha256_before": "a060b06ccc7ac2b197ca0a445720106c049e6a3c796419764d8946d3808996c1",
+    "cache_sha256_after": "a060b06ccc7ac2b197ca0a445720106c049e6a3c796419764d8946d3808996c1",
+    "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | Started Registering global classes... (12 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[   7% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  15% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  23% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  30% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  38% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  46% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  53% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  61% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  69% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  76% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  84% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mupdate_scripts_classes\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n",
+    "stderr": ""
+  },
+  "original_failed_jobs": [
+    {
+      "shard": "linux-3",
+      "job": 144831463820,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47269697940/job/144831463820",
+      "original_full_log_sha256": "ebb064fa9bc2041dca9c6982aaa010dbc962cb282d268b59c37be2a57cc5e59b",
+      "original_terminal_and_failed_custody_gate": "2026-12-04T05:02:23.2042807Z Passed shard 4/43: import plus 16 assigned cases (678 unique suite cases across all shards)\n2026-12-04T05:02:23.3651919Z 4LY003_INDEPENDENT_READBACK {\"actual_host_runtime\": {\"cybersand_native_and_rapier\": {\"cybersand_runtime\": {\"path\": \"godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so\", \"sha256\": \"751a18c83adbe208d066dcbacb123fb7c77a2e5d5cd7a6dfec002b7cdb686aec\"}, \"rapier_runtime\": {\"path\": \"godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so\", \"sha256\": \"e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e\"}}, \"godot_version\": \"4.7.stable.official.5b4e0cb0f\", \"staged_binary_and_checkout_errors\": []}, \"groups\": [], \"matched_scopes\": 0, \"phase\": \"after_external_Godot_exit\", \"role\": \"independent_Python_full_file_and_physics_trace_readback\", \"schema\": \"4ly003-independent-development-readback/v1\", \"source_sha\": \"289a9da23663783ce0017e4fc0a414ce17b17867\", \"split\": \"development_only_no_teacher_admission\", \"status\": \"PASS\"}\n2026-12-04T05:02:23.3815778Z diff --git a/godot/.godot/global_script_class_cache.cfg b/godot/.godot/global_script_class_cache.cfg\n2026-12-04T05:02:23.3816300Z index d6bda20f2..1a64f58e1 100644\n2026-12-04T05:02:23.3816615Z --- a/godot/.godot/global_script_class_cache.cfg\n2026-12-04T05:02:23.3816971Z +++ b/godot/.godot/global_script_class_cache.cfg\n2026-12-04T05:02:23.3817309Z @@ -560,6 +560,14 @@ list=[{\n2026-12-04T05:02:23.3817610Z  \"path\": \"res://scripts/pixel_camera_transform.gd\"\n2026-12-04T05:02:23.3817892Z  }, {\n2026-12-04T05:02:23.3818046Z  \"base\": &\"RefCounted\",\n2026-12-04T05:02:23.3818238Z +\"class\": &\"CyberPixelFlyersFlightModel\",\n2026-12-04T05:02:23.3818437Z +\"icon\": \"\",\n2026-12-04T05:02:23.3818584Z +\"is_abstract\": false,\n2026-12-04T05:02:23.3818744Z +\"is_tool\": false,\n2026-12-04T05:02:23.3818898Z +\"language\": &\"GDScript\",\n2026-12-04T05:02:23.3819105Z +\"path\": \"res://scripts/pixelflyers/flight_model.gd\"\n2026-12-04T05:02:23.3819321Z +}, {\n2026-12-04T05:02:23.3819467Z +\"base\": &\"RefCounted\",\n2026-12-04T05:02:23.3819871Z  \"class\": &\"CyberPlayableCourseLap\",\n2026-12-04T05:02:23.3820270Z  \"icon\": \"\",\n2026-12-04T05:02:23.3820449Z  \"is_abstract\": false,\n2026-12-04T05:02:23.3831349Z ##[error]Process completed with exit code 1.",
+      "case_population": "16 assigned cases plus editor import all passed; post-suite source mutation gate failed",
+      "original_job_status": "FAIL"
+    },
+    {
+      "shard": "linux-6",
+      "job": 144831463772,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47269697940/job/144831463772",
+      "original_full_log_sha256": "06221efb5a047370c9b43b189e253fd230ef48cf847ec431b915dd3945c5bb32",
+      "original_terminal_and_failed_custody_gate": "2026-12-04T05:02:05.3703016Z Passed shard 7/43: import plus 16 assigned cases (678 unique suite cases across all shards)\n2026-12-04T05:02:05.5400304Z 4LY003_INDEPENDENT_READBACK {\"actual_host_runtime\": {\"cybersand_native_and_rapier\": {\"cybersand_runtime\": {\"path\": \"godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so\", \"sha256\": \"751a18c83adbe208d066dcbacb123fb7c77a2e5d5cd7a6dfec002b7cdb686aec\"}, \"rapier_runtime\": {\"path\": \"godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so\", \"sha256\": \"e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e\"}}, \"godot_version\": \"4.7.stable.official.5b4e0cb0f\", \"staged_binary_and_checkout_errors\": []}, \"groups\": [], \"matched_scopes\": 0, \"phase\": \"after_external_Godot_exit\", \"role\": \"independent_Python_full_file_and_physics_trace_readback\", \"schema\": \"4ly003-independent-development-readback/v1\", \"source_sha\": \"289a9da23663783ce0017e4fc0a414ce17b17867\", \"split\": \"development_only_no_teacher_admission\", \"status\": \"PASS\"}\n2026-12-04T05:02:05.5558528Z diff --git a/godot/.godot/global_script_class_cache.cfg b/godot/.godot/global_script_class_cache.cfg\n2026-12-04T05:02:05.5559032Z index d6bda20f2..1a64f58e1 100644\n2026-12-04T05:02:05.5559327Z --- a/godot/.godot/global_script_class_cache.cfg\n2026-12-04T05:02:05.5559672Z +++ b/godot/.godot/global_script_class_cache.cfg\n2026-12-04T05:02:05.5560034Z @@ -560,6 +560,14 @@ list=[{\n2026-12-04T05:02:05.5560694Z  \"path\": \"res://scripts/pixel_camera_transform.gd\"\n2026-12-04T05:02:05.5560968Z  }, {\n2026-12-04T05:02:05.5561124Z  \"base\": &\"RefCounted\",\n2026-12-04T05:02:05.5561322Z +\"class\": &\"CyberPixelFlyersFlightModel\",\n2026-12-04T05:02:05.5561533Z +\"icon\": \"\",\n2026-12-04T05:02:05.5561687Z +\"is_abstract\": false,\n2026-12-04T05:02:05.5561861Z +\"is_tool\": false,\n2026-12-04T05:02:05.5562025Z +\"language\": &\"GDScript\",\n2026-12-04T05:02:05.5562253Z +\"path\": \"res://scripts/pixelflyers/flight_model.gd\"\n2026-12-04T05:02:05.5562483Z +}, {\n2026-12-04T05:02:05.5562630Z +\"base\": &\"RefCounted\",\n2026-12-04T05:02:05.5562837Z  \"class\": &\"CyberPlayableCourseLap\",\n2026-12-04T05:02:05.5563390Z  \"icon\": \"\",\n2026-12-04T05:02:05.5563579Z  \"is_abstract\": false,\n2026-12-04T05:02:05.5576667Z ##[error]Process completed with exit code 1.",
+      "case_population": "16 assigned cases plus editor import all passed; post-suite source mutation gate failed",
+      "original_job_status": "FAIL"
+    }
+  ],
+  "decision": "Commit the eight-line generated registration already independently produced by both hosted jobs and local official Godot4.7. Do not exempt this file from custody verification.",
+  "status": "local import unchanged and natural0; fresh hosted complete suite remains pending"
+}

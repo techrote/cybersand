@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-sanitizers/material_renaissance002_living_tests"
+  ],
+  "elapsed_seconds": 18.471183801000734,
+  "exit_code": 0,
+  "log_sha256": "ba5811c1cc258ca54a27f1f6d107820d0f41d4d51e7624fa187be2fde7fbab15",
+  "process_id": 213,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

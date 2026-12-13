@@ -1,0 +1,32 @@
+{
+  "schema": "cybersand.cumulative-recovery.delivery-reader-controls.v1",
+  "verifier_sha256": "9335de6873fb7f5d1ae1ffa0b245824854dcd7c68a7bd5a128eda5aa86767564",
+  "positive_original_registry_processes": 100,
+  "positive_original_archive_review_processes": 27,
+  "positive_original_fully_decoded_captures": 15,
+  "counterexamples": [
+    {
+      "control": "self-consistent worker lease receipt omits original all-segments workload",
+      "rejected": true,
+      "reason": "Original registry invocation/deadline differs"
+    },
+    {
+      "control": "self-consistent negative receipt starts engine after integrity refusal",
+      "rejected": true,
+      "reason": "Integrity negative control did not refuse before engine: missing-payload"
+    },
+    {
+      "control": "one original capture omitted while aggregate claims all routes",
+      "rejected": true,
+      "reason": "Original graphical capture population differs"
+    },
+    {
+      "control": "PNG valid CRC and self-consistent declared hash but invalid compressed image rows",
+      "rejected": true,
+      "reason": "Error -3 while decompressing data: incorrect header check"
+    }
+  ],
+  "original_files_modified": false,
+  "new_engine_executions": 0,
+  "recovery_package_execution_claimed": false
+}

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 from check_docs import check as check_docs
 from execution_policy import watchdog_seconds
@@ -14,6 +15,27 @@ from check_swarm_runtime import ARTIFACTS as SWARM_ARTIFACTS, check as check_swa
 ROOT = Path(__file__).resolve().parents[2]
 GODOT = "4.7.stable.official.5b4e0cb0f"
 GODOT_CPP = "101ae38034304346a46ea9ea84ae156d3e860496"
+PRODUCTION_SCHEMA = "cybersand.rapier-production.runtime-provenance.v1"
+
+
+def is_production_provenance(manifest):
+    return (manifest.get("schema") == PRODUCTION_SCHEMA
+            or str(manifest.get("kind", "")).startswith("source-matched-rapier-production-"))
+
+
+def verify_production_provenance(root, manifest, platform, kind):
+    """Keep cumulative Draft evidence separate from the frozen legacy formats."""
+    directory = str(Path(__file__).resolve().parents[1] / "rapier_production")
+    if directory not in sys.path:
+        sys.path.insert(0, directory)
+    import runtime_publication
+    verify = (runtime_publication.verify_backend_provenance if kind == "backend"
+              else runtime_publication.verify_native_provenance)
+    try:
+        verify(root, manifest, platform)
+    except ValueError as error:
+        return [platform + " production " + kind + " provenance: " + str(error)]
+    return []
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -57,6 +79,9 @@ def verify_rapier_overrides(root, lock):
             errors.append("Unexpected Rapier provenance path for " + platform)
             continue
         manifest = json.loads((root / relative).read_text(encoding="utf-8"))
+        if is_production_provenance(manifest):
+            errors.extend(verify_production_provenance(root, manifest, platform, "backend"))
+            continue
         build = manifest["build_record"]
         if (manifest.get("schema_version") != 1
                 or manifest.get("artifact") != "godot/addons/godot-rapier2d/bin/" + filename
@@ -105,7 +130,12 @@ def check(root, require_materialized=False, *, operation_deadline=None):
         if not any(a.get("name") == "godot-cpp" and a.get("version") == GODOT_CPP for a in native["artifacts"]):
             errors.append("current godot-cpp dependency differs from the approved pin")
         for manifest_name in ("runtime-provenance.json", "runtime-provenance.linux.json"):
-            errors.extend(verify_runtime(root, load("godot/addons/cybersand_native/" + manifest_name)))
+            manifest = load("godot/addons/cybersand_native/" + manifest_name)
+            if is_production_provenance(manifest):
+                platform = "linux" if manifest_name.endswith(".linux.json") else "windows"
+                errors.extend(verify_production_provenance(root, manifest, platform, "native"))
+            else:
+                errors.extend(verify_runtime(root, manifest))
         if (root / "godot/scripts/workbench_reciprocal_protocol.gd").is_file():
             errors.extend(check_swarm_runtime(root, require_materialized)["errors"])
         tracked = subprocess.check_output(["git", "-C", str(root), "ls-files", "godot/addons", "godot/tools"], text=True, timeout=remaining()).splitlines()

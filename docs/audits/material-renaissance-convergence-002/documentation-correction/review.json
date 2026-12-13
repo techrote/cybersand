@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "purpose": "Preserve original documentation failure and review a narrow corpus registration successor.",
+  "frozen_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "frozen_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "original": {
+    "run_id": 47004351014,
+    "attempt": 1,
+    "event": "pull_request",
+    "job_id": 143905291315,
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow": ".github/workflows/documentation.yml",
+    "failed_step": "Validate current documentation",
+    "command": "timeout \"$(python3 tools/ci/execution_policy.py seconds operation_seconds)\" python3 tools/ci/check_docs.py",
+    "result": {
+      "status": "failed",
+      "documents": 240,
+      "navigation_link_documents": 8,
+      "canonical_claims": 401,
+      "local_links": 5235,
+      "heading_anchors": 850,
+      "questions": 33,
+      "errors": [
+        "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/README.md",
+        "Focused document has no corpus or explicit excluded entry: operations/megaflora/performance-002/README.md",
+        "Focused document has no corpus or explicit excluded entry: operations/megaflora/performance-002/additional-observations.md",
+        "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/process-residency/README.md",
+        "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/cross-programme/README.md",
+        "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/intake/a569-amd-cost/README.md",
+        "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/intake/early-rest/README.md"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    },
+    "run_started_at": "2026-12-03T00:34:13Z",
+    "run_updated_at": "2026-12-03T00:37:12Z"
+  },
+  "original_inputs": {
+    "manifest": {
+      "path": "docs/reference/retrieval-corpus.json",
+      "blob_sha": "3f6d356d7011b30983310075067ed540e9272d56"
+    },
+    "checker": {
+      "path": "tools/ci/check_docs.py",
+      "blob_sha": "10d4793e6a0db8b1ac153c78a6acf5b2cc3effd2"
+    },
+    "workflow": {
+      "path": ".github/workflows/documentation.yml",
+      "blob_sha": "2b5c876418e1364d6604d65c213e7b583b8b13d6"
+    }
+  },
+  "correction": {
+    "added_current_guides": [
+      "operations/material-convergence-002/README.md",
+      "operations/megaflora/performance-002/README.md"
+    ],
+    "added_explicit_exclusions": [
+      {
+        "path": "operations/megaflora/performance-002/additional-observations.md",
+        "reason": "Source-bound d504/a569 computational observations, original failures and rejected alternatives. Retrieve explicitly through the performance-002 guide; these records do not qualify the later selected source."
+      },
+      {
+        "path": "operations/material-convergence-002/process-residency/README.md",
+        "reason": "Frozen a569 versus ccfc Linux process-residency experiment and observer custody. Retrieve explicitly through the cumulative material convergence guide; this is not current-source throughput, Windows or physical-owner qualification."
+      },
+      {
+        "path": "operations/material-convergence-002/cross-programme/README.md",
+        "reason": "Source-bound read-only interface review of independently frozen material, native, physics, vehicle, Web and lifecycle programmes. Retrieve explicitly through the convergence guide; no combined implementation or runtime qualification is implied."
+      },
+      {
+        "path": "operations/material-convergence-002/intake/a569-amd-cost/README.md",
+        "reason": "Original a569 hosted AMD largest-forest completion and retained failed early-rest comparisons. Retrieve explicitly through the cumulative guide with source, run, attempt and artifact custody; this does not qualify a successor."
+      },
+      {
+        "path": "operations/material-convergence-002/intake/early-rest/README.md",
+        "reason": "Retained original early rested-cut refusal, exact ancestral control and separately registered later-maturity fixture. Retrieve explicitly through the convergence guide; no assertion or original failed requirement is waived."
+      }
+    ],
+    "reviewed_date": "2026-12-03",
+    "preserved_original_corpus_entries": 240,
+    "preserved_original_exclusions": 211,
+    "checker_changed": false,
+    "original_pages_changed": false,
+    "native_or_runtime_changed": false,
+    "primary_ref_changed": false,
+    "blanket_exclusion_added": false
+  },
+  "validation": {
+    "static_serialization_and_exact_addition_checks": "passed_in_cloud_javascript",
+    "python_checker_execution": "pending_hosted_successor",
+    "full_documentation_and_provenance": "original_failed; later required steps remained unexecuted",
+    "physical_owner_acceptance": "not_performed"
+  },
+  "limitations": [
+    "The executor was unavailable while preparing this correction; cloud static checks are not a Python checker pass.",
+    "Successful narrow corpus validation does not qualify runtime provenance, native compilation, material parity, full retrieval quality or physical owner acceptance.",
+    "The original failed run and exact seven errors remain authoritative for frozen source 6571."
+  ]
+}

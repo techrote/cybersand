@@ -7,10 +7,39 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import materialize_lfs as subject
 
 TIMEOUT = "batch response: Fatal error: We couldn't respond to your request in time. Sorry about that. Please try resubmitting your request and contact us if the problem persists.\n"
+
+
+def linux_process_state_or_gone(proc):
+    # A task can be reaped between opening /proc/<pid>/stat and reading it.
+    try:
+        return proc.read_text().split()[2]
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+
+
+class RetirementSnapshotTests(unittest.TestCase):
+    def test_reaped_process_is_absent_for_both_linux_disappearance_errors(self):
+        for error in (FileNotFoundError(), ProcessLookupError()):
+            with self.subTest(error=type(error).__name__), mock.patch.object(Path, "read_text", side_effect=error):
+                self.assertIsNone(linux_process_state_or_gone(Path("unused-stat-fixture")))
+
+    def test_existing_process_state_is_not_reclassified_as_absent(self):
+        for state in ("Z", "S", "R"):
+            with self.subTest(state=state), mock.patch.object(Path, "read_text", return_value=f"1 (fixture) {state} 0"):
+                self.assertEqual(linux_process_state_or_gone(Path("unused-stat-fixture")), state)
+
+    def test_unreadable_or_malformed_state_does_not_establish_retirement(self):
+        with mock.patch.object(Path, "read_text", side_effect=PermissionError()):
+            with self.assertRaises(PermissionError):
+                linux_process_state_or_gone(Path("unused-stat-fixture"))
+        with mock.patch.object(Path, "read_text", return_value="malformed"):
+            with self.assertRaises(IndexError):
+                linux_process_state_or_gone(Path("unused-stat-fixture"))
 
 
 class Clock:
@@ -198,8 +227,9 @@ class AcquisitionTests(unittest.TestCase):
         # A reparented zombie has stopped executing; eventual init reaping is
         # outside this owned-tree lifecycle. No process outside this tree is killed.
         proc = Path(f"/proc/{child}/stat")
-        if proc.exists():
-            self.assertEqual(proc.read_text().split()[2], "Z")
+        state = linux_process_state_or_gone(proc)
+        if state is not None:
+            self.assertEqual(state, "Z")
         self.assertLess(result["seconds"], 10)
 
 

@@ -1,0 +1,98 @@
+{
+  "schema": "cybersand.007.publication-diagnostic-independent-review.v1",
+  "reviewer": "render_simplification specialist",
+  "base_source": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+  "reviewed_source": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35",
+  "production_scope": [
+    "godot/scripts/palette_material_domain_certificate.gd",
+    "godot/scripts/vapour_source_certificate.gd"
+  ],
+  "main_native_shader_inputs_changed": false,
+  "domain_exact_byte_restoration_independently_verified": true,
+  "vapour_exact_byte_restoration_independently_verified": true,
+  "rewrite_receipt_sha256": "a0c80ea346425172782c8f8a841937e507e77dd633fae11efa7ec702eea59307",
+  "reviewed_corrections": [
+    "OFF no longer allocates a local diagnostic dictionary per publication; existing reference retained without mutation",
+    "Callback durations explicitly described as overlapping inclusive sums under reentry; cannot be subtracted to infer engine or GPU work"
+  ],
+  "verified_properties": [
+    "Flag is explicit/defaultOFF and read at certificate construction",
+    "Only last scalar/string diagnostic record retained; no image/resource authority stored or changed",
+    "Owned companion script checked before new property reads",
+    "Original accepted/refusal predicates and publication operations remain in exact original order",
+    "set_image,update,and exact_notify have distinct call kinds; exact reuse does not masquerade as ImageTexture.update",
+    "status expands only when diagnostic flagON; accessor returns a deep copy",
+    "Wall-call timings include possible waits,descheduling and synchronous notifications; no GPU/presentation/scanout measurement claimed"
+  ],
+  "remaining_observer_cost": "OFF retains branches and scalar/reference locals; zero overhead is not claimed. ON adds clocks,dictionary fields and status copying. Use matched OFF/ON on physical target.",
+  "independent_original_controls": {
+    "identity": {
+      "source": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35",
+      "base_source": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+      "files": [
+        {
+          "path": "godot/scripts/palette_material_domain_certificate.gd",
+          "sha256": "ff47c3546df1fa5f217c8211365c71d1550e4e291be4805a3277418761553dc7"
+        },
+        {
+          "path": "godot/scripts/vapour_source_certificate.gd",
+          "sha256": "e762e1ca99f80daa8c53cf6d37d0ec1a497595e4cc519ea1b0ecfe5b1c517cba"
+        },
+        {
+          "path": "godot/tests/test_publication_boundary_profile.gd",
+          "sha256": "e27adb08f42f37b10f1ab5c19294091804ca9aa2f889671f42d5dfd56937e102"
+        }
+      ],
+      "domain_exact_restoration_independently_passed": true
+    },
+    "environment": {
+      "CYBERSAND_SOURCE_REVISION": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35",
+      "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "1",
+      "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+      "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1"
+    },
+    "scope": "Independent original adversarial source/publication controls with diagnosticON; no performance measurement or shader-corpus replay.",
+    "rows": [
+      {
+        "script": "test_palette_material_domain.gd",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-diagnostic-640-app",
+          "--script",
+          "res://tests/test_palette_material_domain.gd"
+        ],
+        "returncode": 0,
+        "seconds": 4.207955819001654,
+        "sha256": "aaa39b90318c74b9d5e5aa16056f0c28845852f445a116dc88ad2e486d461218",
+        "script_errors": 0,
+        "engine_errors": 0,
+        "summary": [
+          "PALETTE_MATERIAL_DOMAIN_RESULT {\"checks\":686,\"failures\":0,\"native_domain\":true,\"scope\":\"source transform and owned publication controls; not rendered pixels or cold startup\",\"source_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\"}"
+        ]
+      },
+      {
+        "script": "test_exact_material_upload_006c.gd",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-diagnostic-640-app",
+          "--script",
+          "res://tests/test_exact_material_upload_006c.gd"
+        ],
+        "returncode": 0,
+        "seconds": 0.2644389150009374,
+        "sha256": "bfa4b5e0d4d75c4f3fd4feb898e6969f48e0e41b9cf0f56adecb88b9c5d07f16",
+        "script_errors": 0,
+        "engine_errors": 0,
+        "summary": [
+          "EXACT_MATERIAL_UPLOAD_006C_RESULT {\"actual_texture_readbacks\":0,\"backend\":\"opengl3\",\"checks\":96,\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":0,\"graphical\":false,\"native_domain\":true,\"scope\":\"additive resource and exact-input controls; not whole-application performance\"}"
+        ]
+      }
+    ]
+  },
+  "evidence_root": "/workspace/library-files/cybersand-007-workspace/render-evidence/diagnostic-640-original-controls",
+  "recommendation": "Suitable as an explicit physical publication diagnostic arm. No feature admission or hardware performance conclusion. Do not repeat unchanged shader numerical populations based solely on this instrumentation."
+}

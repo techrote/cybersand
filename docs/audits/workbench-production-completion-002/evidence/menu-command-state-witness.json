@@ -1,0 +1,209 @@
+{
+  "arms": [
+    {
+      "argv": [
+        "/home/agent/workbench-godot47/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/agent/cybersand-wpc002-a/godot",
+        "--render-thread",
+        "safe",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_workbench_maintenance_commands.gd"
+      ],
+      "checks": 139,
+      "commands": [
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": false,
+          "fine_zoom": true,
+          "pan_checks": [
+            false,
+            true,
+            false
+          ],
+          "pan_sensitivity": 1.0,
+          "query": "camera.zoom_fine"
+        },
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": false,
+          "fine_zoom": true,
+          "pan_checks": [
+            false,
+            true,
+            false
+          ],
+          "pan_sensitivity": 2.0,
+          "query": "pan sensitivity 2.0"
+        },
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": false,
+          "fine_zoom": false,
+          "pan_checks": [
+            false,
+            true,
+            false
+          ],
+          "pan_sensitivity": 2.0,
+          "query": "camera.zoom_discrete"
+        },
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": false,
+          "fine_zoom": false,
+          "pan_checks": [
+            false,
+            true,
+            false
+          ],
+          "pan_sensitivity": 1.0,
+          "query": "pan sensitivity 1.0"
+        },
+        {
+          "action_count": 54,
+          "fine_anchor_error_cells": 0.0,
+          "history_size": 12,
+          "native_revision": 3,
+          "native_tick": 0
+        }
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "exit_code": 1,
+      "failures": [
+        "camera menu fine-zoom checkmark reflects command: camera.zoom_fine",
+        "camera menu pan checkmark reflects command: pan sensitivity 2.0",
+        "camera menu pan checkmark reflects command: pan sensitivity 2.0",
+        "camera menu fine-zoom checkmark reflects command: pan sensitivity 2.0",
+        "camera menu pan checkmark reflects command: camera.zoom_discrete",
+        "camera menu pan checkmark reflects command: camera.zoom_discrete"
+      ],
+      "headless": true,
+      "phase": "menu-baseline",
+      "process_log_sha256": "421ecdd4846ff43b5f54df5c8ff292073cea32125b95eed81000df05dd52272d",
+      "production_layout_sha256": "9a7fd3712c029bd40b325d418060547b7010c7537ed1122943abf887757596b6",
+      "receipt_sha256": "350ab016f9501aef1299d2f681a74c63a9fa3b7ef64f4a652c2313c86ff17fd3",
+      "seconds": 9.645786043000044,
+      "source_base": {
+        "source_commit": "fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f",
+        "source_tree": "f8953f4c147f1c1dd1c130dc60005dbca14a0ac8"
+      },
+      "timed_out": false,
+      "witness_sha256": "a5c3a493ccfe5c31763891cee79c993b6774fddd10f02b41455d5b5235d6f0d4"
+    },
+    {
+      "argv": [
+        "/home/agent/workbench-godot47/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/agent/cybersand-wpc002-a/godot",
+        "--render-thread",
+        "safe",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_workbench_maintenance_commands.gd"
+      ],
+      "checks": 139,
+      "commands": [
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": true,
+          "fine_zoom": true,
+          "pan_checks": [
+            false,
+            true,
+            false
+          ],
+          "pan_sensitivity": 1.0,
+          "query": "camera.zoom_fine"
+        },
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": true,
+          "fine_zoom": true,
+          "pan_checks": [
+            false,
+            false,
+            true
+          ],
+          "pan_sensitivity": 2.0,
+          "query": "pan sensitivity 2.0"
+        },
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": false,
+          "fine_zoom": false,
+          "pan_checks": [
+            false,
+            false,
+            true
+          ],
+          "pan_sensitivity": 2.0,
+          "query": "camera.zoom_discrete"
+        },
+        {
+          "case": "camera-preference-menu",
+          "fine_checked": false,
+          "fine_zoom": false,
+          "pan_checks": [
+            false,
+            true,
+            false
+          ],
+          "pan_sensitivity": 1.0,
+          "query": "pan sensitivity 1.0"
+        },
+        {
+          "action_count": 54,
+          "fine_anchor_error_cells": 0.0,
+          "history_size": 12,
+          "native_revision": 3,
+          "native_tick": 0
+        }
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "exit_code": 0,
+      "failures": [],
+      "headless": true,
+      "phase": "menu-corrected",
+      "process_log_sha256": "a48c9d5f3e35a27f626cce44d08ad3aba61828381af5bea001fa1099a0c44e7a",
+      "production_layout_sha256": "3b468d1417bb28336425bace41bf346b3c3e3a79e4dd15b5e6ba34648b0a42e3",
+      "receipt_sha256": "8fc739444072a4a6aef7fe0a2517429298e7fb3f448a27a02e5f63f95ff7356f",
+      "seconds": 10.091597525999532,
+      "source_base": {
+        "source_commit": "fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f",
+        "source_tree": "f8953f4c147f1c1dd1c130dc60005dbca14a0ac8"
+      },
+      "timed_out": false,
+      "witness_sha256": "a5c3a493ccfe5c31763891cee79c993b6774fddd10f02b41455d5b5235d6f0d4"
+    }
+  ],
+  "authority": "mission-headless-development-witness",
+  "corrective_source_commit": "81c8430b279a3775482fef13cd66826eba2a97af",
+  "engine_version": "4.7.stable.official.5b4e0cb0f",
+  "recorded_at": "2026-12-02",
+  "runtime": {
+    "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+      "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "bytes": 5633848,
+      "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "unchanged_source_inputs": 115
+    },
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "bytes": 117275416,
+      "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "unchanged_source_inputs": 4
+    }
+  },
+  "schema": "workbench-menu-command-state-witness-v1",
+  "scope": "Actual native Workbench and production viewport input; headless Linux; no displayed or physical-input acceptance"
+}

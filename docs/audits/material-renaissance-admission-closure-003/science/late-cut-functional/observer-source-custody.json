@@ -1,0 +1,24 @@
+{
+  "admission_changed": false,
+  "identical_tree": "09d1664f6770bef54ba05f8cd254d89d6985da4a",
+  "independent_pre_execution_review": {
+    "findings": "No remaining static blocker. Exact native inventories/source/archive binding, unchanged scientific recipe/guard/work/common censuses/Restore64, bounded four processes and complete eighteen-member source/worker comparisons preserved. Failure receipts are retained. The 64 MiB flush floor and aggregate-credit/tick-timing limits are present. Actual execution and independent reduction remain separate.",
+    "reviewed_local_commit": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+    "reviewer": "Specialist A, native_performance",
+    "scope": "Read-only review of exact frozen native observer, registration and execution controller"
+  },
+  "local_observer_commit": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+  "native_include_and_src_unchanged": true,
+  "parent_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "physical_owner_acceptance": false,
+  "preflight": {
+    "actual_native_processes_executed_by_preflight": 0,
+    "cpp_syntax_only_exit_code": 0,
+    "python_compile_exit_code": 0
+  },
+  "principal_changed": false,
+  "publication_preceded_native_execution": true,
+  "published_branch": "work/material-closure-003-late-cut-observer",
+  "published_observer_commit": "edab20ee2be63fd824251c189bdde858443fc2b2",
+  "schema": "cybersand.material-closure-003.late-cut-observer-source-custody.v1"
+}

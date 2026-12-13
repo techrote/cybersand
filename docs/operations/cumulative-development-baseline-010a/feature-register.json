@@ -1,0 +1,686 @@
+{
+  "schema": "cybersand-development-baseline-010a-register-v1",
+  "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+  "disposition": "Integrated development candidate; final runtime/application/publication receipts govern delivery; Draft/HOLD, no mainline merge",
+  "source_checkpoint": {
+    "commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "tree": "7343ba1e1027177df7108e6e97ab5167af089d73",
+    "role": "Current genuinely rebuilt S3 native producer after the two const-reference checkpoint-restore compiler corrections. Application-only qualification and final eight-path publication remain separately identified.",
+    "producer_run_id": 48937988579,
+    "producer_run_attempt": 1,
+    "compiled_build_input_count": 299,
+    "swarm_definition_input_count": 52
+  },
+  "inherited_register": {
+    "path": "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
+    "intake_commit": "0622eada8ac16ab5d67857ccc27a6a5e482a74b0",
+    "blob": "ab42abc9db58cc086edc824dd048a4507acd323e",
+    "programme_count": 39,
+    "pr_census_repeated": false
+  },
+  "original_failures_and_obligations_preserved": true,
+  "programmes": [
+    {
+      "id": "foundation",
+      "programme": "Cumulative native foundation",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Complete #966/#974/#976 product retained. Existing SHA-256 acceleration and stronger serial epoch certificates retained; original epoch controls now include PF bulk/inertia without losing botanical populations. Actual unsigned-conversion, Linux ABI-floor and two structured-binding compiler defects corrected without relaxing their gates.",
+      "resulting_source_qualification": "The original complete Windows MSVC gate passed on exact 83608 (run 48929671280, attempt 1): 215 tests, 723 direct comparisons, 51,299 production/per-byte checks with zero differences, and 12 strict worker repetitions of 80 hashes each with zero differences. Artifact 16597840867 ZIP SHA256 40a88b9f336b1975d783eafa0ac73d43a416551bcbb1bf941c0d608d093474fb. Earlier c97 history remains; strict Clang/ELF and loaded-runtime receipts are separate obligations.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "foundation"
+    },
+    {
+      "id": "objectshard",
+      "programme": "ObjectShard M5",
+      "inherited_disposition": "Experimental, retained as opt-in",
+      "010a_source_action": "Integrated support-wake, roster fencing, live-custody capture/replacement refusal, final coherent-cut refusal while debris remains, and bounded contact accounting. Original predicates and failed attempts retained. Experimental operations remain opt-in; full M5 completion is not claimed.",
+      "resulting_source_qualification": "Corrected-source local original contact 81,540 and coordinator 562,843 checks pass. Original mixed/cut/contact engine specimens and adverse reducers remain required in the resulting Linux/Windows application campaign; full 405-trajectory scientific qualification remains separate.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "objectshard"
+    },
+    {
+      "id": "megaflora",
+      "programme": "Megaflora and botanical performance",
+      "inherited_disposition": "Partially integrated, with named omissions",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "megaflora"
+    },
+    {
+      "id": "pixeltanks",
+      "programme": "PixelTanks pressure support",
+      "inherited_disposition": "Required outstanding integration",
+      "010a_source_action": "Integrated selected 8928d12b donor and 010C corrections through 544f9aa1: hydro declarations before sampling, all twelve Water profiles, accepted-settings reset/reopen, native inventory/work-cycle interfaces and a paused 512x512 amphibious launcher. Stable defaults retained; V4 remains optional.",
+      "resulting_source_qualification": "Early source-matched application diagnostic passed 428 twelve-profile/lifecycle checks; final corrected runtime, same-process graphical navigation and portable launcher results belong to their actual receipts. Original held-load failures are retained.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "pixeltanks"
+    },
+    {
+      "id": "pixelboats",
+      "programme": "PixelBoats maritime",
+      "inherited_disposition": "Partially integrated, with named omissions",
+      "010a_source_action": "Integrated selected CP13 51948269 donor and 010C consumers through 544f9aa1 with shared conservative Water APIs, driver/mask ownership, paired wet-reservoir restore and schema fences. Sixteen environments/nine vessels remain accessible. Restore start preserves accepted Water; fresh maritime creation selects its defaults.",
+      "resulting_source_qualification": "Early source-matched native admission diagnostic passed 60 checks including custody/bilge. Final paired restoration, Water controls, graphical navigation and launcher execution require corrected-source receipts. Historical ocean-performance/refloat/long-route limitations remain. Serious unresolved donor-scoped Long Coast native throughput comparison: CP13 51948269 versus donor431c0d0e/native2ad7566c, original8192x1024 fixture,4 workers,64 warm-up+128 measured turns,active driver/no bodies. Both1135 checks/0 failures and20 matched workload fields;51.2484 to28.5067 Hz (-44.38%),median18.300 to29.668ms,p95 22.812 to64.336ms. Not owner-accepted or attributed to the distinct83608 build without isolation; graphical comparison pending. Source: https://github.com/techrote/cybersand/pull/976#issuecomment-7644415039",
+      "inherited_obligations_retained": true,
+      "original_register_id": "pixelboats"
+    },
+    {
+      "id": "pixelflyers",
+      "programme": "PixelFlyers atmospheric",
+      "inherited_disposition": "Required outstanding integration",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "pixelflyers"
+    },
+    {
+      "id": "rapier_ccd",
+      "programme": "Rapier CCD corrections",
+      "inherited_disposition": "Required outstanding integration",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "rapier_ccd"
+    },
+    {
+      "id": "rapier_ownership",
+      "programme": "Mechanical ownership and Rapier research",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Selected Godot4.7/addon0.35.2/Rapier2D0.35.1 backend retained. Completed-frontier roster fencing, acknowledged retirement, paired reservoir restore and pre-mutation custody refusal protect ordinary ownership; rectangle/body/compact-slot bounds are unchanged.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "rapier_ownership"
+    },
+    {
+      "id": "waveflow",
+      "programme": "Claude WaveFlow",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Recovered original initial-policy guard, C1024 historical launch and preset ordering without replacing current profiles. Appended authentic 1530-stamp #922 owner canvas as Water Lab scene 16, preserving the original fifteen scene IDs. Genuine original-source native comparison completed for five scenes under Gameplay/Fast Lip.",
+      "resulting_source_qualification": "Ten native physical comparison pairs pass 600 ticks with equal sampled frames, release counters and final state hashes. The corrected benchmark was genuinely rebuilt and all 75 actual compiler inputs plus its build files match83608. Timing and owner physical acceptance are separate; no universal solver equivalence claim.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "waveflow"
+    },
+    {
+      "id": "pressureflow",
+      "programme": "Accepted PressureFlow",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Accepted mainline PF/pour8/inertia retained without numerical redevelopment. Cumulative PF voyage uses the actual CYPS4/hash4 contract with paired mechanical adjuncts; the original unrelated exact-gas and spill failures remain visible.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "pressureflow"
+    },
+    {
+      "id": "water_dynamics",
+      "programme": "Water Dynamics",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Selected 54f5c626 product and all twelve profile indices retained. Explicit original and current choices, stage/apply readback, matched scene reload and accessible vehicle Water panels support owner comparison.",
+      "resulting_source_qualification": "Historical source contracts and selected product are authenticated. The bounded original comparison covers Gameplay/Fast Lip fixtures; Windows owner-canvas, raw-map loading and cumulative UI receipts remain separately identified.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "water_dynamics"
+    },
+    {
+      "id": "native_authoring",
+      "programme": "Native creative authoring",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Complete cumulative authoring retained with scalar default and explicit native alternative. Integrated original Taper preview/application, mask/Undo/Redo/save-reopen checks; native burst remains experimental. Strict authoring compile preserved and the absorption conversion corrected byte-for-byte.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "native_authoring"
+    },
+    {
+      "id": "strata",
+      "programme": "STRATA environments and district sampler",
+      "inherited_disposition": "Partially integrated, with named omissions",
+      "010a_source_action": "All seventeen selected definition paths retained and source-compared, with ordinary navigation and parameter controls. Broader district programmes and historical campaign obligations retain their original scope. The actual reciprocal controller releases ordinary specialization before borrowing the canonical palette; prepared and retained compositions exclude new specialization until cancellation or retirement. Original strict presentation mount/source predicates remain.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "strata"
+    },
+    {
+      "id": "world_continuity",
+      "programme": "World continuity and RAMCACHE",
+      "inherited_disposition": "Partially integrated, with named omissions",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "world_continuity"
+    },
+    {
+      "id": "wet_sand",
+      "programme": "Wet Sand",
+      "inherited_disposition": "Experimental, retained as opt-in",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "wet_sand"
+    },
+    {
+      "id": "material_primitives",
+      "programme": "Composable material behaviour primitives",
+      "inherited_disposition": "Experimental, retained as opt-in",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "material_primitives"
+    },
+    {
+      "id": "material_renaissance",
+      "programme": "Material Renaissance original programmes",
+      "inherited_disposition": "Partially integrated, with named omissions",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "material_renaissance"
+    },
+    {
+      "id": "salva",
+      "programme": "Salva hybrid liquids",
+      "inherited_disposition": "Required outstanding integration",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "salva"
+    },
+    {
+      "id": "thermodynamics",
+      "programme": "Thermodynamics",
+      "inherited_disposition": "Required outstanding integration",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "thermodynamics"
+    },
+    {
+      "id": "web_desktop",
+      "programme": "Web/Desktop convergence",
+      "inherited_disposition": "Partially integrated, with named omissions",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "web_desktop"
+    },
+    {
+      "id": "workbench_art",
+      "programme": "Workbench and Art reliability",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign. Original scalar input adapters now synchronize the pointer and keep popup press/release within one input transaction; they retain real keyboard selection and every original assertion. Q4 popup and Q5 PAINT failures remain source-bound history. Exact Q7 full Windows scalar authoring/reopen passed 1440/469 controls; its separate PAINT and mechanical startup failures remain retained.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "workbench_art"
+    },
+    {
+      "id": "ci_delivery",
+      "programme": "CI and runtime delivery",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Genuine Linux/Windows producer, complete compiled-input receipts, authenticated licensed dependencies, original canonical registries, source-matched application reuse and final eight-path runtime publication implemented. Principal Windows package is built from the published source and independently extracted/executed.",
+      "resulting_source_qualification": "First c97 producer failures are retained: strict unsigned-conversion error on Windows and hypot@GLIBC_2.35 exceeding unchanged Linux 2.34 floor. Corrected source 83608 genuinely rebuilds both platforms. Final package status comes only from authenticated publication/extraction evidence.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "ci_delivery"
+    },
+    {
+      "id": "feature_consolidation",
+      "programme": "Five-feature consolidation",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Complete selected consolidation ancestry and product tree retained, then joined with attributable 010B/010C donors. No reconstruction from reduced Sol evaluators.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "feature_consolidation"
+    },
+    {
+      "id": "portfolio_consolidation",
+      "programme": "Parallel portfolio consolidation",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Complete selected portfolio product retained, including opt-in materials and cumulative interface ownership; all inherited omissions remain explicit.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "portfolio_consolidation"
+    },
+    {
+      "id": "portfolio_documentation",
+      "programme": "Portfolio and map authoring documentation",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "portfolio_documentation"
+    },
+    {
+      "id": "rendering",
+      "programme": "Rendering and observer performance",
+      "inherited_disposition": "Partially integrated, with named omissions",
+      "010a_source_action": "Recovered the exact cumulative palette source pin and canonical STRATA borrowed-owner handoff. Retained measured31/7 and explicit baseline01031/30/7, then added the separately named baseline010-conservative mapping31→30,30→30,7→7 after the actual failed PAINT trace. Both complete immutable histories must prove every removed family absent. Original shader arithmetic, ownership refusals, rendered populations and startup/operation deadlines remain. Q7 then exposed a 62.386471-second ordinary startup failure. The separate baseline010-compact construction retains the same exact-domain mapping and all older constructors; seventeen source-sealed rewrites share equivalent cell-search/burn calculations and remove only proved-impossible family guards. Actual construction and generated-program identity are independently bound. The original canonical shader, native inputs and every inherited fixture remain unchanged.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "rendering",
+      "010a_bounded_followup": {
+        "source_review": "docs/audits/cumulative-development-baseline-010a/presentation-owner-recovery/conservative-program-review.json",
+        "candidate_commit": "e792cb52f2fa3518004ae82e82d257072423298e",
+        "resource_checks": 338,
+        "retained_source_controls": [
+          686,
+          106
+        ],
+        "actual_rendered_supplement_rows_required": 18,
+        "startup_deadline_seconds": 60,
+        "operation_deadline_seconds": 30,
+        "prior_failures_remain_failures": true,
+        "performance_acceptance": false,
+        "scope": "Resource execution establishes proof/ownership only. The separate actual Windows trial and final complete application/package receipts govern graphical and delivery claims."
+      },
+      "010a_compact_followup": {
+        "review": "docs/audits/cumulative-development-baseline-010a/compact-program-recovery/README.md",
+        "diagnostic_source": "00dd2449762603dbc5c547dc49d28c3c7274c52c",
+        "policy": "baseline010-compact",
+        "construction": "compact-v1",
+        "program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+        "source_resource_checks": 394,
+        "retained_source_controls": [
+          686,
+          106,
+          338
+        ],
+        "required_rendered_rows": 36,
+        "required_ordinary_mechanical_checks": 124,
+        "startup_deadline_seconds": 60,
+        "operation_deadline_seconds": 30,
+        "canonical_shader_unchanged": true,
+        "compiled_inputs_unchanged": 299,
+        "definition_inputs_unchanged": 52,
+        "actual_diagnostic_result": "PASS: original PAINT85, ordinary mechanical124, source/resource394 and36 exact/adverse HDR rows on exact Q8; final full application and portable qualification remain separately required.",
+        "final_full_application_and_portable_receipts_required": true,
+        "actual_receipt_record": "docs/audits/cumulative-development-baseline-010a/compact-program-recovery/q8-runtime-results.json"
+      }
+    },
+    {
+      "id": "pubpres",
+      "programme": "Physical progression and presentation",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "pubpres"
+    },
+    {
+      "id": "swarm",
+      "programme": "GENTEK reciprocal Swarm",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "All 52 definition inputs remain equal at the corrected native freeze; ordered definition SHA is retained. Fresh CLI consumers and actual bindings are checked with the producer/application receipts rather than relabelling the historical binaries.",
+      "resulting_source_qualification": "Definition equality closes input ambiguity, not execution. Genuine CLI/build receipts, loaded native identity and original consumer results supply the platform-specific qualification.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "swarm"
+    },
+    {
+      "id": "actor_compose",
+      "programme": "Actor Compose recovery",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "actor_compose"
+    },
+    {
+      "id": "material_audition",
+      "programme": "Live material audition",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "material_audition"
+    },
+    {
+      "id": "architecture_square",
+      "programme": "2048 square architectural Workbench",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "architecture_square"
+    },
+    {
+      "id": "art_roster",
+      "programme": "Accepted Art model roster",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "art_roster"
+    },
+    {
+      "id": "art_local_failure",
+      "programme": "Accepted Art local failure/close handling",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "art_local_failure"
+    },
+    {
+      "id": "art_workbench_final",
+      "programme": "Accepted final Art Workbench",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "art_workbench_final"
+    },
+    {
+      "id": "ambient_living",
+      "programme": "Accepted Ambient inhabitants",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "ambient_living"
+    },
+    {
+      "id": "world_steer",
+      "programme": "Accepted collaborative Architecture M6–M7",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "world_steer"
+    },
+    {
+      "id": "art_architecture_join",
+      "programme": "Accepted combined Art/Architecture recovery",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "art_architecture_join"
+    },
+    {
+      "id": "goblin",
+      "programme": "Accepted Goblin discovery and audit storage",
+      "inherited_disposition": "Integrated but awaiting resulting-source qualification",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "goblin"
+    },
+    {
+      "id": "ultima",
+      "programme": "Outstanding Ultima documentation and failure-safe tools",
+      "inherited_disposition": "Required outstanding integration",
+      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
+      "inherited_obligations_retained": true,
+      "original_register_id": "ultima"
+    }
+  ],
+  "qualification_scope": {
+    "compiled_and_build_inputs": 299,
+    "canonical_native_inputs": 228,
+    "resolved_project_compiler_inputs": 203,
+    "production_translation_units": 20,
+    "swarm_definition_inputs": 52,
+    "swarm_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+    "final_receipt_authority": "The principal package manifest, generated qualification summary, original producer archives and independent extracted-launch receipt identify the actual qualified application and published source. This source-action register does not predict their results.",
+    "untouched_programmes": "Inherited source, omissions and obligations remain under their original IDs. No universal completion or new scientific qualification is claimed.",
+    "observed_q4": {
+      "source": "ee8ff05cd2a15a092c6a4528f2b5bd98a82f066b",
+      "tree": "cebb86c053ff9cccec94a423c95d0374aa61af1a",
+      "run_id": 48944904811,
+      "linux_application": {
+        "passed": 25,
+        "total": 25
+      },
+      "windows_application": {
+        "passed": 22,
+        "total": 25,
+        "failed": [
+          "cumulative-scalar-author",
+          "cumulative-scalar-reopen",
+          "paint-author"
+        ],
+        "ordinary_failures_remain_delivery_blockers": true
+      },
+      "native_controls_each_platform": {
+        "passed": 14,
+        "total": 14
+      },
+      "canonical_registry_each_platform": {
+        "passed": 100,
+        "total": 100
+      },
+      "palette_each_platform": {
+        "source_checks": 686,
+        "default_rows": 59,
+        "mask_batch_2_rows": 5
+      },
+      "final_windows_product_delivered": false,
+      "scope": "Exact Q4 receipts retain their source. No result is transferred to a later application without the required fresh execution."
+    },
+    "observed_q5_paint_trace": {
+      "source": "f3082948da84755114ce2262485753f1acde890b",
+      "tree": "13432a320139a0d48445ffc9374dee21751ac7fa",
+      "run_id": 48948588507,
+      "artifact_id": 16606081068,
+      "archive_sha256": "42f3bea98cc45b197d7bdc1b2b754967fe8e4903a9d466a55dc58b384f13af5d",
+      "checks": 86,
+      "failures": [
+        "Outline completes / Outline completed · 40 cells confirmed and recorded."
+      ],
+      "native_cells_completed": 40,
+      "events": 235,
+      "dropped_events": 0,
+      "gestures": 17,
+      "main_callback_usec": 219778,
+      "post_guard_frame_gap_usec": 30786343,
+      "selected_program_absent_families": 30,
+      "scope": "Actual original deadline failure. The observed span is after the owned guard; this does not isolate GPU execution. Diagnostic only, no admission/publication credit."
+    },
+    "observed_q4_water": {
+      "source": "ee8ff05cd2a15a092c6a4528f2b5bd98a82f066b",
+      "run_id": 48944904811,
+      "artifact_id": 16603963660,
+      "actual_original_current_processes": 8,
+      "all_processes_natural_exit_zero": true,
+      "strict_whole_record_identity": "FAIL",
+      "strict_actual_exit_code": 1,
+      "separate_source_derived_development_assessment": "PASS",
+      "scope": "All trajectory observations match in the two launch/return conditions. Expanded cumulative catalogue and reviewed inactive configuration metadata remain different. Original strict comparator and raw failed outcome are unchanged; this bounded assessment does not claim full identity or owner physical preference."
+    },
+    "publication_frontier": "Final P must have exactly one parent, the actually qualified application Q. Its actual changed-path set must be a nonempty subset of the original eight allowed runtime/provenance paths; byte-identical retained backend paths need not differ. No application or documentation change is admitted by this frontier.",
+    "observed_q6_bounded_recovery": {
+      "source": "e792cb52f2fa3518004ae82e82d257072423298e",
+      "tree": "17c99af6deb5d2a3c18e080c5ef018ee8cb95b38",
+      "run_id": 48950722045,
+      "native_sha256": "dc7d49d96da2f918defe79f02f2db5f61c4f90e3d9c77e76138f54670f21a3d0",
+      "paint": {
+        "artifact_id": 16606422829,
+        "archive_bytes": 4796942,
+        "archive_sha256": "3285e1a65d6e8bca3af234127fce51a0b963ea843023c0e282263d9666f782cd",
+        "receipt_sha256": "9d2f71fbab372adc2921be9f79167289170177692a9c9a27d25ed82a823f8f90",
+        "checks": 85,
+        "failures": [],
+        "natural_exit_code": 0,
+        "process_seconds": 83.938,
+        "original_startup_limit_ms": 60000,
+        "actual_ready_wait_usec": 55807258,
+        "deadline_margin_usec": 4192109,
+        "outline_81_usec": 261973,
+        "largest_gesture_usec": 595372,
+        "gestures": 17,
+        "events": 203,
+        "dropped": 0,
+        "maximum_frame_gap_usec": 1225918
+      },
+      "render": {
+        "artifact_id": 16606623954,
+        "archive_bytes": 4547831,
+        "archive_sha256": "bd07a719b50d86ced2284d01603eeec71e1e54be73257a570c205a70d0a37372",
+        "receipt_sha256": "3882e662ea67f93c83865b18d75b0704960d248aba84fd42da6b7dd6a79e8818",
+        "resource_checks": 338,
+        "exact_hdr_rows": 18,
+        "adverse_rows": 18,
+        "all_three_processes_natural_exit_zero": true,
+        "actual_driver": "opengl3_angle",
+        "source_checks_and_raw_logs_replayed": true,
+        "shader_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      },
+      "fresh_separate_projects_and_user_profiles": true,
+      "source_and_runtime_immutable": true,
+      "full_qualification_credit": false,
+      "scope": "Bounded diagnostic success; no claim about global driver-cache coldness, paired hardware speedup, owner FPS or full application/portable completion. Final complete source-bound qualification remains required."
+    },
+    "observed_q7": {
+      "source": "475d9f45c1f6c2d3b812c86aedb713452b3f80ea",
+      "tree": "8297005c63c0c5cba3d0ebe2f9b94cba63ded960",
+      "run_id": 48951896064,
+      "windows_application": {
+        "artifact_id": 16608276744,
+        "archive_bytes": 15515553,
+        "archive_sha256": "230d104da16116ccc0a99b47cad044cd86febe8dd10183d25efef8b477a5fc86",
+        "receipt_sha256": "7b77e5d3a97552248aa1346c7fa04cd8a2a309ae4018a3bf70a5e6bb181d25a5",
+        "passed": 22,
+        "total": 25,
+        "failed": [
+          "paint-author",
+          "paint-reopen",
+          "cumulative-mechanical-workbench"
+        ],
+        "scalar_author_checks": 1440,
+        "scalar_reopen_checks": 469,
+        "paint_startup_limit_ms": 60000,
+        "paint_actual_wait_usec": 62386471,
+        "paint_first_requested_world_draw_interval_usec": 61668273,
+        "paint_largest_main_callback_usec": 194867,
+        "late_readiness_accepted": false
+      },
+      "linux_application": {
+        "passed": 25,
+        "total": 25
+      },
+      "native_controls_each_platform": {
+        "passed": 14,
+        "total": 14
+      },
+      "canonical_registry_each_platform": {
+        "passed": 100,
+        "total": 100
+      },
+      "docs": {
+        "result": "PASS",
+        "material_catalogue_tests": 458,
+        "dependency_provenance_step": "SKIPPED due Draft"
+      },
+      "full_native_and_gdextension_ci": "Skipped while PR is Draft. Exact final-head applicable Native/GDExtension gates remain required before owner-authorized mainline admission. The green Native copy-292 job is not the full native gate.",
+      "final_windows_product_delivered": false,
+      "scope": "Exact failed Q7 remains failed. S3 production, historical 83608 full-native results, bounded graphics trials and final ordinary/publication/portable admission are separate claims."
+    },
+    "observed_q8_compact_trial": {
+      "source": "00dd2449762603dbc5c547dc49d28c3c7274c52c",
+      "tree": "b314bb0f4b52f5f4da56a4d75f386a3525e17c18",
+      "run_id": 48955884370,
+      "run_attempt": 1,
+      "native_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+      "native_sha256": "dc7d49d96da2f918defe79f02f2db5f61c4f90e3d9c77e76138f54670f21a3d0",
+      "native_manifest_sha256": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad",
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "policy": "baseline010-compact",
+      "construction": "compact-v1",
+      "generated_program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+      "paint": {
+        "artifact_id": 16609485184,
+        "archive_bytes": 4803425,
+        "archive_sha256": "7e4223f0181afafa281ae94f64074c63d221efa64a8d701c85c913c831980127",
+        "receipt_sha256": "9e97f21ba95b59594c5b69e9ab4c8f0f9299c28977454ed4414b0d24dda5e882",
+        "fixture_sha256": "05c3cc51be2322b1972110e2eef27af64d90866cec915afca37b96a6e7d79a12",
+        "checks": 85,
+        "failures": [],
+        "natural_exit_code": 0,
+        "process_seconds": 70.234,
+        "original_startup_limit_ms": 60000,
+        "actual_ready_wait_usec": 41996901,
+        "deadline_margin_usec": 18003099,
+        "largest_draw_span_usec": 41285300,
+        "gestures": 17,
+        "largest_gesture_usec": 579650,
+        "original_operation_limit_ms": 30000,
+        "maximum_frame_gap_usec": 1203073
+      },
+      "mechanical": {
+        "artifact_id": 16609445251,
+        "archive_bytes": 4346712,
+        "archive_sha256": "a212663b3d61abcba22126ebdbe4ed727881e8acb5a886ba26c6acee1501fcf7",
+        "receipt_sha256": "4427238d4a9376910b5a94bbde8f734d3ec1e59170e6950cfee2575d17271a83",
+        "fixture_sha256": "e0f18effc32f444b5b5cf980725a2403e5b7bc2d0d1f5a70f8a138636dc8af27",
+        "checks": 124,
+        "failures": [],
+        "natural_exit_code": 0,
+        "process_seconds": 68.787,
+        "original_outer_limit_seconds": 600,
+        "original_startup_limit_ms": 60000,
+        "startup_duration_separately_measured": false
+      },
+      "render": {
+        "artifact_id": 16609731021,
+        "archive_bytes": 4552897,
+        "archive_sha256": "6ff6fa12050272b0f2085d0601b54d09b22f830575f6efbe51a2aaf22055fea0",
+        "receipt_sha256": "2976375a84ee44a19ad3fcf7f17e719619904f79cb12732671dd80288d89ebcc",
+        "resource_checks": 394,
+        "exact_hdr_rows": 36,
+        "adverse_rows": 36,
+        "all_three_processes_natural_exit_zero": true,
+        "actual_driver": "opengl3_angle",
+        "raw_logs_and_source_replayed": true,
+        "canonical_shader_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+        "source_fixture_sha256": "3fe9b4d58a38757b567eda18f61fc29a1f3f09e06ec5bcba655754af2abba800",
+        "render_fixture_sha256": "9d128e53b6b86d896b36552cd77d0fbc8b0000d5c363bfd52edf37f8981cc574",
+        "population": "R8/RG8; six complete current/previous and custom47 cases; three blend factors; all admitted IDs0–131 and198–255; thin/wide structured suppression; unchanged raw-HDR and changed-player adverse reader."
+      },
+      "all_three_campaigns_use_separate_fresh_projects_and_user_profiles": true,
+      "compiled_build_inputs_unchanged": 299,
+      "swarm_definition_inputs_unchanged": 52,
+      "full_qualification_credit": false,
+      "publication_authorized": false,
+      "owner_performance_acceptance": false,
+      "scope": "Actual hosted Windows diagnostic results only. No claim about global driver-cache coldness, paired hardware speedup, owner frame rate or complete final application/portable admission. Earlier Q4/Q5/Q7 failures remain failed; the subsequent full campaign and independently extracted final package remain required.",
+      "separate_auxiliary_world_art_capture": {
+        "run_id": 48955895036,
+        "platforms": [
+          {
+            "platform": "linux",
+            "job_id": 150573681306,
+            "artifact_id": 16609285486,
+            "archive_bytes": 409864,
+            "archive_sha256": "46e2b934fed8f55ab0485f664fcfd19da89443027ee8f4b673c8b42ae86ff0e3",
+            "archive_identity_scope": "GitHub API metadata; archive not re-downloaded for this local staging review",
+            "decoded_job_log_bytes": 99469,
+            "decoded_job_log_sha256": "da66f075bfd134a6452aa72d47f217d664a3d358a280f34fe92b7a6ab172fe13",
+            "executed_tests": 31,
+            "failures": 23,
+            "cause": "The actual standalone project omitted the compact helper preloaded by its current palette selector; dependent scripts refused and framebuffer capture could not complete.",
+            "outcome": "FAIL retained"
+          },
+          {
+            "platform": "windows",
+            "job_id": 150573681944,
+            "artifact_id": 16609290172,
+            "archive_bytes": 415044,
+            "archive_sha256": "6a75d441e2736b9753adb888e9f513a1ff4cd2b20e661c566da71d2b278f5886",
+            "archive_identity_scope": "GitHub API metadata; archive not re-downloaded for this local staging review",
+            "decoded_job_log_bytes": 106936,
+            "decoded_job_log_sha256": "5fbed2e3f2be003e071ca68cca76e41d66b1199cd771db913d0980df640b3460",
+            "executed_tests": 31,
+            "failures": 23,
+            "cause": "The actual standalone project omitted the compact helper preloaded by its current palette selector; dependent scripts refused and framebuffer capture could not complete.",
+            "outcome": "FAIL retained"
+          }
+        ],
+        "dependency_closure_record": "docs/audits/cumulative-development-baseline-010a/compact-program-recovery/capture-staging-closure.json",
+        "final_hosted_graphical_execution_required": true
+      }
+    }
+  },
+  "historical_source_checkpoints": [
+    {
+      "commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+      "tree": "4c2c7fcd2b499a35a5ac3a3e8052b5d0b9b63cde",
+      "role": "Corrected native producer source; application-only qualification and final eight-path runtime publication successors have separate identities in their actual receipts."
+    }
+  ]
+}

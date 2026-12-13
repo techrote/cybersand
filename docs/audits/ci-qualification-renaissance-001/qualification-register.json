@@ -1,0 +1,117 @@
+{
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "additional_applicable_workflows": "Inspect actual source-triggered workflow inventory; preserve Art Workbench and any other applicable contexts. This four-route list is not a global bypass or complete branch-protection inventory.",
+  "authority": "Draft/HOLD; no merge, production publication, feature promotion or physical owner acceptance.",
+  "code_anchor_before_final_audit_commit": "1967fc8e372397d65d50b80922ea77e0ff91a005",
+  "coverage_contract": {
+    "independent_matrix_fail_fast": false,
+    "linux_cases": 565,
+    "linux_shards": 36,
+    "matrix_caps": {
+      "linux": 8,
+      "native": 6,
+      "windows": 8
+    },
+    "native_families": 6,
+    "native_outer_commands": 20,
+    "windows_cases": 533,
+    "windows_shards": 34
+  },
+  "independent_review_records": [
+    "compilation-independent-review.json",
+    "hosted-extension-independent-review.json",
+    "windows-focused-independent-review.json",
+    "dependency-capacity-independent-review.json",
+    "godot-cpp-linux-independent-review.json",
+    "independent-retrieval-review.json",
+    "retry-accounting-independent-review.json",
+    "scheduling-inventory-check.json"
+  ],
+  "pending_qualification_is_success": false,
+  "repository": "techrote/cybersand",
+  "required_campaigns": [
+    {
+      "completion_requires": "six families, twenty original outer commands, all normal/sanitizer obligations and aggregate",
+      "registration_branch": "qualification/ci-renaissance-native-001",
+      "state_at_registration": "not-yet-launched",
+      "workflow": ".github/workflows/native.yml"
+    },
+    {
+      "completion_requires": "fresh exact-source Linux/Windows runtimes,565/533 cases,independent36/34-shard reducers,graphical/provenance and applicable package checks",
+      "registration_branch": "qualification/ci-renaissance-gdextension-001",
+      "state_at_registration": "not-yet-launched",
+      "workflow": ".github/workflows/gdextension.yml"
+    },
+    {
+      "completion_requires": "complete source/docs/tooling and published-runtime provenance, including checks skipped by Draft PR execution",
+      "registration_branch": "qualification/ci-renaissance-documentation-001",
+      "state_at_registration": "not-yet-launched",
+      "workflow": ".github/workflows/documentation.yml"
+    },
+    {
+      "completion_requires": "all applicable palette/graphical qualification jobs and original artifacts",
+      "registration_branch": "qualification/ci-renaissance-palette-001",
+      "state_at_registration": "not-yet-launched",
+      "workflow": ".github/workflows/palette-shader-qualification.yml"
+    }
+  ],
+  "retry_contract": "Accepted #845 exact-source/plan retained-producer selection only. Original failed attempt remains evidence; repeat results never overwrite it.",
+  "role": "Pre-execution registration. Later result evidence must name the exact published candidate source/tree; this file is not a passed-gate record.",
+  "schema": "ci-renaissance-qualification-registration-v1",
+  "source_identity_requirements": [
+    "exact_execution_commit",
+    "exact_tree",
+    "trigger_head_distinct_from_execution_source",
+    "run_id",
+    "run_attempt",
+    "producer_job_id",
+    "producer_artifact_id",
+    "runtime_hashes",
+    "source_derived_plan",
+    "original_process_exit",
+    "independent_coverage_reduction"
+  ],
+  "units": [
+    {
+      "file_sha256": {
+        "tools/ci/godot_attempt_custody.py": "09aee3db00e8fa0d99ef5a9089fc8db391079e4d1dfa4be8214acb1459abb12f",
+        "tools/ci/performance_history.py": "177d408613f7eb342eefc670a7a7307036dc7e16ba3959424e377f6f11de63c8",
+        "tools/ci/verify_linux_godot_shards.py": "8c1240f87216f8c5d09a5dfc545cf0439b7fd574b36420708fdf15eb37ad6353",
+        "tools/ci/verify_windows_godot_shards.py": "d020dd85ce8bab09c66a1af85bece84e1bf10b2ea1f4942f24f60b1fb5e953c1"
+      },
+      "unit": "artifact-retrieval-and-custody"
+    },
+    {
+      "file_sha256": {
+        "tools/ci/ci_campaign_status.py": "b4092bd409c18b281b43b96c14af6c2bfb1e2fb0cb6e4621f6ed3342c7a1f3f5",
+        "tools/ci/ci_json.py": "7166fbdb8fa02eaac87972c6a5bfefcdcee13d6c35acaa1dca33ba7209c27d25",
+        "tools/ci/ci_retry_metrics.py": "3e178adbdf6039236d1b68ded7f458765b66b217f49ece579a04cc944d3df5a9",
+        "tools/ci/ci_run_metrics.py": "a34ec1d8464b9e96de32cc5871f6d1d2373fd2a4c6d1378816c97ebfc2fd62a2"
+      },
+      "unit": "immutable-input-accounting"
+    },
+    {
+      "file_sha256": {
+        "tools/build_native_extension.sh": "5677527c55e24a52820488a5906b1f3e0b4b6eee8c533ce7f7080a36369c9075",
+        "tools/build_native_extension_windows.sh": "7f83e839cd8cbe10982442592e02f4b609ddcbcb49d08e2f6e58c20ff09ed8e6",
+        "tools/ci/parallel_native_compile.py": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c"
+      },
+      "unit": "bounded-extension-compilation"
+    },
+    {
+      "file_sha256": {
+        "tools/ci/native_build_capacity.py": "467456ba00843ecbd15682bda8458e0907be979ee05cb6c906abc18eba90e526"
+      },
+      "unit": "resource-admitted-dependency-compilation"
+    },
+    {
+      "file_sha256": {
+        "tools/ci/ci_schedule_model.py": "362193b09ad0bce398b518be7008508bf92a430e52b1b838bb17101d937d3fab",
+        "tools/ci/godot_job_plan.py": "d686a40d1084deaf4f475e941bdcb4d0031a99572c1a1029319fa38de546b158",
+        "tools/ci/godot_scheduling.py": "62d7d150e5bec770c28cd7b2362557787ccc7cb2ab02c9b4a0851eefda61c0eb",
+        "tools/ci/run_godot_regressions.py": "d41b8252f0b93c72150f7c950e00849155b5514213c16a82272492f297a1e017"
+      },
+      "unit": "source-derived-planning-and-model"
+    }
+  ]
+}

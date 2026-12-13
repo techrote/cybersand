@@ -1,0 +1,173 @@
+{
+  "schema": "cybersand.material-closure.evidence-transport.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "evidence_branch": "evidence/material-renaissance-admission-closure-003",
+  "hosted_head": "becfa696ff715ab5cac79d7657b3a20f20a38e0e",
+  "source_tree_unchanged": true,
+  "mappings": [
+    {
+      "local": "47e8cde000766f41f3e7c4a50ae57e5c9db0f2e1",
+      "hosted": "963b20095ed2c7f789a1aa55bc83e0062b673623",
+      "tree": "2c0baa15a7faa2e5e938e64ddef77db67480b0ea",
+      "local_parents": [
+        "7e6c471ecd1e3405e54ac1435b5edc04bbfd7b24"
+      ],
+      "hosted_parents": [
+        "f3968876229a1920ed30cc33df554d113cae0d7a"
+      ],
+      "local_raw_commit": "tree 2c0baa15a7faa2e5e938e64ddef77db67480b0ea\nparent 7e6c471ecd1e3405e54ac1435b5edc04bbfd7b24\nauthor Codex <codex@openai.com> 1796292212 +0000\ncommitter Codex <codex@openai.com> 1796292212 +0000\n\ndocs(evidence): bind consolidated reviews to unchanged complete execution inputs\n"
+    },
+    {
+      "local": "b3bbf8f82c810fc3e89990cd70a40a9ce23fe7e2",
+      "hosted": "be2024d1ed00eb814dbafac4d3e8f9ab6191ad89",
+      "tree": "03503c135f6b93267e754cb34761f36d683c7fb1",
+      "local_parents": [
+        "47e8cde000766f41f3e7c4a50ae57e5c9db0f2e1",
+        "0af2d643c80344d0e333acdac2f291851357d8da"
+      ],
+      "hosted_parents": [
+        "963b20095ed2c7f789a1aa55bc83e0062b673623",
+        "0af2d643c80344d0e333acdac2f291851357d8da"
+      ],
+      "local_raw_commit": "tree 03503c135f6b93267e754cb34761f36d683c7fb1\nparent 47e8cde000766f41f3e7c4a50ae57e5c9db0f2e1\nparent 0af2d643c80344d0e333acdac2f291851357d8da\nauthor Codex <codex@openai.com> 1796292229 +0000\ncommitter Codex <codex@openai.com> 1796292229 +0000\n\nmerge: retain fresh original AMD mature-rest population and byte review\n"
+    },
+    {
+      "local": "39298861655fb6cb5f80f943224d8259281dc8a1",
+      "hosted": "0805292d5bf662c8f875ad8d1c450fe2326a028b",
+      "tree": "ce4b2ac483b1efacff603a012db3286c9d98664a",
+      "local_parents": [
+        "b3bbf8f82c810fc3e89990cd70a40a9ce23fe7e2",
+        "8cd96fc4d7fe8fb520576cfe21f15db74c3297f1"
+      ],
+      "hosted_parents": [
+        "be2024d1ed00eb814dbafac4d3e8f9ab6191ad89",
+        "8cd96fc4d7fe8fb520576cfe21f15db74c3297f1"
+      ],
+      "local_raw_commit": "tree ce4b2ac483b1efacff603a012db3286c9d98664a\nparent b3bbf8f82c810fc3e89990cd70a40a9ce23fe7e2\nparent 8cd96fc4d7fe8fb520576cfe21f15db74c3297f1\nauthor Codex <codex@openai.com> 1796292229 +0000\ncommitter Codex <codex@openai.com> 1796292229 +0000\n\nmerge: retain complete independently reviewed Linux desktop archive\n"
+    },
+    {
+      "local": "b695e19c297a828770832a9a427e6908d31e8db8",
+      "hosted": "a153a356f1f9714507f57a3c520ca83ea4c76846",
+      "tree": "8811544df7592af851d87f0dd001f128a94348e1",
+      "local_parents": [
+        "39298861655fb6cb5f80f943224d8259281dc8a1"
+      ],
+      "hosted_parents": [
+        "0805292d5bf662c8f875ad8d1c450fe2326a028b"
+      ],
+      "local_raw_commit": "tree 8811544df7592af851d87f0dd001f128a94348e1\nparent 39298861655fb6cb5f80f943224d8259281dc8a1\nauthor Codex <codex@openai.com> 1796293505 +0000\ncommitter Codex <codex@openai.com> 1796293505 +0000\n\nevidence(materials): preserve full45 checkpoint and original rejected-observation custody\n"
+    },
+    {
+      "local": "5d6914e508e5441712278055b345b54f1af72e65",
+      "hosted": "26b34d640ab2b37990634617b6f3268f6274b4cd",
+      "tree": "734048e8fea55cc11f0365aff0b4bbdf018acc7c",
+      "local_parents": [
+        "b695e19c297a828770832a9a427e6908d31e8db8",
+        "89a5271d6d81f56bcb76f0ae67ecc3e1b65a34ab"
+      ],
+      "hosted_parents": [
+        "a153a356f1f9714507f57a3c520ca83ea4c76846",
+        "89a5271d6d81f56bcb76f0ae67ecc3e1b65a34ab"
+      ],
+      "local_raw_commit": "tree 734048e8fea55cc11f0365aff0b4bbdf018acc7c\nparent b695e19c297a828770832a9a427e6908d31e8db8\nparent 89a5271d6d81f56bcb76f0ae67ecc3e1b65a34ab\nauthor Codex <codex@openai.com> 1796293519 +0000\ncommitter Codex <codex@openai.com> 1796293519 +0000\n\nmerge: preserve complete and censored final largest matched populations\n"
+    },
+    {
+      "local": "24008c58cccc23e59e804a8baea44f23a9607acb",
+      "hosted": "5b6a32942efccfad0015175b17c18cb4040800d1",
+      "tree": "204110c6a4fced7db61981d9fa3f3bcd8971e783",
+      "local_parents": [
+        "5d6914e508e5441712278055b345b54f1af72e65",
+        "f03e3429e050f3d62ee18cb31bff14c58ccba4b6"
+      ],
+      "hosted_parents": [
+        "26b34d640ab2b37990634617b6f3268f6274b4cd",
+        "f03e3429e050f3d62ee18cb31bff14c58ccba4b6"
+      ],
+      "local_raw_commit": "tree 204110c6a4fced7db61981d9fa3f3bcd8971e783\nparent 5d6914e508e5441712278055b345b54f1af72e65\nparent f03e3429e050f3d62ee18cb31bff14c58ccba4b6\nauthor Codex <codex@openai.com> 1796293519 +0000\ncommitter Codex <codex@openai.com> 1796293519 +0000\n\nmerge: bind actual inherited runtimes and practical owner routes\n"
+    },
+    {
+      "local": "659c13cfa55649cfc31d706601b547e8e0888843",
+      "hosted": "aa8863cae0a0300684c4f2e43767515832d9632d",
+      "tree": "fc314d81aa295127328e70e2fc487dc2555fd04b",
+      "local_parents": [
+        "24008c58cccc23e59e804a8baea44f23a9607acb",
+        "103ed36399c777d2514dc1e01b29b610eca463b2"
+      ],
+      "hosted_parents": [
+        "5b6a32942efccfad0015175b17c18cb4040800d1",
+        "103ed36399c777d2514dc1e01b29b610eca463b2"
+      ],
+      "local_raw_commit": "tree fc314d81aa295127328e70e2fc487dc2555fd04b\nparent 24008c58cccc23e59e804a8baea44f23a9607acb\nparent 103ed36399c777d2514dc1e01b29b610eca463b2\nauthor Codex <codex@openai.com> 1796293519 +0000\ncommitter Codex <codex@openai.com> 1796293519 +0000\n\nmerge: preserve scientific adjudication and fresh auxiliary native exactness\n"
+    },
+    {
+      "local": "3c9bb4a8f96ae6df7404e46bc15ada7e9675c132",
+      "hosted": "766a352fdea4bcd2348353268e967ec800fdb756",
+      "tree": "377d76bc4f9dc378370e72aa92820e5b5c44a9cf",
+      "local_parents": [
+        "659c13cfa55649cfc31d706601b547e8e0888843",
+        "8064d4707bdab97feb5c22a774b2f77e7391ec0c"
+      ],
+      "hosted_parents": [
+        "aa8863cae0a0300684c4f2e43767515832d9632d",
+        "8064d4707bdab97feb5c22a774b2f77e7391ec0c"
+      ],
+      "local_raw_commit": "tree 377d76bc4f9dc378370e72aa92820e5b5c44a9cf\nparent 659c13cfa55649cfc31d706601b547e8e0888843\nparent 8064d4707bdab97feb5c22a774b2f77e7391ec0c\nauthor Codex <codex@openai.com> 1796294607 +0000\ncommitter Codex <codex@openai.com> 1796294607 +0000\n\nmerge: retain rejected dispatch experiment without selecting native changes\n"
+    },
+    {
+      "local": "bd22a3969a0e1a3111e28248cf91dd1ea684b3bb",
+      "hosted": "035730ddeaf0e149e241a90a0192edbcfb6007a6",
+      "tree": "9388d1a1d356e22adf5abbd23cedd5abf5ca7354",
+      "local_parents": [
+        "3c9bb4a8f96ae6df7404e46bc15ada7e9675c132",
+        "7143f2265caaedc208a5a181d28f5a7981f42106"
+      ],
+      "hosted_parents": [
+        "766a352fdea4bcd2348353268e967ec800fdb756",
+        "7143f2265caaedc208a5a181d28f5a7981f42106"
+      ],
+      "local_raw_commit": "tree 9388d1a1d356e22adf5abbd23cedd5abf5ca7354\nparent 3c9bb4a8f96ae6df7404e46bc15ada7e9675c132\nparent 7143f2265caaedc208a5a181d28f5a7981f42106\nauthor Codex <codex@openai.com> 1796294607 +0000\ncommitter Codex <codex@openai.com> 1796294607 +0000\n\nmerge: preserve exact scientific contract differences and mixed control evidence\n"
+    },
+    {
+      "local": "d0f79f820e6c13c355ff9ca93ebec779e565d8c1",
+      "hosted": "8d48275ff4b7652953b6c3b7a8254c003bf46f0b",
+      "tree": "2a49caad1b41c75bca43458b15cc1a1044e5575a",
+      "local_parents": [
+        "bd22a3969a0e1a3111e28248cf91dd1ea684b3bb",
+        "cc3e93c6876e7483ec168c122050b7f88ecfc246"
+      ],
+      "hosted_parents": [
+        "035730ddeaf0e149e241a90a0192edbcfb6007a6",
+        "cc3e93c6876e7483ec168c122050b7f88ecfc246"
+      ],
+      "local_raw_commit": "tree 2a49caad1b41c75bca43458b15cc1a1044e5575a\nparent bd22a3969a0e1a3111e28248cf91dd1ea684b3bb\nparent cc3e93c6876e7483ec168c122050b7f88ecfc246\nauthor Codex <codex@openai.com> 1796295811 +0000\ncommitter Codex <codex@openai.com> 1796295811 +0000\n\nmerge: retain restored auxiliary capacity refusal coverage\n"
+    },
+    {
+      "local": "5a4aa78608fc3ac69e4ca8b9e95676b06e0c683c",
+      "hosted": "d07f105a2e8754115d6d95ef5636623dc959d7da",
+      "tree": "8a4f6aba7e7b3f94dbbab17251a7987f06b33bcd",
+      "local_parents": [
+        "d0f79f820e6c13c355ff9ca93ebec779e565d8c1",
+        "e6055cdf4c775ca5e06ac2fa4308ec777b2fd85c"
+      ],
+      "hosted_parents": [
+        "8d48275ff4b7652953b6c3b7a8254c003bf46f0b",
+        "e6055cdf4c775ca5e06ac2fa4308ec777b2fd85c"
+      ],
+      "local_raw_commit": "tree 8a4f6aba7e7b3f94dbbab17251a7987f06b33bcd\nparent d0f79f820e6c13c355ff9ca93ebec779e565d8c1\nparent e6055cdf4c775ca5e06ac2fa4308ec777b2fd85c\nauthor Codex <codex@openai.com> 1796295811 +0000\ncommitter Codex <codex@openai.com> 1796295811 +0000\n\nmerge: preserve complete desktop and compact producer byte evidence\n"
+    },
+    {
+      "local": "55e59e757b973d7684cdae057632cc14b7668f61",
+      "hosted": "becfa696ff715ab5cac79d7657b3a20f20a38e0e",
+      "tree": "852f9602ca412532bf7e1756211e50cf321053f9",
+      "local_parents": [
+        "5a4aa78608fc3ac69e4ca8b9e95676b06e0c683c",
+        "e5773775b84201d175790e80b1e37d285afe8e76"
+      ],
+      "hosted_parents": [
+        "d07f105a2e8754115d6d95ef5636623dc959d7da",
+        "e5773775b84201d175790e80b1e37d285afe8e76"
+      ],
+      "local_raw_commit": "tree 852f9602ca412532bf7e1756211e50cf321053f9\nparent 5a4aa78608fc3ac69e4ca8b9e95676b06e0c683c\nparent e5773775b84201d175790e80b1e37d285afe8e76\nauthor Codex <codex@openai.com> 1796296105 +0000\ncommitter Codex <codex@openai.com> 1796296105 +0000\n\nmerge: preserve historical zero-observation attribution limits\n"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "cybersand.megaflora-performance.multipart-retention-correction.v1",
+  "reason": "GitHub connector transport refused original14.6MB and27.3MB blob requests; all newly retained archives above6000000bytes are represented by4MiBparts. Original archive bytes and SHA256 identities are unchanged.",
+  "threshold_bytes": 6000000,
+  "maximum_part_bytes": 4194304,
+  "files": [
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/frontier-independent/raw-evidence.zip",
+      "original_sha256": "ef9c5e260e158f8d15f5a88997c8f7d82f7565772a7606cbef9f50dbe135b97e",
+      "original_bytes": 7225752,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/frontier-independent/raw-evidence.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/frontier-independent/raw-evidence.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/frontier-independent/raw-evidence.zip.part-0002"
+      ]
+    },
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588829207.zip",
+      "original_sha256": "48334c90d2586fb540efb5a8d20ecc81d2b2dcf6749404ced774ea5786209122",
+      "original_bytes": 9985261,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588829207.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588829207.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588829207.zip.part-0002",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588829207.zip.part-0003"
+      ]
+    },
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588942797.zip",
+      "original_sha256": "a5c1257e7c0291f1ebc4d445e894226c104ea7fafed314db4bc8217abd37090e",
+      "original_bytes": 7940007,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588942797.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588942797.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588942797.zip.part-0002"
+      ]
+    },
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip",
+      "original_sha256": "13bb768547d368e3bf5111ef741b3948a03b8ff27d52c7884870f20b2409c395",
+      "original_bytes": 27310754,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.part-0002",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.part-0003",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.part-0004",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.part-0005",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.part-0006",
+        "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip.part-0007"
+      ]
+    },
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/independent-second/original-full-costs/original.zip",
+      "original_sha256": "b3b0ef3205977d3a7ac58d9a0ce55279cf62a407eaaf23f9c4c3bfc158a51d7d",
+      "original_bytes": 14647155,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/independent-second/original-full-costs/original.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/independent-second/original-full-costs/original.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/independent-second/original-full-costs/original.zip.part-0002",
+        "docs/operations/megaflora/performance-001/evidence/independent-second/original-full-costs/original.zip.part-0003",
+        "docs/operations/megaflora/performance-001/evidence/independent-second/original-full-costs/original.zip.part-0004"
+      ]
+    },
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46806734938-costs.zip",
+      "original_sha256": "937c88daab2cbaa9cdb2799a3c1157bc5fa13c32fbdac9fddcba21d95a3db34c",
+      "original_bytes": 14153492,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46806734938-costs.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46806734938-costs.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46806734938-costs.zip.part-0002",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46806734938-costs.zip.part-0003",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46806734938-costs.zip.part-0004"
+      ]
+    },
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46809919736-costs.zip",
+      "original_sha256": "bbdbc31cccd107b00855350f4a698ad9af12545ba236fff11f6925a8a897f0b1",
+      "original_bytes": 14016680,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46809919736-costs.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46809919736-costs.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46809919736-costs.zip.part-0002",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46809919736-costs.zip.part-0003",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46809919736-costs.zip.part-0004"
+      ]
+    },
+    {
+      "original_path": "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46812216516-costs.zip",
+      "original_sha256": "7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+      "original_bytes": 14086594,
+      "manifest": "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46812216516-costs.zip.parts.json",
+      "part_files": [
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46812216516-costs.zip.part-0001",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46812216516-costs.zip.part-0002",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46812216516-costs.zip.part-0003",
+        "docs/operations/megaflora/performance-001/evidence/original-full-campaign-archives/run46812216516-costs.zip.part-0004"
+      ]
+    }
+  ],
+  "helper_sha256": "0e1996dc1d8b4655de79a36d24337fe1dffccfdd4f37bcdd198d19515ec9678e",
+  "old_flat_files_not_used_by_published_verifiers": true,
+  "original_local_commits_and_receipts_preserved": true
+}

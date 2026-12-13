@@ -1,0 +1,23 @@
+{
+  "schema": "cumulative-native-material-concurrent-reconciliation-v1",
+  "previous_qualified_source": "fa4184f39ded704d42b743431bc7a452765ccacd",
+  "concurrent_workbench_checkpoint": "0a52b11bb26b435c4517f2037e98df2fac547d6a",
+  "material_stage": "365ed41d541d00664e083b6eb64ce6f7878d21f2",
+  "concurrent_paths": [
+    "godot/tests/test_workbench_combined_authoring.gd",
+    "godot/tests/test_workbench_maintenance_preferences_restart_reopen.gd",
+    "godot/tests/test_workbench_pilot_ui.gd",
+    "tools/ci/_architecture_campaign_context.py",
+    "tools/ci/run_godot_regressions.py",
+    "tools/ci/run_windows_godot_regressions.py",
+    "tools/ci/test_godot_regression_sharding.py",
+    "tools/ci/test_verify_linux_godot_shards.py",
+    "tools/ci/verify_godot_shard_command.py",
+    "tools/ci/verify_linux_godot_shards.py",
+    "tools/ci/verify_windows_godot_shards.py",
+    "tools/ci/workbench_restart_context.py",
+    "tools/wb_ergonomics/qualification_maintenance.py"
+  ],
+  "overlap_resolution": "Combined-authoring fixture retains the concurrently corrected Paint & save mounting and exact native palette-ID comparison, with material donor's 164-entry expectation instead of original 131.",
+  "qualification": "Concurrent restart and UI fixes retained as source only; exact new cumulative tests pending."
+}

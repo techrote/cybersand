@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "material-renaissance-002-original-orchard-profile-failure",
+  "status": "historical-failure-retained",
+  "source_commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+  "source_tree": "c9651c24c541942431129cf18e4ebf832dcd7656",
+  "run": {
+    "id": 46547506225,
+    "attempt": 1,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46547506225"
+  },
+  "job": {
+    "id": 142302030360,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46547506225/job/142302030360",
+    "conclusion": "failure"
+  },
+  "artifact": {
+    "id": 15440672357,
+    "name": "material-renaissance-002-linux-f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4-46547506225-1",
+    "bytes": 2302820,
+    "sha256": "53509f5a6ddd3b36720ede21a63c1f8a9418aba209943b8b92be17bb34d312eb",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46547506225/artifacts/15440672357",
+    "verification": "Downloaded archive SHA256 independently matched GitHub upload digest before selected ZIP members were read."
+  },
+  "test": {
+    "path": "godot/tests/test_material_audition_profile.gd",
+    "sha256": "f52e0616ce217506fd4242aeb6526fdfc540ee50ea077df814b20829fef150b6",
+    "checks": 86,
+    "failures": 1,
+    "assertion": "built.setup.edits.size() > 10 and built.setup.edits.size() < 512",
+    "unchanged": true
+  },
+  "failure": {
+    "scene_id": "mr002-capillary-orchard",
+    "authored_rectangles": 894,
+    "registered_lower_exclusive": 10,
+    "registered_upper_exclusive": 512,
+    "log_path": "evidence/headless/audition/test_material_audition_profile.log",
+    "log_sha256": "c637aba328a808346db21d3ed687bab0564f57cd8663b82cae03b6e307770cfc",
+    "receipt_path": "evidence/headless/audition/test_material_audition_profile.receipt.json",
+    "process": {
+      "command": [
+        "/home/runner/work/_temp/godot47/Godot_v4.7-stable_linux.x86_64",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--headless",
+        "--script",
+        "res://tests/test_material_audition_profile.gd"
+      ],
+      "elapsed_seconds": 0.7660318129999268,
+      "error": "Process failed: /home/runner/work/cybersand/cybersand/evidence/headless/audition/test_material_audition_profile.log",
+      "exit_code": 1,
+      "log_sha256": "c637aba328a808346db21d3ed687bab0564f57cd8663b82cae03b6e307770cfc",
+      "process_id": 8941,
+      "status": "failed",
+      "timeout_seconds": 1200
+    },
+    "log_text": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: MAT_AUDITION_PROFILE: demo construction stays finite and bounded: mr002-capillary-orchard\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] expect (res://tests/test_material_audition_profile.gd:22)\n       [1] run (res://tests/test_material_audition_profile.gd:100)\nMAT_AUDITION_PROFILE: 86 checks, 1 failures; schema and UI-contract evidence only\n"
+  },
+  "prior_completed_cases": [
+    {
+      "name": "import",
+      "status": "passed",
+      "checks": null,
+      "failures": null,
+      "elapsed_seconds": 9.689179630000012,
+      "log_sha256": "437a5e1f9364b1d0124decd5cc39f9e07f1820c13c78b08be60bac18050eb715"
+    },
+    {
+      "name": "test_material_audition",
+      "status": "passed",
+      "checks": 4038,
+      "failures": 0,
+      "elapsed_seconds": 17.60449082399998,
+      "log_sha256": "ad80c2f128a6b868cfc837826944f471bcd384ca75607c7e0bf7488db2fe76aa"
+    },
+    {
+      "name": "test_material_audition_authored_scenes",
+      "status": "passed",
+      "checks": 111,
+      "failures": 0,
+      "elapsed_seconds": 70.380543192,
+      "log_sha256": "4d398c12dc01a98e1a6eaf2dbbb70c7cf5db1b18ac7c6c9c7eabc276241d329c"
+    }
+  ],
+  "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+  "consequence": "Execution stopped in predecessor audition qualification before the successor RAMCACHE, successor graphical gallery and relocated Windows qualification stages. This record does not claim those stages passed.",
+  "correction": {
+    "type": "authored-geometry-refinement",
+    "scene_path": "godot/data/material_renaissance002/artistic/mr002-capillary-orchard.json",
+    "original_blob": "4e4403d4b19a036fe7eef4d4ec648f72fa0e2545",
+    "revised_blob": "a65768f62d7f784e09b06ef1c38d4586bf1a76de",
+    "revised_authored_rectangles": 486,
+    "changed_cells": 816,
+    "only_transition": "Felt162 to Empty0",
+    "oil_cells_unchanged": 20320,
+    "evidence_blob": "0058199b44d935c7f797392a169c846f0960313d",
+    "claims": "Original attempt and tests are retained. Native material rules, deadlines and bounds are unchanged. The revised geometry needs a fresh source-bound campaign."
+  },
+  "diagnostic_image": {
+    "suggested_path": "docs/operations/material-renaissance-002/evidence/orchard-before-after.png",
+    "git_blob": "9c5383b95bf4476b2a216b6fb5e08a68b39a84bc",
+    "sha256": "353562d3b6ac041705be4ec27ba47620d045f2773c4908ca525b23830430eb55",
+    "bytes": 9941,
+    "dimensions": [
+      1048,
+      560
+    ],
+    "scope": "Static material-ID raster comparison: original left, revised right, neutral diagnostic colours. Not a Godot framebuffer or evidence of evolved behaviour."
+  }
+}

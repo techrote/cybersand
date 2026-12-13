@@ -1,5 +1,10 @@
 name: Art Workbench collaborative qualification
 on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths:
+      - 'tools/fixtures/cumulative-admission-art-request.json'
+      - 'tools/fixtures/cumulative-recovery-art-collaborative-request.json'
   pull_request:
     paths:
       - 'godot/scripts/art_*.gd'
@@ -13,6 +18,8 @@ on:
       - 'godot/tests/run_art_collaborative.gd'
       - 'godot/data/art_collaborative_briefs.json'
       - 'tools/ci/run_art_collaborative_gates.py'
+      - 'tools/ci/check_art_runtime.py'
+      - 'tools/ci/test_art_runtime_admission.py'
       - 'tools/ci/strata_generated_imports.py'
       - 'tools/ci/run_art_collaborative.py'
       - 'tools/package_art_collaborative.py'
@@ -125,6 +132,7 @@ jobs:
           python3 tools/ci/test_art_evaluator_qualification_scope.py > evidence/application-qualification-tests.log 2>&1
           python3 tools/ci/test_art_evaluator_packaging.py > evidence/evaluator-packaging-tests.log 2>&1
           python3 tools/ci/test_art_collaborative_packaging.py > evidence/collaborative-packaging-tests.log 2>&1
+          python3 tools/ci/test_art_runtime_admission.py > evidence/runtime-admission-tests.log 2>&1
       - name: Prove reuse or require full application qualification
         id: scope
         shell: bash
@@ -151,6 +159,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Materialize source-matched native runtime
         shell: bash
@@ -160,6 +169,7 @@ jobs:
           git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
           test -s godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
           test -s godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          python3 tools/ci/check_art_runtime.py --platform linux --output evidence/runtime-admission.json
       - name: Authenticate official Godot 4.7
         shell: bash
         run: |
@@ -276,10 +286,17 @@ jobs:
     # allowance; existing two-second interaction gates are unchanged.
     timeout-minutes: 120
     steps:
+      - name: Admit exact source bytes and existing evidence paths
+        shell: bash
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - name: Checkout exact source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Materialize source-matched native runtime
         shell: pwsh
@@ -287,6 +304,8 @@ jobs:
           git lfs install --local
           git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
           if ($LASTEXITCODE -ne 0) { throw 'LFS materialization failed' }
+          python tools/ci/check_art_runtime.py --platform windows --output evidence/runtime-admission.json
+          if ($LASTEXITCODE -ne 0) { throw 'Current-source native/backend custody refused' }
       - name: Authenticate official Godot 4.7
         shell: pwsh
         run: |
@@ -444,20 +463,10 @@ jobs:
         shell: pwsh
         working-directory: packaging-source
         run: |
-          $notices = Join-Path $env:RUNNER_TEMP 'art-godot-notices'
-          New-Item -ItemType Directory -Force $notices | Out-Null
-          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
-            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
-            if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot notices download failed' }
-          }
-          $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
-          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
-          curl.exe -fL --retry 3 -o $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime licence download failed' }
-          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft VS redistribution licence download failed' }
-          $vcRuntime = Join-Path $env:RUNNER_TEMP 'art-vc-runtime'
-          ./tools/ci/stage_windows_vc_runtime.ps1 -Output $vcRuntime -License $runtimeLicense -DeveloperLicense $developerLicense
+          $dependencies = Join-Path $env:RUNNER_TEMP 'art-windows-dependencies'
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output $dependencies
+          $notices = Join-Path $dependencies 'notices'
+          $vcRuntime = Join-Path $dependencies 'vc'
           $engine = Join-Path (Split-Path $env:GODOT_EXE) 'Godot_v4.7-stable_win64.exe'
           $qualification = Join-Path $env:GITHUB_WORKSPACE 'evidence/qualification-scope/application-qualification-reuse.json'
           $headless = Join-Path $env:GITHUB_WORKSPACE 'evidence/art-collaborative-headless/summary.json'

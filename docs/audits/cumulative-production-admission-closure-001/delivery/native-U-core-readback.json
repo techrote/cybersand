@@ -1,0 +1,185 @@
+{
+  "archive_digests": {
+    "asan-ubsan": {
+      "artifact_id": 15834673956,
+      "sha256": "ae34b6d849faf1e1d0c3932523a76a6d652bdf3d7c4d7a8afed760db0fd8288c",
+      "size": 13226
+    },
+    "msvc": {
+      "artifact_id": 15834648956,
+      "sha256": "281f53a2b5979fe02b75623f03ecfba36912a3dccd81b21523e79848b8470461",
+      "size": 2538391
+    },
+    "normal": {
+      "artifact_id": 15836843606,
+      "sha256": "6557c03a58eb277cc8efd87ff73082d06c14dca34596b77e208377615c7aa09d",
+      "size": 26248
+    }
+  },
+  "attempt": 1,
+  "disposition": "Draft/HOLD",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "head_sha": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "id": 145010058242,
+      "name": "native-msvc",
+      "run_attempt": 1,
+      "run_id": 47323908455
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "id": 145010058348,
+      "name": "native-build (windows)",
+      "run_attempt": 1,
+      "run_id": 47323908455
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "id": 145010058359,
+      "name": "native-core (native-normal)",
+      "run_attempt": 1,
+      "run_id": 47323908455
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "id": 145010058398,
+      "name": "native-build (linux)",
+      "run_attempt": 1,
+      "run_id": 47323908455
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "id": 145010058523,
+      "name": "native-core (asan-ubsan)",
+      "run_attempt": 1,
+      "run_id": 47323908455
+    }
+  ],
+  "linux_commands": [
+    {
+      "label": "native-normal-benchmark",
+      "log_sha256": "c599628b8efac09215c4b3e3c66bb0d120e48111629e1e92af98c95596cc2552",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 1.2489406569999346
+    },
+    {
+      "label": "native-normal-build-benchmark",
+      "log_sha256": "f2a1a18305c9033db36a5458568b7d7caf8e3bb12024d79165002d777597f99e",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 24.348087755999927
+    },
+    {
+      "label": "native-normal-build-tests",
+      "log_sha256": "3a2e180bf32888812cae3971683c1fea2764232fffe723c3c4d6701aa2c0cfeb",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 62.770459605
+    },
+    {
+      "label": "native-normal-c-header-check",
+      "log_sha256": "c6321bf0221f964befbdae8814780c35af0cb9c7d103f0af8cce470cfc632d5a",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 1.198395314999999
+    },
+    {
+      "label": "native-normal-shared",
+      "log_sha256": "acc03e671fd5e92d1043c514107eb4be72fe29b8f6a58dcc6700c6d34ba9c60d",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 29.105381345999945
+    },
+    {
+      "label": "native-normal-tests",
+      "log_sha256": "456b9764e18da344e442ebef168e90dc09536306d5712794a8da0de943da0c92",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 401.92655928199997
+    },
+    {
+      "label": "asan-ubsan-build-tests-sanitized",
+      "log_sha256": "f9eb46f620b0e88d66febcb41c561c28b6742e54d2dd0f4893cbc5b833bd92ee",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 246.15831586300004
+    },
+    {
+      "label": "asan-ubsan-tests-sanitized",
+      "log_sha256": "f28d4f7ec60f60a2d2bf5547c9532eeb4d16260172cf8af40c610ba46a6473cc",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 389.483327931
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "run_id": 47323908455,
+  "schema": "cybersand.cumulative-admission.native-independent-readback.v1",
+  "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "tests": {
+    "asan-ubsan": {
+      "differences": 0,
+      "passed": 197,
+      "physical_hash_oracle_comparisons": 43592,
+      "seconds": 389.483327931,
+      "source": {
+        "commit": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+        "job": "native-core",
+        "run_attempt": "1",
+        "run_id": "47323908455",
+        "runner_name_sha256": "7fad89d544efcf9bee9bf8be661e75facc2b67ddbc186265aef228b68599fc4b",
+        "tracked_delta_sha256": null,
+        "tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638"
+      }
+    },
+    "normal": {
+      "differences": 0,
+      "passed": 197,
+      "physical_hash_oracle_comparisons": 43592,
+      "seconds": 401.92655928199997,
+      "source": {
+        "commit": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+        "job": "native-core",
+        "run_attempt": "1",
+        "run_id": "47323908455",
+        "runner_name_sha256": "4c6103df01351658badb6d8f06b7ed3cde0972530e3537c134c85b50e21a2a28",
+        "tracked_delta_sha256": null,
+        "tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638"
+      }
+    }
+  },
+  "timings_scope": "Original hosted executions; differing elapsed durations across unmatched hosts are not a causal performance comparison.",
+  "tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638",
+  "tsan": "NOT-RUN in this producer; historical full-law spill timeout remains a separate unresolved observation.",
+  "windows_current_job_retirement": {
+    "active_after": 0,
+    "active_before": 0,
+    "assigned_before_resume": true,
+    "assigned_processes": 0,
+    "complete": true,
+    "direct_child_status": 0,
+    "lifetime_after": 59,
+    "lifetime_before": 59,
+    "limit_flags": 8192,
+    "listed_processes": 0,
+    "retained_handle_waits": {
+      "2720": 0
+    },
+    "schema": "cybersand.rapier-production.current-job-retirement.v1",
+    "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+    "termination_requested": true
+  },
+  "windows_historical_retained_handle_status": "retirement-unproven",
+  "windows_log_sha256": "dae19559befcf39e8a586252c34ef54839014e37f01459699d4d07d826835b69",
+  "windows_manifest_files_verified": 20,
+  "windows_original_seconds": 665.984,
+  "windows_original_tests_passed": 197,
+  "windows_process_retirement_scope": "See original process-owner.json; short-lived descendant handle coverage may be unproven",
+  "windows_retained_handle_proof_complete": false
+}

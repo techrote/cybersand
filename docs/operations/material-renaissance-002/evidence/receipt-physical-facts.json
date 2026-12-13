@@ -1,0 +1,20 @@
+{
+  "binary_sha256": "967c37753f398c88d1b841f1164bee0ca50e4a966da44fb1535d743dbbfc709e",
+  "capture_facts_sha256": "a9b6342d061d35cf7b6044daf956fc71d4c0a7f2b74b3a65ad7358a51cb4f38c",
+  "captured_date": "2026-11-30",
+  "compiler": "GCC 14.2.0 (Debian 14.2.0-19), -O1 C++20",
+  "fixture_source_path": "native/tests/liquid_run_receipt_facts_probe.cpp",
+  "fixture_source_sha256": "d866b116365590d32b7751b33438a3392225f23efcf1b2dae2d4e871fdce5ea9",
+  "hash_version": 2,
+  "hashes": {
+    "empty": 9384576763624273445,
+    "normalized": 10402616346237542173,
+    "pressure": 8973545096021508751,
+    "selected": 15618307262190297306
+  },
+  "native_input_manifest_sha256": "969c6c9a084e5396e1c955f0c685a935edd7ad8396fbfdf91a1bc2d409b3220e",
+  "platform": "Linux x86_64",
+  "qualification": "Four freshly measured native physical hashes only, with explicit cell/a/b/temperature, quantity, transport and liquid-count assertions. Linux source capture, not Windows or published-runtime proof. Native receipt bytes do not supply Python encoding expectations.",
+  "source_base": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+  "source_status": "MATERIAL-RENAISSANCE-002 working-source capture; exact inputs authenticated by native_input_manifest_sha256"
+}

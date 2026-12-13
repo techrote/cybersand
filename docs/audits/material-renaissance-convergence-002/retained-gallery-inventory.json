@@ -1,0 +1,2401 @@
+{
+  "schema": "cybersand.material-convergence.retained-gallery.v1",
+  "status": "passed",
+  "historical_source": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+  "cumulative_source": "bb6134be20232ea3754ba0879decb312113aa7f5",
+  "reviewed_integration_source": "34dad4285d5de4fc36d8e5b8c68b7a565e10b148",
+  "source_bound_native": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+  "png_images": 288,
+  "growth_gifs": 10,
+  "total_bytes": 45398044,
+  "exact_protected_git_blobs_equal": true,
+  "actual_payload_sha256_recomputed": true,
+  "image_format_headers_verified": true,
+  "scope": "Source-only retention of historical evidence; not fresh application captures or execution of selected native code",
+  "files": {
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/cloister/tick-000000.png": {
+      "git_blob": "cdecc81cb80d60e1210c64b718266399d24e429d",
+      "bytes": 9729,
+      "sha256": "bad990fd6fd422d0e3e065efa4dd280c826f0c26df6d09377247a45e9d9af7bd",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/cloister/tick-1024.png": {
+      "git_blob": "136804ea11d1fb4151764371bcc2dabf02e8cece",
+      "bytes": 264465,
+      "sha256": "cd9aa657b392f71c9bfdadc8baa9ba015dd9371e72a59fad47c84794dc2f738d",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/cloister/tick-256.png": {
+      "git_blob": "d75d3dd73439d08b3f0e001b9dd4831bb6c77423",
+      "bytes": 144268,
+      "sha256": "e3b5e3097b7aef31397b7b3a70ccc50154e75d9572a57f209d88abbff5b73185",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/cloister/tick-64.png": {
+      "git_blob": "7360c59c18b608f6d7019a7d9e7724157d4b91e2",
+      "bytes": 73457,
+      "sha256": "3b8a3748f66f8c735b1c5fe7e4f62b1e95f794dea8e58bcd41098b49e04d3e81",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/cloister/tick-8192.png": {
+      "git_blob": "a06bcb4435dc59a45386dc59cd295ce4bc6241b0",
+      "bytes": 322704,
+      "sha256": "8c1bd81bf7d49bae88145ad76ffa6f7ebbb03e0d0e6f55f1dc26349179ccc86b",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/overview.png": {
+      "git_blob": "e295eaa3d0d5fd7b50ec6830cc4058cfe4598e67",
+      "bytes": 294424,
+      "sha256": "6817e333f2db238cc30c681bb057e676045240c8e66af109487bd3f82141b107",
+      "width": 2048,
+      "height": 1100,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/shoreline/tick-000000.png": {
+      "git_blob": "f3497f166a5b5150e209baf47cd156afc33af726",
+      "bytes": 12545,
+      "sha256": "d1a7a81b62808763e8662947b94a2d26acb271cbee5cafc66899e409b99c4520",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/shoreline/tick-1024.png": {
+      "git_blob": "85b105ae154622b7d96a07e1d543a3c5bcf1ecd6",
+      "bytes": 40161,
+      "sha256": "ba0f3daf50752a32c1442cd9db7bf7fdff04161895793254cd4829fa2dbf1437",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/shoreline/tick-256.png": {
+      "git_blob": "666fbd6c7ad852254bfd1350aac6897f403896b1",
+      "bytes": 18839,
+      "sha256": "48001a6e01220c2e5e8aab3ca333ff947ad29bcc9f1addf07cdab7aec6158a22",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/shoreline/tick-64.png": {
+      "git_blob": "df65d32ca8d44d064ae1d9d824edcc6635ed3e63",
+      "bytes": 16878,
+      "sha256": "6d1c42e220f60a1b9fd81094fe92cb7d828a033f4c0413ad7c6e79a6f2a665bb",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/shoreline/tick-8192.png": {
+      "git_blob": "fab82ef8adee02a1ac5b13f54660403f294f81a5",
+      "bytes": 112603,
+      "sha256": "bfdaff7e1a56ad135bcc94ec39e09122edecb5042e2e141d2e43eafe6470b037",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/understory/tick-000000.png": {
+      "git_blob": "ca010a2271d183c7d12b01f9b395c79ed7708f67",
+      "bytes": 9765,
+      "sha256": "e3004a6f38eeeca8d183b6496e67635579ed9de595b045faa0bb7c8e7b3d4452",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/understory/tick-1024.png": {
+      "git_blob": "212c84559aeae20029d6b75b04233e24513ec9ed",
+      "bytes": 158583,
+      "sha256": "7c004b2725c66cf7f7710332b02fdef3dc0458781b6332a9d21259ac6dfb62bb",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/understory/tick-16384.png": {
+      "git_blob": "3528ddef65ade0df0c3e7578a5e24c053c1532d5",
+      "bytes": 289417,
+      "sha256": "eb3ac411d744833f4e59de08e850d000645746d3b5311c8dd78684d69d48b2ba",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/understory/tick-256.png": {
+      "git_blob": "65c4942e6bb6ecd416cd66f00f9f71690d1e96dd",
+      "bytes": 133928,
+      "sha256": "dce8b00989fdd89aebf5aa20f07805a4fa5f019cf912008d47d9d29c02b7a3f7",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/understory/tick-64.png": {
+      "git_blob": "a067dc86d47137c36760676bec2adb5bb8e9deb9",
+      "bytes": 96384,
+      "sha256": "06b3e08c34381598df76482c105137404e93067c702d8a0b863ea4ac5a417fbe",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/wetland/tick-000000.png": {
+      "git_blob": "8a310b41310345c1db079114a4d6161302731b7f",
+      "bytes": 10705,
+      "sha256": "88187a76c9543d66cca76f74a4bfebc9a549dcbda1500b5f473155f831d9ea9b",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/wetland/tick-1024.png": {
+      "git_blob": "ffeb862068ffdea2a175d5fa769b7ba6874f70cb",
+      "bytes": 151266,
+      "sha256": "c0ec30c7c34a0c8fd504b7d523a9184471e7171f869735e632ce0c8a0dad8fa4",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/wetland/tick-256.png": {
+      "git_blob": "d4707049e999b44de924d8ca9cdbfb5dcac3f5bc",
+      "bytes": 130057,
+      "sha256": "9dae85339e24ae7c8865ff65d7f41b24b09105fe74a9c82ceba8a519d738e7c2",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/wetland/tick-64.png": {
+      "git_blob": "1aaf1e1146cb9a0a86fad6f0c0b08e19151fbb56",
+      "bytes": 84870,
+      "sha256": "7f8a30a1101ca3b0e8c640d22c9c08963bf7f7009206027964578fdf62963270",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/wetland/tick-8192.png": {
+      "git_blob": "1c7b6ff0c63060d47e9468001c1af7be09fc56e1",
+      "bytes": 170449,
+      "sha256": "1f81eb4bc0861101967ae02c66dc478479241ebd719f7634d6db7f9debfed9ee",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/native-bamboo-growth.gif": {
+      "git_blob": "8dcde88de029ebef18dabeb37c8a59f12fd94c68",
+      "bytes": 66654,
+      "sha256": "3a3b5b48e725bd18f567ea5e20f55f1bc98dc973fb3896f54f6a52af0c0fd563",
+      "width": 512,
+      "height": 542,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/native-bracken-growth.gif": {
+      "git_blob": "0403b98e570ea769b91b991bc1e0075f1ab11ca3",
+      "bytes": 52219,
+      "sha256": "36b67a80256e175729e480e2597741b652d8460bd5905148446042c15091ec69",
+      "width": 512,
+      "height": 542,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/native-colony-comparison.png": {
+      "git_blob": "c8f4e16901f1611984cbfda60f5f0f6418f84312",
+      "bytes": 127203,
+      "sha256": "9acf8fd87a3e533b93d779ffa4583264169600f80f759321050a946e26eb0c78",
+      "width": 1536,
+      "height": 1048,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/native-new-colonies.png": {
+      "git_blob": "b21c1fb180d61574a672efcd2d2cc208720c9650",
+      "bytes": 128912,
+      "sha256": "caf573c916cd74c05b47115bf6cdc36bc211a5554a86876045039e6550111f06",
+      "width": 1024,
+      "height": 1152,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/predecessor-bramble.png": {
+      "git_blob": "04b71114c60986d04547f393d015c40837fb71e7",
+      "bytes": 5925,
+      "sha256": "fa97e0a506f7894930d659bcd4617f8b99f1d4eec3b865fb6d88bd2df0765d69",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/predecessor-floating-fern.png": {
+      "git_blob": "d62ae6d3dd516105952c5f729cf7c7845d152907",
+      "bytes": 815,
+      "sha256": "bb8191643d54039708c2256870f6fb3e10d03fc95ab970b9c9404f0e2e490a12",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/predecessor-grass.png": {
+      "git_blob": "d4c6cfad015487d0ed2501303d24b5f0b23eaf10",
+      "bytes": 6062,
+      "sha256": "cc78430d83e49b9d876bba0017d1ebe2f686a2a9b829546b83c5fa1d23d47f54",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/predecessor-kelp.png": {
+      "git_blob": "e15b24f5c443e98ca72af3f83633ea3879d15eb3",
+      "bytes": 28287,
+      "sha256": "932f040f3341c24bbc22fb60d631ca68675c893bdba8f0496156788f61504514",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/predecessor-moss.png": {
+      "git_blob": "7d08697b2866d8de610666ee075136d174d3e78d",
+      "bytes": 786,
+      "sha256": "dc366fc4040207f1eafced90d814bd81a774b48ff94ac4b9814a7a58ed23a836",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/predecessor-reed.png": {
+      "git_blob": "1cb8831d9246be774aa306684e4dfa07587c1d2f",
+      "bytes": 1188,
+      "sha256": "771615d608e153c47da5ef8a9bdc77073a59707984f2f8ca5d4859bfad443ec1",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/predecessor-vine.png": {
+      "git_blob": "065b5de35074536d75c23e75007dad28509feb34",
+      "bytes": 3190,
+      "sha256": "605758e1645b6f780d5c46a7dad175958242e93eae8785489125ed20fe0401a8",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bamboo-tick-0.png": {
+      "git_blob": "eee17bcfd338292be2b330f79e609f020ca8a8c7",
+      "bytes": 1562,
+      "sha256": "c2079b86e00b303ed4c5e5db7a6cd0fff08c6ef57cba44f6069520746817b53f",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bamboo-tick-128.png": {
+      "git_blob": "7ac9e91df03fedd9c535c3f475ab3c029da57342",
+      "bytes": 12946,
+      "sha256": "de9819b1e276c8b230fccd775bb410c5634261687db01853b67f0ad582f58015",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bamboo-tick-3072.png": {
+      "git_blob": "4b4b8ca70d01b12db50d10249c894efc122c919e",
+      "bytes": 60823,
+      "sha256": "c58fcd45c30e15dfdbee61ee50a966967c78df0ab1ea9829f13c12a1aaadb144",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bamboo-tick-512.png": {
+      "git_blob": "6998b10fd4cda7cdc5721db49061d7c4999ec7aa",
+      "bytes": 43828,
+      "sha256": "7fba040bd976e7fd29cc6052d7fb193f3a9ad1a9d0de8bc3140877aea0b28d85",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bamboo.png": {
+      "git_blob": "4b4b8ca70d01b12db50d10249c894efc122c919e",
+      "bytes": 60823,
+      "sha256": "c58fcd45c30e15dfdbee61ee50a966967c78df0ab1ea9829f13c12a1aaadb144",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bracken-tick-0.png": {
+      "git_blob": "1e1a9a7973d29715faca5a85b19dec18c4800b83",
+      "bytes": 1562,
+      "sha256": "12757fae04f2ff921ad34db87e5a3e77891442ad85415e46f7dcd272f1239a30",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bracken-tick-128.png": {
+      "git_blob": "12f82ccac0fdba1a65f6d1e7c43706c2fbf8d028",
+      "bytes": 19929,
+      "sha256": "93c69b2d845c46320a06748f61201eb39596c9a941a031f98da25e602dc03547",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bracken-tick-3072.png": {
+      "git_blob": "873df907c5639f008b56ce08d1c588b1e179dc0c",
+      "bytes": 39193,
+      "sha256": "44be7383563f82b1d670d450f207449d6948fd79530ab61abe5c48a3aa62060e",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bracken-tick-512.png": {
+      "git_blob": "38d0657cb72c7736d46b520823d46b72cf2842ee",
+      "bytes": 39017,
+      "sha256": "3fbd80a4d8e7869aa86884d2e491c0e47fbb459eab639d2dc967d84552fb82e3",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bracken.png": {
+      "git_blob": "873df907c5639f008b56ce08d1c588b1e179dc0c",
+      "bytes": 39193,
+      "sha256": "44be7383563f82b1d670d450f207449d6948fd79530ab61abe5c48a3aa62060e",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-bramble.png": {
+      "git_blob": "87bc9cb33b17537f237a28aadaf8ed6e1e735f4b",
+      "bytes": 17168,
+      "sha256": "af0a045bdf4c3da7990b862fac0a91af6f58a02e1d2a54ac9fe30ba78c4a8a2f",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-epiphyte.png": {
+      "git_blob": "065fd2ca2bf77829526bbb6246c643a9e38e4264",
+      "bytes": 10563,
+      "sha256": "bc291c16575fc7fe1e1e5bc323463d0ac5b48ffcad97cc708b44e57df643a4f9",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-floating-fern.png": {
+      "git_blob": "d772fcbed96a1ab12856026f08293309e3732719",
+      "bytes": 1063,
+      "sha256": "97db6208623a6bc4c12e0f3a84500f46f973bc787db10d9beba6d008cd406091",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-grass-erased.png": {
+      "git_blob": "4736a6ba44db3c82c1818cf7533f2c1aa782ff8d",
+      "bytes": 709,
+      "sha256": "154aa0c0e3bcd09e099a2bab056eedfd17c1bc7c9abcd67e72d92ece2e8694d8",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-grass-recovered.png": {
+      "git_blob": "96dbf96e8da2d21b43125216cda0a85cf165a248",
+      "bytes": 1688,
+      "sha256": "dbb059670a5f02097f665f49c74f035efa18a9343501a87b113f91c8203949d4",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-grass.png": {
+      "git_blob": "04dcc37ea589cc8e57c3c612e7d1630be34eb9b6",
+      "bytes": 12035,
+      "sha256": "98869766df85e4fe16977a71cf35c10e99c8f529dbe57b8e1dad4e5b869a62ad",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-kelp.png": {
+      "git_blob": "781891f15d91f74fb899cae6a9e4181d9b4e504c",
+      "bytes": 35044,
+      "sha256": "bd62ae558a73727a94d3c6c23f924c497111fc8d5c491c0236f3a79b1a35af2a",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-lily.png": {
+      "git_blob": "dc1583ad6574bee47a4c84fc0cfe97568cd6b6f8",
+      "bytes": 2476,
+      "sha256": "5d01bd9a3ff9ee300b91f57ab04566ce0f99d82685e2bab3cf225b836f1b0e8b",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-moss.png": {
+      "git_blob": "f864d2d49da8ee5b55380e1cf7049a0cfce81a26",
+      "bytes": 2647,
+      "sha256": "eb1b2471e91b20f915b8520641036be4bb0cb1d6801cf6e139adb5fdfe92df16",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-reed.png": {
+      "git_blob": "47c58e8ad907bbe71d0f0844b36924e908ee2005",
+      "bytes": 2066,
+      "sha256": "e75ef5bc68aa456831a5be198143cbd8a36baffc6cdc108f002d27661179d1cb",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-vine-early.png": {
+      "git_blob": "f9cc2c23f23566787884eaab6d225a01ce463921",
+      "bytes": 6555,
+      "sha256": "63d2dd2341d05cf12f637483beb929a5a542b6808ebf76537664c291b716e384",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-vine-mature.png": {
+      "git_blob": "2d7036a291079103564c2bb562df6b07fc3fca59",
+      "bytes": 8310,
+      "sha256": "58f5bd276fec68fa713772559c1764c67b7f996693a5c1468c1610e8d01c8b3b",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/successor-vine.png": {
+      "git_blob": "f9cc2c23f23566787884eaab6d225a01ce463921",
+      "bytes": 6555,
+      "sha256": "63d2dd2341d05cf12f637483beb929a5a542b6808ebf76537664c291b716e384",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation-negative/epiphyte/tick-000000.png": {
+      "git_blob": "4a46c34a80f3c0703e95da9d2158c886f1638a2a",
+      "bytes": 2458,
+      "sha256": "86b3a70f4f32baa9436bc31bd2f72914e0df2673052bcb5a685b27b9f3699a54",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation-negative/epiphyte/tick-1024.png": {
+      "git_blob": "467ac2091ee765e27c3804e1d3bb191d55612566",
+      "bytes": 25650,
+      "sha256": "4cdbc141b445fcf5cc085fa2939d1397aa4f30782665efe37c33b3f95227a633",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation-negative/epiphyte/tick-256.png": {
+      "git_blob": "6a930d10e30bd9678f5ed4e3fd669edb7c6f82f8",
+      "bytes": 18605,
+      "sha256": "38db683d1b7b743c09160fd91bb010b877917807c2a984c00bd02a9607966ed7",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation-negative/epiphyte/tick-64.png": {
+      "git_blob": "42cadec3e3379265faffd36f47af6ba645164de0",
+      "bytes": 7072,
+      "sha256": "b9ace0ada6d4181d5640144b8609c68754cf0ce370a62825bb1673eb4e6adaee",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation-negative/epiphyte/tick-8192.png": {
+      "git_blob": "467ac2091ee765e27c3804e1d3bb191d55612566",
+      "bytes": 25650,
+      "sha256": "4cdbc141b445fcf5cc085fa2939d1397aa4f30782665efe37c33b3f95227a633",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bamboo/tick-000000.png": {
+      "git_blob": "7c5d3c76527d841991e9fcbeb557221587d97abc",
+      "bytes": 2443,
+      "sha256": "5fa3098f3fa0f35f658a5b69ab226f54c4817dc7cc3d2f76d48aebe023a91fb2",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bamboo/tick-1024.png": {
+      "git_blob": "c35272948e3329165059f77990af43fe7cb6b8e9",
+      "bytes": 88682,
+      "sha256": "2b092b74ea981bdab1825b89e18360cec2e0257f9a2b4d34d8403df868b6e82e",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bamboo/tick-256.png": {
+      "git_blob": "d03d92c8d21678d17905aa4f2dd7287deb854d08",
+      "bytes": 43005,
+      "sha256": "4653313eb50992eeda166fa5be56110786651151b6e7c7e39354427860d5ae55",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bamboo/tick-4096.png": {
+      "git_blob": "e21216e4e83013899130838745462478ea1f8c6f",
+      "bytes": 88590,
+      "sha256": "f1c602e4c7a43d3875c09d8b5cca08fb3f35b2be6ddfd06001ffe9b291bac8e4",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bamboo/tick-64.png": {
+      "git_blob": "e8034dd68e6cbc29f050540e0fb2d220f031f735",
+      "bytes": 9034,
+      "sha256": "524153176adca337001b3e08a1e58e9c361d462c36fc75594ed4f8a4f2445d71",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bracken/tick-000000.png": {
+      "git_blob": "3bfb88ee6f495ff16e2e74770556452bde30d827",
+      "bytes": 2443,
+      "sha256": "2121add822b3cee6647f317fbec74921502436880ce57a9b54f26b3ec02e942f",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bracken/tick-1024.png": {
+      "git_blob": "918e86f65d50068526245d2ccb9238bfe49ade23",
+      "bytes": 55047,
+      "sha256": "8a3abfca42bfdc1420c450fcfca0ee442c0f8ce4a433e77f602b9c1e327cc2a2",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bracken/tick-256.png": {
+      "git_blob": "ddfb83c18956df8bf9318966a40459438686f850",
+      "bytes": 48402,
+      "sha256": "962219c55ba6c0bd18a7f9abe6f537875c82d5cc934e4f33a78f0e8dcf103e37",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bracken/tick-4096.png": {
+      "git_blob": "918e86f65d50068526245d2ccb9238bfe49ade23",
+      "bytes": 55047,
+      "sha256": "8a3abfca42bfdc1420c450fcfca0ee442c0f8ce4a433e77f602b9c1e327cc2a2",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/bracken/tick-64.png": {
+      "git_blob": "3fff7949744d59bc65566905f4c2a66b361d218a",
+      "bytes": 15095,
+      "sha256": "7b8b53d0b8fb61962b54a5548714a09c2c9a58703d2cbf125b273477f51a78e1",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/epiphyte/tick-000000.png": {
+      "git_blob": "2fd5db2776b822131a32a0a56a50f4bfdd456960",
+      "bytes": 2466,
+      "sha256": "8ab33c5d35e6cb822db7fcffd2fb32eb2bac056a2d3ee1f40ee3a9ef118cb3c3",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/epiphyte/tick-1024.png": {
+      "git_blob": "d390a2cf73503e521a3d464de7fbaa934e14eb34",
+      "bytes": 38163,
+      "sha256": "00b3ec7f631abac3e108c03667014cf42356735f0fce9417db8b70b543d7e177",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/epiphyte/tick-256.png": {
+      "git_blob": "3cc905ed7c0e1c2a574cfdaa32c3ed1fc1aa10b9",
+      "bytes": 18594,
+      "sha256": "8612776c29097557d9173917d9e7ed0a390ef0eba9ba3500e0c3c0a55d0bfbbb",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/epiphyte/tick-64.png": {
+      "git_blob": "91e5fd7b8292992c40fb3b012279b125567692cd",
+      "bytes": 7066,
+      "sha256": "6e4badbe9d2e7fe49015a5a6298409013b3ac9e646ab9d4732d145c0c0d2f44f",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/epiphyte/tick-8192.png": {
+      "git_blob": "8e004084700cba1330c7e78bf3fd649017054c7c",
+      "bytes": 42944,
+      "sha256": "79b1b2b267dc0243839f58a5d3180cc3e6558e2f175eab9a8b47174e28b5095d",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/lily/tick-000000.png": {
+      "git_blob": "8dbd1c6222c996be0346345dac1d944db19ebbb4",
+      "bytes": 2563,
+      "sha256": "92ae8ca8c69ef926c33150bfb645119d619139dc10bcd0056a5a110a77ad1a35",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/lily/tick-1024.png": {
+      "git_blob": "54068b9a6611ff385c6aa2604b6f3f32a1b83f09",
+      "bytes": 5059,
+      "sha256": "7f75997bc5d1a0ecc6aa549128bbf45836b51902070a47eebc273fb2d8bd2b8c",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/lily/tick-256.png": {
+      "git_blob": "54068b9a6611ff385c6aa2604b6f3f32a1b83f09",
+      "bytes": 5059,
+      "sha256": "7f75997bc5d1a0ecc6aa549128bbf45836b51902070a47eebc273fb2d8bd2b8c",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/lily/tick-4096.png": {
+      "git_blob": "54068b9a6611ff385c6aa2604b6f3f32a1b83f09",
+      "bytes": 5059,
+      "sha256": "7f75997bc5d1a0ecc6aa549128bbf45836b51902070a47eebc273fb2d8bd2b8c",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/lily/tick-64.png": {
+      "git_blob": "289586084e88754e6351a90cafc32999a6783ebf",
+      "bytes": 4046,
+      "sha256": "a8815b32d4776c3e72a4014bbfd59176fd64d79df4f0ea44c1c46e35088ffe4b",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/variation/overview.png": {
+      "git_blob": "8f50523ee77984eaa22d3cd8000217da4e03cc8f",
+      "bytes": 206374,
+      "sha256": "f7fa0add19a6b7bbb01f751c685bb50a688c1e1d626205d64507b714362404a8",
+      "width": 1024,
+      "height": 1143,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-prehistoric-understory-before.png": {
+      "git_blob": "cf43ee71c43c49103cf052af7d6807e83a6a5e03",
+      "bytes": 436490,
+      "sha256": "507341dff5a171f3175ca3ad343c9a490a1071a36dc41f2a885bc020886c3d60",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-prehistoric-understory.png": {
+      "git_blob": "73e1b1e88c2dcb80077bf54b756fd395246d248e",
+      "bytes": 515192,
+      "sha256": "4fd421f9697656a2d5bb6b1bf7229495cc0d0a8574b4cee395c4d09d23b3cf29",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-shoreline-kelp-before.png": {
+      "git_blob": "138f64e90f157639cb1256ab1b34874705648b65",
+      "bytes": 455460,
+      "sha256": "7281fee1c9c89446f5f9d44ee1e0df4f8f683e89df4a5f8a06600ddd14f09fd3",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-shoreline-kelp.png": {
+      "git_blob": "5da916b11f5767a595b62d8b21ac03fe0c575305",
+      "bytes": 487170,
+      "sha256": "bd39074d00ba205fec4098e9240d0820f74ef2998e5c7285bf76f4bfc9b423c3",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-wetland-mosaic-before.png": {
+      "git_blob": "b074d8bb0e276d0dec3037d2bef7e82dadf55fc6",
+      "bytes": 588866,
+      "sha256": "c7cfa6ec8f28bd91293de5e4890e4297dfca1d5ce184d39b585c77b4e41b29dd",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-wetland-mosaic.png": {
+      "git_blob": "c7cf5a39562813fdd1d9a5265ee0cda1bb1946cf",
+      "bytes": 667888,
+      "sha256": "c2788bd744cc2c31792a6182b41c6f1ba465c8ded852e91c53cc865024292951",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/overview.png": {
+      "git_blob": "af518811f495dc27bc3d94fd41e00c5bc927bab5",
+      "bytes": 598227,
+      "sha256": "1c5f57ea224a2e32b3f30f1530657f5f87679be974559378e0a90d20d95f621b",
+      "width": 1648,
+      "height": 1556,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/fungal-workbench-comparison.png": {
+      "git_blob": "7721195a6dd1b556d383b15773038383e729d5fe",
+      "bytes": 2254920,
+      "sha256": "2292c594e3d04320ec1d91a3b250184e09bb0dbe004ed820076db5774d62a017",
+      "width": 3200,
+      "height": 2796,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-alien-biosphere-before.png": {
+      "git_blob": "9e91fe03a664f173dd6a9da7ec3cbe5793602ea6",
+      "bytes": 505701,
+      "sha256": "81b63727470346a546c85f282ce13fb5ec7ed78a32b75c827d87ef09fca7c334",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-alien-biosphere.png": {
+      "git_blob": "4640154ff8c8eac3b7c30295999f2f10dd9004e5",
+      "bytes": 668347,
+      "sha256": "f6db8356aa14b0be5922c174f028cfb01c6e3c31cb99615f949b287821b94566",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-fungal-undercity-before.png": {
+      "git_blob": "0a59b4dd596e9789d2d6e5e2d14eb44c9ffee0c8",
+      "bytes": 629206,
+      "sha256": "e41af14e466dcf9717e084c5d76e081bd0b89cf1460765264aa3dd1e998767e3",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-fungal-undercity.png": {
+      "git_blob": "bae60ef5af3c6d97474067dbf3cb581ed948fa2d",
+      "bytes": 790705,
+      "sha256": "739b4fdd4f044cdca9865863792d83becb7ebac0eaef8d8c7ebd6df9521d1e7c",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-lantern-grotto-before.png": {
+      "git_blob": "8b6d26ee32d355c3c14ce6b0307d0104b83e0e1c",
+      "bytes": 325602,
+      "sha256": "621ae4f1a05469fe037c22f7b17f312f7e6735a7c19971af6773c14f6f3f1e39",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-lantern-grotto.png": {
+      "git_blob": "363588ceb0d96113361c583e0b3988eab8461349",
+      "bytes": 504242,
+      "sha256": "cf26b52626d0aa7fa5bc39ceb3b6405b37ae19a4b6db2b2a7419a16f1277bedc",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-180-growth.gif": {
+      "git_blob": "0b002aaf7b48e3b5117f9336667153a940dc566e",
+      "bytes": 48825,
+      "sha256": "5268d3ab9ffcf2d2db00bdfc523aa1a5e6bd7191f1c8abd53ad1dae0e6d9aebf",
+      "width": 512,
+      "height": 544,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-180-native-tick1536.png": {
+      "git_blob": "b37756aaaa5e568eac7605a1d9d54d313d514bf8",
+      "bytes": 36029,
+      "sha256": "adab9d1712a42ecf664ec9d36b263708a0eb638892826db0c2b0102c82513f3a",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-180-native-tick4096.png": {
+      "git_blob": "41350d77b5c305604eee15767e3ccf9baefda71f",
+      "bytes": 36398,
+      "sha256": "ac86fd25d136a3c6abd79cbd643a783e568c9f9a2ed8f368db3a6aece91c6a14",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-180-predecessor-tick1536.png": {
+      "git_blob": "7d68f820e4ad461e0e148a10e8bae5a9967561e4",
+      "bytes": 15173,
+      "sha256": "1d230bde5a94bd124cb0bfd06cfc2171b3694731a0644e94a4f2526845341880",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-181-growth.gif": {
+      "git_blob": "2e07206cf74109396563d06b4d5ce719048efad2",
+      "bytes": 20108,
+      "sha256": "c3bb3959ecffe129051cc494fc507a1a4fefed647fa5f4957717b269ff05f9fe",
+      "width": 512,
+      "height": 544,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-181-native-tick1536.png": {
+      "git_blob": "4607d65e8cd1725b0bda658ce40d067480253345",
+      "bytes": 10529,
+      "sha256": "1c24ed589cc81db9427bae967add49dc0f8fb71727b4c7cf4b1e527e01cd22f0",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-181-native-tick4096.png": {
+      "git_blob": "68580b0d5d4bc7e5bcf545f6510c968eee7eebd8",
+      "bytes": 14725,
+      "sha256": "8169591a42d0f170e6d9796e7156e5fd02ba25ea8836d506f56bb8b248db041f",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-181-predecessor-tick1536.png": {
+      "git_blob": "440f5ea3141a8c6fc3195690fa131a0de737b1b1",
+      "bytes": 3320,
+      "sha256": "1cb3f5e98561c10e974f1805641e37b5c35a32bd4f3f1f722e1fd7a5c66735c2",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-182-native-tick1536.png": {
+      "git_blob": "c419e68cc4015d10f93e3f69b3db9a49156e9ffe",
+      "bytes": 15546,
+      "sha256": "5670e6633cdebbe61243519f85fa963ba935fabe194bc64295d409169c46aa1f",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-182-native-tick4096.png": {
+      "git_blob": "3ce3e46a77b84495075d38956f584a4f0028b28e",
+      "bytes": 19354,
+      "sha256": "d682919b06ddf5567d65eab790e9743f35f826afd1bdb16e6c80c4bb20041799",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-182-predecessor-tick1536.png": {
+      "git_blob": "d228a607849d42eead09f323557776920cf86158",
+      "bytes": 4205,
+      "sha256": "09e8ebe596a7a766ba542dfca2145707ee6b83bc3eea3aaa385feb4380b3acaa",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-183-native-tick1536.png": {
+      "git_blob": "b0bd3a04d7dde2483660178256c65cfd1ac94602",
+      "bytes": 11383,
+      "sha256": "11df0ebdd1c5a03a4ead4768f4ba1cabfaad54bcd16944062272e944ce18a4d5",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-183-native-tick4096.png": {
+      "git_blob": "87c0604e1e5a0f1a43bc7993e12d9647f4df3fb4",
+      "bytes": 15253,
+      "sha256": "895d07babed7c936c9112015f70be70027f55941a94c4f964052d5164d0f553c",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-183-predecessor-tick1536.png": {
+      "git_blob": "0220b9ba97fe70c7904d663fcec6f173e260bd74",
+      "bytes": 3848,
+      "sha256": "bec2b6de6f2afda150bc3e011c7dace642f60f01f7314ee2b1756a60fc4a5177",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-184-native-tick1536.png": {
+      "git_blob": "d999b955a8be813df24e05e18cd624ec8fafff29",
+      "bytes": 15184,
+      "sha256": "96dde77b6daaf22af3974abc96f975996367e237686fcaa6554955dbea4bba52",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-184-native-tick4096.png": {
+      "git_blob": "d999b955a8be813df24e05e18cd624ec8fafff29",
+      "bytes": 15184,
+      "sha256": "96dde77b6daaf22af3974abc96f975996367e237686fcaa6554955dbea4bba52",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-184-predecessor-tick1536.png": {
+      "git_blob": "806ffce6a84507f61fa0d2841c919f87fcbd8a1a",
+      "bytes": 3531,
+      "sha256": "a66f77e0b7de3da56bfd6c6b8fd30a7762d5cf3556acacc19cdb706b622c89f0",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-185-growth.gif": {
+      "git_blob": "7b56defbdcd829174dc1898e7d422b3ee01cc983",
+      "bytes": 18270,
+      "sha256": "8016677693c97613e412c9be91b93d8e61656851babd1e5a12c300d391178207",
+      "width": 512,
+      "height": 544,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-185-native-tick1536.png": {
+      "git_blob": "8fb8a50c2e4c29624a373f3ced32c6347e009b1f",
+      "bytes": 14851,
+      "sha256": "9795d38fb7d4ffe9561d59ba752926240444d4eea95bbae62468ea4529a733ef",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-185-native-tick4096.png": {
+      "git_blob": "1fb686d5ed8fc3cff2a5c54daf157c4438312dd8",
+      "bytes": 17402,
+      "sha256": "8d0de5232cea9aac23521bd8f7e5bd16e15a4c0acf2b4547c56c24738355a9a6",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-185-predecessor-tick1536.png": {
+      "git_blob": "03faa569b957ca987675b027965eebd753da941c",
+      "bytes": 3421,
+      "sha256": "e018732c4d7867729a5a51bb31166fe651208c2fb945409eb878a1c86b853e4b",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-194-native-tick1536.png": {
+      "git_blob": "d30a28d5334493022957b2208bb41782e0993fff",
+      "bytes": 4241,
+      "sha256": "b912fbc83faba5037f7a6ce5675a6970adb19c9ee12535f9112c27ff200655a2",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-194-native-tick4096.png": {
+      "git_blob": "d30a28d5334493022957b2208bb41782e0993fff",
+      "bytes": 4241,
+      "sha256": "b912fbc83faba5037f7a6ce5675a6970adb19c9ee12535f9112c27ff200655a2",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-195-native-tick1536.png": {
+      "git_blob": "a8cfde19558f653e76033e890027622da2086237",
+      "bytes": 5581,
+      "sha256": "9a589f67acb5363fb158d2b6b48bc8b75fe20969f9d47a08524a01ce9f3e83aa",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-195-native-tick4096.png": {
+      "git_blob": "a8cfde19558f653e76033e890027622da2086237",
+      "bytes": 5581,
+      "sha256": "9a589f67acb5363fb158d2b6b48bc8b75fe20969f9d47a08524a01ce9f3e83aa",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-196-native-tick1536.png": {
+      "git_blob": "8181a69a79ac9e0fc9e7d2bbfaa7ee20dacf9098",
+      "bytes": 11581,
+      "sha256": "67a9d9567f0964b896d0b6d3f8a1f3c6d649216ec532103ad4548110743ab489",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-196-native-tick4096.png": {
+      "git_blob": "14d9eccdead6f1c1ddf3c9adc0fb645e70cb18a4",
+      "bytes": 14868,
+      "sha256": "8f93ada3c0c47ef89065d5d60639302b20146719d7d4decc13116033d6431594",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-197-native-tick1536.png": {
+      "git_blob": "b07a3725b7f20435d63d4124728d1fa1f408bf74",
+      "bytes": 21851,
+      "sha256": "677732308c80f6d800798cfc1eae196e1d27aa323e526ea4e7c9f01577a58729",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-197-native-tick4096.png": {
+      "git_blob": "00f34a6aacf90eac652a5bcd78a37b77875e5915",
+      "bytes": 27071,
+      "sha256": "65e7999e60cbc9cc868a367790a8be3161ba88e2a224bc77d51ed99aed71bad8",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-anatomy-closeups.png": {
+      "git_blob": "29e85b6891aadc9ed25d200746f293a82cacbaec",
+      "bytes": 125619,
+      "sha256": "a161b175b947dbe78f891b31767851cc7e6c7ecd3cd07a83f1c2808b8188b93b",
+      "width": 1536,
+      "height": 1152,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-damage-and-local-regrowth.png": {
+      "git_blob": "2eda4174350f1e1aef47847c8045f4ab6bbdb17f",
+      "bytes": 24641,
+      "sha256": "ddce0d2bcbfc03b308854e54ea021502cc13b37bbb2e0869906d589cf4fc12b9",
+      "width": 1536,
+      "height": 544,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-deadwood-colonies.png": {
+      "git_blob": "ed458f4cba45b867c671a15c2f7e0ce07b9ef8ed",
+      "bytes": 18074,
+      "sha256": "d473d1337fd8af05a71c789ec5e1f163ff97de682f89b41c7b262ecba93c7ee9",
+      "width": 768,
+      "height": 544,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-exotic-specimens.png": {
+      "git_blob": "d0238be56e34bd0f3d17ee9f10fab9d9add11c16",
+      "bytes": 145360,
+      "sha256": "9f41b6084795e4df24998adba4d58a0d58cec6b85a56caa08d1f6ab74448044c",
+      "width": 2560,
+      "height": 1004,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-mature-specimens.png": {
+      "git_blob": "9efce59827a6c359b5ab89b3e7060d6aa01df333",
+      "bytes": 168574,
+      "sha256": "0879cf0e5b4bcea83b94f9d0ab8ddbaaaf020ad97f9c15666b05cc3e05a0c8d0",
+      "width": 2560,
+      "height": 1004,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-predecessor-comparison.png": {
+      "git_blob": "d9d20355a4ee7c070d981e0beca4f46a576d7a78",
+      "bytes": 142953,
+      "sha256": "ba1cfe5ce15efb1a6fe54fc8108138d6f5f3d48f25405f2b152bef51136b88c7",
+      "width": 2048,
+      "height": 1506,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-role-phase-swatches.png": {
+      "git_blob": "ae6eff529378c69ea42fdcf0922a15a04d83b5bb",
+      "bytes": 3141,
+      "sha256": "c8524a283e2ea2731e96c1e8c0f938c69cf878ccd937a1344cfc5471f7362239",
+      "width": 384,
+      "height": 24,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-tower-before-severing-tick4096.png": {
+      "git_blob": "68580b0d5d4bc7e5bcf545f6510c968eee7eebd8",
+      "bytes": 14725,
+      "sha256": "8169591a42d0f170e6d9796e7156e5fd02ba25ea8836d506f56bb8b248db041f",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-tower-refed.png": {
+      "git_blob": "b334e02bbff38beb5ce7ea52d014caf4f346cea6",
+      "bytes": 5146,
+      "sha256": "6203581b65f3247d3ffe76d4db8231c9568260caf887656083c70fc10018b02f",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/fungal-tower-severed.png": {
+      "git_blob": "18643918f892568fb1b82313e69cfcd2c0ff0e6f",
+      "bytes": 5080,
+      "sha256": "19fa43a6daf22ee74a457cb67cbcf33fa2153dce16cc1cf449f6641a1d6f804a",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native-growth.gif": {
+      "git_blob": "865214a8718447e0509f6e03a2618d9f34fff296",
+      "bytes": 272523,
+      "sha256": "f74176ad3a6a4ea2c7a2b8adc94ac9d8d4309c582db24ae75c33a25a6a6b3b61",
+      "width": 2048,
+      "height": 1056,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native-tick-0.png": {
+      "git_blob": "9532cd23bbc91ad0b0d2fbf4007f2c3e984b31e3",
+      "bytes": 10350,
+      "sha256": "aa47c1ca1b2b7e530d5c4452b3289cebbc5aae8a7770541e97db032d9bd1e55b",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native-tick-1024.png": {
+      "git_blob": "2aa85a460e4965fd833cd40342896c1f0f3fffca",
+      "bytes": 246495,
+      "sha256": "376dd7e1258818ca94abddbfc8383e9ae821e25b1378a3893ed932ad08ab99c0",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native-tick-256.png": {
+      "git_blob": "20a2de091e67a3c51cf11332519a819f20300813",
+      "bytes": 138540,
+      "sha256": "7ef0567cdfbadd236dfa18532dd2202f43233b523ef795a05de5395d8d69e287",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native-tick-64.png": {
+      "git_blob": "9274008fd62cd9a04be9737e477f82f44fb5034d",
+      "bytes": 74245,
+      "sha256": "9972187ab2012abbe613f05f25c89d2739f5c0f31d7ff6c3786c53fa726c7ae8",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native-tick-8192.png": {
+      "git_blob": "59c0d5db18cfb9baa7c5af3bcb911142ac67a98a",
+      "bytes": 309723,
+      "sha256": "ccb5add9081c431b0c659a042d5e52e52e56a892daa9b9b549c3d1fa22541025",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-native-landscapes.png": {
+      "git_blob": "54e8bb051545445293ef5005c5dda75217f8c9d4",
+      "bytes": 971536,
+      "sha256": "4226b28ea9384665f11e7779c5549ba7e7084ecc2dc31d2394144f0595e3ed8e",
+      "width": 2048,
+      "height": 3240,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native-growth.gif": {
+      "git_blob": "0ffc9c308e95e56bbc861388136075520e4b187e",
+      "bytes": 288212,
+      "sha256": "907e11854f58e981e9612a265d84ce256e100e88693bb4e13d59f71b3ffd13cc",
+      "width": 2048,
+      "height": 1056,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native-tick-0.png": {
+      "git_blob": "8acea54d2556fc5669ef1c7403ead026e584840e",
+      "bytes": 11461,
+      "sha256": "55b14224eaade31392c444863aecc253977037f1dc4d523cecd334cdc35b7902",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native-tick-1024.png": {
+      "git_blob": "9176a0589aa1584598230aa9d5883eadb4661bdf",
+      "bytes": 275713,
+      "sha256": "513dbaecbce70ff31e7e23bd514dff5275a209b03db5d767d31454e469fdf67b",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native-tick-256.png": {
+      "git_blob": "65633c4854684e7d41d5f5b06bc458d1836e31e6",
+      "bytes": 163364,
+      "sha256": "91065c3e28a8362d6bd7d541db1191b1574f2d39388dd5cfffb595401967205e",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native-tick-64.png": {
+      "git_blob": "c6e97817a06aaade9c7ccbe4ee249d3cc03cb76d",
+      "bytes": 87635,
+      "sha256": "dfbd64e50f8ade8a8850a23f112e028544d9bf23617f3b1c95ef8ac84a06b185",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native-tick-8192.png": {
+      "git_blob": "c031ac5001e32848dda3182ec38e037b71a193c8",
+      "bytes": 330193,
+      "sha256": "6be79fb3a3668555a5dba638e8959d30038231d95513160df699c9788eb0aa4f",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native-growth.gif": {
+      "git_blob": "49d0e8c3dc173c3678664ba7c44259687d4029c1",
+      "bytes": 252727,
+      "sha256": "57281d4afe67c80c2afd74f6862f4883b612c6979518a07116b0d77bee148f17",
+      "width": 1024,
+      "height": 1056,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native-tick-0.png": {
+      "git_blob": "63a7584421ed5860674af5cf6b1ac77bafe91417",
+      "bytes": 6356,
+      "sha256": "0df15711467ad60fd5f6a6bf47b2f7be9487e1fa88407f25e0610d038837aae9",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native-tick-1024.png": {
+      "git_blob": "82d7f221c22efe715e912833527d8d5f2d7edbfe",
+      "bytes": 252572,
+      "sha256": "447a7ed69d76df06d13d80c3619b5366081aa6cecdb3f01350e8384b1cb954a3",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native-tick-256.png": {
+      "git_blob": "579547f30c96d94c87ea6a1424c9c77b315fc0b6",
+      "bytes": 141716,
+      "sha256": "916db8fc301db141633e51bceb16de8b07c85a9b71278740fbae7cc7c23bc275",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native-tick-64.png": {
+      "git_blob": "da4ff05f41638b83188e88191c4e9cf91951a58b",
+      "bytes": 69234,
+      "sha256": "b3daa03c7404084ff5bdb490a3949945ca1fb4ecc453ee80f506a98a4d3ca55b",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native-tick-8192.png": {
+      "git_blob": "d9cf68d10fcd9c809366d12d6199d790bdb74d79",
+      "bytes": 290518,
+      "sha256": "5d6ebfbac2bc955681790fd43e5274bbdffb88980ef06067a67553669bae5a7f",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/myco-soil-2048.png": {
+      "git_blob": "42c3d192333d89f41d3c7373f7cac9f9ad26a6cf",
+      "bytes": 131551,
+      "sha256": "b8e03d9d723f8c9f0b42ee79e56e274af7a7772396935f86434860df2b5f6f18",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/myco-soil-512.png": {
+      "git_blob": "511fd11fc10bc2b479a67fa2c7bf0ba9f01a9f04",
+      "bytes": 8018,
+      "sha256": "892544224fa0f12422b72d1896645391c9cc821be3f8319c5282b54da5d0cff9",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/shelf-deadwood-left-tick4096.png": {
+      "git_blob": "55e7c3c341211a4016227c6ac4c94057796b18a6",
+      "bytes": 8476,
+      "sha256": "2475d52ae94f8be7de45873619c9339e40e28f2a5edcc6ba4563022c903116e0",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/shelf-deadwood-right-tick4096.png": {
+      "git_blob": "fc8db53b842c63c4dcdf9bfec106fbd90da85c55",
+      "bytes": 8607,
+      "sha256": "a4da0de6afdffcde5cf013559677c1d8abd4c1ce381ce3bf74b3a1fe25fb5734",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/variation/fungal-individual-variation.png": {
+      "git_blob": "200396c3fc94d882a2327246d81d26cd1e8a7a68",
+      "bytes": 311564,
+      "sha256": "54565fd3965c41b1f6297a677002d0a1742567a6296b368207d0ca4da22496c1",
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/variation/fungal-variation-181-tick4096.png": {
+      "git_blob": "36a047467b9ce3639bc89e6206f08db026cee222",
+      "bytes": 71158,
+      "sha256": "070dbf35eacea22ba35ec0e95385edbdf8a0877769b26b2b182e973fddc5a7b6",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/variation/fungal-variation-183-tick4096.png": {
+      "git_blob": "3572c2cb05324771d9ed4b2669865fc4b273de34",
+      "bytes": 92613,
+      "sha256": "967c90be6bdae2865d1a5dc4c444bd00d5c661a313f3471219ba54f26f0e0a97",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/variation/fungal-variation-185-tick4096.png": {
+      "git_blob": "59b1749de3ba604c9429d57a772114e14bddea0a",
+      "bytes": 115482,
+      "sha256": "459c28d5d1dd43a11088089f341b3726bb39141cc2d5f0da34e6a619b28be5e8",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/variation/fungal-variation-195-tick4096.png": {
+      "git_blob": "b123e80f18292a7b0927350c80614fb2c78d57ef",
+      "bytes": 40457,
+      "sha256": "7f84c921e1d22dcac599d4348ffffb587dfa2c269f285c5df4d07e06c18591bf",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect-regions.png": {
+      "git_blob": "f05f61caf4e10b0999733b7875b9df497bc3896a",
+      "bytes": 294178,
+      "sha256": "d170fdf08dd3340dcb43672857c7f5d0a13aa883c0041b7d481daa88cd198f8f",
+      "width": 2080,
+      "height": 1192,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/tick-000000.png": {
+      "git_blob": "24950f6a5b61619bc8ec95e462214006a23112eb",
+      "bytes": 30072,
+      "sha256": "71e389065b87700d116fb08884a295487d9bb1e908aabcbb828e2bdd9b54f77f",
+      "width": 8192,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/tick-1024.png": {
+      "git_blob": "78dfe0ced0f7869c00c4faea9a9fcedc07f692ca",
+      "bytes": 514775,
+      "sha256": "7d6a282bda9f6c551a25787fc4f3b0f2fb0cbe660cd50e6a1efa6e32b1ea6681",
+      "width": 8192,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/tick-16384.png": {
+      "git_blob": "2d65f15684b24c10dea95f31448f09e9ad5d0b5c",
+      "bytes": 878046,
+      "sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "width": 8192,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/tick-256.png": {
+      "git_blob": "fb1bf998b4bbcd920145200579de5e21490ec673",
+      "bytes": 331469,
+      "sha256": "9c90e0be597061d8decac8a493772d0e8c12d1972c1ebe5cd401cbe1602c6b87",
+      "width": 8192,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/tick-4096.png": {
+      "git_blob": "b83750368bd6ce8c115f2f8a6b3061d8c55e422a",
+      "bytes": 700942,
+      "sha256": "50f1eb99556504900ecbdb9343b765ed3d4d50acc6e4ffa46482eafb6fa4c0d5",
+      "width": 8192,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/tick-64.png": {
+      "git_blob": "1375f59d5205fd4234923525d1b738202c75a638",
+      "bytes": 175931,
+      "sha256": "4e6dc655d41823b32869033616a54aeba28fbf814a9a970a55c500c28493fc25",
+      "width": 8192,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/tick-8192.png": {
+      "git_blob": "245d744932b040b1f9854e28cafdc005a54243f8",
+      "bytes": 787155,
+      "sha256": "1435be4fec8457c6676606d5b354ebe69318bb64463bef404748a6f611f4f036",
+      "width": 8192,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/overview.png": {
+      "git_blob": "3c85143f1054104c34a1351bd23e1a3ad058578f",
+      "bytes": 270561,
+      "sha256": "30ca6bcad227e8da1f6c9cffe4c1cfc9990adb4402aa565a20bc29071b996265",
+      "width": 2080,
+      "height": 1008,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/recovery/tick-000000.png": {
+      "git_blob": "301b0dc687b1ffd09fc1c58d4faa8da45d0f439d",
+      "bytes": 2562,
+      "sha256": "60299ccf5baa7c06f1cc18c1fe4d66813bfdafebc4e8de038d623083465837e8",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/recovery/tick-1024.png": {
+      "git_blob": "0297b6398e251225868f71402c98e44785d88db9",
+      "bytes": 49950,
+      "sha256": "3641e1d7af2658f7c3a049a7c6b1cad3a72d272c4d029c6ed91081275f0d255c",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/recovery/tick-256.png": {
+      "git_blob": "65f357dd4db0c78b2ae2380ab458269e32328b3b",
+      "bytes": 32517,
+      "sha256": "999fdd6dac1ccefcb37c249af977b1b909c42116ebc414e1b72998092306af6d",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/recovery/tick-4096.png": {
+      "git_blob": "946706fbc5d78fa74fdc7d44ad3ebd9b16c02517",
+      "bytes": 78384,
+      "sha256": "5b28a80d4878761c5267203d7b48908d8e44e0469f96e6b43d0bd4e55c700226",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/recovery/tick-64.png": {
+      "git_blob": "b536b389fb384071450300d6628197863e6595d1",
+      "bytes": 20512,
+      "sha256": "4a736c79b5f8c7fad1b84c7c4156f0cca5fc4efa2899df74bada61177754d84d",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/recovery/tick-8192.png": {
+      "git_blob": "e6507da436a6ebeaf1a1da039dfe4b7ce45a2d0a",
+      "bytes": 97699,
+      "sha256": "499f483b4939265027fb9be529a1afc3761a770d26b922bd03ae7d303eccf581",
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/failed-short-window/megaflora002-megatransect-before.png": {
+      "git_blob": "e512c49f7be00c60e3fb032afcaf3ab7e77c46f5",
+      "bytes": 201591,
+      "sha256": "eba5c441045ed67a508ab81217764901960d9537b13f8be7f7c10392b7de059e",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-megatransect-before.png": {
+      "git_blob": "a2064208fe907dbb222d3731f13039c9e806b618",
+      "bytes": 201576,
+      "sha256": "79a9d9ccce2abc1a7b5b5d83a773ce282e42f00d08dff0ced1c877fe635ddbf9",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-megatransect.png": {
+      "git_blob": "1799b227d054bf1bbc15b583380274b3b340b354",
+      "bytes": 232059,
+      "sha256": "db9709180b578a182fb7f9ea1be00f427357f212f7eb096767e72bf500336c85",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-overgrown-cloister-before.png": {
+      "git_blob": "3bfe3b87232d6d36231931bb1cdb39c710d5fb53",
+      "bytes": 433553,
+      "sha256": "3175df6ff9933ae56fc107c88705b789109fbc6a7bf70c9977db595ebcdddc41",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-overgrown-cloister.png": {
+      "git_blob": "8daf7e46785cfb32925f1528ae93689a757160f2",
+      "bytes": 579179,
+      "sha256": "acb0957ff8965e015b61d399006fb60dce94f5f41b10f92ac656ad953dff854e",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-recovery-nursery-before.png": {
+      "git_blob": "c951e80ecfa4b1b31cecfe96b9f52d1c1afd2e97",
+      "bytes": 444947,
+      "sha256": "b93a3914082d95a5fa1882f42b85dc9cedab9dceb9aa724f1f9300a181e4c455",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-recovery-nursery.png": {
+      "git_blob": "ef7b77db5573d8646d52b26c8071e83625717087",
+      "bytes": 503043,
+      "sha256": "1eb994ea23337bb632bc1cae308d31f31fe9f8e4a49615a1dc85f69f475845c6",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-tree-sanctuary-before.png": {
+      "git_blob": "45a5dd4531877853a3b740834d9216c3cb9fe332",
+      "bytes": 234196,
+      "sha256": "f9bcb9c465c737bb01a37cfce304211698e993cdd417f9da3c29bc0a76868a99",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-tree-sanctuary.png": {
+      "git_blob": "0730cf7b39f5494e8d29267c77a4787917a98305",
+      "bytes": 286747,
+      "sha256": "d4e8866d8580676421cd869d851aa777e0b12ea3f079354674debedbd3c28221",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/principal-workbench-contact.png": {
+      "git_blob": "7e97731fac1a6bb32fa6deaa44bb58d0ab84facf",
+      "bytes": 523258,
+      "sha256": "f2e57a4d81b4051da677b33018a72d2fd249cf9d5d3f31e671153394a4fb2ebf",
+      "width": 1600,
+      "height": 1020,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-redwood-forest-before.png": {
+      "git_blob": "149ea23536320431b1408170f8d693adaa2b537e",
+      "bytes": 345871,
+      "sha256": "0693ec83ddf2a0cbacc88b8e9175be769474cb6ebdd000809bccf22f424bc07f",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-redwood-forest.png": {
+      "git_blob": "08f3546efef1337fc5799f6a8b1750d90738b000",
+      "bytes": 476127,
+      "sha256": "33c9fe3547b010e2476aa905ab2b4b0d29973c4ac973dc9acb40ef532e3d72bc",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-temperate-woodland-before.png": {
+      "git_blob": "2a30ad3e48e6fa9eac6ca0ee94c93a4bd5f2279a",
+      "bytes": 318529,
+      "sha256": "f158a83426781e49d92544ae5cf34b021d24726e2f158971ac58b52d3fe06337",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-temperate-woodland.png": {
+      "git_blob": "7b1173eaea12dd586f3e6ba7371a63253ed074c5",
+      "bytes": 388649,
+      "sha256": "9d67dda81af0256b2182b870094419bf4e608d56cfa4f939ad36b53b3dff172b",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-tropical-megaforest-before.png": {
+      "git_blob": "6704b877dc72af426ff7d50d0d928f1e3cecd642",
+      "bytes": 532100,
+      "sha256": "88424a18d9fca40ffb8ec9d369ecd0d06879c554871853794df4e23643517656",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-tropical-megaforest.png": {
+      "git_blob": "e6d5da7e2a702ccfe7e31e5479b40cf852baa96e",
+      "bytes": 722442,
+      "sha256": "d5a64fc7380281784c7c854447b84306639fa4d3ec3542b4419d8dc9b885d6b5",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/megaflora002-redwood-forest-before.png": {
+      "git_blob": "149ea23536320431b1408170f8d693adaa2b537e",
+      "bytes": 345871,
+      "sha256": "0693ec83ddf2a0cbacc88b8e9175be769474cb6ebdd000809bccf22f424bc07f",
+      "width": 1600,
+      "height": 900,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/woody-workbench-contact.png": {
+      "git_blob": "98cc336ea182e1ed54b991a9a8003812aa82c8e5",
+      "bytes": 561081,
+      "sha256": "13ce7a0a4b477249bd103ac89affa978f9e93fb180218f16fcbf17bf4b630682",
+      "width": 1640,
+      "height": 1580,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-growth.gif": {
+      "git_blob": "1d473936ea27684dedd1e0eeb13b0fad9aa0ffc9",
+      "bytes": 185602,
+      "sha256": "9341cf3fb6e66bbd4f6324f17d90c25753ce9111bfc22f906803264a811708fa",
+      "width": 512,
+      "height": 1056,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-native-32768.png": {
+      "git_blob": "61d9450aa7a2b2702df05baf9c4b569548318fdc",
+      "bytes": 68950,
+      "sha256": "9ef4b387aff1edd080018ba538744c14000ea3fca28efa1aca582204393efa35",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-stage-0.png": {
+      "git_blob": "a7ef9a0124626360c8657a9c739b388c2bd5c6cb",
+      "bytes": 2957,
+      "sha256": "0f5550bccbd0403fb35f062343f28f03c0a8121836d8ed890a861f9312397744",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-stage-128.png": {
+      "git_blob": "e29d3a1197370ce787c6fae09fdee8434f08b06f",
+      "bytes": 15164,
+      "sha256": "95991535e617015e8a129cdbb3d57379e2a7a6bb91faf6c67fe4102f5c145dd2",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-stage-2048.png": {
+      "git_blob": "424f8dc2a576eead6d4fd7aad41b5f303d053862",
+      "bytes": 47487,
+      "sha256": "c119f902f7dcbdfe81745e803ab31da491404b483fc20743bfb69e586cc1709c",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-stage-32768.png": {
+      "git_blob": "61d9450aa7a2b2702df05baf9c4b569548318fdc",
+      "bytes": 68950,
+      "sha256": "9ef4b387aff1edd080018ba538744c14000ea3fca28efa1aca582204393efa35",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-stage-4096.png": {
+      "git_blob": "106bfbdc99a1e90371a2776f07e853eb3754a0f9",
+      "bytes": 55723,
+      "sha256": "543cf79dc48ca2998d2c90422125d2c9c008dc376d953b39b5c4e5a98c932ebd",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-stage-512.png": {
+      "git_blob": "0143bf81ae78280bd057fec2904d6632c160417a",
+      "bytes": 22709,
+      "sha256": "a017e8ff699c71e3067704fbd9d6ae8200fa716f2a1dd36056dbb677731b7bac",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/banyan-tree-stage-8192.png": {
+      "git_blob": "5acd0776b327e67d05f0913e17dc04fc86534f95",
+      "bytes": 67464,
+      "sha256": "4d9da5b30ec6cd133d4b91c784620893b4bf8f104297f16d4f8fb0ac00b9ce4a",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/blue-conifer-native-32768.png": {
+      "git_blob": "47e9f8918abe10154f2a2762d72c67faea08ecd3",
+      "bytes": 26182,
+      "sha256": "694050b0a3f809f8333fe5322c975aaf26e50c24d961c0f59518736219d04616",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/blue-conifer-predecessor-4096.png": {
+      "git_blob": "f51835e053f56cb7f213282da31bf65493724442",
+      "bytes": 14501,
+      "sha256": "395e9e137d3d229b1b77f378d8a1e4318b2942716b4f73857207d9f39084adcd",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/blue-conifer-successor-4096.png": {
+      "git_blob": "adea660647235dfac4a68a0e06f02028e0c7ace5",
+      "bytes": 23925,
+      "sha256": "fe1881fa56533dc04979f0313de3948967d922c60a9905d0f66146faccc91695",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-acid-spill-tick1024.png": {
+      "git_blob": "01ca62aa16c27df6d26ef50f82100e0a449b0cb3",
+      "bytes": 29266,
+      "sha256": "de9fafd1f6efffb23dfec040b13b892445dd02d97290eace2bd5c8818f71ab10",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-crown-fire-tick1024.png": {
+      "git_blob": "6a2d8b2ec743cfa5468abf794b662f160cd67102",
+      "bytes": 14422,
+      "sha256": "c55ece78fdee41facd9b4c5361a72cc5684ec74f9bb581693fea7533695fe689",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-isolated-reserve-control-tick1024.png": {
+      "git_blob": "33c123ba4b994bfc8396938fbed9f83ff001d306",
+      "bytes": 9725,
+      "sha256": "994e9cfe11a2e3370853755371efa87d0dfcf31f065793c0e5b442c7851b969c",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-isolated-reserve-fire-tick1024.png": {
+      "git_blob": "0a93931845b9e30e3af1c565c58ace483822a178",
+      "bytes": 16761,
+      "sha256": "1f7d191a452917844f373af6a50e259b05626b79bcaed8d34bf96d7dfd4fe098",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-mature-hazard-base.png": {
+      "git_blob": "19779ba46764e20d7e14d56836fca34d85db726e",
+      "bytes": 34016,
+      "sha256": "8d11c8baa31190e73d8aea12fff4fd3cae711069b0121f609c501e27c9e68742",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-native-32768.png": {
+      "git_blob": "19779ba46764e20d7e14d56836fca34d85db726e",
+      "bytes": 34016,
+      "sha256": "8d11c8baa31190e73d8aea12fff4fd3cae711069b0121f609c501e27c9e68742",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-predecessor-4096.png": {
+      "git_blob": "a1823b9ff923da153a4769ed2a619ef49087ecad",
+      "bytes": 11662,
+      "sha256": "596d4dedb981ac803688237b21938be207304096e31e0d1e1f171c93b16973a4",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-regrowth.png": {
+      "git_blob": "bcc1a42e7b6730f0b6fa38f7ef7f794fbe7e45bb",
+      "bytes": 10308,
+      "sha256": "181541bdb2c5679da463aaa04ad31e70bd5054f79ac85b46b901107e2ed8a505",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-severed.png": {
+      "git_blob": "c6d9822ec8cdc64a676b0de9953ed87627ed4500",
+      "bytes": 10253,
+      "sha256": "313704a032b7a7270f162e744b8dd35da00f7dc04d1ebf43f17bddfe00f775cf",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-successor-4096.png": {
+      "git_blob": "85648a9098a6b4cf75ca8cedca27e7ad4e9383f8",
+      "bytes": 23425,
+      "sha256": "80d73f018d8423fe264e429b098a784a06bee0031c7c27a12ec1fa93bbf9b344",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-variation-center.png": {
+      "git_blob": "ce23dc05c58471c88ac805cbdc7c81b658e38d9d",
+      "bytes": 37855,
+      "sha256": "429947302003df6b02a209fc8db2e3563c0dc7e6b1104c5122d27fd3e56e8a0b",
+      "width": 384,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-variation-left.png": {
+      "git_blob": "82287efe8ffcdd4a87607fd06e45ea370a96cf54",
+      "bytes": 35757,
+      "sha256": "8c2f0f3f2ecb2be68b3e705e235e7830d234bd0858b2b4f58616f5c578646259",
+      "width": 384,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/broad-oak-variation-right.png": {
+      "git_blob": "dbf8592b6d7d2e7dd28e7c1e02b914c3328452a3",
+      "bytes": 40436,
+      "sha256": "a316ae68ea4b7534e2c3218eb1380dd51c8368469897e0fc4fd1e7f04d125ee1",
+      "width": 384,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/drywood-tree-native-32768.png": {
+      "git_blob": "510d6f93051b7cd3547d34cab5d43ec757cde37d",
+      "bytes": 13044,
+      "sha256": "e612a8283b024703a37080c49a4de093b877c13fec6d0f5d8472391b72e7aef2",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/drywood-tree-predecessor-4096.png": {
+      "git_blob": "9e6dfc94a43e3e7c12158b32f4e09871c3078688",
+      "bytes": 3641,
+      "sha256": "58aa48e7091a8d74f8210dc7bf52f851912bf79cba5c395de83f5b64a85e6aba",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/drywood-tree-successor-4096.png": {
+      "git_blob": "510d6f93051b7cd3547d34cab5d43ec757cde37d",
+      "bytes": 13044,
+      "sha256": "e612a8283b024703a37080c49a4de093b877c13fec6d0f5d8472391b72e7aef2",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-growth.gif": {
+      "git_blob": "7c2d4164e7690d82aa8596d44ed08ce2a7fa7679",
+      "bytes": 166327,
+      "sha256": "6ceb7758541365d5bfe18770464ba95092137de8cbf9742cadb804156337a4d9",
+      "width": 512,
+      "height": 1056,
+      "format": "GIF"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-native-32768.png": {
+      "git_blob": "834af8b42283f2eabdd43c89f90ab80e3954e758",
+      "bytes": 102534,
+      "sha256": "1750f2c584d74d6caf5b3baa8565a56190bcbfb50cd6e944d72ce0ce9b78e2a8",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-stage-0.png": {
+      "git_blob": "abdf4f4651cf01596af39a05f48bbc29b983ef69",
+      "bytes": 2952,
+      "sha256": "77699efb5f996742b8b227954e870c1e3d45c0ad13f70d80374b602f71bbf374",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-stage-128.png": {
+      "git_blob": "20cc4fc019523c3484fd3bbea049028084dbaaeb",
+      "bytes": 10164,
+      "sha256": "4193de3ada8f64dd7367a739444798889d12aeb3b8c162e0466e01a9b1547716",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-stage-2048.png": {
+      "git_blob": "418303dded8d788b0528f21935fa3eff481b8d40",
+      "bytes": 21816,
+      "sha256": "fc221726fcc9d2b886c32dfb1f2afcb3bc3a4211f1a7fbf04d6542dc1ebc3a92",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-stage-32768.png": {
+      "git_blob": "834af8b42283f2eabdd43c89f90ab80e3954e758",
+      "bytes": 102534,
+      "sha256": "1750f2c584d74d6caf5b3baa8565a56190bcbfb50cd6e944d72ce0ce9b78e2a8",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-stage-4096.png": {
+      "git_blob": "d58d6582f2948e70d14092bb7a5406b5aec1c96e",
+      "bytes": 32622,
+      "sha256": "3c402f501620099da2968aed320843a9270077fcbf40b90e72a7fd3ceb32ceba",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-stage-512.png": {
+      "git_blob": "58b036e9d409e164a06063f7a2ba05eb9e50818d",
+      "bytes": 12343,
+      "sha256": "a9e56dcfa4567cfdaf3974b575239bd5c6c85dcad5cd9cfb359d2b762fb2a7bc",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/giant-redwood-stage-8192.png": {
+      "git_blob": "108325ccbcfd5ded94d69be657215f718e7ea597",
+      "bytes": 47735,
+      "sha256": "bd2df2b77c82e5a2ab43dee8851663061d621359a3cc059e6273a2f2f3bfa22d",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/history/rejected-crowded-woodland.png": {
+      "git_blob": "80765e26689a22ad26f11cca85079d04c6cf97b8",
+      "bytes": 77645,
+      "sha256": "b3ea8a1946a4f86311cba9d4d34fb79eacbd11d0367bc854a3e1d0ecb8a5a6d9",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/history/union3-acid-48-parcels.png": {
+      "git_blob": "0a7864c8ca1a4b2aa9423a478e2688f14fc96e91",
+      "bytes": 40328,
+      "sha256": "b2a21c96c5a571fedc8232770efe72867d37fcb9a16b41221790b5ca4d3c51ac",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/history/union3-control.png": {
+      "git_blob": "a6d745c06f7fc41a2b7c21552992bb6ed106870f",
+      "bytes": 54363,
+      "sha256": "733a942bfcc5df6ed00cc8d3af0bf62b33b3ff5242df441c6ac7adc4fc95722a",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/history/union3-unprotected-fire.png": {
+      "git_blob": "3d7e5f980dcd2ea77a0ed3e95ddcb990d2b8f801",
+      "bytes": 24132,
+      "sha256": "1f93f27d523b3266a76d7c93004fcffcf5e9c5c2381533fd60f683ff77d53192",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-0.png": {
+      "git_blob": "d2a0b8d895bdfb76cfbf8f6b59086ad2088f6b07",
+      "bytes": 9263,
+      "sha256": "526179f4074d069d1ff087d0062eec2e11ce0c15377dc503fa216f6e60980d5c",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-1024.png": {
+      "git_blob": "b61f4425eb34e74c8522e3c528477224622535a6",
+      "bytes": 154506,
+      "sha256": "35e14204ce80a4e2b953a0a7c2291a7070e87f6580b441d42d26b6ffd806601e",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-16384.png": {
+      "git_blob": "1b13e9992d152ccc43f381df5bc8c83c70023c0c",
+      "bytes": 582455,
+      "sha256": "52d431d5788c93521a2f0d21b11b2fb3c876cd87e5136e73f12519e8a66031ce",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-256.png": {
+      "git_blob": "029e1fcec1b481e3689f6e6f464fad42e942b8ab",
+      "bytes": 122857,
+      "sha256": "1242d06721601f51b45f058366274f5eaeab17658df4e236febcc8f3048d6024",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-32768.png": {
+      "git_blob": "f5868990c26539cf6049e187f081b40ceef2afea",
+      "bytes": 633698,
+      "sha256": "727c57140f7e6733e8e6b949be01eb324133801278a6f8d0b0790959f036edb6",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-4096.png": {
+      "git_blob": "56a2e65eaf1580bd5b73fe61578427c5ae3417de",
+      "bytes": 283599,
+      "sha256": "b4649b47b3d33b5bc1a59a7191c34e09d0777a2beae86b1cddc0854cee9deaed",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-64.png": {
+      "git_blob": "2c08d73a27c0081b5e5c03ee6f0cba43955bb4e0",
+      "bytes": 82566,
+      "sha256": "3dab5f3bda9a9175365fb76a03d4b268297e05343954c4314d65778696c5b98d",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/tick-8192.png": {
+      "git_blob": "75e8bbcedc4217debd7a271748cc1d0a14a0dea2",
+      "bytes": 393190,
+      "sha256": "56ce7c209344e3a77186099ad3184bec932ea05c649696e2897168d258196ef3",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/tick-0.png": {
+      "git_blob": "8a97d5a28cef133896e3004ec1b7345a9084b583",
+      "bytes": 4996,
+      "sha256": "64539211ad803ada6bf18ce2e230a475fe7d5a9c54bbb0464437ec25ddf66eac",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/tick-1024.png": {
+      "git_blob": "5dcf82f120a968921d94d3546f315fabca9dd856",
+      "bytes": 95145,
+      "sha256": "bcd6f9bf23a39cdf5a249f4f976983bae2839cec6832ce0a78983a653bd517b8",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/tick-16384.png": {
+      "git_blob": "b34c772878ad281d7316b5957b354d069bfa338d",
+      "bytes": 204383,
+      "sha256": "8f62e134acbf8723060b23fb4838a1579020e31bef72f2e8da000f805599eb7e",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/tick-256.png": {
+      "git_blob": "6d7c4d687c3ae52e3c766d47de3541965a39fbec",
+      "bytes": 65099,
+      "sha256": "6822383168dee6168497ad8c964d30acdbc0b3a64bf8d35e41ac5f681f07611a",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/tick-4096.png": {
+      "git_blob": "959682233cb4602c2c192f387a0857c55274c75d",
+      "bytes": 155090,
+      "sha256": "4074866df6bdd7db6b656e1da1b60094ed4830937fb2656d195f2b0247a836ea",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/tick-64.png": {
+      "git_blob": "868d8234ceabb970199b9055c75eb8658528995b",
+      "bytes": 48133,
+      "sha256": "015424a48e94d694a73a762daf8b9e589f6be491fa1a5cd7bc829d0607c14923",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/tick-8192.png": {
+      "git_blob": "ca20b6d1171ec98a1ddd8630589c657753d00442",
+      "bytes": 203552,
+      "sha256": "a3fba094780721156e7b6710bdb8c96182df9c7e7e8f78c6aea2e5a8cf35dd82",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-0.png": {
+      "git_blob": "ba0337c18c18e162d58210fe6c11dd858732ac31",
+      "bytes": 4768,
+      "sha256": "17cc8c6cf16099ca219fc692b88a373046564ce258599b631dda52e53af24761",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-1024.png": {
+      "git_blob": "1584005d78f40a4f5d4a58ae318006b45a56d3bf",
+      "bytes": 72754,
+      "sha256": "535df39225509d1ed4b25d566378bb58586039c523dd31b6bd0ab911c745f635",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-16384.png": {
+      "git_blob": "5ebfa91e41dcfc275538c0759aa5acfc73ca600e",
+      "bytes": 195147,
+      "sha256": "d7fe97cf9b915c6daf4feacbc1fbee33f6f477bda2576297c3755df68bb7ed61",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-256.png": {
+      "git_blob": "31ca7dce3758425ad6198a28c695251f7f2a4611",
+      "bytes": 57529,
+      "sha256": "b4105789172ddafa110051d04f5682b32c1550df5fdd417f0d482e05f5a04587",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-32768.png": {
+      "git_blob": "8a46c2c4ceb667ba86377cee85951c9a44d56c69",
+      "bytes": 235690,
+      "sha256": "3ce8598290d3a353fce3533c4947604995b12321bfceb4d73bb3ca27d672d5dc",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-4096.png": {
+      "git_blob": "d55662f068ce72adc7a091505861ebc02bf32d8f",
+      "bytes": 109940,
+      "sha256": "9159d01b86825eb0725ef1bac1418d8ada40fba79d8959faa7364ee0cf7a3ae8",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-64.png": {
+      "git_blob": "d29dd66481ca96b73bf4038c4a626aa25700bb1e",
+      "bytes": 30712,
+      "sha256": "5bfe0705c174bead36dfeace71d01130a54145128e57b1c81562f255ba09626a",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/tick-8192.png": {
+      "git_blob": "42d6eb2cf81f28dcf8884b48ad41c3c238649ecc",
+      "bytes": 137765,
+      "sha256": "2afa6d9b9dfa972cd824b46ecef155f22ac6f47d0ad83fea614a642dee903c25",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/tick-0.png": {
+      "git_blob": "2b1f726f2a35bfe2c97cc26441ccb8c476102dd6",
+      "bytes": 9403,
+      "sha256": "69644afb886cf1ea6424dae8da145fc0a866ed5a9cb227fb470354cb2549a2c3",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/tick-1024.png": {
+      "git_blob": "0c4f638998e98ea7c33522a6e029010cb6da7cf2",
+      "bytes": 304288,
+      "sha256": "f28ba5676fcb4db18c1caa25b205410db31d81e04abdbd8a539af7010a311b39",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/tick-16384.png": {
+      "git_blob": "af6f3f8943673e8bb5ec879b1df8db65fce2b6b7",
+      "bytes": 530206,
+      "sha256": "d9dadb689700ca1c0a429f5d1e82fa08b195a9267e5a778f07d4821949959e6d",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/tick-256.png": {
+      "git_blob": "461f7c299a7c53e315db9851a6fd0c60a6fe1fb0",
+      "bytes": 177528,
+      "sha256": "d2fabc0db2cbcf6c487a486714e2d051a4aae9467994b266545aa4383feea220",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/tick-4096.png": {
+      "git_blob": "49b315a32e2adbe62e2f007bd8020749159b36e7",
+      "bytes": 416147,
+      "sha256": "8ed3128fa1b512bc7997d8762ab9c955d6be40540bf416363772fee3078a068f",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/tick-64.png": {
+      "git_blob": "5fff09cb4eda75886eeedc2719ba416b4d3f3a48",
+      "bytes": 91096,
+      "sha256": "8956a42b3973959cd373d7a7072d48803fe84f78aeab2d42801b27ef8617603b",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/tick-8192.png": {
+      "git_blob": "b1a49ba93a9c784cdf271b2c47ad5abe9ee3217a",
+      "bytes": 472219,
+      "sha256": "975b25753a4fab3c28696d151a9b7ffa861d7e285eeb0d240bc25397f11be24e",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/woody-landscape-contact.png": {
+      "git_blob": "057dc72eed104e025594fccfe9259ed9181a6e15",
+      "bytes": 526096,
+      "sha256": "61db520e8fa344e80a75390294a05020c342cf0b216b21c3b70fb04842c3a129",
+      "width": 2048,
+      "height": 1156,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/lattice-tree-native-32768.png": {
+      "git_blob": "2c64ecbd1a8eaa5b752558c8003279c17cee6c1b",
+      "bytes": 35326,
+      "sha256": "17b87f4178b43a52fda61de921ecb85ba3fc88be591b2e10aae93fc7664eab16",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/lattice-tree-predecessor-4096.png": {
+      "git_blob": "a4621e170e5a081c5a1491628f02256b96054b78",
+      "bytes": 7315,
+      "sha256": "5ccae0106297a3e73dc3774009806d8fb05d84018ec58a9a6f615a495613b5d4",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/lattice-tree-successor-4096.png": {
+      "git_blob": "3182b7aa1b06deaedff474bbe4fd14b382336135",
+      "bytes": 27817,
+      "sha256": "72f53da3694cb552265f0b06f2bbcffedeff84da683a28c5c70621b79c8f9c52",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/mangrove-tree-native-32768.png": {
+      "git_blob": "234257d2c351bbded0dc838a811d796ee7843942",
+      "bytes": 44122,
+      "sha256": "ae393d7a261e2a535649ae3ec2a927bdf70e7f87eaac515d9253e4350d556b9d",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/mangrove-tree-predecessor-4096.png": {
+      "git_blob": "58f61a7944ee1edd16de4a6983755cf746ba55e9",
+      "bytes": 12651,
+      "sha256": "3ad98275649d7ae27d01ffa10dcba3020484fb59b787e81efe01e1017a02f350",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/mangrove-tree-successor-4096.png": {
+      "git_blob": "b979499827361d8290d34cb84c67ca199075d9bd",
+      "bytes": 42373,
+      "sha256": "ed868d21b09784a1fe9e91ab8c126345230b39b165640f9532ded1792435c3c8",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/control/tick-0.png": {
+      "git_blob": "515c0bbf87f5ef5bf2b0bfa7a2e0d1b6cb85d468",
+      "bytes": 9339,
+      "sha256": "27a59931c798587e5a45cee8e66b753264ffff0c79104de6c0834230d2c8e86e",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/control/tick-16384.png": {
+      "git_blob": "1b13e9992d152ccc43f381df5bc8c83c70023c0c",
+      "bytes": 582455,
+      "sha256": "52d431d5788c93521a2f0d21b11b2fb3c876cd87e5136e73f12519e8a66031ce",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/control/tick-32768.png": {
+      "git_blob": "f5868990c26539cf6049e187f081b40ceef2afea",
+      "bytes": 633698,
+      "sha256": "727c57140f7e6733e8e6b949be01eb324133801278a6f8d0b0790959f036edb6",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/control/tick-4096.png": {
+      "git_blob": "f754bdc2acd9c569e60a6847de3497418c939b73",
+      "bytes": 287579,
+      "sha256": "1cd662ec2f41e2168f39261c1e294fd9c20caa9e9ab560655025b7560c190478",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/control/tick-8192.png": {
+      "git_blob": "7dd71517b40e64e9cce9d635fdbb11d7c169d9ef",
+      "bytes": 398411,
+      "sha256": "f333a1007d6f0391b7713205986a9ddea393c7f34c65fb2665cae9cdc255a038",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/enriched/tick-0.png": {
+      "git_blob": "15ebcb38fe6cdf8612e857ad1ad98e9440639ff5",
+      "bytes": 11735,
+      "sha256": "27ade806f1d3805b18708b1a29c3bd7dc494073a1693329e9b25146e5c798b02",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/enriched/tick-16384.png": {
+      "git_blob": "094e4dbd218c4f6f48f76a035c69dfcae3c5925d",
+      "bytes": 548591,
+      "sha256": "57510f73772a84e2444083c14171ad5c06fd5a2b28063a4ad979bb17b8b4c2b6",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/enriched/tick-32768.png": {
+      "git_blob": "9fb179b9df3ac504e9a0cbfa8721ccb83193e3c1",
+      "bytes": 618910,
+      "sha256": "d70d704885fc25ee055d14ce8ede6f23ae0ba54d8d2197aef002f9b1227b8685",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/enriched/tick-4096.png": {
+      "git_blob": "53ed63906f370961296e3fd029e9589acea6a693",
+      "bytes": 293082,
+      "sha256": "ac56a51267b8e8d8472da635c12b8299cf73015e034b593642de6fbe5f69955c",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/enriched/tick-8192.png": {
+      "git_blob": "dc568c2f5400e4d6dc10076528ec2590034bf0fc",
+      "bytes": 395126,
+      "sha256": "2e31da60896b6fae49990632f748aacce7305825035b58a2bedf369401693b8e",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/reserve-comparison.png": {
+      "git_blob": "3a97bfb585610adf2a8f86b6ecb4c353d10e18df",
+      "bytes": 406423,
+      "sha256": "528d06e22cc65be107fb9ea974729791854c5798089eb9b00830280d382c8130",
+      "width": 1024,
+      "height": 1136,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/reserve/reserve-stages.png": {
+      "git_blob": "cb34fce73e768cd4f2fcfba03698cc17b338c6b8",
+      "bytes": 171560,
+      "sha256": "291418cf78fc9e73e2cf044eb6f1a28eb2bbb218a81e0e5b26d73325214e9d07",
+      "width": 1536,
+      "height": 620,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/spire-tree-native-32768.png": {
+      "git_blob": "cd2dafdd72797d738ce7f18eea60d2e513f3e427",
+      "bytes": 65946,
+      "sha256": "ff71d40906ef9c48fbb04040f45ac244fb7ea2af139d89b4c5aa0bdb35d744c7",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/spire-tree-predecessor-4096.png": {
+      "git_blob": "503339c7d8cf20511072d6c7765606ec0ea3edcd",
+      "bytes": 13447,
+      "sha256": "e688011c99d10ad8b702552e084d27d519ba3816a53df0d633a05e3b3157ec7d",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/spire-tree-successor-4096.png": {
+      "git_blob": "52f0949bae4797edca9a969fcfa44433992c7297",
+      "bytes": 26499,
+      "sha256": "4f24de0c89f2ada1ccd67c4074d5d3d5ce90499005c7ff5c2436a31b337eaf4d",
+      "width": 256,
+      "height": 768,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/umbrella-acacia-native-32768.png": {
+      "git_blob": "3babc3f054412e1d3b4a13e09126d473de9cc4b2",
+      "bytes": 25973,
+      "sha256": "047b02d8769ea292f8987b20682a7183c0ba85928f90a78d9428b52833c67d19",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/weeping-willow-native-32768.png": {
+      "git_blob": "4a0f5ad3dc69d667c5ee70c46ff96130b8fe60ae",
+      "bytes": 38815,
+      "sha256": "10815990c2c62be25d9270f2a6fc7df9387fa17299de6c888e827d69aaf9ca44",
+      "width": 512,
+      "height": 1024,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-canopy-refinement.png": {
+      "git_blob": "b40fd41ad419428b78c53d0a43cc7da4481cae7b",
+      "bytes": 143421,
+      "sha256": "93beb0b942f6ebb6dbbdb7359a25b253cb9dd1e0a17adf6e85cc4f90702e33c0",
+      "width": 1120,
+      "height": 1150,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-development-union6.png": {
+      "git_blob": "c8e207b57eca729aca553504451ceba7fdb44cd2",
+      "bytes": 198448,
+      "sha256": "bc6f59b2e1473831d0284fa21391f1ed2cc981326c6a23f7db5bc8e52b743dba",
+      "width": 1536,
+      "height": 1054,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-established-atlas.png": {
+      "git_blob": "3cc50eca26fc8a6be6028b68c0889158c99223d3",
+      "bytes": 232786,
+      "sha256": "26aaaa5b76cb78575126ef20ce730be5b1400276fbe65f9cd237bca880f52efb",
+      "width": 1536,
+      "height": 840,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-hazard-comparison.png": {
+      "git_blob": "d7f3d80c0bb357503c8fd573362a7ce4009984ed",
+      "bytes": 63337,
+      "sha256": "af670090062d924de433db3a69272bdb6a1447aeb23a4c7831b6be1b0f364e58",
+      "width": 768,
+      "height": 806,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-individual-variation.png": {
+      "git_blob": "067088ed92bfe5aebddc24c35d5e2420d57356b9",
+      "bytes": 120478,
+      "sha256": "287f15ebe8d99c087a6acfc511ab457b870de98547e74bc3afd7a27012f3fd39",
+      "width": 1152,
+      "height": 844,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-new-family-atlas.png": {
+      "git_blob": "ae57005a60e326a62bb9fa046601a6ab8ce1ff67",
+      "bytes": 258750,
+      "sha256": "2457d9fb03b4b1840d444be0e2ceb0293d33c4741e62dee0b33a6a75e81fb103",
+      "width": 2048,
+      "height": 1096,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-predecessor-comparison.png": {
+      "git_blob": "5e0c6be6cdf820c8e65a2bcda9c918aedbed71d0",
+      "bytes": 244434,
+      "sha256": "4afae735fa45a4272e6239bf294b54e53201fca40021d7ee25fbd29cceaddb0a",
+      "width": 1536,
+      "height": 1696,
+      "format": "PNG"
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/woody-root-cross-sections.png": {
+      "git_blob": "d4ab136d6eec9e0381d67fa8c6ed7929b66df39c",
+      "bytes": 84034,
+      "sha256": "e0a6f7f50b08528b7e439bdbf4fccf9c0bcbb5b380371596e4f3e56bdb8e6a74",
+      "width": 1536,
+      "height": 274,
+      "format": "PNG"
+    }
+  }
+}

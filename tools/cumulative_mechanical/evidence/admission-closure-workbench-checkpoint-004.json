@@ -1,0 +1,327 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "date_utc": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "scope": "Existing dedicated graphical combined authoring and fresh-process Save/reopen function on Linux. Not full Windows, extracted evaluator or physical owner acceptance.",
+  "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+  "tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+  "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+  "native_build_tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+  "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+  "native_manifest_sha256": "da0d42b02c6bbd0b581d0fc979836db775e709f8aef718414f9920098528a193",
+  "strict_runtime_binding_checkpoint": "admission-closure-workbench-checkpoint-003.json",
+  "strict_runtime_binding_checkpoint_sha256": "f3d8413c481f726d6c6c5928bdde388565e5e869c0f0a4cc4050111710ddca10",
+  "generator_binary": {
+    "path": "godot/tools/gentek_reciprocal",
+    "sha256": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206",
+    "bytes": 1554128,
+    "identity": "Materialized exact committed LFS object, independently verified SHA/size before execution."
+  },
+  "execution": {
+    "function": "tools/ci/run_workbench_qualification.py::combined_authoring",
+    "original_case_deadline_seconds": 1800,
+    "unchanged_fixture": "godot/tests/test_workbench_combined_authoring.gd",
+    "fixture_sha256": "b41b6141b70a66e1a510edc765b25bbd38cd0d1f93f5426f3314bef83f91ac60",
+    "driver_sha256": "6b095352f1897f5adf04efae00ea62ff113e84ff75511edd3c9ba93faf44c523",
+    "whole_workflow_seconds": 177.604,
+    "strict_engine_diagnostics": "Original run_godot_regressions.case_diagnostic_error applied after original dedicated runner checks.",
+    "display": "X11",
+    "renderer": "Compatibility / Mesa llvmpipe software",
+    "cases": [
+      {
+        "label": "fresh-native-combined-workers-1-author",
+        "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+        "tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+        "seconds": 63.968511432000014,
+        "exit_code": 0,
+        "natural_completion": true,
+        "status": "passed",
+        "log_sha256": "8ec791da334c9a36ca9c271b2509a6ca1fe88312cb9fb2e01f93ec5cab194972",
+        "checks": 208,
+        "author_complete": true,
+        "reopen_complete": false,
+        "profile_count": 17,
+        "map_side": 512,
+        "prepared_sha256": "59d793f0e9c47479936385697ec67060294f5492eab6530382bb9f128b940c9d",
+        "phases": {
+          "agent": true,
+          "agent_undo_saved": true,
+          "continued_authoring": false,
+          "discovery": true,
+          "generation": true,
+          "human_after_agent": true,
+          "late_response": true,
+          "leases": true,
+          "manual": true,
+          "provider_fixture": true,
+          "reopen": false,
+          "save": true,
+          "simulation_equipment": true,
+          "stop": true
+        },
+        "provider_qualification": "deterministic completion fixture; separate transport suite; no inference",
+        "screenshots": [
+          {
+            "filename": "combined-agent-and-paint.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "9cdc3409e3eebd99fe8c55b55982afb19e041cc769d4243e52427d191c643437"
+          },
+          {
+            "filename": "combined-authored-saved.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "0768ab094d284e749b646130795edb68052d02a2f639b73984e7cb33b8618c25"
+          },
+          {
+            "filename": "combined-equipment-simulation.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "15c5441a227cf06f0f09a1b7b89968603f0bdb1d88c1ae851b6ff19ca7baa550"
+          },
+          {
+            "filename": "combined-generator-preview.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "21a93b4a8b0779859fc76756a672f62f9d90c7d925b9c2eecc535d0f0cd91354"
+          },
+          {
+            "filename": "combined-generator-profiles.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "262aa8ce14fab957e5c67aab570225611f24902a71fc3cab8c6238d16db05693"
+          }
+        ],
+        "source_identity_sha256": "1c0dc2cab12b3fa6b6a93101be6beac5b6a97d15fcd1886e5d47bbbf88307eb5",
+        "source_native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+        "workers_observed": 1,
+        "native_tick_before": 0,
+        "native_tick_after": 11,
+        "same_frame_continuation": {
+          "mode": "source-default",
+          "claim": "configuration-only",
+          "before_after_equal": true,
+          "enabled": false
+        }
+      },
+      {
+        "label": "fresh-native-combined-workers-1-reopen",
+        "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+        "tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+        "seconds": 33.12549147300069,
+        "exit_code": 0,
+        "natural_completion": true,
+        "status": "passed",
+        "log_sha256": "0ac9b11c10b03457cd4fee7591be5bcad07800016e11e75279d1603bc41fa408",
+        "checks": 64,
+        "author_complete": false,
+        "reopen_complete": true,
+        "profile_count": 17,
+        "map_side": 512,
+        "prepared_sha256": "59d793f0e9c47479936385697ec67060294f5492eab6530382bb9f128b940c9d",
+        "phases": {
+          "agent": false,
+          "agent_undo_saved": false,
+          "continued_authoring": true,
+          "discovery": true,
+          "generation": false,
+          "human_after_agent": false,
+          "late_response": false,
+          "leases": false,
+          "manual": false,
+          "provider_fixture": false,
+          "reopen": true,
+          "save": false,
+          "simulation_equipment": false,
+          "stop": false
+        },
+        "provider_qualification": "deterministic completion fixture; separate transport suite; no inference",
+        "screenshots": [
+          {
+            "filename": "combined-generator-profiles.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "262aa8ce14fab957e5c67aab570225611f24902a71fc3cab8c6238d16db05693"
+          },
+          {
+            "filename": "combined-reopened-and-continued.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "096c9abfd78c565973600df464c437f30fbc6c83eacc577665721e6d9fc684a3"
+          }
+        ],
+        "source_identity_sha256": "1c0dc2cab12b3fa6b6a93101be6beac5b6a97d15fcd1886e5d47bbbf88307eb5",
+        "source_native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+        "workers_observed": null,
+        "native_tick_before": null,
+        "native_tick_after": null,
+        "same_frame_continuation": {
+          "mode": "source-default",
+          "claim": "configuration-only",
+          "before_after_equal": true,
+          "enabled": false
+        }
+      },
+      {
+        "label": "fresh-native-combined-workers-4-author",
+        "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+        "tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+        "seconds": 46.11807154899998,
+        "exit_code": 0,
+        "natural_completion": true,
+        "status": "passed",
+        "log_sha256": "2f9e5e94d2589e241bb0efc788ec9621bd035fe7a30ab4cd385d011c0370ab25",
+        "checks": 208,
+        "author_complete": true,
+        "reopen_complete": false,
+        "profile_count": 17,
+        "map_side": 512,
+        "prepared_sha256": "48f9eb92b0cc9a2eca1e7e12df021e54d53683b04927e5151ac1a2d4b0e28ef5",
+        "phases": {
+          "agent": true,
+          "agent_undo_saved": true,
+          "continued_authoring": false,
+          "discovery": true,
+          "generation": true,
+          "human_after_agent": true,
+          "late_response": true,
+          "leases": true,
+          "manual": true,
+          "provider_fixture": true,
+          "reopen": false,
+          "save": true,
+          "simulation_equipment": true,
+          "stop": true
+        },
+        "provider_qualification": "deterministic completion fixture; separate transport suite; no inference",
+        "screenshots": [
+          {
+            "filename": "combined-agent-and-paint.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "da33c5a1f5ca05793e32e17831e50e9b686d8ffe41f9e9cbb9ed7a2499bbdc27"
+          },
+          {
+            "filename": "combined-authored-saved.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "24648333c22cc1f36039339d8062351b094f1b7cf55025cf6bb0ce6679923e24"
+          },
+          {
+            "filename": "combined-equipment-simulation.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "ad8fc3da8b96edbdd3517be1ec4f88efa15f035c7de1cc1f3f66e4ef3911fba7"
+          },
+          {
+            "filename": "combined-generator-preview.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "f27002f27b1f187dfbe3a32556c5b4578fb3e55ac5dd61574d7fe5c99c9d28be"
+          },
+          {
+            "filename": "combined-generator-profiles.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "262aa8ce14fab957e5c67aab570225611f24902a71fc3cab8c6238d16db05693"
+          }
+        ],
+        "source_identity_sha256": "1c0dc2cab12b3fa6b6a93101be6beac5b6a97d15fcd1886e5d47bbbf88307eb5",
+        "source_native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+        "workers_observed": 4,
+        "native_tick_before": 0,
+        "native_tick_after": 15,
+        "same_frame_continuation": {
+          "mode": "source-default",
+          "claim": "configuration-only",
+          "before_after_equal": true,
+          "enabled": false
+        }
+      },
+      {
+        "label": "fresh-native-combined-workers-4-reopen",
+        "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+        "tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+        "seconds": 34.14967940099996,
+        "exit_code": 0,
+        "natural_completion": true,
+        "status": "passed",
+        "log_sha256": "6379f6b8924f5f91e704dc97b208c9dcbaf34dba72d1b6c0aef9c9b8f44f9498",
+        "checks": 64,
+        "author_complete": false,
+        "reopen_complete": true,
+        "profile_count": 17,
+        "map_side": 512,
+        "prepared_sha256": "48f9eb92b0cc9a2eca1e7e12df021e54d53683b04927e5151ac1a2d4b0e28ef5",
+        "phases": {
+          "agent": false,
+          "agent_undo_saved": false,
+          "continued_authoring": true,
+          "discovery": true,
+          "generation": false,
+          "human_after_agent": false,
+          "late_response": false,
+          "leases": false,
+          "manual": false,
+          "provider_fixture": false,
+          "reopen": true,
+          "save": false,
+          "simulation_equipment": false,
+          "stop": false
+        },
+        "provider_qualification": "deterministic completion fixture; separate transport suite; no inference",
+        "screenshots": [
+          {
+            "filename": "combined-generator-profiles.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "262aa8ce14fab957e5c67aab570225611f24902a71fc3cab8c6238d16db05693"
+          },
+          {
+            "filename": "combined-reopened-and-continued.png",
+            "width": 1440,
+            "height": 1000,
+            "sha256": "ee2746e128b38059e2e574eba07beb91a8ef26442bd5fb278423f5d6c00abd7a"
+          }
+        ],
+        "source_identity_sha256": "1c0dc2cab12b3fa6b6a93101be6beac5b6a97d15fcd1886e5d47bbbf88307eb5",
+        "source_native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+        "workers_observed": null,
+        "native_tick_before": null,
+        "native_tick_after": null,
+        "same_frame_continuation": {
+          "mode": "source-default",
+          "claim": "configuration-only",
+          "before_after_equal": true,
+          "enabled": false
+        }
+      }
+    ]
+  },
+  "interpretation": [
+    "All four actual processes completed naturally with original author/reopen predicates.",
+    "Each fresh process preserves its own saved complete native material hash; worker1 and worker4 groups are not a matched native differential comparison.",
+    "Actual native worker participation was1 and4 in the respective author phases.",
+    "Provider replies were the original deterministic protocol fixture, with no real external inference or transport qualification.",
+    "Visual review of saved and reopened workers4 captures confirms ordinary Structures-off authoring controls and continued material131 editing."
+  ],
+  "independent_utf8_review": {
+    "commit": "037283330df3459e869459f237f2d224fb36d699",
+    "scope": "Original artifact analysis, source review and13 Python qualification controls; no new Windows engine execution claimed.",
+    "tests": 13,
+    "passed": 13,
+    "natural_exit": 0,
+    "seconds": 0.627,
+    "retained_original_artifact_sha256": "ef30927c57286c4284cac04a85fdd37ffe6bc0373539b9d4707752d3792d9056",
+    "independent_raw_log_readback_sha256": "369533ba74fd7369568c8ef0db48ebd792811e5e4ef91f806ddde70c11ea2fd9",
+    "mismatched_terminal_records": 3,
+    "historical_bytes_changed": false,
+    "original_publication_refusal_retained": true
+  },
+  "owner_physical_acceptance": false,
+  "production_admitted": false,
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  }
+}

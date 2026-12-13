@@ -1,0 +1,248 @@
+{
+  "actual_executions": [
+    {
+      "api_conclusion": "failure",
+      "artifact_bytes": 1052190,
+      "artifact_id": 15553513443,
+      "artifact_name": "windows-godot-headless-6-46772438207-1",
+      "artifact_provider_digest_verified": true,
+      "artifact_sha256": "c3d71c7162ed562049a839a66471e0b866cb9ec0b466eb00361da1a636e9de63",
+      "assertion_footer": "LIQUID_DESKTOP_DEFAULT_HOST: 86 assertions; 0 failures",
+      "attempt": "1",
+      "case": {
+        "log_sha256": "acbc382b2c19e0bdd57b09c36467fe49b3dc2938f99b7a1c89b0a4ddd663ed74",
+        "name": "test_liquid_desktop_default_host",
+        "natural_completion": true,
+        "returncode": 3221225477,
+        "seconds": 14.178,
+        "status": "failed",
+        "timeout_kind": null,
+        "timeout_seconds": 3940.0
+      },
+      "completed_at": "2026-12-01T23:52:52Z",
+      "executed_case_count": 16,
+      "execution_receipt_sha256": "2b2c8ceef33567f38f1b7084cd5546608201b512bf696c9fcc25ab6236823d96",
+      "job_id": 143091553216,
+      "raw_process_log_sha256": {
+        "import.log": "038c8c1624341e6a4fb1882b66282f9ebe8415c4e336a81060cf475710c0af7d",
+        "test_deepworks.log": "369a6493d33361e3647290dd238de07c38dab26de2b710a7c6806b72885580c6",
+        "test_liquid_desktop_default_host.log": "acbc382b2c19e0bdd57b09c36467fe49b3dc2938f99b7a1c89b0a4ddd663ed74",
+        "test_material_appearance_lut.log": "1ae105232b3d28f4b65ebbc43bace018bf4b18d2364b04a6f1384784f7b4da81",
+        "test_material_lab_diagnostics.log": "1fe74736cba3226a0e4a2e2e5f54a82850937dddc33cb28f152f2005324e2bd2",
+        "test_native_render_bridge_regression.log": "3aa010763f460fa28f433d21b46f21dccba132c0bdc15a3c4136d8e7aa992a0e",
+        "test_persistent_area_writeback.log": "2066edd2fab4cc2931eef806182bed6f29549421a2b51e1f1391a938b37dcc38",
+        "test_play_comp001_existing_host_spike.log": "ecf11af60ee862385ea6e5c98bb99464fdc839836a88a6529a956c7a34ef2b91",
+        "test_play_life005_failure_recovery.log": "70cb36e09be64f4ec596a95daa4b7f6efed58d133c5afc4042392dc8b31f2464",
+        "test_play_wait001_acrobat.log": "8b00c3bf5605433f0be914c79c160fad45d07cffde8521ca5714a02c6a7d2f8b",
+        "test_semantic_planes_examples.log": "274435010dd8eb068f1d16f073d7017cfc14a471843da8958b59d3178b2abc39",
+        "test_water_experiment_profiles.log": "61ed303b3981ecb7863dee595f887f49ff000843f8f5fa5925bc3357a49cfa72",
+        "test_workbench_failure_containment.log": "5940946e03e6c73fd5f5dcc63125c972f309aa8c50d92c0b7f7856b221111257",
+        "test_workbench_owner_deadline.log": "aac2d15690c1105cb4aaefa4f2b62ff324691c441e4dd0bbf044012938d36e82",
+        "test_workbench_retained_water_hold_native.log": "d1cb4eb7170d58ca4bb71d9dcaa7cfd3b0701a787424434809a7341eaa2db42b",
+        "test_workbench_temporal_presentation.log": "2da20cadcc4f3b641eb850a61505c64638dee2976cdf4ea60d8434f61f599b0b",
+        "test_worldgen_typed.log": "b8755fedf1c3817a6f7dc3db5a03ddaa8a835cf9b71a28dc973135961e615632"
+      },
+      "runner_name": "GitHub Actions 1000177350",
+      "shard_status": "failed",
+      "started_at": "2026-12-01T23:47:57Z",
+      "verified_process_log_count": 17
+    },
+    {
+      "api_conclusion": "success",
+      "artifact_bytes": 1052097,
+      "artifact_id": 15553973481,
+      "artifact_name": "windows-godot-headless-6-46772438207-2",
+      "artifact_provider_digest_verified": true,
+      "artifact_sha256": "03a07cf5b09a1bc3912bb34a23b0e5fb168eb9f2ae6dedb51b39c0b499a7185d",
+      "assertion_footer": "LIQUID_DESKTOP_DEFAULT_HOST: 86 assertions; 0 failures",
+      "attempt": "2",
+      "case": {
+        "log_sha256": "a8d81028bfdbd9561703cf061b46ea23eaaa6612998e291628bea25cac652c60",
+        "name": "test_liquid_desktop_default_host",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 13.963,
+        "status": "passed",
+        "timeout_kind": null,
+        "timeout_seconds": 3940.0
+      },
+      "completed_at": "2026-12-02T00:19:18Z",
+      "executed_case_count": 16,
+      "execution_receipt_sha256": "99364d4adb31eb7e75976b604d7e3b97aa49d3f25c8ab328fde1265ed5666bb7",
+      "job_id": 143105321654,
+      "raw_process_log_sha256": {
+        "import.log": "038c8c1624341e6a4fb1882b66282f9ebe8415c4e336a81060cf475710c0af7d",
+        "test_deepworks.log": "369a6493d33361e3647290dd238de07c38dab26de2b710a7c6806b72885580c6",
+        "test_liquid_desktop_default_host.log": "a8d81028bfdbd9561703cf061b46ea23eaaa6612998e291628bea25cac652c60",
+        "test_material_appearance_lut.log": "1ae105232b3d28f4b65ebbc43bace018bf4b18d2364b04a6f1384784f7b4da81",
+        "test_material_lab_diagnostics.log": "1fe74736cba3226a0e4a2e2e5f54a82850937dddc33cb28f152f2005324e2bd2",
+        "test_native_render_bridge_regression.log": "3aa010763f460fa28f433d21b46f21dccba132c0bdc15a3c4136d8e7aa992a0e",
+        "test_persistent_area_writeback.log": "a13d059616cb9bb6ab1480a531c6050f5aa1367fe4c20330e889c03fa1c90a3b",
+        "test_play_comp001_existing_host_spike.log": "ecf11af60ee862385ea6e5c98bb99464fdc839836a88a6529a956c7a34ef2b91",
+        "test_play_life005_failure_recovery.log": "27ab5522175158ea21d442e722c8a4a25d84ae6e7483e772ea1cf1d0adcb3507",
+        "test_play_wait001_acrobat.log": "6ce6b9061344b80dc007e2192416f17fb666cd201dadc5dde79998264beb51a0",
+        "test_semantic_planes_examples.log": "274435010dd8eb068f1d16f073d7017cfc14a471843da8958b59d3178b2abc39",
+        "test_water_experiment_profiles.log": "61ed303b3981ecb7863dee595f887f49ff000843f8f5fa5925bc3357a49cfa72",
+        "test_workbench_failure_containment.log": "5940946e03e6c73fd5f5dcc63125c972f309aa8c50d92c0b7f7856b221111257",
+        "test_workbench_owner_deadline.log": "aac2d15690c1105cb4aaefa4f2b62ff324691c441e4dd0bbf044012938d36e82",
+        "test_workbench_retained_water_hold_native.log": "8bc16245e871ac53fe2634ad4a97938a1990596f9374d3e1b7ab72e88151d0d2",
+        "test_workbench_temporal_presentation.log": "2da20cadcc4f3b641eb850a61505c64638dee2976cdf4ea60d8434f61f599b0b",
+        "test_worldgen_typed.log": "b8755fedf1c3817a6f7dc3db5a03ddaa8a835cf9b71a28dc973135961e615632"
+      },
+      "runner_name": "GitHub Actions 1000177590",
+      "shard_status": "passed",
+      "started_at": "2026-12-02T00:14:20Z",
+      "verified_process_log_count": 17
+    }
+  ],
+  "applicable_windows_cases": 533,
+  "decoded_provider_job_log_sha256": {
+    "original-job.log": "11b56bf956994c5f78f61a54f8766fef16623f2ff6c2ea2d0d76891cf6ac4015",
+    "original-reducer-job.log": "e45b47244aa4aa02d1185b4579097aa7db4d301b6c01da216551e62692702ea8"
+  },
+  "diagnostic_qualification": {
+    "command": "python3 -m unittest test_verify_windows_godot_shards test_godot_attempt_custody test_verify_linux_godot_shards",
+    "cwd": "tools/ci",
+    "elapsed_seconds": 8.928,
+    "errors": 0,
+    "failures": 0,
+    "initial_collection_failures": [
+      {
+        "errors": 1,
+        "evidence": "recorded tool result",
+        "nonexistent_module": "test_verify_godot_shards",
+        "remaining_tests_passed": 75,
+        "tests_run_including_failed_collection": 76
+      },
+      {
+        "errors": 1,
+        "nonexistent_module": "test_verify_godot_shard_command",
+        "original_output_sha256": "b7d6268d53565cac8158398fa5dba5220d02374394a7699b505bac4eb60da21c",
+        "remaining_tests_passed": 75,
+        "tests_run_including_failed_collection": 76
+      }
+    ],
+    "original_inventory_replay": {
+      "coverage_receipt_sha256": "6d75bff43ab353baa574c5247b2bd73692aaa2b1bb99977194b647beefca414a",
+      "new_behavioural_execution": false,
+      "reconstructed_resolver_receipt_sha256": "2af5f4d74bbc78e3a481c88db949194fd2b9885c9ee4b5ad9b6b69f9d48821a2",
+      "result": "expected producer refusal preserved before absent runtime or plan access"
+    },
+    "original_output_sha256": "4ef3fd2860ec5810426a3e8afaf1ef7fce345f1f1a59a5b5bae154cca0ed9cc7",
+    "source_inputs": {
+      "tools/ci/godot_attempt_custody.py": "a798c9f08075dff9db7ab20b03bb6f51e0993ab8c3a33166c146fb301171d41c",
+      "tools/ci/test_verify_windows_godot_shards.py": "40ae5c53854310d9da265443147c88be2c898ec219da2eabba180560dc8b6d08",
+      "tools/ci/verify_windows_godot_shards.py": "d020dd85ce8bab09c66a1af85bece84e1bf10b2ea1f4942f24f60b1fb5e953c1"
+    },
+    "tests_run": 92
+  },
+  "diagnostic_request_followup": {
+    "elapsed_seconds": 8.787,
+    "errors": 0,
+    "failures": 0,
+    "output_sha256": "2f34cfb60afea45e9141b5987edd87f3fd9ada09d500bb5df65e403b88a34672",
+    "preserved_previous_qualification": "92-test original correction result remains recorded separately above.",
+    "scope": "Validate full source hash, positive run and attempt, platform and bounded integer shard count before accepting matched upstream failure; reject whitespace-only failure error.",
+    "source_inputs": {
+      "tools/ci/godot_attempt_custody.py": "09aee3db00e8fa0d99ef5a9089fc8db391079e4d1dfa4be8214acb1459abb12f",
+      "tools/ci/test_verify_windows_godot_shards.py": "c276b8d65279593fd1e8243377aeb1287cffb13e041810829f2cfa387108897e"
+    },
+    "tests_run": 93
+  },
+  "execution_source": "7b991938a2b66e3d82e062873eac654eada02282",
+  "execution_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+  "identical_execution_contract_fields": {
+    "assigned_cases": true,
+    "case_plan": true,
+    "cybersand_runtime": true,
+    "godot_identity": true,
+    "native_source_inputs": true,
+    "rapier_runtime": true,
+    "runtime_build_commit": true,
+    "runtime_source_commit": true,
+    "scheduling": true,
+    "source_commit": true,
+    "source_tree": true,
+    "tested_inputs": true
+  },
+  "limitations": [
+    "Decoded provider job-log hashes identify saved decoded text, not an original provider log ZIP.",
+    "Runtime hashes are authenticated original receipt values; runtime payloads were not freshly re-executed in this review.",
+    "No dump or stack identifies the failing native instruction or component.",
+    "The later successful fresh retry does not erase or resolve the original process crash."
+  ],
+  "native_cause": "not established by these artifacts",
+  "observed_failure_class": "post_summary_nonzero_process_exit",
+  "original_reducer": {
+    "artifact_id": 15554623867,
+    "job_id": 143103054578,
+    "machine_receipt_present": false,
+    "primary_refusal": "Latest execution not successful: windows regression shard 6",
+    "secondary_failure": "FileNotFoundError: build/windows-candidate/candidate-provenance.json",
+    "traceback_sha256": "b6ae1a00688b434c12e948183ff3eb331dfd3478eb667554dd254299dd3ebce2"
+  },
+  "reported_runtime_identities": {
+    "cybersand_runtime": {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "65a029481b1c1938c9cfd6a60b53e4790bf27c282500ffbafb2aea218366a0bc",
+      "size": 6901760
+    },
+    "godot_identity": {
+      "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+      "archive_size": 83764371,
+      "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "rapier_runtime": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "size": 9987072
+    }
+  },
+  "retry_custody": {
+    "artifact_id": 15554423847,
+    "plan": {
+      "api_head_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "artifact_digest": "sha256:64b4b43d7de5e09497d6d776557061fa9d9dea65439dd348af194f7c352f8534",
+      "artifact_id": 15552901575,
+      "completed_at": "2026-12-01T23:44:37Z",
+      "job_id": 143089163949,
+      "job_name": "complete execution budgets",
+      "name": "godot-execution-plan-46772438207-1",
+      "producer_attempt": "1",
+      "started_at": "2026-12-01T23:43:23Z"
+    },
+    "producer_attempt_population": {
+      "1": 33,
+      "2": 1
+    },
+    "receipt_sha256": "02c9415e482c71479ecf0ae58a83286d42a987c98f5e7c7d988c591d19cfb492",
+    "runtime": {
+      "api_head_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "artifact_digest": "sha256:db973bf7888fe798df2c2c169446a916227f9e960980f22c1253688a45eb6099",
+      "artifact_id": 15551894243,
+      "completed_at": "2026-12-01T23:47:54Z",
+      "job_id": 143089163476,
+      "job_name": "windows x86_64",
+      "name": "native-candidate-windows-46772438207-1",
+      "producer_attempt": "1",
+      "started_at": "2026-12-01T23:43:22Z"
+    },
+    "shard6": {
+      "api_head_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "artifact_digest": "sha256:03a07cf5b09a1bc3912bb34a23b0e5fb168eb9f2ae6dedb51b39c0b499a7185d",
+      "artifact_id": 15553973481,
+      "completed_at": "2026-12-02T00:19:18Z",
+      "job_id": 143105321654,
+      "job_name": "windows regression shard 6",
+      "name": "windows-godot-headless-6-46772438207-2",
+      "producer_attempt": "2",
+      "started_at": "2026-12-02T00:14:20Z"
+    }
+  },
+  "reviewed_utc": "2026-12-02T23:32:33.385144+00:00",
+  "run_id": "46772438207",
+  "schema": "ci-renaissance-windows-original-failure-review-v1",
+  "windows_exit_hex": "0xC0000005"
+}

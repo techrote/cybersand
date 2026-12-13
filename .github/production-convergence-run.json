@@ -1,0 +1,7 @@
+{
+  "schema": "production-convergence-qualification-v1",
+  "sequence": 4,
+  "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "scope": "reactive",
+  "qualified_source": "5d8dc875967b9036a53320f2ba7a03692e423650"
+}

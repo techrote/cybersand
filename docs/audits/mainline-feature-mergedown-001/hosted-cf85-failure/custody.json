@@ -1,0 +1,35 @@
+{
+  "schema": "mainline-feature-failed-portable-evidence-v1",
+  "run_id": 47700488330,
+  "source_commit": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+  "extractions": [
+    {
+      "path_mode": "short",
+      "downloaded_evidence_sha256": "1faedeb91265157f89533023a75367644a621fe48530bff6bc2631b9cb64ee89",
+      "files": {
+        "short-process.json": {
+          "sha256": "0ec8ee2f548e3033a41c8b30d4e9efa23dd8afde5609398b5006be96b77a9d26",
+          "bytes": 514
+        },
+        "short-process.log": {
+          "sha256": "870d78b914a463250f72f8dbf8a55644de8d305636981d183ce49619a2ca5db4",
+          "bytes": 33
+        }
+      }
+    },
+    {
+      "path_mode": "spaced",
+      "downloaded_evidence_sha256": "a3a54a1209eff33faeb29ea92674a2ff10d2dd8cd797e66ea5403e0398f39dcc",
+      "files": {
+        "spaced-process.json": {
+          "sha256": "b571f0c7e08565ad44f84ddbc2a467d2a7178e232d3f171341b50be85776b271",
+          "bytes": 569
+        },
+        "spaced-process.log": {
+          "sha256": "870d78b914a463250f72f8dbf8a55644de8d305636981d183ce49619a2ca5db4",
+          "bytes": 33
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "cybersand.megaflora-performance.registration.v1",
+  "mission": "MEGAFLORA-PERFORMANCE-001",
+  "disposition": "Draft/HOLD",
+  "date": "2026-12-02",
+  "baseline": {
+    "source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "tree": "c20528bd4118028ee78e3400db7cd049287cbb52",
+    "runtime_candidate": "e098bbf679189432328120f0b064029af3fe7bc0",
+    "pull_request": 862
+  },
+  "predecessor": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+  "original_cost_runs": [
+    46806734938,
+    46809919736,
+    46812216516
+  ],
+  "unchanged_material_retention_threshold": 0.95,
+  "original_botanical_budget_seconds": 600,
+  "original_botanical_tick_target": 32768,
+  "historical_cut_pre_rest_tick": 8192,
+  "long_cut_pre_rest_tick": 32768,
+  "protected_contracts": {
+    "species": 31,
+    "allocated_slots": 198,
+    "invalid_slot": 10,
+    "cell_bytes": 8,
+    "added_persistent_cell_bytes": 0,
+    "authored_area_cells": 8388608,
+    "authored_rectangle_cap": 32768,
+    "local_plan_radius": 1,
+    "max_proposals": 4,
+    "landscapes": 23
+  },
+  "parallel_owners": {
+    "principal": "integration, CI, provenance, portable delivery",
+    "A": "botanical local rules and planners",
+    "B": "native World scheduling, epoch certificates and metadata",
+    "C": "independent differential apparatus and evidence"
+  },
+  "acceptance": {
+    "owner_windows_physical": "PENDING",
+    "automatic_merge": false,
+    "runtime_publication": false
+  },
+  "comparison_policy": {
+    "exact_optimisation": "Identical authored setup, per-tick biological trajectory, full cell tuple observations and supported worker parity.",
+    "experimental_model": "Separately classified if biological timing or final state differs.",
+    "timing": "Same-host paired alternating runs, raw per-tick data retained; no pooling unlike hardware."
+  }
+}

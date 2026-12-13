@@ -2,9 +2,9 @@
 title: Wave Flow evaluation
 status: Current
 document-kind: guide
-scope: Experimental PR 631 Wave Flow desktop controls inherited from PR 618, comparative fixtures, actual native diagnostics and explicit unsupported physical persistence and material behavior
+scope: Experimental PR 631 Wave Flow desktop controls, comparative fixtures, actual native diagnostics, authored restart and separately bounded cumulative checkpoint admission
 canonical-for: [wave-flow-evaluation]
-last-reviewed: 2026-11-16
+last-reviewed: 2026-12-12
 related-documents: [../architecture/wave-flow-v1.md, lcb-manual-comparison-ux.md, ../architecture/rigid-body-and-cellular-coupling.md]
 ---
 
@@ -212,13 +212,16 @@ saturates at 255; `cybersand_world_liquid_mass_v2` returns the full value.
 
 ## Bounded experimental limitations
 
-Physical-state saving and loading are explicitly refused for a Wave World.
-The retained face flux affects the future and must not be silently dropped.
-Its complete physical-state identity is version 6; physical save format 0 means
-unsupported. CYSD1 state export/restore is also refused: its one-byte mass cannot
-represent Wave overfill. Material-only authoring snapshots are a different
-contract and never promise physical continuation. Existing legacy save formats
-and the default-off behavior remain unchanged.
+The original evaluation source explicitly refused physical-state saving and
+loading for Wave; its evidence retains that historical scope. The cumulative
+010B native candidate adds admitted CYPS6 continuation. Boat adapter operations
+require the joined 010C consumer and companion guards, with complete ownership
+and schema checks described by the [paired checkpoint contract](../reference/level-saves-and-replay.md#bounded-native-boat-checkpoints).
+The standalone native donor does not add those operations to its older Godot
+adapter. Physical hash6 includes retained flux; format0 still reports unsupported
+domains. Ordinary Apply and material-only authored starts reconstruct the World
+and do not become continuation saves. CYSD1 remains refused for Wave, and the
+legacy save bytes and disabled-Wave behavior are unchanged.
 
 Oil directly beneath Wave Water can rise through it by exchanging places with
 the heavier Water. Grid Water in free fall retains no sideways momentum.

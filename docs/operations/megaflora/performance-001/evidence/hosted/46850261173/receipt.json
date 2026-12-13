@@ -1,0 +1,22 @@
+{
+  "schema": "cybersand.megaflora-performance.apparatus-repair.v1",
+  "execution_source": "359ef65a8f754528cda3207ade903454ec6f436c",
+  "run_id": 46850261173,
+  "job_id": 143352845898,
+  "outcome": "failure",
+  "cause": "Generated LCB scenario registry retained the earlier capability-matrix file hash. The current matrix, descriptor parity and all declared scenario entries were unchanged by the repair.",
+  "repair": "Run the existing lcb_registry.py build producer. Exactly one sources.capability_matrix checksum changes; no scenario, arm, physical law or historical acceptance record changes.",
+  "original_log": "generic-source-guard.log.gz",
+  "original_log_bytes": 342229,
+  "original_log_sha256": "4753438b2da7202f1da9f9d2ee0e88577934ebd3a3976f3d0c5c1ea6420ab188",
+  "original_log_gzip_sha256": "776f9982adecd8d4a1190a49f0b2fd561f31eac72fc577b0795fbaec0d96e06b",
+  "original_run_url": "https://github.com/techrote/cybersand/actions/runs/46850261173",
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "previous_capability_matrix_sha256": "4982f8058cc36b18d20ce55b7c39da904c392e87af35c6c8ec55f8533fc8ab89",
+  "current_capability_matrix_sha256": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f",
+  "only_changed_json_field": "sources.capability_matrix",
+  "unchanged_scenario_definition_count": 27,
+  "registry_regression_tests": 81,
+  "registry_regression_result": "PASS"
+}

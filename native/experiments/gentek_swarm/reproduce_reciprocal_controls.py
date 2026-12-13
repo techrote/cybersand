@@ -19,7 +19,7 @@ import sys
 import tarfile
 import tempfile
 
-from reciprocal_gallery import read_record
+from reciprocal_records import read_record
 from run_admission import normalized_negotiated
 from run_negotiated import DONORS, HARNESS, HERE, ROOT, canonical, fingerprint, first_mismatch, git, now, unpack_source
 from run_reciprocal import CompressionWorker, PARENT, atomic_json, code_inputs, inventory

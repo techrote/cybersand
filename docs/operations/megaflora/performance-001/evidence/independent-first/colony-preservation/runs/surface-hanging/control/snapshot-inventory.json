@@ -1,0 +1,110 @@
+{
+  "epiphyte-2048.cells": {
+    "bytes": 1572877,
+    "retained_as": "epiphyte-2048.cells.gz",
+    "retained_sha256": "86cbb313c4b99ab2ef402f7a6c73af1992d606daa7642fa9d13b3c7cff79953d",
+    "sha256": "ab844449892b1f54aef6f7279503e454a6502af708e5b2abfbcc2f5bf2b0c5a4"
+  },
+  "epiphyte-2048.cyps": {
+    "bytes": 1779930,
+    "retained_as": "epiphyte-2048.cyps.gz",
+    "retained_sha256": "1c19fba43e20dd6f37a531fad981a9c72aba8d8267b2d9b5d6bab1587e0d8b24",
+    "sha256": "a8d0fb4a3f034ae3f598a1f9b36dac4bccb534a1c3b6a674b2ec73fd51ac864b"
+  },
+  "epiphyte-2048.ppm": {
+    "bytes": 786447,
+    "retained_as": "epiphyte-2048.ppm.gz",
+    "retained_sha256": "b1f6b390718e6b3eaf2f7e58899a69b9f6dd966dec506006229f9dfa875efd75",
+    "sha256": "af5b5307abec763f6ff12067aa6ad3e63326482f6b12f4946eaa9d7bc496832b"
+  },
+  "epiphyte-cut.cells": {
+    "bytes": 1572877,
+    "retained_as": "epiphyte-cut.cells.gz",
+    "retained_sha256": "cf415203e179b45bb4de1769a4733ed9dc0d23769940efb8fc0e9ff1a60d6fa0",
+    "sha256": "f81301eef1586728fe7a40fb17b9fedbb478c499edc2fdad9b62d4bd71714eea"
+  },
+  "epiphyte-cut.cyps": {
+    "bytes": 1779930,
+    "retained_as": "epiphyte-cut.cyps.gz",
+    "retained_sha256": "aae5ed28929bedbcfafe8974d10635d9baaa46d1a7a7bf4af6e0c7972b4c569e",
+    "sha256": "c9fd4347370d63b8db2adf4895142496048897f1d544a909ec77558898f3f7cc"
+  },
+  "epiphyte-cut.ppm": {
+    "bytes": 786447,
+    "retained_as": "epiphyte-cut.ppm.gz",
+    "retained_sha256": "544896e209d59f1d210e575e6bb2ae83a5fd4279c947cd07a0b235694054d760",
+    "sha256": "b5b417f68627e04263ce63dea7d81991de5b6e403d408b1e5777c64d839cc9a4"
+  },
+  "epiphyte-humus-3072.cells": {
+    "bytes": 1572877,
+    "retained_as": "epiphyte-humus-3072.cells.gz",
+    "retained_sha256": "40448d974cbe4d17f83b78e99c4dc9dcd6d15e31664994afd9ad81911101edc4",
+    "sha256": "1ad37ae869ecf4d5d2d7ba20330dd59f5491cb2458044e18ee5c39460d64a6ba"
+  },
+  "epiphyte-humus-3072.cyps": {
+    "bytes": 1582864,
+    "retained_as": "epiphyte-humus-3072.cyps.gz",
+    "retained_sha256": "49d3941aa36cf24971631738a59657da5a555e064d83b6631128a417cd12f5f5",
+    "sha256": "52c2fc878080a24c349ab0fb58e1164831d71c73e099709ca56c9b3ade46f72e"
+  },
+  "epiphyte-humus-3072.ppm": {
+    "bytes": 786447,
+    "retained_as": "epiphyte-humus-3072.ppm.gz",
+    "retained_sha256": "e81743a9e2111ae3a6097054a4e8e5f6345f02cf1263084f7503289f3b034097",
+    "sha256": "f476fd412e4ec2ec369e68a87c1ef5dc45178a789ca52f1e22ff664bb9eb0db2"
+  },
+  "epiphyte-start.cells": {
+    "bytes": 1572877,
+    "retained_as": "epiphyte-start.cells.gz",
+    "retained_sha256": "6988d7f63a2f0b227e173108981ed948a9f4fe541432e04a07d3478ee684ac66",
+    "sha256": "e105f1d31e404c07777e207d4026afa86aa4369f6b16a8ae54c239be303c8460"
+  },
+  "epiphyte-start.cyps": {
+    "bytes": 1582832,
+    "retained_as": "epiphyte-start.cyps.gz",
+    "retained_sha256": "e25c7e278a4127bcd325f8ec38257f1302296b08cc7d8fe0bf4c19020eb0d25c",
+    "sha256": "d179f102d621b315871cd6d3c4181f2e9720949f9dcaff25bf4dbdd9f27fdac4"
+  },
+  "epiphyte-start.ppm": {
+    "bytes": 786447,
+    "retained_as": "epiphyte-start.ppm.gz",
+    "retained_sha256": "c865968b945982bea9c453631868fc442c52ce3391a5e5f71a7f9e7424500c2f",
+    "sha256": "cbadd9861a24ece0a67ea24155262914a3f0b50e0c272a32819111b1b343b383"
+  },
+  "water-lily-2048.cells": {
+    "bytes": 1572877,
+    "retained_as": "water-lily-2048.cells.gz",
+    "retained_sha256": "9d94431fa7531dc46c9a09fe42c790b143644cb35ce39d701b7cb28cce2b5294",
+    "sha256": "ce1a7b22dbe49fb6541729acc88c6de939f7222dbfa10702297af29dcc97b588"
+  },
+  "water-lily-2048.cyps": {
+    "bytes": 1779930,
+    "retained_as": "water-lily-2048.cyps.gz",
+    "retained_sha256": "e5f61cd87acbc0500a0cd199a93e93c71601c8517181d401bbecbf628d1c7fb9",
+    "sha256": "d2a2fc0d3b7061b1173de5f8d1b698ce684a5d23c9d8967e521ba5589f07dc12"
+  },
+  "water-lily-2048.ppm": {
+    "bytes": 786447,
+    "retained_as": "water-lily-2048.ppm.gz",
+    "retained_sha256": "eb044376a5299921904172dde3243e5d230dffeec360c3dc069892712bbcd5ec",
+    "sha256": "8b0aa7ba6e61913e326dbecdb9034ee88c73cdd2bd81402787d76341d06c7d45"
+  },
+  "water-lily-start.cells": {
+    "bytes": 1572877,
+    "retained_as": "water-lily-start.cells.gz",
+    "retained_sha256": "1dc134af40be68446cc95f1d0b542edb19740e02ca7e90557d1d9c6921be210b",
+    "sha256": "996bea39962c70b3ab9dd9f7bf67cfbafd93d7d89606977db8a9836ef649a7ec"
+  },
+  "water-lily-start.cyps": {
+    "bytes": 1582832,
+    "retained_as": "water-lily-start.cyps.gz",
+    "retained_sha256": "45008b9106c9763fa02a8b26f599bcefdc365b0a6a2475f7e475043efa68d93d",
+    "sha256": "b319b7dbd3e501c8bd47400095b64ef5297f47b0c44cf95df1aec305d82cee8a"
+  },
+  "water-lily-start.ppm": {
+    "bytes": 786447,
+    "retained_as": "water-lily-start.ppm.gz",
+    "retained_sha256": "969482c9150bfea623a8d2920606c9fbc2a9f1ab1e32be41d788838bfd7bcd17",
+    "sha256": "e698bfc297cb367135a2d9e18d79e4e75d229676cffda5d22f77cdcae97f2ed1"
+  }
+}

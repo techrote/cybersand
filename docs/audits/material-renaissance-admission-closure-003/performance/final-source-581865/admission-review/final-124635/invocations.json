@@ -1,0 +1,62 @@
+{
+  "commands": [
+    {
+      "output": "final-qualification-register-independent-review.json",
+      "reader": "../review_closure_register_final_augmented.py",
+      "returncode": 0,
+      "sha256": "188389e937e866843aeb7863453aa58fb703dd49bf21a6ff5ee1aef5b39911ca"
+    },
+    {
+      "bare_output": "final-register-bare-reconstruction.json",
+      "output": "final-register-augmentation-independent-review.json",
+      "reader": "../review_register_augmentation.py",
+      "returncode": 0,
+      "sha256": "7d05e33dfb7570685b5571fa56813c02774e5e2e56f2868329dea82c1f8a0369"
+    }
+  ],
+  "common_arguments": {
+    "evidence_root": "/workspace/scratch/53dd52080383/material-evidence",
+    "execution_register": "/workspace/scratch/53dd52080383/material-evidence/docs/audits/material-renaissance-admission-closure-003/qualification/principal-execution-register-final.json",
+    "findings": "/workspace/scratch/53dd52080383/material-evidence/docs/audits/material-renaissance-admission-closure-003/qualification/reviewed-findings-final.json",
+    "register": "/workspace/scratch/53dd52080383/material-evidence/docs/audits/material-renaissance-admission-closure-003/final-qualification-register.json",
+    "repository": "/workspace/scratch/53dd52080383/cybersand",
+    "snapshot": "/workspace/scratch/53dd52080383/material-evidence/docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-final.json"
+  },
+  "current_blockers": 5,
+  "historical_blockers_preserved": 7,
+  "inputs": {
+    "final-qualification-register.json": {
+      "bytes": 184674,
+      "sha256": "720a591afdfc25639c4c19fd870eac8f3458b78454b8d4ead7993633e2badd4c"
+    },
+    "qualification/principal-execution-register-final.json": {
+      "bytes": 45030,
+      "sha256": "f56dd52be6dfd7585a62f093eec9feab0c04adc72bd4cfdd53fa0f036302c34d"
+    },
+    "qualification/principal-snapshot-final.json": {
+      "bytes": 150129,
+      "sha256": "ebe842e1dd3d9e41e3826c5725ce72129a08369cfc8b0d4e1739bedf14e8c7de"
+    },
+    "qualification/reviewed-findings-final.json": {
+      "bytes": 20514,
+      "sha256": "fdc2fc7ffb9cb74db768d6a88a1c75fb2de592c5ca7fc40d00e69390cfbeac85"
+    }
+  },
+  "new_native_executions": 0,
+  "observed_at": "2026-12-03T12:46:35Z",
+  "original_mandatory_count": 37,
+  "original_requirement_count": 45,
+  "review_only": true,
+  "schema": "material-closure-003-final-register-peer-invocations-v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status_counts": {
+    "failed": 4,
+    "incomplete": 3,
+    "invalid": 1,
+    "passed": 34,
+    "skipped": 1,
+    "unsupported": 2
+  },
+  "terminal_run_required": false,
+  "terminal_scope_reason": "The original full execution population and controller/publisher are terminal; two optional compact consumers were still running in the exact input snapshot."
+}

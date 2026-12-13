@@ -1,0 +1,57 @@
+{
+  "schema": "ci-compilation-independent-review-v1",
+  "initial_source": "95e372bf88be57a17198c6a4f264599dc06e448f",
+  "repaired_source": "bc35c19ca50ac645f99f2e28f89aa82d0cf4e977",
+  "scope": "Focused immutable GNU compiler/process fixtures and static builder review; no complete hosted extension performance claim",
+  "initial_suite": {
+    "tests": 9,
+    "passed": true,
+    "unittest_seconds": 1.715
+  },
+  "initial_descendant_control": {
+    "passed": false,
+    "live_original_children_after_helper_exit": 2
+  },
+  "repaired_suite": {
+    "tests": 13,
+    "passed": true,
+    "unittest_seconds": 3.759
+  },
+  "independent_original_witness_replay": {
+    "checks": 7,
+    "passed": true
+  },
+  "files": [
+    {
+      "file": "original-tests.log",
+      "bytes": 107,
+      "sha256": "c70958397c44c29f5d8b0a7600663f5d6f19b497a8a112644a2f2eb2faefebea"
+    },
+    {
+      "file": "descendant-retirement.json",
+      "bytes": 3102,
+      "sha256": "4f8525cd5877b96de61f86e827760a1a0b5a28a44fb9f8a99e8bf171a440b259"
+    },
+    {
+      "file": "repaired-tests.log",
+      "bytes": 112,
+      "sha256": "3371630b97654a27a80dc804df49a7810be24f530f34aab80880c72c98323cc9"
+    },
+    {
+      "file": "repaired-descendant-retirement.json",
+      "bytes": 4192,
+      "sha256": "b0fda467346f99c71d6923ec19e6c59910d7b810aa034b551a348d1e7a9cded1"
+    },
+    {
+      "file": "replay_descendant_witness.py",
+      "bytes": 5111,
+      "sha256": "879b1086b47404b14a8116648588fac16de2e856236a710d0260df7892fbac38"
+    },
+    {
+      "file": "snapshot-identity.json",
+      "bytes": 1779,
+      "sha256": "e8a80e0de8bc8dadda47c155473c26594b6d767ed46e9d8516e46cd9183b5b61"
+    }
+  ],
+  "disposition": "SAFETY GO \u2014 PERFORMANCE BENEFIT INCONCLUSIVE"
+}

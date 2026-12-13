@@ -1,0 +1,93 @@
+{
+  "schema": "cybersand.material-convergence.hosted-native-review.v1",
+  "disposition": "PASS within the executed scopes; not complete admission",
+  "run_id": 46993855507,
+  "attempt": 1,
+  "job_id": 143868154072,
+  "source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+  "source_tree": "2a2339a8498e0f8f724e9fd99cda013cddfc97a9",
+  "native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "compiler_identity": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\nusage: cl [ option... ] filename... [ /link linkoption... ]\n",
+  "artifacts": [
+    {
+      "id": 15667053358,
+      "file": "native-comparison.zip",
+      "sha256": "9553252e8a4f24924472b634bc76fa4482e2626a80c38c7da6051ccf13a6a941"
+    },
+    {
+      "id": 15667233057,
+      "file": "native-regressions.zip",
+      "sha256": "c23f6dc4fa18cc769d297fd8f7ce43190a9ea8be150dcd64d66a4d0debe2edd6"
+    }
+  ],
+  "native_receipt_sha256": "6b3e4428f42cd31ce69c9d491d423bd062c62829ab773f8d1ff581148acb5c97",
+  "exact_report_sha256": "2a8ec227262770113e54fa5562e61a8c39ee407cc2cf21b1b05987f1033c34c6",
+  "job_log_sha256": "b2c030b54416c7d353841b5c1a80f46d38ac9127cf0640ef19c64a09d35afeb5",
+  "executed_native_tests": [
+    "test_megaflora_woody_planner",
+    "test_megaflora_colony_plans",
+    "test_megaflora_fungal_planner",
+    "test_megaflora",
+    "test_megaflora_woody",
+    "test_megaflora_colonies",
+    "test_megaflora_fungal",
+    "test_material_renaissance_living",
+    "material_renaissance002_living_tests",
+    "test_megaflora002_state",
+    "test_botanical_cache_mutations",
+    "test_botanical_cache_residency",
+    "test_botanical_noop_cache",
+    "test_workbench_extent",
+    "test_material_renaissance_quality",
+    "test_material_renaissance_exotic",
+    "test_material_renaissance_persistence",
+    "material_renaissance002_artistic_tests"
+  ],
+  "all_recorded_native_processes_exited_zero": true,
+  "recorded_native_processes": 42,
+  "exact_source_comparisons": 16,
+  "exact_worker_comparisons": 16,
+  "ticks_per_comparison": 1024,
+  "comparison_workers": [
+    1,
+    4
+  ],
+  "comparison_flags": [
+    "/nologo",
+    "/std:c++20",
+    "/O2",
+    "/EHsc",
+    "/MD",
+    "/Inative/include"
+  ],
+  "full_comparison_matrix": false,
+  "sanitizers": false,
+  "native_local_read_oracles": false,
+  "native_regression_scale_profile": "none",
+  "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "packaged_native_binaries": [
+    {
+      "role": "control",
+      "path": "portable-native/control-megaflora-scale.exe",
+      "sha256": "d5a0279f9a2e4f040c37fe5e664ea6feaf864c2b43bf7b5d1ed5902bd74ead7a",
+      "executed_locally": false
+    },
+    {
+      "role": "candidate",
+      "path": "portable-native/candidate-megaflora-scale.exe",
+      "sha256": "4f97645d6f95230a941d2f098b69c326422067ab8ba068f0dff899df34ee80f4",
+      "executed_locally": false
+    }
+  ],
+  "portable_ordinary_application_executed_by_this_review": false,
+  "physical_owner_acceptance": false,
+  "limits": [
+    "MSVC is actual hosted Windows execution, independently read from downloaded producer receipts.",
+    "The quick comparison executes 16 source and 16 worker comparisons; it is not the full Linux 40/60 matrix.",
+    "No sanitizer or three-cache-oracle claim is made for these MSVC flags.",
+    "No maturity, 95% ordinary-material retention, graphical application or extracted evaluator requirement is closed by this job.",
+    "The prepared-World fixture added after a569 is not included in this source-bound roster.",
+    "The original invariant-job failure in this same campaign remains failed."
+  ]
+}

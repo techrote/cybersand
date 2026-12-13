@@ -1,0 +1,23 @@
+{
+  "artifact_id": 15702551448,
+  "archive_bytes": 5818745,
+  "archive_sha256": "44ddd0819e684090c868ce2f0ecdbc9126b7234d58e1ec5579d4f7c3603a62a6",
+  "format": "Original ZIP bytes split in listed order; concatenate without decoding or normalization.",
+  "parts": [
+    {
+      "path": "original-source-artifact.zip.part001",
+      "bytes": 2097152,
+      "sha256": "5e10461df20cf20c5972b3e5c511fa0ecae2dc8579a4bb61f412be1ed3028095"
+    },
+    {
+      "path": "original-source-artifact.zip.part002",
+      "bytes": 2097152,
+      "sha256": "c3331fbb2616768280276ed2cc428b33c5d16af220f8e2b91967de5895e18ba9"
+    },
+    {
+      "path": "original-source-artifact.zip.part003",
+      "bytes": 1624441,
+      "sha256": "812a726aedba187735ec480dd37ae1bd226255384ca65640160eae04f8a95137"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "artifact_id": 15702551448,
+  "botanical_native": {
+    "all_processes": 47,
+    "built_only": [
+      "megaflora_gallery",
+      "megaflora_scale"
+    ],
+    "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "executed_test_processes": 20,
+    "native_and_test_inputs": 293,
+    "native_pngs": 235
+  },
+  "documentation": {
+    "checked_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "checked_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "checks": [
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/ci/check_docs.py"
+        ],
+        "exit_code": 0,
+        "log": "documentation.log",
+        "log_sha256": "7cb008ef29115d2e26cff0644b432be71421e4dccf98740d0d7968d669a364a4",
+        "name": "documentation",
+        "status": "passed",
+        "timed_out": false
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/ci/check_m11_consistency.py"
+        ],
+        "exit_code": 0,
+        "log": "historical-integrity.log",
+        "log_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+        "name": "historical-integrity",
+        "status": "passed",
+        "timed_out": false
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/docs/retrieval_eval.py",
+          "--output",
+          "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-frozen.json"
+        ],
+        "exit_code": 0,
+        "log": "retrieval-frozen.log",
+        "log_sha256": "7c997cf2d50d77dcebf431f52b716b6f2a96003111267d1fa392f83ce6e04eec",
+        "name": "retrieval-frozen",
+        "status": "passed",
+        "timed_out": false
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/docs/retrieval_eval.py",
+          "--queries",
+          "docs/reference/retrieval-challenges.json",
+          "--output",
+          "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-challenges.json"
+        ],
+        "exit_code": 0,
+        "log": "retrieval-challenges.log",
+        "log_sha256": "e1ae8dcc8a18776fcf08029dbd15988d4037b1f5a198a9bcdc26fedd26f22970",
+        "name": "retrieval-challenges",
+        "status": "passed",
+        "timed_out": false
+      }
+    ],
+    "companion": {
+      "files_sha256": {
+        "SOURCE-PROVENANCE.json": "49b86e67fa7b753f7e0904923a66192aed0348c280a46ef6750c0392e193f30d",
+        "docs/LOCAL_DEVELOPMENT.md": "fafc00052588507c63380fbe312b875345699a5a145a4135ea81de461d0ab95d",
+        "docs/WEB_THREADING.md": "85b13f5d943ad6017fa4fa264bf8f9a54c9d49f80e40697a770d0524a3b9cd34",
+        "tools/dev.py": "e9aaee35d135012f24b030acccb25d76f0e38893c58ff019138880f73f50f8ea",
+        "validation/browser-results.json": "de154dd896b78384069be360c0f9424efa2ade182e6729eca6a242fcf9839839"
+      },
+      "source_commit": "6a58311982941b75f46e22109a0829e5acb83c7e"
+    },
+    "disposition": "Draft/HOLD",
+    "limitations": [
+      "Committed identity does not replace native or application execution.",
+      "This check neither publishes nor materializes unrelated retained runtimes."
+    ],
+    "physical_owner_acceptance": "incomplete",
+    "qualified_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "schema": "cybersand.material-convergence.documentation.v1",
+    "scope": "exact-source-documentation",
+    "status": "passed"
+  },
+  "error": "Catalogue/protected-source contract differs",
+  "job_id": 144114772539,
+  "new_native_execution": false,
+  "observed_utc": "2026-12-03T09:16:39.629422+00:00",
+  "publication_performed": false,
+  "renaissance_native_suites": {
+    "native": {
+      "actual_archived_binary_bytes": false,
+      "binaries": {
+        "material_renaissance002_artistic_tests": "257a7c255b94d918c7b7448f5c4cbccbb9e3d96cfeed9ed73da46b6cac828b69",
+        "material_renaissance002_living_tests": "9a615dc2d23c523b5ebbb8b2ad79548d335b9ae6ede36b30b868eb351b123db4",
+        "test_material_renaissance_exotic": "1c2adec7d58dc75771e16fa0e3f13e9d32d92ea52afc54163c9dfde6cda6206d",
+        "test_material_renaissance_living": "351970103de7651d52af1a2ebfa8037aa85c7031869b3abef578ca1707bada05",
+        "test_material_renaissance_persistence": "937999710873f592ae183f1736621a6fa36a0bcd0f17c7b0944bdf7505c10981",
+        "test_material_renaissance_quality": "78ba77412c4d176c6efb431518829b477767cb22e0174ad4dd8ded194027bc24"
+      },
+      "build_report_sha256": "d1e19041a0e49da12d2edec5a6b9c10f8877a36f298483e8fda1118a8ccf1109",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executed_tests": 6,
+      "execution_report_sha256": "93c10456b27eb412583195966033f14187de06eb267e582913496f5a14d006e7",
+      "native_inputs": 128
+    },
+    "sanitized": {
+      "actual_archived_binary_bytes": false,
+      "binaries": {
+        "material_renaissance002_artistic_tests": "2d46158177d444e4f4127f3dc20ca51f465c957426862e7e55a5d96e028d8df6",
+        "material_renaissance002_living_tests": "54d0a8bfcae3f213c7039756fa427ec1f7b043187fa7b1c3fa19de99c528dd24",
+        "test_material_renaissance_exotic": "8a77fdb2f659c0f86c00b6f43aabba490448073801adb2d5992e98471cad49dd",
+        "test_material_renaissance_living": "33ff2aa9f9250dde8f45efd77b776d3c9753eb06d558cb8450486ae95460ffe0",
+        "test_material_renaissance_persistence": "2b71527f2696a16dcbbe6856a7eb2e440a44210cc9759b3a449e43d1a887f6f2",
+        "test_material_renaissance_quality": "42d5dd4a9dad07151d52c3259a4251ef07f82699bab96d7cdb69af4754e30426"
+      },
+      "build_report_sha256": "896b2d6cc10cf56c35fab354dc4d282f1aef03a8ed3577dff93d382df27a901e",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executed_tests": 6,
+      "execution_report_sha256": "fda9ecb36b8b0aa85ca9813f21045ae00361e49034984fbceb977e2e3186a486",
+      "native_inputs": 128
+    }
+  },
+  "reviewer_sha256": "fad989e5915e87a7f7215af3b158407a7854ed78d459902b0c846dd4c3a06818",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure.final-source-artifact-review.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "failed"
+}

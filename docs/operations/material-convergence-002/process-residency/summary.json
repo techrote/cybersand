@@ -1,0 +1,667 @@
+{
+  "schema": "cybersand.material-convergence.process-residency.v1",
+  "candidate_source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+  "control_source": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "extent": [
+    8192,
+    1024
+  ],
+  "resident_chunks": 512,
+  "resident_entries": 8388608,
+  "sequence": "ABBA, independent processes",
+  "results": {
+    "sparse": {
+      "phases": {
+        "ordinary-resident": {
+          "eager": {
+            "rss_bytes": {
+              "min": 166744064,
+              "median": 166760448.0,
+              "max": 167571456
+            },
+            "private_dirty_bytes": {
+              "min": 165142528,
+              "median": 165158912.0,
+              "max": 165969920
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 43162128,
+              "median": 77806872.0,
+              "max": 77808176
+            },
+            "malloc_free_arena_bytes": {
+              "min": 114128,
+              "median": 115432.0,
+              "max": 132592
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 121933824
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 158359552,
+              "median": 158474240.0,
+              "max": 159989760
+            },
+            "private_dirty_bytes": {
+              "min": 156758016,
+              "median": 156872704.0,
+              "max": 158388224
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 9473520,
+              "median": 69417856.0,
+              "max": 69417984
+            },
+            "malloc_free_arena_bytes": {
+              "min": 111808,
+              "median": 124032.0,
+              "max": 140592
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 148021248
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "median_rss_reduction_bytes": 8286208.0
+        },
+        "botanical-resident": {
+          "eager": {
+            "rss_bytes": {
+              "min": 166752256,
+              "median": 166762496.0,
+              "max": 167579648
+            },
+            "private_dirty_bytes": {
+              "min": 165150720,
+              "median": 165160960.0,
+              "max": 165978112
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 43162224,
+              "median": 77806968.0,
+              "max": 77808272
+            },
+            "malloc_free_arena_bytes": {
+              "min": 114032,
+              "median": 115336.0,
+              "max": 132496
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 121933824
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 158396416,
+              "median": 158474240.0,
+              "max": 160026624
+            },
+            "private_dirty_bytes": {
+              "min": 156794880,
+              "median": 156872704.0,
+              "max": 158425088
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 9506640,
+              "median": 69450976.0,
+              "max": 69451104
+            },
+            "malloc_free_arena_bytes": {
+              "min": 78688,
+              "median": 90880.0,
+              "max": 107472
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 148021248
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "median_rss_reduction_bytes": 8288256.0
+        },
+        "cleared-live-world": {
+          "eager": {
+            "rss_bytes": {
+              "min": 133648384,
+              "median": 166760448.0,
+              "max": 166764544
+            },
+            "private_dirty_bytes": {
+              "min": 132046848,
+              "median": 165158912.0,
+              "max": 165163008
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 284720,
+              "median": 2026576.0,
+              "max": 2027648
+            },
+            "malloc_free_arena_bytes": {
+              "min": 43010000,
+              "median": 75895504.0,
+              "max": 75896256
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 88006656
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 99999744,
+              "median": 156131328.0,
+              "max": 158416896
+            },
+            "private_dirty_bytes": {
+              "min": 98398208,
+              "median": 154529792.0,
+              "max": 156815360
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 284816,
+              "median": 2026080.0,
+              "max": 2026208
+            },
+            "malloc_free_arena_bytes": {
+              "min": 9320304,
+              "median": 65156448.0,
+              "max": 67532320
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 88006656
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "median_rss_reduction_bytes": 10629120.0
+        },
+        "world-destroyed": {
+          "eager": {
+            "rss_bytes": {
+              "min": 45756416,
+              "median": 80510976.0,
+              "max": 80515072
+            },
+            "private_dirty_bytes": {
+              "min": 44154880,
+              "median": 78909440.0,
+              "max": 78913536
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 86592,
+              "median": 87376.0,
+              "max": 88448
+            },
+            "malloc_free_arena_bytes": {
+              "min": 43208128,
+              "median": 77834704.0,
+              "max": 77835456
+            },
+            "malloc_mapped_bytes": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 12107776,
+              "median": 69865472.0,
+              "max": 72167424
+            },
+            "private_dirty_bytes": {
+              "min": 10506240,
+              "median": 68263936.0,
+              "max": 70565888
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 86688,
+              "median": 86880.0,
+              "max": 87008
+            },
+            "malloc_free_arena_bytes": {
+              "min": 9518432,
+              "median": 67095616.0,
+              "max": 69471520
+            },
+            "malloc_mapped_bytes": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            }
+          },
+          "median_rss_reduction_bytes": 10645504.0
+        }
+      },
+      "exact_physical_hashes_between_sources_and_generations": {
+        "ordinary-resident": true,
+        "botanical-resident": true,
+        "cleared-live-world": true,
+        "world-destroyed": true
+      },
+      "observations": 196,
+      "natural_exit_runs": 4
+    },
+    "all-chunks": {
+      "phases": {
+        "ordinary-resident": {
+          "eager": {
+            "rss_bytes": {
+              "min": 166891520,
+              "median": 166907904.0,
+              "max": 167776256
+            },
+            "private_dirty_bytes": {
+              "min": 165195776,
+              "median": 165212160.0,
+              "max": 166100992
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 40017760,
+              "median": 77815800.0,
+              "max": 77820464
+            },
+            "malloc_free_arena_bytes": {
+              "min": 131232,
+              "median": 383712.0,
+              "max": 649968
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 125177856
+            },
+            "process_threads": {
+              "min": 5,
+              "median": 5.0,
+              "max": 5
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 158486528,
+              "median": 159555584.0,
+              "max": 160088064
+            },
+            "private_dirty_bytes": {
+              "min": 156790784,
+              "median": 157859840.0,
+              "max": 158412800
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 9606368,
+              "median": 69426736.0,
+              "max": 69429120
+            },
+            "malloc_free_arena_bytes": {
+              "min": 133920,
+              "median": 1479352.0,
+              "max": 1620688
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 147886080
+            },
+            "process_threads": {
+              "min": 5,
+              "median": 5.0,
+              "max": 5
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "median_rss_reduction_bytes": 7352320.0
+        },
+        "botanical-resident": {
+          "eager": {
+            "rss_bytes": {
+              "min": 166895616,
+              "median": 166909952.0,
+              "max": 167800832
+            },
+            "private_dirty_bytes": {
+              "min": 165199872,
+              "median": 165214208.0,
+              "max": 166125568
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 40017856,
+              "median": 77815896.0,
+              "max": 77820560
+            },
+            "malloc_free_arena_bytes": {
+              "min": 131136,
+              "median": 383616.0,
+              "max": 649872
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 125177856
+            },
+            "process_threads": {
+              "min": 5,
+              "median": 5.0,
+              "max": 5
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 159543296,
+              "median": 159571968.0,
+              "max": 161144832
+            },
+            "private_dirty_bytes": {
+              "min": 157847552,
+              "median": 157876224.0,
+              "max": 159469568
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 10663232,
+              "median": 70483600.0,
+              "max": 70485984
+            },
+            "malloc_free_arena_bytes": {
+              "min": 23232,
+              "median": 480000.0,
+              "max": 661968
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 147886080
+            },
+            "process_threads": {
+              "min": 5,
+              "median": 5.0,
+              "max": 5
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "median_rss_reduction_bytes": 7337984.0
+        },
+        "cleared-live-world": {
+          "eager": {
+            "rss_bytes": {
+              "min": 130613248,
+              "median": 166907904.0,
+              "max": 166916096
+            },
+            "private_dirty_bytes": {
+              "min": 128937984,
+              "median": 165212160.0,
+              "max": 165220352
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 286464,
+              "median": 2035488.0,
+              "max": 2040112
+            },
+            "malloc_free_arena_bytes": {
+              "min": 39862528,
+              "median": 76163712.0,
+              "max": 76429712
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 88006656
+            },
+            "process_threads": {
+              "min": 5,
+              "median": 5.0,
+              "max": 5
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 100327424,
+              "median": 159555584.0,
+              "max": 159584256
+            },
+            "private_dirty_bytes": {
+              "min": 98652160,
+              "median": 157859840.0,
+              "max": 157888512
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 286624,
+              "median": 2034960.0,
+              "max": 2037344
+            },
+            "malloc_free_arena_bytes": {
+              "min": 9474144,
+              "median": 68871192.0,
+              "max": 69012496
+            },
+            "malloc_mapped_bytes": {
+              "min": 86249472,
+              "median": 86249472.0,
+              "max": 88006656
+            },
+            "process_threads": {
+              "min": 5,
+              "median": 5.0,
+              "max": 5
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "median_rss_reduction_bytes": 7352320.0
+        },
+        "world-destroyed": {
+          "eager": {
+            "rss_bytes": {
+              "min": 42758144,
+              "median": 80658432.0,
+              "max": 80666624
+            },
+            "private_dirty_bytes": {
+              "min": 41062400,
+              "median": 78962688.0,
+              "max": 78970880
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 92720,
+              "median": 96720.0,
+              "max": 100720
+            },
+            "malloc_free_arena_bytes": {
+              "min": 40326608,
+              "median": 78103072.0,
+              "max": 78369040
+            },
+            "malloc_mapped_bytes": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "selected": {
+            "rss_bytes": {
+              "min": 12468224,
+              "median": 73306112.0,
+              "max": 73334784
+            },
+            "private_dirty_bytes": {
+              "min": 10772480,
+              "median": 71610368.0,
+              "max": 71639040
+            },
+            "malloc_heap_in_use_bytes": {
+              "min": 95136,
+              "median": 96464.0,
+              "max": 97888
+            },
+            "malloc_free_arena_bytes": {
+              "min": 10071136,
+              "median": 70810608.0,
+              "max": 70951824
+            },
+            "malloc_mapped_bytes": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "process_threads": {
+              "min": 1,
+              "median": 1.0,
+              "max": 1
+            },
+            "observed_workers": {
+              "min": 4,
+              "median": 4.0,
+              "max": 4
+            }
+          },
+          "median_rss_reduction_bytes": 7352320.0
+        }
+      },
+      "exact_physical_hashes_between_sources_and_generations": {
+        "ordinary-resident": true,
+        "botanical-resident": true,
+        "cleared-live-world": true,
+        "world-destroyed": true
+      },
+      "observations": 260,
+      "natural_exit_runs": 4
+    }
+  },
+  "limitations": [
+    "Linux shared-host observations; not Windows or physical owner hardware.",
+    "Process measurements include observer and libc state; malloc statistics are not exact native ownership.",
+    "No throughput ratios from instrumented observer durations.",
+    "Allocator free arenas remain resident after World destruction; requested-allocation oracle separately verifies World ownership returns to baseline.",
+    "Finite repetitions cannot establish absence of all lifetime defects."
+  ]
+}

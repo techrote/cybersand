@@ -1,0 +1,2 @@
+# Preserve the actual executed peer reader, including its original final blank line.
+review_actual_controller_peer_replay.py -text whitespace=-blank-at-eof

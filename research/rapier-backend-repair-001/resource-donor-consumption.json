@@ -1,0 +1,216 @@
+{
+  "schema": "rapier-production-donor-resource-intake/v1",
+  "donor_pr": 856,
+  "original_run": 46792623677,
+  "original_run_url": "https://github.com/techrote/cybersand/actions/runs/46792623677",
+  "scope": "Original completed #856 resource campaigns consumed without rewriting their evidence. These qualify the recorded prior binaries, not later production repairs. Instrumented resource observations are not pooled with uninstrumented throughput.",
+  "limitations": [
+    "Sampled process-tree RSS can count shared pages more than once; retained allocator capacity alone is not a leak.",
+    "Sampled thread CPU progress does not identify useful solver parallelism.",
+    "No universal leak/no-leak verdict or physical owner Windows acceptance."
+  ],
+  "platforms": {
+    "linux": {
+      "artifact_id": 15562382292,
+      "artifact_size": 1662133,
+      "artifact_sha256": "211ffc77633001a8deb7983bff31c9a74ea1aaa99c53c09e605172c7eaad4c5f",
+      "original_summary_sha256": "b5018ebaaba4e72dbd98c7f87664d5732ddff9a33a35eb1f7dd1d697641339fa",
+      "apparatus_source": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "reference_build": "53f66a81b3f59a7a28ad80cc6585b767555673fa",
+      "qualified_input_run": 46789729992,
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "coupled_processes": 112,
+      "paired_profiles": 28,
+      "world_lifetimes": 192,
+      "body_lifetimes": 122880,
+      "retention_rows": [
+        {
+          "variant": "selected-control",
+          "count": 256,
+          "block": 0,
+          "runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "retired_first_four_median_bytes": 112736256.0,
+          "retired_last_four_median_bytes": 112771072.0,
+          "retired_change_bytes": 34816.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 128.0
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 256,
+          "block": 1,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "retired_first_four_median_bytes": 112625664.0,
+          "retired_last_four_median_bytes": 112680960.0,
+          "retired_change_bytes": 55296.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 1170.2857142857142
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 256,
+          "block": 2,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "retired_first_four_median_bytes": 112601088.0,
+          "retired_last_four_median_bytes": 112648192.0,
+          "retired_change_bytes": 47104.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 455.1111111111111
+        },
+        {
+          "variant": "selected-control",
+          "count": 256,
+          "block": 3,
+          "runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "retired_first_four_median_bytes": 112670720.0,
+          "retired_last_four_median_bytes": 113004544.0,
+          "retired_change_bytes": 333824.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 18688.0
+        },
+        {
+          "variant": "selected-control",
+          "count": 1024,
+          "block": 0,
+          "runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "retired_first_four_median_bytes": 115007488.0,
+          "retired_last_four_median_bytes": 115044352.0,
+          "retired_change_bytes": 36864.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 1092.2666666666667
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 1024,
+          "block": 1,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "retired_first_four_median_bytes": 114843648.0,
+          "retired_last_four_median_bytes": 115232768.0,
+          "retired_change_bytes": 389120.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 819.2
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 1024,
+          "block": 2,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "retired_first_four_median_bytes": 114761728.0,
+          "retired_last_four_median_bytes": 115163136.0,
+          "retired_change_bytes": 401408.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 2560.0
+        },
+        {
+          "variant": "selected-control",
+          "count": 1024,
+          "block": 3,
+          "runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "retired_first_four_median_bytes": 114915328.0,
+          "retired_last_four_median_bytes": 115318784.0,
+          "retired_change_bytes": 403456.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 25031.11111111111
+        }
+      ]
+    },
+    "windows": {
+      "artifact_id": 15560724795,
+      "artifact_size": 1690337,
+      "artifact_sha256": "12c21db85baa1ff07ce9471e6d1c59259d850416ece69e41bd101320e6f32846",
+      "original_summary_sha256": "6e40728cd8e344ea1024301938dd15e469e693878adae3892ae8dff844ac5a2a",
+      "apparatus_source": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "reference_build": "53f66a81b3f59a7a28ad80cc6585b767555673fa",
+      "qualified_input_run": 46789729992,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "coupled_processes": 112,
+      "paired_profiles": 28,
+      "world_lifetimes": 192,
+      "body_lifetimes": 122880,
+      "retention_rows": [
+        {
+          "variant": "selected-control",
+          "count": 256,
+          "block": 0,
+          "runtime_sha256": "7ddf50c1312c997cd2e7996ca92f1ce0614403a7eb5b1f07e663cbed2316dc8e",
+          "retired_first_four_median_bytes": 98828288.0,
+          "retired_last_four_median_bytes": 99246080.0,
+          "retired_change_bytes": 417792.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 6158.321678321678
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 256,
+          "block": 1,
+          "runtime_sha256": "80f668dc810c3a718ea1736eb7def0645f8ad6fef66bce949e328009e25a6ccc",
+          "retired_first_four_median_bytes": 98908160.0,
+          "retired_last_four_median_bytes": 99403776.0,
+          "retired_change_bytes": 495616.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 8192.0
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 256,
+          "block": 2,
+          "runtime_sha256": "80f668dc810c3a718ea1736eb7def0645f8ad6fef66bce949e328009e25a6ccc",
+          "retired_first_four_median_bytes": 98875392.0,
+          "retired_last_four_median_bytes": 99235840.0,
+          "retired_change_bytes": 360448.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 4710.4
+        },
+        {
+          "variant": "selected-control",
+          "count": 256,
+          "block": 3,
+          "runtime_sha256": "7ddf50c1312c997cd2e7996ca92f1ce0614403a7eb5b1f07e663cbed2316dc8e",
+          "retired_first_four_median_bytes": 98945024.0,
+          "retired_last_four_median_bytes": 99371008.0,
+          "retired_change_bytes": 425984.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 7168.0
+        },
+        {
+          "variant": "selected-control",
+          "count": 1024,
+          "block": 0,
+          "runtime_sha256": "7ddf50c1312c997cd2e7996ca92f1ce0614403a7eb5b1f07e663cbed2316dc8e",
+          "retired_first_four_median_bytes": 100069376.0,
+          "retired_last_four_median_bytes": 100352000.0,
+          "retired_change_bytes": 282624.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 11071.24705882353
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 1024,
+          "block": 1,
+          "runtime_sha256": "80f668dc810c3a718ea1736eb7def0645f8ad6fef66bce949e328009e25a6ccc",
+          "retired_first_four_median_bytes": 99837952.0,
+          "retired_last_four_median_bytes": 100429824.0,
+          "retired_change_bytes": 591872.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 15974.4
+        },
+        {
+          "variant": "boundary-repair",
+          "count": 1024,
+          "block": 2,
+          "runtime_sha256": "80f668dc810c3a718ea1736eb7def0645f8ad6fef66bce949e328009e25a6ccc",
+          "retired_first_four_median_bytes": 100007936.0,
+          "retired_last_four_median_bytes": 100380672.0,
+          "retired_change_bytes": 372736.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 6650.828282828283
+        },
+        {
+          "variant": "selected-control",
+          "count": 1024,
+          "block": 3,
+          "runtime_sha256": "7ddf50c1312c997cd2e7996ca92f1ce0614403a7eb5b1f07e663cbed2316dc8e",
+          "retired_first_four_median_bytes": 99895296.0,
+          "retired_last_four_median_bytes": 101490688.0,
+          "retired_change_bytes": 1595392.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 66730.66666666666
+        }
+      ]
+    }
+  }
+}

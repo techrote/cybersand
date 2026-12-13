@@ -1,0 +1,369 @@
+{
+  "schema": "cybersand-cumulative-mechanical-worker-lease-evidence-v1",
+  "date": "2026-12-04",
+  "scope": "local development compiler cumulative native runtime; selected backend and Godot4.7; not hosted Windows or physical owner acceptance",
+  "native_source": "45f1ce8de6332f5cc5d480708dfe599608186018",
+  "implementation_source": "09b8ae74d9020752d69c7a8e01b49f44ea6d42fa plus optional segment-sweep fixture delta",
+  "inputs": {
+    "godot/scripts/simulation_worker.gd": "0fee4bdfb1a4d0ed307892bbea3849ac82e718b8d274422099b9e27003d0f8f1",
+    "godot/tests/test_cumulative_mechanical_worker_lease.gd": "e779d3f6febd9e0a47be039e428e6429e49f9b506457e542fddfecbaba8a258f"
+  },
+  "runtime": {
+    "native_sha256": "a58cd16ec1e2ab2f8f2a2f69a48f6cf3c28df107906c98f36f346cb17190d60e",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "compiler": "development GCC14.2; pinned godot-cpp101ae; hosted pinned qualification remains separate"
+  },
+  "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/test_cumulative_mechanical_worker_lease.gd -- --all-segments",
+  "exit_code": 0,
+  "original_log_sha256": "b01630feab0f1410d00d47c5832393a2b874661685f9ec06de38145c01c1d27a",
+  "result": {
+    "checks": 2308,
+    "failures": [],
+    "ok": true,
+    "records": [
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371966088477042,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments2",
+        "lease_id": 1,
+        "mechanical_segments": 10,
+        "native_instance_id": -9223371964796631366,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments3",
+        "lease_id": 1,
+        "mechanical_segments": 15,
+        "native_instance_id": -9223371963504785698,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371962246494462,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments5",
+        "lease_id": 1,
+        "mechanical_segments": 25,
+        "native_instance_id": -9223371960988203226,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments6",
+        "lease_id": 1,
+        "mechanical_segments": 30,
+        "native_instance_id": -9223371959696357558,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments7",
+        "lease_id": 1,
+        "mechanical_segments": 35,
+        "native_instance_id": -9223371958471620755,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments8",
+        "lease_id": 1,
+        "mechanical_segments": 40,
+        "native_instance_id": -9223371957213329518,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments9",
+        "lease_id": 1,
+        "mechanical_segments": 45,
+        "native_instance_id": -9223371955921483850,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments10",
+        "lease_id": 1,
+        "mechanical_segments": 50,
+        "native_instance_id": -9223371954663192614,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments11",
+        "lease_id": 1,
+        "mechanical_segments": 55,
+        "native_instance_id": -9223371953404901378,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments12",
+        "lease_id": 1,
+        "mechanical_segments": 60,
+        "native_instance_id": -9223371952180164575,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments13",
+        "lease_id": 1,
+        "mechanical_segments": 65,
+        "native_instance_id": -9223371950955427771,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments14",
+        "lease_id": 1,
+        "mechanical_segments": 70,
+        "native_instance_id": -9223371949697136534,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments15",
+        "lease_id": 1,
+        "mechanical_segments": 75,
+        "native_instance_id": -9223371948472399731,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371947247662927,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371945989371690,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments2",
+        "lease_id": 1,
+        "mechanical_segments": 10,
+        "native_instance_id": -9223371944731080454,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments3",
+        "lease_id": 1,
+        "mechanical_segments": 15,
+        "native_instance_id": -9223371943506343651,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371942281606847,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments5",
+        "lease_id": 1,
+        "mechanical_segments": 25,
+        "native_instance_id": -9223371941056870043,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments6",
+        "lease_id": 1,
+        "mechanical_segments": 30,
+        "native_instance_id": -9223371939832133239,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments7",
+        "lease_id": 1,
+        "mechanical_segments": 35,
+        "native_instance_id": -9223371938607396435,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments8",
+        "lease_id": 1,
+        "mechanical_segments": 40,
+        "native_instance_id": -9223371937382659631,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments9",
+        "lease_id": 1,
+        "mechanical_segments": 45,
+        "native_instance_id": -9223371936157922827,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments10",
+        "lease_id": 1,
+        "mechanical_segments": 50,
+        "native_instance_id": -9223371934899631590,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments11",
+        "lease_id": 1,
+        "mechanical_segments": 55,
+        "native_instance_id": -9223371933674894787,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments12",
+        "lease_id": 1,
+        "mechanical_segments": 60,
+        "native_instance_id": -9223371932416603550,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments13",
+        "lease_id": 1,
+        "mechanical_segments": 65,
+        "native_instance_id": -9223371931191866747,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments14",
+        "lease_id": 1,
+        "mechanical_segments": 70,
+        "native_instance_id": -9223371929933575510,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments15",
+        "lease_id": 1,
+        "mechanical_segments": 75,
+        "native_instance_id": -9223371928708838707,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371927484101903,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      }
+    ],
+    "scope": "actual worker Thread, cumulative native World and selected Rapier owner; ordinary UI qualification is separate"
+  },
+  "totals": {
+    "cases": 32,
+    "native_intervals": 160,
+    "mechanical_segments": 1360
+  },
+  "coverage": [
+    "Every admitted mechanical segment count1 through16 with native pools1 and4.",
+    "Actual worker join, ordinary material publication, same native World, one coherent body, real selected Rapier stepping.",
+    "Native interval count independent of subdivision; single-step acknowledgement advances only after completion.",
+    "Prepared mutation/publication refusal, clean cancellation, stale lease, retired World cannot restart.",
+    "Native-only persistence, legacy sample and generic equipment bypass refuse."
+  ],
+  "retained_predecessors": [
+    "worker-lease-local.json",
+    "worker-lease-followup-local.json",
+    "worker-handoff-mailbox-local.json"
+  ],
+  "acceptance_limits": [
+    "Headless local Linux seam witness only.",
+    "Ordinary application, hosted Windows and physical owner acceptance remain separate."
+  ]
+}

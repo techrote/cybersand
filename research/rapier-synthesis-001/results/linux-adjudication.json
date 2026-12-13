@@ -1,0 +1,608 @@
+{
+  "schema": "cybersand-rapier-synthesis-scheduler-adjudication-v1",
+  "recorded_utc": "2026-12-01T00:06:48.157224+00:00",
+  "decision": "Retain main-thread owner and selected repaired addon; keep Rapier and native pools separate. Target-specific claim with serial BVH is a qualified bounded alternative, not a production backend replacement.",
+  "scope": "Local Linux, actual Parry kernels and unchanged R01 Rayon controls; actual Godot owner/lifecycle and Windows results are separate.",
+  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+  "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05)",
+  "reports": {
+    "baseline": {
+      "path": "linux-baseline.json",
+      "sha256": "6a7b3dc8ac618f7e13a990caf2d4571e475aa2d546cf5fa7e668f3082d5dfab3",
+      "source_revision": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_files": {
+        "research/rapier-synthesis-001/r01-controls/Cargo.lock": "5b5a6c9aaa584448ee0382a5ea172232ce816c81100e72f196ba1243ca7e96d1",
+        "research/rapier-synthesis-001/r01-controls/Cargo.toml": "847a7bef5bd057bbab75ecd889ccc5fb4ca5c763790fbd006102f651c3d3917f",
+        "research/rapier-synthesis-001/r01-controls/ownership_run.py": "6244534cd4de28c1947b9879340d61888bbc08cda2940c221ed71ba779f34ced",
+        "research/rapier-synthesis-001/r01-controls/src/bin/ownership_witness.rs": "c3fb468ba9250a428b437602d08aeb06194e743755f55493235f78b907c3bc65",
+        "research/rapier-synthesis-001/scheduler/Cargo.lock": "14e2daf040aacac8af1e71f6b74bbd4ce7e665af0458f5e3bad327abfdb42e24",
+        "research/rapier-synthesis-001/scheduler/Cargo.toml": "e54369051d9aa0294bce6e5dd28ec87b308fc748bcf56c139ef83d9a29960aef",
+        "research/rapier-synthesis-001/scheduler/src/main.rs": "43e2d95d79ba08d3dae3b876a89127be8de72477b8206f0eaa2dc0e406e9076b",
+        "tools/rapier_synthesis/run_scheduler.py": "0db064ba66ee620919a49ea991674ed16cce5c17de6868800607a5b624957ed6"
+      },
+      "binaries": {
+        "cybersand-rapier-synthesis-scheduler": "059539c8724638b1d6b396483ce474f61b57f8cdc35c5401bdbf24a550574c3c",
+        "ownership_witness": "2dbb88d0ea3b611acc4a9355efd7ff712be2838fe02c2c9c1eec65fee55b2a73"
+      },
+      "positive_cases": 53,
+      "r01_oracles": 19,
+      "expected_phase_verified_timeouts": [
+        "join-dependent",
+        "scope-dependent",
+        "claimed-running-dependent",
+        "concurrent-install-blocking"
+      ],
+      "cross_worker_comparisons": 9,
+      "forced_winner_comparisons": 2,
+      "all_passed": true,
+      "kernel_medians": [
+        {
+          "leaves": 0,
+          "workers": 1,
+          "serial_median_us": 0.06,
+          "parallel_median_us": 0.06
+        },
+        {
+          "leaves": 1,
+          "workers": 1,
+          "serial_median_us": 0.3455,
+          "parallel_median_us": 0.34099999999999997
+        },
+        {
+          "leaves": 32,
+          "workers": 1,
+          "serial_median_us": 2.3640000000000003,
+          "parallel_median_us": 2.044
+        },
+        {
+          "leaves": 64,
+          "workers": 1,
+          "serial_median_us": 6.0465,
+          "parallel_median_us": 4.9895
+        },
+        {
+          "leaves": 512,
+          "workers": 1,
+          "serial_median_us": 29.886,
+          "parallel_median_us": 27.948
+        },
+        {
+          "leaves": 2048,
+          "workers": 1,
+          "serial_median_us": 46.1465,
+          "parallel_median_us": 41.0325
+        },
+        {
+          "leaves": 2049,
+          "workers": 1,
+          "serial_median_us": 101.3495,
+          "parallel_median_us": 94.903
+        },
+        {
+          "leaves": 8192,
+          "workers": 1,
+          "serial_median_us": 172.34300000000002,
+          "parallel_median_us": 166.06150000000002
+        },
+        {
+          "leaves": 32768,
+          "workers": 1,
+          "serial_median_us": 1786.2815,
+          "parallel_median_us": 1826.316
+        },
+        {
+          "leaves": 0,
+          "workers": 2,
+          "serial_median_us": 0.049999999999999996,
+          "parallel_median_us": 0.049999999999999996
+        },
+        {
+          "leaves": 1,
+          "workers": 2,
+          "serial_median_us": 0.1755,
+          "parallel_median_us": 0.1355
+        },
+        {
+          "leaves": 32,
+          "workers": 2,
+          "serial_median_us": 2.7455,
+          "parallel_median_us": 2.8055
+        },
+        {
+          "leaves": 64,
+          "workers": 2,
+          "serial_median_us": 3.852,
+          "parallel_median_us": 3.166
+        },
+        {
+          "leaves": 512,
+          "workers": 2,
+          "serial_median_us": 20.948999999999998,
+          "parallel_median_us": 18.640500000000003
+        },
+        {
+          "leaves": 2048,
+          "workers": 2,
+          "serial_median_us": 46.341499999999996,
+          "parallel_median_us": 40.0245
+        },
+        {
+          "leaves": 2049,
+          "workers": 2,
+          "serial_median_us": 48.982,
+          "parallel_median_us": 124.88900000000001
+        },
+        {
+          "leaves": 8192,
+          "workers": 2,
+          "serial_median_us": 191.01350000000002,
+          "parallel_median_us": 340.8185
+        },
+        {
+          "leaves": 32768,
+          "workers": 2,
+          "serial_median_us": 685.039,
+          "parallel_median_us": 538.97
+        },
+        {
+          "leaves": 0,
+          "workers": 4,
+          "serial_median_us": 0.115,
+          "parallel_median_us": 0.07500000000000001
+        },
+        {
+          "leaves": 1,
+          "workers": 4,
+          "serial_median_us": 0.2455,
+          "parallel_median_us": 0.16049999999999998
+        },
+        {
+          "leaves": 32,
+          "workers": 4,
+          "serial_median_us": 2.4245,
+          "parallel_median_us": 2.324
+        },
+        {
+          "leaves": 64,
+          "workers": 4,
+          "serial_median_us": 4.7989999999999995,
+          "parallel_median_us": 4.2075
+        },
+        {
+          "leaves": 512,
+          "workers": 4,
+          "serial_median_us": 16.095,
+          "parallel_median_us": 13.7405
+        },
+        {
+          "leaves": 2048,
+          "workers": 4,
+          "serial_median_us": 42.965500000000006,
+          "parallel_median_us": 42.289500000000004
+        },
+        {
+          "leaves": 2049,
+          "workers": 4,
+          "serial_median_us": 104.8765,
+          "parallel_median_us": 139.03050000000002
+        },
+        {
+          "leaves": 8192,
+          "workers": 4,
+          "serial_median_us": 448.77049999999997,
+          "parallel_median_us": 299.2605
+        },
+        {
+          "leaves": 32768,
+          "workers": 4,
+          "serial_median_us": 1946.0904999999998,
+          "parallel_median_us": 913.5065
+        },
+        {
+          "leaves": 0,
+          "workers": 6,
+          "serial_median_us": 0.12,
+          "parallel_median_us": 0.09999999999999999
+        },
+        {
+          "leaves": 1,
+          "workers": 6,
+          "serial_median_us": 0.446,
+          "parallel_median_us": 0.4255
+        },
+        {
+          "leaves": 32,
+          "workers": 6,
+          "serial_median_us": 4.709,
+          "parallel_median_us": 4.3635
+        },
+        {
+          "leaves": 64,
+          "workers": 6,
+          "serial_median_us": 4.3285,
+          "parallel_median_us": 4.038
+        },
+        {
+          "leaves": 512,
+          "workers": 6,
+          "serial_median_us": 30.692999999999998,
+          "parallel_median_us": 27.832
+        },
+        {
+          "leaves": 2048,
+          "workers": 6,
+          "serial_median_us": 104.23,
+          "parallel_median_us": 113.98349999999999
+        },
+        {
+          "leaves": 2049,
+          "workers": 6,
+          "serial_median_us": 107.206,
+          "parallel_median_us": 145.2475
+        },
+        {
+          "leaves": 8192,
+          "workers": 6,
+          "serial_median_us": 158.5325,
+          "parallel_median_us": 365.07349999999997
+        },
+        {
+          "leaves": 32768,
+          "workers": 6,
+          "serial_median_us": 1791.3165,
+          "parallel_median_us": 831.729
+        }
+      ]
+    },
+    "modern": {
+      "path": "linux-modern.json",
+      "sha256": "7be1fcbbc3769c7b413f223ed1ebbf99372851e5fd31327f3cf4f379b75a7c93",
+      "source_revision": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_files": {
+        "research/rapier-synthesis-001/r01-controls/Cargo.lock": "5b5a6c9aaa584448ee0382a5ea172232ce816c81100e72f196ba1243ca7e96d1",
+        "research/rapier-synthesis-001/r01-controls/Cargo.toml": "847a7bef5bd057bbab75ecd889ccc5fb4ca5c763790fbd006102f651c3d3917f",
+        "research/rapier-synthesis-001/r01-controls/ownership_run.py": "6244534cd4de28c1947b9879340d61888bbc08cda2940c221ed71ba779f34ced",
+        "research/rapier-synthesis-001/r01-controls/src/bin/ownership_witness.rs": "c3fb468ba9250a428b437602d08aeb06194e743755f55493235f78b907c3bc65",
+        "research/rapier-synthesis-001/scheduler/Cargo.lock": "14e2daf040aacac8af1e71f6b74bbd4ce7e665af0458f5e3bad327abfdb42e24",
+        "research/rapier-synthesis-001/scheduler/Cargo.toml": "e54369051d9aa0294bce6e5dd28ec87b308fc748bcf56c139ef83d9a29960aef",
+        "research/rapier-synthesis-001/scheduler/src/main.rs": "43e2d95d79ba08d3dae3b876a89127be8de72477b8206f0eaa2dc0e406e9076b",
+        "tools/rapier_synthesis/run_scheduler.py": "0db064ba66ee620919a49ea991674ed16cce5c17de6868800607a5b624957ed6"
+      },
+      "binaries": {
+        "cybersand-rapier-synthesis-scheduler": "0de9dc66648a92acef5d7a36f04b10088fe51f2d560244b86a2d7fd36cd1fe0e",
+        "ownership_witness": "2dbb88d0ea3b611acc4a9355efd7ff712be2838fe02c2c9c1eec65fee55b2a73"
+      },
+      "positive_cases": 53,
+      "r01_oracles": 19,
+      "expected_phase_verified_timeouts": [
+        "join-dependent",
+        "scope-dependent",
+        "claimed-running-dependent",
+        "concurrent-install-blocking"
+      ],
+      "cross_worker_comparisons": 9,
+      "forced_winner_comparisons": 2,
+      "all_passed": true,
+      "kernel_medians": [
+        {
+          "leaves": 0,
+          "workers": 1,
+          "serial_median_us": 0.0605,
+          "parallel_median_us": 0.06
+        },
+        {
+          "leaves": 1,
+          "workers": 1,
+          "serial_median_us": 0.131,
+          "parallel_median_us": 0.13
+        },
+        {
+          "leaves": 32,
+          "workers": 1,
+          "serial_median_us": 3.0105,
+          "parallel_median_us": 2.7409999999999997
+        },
+        {
+          "leaves": 64,
+          "workers": 1,
+          "serial_median_us": 4.1175,
+          "parallel_median_us": 3.8270000000000004
+        },
+        {
+          "leaves": 512,
+          "workers": 1,
+          "serial_median_us": 16.3405,
+          "parallel_median_us": 13.2845
+        },
+        {
+          "leaves": 2048,
+          "workers": 1,
+          "serial_median_us": 115.2265,
+          "parallel_median_us": 105.1515
+        },
+        {
+          "leaves": 2049,
+          "workers": 1,
+          "serial_median_us": 114.25399999999999,
+          "parallel_median_us": 104.1005
+        },
+        {
+          "leaves": 8192,
+          "workers": 1,
+          "serial_median_us": 183.87900000000002,
+          "parallel_median_us": 188.4835
+        },
+        {
+          "leaves": 32768,
+          "workers": 1,
+          "serial_median_us": 671.4435000000001,
+          "parallel_median_us": 627.3845
+        },
+        {
+          "leaves": 0,
+          "workers": 2,
+          "serial_median_us": 0.049999999999999996,
+          "parallel_median_us": 0.049999999999999996
+        },
+        {
+          "leaves": 1,
+          "workers": 2,
+          "serial_median_us": 0.176,
+          "parallel_median_us": 0.2
+        },
+        {
+          "leaves": 32,
+          "workers": 2,
+          "serial_median_us": 4.654,
+          "parallel_median_us": 4.3735
+        },
+        {
+          "leaves": 64,
+          "workers": 2,
+          "serial_median_us": 3.8080000000000003,
+          "parallel_median_us": 3.186
+        },
+        {
+          "leaves": 512,
+          "workers": 2,
+          "serial_median_us": 16.386000000000003,
+          "parallel_median_us": 13.800999999999998
+        },
+        {
+          "leaves": 2048,
+          "workers": 2,
+          "serial_median_us": 117.0195,
+          "parallel_median_us": 106.148
+        },
+        {
+          "leaves": 2049,
+          "workers": 2,
+          "serial_median_us": 50.515,
+          "parallel_median_us": 41.8835
+        },
+        {
+          "leaves": 8192,
+          "workers": 2,
+          "serial_median_us": 480.7155,
+          "parallel_median_us": 349.8205
+        },
+        {
+          "leaves": 32768,
+          "workers": 2,
+          "serial_median_us": 1812.145,
+          "parallel_median_us": 1017.827
+        },
+        {
+          "leaves": 0,
+          "workers": 4,
+          "serial_median_us": 0.1505,
+          "parallel_median_us": 0.0905
+        },
+        {
+          "leaves": 1,
+          "workers": 4,
+          "serial_median_us": 0.41100000000000003,
+          "parallel_median_us": 0.29500000000000004
+        },
+        {
+          "leaves": 32,
+          "workers": 4,
+          "serial_median_us": 2.3495,
+          "parallel_median_us": 2.074
+        },
+        {
+          "leaves": 64,
+          "workers": 4,
+          "serial_median_us": 3.667,
+          "parallel_median_us": 3.0055
+        },
+        {
+          "leaves": 512,
+          "workers": 4,
+          "serial_median_us": 15.84,
+          "parallel_median_us": 13.280000000000001
+        },
+        {
+          "leaves": 2048,
+          "workers": 4,
+          "serial_median_us": 56.085499999999996,
+          "parallel_median_us": 53.5355
+        },
+        {
+          "leaves": 2049,
+          "workers": 4,
+          "serial_median_us": 114.094,
+          "parallel_median_us": 146.349
+        },
+        {
+          "leaves": 8192,
+          "workers": 4,
+          "serial_median_us": 187.531,
+          "parallel_median_us": 340.29200000000003
+        },
+        {
+          "leaves": 32768,
+          "workers": 4,
+          "serial_median_us": 662.1305,
+          "parallel_median_us": 591.363
+        },
+        {
+          "leaves": 0,
+          "workers": 6,
+          "serial_median_us": 0.20600000000000002,
+          "parallel_median_us": 0.13
+        },
+        {
+          "leaves": 1,
+          "workers": 6,
+          "serial_median_us": 0.371,
+          "parallel_median_us": 0.22499999999999998
+        },
+        {
+          "leaves": 32,
+          "workers": 6,
+          "serial_median_us": 3.0155000000000003,
+          "parallel_median_us": 2.2845
+        },
+        {
+          "leaves": 64,
+          "workers": 6,
+          "serial_median_us": 4.829,
+          "parallel_median_us": 3.8575000000000004
+        },
+        {
+          "leaves": 512,
+          "workers": 6,
+          "serial_median_us": 31.4835,
+          "parallel_median_us": 28.548499999999997
+        },
+        {
+          "leaves": 2048,
+          "workers": 6,
+          "serial_median_us": 56.691,
+          "parallel_median_us": 52.914500000000004
+        },
+        {
+          "leaves": 2049,
+          "workers": 6,
+          "serial_median_us": 115.3015,
+          "parallel_median_us": 148.76350000000002
+        },
+        {
+          "leaves": 8192,
+          "workers": 6,
+          "serial_median_us": 460.6975,
+          "parallel_median_us": 344.6205
+        },
+        {
+          "leaves": 32768,
+          "workers": 6,
+          "serial_median_us": 677.0840000000001,
+          "parallel_median_us": 653.6445
+        }
+      ]
+    }
+  },
+  "parry_source": {
+    "0.30.2": {
+      "vcs_metadata": {
+        "git": {
+          "sha1": "1be4b1a7cd0a090bd7efb1207b7bc0d453f4132e",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/parry2d"
+      },
+      "source_sha256": {
+        "src/partitioning/bvh/bvh_optimize.rs": "e6159fd10ad6f9b484178de2b79fc31895bd457b054981a749133fef57902140",
+        "src/partitioning/bvh/bvh_refit.rs": "e59a6221dd23eeed2c2aa6ec9baf566de2ee711aa5ba824a8d1bb7ea17a99a04",
+        "src/partitioning/bvh/bvh_binned_build.rs": "8d5e345ad0b421669d7d9bf8fdf81b958ca9233c1197e9c19c149c242d14585b",
+        "src/partitioning/bvh/bvh_tree.rs": "f46261e1e4ddeda600c5ca34ca4838b0130c5d01afbe1524c5f4cfccc7819bfe",
+        "src/partitioning/bvh/bvh_insert.rs": "ac18dae2e80623be8aa1014729ed28d71595e9e12b99f2f21d38ec4c7a789336"
+      },
+      "source_git_blobs": {
+        "src/partitioning/bvh/bvh_optimize.rs": "38c798e784be9d41f5ed216373d86e0b0e787607",
+        "src/partitioning/bvh/bvh_refit.rs": "d62c32a1ae0070f8b24f3446946f20a0c122ccb6",
+        "src/partitioning/bvh/bvh_binned_build.rs": "e2251eccc2db0f7b02b4efcd27da3f3c53b7e37b",
+        "src/partitioning/bvh/bvh_tree.rs": "9fd69070df6eb742d45170a8271b824c89d6f066",
+        "src/partitioning/bvh/bvh_insert.rs": "e0b9ae671a5be5e897c9282b3fb64308c0b67803"
+      }
+    },
+    "0.31.1": {
+      "vcs_metadata": {
+        "git": {
+          "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/parry2d"
+      },
+      "source_sha256": {
+        "src/partitioning/bvh/bvh_optimize.rs": "e6159fd10ad6f9b484178de2b79fc31895bd457b054981a749133fef57902140",
+        "src/partitioning/bvh/bvh_refit.rs": "e59a6221dd23eeed2c2aa6ec9baf566de2ee711aa5ba824a8d1bb7ea17a99a04",
+        "src/partitioning/bvh/bvh_binned_build.rs": "8d5e345ad0b421669d7d9bf8fdf81b958ca9233c1197e9c19c149c242d14585b",
+        "src/partitioning/bvh/bvh_tree.rs": "f46261e1e4ddeda600c5ca34ca4838b0130c5d01afbe1524c5f4cfccc7819bfe",
+        "src/partitioning/bvh/bvh_insert.rs": "ac18dae2e80623be8aa1014729ed28d71595e9e12b99f2f21d38ec4c7a789336"
+      },
+      "source_git_blobs": {
+        "src/partitioning/bvh/bvh_optimize.rs": "38c798e784be9d41f5ed216373d86e0b0e787607",
+        "src/partitioning/bvh/bvh_refit.rs": "d62c32a1ae0070f8b24f3446946f20a0c122ccb6",
+        "src/partitioning/bvh/bvh_binned_build.rs": "e2251eccc2db0f7b02b4efcd27da3f3c53b7e37b",
+        "src/partitioning/bvh/bvh_tree.rs": "9fd69070df6eb742d45170a8271b824c89d6f066",
+        "src/partitioning/bvh/bvh_insert.rs": "e0b9ae671a5be5e897c9282b3fb64308c0b67803"
+      }
+    }
+  },
+  "r01_unchanged_source": {
+    "commit": "36676c8747808c64746dc234f3754534adb296fd",
+    "original_prefix": "research/rapier-renaissance-r01",
+    "files": {
+      "Cargo.toml": {
+        "sha256": "847a7bef5bd057bbab75ecd889ccc5fb4ca5c763790fbd006102f651c3d3917f",
+        "git_blob": "64550c8c238f6c135f427a87790c7e0ea8b95e7d"
+      },
+      "Cargo.lock": {
+        "sha256": "5b5a6c9aaa584448ee0382a5ea172232ce816c81100e72f196ba1243ca7e96d1",
+        "git_blob": "deef424feb4e697c023c1a7938a3b1e5c7d6a36f"
+      },
+      "src/bin/ownership_witness.rs": {
+        "sha256": "c3fb468ba9250a428b437602d08aeb06194e743755f55493235f78b907c3bc65",
+        "git_blob": "eb597d7ebf871e57e34089241efe4f9853d2d0ed"
+      },
+      "ownership_run.py": {
+        "sha256": "6244534cd4de28c1947b9879340d61888bbc08cda2940c221ed71ba779f34ced",
+        "git_blob": "d0ebae69ff2546e7eed8bc967436714217a4d189"
+      }
+    }
+  },
+  "source_review": {
+    "baseline_refit_git_blob_matches_cited_upstream": "d62c32a1ae0070f8b24f3446946f20a0c122ccb6",
+    "baseline_optimizer_git_blob_matches_cited_upstream": "38c798e784be9d41f5ed216373d86e0b0e787607",
+    "serial_call_graph": "optimize_incremental -> local root/subtree selection -> rebuild_range_binned recursive local traversal; refit_without_resolve -> refit_buffers<false> -> refit_recurse<false>. No Rayon dispatch or Godot calls in this path.",
+    "parallel_threshold_leaves": 2048
+  },
+  "adjudication_notes": [
+    "Every final child backend marker matches its declared graph.",
+    "Complete same-version Bvh Debug state and independently computed leaf AABBs match; cross-version Debug equality is not asserted.",
+    "Four original dependency-cycle controls per R01 run intentionally time out only after expected phase markers.",
+    "Final receipts claim target-kernel completion and dependent release acknowledgement, not Rayon wrapper quiescence.",
+    "No production pool policy, dependency lock or library changed.",
+    "Initial toolchain acquisition was interrupted by environment resource failure before any scheduler experiment ran; final exact toolchain used verified gzip archives."
+  ],
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "logical_cpus": 9,
+    "shared_host": "Other mission work was active; no exclusive performance isolation.",
+    "affinity_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "mem_total_kib": 10206472
+  }
+}

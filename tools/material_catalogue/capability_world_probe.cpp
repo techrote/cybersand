@@ -44,7 +44,7 @@ void rectangle(World& world, int x, int y, int width, int height, Material mater
 void populate(World& world) {
     // All allocated valid materials occupy independent small closed chambers.
     // Several scheduling cores have work in each phase, exposing real workers.
-    for (unsigned id = 1; id < 132; ++id) {
+    for (unsigned id = 1; id < kMaterialDefinitions.size(); ++id) {
         if (id == 10) continue;
         const int x = 2 + static_cast<int>(id % 16U) * 32;
         const int y = 2 + static_cast<int>(id / 16U) * 24;
@@ -83,7 +83,7 @@ std::string stored_cells(const World& world) {
         for (std::int64_t x = 0; x < 512; ++x) {
             const auto material = world.stored_material(x, y);
             const auto id = static_cast<std::uint8_t>(material);
-            require(id < 132 && id != 10, "unallocated identity stored by native World");
+            require(id < kMaterialDefinitions.size() && id != 10, "unallocated identity stored by native World");
             for (const std::uint64_t value : {
                      static_cast<std::uint64_t>(id),
                      static_cast<std::uint64_t>(world.stored_state_a(x, y)),

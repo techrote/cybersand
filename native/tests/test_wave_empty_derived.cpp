@@ -239,18 +239,51 @@ void mask_absence_and_return(unsigned workers, std::vector<std::uint64_t>& value
         checkpoint(world, values);
     }
 }
+void inert_prefix_overfill(unsigned workers, std::vector<std::uint64_t>& values) {
+    auto cfg = configuration(workers);
+    cfg.chunk_size = cfg.activity_block_size = cfg.scheduling_core_size = 8;
+    World world(cfg);
+    const RectI64 bounds{0, 0, 16, 64};
+    world.reserve_region(bounds);
+    world.configure_transient_obstacles(bounds, true);
+    rect(world, 0, 0, 16, 1, Material::Wall);
+    rect(world, 0, 63, 16, 1, Material::Wall);
+    rect(world, 0, 0, 1, 64, Material::Wall);
+    rect(world, 15, 0, 1, 64, Material::Wall);
+    require(world.set_transient_obstacle(14, 8, 1), "prefix body refused");
+    for (unsigned tick = 0; tick < 4; ++tick) {
+        (void)world.tick();
+        checkpoint(world, values);
+    }
+    // Upper chunks are now certified inert. Saturate the bottom chunk so the
+    // bottom-up carry must enter that prefix, requiring the full read/settle
+    // fallback. The distant body keeps configured-mask coverage active.
+    for (int y = 56; y < 63; ++y)
+        require(world.set_cell_state(5, y, Material::Water, 65535, 0), "prefix overfill refused");
+    const auto quantity = world.water_quantity(bounds);
+    (void)world.tick();
+    require(world.stored_material(5, 55) == Material::Water, "overfill did not reach inert prefix");
+    require(world.water_quantity(bounds) == quantity, "prefix fallback changed Water quantity");
+    checkpoint(world, values);
+    for (unsigned tick = 0; tick < 8; ++tick) {
+        (void)world.tick();
+        require(world.water_quantity(bounds) == quantity, "prefix continuation changed Water quantity");
+        checkpoint(world, values);
+    }
+}
 } // namespace
 
 int main(int argc, char** argv) {
     try {
         const auto workers = argc == 2 ? static_cast<unsigned>(std::stoul(argv[1])) : 1U;
-        require(argc <= 2 && (workers == 1U || workers == 4U), "expected one or four workers");
+        require(argc <= 2 && (workers == 1U || workers == 4U || workers == 12U), "expected one, four or twelve workers");
         std::vector<std::uint64_t> values;
         authoring_and_reentry(workers, false, values);
         authoring_and_reentry(workers, true, values);
         paused_flux_and_reentry(workers, values);
         tall_group_fallback(workers, values);
         mask_absence_and_return(workers, values);
+        inert_prefix_overfill(workers, values);
         std::cout << "{\"schema\":\"pubpres-empty-derived-lifecycle-v2\",\"workers\":" << workers
                   << ",\"checkpoint_fields\":[\"physical\",\"state\",\"content\",\"water\",\"ballistic\",\"contacts\",\"impulse_x\",\"impulse_y\"],\"checkpoints\":[";
         for (std::size_t i = 0; i < values.size(); ++i) std::cout << (i == 0 ? "" : ",") << values[i];

@@ -1,0 +1,57 @@
+{
+  "schema": "workbench-q3-linux-creative-recovery-v1",
+  "reconstruction": {
+    "exact_lost_file_recovery": false,
+    "basis": "Retained prior independent original-reader replay and visual observation; original Actions artifact metadata reread after executor loss.",
+    "prior_local_commit": "1f833d2ee",
+    "fresh_local_replay_after_reconstruction": false
+  },
+  "source": {
+    "commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+    "tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+    "run_id": 47010605505,
+    "attempt": 1,
+    "job_id": 143927161165,
+    "job_conclusion": "success"
+  },
+  "artifact": {
+    "id": 15675982722,
+    "bytes": 28456792,
+    "sha256": "8352e3cb51227e4b98ee9be6e9e4e5546c4b36e5d7bacf26820cc54d18322708",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47010605505/artifacts/15675982722",
+    "downloaded_and_authenticated": true
+  },
+  "original_reader_replay": {
+    "passed": true,
+    "headless_cases": 32,
+    "headless_checks": 4505,
+    "displayed_cases": 11,
+    "displayed_checks": 1834,
+    "headless_summary_sha256": "46c964bc74327a669e241b6077c87aff8e4594d6a6e0dd7b5fe5833aff435751",
+    "displayed_summary_sha256": "9c80fd2925da1787aa7d65cdbf4ef56336772ec7ab062c7792030a650c7cbee3",
+    "all_declared_case_artifacts_rehashed": true,
+    "displayed_headless_cross_proof_passed": true
+  },
+  "terminal_feedback": {
+    "fix_commit": "f85bca9d21a7a640ce0067d3aca517d9d3acea00",
+    "authority_fixture_checks": 54,
+    "failed_checks": 0,
+    "model_requests": 0,
+    "actual_displayed_frame": "source/creative-displayed/test_art_workflow_extension/06-art-menu-arcology-verified.png",
+    "frame_sha256": "b4c2bdad36808a3bd9853b1fc091c22201a38341cafc856b82b80600eef9b129",
+    "main_feedback": "Native context captured · 1449 cells.",
+    "art_verified_construction_cells": 4071,
+    "scope_note": "1449 is the final protected-passage readback context, not the construction cell total."
+  },
+  "gallery": {
+    "actual_authenticated_frames": 9,
+    "png_bytes": 1059281,
+    "self_contained_html_bytes": 1429046,
+    "manifest_sha256": "ab73dcc1ed7f42373a0b2f72d3fbfdb0ff3b5ff503cececdca391a83b4b6a1b7",
+    "generated_imagery": false,
+    "source_relabelled": false,
+    "scope": "Q3 Linux displayed source evidence only; successor source must produce its own final gallery."
+  },
+  "windows_and_final_package_gate": "Separate outstanding requirements; this receipt qualifies neither a Windows package nor physical acceptance.",
+  "physical_owner_accepted": false
+}

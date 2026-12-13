@@ -1,0 +1,28 @@
+diff --git a/src/dynamics/ccd/ccd_solver.rs b/src/dynamics/ccd/ccd_solver.rs
+--- a/src/dynamics/ccd/ccd_solver.rs
++++ b/src/dynamics/ccd/ccd_solver.rs
+@@ -43,6 +43,11 @@
+         Self::default()
+     }
+ 
++    /// Discard derived fixed-target data when scene edits are consumed, even if no CCD pass runs.
++    pub fn invalidate_fixed_targets_cache(&mut self) {
++        self.fixed_targets_cache = None;
++    }
++
+     /// Updates the set of bodies that needs CCD to be resolved.
+     ///
+     /// Returns `true` if any rigid-body must have CCD resolved.
+diff --git a/src/pipeline/physics_pipeline/substep.rs b/src/pipeline/physics_pipeline/substep.rs
+--- a/src/pipeline/physics_pipeline/substep.rs
++++ b/src/pipeline/physics_pipeline/substep.rs
+@@ -339,6 +339,9 @@
+         let ccd_scene_changed = !modified_colliders.is_empty()
+             || !removed_colliders.is_empty()
+             || !modified_bodies.is_empty();
++        if ccd_scene_changed {
++            ccd_solver.invalidate_fixed_targets_cache();
++        }
+ 
+         // Join islands based on new joints.
+         #[cfg(feature = "enhanced-determinism")]

@@ -1,0 +1,64 @@
+{
+  "mission": "CYBERSAND-ADMISSION-003-PERFORMANCE-PURGE-007",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "main": {
+    "sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc"
+  },
+  "live_inputs": [
+    {
+      "name": "B",
+      "sha": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+      "parents": [
+        "927cc44c46c9cfacd5017806d0f2bb51ea079a15"
+      ],
+      "message": "Publish qualified cumulative application provenance after original 927 fresh and selected qualification",
+      "verification": false
+    },
+    {
+      "name": "006A",
+      "sha": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+      "tree": "b80c308a874e0348488f0d964955748cf51854c8",
+      "parents": [
+        "222aa699c1d465e0436fb83bc792050c833eaba2"
+      ],
+      "message": "006A: deliver scoped Water execution donor with closed original numerical gates and retained HOLD",
+      "verification": false
+    },
+    {
+      "name": "006B",
+      "sha": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "tree": "bbf89b71f5702f690804f508f68264394ec4c91e",
+      "parents": [
+        "b781c9996aa793100c30c6cbb6990f386b2e8da5"
+      ],
+      "message": "Complete 006B cadence donor with original graphical adjudication and independent handoff reviews",
+      "verification": false
+    },
+    {
+      "name": "006C",
+      "sha": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+      "tree": "1c98096a76c4bb5d821c04145188578a1fc9a877",
+      "parents": [
+        "6da3be189d56bfe1245640129769cbc4b3558b92"
+      ],
+      "message": "006C final delivery: include both exact inventoried dependency SBOM receipts",
+      "verification": false
+    }
+  ],
+  "production_donors": {
+    "shader": "097fff3b161694bce6f8ab658137e78035f8f13a",
+    "cadence": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "step_quiescence": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+    "presentation": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634"
+  },
+  "source": "Live GitHub branch/PR and git commit responses; source trees independently matched local Git objects",
+  "specialists": [
+    "render_simplification",
+    "native_publication",
+    "independent_delivery"
+  ],
+  "checkpoint_scope": "Authenticated intake and supplemental comparison apparatus; no selected product or new performance claim."
+}

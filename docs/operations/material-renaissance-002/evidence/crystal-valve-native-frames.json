@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand.mr002.native-diagnostic-frame-manifest.v1",
+  "frames": [
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-0000-native.png",
+      "git_blob": "3bbaa0594e1ad92f99f7506699c50b61114b0d1d",
+      "sha256": "40f7760e7eb3246136fde5cadce0dce68df078ae8a287ff984de8f732bccc9bb",
+      "bytes": 2753,
+      "width": 512,
+      "height": 512,
+      "artifact_member": "evidence/crystal-valve/wide-seeded/1/tick-0.png",
+      "arm": "wide-seeded",
+      "tick": 0,
+      "kind": "actual native material-ID state rendered with exact MaterialRules::descriptor RGB; not a Godot framebuffer",
+      "frozen_native_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "experiment_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+      "run_id": 46554635112,
+      "artifact_id": 15442397657,
+      "artifact_sha256": "ad71971ed0f14f75665abef379a63333c35edf6298b93c400f6b0ca48aabc9ec"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-1024-native.png",
+      "git_blob": "96354f12b42d8e35ac8d7c4ee8f08c72c4c786ab",
+      "sha256": "f48d3869e6952e4737f8b2671bbf1d92afea87b904b4cf92cb0309707ec9b387",
+      "bytes": 4313,
+      "width": 512,
+      "height": 512,
+      "artifact_member": "evidence/crystal-valve/wide-seeded/1/tick-1024.png",
+      "arm": "wide-seeded",
+      "tick": 1024,
+      "kind": "actual native material-ID state rendered with exact MaterialRules::descriptor RGB; not a Godot framebuffer",
+      "frozen_native_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "experiment_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+      "run_id": 46554635112,
+      "artifact_id": 15442397657,
+      "artifact_sha256": "ad71971ed0f14f75665abef379a63333c35edf6298b93c400f6b0ca48aabc9ec"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-unseeded-1024-native.png",
+      "git_blob": "e5412bf5a9d4671dbc392ea01bc644adeebf8a15",
+      "sha256": "dc16cad11226ca25194b8ff5a9d7b9722b07c897357a417562247acf608cf571",
+      "bytes": 3258,
+      "width": 512,
+      "height": 512,
+      "artifact_member": "evidence/crystal-valve/wide-unseeded/1/tick-1024.png",
+      "arm": "wide-unseeded",
+      "tick": 1024,
+      "kind": "actual native material-ID state rendered with exact MaterialRules::descriptor RGB; not a Godot framebuffer",
+      "frozen_native_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "experiment_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+      "run_id": 46554635112,
+      "artifact_id": 15442397657,
+      "artifact_sha256": "ad71971ed0f14f75665abef379a63333c35edf6298b93c400f6b0ca48aabc9ec"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "original_reader_sha256": "2fea9b9a532726b12403d9d6989df352da1698f39dc1bbd1b1e3e8b4a3cc6c1e",
+  "peer_reader_sha256": "3148c870905c9bb99b34f4bfd71f40bb6a3d83f1c04be8591bf4e4249ee5dd2b",
+  "changes": "Exactly the two JSON output destinations moved from root evidence to new independent scratch files; all source/artifact/reducer checks unchanged.",
+  "new_native_execution": false
+}

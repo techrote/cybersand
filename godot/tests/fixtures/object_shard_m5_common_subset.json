@@ -1,0 +1,401 @@
+{
+  "cases": [
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0006-1-single-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          1,
+          1
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          64.5,
+          32.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 2,
+        "occupied_cells": 1,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 1,
+        "shape": "single",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              136,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "99a81e9bcbd3be92ce261a3271f54cb0b27d370a6f750d0625384843ff68cd67"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0051-4-compact-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          2,
+          2
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          65.0,
+          33.0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 4,
+        "occupied_cells": 4,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 4,
+        "shape": "compact",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "4596e33947aefa740f21b5a62fc643fbc153de5794fe9966f6ded5030764980b"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0126-8-splinter-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          8,
+          1
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          68.0,
+          32.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 2,
+        "occupied_cells": 8,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 2,
+        "shape": "splinter",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "9d91383510bd605f9dd70975c67256ffa0738daaabb20725fd2dc6dd35c6590b"
+    }
+  ],
+  "common_registry_digest_scheme": "sha256 of original fixture.v1 canonical sorted compact UTF-8 JSON",
+  "common_registry_sha256": "00446a4420fc3828d90a63302ca0fb1b00844cf2ac9c56f8b721b90a8a009148",
+  "fixture_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+  "matched_execution_authorized": false,
+  "schema": "cybersand.m5.common-subset.v1",
+  "selection_scope": "PARTIAL_COMPARISON"
+}

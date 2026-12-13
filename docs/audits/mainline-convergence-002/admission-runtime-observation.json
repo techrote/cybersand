@@ -1,0 +1,2123 @@
+{
+  "schema": "mainline-admission-runtime-observation-review-v1",
+  "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+  "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+  "probe_run": 47017393402,
+  "probe_results": [
+    {
+      "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+      "attempt": "1",
+      "canonical_record_bytes": 397206,
+      "canonical_record_sha256": "a913b64120ee3b0767cea4b3c9046c483ae1ada803eeea205b14c1d31c810c9e",
+      "checks": 25,
+      "engine": {
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_sha256": "99c36b1a5f4a0d0d665e336034562e61c4ea763ca806435bc53b23bdb6985c4f",
+      "observed_manifest": {
+        "declared_script_count": 1102,
+        "observed_script_count": 1024,
+        "path": "res://addons/cybersand_native/runtime-provenance.linux.json",
+        "script_status": "capacity_refused",
+        "sha256": "ed53cbb7894b9643d3648751321f2c3317d34baffc94f658295ad849a9154178",
+        "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+        "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+      },
+      "phase_report_sha256": "f162ae33be965aca7f74a08a65d755fbeac1460e5c901f8d582bd6ae8e724312",
+      "phases": {
+        "actual_full_collect": {
+          "median_usec": 264437,
+          "samples_usec": [
+            264437,
+            268416,
+            263796
+          ]
+        },
+        "actual_record_snapshot_copy": {
+          "median_usec": 1111,
+          "samples_usec": [
+            838,
+            1111,
+            1198
+          ]
+        },
+        "actual_resource_script_observations": {
+          "median_usec": 243808,
+          "samples_usec": [
+            243808,
+            244525,
+            242227
+          ]
+        },
+        "canonical_json_and_utf8": {
+          "median_usec": 6684,
+          "samples_usec": [
+            6528,
+            6684,
+            7197
+          ]
+        },
+        "canonical_record_sha256": {
+          "median_usec": 2127,
+          "samples_usec": [
+            2170,
+            2127,
+            2124
+          ]
+        },
+        "extension_config_and_hash": {
+          "median_usec": 113,
+          "samples_usec": [
+            110,
+            114,
+            113
+          ]
+        },
+        "fresh_native_path_file": {
+          "median_usec": 5228,
+          "samples_usec": [
+            5228,
+            5698,
+            5220
+          ]
+        },
+        "historical_native_only_script_scope": {
+          "median_usec": 646,
+          "samples_usec": [
+            549,
+            661,
+            646
+          ]
+        },
+        "manifest_read_parse_and_hash": {
+          "median_usec": 3832,
+          "samples_usec": [
+            3721,
+            3832,
+            3843
+          ]
+        },
+        "recursive_freeze": {
+          "median_usec": 1746,
+          "samples_usec": [
+            1637,
+            1746,
+            1750
+          ]
+        }
+      },
+      "platform": "linux",
+      "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+      "run": "47017393402",
+      "schema": "mainline-host-observation-probe-execution-v1",
+      "scope": "Three sequential headless component samples after owner construction. Fresh observations and byte-exact recollection checked; warm filesystem, no matched performance/owner acceptance. Components overlap with full collection and must not be summed.",
+      "status": "passed",
+      "test_source": "801d84528a5ceebe5b03b32d87ccc618feec6034",
+      "workflow_source": "a2cf941a749c5dc5caae7b10961b6187e6c9fe73"
+    },
+    {
+      "application_source": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+      "attempt": "1",
+      "canonical_record_bytes": 397189,
+      "canonical_record_sha256": "e4d13b67f0a6a098a1e29bb6b8539c5306d6b7a94fcb427c3741c3c9652a050c",
+      "checks": 25,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_sha256": "9a7601ce1ef38c0a1236fada9bf3c5cd92b52778abf24c4af0e6b568b172e2cf",
+      "observed_manifest": {
+        "declared_script_count": 1102,
+        "observed_script_count": 1024,
+        "path": "res://addons/cybersand_native/runtime-provenance.json",
+        "script_status": "capacity_refused",
+        "sha256": "d3ae9e5e8d58c40833b305be7475469d5cd4b64be8bdbb4d86b5d791d004d137",
+        "source_commit": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+        "source_tree": "74898038a0b34ea35bcd360a22a75b5c8103fe8f"
+      },
+      "phase_report_sha256": "408a8f5259e899ce20e594274326440a2059d12d98de0c4e1f4b8ef246938509",
+      "phases": {
+        "actual_full_collect": {
+          "median_usec": 408538,
+          "samples_usec": [
+            408538,
+            405112,
+            410767
+          ]
+        },
+        "actual_record_snapshot_copy": {
+          "median_usec": 1304,
+          "samples_usec": [
+            1101,
+            1304,
+            1326
+          ]
+        },
+        "actual_resource_script_observations": {
+          "median_usec": 389288,
+          "samples_usec": [
+            379684,
+            389288,
+            392856
+          ]
+        },
+        "canonical_json_and_utf8": {
+          "median_usec": 6629,
+          "samples_usec": [
+            6593,
+            6721,
+            6629
+          ]
+        },
+        "canonical_record_sha256": {
+          "median_usec": 2332,
+          "samples_usec": [
+            2319,
+            2347,
+            2332
+          ]
+        },
+        "extension_config_and_hash": {
+          "median_usec": 361,
+          "samples_usec": [
+            374,
+            361,
+            340
+          ]
+        },
+        "fresh_native_path_file": {
+          "median_usec": 7136,
+          "samples_usec": [
+            7020,
+            7136,
+            7150
+          ]
+        },
+        "historical_native_only_script_scope": {
+          "median_usec": 779,
+          "samples_usec": [
+            779,
+            765,
+            800
+          ]
+        },
+        "manifest_read_parse_and_hash": {
+          "median_usec": 5967,
+          "samples_usec": [
+            5927,
+            5967,
+            6023
+          ]
+        },
+        "recursive_freeze": {
+          "median_usec": 2476,
+          "samples_usec": [
+            2476,
+            2506,
+            2465
+          ]
+        }
+      },
+      "platform": "windows",
+      "publication": "a21e66ddc63c26546677da8a2476bd41674adccd",
+      "run": "47017393402",
+      "schema": "mainline-host-observation-probe-execution-v1",
+      "scope": "Three sequential headless component samples after owner construction. Fresh observations and byte-exact recollection checked; warm filesystem, no matched performance/owner acceptance. Components overlap with full collection and must not be summed.",
+      "status": "passed",
+      "test_source": "801d84528a5ceebe5b03b32d87ccc618feec6034",
+      "workflow_source": "a2cf941a749c5dc5caae7b10961b6187e6c9fe73"
+    }
+  ],
+  "helper_source": "ab2bb3bf17e242324f39126064f2c6922fec98fc",
+  "helper_run": 47017992219,
+  "helper_job": 143952249869,
+  "unselected_oracle": {
+    "run": 47012863786,
+    "source": "c3dfaba15f6687e9f6ddab48124640cd8b7a54e4",
+    "decision": "EXCLUDED: adverse Linux timing; no broad cross-platform benefit established",
+    "linux": {
+      "admission_witnesses": [
+        {
+          "exact": true,
+          "observations_per_arm": 8,
+          "workers": 1
+        },
+        {
+          "exact": true,
+          "observations_per_arm": 8,
+          "workers": 6
+        }
+      ],
+      "build_manifest_sha256": "d7fbd594d8fc1ca1bc67b43cd8c36b22eb395034d9aa00ddc5ca26da0071b895",
+      "build_request_commit": "0976e19cb2148daeb046b4fa3f982f21b4126f8b",
+      "completed_performance_observations": 252,
+      "exact_traces": [
+        {
+          "case": "mixed-w1",
+          "eight_channel_sha256": {
+            "cumulative": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "guarded_oracle": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "native_donor": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50"
+          },
+          "physical_hash": {
+            "cumulative": "16455c4fa572ba38",
+            "guarded_oracle": "16455c4fa572ba38",
+            "native_donor": "16455c4fa572ba38"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "mixed-w6",
+          "eight_channel_sha256": {
+            "cumulative": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "guarded_oracle": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "native_donor": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50"
+          },
+          "physical_hash": {
+            "cumulative": "16455c4fa572ba38",
+            "guarded_oracle": "16455c4fa572ba38",
+            "native_donor": "16455c4fa572ba38"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "wave",
+          "eight_channel_sha256": {
+            "cumulative": "6d10f889de9157acbd0377229e8f6bbdad0c417390476d967153f3b6810fdcff",
+            "guarded_oracle": "6d10f889de9157acbd0377229e8f6bbdad0c417390476d967153f3b6810fdcff",
+            "native_donor": "6d10f889de9157acbd0377229e8f6bbdad0c417390476d967153f3b6810fdcff"
+          },
+          "physical_hash": {
+            "cumulative": "bfa958726b72bc0b",
+            "guarded_oracle": "bfa958726b72bc0b",
+            "native_donor": "bfa958726b72bc0b"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "combustion",
+          "eight_channel_sha256": {
+            "cumulative": "5c1ff621b4eb1c52ee153c243309f434706c68c7df909a25d9cfbf622c8e549f",
+            "guarded_oracle": "5c1ff621b4eb1c52ee153c243309f434706c68c7df909a25d9cfbf622c8e549f",
+            "native_donor": "5c1ff621b4eb1c52ee153c243309f434706c68c7df909a25d9cfbf622c8e549f"
+          },
+          "physical_hash": {
+            "cumulative": "737d057cb40cbc49",
+            "guarded_oracle": "737d057cb40cbc49",
+            "native_donor": "737d057cb40cbc49"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "blast",
+          "eight_channel_sha256": {
+            "cumulative": "5bd2b1dc5424262f9f84de919e02e03fa30ed21cd545e6957385c99aac2a7ede",
+            "guarded_oracle": "5bd2b1dc5424262f9f84de919e02e03fa30ed21cd545e6957385c99aac2a7ede",
+            "native_donor": "5bd2b1dc5424262f9f84de919e02e03fa30ed21cd545e6957385c99aac2a7ede"
+          },
+          "physical_hash": {
+            "cumulative": "adb5ead2b709302f",
+            "guarded_oracle": "adb5ead2b709302f",
+            "native_donor": "adb5ead2b709302f"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "island",
+          "eight_channel_sha256": {
+            "cumulative": "4c5cdcd81b67260287ca00652461a90f61c580b0cc66e0f397aa94026a7b0b0d",
+            "guarded_oracle": "4c5cdcd81b67260287ca00652461a90f61c580b0cc66e0f397aa94026a7b0b0d",
+            "native_donor": "4c5cdcd81b67260287ca00652461a90f61c580b0cc66e0f397aa94026a7b0b0d"
+          },
+          "physical_hash": {
+            "cumulative": "61b9c95e7b259421",
+            "guarded_oracle": "61b9c95e7b259421",
+            "native_donor": "61b9c95e7b259421"
+          },
+          "ticks": 180
+        }
+      ],
+      "expected_performance_observations": 252,
+      "host": {
+        "logical_cpus": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "processor": "x86_64"
+      },
+      "oracle": {
+        "differences": 0,
+        "direct_world_comparisons": 426,
+        "log_sha256": "26fc5e96827e2d496081a6ce5066cc4a8a536dc786c267f6452f28388ce52b41",
+        "production_hashes": 3702
+      },
+      "physical_owner_acceptance": false,
+      "request_commit": "0976e19cb2148daeb046b4fa3f982f21b4126f8b",
+      "scope": "isolated-native-only-research",
+      "source_controls": {
+        "cumulative": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+        "guarded_oracle": "c3dfaba15f6687e9f6ddab48124640cd8b7a54e4",
+        "native_donor": "dcb3d450e14232cea143ff8b2227b9e9f2792c05"
+      },
+      "status": "passed",
+      "summary": [
+        {
+          "case": "island-2048-1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 3.691386052500012,
+              "peak_mb": -0.06265664160400863,
+              "process_cpu_seconds": 3.658381541970912,
+              "rss_mb": -0.06265664160400863,
+              "tick_max_ms": -1.2708150744960567,
+              "tick_p50_ms": 4.16622719122457,
+              "tick_p95_ms": 2.427427427427431,
+              "tick_p99_ms": 2.3010769349965265
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 8.438673890701276,
+              "peak_mb": 0,
+              "process_cpu_seconds": 7.288320720948227,
+              "rss_mb": 0,
+              "tick_max_ms": 7.413587604290828,
+              "tick_p50_ms": 8.455963101251939,
+              "tick_p95_ms": 8.099304516242633,
+              "tick_p99_ms": 7.858193105701683
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.584076,
+              "peak_mb": 159.6,
+              "process_cpu_seconds": 1.3607520000000002,
+              "rss_mb": 159.6,
+              "tick_max_ms": 6.846,
+              "tick_p50_ms": 4.7405,
+              "tick_p95_ms": 5.994,
+              "tick_p99_ms": 6.4535
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.6056365,
+              "peak_mb": 159.5,
+              "process_cpu_seconds": 1.4105335,
+              "rss_mb": 159.5,
+              "tick_max_ms": 6.759,
+              "tick_p50_ms": 4.938000000000001,
+              "tick_p95_ms": 6.1395,
+              "tick_p99_ms": 6.602
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.558506,
+              "peak_mb": 159.5,
+              "process_cpu_seconds": 1.314713,
+              "rss_mb": 159.5,
+              "tick_max_ms": 6.2925,
+              "tick_p50_ms": 4.553,
+              "tick_p95_ms": 5.6795,
+              "tick_p99_ms": 6.121
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "island-2048-4",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.8112655569447522,
+              "peak_mb": 0,
+              "process_cpu_seconds": 1.4997337166440916,
+              "rss_mb": 0,
+              "tick_max_ms": 2.1898770249238364,
+              "tick_p50_ms": 1.531932512162304,
+              "tick_p95_ms": 1.4489271211283627,
+              "tick_p99_ms": 1.3879373218113944
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 6.957910634226572,
+              "peak_mb": 0,
+              "process_cpu_seconds": 6.9875792659453095,
+              "rss_mb": 0,
+              "tick_max_ms": 7.4048474794949914,
+              "tick_p50_ms": 7.275461380724546,
+              "tick_p95_ms": 7.605260475073905,
+              "tick_p99_ms": 6.743141680433706
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.325087,
+              "peak_mb": 161.6,
+              "process_cpu_seconds": 8.353883,
+              "rss_mb": 161.6,
+              "tick_max_ms": 22.8095,
+              "tick_p50_ms": 19.322000000000003,
+              "tick_p95_ms": 20.808500000000002,
+              "tick_p99_ms": 22.6235
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 2.3672005,
+              "peak_mb": 161.6,
+              "process_cpu_seconds": 8.479168999999999,
+              "rss_mb": 161.6,
+              "tick_max_ms": 23.309,
+              "tick_p50_ms": 19.618000000000002,
+              "tick_p95_ms": 21.11,
+              "tick_p99_ms": 22.9375
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 2.2132075,
+              "peak_mb": 161.6,
+              "process_cpu_seconds": 7.925377,
+              "rss_mb": 161.6,
+              "tick_max_ms": 21.701999999999998,
+              "tick_p50_ms": 18.2875,
+              "tick_p95_ms": 19.618000000000002,
+              "tick_p99_ms": 21.488500000000002
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "island-4096-1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 3.4272181428104176,
+              "peak_mb": 0,
+              "process_cpu_seconds": 3.4737269004840643,
+              "rss_mb": 0,
+              "tick_max_ms": -1.860497526304783,
+              "tick_p50_ms": 3.8801261829652933,
+              "tick_p95_ms": -1.0959352253210097,
+              "tick_p99_ms": 0.40940896233438995
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 7.6675394019541265,
+              "peak_mb": 0.019138755980874222,
+              "process_cpu_seconds": 7.295480003609978,
+              "rss_mb": 0.019138755980874222,
+              "tick_max_ms": 10.993774135077627,
+              "tick_p50_ms": 7.790507364975463,
+              "tick_p95_ms": 5.065160729800167,
+              "tick_p99_ms": 11.414883951433064
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.5856645,
+              "peak_mb": 261.3,
+              "process_cpu_seconds": 1.3672635,
+              "rss_mb": 261.3,
+              "tick_max_ms": 7.1754999999999995,
+              "tick_p50_ms": 4.755,
+              "tick_p95_ms": 6.1135,
+              "tick_p99_ms": 6.717
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.6057365,
+              "peak_mb": 261.3,
+              "process_cpu_seconds": 1.4147585,
+              "rss_mb": 261.3,
+              "tick_max_ms": 7.042,
+              "tick_p50_ms": 4.9395,
+              "tick_p95_ms": 6.0465,
+              "tick_p99_ms": 6.7445
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.5625990000000001,
+              "peak_mb": 261.25,
+              "process_cpu_seconds": 1.3185630000000002,
+              "rss_mb": 261.25,
+              "tick_max_ms": 6.3445,
+              "tick_p50_ms": 4.5825,
+              "tick_p95_ms": 5.755,
+              "tick_p99_ms": 6.0535
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "island-4096-4",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.02233282708435,
+              "peak_mb": -0.01877934272300763,
+              "process_cpu_seconds": 2.1644738858269896,
+              "rss_mb": -0.01877934272300763,
+              "tick_max_ms": 3.7936585707286197,
+              "tick_p50_ms": 2.146476568155342,
+              "tick_p95_ms": 3.862099061749946,
+              "tick_p99_ms": 2.258644340381255
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 6.861969373972054,
+              "peak_mb": 0,
+              "process_cpu_seconds": 6.950442104452037,
+              "rss_mb": 0,
+              "tick_max_ms": 6.816653860929711,
+              "tick_p50_ms": 6.981573655931705,
+              "tick_p95_ms": 9.11174785100286,
+              "tick_p99_ms": 7.176143969064497
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.9525964999999998,
+              "peak_mb": 266.25,
+              "process_cpu_seconds": 6.819879,
+              "rss_mb": 266.25,
+              "tick_max_ms": 21.430500000000002,
+              "tick_p50_ms": 15.8865,
+              "tick_p95_ms": 18.332,
+              "tick_p99_ms": 21.141
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 1.9920845,
+              "peak_mb": 266.2,
+              "process_cpu_seconds": 6.9674935,
+              "rss_mb": 266.2,
+              "tick_max_ms": 22.2435,
+              "tick_p50_ms": 16.2275,
+              "tick_p95_ms": 19.04,
+              "tick_p99_ms": 21.618499999999997
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.864166,
+              "peak_mb": 266.2,
+              "process_cpu_seconds": 6.5146935,
+              "rss_mb": 266.2,
+              "tick_max_ms": 20.823999999999998,
+              "tick_p50_ms": 15.1685,
+              "tick_p95_ms": 17.45,
+              "tick_p99_ms": 20.171
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_acid-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.6660453571202494,
+              "peak_mb": 0,
+              "process_cpu_seconds": 2.347249553562314,
+              "rss_mb": 0,
+              "tick_max_ms": 0.635664101706257,
+              "tick_p50_ms": 1.8289085545722505,
+              "tick_p95_ms": 1.975169300225743,
+              "tick_p99_ms": 0.8331871601473306
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 4.1500716636603485,
+              "peak_mb": 0,
+              "process_cpu_seconds": 4.68277991555901,
+              "rss_mb": 0,
+              "tick_max_ms": 6.638305415226453,
+              "tick_p50_ms": 4.132730015082942,
+              "tick_p95_ms": 4.6828232113546475,
+              "tick_p99_ms": 5.3224624404543786
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.7658555,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 2.6907449999999997,
+              "rss_mb": 73.4,
+              "tick_max_ms": 5.978,
+              "tick_p50_ms": 5.085000000000001,
+              "tick_p95_ms": 5.316,
+              "tick_p99_ms": 5.7010000000000005
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.7786150000000001,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 2.7539035,
+              "rss_mb": 73.4,
+              "tick_max_ms": 6.016,
+              "tick_p50_ms": 5.178,
+              "tick_p95_ms": 5.421,
+              "tick_p99_ms": 5.7485
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.7475895,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 2.630713,
+              "rss_mb": 73.4,
+              "tick_max_ms": 5.6415,
+              "tick_p50_ms": 4.9725,
+              "tick_p95_ms": 5.1785,
+              "tick_p99_ms": 5.458
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_lava_water-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.7604039700504837,
+              "peak_mb": 0,
+              "process_cpu_seconds": 3.655146334460291,
+              "rss_mb": 0,
+              "tick_max_ms": 0.8632478632478735,
+              "tick_p50_ms": 1.5621383938903222,
+              "tick_p95_ms": 1.2136143808741506,
+              "tick_p99_ms": 3.376692801140435
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 5.564809818996008,
+              "peak_mb": 0,
+              "process_cpu_seconds": 4.36668710699355,
+              "rss_mb": 0,
+              "tick_max_ms": 6.690172678781314,
+              "tick_p50_ms": 5.290307101727465,
+              "tick_p95_ms": 7.459794613447013,
+              "tick_p99_ms": 7.764465496424289
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.660445,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 1.9555715,
+              "rss_mb": 73.4,
+              "tick_max_ms": 5.85,
+              "tick_p50_ms": 4.321,
+              "tick_p95_ms": 5.4795,
+              "tick_p99_ms": 5.612
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.6720714999999999,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 2.0270505,
+              "rss_mb": 73.4,
+              "tick_max_ms": 5.9005,
+              "tick_p50_ms": 4.3885000000000005,
+              "tick_p95_ms": 5.545999999999999,
+              "tick_p99_ms": 5.801500000000001
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.6366435,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 1.9422389999999998,
+              "rss_mb": 73.4,
+              "tick_max_ms": 5.5305,
+              "tick_p50_ms": 4.168,
+              "tick_p95_ms": 5.161,
+              "tick_p99_ms": 5.3835
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_combustion-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 3.7343249827188396,
+              "peak_mb": -0.06583278472679366,
+              "process_cpu_seconds": 3.7682586566168075,
+              "rss_mb": -0.06583278472679366,
+              "tick_max_ms": 6.360228054218342,
+              "tick_p50_ms": 3.3239313329766818,
+              "tick_p95_ms": 4.538908246225315,
+              "tick_p99_ms": 6.199196273632279
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 4.291753686869448,
+              "peak_mb": 0,
+              "process_cpu_seconds": 4.230260239998596,
+              "rss_mb": 0,
+              "tick_max_ms": 6.478335221089582,
+              "tick_p50_ms": 4.297776250552232,
+              "tick_p95_ms": 4.906874286113894,
+              "tick_p99_ms": 7.197842721489822
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 3.0690955000000004,
+              "peak_mb": 75.95,
+              "process_cpu_seconds": 11.4640485,
+              "rss_mb": 75.95,
+              "tick_max_ms": 22.5385,
+              "tick_p50_ms": 20.563000000000002,
+              "tick_p95_ms": 21.525,
+              "tick_p99_ms": 21.898000000000003
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 3.1837055000000003,
+              "peak_mb": 75.9,
+              "process_cpu_seconds": 11.8960435,
+              "rss_mb": 75.9,
+              "tick_max_ms": 23.972,
+              "tick_p50_ms": 21.246499999999997,
+              "tick_p95_ms": 22.502,
+              "tick_p99_ms": 23.2555
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 3.0526915,
+              "peak_mb": 75.9,
+              "process_cpu_seconds": 11.413234,
+              "rss_mb": 75.9,
+              "tick_max_ms": 22.5135,
+              "tick_p50_ms": 20.371000000000002,
+              "tick_p95_ms": 21.4495,
+              "tick_p99_ms": 21.694
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_layered-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.6128950562837705,
+              "peak_mb": 0,
+              "process_cpu_seconds": 2.8117149923661655,
+              "rss_mb": 0,
+              "tick_max_ms": 8.718718718718721,
+              "tick_p50_ms": 2.3743245456034234,
+              "tick_p95_ms": 3.6294776708221343,
+              "tick_p99_ms": 2.8786045573704344
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 6.111719638666324,
+              "peak_mb": 0,
+              "process_cpu_seconds": 5.664409031330897,
+              "rss_mb": 0,
+              "tick_max_ms": 8.60456977151145,
+              "tick_p50_ms": 5.990054249547927,
+              "tick_p95_ms": 7.333151729773912,
+              "tick_p99_ms": 5.626293995859211
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.374108,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 5.0331915,
+              "rss_mb": 73.4,
+              "tick_max_ms": 9.99,
+              "tick_p50_ms": 9.160499999999999,
+              "tick_p95_ms": 9.505500000000001,
+              "tick_p99_ms": 9.918
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 1.410012,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 5.1747105,
+              "rss_mb": 73.4,
+              "tick_max_ms": 10.861,
+              "tick_p50_ms": 9.378,
+              "tick_p95_ms": 9.8505,
+              "tick_p99_ms": 10.2035
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.3287995000000001,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 4.897307,
+              "rss_mb": 73.4,
+              "tick_max_ms": 10.000499999999999,
+              "tick_p50_ms": 8.847999999999999,
+              "tick_p95_ms": 9.1775,
+              "tick_p99_ms": 9.66
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_compound-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.592393707020446,
+              "peak_mb": 0,
+              "process_cpu_seconds": 2.359238850310663,
+              "rss_mb": 0,
+              "tick_max_ms": 3.460519980741461,
+              "tick_p50_ms": 2.1358349487676564,
+              "tick_p95_ms": 3.180503923998357,
+              "tick_p99_ms": 2.1191768638636033
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 5.709504926456699,
+              "peak_mb": 0,
+              "process_cpu_seconds": 5.494248235531463,
+              "rss_mb": 0,
+              "tick_max_ms": 6.2812982998454725,
+              "tick_p50_ms": 5.1084749385486905,
+              "tick_p95_ms": 5.517286197036664,
+              "tick_p99_ms": 5.57387444514903
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.1601850000000002,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 7.884704,
+              "rss_mb": 73.4,
+              "tick_max_ms": 16.616,
+              "tick_p50_ms": 14.443999999999999,
+              "tick_p95_ms": 15.7365,
+              "tick_p99_ms": 16.3035
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 2.2161855,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 8.070723,
+              "rss_mb": 73.4,
+              "tick_max_ms": 17.191000000000003,
+              "tick_p50_ms": 14.7525,
+              "tick_p95_ms": 16.237000000000002,
+              "tick_p99_ms": 16.649
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 2.0964865,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 7.6503915,
+              "rss_mb": 73.4,
+              "tick_max_ms": 16.174999999999997,
+              "tick_p50_ms": 14.035499999999999,
+              "tick_p95_ms": 15.388,
+              "tick_p99_ms": 15.77
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_blast-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.444705943043668,
+              "peak_mb": -0.0680735194009463,
+              "process_cpu_seconds": 2.7014200906770203,
+              "rss_mb": -0.0680735194009463,
+              "tick_max_ms": 11.388018608183792,
+              "tick_p50_ms": 2.213480199318152,
+              "tick_p95_ms": 1.895871427196627,
+              "tick_p99_ms": 4.067554709800203
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 5.64961982872163,
+              "peak_mb": 0,
+              "process_cpu_seconds": 5.308278608664141,
+              "rss_mb": 0,
+              "tick_max_ms": 9.999062441402584,
+              "tick_p50_ms": 5.775389458828628,
+              "tick_p95_ms": 5.238047907762655,
+              "tick_p99_ms": 4.14682917539515
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.434467,
+              "peak_mb": 73.45,
+              "process_cpu_seconds": 4.7801525,
+              "rss_mb": 73.45,
+              "tick_max_ms": 10.533000000000001,
+              "tick_p50_ms": 9.532499999999999,
+              "tick_p95_ms": 10.391,
+              "tick_p99_ms": 10.51
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 1.4695355,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 4.9092845,
+              "rss_mb": 73.4,
+              "tick_max_ms": 11.7325,
+              "tick_p50_ms": 9.743500000000001,
+              "tick_p95_ms": 10.588000000000001,
+              "tick_p99_ms": 10.9375
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.390952,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 4.661822000000001,
+              "rss_mb": 73.4,
+              "tick_max_ms": 10.666,
+              "tick_p50_ms": 9.211500000000001,
+              "tick_p95_ms": 10.061,
+              "tick_p99_ms": 10.502
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_combustion-w1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 5.191623306272697,
+              "peak_mb": 0,
+              "process_cpu_seconds": 5.194237956959635,
+              "rss_mb": 0,
+              "tick_max_ms": 20.716508001564904,
+              "tick_p50_ms": 5.063200596752604,
+              "tick_p95_ms": 4.683192937139791,
+              "tick_p99_ms": 4.535741301059004
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 3.4462104366255852,
+              "peak_mb": 0,
+              "process_cpu_seconds": 3.448656629308511,
+              "rss_mb": 0,
+              "tick_max_ms": 16.69563181543947,
+              "tick_p50_ms": 3.818813360798079,
+              "tick_p95_ms": 3.161923939060074,
+              "tick_p99_ms": 1.1870766977850833
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 7.316777,
+              "peak_mb": 75.9,
+              "process_cpu_seconds": 7.316155,
+              "rss_mb": 75.9,
+              "tick_max_ms": 53.67700000000001,
+              "tick_p50_ms": 48.9315,
+              "tick_p95_ms": 51.876999999999995,
+              "tick_p99_ms": 52.879999999999995
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 7.6966365,
+              "peak_mb": 75.9,
+              "process_cpu_seconds": 7.6961735000000004,
+              "rss_mb": 75.9,
+              "tick_max_ms": 64.797,
+              "tick_p50_ms": 51.409,
+              "tick_p95_ms": 54.3065,
+              "tick_p99_ms": 55.278499999999994
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 7.4402305,
+              "peak_mb": 75.9,
+              "process_cpu_seconds": 7.439607,
+              "rss_mb": 75.9,
+              "tick_max_ms": 55.5265,
+              "tick_p50_ms": 49.518,
+              "tick_p95_ms": 52.641999999999996,
+              "tick_p99_ms": 54.63
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_blast-w1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 6.061609506110255,
+              "peak_mb": -0.13623978201635634,
+              "process_cpu_seconds": 6.059083730139614,
+              "rss_mb": -0.13623978201635634,
+              "tick_max_ms": 6.058450938993221,
+              "tick_p50_ms": 5.262611583973431,
+              "tick_p95_ms": 5.243516019246552,
+              "tick_p99_ms": 5.116183800268548
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 9.574980956805291,
+              "peak_mb": 0,
+              "process_cpu_seconds": 9.573308564801298,
+              "rss_mb": 0,
+              "tick_max_ms": 12.002722557326262,
+              "tick_p50_ms": 9.333980216166694,
+              "tick_p95_ms": 10.018156835803316,
+              "tick_p99_ms": 10.205201622524452
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.8855125,
+              "peak_mb": 73.4,
+              "process_cpu_seconds": 2.885329,
+              "rss_mb": 73.4,
+              "tick_max_ms": 22.497500000000002,
+              "tick_p50_ms": 19.268,
+              "tick_p95_ms": 21.302500000000002,
+              "tick_p99_ms": 21.9695
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 3.060421,
+              "peak_mb": 73.3,
+              "process_cpu_seconds": 3.0601535,
+              "rss_mb": 73.3,
+              "tick_max_ms": 23.860500000000002,
+              "tick_p50_ms": 20.282,
+              "tick_p95_ms": 22.4195,
+              "tick_p99_ms": 23.0935
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 2.7929925,
+              "peak_mb": 73.3,
+              "process_cpu_seconds": 2.7927910000000002,
+              "rss_mb": 73.3,
+              "tick_max_ms": 21.3035,
+              "tick_p50_ms": 18.5505,
+              "tick_p95_ms": 20.378,
+              "tick_p99_ms": 20.955
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "wave-0",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.4483890289879175,
+              "peak_mb": 0,
+              "process_cpu_seconds": -0.8956035437679755,
+              "rss_mb": 0,
+              "tick_max_ms": -4.350382128159902,
+              "tick_p50_ms": 1.8738049713192817,
+              "tick_p95_ms": 0.8041958041958175,
+              "tick_p99_ms": -3.0998140111593298
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.8297334849058933,
+              "peak_mb": 0,
+              "process_cpu_seconds": 1.0898841588406372,
+              "rss_mb": 0,
+              "tick_max_ms": -4.760975609756091,
+              "tick_p50_ms": 1.83486238532109,
+              "tick_p95_ms": 2.053097345132726,
+              "tick_p99_ms": 4.4437019712662895
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.397338,
+              "peak_mb": 67.5,
+              "process_cpu_seconds": 1.1126575,
+              "rss_mb": 67.5,
+              "tick_max_ms": 2.5515,
+              "tick_p50_ms": 1.3075,
+              "tick_p95_ms": 1.43,
+              "tick_p99_ms": 1.613
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.40309300000000003,
+              "peak_mb": 67.5,
+              "process_cpu_seconds": 1.1026924999999999,
+              "rss_mb": 67.5,
+              "tick_max_ms": 2.4405,
+              "tick_p50_ms": 1.3319999999999999,
+              "tick_p95_ms": 1.4415,
+              "tick_p99_ms": 1.563
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.39585000000000004,
+              "peak_mb": 67.5,
+              "process_cpu_seconds": 1.0908039999999999,
+              "rss_mb": 67.5,
+              "tick_max_ms": 2.5625,
+              "tick_p50_ms": 1.308,
+              "tick_p95_ms": 1.4125,
+              "tick_p99_ms": 1.4965
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "wave-250",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.5923693019506127,
+              "peak_mb": 0,
+              "process_cpu_seconds": 0.2770507024247859,
+              "rss_mb": 0,
+              "tick_max_ms": 6.611111111111123,
+              "tick_p50_ms": 1.2415349887132887,
+              "tick_p95_ms": -0.31512605042016695,
+              "tick_p99_ms": 1.2842176410949646
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 2.4559605047073996,
+              "peak_mb": 0,
+              "process_cpu_seconds": 2.2806790450120573,
+              "rss_mb": 0,
+              "tick_max_ms": 5.9928196630764985,
+              "tick_p50_ms": 2.1640091116172933,
+              "tick_p95_ms": 0.7074637424832053,
+              "tick_p99_ms": 1.3184584178498993
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.399413,
+              "peak_mb": 67.5,
+              "process_cpu_seconds": 1.071645,
+              "rss_mb": 67.5,
+              "tick_max_ms": 1.7999999999999998,
+              "tick_p50_ms": 1.3290000000000002,
+              "tick_p95_ms": 1.428,
+              "tick_p99_ms": 1.4795
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.401779,
+              "peak_mb": 67.5,
+              "process_cpu_seconds": 1.074614,
+              "rss_mb": 67.5,
+              "tick_max_ms": 1.919,
+              "tick_p50_ms": 1.3455,
+              "tick_p95_ms": 1.4235,
+              "tick_p99_ms": 1.4985
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.392148,
+              "peak_mb": 67.5,
+              "process_cpu_seconds": 1.050652,
+              "rss_mb": 67.5,
+              "tick_max_ms": 1.8105,
+              "tick_p50_ms": 1.3170000000000002,
+              "tick_p95_ms": 1.4135,
+              "tick_p99_ms": 1.479
+            }
+          },
+          "processes_per_arm": 6
+        }
+      ]
+    },
+    "windows": {
+      "admission_witnesses": [
+        {
+          "exact": true,
+          "observations_per_arm": 8,
+          "workers": 1
+        },
+        {
+          "exact": true,
+          "observations_per_arm": 8,
+          "workers": 6
+        }
+      ],
+      "build_manifest_sha256": "4173c4eff4c9249deb34053d53e280cc2c0ee372ac33112c9da83cc193933233",
+      "build_request_commit": "0976e19cb2148daeb046b4fa3f982f21b4126f8b",
+      "completed_performance_observations": 252,
+      "exact_traces": [
+        {
+          "case": "mixed-w1",
+          "eight_channel_sha256": {
+            "cumulative": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "guarded_oracle": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "native_donor": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50"
+          },
+          "physical_hash": {
+            "cumulative": "16455c4fa572ba38",
+            "guarded_oracle": "16455c4fa572ba38",
+            "native_donor": "16455c4fa572ba38"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "mixed-w6",
+          "eight_channel_sha256": {
+            "cumulative": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "guarded_oracle": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50",
+            "native_donor": "3b492872dd6a127d743ec5633a64a123f85fdb8948b6ad0adb53811fe67b6f50"
+          },
+          "physical_hash": {
+            "cumulative": "16455c4fa572ba38",
+            "guarded_oracle": "16455c4fa572ba38",
+            "native_donor": "16455c4fa572ba38"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "wave",
+          "eight_channel_sha256": {
+            "cumulative": "6d10f889de9157acbd0377229e8f6bbdad0c417390476d967153f3b6810fdcff",
+            "guarded_oracle": "6d10f889de9157acbd0377229e8f6bbdad0c417390476d967153f3b6810fdcff",
+            "native_donor": "6d10f889de9157acbd0377229e8f6bbdad0c417390476d967153f3b6810fdcff"
+          },
+          "physical_hash": {
+            "cumulative": "bfa958726b72bc0b",
+            "guarded_oracle": "bfa958726b72bc0b",
+            "native_donor": "bfa958726b72bc0b"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "combustion",
+          "eight_channel_sha256": {
+            "cumulative": "5c1ff621b4eb1c52ee153c243309f434706c68c7df909a25d9cfbf622c8e549f",
+            "guarded_oracle": "5c1ff621b4eb1c52ee153c243309f434706c68c7df909a25d9cfbf622c8e549f",
+            "native_donor": "5c1ff621b4eb1c52ee153c243309f434706c68c7df909a25d9cfbf622c8e549f"
+          },
+          "physical_hash": {
+            "cumulative": "737d057cb40cbc49",
+            "guarded_oracle": "737d057cb40cbc49",
+            "native_donor": "737d057cb40cbc49"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "blast",
+          "eight_channel_sha256": {
+            "cumulative": "5bd2b1dc5424262f9f84de919e02e03fa30ed21cd545e6957385c99aac2a7ede",
+            "guarded_oracle": "5bd2b1dc5424262f9f84de919e02e03fa30ed21cd545e6957385c99aac2a7ede",
+            "native_donor": "5bd2b1dc5424262f9f84de919e02e03fa30ed21cd545e6957385c99aac2a7ede"
+          },
+          "physical_hash": {
+            "cumulative": "adb5ead2b709302f",
+            "guarded_oracle": "adb5ead2b709302f",
+            "native_donor": "adb5ead2b709302f"
+          },
+          "ticks": 260
+        },
+        {
+          "case": "island",
+          "eight_channel_sha256": {
+            "cumulative": "4c5cdcd81b67260287ca00652461a90f61c580b0cc66e0f397aa94026a7b0b0d",
+            "guarded_oracle": "4c5cdcd81b67260287ca00652461a90f61c580b0cc66e0f397aa94026a7b0b0d",
+            "native_donor": "4c5cdcd81b67260287ca00652461a90f61c580b0cc66e0f397aa94026a7b0b0d"
+          },
+          "physical_hash": {
+            "cumulative": "61b9c95e7b259421",
+            "guarded_oracle": "61b9c95e7b259421",
+            "native_donor": "61b9c95e7b259421"
+          },
+          "ticks": 180
+        }
+      ],
+      "expected_performance_observations": 252,
+      "host": {
+        "logical_cpus": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      },
+      "oracle": {
+        "differences": 0,
+        "direct_world_comparisons": 426,
+        "log_sha256": "4ff76230835cca66e76a66261f1b6f828d0155a832aa4c7c81ba1de77e0ddfe5",
+        "production_hashes": 3702
+      },
+      "physical_owner_acceptance": false,
+      "request_commit": "0976e19cb2148daeb046b4fa3f982f21b4126f8b",
+      "scope": "isolated-native-only-research",
+      "source_controls": {
+        "cumulative": "20f7486413eae49c62dc81b59a6f006b1daac6d9",
+        "guarded_oracle": "c3dfaba15f6687e9f6ddab48124640cd8b7a54e4",
+        "native_donor": "dcb3d450e14232cea143ff8b2227b9e9f2792c05"
+      },
+      "status": "passed",
+      "summary": [
+        {
+          "case": "island-2048-1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.30402682733474684,
+              "peak_mb": 0,
+              "process_cpu_seconds": -1.19760479041916,
+              "rss_mb": 0,
+              "tick_max_ms": 8.00425947289023,
+              "tick_p50_ms": 0.2055263758849124,
+              "tick_p95_ms": 3.003655765240598,
+              "tick_p99_ms": 8.462998102466802
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.2761145409983401,
+              "peak_mb": 0,
+              "process_cpu_seconds": -2.3668639053254448,
+              "rss_mb": 0,
+              "tick_max_ms": 4.768873203064472,
+              "tick_p50_ms": -0.3293583191368521,
+              "tick_p95_ms": 2.7397260273972712,
+              "tick_p99_ms": 4.145030518356574
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.5316965,
+              "peak_mb": 157.4,
+              "process_cpu_seconds": 1.3046875,
+              "rss_mb": 157.4,
+              "tick_max_ms": 5.6345,
+              "tick_p50_ms": 4.379,
+              "tick_p95_ms": 5.0605,
+              "tick_p99_ms": 5.27
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.5333129999999999,
+              "peak_mb": 157.4,
+              "process_cpu_seconds": 1.2890625,
+              "rss_mb": 157.4,
+              "tick_max_ms": 6.0855,
+              "tick_p50_ms": 4.388,
+              "tick_p95_ms": 5.2125,
+              "tick_p99_ms": 5.716
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.5318445,
+              "peak_mb": 157.4,
+              "process_cpu_seconds": 1.3203125,
+              "rss_mb": 157.4,
+              "tick_max_ms": 5.8085,
+              "tick_p50_ms": 4.4025,
+              "tick_p95_ms": 5.0735,
+              "tick_p99_ms": 5.4885
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "island-2048-4",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.4597660696352701,
+              "peak_mb": 0,
+              "process_cpu_seconds": -1.1506276150627603,
+              "rss_mb": 0,
+              "tick_max_ms": 5.650667986145463,
+              "tick_p50_ms": 0.34359258072969023,
+              "tick_p95_ms": 1.1638072341820571,
+              "tick_p99_ms": 1.5587140608997352
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.1159548251083118,
+              "peak_mb": 0,
+              "process_cpu_seconds": -1.5625,
+              "rss_mb": 0,
+              "tick_max_ms": 5.986300009927525,
+              "tick_p50_ms": 0.6248722515840743,
+              "tick_p95_ms": 2.9240091166824245,
+              "tick_p99_ms": 2.3409771691796255
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.0742070000000004,
+              "peak_mb": 159.5,
+              "process_cpu_seconds": 7.46875,
+              "rss_mb": 159.5,
+              "tick_max_ms": 20.21,
+              "tick_p50_ms": 17.1715,
+              "tick_p95_ms": 18.302,
+              "tick_p99_ms": 20.0165
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 2.0837435,
+              "peak_mb": 159.5,
+              "process_cpu_seconds": 7.3828125,
+              "rss_mb": 159.5,
+              "tick_max_ms": 21.352,
+              "tick_p50_ms": 17.2305,
+              "tick_p95_ms": 18.515,
+              "tick_p99_ms": 20.3285
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 2.0607464999999996,
+              "peak_mb": 159.5,
+              "process_cpu_seconds": 7.5,
+              "rss_mb": 159.5,
+              "tick_max_ms": 20.146,
+              "tick_p50_ms": 17.1235,
+              "tick_p95_ms": 17.989,
+              "tick_p99_ms": 19.863500000000002
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "island-4096-1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.6134894177550976,
+              "peak_mb": -0.019481784531449886,
+              "process_cpu_seconds": 5.389221556886237,
+              "rss_mb": -0.019481784531449886,
+              "tick_max_ms": 0.2990588442255415,
+              "tick_p50_ms": 0.10241238051889034,
+              "tick_p95_ms": 0.7735996866431671,
+              "tick_p99_ms": 0.629666276873242
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": -0.008895864078684035,
+              "peak_mb": 0,
+              "process_cpu_seconds": 15.789473684210531,
+              "rss_mb": 0,
+              "tick_max_ms": -0.45395024006982254,
+              "tick_p50_ms": -0.35115541458993205,
+              "tick_p95_ms": 0.26305533904911194,
+              "tick_p99_ms": 0.008939746111202851
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.530653,
+              "peak_mb": 256.65,
+              "process_cpu_seconds": 1.3046875,
+              "rss_mb": 256.65,
+              "tick_max_ms": 5.6845,
+              "tick_p50_ms": 4.394,
+              "tick_p95_ms": 5.106,
+              "tick_p99_ms": 5.5585
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.5339085,
+              "peak_mb": 256.6,
+              "process_cpu_seconds": 1.375,
+              "rss_mb": 256.6,
+              "tick_max_ms": 5.7015,
+              "tick_p50_ms": 4.3985,
+              "tick_p95_ms": 5.1455,
+              "tick_p99_ms": 5.5935
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.533956,
+              "peak_mb": 256.6,
+              "process_cpu_seconds": 1.1875,
+              "rss_mb": 256.6,
+              "tick_max_ms": 5.727499999999999,
+              "tick_p50_ms": 4.414,
+              "tick_p95_ms": 5.132,
+              "tick_p99_ms": 5.593
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "island-4096-4",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.016022714887675704,
+              "peak_mb": 0,
+              "process_cpu_seconds": 1.5151515151515138,
+              "rss_mb": 0,
+              "tick_max_ms": 6.076330332356061,
+              "tick_p50_ms": -0.2602901367390942,
+              "tick_p95_ms": 7.491597922395354,
+              "tick_p99_ms": 5.0680606044524845
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": -0.27343258236990353,
+              "peak_mb": 0,
+              "process_cpu_seconds": 2.6819923371647514,
+              "rss_mb": 0,
+              "tick_max_ms": -2.352519703845246,
+              "tick_p50_ms": 0.2092123156316239,
+              "tick_p95_ms": -3.929439392698164,
+              "tick_p99_ms": 0.8635182637933836
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.7662425000000002,
+              "peak_mb": 261.6,
+              "process_cpu_seconds": 6.1875,
+              "rss_mb": 261.6,
+              "tick_max_ms": 19.2715,
+              "tick_p50_ms": 14.407,
+              "tick_p95_ms": 16.365000000000002,
+              "tick_p99_ms": 18.8435
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 1.7665255,
+              "peak_mb": 261.6,
+              "process_cpu_seconds": 6.28125,
+              "rss_mb": 261.6,
+              "tick_max_ms": 20.4425,
+              "tick_p50_ms": 14.369499999999999,
+              "tick_p95_ms": 17.591,
+              "tick_p99_ms": 19.7985
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.771369,
+              "peak_mb": 261.6,
+              "process_cpu_seconds": 6.1171875,
+              "rss_mb": 261.6,
+              "tick_max_ms": 20.935000000000002,
+              "tick_p50_ms": 14.339500000000001,
+              "tick_p95_ms": 18.310499999999998,
+              "tick_p99_ms": 19.628999999999998
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_acid-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.4266431048441497,
+              "peak_mb": 0,
+              "process_cpu_seconds": 0.31645569620253333,
+              "rss_mb": 0,
+              "tick_max_ms": 0.3931976801337056,
+              "tick_p50_ms": 1.418592154755527,
+              "tick_p95_ms": 1.6980741354317708,
+              "tick_p99_ms": 0.9413178449829696
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.02558065623192718,
+              "peak_mb": 0.1388888888888884,
+              "process_cpu_seconds": -1.8575851393188847,
+              "rss_mb": 0.1388888888888884,
+              "tick_max_ms": -13.456486738411988,
+              "tick_p50_ms": 0.5112365534135854,
+              "tick_p95_ms": -0.9279806334476559,
+              "tick_p99_ms": -9.025270758122739
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.6997195,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 2.46875,
+              "rss_mb": 72.1,
+              "tick_max_ms": 5.0865,
+              "tick_p50_ms": 4.6525,
+              "tick_p95_ms": 4.829,
+              "tick_p99_ms": 4.993
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.709702,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 2.4765625,
+              "rss_mb": 72.1,
+              "tick_max_ms": 5.1065000000000005,
+              "tick_p50_ms": 4.718500000000001,
+              "tick_p95_ms": 4.911,
+              "tick_p99_ms": 5.04
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.7095205,
+              "peak_mb": 72,
+              "process_cpu_seconds": 2.5234375,
+              "rss_mb": 72,
+              "tick_max_ms": 5.9005,
+              "tick_p50_ms": 4.6945,
+              "tick_p95_ms": 4.957,
+              "tick_p99_ms": 5.54
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_lava_water-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.4319426798371273,
+              "peak_mb": 0,
+              "process_cpu_seconds": 13.30472103004292,
+              "rss_mb": 0,
+              "tick_max_ms": -2.137200648793036,
+              "tick_p50_ms": -0.025094102885814262,
+              "tick_p95_ms": 0.17500514721020544,
+              "tick_p99_ms": -2.903881521633922
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.0383297893034715,
+              "peak_mb": 0.1388888888888884,
+              "process_cpu_seconds": 10.460251046025103,
+              "rss_mb": 0.1388888888888884,
+              "tick_max_ms": 1.213735938425109,
+              "tick_p50_ms": 0.4411950081936178,
+              "tick_p95_ms": 1.1118038237738936,
+              "tick_p99_ms": 1.3334680270734145
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.6025105,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 1.8203125,
+              "rss_mb": 72.1,
+              "tick_max_ms": 5.2405,
+              "tick_p50_ms": 3.985,
+              "tick_p95_ms": 4.857,
+              "tick_p99_ms": 5.1655
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.605113,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 2.0625,
+              "rss_mb": 72.1,
+              "tick_max_ms": 5.128500000000001,
+              "tick_p50_ms": 3.984,
+              "tick_p95_ms": 4.8655,
+              "tick_p99_ms": 5.015499999999999
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.5988945,
+              "peak_mb": 72,
+              "process_cpu_seconds": 1.8671875,
+              "rss_mb": 72,
+              "tick_max_ms": 5.067,
+              "tick_p50_ms": 3.9665,
+              "tick_p95_ms": 4.812,
+              "tick_p99_ms": 4.9495000000000005
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_combustion-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": -0.8283035806224803,
+              "peak_mb": 0,
+              "process_cpu_seconds": -1.0248901903367469,
+              "rss_mb": 0,
+              "tick_max_ms": 0.7298910095181466,
+              "tick_p50_ms": -0.8897362567524825,
+              "tick_p95_ms": -1.1380765752185829,
+              "tick_p99_ms": -0.27696720906078554
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": -0.11307010185931388,
+              "peak_mb": 0.06706908115359234,
+              "process_cpu_seconds": 1.8072289156626509,
+              "rss_mb": 0.06706908115359234,
+              "tick_max_ms": -2.4058102587380947,
+              "tick_p50_ms": -0.3408243689423829,
+              "tick_p95_ms": -0.29896881096557193,
+              "tick_p99_ms": -1.0550593777603257
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.8260170000000002,
+              "peak_mb": 74.6,
+              "process_cpu_seconds": 10.671875,
+              "rss_mb": 74.6,
+              "tick_max_ms": 20.277,
+              "tick_p50_ms": 18.882,
+              "tick_p95_ms": 19.902,
+              "tick_p99_ms": 20.219
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 2.8026090000000003,
+              "peak_mb": 74.6,
+              "process_cpu_seconds": 10.5625,
+              "rss_mb": 74.6,
+              "tick_max_ms": 20.424999999999997,
+              "tick_p50_ms": 18.714,
+              "tick_p95_ms": 19.6755,
+              "tick_p99_ms": 20.163
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 2.8057815,
+              "peak_mb": 74.55,
+              "process_cpu_seconds": 10.375,
+              "rss_mb": 74.55,
+              "tick_max_ms": 20.9285,
+              "tick_p50_ms": 18.778,
+              "tick_p95_ms": 19.7345,
+              "tick_p99_ms": 20.378
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_layered-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": -0.2097525723076754,
+              "peak_mb": 0,
+              "process_cpu_seconds": 0,
+              "rss_mb": 0,
+              "tick_max_ms": -1.7688006390505495,
+              "tick_p50_ms": -0.07994096667075512,
+              "tick_p95_ms": -0.5752920941818451,
+              "tick_p99_ms": -1.6445470282746455
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.5804472447451303,
+              "peak_mb": 0.1388888888888884,
+              "process_cpu_seconds": 1.7699115044247815,
+              "rss_mb": 0.1388888888888884,
+              "tick_max_ms": 0.5196473404565971,
+              "tick_p50_ms": 0.581863200247601,
+              "tick_p95_ms": 0.7694157249338529,
+              "tick_p99_ms": 0.7625916292268053
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.2197705,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 4.4921875,
+              "rss_mb": 72.1,
+              "tick_max_ms": 8.763,
+              "tick_p50_ms": 8.131,
+              "tick_p95_ms": 8.4305,
+              "tick_p99_ms": 8.665
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 1.217212,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 4.4921875,
+              "rss_mb": 72.1,
+              "tick_max_ms": 8.608,
+              "tick_p50_ms": 8.124500000000001,
+              "tick_p95_ms": 8.382,
+              "tick_p99_ms": 8.5225
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.2101875,
+              "peak_mb": 72,
+              "process_cpu_seconds": 4.4140625,
+              "rss_mb": 72,
+              "tick_max_ms": 8.5635,
+              "tick_p50_ms": 8.0775,
+              "tick_p95_ms": 8.318000000000001,
+              "tick_p99_ms": 8.457999999999998
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_compound-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": -0.5259747066815201,
+              "peak_mb": 0,
+              "process_cpu_seconds": 0,
+              "rss_mb": 0,
+              "tick_max_ms": 0.23303632625086834,
+              "tick_p50_ms": -0.8940074175287971,
+              "tick_p95_ms": -0.14721194930163994,
+              "tick_p99_ms": -0.3477961432506893
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.3465611925208565,
+              "peak_mb": 0.1388888888888884,
+              "process_cpu_seconds": 0.7891770011273946,
+              "rss_mb": 0.1388888888888884,
+              "tick_max_ms": 2.319398285814245,
+              "tick_p50_ms": 1.6293686696825294,
+              "tick_p95_ms": 1.160379760648933,
+              "tick_p99_ms": 3.136248618981452
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.9126395,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 6.984375,
+              "rss_mb": 72.1,
+              "tick_max_ms": 14.59,
+              "tick_p50_ms": 12.807500000000001,
+              "tick_p95_ms": 13.9255,
+              "tick_p99_ms": 14.52
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 1.9025795,
+              "peak_mb": 72.1,
+              "process_cpu_seconds": 6.984375,
+              "rss_mb": 72.1,
+              "tick_max_ms": 14.624,
+              "tick_p50_ms": 12.693,
+              "tick_p95_ms": 13.905,
+              "tick_p99_ms": 14.4695
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.8773005,
+              "peak_mb": 72,
+              "process_cpu_seconds": 6.9296875,
+              "rss_mb": 72,
+              "tick_max_ms": 14.2925,
+              "tick_p50_ms": 12.4895,
+              "tick_p95_ms": 13.7455,
+              "tick_p99_ms": 14.029499999999999
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_blast-w6",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": -1.095569198210522,
+              "peak_mb": 0,
+              "process_cpu_seconds": 0.18761726078799779,
+              "rss_mb": 0,
+              "tick_max_ms": -1.2232575087189557,
+              "tick_p50_ms": -0.8081165575414384,
+              "tick_p95_ms": -0.44031311154600905,
+              "tick_p99_ms": 0.40205853972337113
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": -0.23289890450669537,
+              "peak_mb": 0,
+              "process_cpu_seconds": -5.653710247349819,
+              "rss_mb": 0,
+              "tick_max_ms": -3.188612825876236,
+              "tick_p50_ms": -0.1069264583580698,
+              "tick_p95_ms": -2.231356429829723,
+              "tick_p99_ms": -2.157559293699718
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.277692,
+              "peak_mb": 72,
+              "process_cpu_seconds": 4.1640625,
+              "rss_mb": 72,
+              "tick_max_ms": 9.6055,
+              "tick_p50_ms": 8.476500000000001,
+              "tick_p95_ms": 9.198,
+              "tick_p99_ms": 9.327
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 1.263694,
+              "peak_mb": 72,
+              "process_cpu_seconds": 4.171875,
+              "rss_mb": 72,
+              "tick_max_ms": 9.488,
+              "tick_p50_ms": 8.408000000000001,
+              "tick_p95_ms": 9.157499999999999,
+              "tick_p99_ms": 9.3645
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 1.2666439999999999,
+              "peak_mb": 72,
+              "process_cpu_seconds": 4.421875,
+              "rss_mb": 72,
+              "tick_max_ms": 9.8005,
+              "tick_p50_ms": 8.417,
+              "tick_p95_ms": 9.3665,
+              "tick_p99_ms": 9.571
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_combustion-w1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": -0.26515455788964637,
+              "peak_mb": 0,
+              "process_cpu_seconds": -0.4444444444444473,
+              "rss_mb": 0,
+              "tick_max_ms": 0.35841207538021,
+              "tick_p50_ms": -0.5777886549122702,
+              "tick_p95_ms": -0.3807653383300358,
+              "tick_p99_ms": -7.10827310364186
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": -0.46694423824582554,
+              "peak_mb": 0,
+              "process_cpu_seconds": -0.5549389567147567,
+              "rss_mb": 0,
+              "tick_max_ms": 16.821465428276603,
+              "tick_p50_ms": -1.1416177326350252,
+              "tick_p95_ms": 0.01810846973371305,
+              "tick_p99_ms": 4.509838751060835
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 7.021188,
+              "peak_mb": 74.1,
+              "process_cpu_seconds": 7.03125,
+              "rss_mb": 74.1,
+              "tick_max_ms": 65.9855,
+              "tick_p50_ms": 46.98950000000001,
+              "tick_p95_ms": 49.8995,
+              "tick_p99_ms": 57.004000000000005
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 7.002571,
+              "peak_mb": 74.1,
+              "process_cpu_seconds": 7,
+              "rss_mb": 74.1,
+              "tick_max_ms": 66.22200000000001,
+              "tick_p50_ms": 46.718,
+              "tick_p95_ms": 49.709500000000006,
+              "tick_p99_ms": 52.952
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 7.0354225,
+              "peak_mb": 74.1,
+              "process_cpu_seconds": 7.0390625,
+              "rss_mb": 74.1,
+              "tick_max_ms": 56.686499999999995,
+              "tick_p50_ms": 47.2575,
+              "tick_p95_ms": 49.7005,
+              "tick_p99_ms": 50.667
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "react_blast-w1",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.3889444217042959,
+              "peak_mb": 0,
+              "process_cpu_seconds": 0.27472527472527375,
+              "rss_mb": 0,
+              "tick_max_ms": 13.665612630740998,
+              "tick_p50_ms": 0.73249418235668,
+              "tick_p95_ms": -0.49431422603853914,
+              "tick_p99_ms": 3.66825073546051
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": -2.496491936914924,
+              "peak_mb": 0,
+              "process_cpu_seconds": -2.92553191489362,
+              "rss_mb": 0,
+              "tick_max_ms": -13.547377981095899,
+              "tick_p50_ms": -2.16509143209368,
+              "tick_p95_ms": -0.12578323356083887,
+              "tick_p99_ms": -11.261985472154967
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 2.846165,
+              "peak_mb": 71.6,
+              "process_cpu_seconds": 2.84375,
+              "rss_mb": 71.6,
+              "tick_max_ms": 22.6115,
+              "tick_p50_ms": 18.908,
+              "tick_p95_ms": 21.545,
+              "tick_p99_ms": 22.095
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 2.857235,
+              "peak_mb": 71.6,
+              "process_cpu_seconds": 2.8515625,
+              "rss_mb": 71.6,
+              "tick_max_ms": 25.7015,
+              "tick_p50_ms": 19.0465,
+              "tick_p95_ms": 21.438499999999998,
+              "tick_p99_ms": 22.9055
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 2.9303920000000003,
+              "peak_mb": 71.6,
+              "process_cpu_seconds": 2.9375,
+              "rss_mb": 71.6,
+              "tick_max_ms": 29.729,
+              "tick_p50_ms": 19.468,
+              "tick_p95_ms": 21.4655,
+              "tick_p99_ms": 25.8125
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "wave-0",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 1.3341168086715927,
+              "peak_mb": 0,
+              "process_cpu_seconds": 1.9480519480519431,
+              "rss_mb": 0,
+              "tick_max_ms": 4.168369431957486,
+              "tick_p50_ms": 0.974147620831789,
+              "tick_p95_ms": 2.242314647377941,
+              "tick_p99_ms": 1.8157363819771177
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.13416683138960384,
+              "peak_mb": 0,
+              "process_cpu_seconds": -1.8750000000000044,
+              "rss_mb": 0,
+              "tick_max_ms": 4.274902843117223,
+              "tick_p50_ms": -0.18518518518517713,
+              "tick_p95_ms": 1.0003572704537333,
+              "tick_p99_ms": 1.1693952555963838
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.3999275,
+              "peak_mb": 66.3,
+              "process_cpu_seconds": 1.203125,
+              "rss_mb": 66.3,
+              "tick_max_ms": 2.447,
+              "tick_p50_ms": 1.3345,
+              "tick_p95_ms": 1.3824999999999998,
+              "tick_p99_ms": 1.487
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.40526300000000004,
+              "peak_mb": 66.3,
+              "process_cpu_seconds": 1.2265625,
+              "rss_mb": 66.3,
+              "tick_max_ms": 2.549,
+              "tick_p50_ms": 1.3475000000000001,
+              "tick_p95_ms": 1.4135,
+              "tick_p99_ms": 1.5139999999999998
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.40472,
+              "peak_mb": 66.3,
+              "process_cpu_seconds": 1.25,
+              "rss_mb": 66.3,
+              "tick_max_ms": 2.4444999999999997,
+              "tick_p50_ms": 1.35,
+              "tick_p95_ms": 1.3995,
+              "tick_p99_ms": 1.4965
+            }
+          },
+          "processes_per_arm": 6
+        },
+        {
+          "case": "wave-250",
+          "guarded_change_percent": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.5746377700120542,
+              "peak_mb": 0,
+              "process_cpu_seconds": 2.5974025974025983,
+              "rss_mb": 0,
+              "tick_max_ms": 2.5935653315824148,
+              "tick_p50_ms": 0.3116478379431298,
+              "tick_p95_ms": 1.3808139534883912,
+              "tick_p99_ms": 3.566481994459836
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.4205940604160574,
+              "peak_mb": 0,
+              "process_cpu_seconds": 6.756756756756754,
+              "rss_mb": 0,
+              "tick_max_ms": 1.6921575008135292,
+              "tick_p50_ms": 0.23355391202803943,
+              "tick_p95_ms": 0.9771986970684043,
+              "tick_p99_ms": 2.5720164609053464
+            }
+          },
+          "median_observed_metrics": {
+            "cumulative": {
+              "measured_elapsed_seconds": 0.39146400000000003,
+              "peak_mb": 66.3,
+              "process_cpu_seconds": 1.203125,
+              "rss_mb": 66.3,
+              "tick_max_ms": 1.523,
+              "tick_p50_ms": 1.2835,
+              "tick_p95_ms": 1.376,
+              "tick_p99_ms": 1.444
+            },
+            "guarded_oracle": {
+              "measured_elapsed_seconds": 0.3937135,
+              "peak_mb": 66.3,
+              "process_cpu_seconds": 1.234375,
+              "rss_mb": 66.3,
+              "tick_max_ms": 1.5625,
+              "tick_p50_ms": 1.2875,
+              "tick_p95_ms": 1.395,
+              "tick_p99_ms": 1.4955
+            },
+            "native_donor": {
+              "measured_elapsed_seconds": 0.39206450000000004,
+              "peak_mb": 66.3,
+              "process_cpu_seconds": 1.15625,
+              "rss_mb": 66.3,
+              "tick_max_ms": 1.5365,
+              "tick_p50_ms": 1.2845,
+              "tick_p95_ms": 1.3815,
+              "tick_p99_ms": 1.458
+            }
+          },
+          "processes_per_arm": 6
+        }
+      ]
+    }
+  },
+  "physical_owner_acceptance": false,
+  "scope": "Executed component and isolated research results only; final native-view publication and complete owner admission qualification are separate"
+}

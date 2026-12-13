@@ -1,0 +1,244 @@
+{
+  "schema": "cybersand.rapier-production.consumer-git-map.v1",
+  "recorded_utc": "2026-12-02T20:53:56.229085+00:00",
+  "physics_checkpoint": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "scope": "Read-only Git ancestry, changed-file intersections and virtual merge results. No branch merged or consumer runtime qualified. A clean virtual merge is not behavioral compatibility.",
+  "consumers": {
+    "objectshard_851": {
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "tree": "699eca028ee4bd90d5650088af9664f47eacd9c2",
+      "merge_base_with_physics": "7b991938a2b66e3d82e062873eac654eada02282",
+      "accepted_main_ancestor": true,
+      "physics_candidate_ancestor": false,
+      "consumer_ancestor_of_physics": false,
+      "shared_files": [
+        ".gitattributes",
+        ".github/workflows/gdextension.yml",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/.godot/global_script_class_cache.cfg",
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc",
+        "godot/scripts/main.gd",
+        "godot/scripts/physical_actor_session.gd",
+        "godot/scripts/rapier_physics_bridge.gd",
+        "godot/scripts/simulation_worker.gd",
+        "godot/scripts/workbench_physics_bridge.gd",
+        "tools/ci/run_windows_godot_regressions.py"
+      ],
+      "implementation_shared_files": [
+        "godot/.godot/global_script_class_cache.cfg",
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc",
+        "godot/scripts/main.gd",
+        "godot/scripts/physical_actor_session.gd",
+        "godot/scripts/rapier_physics_bridge.gd",
+        "godot/scripts/simulation_worker.gd",
+        "godot/scripts/workbench_physics_bridge.gd"
+      ],
+      "virtual_merge_exit": 1,
+      "virtual_merge_tree": "61814bd44cd1c8e1492eb0123432daaa55119540",
+      "conflict_files": [
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "godot/scripts/main.gd"
+      ],
+      "stderr": ""
+    },
+    "pixeltanks_860": {
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "tree": "e849829e8114a8f6990da94e3cca68788516eb09",
+      "merge_base_with_physics": "7b991938a2b66e3d82e062873eac654eada02282",
+      "accepted_main_ancestor": true,
+      "physics_candidate_ancestor": false,
+      "consumer_ancestor_of_physics": false,
+      "shared_files": [
+        ".gitattributes",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/.godot/global_script_class_cache.cfg",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc"
+      ],
+      "implementation_shared_files": [
+        "godot/.godot/global_script_class_cache.cfg",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc"
+      ],
+      "virtual_merge_exit": 1,
+      "virtual_merge_tree": "76d36f0be7151df232371862be75920e515a3593",
+      "conflict_files": [
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc"
+      ],
+      "stderr": ""
+    },
+    "pixelflyers_861": {
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "tree": "b0cc7f638a6586d1f6d864ebadaba68ed43a2fd0",
+      "merge_base_with_physics": "7b991938a2b66e3d82e062873eac654eada02282",
+      "accepted_main_ancestor": true,
+      "physics_candidate_ancestor": false,
+      "consumer_ancestor_of_physics": false,
+      "shared_files": [
+        "docs/README.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/.godot/global_script_class_cache.cfg",
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc",
+        "godot/scripts/main.gd",
+        "godot/scripts/physical_actor_session.gd",
+        "godot/scripts/simulation_worker.gd",
+        "godot/scripts/workbench_physics_bridge.gd"
+      ],
+      "implementation_shared_files": [
+        "godot/.godot/global_script_class_cache.cfg",
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc",
+        "godot/scripts/main.gd",
+        "godot/scripts/physical_actor_session.gd",
+        "godot/scripts/simulation_worker.gd",
+        "godot/scripts/workbench_physics_bridge.gd"
+      ],
+      "virtual_merge_exit": 1,
+      "virtual_merge_tree": "3c827cc64c88913d5c4d2de086d902489e928421",
+      "conflict_files": [
+        "docs/README.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/native_extension/workbench_granular_coupling.inc",
+        "godot/scripts/workbench_physics_bridge.gd"
+      ],
+      "stderr": ""
+    },
+    "megaflora_862": {
+      "head": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "tree": "56bad9a81387164c3ecf6cb6c44b9d95b398fe4b",
+      "merge_base_with_physics": "7b991938a2b66e3d82e062873eac654eada02282",
+      "accepted_main_ancestor": true,
+      "physics_candidate_ancestor": false,
+      "consumer_ancestor_of_physics": false,
+      "shared_files": [
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/scripts/main.gd",
+        "native/tests/test_pressure_setup_capacity.cpp"
+      ],
+      "implementation_shared_files": [
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/scripts/main.gd",
+        "native/tests/test_pressure_setup_capacity.cpp"
+      ],
+      "virtual_merge_exit": 1,
+      "virtual_merge_tree": "bea6105633291b0898f66b670e3ce258ff07ebb7",
+      "conflict_files": [
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md"
+      ],
+      "stderr": ""
+    },
+    "megaflora_performance_864": {
+      "head": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "tree": "9576b8cc239713abd7e298233bf7c7ce70649a85",
+      "merge_base_with_physics": "7b991938a2b66e3d82e062873eac654eada02282",
+      "accepted_main_ancestor": true,
+      "physics_candidate_ancestor": false,
+      "consumer_ancestor_of_physics": false,
+      "shared_files": [
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/scripts/main.gd",
+        "native/tests/test_pressure_setup_capacity.cpp"
+      ],
+      "implementation_shared_files": [
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/scripts/main.gd",
+        "native/tests/test_pressure_setup_capacity.cpp"
+      ],
+      "virtual_merge_exit": 1,
+      "virtual_merge_tree": "8cf6efa53f9272519aad15572c614c8d8586391b",
+      "conflict_files": [
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/status-and-roadmap.md"
+      ],
+      "stderr": ""
+    }
+  },
+  "explicit_ancestry": {
+    "chemistry850_into_objectshard851": {
+      "ancestor": "58fd48665d9af24c09a448087f8ab44a20047f3c",
+      "descendant": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "is_ancestor": true,
+      "merge_base": "58fd48665d9af24c09a448087f8ab44a20047f3c"
+    },
+    "dynamics852_into_objectshard851": {
+      "ancestor": "9698891ebf902cbacf8adff538f3752b347084d0",
+      "descendant": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "is_ancestor": true,
+      "merge_base": "9698891ebf902cbacf8adff538f3752b347084d0"
+    },
+    "latest_megaflora862_into_performance864": {
+      "ancestor": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "descendant": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "is_ancestor": true,
+      "merge_base": "11eb95e20485de7d21f4e31d1b15292af630c1c5"
+    }
+  }
+}

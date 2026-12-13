@@ -1,0 +1,3097 @@
+{
+  "schema": "rapier-ccd-parameter-study/v1",
+  "apparatus_ok": true,
+  "started_utc": "2026-12-02T07:43:53.012438+00:00",
+  "apparatus_source": "e5646fd5883b374889f3fc578c4c3f431c2b194b",
+  "source_sha256": {
+    "research/rapier-backend-repair-001/ccd_parameter_study.py": "aab6ca0db4ca5088ff8102bfe28efb8c1346e21eb192ab6d455c304c2d4da08b",
+    "godot/qualification/rapier_adversarial/flight_diagnostics.gd": "0de7898244292393292f22c225bc0112db2f06ec616f80f3160920e81fc3afbd",
+    "godot/qualification/rapier_adversarial/flight_diagnostics.py": "b98d9e1778d27d66b56b8ef10960ef12db92fb2f18646fe377ab3bb78e61502a"
+  },
+  "build_source": "98a07013f5d90cfe115669290ad273c1511df9b6",
+  "build_manifest_sha256": "4d6aad58439eeaa63b583663467906fb8eda39f58f24ddfdfcc1db5137b84d0f",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "library_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+  "scope": "Isolated actual Godot diagnostic. Frozen #854 flight geometry, speed, 12-step trajectory oracle and controls unchanged. One named project setting is varied; no production repair or parameter adoption is claimed.",
+  "default_explicit_default_trace_equal": true,
+  "finished_utc": "2026-12-02T07:44:14.913136+00:00",
+  "campaign_sha256": "baaf38e1c7a73d77a404c15c5f4b735c7feac3a79688dc95029e362e9168e3c8",
+  "rows": [
+    {
+      "id": "default-r0",
+      "requested_normalized_error": null,
+      "observed_normalized_error": 0.004999999888241291,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "095d6dbabf27379ad24b4292a9457290f2170475805d4fa98925336781f0caf7",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "21e9766c03e94df9d89629a82b6f9354f319d510c56fa0baeaf1e6a40ec5ccb4",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "default-r1",
+      "requested_normalized_error": null,
+      "observed_normalized_error": 0.004999999888241291,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "095d6dbabf27379ad24b4292a9457290f2170475805d4fa98925336781f0caf7",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "21e9766c03e94df9d89629a82b6f9354f319d510c56fa0baeaf1e6a40ec5ccb4",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "explicit-default-r0",
+      "requested_normalized_error": 0.005,
+      "observed_normalized_error": 0.005,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "452cd56acb703ea6ea879132ec889cd8b75663e9f2fc95a851b344e253b99bf8",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "21e9766c03e94df9d89629a82b6f9354f319d510c56fa0baeaf1e6a40ec5ccb4",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "explicit-default-r1",
+      "requested_normalized_error": 0.005,
+      "observed_normalized_error": 0.005,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "452cd56acb703ea6ea879132ec889cd8b75663e9f2fc95a851b344e253b99bf8",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "21e9766c03e94df9d89629a82b6f9354f319d510c56fa0baeaf1e6a40ec5ccb4",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 1.5230560302734375,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211181640625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 3.0211334228515625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011396408081054688
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.0025-r0",
+      "requested_normalized_error": 0.0025,
+      "observed_normalized_error": 0.0025,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "4ca09babb67e3f1d782bda350a8f0184f7c666d22dee309fbbd45a8cdd988b8d",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "0cc117a9dd87e869c619fe2d06b85a5d72cb24e4679b2e7087980d86aaab51bb",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6487579345703125,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6999435424804688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002155303955078125
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.699920654296875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0116119384765625
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6487579345703125,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6999435424804688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002155303955078125
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.699920654296875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0116119384765625
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.0025-r1",
+      "requested_normalized_error": 0.0025,
+      "observed_normalized_error": 0.0025,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "4ca09babb67e3f1d782bda350a8f0184f7c666d22dee309fbbd45a8cdd988b8d",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "0cc117a9dd87e869c619fe2d06b85a5d72cb24e4679b2e7087980d86aaab51bb",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6487579345703125,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6999435424804688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002155303955078125
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.699920654296875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0116119384765625
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6487579345703125,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000377655029296875
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6999435424804688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002155303955078125
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.699920654296875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0116119384765625
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0,
+          "full_traversal": false,
+          "max_contacts": 1,
+          "final_velocity_x": 0.01171875
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.001-r0",
+      "requested_normalized_error": 0.001,
+      "observed_normalized_error": 0.001,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "ee773729f878c5d475e8fb3d7e4920692d47aa677e4994d05f74c1327013a361",
+      "log_sha256": "17de48b2747d3cb6b84a1f549e72b88e5cf6d5b4dbbc6bac0a030b71dac5d814",
+      "semantic_sha256": "e7de8dfe063cc83b4495293f022630d628bb5abfae5000bcef593c241cda0daa",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 14,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7352523803710938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0003414154052734375
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 1.1688385009765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.0002841949462890625
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932662963867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000244140625
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102142333984375,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932586669921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011474609375
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102447509765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011928558349609375
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7352523803710938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0003414154052734375
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 1.1688385009765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.0002841949462890625
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932662963867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000244140625
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102142333984375,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932586669921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011474609375
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102447509765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011928558349609375
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.001-r1",
+      "requested_normalized_error": 0.001,
+      "observed_normalized_error": 0.001,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "ee773729f878c5d475e8fb3d7e4920692d47aa677e4994d05f74c1327013a361",
+      "log_sha256": "17de48b2747d3cb6b84a1f549e72b88e5cf6d5b4dbbc6bac0a030b71dac5d814",
+      "semantic_sha256": "e7de8dfe063cc83b4495293f022630d628bb5abfae5000bcef593c241cda0daa",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 14,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7352523803710938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0003414154052734375
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 1.1688385009765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.0002841949462890625
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932662963867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000244140625
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102142333984375,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932586669921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011474609375
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102447509765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011928558349609375
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7352523803710938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0003414154052734375
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 1.1688385009765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": -0.0002841949462890625
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932662963867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.000244140625
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102142333984375,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7932586669921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011474609375
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL"
+          ],
+          "max_penetration": 2.6102447509765625,
+          "full_traversal": true,
+          "max_contacts": 1,
+          "final_velocity_x": 0.011928558349609375
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.0005-r0",
+      "requested_normalized_error": 0.0005,
+      "observed_normalized_error": 0.0005,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "3fdeebb31a6f75a9b005c30a30a5409ab04d404f36278d1041ed2a870e56e19a",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "582639bdeea1fbd0451ea1ea7dd52969af30ced25e9707e900db77b1108d3b12",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6920089721679688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06487274169921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7466201782226562,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06999969482421875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7465896606445312,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.012000083923339844
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.069976806640625,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011999964714050293
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6920089721679688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06487274169921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7466201782226562,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06999969482421875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7465896606445312,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.012000083923339844
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.069976806640625,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011999964714050293
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.0005-r1",
+      "requested_normalized_error": 0.0005,
+      "observed_normalized_error": 0.0005,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "3fdeebb31a6f75a9b005c30a30a5409ab04d404f36278d1041ed2a870e56e19a",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "582639bdeea1fbd0451ea1ea7dd52969af30ced25e9707e900db77b1108d3b12",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6920089721679688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06487274169921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7466201782226562,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06999969482421875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7465896606445312,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.012000083923339844
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.069976806640625,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011999964714050293
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6920089721679688,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06487274169921875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7466201782226562,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.06999969482421875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.0
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7465896606445312,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.012000083923339844
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.069976806640625,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011999964714050293
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.0001-r0",
+      "requested_normalized_error": 0.0001,
+      "observed_normalized_error": 0.0001,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "ca60ee638e9237151cf6636502a206c60ad11191e5d6429d8f6b1a32d5899d2f",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "0d927bbfa0dc3b03f9930224210edb45fe30cfca5bfdb28b47099daca3e46ba2",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6573944091796875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.08974456787109375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092819213867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032806396484375
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.09682464599609375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032804906368255615
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092514038085938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0967864990234375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6573944091796875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.08974456787109375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092819213867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032806396484375
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.09682464599609375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032804906368255615
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092514038085938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0967864990234375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    },
+    {
+      "id": "error-0.0001-r1",
+      "requested_normalized_error": 0.0001,
+      "observed_normalized_error": 0.0001,
+      "returncode": 1,
+      "evidence_errors": [],
+      "receipt_sha256": "ca60ee638e9237151cf6636502a206c60ad11191e5d6429d8f6b1a32d5899d2f",
+      "log_sha256": "744b2fbbe1ea0206bb44075b5da56be1a51936665cca9cb8eaa16c8feabf78ea",
+      "semantic_sha256": "0d927bbfa0dc3b03f9930224210edb45fe30cfca5bfdb28b47099daca3e46ba2",
+      "summary": {
+        "controls_detected": 6,
+        "controls_invalid": 0,
+        "failing_treatments": 8,
+        "manual_steps": 240,
+        "probes": 20,
+        "selection_complete": true
+      },
+      "probes": [
+        {
+          "id": "ccd_raw_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6573944091796875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_raw_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.08974456787109375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_raw_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092819213867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032806396484375
+        },
+        {
+          "id": "ccd_raw_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.09682464599609375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032804906368255615
+        },
+        {
+          "id": "ccd_raw_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092514038085938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_raw_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0967864990234375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_raw_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_raw_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_static_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.6573944091796875,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_node_static_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.08974456787109375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.0002956390380859375
+        },
+        {
+          "id": "ccd_node_kinematic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092819213867188,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032806396484375
+        },
+        {
+          "id": "ccd_node_kinematic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.09682464599609375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": -0.00032804906368255615
+        },
+        {
+          "id": "ccd_node_dynamic_original_enabled",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION"
+          ],
+          "max_penetration": 0.7092514038085938,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_node_dynamic_tiny_enabled",
+          "status": "PASS",
+          "failure_codes": [],
+          "max_penetration": 0.0967864990234375,
+          "full_traversal": false,
+          "max_contacts": 2,
+          "final_velocity_x": 0.011499404907226562
+        },
+        {
+          "id": "ccd_node_both_dynamic_flagged_tiny",
+          "status": "FAIL",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_kinematic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_dynamic_disabled_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        },
+        {
+          "id": "ccd_node_missing_barrier_control",
+          "status": "CONTROL_DETECTED",
+          "failure_codes": [
+            "CCD_PENETRATION",
+            "CCD_FULL_TRAVERSAL",
+            "CCD_CONTACT_MISSING",
+            "CCD_VELOCITY_NOT_ARRESTED"
+          ],
+          "max_penetration": 2288.25,
+          "full_traversal": true,
+          "max_contacts": 0,
+          "final_velocity_x": 12000.0
+        }
+      ]
+    }
+  ]
+}

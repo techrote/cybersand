@@ -1,0 +1,57 @@
+{
+  "attempt": 1,
+  "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "build_tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638",
+  "platforms": {
+    "linux": {
+      "accepted_runtime_publication": false,
+      "artifact_bytes": 2546188,
+      "artifact_id": 15834728603,
+      "artifact_name": "rapier-production-native-linux-47323908455-1",
+      "artifact_sha256": "016a0548cf5fd020da48e7cef92af0cfe89dfa636bd4589713a516602e018520",
+      "build_input_count": 6,
+      "compiled_input_count": 150,
+      "library_bytes": 6561184,
+      "library_format_verified": true,
+      "library_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+      "manifest_sha256": "37b18f893f362ca56b7d7ae3dbcb587b99c2017d053e5331049ef503e6b99f3b",
+      "source_inputs_match": true,
+      "toolchain": {
+        "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+        "platform": "linux",
+        "scons": "4.10.1",
+        "toolchain_drift": false,
+        "windows_toolchain_archive_sha256": null
+      }
+    },
+    "windows": {
+      "accepted_runtime_publication": false,
+      "artifact_bytes": 2866156,
+      "artifact_id": 15835122719,
+      "artifact_name": "rapier-production-native-windows-47323908455-1",
+      "artifact_sha256": "212370bb19d952d244564266b6fe38fae6bf655bca307a30f31b4429275a15bb",
+      "build_input_count": 6,
+      "compiled_input_count": 150,
+      "library_bytes": 7747584,
+      "library_format_verified": true,
+      "library_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+      "manifest_sha256": "48eaaf84daa0d2fce9bad8ae6e608ca9f3e8dfe06c4745566d703ac227b27d4a",
+      "source_inputs_match": true,
+      "toolchain": {
+        "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n",
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_library_sha256": "ffa18df5d77f81ced2b47fcf584dbaaacbe42212f60a88e47c519d308ee9c277",
+        "platform": "windows",
+        "scons": "4.10.1",
+        "toolchain_drift": false,
+        "windows_toolchain_archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
+      }
+    }
+  },
+  "producer_run": 47323908455,
+  "schema": "cybersand.cumulative-admission.native-runtime-independent-readback.v1",
+  "scope": "Strict source, complete compiled/build inputs, pinned toolchain and actual library-format/byte verification. This receipt does not replace producer tests or actual-engine application qualification.",
+  "verification_checkout": "6650dfda5025ab61b2e0f412d58787e16eacfae7"
+}

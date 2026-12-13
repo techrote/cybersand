@@ -1,0 +1,18 @@
+[
+  {
+    "label": "eager",
+    "public_source": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "input_ledger_file": "inputs.json",
+    "input_ledger_sha256": "d216fdff5a3ac081a6469cae970856909b852b1781f9ad2da9ad537d050a720a",
+    "declared_inputs": 97,
+    "production_input_mismatches": []
+  },
+  {
+    "label": "selected",
+    "public_source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+    "input_ledger_file": "build.json",
+    "input_ledger_sha256": "5d4fe026ebf5e60fc1cdb7c5865a99f7ef9ff03325c8fb1f17dde24b08d9b714",
+    "declared_inputs": 98,
+    "production_input_mismatches": []
+  }
+]

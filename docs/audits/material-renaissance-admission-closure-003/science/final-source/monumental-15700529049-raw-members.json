@@ -1,0 +1,2794 @@
+{
+  "monumental/cpuinfo.txt": {
+    "bytes": 6852,
+    "sha256": "b2edf290640deb8afdae62e48527135070b51e557d72e3bb8d45db8ec9a416ab"
+  },
+  "monumental/megatransect-binaries/gallery-candidate": {
+    "bytes": 1017072,
+    "sha256": "1f290823332c0ed80cfacf8d52832d0dbda3fcbbb9008492e33db9663847332e"
+  },
+  "monumental/megatransect-binaries/gallery-control": {
+    "bytes": 1003488,
+    "sha256": "70bad81949fbe5d56ac292d3b80d640de1605258fcba45c4787552e549ba18e0"
+  },
+  "monumental/megatransect-build/build/candidate/build.json": {
+    "bytes": 16830,
+    "sha256": "edd4a93e51d1e29b4d918ff0d8fa4d9d0675cb27c82692a649d8a1489c8a683a"
+  },
+  "monumental/megatransect-build/build/candidate/gallery-observer": {
+    "bytes": 1017072,
+    "sha256": "1f290823332c0ed80cfacf8d52832d0dbda3fcbbb9008492e33db9663847332e"
+  },
+  "monumental/megatransect-build/build/candidate/link.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/candidate/material_rules.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/candidate/material_rules.o": {
+    "bytes": 43696,
+    "sha256": "ff732ea091f123e3114cca077357bbeb2abfd649738c63fa5ad4853bc38c19e8"
+  },
+  "monumental/megatransect-build/build/candidate/scheduler_geometry.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/candidate/scheduler_geometry.o": {
+    "bytes": 6040,
+    "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6"
+  },
+  "monumental/megatransect-build/build/candidate/settled_world_discovery.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/candidate/settled_world_discovery.o": {
+    "bytes": 208704,
+    "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0"
+  },
+  "monumental/megatransect-build/build/candidate/world.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/candidate/world.o": {
+    "bytes": 1087912,
+    "sha256": "0b6bd51d5955a6ca9f247cb6dcc75fe63fbd246ac51c33f920e599350f92b70c"
+  },
+  "monumental/megatransect-build/build/control/build.json": {
+    "bytes": 16420,
+    "sha256": "36ae57fcbc8a5daaad9390d14031bb1e584fa1187f319c4d541e0fe30c2db9af"
+  },
+  "monumental/megatransect-build/build/control/gallery-observer": {
+    "bytes": 1003488,
+    "sha256": "70bad81949fbe5d56ac292d3b80d640de1605258fcba45c4787552e549ba18e0"
+  },
+  "monumental/megatransect-build/build/control/link.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/control/material_rules.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/control/material_rules.o": {
+    "bytes": 43696,
+    "sha256": "ff732ea091f123e3114cca077357bbeb2abfd649738c63fa5ad4853bc38c19e8"
+  },
+  "monumental/megatransect-build/build/control/scheduler_geometry.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/control/scheduler_geometry.o": {
+    "bytes": 6040,
+    "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6"
+  },
+  "monumental/megatransect-build/build/control/settled_world_discovery.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/control/settled_world_discovery.o": {
+    "bytes": 208704,
+    "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0"
+  },
+  "monumental/megatransect-build/build/control/world.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/megatransect-build/build/control/world.o": {
+    "bytes": 1076336,
+    "sha256": "d860eb252e21bda8823206ddb3ecd4e7ef8f3bfebe3923620c5ee60c243e3c76"
+  },
+  "monumental/megatransect-build/source-inputs.json": {
+    "bytes": 24076,
+    "sha256": "18e09a63601e84a79c724185fdafa9f9868fcbeb32eeebf7c08837ca28008733"
+  },
+  "monumental/megatransect-build/sources/candidate/native/bench/material_closure_megatransect.cpp": {
+    "bytes": 9684,
+    "sha256": "f7a909050ffd6ffa196b1eff475cd8093b4d5a80a9816eccab419813e59ec38e"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/ballistic_water.hpp": {
+    "bytes": 8495,
+    "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/botanical_noop_cache.hpp": {
+    "bytes": 3450,
+    "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/bounded_ordered_index.hpp": {
+    "bytes": 7902,
+    "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/c_api.h": {
+    "bytes": 14765,
+    "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/default_demo_recipe.hpp": {
+    "bytes": 2308,
+    "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/demo_snapshot.hpp": {
+    "bytes": 6848,
+    "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/generation_fields.hpp": {
+    "bytes": 5486,
+    "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/generation_grammar.hpp": {
+    "bytes": 10120,
+    "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/generation_numeric.hpp": {
+    "bytes": 772,
+    "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/generation_planes.hpp": {
+    "bytes": 10886,
+    "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/generation_spatial.hpp": {
+    "bytes": 8745,
+    "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/generation_typed_fields.hpp": {
+    "bytes": 7088,
+    "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/granular_contact_response.hpp": {
+    "bytes": 9479,
+    "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/inertial_cellular.hpp": {
+    "bytes": 7041,
+    "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/interaction_policy.hpp": {
+    "bytes": 536,
+    "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/interaction_rules.hpp": {
+    "bytes": 73581,
+    "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/liquid_comparison.hpp": {
+    "bytes": 805,
+    "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/liquid_construction_refusal.hpp": {
+    "bytes": 6455,
+    "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/liquid_policy_catalogue.hpp": {
+    "bytes": 4188,
+    "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/liquid_run_receipt.hpp": {
+    "bytes": 22826,
+    "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+    "bytes": 2537,
+    "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/liquid_solver_policy.hpp": {
+    "bytes": 36727,
+    "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/material.hpp": {
+    "bytes": 43185,
+    "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/material_appearance.hpp": {
+    "bytes": 12588,
+    "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/material_audition.hpp": {
+    "bytes": 4940,
+    "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/material_baseline.hpp": {
+    "bytes": 3708,
+    "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/material_capabilities.hpp": {
+    "bytes": 1265,
+    "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/material_rules.hpp": {
+    "bytes": 1975,
+    "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/megaflora.hpp": {
+    "bytes": 6283,
+    "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/megaflora_colonies.hpp": {
+    "bytes": 31500,
+    "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/megaflora_fungal.hpp": {
+    "bytes": 20737,
+    "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/megaflora_woody.hpp": {
+    "bytes": 18994,
+    "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/megaflora_work_census.hpp": {
+    "bytes": 2550,
+    "sha256": "560a2f7d7b1bb8df7a65d59baa8d935a6b621c87ea711b949124a0381ddb3843"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/native_work_profile.hpp": {
+    "bytes": 1776,
+    "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/paint_fill_planner.hpp": {
+    "bytes": 6844,
+    "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/persistent_area_continuation.hpp": {
+    "bytes": 6902,
+    "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/physics_diagnostics.hpp": {
+    "bytes": 2320,
+    "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/precision_storage.hpp": {
+    "bytes": 2800,
+    "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/prepared_setup_identity.hpp": {
+    "bytes": 5883,
+    "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/prepared_world.hpp": {
+    "bytes": 11887,
+    "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/pressure_flow.hpp": {
+    "bytes": 7548,
+    "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/pressure_optimization.hpp": {
+    "bytes": 5647,
+    "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/pressure_setup_capacity.hpp": {
+    "bytes": 5987,
+    "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/quantity_ledger.hpp": {
+    "bytes": 4047,
+    "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/render_snapshot.hpp": {
+    "bytes": 3429,
+    "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/scheduler_geometry.hpp": {
+    "bytes": 2208,
+    "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/settled_discovery.hpp": {
+    "bytes": 18008,
+    "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/settled_regions.hpp": {
+    "bytes": 222294,
+    "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/settled_world_discovery.hpp": {
+    "bytes": 13400,
+    "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/sha256.hpp": {
+    "bytes": 5051,
+    "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/soliding_lifecycle.hpp": {
+    "bytes": 16339,
+    "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/transport_policy.hpp": {
+    "bytes": 3861,
+    "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/water_cellular_yield.hpp": {
+    "bytes": 498,
+    "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/water_experiment_policy.hpp": {
+    "bytes": 3527,
+    "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/water_normalization.hpp": {
+    "bytes": 20042,
+    "sha256": "30277aea0b8f82180f0a8e716cd5c6b2aeb75b1e7f7277b9bc2aecaaa7383864"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/wave_flow.hpp": {
+    "bytes": 12128,
+    "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/workbench_authoring_patch.hpp": {
+    "bytes": 7673,
+    "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/world.hpp": {
+    "bytes": 53969,
+    "sha256": "6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be"
+  },
+  "monumental/megatransect-build/sources/candidate/native/include/cybersand/world_generation.hpp": {
+    "bytes": 15733,
+    "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/c_api.cpp": {
+    "bytes": 27466,
+    "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_architecture_classic.inc": {
+    "bytes": 83427,
+    "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_architecture_megablock.inc": {
+    "bytes": 5625,
+    "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_architecture_metabolist.inc": {
+    "bytes": 7044,
+    "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_architecture_modules.inc": {
+    "bytes": 8824,
+    "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_architecture_rosework.inc": {
+    "bytes": 7285,
+    "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_fields.cpp": {
+    "bytes": 30092,
+    "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_grammar.cpp": {
+    "bytes": 78564,
+    "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_interlaced_viaduct.inc": {
+    "bytes": 6030,
+    "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_interlock_brutalism.inc": {
+    "bytes": 5675,
+    "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_megablock_programme.hpp": {
+    "bytes": 2315,
+    "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_planes.cpp": {
+    "bytes": 55771,
+    "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_spatial.cpp": {
+    "bytes": 30074,
+    "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_suspended_arcology.inc": {
+    "bytes": 6583,
+    "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/generation_typed_fields.cpp": {
+    "bytes": 72601,
+    "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/material_renaissance002_artistic.inc": {
+    "bytes": 6918,
+    "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/material_renaissance002_living.inc": {
+    "bytes": 9962,
+    "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/material_renaissance_exotic.inc": {
+    "bytes": 16063,
+    "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/material_rules.cpp": {
+    "bytes": 6703,
+    "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/persistent_worker_pool.hpp": {
+    "bytes": 8789,
+    "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/render_snapshot.cpp": {
+    "bytes": 4659,
+    "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/render_snapshot_internal.hpp": {
+    "bytes": 1549,
+    "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/scheduler_geometry.cpp": {
+    "bytes": 3363,
+    "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/settled_world_discovery.cpp": {
+    "bytes": 54297,
+    "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world.cpp": {
+    "bytes": 313323,
+    "sha256": "b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_ballistic.inc": {
+    "bytes": 43703,
+    "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_generation.cpp": {
+    "bytes": 123682,
+    "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_inertial.inc": {
+    "bytes": 23384,
+    "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_living_kernels.inc": {
+    "bytes": 17079,
+    "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_material_audition.inc": {
+    "bytes": 17287,
+    "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_megaflora.inc": {
+    "bytes": 21524,
+    "sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_pressure.inc": {
+    "bytes": 173618,
+    "sha256": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_pressure_cache.inc": {
+    "bytes": 25700,
+    "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_pressure_cache_state.inc": {
+    "bytes": 9365,
+    "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_pressure_column_failure.inc": {
+    "bytes": 3232,
+    "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_pressure_gas_cache.inc": {
+    "bytes": 9799,
+    "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_pressure_state.inc": {
+    "bytes": 9621,
+    "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_quantity.inc": {
+    "bytes": 26220,
+    "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+  },
+  "monumental/megatransect-build/sources/candidate/native/src/world_wave.inc": {
+    "bytes": 114211,
+    "sha256": "9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f"
+  },
+  "monumental/megatransect-build/sources/control/native/bench/material_closure_megatransect.cpp": {
+    "bytes": 9684,
+    "sha256": "f7a909050ffd6ffa196b1eff475cd8093b4d5a80a9816eccab419813e59ec38e"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/ballistic_water.hpp": {
+    "bytes": 8495,
+    "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/bounded_ordered_index.hpp": {
+    "bytes": 7902,
+    "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/c_api.h": {
+    "bytes": 14765,
+    "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/default_demo_recipe.hpp": {
+    "bytes": 2308,
+    "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/demo_snapshot.hpp": {
+    "bytes": 6848,
+    "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/generation_fields.hpp": {
+    "bytes": 5486,
+    "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/generation_grammar.hpp": {
+    "bytes": 10120,
+    "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/generation_numeric.hpp": {
+    "bytes": 772,
+    "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/generation_planes.hpp": {
+    "bytes": 10886,
+    "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/generation_spatial.hpp": {
+    "bytes": 8745,
+    "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/generation_typed_fields.hpp": {
+    "bytes": 7088,
+    "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/granular_contact_response.hpp": {
+    "bytes": 9479,
+    "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/inertial_cellular.hpp": {
+    "bytes": 7041,
+    "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/interaction_policy.hpp": {
+    "bytes": 536,
+    "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/interaction_rules.hpp": {
+    "bytes": 73581,
+    "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/liquid_comparison.hpp": {
+    "bytes": 805,
+    "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/liquid_construction_refusal.hpp": {
+    "bytes": 6455,
+    "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/liquid_policy_catalogue.hpp": {
+    "bytes": 4188,
+    "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/liquid_run_receipt.hpp": {
+    "bytes": 22826,
+    "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+    "bytes": 2537,
+    "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/liquid_solver_policy.hpp": {
+    "bytes": 36727,
+    "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/material.hpp": {
+    "bytes": 43185,
+    "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/material_appearance.hpp": {
+    "bytes": 12588,
+    "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/material_audition.hpp": {
+    "bytes": 4940,
+    "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/material_baseline.hpp": {
+    "bytes": 3708,
+    "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/material_capabilities.hpp": {
+    "bytes": 1265,
+    "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/material_rules.hpp": {
+    "bytes": 1975,
+    "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/megaflora.hpp": {
+    "bytes": 4011,
+    "sha256": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/megaflora_colonies.hpp": {
+    "bytes": 31500,
+    "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/megaflora_fungal.hpp": {
+    "bytes": 20737,
+    "sha256": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/megaflora_woody.hpp": {
+    "bytes": 18854,
+    "sha256": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/paint_fill_planner.hpp": {
+    "bytes": 6844,
+    "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/persistent_area_continuation.hpp": {
+    "bytes": 6902,
+    "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/physics_diagnostics.hpp": {
+    "bytes": 2320,
+    "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/precision_storage.hpp": {
+    "bytes": 2800,
+    "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/prepared_setup_identity.hpp": {
+    "bytes": 5883,
+    "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/prepared_world.hpp": {
+    "bytes": 11887,
+    "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/pressure_flow.hpp": {
+    "bytes": 7548,
+    "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/pressure_optimization.hpp": {
+    "bytes": 5647,
+    "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/pressure_setup_capacity.hpp": {
+    "bytes": 5987,
+    "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/quantity_ledger.hpp": {
+    "bytes": 4047,
+    "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/render_snapshot.hpp": {
+    "bytes": 3429,
+    "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/scheduler_geometry.hpp": {
+    "bytes": 2208,
+    "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/settled_discovery.hpp": {
+    "bytes": 18008,
+    "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/settled_regions.hpp": {
+    "bytes": 222294,
+    "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/settled_world_discovery.hpp": {
+    "bytes": 13400,
+    "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/sha256.hpp": {
+    "bytes": 5051,
+    "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/soliding_lifecycle.hpp": {
+    "bytes": 16339,
+    "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/transport_policy.hpp": {
+    "bytes": 3861,
+    "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/water_cellular_yield.hpp": {
+    "bytes": 498,
+    "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/water_experiment_policy.hpp": {
+    "bytes": 3527,
+    "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/water_normalization.hpp": {
+    "bytes": 20042,
+    "sha256": "30277aea0b8f82180f0a8e716cd5c6b2aeb75b1e7f7277b9bc2aecaaa7383864"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/wave_flow.hpp": {
+    "bytes": 12128,
+    "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/workbench_authoring_patch.hpp": {
+    "bytes": 7673,
+    "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/world.hpp": {
+    "bytes": 51857,
+    "sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d"
+  },
+  "monumental/megatransect-build/sources/control/native/include/cybersand/world_generation.hpp": {
+    "bytes": 15733,
+    "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+  },
+  "monumental/megatransect-build/sources/control/native/src/c_api.cpp": {
+    "bytes": 27466,
+    "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_architecture_classic.inc": {
+    "bytes": 83427,
+    "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_architecture_megablock.inc": {
+    "bytes": 5625,
+    "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_architecture_metabolist.inc": {
+    "bytes": 7044,
+    "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_architecture_modules.inc": {
+    "bytes": 8824,
+    "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_architecture_rosework.inc": {
+    "bytes": 7285,
+    "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_fields.cpp": {
+    "bytes": 30092,
+    "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_grammar.cpp": {
+    "bytes": 78564,
+    "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_interlaced_viaduct.inc": {
+    "bytes": 6030,
+    "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_interlock_brutalism.inc": {
+    "bytes": 5675,
+    "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_megablock_programme.hpp": {
+    "bytes": 2315,
+    "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_planes.cpp": {
+    "bytes": 55771,
+    "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_spatial.cpp": {
+    "bytes": 30074,
+    "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_suspended_arcology.inc": {
+    "bytes": 6583,
+    "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+  },
+  "monumental/megatransect-build/sources/control/native/src/generation_typed_fields.cpp": {
+    "bytes": 72601,
+    "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+  },
+  "monumental/megatransect-build/sources/control/native/src/material_renaissance002_artistic.inc": {
+    "bytes": 6918,
+    "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+  },
+  "monumental/megatransect-build/sources/control/native/src/material_renaissance002_living.inc": {
+    "bytes": 9962,
+    "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+  },
+  "monumental/megatransect-build/sources/control/native/src/material_renaissance_exotic.inc": {
+    "bytes": 16063,
+    "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+  },
+  "monumental/megatransect-build/sources/control/native/src/material_rules.cpp": {
+    "bytes": 6703,
+    "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+  },
+  "monumental/megatransect-build/sources/control/native/src/persistent_worker_pool.hpp": {
+    "bytes": 8789,
+    "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+  },
+  "monumental/megatransect-build/sources/control/native/src/render_snapshot.cpp": {
+    "bytes": 4659,
+    "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+  },
+  "monumental/megatransect-build/sources/control/native/src/render_snapshot_internal.hpp": {
+    "bytes": 1549,
+    "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+  },
+  "monumental/megatransect-build/sources/control/native/src/scheduler_geometry.cpp": {
+    "bytes": 3363,
+    "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+  },
+  "monumental/megatransect-build/sources/control/native/src/settled_world_discovery.cpp": {
+    "bytes": 54297,
+    "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world.cpp": {
+    "bytes": 291832,
+    "sha256": "72c02ca9174392daca812b4f521ae73fbaaac21d228fdea6bbbbc7589e24896b"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_ballistic.inc": {
+    "bytes": 43703,
+    "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_generation.cpp": {
+    "bytes": 123682,
+    "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_inertial.inc": {
+    "bytes": 23384,
+    "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_living_kernels.inc": {
+    "bytes": 17079,
+    "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_material_audition.inc": {
+    "bytes": 17287,
+    "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_megaflora.inc": {
+    "bytes": 14665,
+    "sha256": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_pressure.inc": {
+    "bytes": 173618,
+    "sha256": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_pressure_cache.inc": {
+    "bytes": 25700,
+    "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_pressure_cache_state.inc": {
+    "bytes": 9365,
+    "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_pressure_column_failure.inc": {
+    "bytes": 3232,
+    "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_pressure_gas_cache.inc": {
+    "bytes": 9799,
+    "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_pressure_state.inc": {
+    "bytes": 9621,
+    "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_quantity.inc": {
+    "bytes": 26220,
+    "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+  },
+  "monumental/megatransect-build/sources/control/native/src/world_wave.inc": {
+    "bytes": 113964,
+    "sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+  },
+  "monumental/megatransect-raw/candidate/tick-000000.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/candidate/tick-1024.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/candidate/tick-16384.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/candidate/tick-256.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/candidate/tick-4096.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/candidate/tick-64.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/candidate/tick-8192.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/control/tick-000000.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/control/tick-1024.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/control/tick-16384.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/control/tick-256.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/control/tick-4096.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/control/tick-64.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect-raw/control/tick-8192.sealed": {
+    "bytes": 21,
+    "sha256": "80532c44fa06629c1dfadb0aa576f1f17b15f8a0227122159eea967922765703"
+  },
+  "monumental/megatransect/apparatus.cpp": {
+    "bytes": 9684,
+    "sha256": "f7a909050ffd6ffa196b1eff475cd8093b4d5a80a9816eccab419813e59ec38e"
+  },
+  "monumental/megatransect/authored.rects": {
+    "bytes": 2123,
+    "sha256": "e963036df2f5445f87f2ede6534aaf84223465d2bab06dc9dabb394d257af5f9"
+  },
+  "monumental/megatransect/candidate.log": {
+    "bytes": 22123,
+    "sha256": "d1b1f45c681f579b5deff3f6ae465ca37669e13994196ec3ba057d1b98e83019"
+  },
+  "monumental/megatransect/candidate/snapshot-inventory.json": {
+    "bytes": 5505,
+    "sha256": "fb5a00d495ec0a08af23678a366f5610e681ffda20b468cfc8d56ca36e1f6b4d"
+  },
+  "monumental/megatransect/candidate/tick-000000.cells.gz": {
+    "bytes": 87180,
+    "sha256": "de8a589e950928bbdea5022a7c58b92ee8c48ef722db3631707ed4be9dddf889"
+  },
+  "monumental/megatransect/candidate/tick-000000.cyps.gz": {
+    "bytes": 75624,
+    "sha256": "572d87249f2cb67d9124213b4a71a77106fcf4c8962714eeb8815dea1c4d8cc9"
+  },
+  "monumental/megatransect/candidate/tick-000000.ppm.gz": {
+    "bytes": 34972,
+    "sha256": "309864721597bb965293c8d028605363a0926224f64e1c5d88394a655e743dbd"
+  },
+  "monumental/megatransect/candidate/tick-1024.cells.gz": {
+    "bytes": 496724,
+    "sha256": "33fc5436c1a618ac162544de3e5237d47a571eea6f95b07910c6f330869a1a7c"
+  },
+  "monumental/megatransect/candidate/tick-1024.cyps.gz": {
+    "bytes": 405411,
+    "sha256": "6ce322a8dc74b8ec70e6391b218180061fe56a160ee3f14919b25391ab4173e8"
+  },
+  "monumental/megatransect/candidate/tick-1024.ppm.gz": {
+    "bytes": 450609,
+    "sha256": "a365a7406ada3dd99a78b155e0dabebd39f9e6f722dad1a9ca25b72ce7cbce93"
+  },
+  "monumental/megatransect/candidate/tick-16384.cells.gz": {
+    "bytes": 885006,
+    "sha256": "ff3b0a0d2c5e6c012f5bf9d860bf3e9940e68b9ae841ee7480bbee28fe08483c"
+  },
+  "monumental/megatransect/candidate/tick-16384.cyps.gz": {
+    "bytes": 641680,
+    "sha256": "d14631e3cbcfc3ab89d380777a4e58af78f1d2e21aca8f9a500ac43a045811c4"
+  },
+  "monumental/megatransect/candidate/tick-16384.ppm.gz": {
+    "bytes": 826467,
+    "sha256": "56a20667b330cbc9271fbee1923670cb8b60f5153fada526163daffcf43c26c9"
+  },
+  "monumental/megatransect/candidate/tick-256.cells.gz": {
+    "bytes": 333253,
+    "sha256": "9b3477859a11579f29e6a98016cc3cadba6851b954eaf6c2fb6901e06882064a"
+  },
+  "monumental/megatransect/candidate/tick-256.cyps.gz": {
+    "bytes": 289970,
+    "sha256": "1df9b8e6a0b20b00f0428ad6043711b658124fcc975fb3074c3feabdbe6e3b18"
+  },
+  "monumental/megatransect/candidate/tick-256.ppm.gz": {
+    "bytes": 281889,
+    "sha256": "d8771b717e687bed689fb199ec33b251762b9745f1859035bcd3662bd2920272"
+  },
+  "monumental/megatransect/candidate/tick-4096.cells.gz": {
+    "bytes": 694732,
+    "sha256": "b867bd16e66078fde3a2cec5fe142a3ced7c59a37c40407acbd4baec372e89f7"
+  },
+  "monumental/megatransect/candidate/tick-4096.cyps.gz": {
+    "bytes": 524649,
+    "sha256": "98707a13ea6c977fb42cd97c73c4f83c7e85c83e065bf7824581f9c490996e79"
+  },
+  "monumental/megatransect/candidate/tick-4096.ppm.gz": {
+    "bytes": 646270,
+    "sha256": "873968029eb77436618654a29f211547d413fc14ee25f9dd2ca44a7ee57633f8"
+  },
+  "monumental/megatransect/candidate/tick-64.cells.gz": {
+    "bytes": 209793,
+    "sha256": "fcd5edf529187ab5b53be6694267412ac465deff8daf3c7f341112a6c178b466"
+  },
+  "monumental/megatransect/candidate/tick-64.cyps.gz": {
+    "bytes": 256412,
+    "sha256": "18cb66631646cf81bf491ce12102e107728064de6cb30c5f33346a17d7e6b877"
+  },
+  "monumental/megatransect/candidate/tick-64.ppm.gz": {
+    "bytes": 153602,
+    "sha256": "6de54bc69c1b3a071a598f03eab3e78a76e13aaa45eb47e56438e6b2cc0161ed"
+  },
+  "monumental/megatransect/candidate/tick-8192.cells.gz": {
+    "bytes": 793354,
+    "sha256": "2875a260be63216a37035a97978927f0c6d40439b9f4eb01e2478c69f6a8d9c7"
+  },
+  "monumental/megatransect/candidate/tick-8192.cyps.gz": {
+    "bytes": 583399,
+    "sha256": "0486988290deb429585b870b92f5359a80be0ad685498d9ac14640acaf7d9d3c"
+  },
+  "monumental/megatransect/candidate/tick-8192.ppm.gz": {
+    "bytes": 740256,
+    "sha256": "dd6bd8990be7fe38847c613edc443f935b79fbac2471920db847748b09a31cdb"
+  },
+  "monumental/megatransect/control.log": {
+    "bytes": 22123,
+    "sha256": "1f65841971ee7ca5e70c32c1755859d4fd1690a57c7deed02c831a9999709fb3"
+  },
+  "monumental/megatransect/control/snapshot-inventory.json": {
+    "bytes": 5505,
+    "sha256": "fb5a00d495ec0a08af23678a366f5610e681ffda20b468cfc8d56ca36e1f6b4d"
+  },
+  "monumental/megatransect/control/tick-000000.cells.gz": {
+    "bytes": 87180,
+    "sha256": "de8a589e950928bbdea5022a7c58b92ee8c48ef722db3631707ed4be9dddf889"
+  },
+  "monumental/megatransect/control/tick-000000.cyps.gz": {
+    "bytes": 75624,
+    "sha256": "572d87249f2cb67d9124213b4a71a77106fcf4c8962714eeb8815dea1c4d8cc9"
+  },
+  "monumental/megatransect/control/tick-000000.ppm.gz": {
+    "bytes": 34972,
+    "sha256": "309864721597bb965293c8d028605363a0926224f64e1c5d88394a655e743dbd"
+  },
+  "monumental/megatransect/control/tick-1024.cells.gz": {
+    "bytes": 496724,
+    "sha256": "33fc5436c1a618ac162544de3e5237d47a571eea6f95b07910c6f330869a1a7c"
+  },
+  "monumental/megatransect/control/tick-1024.cyps.gz": {
+    "bytes": 405411,
+    "sha256": "6ce322a8dc74b8ec70e6391b218180061fe56a160ee3f14919b25391ab4173e8"
+  },
+  "monumental/megatransect/control/tick-1024.ppm.gz": {
+    "bytes": 450609,
+    "sha256": "a365a7406ada3dd99a78b155e0dabebd39f9e6f722dad1a9ca25b72ce7cbce93"
+  },
+  "monumental/megatransect/control/tick-16384.cells.gz": {
+    "bytes": 885006,
+    "sha256": "ff3b0a0d2c5e6c012f5bf9d860bf3e9940e68b9ae841ee7480bbee28fe08483c"
+  },
+  "monumental/megatransect/control/tick-16384.cyps.gz": {
+    "bytes": 641680,
+    "sha256": "d14631e3cbcfc3ab89d380777a4e58af78f1d2e21aca8f9a500ac43a045811c4"
+  },
+  "monumental/megatransect/control/tick-16384.ppm.gz": {
+    "bytes": 826467,
+    "sha256": "56a20667b330cbc9271fbee1923670cb8b60f5153fada526163daffcf43c26c9"
+  },
+  "monumental/megatransect/control/tick-256.cells.gz": {
+    "bytes": 333253,
+    "sha256": "9b3477859a11579f29e6a98016cc3cadba6851b954eaf6c2fb6901e06882064a"
+  },
+  "monumental/megatransect/control/tick-256.cyps.gz": {
+    "bytes": 289970,
+    "sha256": "1df9b8e6a0b20b00f0428ad6043711b658124fcc975fb3074c3feabdbe6e3b18"
+  },
+  "monumental/megatransect/control/tick-256.ppm.gz": {
+    "bytes": 281889,
+    "sha256": "d8771b717e687bed689fb199ec33b251762b9745f1859035bcd3662bd2920272"
+  },
+  "monumental/megatransect/control/tick-4096.cells.gz": {
+    "bytes": 694732,
+    "sha256": "b867bd16e66078fde3a2cec5fe142a3ced7c59a37c40407acbd4baec372e89f7"
+  },
+  "monumental/megatransect/control/tick-4096.cyps.gz": {
+    "bytes": 524649,
+    "sha256": "98707a13ea6c977fb42cd97c73c4f83c7e85c83e065bf7824581f9c490996e79"
+  },
+  "monumental/megatransect/control/tick-4096.ppm.gz": {
+    "bytes": 646270,
+    "sha256": "873968029eb77436618654a29f211547d413fc14ee25f9dd2ca44a7ee57633f8"
+  },
+  "monumental/megatransect/control/tick-64.cells.gz": {
+    "bytes": 209793,
+    "sha256": "fcd5edf529187ab5b53be6694267412ac465deff8daf3c7f341112a6c178b466"
+  },
+  "monumental/megatransect/control/tick-64.cyps.gz": {
+    "bytes": 256412,
+    "sha256": "18cb66631646cf81bf491ce12102e107728064de6cb30c5f33346a17d7e6b877"
+  },
+  "monumental/megatransect/control/tick-64.ppm.gz": {
+    "bytes": 153602,
+    "sha256": "6de54bc69c1b3a071a598f03eab3e78a76e13aaa45eb47e56438e6b2cc0161ed"
+  },
+  "monumental/megatransect/control/tick-8192.cells.gz": {
+    "bytes": 793354,
+    "sha256": "2875a260be63216a37035a97978927f0c6d40439b9f4eb01e2478c69f6a8d9c7"
+  },
+  "monumental/megatransect/control/tick-8192.cyps.gz": {
+    "bytes": 583399,
+    "sha256": "0486988290deb429585b870b92f5359a80be0ad685498d9ac14640acaf7d9d3c"
+  },
+  "monumental/megatransect/control/tick-8192.ppm.gz": {
+    "bytes": 740256,
+    "sha256": "dd6bd8990be7fe38847c613edc443f935b79fbac2471920db847748b09a31cdb"
+  },
+  "monumental/megatransect/original-gallery.cpp": {
+    "bytes": 7444,
+    "sha256": "aeae2135d8fd6846d7675c7b3733032e001ef6bfdcee695342b801f4dd1dda1f"
+  },
+  "monumental/megatransect/preparation.json": {
+    "bytes": 60481,
+    "sha256": "7d2b9eb28205eaec567ac80e82c0f0e3574e918c213fc89bd59ce40c7763a6d6"
+  },
+  "monumental/megatransect/report.json": {
+    "bytes": 206609,
+    "sha256": "ec8f12639f93230d2ea876e8d3793cc49fd3f17464c3c5c22052126902fc624a"
+  },
+  "monumental/meminfo-before.txt": {
+    "bytes": 1671,
+    "sha256": "b24f1215a984a289227a173ed32657a342cb7b1691eca3ad4eaaf90bee561aac"
+  },
+  "monumental/replay-inventory.json": {
+    "bytes": 120071,
+    "sha256": "a9de088bbd752c5dbedd64335e977408f84e4d97b697c48e95a6dc645fb3a366"
+  },
+  "monumental/replay.json": {
+    "bytes": 3100,
+    "sha256": "c66e453ec7e563aeef95e46e5cf503e1035ea207ee43f15867941bb77409a6c6"
+  },
+  "monumental/woody-controller-process.json": {
+    "bytes": 686,
+    "sha256": "a9d2dbca92f9bea9503a778ee00c79892fe25b3d1fd19f23f8cb57b9ac58ba79"
+  },
+  "monumental/woody-controller.log": {
+    "bytes": 850,
+    "sha256": "d1bbd2df74c68339e9105db442bb75fabf4fb74be37df233d251443c7372fb23"
+  },
+  "monumental/woody/apparatus.cpp": {
+    "bytes": 13601,
+    "sha256": "7c7266af7fd167f97704a39d1da6bd3ad218d5f306f43f46bde5e09367d3e522"
+  },
+  "monumental/woody/banyan-candidate.log": {
+    "bytes": 3968,
+    "sha256": "c9b878bd2f06d2aa0f8de8debf69ab65ce749c3e6bb3d07eaaf8b71632a9ef80"
+  },
+  "monumental/woody/banyan-control.log": {
+    "bytes": 3965,
+    "sha256": "97b3453a2777541b7858795803167b9ec0adba7060ce4b17b9c94d97a442b306"
+  },
+  "monumental/woody/build/candidate/build.json": {
+    "bytes": 16696,
+    "sha256": "efebf7518df282b1dbb473222e592139bc60623efe2d9b5fbbfde54410bba57a"
+  },
+  "monumental/woody/build/candidate/link.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/candidate/material_rules.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/candidate/material_rules.o": {
+    "bytes": 43696,
+    "sha256": "ff732ea091f123e3114cca077357bbeb2abfd649738c63fa5ad4853bc38c19e8"
+  },
+  "monumental/woody/build/candidate/scheduler_geometry.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/candidate/scheduler_geometry.o": {
+    "bytes": 6040,
+    "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6"
+  },
+  "monumental/woody/build/candidate/settled_world_discovery.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/candidate/settled_world_discovery.o": {
+    "bytes": 208704,
+    "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0"
+  },
+  "monumental/woody/build/candidate/woody-preservation": {
+    "bytes": 1021024,
+    "sha256": "f5c2def3af6e5511566b892794a0ff686a9093b2ba003028b6ddf1ee92b6cd76"
+  },
+  "monumental/woody/build/candidate/world.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/candidate/world.o": {
+    "bytes": 1087912,
+    "sha256": "0b6bd51d5955a6ca9f247cb6dcc75fe63fbd246ac51c33f920e599350f92b70c"
+  },
+  "monumental/woody/build/control/build.json": {
+    "bytes": 16276,
+    "sha256": "b8aa1ec3f4a27f4c84a9f240e6c9e96481bb40813b4c37da446ab8431aafc30f"
+  },
+  "monumental/woody/build/control/link.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/control/material_rules.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/control/material_rules.o": {
+    "bytes": 43696,
+    "sha256": "ff732ea091f123e3114cca077357bbeb2abfd649738c63fa5ad4853bc38c19e8"
+  },
+  "monumental/woody/build/control/scheduler_geometry.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/control/scheduler_geometry.o": {
+    "bytes": 6040,
+    "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6"
+  },
+  "monumental/woody/build/control/settled_world_discovery.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/control/settled_world_discovery.o": {
+    "bytes": 208704,
+    "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0"
+  },
+  "monumental/woody/build/control/woody-preservation": {
+    "bytes": 1007432,
+    "sha256": "40772e82ab732212fbe55853e673231685104bfae41c234c6048ca545767763e"
+  },
+  "monumental/woody/build/control/world.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "monumental/woody/build/control/world.o": {
+    "bytes": 1076336,
+    "sha256": "d860eb252e21bda8823206ddb3ecd4e7ef8f3bfebe3923620c5ee60c243e3c76"
+  },
+  "monumental/woody/oak-candidate.log": {
+    "bytes": 3297,
+    "sha256": "c6d97804673106746e2e30cb53754882f3d7283dd8f667db59ab0a3be1a5c0f0"
+  },
+  "monumental/woody/oak-control.log": {
+    "bytes": 3294,
+    "sha256": "e865949b2585f345d62d8955721728ae44cf29f4091d6009045be20aa6656cb2"
+  },
+  "monumental/woody/original-woody-fixture.cpp": {
+    "bytes": 12225,
+    "sha256": "fdd815afac1617b70231e438dd330fda9b6a55a5dbad32ec3c4c8e7ece2f7627"
+  },
+  "monumental/woody/redwood-candidate.log": {
+    "bytes": 3959,
+    "sha256": "1ad2dc6a824b9a8c01d0e0f5ebc5cc2c4c86ae046647a515a29da87902b039c8"
+  },
+  "monumental/woody/redwood-control.log": {
+    "bytes": 3955,
+    "sha256": "4b107e8b70c825ffd70531360b8d03aa13862e1275270fb5ac87d25b73437047"
+  },
+  "monumental/woody/report.json": {
+    "bytes": 124517,
+    "sha256": "fdb391dbfb76b401ce371f4130f2f41a2f03a8edcc5ec9eb7737667f175f95f6"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick0.cells.gz": {
+    "bytes": 6992,
+    "sha256": "208f6df3342bbd8993d5089c302a154288d35dd8546485b84cc75e62af638ec5"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick0.cyps.gz": {
+    "bytes": 8532,
+    "sha256": "17203be53cae2772c15221d82105914ca14f01beca888141b9a68a912ceaea5f"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick0.ppm.gz": {
+    "bytes": 3666,
+    "sha256": "6b97f991c254eaa9ac1caa149ea63594d958a0d1a50ba4bfeaec3dfb6828869b"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick128.cells.gz": {
+    "bytes": 18108,
+    "sha256": "493a1828c3976b33a56b834e6eca78a0f1509013a3fcdb6e4aac239cb1d0e636"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick128.cyps.gz": {
+    "bytes": 26305,
+    "sha256": "af4bf83781f34498c5afab1f714017e90729452053ec35ddd9d0ae21ca974934"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick128.ppm.gz": {
+    "bytes": 12104,
+    "sha256": "92713065d3f2a9d934950be2aa76c11c3fb0d41b6e208cedec34b841274391b2"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick2048.cells.gz": {
+    "bytes": 45137,
+    "sha256": "18d8f41455f15655462636c3e850af4ad46b05c25542ac9411204f6bd5412afa"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick2048.cyps.gz": {
+    "bytes": 48474,
+    "sha256": "3cd3b128db00895e7e15b74c90844fa884f32b4b47fc35b51aa22fd57adf3702"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick2048.ppm.gz": {
+    "bytes": 35992,
+    "sha256": "c9a1378888e822711dac48a1da94713886d1bdb31f5e768a0108d75daaa6bbb1"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick32768.cells.gz": {
+    "bytes": 63500,
+    "sha256": "d7fd9ee714c74a95348895bec7c48af79814941479f382012d4a095c663f2964"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick32768.cyps.gz": {
+    "bytes": 63630,
+    "sha256": "4838a951e51a38995bd70dd57892f0b4e7111269f34662649329bdf9908bd171"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick32768.ppm.gz": {
+    "bytes": 52586,
+    "sha256": "ab4d1fe46e723368e652888c0a0585aed9e2cebf7e2db569e87dd24e5b066fe1"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick4096.cells.gz": {
+    "bytes": 51610,
+    "sha256": "b2cacb51f0cdcea539a7ebd90b8fb1135f77ea58c0a4ee752a360fe60554e102"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick4096.cyps.gz": {
+    "bytes": 54234,
+    "sha256": "e597f620f7bd3879a53d61758463511f8b1f3892cc72bf72ad5bee10c5f61ac9"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick4096.ppm.gz": {
+    "bytes": 42277,
+    "sha256": "719941848d02e04e36c1d39d168bc6aa141e8df4b294a0693d180b88f666d5f2"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick512.cells.gz": {
+    "bytes": 25025,
+    "sha256": "8316413d513a2ecbc7ed66b98ba87596d2125aec7df7dfacd48d9a67ea4820d4"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick512.cyps.gz": {
+    "bytes": 27475,
+    "sha256": "6d464bfd67f298c234467dd839bc6dc86e6cc03bf8980a55fde29c4766784d70"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick512.ppm.gz": {
+    "bytes": 17999,
+    "sha256": "1adb9602928e63111de81e03344b4673dd9dd26dd8358979e578989fae4b140a"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick8192.cells.gz": {
+    "bytes": 62229,
+    "sha256": "71f96aef92215737f1caea627f50876bc7808b9775c16424cae4ba839421b6ac"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick8192.cyps.gz": {
+    "bytes": 63406,
+    "sha256": "5824d96511487efc30c4a3545aab0fc0a4af258b7914b43f90384626c8e07b1d"
+  },
+  "monumental/woody/runs/banyan/candidate/187-tick8192.ppm.gz": {
+    "bytes": 51383,
+    "sha256": "2957f9a3f4c48eddf4b0516b6579cf051ddbb098e5306db6730d958c231bf3f6"
+  },
+  "monumental/woody/runs/banyan/candidate/snapshot-inventory.json": {
+    "bytes": 5586,
+    "sha256": "fe52915f53af9c5df214571f07d46efa31fa9c4d0d373b001ca4144671ecfdef"
+  },
+  "monumental/woody/runs/banyan/control/187-tick0.cells.gz": {
+    "bytes": 6992,
+    "sha256": "208f6df3342bbd8993d5089c302a154288d35dd8546485b84cc75e62af638ec5"
+  },
+  "monumental/woody/runs/banyan/control/187-tick0.cyps.gz": {
+    "bytes": 8532,
+    "sha256": "17203be53cae2772c15221d82105914ca14f01beca888141b9a68a912ceaea5f"
+  },
+  "monumental/woody/runs/banyan/control/187-tick0.ppm.gz": {
+    "bytes": 3666,
+    "sha256": "6b97f991c254eaa9ac1caa149ea63594d958a0d1a50ba4bfeaec3dfb6828869b"
+  },
+  "monumental/woody/runs/banyan/control/187-tick128.cells.gz": {
+    "bytes": 18108,
+    "sha256": "493a1828c3976b33a56b834e6eca78a0f1509013a3fcdb6e4aac239cb1d0e636"
+  },
+  "monumental/woody/runs/banyan/control/187-tick128.cyps.gz": {
+    "bytes": 26305,
+    "sha256": "af4bf83781f34498c5afab1f714017e90729452053ec35ddd9d0ae21ca974934"
+  },
+  "monumental/woody/runs/banyan/control/187-tick128.ppm.gz": {
+    "bytes": 12104,
+    "sha256": "92713065d3f2a9d934950be2aa76c11c3fb0d41b6e208cedec34b841274391b2"
+  },
+  "monumental/woody/runs/banyan/control/187-tick2048.cells.gz": {
+    "bytes": 45137,
+    "sha256": "18d8f41455f15655462636c3e850af4ad46b05c25542ac9411204f6bd5412afa"
+  },
+  "monumental/woody/runs/banyan/control/187-tick2048.cyps.gz": {
+    "bytes": 48474,
+    "sha256": "3cd3b128db00895e7e15b74c90844fa884f32b4b47fc35b51aa22fd57adf3702"
+  },
+  "monumental/woody/runs/banyan/control/187-tick2048.ppm.gz": {
+    "bytes": 35992,
+    "sha256": "c9a1378888e822711dac48a1da94713886d1bdb31f5e768a0108d75daaa6bbb1"
+  },
+  "monumental/woody/runs/banyan/control/187-tick32768.cells.gz": {
+    "bytes": 63500,
+    "sha256": "d7fd9ee714c74a95348895bec7c48af79814941479f382012d4a095c663f2964"
+  },
+  "monumental/woody/runs/banyan/control/187-tick32768.cyps.gz": {
+    "bytes": 63630,
+    "sha256": "4838a951e51a38995bd70dd57892f0b4e7111269f34662649329bdf9908bd171"
+  },
+  "monumental/woody/runs/banyan/control/187-tick32768.ppm.gz": {
+    "bytes": 52586,
+    "sha256": "ab4d1fe46e723368e652888c0a0585aed9e2cebf7e2db569e87dd24e5b066fe1"
+  },
+  "monumental/woody/runs/banyan/control/187-tick4096.cells.gz": {
+    "bytes": 51610,
+    "sha256": "b2cacb51f0cdcea539a7ebd90b8fb1135f77ea58c0a4ee752a360fe60554e102"
+  },
+  "monumental/woody/runs/banyan/control/187-tick4096.cyps.gz": {
+    "bytes": 54234,
+    "sha256": "e597f620f7bd3879a53d61758463511f8b1f3892cc72bf72ad5bee10c5f61ac9"
+  },
+  "monumental/woody/runs/banyan/control/187-tick4096.ppm.gz": {
+    "bytes": 42277,
+    "sha256": "719941848d02e04e36c1d39d168bc6aa141e8df4b294a0693d180b88f666d5f2"
+  },
+  "monumental/woody/runs/banyan/control/187-tick512.cells.gz": {
+    "bytes": 25025,
+    "sha256": "8316413d513a2ecbc7ed66b98ba87596d2125aec7df7dfacd48d9a67ea4820d4"
+  },
+  "monumental/woody/runs/banyan/control/187-tick512.cyps.gz": {
+    "bytes": 27475,
+    "sha256": "6d464bfd67f298c234467dd839bc6dc86e6cc03bf8980a55fde29c4766784d70"
+  },
+  "monumental/woody/runs/banyan/control/187-tick512.ppm.gz": {
+    "bytes": 17999,
+    "sha256": "1adb9602928e63111de81e03344b4673dd9dd26dd8358979e578989fae4b140a"
+  },
+  "monumental/woody/runs/banyan/control/187-tick8192.cells.gz": {
+    "bytes": 62229,
+    "sha256": "71f96aef92215737f1caea627f50876bc7808b9775c16424cae4ba839421b6ac"
+  },
+  "monumental/woody/runs/banyan/control/187-tick8192.cyps.gz": {
+    "bytes": 63406,
+    "sha256": "5824d96511487efc30c4a3545aab0fc0a4af258b7914b43f90384626c8e07b1d"
+  },
+  "monumental/woody/runs/banyan/control/187-tick8192.ppm.gz": {
+    "bytes": 51383,
+    "sha256": "2957f9a3f4c48eddf4b0516b6579cf051ddbb098e5306db6730d958c231bf3f6"
+  },
+  "monumental/woody/runs/banyan/control/snapshot-inventory.json": {
+    "bytes": 5586,
+    "sha256": "fe52915f53af9c5df214571f07d46efa31fa9c4d0d373b001ca4144671ecfdef"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick0.cells.gz": {
+    "bytes": 3489,
+    "sha256": "f2c7abcedf6dd45f27a3973fb3188621fff542c9ffe99aae6ddba82e1bfdb8fc"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick0.cyps.gz": {
+    "bytes": 4973,
+    "sha256": "98753675314afa6eeaa8920046ae308cd17b34adfd7c5cc00d8d41fe0b46d47e"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick0.ppm.gz": {
+    "bytes": 2097,
+    "sha256": "78117efda43136167140e4436b89f7c95166149ca229638e816f644a07fbbd8c"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick128.cells.gz": {
+    "bytes": 7022,
+    "sha256": "4fccfdd85198e98d4b1e3e055dacee776cac2178d9988ababb0542c3ee8eb396"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick128.cyps.gz": {
+    "bytes": 11655,
+    "sha256": "9939b6952a683af8c3c5c00b4ec878863ff3593d8ac0cabb0a48e13cd51663dc"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick128.ppm.gz": {
+    "bytes": 5575,
+    "sha256": "36980ce64cacb4df8d7acf67a93c8531459de50c6ceaea3a1695e0f1b9901681"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick2048.cells.gz": {
+    "bytes": 15161,
+    "sha256": "6918c2d0ab7fca378b7d91232d417af228ef61171cbb58a972213f3fd745a71c"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick2048.cyps.gz": {
+    "bytes": 17216,
+    "sha256": "f032c3b204cdf94928c1b1e94341811f446e82e023de61d5e6e450c6a3d3077a"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick2048.ppm.gz": {
+    "bytes": 14133,
+    "sha256": "465fcec7fc83fcc4375559fc085ba6dd90a980e1ae16bf0a4a88fdf49a1d8a2d"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick32768.cells.gz": {
+    "bytes": 29808,
+    "sha256": "820ea06a1de40e351775301754e9f6b9d800a563157d9dcbe1b09e0585d9700a"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick32768.cyps.gz": {
+    "bytes": 30904,
+    "sha256": "ed42160e8f3629d01ae83b0018b9f22a0227e4da5dcb61436adffdd1584ce941"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick32768.ppm.gz": {
+    "bytes": 26920,
+    "sha256": "2f8b0ae44ba7b53777a2b93f0bcf82bb31076db82d218e26fcf2e822e7e02a54"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick4096.cells.gz": {
+    "bytes": 20036,
+    "sha256": "c79579b761aadf5ba7568504cfc2b6ac1b759b5f2dd8e0fb2b6668ead8b251c5"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick4096.cyps.gz": {
+    "bytes": 22697,
+    "sha256": "faed68fd0516371761047699f87df1d069e6d5e94f32d26169b6260816409d93"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick4096.ppm.gz": {
+    "bytes": 18812,
+    "sha256": "ef907731add6b294550436179f35e224020d1f3ebb6b99d10404eacccae4df88"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick512.cells.gz": {
+    "bytes": 8146,
+    "sha256": "c228e5dc25bbad305e61d349d5123996e9a4f88d65cb9faaf3e7c24676156ca7"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick512.cyps.gz": {
+    "bytes": 9838,
+    "sha256": "63cde023469593574608d30d78e7c2e786ad2cf7cfdcd285eb052de7ddb62d3b"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick512.ppm.gz": {
+    "bytes": 7425,
+    "sha256": "c1ab2e02b66c1194a7ffcff4fb9e91d37037608412b3187e6c75357f2b15476f"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick8192.cells.gz": {
+    "bytes": 29774,
+    "sha256": "b2c61bee9b75c1ca9c037925909a74b5c7d3dcd2e426af64c2a479f38d20683e"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick8192.cyps.gz": {
+    "bytes": 31731,
+    "sha256": "445db50ee197d22cf9665d4120d2c21c5dea5d6d143c51346b54451790c66ab3"
+  },
+  "monumental/woody/runs/oak/candidate/167-tick8192.ppm.gz": {
+    "bytes": 26790,
+    "sha256": "b887bd507acce450b9bd2e95c7c53c00e7bcca104b5e88a05dc65e743d40b7b9"
+  },
+  "monumental/woody/runs/oak/candidate/snapshot-inventory.json": {
+    "bytes": 5579,
+    "sha256": "745f600b89be6eb7c5d3d8525ec2a4bd03c9324347918ddea2cfe46ed469dcaf"
+  },
+  "monumental/woody/runs/oak/control/167-tick0.cells.gz": {
+    "bytes": 3489,
+    "sha256": "f2c7abcedf6dd45f27a3973fb3188621fff542c9ffe99aae6ddba82e1bfdb8fc"
+  },
+  "monumental/woody/runs/oak/control/167-tick0.cyps.gz": {
+    "bytes": 4973,
+    "sha256": "98753675314afa6eeaa8920046ae308cd17b34adfd7c5cc00d8d41fe0b46d47e"
+  },
+  "monumental/woody/runs/oak/control/167-tick0.ppm.gz": {
+    "bytes": 2097,
+    "sha256": "78117efda43136167140e4436b89f7c95166149ca229638e816f644a07fbbd8c"
+  },
+  "monumental/woody/runs/oak/control/167-tick128.cells.gz": {
+    "bytes": 7022,
+    "sha256": "4fccfdd85198e98d4b1e3e055dacee776cac2178d9988ababb0542c3ee8eb396"
+  },
+  "monumental/woody/runs/oak/control/167-tick128.cyps.gz": {
+    "bytes": 11655,
+    "sha256": "9939b6952a683af8c3c5c00b4ec878863ff3593d8ac0cabb0a48e13cd51663dc"
+  },
+  "monumental/woody/runs/oak/control/167-tick128.ppm.gz": {
+    "bytes": 5575,
+    "sha256": "36980ce64cacb4df8d7acf67a93c8531459de50c6ceaea3a1695e0f1b9901681"
+  },
+  "monumental/woody/runs/oak/control/167-tick2048.cells.gz": {
+    "bytes": 15161,
+    "sha256": "6918c2d0ab7fca378b7d91232d417af228ef61171cbb58a972213f3fd745a71c"
+  },
+  "monumental/woody/runs/oak/control/167-tick2048.cyps.gz": {
+    "bytes": 17216,
+    "sha256": "f032c3b204cdf94928c1b1e94341811f446e82e023de61d5e6e450c6a3d3077a"
+  },
+  "monumental/woody/runs/oak/control/167-tick2048.ppm.gz": {
+    "bytes": 14133,
+    "sha256": "465fcec7fc83fcc4375559fc085ba6dd90a980e1ae16bf0a4a88fdf49a1d8a2d"
+  },
+  "monumental/woody/runs/oak/control/167-tick32768.cells.gz": {
+    "bytes": 29808,
+    "sha256": "820ea06a1de40e351775301754e9f6b9d800a563157d9dcbe1b09e0585d9700a"
+  },
+  "monumental/woody/runs/oak/control/167-tick32768.cyps.gz": {
+    "bytes": 30904,
+    "sha256": "ed42160e8f3629d01ae83b0018b9f22a0227e4da5dcb61436adffdd1584ce941"
+  },
+  "monumental/woody/runs/oak/control/167-tick32768.ppm.gz": {
+    "bytes": 26920,
+    "sha256": "2f8b0ae44ba7b53777a2b93f0bcf82bb31076db82d218e26fcf2e822e7e02a54"
+  },
+  "monumental/woody/runs/oak/control/167-tick4096.cells.gz": {
+    "bytes": 20036,
+    "sha256": "c79579b761aadf5ba7568504cfc2b6ac1b759b5f2dd8e0fb2b6668ead8b251c5"
+  },
+  "monumental/woody/runs/oak/control/167-tick4096.cyps.gz": {
+    "bytes": 22697,
+    "sha256": "faed68fd0516371761047699f87df1d069e6d5e94f32d26169b6260816409d93"
+  },
+  "monumental/woody/runs/oak/control/167-tick4096.ppm.gz": {
+    "bytes": 18812,
+    "sha256": "ef907731add6b294550436179f35e224020d1f3ebb6b99d10404eacccae4df88"
+  },
+  "monumental/woody/runs/oak/control/167-tick512.cells.gz": {
+    "bytes": 8146,
+    "sha256": "c228e5dc25bbad305e61d349d5123996e9a4f88d65cb9faaf3e7c24676156ca7"
+  },
+  "monumental/woody/runs/oak/control/167-tick512.cyps.gz": {
+    "bytes": 9838,
+    "sha256": "63cde023469593574608d30d78e7c2e786ad2cf7cfdcd285eb052de7ddb62d3b"
+  },
+  "monumental/woody/runs/oak/control/167-tick512.ppm.gz": {
+    "bytes": 7425,
+    "sha256": "c1ab2e02b66c1194a7ffcff4fb9e91d37037608412b3187e6c75357f2b15476f"
+  },
+  "monumental/woody/runs/oak/control/167-tick8192.cells.gz": {
+    "bytes": 29774,
+    "sha256": "b2c61bee9b75c1ca9c037925909a74b5c7d3dcd2e426af64c2a479f38d20683e"
+  },
+  "monumental/woody/runs/oak/control/167-tick8192.cyps.gz": {
+    "bytes": 31731,
+    "sha256": "445db50ee197d22cf9665d4120d2c21c5dea5d6d143c51346b54451790c66ab3"
+  },
+  "monumental/woody/runs/oak/control/167-tick8192.ppm.gz": {
+    "bytes": 26790,
+    "sha256": "b887bd507acce450b9bd2e95c7c53c00e7bcca104b5e88a05dc65e743d40b7b9"
+  },
+  "monumental/woody/runs/oak/control/snapshot-inventory.json": {
+    "bytes": 5579,
+    "sha256": "745f600b89be6eb7c5d3d8525ec2a4bd03c9324347918ddea2cfe46ed469dcaf"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick0.cells.gz": {
+    "bytes": 6992,
+    "sha256": "62c87539addebb01c158c0f178aa3ebce97912885b8a55652ce285cc50addf8b"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick0.cyps.gz": {
+    "bytes": 8536,
+    "sha256": "6d5ec15b41ec9d487eec4b6a5c613bad01eb4e2aefadcdb09e3563476508c8ed"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick0.ppm.gz": {
+    "bytes": 3666,
+    "sha256": "89f6fccc73a348d73383f0a5abdd09c88ea213002eb9037854c368248dbc56bc"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick128.cells.gz": {
+    "bytes": 13111,
+    "sha256": "f867849dbbca7911eb8368cef73e78b2f11c7962fa03f07f60dd53c14f07120e"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick128.cyps.gz": {
+    "bytes": 19458,
+    "sha256": "4394f19e173e3160f55f12bdc5cea14b499b17ada54fb681272c556fd60a829e"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick128.ppm.gz": {
+    "bytes": 8826,
+    "sha256": "1726e9a5a07faac86ffa7c3d03d8accf164483ac838d6a2e65659ccf37248fb5"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick2048.cells.gz": {
+    "bytes": 17861,
+    "sha256": "5c96004cee38486209543a77cb43972117f745167ca1937fd56c5088ead8d5b0"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick2048.cyps.gz": {
+    "bytes": 20979,
+    "sha256": "489891ca90f2d49770bf1fff0933aeb9b6dd0a081c9b7ba548ec60352e2f75cf"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick2048.ppm.gz": {
+    "bytes": 19570,
+    "sha256": "3279cac8f5f1f4734233075e4154cbd94c421bce354ab7e01d6a3d30c99eaa49"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick32768.cells.gz": {
+    "bytes": 91176,
+    "sha256": "b7b9c95446cb219dcb38bc1f2059d0b311a9628648062aa71743f661279b9008"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick32768.cyps.gz": {
+    "bytes": 86624,
+    "sha256": "410de0982929124bfcfb3704fe93cd331e610189ee306fe0ea867174b596eef0"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick32768.ppm.gz": {
+    "bytes": 84234,
+    "sha256": "77248345e33597a8786889780eafec14bc737a7b152d04c337d9a290a885f8eb"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick4096.cells.gz": {
+    "bytes": 27047,
+    "sha256": "3335ebc7c1e330f44ce4bd614a19497f179452cb3b0df2b88e17bd974da3ee44"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick4096.cyps.gz": {
+    "bytes": 31275,
+    "sha256": "5aa1a3b9bc2259189888efcd7e60c6153eae3219b08880b36921479203e5efc9"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick4096.ppm.gz": {
+    "bytes": 28851,
+    "sha256": "6d485ab1508785555845d584b937083c1a04a69d12c9f7237daae6444e1f28cb"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick512.cells.gz": {
+    "bytes": 13487,
+    "sha256": "9fb79c07b2c801ad01d624104a6f3bc1267770b453215abbc84ca6f339bce08e"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick512.cyps.gz": {
+    "bytes": 15697,
+    "sha256": "7fc78c288aa684618ad3002d006924f901fe5a86a8ac2f4500972ca630614e74"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick512.ppm.gz": {
+    "bytes": 10967,
+    "sha256": "b551007907a944fdad5edfe8ce98b62096a8c3002d485b8692fa220f2f33b6fe"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick8192.cells.gz": {
+    "bytes": 40660,
+    "sha256": "f09273b959eac7e7cc82c51c0ad5bb0515c3df9c96224c6de8d5858d02ca1639"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick8192.cyps.gz": {
+    "bytes": 44189,
+    "sha256": "d0ce84497f584d5363f84e2405c3bef14a410882e567d5df91fe284139618a46"
+  },
+  "monumental/woody/runs/redwood/candidate/186-tick8192.ppm.gz": {
+    "bytes": 40537,
+    "sha256": "6e7961750db011f2e2ba64e2cf7deadf2b1461b09767673a41efc292cf30d720"
+  },
+  "monumental/woody/runs/redwood/candidate/snapshot-inventory.json": {
+    "bytes": 5586,
+    "sha256": "469bfd844d21a2eb2de61a4390b6305f9e67c06971b8c9045c5d815f17bd27c1"
+  },
+  "monumental/woody/runs/redwood/control/186-tick0.cells.gz": {
+    "bytes": 6992,
+    "sha256": "62c87539addebb01c158c0f178aa3ebce97912885b8a55652ce285cc50addf8b"
+  },
+  "monumental/woody/runs/redwood/control/186-tick0.cyps.gz": {
+    "bytes": 8536,
+    "sha256": "6d5ec15b41ec9d487eec4b6a5c613bad01eb4e2aefadcdb09e3563476508c8ed"
+  },
+  "monumental/woody/runs/redwood/control/186-tick0.ppm.gz": {
+    "bytes": 3666,
+    "sha256": "89f6fccc73a348d73383f0a5abdd09c88ea213002eb9037854c368248dbc56bc"
+  },
+  "monumental/woody/runs/redwood/control/186-tick128.cells.gz": {
+    "bytes": 13111,
+    "sha256": "f867849dbbca7911eb8368cef73e78b2f11c7962fa03f07f60dd53c14f07120e"
+  },
+  "monumental/woody/runs/redwood/control/186-tick128.cyps.gz": {
+    "bytes": 19458,
+    "sha256": "4394f19e173e3160f55f12bdc5cea14b499b17ada54fb681272c556fd60a829e"
+  },
+  "monumental/woody/runs/redwood/control/186-tick128.ppm.gz": {
+    "bytes": 8826,
+    "sha256": "1726e9a5a07faac86ffa7c3d03d8accf164483ac838d6a2e65659ccf37248fb5"
+  },
+  "monumental/woody/runs/redwood/control/186-tick2048.cells.gz": {
+    "bytes": 17861,
+    "sha256": "5c96004cee38486209543a77cb43972117f745167ca1937fd56c5088ead8d5b0"
+  },
+  "monumental/woody/runs/redwood/control/186-tick2048.cyps.gz": {
+    "bytes": 20979,
+    "sha256": "489891ca90f2d49770bf1fff0933aeb9b6dd0a081c9b7ba548ec60352e2f75cf"
+  },
+  "monumental/woody/runs/redwood/control/186-tick2048.ppm.gz": {
+    "bytes": 19570,
+    "sha256": "3279cac8f5f1f4734233075e4154cbd94c421bce354ab7e01d6a3d30c99eaa49"
+  },
+  "monumental/woody/runs/redwood/control/186-tick32768.cells.gz": {
+    "bytes": 91176,
+    "sha256": "b7b9c95446cb219dcb38bc1f2059d0b311a9628648062aa71743f661279b9008"
+  },
+  "monumental/woody/runs/redwood/control/186-tick32768.cyps.gz": {
+    "bytes": 86624,
+    "sha256": "410de0982929124bfcfb3704fe93cd331e610189ee306fe0ea867174b596eef0"
+  },
+  "monumental/woody/runs/redwood/control/186-tick32768.ppm.gz": {
+    "bytes": 84234,
+    "sha256": "77248345e33597a8786889780eafec14bc737a7b152d04c337d9a290a885f8eb"
+  },
+  "monumental/woody/runs/redwood/control/186-tick4096.cells.gz": {
+    "bytes": 27047,
+    "sha256": "3335ebc7c1e330f44ce4bd614a19497f179452cb3b0df2b88e17bd974da3ee44"
+  },
+  "monumental/woody/runs/redwood/control/186-tick4096.cyps.gz": {
+    "bytes": 31275,
+    "sha256": "5aa1a3b9bc2259189888efcd7e60c6153eae3219b08880b36921479203e5efc9"
+  },
+  "monumental/woody/runs/redwood/control/186-tick4096.ppm.gz": {
+    "bytes": 28851,
+    "sha256": "6d485ab1508785555845d584b937083c1a04a69d12c9f7237daae6444e1f28cb"
+  },
+  "monumental/woody/runs/redwood/control/186-tick512.cells.gz": {
+    "bytes": 13487,
+    "sha256": "9fb79c07b2c801ad01d624104a6f3bc1267770b453215abbc84ca6f339bce08e"
+  },
+  "monumental/woody/runs/redwood/control/186-tick512.cyps.gz": {
+    "bytes": 15697,
+    "sha256": "7fc78c288aa684618ad3002d006924f901fe5a86a8ac2f4500972ca630614e74"
+  },
+  "monumental/woody/runs/redwood/control/186-tick512.ppm.gz": {
+    "bytes": 10967,
+    "sha256": "b551007907a944fdad5edfe8ce98b62096a8c3002d485b8692fa220f2f33b6fe"
+  },
+  "monumental/woody/runs/redwood/control/186-tick8192.cells.gz": {
+    "bytes": 40660,
+    "sha256": "f09273b959eac7e7cc82c51c0ad5bb0515c3df9c96224c6de8d5858d02ca1639"
+  },
+  "monumental/woody/runs/redwood/control/186-tick8192.cyps.gz": {
+    "bytes": 44189,
+    "sha256": "d0ce84497f584d5363f84e2405c3bef14a410882e567d5df91fe284139618a46"
+  },
+  "monumental/woody/runs/redwood/control/186-tick8192.ppm.gz": {
+    "bytes": 40537,
+    "sha256": "6e7961750db011f2e2ba64e2cf7deadf2b1461b09767673a41efc292cf30d720"
+  },
+  "monumental/woody/runs/redwood/control/snapshot-inventory.json": {
+    "bytes": 5586,
+    "sha256": "469bfd844d21a2eb2de61a4390b6305f9e67c06971b8c9045c5d815f17bd27c1"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick0.cells.gz": {
+    "bytes": 6992,
+    "sha256": "721f72c86abff734b498152c67e2ce4dd974aaf63fbe8ea8ac01213d812d2281"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick0.cyps.gz": {
+    "bytes": 8533,
+    "sha256": "79176c7a7a41c54f01b4b9757c77c4e80aa7e2045d0898566724aa36ac6c8f9f"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick0.ppm.gz": {
+    "bytes": 3664,
+    "sha256": "a128f772115364e29567adc0710db4eda8aea195d5b9efc29802b4e8c9d16788"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick128.cells.gz": {
+    "bytes": 13448,
+    "sha256": "08f4e69d1c34f6fb6b577bbce49df35e3893e477df1b7b6c1e538d3d03c39650"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick128.cyps.gz": {
+    "bytes": 19395,
+    "sha256": "a9b7c42f476bc56b251aa9fdab096a504bc1800ecb03241c6392df94b3407c60"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick128.ppm.gz": {
+    "bytes": 8715,
+    "sha256": "09d769ca194ad2926155bef05c5ab9e734df33bf3f458917830838e68a3676e7"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick2048.cells.gz": {
+    "bytes": 24013,
+    "sha256": "632def529e9e9b5610d80fcee1a49da1b42d74cd5b4b6583c90065761a56923a"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick2048.cyps.gz": {
+    "bytes": 27316,
+    "sha256": "ac5b1db741944cddcd30e433c7b843c7f9c9d3e3a01bcd6f62b16b8c598e70f9"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick2048.ppm.gz": {
+    "bytes": 19764,
+    "sha256": "f5b1d2d7c7aebb20d9b61ba894d9bc6ff9b2df41ceb84059810973cb9588ab51"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick32768.cells.gz": {
+    "bytes": 35159,
+    "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick32768.cyps.gz": {
+    "bytes": 36743,
+    "sha256": "d49ac957675a7e15494ef506ca78e296517087a91aee6b06b15da7463496e714"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick32768.ppm.gz": {
+    "bytes": 31561,
+    "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick4096.cells.gz": {
+    "bytes": 28426,
+    "sha256": "ff46f88442a269c5207658632e3250753d4489033d75f01833ff1728ab1fddb6"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick4096.cyps.gz": {
+    "bytes": 31263,
+    "sha256": "c6b829fbd4763e5d6fe1096be624a17b65d306ede5000edd147d93b91f5e58dc"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick4096.ppm.gz": {
+    "bytes": 25477,
+    "sha256": "ef734813b19fee746a851bc8784a6fb8f29faa27ef1a06470d3c9c4325d093c6"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick512.cells.gz": {
+    "bytes": 15678,
+    "sha256": "14e8a13324fc7e92d04cacb071aa2a4e5e2171ff173a508a0556d1cc732ff887"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick512.cyps.gz": {
+    "bytes": 17882,
+    "sha256": "a15d68e6cff9254050d8de8ded36fb13a8a985d3fd8c7fcc8e7283df3f6feeed"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick512.ppm.gz": {
+    "bytes": 10840,
+    "sha256": "ee52160cd4fd3df2c7b5ae605ea9b379a86c51283c8571beca6b0f2c24be7288"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick8192.cells.gz": {
+    "bytes": 35159,
+    "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick8192.cyps.gz": {
+    "bytes": 36744,
+    "sha256": "af2f7d6b41a05e10e9254e145385f1e71e0ba5dff7dedabe783c905d57dc60d4"
+  },
+  "monumental/woody/runs/willow/candidate/188-tick8192.ppm.gz": {
+    "bytes": 31561,
+    "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+  },
+  "monumental/woody/runs/willow/candidate/snapshot-inventory.json": {
+    "bytes": 5586,
+    "sha256": "8a7f4b37d98688fb9540fc25a18251f6b835420951669c742897239bfd2ae4c0"
+  },
+  "monumental/woody/runs/willow/control/188-tick0.cells.gz": {
+    "bytes": 6992,
+    "sha256": "721f72c86abff734b498152c67e2ce4dd974aaf63fbe8ea8ac01213d812d2281"
+  },
+  "monumental/woody/runs/willow/control/188-tick0.cyps.gz": {
+    "bytes": 8533,
+    "sha256": "79176c7a7a41c54f01b4b9757c77c4e80aa7e2045d0898566724aa36ac6c8f9f"
+  },
+  "monumental/woody/runs/willow/control/188-tick0.ppm.gz": {
+    "bytes": 3664,
+    "sha256": "a128f772115364e29567adc0710db4eda8aea195d5b9efc29802b4e8c9d16788"
+  },
+  "monumental/woody/runs/willow/control/188-tick128.cells.gz": {
+    "bytes": 13448,
+    "sha256": "08f4e69d1c34f6fb6b577bbce49df35e3893e477df1b7b6c1e538d3d03c39650"
+  },
+  "monumental/woody/runs/willow/control/188-tick128.cyps.gz": {
+    "bytes": 19395,
+    "sha256": "a9b7c42f476bc56b251aa9fdab096a504bc1800ecb03241c6392df94b3407c60"
+  },
+  "monumental/woody/runs/willow/control/188-tick128.ppm.gz": {
+    "bytes": 8715,
+    "sha256": "09d769ca194ad2926155bef05c5ab9e734df33bf3f458917830838e68a3676e7"
+  },
+  "monumental/woody/runs/willow/control/188-tick2048.cells.gz": {
+    "bytes": 24013,
+    "sha256": "632def529e9e9b5610d80fcee1a49da1b42d74cd5b4b6583c90065761a56923a"
+  },
+  "monumental/woody/runs/willow/control/188-tick2048.cyps.gz": {
+    "bytes": 27316,
+    "sha256": "ac5b1db741944cddcd30e433c7b843c7f9c9d3e3a01bcd6f62b16b8c598e70f9"
+  },
+  "monumental/woody/runs/willow/control/188-tick2048.ppm.gz": {
+    "bytes": 19764,
+    "sha256": "f5b1d2d7c7aebb20d9b61ba894d9bc6ff9b2df41ceb84059810973cb9588ab51"
+  },
+  "monumental/woody/runs/willow/control/188-tick32768.cells.gz": {
+    "bytes": 35159,
+    "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+  },
+  "monumental/woody/runs/willow/control/188-tick32768.cyps.gz": {
+    "bytes": 36743,
+    "sha256": "d49ac957675a7e15494ef506ca78e296517087a91aee6b06b15da7463496e714"
+  },
+  "monumental/woody/runs/willow/control/188-tick32768.ppm.gz": {
+    "bytes": 31561,
+    "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+  },
+  "monumental/woody/runs/willow/control/188-tick4096.cells.gz": {
+    "bytes": 28426,
+    "sha256": "ff46f88442a269c5207658632e3250753d4489033d75f01833ff1728ab1fddb6"
+  },
+  "monumental/woody/runs/willow/control/188-tick4096.cyps.gz": {
+    "bytes": 31263,
+    "sha256": "c6b829fbd4763e5d6fe1096be624a17b65d306ede5000edd147d93b91f5e58dc"
+  },
+  "monumental/woody/runs/willow/control/188-tick4096.ppm.gz": {
+    "bytes": 25477,
+    "sha256": "ef734813b19fee746a851bc8784a6fb8f29faa27ef1a06470d3c9c4325d093c6"
+  },
+  "monumental/woody/runs/willow/control/188-tick512.cells.gz": {
+    "bytes": 15678,
+    "sha256": "14e8a13324fc7e92d04cacb071aa2a4e5e2171ff173a508a0556d1cc732ff887"
+  },
+  "monumental/woody/runs/willow/control/188-tick512.cyps.gz": {
+    "bytes": 17882,
+    "sha256": "a15d68e6cff9254050d8de8ded36fb13a8a985d3fd8c7fcc8e7283df3f6feeed"
+  },
+  "monumental/woody/runs/willow/control/188-tick512.ppm.gz": {
+    "bytes": 10840,
+    "sha256": "ee52160cd4fd3df2c7b5ae605ea9b379a86c51283c8571beca6b0f2c24be7288"
+  },
+  "monumental/woody/runs/willow/control/188-tick8192.cells.gz": {
+    "bytes": 35159,
+    "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+  },
+  "monumental/woody/runs/willow/control/188-tick8192.cyps.gz": {
+    "bytes": 36744,
+    "sha256": "af2f7d6b41a05e10e9254e145385f1e71e0ba5dff7dedabe783c905d57dc60d4"
+  },
+  "monumental/woody/runs/willow/control/188-tick8192.ppm.gz": {
+    "bytes": 31561,
+    "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+  },
+  "monumental/woody/runs/willow/control/snapshot-inventory.json": {
+    "bytes": 5586,
+    "sha256": "8a7f4b37d98688fb9540fc25a18251f6b835420951669c742897239bfd2ae4c0"
+  },
+  "monumental/woody/source-inputs.json": {
+    "bytes": 24075,
+    "sha256": "be447f472e9f903193dbee4aa52f08776dfd99d66ad3ffdb13cc935c23619abe"
+  },
+  "monumental/woody/sources/candidate/native/bench/megaflora_preservation_woody.cpp": {
+    "bytes": 13601,
+    "sha256": "7c7266af7fd167f97704a39d1da6bd3ad218d5f306f43f46bde5e09367d3e522"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/ballistic_water.hpp": {
+    "bytes": 8495,
+    "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/botanical_noop_cache.hpp": {
+    "bytes": 3450,
+    "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/bounded_ordered_index.hpp": {
+    "bytes": 7902,
+    "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/c_api.h": {
+    "bytes": 14765,
+    "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/default_demo_recipe.hpp": {
+    "bytes": 2308,
+    "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/demo_snapshot.hpp": {
+    "bytes": 6848,
+    "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/generation_fields.hpp": {
+    "bytes": 5486,
+    "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/generation_grammar.hpp": {
+    "bytes": 10120,
+    "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/generation_numeric.hpp": {
+    "bytes": 772,
+    "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/generation_planes.hpp": {
+    "bytes": 10886,
+    "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/generation_spatial.hpp": {
+    "bytes": 8745,
+    "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/generation_typed_fields.hpp": {
+    "bytes": 7088,
+    "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/granular_contact_response.hpp": {
+    "bytes": 9479,
+    "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/inertial_cellular.hpp": {
+    "bytes": 7041,
+    "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/interaction_policy.hpp": {
+    "bytes": 536,
+    "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/interaction_rules.hpp": {
+    "bytes": 73581,
+    "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/liquid_comparison.hpp": {
+    "bytes": 805,
+    "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/liquid_construction_refusal.hpp": {
+    "bytes": 6455,
+    "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/liquid_policy_catalogue.hpp": {
+    "bytes": 4188,
+    "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/liquid_run_receipt.hpp": {
+    "bytes": 22826,
+    "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+    "bytes": 2537,
+    "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/liquid_solver_policy.hpp": {
+    "bytes": 36727,
+    "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/material.hpp": {
+    "bytes": 43185,
+    "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/material_appearance.hpp": {
+    "bytes": 12588,
+    "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/material_audition.hpp": {
+    "bytes": 4940,
+    "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/material_baseline.hpp": {
+    "bytes": 3708,
+    "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/material_capabilities.hpp": {
+    "bytes": 1265,
+    "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/material_rules.hpp": {
+    "bytes": 1975,
+    "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/megaflora.hpp": {
+    "bytes": 6283,
+    "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/megaflora_colonies.hpp": {
+    "bytes": 31500,
+    "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/megaflora_fungal.hpp": {
+    "bytes": 20737,
+    "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/megaflora_woody.hpp": {
+    "bytes": 18994,
+    "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/megaflora_work_census.hpp": {
+    "bytes": 2550,
+    "sha256": "560a2f7d7b1bb8df7a65d59baa8d935a6b621c87ea711b949124a0381ddb3843"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/native_work_profile.hpp": {
+    "bytes": 1776,
+    "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/paint_fill_planner.hpp": {
+    "bytes": 6844,
+    "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/persistent_area_continuation.hpp": {
+    "bytes": 6902,
+    "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/physics_diagnostics.hpp": {
+    "bytes": 2320,
+    "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/precision_storage.hpp": {
+    "bytes": 2800,
+    "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/prepared_setup_identity.hpp": {
+    "bytes": 5883,
+    "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/prepared_world.hpp": {
+    "bytes": 11887,
+    "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/pressure_flow.hpp": {
+    "bytes": 7548,
+    "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/pressure_optimization.hpp": {
+    "bytes": 5647,
+    "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/pressure_setup_capacity.hpp": {
+    "bytes": 5987,
+    "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/quantity_ledger.hpp": {
+    "bytes": 4047,
+    "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/render_snapshot.hpp": {
+    "bytes": 3429,
+    "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/scheduler_geometry.hpp": {
+    "bytes": 2208,
+    "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/settled_discovery.hpp": {
+    "bytes": 18008,
+    "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/settled_regions.hpp": {
+    "bytes": 222294,
+    "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/settled_world_discovery.hpp": {
+    "bytes": 13400,
+    "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/sha256.hpp": {
+    "bytes": 5051,
+    "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/soliding_lifecycle.hpp": {
+    "bytes": 16339,
+    "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/transport_policy.hpp": {
+    "bytes": 3861,
+    "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/water_cellular_yield.hpp": {
+    "bytes": 498,
+    "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/water_experiment_policy.hpp": {
+    "bytes": 3527,
+    "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/water_normalization.hpp": {
+    "bytes": 20042,
+    "sha256": "30277aea0b8f82180f0a8e716cd5c6b2aeb75b1e7f7277b9bc2aecaaa7383864"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/wave_flow.hpp": {
+    "bytes": 12128,
+    "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/workbench_authoring_patch.hpp": {
+    "bytes": 7673,
+    "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/world.hpp": {
+    "bytes": 53969,
+    "sha256": "6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be"
+  },
+  "monumental/woody/sources/candidate/native/include/cybersand/world_generation.hpp": {
+    "bytes": 15733,
+    "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+  },
+  "monumental/woody/sources/candidate/native/src/c_api.cpp": {
+    "bytes": 27466,
+    "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_architecture_classic.inc": {
+    "bytes": 83427,
+    "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_architecture_megablock.inc": {
+    "bytes": 5625,
+    "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_architecture_metabolist.inc": {
+    "bytes": 7044,
+    "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_architecture_modules.inc": {
+    "bytes": 8824,
+    "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_architecture_rosework.inc": {
+    "bytes": 7285,
+    "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_fields.cpp": {
+    "bytes": 30092,
+    "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_grammar.cpp": {
+    "bytes": 78564,
+    "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_interlaced_viaduct.inc": {
+    "bytes": 6030,
+    "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_interlock_brutalism.inc": {
+    "bytes": 5675,
+    "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_megablock_programme.hpp": {
+    "bytes": 2315,
+    "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_planes.cpp": {
+    "bytes": 55771,
+    "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_spatial.cpp": {
+    "bytes": 30074,
+    "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_suspended_arcology.inc": {
+    "bytes": 6583,
+    "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+  },
+  "monumental/woody/sources/candidate/native/src/generation_typed_fields.cpp": {
+    "bytes": 72601,
+    "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+  },
+  "monumental/woody/sources/candidate/native/src/material_renaissance002_artistic.inc": {
+    "bytes": 6918,
+    "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+  },
+  "monumental/woody/sources/candidate/native/src/material_renaissance002_living.inc": {
+    "bytes": 9962,
+    "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+  },
+  "monumental/woody/sources/candidate/native/src/material_renaissance_exotic.inc": {
+    "bytes": 16063,
+    "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+  },
+  "monumental/woody/sources/candidate/native/src/material_rules.cpp": {
+    "bytes": 6703,
+    "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+  },
+  "monumental/woody/sources/candidate/native/src/persistent_worker_pool.hpp": {
+    "bytes": 8789,
+    "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+  },
+  "monumental/woody/sources/candidate/native/src/render_snapshot.cpp": {
+    "bytes": 4659,
+    "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+  },
+  "monumental/woody/sources/candidate/native/src/render_snapshot_internal.hpp": {
+    "bytes": 1549,
+    "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+  },
+  "monumental/woody/sources/candidate/native/src/scheduler_geometry.cpp": {
+    "bytes": 3363,
+    "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+  },
+  "monumental/woody/sources/candidate/native/src/settled_world_discovery.cpp": {
+    "bytes": 54297,
+    "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+  },
+  "monumental/woody/sources/candidate/native/src/world.cpp": {
+    "bytes": 313323,
+    "sha256": "b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477"
+  },
+  "monumental/woody/sources/candidate/native/src/world_ballistic.inc": {
+    "bytes": 43703,
+    "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+  },
+  "monumental/woody/sources/candidate/native/src/world_generation.cpp": {
+    "bytes": 123682,
+    "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+  },
+  "monumental/woody/sources/candidate/native/src/world_inertial.inc": {
+    "bytes": 23384,
+    "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+  },
+  "monumental/woody/sources/candidate/native/src/world_living_kernels.inc": {
+    "bytes": 17079,
+    "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+  },
+  "monumental/woody/sources/candidate/native/src/world_material_audition.inc": {
+    "bytes": 17287,
+    "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+  },
+  "monumental/woody/sources/candidate/native/src/world_megaflora.inc": {
+    "bytes": 21524,
+    "sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+  },
+  "monumental/woody/sources/candidate/native/src/world_pressure.inc": {
+    "bytes": 173618,
+    "sha256": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04"
+  },
+  "monumental/woody/sources/candidate/native/src/world_pressure_cache.inc": {
+    "bytes": 25700,
+    "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+  },
+  "monumental/woody/sources/candidate/native/src/world_pressure_cache_state.inc": {
+    "bytes": 9365,
+    "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+  },
+  "monumental/woody/sources/candidate/native/src/world_pressure_column_failure.inc": {
+    "bytes": 3232,
+    "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+  },
+  "monumental/woody/sources/candidate/native/src/world_pressure_gas_cache.inc": {
+    "bytes": 9799,
+    "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+  },
+  "monumental/woody/sources/candidate/native/src/world_pressure_state.inc": {
+    "bytes": 9621,
+    "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+  },
+  "monumental/woody/sources/candidate/native/src/world_quantity.inc": {
+    "bytes": 26220,
+    "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+  },
+  "monumental/woody/sources/candidate/native/src/world_wave.inc": {
+    "bytes": 114211,
+    "sha256": "9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f"
+  },
+  "monumental/woody/sources/control/native/bench/megaflora_preservation_woody.cpp": {
+    "bytes": 13601,
+    "sha256": "7c7266af7fd167f97704a39d1da6bd3ad218d5f306f43f46bde5e09367d3e522"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/ballistic_water.hpp": {
+    "bytes": 8495,
+    "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/bounded_ordered_index.hpp": {
+    "bytes": 7902,
+    "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/c_api.h": {
+    "bytes": 14765,
+    "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/default_demo_recipe.hpp": {
+    "bytes": 2308,
+    "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/demo_snapshot.hpp": {
+    "bytes": 6848,
+    "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/generation_fields.hpp": {
+    "bytes": 5486,
+    "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/generation_grammar.hpp": {
+    "bytes": 10120,
+    "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/generation_numeric.hpp": {
+    "bytes": 772,
+    "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/generation_planes.hpp": {
+    "bytes": 10886,
+    "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/generation_spatial.hpp": {
+    "bytes": 8745,
+    "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/generation_typed_fields.hpp": {
+    "bytes": 7088,
+    "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/granular_contact_response.hpp": {
+    "bytes": 9479,
+    "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/inertial_cellular.hpp": {
+    "bytes": 7041,
+    "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/interaction_policy.hpp": {
+    "bytes": 536,
+    "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/interaction_rules.hpp": {
+    "bytes": 73581,
+    "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/liquid_comparison.hpp": {
+    "bytes": 805,
+    "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/liquid_construction_refusal.hpp": {
+    "bytes": 6455,
+    "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/liquid_policy_catalogue.hpp": {
+    "bytes": 4188,
+    "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/liquid_run_receipt.hpp": {
+    "bytes": 22826,
+    "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+    "bytes": 2537,
+    "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/liquid_solver_policy.hpp": {
+    "bytes": 36727,
+    "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/material.hpp": {
+    "bytes": 43185,
+    "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/material_appearance.hpp": {
+    "bytes": 12588,
+    "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/material_audition.hpp": {
+    "bytes": 4940,
+    "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/material_baseline.hpp": {
+    "bytes": 3708,
+    "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/material_capabilities.hpp": {
+    "bytes": 1265,
+    "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/material_rules.hpp": {
+    "bytes": 1975,
+    "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/megaflora.hpp": {
+    "bytes": 4011,
+    "sha256": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/megaflora_colonies.hpp": {
+    "bytes": 31500,
+    "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/megaflora_fungal.hpp": {
+    "bytes": 20737,
+    "sha256": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/megaflora_woody.hpp": {
+    "bytes": 18854,
+    "sha256": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/paint_fill_planner.hpp": {
+    "bytes": 6844,
+    "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/persistent_area_continuation.hpp": {
+    "bytes": 6902,
+    "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/physics_diagnostics.hpp": {
+    "bytes": 2320,
+    "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/precision_storage.hpp": {
+    "bytes": 2800,
+    "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/prepared_setup_identity.hpp": {
+    "bytes": 5883,
+    "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/prepared_world.hpp": {
+    "bytes": 11887,
+    "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/pressure_flow.hpp": {
+    "bytes": 7548,
+    "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/pressure_optimization.hpp": {
+    "bytes": 5647,
+    "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/pressure_setup_capacity.hpp": {
+    "bytes": 5987,
+    "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/quantity_ledger.hpp": {
+    "bytes": 4047,
+    "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/render_snapshot.hpp": {
+    "bytes": 3429,
+    "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/scheduler_geometry.hpp": {
+    "bytes": 2208,
+    "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/settled_discovery.hpp": {
+    "bytes": 18008,
+    "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/settled_regions.hpp": {
+    "bytes": 222294,
+    "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/settled_world_discovery.hpp": {
+    "bytes": 13400,
+    "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/sha256.hpp": {
+    "bytes": 5051,
+    "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/soliding_lifecycle.hpp": {
+    "bytes": 16339,
+    "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/transport_policy.hpp": {
+    "bytes": 3861,
+    "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/water_cellular_yield.hpp": {
+    "bytes": 498,
+    "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/water_experiment_policy.hpp": {
+    "bytes": 3527,
+    "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/water_normalization.hpp": {
+    "bytes": 20042,
+    "sha256": "30277aea0b8f82180f0a8e716cd5c6b2aeb75b1e7f7277b9bc2aecaaa7383864"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/wave_flow.hpp": {
+    "bytes": 12128,
+    "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/workbench_authoring_patch.hpp": {
+    "bytes": 7673,
+    "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/world.hpp": {
+    "bytes": 51857,
+    "sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d"
+  },
+  "monumental/woody/sources/control/native/include/cybersand/world_generation.hpp": {
+    "bytes": 15733,
+    "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+  },
+  "monumental/woody/sources/control/native/src/c_api.cpp": {
+    "bytes": 27466,
+    "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+  },
+  "monumental/woody/sources/control/native/src/generation_architecture_classic.inc": {
+    "bytes": 83427,
+    "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+  },
+  "monumental/woody/sources/control/native/src/generation_architecture_megablock.inc": {
+    "bytes": 5625,
+    "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+  },
+  "monumental/woody/sources/control/native/src/generation_architecture_metabolist.inc": {
+    "bytes": 7044,
+    "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+  },
+  "monumental/woody/sources/control/native/src/generation_architecture_modules.inc": {
+    "bytes": 8824,
+    "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+  },
+  "monumental/woody/sources/control/native/src/generation_architecture_rosework.inc": {
+    "bytes": 7285,
+    "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+  },
+  "monumental/woody/sources/control/native/src/generation_fields.cpp": {
+    "bytes": 30092,
+    "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+  },
+  "monumental/woody/sources/control/native/src/generation_grammar.cpp": {
+    "bytes": 78564,
+    "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+  },
+  "monumental/woody/sources/control/native/src/generation_interlaced_viaduct.inc": {
+    "bytes": 6030,
+    "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+  },
+  "monumental/woody/sources/control/native/src/generation_interlock_brutalism.inc": {
+    "bytes": 5675,
+    "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+  },
+  "monumental/woody/sources/control/native/src/generation_megablock_programme.hpp": {
+    "bytes": 2315,
+    "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+  },
+  "monumental/woody/sources/control/native/src/generation_planes.cpp": {
+    "bytes": 55771,
+    "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+  },
+  "monumental/woody/sources/control/native/src/generation_spatial.cpp": {
+    "bytes": 30074,
+    "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+  },
+  "monumental/woody/sources/control/native/src/generation_suspended_arcology.inc": {
+    "bytes": 6583,
+    "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+  },
+  "monumental/woody/sources/control/native/src/generation_typed_fields.cpp": {
+    "bytes": 72601,
+    "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+  },
+  "monumental/woody/sources/control/native/src/material_renaissance002_artistic.inc": {
+    "bytes": 6918,
+    "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+  },
+  "monumental/woody/sources/control/native/src/material_renaissance002_living.inc": {
+    "bytes": 9962,
+    "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+  },
+  "monumental/woody/sources/control/native/src/material_renaissance_exotic.inc": {
+    "bytes": 16063,
+    "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+  },
+  "monumental/woody/sources/control/native/src/material_rules.cpp": {
+    "bytes": 6703,
+    "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+  },
+  "monumental/woody/sources/control/native/src/persistent_worker_pool.hpp": {
+    "bytes": 8789,
+    "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+  },
+  "monumental/woody/sources/control/native/src/render_snapshot.cpp": {
+    "bytes": 4659,
+    "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+  },
+  "monumental/woody/sources/control/native/src/render_snapshot_internal.hpp": {
+    "bytes": 1549,
+    "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+  },
+  "monumental/woody/sources/control/native/src/scheduler_geometry.cpp": {
+    "bytes": 3363,
+    "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+  },
+  "monumental/woody/sources/control/native/src/settled_world_discovery.cpp": {
+    "bytes": 54297,
+    "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+  },
+  "monumental/woody/sources/control/native/src/world.cpp": {
+    "bytes": 291832,
+    "sha256": "72c02ca9174392daca812b4f521ae73fbaaac21d228fdea6bbbbc7589e24896b"
+  },
+  "monumental/woody/sources/control/native/src/world_ballistic.inc": {
+    "bytes": 43703,
+    "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+  },
+  "monumental/woody/sources/control/native/src/world_generation.cpp": {
+    "bytes": 123682,
+    "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+  },
+  "monumental/woody/sources/control/native/src/world_inertial.inc": {
+    "bytes": 23384,
+    "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+  },
+  "monumental/woody/sources/control/native/src/world_living_kernels.inc": {
+    "bytes": 17079,
+    "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+  },
+  "monumental/woody/sources/control/native/src/world_material_audition.inc": {
+    "bytes": 17287,
+    "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+  },
+  "monumental/woody/sources/control/native/src/world_megaflora.inc": {
+    "bytes": 14665,
+    "sha256": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb"
+  },
+  "monumental/woody/sources/control/native/src/world_pressure.inc": {
+    "bytes": 173618,
+    "sha256": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04"
+  },
+  "monumental/woody/sources/control/native/src/world_pressure_cache.inc": {
+    "bytes": 25700,
+    "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+  },
+  "monumental/woody/sources/control/native/src/world_pressure_cache_state.inc": {
+    "bytes": 9365,
+    "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+  },
+  "monumental/woody/sources/control/native/src/world_pressure_column_failure.inc": {
+    "bytes": 3232,
+    "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+  },
+  "monumental/woody/sources/control/native/src/world_pressure_gas_cache.inc": {
+    "bytes": 9799,
+    "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+  },
+  "monumental/woody/sources/control/native/src/world_pressure_state.inc": {
+    "bytes": 9621,
+    "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+  },
+  "monumental/woody/sources/control/native/src/world_quantity.inc": {
+    "bytes": 26220,
+    "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+  },
+  "monumental/woody/sources/control/native/src/world_wave.inc": {
+    "bytes": 113964,
+    "sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+  },
+  "monumental/woody/willow-candidate.log": {
+    "bytes": 3329,
+    "sha256": "9dcb49f7d75c4386d110b7ce90673aa91383314fa29fecaf9991360a19017170"
+  },
+  "monumental/woody/willow-control.log": {
+    "bytes": 3328,
+    "sha256": "88c9d15462557af1226e2824118e137db723bf518d9239b4dc62b7d5a4671c64"
+  },
+  "observer-controls.log": {
+    "bytes": 1304,
+    "sha256": "78ab5799fda439a8aec1817b3150c705ce983573f182528fb0742ab0704d8766"
+  },
+  "provider-policy.json": {
+    "bytes": 280,
+    "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+  }
+}

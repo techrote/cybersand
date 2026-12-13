@@ -1,0 +1,43 @@
+{
+  "admission_changed": false,
+  "attempt": "closure003-largest-extended",
+  "files": [
+    {
+      "bytes": 0,
+      "path": "runs/0-control/botanical-forest-8192x1024/events.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10915,
+      "path": "runs/0-control/botanical-forest-8192x1024/seed-recipe.rects",
+      "sha256": "fe7593d53fb7baf0cdf8812a5fd71419fdf7ee4e72460a3450819c34c026ddf3"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/0-control/botanical-forest-8192x1024/snapshots.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 45056,
+      "path": "runs/0-control/botanical-forest-8192x1024/ticks.csv",
+      "sha256": "88087bfe9f6de99fed86f21c2ae642fadb0409f394d44be7e19d17fe9031d70d"
+    },
+    {
+      "bytes": 286,
+      "path": "runs/0-control/supplementary-contract.json",
+      "sha256": "7035f94d2e10e24b124acfbc9b360c511c161e3e1650f725ae5e3236590a5828"
+    }
+  ],
+  "flushed_prefix_native_seconds": 49.359082107,
+  "full_control_time_or_tick_count_known": false,
+  "last_complete_flushed_tick": 675,
+  "native_child_natural_exit_observed": false,
+  "original_native_budget_unchanged": true,
+  "original_report_status_preserved": "running",
+  "reason": "Shared ENOSPC occurred while first control ran; ticks.csv ceased growing at2026-12-03T07:52:22.568537+00:00 and remained45056bytes at08:01:53UTC. Interrupted the whole active terminal session with Ctrl-C; no completed native window or full timing claimed. Ofstream failbit is a causal hypothesis, not measured syscall evidence.",
+  "recorded_utc": "2026-12-03T08:03:14.008694+00:00",
+  "replacement_output": "build/closure003-largest-extended-retry",
+  "schema": "cybersand.material-closure-003.operational-interruption.v1",
+  "status": "interrupted-incomplete-ledger",
+  "terminal_session_exit_code": 130
+}

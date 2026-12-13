@@ -1,0 +1,51 @@
+name: Mainline Linux control audit
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-linux-analysis-001]
+    paths: ['.github/mainline-linux-analysis-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mainline-linux-control-audit-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  audit:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-linux-analysis-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Validate audit and reducer refusal contracts
+        run: |
+          set -euo pipefail
+          python3 tools/mainline_convergence/test_linux_control_audit.py
+          python3 tools/mainline_convergence/test_summarize_performance.py
+          python3 tools/ci/check_ci_provider_policy.py
+      - name: Reopen exact archives and independently reduce complete populations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/mainline_convergence/audit_linux_controls.py --source-sha "$GITHUB_SHA" --output build/mainline-linux-audit
+      - name: Repeat observed island and reactive costs on an independent host
+        run: |
+          set -euo pipefail
+          mkdir -p build/mainline-linux-audit/repetition
+          lscpu --json > build/mainline-linux-audit/repetition/host-lscpu.json
+          uname -a > build/mainline-linux-audit/repetition/host-uname.txt
+          chmod +x build/mainline-linux-audit/controls/*/engine_bench
+          for scope in giga reactive; do
+            timeout 1200 python3 tools/simulation_qualification/performance.py build/mainline-linux-audit/controls/native_donor/engine_bench build/mainline-linux-audit/controls/cumulative/engine_bench --plan "$scope" --max-side 4096 --reps 3 --out "build/mainline-linux-audit/repetition/$scope.jsonl"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-linux-control-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-linux-audit/
+          if-no-files-found: error
+          retention-days: 90

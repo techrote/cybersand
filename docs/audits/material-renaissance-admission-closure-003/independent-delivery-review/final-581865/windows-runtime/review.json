@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "runtime": {
+      "complete_member_inventory": "runtime-members.json",
+      "complete_member_inventory_sha256": "97e13db478eb89a29535f121465b6052ac70824d75364901e361ed353a13e460",
+      "downloaded_archive_bytes": 11431491,
+      "downloaded_archive_sha256": "df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683/zip",
+        "created_at": "2026-12-03T08:32:32Z",
+        "digest": "sha256:df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15698704683,
+        "name": "megaflora-performance-001-windows-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "size_in_bytes": 11431491,
+        "updated_at": "2026-12-03T08:32:32Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      },
+      "regular_members": 24,
+      "uncompressed_file_bytes": 35495664
+    }
+  },
+  "disposition": "Draft/HOLD",
+  "mode": "runtime",
+  "new_target_execution": false,
+  "observed_utc": "2026-12-03T08:33:20.046986+00:00",
+  "physical_owner_acceptance": false,
+  "platform": "windows",
+  "publication_validator_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+  "reviewer_sha256": "ac3247d35914fa08c088e82aa9675d786bb9ffa597431399b189ac1a43c98488",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "runtime": {
+    "candidate_manifest_sha256": "6c9db494da3a324e1d529754f2cc8a3092d0b975804984954d61b5461f9f6b72",
+    "execution_inputs": 2926,
+    "native_inputs": 128,
+    "platform": "windows",
+    "runtime": {
+      "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+      "size": 7030272
+    },
+    "scope": "Actual binary format/hash/size and complete selected-source ledgers; build alone does not prove execution.",
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "status": "passed",
+    "toolchain_sha256": "3f2ab9b7375ec73cf71f9156331267d2eab0295296706c4c1e1bb7f1dc2356cd"
+  },
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-closure.independent-delivery-byte-review.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

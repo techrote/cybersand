@@ -1,0 +1,44 @@
+{
+  "available_cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "binary_sha256": "f39adff02dd63412a5bbd4cee2888ebbda0c5c8299a991ca61c40eef69ddd276",
+  "classification": "advisory; no registered acceptance gate or frame-rate claim",
+  "command": [
+    "/usr/bin/python3",
+    "tools/material_renaissance_002/gallery_cost.py",
+    "--binary",
+    "/home/runner/work/cybersand/cybersand/evidence/gallery-costs/gallery-cost-probe",
+    "--output",
+    "/home/runner/work/cybersand/cybersand/evidence/gallery-costs/campaign",
+    "--cpus",
+    "0,1,2,3"
+  ],
+  "comparison_limit": "New corrected-source measurements. Retained earlier summaries are historical; different hosts/compiler versions are not a controlled speed comparison.",
+  "compile_options": "-std=c++20 -pthread -O2",
+  "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "finished_utc": "2026-12-01T00:52:54.016347+00:00",
+  "host_note": "Separate GitHub-hosted job; no other intentional benchmark or compilation runs concurrently in this job. OS and host load are not controlled.",
+  "planned_advanced_semantic_ticks": 82944,
+  "planned_measured_semantic_ticks": 18432,
+  "planned_processes": 36,
+  "requested_workers": [
+    1,
+    4
+  ],
+  "returncode": 0,
+  "run_attempt": "1",
+  "run_id": "46547506225",
+  "schema_id": "cybersand.material-renaissance-002.hosted-gallery-costs.v1",
+  "selected_cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "source_commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+  "started_utc": "2026-12-01T00:50:47.357294+00:00"
+}

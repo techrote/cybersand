@@ -1,0 +1,117 @@
+{
+  "schema": "cybersand.mr002.artistic-closing-delivery.v1",
+  "executed_runtime_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "native_valve_experiment_source": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+  "corrected_optional_exports_source": "1c4ca4fb299b6a1a0fa34f5fb50450fc9b498dd5",
+  "notes": [
+    "Object-only delivery; principal owns commit/ref publication.",
+    "All six original Linux scene pairs visually inspected; six selected original PNGs retained.",
+    "Five optional authored starts remain source-reviewed and actual Workbench Load not observed.",
+    "Current artistic-lab.md supersedes cfc7f6d0adee50365b2554a4d9c3b052f36942d5.",
+    "No native laws, scene recipes, gates or qualification head changed."
+  ],
+  "files": [
+    {
+      "path": "docs/operations/material-renaissance-002/artistic-lab.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c40b4d7c69dfc071212d2e1c13f99715e6b6465e"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/crystal-valve-experiment.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a79fa9c4aa2825f19171bfd065a3ee2bdc93d35"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-independent-observations.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "079a785184ade363ca971b04e6c7de569a9dd2c7"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-owner-zip.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e07bb38042b4624b0fa4ffb12fe4ef46ea50875e"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/mr002-crystal-valve-authored-starts-1c4ca4.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9db68b735c81ee5d476a354e76a91f630e4031bd"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/76d8433-artistic-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dc65aee3dc8aecdcaf819deb40c077427922923"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/76d8433-linux-gallery-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7abb21c88b170da47d567731f99f378758338ef7"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-0000-native.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bbaa0594e1ad92f99f7506699c50b61114b0d1d"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-1024-native.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96354f12b42d8e35ac8d7c4ee8f08c72c4c786ab"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-unseeded-1024-native.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5412bf5a9d4671dbc392ea01bc644adeebf8a15"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-native-frames.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "869909b475f05ff10a5183e102f39008ecca22a4"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-crystal-garden-before.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9ecac9141a1126b1fc5cd3427d567b3c17d33d6"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-foam-foundry-before.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3077c8bf0f645cff2a945d80822ab87f0b8257a"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-remembering-arbor-before.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "840fd576fa97154557a7a98145366a1c33792b89"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-crystal-garden.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44718f09524902a89646a9fce5ff75c455c95cb6"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-foam-foundry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc3bec77dad0a1e5a04fb9e479b5c15ce6b810f6"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-remembering-arbor.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b6ffb29a1002cb368586ab16894a3a256893918"
+    }
+  ]
+}

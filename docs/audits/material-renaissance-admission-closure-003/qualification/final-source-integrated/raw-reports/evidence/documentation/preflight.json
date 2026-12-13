@@ -1,0 +1,80 @@
+{
+  "schema": "cybersand.material-convergence.documentation.v1",
+  "qualified_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "checked_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "checked_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "scope": "exact-source-documentation",
+  "companion": {
+    "source_commit": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "files_sha256": {
+      "SOURCE-PROVENANCE.json": "49b86e67fa7b753f7e0904923a66192aed0348c280a46ef6750c0392e193f30d",
+      "docs/WEB_THREADING.md": "85b13f5d943ad6017fa4fa264bf8f9a54c9d49f80e40697a770d0524a3b9cd34",
+      "docs/LOCAL_DEVELOPMENT.md": "fafc00052588507c63380fbe312b875345699a5a145a4135ea81de461d0ab95d",
+      "tools/dev.py": "e9aaee35d135012f24b030acccb25d76f0e38893c58ff019138880f73f50f8ea",
+      "validation/browser-results.json": "de154dd896b78384069be360c0f9424efa2ade182e6729eca6a242fcf9839839"
+    }
+  },
+  "checks": [
+    {
+      "name": "documentation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/ci/check_docs.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "documentation.log",
+      "log_sha256": "7cb008ef29115d2e26cff0644b432be71421e4dccf98740d0d7968d669a364a4",
+      "status": "passed"
+    },
+    {
+      "name": "historical-integrity",
+      "command": [
+        "/usr/bin/python3",
+        "tools/ci/check_m11_consistency.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "historical-integrity.log",
+      "log_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "status": "passed"
+    },
+    {
+      "name": "retrieval-frozen",
+      "command": [
+        "/usr/bin/python3",
+        "tools/docs/retrieval_eval.py",
+        "--output",
+        "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-frozen.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "retrieval-frozen.log",
+      "log_sha256": "7c997cf2d50d77dcebf431f52b716b6f2a96003111267d1fa392f83ce6e04eec",
+      "status": "passed"
+    },
+    {
+      "name": "retrieval-challenges",
+      "command": [
+        "/usr/bin/python3",
+        "tools/docs/retrieval_eval.py",
+        "--queries",
+        "docs/reference/retrieval-challenges.json",
+        "--output",
+        "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-challenges.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "retrieval-challenges.log",
+      "log_sha256": "e1ae8dcc8a18776fcf08029dbd15988d4037b1f5a198a9bcdc26fedd26f22970",
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": "incomplete",
+  "limitations": [
+    "Committed identity does not replace native or application execution.",
+    "This check neither publishes nor materializes unrelated retained runtimes."
+  ]
+}

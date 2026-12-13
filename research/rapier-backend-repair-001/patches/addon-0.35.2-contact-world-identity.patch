@@ -1,0 +1,14 @@
+--- a/src/servers/rapier_physics_server_extra.rs
++++ b/src/servers/rapier_physics_server_extra.rs
+@@ -212,6 +212,11 @@
+                     && let Some(object_b) = physics_data.collision_objects.get(&body_b)
+                     && let Some(body_a) = object_a.get_body()
+                     && let Some(body_b) = object_b.get_body()
++                    // Rapier handles are local to one World. Equal slots and
++                    // generations in another World do not identify this body's
++                    // contact partner, including after detach/replacement.
++                    && body_a.get_base().get_space_id()
++                        == body_b.get_base().get_space_id()
+                 {
+                     let info = physics_data.physics_engine.body_get_contact_impulse(
+                         body_a.get_base().get_space_id(),

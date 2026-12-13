@@ -1,0 +1,33 @@
+{
+  "host_identity_observed_after_runs": {
+    "available_cpus": 9,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "shared_host": true
+  },
+  "original_paths": {
+    "banyan-candidate.stdout.txt": "banyan-candidate.log",
+    "banyan-control.stdout.txt": "banyan-control.log",
+    "build-receipts/candidate/link.stdout.txt": "build/candidate/link.log",
+    "build-receipts/candidate/material_rules.stdout.txt": "build/candidate/material_rules.log",
+    "build-receipts/candidate/scheduler_geometry.stdout.txt": "build/candidate/scheduler_geometry.log",
+    "build-receipts/candidate/settled_world_discovery.stdout.txt": "build/candidate/settled_world_discovery.log",
+    "build-receipts/candidate/world.stdout.txt": "build/candidate/world.log",
+    "build-receipts/control/link.stdout.txt": "build/control/link.log",
+    "build-receipts/control/material_rules.stdout.txt": "build/control/material_rules.log",
+    "build-receipts/control/scheduler_geometry.stdout.txt": "build/control/scheduler_geometry.log",
+    "build-receipts/control/settled_world_discovery.stdout.txt": "build/control/settled_world_discovery.log",
+    "build-receipts/control/world.stdout.txt": "build/control/world.log",
+    "oak-candidate.stdout.txt": "oak-candidate.log",
+    "oak-control.stdout.txt": "oak-control.log",
+    "redwood-candidate.stdout.txt": "redwood-candidate.log",
+    "redwood-control.stdout.txt": "redwood-control.log",
+    "willow-candidate.stdout.txt": "willow-candidate.log",
+    "willow-control.stdout.txt": "willow-control.log"
+  },
+  "retained_utc": "2026-12-02T08:32:39.601047+00:00",
+  "schema": "cybersand.megaflora-performance.woody-preservation-retention.v1",
+  "scope": "Original native captures and complete physical/canonical state; no timing claim or physical owner acceptance",
+  "source_directory": "/workspace/scratch/f77d6abb986b/botanical/build/woody-preservation-hosted85"
+}

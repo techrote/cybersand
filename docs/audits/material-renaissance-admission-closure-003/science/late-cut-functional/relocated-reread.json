@@ -1,0 +1,23 @@
+{
+  "actual_relocated_binaries_and_staged_sources_hashed": true,
+  "archive_sha256": "6996f25801d21a433b1c85a59f6aa9805ece7c8a49100171a14da095ca1b7ba9",
+  "byte_identical_to_initial_raw_review": true,
+  "fresh_extraction_from_complete_raw_archive": true,
+  "independent_review_bytes": 74846,
+  "independent_review_sha256": "eb2fa95fbd3a0283c40c1d8f74121d25dd9c703dc17f53207037906fce1ad8e0",
+  "native_processes_launched_for_reread": 0,
+  "readers": {
+    "review-late-cut-functional.py": {
+      "bytes": 23386,
+      "sha256": "42fc8dfce88df4b31fbb7cb36c9143421799cd780e9daa36cf729fc17097784b"
+    },
+    "test-late-cut-functional-reader.py": {
+      "bytes": 3659,
+      "sha256": "58c71aa25149ecde83bc11b88645adb4f35feab7dc919bdf05d3388dcbdc1c0b"
+    }
+  },
+  "recorded_command_paths_preserved": true,
+  "recorded_common_execution_root_and_relative_structure_verified": true,
+  "schema": "cybersand.material-closure-003.late-cut-relocated-reread.v1",
+  "six_semantic_negative_controls_passed": true
+}

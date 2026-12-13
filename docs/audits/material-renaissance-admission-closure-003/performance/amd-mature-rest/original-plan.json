@@ -1,0 +1,35 @@
+{
+  "abba_blocks": 1,
+  "botanical_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "candidate_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "captures": true,
+  "case": "botanical-rested-cut-recovery-2048x1024",
+  "compiler": "g++-13",
+  "cut_before_tick": 32768,
+  "eligibility": "AMD-family x86_64, at least four logical CPUs and four affinity CPUs",
+  "job_watchdog_minutes": 210,
+  "maximum_allocations": 4,
+  "native_budget_seconds": 600,
+  "native_process_watchdog_seconds": 1800,
+  "native_processes": 16,
+  "ordinary_tail_requirement_claimed": false,
+  "original_gate_or_budget_changed": false,
+  "planned_ticks": 49152,
+  "protocol": "MATERIAL-CLOSURE-003-AMD-MATURE-REST-001",
+  "retained_inputs": {
+    "native/bench/megaflora_scale.cpp": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/timing.py": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+  },
+  "run_attempt": 1,
+  "runner": "ubuntu-24.04",
+  "schema": "cybersand.material-closure-003.amd-mature-rest.plan.v1",
+  "selection": "Stop after the first eligible host regardless of benchmark outcome, or allocation four.",
+  "unsupported_hosts": "Retain every original receipt; do not execute a timing sample.",
+  "workers": [
+    1,
+    2,
+    4,
+    6
+  ]
+}

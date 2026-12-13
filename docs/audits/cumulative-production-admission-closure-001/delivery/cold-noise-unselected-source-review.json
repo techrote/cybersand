@@ -1,0 +1,39 @@
+{
+  "source_review": {
+    "default_corners": 4,
+    "corner_order": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "original_opengl_tokens_identical": true,
+    "hash_arguments_and_mix_tokens_identical": true,
+    "floating_point_byte_equivalence": "NOT-PROVEN; driver code generation can change rounding",
+    "runtime_execution": false,
+    "admission_granted": false
+  },
+  "candidate_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+  "negative_controls_refused": [
+    "value_noise_last_corner = 3",
+    "corner <= value_noise_last_corner",
+    "corners[corner] = cheap_hash(point)",
+    "float c = corners.z",
+    "else if (corner == 2) point = i + vec2(0.0, 1.0)",
+    "return mix(mix(a, b, f.x), mix(c, d, f.x), f.y)"
+  ],
+  "candidate_selected": false,
+  "retained_actual_local_frame_result": "32/38 exact; six bounded palette frames differ; no exact-byte gate change"
+}

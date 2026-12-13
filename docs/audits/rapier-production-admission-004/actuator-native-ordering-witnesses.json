@@ -1,0 +1,3703 @@
+{
+  "schema": "cybersand.rapier-production-admission.actuator-native-ordering.v1",
+  "date": "2026-12-03",
+  "classification": "BOUNDED_EXPERIMENTAL_COMPONENTS; FULL_CONSUMER_EXTENSION_HOLD",
+  "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+  "final_component_source": "beabf0281884a4ca41a5347917fb0961d22f0431",
+  "original_actuator_and_existing_joint_execution": {
+    "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+    "fixture_source_commit": "0ea4a35e7873e17dfff154eb47285e67fb66f70c",
+    "cases": [
+      {
+        "name": "actuator",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+          "--script",
+          "res://qualification/consumer_contracts/test_rotary_actuator_plan.gd"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.8866696357727051,
+        "fixture_sha256": "b01361db2d4bbcaf6c2aa2ae4ecafa9a92fed0f4f264b2c014b9618c00b63123",
+        "stdout_sha256": "4d56a809228a77266cf79861e499cce4c76d438d460be4fec1e2971e535d3849",
+        "terminal": {
+          "actual_native_operations": 0,
+          "checks": 10294,
+          "consumer_admission": "HOLD",
+          "engine": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "failures": [],
+          "fixture_sha256": "b01361db2d4bbcaf6c2aa2ae4ecafa9a92fed0f4f264b2c014b9618c00b63123",
+          "ok": true,
+          "planner_sha256": "1793fee5ea611fa35d30ed4f7e7ca3bf8622030e5f5fb18d5595474dbdec5982",
+          "rows": [
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333329163853469,
+              "case": "torque/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": 0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "torque",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.0333333333333333,
+                "saturated": true
+              },
+              "omega_a": -0.402772963047028,
+              "omega_b": 0.801386475563049
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0266944193575114,
+              "case": "torque/fixed",
+              "independent_work_bound": 0.0266944448418087,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0266944448418087,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 2.0,
+                "fixed_external_reaction": true,
+                "impulse": 0.0333333333333333,
+                "inverse_inertia": 0.05,
+                "mode": "torque",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.0333333333333333,
+                "saturated": false
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.801666676998138
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333329163853469,
+              "case": "velocity/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": 0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "velocity",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.266666660706202,
+                "saturated": true
+              },
+              "omega_a": -0.402772963047028,
+              "omega_b": 0.801386475563049
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333331996270303,
+              "case": "velocity/fixed",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 2.49675320416916,
+                "fixed_external_reaction": true,
+                "impulse": 0.0416125534028193,
+                "inverse_inertia": 0.05,
+                "mode": "velocity",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.399999996026357,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.802080631256104
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333329163853469,
+              "case": "position/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": 0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "position",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.599999994039536,
+                "saturated": true
+              },
+              "omega_a": -0.402772963047028,
+              "omega_b": 0.801386475563049
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333331996270303,
+              "case": "position/fixed",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 2.49675320416916,
+                "fixed_external_reaction": true,
+                "impulse": 0.0416125534028193,
+                "inverse_inertia": 0.05,
+                "mode": "position",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.73333332935969,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.802080631256104
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": -0.0332175778466892,
+              "case": "brake/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": -1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": -0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "brake",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": -0.400000005960464,
+                "saturated": true
+              },
+              "omega_a": -0.397227048873901,
+              "omega_b": 0.798613548278809
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": -0.0332466200906723,
+              "case": "brake/fixed",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": -2.49675320416916,
+                "fixed_external_reaction": true,
+                "impulse": -0.0416125534028193,
+                "inverse_inertia": 0.05,
+                "mode": "brake",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": -0.26666667064031,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.797919392585754
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "free/free_pair",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": false,
+                "impulse": 0.0,
+                "inverse_inertia": 0.15,
+                "mode": "free",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.0,
+                "saturated": false
+              },
+              "omega_a": -0.400000005960464,
+              "omega_b": 0.800000011920929
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "free/fixed",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": true,
+                "impulse": 0.0,
+                "inverse_inertia": 0.05,
+                "mode": "free",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.0,
+                "saturated": false
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.800000011920929
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "torque_limit",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": false,
+                "impulse": 0.0,
+                "inverse_inertia": 0.15,
+                "mode": "velocity",
+                "relative_speed": 0.0,
+                "requested_impulse": 0.666666666666667,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.0
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "power_limit",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": false,
+                "impulse": 0.0,
+                "inverse_inertia": 0.15,
+                "mode": "velocity",
+                "relative_speed": 0.0,
+                "requested_impulse": 0.666666666666667,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.0
+            },
+            {
+              "actual_solver_steps": 720,
+              "case": "regulated_free_pair",
+              "phases": [
+                {
+                  "phase": "forward",
+                  "relative_speed": 0.99999538064003,
+                  "steps": 240
+                },
+                {
+                  "phase": "reverse",
+                  "relative_speed": -0.99995693564415,
+                  "steps": 480
+                },
+                {
+                  "phase": "brake",
+                  "relative_speed": -1.08717786133639e-05,
+                  "steps": 720
+                }
+              ],
+              "scope": "isolated collision-free reciprocal control; no constrained actuator or complete energy-system claim"
+            }
+          ]
+        },
+        "runtime_diagnostics": []
+      },
+      {
+        "name": "existing-joints",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+          "--script",
+          "res://tests/test_rapier_semantic_reconstruction.gd"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.3147656917572021,
+        "fixture_sha256": "2300818a202ad5f007b822e20face955c61d32ce9557c1b4cb2ffa04f8db6517",
+        "stdout_sha256": "b2f56485ba224a089f78e4ed7ae2302b4effa80b6b743dc153f5467d66ee3fb0",
+        "terminal": {
+          "assertions": 2356,
+          "continuations": [
+            {
+              "actual_steps": 150,
+              "bodies": 1,
+              "final_mechanics": {},
+              "initial_mechanics": {},
+              "joints": 0,
+              "kind": "free",
+              "max_position_norm": 30.9948501586914,
+              "omitted_joint_control": {}
+            },
+            {
+              "actual_steps": 150,
+              "bodies": 1,
+              "final_mechanics": {},
+              "initial_mechanics": {},
+              "joints": 0,
+              "kind": "sleep",
+              "max_position_norm": 28.2842712402344,
+              "omitted_joint_control": {}
+            },
+            {
+              "actual_steps": 150,
+              "bodies": 1,
+              "final_mechanics": {},
+              "initial_mechanics": {},
+              "joints": 0,
+              "kind": "compound",
+              "max_position_norm": 30.9948501586914,
+              "omitted_joint_control": {}
+            },
+            {
+              "actual_steps": 150,
+              "bodies": 2,
+              "final_mechanics": {
+                "anchor_distance": 0.0,
+                "kinetic_plus_spring_energy": 0.0,
+                "omega": 0.0
+              },
+              "initial_mechanics": {
+                "anchor_distance": 1.9073486328125e-06,
+                "kinetic_plus_spring_energy": 1.21097357633436,
+                "omega": 0.199874073266983
+              },
+              "joints": 1,
+              "kind": "pin",
+              "max_position_norm": 35.8294525146484,
+              "omitted_joint_control": {
+                "anchor_distance": 196.764297485352,
+                "kinetic_plus_spring_energy": 38411.2862152016,
+                "omega": 0.199874073266983
+              }
+            },
+            {
+              "actual_steps": 150,
+              "bodies": 2,
+              "final_mechanics": {
+                "anchor_distance": 8.52992252475815e-06,
+                "kinetic_plus_spring_energy": 7.57808393241774,
+                "omega": 0.499998658895493
+              },
+              "initial_mechanics": {
+                "anchor_distance": 1.16019491542829e-05,
+                "kinetic_plus_spring_energy": 7.57871354001507,
+                "omega": 0.500019371509552
+              },
+              "joints": 1,
+              "kind": "pin_motor",
+              "max_position_norm": 35.2315559387207,
+              "omitted_joint_control": {}
+            },
+            {
+              "actual_steps": 150,
+              "bodies": 2,
+              "final_mechanics": {
+                "anchor_distance": 10.8971433639526,
+                "kinetic_plus_spring_energy": 8.04866215484253,
+                "omega": 0.0
+              },
+              "initial_mechanics": {
+                "anchor_distance": 10.3889007568359,
+                "kinetic_plus_spring_energy": 56.2149509897497,
+                "omega": 0.188051119446754
+              },
+              "joints": 1,
+              "kind": "spring",
+              "max_position_norm": 36.894718170166,
+              "omitted_joint_control": {
+                "anchor_distance": 4.49682378768921,
+                "kinetic_plus_spring_energy": 357.551997240507,
+                "omega": 0.188051119446754
+              }
+            }
+          ],
+          "engine": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "failures": [],
+          "ok": true,
+          "platform": "Linux",
+          "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "source_sha256": "220c457e937d827b82a94fe481d3a4134c6e372f5618052eb693b4811329fc27",
+          "test_sha256": "2300818a202ad5f007b822e20face955c61d32ce9557c1b4cb2ffa04f8db6517"
+        },
+        "runtime_diagnostics": []
+      },
+      {
+        "name": "joint-replacement",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+          "--script",
+          "res://tests/test_rapier_structural_transactions.gd"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.36055898666381836,
+        "fixture_sha256": "2fd38b7e58a9cd73ade53926d671c9f9adc07ce5b9a604a149a8d077f6628183",
+        "stdout_sha256": "681b0945094a547858468421b5242a64edc8c0ef863a54538b0a8e2068202dc2",
+        "terminal": {
+          "assertions": 93,
+          "failures": [],
+          "ok": true,
+          "receipts": [
+            {
+              "changes": {
+                "added_bodies": [
+                  103
+                ],
+                "added_joints": [],
+                "changed_bodies": [
+                  101
+                ],
+                "changed_joints": [],
+                "removed_bodies": [],
+                "removed_joints": []
+              },
+              "executed_steps": 0,
+              "generation": 2,
+              "ok": true,
+              "previous_retired": true,
+              "previous_retirement": {
+                "after": {
+                  "active": false,
+                  "body_nodes": 1,
+                  "joint_rids": 0,
+                  "owner_initialized": false,
+                  "pending_body_nodes": 1,
+                  "pending_viewports": 1,
+                  "retained_worlds": 0,
+                  "retired": true,
+                  "retirement_complete": false,
+                  "terrain_rids": 0,
+                  "viewport": 1
+                },
+                "before": {
+                  "active": true,
+                  "body_nodes": 1,
+                  "joint_rids": 0,
+                  "owner_initialized": true,
+                  "pending_body_nodes": 0,
+                  "pending_viewports": 0,
+                  "retained_worlds": 0,
+                  "retired": false,
+                  "retirement_complete": false,
+                  "terrain_rids": 1,
+                  "viewport": 1
+                },
+                "complete": false,
+                "ok": true,
+                "reason": "node_retirement_pending",
+                "scope": "owned resource retirement; external memory evidence is separate",
+                "terrain": {
+                  "created_bodies": 1,
+                  "created_shapes": 0,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 1,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                }
+              },
+              "reason": "activated",
+              "replacement_kind": "structural"
+            }
+          ],
+          "source_sha256": "220c457e937d827b82a94fe481d3a4134c6e372f5618052eb693b4811329fc27"
+        },
+        "runtime_diagnostics": []
+      }
+    ]
+  },
+  "expanded_actuator_and_corrected_native_execution": {
+    "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+    "fixture_source_commit": "22a8bdaf876f77f24d01eff1e6f802c77b9c4daf",
+    "cases": [
+      {
+        "name": "actuator",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+          "--script",
+          "res://qualification/consumer_contracts/test_rotary_actuator_plan.gd"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "natural_fixture_completion": true,
+        "elapsed_seconds": 1.01804780960083,
+        "fixture_sha256": "01c1986717364f280316094665eff3aa78c4fa5cc64cc82f44e8d0e8a6895e72",
+        "stdout_sha256": "04f6b91ae13da0b8bbdab37b4598e50425777bc4f62a2fa2c0b09f858d953a5b",
+        "terminal": {
+          "actual_native_operations": 0,
+          "checks": 10302,
+          "consumer_admission": "HOLD",
+          "engine": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "failures": [
+            "actual high-gain response matches independent inertias"
+          ],
+          "fixture_sha256": "01c1986717364f280316094665eff3aa78c4fa5cc64cc82f44e8d0e8a6895e72",
+          "ok": false,
+          "planner_sha256": "1e36fd21035f082c44cdf1797f9fa480a11106f1eba601fe39e32db8b1655ca1",
+          "rows": [
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333329163853469,
+              "case": "torque/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": 0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "torque",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.0333333333333333,
+                "saturated": true
+              },
+              "omega_a": -0.402772963047028,
+              "omega_b": 0.801386475563049
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0266944193575114,
+              "case": "torque/fixed",
+              "independent_work_bound": 0.0266944448418087,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0266944448418087,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 2.0,
+                "fixed_external_reaction": true,
+                "impulse": 0.0333333333333333,
+                "inverse_inertia": 0.05,
+                "mode": "torque",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.0333333333333333,
+                "saturated": false
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.801666676998138
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333329163853469,
+              "case": "velocity/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": 0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "velocity",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.266666660706202,
+                "saturated": true
+              },
+              "omega_a": -0.402772963047028,
+              "omega_b": 0.801386475563049
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333331996270303,
+              "case": "velocity/fixed",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 2.49675320416916,
+                "fixed_external_reaction": true,
+                "impulse": 0.0416125534028193,
+                "inverse_inertia": 0.05,
+                "mode": "velocity",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.399999996026357,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.802080631256104
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333329163853469,
+              "case": "position/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": 0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "position",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.599999994039536,
+                "saturated": true
+              },
+              "omega_a": -0.402772963047028,
+              "omega_b": 0.801386475563049
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0333331996270303,
+              "case": "position/fixed",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 2.49675320416916,
+                "fixed_external_reaction": true,
+                "impulse": 0.0416125534028193,
+                "inverse_inertia": 0.05,
+                "mode": "position",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.73333332935969,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.802080631256104
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": -0.0332175778466892,
+              "case": "brake/free_pair",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": -1.66378312698516,
+                "fixed_external_reaction": false,
+                "impulse": -0.027729718783086,
+                "inverse_inertia": 0.15,
+                "mode": "brake",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": -0.400000005960464,
+                "saturated": true
+              },
+              "omega_a": -0.397227048873901,
+              "omega_b": 0.798613548278809
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": -0.0332466200906723,
+              "case": "brake/fixed",
+              "independent_work_bound": 0.0333333333333333,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0333333333333333,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": -2.49675320416916,
+                "fixed_external_reaction": true,
+                "impulse": -0.0416125534028193,
+                "inverse_inertia": 0.05,
+                "mode": "brake",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": -0.26666667064031,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.797919392585754
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "free/free_pair",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": false,
+                "impulse": 0.0,
+                "inverse_inertia": 0.15,
+                "mode": "free",
+                "relative_speed": 1.20000001788139,
+                "requested_impulse": 0.0,
+                "saturated": false
+              },
+              "omega_a": -0.400000005960464,
+              "omega_b": 0.800000011920929
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "free/fixed",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": true,
+                "impulse": 0.0,
+                "inverse_inertia": 0.05,
+                "mode": "free",
+                "relative_speed": 0.800000011920929,
+                "requested_impulse": 0.0,
+                "saturated": false
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.800000011920929
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "torque_limit",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": false,
+                "impulse": 0.0,
+                "inverse_inertia": 0.15,
+                "mode": "velocity",
+                "relative_speed": 0.0,
+                "requested_impulse": 0.666666666666667,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.0
+            },
+            {
+              "actual_completed_step": 1,
+              "actual_energy_change": 0.0,
+              "case": "power_limit",
+              "independent_work_bound": 0.0,
+              "law": {
+                "absolute_instantaneous_work_bound": 0.0,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 0.0,
+                "fixed_external_reaction": false,
+                "impulse": 0.0,
+                "inverse_inertia": 0.15,
+                "mode": "velocity",
+                "relative_speed": 0.0,
+                "requested_impulse": 0.666666666666667,
+                "saturated": true
+              },
+              "omega_a": 0.0,
+              "omega_b": 0.0
+            },
+            {
+              "actual_solver_steps": 720,
+              "case": "regulated_free_pair",
+              "phases": [
+                {
+                  "phase": "forward",
+                  "relative_speed": 0.99999538064003,
+                  "steps": 240
+                },
+                {
+                  "phase": "reverse",
+                  "relative_speed": -0.99995693564415,
+                  "steps": 480
+                },
+                {
+                  "phase": "brake",
+                  "relative_speed": -1.08717786133639e-05,
+                  "steps": 720
+                }
+              ],
+              "scope": "isolated collision-free reciprocal control; no constrained actuator or complete energy-system claim"
+            },
+            {
+              "actual_relative_speed": 70.6941165924072,
+              "case": "target_speed_is_not_hard_velocity_bound",
+              "classification": "EXPECTED_UNSUPPORTED_GUARANTEE_REPRODUCED",
+              "expected_relative_speed": 70.7106781186548,
+              "law": {
+                "absolute_instantaneous_work_bound": 16666.6666666667,
+                "angle": 0.0,
+                "delta": 0.0166666666666667,
+                "effort": 28284.2712474619,
+                "fixed_external_reaction": false,
+                "impulse": 471.404520791032,
+                "inverse_inertia": 0.15,
+                "mode": "velocity",
+                "relative_speed": 0.0,
+                "requested_impulse": 1666.66666666667,
+                "saturated": true
+              },
+              "request": {
+                "a": 101,
+                "b": 202,
+                "kd": 100000.0,
+                "kp": 4.0,
+                "mode": "velocity",
+                "power_limit": 1000000.0,
+                "speed_limit": 1.0,
+                "target": 1.0,
+                "torque_limit": 100000.0
+              }
+            }
+          ]
+        },
+        "runtime_diagnostics": [
+          "ERROR: ROTARY_ACTUATOR_PLAN: actual high-gain response matches independent inertias"
+        ]
+      },
+      {
+        "name": "native-ordering",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+          "--script",
+          "res://qualification/consumer_contracts/test_native_command_ordering.gd"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "natural_fixture_completion": true,
+        "elapsed_seconds": 0.6661298274993896,
+        "fixture_sha256": "9c9d6d601c403c1b4e66c3a1949d6eecac8f104ac10d2f4118400709b3adb1e9",
+        "stdout_sha256": "0d236cbd50cc2f5e902d2d6c013b83fd7d759237937ed08a76cfddd61cdffb23",
+        "terminal": {
+          "checks": 28,
+          "consumer_admission": "HOLD",
+          "engine": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "failures": [],
+          "fixture_sha256": "9c9d6d601c403c1b4e66c3a1949d6eecac8f104ac10d2f4118400709b3adb1e9",
+          "ledger": [
+            {
+              "native_tick": 0,
+              "phase": "native_world_committed",
+              "physics_step": 0,
+              "water_quantity": 64
+            },
+            {
+              "command_dispatched": 0,
+              "native_tick": 0,
+              "phase": "owner_command_queued_then_native_sampled",
+              "physics_step": 0,
+              "sample_angular_velocity": 0.0,
+              "sample_velocity": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "actual_angular_velocity": -0.0123148141428828,
+              "actual_velocity": [
+                0.0,
+                -0.0949999988079071
+              ],
+              "impulse": [
+                0.0,
+                -0.189999997615814
+              ],
+              "native_tick": 0,
+              "phase": "actual_native_response_delivered",
+              "physics_step": 0,
+              "torque": -0.332499995827675
+            },
+            {
+              "actual_angular_velocity": 0.0265740714967251,
+              "actual_velocity": [
+                0.200000002980232,
+                0.00500000268220901
+              ],
+              "expected_angular_velocity": 0.0265740724625411,
+              "expected_velocity": [
+                0.200000002980232,
+                0.00500000268220901
+              ],
+              "native_tick": 0,
+              "phase": "mechanics_completed",
+              "physics_step": 1
+            },
+            {
+              "capture_scope": "coupled_host_attestation",
+              "native_tick": 1,
+              "phase": "later_native_tick_completed",
+              "physics_step": 1,
+              "water_quantity": 64
+            }
+          ],
+          "ok": true,
+          "scope": "actual existing Workbench native response then owned command/mechanical progression then native tick",
+          "unsupported": [
+            "pre_native_command_delivery",
+            "ObjectShard_motion_acknowledgements",
+            "native_cargo_custody"
+          ]
+        },
+        "runtime_diagnostics": []
+      }
+    ]
+  },
+  "corrected_selected_cap_actuator_execution": {
+    "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+    "fixture_source_commit": "6d34b34035870b661697f9895cc6e024971dfcc2",
+    "command": [
+      "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+      "--script",
+      "res://qualification/consumer_contracts/test_rotary_actuator_plan.gd"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.9709722995758057,
+    "fixture_sha256": "2c92e67e30fde81a9cc12f313794109f11fade43de81aaf247914e79ed47cf63",
+    "planner_sha256": "9ad4643c9b85fb9712c6c456e6ae52a36eb39b328c9889fc7986c73f63036eb5",
+    "stdout_sha256": "973e2925b9eebe2d769e4aa7495278bc4dd89ba07bbb489c21195d3f02d6c2bc",
+    "terminal": {
+      "actual_native_operations": 0,
+      "checks": 10309,
+      "consumer_admission": "HOLD",
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "failures": [],
+      "fixture_sha256": "2c92e67e30fde81a9cc12f313794109f11fade43de81aaf247914e79ed47cf63",
+      "ok": true,
+      "planner_sha256": "9ad4643c9b85fb9712c6c456e6ae52a36eb39b328c9889fc7986c73f63036eb5",
+      "rows": [
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333329163853469,
+          "case": "torque/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": 0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "torque",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.0333333333333333,
+            "saturated": true
+          },
+          "omega_a": -0.402772963047028,
+          "omega_b": 0.801386475563049
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0266944193575114,
+          "case": "torque/fixed",
+          "independent_work_bound": 0.0266944448418087,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0266944448418087,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 2.0,
+            "fixed_external_reaction": true,
+            "impulse": 0.0333333333333333,
+            "inverse_inertia": 0.05,
+            "mode": "torque",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.0333333333333333,
+            "saturated": false
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.801666676998138
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333329163853469,
+          "case": "velocity/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": 0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.266666660706202,
+            "saturated": true
+          },
+          "omega_a": -0.402772963047028,
+          "omega_b": 0.801386475563049
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333331996270303,
+          "case": "velocity/fixed",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 2.49675320416916,
+            "fixed_external_reaction": true,
+            "impulse": 0.0416125534028193,
+            "inverse_inertia": 0.05,
+            "mode": "velocity",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.399999996026357,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.802080631256104
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333329163853469,
+          "case": "position/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": 0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "position",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.599999994039536,
+            "saturated": true
+          },
+          "omega_a": -0.402772963047028,
+          "omega_b": 0.801386475563049
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333331996270303,
+          "case": "position/fixed",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 2.49675320416916,
+            "fixed_external_reaction": true,
+            "impulse": 0.0416125534028193,
+            "inverse_inertia": 0.05,
+            "mode": "position",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.73333332935969,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.802080631256104
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": -0.0332175778466892,
+          "case": "brake/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": -1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": -0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "brake",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": -0.400000005960464,
+            "saturated": true
+          },
+          "omega_a": -0.397227048873901,
+          "omega_b": 0.798613548278809
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": -0.0332466200906723,
+          "case": "brake/fixed",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": -2.49675320416916,
+            "fixed_external_reaction": true,
+            "impulse": -0.0416125534028193,
+            "inverse_inertia": 0.05,
+            "mode": "brake",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": -0.26666667064031,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.797919392585754
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "free/free_pair",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": false,
+            "impulse": 0.0,
+            "inverse_inertia": 0.15,
+            "mode": "free",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.0,
+            "saturated": false
+          },
+          "omega_a": -0.400000005960464,
+          "omega_b": 0.800000011920929
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "free/fixed",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": true,
+            "impulse": 0.0,
+            "inverse_inertia": 0.05,
+            "mode": "free",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.0,
+            "saturated": false
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.800000011920929
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "torque_limit",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": false,
+            "impulse": 0.0,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 0.0,
+            "requested_impulse": 0.666666666666667,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.0
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "power_limit",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": false,
+            "impulse": 0.0,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 0.0,
+            "requested_impulse": 0.666666666666667,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.0
+        },
+        {
+          "actual_solver_steps": 720,
+          "case": "regulated_free_pair",
+          "phases": [
+            {
+              "phase": "forward",
+              "relative_speed": 0.99999538064003,
+              "steps": 240
+            },
+            {
+              "phase": "reverse",
+              "relative_speed": -0.99995693564415,
+              "steps": 480
+            },
+            {
+              "phase": "brake",
+              "relative_speed": -1.08717786133639e-05,
+              "steps": 720
+            }
+          ],
+          "scope": "isolated collision-free reciprocal control; no constrained actuator or complete energy-system claim"
+        },
+        {
+          "actual_final_angular_momentum": 0.165634155273438,
+          "actual_relative_speed": 70.6941165924072,
+          "case": "target_speed_is_not_hard_velocity_bound",
+          "classification": "TARGET_SPEED_OVERSHOOT_AND_SELECTED_ANGULAR_CAP_OBSERVED",
+          "expected_selected_cap_relative_speed": 70.6941158433985,
+          "expected_unclamped_relative_speed": 70.7106781186548,
+          "law": {
+            "absolute_instantaneous_work_bound": 16666.6666666667,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 28284.2712474619,
+            "fixed_external_reaction": false,
+            "impulse": 471.404520791032,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 0.0,
+            "requested_impulse": 1666.66666666667,
+            "saturated": true
+          },
+          "request": {
+            "a": 101,
+            "b": 202,
+            "kd": 100000.0,
+            "kp": 4.0,
+            "mode": "velocity",
+            "power_limit": 1000000.0,
+            "speed_limit": 1.0,
+            "target": 1.0,
+            "torque_limit": 100000.0
+          },
+          "selected_angular_cap": 47.1238898038469
+        }
+      ]
+    },
+    "runtime_diagnostics": []
+  },
+  "raw_server_rotary_differential": {
+    "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+    "fixture_source_commit": "d8ebcd5e08232568648643c7a850c2afac5fdd9b",
+    "command": [
+      "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+      "--script",
+      "res://qualification/consumer_contracts/probe_rotary_impulse_precision.gd"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.7684228420257568,
+    "fixture_sha256": "09522d46caa23694df1a995b1bec81eb7c0df083f5a39bc11a58f6e7da844cff",
+    "stdout_sha256": "9524e869dae6c5061e33d841e3676c9238f1319e85b643468e2f255e037e0fb9",
+    "terminal": {
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "failures": [],
+      "fixture_sha256": "09522d46caa23694df1a995b1bec81eb7c0df083f5a39bc11a58f6e7da844cff",
+      "ok": true,
+      "rows": [
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 0.150000002235174,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.100000001490116,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0500000007450581,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.15,
+          "impulse": 1.0,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 0.707106783986092,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -0.471404522657394,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.235702261328697,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 0.707106781186548,
+          "impulse": 4.71404520791032,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 1.5,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -1.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.5,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 1.5,
+          "impulse": 10.0,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 15.0,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -10.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 5.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 15.0,
+          "impulse": 100.0,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.140453338623,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.140453338623,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.0,
+            0.0
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": true,
+          "warm": true
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.140453338623,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": false,
+          "warm": false
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": true,
+          "warm": false
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.140453338623,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": false,
+          "warm": true
+        },
+        {
+          "actual_relative": 70.6941165924072,
+          "after_queue_or_direct_dispatch": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "after_solver": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": -47.1238899230957,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 23.5702266693115,
+              "reported_inertia": 20.0
+            }
+          ],
+          "before": [
+            {
+              "inverse_inertia": 0.100000001490116,
+              "omega": 0.0,
+              "reported_inertia": 10.0
+            },
+            {
+              "inverse_inertia": 0.0500000007450581,
+              "omega": 0.0,
+              "reported_inertia": 20.0
+            }
+          ],
+          "com": [
+            0.25,
+            -0.5
+          ],
+          "expected_relative": 70.7106781186548,
+          "impulse": 471.404520791032,
+          "owned": true,
+          "warm": true
+        }
+      ],
+      "scope": "differential observed values only; not numerical acceptance"
+    },
+    "runtime_diagnostics": []
+  },
+  "initial_native_ordering_apparatus_failure": {
+    "natural_attempt": {
+      "command": [
+        "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+        "--script",
+        "res://qualification/consumer_contracts/test_native_command_ordering.gd"
+      ],
+      "fixture_source_commit": "1bf39a639a418405d4f0b0906e1d9db3e023b7df",
+      "timed_out_seconds": 180,
+      "runner_exit_code": 1,
+      "terminal_receipts": 0,
+      "raw_stdout_retained": false,
+      "limitation": "Original runner raised TimeoutExpired before persisting captured stream; independent same-source diagnostic follows. This attempt is not a physical failure or a passing native execution."
+    },
+    "independent_same_source_diagnostic": {
+      "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+      "fixture_source_commit": "1bf39a639a418405d4f0b0906e1d9db3e023b7df",
+      "command": [
+        "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+        "--script",
+        "res://qualification/consumer_contracts/test_native_command_ordering.gd",
+        "--quit-after",
+        "10"
+      ],
+      "exit_code": 0,
+      "natural_fixture_completion": false,
+      "forced_quit_after_frames": 10,
+      "terminal_receipts": 0,
+      "stdout_sha256": "720067fa4eb6537aa0016e8589805684c553627fc128186c753724e53b1d7f9b",
+      "fixture_sha256": "e739bc3120ee42bed4ab8325bcc787370d61008e6820bb3f44792ce897bcfd06",
+      "first_refusal": "Invalid type in pack_sample: untyped Array passed through RefCounted to required Array[bool]",
+      "disposition": "APPARATUS_INVALID; no native World prepare or material operation executed"
+    }
+  },
+  "original_extreme_failure_disposition": "One unchanged2e-5 tolerance assertion expected uncapped post-step angular velocity; actual direct-server differential and Rapier0.35.1 source establish a selected45-degree-per-full-step cap. Original10302/1 failure retained. Corrected oracle predicts exact documented cap without changing runtime, settings or tolerance.",
+  "primary_backend_source": {
+    "repository": "https://github.com/dimforge/rapier",
+    "version": "v0.35.1",
+    "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+    "blob": "df54ff1dfa1447335aef4d2c8f0753a3bb751c3b",
+    "cap": "MAX_ROTATION=FRAC_PI_4; max_ang=MAX_ROTATION*base_params.inv_dt(); applied to ordinary solver bodies before position integration"
+  },
+  "independent_review": {
+    "reviewer": "Mechanical Correctness and Performance specialist",
+    "reviewed_code": "0ea4a35e7",
+    "findings": [
+      "Reciprocal isolated angular impulse calculation and conservative instantaneous work bound are correct in the stated free-body model",
+      "Static endpoint reaction must remain external",
+      "Target/cutoff speed does not promise a hard post-step angular speed bound",
+      "Complete-step energy or momentum guarantee is not established across solver clamps or constraints"
+    ]
+  },
+  "unsupported": [
+    "Constrained rotary actuator delivery: explicitly refused when captured configuration contains joints",
+    "Hard post-step speed guarantee",
+    "Complete-step energy or angular-momentum conservation through backend angular caps",
+    "Authenticating native custody from planner-supplied values",
+    "Pre-native queued-command dispatch",
+    "ObjectShard motion acknowledgements and cargo/material cohort transactions",
+    "Windows and graphical execution of these optional components"
+  ],
+  "expanded_position_control_execution": {
+    "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+    "fixture_source_commit": "beabf0281884a4ca41a5347917fb0961d22f0431",
+    "command": [
+      "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/836ac08e78f0/consumer-supported-feeb-001/project",
+      "--script",
+      "res://qualification/consumer_contracts/test_rotary_actuator_plan.gd"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 1.472052812576294,
+    "fixture_sha256": "8c5edca0a2d66bb905af51cd4901c4295aacf5fa67c11be0979dc26dd5620c8e",
+    "planner_sha256": "9ad4643c9b85fb9712c6c456e6ae52a36eb39b328c9889fc7986c73f63036eb5",
+    "stdout_sha256": "758236c902e3e666b88ce1d9674c20054e8a099b5f2a24314e1bad04ba408d16",
+    "terminal": {
+      "actual_native_operations": 0,
+      "checks": 17030,
+      "consumer_admission": "HOLD",
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "failures": [],
+      "fixture_sha256": "8c5edca0a2d66bb905af51cd4901c4295aacf5fa67c11be0979dc26dd5620c8e",
+      "ok": true,
+      "planner_sha256": "9ad4643c9b85fb9712c6c456e6ae52a36eb39b328c9889fc7986c73f63036eb5",
+      "rows": [
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333329163853469,
+          "case": "torque/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": 0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "torque",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.0333333333333333,
+            "saturated": true
+          },
+          "omega_a": -0.402772963047028,
+          "omega_b": 0.801386475563049
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0266944193575114,
+          "case": "torque/fixed",
+          "independent_work_bound": 0.0266944448418087,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0266944448418087,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 2.0,
+            "fixed_external_reaction": true,
+            "impulse": 0.0333333333333333,
+            "inverse_inertia": 0.05,
+            "mode": "torque",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.0333333333333333,
+            "saturated": false
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.801666676998138
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333329163853469,
+          "case": "velocity/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": 0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.266666660706202,
+            "saturated": true
+          },
+          "omega_a": -0.402772963047028,
+          "omega_b": 0.801386475563049
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333331996270303,
+          "case": "velocity/fixed",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 2.49675320416916,
+            "fixed_external_reaction": true,
+            "impulse": 0.0416125534028193,
+            "inverse_inertia": 0.05,
+            "mode": "velocity",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.399999996026357,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.802080631256104
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333329163853469,
+          "case": "position/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": 0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "position",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.599999994039536,
+            "saturated": true
+          },
+          "omega_a": -0.402772963047028,
+          "omega_b": 0.801386475563049
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0333331996270303,
+          "case": "position/fixed",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 2.49675320416916,
+            "fixed_external_reaction": true,
+            "impulse": 0.0416125534028193,
+            "inverse_inertia": 0.05,
+            "mode": "position",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.73333332935969,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.802080631256104
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": -0.0332175778466892,
+          "case": "brake/free_pair",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": -1.66378312698516,
+            "fixed_external_reaction": false,
+            "impulse": -0.027729718783086,
+            "inverse_inertia": 0.15,
+            "mode": "brake",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": -0.400000005960464,
+            "saturated": true
+          },
+          "omega_a": -0.397227048873901,
+          "omega_b": 0.798613548278809
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": -0.0332466200906723,
+          "case": "brake/fixed",
+          "independent_work_bound": 0.0333333333333333,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0333333333333333,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": -2.49675320416916,
+            "fixed_external_reaction": true,
+            "impulse": -0.0416125534028193,
+            "inverse_inertia": 0.05,
+            "mode": "brake",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": -0.26666667064031,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.797919392585754
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "free/free_pair",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": false,
+            "impulse": 0.0,
+            "inverse_inertia": 0.15,
+            "mode": "free",
+            "relative_speed": 1.20000001788139,
+            "requested_impulse": 0.0,
+            "saturated": false
+          },
+          "omega_a": -0.400000005960464,
+          "omega_b": 0.800000011920929
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "free/fixed",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": true,
+            "impulse": 0.0,
+            "inverse_inertia": 0.05,
+            "mode": "free",
+            "relative_speed": 0.800000011920929,
+            "requested_impulse": 0.0,
+            "saturated": false
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.800000011920929
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "torque_limit",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": false,
+            "impulse": 0.0,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 0.0,
+            "requested_impulse": 0.666666666666667,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.0
+        },
+        {
+          "actual_completed_step": 1,
+          "actual_energy_change": 0.0,
+          "case": "power_limit",
+          "independent_work_bound": 0.0,
+          "law": {
+            "absolute_instantaneous_work_bound": 0.0,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 0.0,
+            "fixed_external_reaction": false,
+            "impulse": 0.0,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 0.0,
+            "requested_impulse": 0.666666666666667,
+            "saturated": true
+          },
+          "omega_a": 0.0,
+          "omega_b": 0.0
+        },
+        {
+          "actual_solver_steps": 1200,
+          "case": "regulated_free_pair",
+          "phases": [
+            {
+              "phase": "forward",
+              "relative_angle": -2.60073441663851,
+              "relative_speed": 0.99999538064003,
+              "steps": 240
+            },
+            {
+              "phase": "reverse",
+              "relative_angle": 1.18333303928375,
+              "relative_speed": -0.99995693564415,
+              "steps": 480
+            },
+            {
+              "phase": "brake",
+              "relative_angle": 0.632071644067764,
+              "relative_speed": -1.08717786133639e-05,
+              "steps": 720
+            },
+            {
+              "phase": "position",
+              "relative_angle": 0.499999493360519,
+              "relative_speed": 2.84369127712125e-06,
+              "steps": 1200
+            }
+          ],
+          "scope": "isolated collision-free reciprocal control; no constrained actuator or complete energy-system claim"
+        },
+        {
+          "actual_final_angular_momentum": 0.165634155273438,
+          "actual_relative_speed": 70.6941165924072,
+          "case": "target_speed_is_not_hard_velocity_bound",
+          "classification": "TARGET_SPEED_OVERSHOOT_AND_SELECTED_ANGULAR_CAP_OBSERVED",
+          "expected_selected_cap_relative_speed": 70.6941158433985,
+          "expected_unclamped_relative_speed": 70.7106781186548,
+          "law": {
+            "absolute_instantaneous_work_bound": 16666.6666666667,
+            "angle": 0.0,
+            "delta": 0.0166666666666667,
+            "effort": 28284.2712474619,
+            "fixed_external_reaction": false,
+            "impulse": 471.404520791032,
+            "inverse_inertia": 0.15,
+            "mode": "velocity",
+            "relative_speed": 0.0,
+            "requested_impulse": 1666.66666666667,
+            "saturated": true
+          },
+          "request": {
+            "a": 101,
+            "b": 202,
+            "kd": 100000.0,
+            "kp": 4.0,
+            "mode": "velocity",
+            "power_limit": 1000000.0,
+            "speed_limit": 1.0,
+            "target": 1.0,
+            "torque_limit": 100000.0
+          },
+          "selected_angular_cap": 47.1238898038469
+        }
+      ]
+    },
+    "runtime_diagnostics": []
+  }
+}

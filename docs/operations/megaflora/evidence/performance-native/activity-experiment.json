@@ -1,0 +1,165 @@
+{
+  "schema": "megaflora-performance-activity-experiment/v1",
+  "date": "2026-12-02",
+  "base_source": "57b899600",
+  "candidate_world_sha256": "607f65b6b86ecfce4570508e9e3f682e62f065f4cb48da9d062619193909ba76",
+  "fixture_sha256": "79e8209db1bae81b80a865d9bfa94bef6a7a53da223324b9494549c84454bc03",
+  "predicate_comparisons": 36306944,
+  "native_trajectory_checks": 15924,
+  "trajectory_output_byte_equality": true,
+  "trajectory_output_sha256": "626ba12797499327efb9442b002b151ead3065ae090dc9f4273413c1f79f6626",
+  "selected_for_default": false,
+  "disposition": "Retained exact experiment; performance selection withheld because initial one-worker growth regression and broad within-host timing spread are unresolved. Candidate patch is excluded from the production source.",
+  "hardware": "AMD EPYC 9V74; 9 available CPUs",
+  "concurrent_development": true,
+  "comparisons": [
+    {
+      "campaign": "quick-pairs",
+      "group": "epoch-rest-2048-w1",
+      "control": "control",
+      "candidate": "epoch",
+      "retention_percent": 162.5761815305263,
+      "control_elapsed_ms": [
+        85.769406,
+        83.751452
+      ],
+      "candidate_elapsed_ms": [
+        52.999256,
+        51.285767
+      ],
+      "exact_observed_work_and_tuples": true
+    },
+    {
+      "campaign": "quick-pairs",
+      "group": "epoch-rest-2048-w4",
+      "control": "control",
+      "candidate": "epoch",
+      "retention_percent": 129.3898240032658,
+      "control_elapsed_ms": [
+        91.583259,
+        82.665599
+      ],
+      "candidate_elapsed_ms": [
+        74.819396,
+        60.920679
+      ],
+      "exact_observed_work_and_tuples": true
+    },
+    {
+      "campaign": "quick-pairs",
+      "group": "activity-liquid-512-w1",
+      "control": "epoch",
+      "candidate": "activity",
+      "retention_percent": 99.41633139906764,
+      "control_elapsed_ms": [
+        2083.717258,
+        1740.861843
+      ],
+      "candidate_elapsed_ms": [
+        1979.408223,
+        1841.673758
+      ],
+      "exact_observed_work_and_tuples": true
+    },
+    {
+      "campaign": "quick-pairs",
+      "group": "activity-liquid-512-w4",
+      "control": "epoch",
+      "candidate": "activity",
+      "retention_percent": 119.62887712980925,
+      "control_elapsed_ms": [
+        581.126009,
+        851.269355
+      ],
+      "candidate_elapsed_ms": [
+        553.827881,
+        603.043503
+      ],
+      "exact_observed_work_and_tuples": true
+    },
+    {
+      "campaign": "quick-pairs",
+      "group": "activity-growth-512-w1",
+      "control": "epoch",
+      "candidate": "activity",
+      "retention_percent": 88.36548607020113,
+      "control_elapsed_ms": [
+        1218.138636,
+        1612.126866
+      ],
+      "candidate_elapsed_ms": [
+        1457.933988,
+        1701.717005
+      ],
+      "exact_observed_work_and_tuples": true
+    },
+    {
+      "campaign": "quick-pairs",
+      "group": "activity-growth-512-w4",
+      "control": "epoch",
+      "candidate": "activity",
+      "retention_percent": 114.08016323648634,
+      "control_elapsed_ms": [
+        714.954845,
+        534.311582
+      ],
+      "candidate_elapsed_ms": [
+        579.250516,
+        498.915953
+      ],
+      "exact_observed_work_and_tuples": true
+    },
+    {
+      "campaign": "pinned-activity-pairs",
+      "group": "heavy_growth",
+      "control": "epoch",
+      "candidate": "activity",
+      "retention_percent": 118.32487677806198,
+      "control_elapsed_ms": [
+        1418.226595,
+        1325.935235,
+        1172.268625,
+        1446.77543
+      ],
+      "candidate_elapsed_ms": [
+        1064.11698,
+        1115.216546,
+        1204.794666,
+        1485.034093
+      ],
+      "exact_observed_work_and_tuples": true
+    },
+    {
+      "campaign": "pinned-activity-pairs",
+      "group": "active_liquids",
+      "control": "epoch",
+      "candidate": "activity",
+      "retention_percent": 104.76333843154849,
+      "control_elapsed_ms": [
+        1972.465788,
+        1914.70533,
+        2164.604712,
+        2567.469766
+      ],
+      "candidate_elapsed_ms": [
+        1992.816959,
+        1935.447085,
+        1948.139515,
+        2291.10593
+      ],
+      "exact_observed_work_and_tuples": true
+    }
+  ],
+  "raw_files": [
+    {
+      "path": "quick-pairs.json.gz",
+      "compressed_sha256": "e0a537b20fa89c18fc9d31a9ba50289b52725c3888716dd3b9f90813cb5eb267",
+      "original_sha256": "6f3661bdb18bd7a89f4632e523c8226cc083b763aba08caee765137eda1e8a04"
+    },
+    {
+      "path": "pinned-activity-pairs.json.gz",
+      "compressed_sha256": "2ca00481318cc5bebe92d41511fc3830d656c301643159fadf981665db8b23d4",
+      "original_sha256": "81d74472524d8091896343bd83bbda0a9d92d28ed9a1e1d8a9769b51d2dac750"
+    }
+  ]
+}

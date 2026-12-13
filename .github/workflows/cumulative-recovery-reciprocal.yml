@@ -1,0 +1,210 @@
+name: Cumulative recovery Reciprocal source coherence
+
+# Explicit recovery-only campaign. It never publishes, merges, marks Ready or
+# changes the predecessor branch/evaluator. Exact native U/Rapier bytes stay fixed.
+on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths:
+      - '.github/cumulative-recovery-reciprocal-request.json'
+      - '.github/workflows/cumulative-recovery-reciprocal.yml'
+      - 'tools/cumulative_recovery/reciprocal_renewal.py'
+      - 'tools/cumulative_recovery/reciprocal_consumer.py'
+      - 'tools/cumulative_recovery/test_reciprocal_recovery.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cumulative-recovery-reciprocal-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  PYTHONUTF8: '1'
+
+jobs:
+  linux:
+    name: Current-source Linux helper and original Workbench consumers
+    runs-on: ubuntu-24.04
+    # Original consumer per-case allowances are retained; actual runs are usually
+    # much shorter. 45m build + 35m native + 150m consumers + 40m acquisition.
+    timeout-minutes: 270
+    outputs:
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check unchanged apparatus and separately registered recovery custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/guards
+          python3 -m unittest discover -s tools/cumulative_recovery -p 'test_reciprocal_recovery.py' -v > evidence/guards/recovery.log 2>&1
+          python3 -m unittest discover -s tools/material_convergence -p 'test_reciprocal_renewal.py' -v > evidence/guards/original-renewal.log 2>&1
+          python3 tools/ci/check_ci_provider_policy.py > evidence/guards/provider.json
+      - name: Build the unchanged generator and every original native target
+        timeout-minutes: 50
+        run: python3 tools/cumulative_recovery/reciprocal_renewal.py build --source-sha "$GITHUB_SHA" --platform linux --compiler /usr/bin/g++-13 --output build/reciprocal-linux
+      - name: Execute and independently verify actual Linux native contracts
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          python3 tools/cumulative_recovery/reciprocal_renewal.py execute --source-sha "$GITHUB_SHA" --bundle build/reciprocal-linux --output evidence/reciprocal-linux
+          python3 tools/cumulative_recovery/reciprocal_renewal.py verify --source-sha "$GITHUB_SHA" --bundle build/reciprocal-linux --execution evidence/reciprocal-linux --output evidence/reciprocal-linux-review.json
+      - name: Materialize the unchanged selected native and Rapier libraries
+        timeout-minutes: 15
+        run: |
+          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output evidence/linux-lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      - name: Prepare the pinned engine and hosted compatibility display
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          Path('evidence/linux-engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PY
+      - name: Execute unchanged native consumers and every original graphical recipe
+        timeout-minutes: 150
+        run: |
+          xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/cumulative_recovery/reciprocal_consumer.py \
+            --source-sha "$GITHUB_SHA" --bundle build/reciprocal-linux --execution evidence/reciprocal-linux \
+            --godot "$GODOT_BIN" --output evidence/reciprocal-linux-consumer
+      - name: Retain original Linux producer, execution, consumer and failures
+        if: always()
+        id: artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-recovery-reciprocal-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/reciprocal-linux/
+            evidence/
+            !evidence/reciprocal-linux-consumer/source-stage/**
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-build:
+    name: Current-source pinned Windows helper and all native test binaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    outputs:
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire and verify the unchanged pinned Windows compiler
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --max-time 600 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum -c --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+      - name: Build the existing CLI and all eight native contracts
+        timeout-minutes: 50
+        run: |
+          python3 tools/cumulative_recovery/reciprocal_renewal.py build --source-sha "$GITHUB_SHA" --platform windows \
+            --compiler "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" \
+            --toolchain-archive "$RUNNER_TEMP/llvm-mingw.tar.xz" --output build/reciprocal-windows
+      - name: Retain exact Windows producer bytes and full custody
+        if: always()
+        id: artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-recovery-reciprocal-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/reciprocal-windows/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+  windows:
+    name: Actual Windows helper contracts and original Workbench consumers
+    needs: windows-build
+    runs-on: windows-2022
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve source line endings and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.artifact_id }}
+          merge-multiple: true
+          path: build/reciprocal-windows
+      - name: Execute every native contract and repeated CLI on actual Windows
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          python tools/cumulative_recovery/reciprocal_renewal.py execute --source-sha "$GITHUB_SHA" --bundle build/reciprocal-windows --output evidence/reciprocal-windows
+          python tools/cumulative_recovery/reciprocal_renewal.py verify --source-sha "$GITHUB_SHA" --bundle build/reciprocal-windows --execution evidence/reciprocal-windows --output evidence/reciprocal-windows-review.json
+      - name: Materialize the unchanged selected native and Rapier libraries
+        timeout-minutes: 15
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output evidence/windows-lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Prepare the independently pinned official Windows engine
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          Path('evidence/windows-engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PY
+      - name: Execute unchanged real Windows graphical generation and persistence
+        timeout-minutes: 150
+        run: |
+          python tools/cumulative_recovery/reciprocal_consumer.py \
+            --source-sha "$GITHUB_SHA" --bundle build/reciprocal-windows --execution evidence/reciprocal-windows \
+            --godot "$GODOT_BIN" --output evidence/reciprocal-windows-consumer
+      - name: Retain original Windows executions, graphics, native planes and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-recovery-reciprocal-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/reciprocal-windows-consumer/source-stage/**
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

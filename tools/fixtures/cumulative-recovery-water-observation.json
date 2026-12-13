@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand.cumulative-recovery.water-observation-request.v1",
+  "scope": "Same-job original and observed complete Windows Water case",
+  "product_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "preserve_original_workloads_and_deadlines": true,
+  "process_tree_observer": "Common to both arms; explicit CPU and working-set limitations",
+  "callback_observer": "Observed arm only; inclusive wall intervals",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false
+}

@@ -1,0 +1,415 @@
+{
+  "schema": "cybersand.acid-deadline-causal-readback.v1",
+  "control_source": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+  "current_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+  "compiler_scope": "GCC14.2 diagnostic, not production GCC13.3 qualification or timing comparison",
+  "production_changed": false,
+  "candidate_ablation": "Diagnostic-only removal of if(acid_pending) schedule_next_lane(2U,191U);",
+  "processes": {
+    "control": {
+      "role": "control",
+      "command": [
+        "/workspace/scratch/b768da0f1685/native-evidence/final-T-readback/acid-causal-probe-002/control/acid-probe",
+        "react_acid",
+        "512",
+        "1",
+        "0",
+        "256",
+        "--diag",
+        "--hash",
+        "--hash-trace",
+        "/workspace/scratch/b768da0f1685/native-evidence/final-T-readback/acid-causal-probe-002/control/trace.txt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 6.3525853190003545,
+      "binary_sha256": "45b229a20a6fa96a306fa6267d1b9bda94ccfd4edb84aca23c3b65f1b6cda74f"
+    },
+    "current": {
+      "role": "current",
+      "command": [
+        "/workspace/scratch/b768da0f1685/native-evidence/final-T-readback/acid-causal-probe-002/current/acid-probe",
+        "react_acid",
+        "512",
+        "1",
+        "0",
+        "256",
+        "--diag",
+        "--hash",
+        "--hash-trace",
+        "/workspace/scratch/b768da0f1685/native-evidence/final-T-readback/acid-causal-probe-002/current/trace.txt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 5.046409638000114,
+      "binary_sha256": "eab827ff27c8f54e1db4aceafdd870a127135f767d35221587b2cde19104b851"
+    },
+    "without_acid_deadline": {
+      "role": "without_acid_deadline",
+      "command": [
+        "/workspace/scratch/b768da0f1685/native-evidence/final-T-readback/acid-causal-probe-002/without_acid_deadline/acid-probe",
+        "react_acid",
+        "512",
+        "1",
+        "0",
+        "256",
+        "--diag",
+        "--hash",
+        "--hash-trace",
+        "/workspace/scratch/b768da0f1685/native-evidence/final-T-readback/acid-causal-probe-002/without_acid_deadline/trace.txt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 5.242543489999662,
+      "binary_sha256": "08896a321a8c5be344dea10f3df12d218466976b687af17d7c1dfec9ef526038"
+    }
+  },
+  "snapshots": [
+    {
+      "tick": 9,
+      "stored_cell_bytes": 8,
+      "temperature_bytes": 2,
+      "cells": 262144,
+      "all_cell_temperature_bytes_equal": true,
+      "cell_sha256": "07839000d44052a973fd49053cef2d5bca8bd95e797292abc676d015bda0d841",
+      "changed_blocks": 0,
+      "changed_fields_counts": {},
+      "first_changes": [],
+      "ablated_blocks_exact": true
+    },
+    {
+      "tick": 10,
+      "stored_cell_bytes": 8,
+      "temperature_bytes": 2,
+      "cells": 262144,
+      "all_cell_temperature_bytes_equal": true,
+      "cell_sha256": "14070c607122484c78757907096261d2f70599ce22d79e4c7e3479812c0ba202",
+      "changed_blocks": 37,
+      "changed_fields_counts": {
+        "earliest_interaction_tick": 32,
+        "next_interaction_tick": 12
+      },
+      "first_changes": [
+        {
+          "chunk_block": [
+            "3",
+            "1",
+            "0"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "11"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "1",
+            "1"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "11"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "1",
+            "2"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "11"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "1",
+            "3"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "11"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "1",
+            "4"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "11"
+            }
+          }
+        }
+      ],
+      "ablated_blocks_exact": true
+    },
+    {
+      "tick": 64,
+      "stored_cell_bytes": 8,
+      "temperature_bytes": 2,
+      "cells": 262144,
+      "all_cell_temperature_bytes_equal": true,
+      "cell_sha256": "664187d0829c4b5844354135641dcdb65f9c64ad3f821e09c69c8e065cf3c7a2",
+      "changed_blocks": 67,
+      "changed_fields_counts": {
+        "next_interaction_tick": 15,
+        "earliest_interaction_tick": 64
+      },
+      "first_changes": [
+        {
+          "chunk_block": [
+            "3",
+            "2",
+            "0"
+          ],
+          "delta": {
+            "next_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            },
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "2",
+            "1"
+          ],
+          "delta": {
+            "next_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            },
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "2",
+            "2"
+          ],
+          "delta": {
+            "next_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            },
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "2",
+            "3"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "3",
+            "2",
+            "4"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "65"
+            }
+          }
+        }
+      ],
+      "ablated_blocks_exact": true
+    },
+    {
+      "tick": 256,
+      "stored_cell_bytes": 8,
+      "temperature_bytes": 2,
+      "cells": 262144,
+      "all_cell_temperature_bytes_equal": true,
+      "cell_sha256": "87a8dcf91196468ad879b172122b83362b2f4b566b17942659c7730c6f06b00a",
+      "changed_blocks": 88,
+      "changed_fields_counts": {
+        "next_interaction_tick": 22,
+        "earliest_interaction_tick": 80
+      },
+      "first_changes": [
+        {
+          "chunk_block": [
+            "0",
+            "2",
+            "2"
+          ],
+          "delta": {
+            "next_interaction_tick": {
+              "control": "0",
+              "current": "257"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "0",
+            "2",
+            "7"
+          ],
+          "delta": {
+            "next_interaction_tick": {
+              "control": "0",
+              "current": "257"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "0",
+            "2",
+            "11"
+          ],
+          "delta": {
+            "next_interaction_tick": {
+              "control": "0",
+              "current": "258"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "1",
+            "2",
+            "0"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "257"
+            }
+          }
+        },
+        {
+          "chunk_block": [
+            "1",
+            "2",
+            "1"
+          ],
+          "delta": {
+            "earliest_interaction_tick": {
+              "control": "0",
+              "current": "257"
+            }
+          }
+        }
+      ],
+      "ablated_blocks_exact": true
+    }
+  ],
+  "literal_comparison_status": "FAIL retained",
+  "interpretation": "Stored cells and temperatures match at sampled frontiers; inherited future interaction deadline semantics cause original literal hash divergence. This does not authorize changing the literal contract or removing Acid wake scheduling.",
+  "first_trace_difference_tick": 10,
+  "ablated_all_256_trace_rows_equal": true,
+  "principal_independent_readback": {
+    "schema": "cybersand.cumulative-admission.principal-acid-readback.v1",
+    "scope": "Independent original file readback of matched diagnostic; unchanged original literal acceptance still FAIL. No production change authorized.",
+    "rows": [
+      {
+        "tick": 9,
+        "captured_cells": 262144,
+        "bytes_per_cell_with_temperature": 10,
+        "control_current_cells_exact": true,
+        "all_three_cells_exact": true,
+        "cells_sha256": {
+          "control": "07839000d44052a973fd49053cef2d5bca8bd95e797292abc676d015bda0d841",
+          "current": "07839000d44052a973fd49053cef2d5bca8bd95e797292abc676d015bda0d841",
+          "without_acid_deadline": "07839000d44052a973fd49053cef2d5bca8bd95e797292abc676d015bda0d841"
+        },
+        "control_current_blocks_exact": true,
+        "diagnostic_ablation_blocks_exact": true
+      },
+      {
+        "tick": 10,
+        "captured_cells": 262144,
+        "bytes_per_cell_with_temperature": 10,
+        "control_current_cells_exact": true,
+        "all_three_cells_exact": true,
+        "cells_sha256": {
+          "control": "14070c607122484c78757907096261d2f70599ce22d79e4c7e3479812c0ba202",
+          "current": "14070c607122484c78757907096261d2f70599ce22d79e4c7e3479812c0ba202",
+          "without_acid_deadline": "14070c607122484c78757907096261d2f70599ce22d79e4c7e3479812c0ba202"
+        },
+        "control_current_blocks_exact": false,
+        "diagnostic_ablation_blocks_exact": true
+      },
+      {
+        "tick": 64,
+        "captured_cells": 262144,
+        "bytes_per_cell_with_temperature": 10,
+        "control_current_cells_exact": true,
+        "all_three_cells_exact": true,
+        "cells_sha256": {
+          "control": "664187d0829c4b5844354135641dcdb65f9c64ad3f821e09c69c8e065cf3c7a2",
+          "current": "664187d0829c4b5844354135641dcdb65f9c64ad3f821e09c69c8e065cf3c7a2",
+          "without_acid_deadline": "664187d0829c4b5844354135641dcdb65f9c64ad3f821e09c69c8e065cf3c7a2"
+        },
+        "control_current_blocks_exact": false,
+        "diagnostic_ablation_blocks_exact": true
+      },
+      {
+        "tick": 256,
+        "captured_cells": 262144,
+        "bytes_per_cell_with_temperature": 10,
+        "control_current_cells_exact": true,
+        "all_three_cells_exact": true,
+        "cells_sha256": {
+          "control": "87a8dcf91196468ad879b172122b83362b2f4b566b17942659c7730c6f06b00a",
+          "current": "87a8dcf91196468ad879b172122b83362b2f4b566b17942659c7730c6f06b00a",
+          "without_acid_deadline": "87a8dcf91196468ad879b172122b83362b2f4b566b17942659c7730c6f06b00a"
+        },
+        "control_current_blocks_exact": false,
+        "diagnostic_ablation_blocks_exact": true
+      }
+    ],
+    "diagnostic_ablation_full_trace_exact": true,
+    "all_natural_zero_exit": true
+  },
+  "original_comparison": {
+    "run_id": 47319070974,
+    "job_id": 144993549496,
+    "artifact_id": 15832267600,
+    "artifact_sha256": "e881d80aac30184728b09f03897e7a8a9ec931f7553ddbac8053dfda0001f8db",
+    "status": "FAIL",
+    "matched_timing_groups": 56,
+    "total_timing_groups": 64,
+    "matched_trace_witnesses": 28,
+    "total_trace_witnesses": 32,
+    "all_failed_workloads": "react_acid",
+    "first_divergence_tick": 10,
+    "prior_cumulative_failure_documentation": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-review.md"
+  }
+}

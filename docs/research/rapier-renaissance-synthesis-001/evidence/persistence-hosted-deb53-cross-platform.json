@@ -1,0 +1,1511 @@
+{
+  "artifacts": {
+    "windows": {
+      "archive_sha256": "f29e43a726bccb74fd339380f33ac0c84b3f434bf358add5fed7a10bec2ac6a4",
+      "artifact_id": 15438646803,
+      "run_id": 46544437263
+    }
+  },
+  "cross_platform_traces": [
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w1-control",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w1-capture",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w1-restore",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w1-repeat",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w1-fresh",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 1.0728836059570312e-06,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 1.0728836059570312e-06,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w1-control",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 1.0728836059570312e-06,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 1.0728836059570312e-06,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w1-capture",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 1.0728836059570312e-06,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 1.0728836059570312e-06,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w1-capture_twice",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "rest-w1-restore",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "rest-w1-repeat",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "rest-w1-fresh",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w1-control",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w1-capture",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w1-restore",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w1-repeat",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w1-fresh",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w4-control",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w4-capture",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w4-restore",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w4-repeat",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "moving-w4-fresh",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 1.0728836059570312e-06,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 1.0728836059570312e-06,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w4-control",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 1.0728836059570312e-06,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 1.0728836059570312e-06,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w4-capture",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 1.0728836059570312e-06,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 1.0728836059570312e-06,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w4-capture_twice",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "rest-w4-restore",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "rest-w4-repeat",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "rest-w4-fresh",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w4-control",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w4-capture",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w4-restore",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w4-repeat",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": true,
+      "first_body_difference": null,
+      "first_native_difference": null,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "geometry-w4-fresh",
+      "native_hash_equal": true,
+      "sleep_equal": true
+    }
+  ],
+  "interpretation": "Each platform independently preserves capture neutrality and reconstruction/refusal semantics. Cross-platform body/native bit identity is observed only where listed and is not a general coupled-physics lockstep contract. Native worker-count parity is checked separately. No new runtime was executed.",
+  "limits": [
+    "This reviews first published source deb53e5, not the later workshop checkpoint.",
+    "The older runner only gated script/parse diagnostics; this review independently rejects ordinary ERROR/FATAL diagnostics in all68 retained child logs and finds none.",
+    "No cross-platform bitwise coupled-physics guarantee follows: six rest/control/capture trajectories differ.",
+    "Windows Server2022 hosted execution is not owner Windows11 physical evaluation; actual browser execution is absent.",
+    "Inactive-platform library paths in source hashes identify pointer files, not executed binaries."
+  ],
+  "platforms": {
+    "linux": {
+      "adversarial": [
+        {
+          "completed_checks": 51,
+          "ids": [
+            "bounded fixture arguments",
+            "real CyberSand native/Rapier host available",
+            "save-compatible live Physics Pit",
+            "production CYSD1 export",
+            "capture retains completed response at matching owner boundary",
+            "repeated capture preserves first response",
+            "capture does not apply response early",
+            "stale retained response refused for world_id",
+            "stale retained response refused for generation",
+            "stale retained response refused for bridge_id",
+            "stale retained response refused for physics_step",
+            "stale retained response refused for tick",
+            "matching response consumed once",
+            "consumed response cannot replay",
+            "unknown format version refused",
+            "unknown format version preserves live state",
+            "unknown format version preserves retained response",
+            "interrupted/truncated file refused",
+            "interrupted/truncated file preserves live state",
+            "interrupted/truncated file preserves retained response",
+            "checksum mismatch refused",
+            "checksum mismatch preserves live state",
+            "checksum mismatch preserves retained response",
+            "trailing data refused",
+            "trailing data preserves live state",
+            "trailing data preserves retained response",
+            "native validation negative control has valid checksum",
+            "reserved material identity refused",
+            "reserved material identity preserves live state",
+            "reserved material identity preserves retained response",
+            "unsupported body count refused",
+            "unsupported body count preserves live state",
+            "nonfinite body state refused",
+            "nonfinite body state preserves live state",
+            "invalid sleep type refused",
+            "invalid sleep type preserves live state",
+            "body graph outside supported scene refused",
+            "body graph outside supported scene preserves live state",
+            "body outside supported bounds refused",
+            "body outside supported bounds preserves live state",
+            "required backend unavailable refused",
+            "required backend unavailable preserves live state",
+            "required backend unavailable preserves retained response",
+            "replacement retires retained response",
+            "Wave refusal control is enabled",
+            "unsupported Wave continuation refused",
+            "Wave refusal preserves live state",
+            "scene teardown completed"
+          ],
+          "name": "moving-w1-adversarial",
+          "serialized_checks": 48
+        },
+        {
+          "completed_checks": 51,
+          "ids": [
+            "bounded fixture arguments",
+            "real CyberSand native/Rapier host available",
+            "save-compatible live Physics Pit",
+            "production CYSD1 export",
+            "capture retains completed response at matching owner boundary",
+            "repeated capture preserves first response",
+            "capture does not apply response early",
+            "stale retained response refused for world_id",
+            "stale retained response refused for generation",
+            "stale retained response refused for bridge_id",
+            "stale retained response refused for physics_step",
+            "stale retained response refused for tick",
+            "matching response consumed once",
+            "consumed response cannot replay",
+            "unknown format version refused",
+            "unknown format version preserves live state",
+            "unknown format version preserves retained response",
+            "interrupted/truncated file refused",
+            "interrupted/truncated file preserves live state",
+            "interrupted/truncated file preserves retained response",
+            "checksum mismatch refused",
+            "checksum mismatch preserves live state",
+            "checksum mismatch preserves retained response",
+            "trailing data refused",
+            "trailing data preserves live state",
+            "trailing data preserves retained response",
+            "native validation negative control has valid checksum",
+            "reserved material identity refused",
+            "reserved material identity preserves live state",
+            "reserved material identity preserves retained response",
+            "unsupported body count refused",
+            "unsupported body count preserves live state",
+            "nonfinite body state refused",
+            "nonfinite body state preserves live state",
+            "invalid sleep type refused",
+            "invalid sleep type preserves live state",
+            "body graph outside supported scene refused",
+            "body graph outside supported scene preserves live state",
+            "body outside supported bounds refused",
+            "body outside supported bounds preserves live state",
+            "required backend unavailable refused",
+            "required backend unavailable preserves live state",
+            "required backend unavailable preserves retained response",
+            "replacement retires retained response",
+            "Wave refusal control is enabled",
+            "unsupported Wave continuation refused",
+            "Wave refusal preserves live state",
+            "scene teardown completed"
+          ],
+          "name": "moving-w4-adversarial",
+          "serialized_checks": 48
+        }
+      ],
+      "capture_checks": [
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "moving",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture_twice",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "geometry",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "moving",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 4
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 4
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture_twice",
+          "sleep_equal": true,
+          "workers": 4
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "geometry",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 4
+        }
+      ],
+      "custody_clean_end": true,
+      "custody_clean_start": true,
+      "file_sha256": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d",
+        "godot/scripts/demo_save_codec.gd": "0f47752549ba84447e4168fcb6ae4ec4d7ba852a3c603cbc9d4bb92f92703047",
+        "godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+        "godot/scripts/web_demo_controller.gd": "2e244b711e3efb735184a797fa0e035a8671f72549db7d955d25a8ba4b216776",
+        "godot/tests/test_rapier_synthesis_reconstruction.gd": "c6f66ed042c0f63fb4d8f9ec5e00f6c236785dd3cfedf71295f658a52c099a59",
+        "tools/rapier_synthesis/run_reconstruction.py": "3e1cbea749e30c61a0c5016534cf5531961541597728175ce872643eec69770e"
+      },
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "head_unchanged": true,
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "median_usec": {
+        "capture_usec": 34962.5,
+        "last_restore_usec": 53022.0,
+        "teardown_usec": 17377.5
+      },
+      "passed": 34,
+      "process_receipt": {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "/home/runner/work/cybersand/cybersand/tools/rapier_synthesis/run_reconstruction.py",
+          "--godot",
+          "/home/runner/work/_temp/rapier-synthesis-godot/Godot_v4.7-stable_linux.x86_64",
+          "--out",
+          "/home/runner/work/cybersand/cybersand/build/rapier-synthesis/qualification/reconstruction"
+        ],
+        "diagnostics": [],
+        "joined": true,
+        "label": "reconstruction",
+        "log_sha256": "f99efc1366460f8f5dc7c1930bc1586e2c637eddad00fac0b942b64adea24e9b",
+        "marker_present": true,
+        "pid": 2552,
+        "returncode": 0,
+        "seconds": 103.272613127,
+        "status": "pass",
+        "timeout_seconds": 1800
+      },
+      "processes": 34,
+      "qualification_complete": true,
+      "runtime_unchanged": true,
+      "source_commit": "deb53e5ed02b1ef84f311dc3ce89256fbe72519e",
+      "source_unchanged": true,
+      "strict_retrospective_diagnostics": [],
+      "summary_sha256": "b18010c2e48627660c176b308a950edfcd7cc544e8d6c4cb922e7a0a0866993a",
+      "worker_pairs": [
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "control"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "capture"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "restore"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "repeat"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "fresh"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "control"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "capture"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "capture_twice"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "restore"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "repeat"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "fresh"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "control"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "capture"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "restore"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "repeat"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "fresh"
+        }
+      ]
+    },
+    "windows": {
+      "adversarial": [
+        {
+          "completed_checks": 51,
+          "ids": [
+            "bounded fixture arguments",
+            "real CyberSand native/Rapier host available",
+            "save-compatible live Physics Pit",
+            "production CYSD1 export",
+            "capture retains completed response at matching owner boundary",
+            "repeated capture preserves first response",
+            "capture does not apply response early",
+            "stale retained response refused for world_id",
+            "stale retained response refused for generation",
+            "stale retained response refused for bridge_id",
+            "stale retained response refused for physics_step",
+            "stale retained response refused for tick",
+            "matching response consumed once",
+            "consumed response cannot replay",
+            "unknown format version refused",
+            "unknown format version preserves live state",
+            "unknown format version preserves retained response",
+            "interrupted/truncated file refused",
+            "interrupted/truncated file preserves live state",
+            "interrupted/truncated file preserves retained response",
+            "checksum mismatch refused",
+            "checksum mismatch preserves live state",
+            "checksum mismatch preserves retained response",
+            "trailing data refused",
+            "trailing data preserves live state",
+            "trailing data preserves retained response",
+            "native validation negative control has valid checksum",
+            "reserved material identity refused",
+            "reserved material identity preserves live state",
+            "reserved material identity preserves retained response",
+            "unsupported body count refused",
+            "unsupported body count preserves live state",
+            "nonfinite body state refused",
+            "nonfinite body state preserves live state",
+            "invalid sleep type refused",
+            "invalid sleep type preserves live state",
+            "body graph outside supported scene refused",
+            "body graph outside supported scene preserves live state",
+            "body outside supported bounds refused",
+            "body outside supported bounds preserves live state",
+            "required backend unavailable refused",
+            "required backend unavailable preserves live state",
+            "required backend unavailable preserves retained response",
+            "replacement retires retained response",
+            "Wave refusal control is enabled",
+            "unsupported Wave continuation refused",
+            "Wave refusal preserves live state",
+            "scene teardown completed"
+          ],
+          "name": "moving-w1-adversarial",
+          "serialized_checks": 48
+        },
+        {
+          "completed_checks": 51,
+          "ids": [
+            "bounded fixture arguments",
+            "real CyberSand native/Rapier host available",
+            "save-compatible live Physics Pit",
+            "production CYSD1 export",
+            "capture retains completed response at matching owner boundary",
+            "repeated capture preserves first response",
+            "capture does not apply response early",
+            "stale retained response refused for world_id",
+            "stale retained response refused for generation",
+            "stale retained response refused for bridge_id",
+            "stale retained response refused for physics_step",
+            "stale retained response refused for tick",
+            "matching response consumed once",
+            "consumed response cannot replay",
+            "unknown format version refused",
+            "unknown format version preserves live state",
+            "unknown format version preserves retained response",
+            "interrupted/truncated file refused",
+            "interrupted/truncated file preserves live state",
+            "interrupted/truncated file preserves retained response",
+            "checksum mismatch refused",
+            "checksum mismatch preserves live state",
+            "checksum mismatch preserves retained response",
+            "trailing data refused",
+            "trailing data preserves live state",
+            "trailing data preserves retained response",
+            "native validation negative control has valid checksum",
+            "reserved material identity refused",
+            "reserved material identity preserves live state",
+            "reserved material identity preserves retained response",
+            "unsupported body count refused",
+            "unsupported body count preserves live state",
+            "nonfinite body state refused",
+            "nonfinite body state preserves live state",
+            "invalid sleep type refused",
+            "invalid sleep type preserves live state",
+            "body graph outside supported scene refused",
+            "body graph outside supported scene preserves live state",
+            "body outside supported bounds refused",
+            "body outside supported bounds preserves live state",
+            "required backend unavailable refused",
+            "required backend unavailable preserves live state",
+            "required backend unavailable preserves retained response",
+            "replacement retires retained response",
+            "Wave refusal control is enabled",
+            "unsupported Wave continuation refused",
+            "Wave refusal preserves live state",
+            "scene teardown completed"
+          ],
+          "name": "moving-w4-adversarial",
+          "serialized_checks": 48
+        }
+      ],
+      "capture_checks": [
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "moving",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture_twice",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "geometry",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 1
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "moving",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 4
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 4
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "rest",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture_twice",
+          "sleep_equal": true,
+          "workers": 4
+        },
+        {
+          "available": true,
+          "body_bits_equal": true,
+          "capture_transparency_qualified": true,
+          "case": "geometry",
+          "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock",
+          "left": "control",
+          "max_body_component_delta": {
+            "basis_xx": 0.0,
+            "basis_xy": 0.0,
+            "basis_yx": 0.0,
+            "basis_yy": 0.0,
+            "omega": 0.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "native_hash_equal_after_mask_rebuild": true,
+          "native_physical_hash_equal": false,
+          "right": "capture",
+          "sleep_equal": true,
+          "workers": 4
+        }
+      ],
+      "custody_clean_end": true,
+      "custody_clean_start": true,
+      "file_sha256": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "28bf0db68a0bbb89d394525604dff05abfdaa5dec2cc328d25afabad12084fdd",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "585cf8178b49a2c467ed77f728cf2bdb0b29704e1e4476a2f78b9c78e41f8197",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "godot/scripts/demo_save_codec.gd": "0f47752549ba84447e4168fcb6ae4ec4d7ba852a3c603cbc9d4bb92f92703047",
+        "godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+        "godot/scripts/web_demo_controller.gd": "2e244b711e3efb735184a797fa0e035a8671f72549db7d955d25a8ba4b216776",
+        "godot/tests/test_rapier_synthesis_reconstruction.gd": "c6f66ed042c0f63fb4d8f9ec5e00f6c236785dd3cfedf71295f658a52c099a59",
+        "tools/rapier_synthesis/run_reconstruction.py": "3e1cbea749e30c61a0c5016534cf5531961541597728175ce872643eec69770e"
+      },
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "head_unchanged": true,
+      "host": "Windows-2022Server-10.0.20348-SP0",
+      "median_usec": {
+        "capture_usec": 28116.0,
+        "last_restore_usec": 52210.5,
+        "teardown_usec": 16504.0
+      },
+      "passed": 34,
+      "process_receipt": {
+        "command": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "D:\\a\\cybersand\\cybersand\\tools\\rapier_synthesis\\run_reconstruction.py",
+          "--godot",
+          "D:\\a\\_temp\\rapier-synthesis-godot\\Godot_v4.7-stable_win64_console.exe",
+          "--out",
+          "D:\\a\\cybersand\\cybersand\\build\\rapier-synthesis\\qualification\\reconstruction"
+        ],
+        "diagnostics": [],
+        "joined": true,
+        "label": "reconstruction",
+        "log_sha256": "58d2094e8e493f5ca6646805a035f00e9c491ffe08d4e70c6b23eacb64653d0c",
+        "marker_present": true,
+        "pid": 1676,
+        "returncode": 0,
+        "seconds": 130.79700000000003,
+        "status": "pass",
+        "timeout_seconds": 1800
+      },
+      "processes": 34,
+      "qualification_complete": true,
+      "runtime_unchanged": true,
+      "source_commit": "deb53e5ed02b1ef84f311dc3ce89256fbe72519e",
+      "source_unchanged": true,
+      "strict_retrospective_diagnostics": [],
+      "summary_sha256": "4884972e5d104e1e93deafc82e10d0880e62e298a8fd5a7261a7d935188cee2f",
+      "worker_pairs": [
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "control"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "capture"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "restore"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "repeat"
+        },
+        {
+          "case": "moving",
+          "identical": true,
+          "mode": "fresh"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "control"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "capture"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "capture_twice"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "restore"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "repeat"
+        },
+        {
+          "case": "rest",
+          "identical": true,
+          "mode": "fresh"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "control"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "capture"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "restore"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "repeat"
+        },
+        {
+          "case": "geometry",
+          "identical": true,
+          "mode": "fresh"
+        }
+      ]
+    }
+  },
+  "refusal_checks_identical": true,
+  "reviewed_source": "deb53e5ed02b1ef84f311dc3ce89256fbe72519e",
+  "schema": "rapier-synthesis-hosted-reconstruction-cross-platform-review-v1",
+  "script_inputs_identical": true
+}

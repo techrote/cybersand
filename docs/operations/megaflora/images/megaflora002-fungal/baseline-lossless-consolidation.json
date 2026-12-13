@@ -1,0 +1,397 @@
+{
+  "kind": "Lossless native P6-to-PNG consolidation; exact original PPM bytes reconstructable",
+  "records": [
+    {
+      "ppm": "fungal-180-tick0000.ppm",
+      "ppm_sha256": "73fa4555384db5a064fcccbbf183509964391d765d2ef88f9d29869c4421a7e9",
+      "ppm_bytes": 786447,
+      "png": "fungal-180-tick0000.png",
+      "png_sha256": "d9e5fdee099e156865b14b4d77c3473442fbb805b74d6774a7b9ada5d147ec36",
+      "png_bytes": 1949,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-180-tick128.ppm",
+      "ppm_sha256": "99f0f9150df3dc2b631956656706b13e4cf0d73727e6901cb20cd372f9135564",
+      "ppm_bytes": 786447,
+      "png": "fungal-180-tick128.png",
+      "png_sha256": "e9445d9620b62c1ddbb9f4246a8a16c80b953c2076df6e958bd3a8bcac02c72d",
+      "png_bytes": 7435,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-180-tick1536.ppm",
+      "ppm_sha256": "f2b9f48acf56438b7779cd02e8bf1b7e96cadb7e16d524dbb364fbfeafbd47e2",
+      "ppm_bytes": 786447,
+      "png": "fungal-180-tick1536.png",
+      "png_sha256": "1d230bde5a94bd124cb0bfd06cfc2171b3694731a0644e94a4f2526845341880",
+      "png_bytes": 15173,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-180-tick512.ppm",
+      "ppm_sha256": "f2b9f48acf56438b7779cd02e8bf1b7e96cadb7e16d524dbb364fbfeafbd47e2",
+      "ppm_bytes": 786447,
+      "png": "fungal-180-tick512.png",
+      "png_sha256": "1d230bde5a94bd124cb0bfd06cfc2171b3694731a0644e94a4f2526845341880",
+      "png_bytes": 15173,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-181-tick0000.ppm",
+      "ppm_sha256": "f9562c74008602f9e65b71104fcf71efa5e59f5610edb39a6c7fc4f53c0e1cd1",
+      "ppm_bytes": 786447,
+      "png": "fungal-181-tick0000.png",
+      "png_sha256": "992d67a37e23714307760d84048f59c939acc5c94e14b78e360e8b44aa14998f",
+      "png_bytes": 1947,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-181-tick128.ppm",
+      "ppm_sha256": "b25927386695960aac75b262fb5af14e7efac1914fb1bf883c1de9379f733a24",
+      "ppm_bytes": 786447,
+      "png": "fungal-181-tick128.png",
+      "png_sha256": "e839edf9079de6d7128b39580f338055674d09ff56e3aa0866d9b3f2421c5beb",
+      "png_bytes": 3248,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-181-tick1536.ppm",
+      "ppm_sha256": "2f0d0c178fb4c859f68dffbdfcb57c4b94baee699a109663c78caeb94c9df4b5",
+      "ppm_bytes": 786447,
+      "png": "fungal-181-tick1536.png",
+      "png_sha256": "1cb3f5e98561c10e974f1805641e37b5c35a32bd4f3f1f722e1fd7a5c66735c2",
+      "png_bytes": 3320,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-181-tick512.ppm",
+      "ppm_sha256": "2f0d0c178fb4c859f68dffbdfcb57c4b94baee699a109663c78caeb94c9df4b5",
+      "ppm_bytes": 786447,
+      "png": "fungal-181-tick512.png",
+      "png_sha256": "1cb3f5e98561c10e974f1805641e37b5c35a32bd4f3f1f722e1fd7a5c66735c2",
+      "png_bytes": 3320,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-182-tick0000.ppm",
+      "ppm_sha256": "42bc3ecb10e6e8f0cd497d5c05ff35eba984daa6986017b5e9623f7acc60f9eb",
+      "ppm_bytes": 786447,
+      "png": "fungal-182-tick0000.png",
+      "png_sha256": "3db17c111e7bb250164d2312c5cf86aa0513b0c09756edb46fe214236f170f0b",
+      "png_bytes": 1948,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-182-tick128.ppm",
+      "ppm_sha256": "69e049755e994a980160ba0434aaa1c3054fbb97dd675e5c706aab8067e7f771",
+      "ppm_bytes": 786447,
+      "png": "fungal-182-tick128.png",
+      "png_sha256": "c6cc09025cae00ce7aa362a1cc48eb85f673afb9c638937ab454b04ee2d0ea8c",
+      "png_bytes": 3904,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-182-tick1536.ppm",
+      "ppm_sha256": "dce1c9842e287e4d05c35bf694c1a31904633178eeb303afdc6b44d662b0eda0",
+      "ppm_bytes": 786447,
+      "png": "fungal-182-tick1536.png",
+      "png_sha256": "09e8ebe596a7a766ba542dfca2145707ee6b83bc3eea3aaa385feb4380b3acaa",
+      "png_bytes": 4205,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-182-tick512.ppm",
+      "ppm_sha256": "dce1c9842e287e4d05c35bf694c1a31904633178eeb303afdc6b44d662b0eda0",
+      "ppm_bytes": 786447,
+      "png": "fungal-182-tick512.png",
+      "png_sha256": "09e8ebe596a7a766ba542dfca2145707ee6b83bc3eea3aaa385feb4380b3acaa",
+      "png_bytes": 4205,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-183-tick0000.ppm",
+      "ppm_sha256": "376553a21ca327176f56e01f5b00b17d631a32e2cd4c5da2dedf2499c4448d61",
+      "ppm_bytes": 786447,
+      "png": "fungal-183-tick0000.png",
+      "png_sha256": "f68a90b3647933703a6cbe6895ed15d8747d889cb5629dc494bbaf7e1d3aa952",
+      "png_bytes": 1948,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-183-tick128.ppm",
+      "ppm_sha256": "d5a74bd2a65d29743b51959c481a31a7ae5ed7692b17b410fe15a35bb8230031",
+      "ppm_bytes": 786447,
+      "png": "fungal-183-tick128.png",
+      "png_sha256": "79af887f013cc0387390e99c2542f3d889dbf9fd11c60ade6b0fea168fee7b3c",
+      "png_bytes": 3390,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-183-tick1536.ppm",
+      "ppm_sha256": "ee95e66dbeecf13a73c2806ed9e319253e866df160e77722347c977b0ccce66f",
+      "ppm_bytes": 786447,
+      "png": "fungal-183-tick1536.png",
+      "png_sha256": "bec2b6de6f2afda150bc3e011c7dace642f60f01f7314ee2b1756a60fc4a5177",
+      "png_bytes": 3848,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-183-tick512.ppm",
+      "ppm_sha256": "ee95e66dbeecf13a73c2806ed9e319253e866df160e77722347c977b0ccce66f",
+      "ppm_bytes": 786447,
+      "png": "fungal-183-tick512.png",
+      "png_sha256": "bec2b6de6f2afda150bc3e011c7dace642f60f01f7314ee2b1756a60fc4a5177",
+      "png_bytes": 3848,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-184-tick0000.ppm",
+      "ppm_sha256": "fb7e19254cfb163b755a1e7fb87a54b7cce77db03301c8aa7b67a8a6eb7f70dd",
+      "ppm_bytes": 786447,
+      "png": "fungal-184-tick0000.png",
+      "png_sha256": "3e7d3915833f0297ce455dbfe3cf30ddaf8a0ca7556810f8c6a9e9d8cd86a038",
+      "png_bytes": 1948,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-184-tick128.ppm",
+      "ppm_sha256": "06e237bc6fd0aa2e2f8564ff6821356fbc17ef98a562e9b19e77f8dec477fa1d",
+      "ppm_bytes": 786447,
+      "png": "fungal-184-tick128.png",
+      "png_sha256": "fb6ead5946200ed499889e07401377672802f554cf8141b79f41049a7fe723ea",
+      "png_bytes": 3358,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-184-tick1536.ppm",
+      "ppm_sha256": "4db5e7278b0ef7b958d116ce1e6dc00b3b868c992e9686407b73eb10cdab6870",
+      "ppm_bytes": 786447,
+      "png": "fungal-184-tick1536.png",
+      "png_sha256": "a66f77e0b7de3da56bfd6c6b8fd30a7762d5cf3556acacc19cdb706b622c89f0",
+      "png_bytes": 3531,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-184-tick512.ppm",
+      "ppm_sha256": "4db5e7278b0ef7b958d116ce1e6dc00b3b868c992e9686407b73eb10cdab6870",
+      "ppm_bytes": 786447,
+      "png": "fungal-184-tick512.png",
+      "png_sha256": "a66f77e0b7de3da56bfd6c6b8fd30a7762d5cf3556acacc19cdb706b622c89f0",
+      "png_bytes": 3531,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-185-tick0000.ppm",
+      "ppm_sha256": "a675568a08cb5365a6e7a4762b3fc8be9a0b96345f369a44523c0bfd6dad406b",
+      "ppm_bytes": 786447,
+      "png": "fungal-185-tick0000.png",
+      "png_sha256": "67ad635a91d960d0c1deab0b63b647596a68be7fac490477126d746c84b1aad2",
+      "png_bytes": 1948,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-185-tick128.ppm",
+      "ppm_sha256": "02d778abf89bac5b5e12b3a93572ab46c231158e0ddd8a79a7a1f6dbe319ce18",
+      "ppm_bytes": 786447,
+      "png": "fungal-185-tick128.png",
+      "png_sha256": "1a511aa237092bee7fdd1673bae29de477cc8b7ef50521ae4d9bfaecbc5e0b46",
+      "png_bytes": 2904,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-185-tick1536.ppm",
+      "ppm_sha256": "285adac92cde27a8c7aac293192436d413682516a6974bc8fe4b54b3ec23e107",
+      "ppm_bytes": 786447,
+      "png": "fungal-185-tick1536.png",
+      "png_sha256": "e018732c4d7867729a5a51bb31166fe651208c2fb945409eb878a1c86b853e4b",
+      "png_bytes": 3421,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-185-tick512.ppm",
+      "ppm_sha256": "285adac92cde27a8c7aac293192436d413682516a6974bc8fe4b54b3ec23e107",
+      "ppm_bytes": 786447,
+      "png": "fungal-185-tick512.png",
+      "png_sha256": "e018732c4d7867729a5a51bb31166fe651208c2fb945409eb878a1c86b853e4b",
+      "png_bytes": 3421,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-tower-refed.ppm",
+      "ppm_sha256": "cac9e05ca7f75608a77ca3732d4b2828a58e7d8fbf0220831857bf83a43bec0c",
+      "ppm_bytes": 786447,
+      "png": "fungal-tower-refed.png",
+      "png_sha256": "cad8a2a67fc774c8e8eaabf513291ff6d5858c80b05ddc85db4925fb56c4d1ae",
+      "png_bytes": 2507,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "fungal-tower-severed.ppm",
+      "ppm_sha256": "d10361fea61d4c3dacf92b768a1304d7d74d45c8fc3623898da460571fded8c3",
+      "ppm_bytes": 786447,
+      "png": "fungal-tower-severed.png",
+      "png_sha256": "2f27dd1ebb68a46fd87e536ce0bfede1a5d634c4cd6a8d5905c8ccefcb0f6a69",
+      "png_bytes": 2452,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "myco-soil-2048.ppm",
+      "ppm_sha256": "c6414ab31cf268b52d5b03ddbf78e63171916bbee975902338a1a82591915abb",
+      "ppm_bytes": 6291473,
+      "png": "myco-soil-2048.png",
+      "png_sha256": "bf70365fef3b50032d7e9d254831508b9a811ffa673e0a8984fed3e40dba8fd9",
+      "png_bytes": 53271,
+      "size": [
+        2048,
+        1024
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    },
+    {
+      "ppm": "myco-soil-512.ppm",
+      "ppm_sha256": "2333ecc3e3d3757c909b2e29f3c76fc15fbf781bf4d3b3c2657298b87dcb8a61",
+      "ppm_bytes": 786447,
+      "png": "myco-soil-512.png",
+      "png_sha256": "87f7571657a367c53b7958db4cd1a5d1905f6aebeb1871a61f7e1fdc926db1e4",
+      "png_bytes": 8215,
+      "size": [
+        512,
+        512
+      ],
+      "pixel_bytes_verified": true,
+      "native_ppm_reconstruction_verified": true
+    }
+  ]
+}

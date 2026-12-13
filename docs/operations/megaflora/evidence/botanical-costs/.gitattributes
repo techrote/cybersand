@@ -1,0 +1,2 @@
+# Preserve evidence and derived-table bytes exactly, including CSV CRLF.
+** -text

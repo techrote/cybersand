@@ -1,0 +1,183 @@
+{
+  "schema": "cybersand.material-closure.reviewed-tree-publication.v1",
+  "reason": "The direct Git CLI has no write credential. Connected GitHub Git-data API reproduces exact reviewed blob/tree objects and ordered parents; API commit metadata gives distinct commit identities. Local executions retain their original source attribution; hosted qualification must use hosted commit identities.",
+  "principal_remote_lease_before": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "principal_hosted_checkpoint": "bc6d54d53ad0aac84703a9832010fd785217addc",
+  "receipts": [
+    {
+      "local_commit": "2bc45da0826e4551f2f4a52138a3009ae4f54fd9",
+      "hosted_commit": "3cfcec592f15f4e5a9ec49462803e41a72fd53d7",
+      "tree": "ca08b14d8b59bde38d5862066f0100742c8d5e16",
+      "parents": [
+        "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+      ]
+    },
+    {
+      "local_commit": "db3abacf1ec66e77310b5999f922016a53be2240",
+      "hosted_commit": "835bc5af211ad5cfab24d4c7188425769b1dc59f",
+      "tree": "a5052c903720fe1214a95392067359e90488b4dd",
+      "parents": [
+        "ba8df97caebeb1701ebdbc3814bbdfb201f3eeec"
+      ]
+    },
+    {
+      "local_commit": "063d6b98e7bf852bb4d04ff4314b272a2c47a876",
+      "hosted_commit": "be0953dcd338847537ec6d1b40394bac76e9bf0a",
+      "tree": "941250f09615661ee76fc29216f7e13f9c11327c",
+      "parents": [
+        "3cfcec592f15f4e5a9ec49462803e41a72fd53d7",
+        "835bc5af211ad5cfab24d4c7188425769b1dc59f"
+      ]
+    },
+    {
+      "local_commit": "6d5c81f704fbcfb728532b714007ab24950e7054",
+      "hosted_commit": "bc6d54d53ad0aac84703a9832010fd785217addc",
+      "tree": "d244478d2bad3780f6eecf01e6587e53a8c41702",
+      "parents": [
+        "be0953dcd338847537ec6d1b40394bac76e9bf0a"
+      ]
+    },
+    {
+      "local_commit": "179bfeb8958bc257d151f72f0c99b2a5c7bea9bf",
+      "hosted_commit": "c23eb1a36b07d58171ba1178a1620bdde726dc30",
+      "tree": "9926c2351ac0d3a3aeae06fb6c8c11b805898954",
+      "parents": [
+        "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+      ]
+    },
+    {
+      "local_commit": "935850ef18ad2220a23abb7fd7dad9bea5faa0f1",
+      "hosted_commit": "e9758030b8b4fd55a7663c53536974bd256ba56e",
+      "tree": "e93123718fdbf91fa353643ec33fc24c18eb883a",
+      "parents": [
+        "c23eb1a36b07d58171ba1178a1620bdde726dc30"
+      ]
+    },
+    {
+      "local_commit": "fb1e3c854f07d25eeb6307fdc8b3ae17153968e1",
+      "hosted_commit": "9b9d20e226cf349c34f2c134e1e8f4c8f82bc300",
+      "tree": "65c7a7b398adb2e099994d764a1937605a82e778",
+      "parents": [
+        "835bc5af211ad5cfab24d4c7188425769b1dc59f"
+      ]
+    },
+    {
+      "local_commit": "ccd063643e22bdf6c9581ff87cd664f197b74437",
+      "hosted_commit": "db89828c63a7578e90e67304b51ae7c1cb77e6b6",
+      "tree": "d3488fb7b23c284dcfbedba2cceac5a226fa01bb",
+      "parents": [
+        "9b9d20e226cf349c34f2c134e1e8f4c8f82bc300"
+      ]
+    },
+    {
+      "local_commit": "170abe7347db5950f24de9b6bcf64909689bd2e0",
+      "hosted_commit": "3ab635366e1e099d57df549c374749785af8d8f3",
+      "tree": "34fba7f2b1bd21e8813b4ed97594cf024225aa11",
+      "parents": [
+        "b75dfced6705b7db602bc5cd18392c8f8ecaf74f"
+      ]
+    },
+    {
+      "local_commit": "aafe1f606475595643dfd59b786fa85f0198373d",
+      "hosted_commit": "80efc7269373e1f4a9da2b5bb6c1f64accc975c0",
+      "tree": "2df3f93e00afd631f1bd92a2ccb2d9b7adaac457",
+      "parents": [
+        "bc6d54d53ad0aac84703a9832010fd785217addc",
+        "e9758030b8b4fd55a7663c53536974bd256ba56e"
+      ]
+    },
+    {
+      "local_commit": "d01c986bc2c6b79249b220d8efbbd21379970d47",
+      "hosted_commit": "9cf5ee721eed9b11c58a087daf84e4fd889f1472",
+      "tree": "3ab394c4624bc03caf0424a6a81b58f7407cc50a",
+      "parents": [
+        "80efc7269373e1f4a9da2b5bb6c1f64accc975c0",
+        "9b9d20e226cf349c34f2c134e1e8f4c8f82bc300"
+      ]
+    },
+    {
+      "local_commit": "10dd672534f293716c0b7f3dc39ae89c298f4b49",
+      "hosted_commit": "862bff1ee0f3e8aee2ceac16659c3d8ec801e8e8",
+      "tree": "f929698efae23853ba333cd7c01c2603fcd201f4",
+      "parents": [
+        "9cf5ee721eed9b11c58a087daf84e4fd889f1472",
+        "db89828c63a7578e90e67304b51ae7c1cb77e6b6"
+      ]
+    },
+    {
+      "local_commit": "229f85517bcb98d2cd5ca499f1028cbfbe0f8c0f",
+      "hosted_commit": "8920faca35ae43f4832651672abe2d97c63e2ff7",
+      "tree": "89442faf0a811f61091a85a8960ef5649839eca7",
+      "parents": [
+        "862bff1ee0f3e8aee2ceac16659c3d8ec801e8e8"
+      ]
+    }
+  ],
+  "native_experiment": {
+    "local_commit": "d7907dc86aa9834582ce571802403bf552f96bea",
+    "hosted_commit": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+    "tree": "c690e8667b27a50f8904c6e77215a1154f7e8827",
+    "parents": [
+      "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+    ]
+  },
+  "local_commit_objects": [
+    {
+      "sha": "2bc45da0826e4551f2f4a52138a3009ae4f54fd9",
+      "raw_commit_base64": "dHJlZSBjYTA4YjE0ZDhiNTliZGUzOGQ1ODYyMDY2ZjAxMDA3NDJjOGQ1ZTE2CnBhcmVudCA2NTcxZTc5Y2ZhOWZmOWVmNWYzY2FkOWJjZGEyMWI3YWEyOGYzMThiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4MzYzNyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODM2MzcgKzAwMDAKCmZpeChtYXRlcmlhbHMpOiBwcmVzZXJ2ZSBjb21wbGV0ZSBhZG1pc3Npb24gaGlzdG9yeSBhbmQgdmFsaWRhdGUgcHJvdmVuYW5jZSBiZWZvcmUgcHVzaAo="
+    },
+    {
+      "sha": "db3abacf1ec66e77310b5999f922016a53be2240",
+      "raw_commit_base64": "dHJlZSBhNTA1MmM5MDM3MjBmZTEyMTRhOTUzOTIwNjczNTllOTA0ODhiNGRkCnBhcmVudCBiYThkZjk3Y2FlYmViMTcwMWViZGJjMzgxNGJiZGZiMjAxZjNlZWVjCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4MzU2NCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODM1NjQgKzAwMDAKCmZpeChtYXRlcmlhbHMpOiBpbnRlZ3JhdGUgY2Fub25pY2FsIGFyY2hpdmUtc291cmNlIGNoZWNrcyBhbmQgY29tcGxldGUgY29uc3VtZXIgcmVwbGF5Cg=="
+    },
+    {
+      "sha": "063d6b98e7bf852bb4d04ff4314b272a2c47a876",
+      "raw_commit_base64": "dHJlZSA5NDEyNTBmMDk2MTU2NjFlZTc2ZmMyOTIxNmY3ZTEzZjljMTEzMjdjCnBhcmVudCAyYmM0NWRhMDgyNmU0NTUxZjJmNGE1MjEzOGEzMDA5YWU0ZjU0ZmQ5CnBhcmVudCBkYjNhYmFjZjFlYzY2ZTc3MzEwYjU5OTlmOTIyMDE2YTUzYmUyMjQwCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4MzYzNyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODM2MzcgKzAwMDAKCm1lcmdlOiByZXRhaW4gcXVhbGlmaWVkIG1hdGVyaWFsIGRvY3VtZW50YXRpb24gYW5kIHJldmlld2VkIGFyY2hpdmUtc291cmNlIGNvcnJlY3Rpb24K"
+    },
+    {
+      "sha": "6d5c81f704fbcfb728532b714007ab24950e7054",
+      "raw_commit_base64": "dHJlZSBkMjQ0NDc4ZDJiYWQzNzgwZjZlZWNmMDFlNjU4N2U1M2E4YzQxNzAyCnBhcmVudCAwNjNkNmI5OGU3YmY4NTJiYjRkMDRmZjQzMTRiMjcyYTJjNDdhODc2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4Mzc0NCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODM3NDQgKzAwMDAKCmNpKG1hdGVyaWFscyk6IHJlcXVpcmUgY29tcGxldGUgYWN0dWFsLWFyY2hpdmUgY29uc3VtZXIgdmVyaWZpY2F0aW9uCg=="
+    },
+    {
+      "sha": "179bfeb8958bc257d151f72f0c99b2a5c7bea9bf",
+      "raw_commit_base64": "dHJlZSA5OTI2YzIzNTFhYzBkM2EzYWVhZTA2ZmI2YzhjMTFiODA1ODk4OTU0CnBhcmVudCA2NTcxZTc5Y2ZhOWZmOWVmNWYzY2FkOWJjZGEyMWI3YWEyOGYzMThiCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NDU1MCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODQ1NTAgKzAwMDAKClByZXNlcnZlIGJvdGFuaWNhbCBmYWlsdXJlcyBhbmQgYWRkIHNvdXJjZS1ib3VuZCBzY2llbnRpZmljIHN1cHBsZW1lbnRzCg=="
+    },
+    {
+      "sha": "935850ef18ad2220a23abb7fd7dad9bea5faa0f1",
+      "raw_commit_base64": "dHJlZSBlOTMxMjM3MThmZGJmOTFmYTM1MzY0M2VjMzNmYzI0YzE4ZWI4ODNhCnBhcmVudCAxNzliZmViODk1OGJjMjU3ZDE1MWY3MmYwYzk5YjJhNWM3YmVhOWJmCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTAxMyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODUwMTMgKzAwMDAKCkF1dGhlbnRpY2F0ZSBjb21wbGV0ZSBzY2llbnRpZmljIGN1c3RvZHkgYW5kIHJldGFpbiBpbnRlcnJ1cHRlZCB0aW1pbmcgYXR0ZW1wdAo="
+    },
+    {
+      "sha": "fb1e3c854f07d25eeb6307fdc8b3ae17153968e1",
+      "raw_commit_base64": "dHJlZSA2NWM3YTdiMzk4YWRiMmUwOTk5OTRkNzY0YTE5Mzc2MDVhODJlNzc4CnBhcmVudCBkYjNhYmFjZjFlYzY2ZTc3MzEwYjU5OTlmOTIyMDE2YTUzYmUyMjQwCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTEyNiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODUxMjYgKzAwMDAKCmZlYXQobWF0ZXJpYWxzKTogZGVyaXZlIHNlYWxlZCBvcmRpbmFyeSBldmFsdWF0b3IgYmVzaWRlIGVuZ2luZWVyaW5nIGRlbGl2ZXJ5Cg=="
+    },
+    {
+      "sha": "ccd063643e22bdf6c9581ff87cd664f197b74437",
+      "raw_commit_base64": "dHJlZSBkMzQ4OGZiN2IyM2MyODRkY2ZiZWRiYTJjY2VhYzVhMjI2ZmEwMWJiCnBhcmVudCBmYjFlM2M4NTRmMDdkMjVlZWI2MzA3ZmRjOGIzYWUxNzE1Mzk2OGUxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTM0OSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODUzNDkgKzAwMDAKCmRvY3MobWF0ZXJpYWxzKTogcmV0YWluIG9wdGlvbmFsIHJlY2lwcm9jYWwgZ2VuZXJhdG9yIGRlbGl2ZXJ5IGxpbWl0YXRpb24K"
+    },
+    {
+      "sha": "170abe7347db5950f24de9b6bcf64909689bd2e0",
+      "raw_commit_base64": "dHJlZSAzNGZiYTdmMmIxYmQyMWU4ODEzYjRlZDk3NTk0Y2YwMjQyMjVhYTExCnBhcmVudCAxM2VkMTE0ODZjN2I4ZmVlMzgzMTBlMWM5MWI3MTEyODZjNDI1NGE2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTU1MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODU1NTMgKzAwMDAKCmNpKG1hdGVyaWFscyk6IHByZXJlZ2lzdGVyIGZvdXIgc2VxdWVudGlhbCBvcmlnaW5hbC1BTUQgaG9zdCBzY3JlZW5zCg=="
+    },
+    {
+      "sha": "aafe1f606475595643dfd59b786fa85f0198373d",
+      "raw_commit_base64": "dHJlZSAyZGYzZjkzZTAwYWZkNjMxZjFiZDkyYTJjY2IyZDliN2FkYWFjNDU3CnBhcmVudCBiYzZkNTRkNTNhZDBhYWM4NDcwM2E5ODMyMDEwZmQ3ODUyMTdhZGRjCnBhcmVudCBlOTc1ODAzMGI4YjRmZDU1YTc2NjNjNTM1MzY5NzRiZDI1NmJhNTZlCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTM1NyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODUzNTcgKzAwMDAKCm1lcmdlOiByZXRhaW4gb3JpZ2luYWwgYm90YW5pY2FsIHJlcXVpcmVtZW50cyBhbmQgYWRkIGluZGVwZW5kZW50IHNjaWVudGlmaWMgd2l0bmVzc2VzCg=="
+    },
+    {
+      "sha": "d01c986bc2c6b79249b220d8efbbd21379970d47",
+      "raw_commit_base64": "dHJlZSAzYWIzOTRjNDYyNGJjMDNjYWYwNDI0YTZhODFiNThmNzQwN2NjNTBhCnBhcmVudCBhYWZlMWY2MDY0NzU1OTU2NDNkZmQ1OWI3ODZmYTg1ZjAxOTgzNzNkCnBhcmVudCA5YjlkMjBlMjI2Y2YzNDljMzRmMmMxMzRlMWU4ZjRjOGY4MmJjMzAwCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTM1NyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODUzNTcgKzAwMDAKCm1lcmdlOiBkZXJpdmUgY29tcGFjdCBldmFsdWF0b3Igd2l0aG91dCBjaGFuZ2luZyBjb21wbGV0ZSBlbmdpbmVlcmluZyBkZWxpdmVyeQo="
+    },
+    {
+      "sha": "10dd672534f293716c0b7f3dc39ae89c298f4b49",
+      "raw_commit_base64": "dHJlZSBmOTI5Njk4ZWZhZTIzODUzYmEzMzNjZDdjMDFjMjYwM2ZjZDIwMWY0CnBhcmVudCBkMDFjOTg2YmMyYzZiNzkyNDliMjIwZDhlZmJiZDIxMzc5OTcwZDQ3CnBhcmVudCBkYjg5ODI4YzYzYTc1NzhlOTBlNjczMDRiNTFhZTdjMWNiNzdlNmI2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTUyOSArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODU1MjkgKzAwMDAKCm1lcmdlOiBkb2N1bWVudCByZXRhaW5lZCBvcHRpb25hbCBnZW5lcmF0b3IgbGltaXRhdGlvbiB3aXRob3V0IGNoYW5naW5nIHNvdXJjZSBjdXN0b2R5Cg=="
+    },
+    {
+      "sha": "229f85517bcb98d2cd5ca499f1028cbfbe0f8c0f",
+      "raw_commit_base64": "dHJlZSA4OTQ0MmZhZjBhODExZjYxMDkxYTg1YTg5NjBlZjU2NDk4MzllY2E3CnBhcmVudCAxMGRkNjcyNTM0ZjI5MzcxNmMwYjdmM2RjMzlhZTg5YzI5OGY0YjQ5CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4NTg3OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODU4NzggKzAwMDAKCmNpKG1hdGVyaWFscyk6IHF1YWxpZnkgZXhhY3Qtc291cmNlIHNjaWVuY2UgYW5kIGJvdGggYWRkaXRpdmUgV2luZG93cyBjb25zdW1lcnMK"
+    }
+  ],
+  "runtime_publication_performed": false,
+  "physical_owner_acceptance": false,
+  "mapping_scope": "Published reviewed input checkpoints before the final campaign freeze; later evidence records final merge/source identities. Native experiment remains separately identified and unselected.",
+  "prepared_integrated_checkpoint": "8920faca35ae43f4832651672abe2d97c63e2ff7",
+  "final_source_custody": "The enclosing committed request triggers a fresh full source-bound campaign. Its actual hosted commit/tree and final execution receipts are recorded externally after freeze; local metadata mappings never transfer execution results."
+}

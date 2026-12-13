@@ -1,0 +1,10 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+WOODY_NATIVE_STARTS_INPUTS {"policy":[1279479895,1,1,-1385079340,1547554935,611172007,603684110,1702614382,-971379773,164497153,393880957,-916984583,236535308,-1469995742,-1872556933,-874594444,-256120878,1089473224,-744476782,16,3,1,0,8,2,0,12,2,0,16,2,0,20,2,0,21,2,0,24,2,0,30,2,0,32,2,0,33,2,0,36,2,0,135,2,0,142,2,0,144,2,0,149,2,0,161,2,0,0,0],"provider_sha256":"4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e","setup_sha256":"d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"}
+WOODY_NATIVE_START {"descriptor_material":186,"id":"megaflora002-redwood-forest","legacy_brush":2,"legacy_material":2,"rectangles":64,"validation_error":""}
+WOODY_NATIVE_START {"descriptor_material":186,"id":"megaflora002-tree-sanctuary","legacy_brush":2,"legacy_material":2,"rectangles":16,"validation_error":""}
+WOODY_NATIVE_START {"descriptor_material":167,"id":"megaflora002-temperate-woodland","legacy_brush":2,"legacy_material":2,"rectangles":39,"validation_error":""}
+WOODY_NATIVE_START {"descriptor_material":187,"id":"megaflora002-tropical-megaforest","legacy_brush":2,"legacy_material":2,"rectangles":76,"validation_error":""}
+WOODY_NATIVE_STARTS_RESULT {"checks":42,"failures":[],"ok":true}

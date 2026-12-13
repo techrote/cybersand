@@ -1,0 +1,57 @@
+{
+  "actionlint": "PASS",
+  "actual_checkout": {
+    "parents": [
+      "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "162fec06b38c161f2645dc31ca45386136eaed99"
+    ],
+    "sha": "42d42abffb20321db063167fbd540e921e49dc41",
+    "tree": "98973bcd22b8abd58798eea7e881eaaaaaa5293e"
+  },
+  "capacity_controls": 10,
+  "compiler_apparatus_controls": 14,
+  "conclusion": "PASS",
+  "dependency_pin_step": "SKIPPED by original condition; not counted as execution",
+  "inventory_artifact": {
+    "artifact_bytes": 41474,
+    "artifact_id": 15832011832,
+    "artifact_sha256": "19bb64eae9c293291c5d9beadb23c62e9e87e1f341c7e1743434113c6a3e930a"
+  },
+  "job_id": 144993567414,
+  "literal_hosted_provider_policy": "PASS",
+  "material_source_test_seconds": 1020.712,
+  "material_source_tests": 405,
+  "original_job_log_sha256": "cbe89c5e1d527492ebcdf438d1c06c326e0323aeea624191be325b158592354c",
+  "parity": {
+    "artifact_id": 15834940440,
+    "artifact_sha256": "8753beb083909b1492f42e78961044226e89c960bdd84422d055ea9aaac60928",
+    "godot_executed": false,
+    "metadata": {
+      "coverage_records": 10,
+      "descriptor_fields_per_slot": 15,
+      "granular_support_ids": 13,
+      "hard_surface_ids": 138,
+      "material_slots": 198,
+      "memberships": 33,
+      "pair_rules": 56,
+      "semantic_families": 7,
+      "specialized_mechanisms": 19,
+      "tuning_passes": 2,
+      "valid_ids": 197
+    },
+    "physics_qualification": false,
+    "report_sha256": "21e1d128285b44d401d6f9089600f9390bf7435fd68c5d43373608642ca94832",
+    "report_source_commit": "0fd4af5987e77db4da3e37c757cf2c0917ae9e15",
+    "report_source_scope": "Retained catalogue baseline, not current checkout identity. Actual checkout/tree is authenticated separately above.",
+    "status": "PASS",
+    "world_executed": false
+  },
+  "run_attempt": 1,
+  "run_id": 47319076314,
+  "scheduling_controls": 14,
+  "schema": "cybersand.cumulative-admission.frozen-T-docs-readback.v1",
+  "scope": "Complete original documentation/source/policy population on the frozen T tree; does not replace native or graphical execution.",
+  "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+  "tree": "98973bcd22b8abd58798eea7e881eaaaaaa5293e",
+  "workflow_inventory": 194
+}

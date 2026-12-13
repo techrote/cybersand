@@ -1,0 +1,1326 @@
+{
+  "actual_peak_active_jobs": 1,
+  "collector_reducer_sha256": "185d9f8d5deda207a00bae3452d1a48909a14a28393de5a6602fc306ad13399c",
+  "event_to_last_job_seconds": 440.0,
+  "experiment_unweighted_runner_minutes": 7.233333333333333,
+  "limits": [
+    "Three observations per arm on one worker per platform; fresh working trees do not reset shared OS/page/network caches.",
+    "Both workers changed fetched-ref identities between arms; all trials retain the same frozen HEAD tree and complete HEAD object inventory.",
+    "Full and sparse provider mechanisms use different fetch filters and can change remote pack work.",
+    "Point-in-time memory snapshots are not peak memory or an OOM exclusion proof.",
+    "No game runtime, graphical case or independent behavioral coverage reducer was executed by this input-preparation experiment.",
+    "Provider group intervals derive from original decoded Actions logs and use the shared millisecond timing reducer; original timestamps remain retained."
+  ],
+  "observed_validated_preparation_difference": {
+    "ubuntu-24.04": {
+      "full_median_seconds": 27.902223,
+      "interpretation": "Observed same-worker medians, not an isolated causal effect or routine workflow saving",
+      "median_reduction_percent": 1.6758772231158823,
+      "median_reduction_seconds": 0.467607000000001,
+      "sparse_median_seconds": 27.434616
+    },
+    "windows-2022": {
+      "full_median_seconds": 39.078,
+      "interpretation": "Observed same-worker medians, not an isolated causal effect or routine workflow saving",
+      "median_reduction_percent": 3.677260862889617,
+      "median_reduction_seconds": 1.4370000000000047,
+      "sparse_median_seconds": 37.641
+    }
+  },
+  "original_metadata_sha256": {
+    "artifacts": "3d35e190e528750037c957ee9918c0899d6efb3893e1f3e03dec663e7bb4e4dd",
+    "jobs": "8a8a93a1cebc350ba4a92433c5db9fe9312d137a68b3ce18cdb29998c3ba612f",
+    "run": "7096b7b3483e8b33c224a6e64c4f170c5406258fe2b364f83123778eaee86dc4"
+  },
+  "original_workflow_conclusion": "success",
+  "performance_disposition": "PERFORMANCE HOLD: correct source-input preparation, but material ordinary-workflow benefit and full behavioral qualification are not established.",
+  "platforms": {
+    "ubuntu-24.04": {
+      "artifact": {
+        "created_at": "2026-12-03T00:14:52Z",
+        "digest": "sha256:ba33177b1f17571f13a75b8c600f3197ee26e3f18bbceb1005cf61e6a12fb5de",
+        "expires_at": "2027-03-03T00:11:52Z",
+        "id": 15670895551,
+        "name": "checkout-archive-experiment-ubuntu-24.04-47001251488-1",
+        "size_in_bytes": 167757
+      },
+      "fetched_refs_comparability": "changed-between-arms",
+      "host": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "logical_cpus": 4,
+        "name_sha256": "eaa84de2a93c37c2d0431e2cce40bc0010fdb613d59be6f1aca0fa6a9ca19405",
+        "os": "Linux"
+      },
+      "input_sha256": {
+        "trial-01.json": "85dc2969fcc1bbf6661bd6632e6e5e7f74a81e98197d380f9c25457f1f32fd1d",
+        "trial-02.json": "8f0a1800620ebf86ce2578ec2848c58f94f89925025aaa2016d96e1966e594c1",
+        "trial-03.json": "79aa84c6cf755eb52d306d3160eac4fcd4985deed77241dff7f54dc35c7d657c",
+        "trial-04.json": "92cde18697242bd3ae1d4cd146f38e4078fc6058c87a0c808969b54d29d7255f",
+        "trial-05.json": "1eb9201cc10d550ce141bf57327e0bf92c2fda68b6dbb521d87ceff94f932bf1",
+        "trial-06.json": "947f3a9e6b179003112b87ccffd367bc350c0644d9565b3da996c37c8143ce67"
+      },
+      "job": {
+        "completed_at": "2026-12-03T00:14:55Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T00:11:53Z",
+        "id": 143894189462,
+        "name": "archive checkout / ubuntu-24.04",
+        "started_at": "2026-12-03T00:11:55Z"
+      },
+      "limitations": [
+        "Checkout envelope includes step-boundary dispatch; original masked Actions group logs separately identify fetch and checkout intervals.",
+        "Fresh worktrees retain the same host OS/page/network caches; opposite platform orders reduce only some order effects.",
+        "The explicit sparse fetch filter may affect server pack work even when all historical objects are present.",
+        "Fetch-depth zero includes all branches/tags; other branch changes can alter acquisition outside the frozen HEAD ancestry.",
+        "Source controls do not replace fresh game/runtime/coverage qualification."
+      ],
+      "medians": {
+        "full": {
+          "checkout_envelope_seconds": 24.190899,
+          "compatibility_seconds": 1.367752,
+          "control_envelope_seconds": 3.052855,
+          "guard_seconds": 1.043808,
+          "plan_seconds": 0.565578,
+          "validated_preparation_seconds": 27.902223
+        },
+        "sparse": {
+          "checkout_envelope_seconds": 24.583014,
+          "compatibility_seconds": 1.367023,
+          "control_envelope_seconds": 2.684618,
+          "guard_seconds": 0.678279,
+          "plan_seconds": 0.565703,
+          "validated_preparation_seconds": 27.434616
+        }
+      },
+      "original_decoded_job_log_sha256": "e257927dc419f04841c913b4a22490765df0ee775a3e5a09a19bd56ef7c286d6",
+      "original_provider_phase_medians": {
+        "full": {
+          "object_retrieval": 22.218,
+          "working_tree_checkout": 1.709
+        },
+        "sparse": {
+          "object_retrieval": 22.869,
+          "working_tree_checkout": 1.433
+        }
+      },
+      "qualification": "input-preparation-only-not-behavioral-qualification",
+      "run_attempt": "1",
+      "run_id": "47001251488",
+      "runner_seconds": 180.0,
+      "schema": "ci-regression-checkout-comparison-v1",
+      "source": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+      "status": "complete-input-experiment",
+      "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec",
+      "trials": [
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 950,
+            "fetched_refs_sha256": "38deac085c962e302b8f0567569cb901abff8b19b371d46b84a471784c3545b6",
+            "git_directory_bytes": 1162752040,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 631453198,
+            "object_completeness_check_seconds": 0.14343,
+            "observed_partial_clone_filter": null,
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 27.604391,
+          "compatibility_seconds": 1.367843,
+          "control_envelope_seconds": 2.701308,
+          "disk_free_bytes_after_controls": 92540956672,
+          "disk_free_bytes_before_checkout": 94364131328,
+          "guard_seconds": 0.489291,
+          "host": {
+            "architecture": "x86_64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "name_sha256": "eaa84de2a93c37c2d0431e2cce40bc0010fdb613d59be6f1aca0fa6a9ca19405",
+            "os": "Linux"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 15079333888,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 15103655936,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "full",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:12:28.1681585Z",
+            "phase": "object_retrieval",
+            "seconds": 23.344,
+            "started_at": "2026-12-03T00:12:04.8240525Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:12:30.6388753Z",
+            "phase": "working_tree_checkout",
+            "seconds": 2.471,
+            "started_at": "2026-12-03T00:12:28.1683439Z"
+          },
+          "plan_seconds": 0.766134,
+          "plan_sha256": "49f90e5b70355f9e596d1f5e9c5770cbff8d069f64ce481911cb44ef695b3a58",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 1,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 30.3066
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "a9545a3fc9d69173b020bad01540a7c736fd212ffa2bc87f3badd53e3b22b161",
+            "git_directory_bytes": 1162870033,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 404731088,
+            "object_completeness_check_seconds": 0.146354,
+            "observed_partial_clone_filter": "blob:limit=1073741824",
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+            ],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 23.643794,
+          "compatibility_seconds": 1.368139,
+          "control_envelope_seconds": 2.325197,
+          "disk_free_bytes_after_controls": 92766793728,
+          "disk_free_bytes_before_checkout": 94363320320,
+          "guard_seconds": 0.314242,
+          "host": {
+            "architecture": "x86_64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "name_sha256": "eaa84de2a93c37c2d0431e2cce40bc0010fdb613d59be6f1aca0fa6a9ca19405",
+            "os": "Linux"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 15069380608,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 15073198080,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "sparse",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:12:56.6146907Z",
+            "phase": "object_retrieval",
+            "seconds": 21.923,
+            "started_at": "2026-12-03T00:12:34.6914549Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:12:58.0480918Z",
+            "phase": "working_tree_checkout",
+            "seconds": 1.433,
+            "started_at": "2026-12-03T00:12:56.6149898Z"
+          },
+          "plan_seconds": 0.565703,
+          "plan_sha256": "49f90e5b70355f9e596d1f5e9c5770cbff8d069f64ce481911cb44ef695b3a58",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 2,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 25.969346
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "a9545a3fc9d69173b020bad01540a7c736fd212ffa2bc87f3badd53e3b22b161",
+            "git_directory_bytes": 1162870033,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 404731088,
+            "object_completeness_check_seconds": 0.141456,
+            "observed_partial_clone_filter": "blob:limit=1073741824",
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+            ],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 24.764288,
+          "compatibility_seconds": 1.367023,
+          "control_envelope_seconds": 2.684618,
+          "disk_free_bytes_after_controls": 92765966336,
+          "disk_free_bytes_before_checkout": 94362497024,
+          "guard_seconds": 0.678279,
+          "host": {
+            "architecture": "x86_64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "name_sha256": "eaa84de2a93c37c2d0431e2cce40bc0010fdb613d59be6f1aca0fa6a9ca19405",
+            "os": "Linux"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14947905536,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14934233088,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "sparse",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:13:23.9481006Z",
+            "phase": "object_retrieval",
+            "seconds": 23.075,
+            "started_at": "2026-12-03T00:13:00.8727890Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:13:25.3715814Z",
+            "phase": "working_tree_checkout",
+            "seconds": 1.423,
+            "started_at": "2026-12-03T00:13:23.9483611Z"
+          },
+          "plan_seconds": 0.565135,
+          "plan_sha256": "49f90e5b70355f9e596d1f5e9c5770cbff8d069f64ce481911cb44ef695b3a58",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 3,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 27.449262
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "a9545a3fc9d69173b020bad01540a7c736fd212ffa2bc87f3badd53e3b22b161",
+            "git_directory_bytes": 1162752485,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 631453198,
+            "object_completeness_check_seconds": 0.144715,
+            "observed_partial_clone_filter": null,
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 24.190899,
+          "compatibility_seconds": 1.367752,
+          "control_envelope_seconds": 3.052855,
+          "disk_free_bytes_after_controls": 92538503168,
+          "disk_free_bytes_before_checkout": 94361669632,
+          "guard_seconds": 1.043808,
+          "host": {
+            "architecture": "x86_64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "name_sha256": "eaa84de2a93c37c2d0431e2cce40bc0010fdb613d59be6f1aca0fa6a9ca19405",
+            "os": "Linux"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14821240832,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14908166144,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "full",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:13:50.7600319Z",
+            "phase": "object_retrieval",
+            "seconds": 22.218,
+            "started_at": "2026-12-03T00:13:28.5418761Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:13:52.4688770Z",
+            "phase": "working_tree_checkout",
+            "seconds": 1.709,
+            "started_at": "2026-12-03T00:13:50.7602246Z"
+          },
+          "plan_seconds": 0.565578,
+          "plan_sha256": "49f90e5b70355f9e596d1f5e9c5770cbff8d069f64ce481911cb44ef695b3a58",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 4,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 27.244116
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "a9545a3fc9d69173b020bad01540a7c736fd212ffa2bc87f3badd53e3b22b161",
+            "git_directory_bytes": 1162752485,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 631453198,
+            "object_completeness_check_seconds": 0.144049,
+            "observed_partial_clone_filter": null,
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 24.105398,
+          "compatibility_seconds": 1.36757,
+          "control_envelope_seconds": 3.796471,
+          "disk_free_bytes_after_controls": 92537720832,
+          "disk_free_bytes_before_checkout": 94360858624,
+          "guard_seconds": 1.789003,
+          "host": {
+            "architecture": "x86_64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "name_sha256": "eaa84de2a93c37c2d0431e2cce40bc0010fdb613d59be6f1aca0fa6a9ca19405",
+            "os": "Linux"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 15119048704,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 15087341568,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "full",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:14:18.1661424Z",
+            "phase": "object_retrieval",
+            "seconds": 22.142,
+            "started_at": "2026-12-03T00:13:56.0237363Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:14:19.8630472Z",
+            "phase": "working_tree_checkout",
+            "seconds": 1.697,
+            "started_at": "2026-12-03T00:14:18.1663319Z"
+          },
+          "plan_seconds": 0.565439,
+          "plan_sha256": "49f90e5b70355f9e596d1f5e9c5770cbff8d069f64ce481911cb44ef695b3a58",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 5,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 27.902223
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "a9545a3fc9d69173b020bad01540a7c736fd212ffa2bc87f3badd53e3b22b161",
+            "git_directory_bytes": 1162870033,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 404731088,
+            "object_completeness_check_seconds": 0.144845,
+            "observed_partial_clone_filter": "blob:limit=1073741824",
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+            ],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 24.583014,
+          "compatibility_seconds": 1.36673,
+          "control_envelope_seconds": 2.851233,
+          "disk_free_bytes_after_controls": 92763557888,
+          "disk_free_bytes_before_checkout": 94360084480,
+          "guard_seconds": 0.844537,
+          "host": {
+            "architecture": "x86_64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "name_sha256": "eaa84de2a93c37c2d0431e2cce40bc0010fdb613d59be6f1aca0fa6a9ca19405",
+            "os": "Linux"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14881374208,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14928371712,
+              "MemTotal": 16464265216,
+              "SwapFree": 3221221376,
+              "SwapTotal": 3221221376
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "sparse",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:14:47.0398923Z",
+            "phase": "object_retrieval",
+            "seconds": 22.869,
+            "started_at": "2026-12-03T00:14:24.1709748Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:14:48.4803419Z",
+            "phase": "working_tree_checkout",
+            "seconds": 1.44,
+            "started_at": "2026-12-03T00:14:47.0401699Z"
+          },
+          "plan_seconds": 0.565774,
+          "plan_sha256": "49f90e5b70355f9e596d1f5e9c5770cbff8d069f64ce481911cb44ef695b3a58",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 6,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 27.434616
+        }
+      ]
+    },
+    "windows-2022": {
+      "artifact": {
+        "created_at": "2026-12-03T00:19:07Z",
+        "digest": "sha256:eef75b638fda75ddf38151062a5d6ed900d887351c2ad46478f437758d01c524",
+        "expires_at": "2027-03-03T00:11:52Z",
+        "id": 15669807498,
+        "name": "checkout-archive-experiment-windows-2022-47001251488-1",
+        "size_in_bytes": 167793
+      },
+      "fetched_refs_comparability": "changed-between-arms",
+      "host": {
+        "architecture": "AMD64",
+        "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "logical_cpus": 4,
+        "name_sha256": "ed25183b4b303edd7d549a697921ba27091587a921f8b358fe3e450244a5a1d7",
+        "os": "Windows"
+      },
+      "input_sha256": {
+        "trial-01.json": "f2a77faea8474125db4c917235cee47515302f68ff4cb92fee26c3359fb8ed45",
+        "trial-02.json": "6321fc6a53cf64d0c578fa073124d627cbfa13a64764c65d71ec20bc22046e22",
+        "trial-03.json": "79319972f0d77f7e3245a1aa7a9f0911b8863026e467d26d1bc41e42f3ef5b53",
+        "trial-04.json": "0e72c4f330c13f0af325e40758d879eea740e5d6d59881b8b6b14864edd407e1",
+        "trial-05.json": "e0da41497b4462d6d9c5f29bc0a55ed265a4bb09a85d58bbe851deeff8d84bfe",
+        "trial-06.json": "5a136e034830eb39cbfdf3526cef27735e08e41dfe6f24132549d275906d01f3"
+      },
+      "job": {
+        "completed_at": "2026-12-03T00:19:12Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T00:14:55Z",
+        "id": 143895715242,
+        "name": "archive checkout / windows-2022",
+        "started_at": "2026-12-03T00:14:58Z"
+      },
+      "limitations": [
+        "Checkout envelope includes step-boundary dispatch; original masked Actions group logs separately identify fetch and checkout intervals.",
+        "Fresh worktrees retain the same host OS/page/network caches; opposite platform orders reduce only some order effects.",
+        "The explicit sparse fetch filter may affect server pack work even when all historical objects are present.",
+        "Fetch-depth zero includes all branches/tags; other branch changes can alter acquisition outside the frozen HEAD ancestry.",
+        "Source controls do not replace fresh game/runtime/coverage qualification."
+      ],
+      "medians": {
+        "full": {
+          "checkout_envelope_seconds": 30.453,
+          "compatibility_seconds": 6.14,
+          "control_envelope_seconds": 8.5,
+          "guard_seconds": 1.032,
+          "plan_seconds": 1.032,
+          "validated_preparation_seconds": 39.078
+        },
+        "sparse": {
+          "checkout_envelope_seconds": 29.141,
+          "compatibility_seconds": 6.11,
+          "control_envelope_seconds": 8.469,
+          "guard_seconds": 1.0,
+          "plan_seconds": 1.063,
+          "validated_preparation_seconds": 37.641
+        }
+      },
+      "original_decoded_job_log_sha256": "52c46b03fc8c4e0d07e11663e768a2f41075e220651a34744ad2c2a7375e4885",
+      "original_provider_phase_medians": {
+        "full": {
+          "object_retrieval": 23.74,
+          "working_tree_checkout": 4.354
+        },
+        "sparse": {
+          "object_retrieval": 23.45,
+          "working_tree_checkout": 3.409
+        }
+      },
+      "qualification": "input-preparation-only-not-behavioral-qualification",
+      "run_attempt": "1",
+      "run_id": "47001251488",
+      "runner_seconds": 254.0,
+      "schema": "ci-regression-checkout-comparison-v1",
+      "source": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+      "status": "complete-input-experiment",
+      "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec",
+      "trials": [
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "5b216941aa66aa9b40527d04c0094df63173f8a40f09bf668a346ae00737290b",
+            "git_directory_bytes": 1162891599,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 405015468,
+            "object_completeness_check_seconds": 0.234,
+            "observed_partial_clone_filter": "blob:limit=1073741824",
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+            ],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 33.5,
+          "compatibility_seconds": 6.047,
+          "control_envelope_seconds": 8.625,
+          "disk_free_bytes_after_controls": 234481414144,
+          "disk_free_bytes_before_checkout": 236076503040,
+          "guard_seconds": 1.359,
+          "host": {
+            "architecture": "AMD64",
+            "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "logical_cpus": 4,
+            "name_sha256": "ed25183b4b303edd7d549a697921ba27091587a921f8b358fe3e450244a5a1d7",
+            "os": "Windows"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14269272064,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14416465920,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "sparse",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:15:29.4769815Z",
+            "phase": "object_retrieval",
+            "seconds": 25.142,
+            "started_at": "2026-12-03T00:15:04.3346390Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:15:33.8419589Z",
+            "phase": "working_tree_checkout",
+            "seconds": 4.333,
+            "started_at": "2026-12-03T00:15:29.5085660Z"
+          },
+          "plan_seconds": 1.094,
+          "plan_sha256": "265ed11883fcc40218ed27bde1d403ad3dfa89dbeb724aa752d7eaac4a1b7609",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 1,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 42.204
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "b5554b84675a429275a6e2791f87f189e58fcf20b4dceb5d51f075367e4e6679",
+            "git_directory_bytes": 1163055251,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 631737578,
+            "object_completeness_check_seconds": 0.219,
+            "observed_partial_clone_filter": null,
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 29.469,
+          "compatibility_seconds": 6.046,
+          "control_envelope_seconds": 8.235,
+          "disk_free_bytes_after_controls": 234254036992,
+          "disk_free_bytes_before_checkout": 236065841152,
+          "guard_seconds": 1.032,
+          "host": {
+            "architecture": "AMD64",
+            "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "logical_cpus": 4,
+            "name_sha256": "ed25183b4b303edd7d549a697921ba27091587a921f8b358fe3e450244a5a1d7",
+            "os": "Windows"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14069616640,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14326718464,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "full",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:16:09.1311093Z",
+            "phase": "object_retrieval",
+            "seconds": 22.986,
+            "started_at": "2026-12-03T00:15:46.1448832Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:16:13.4453664Z",
+            "phase": "working_tree_checkout",
+            "seconds": 4.291,
+            "started_at": "2026-12-03T00:16:09.1548325Z"
+          },
+          "plan_seconds": 1.032,
+          "plan_sha256": "265ed11883fcc40218ed27bde1d403ad3dfa89dbeb724aa752d7eaac4a1b7609",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 2,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 37.735
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "b5554b84675a429275a6e2791f87f189e58fcf20b4dceb5d51f075367e4e6679",
+            "git_directory_bytes": 1163054892,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 631737578,
+            "object_completeness_check_seconds": 0.219,
+            "observed_partial_clone_filter": null,
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 30.453,
+          "compatibility_seconds": 6.14,
+          "control_envelope_seconds": 8.594,
+          "disk_free_bytes_after_controls": 234253615104,
+          "disk_free_bytes_before_checkout": 236065402880,
+          "guard_seconds": 1.313,
+          "host": {
+            "architecture": "AMD64",
+            "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "logical_cpus": 4,
+            "name_sha256": "ed25183b4b303edd7d549a697921ba27091587a921f8b358fe3e450244a5a1d7",
+            "os": "Windows"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14058807296,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14325276672,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "full",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:16:48.4516558Z",
+            "phase": "object_retrieval",
+            "seconds": 23.74,
+            "started_at": "2026-12-03T00:16:24.7117604Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:16:52.8382558Z",
+            "phase": "working_tree_checkout",
+            "seconds": 4.361,
+            "started_at": "2026-12-03T00:16:48.4771526Z"
+          },
+          "plan_seconds": 1.016,
+          "plan_sha256": "265ed11883fcc40218ed27bde1d403ad3dfa89dbeb724aa752d7eaac4a1b7609",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 3,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 39.078
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "102b12578d32375574786da9d24365cb99f745412934811bcca13daf97daad40",
+            "git_directory_bytes": 1163283893,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 405015468,
+            "object_completeness_check_seconds": 0.219,
+            "observed_partial_clone_filter": "blob:limit=1073741824",
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+            ],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 29.141,
+          "compatibility_seconds": 6.281,
+          "control_envelope_seconds": 8.469,
+          "disk_free_bytes_after_controls": 234479722496,
+          "disk_free_bytes_before_checkout": 236064968704,
+          "guard_seconds": 1.0,
+          "host": {
+            "architecture": "AMD64",
+            "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "logical_cpus": 4,
+            "name_sha256": "ed25183b4b303edd7d549a697921ba27091587a921f8b358fe3e450244a5a1d7",
+            "os": "Windows"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14268989440,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14450737152,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "sparse",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:17:28.0042554Z",
+            "phase": "object_retrieval",
+            "seconds": 23.45,
+            "started_at": "2026-12-03T00:17:04.5544507Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:17:31.4437433Z",
+            "phase": "working_tree_checkout",
+            "seconds": 3.409,
+            "started_at": "2026-12-03T00:17:28.0349279Z"
+          },
+          "plan_seconds": 1.063,
+          "plan_sha256": "265ed11883fcc40218ed27bde1d403ad3dfa89dbeb724aa752d7eaac4a1b7609",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 4,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 37.641
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "102b12578d32375574786da9d24365cb99f745412934811bcca13daf97daad40",
+            "git_directory_bytes": 1163283893,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 405015468,
+            "object_completeness_check_seconds": 0.203,
+            "observed_partial_clone_filter": "blob:limit=1073741824",
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/home-recharge-50c6/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-50c6-complete/ambient-002-linux-50c6.zip.part-05",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-01",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-02",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-03",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-04",
+              "docs/research/ambient-002/evidence/hosted-a725-complete/ambient-002-linux-a725.zip.part-05",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-01",
+              "docs/research/ambient-002/evidence/local-83a-complete/isolated-83a3-complete.zip.part-02",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-002",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-003",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-004",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-005",
+              "docs/research/ambient-002/evidence/sustained-2eea3dbb/archive/original.zip.part-006",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-000",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-001",
+              "docs/research/ambient-002/evidence/windows-50c6-complete/archive/original.zip.part-002"
+            ],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 28.766,
+          "compatibility_seconds": 6.11,
+          "control_envelope_seconds": 8.266,
+          "disk_free_bytes_after_controls": 234479288320,
+          "disk_free_bytes_before_checkout": 236064534528,
+          "guard_seconds": 1.0,
+          "host": {
+            "architecture": "AMD64",
+            "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "logical_cpus": 4,
+            "name_sha256": "ed25183b4b303edd7d549a697921ba27091587a921f8b358fe3e450244a5a1d7",
+            "os": "Windows"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14257299456,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14441046016,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "sparse",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:18:06.1696146Z",
+            "phase": "object_retrieval",
+            "seconds": 23.261,
+            "started_at": "2026-12-03T00:17:42.9086038Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:18:09.3756084Z",
+            "phase": "working_tree_checkout",
+            "seconds": 3.186,
+            "started_at": "2026-12-03T00:18:06.1896140Z"
+          },
+          "plan_seconds": 1.031,
+          "plan_sha256": "265ed11883fcc40218ed27bde1d403ad3dfa89dbeb724aa752d7eaac4a1b7609",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 5,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 37.063
+        },
+        {
+          "case_counts": {
+            "linux": 565,
+            "windows": 533
+          },
+          "checkout": {
+            "commit": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+            "complete_retained_history": true,
+            "fetched_ref_count": 951,
+            "fetched_refs_sha256": "102b12578d32375574786da9d24365cb99f745412934811bcca13daf97daad40",
+            "git_directory_bytes": 1163165986,
+            "head_tree_manifest_sha256": "234ced02cab829ebf325cb9ab844f498f2cbcbfad9341b8089037f722aa5882a",
+            "materialized_tracked_bytes": 631737578,
+            "object_completeness_check_seconds": 0.219,
+            "observed_partial_clone_filter": null,
+            "policy_sha256": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+            "reachable_object_count": 39947,
+            "reachable_object_inventory_sha256": "dae9fa6ae95c4ee5504a889f9140fb71fc9cb2f9259ddf64f4844d64780b8633",
+            "skipped_archives": [],
+            "tracked_files": 7513,
+            "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+          },
+          "checkout_envelope_seconds": 37.922,
+          "compatibility_seconds": 6.297,
+          "control_envelope_seconds": 8.5,
+          "disk_free_bytes_after_controls": 234251935744,
+          "disk_free_bytes_before_checkout": 236063846400,
+          "guard_seconds": 1.016,
+          "host": {
+            "architecture": "AMD64",
+            "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "logical_cpus": 4,
+            "name_sha256": "ed25183b4b303edd7d549a697921ba27091587a921f8b358fe3e450244a5a1d7",
+            "os": "Windows"
+          },
+          "memory_after_checkout": {
+            "bytes": {
+              "MemAvailable": 14123413504,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "memory_after_controls": {
+            "bytes": {
+              "MemAvailable": 14399266816,
+              "MemTotal": 17174360064
+            },
+            "scope": "point-in-time-not-peak"
+          },
+          "mode": "full",
+          "original_provider_object_retrieval": {
+            "completed_at": "2026-12-03T00:18:51.9472533Z",
+            "phase": "object_retrieval",
+            "seconds": 31.244,
+            "started_at": "2026-12-03T00:18:20.7034271Z"
+          },
+          "original_provider_working_tree_checkout": {
+            "completed_at": "2026-12-03T00:18:56.3244607Z",
+            "phase": "working_tree_checkout",
+            "seconds": 4.354,
+            "started_at": "2026-12-03T00:18:51.9700207Z"
+          },
+          "plan_seconds": 1.062,
+          "plan_sha256": "265ed11883fcc40218ed27bde1d403ad3dfa89dbeb724aa752d7eaac4a1b7609",
+          "protected_input_count": 45,
+          "protected_input_sha256": "07e4347c0e0bd785c184623f31b7faccc88a3000e88ad1fbbc42241d6b3a8276",
+          "qualification": "input-preparation-only-not-behavioral-qualification",
+          "run_attempt": "1",
+          "run_id": "47001251488",
+          "schema": "ci-regression-checkout-trial-v1",
+          "sequence": 6,
+          "shard_counts": {
+            "linux": 36,
+            "windows": 34
+          },
+          "status": "passed",
+          "validated_preparation_seconds": 46.469
+        }
+      ]
+    }
+  },
+  "qualification": "input-preparation-only-not-behavioral-qualification",
+  "raw_original_run_url": "https://github.com/techrote/cybersand/actions/runs/47001251488",
+  "reduction_script_sha256": "5ba5196052b5b0f58215a8ddaadbf49bc6a69f5ad636025a25c25d5db4869659",
+  "routine_runner_minute_change": "NOT MEASURED; production checkout remains unchanged",
+  "run_attempt": 1,
+  "run_id": 47001251488,
+  "runner_seconds": 434.0,
+  "schema": "ci-renaissance-checkout-original-readback-v1",
+  "source": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+  "source_preparation_disposition": "SAFETY GO for the registered twelve-trial input-preparation experiment only",
+  "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+}

@@ -1,0 +1,239 @@
+{
+  "schema": "cybersand007.focused-windows-render-plan.reconstructed-v1",
+  "status": "not_executed",
+  "reconstruction": {
+    "from_local_plan_commit": "646a10812029eb8e9c989b7d680676327c46a7d9",
+    "same_byte_identity": false,
+    "reason": "Workspace offline; local646 plan bytes unavailable remotely. Same seven process selections and original reader/watchdog requirements reconstructed from retained task record and exact cb372 GitHub source.",
+    "source_pin_kind": "Git blob SHA1 from authenticated cb372 repository retrieval; execution independently verifies each blob and records SHA256."
+  },
+  "source_commit": "cb372da107f94e37d151ad29543889fec035fc38",
+  "source_tree": "9d606375f66f302450c3b725839c341a6dc55152",
+  "godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "compiled_source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "gui_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "graphical_driver": "opengl3_angle",
+    "rendering_method": "gl_compatibility"
+  },
+  "runtime": {
+    "native": {
+      "compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "project_path": "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "producer_run": 48140979426,
+      "artifact_id": 16206755690
+    },
+    "rapier": {
+      "compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "project_path": "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "producer_run": 46987534903,
+      "artifact_id": 15663767459
+    }
+  },
+  "frozen_reference": {
+    "source": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd",
+    "path": "godot/shaders/material_palette.gdshader",
+    "sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+    "export": "Capture git show bytes with subprocess and Path.write_bytes; no PowerShell text reencoding."
+  },
+  "source_inputs": {
+    "godot/project.godot": "3055b7976da5d9378d226805492554b75717a1a1",
+    "godot/scripts/emission_presentation_reuse.gd": "dd939a97ce55536cb75f6690195b3f7a0d5bb7a1",
+    "godot/scripts/exact_material_upload.gd": "1edb7c517ad6cb99ac9b55fc8bbdcb561b9e4932",
+    "godot/scripts/main.gd": "5dc623a3746fc2c5a8cbefb9efc687c9e53c9442",
+    "godot/scripts/material_appearance_lut.gd": "4cfc6d088773371819580b43a00061a8bdf80887",
+    "godot/scripts/palette_material_domain_certificate.gd": "39e286b1f85e94eee56388bb2e77b7fee9efd73b",
+    "godot/scripts/palette_material_domain_variant.gd": "c3b2dcf1e8dd59a4610ec58af2dbb2566b7a6bef",
+    "godot/scripts/palette_presentation_cache.gd": "163945a3c5dc1922dc8a1578927b12806ffb3823",
+    "godot/scripts/palette_shader_selector.gd": "a8596ecf5b57c33ad93cd28abaa11894349bb3b3",
+    "godot/scripts/palette_static_region_cache.gd": "fe1027b392d5d7092d0b2ff65eedf040dd368c53",
+    "godot/scripts/vapour_source_certificate.gd": "cb348d55a7186abb573026a9af735c6806ef05e2",
+    "godot/shaders/material_emission.gdshader": "46bcaf010ed394a09feb1035b4efb55419b417b8",
+    "godot/shaders/material_palette.gdshader": "2849ac5dfc753a1ea22781380859df3d719b7c1c",
+    "godot/tests/full_crossfade_reference.gd": "0472b75246ca4a34dc909d22ae4aa30114f4036e",
+    "godot/tests/hdr_framebuffer_readback.gd": "66c41424f9778766397a526d7d3596971d62e125",
+    "godot/tests/probe_foundation_palette_crossfade.gd": "986b5afe3ae6709ca532ef68e13e311db8039713",
+    "godot/tests/probe_foundation_palette_crossfade_reference.gd": "95be886938364e2a1d507d23cf6d1d5bd4d508ed",
+    "godot/tests/probe_foundation_palette_full_history.gd": "8445f1a1337455b9cf261a7abe62889608365cef",
+    "godot/tests/probe_foundation_palette_prepass.gd": "75c56323dd879712a9e6aa8984702578cdfb3841",
+    "godot/tests/probe_foundation_palette_sampling.gd": "c76101f0526b16f2e3b8356a9838913cfbe57183",
+    "godot/tests/probe_graphical_006c_emission_reuse.gd": "bfa08756a812c9c79b15f4e10de911b455a8f4c9",
+    "godot/tests/probe_palette_rgba_cache_007.gd": "51df2713550fbdb146feb6dd3bfde7fd1601952b",
+    "godot/tests/support/ci_execution_policy.json": "62adc3c50ae9284f608dde8e690228c9f0a67ac3",
+    "godot/tests/test_exact_material_upload_006c.gd": "da83a60dc511a4d38e7a8c1b6da72996a59fc272",
+    "godot/tests/test_selective_render_union_007.gd": "2dff850a39e0ac3b90091a2c3f237330829c0ad3",
+    "tools/admission_003/completion_002/qualification/isolated_cli.py": "2cbd433fd10d47b8eb61938f4188d7979e51a72c",
+    "tools/admission_003/completion_002/qualification/owner_cache_custody.py": "7b792efeee399498f25458c945fc667fa47e37b4",
+    "tools/ci/_architecture_campaign_context.py": "f789c5a0355d36ff0a60619d053c6c69647a8467",
+    "tools/ci/execution_policy.py": "6d515e4afd6b0902bd1743dcaf10c83b7c041046",
+    "tools/ci/execution_telemetry.py": "f94e96f3522dddae50ee0dd80d762774c6239728",
+    "tools/ci/godot_process_monitor.py": "3a72c6941e74b6f93bcd56bd135fc41a91a95d21",
+    "tools/ci/godot_scheduling.py": "1a9c7b699c4eb54ae38235382ff9f40e2fff7e1e",
+    "tools/ci/godot_timeout_diagnostics.py": "339e84110e282e8ef9d71780e464be5b98bf2672",
+    "tools/ci/probe_foundation_display_split.py": "52283d63e06c232ab518f16da3a2df1dab90a3d8",
+    "tools/ci/probe_foundation_full_history_visual.py": "0adda070daa3bf6cb43ee13166cabe483ec62092",
+    "tools/ci/run_art_local_close.py": "4e21b7ced4d7471306d60e1cf4ec24bec198683b",
+    "tools/ci/run_godot_regressions.py": "95b7fcf8f9c1e49352b50db5eef4b3f42a2ba29e",
+    "tools/ci/run_windows_godot_regressions.py": "afcdbadafe00f5fcb9c9292a6af27605a1cc9e66",
+    "tools/ci/workbench_restart_context.py": "5c6f7b0cea4bc8cd1005d79ffb31b36d573fc60d"
+  },
+  "shader_variants": {
+    "canonical": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+    "literal_bounded": "f5af16183b1c8e3a7639534f52496440f2d80d447c4ea2ee49b04e4dd898816b",
+    "selected_bounded": "594cde86058047c29d5dc0905a7c0545ad8d7d0aba6cef88e91928b7f637369a",
+    "literal_full_history": "02605ed8c53e9cd38dabe9a11ae3f432d6b1ede45c4ee1e9877db45f450371ee",
+    "selected_full_history": "ed331b7a1cbdc7b84d388999c5de005e0952e0a3e1f808bfeedb054107121509",
+    "literal_frozen_bounded": "a8bdd2837edccec10046b2c629c4d92be1875d0768b4a793c18b627c91e37240",
+    "selected_frozen_bounded": "1a74595c0b1bbb5e737e9a1fefc0a8bd4916307fc630ccceb08210fa292c3964"
+  },
+  "cases": [
+    {
+      "id": "source-off",
+      "script": "godot/tests/test_selective_render_union_007.gd",
+      "profile": "off",
+      "graphical": false,
+      "user_arguments": [],
+      "watchdog_seconds": 1200
+    },
+    {
+      "id": "source-selected",
+      "script": "godot/tests/test_selective_render_union_007.gd",
+      "profile": "selected",
+      "graphical": false,
+      "user_arguments": [],
+      "watchdog_seconds": 1200
+    },
+    {
+      "id": "sampling-selected",
+      "script": "godot/tests/probe_foundation_palette_sampling.gd",
+      "profile": "selected",
+      "graphical": true,
+      "user_arguments": [],
+      "watchdog_seconds": 1200
+    },
+    {
+      "id": "rgba-selected",
+      "script": "godot/tests/probe_palette_rgba_cache_007.gd",
+      "profile": "selected",
+      "graphical": true,
+      "user_arguments": [],
+      "watchdog_seconds": 1200
+    },
+    {
+      "id": "upload-selected",
+      "script": "godot/tests/test_exact_material_upload_006c.gd",
+      "profile": "selected",
+      "graphical": true,
+      "user_arguments": [],
+      "watchdog_seconds": 1200
+    },
+    {
+      "id": "emission-selected",
+      "script": "godot/tests/probe_graphical_006c_emission_reuse.gd",
+      "profile": "selected",
+      "graphical": true,
+      "user_arguments": [],
+      "watchdog_seconds": 1200
+    },
+    {
+      "id": "full-history-wide-selected",
+      "script": "godot/tests/probe_foundation_palette_full_history.gd",
+      "profile": "selected",
+      "graphical": true,
+      "user_arguments": [
+        "--foundation-full-history-wide"
+      ],
+      "watchdog_seconds": 1200
+    }
+  ],
+  "populations": {
+    "source-off": {
+      "checks": 108
+    },
+    "source-selected": {
+      "checks": 108
+    },
+    "sampling-selected": {
+      "rows": 24,
+      "smoke": false,
+      "reader": "probe_foundation_display_split.sampling_complete unchanged"
+    },
+    "rgba-selected": {
+      "rows": 33,
+      "exact_required_rows": 32,
+      "wide_capacity_rows": 1,
+      "wide_bounds": "original <=1 RGBA8 code; relative RGB<=1/512; alpha<=1/1024; software previously observed all33 exact"
+    },
+    "upload-selected": {
+      "checks": 114,
+      "actual_texture_readbacks": 18
+    },
+    "emission-selected": {
+      "checks": 1081,
+      "rows": 86,
+      "retained_raw_frame_files": 362
+    },
+    "full-history-wide-selected": {
+      "rows": 2,
+      "output": [
+        1920,
+        1080
+      ],
+      "reader": "probe_foundation_full_history_visual.validate unchanged",
+      "bounds": "original <=1 RGBA8 code; relative RGB<=1/512; alpha<=1/1024"
+    }
+  },
+  "profiles": {
+    "off": {
+      "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+      "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+      "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+      "CYBERSAND_PALETTE_RGBA_CACHE": "0"
+    },
+    "selected": {
+      "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+      "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+      "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+      "CYBERSAND_PALETTE_RGBA_CACHE": "1"
+    },
+    "common": {
+      "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0",
+      "CYBERSAND_PALETTE_STATIC_REGION_CACHE": "0",
+      "CYBERSAND_CI_WATCHDOG_SCALE": "1"
+    }
+  },
+  "caller_obligations": [
+    "Use a complete checkout with HEAD exactly cb372 and project exactly repo/godot; keep the parent's original watchdog scale1. The adapter refuses a different parent scale and does not mutate runner.ROOT.",
+    "Authenticate complete cb372 application and retained runtime manifests/source-input equivalence before execution.",
+    "Import the complete staged project with the original import allowance before these seven processes; do not alter project.godot or fixtures.",
+    "Supply the pinned console executable plus genuine sibling engine executable and actual retained dependencies.",
+    "Provide frozen P3 bytes; do not modify current shader source to impersonate that reference.",
+    "Keep all case raw logs, original assertions, crash/timeout diagnostics and emission raw image-data files; seven fresh profile roots are siblings of the result directory.",
+    "Confirm job budget permits each admitted original watchdog; do not shorten cases to fit a deadline."
+  ],
+  "scope_limits": [
+    "No execution, syntax check or Windows success claimed by this offline draft.",
+    "This seven-case request does not execute all109 jobs/1376 descriptors or certify the complete application.",
+    "Fresh child profiles do not establish system/driver cache coldness or cold90 qualification.",
+    "WARP/hosted ANGLE numerical success is not TITAN RTX performance acceptance.",
+    "Full-history opaque48 and transparent48 remain separate unchanged original populations; this request executes the2row1080 supplement only.",
+    "Main60/Mature use the separately owned original-case adapter; original Mature32768 work and1200s allowance unchanged."
+  ],
+  "aggregate_admission": {
+    "seconds": 5400,
+    "evidence_reserve_seconds": 120,
+    "policy": "Before each process, require remaining >= original1200 + execution_policy.godot_process_cleanup_seconds() + evidence120; otherwise mark remaining cases not-run and overall incomplete. Never shorten a fixture watchdog or original cleanup.",
+    "wrapper_start": "The hosted wrapper passes admission_started=its monotonic began; preflight and original import therefore consume the same5400s aggregate. Optional API start must be finite and not in the future.",
+    "cleanup_allowance": {
+      "reader": "original execution_policy.godot_process_cleanup_seconds()",
+      "source_scale1_seconds": 240,
+      "source_formula": "3*(diagnostic_capture_seconds+3*terminate_grace_seconds)+3*terminate_grace_seconds+3*terminate_grace_seconds",
+      "hardcoded_in_adapter": false
+    }
+  }
+}

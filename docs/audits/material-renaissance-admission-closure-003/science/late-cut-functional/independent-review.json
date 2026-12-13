@@ -1,0 +1,2352 @@
+{
+  "control_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "literal_pairs": [
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-0.cells",
+      "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+    },
+    {
+      "bytes": 12618528,
+      "comparison": "source-w1",
+      "name": "tick-0.cyps",
+      "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-8191.cells",
+      "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-8191.cyps",
+      "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-8293.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-8293.cyps",
+      "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-32767.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-32767.cyps",
+      "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-32768.cells",
+      "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-32768.cyps",
+      "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-32769.cells",
+      "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-32769.cyps",
+      "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-33458.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-33458.cyps",
+      "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-33459.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-33459.cyps",
+      "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w1",
+      "name": "tick-49152.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w1",
+      "name": "tick-49152.cyps",
+      "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-0.cells",
+      "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+    },
+    {
+      "bytes": 12618528,
+      "comparison": "source-w4",
+      "name": "tick-0.cyps",
+      "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-8191.cells",
+      "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-8191.cyps",
+      "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-8293.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-8293.cyps",
+      "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-32767.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-32767.cyps",
+      "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-32768.cells",
+      "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-32768.cyps",
+      "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-32769.cells",
+      "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-32769.cyps",
+      "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-33458.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-33458.cyps",
+      "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-33459.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-33459.cyps",
+      "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "source-w4",
+      "name": "tick-49152.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "source-w4",
+      "name": "tick-49152.cyps",
+      "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-0.cells",
+      "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+    },
+    {
+      "bytes": 12618528,
+      "comparison": "worker-control",
+      "name": "tick-0.cyps",
+      "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-8191.cells",
+      "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-8191.cyps",
+      "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-8293.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-8293.cyps",
+      "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-32767.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-32767.cyps",
+      "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-32768.cells",
+      "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-32768.cyps",
+      "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-32769.cells",
+      "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-32769.cyps",
+      "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-33458.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-33458.cyps",
+      "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-33459.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-33459.cyps",
+      "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-control",
+      "name": "tick-49152.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-control",
+      "name": "tick-49152.cyps",
+      "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-0.cells",
+      "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+    },
+    {
+      "bytes": 12618528,
+      "comparison": "worker-candidate",
+      "name": "tick-0.cyps",
+      "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-8191.cells",
+      "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-8191.cyps",
+      "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-8293.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-8293.cyps",
+      "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-32767.cells",
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-32767.cyps",
+      "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-32768.cells",
+      "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-32768.cyps",
+      "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-32769.cells",
+      "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-32769.cyps",
+      "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-33458.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-33458.cyps",
+      "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-33459.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-33459.cyps",
+      "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+    },
+    {
+      "bytes": 12582950,
+      "comparison": "worker-candidate",
+      "name": "tick-49152.cells",
+      "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+    },
+    {
+      "bytes": 12815626,
+      "comparison": "worker-candidate",
+      "name": "tick-49152.cyps",
+      "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+    }
+  ],
+  "native_processes": 4,
+  "observer_local_commit": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+  "observer_published_commit": "edab20ee2be63fd824251c189bdde858443fc2b2",
+  "observer_tree": "09d1664f6770bef54ba05f8cd254d89d6985da4a",
+  "original_native_archive_sha256": "ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8",
+  "original_non_time_work_rows_rechecked": 196608,
+  "producer_report_sha256": "d561f767a416ca7ceee916b9f022d083946450a5266e6a5a44fb790d0af6661a",
+  "runs": [
+    {
+      "active_response_rows": 691,
+      "consecutive_pre_cut_quiet_ticks": 24474,
+      "final_census": {
+        "active_blocks": 0,
+        "active_chunks": 0,
+        "aerial_bounds": {
+          "height": 531,
+          "width": 2021,
+          "x": 26,
+          "y": 269
+        },
+        "bounds": {
+          "height": 563,
+          "width": 2024,
+          "x": 23,
+          "y": 269
+        },
+        "candidate_frontier_cells": 920,
+        "candidate_frontier_ports": 1054,
+        "case": "botanical-rested-cut-recovery-2048x1024",
+        "cell_wakeups": null,
+        "content_hash": "28e225130487df24",
+        "dormant_cells": null,
+        "feed_credit_potential": 0,
+        "flora_cells": 58227,
+        "funded_candidate_frontier_cells": 0,
+        "funded_tissue": 47156,
+        "inhibited_cells": 0,
+        "last_tick_visits": 0,
+        "owned_storage_estimate_bytes": 105193544,
+        "planned_cells": 51347,
+        "potential_relay_sources": 335,
+        "raw_candidate_frontier_ports": 1054,
+        "reservation_estimate_bytes": 694232168,
+        "resident_cell_bytes": 17072640,
+        "resident_chunks": 130,
+        "resource_contact_cells": 0,
+        "roles": [
+          62,
+          22400,
+          5231,
+          12614,
+          4165,
+          13755,
+          0,
+          0
+        ],
+        "root_bounds": {
+          "height": 32,
+          "width": 2024,
+          "x": 23,
+          "y": 800
+        },
+        "soil_candidate_ports": 0,
+        "soil_credit_potential": 2678272,
+        "species": [
+          {
+            "bounds": {
+              "height": 58,
+              "width": 1976,
+              "x": 23,
+              "y": 774
+            },
+            "count": 5292,
+            "id": 167
+          },
+          {
+            "bounds": {
+              "height": 563,
+              "width": 1649,
+              "x": 26,
+              "y": 269
+            },
+            "count": 23174,
+            "id": 168
+          },
+          {
+            "bounds": {
+              "height": 56,
+              "width": 1595,
+              "x": 149,
+              "y": 776
+            },
+            "count": 3863,
+            "id": 169
+          },
+          {
+            "bounds": {
+              "height": 54,
+              "width": 1587,
+              "x": 217,
+              "y": 778
+            },
+            "count": 3787,
+            "id": 170
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 1601,
+              "x": 271,
+              "y": 771
+            },
+            "count": 4532,
+            "id": 171
+          },
+          {
+            "bounds": {
+              "height": 47,
+              "width": 1585,
+              "x": 345,
+              "y": 785
+            },
+            "count": 3712,
+            "id": 172
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 2004,
+              "x": 43,
+              "y": 743
+            },
+            "count": 13867,
+            "id": 173
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 174
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 175
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 176
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 177
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 178
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 179
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 180
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 181
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 182
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 183
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 184
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 185
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 186
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 187
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 188
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 189
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 190
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 191
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 192
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 193
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 194
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 195
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 196
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 197
+          }
+        ],
+        "stored_resource": 1215245,
+        "tick": 49152,
+        "water_candidate_ports": 0,
+        "water_quantity": 0,
+        "zero_energy_tissue": 11071
+      },
+      "functional_wall_seconds": 144.6855074949999,
+      "native_executable_sha256": "913ab7a27db7fc29c80dedae02c896e92b887d575d005dfbe4c95e3d879bb4e7",
+      "original_common_censuses_equal": 6,
+      "original_non_time_work_rows_equal": 49152,
+      "process_sequence": 0,
+      "raw_inventory": [
+        {
+          "bytes": 68339,
+          "path": "erased-sites.csv",
+          "retained_sha256": "47f71760ea9d0e732109871519007a0e1d7269adad927df7a1fb83f291bf5f52",
+          "sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d"
+        },
+        {
+          "bytes": 524525,
+          "path": "occupancy.csv",
+          "retained_sha256": "5f0e635e8d5973c0cb09aa1c2d1bf8793ecb2913fb7300a553985da977d1b28e",
+          "sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b"
+        },
+        {
+          "bytes": 2031936,
+          "path": "ticks.csv",
+          "retained_sha256": "b9a6af3d55a5722fc99c5be2970607499dd972622b8152b0f2debfe0fe0cde1d",
+          "sha256": "f6b4a6a101e9dc57073fb4c60df4ef41d8d35ad423cdcd73ee73a044d1c5523a"
+        },
+        {
+          "bytes": 90147,
+          "path": "site-final.csv",
+          "retained_sha256": "3d5e3874dc28d99abca847e18ca0c29d3f24ea13cc507a0f32537ab053a8690c",
+          "sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400"
+        },
+        {
+          "bytes": 30959,
+          "path": "snapshots.jsonl",
+          "retained_sha256": "5e9641c7b7af8e2865b96bb02b968935d5be24a8753b5a797561c3b9f70cc6bc",
+          "sha256": "774863903ff2fed87fd4ba6e0f5f9ea45b34bf3689f9bd888fcbe1364bdeba4d"
+        },
+        {
+          "bytes": 146,
+          "path": "events.jsonl",
+          "retained_sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593",
+          "sha256": "182fdf3f7c23cabc65f640a6cfb2c469e5cad72205120c2a5d0e219be2c81062"
+        },
+        {
+          "bytes": 1650669,
+          "path": "site-transitions.jsonl",
+          "retained_sha256": "6bfc6df6de06e0ee9c45085cdfb0973a4657074d16670c162004f1e8ddfacbcc",
+          "sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-0.cells",
+          "retained_sha256": "46ef6b31d7a450a294111415375a2182d866c396f453036369da5e8e29c10c34",
+          "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+        },
+        {
+          "bytes": 12618528,
+          "path": "tick-0.cyps",
+          "retained_sha256": "71040886f431a4e70eb33648b3a6d6c63cdeba43f705b914850d989a0495b7c9",
+          "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32767.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32767.cyps",
+          "retained_sha256": "cbe982670be133fa9cb45e444fd92dd8d444fbdcf3bdf7767e71fbc11a0f2729",
+          "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32768.cells",
+          "retained_sha256": "2d4db6109880b1031eddac9aa3505a06da46e4cf576e2261a67a5e305c72e586",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32768.cyps",
+          "retained_sha256": "228e33d5082fbf3b72805d5291b06b975525f8b9a7e1f66bb7ce08b06f19c21e",
+          "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32769.cells",
+          "retained_sha256": "84b717d09af57a611231369d06469f262a78085486effca747336d69b511bc4d",
+          "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32769.cyps",
+          "retained_sha256": "afdb07713b3ae2868ed86b9f069ca0c722370dd4fc7a52e203c2478638bbf7a3",
+          "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33458.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33458.cyps",
+          "retained_sha256": "708f80f6f4bd533139986601af0cf6b864b2f3bc4040b0bd9b0a53ef5227645e",
+          "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33459.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33459.cyps",
+          "retained_sha256": "0a02033cfba204ee31d234c36e0da0e16342f1546ea002cd8e0bfc3a7edc5dae",
+          "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-49152.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-49152.cyps",
+          "retained_sha256": "04be9624835a67d3098e2cd019fea53b03d94daf59bd1455e56d5c48cbbe1346",
+          "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8191.cells",
+          "retained_sha256": "79028e063ff6cf5d89707f76172408f7f1fbd4ea7357f6151e69d8c126abe0b8",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8191.cyps",
+          "retained_sha256": "96fea7414212a25d997acb0586b7f28f60a02d2318bbe7b63101df9b07310be9",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8293.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8293.cyps",
+          "retained_sha256": "8a5527c0973a72ad688609cd68639c52170c2090c414cde48370757622ed73b1",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        }
+      ],
+      "restore_continuation_ticks": 64,
+      "restore_initial_and_continued_physical_equal": true,
+      "role": "control",
+      "site_observation": {
+        "checkpoint_observations": [
+          {
+            "different_original_species": 9,
+            "occupied_flora": 471,
+            "stored_credit": 3113,
+            "tick": 32768
+          },
+          {
+            "different_original_species": 18,
+            "occupied_flora": 861,
+            "stored_credit": 2710,
+            "tick": 32769
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33458
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33459
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 49152
+          }
+        ],
+        "empty_to_flora_boundary_transitions": 2057,
+        "endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+        "erased_flora_sites": 2670,
+        "erased_sites_sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d",
+        "erased_stored_credit": 10900,
+        "final_different_original_species": 55,
+        "final_occupied_sites": 2005,
+        "final_site_stored_credit": 9536,
+        "first_post_cut_occupied_sites": 471,
+        "flora_species_replacement_boundary_transitions": 0,
+        "flora_to_empty_boundary_transitions": 0,
+        "material_transitions_sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+        "occupancy_sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b",
+        "other_material_boundary_transitions": 1980,
+        "peak_occupied_sites": 2005,
+        "post_mutation_update_rows": 16385,
+        "tick_label_span_after_cut": 16384,
+        "total_material_transition_rows": 4037,
+        "unique_sites_observed_occupied": 2064
+      },
+      "workers": 1
+    },
+    {
+      "active_response_rows": 691,
+      "consecutive_pre_cut_quiet_ticks": 24474,
+      "final_census": {
+        "active_blocks": 0,
+        "active_chunks": 0,
+        "aerial_bounds": {
+          "height": 531,
+          "width": 2021,
+          "x": 26,
+          "y": 269
+        },
+        "bounds": {
+          "height": 563,
+          "width": 2024,
+          "x": 23,
+          "y": 269
+        },
+        "candidate_frontier_cells": 920,
+        "candidate_frontier_ports": 1054,
+        "case": "botanical-rested-cut-recovery-2048x1024",
+        "cell_wakeups": null,
+        "content_hash": "28e225130487df24",
+        "dormant_cells": null,
+        "feed_credit_potential": 0,
+        "flora_cells": 58227,
+        "funded_candidate_frontier_cells": 0,
+        "funded_tissue": 47156,
+        "inhibited_cells": 0,
+        "last_tick_visits": 0,
+        "owned_storage_estimate_bytes": 105356440,
+        "planned_cells": 51347,
+        "potential_relay_sources": 335,
+        "raw_candidate_frontier_ports": 1054,
+        "reservation_estimate_bytes": 698573928,
+        "resident_cell_bytes": 17072640,
+        "resident_chunks": 130,
+        "resource_contact_cells": 0,
+        "roles": [
+          62,
+          22400,
+          5231,
+          12614,
+          4165,
+          13755,
+          0,
+          0
+        ],
+        "root_bounds": {
+          "height": 32,
+          "width": 2024,
+          "x": 23,
+          "y": 800
+        },
+        "soil_candidate_ports": 0,
+        "soil_credit_potential": 2678272,
+        "species": [
+          {
+            "bounds": {
+              "height": 58,
+              "width": 1976,
+              "x": 23,
+              "y": 774
+            },
+            "count": 5292,
+            "id": 167
+          },
+          {
+            "bounds": {
+              "height": 563,
+              "width": 1649,
+              "x": 26,
+              "y": 269
+            },
+            "count": 23174,
+            "id": 168
+          },
+          {
+            "bounds": {
+              "height": 56,
+              "width": 1595,
+              "x": 149,
+              "y": 776
+            },
+            "count": 3863,
+            "id": 169
+          },
+          {
+            "bounds": {
+              "height": 54,
+              "width": 1587,
+              "x": 217,
+              "y": 778
+            },
+            "count": 3787,
+            "id": 170
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 1601,
+              "x": 271,
+              "y": 771
+            },
+            "count": 4532,
+            "id": 171
+          },
+          {
+            "bounds": {
+              "height": 47,
+              "width": 1585,
+              "x": 345,
+              "y": 785
+            },
+            "count": 3712,
+            "id": 172
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 2004,
+              "x": 43,
+              "y": 743
+            },
+            "count": 13867,
+            "id": 173
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 174
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 175
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 176
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 177
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 178
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 179
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 180
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 181
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 182
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 183
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 184
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 185
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 186
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 187
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 188
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 189
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 190
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 191
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 192
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 193
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 194
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 195
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 196
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 197
+          }
+        ],
+        "stored_resource": 1215245,
+        "tick": 49152,
+        "water_candidate_ports": 0,
+        "water_quantity": 0,
+        "zero_energy_tissue": 11071
+      },
+      "functional_wall_seconds": 44.29123727300066,
+      "native_executable_sha256": "f33821f8a812707a7b82bd205063977ec2012f19ed5a7e61739c5f5ee9bc5d3a",
+      "original_common_censuses_equal": 6,
+      "original_non_time_work_rows_equal": 49152,
+      "process_sequence": 1,
+      "raw_inventory": [
+        {
+          "bytes": 68339,
+          "path": "erased-sites.csv",
+          "retained_sha256": "47f71760ea9d0e732109871519007a0e1d7269adad927df7a1fb83f291bf5f52",
+          "sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d"
+        },
+        {
+          "bytes": 524525,
+          "path": "occupancy.csv",
+          "retained_sha256": "5f0e635e8d5973c0cb09aa1c2d1bf8793ecb2913fb7300a553985da977d1b28e",
+          "sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b"
+        },
+        {
+          "bytes": 2031936,
+          "path": "ticks.csv",
+          "retained_sha256": "b9a6af3d55a5722fc99c5be2970607499dd972622b8152b0f2debfe0fe0cde1d",
+          "sha256": "f6b4a6a101e9dc57073fb4c60df4ef41d8d35ad423cdcd73ee73a044d1c5523a"
+        },
+        {
+          "bytes": 90147,
+          "path": "site-final.csv",
+          "retained_sha256": "3d5e3874dc28d99abca847e18ca0c29d3f24ea13cc507a0f32537ab053a8690c",
+          "sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400"
+        },
+        {
+          "bytes": 30959,
+          "path": "snapshots.jsonl",
+          "retained_sha256": "ff4c85e093af20e1cab4c98ee499a470e4ad38de4eb032fb618fbcf173e59fce",
+          "sha256": "c66aa507b9154e8e79076e5c7051f75d80d3c9f4ccc233d5e8521e655d61a577"
+        },
+        {
+          "bytes": 146,
+          "path": "events.jsonl",
+          "retained_sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593",
+          "sha256": "182fdf3f7c23cabc65f640a6cfb2c469e5cad72205120c2a5d0e219be2c81062"
+        },
+        {
+          "bytes": 1650669,
+          "path": "site-transitions.jsonl",
+          "retained_sha256": "6bfc6df6de06e0ee9c45085cdfb0973a4657074d16670c162004f1e8ddfacbcc",
+          "sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-0.cells",
+          "retained_sha256": "46ef6b31d7a450a294111415375a2182d866c396f453036369da5e8e29c10c34",
+          "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+        },
+        {
+          "bytes": 12618528,
+          "path": "tick-0.cyps",
+          "retained_sha256": "71040886f431a4e70eb33648b3a6d6c63cdeba43f705b914850d989a0495b7c9",
+          "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32767.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32767.cyps",
+          "retained_sha256": "cbe982670be133fa9cb45e444fd92dd8d444fbdcf3bdf7767e71fbc11a0f2729",
+          "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32768.cells",
+          "retained_sha256": "2d4db6109880b1031eddac9aa3505a06da46e4cf576e2261a67a5e305c72e586",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32768.cyps",
+          "retained_sha256": "228e33d5082fbf3b72805d5291b06b975525f8b9a7e1f66bb7ce08b06f19c21e",
+          "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32769.cells",
+          "retained_sha256": "84b717d09af57a611231369d06469f262a78085486effca747336d69b511bc4d",
+          "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32769.cyps",
+          "retained_sha256": "afdb07713b3ae2868ed86b9f069ca0c722370dd4fc7a52e203c2478638bbf7a3",
+          "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33458.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33458.cyps",
+          "retained_sha256": "708f80f6f4bd533139986601af0cf6b864b2f3bc4040b0bd9b0a53ef5227645e",
+          "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33459.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33459.cyps",
+          "retained_sha256": "0a02033cfba204ee31d234c36e0da0e16342f1546ea002cd8e0bfc3a7edc5dae",
+          "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-49152.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-49152.cyps",
+          "retained_sha256": "04be9624835a67d3098e2cd019fea53b03d94daf59bd1455e56d5c48cbbe1346",
+          "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8191.cells",
+          "retained_sha256": "79028e063ff6cf5d89707f76172408f7f1fbd4ea7357f6151e69d8c126abe0b8",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8191.cyps",
+          "retained_sha256": "96fea7414212a25d997acb0586b7f28f60a02d2318bbe7b63101df9b07310be9",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8293.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8293.cyps",
+          "retained_sha256": "8a5527c0973a72ad688609cd68639c52170c2090c414cde48370757622ed73b1",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        }
+      ],
+      "restore_continuation_ticks": 64,
+      "restore_initial_and_continued_physical_equal": true,
+      "role": "candidate",
+      "site_observation": {
+        "checkpoint_observations": [
+          {
+            "different_original_species": 9,
+            "occupied_flora": 471,
+            "stored_credit": 3113,
+            "tick": 32768
+          },
+          {
+            "different_original_species": 18,
+            "occupied_flora": 861,
+            "stored_credit": 2710,
+            "tick": 32769
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33458
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33459
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 49152
+          }
+        ],
+        "empty_to_flora_boundary_transitions": 2057,
+        "endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+        "erased_flora_sites": 2670,
+        "erased_sites_sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d",
+        "erased_stored_credit": 10900,
+        "final_different_original_species": 55,
+        "final_occupied_sites": 2005,
+        "final_site_stored_credit": 9536,
+        "first_post_cut_occupied_sites": 471,
+        "flora_species_replacement_boundary_transitions": 0,
+        "flora_to_empty_boundary_transitions": 0,
+        "material_transitions_sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+        "occupancy_sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b",
+        "other_material_boundary_transitions": 1980,
+        "peak_occupied_sites": 2005,
+        "post_mutation_update_rows": 16385,
+        "tick_label_span_after_cut": 16384,
+        "total_material_transition_rows": 4037,
+        "unique_sites_observed_occupied": 2064
+      },
+      "workers": 1
+    },
+    {
+      "active_response_rows": 691,
+      "consecutive_pre_cut_quiet_ticks": 24474,
+      "final_census": {
+        "active_blocks": 0,
+        "active_chunks": 0,
+        "aerial_bounds": {
+          "height": 531,
+          "width": 2021,
+          "x": 26,
+          "y": 269
+        },
+        "bounds": {
+          "height": 563,
+          "width": 2024,
+          "x": 23,
+          "y": 269
+        },
+        "candidate_frontier_cells": 920,
+        "candidate_frontier_ports": 1054,
+        "case": "botanical-rested-cut-recovery-2048x1024",
+        "cell_wakeups": null,
+        "content_hash": "28e225130487df24",
+        "dormant_cells": null,
+        "feed_credit_potential": 0,
+        "flora_cells": 58227,
+        "funded_candidate_frontier_cells": 0,
+        "funded_tissue": 47156,
+        "inhibited_cells": 0,
+        "last_tick_visits": 0,
+        "owned_storage_estimate_bytes": 105356800,
+        "planned_cells": 51347,
+        "potential_relay_sources": 335,
+        "raw_candidate_frontier_ports": 1054,
+        "reservation_estimate_bytes": 698574288,
+        "resident_cell_bytes": 17072640,
+        "resident_chunks": 130,
+        "resource_contact_cells": 0,
+        "roles": [
+          62,
+          22400,
+          5231,
+          12614,
+          4165,
+          13755,
+          0,
+          0
+        ],
+        "root_bounds": {
+          "height": 32,
+          "width": 2024,
+          "x": 23,
+          "y": 800
+        },
+        "soil_candidate_ports": 0,
+        "soil_credit_potential": 2678272,
+        "species": [
+          {
+            "bounds": {
+              "height": 58,
+              "width": 1976,
+              "x": 23,
+              "y": 774
+            },
+            "count": 5292,
+            "id": 167
+          },
+          {
+            "bounds": {
+              "height": 563,
+              "width": 1649,
+              "x": 26,
+              "y": 269
+            },
+            "count": 23174,
+            "id": 168
+          },
+          {
+            "bounds": {
+              "height": 56,
+              "width": 1595,
+              "x": 149,
+              "y": 776
+            },
+            "count": 3863,
+            "id": 169
+          },
+          {
+            "bounds": {
+              "height": 54,
+              "width": 1587,
+              "x": 217,
+              "y": 778
+            },
+            "count": 3787,
+            "id": 170
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 1601,
+              "x": 271,
+              "y": 771
+            },
+            "count": 4532,
+            "id": 171
+          },
+          {
+            "bounds": {
+              "height": 47,
+              "width": 1585,
+              "x": 345,
+              "y": 785
+            },
+            "count": 3712,
+            "id": 172
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 2004,
+              "x": 43,
+              "y": 743
+            },
+            "count": 13867,
+            "id": 173
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 174
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 175
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 176
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 177
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 178
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 179
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 180
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 181
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 182
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 183
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 184
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 185
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 186
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 187
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 188
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 189
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 190
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 191
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 192
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 193
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 194
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 195
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 196
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 197
+          }
+        ],
+        "stored_resource": 1215245,
+        "tick": 49152,
+        "water_candidate_ports": 0,
+        "water_quantity": 0,
+        "zero_energy_tissue": 11071
+      },
+      "functional_wall_seconds": 29.972624039999573,
+      "native_executable_sha256": "f33821f8a812707a7b82bd205063977ec2012f19ed5a7e61739c5f5ee9bc5d3a",
+      "original_common_censuses_equal": 6,
+      "original_non_time_work_rows_equal": 49152,
+      "process_sequence": 2,
+      "raw_inventory": [
+        {
+          "bytes": 68339,
+          "path": "erased-sites.csv",
+          "retained_sha256": "47f71760ea9d0e732109871519007a0e1d7269adad927df7a1fb83f291bf5f52",
+          "sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d"
+        },
+        {
+          "bytes": 524525,
+          "path": "occupancy.csv",
+          "retained_sha256": "5f0e635e8d5973c0cb09aa1c2d1bf8793ecb2913fb7300a553985da977d1b28e",
+          "sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b"
+        },
+        {
+          "bytes": 2031936,
+          "path": "ticks.csv",
+          "retained_sha256": "398528ab11741a0c25401505361f6574ae1dd0b94886f8b39b98adfccc450392",
+          "sha256": "e059d686d03c4652049bb3d820950b64f873ee7981c1e8e01287298eb96d2781"
+        },
+        {
+          "bytes": 90147,
+          "path": "site-final.csv",
+          "retained_sha256": "3d5e3874dc28d99abca847e18ca0c29d3f24ea13cc507a0f32537ab053a8690c",
+          "sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400"
+        },
+        {
+          "bytes": 30959,
+          "path": "snapshots.jsonl",
+          "retained_sha256": "8624510d307e8d51f9ff25715b34801d9ff2467db52827620bae07b8200335c6",
+          "sha256": "1ebe1ad6663031782b1c42c48799ce969c0cd827c98155b6dc929ed67cdecd00"
+        },
+        {
+          "bytes": 146,
+          "path": "events.jsonl",
+          "retained_sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593",
+          "sha256": "182fdf3f7c23cabc65f640a6cfb2c469e5cad72205120c2a5d0e219be2c81062"
+        },
+        {
+          "bytes": 1650669,
+          "path": "site-transitions.jsonl",
+          "retained_sha256": "6bfc6df6de06e0ee9c45085cdfb0973a4657074d16670c162004f1e8ddfacbcc",
+          "sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-0.cells",
+          "retained_sha256": "46ef6b31d7a450a294111415375a2182d866c396f453036369da5e8e29c10c34",
+          "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+        },
+        {
+          "bytes": 12618528,
+          "path": "tick-0.cyps",
+          "retained_sha256": "71040886f431a4e70eb33648b3a6d6c63cdeba43f705b914850d989a0495b7c9",
+          "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32767.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32767.cyps",
+          "retained_sha256": "cbe982670be133fa9cb45e444fd92dd8d444fbdcf3bdf7767e71fbc11a0f2729",
+          "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32768.cells",
+          "retained_sha256": "2d4db6109880b1031eddac9aa3505a06da46e4cf576e2261a67a5e305c72e586",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32768.cyps",
+          "retained_sha256": "228e33d5082fbf3b72805d5291b06b975525f8b9a7e1f66bb7ce08b06f19c21e",
+          "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32769.cells",
+          "retained_sha256": "84b717d09af57a611231369d06469f262a78085486effca747336d69b511bc4d",
+          "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32769.cyps",
+          "retained_sha256": "afdb07713b3ae2868ed86b9f069ca0c722370dd4fc7a52e203c2478638bbf7a3",
+          "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33458.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33458.cyps",
+          "retained_sha256": "708f80f6f4bd533139986601af0cf6b864b2f3bc4040b0bd9b0a53ef5227645e",
+          "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33459.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33459.cyps",
+          "retained_sha256": "0a02033cfba204ee31d234c36e0da0e16342f1546ea002cd8e0bfc3a7edc5dae",
+          "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-49152.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-49152.cyps",
+          "retained_sha256": "04be9624835a67d3098e2cd019fea53b03d94daf59bd1455e56d5c48cbbe1346",
+          "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8191.cells",
+          "retained_sha256": "79028e063ff6cf5d89707f76172408f7f1fbd4ea7357f6151e69d8c126abe0b8",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8191.cyps",
+          "retained_sha256": "96fea7414212a25d997acb0586b7f28f60a02d2318bbe7b63101df9b07310be9",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8293.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8293.cyps",
+          "retained_sha256": "8a5527c0973a72ad688609cd68639c52170c2090c414cde48370757622ed73b1",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        }
+      ],
+      "restore_continuation_ticks": 64,
+      "restore_initial_and_continued_physical_equal": true,
+      "role": "candidate",
+      "site_observation": {
+        "checkpoint_observations": [
+          {
+            "different_original_species": 9,
+            "occupied_flora": 471,
+            "stored_credit": 3113,
+            "tick": 32768
+          },
+          {
+            "different_original_species": 18,
+            "occupied_flora": 861,
+            "stored_credit": 2710,
+            "tick": 32769
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33458
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33459
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 49152
+          }
+        ],
+        "empty_to_flora_boundary_transitions": 2057,
+        "endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+        "erased_flora_sites": 2670,
+        "erased_sites_sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d",
+        "erased_stored_credit": 10900,
+        "final_different_original_species": 55,
+        "final_occupied_sites": 2005,
+        "final_site_stored_credit": 9536,
+        "first_post_cut_occupied_sites": 471,
+        "flora_species_replacement_boundary_transitions": 0,
+        "flora_to_empty_boundary_transitions": 0,
+        "material_transitions_sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+        "occupancy_sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b",
+        "other_material_boundary_transitions": 1980,
+        "peak_occupied_sites": 2005,
+        "post_mutation_update_rows": 16385,
+        "tick_label_span_after_cut": 16384,
+        "total_material_transition_rows": 4037,
+        "unique_sites_observed_occupied": 2064
+      },
+      "workers": 4
+    },
+    {
+      "active_response_rows": 691,
+      "consecutive_pre_cut_quiet_ticks": 24474,
+      "final_census": {
+        "active_blocks": 0,
+        "active_chunks": 0,
+        "aerial_bounds": {
+          "height": 531,
+          "width": 2021,
+          "x": 26,
+          "y": 269
+        },
+        "bounds": {
+          "height": 563,
+          "width": 2024,
+          "x": 23,
+          "y": 269
+        },
+        "candidate_frontier_cells": 920,
+        "candidate_frontier_ports": 1054,
+        "case": "botanical-rested-cut-recovery-2048x1024",
+        "cell_wakeups": null,
+        "content_hash": "28e225130487df24",
+        "dormant_cells": null,
+        "feed_credit_potential": 0,
+        "flora_cells": 58227,
+        "funded_candidate_frontier_cells": 0,
+        "funded_tissue": 47156,
+        "inhibited_cells": 0,
+        "last_tick_visits": 0,
+        "owned_storage_estimate_bytes": 105193904,
+        "planned_cells": 51347,
+        "potential_relay_sources": 335,
+        "raw_candidate_frontier_ports": 1054,
+        "reservation_estimate_bytes": 694232528,
+        "resident_cell_bytes": 17072640,
+        "resident_chunks": 130,
+        "resource_contact_cells": 0,
+        "roles": [
+          62,
+          22400,
+          5231,
+          12614,
+          4165,
+          13755,
+          0,
+          0
+        ],
+        "root_bounds": {
+          "height": 32,
+          "width": 2024,
+          "x": 23,
+          "y": 800
+        },
+        "soil_candidate_ports": 0,
+        "soil_credit_potential": 2678272,
+        "species": [
+          {
+            "bounds": {
+              "height": 58,
+              "width": 1976,
+              "x": 23,
+              "y": 774
+            },
+            "count": 5292,
+            "id": 167
+          },
+          {
+            "bounds": {
+              "height": 563,
+              "width": 1649,
+              "x": 26,
+              "y": 269
+            },
+            "count": 23174,
+            "id": 168
+          },
+          {
+            "bounds": {
+              "height": 56,
+              "width": 1595,
+              "x": 149,
+              "y": 776
+            },
+            "count": 3863,
+            "id": 169
+          },
+          {
+            "bounds": {
+              "height": 54,
+              "width": 1587,
+              "x": 217,
+              "y": 778
+            },
+            "count": 3787,
+            "id": 170
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 1601,
+              "x": 271,
+              "y": 771
+            },
+            "count": 4532,
+            "id": 171
+          },
+          {
+            "bounds": {
+              "height": 47,
+              "width": 1585,
+              "x": 345,
+              "y": 785
+            },
+            "count": 3712,
+            "id": 172
+          },
+          {
+            "bounds": {
+              "height": 61,
+              "width": 2004,
+              "x": 43,
+              "y": 743
+            },
+            "count": 13867,
+            "id": 173
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 174
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 175
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 176
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 177
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 178
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 179
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 180
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 181
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 182
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 183
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 184
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 185
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 186
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 187
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 188
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 189
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 190
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 191
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 192
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 193
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 194
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 195
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 196
+          },
+          {
+            "bounds": null,
+            "count": 0,
+            "id": 197
+          }
+        ],
+        "stored_resource": 1215245,
+        "tick": 49152,
+        "water_candidate_ports": 0,
+        "water_quantity": 0,
+        "zero_energy_tissue": 11071
+      },
+      "functional_wall_seconds": 80.91397863400016,
+      "native_executable_sha256": "913ab7a27db7fc29c80dedae02c896e92b887d575d005dfbe4c95e3d879bb4e7",
+      "original_common_censuses_equal": 6,
+      "original_non_time_work_rows_equal": 49152,
+      "process_sequence": 3,
+      "raw_inventory": [
+        {
+          "bytes": 68339,
+          "path": "erased-sites.csv",
+          "retained_sha256": "47f71760ea9d0e732109871519007a0e1d7269adad927df7a1fb83f291bf5f52",
+          "sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d"
+        },
+        {
+          "bytes": 524525,
+          "path": "occupancy.csv",
+          "retained_sha256": "5f0e635e8d5973c0cb09aa1c2d1bf8793ecb2913fb7300a553985da977d1b28e",
+          "sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b"
+        },
+        {
+          "bytes": 2031936,
+          "path": "ticks.csv",
+          "retained_sha256": "e885badadae72d0022202af03e908835915962fc3e85c64a8880dfb24b8a0732",
+          "sha256": "a9d3f79237b60818c4ca5a0ce42d29596359f1e704ae0f8de561378e92f7ca9d"
+        },
+        {
+          "bytes": 90147,
+          "path": "site-final.csv",
+          "retained_sha256": "3d5e3874dc28d99abca847e18ca0c29d3f24ea13cc507a0f32537ab053a8690c",
+          "sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400"
+        },
+        {
+          "bytes": 30959,
+          "path": "snapshots.jsonl",
+          "retained_sha256": "78b8814535cbec2b15e630353d3b658b5ef0207e21ac36bd06ba9b2f00cdf959",
+          "sha256": "2ac4ca26d34d7d60bfee4b826257e1b4b489c49fde7c96d1dcbab07974fd3df4"
+        },
+        {
+          "bytes": 146,
+          "path": "events.jsonl",
+          "retained_sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593",
+          "sha256": "182fdf3f7c23cabc65f640a6cfb2c469e5cad72205120c2a5d0e219be2c81062"
+        },
+        {
+          "bytes": 1650669,
+          "path": "site-transitions.jsonl",
+          "retained_sha256": "6bfc6df6de06e0ee9c45085cdfb0973a4657074d16670c162004f1e8ddfacbcc",
+          "sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-0.cells",
+          "retained_sha256": "46ef6b31d7a450a294111415375a2182d866c396f453036369da5e8e29c10c34",
+          "sha256": "043dfdab888faf8ec7a3d38431851aa61fe57368766fc27464ac78d6a92a4757"
+        },
+        {
+          "bytes": 12618528,
+          "path": "tick-0.cyps",
+          "retained_sha256": "71040886f431a4e70eb33648b3a6d6c63cdeba43f705b914850d989a0495b7c9",
+          "sha256": "b43038e8a5dc5199be8142edbc951d183bf0fe32e5ef72f212821ac3d170dc67"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32767.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32767.cyps",
+          "retained_sha256": "cbe982670be133fa9cb45e444fd92dd8d444fbdcf3bdf7767e71fbc11a0f2729",
+          "sha256": "99925cdcf9a7d6b052066f75b2964b92bc26d0273b981b09c4d43dcec79eba56"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32768.cells",
+          "retained_sha256": "2d4db6109880b1031eddac9aa3505a06da46e4cf576e2261a67a5e305c72e586",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32768.cyps",
+          "retained_sha256": "228e33d5082fbf3b72805d5291b06b975525f8b9a7e1f66bb7ce08b06f19c21e",
+          "sha256": "4da26ed7ccefec2422f499ba012867eafafd56bb9f96bee891d60e1b116fd2af"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-32769.cells",
+          "retained_sha256": "84b717d09af57a611231369d06469f262a78085486effca747336d69b511bc4d",
+          "sha256": "58fc23061967a0bd05fed3dce6e800654d535f6455af91cfe2e5ed08a8a36f88"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-32769.cyps",
+          "retained_sha256": "afdb07713b3ae2868ed86b9f069ca0c722370dd4fc7a52e203c2478638bbf7a3",
+          "sha256": "bd85cbc9d0e44b1c1416a098a593b0533dc087c7717ee7cfcee6a1b3d43d315e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33458.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33458.cyps",
+          "retained_sha256": "708f80f6f4bd533139986601af0cf6b864b2f3bc4040b0bd9b0a53ef5227645e",
+          "sha256": "ceded3a3551c331a7c96b17306d7fee0f73e8930a09b0de535921f3abba1294e"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-33459.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-33459.cyps",
+          "retained_sha256": "0a02033cfba204ee31d234c36e0da0e16342f1546ea002cd8e0bfc3a7edc5dae",
+          "sha256": "2d6c54975c81390b80aa36b000e8c0d303e50f02935ed9862c1107aaa971c93a"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-49152.cells",
+          "retained_sha256": "651428afbc45203ce051d97a30ecd6c93b3b03ba67e9d18edc0424105a871917",
+          "sha256": "1da7d4d2d4ee276d3e72057d1cda96b514cf22b8872617792cd80d332e940fcb"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-49152.cyps",
+          "retained_sha256": "04be9624835a67d3098e2cd019fea53b03d94daf59bd1455e56d5c48cbbe1346",
+          "sha256": "9bc7f711891113c950acd4eeac331e7663145b3d952ef952be65002b76b45e7c"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8191.cells",
+          "retained_sha256": "79028e063ff6cf5d89707f76172408f7f1fbd4ea7357f6151e69d8c126abe0b8",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8191.cyps",
+          "retained_sha256": "96fea7414212a25d997acb0586b7f28f60a02d2318bbe7b63101df9b07310be9",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "path": "tick-8293.cells",
+          "retained_sha256": "14a50ec1e0edc4330d9f27abdc1053868c14feff4b7f4572d63af5134fc861d6",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "path": "tick-8293.cyps",
+          "retained_sha256": "8a5527c0973a72ad688609cd68639c52170c2090c414cde48370757622ed73b1",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        }
+      ],
+      "restore_continuation_ticks": 64,
+      "restore_initial_and_continued_physical_equal": true,
+      "role": "control",
+      "site_observation": {
+        "checkpoint_observations": [
+          {
+            "different_original_species": 9,
+            "occupied_flora": 471,
+            "stored_credit": 3113,
+            "tick": 32768
+          },
+          {
+            "different_original_species": 18,
+            "occupied_flora": 861,
+            "stored_credit": 2710,
+            "tick": 32769
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33458
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 33459
+          },
+          {
+            "different_original_species": 55,
+            "occupied_flora": 2005,
+            "stored_credit": 9536,
+            "tick": 49152
+          }
+        ],
+        "empty_to_flora_boundary_transitions": 2057,
+        "endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+        "erased_flora_sites": 2670,
+        "erased_sites_sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d",
+        "erased_stored_credit": 10900,
+        "final_different_original_species": 55,
+        "final_occupied_sites": 2005,
+        "final_site_stored_credit": 9536,
+        "first_post_cut_occupied_sites": 471,
+        "flora_species_replacement_boundary_transitions": 0,
+        "flora_to_empty_boundary_transitions": 0,
+        "material_transitions_sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+        "occupancy_sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b",
+        "other_material_boundary_transitions": 1980,
+        "peak_occupied_sites": 2005,
+        "post_mutation_update_rows": 16385,
+        "tick_label_span_after_cut": 16384,
+        "total_material_transition_rows": 4037,
+        "unique_sites_observed_occupied": 2064
+      },
+      "workers": 4
+    }
+  ],
+  "schema": "cybersand.material-closure-003.independent-late-cut-functional-review.v1",
+  "scientific_limits": {
+    "admission_changed": false,
+    "aggregate_erased_site_credit_every_tick": true,
+    "complete_internal_birth_event_ledger": false,
+    "early_cut_record_replaced": false,
+    "historical_zero_regrowth_record_replaced": false,
+    "individual_site_credit_only_changes_logged": false,
+    "native_tick_timing_measured": false,
+    "performance_admission_established": false,
+    "physical_owner_acceptance": false,
+    "principal_source_changed": false,
+    "sub_tick_transitions_may_cancel_unobserved": true,
+    "tick_boundary_material_transitions_and_neighbourhoods_logged": true,
+    "whole_forest_regeneration_established": false
+  },
+  "site_tick_rows_reconstructed": 65540,
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "supplementary-functional-population-independently-verified"
+}

@@ -1,0 +1,1234 @@
+{
+  "attempts": [
+    {
+      "bytes": 12491,
+      "classification": "failed development fixture: deferred node retirement observed before completion",
+      "raw_log": "binding-001.log",
+      "sha256": "980696f0760795003629c39d1d6638531cb1c3f00379f40ffedf6a9e0e043b9b",
+      "terminal": {
+        "checks": 210,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "coordinate owner retires",
+          "frontier owner retires",
+          "sleep owner retires"
+        ],
+        "measurements": [
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "local_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "local_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0317803397774696,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0317803472280502,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.0164583381265402,
+            "actual_linear": [
+              0.103669092059135,
+              -0.0325311720371246
+            ],
+            "expected_angular": -0.0164583340287209,
+            "expected_linear": [
+              0.103669092059135,
+              -0.0325311720371246
+            ],
+            "kind": "local_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.0317803397774696,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0317803472280502,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -1.90682029724121,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -1.90682067871094,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.987500309944153,
+            "actual_linear": [
+              6.2201452255249,
+              -1.95187020301819
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              6.2201452255249,
+              -1.95187020301819
+            ],
+            "kind": "local_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -1.90682029724121,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -1.90682067871094,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": 0.0218032468110323,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": 0.0218031957745552,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": -0.0164582822471857,
+            "actual_linear": [
+              -0.0642993897199631,
+              -0.0875850692391396
+            ],
+            "expected_angular": -0.016458335518837,
+            "expected_linear": [
+              -0.0642993897199631,
+              -0.0875850692391396
+            ],
+            "kind": "local_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 0.0218032468110323,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": 0.0218031957745552,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 1.30819475650787,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": 1.3081916809082,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": -0.987496793270111,
+            "actual_linear": [
+              -3.85796308517456,
+              -5.25510406494141
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              -3.85796308517456,
+              -5.25510406494141
+            ],
+            "kind": "local_impulse",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 1.30819475650787,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": 1.3081916809082,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": -1.2
+          }
+        ],
+        "ok": false,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "actual captured-owner force and identity boundaries; no native World claim"
+      },
+      "terminal_count": 1
+    },
+    {
+      "bytes": 4261,
+      "classification": "passed after awaiting actual ordinary retirement completion",
+      "raw_log": "binding-002.log",
+      "sha256": "4b2c3d73963c576360c4dd7523c28656599d2a7c3da21a513d5cfd26a2ff4aca",
+      "terminal": {
+        "checks": 210,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "measurements": [
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "local_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "local_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0317803397774696,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0317803472280502,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.0164583381265402,
+            "actual_linear": [
+              0.103669092059135,
+              -0.0325311720371246
+            ],
+            "expected_angular": -0.0164583340287209,
+            "expected_linear": [
+              0.103669092059135,
+              -0.0325311720371246
+            ],
+            "kind": "local_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.0317803397774696,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0317803472280502,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -1.90682029724121,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -1.90682067871094,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.987500309944153,
+            "actual_linear": [
+              6.2201452255249,
+              -1.95187020301819
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              6.2201452255249,
+              -1.95187020301819
+            ],
+            "kind": "local_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -1.90682029724121,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -1.90682067871094,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": 0.0218032468110323,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": 0.0218031957745552,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": -0.0164582822471857,
+            "actual_linear": [
+              -0.0642993897199631,
+              -0.0875850692391396
+            ],
+            "expected_angular": -0.016458335518837,
+            "expected_linear": [
+              -0.0642993897199631,
+              -0.0875850692391396
+            ],
+            "kind": "local_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 0.0218032468110323,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": 0.0218031957745552,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 1.30819475650787,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": 1.3081916809082,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": -0.987496793270111,
+            "actual_linear": [
+              -3.85796308517456,
+              -5.25510406494141
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              -3.85796308517456,
+              -5.25510406494141
+            ],
+            "kind": "local_impulse",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 1.30819475650787,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": 1.3081916809082,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": -1.2
+          }
+        ],
+        "ok": true,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "actual captured-owner force and identity boundaries; no native World claim"
+      },
+      "terminal_count": 1
+    },
+    {
+      "bytes": 7453,
+      "classification": "failed implementation: static raw sleep treated as semantic sleep",
+      "raw_log": "actuators-001.log",
+      "sha256": "683129011329021832662e64099f81f40e38077672fc05c913de54f3b39ade26",
+      "terminal": {
+        "actual_steps": 600,
+        "checks": 5735,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [
+          "fixed_reaction admitted",
+          "fixed_reaction captured frontier",
+          "fixed_reaction actuator has measured sustained motion",
+          "passive_limited_com_pin admitted",
+          "passive_limited_com_pin captured frontier",
+          "passive_limited_com_pin actuator has measured sustained motion",
+          "finite anchor assembly",
+          "finite axial plan",
+          "finite anchor produces bounded physical contraction"
+        ],
+        "measurements": [
+          {
+            "case": "free_pair",
+            "executed_steps": 300,
+            "fixed_reaction": false,
+            "limits": false,
+            "maximum_anchor_error": 0.0,
+            "maximum_angle": 3.14097637334933,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0333333333333333,
+            "moving_steps": 300,
+            "passive_pin": false
+          },
+          {
+            "case": "fixed_reaction",
+            "executed_steps": 0,
+            "fixed_reaction": true,
+            "limits": false,
+            "maximum_anchor_error": 0.0,
+            "maximum_angle": 0.0,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0,
+            "moving_steps": 0,
+            "passive_pin": false
+          },
+          {
+            "case": "passive_com_pin",
+            "executed_steps": 300,
+            "fixed_reaction": false,
+            "limits": false,
+            "maximum_anchor_error": 7.62939453125e-06,
+            "maximum_angle": 3.14097637334933,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0333333333333333,
+            "moving_steps": 300,
+            "passive_pin": true
+          },
+          {
+            "case": "passive_limited_com_pin",
+            "executed_steps": 0,
+            "fixed_reaction": true,
+            "limits": true,
+            "maximum_anchor_error": 0.0,
+            "maximum_angle": 0.0,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0,
+            "moving_steps": 0,
+            "passive_pin": true
+          },
+          {
+            "case": "refusal_off_com",
+            "executed_steps": 0,
+            "reason": "off_com_rotary_constraint"
+          },
+          {
+            "case": "refusal_motor",
+            "executed_steps": 0,
+            "reason": "active_or_soft_rotary_constraint"
+          },
+          {
+            "case": "refusal_soft",
+            "executed_steps": 0,
+            "reason": "active_or_soft_rotary_constraint"
+          },
+          {
+            "case": "refusal_spring",
+            "executed_steps": 0,
+            "reason": "unsupported_rotary_constraint"
+          },
+          {
+            "case": "finite_tether",
+            "executed_steps": 0,
+            "final_length": 30.0,
+            "initial_length": 30.0,
+            "maximum_work_bound": 0.0
+          }
+        ],
+        "ok": false,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "actual low-rate finite free/pin/tether mechanics; unsupported constraints remain explicit"
+      },
+      "terminal_count": 1
+    },
+    {
+      "bytes": 2234,
+      "classification": "passed after static sleep interpretation correction",
+      "raw_log": "actuators-002.log",
+      "sha256": "c13ac76bce08e5a2eb41625a7839e6a713329518266607f81c1c9eba87d40333",
+      "terminal": {
+        "actual_steps": 1800,
+        "checks": 13532,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "measurements": [
+          {
+            "case": "free_pair",
+            "executed_steps": 300,
+            "fixed_reaction": false,
+            "limits": false,
+            "maximum_anchor_error": 0.0,
+            "maximum_angle": 3.14097637334933,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0333333333333333,
+            "moving_steps": 300,
+            "passive_pin": false
+          },
+          {
+            "case": "fixed_reaction",
+            "executed_steps": 300,
+            "fixed_reaction": true,
+            "limits": false,
+            "maximum_anchor_error": 0.0,
+            "maximum_angle": 2.47801446914673,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0333333333333333,
+            "moving_steps": 300,
+            "passive_pin": false
+          },
+          {
+            "case": "passive_com_pin",
+            "executed_steps": 300,
+            "fixed_reaction": false,
+            "limits": false,
+            "maximum_anchor_error": 7.62939453125e-06,
+            "maximum_angle": 3.14097637334933,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0333333333333333,
+            "moving_steps": 300,
+            "passive_pin": true
+          },
+          {
+            "case": "passive_limited_com_pin",
+            "executed_steps": 300,
+            "fixed_reaction": true,
+            "limits": true,
+            "maximum_anchor_error": 7.62939453125e-06,
+            "maximum_angle": 0.5,
+            "maximum_angular_momentum_error": 0.0,
+            "maximum_command_work_bound": 0.0333333333333333,
+            "moving_steps": 210,
+            "passive_pin": true
+          },
+          {
+            "case": "refusal_off_com",
+            "executed_steps": 0,
+            "reason": "off_com_rotary_constraint"
+          },
+          {
+            "case": "refusal_motor",
+            "executed_steps": 0,
+            "reason": "active_or_soft_rotary_constraint"
+          },
+          {
+            "case": "refusal_soft",
+            "executed_steps": 0,
+            "reason": "active_or_soft_rotary_constraint"
+          },
+          {
+            "case": "refusal_spring",
+            "executed_steps": 0,
+            "reason": "unsupported_rotary_constraint"
+          },
+          {
+            "case": "finite_tether",
+            "executed_steps": 600,
+            "final_length": 16.6684036254883,
+            "initial_length": 30.0,
+            "maximum_work_bound": 0.833333333333334
+          }
+        ],
+        "ok": true,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "actual low-rate finite free/pin/tether mechanics; unsupported constraints remain explicit"
+      },
+      "terminal_count": 1
+    },
+    {
+      "bytes": 2533,
+      "classification": "passed original vehicle-law mechanical adapter specimens",
+      "raw_log": "vehicles-001.log",
+      "sha256": "08676fb77d391aa09f392c69911ae68b77a0ced43858266b5cce319946c923ce",
+      "terminal": {
+        "actual_steps": 842,
+        "checks": 3915,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "measurements": [
+          {
+            "angular_error_max": 2.73043157861252e-07,
+            "compound_rectangles": 6,
+            "executed_steps": 120,
+            "family": "boat",
+            "final_position": [
+              161.65608215332,
+              57.2146377563477
+            ],
+            "linear_error_max": 3.814697265625e-06,
+            "native_water": false,
+            "vessel": "pixelboat_motor"
+          },
+          {
+            "angular_error_max": 7.32793392188569e-07,
+            "compound_rectangles": 6,
+            "executed_steps": 120,
+            "family": "boat",
+            "final_position": [
+              155.111465454102,
+              55.6960983276367
+            ],
+            "linear_error_max": 3.814697265625e-06,
+            "native_water": false,
+            "vessel": "pixelboat_skiff"
+          },
+          {
+            "angular_error_max": 2.05706369271752e-07,
+            "compound_rectangles": 6,
+            "executed_steps": 120,
+            "family": "boat",
+            "final_position": [
+              168.250991821289,
+              77.4775009155273
+            ],
+            "linear_error_max": 1.9073486328125e-06,
+            "native_water": false,
+            "vessel": "pixelboat_barge"
+          },
+          {
+            "angular_error_max": 6.01794512888887e-07,
+            "compound_rectangles": 6,
+            "executed_steps": 120,
+            "family": "boat",
+            "final_position": [
+              187.012680053711,
+              29.4865341186523
+            ],
+            "linear_error_max": 2.98023223876953e-08,
+            "native_water": false,
+            "vessel": "pixelboat_hydrocraft"
+          },
+          {
+            "angular_error_max": 1.42777754952306e-07,
+            "compound_rectangles": 6,
+            "executed_steps": 120,
+            "family": "boat",
+            "final_position": [
+              154.634078979492,
+              73.7577056884766
+            ],
+            "linear_error_max": 1.9073486328125e-06,
+            "native_water": false,
+            "vessel": "pixelboat_flood_test"
+          },
+          {
+            "angular_error_max": 1.34234627080509e-07,
+            "completed_host_seconds": 3.99999999999999,
+            "distinct_surface_samples": 240,
+            "executed_steps": 240,
+            "family": "aerial",
+            "linear_error_max": 1.57283993758028e-05,
+            "native_structural_damage": false
+          },
+          {
+            "actual_queries": 6,
+            "chassis_impulse": [
+              0.960000097751617,
+              -2.0
+            ],
+            "executed_steps": 1,
+            "external_reaction": [
+              0.0,
+              0.0
+            ],
+            "family": "tracked",
+            "fixed_support": false,
+            "native_excavation": false
+          },
+          {
+            "actual_queries": 6,
+            "chassis_impulse": [
+              0.960000097751617,
+              -2.0
+            ],
+            "executed_steps": 1,
+            "external_reaction": [
+              -0.960000097751617,
+              2.0
+            ],
+            "family": "tracked",
+            "fixed_support": true,
+            "native_excavation": false
+          }
+        ],
+        "ok": true,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "original vessel/aero laws and actual ray support through common owner; full applications remain unmigrated"
+      },
+      "terminal_count": 1
+    },
+    {
+      "bytes": 4261,
+      "classification": "passed final first-tranche source after static sleep boundary and dynamic envelope support",
+      "raw_log": "binding-003.log",
+      "sha256": "4b2c3d73963c576360c4dd7523c28656599d2a7c3da21a513d5cfd26a2ff4aca",
+      "terminal": {
+        "checks": 210,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "measurements": [
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "local_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0164583325386047,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0164583325386047,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "local_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.987500011920929,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": 0.0
+          },
+          {
+            "actual_angular": -0.0317803397774696,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0317803472280502,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.0164583381265402,
+            "actual_linear": [
+              0.103669092059135,
+              -0.0325311720371246
+            ],
+            "expected_angular": -0.0164583340287209,
+            "expected_linear": [
+              0.103669092059135,
+              -0.0325311720371246
+            ],
+            "kind": "local_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.0317803397774696,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": -0.0317803472280502,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -1.90682029724121,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -1.90682067871094,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -0.987500309944153,
+            "actual_linear": [
+              6.2201452255249,
+              -1.95187020301819
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              6.2201452255249,
+              -1.95187020301819
+            ],
+            "kind": "local_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": -1.90682029724121,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": -1.90682067871094,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": 0.7
+          },
+          {
+            "actual_angular": 0.0218032468110323,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": 0.0218031957745552,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "point_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": -0.0164582822471857,
+            "actual_linear": [
+              -0.0642993897199631,
+              -0.0875850692391396
+            ],
+            "expected_angular": -0.016458335518837,
+            "expected_linear": [
+              -0.0642993897199631,
+              -0.0875850692391396
+            ],
+            "kind": "local_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 0.0218032468110323,
+            "actual_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "expected_angular": 0.0218031957745552,
+            "expected_linear": [
+              0.0583333373069763,
+              -0.0916666686534882
+            ],
+            "kind": "offset_force",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 1.30819475650787,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": 1.3081916809082,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "point_impulse",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": -0.987496793270111,
+            "actual_linear": [
+              -3.85796308517456,
+              -5.25510406494141
+            ],
+            "expected_angular": -0.9875,
+            "expected_linear": [
+              -3.85796308517456,
+              -5.25510406494141
+            ],
+            "kind": "local_impulse",
+            "rotation": -1.2
+          },
+          {
+            "actual_angular": 1.30819475650787,
+            "actual_linear": [
+              3.5,
+              -5.5
+            ],
+            "expected_angular": 1.3081916809082,
+            "expected_linear": [
+              3.5,
+              -5.5
+            ],
+            "kind": "offset_impulse",
+            "rotation": -1.2
+          }
+        ],
+        "ok": true,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "actual captured-owner force and identity boundaries; no native World claim"
+      }
+    }
+  ],
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "base": "42eccc8fbe0067c29fd01111431314287b9a3d33",
+  "date": "2026-12-03",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "files": {
+    "godot/scripts/mechanical_consumer_adapter.gd": "91d52dc65facc6850a224842a562ea0f81278d3c9419736dae29a7e47ca20989",
+    "godot/scripts/mechanical_consumer_commands.gd": "60a7dde02da3b27f943cf39ed77dd59591bd03df9db3bd240fe8600f7e81fd1a",
+    "godot/scripts/mechanical_environmental_forces.gd": "3fb2a5429fe4f00bb6da78199a8fddb084935acd805cd62cbdd14e4911b9ed1b",
+    "godot/scripts/mechanical_finite_actuator.gd": "8ef2e369577894fd1b7d18c2b59367fd174657c508f86d780fdf6638ed5b8c43",
+    "godot/scripts/pixelboat_controller.gd": "58acc29cb9226eec6ff9d18a8eccbdbf5ff316867beeb628047a4dc98737a814",
+    "godot/scripts/pixelboat_profile.gd": "e773349b26baa248a58a3459158979e00e35bde4680103574a27f37f0cbe86c7",
+    "godot/scripts/pixelflyers/flight_model.gd": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+    "godot/tests/support/mechanical_consumer_fixture.gd": "f6d4f3069a4610a8c1653c635cf7d56c12b3632e4eaa5d6e8183534f16ed35d8",
+    "godot/tests/test_mechanical_consumer_binding.gd": "b46caf0aa381e91f9109a94bbb4d245eb601351b04b436d472c265554aa90451",
+    "godot/tests/test_mechanical_finite_actuators.gd": "36d5d64322038adbe719af0062f44a4182697eee8d3f1695bf9b55d9ccb8408d",
+    "godot/tests/test_mechanical_vehicle_consumers.gd": "e9ae67812eb4271c9c2bca47c9cb07537b47f2e00360d1765b6459d5c8c32c5f"
+  },
+  "full_vehicle_applications_migrated": false,
+  "native_sha256": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+  "physical_owner_acceptance": false,
+  "raw_logs_retained_by_principal": false,
+  "runtime_receipt_sha256": "e16c099fd16c03eb375daf9b9012cb5b86f07bf3b9958f561ddaffaee0728e96",
+  "schema": "cybersand.mechanical-consumer-vehicles.development.v1",
+  "source_scope": "Final first-tranche file hashes; earlier attempts are retained development predecessors with the explicit corrective differences listed in their classifications, not claims that all attempts executed identical sources.",
+  "windows_execution": false
+}

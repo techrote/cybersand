@@ -1,0 +1,1 @@
+The first actual Workbench run failed on Setup-v2 construction brush/material fields. This is retained negative evidence, not application acceptance. The three fungal providers were corrected; source-bound native rectangle geometry was unchanged. A subsequent full application run is recorded separately.

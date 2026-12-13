@@ -1,0 +1,81 @@
+{
+  "schema_id": "cybersand.material-renaissance-002.hosted-campaign-custody.v1",
+  "source_commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+  "protected_source_checkpoint": "31d704d494ff0d777bda25e210c0cec2d2749467",
+  "run_id": 46547506225,
+  "run_attempt": 1,
+  "registered": {
+    "job_id": 142302029895,
+    "artifact_id": 15439792818,
+    "zip_bytes": 272887,
+    "zip_sha256": "11393eb4dac2564161e73cea304a683940c8cbc0e250d0b43f7e414f2bbb2d53",
+    "processes": 108,
+    "measured_semantic_ticks": 156672,
+    "disposition": "HOLD_FOR_TAIL_REVIEW",
+    "all_12_median_and_identity_gates_pass": true
+  },
+  "gallery": {
+    "job_id": 142302030505,
+    "artifact_id": 15440221254,
+    "zip_bytes": 508509,
+    "zip_sha256": "4f92262d42034310cdee96da6233589522d3d3454296a0b43e6439836e686452",
+    "processes": 36,
+    "measured_semantic_ticks": 18432,
+    "advanced_semantic_ticks": 82944
+  },
+  "preserved_original_members": [
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/registered/performance.json",
+      "mode": "100644",
+      "sha": "30c4f1a3a9861b4b0fcc5fd266357e05af27cd56",
+      "bytes": 35044,
+      "sha256": "b9ef51603235941f079ab7cae1075c12c9033c1162cff5af13ea8e29309e6b80"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/registered/performance.runs.jsonl",
+      "mode": "100644",
+      "sha": "5c443110d778b05e6e1034ed8229a276dbca21a8",
+      "bytes": 1677676,
+      "sha256": "13e8bd437affdb4b6076268c735d761e6e6a9bd68aa6f49976d242e7dbf86190"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/campaign/registration.json",
+      "mode": "100644",
+      "sha": "cd06c7028e1f6623a3f260bc00913a32f5555daf",
+      "bytes": 23213,
+      "sha256": "d6e5f5b263390e47d616000a88ecaf838cc951386d055ddaaf8855fc339a2052"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/campaign/runs.jsonl",
+      "mode": "100644",
+      "sha": "e0791186d8ef4d641843c7e76321e24cfd371d73",
+      "bytes": 301318,
+      "sha256": "66bc949b74c3e5aff6c1997135716553610faba723f42644ce8e9abc2c929d72"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/campaign/summary.json",
+      "mode": "100644",
+      "sha": "ce02104b7ae660b5b7c7f682fb93caaebc90c684",
+      "bytes": 98326,
+      "sha256": "3c5e7bba7c087dfb4bd5317762a64038b00f83f502a0f84285d1d183de23a45e"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/execution-context.json",
+      "mode": "100644",
+      "sha": "e135751e283a907fa35fcb15a39654c865152616",
+      "bytes": 1539,
+      "sha256": "1d167bccff0d525a9476fc93981a883e81065e55e60cbd3dccea90b6b0f9a332"
+    }
+  ],
+  "independent_review": {
+    "path": "docs/operations/material-renaissance-002/evidence/f0b331c7-performance-independent-review.json",
+    "git_blob_sha1": "9047d09a1b0fc9aa647a4108b39e78c567c5a1cf"
+  },
+  "custody": [
+    "Original artifact ZIP bytes were streamed in 65536-byte chunks and independently checked against GitHub's published size and SHA256 before allowlisted member reads.",
+    "The original member bytes were transported in bounded chunks and created as Git blob objects; every returned blob SHA1 matched the independently computed blob identity. No JSON reformatting or sample deletion occurred.",
+    "No executable payload was read, extracted or run. Signed temporary download URLs are not included.",
+    "The local predecessor gallery raw data was lost with the original executor. Its checked-in summary remains unchanged and is explicitly historical.",
+    "This campaign predates the authored Capillary Orchard geometry refinement and cannot replace qualification of a later source commit."
+  ]
+}

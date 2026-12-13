@@ -1,0 +1,131 @@
+{
+  "schema": "cybersand.rapier-production.intake-ancestry.v1",
+  "recorded_utc": "2026-12-02T20:51:12.739768+00:00",
+  "scope": "Authenticated local Git objects fetched from the public repository; source identity and ancestry, not execution evidence. Newer mission work is retained.",
+  "anchors": {
+    "recorded_pr_head": {
+      "commit": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+      "tree": "98f34cd217da8a254d5a8233e450a65eb8ce58e6",
+      "parents": [
+        "439fa6e32f5d9c497c8429445b58a878f8fb7688"
+      ],
+      "subject": "Record final matched physics outcomes and isolated observer limits"
+    },
+    "published_runtime": {
+      "commit": "f041acc599ef20703e899c8d0a70b0dff75dde1b",
+      "tree": "d31bd7b5631db92d46764bfc6d71a6d5ab496cd9",
+      "parents": [
+        "42d238f01da84b87838061343f34aecb57c8c981"
+      ],
+      "subject": "Publish source-exact cumulative desktop physics runtimes under Draft HOLD"
+    },
+    "qualified_application": {
+      "commit": "42d238f01da84b87838061343f34aecb57c8c981",
+      "tree": "ec8d84878d6669612637e71e07a1aa924a1aea03",
+      "parents": [
+        "491bf17b36dc3c2cf05a9bec8bda79e7a7cca3f2"
+      ],
+      "subject": "Record cumulative implementation, measured owner cost and exact qualification boundaries"
+    },
+    "backend_qualification": {
+      "commit": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+      "tree": "f8eacf2d23da53dbe12a66c1996602acea505a00",
+      "parents": [
+        "de95ad0901c989e0fe0115883a98127ad4e5a4cd"
+      ],
+      "subject": "Join exact MSVC descendants and preserve refused native executions"
+    },
+    "accepted_main": {
+      "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "parents": [
+        "164d58671994f3ef797cf9920a4490521cf1bf8f",
+        "2f8380cba228b0d5d131d605c25483ec49787a16"
+      ],
+      "subject": "Merge pull request #845 \u2014 CI-RERUN-ARTIFACT-CUSTODY-001"
+    },
+    "mission_application_checkpoint": {
+      "commit": "0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8",
+      "tree": "2a649a6823523e0743eca2b355d0cc820cda22ad",
+      "parents": [
+        "ce891cef8beb2f870dec79302db9384140229f8f"
+      ],
+      "subject": "Run frozen inclusive observation campaign on both hosted desktops"
+    },
+    "mission_backend_checkpoint": {
+      "commit": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+      "tree": "eec6d2fc70da5cc022fced47e0a493c5068ba25d",
+      "parents": [
+        "960e039115dedfc42090506beb4bfca8abca3963"
+      ],
+      "subject": "test(physics): retain contact isolation failure and corrective source evidence"
+    }
+  },
+  "ancestor_of": {
+    "recorded_pr_head": {
+      "recorded_pr_head": true,
+      "published_runtime": false,
+      "qualified_application": false,
+      "backend_qualification": false,
+      "accepted_main": false,
+      "mission_application_checkpoint": true,
+      "mission_backend_checkpoint": true
+    },
+    "published_runtime": {
+      "recorded_pr_head": true,
+      "published_runtime": true,
+      "qualified_application": false,
+      "backend_qualification": false,
+      "accepted_main": false,
+      "mission_application_checkpoint": true,
+      "mission_backend_checkpoint": true
+    },
+    "qualified_application": {
+      "recorded_pr_head": true,
+      "published_runtime": true,
+      "qualified_application": true,
+      "backend_qualification": false,
+      "accepted_main": false,
+      "mission_application_checkpoint": true,
+      "mission_backend_checkpoint": true
+    },
+    "backend_qualification": {
+      "recorded_pr_head": true,
+      "published_runtime": true,
+      "qualified_application": true,
+      "backend_qualification": true,
+      "accepted_main": false,
+      "mission_application_checkpoint": true,
+      "mission_backend_checkpoint": true
+    },
+    "accepted_main": {
+      "recorded_pr_head": true,
+      "published_runtime": true,
+      "qualified_application": true,
+      "backend_qualification": true,
+      "accepted_main": true,
+      "mission_application_checkpoint": true,
+      "mission_backend_checkpoint": true
+    },
+    "mission_application_checkpoint": {
+      "recorded_pr_head": false,
+      "published_runtime": false,
+      "qualified_application": false,
+      "backend_qualification": false,
+      "accepted_main": false,
+      "mission_application_checkpoint": true,
+      "mission_backend_checkpoint": true
+    },
+    "mission_backend_checkpoint": {
+      "recorded_pr_head": false,
+      "published_runtime": false,
+      "qualified_application": false,
+      "backend_qualification": false,
+      "accepted_main": false,
+      "mission_application_checkpoint": false,
+      "mission_backend_checkpoint": true
+    }
+  },
+  "accepted_main_at_intake": "7b991938a2b66e3d82e062873eac654eada02282",
+  "no_mainline_promotion": true
+}

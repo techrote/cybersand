@@ -1,0 +1,27 @@
+{
+  "imported_dll_names": [
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-private-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "KERNEL32.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-multibyte-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll"
+  ],
+  "method": "Read-only GNU objdump -p; no native execution.",
+  "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+  "new_target_execution": false,
+  "portable_dependency_scope": "Native DLL only. Godot, Rapier and actual compact package execution remain separate checks.",
+  "raw_objdump_stdout_sha256": "552fdabbf6b49a36fb246a3b761b0b3da6e7583a0c8af3d42038f70feb56ee57",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure.native-pe-import-review.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed"
+}

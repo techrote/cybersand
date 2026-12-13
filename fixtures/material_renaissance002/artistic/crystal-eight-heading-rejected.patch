@@ -1,0 +1,14 @@
+--- a/native/src/material_renaissance002_artistic.inc
++++ b/native/src/material_renaissance002_artistic.inc
+@@ -20,8 +20,9 @@
+         // state_b, consumed only by adjacent solution. Painted Quartz (b=0)
+         // nucleates in any direction. This is a local stylisation, not a
+         // chemical concentration or molecular mass model.
+-        constexpr std::array<RelativeCell, 4> facets{{
+-            {0, -1}, {1, 0}, {0, 1}, {-1, 0}}};
++        constexpr std::array<RelativeCell, 8> facets{{
++            {0, -1}, {1, -1}, {1, 0}, {1, 1},
++            {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}}};
+         unsigned crystal_neighbours = 0U;
+         for (const auto offset : kMooreNeighbours)
+             crystal_neighbours += static_cast<unsigned>(

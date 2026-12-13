@@ -1,0 +1,217 @@
+{
+  "programme": "MAINLINE-CONVERGENCE-002",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "native_union": "40df42bf1159aad9da480195b61028597c60f153",
+  "scope": "Frozen compatibility inputs; none of these feature heads are imported or qualified by this register",
+  "entries": [
+    {
+      "pr": 863,
+      "url": "https://github.com/techrote/cybersand/pull/863",
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 — selected backend and production-owned mechanics",
+      "head": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "branch": "integration/rapier-production-convergence-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and selected shared source paths"
+    },
+    {
+      "pr": 851,
+      "url": "https://github.com/techrote/cybersand/pull/851",
+      "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "branch": "integration/objectshard-m4-admission-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and selected shared source paths"
+    },
+    {
+      "pr": 865,
+      "url": "https://github.com/techrote/cybersand/pull/865",
+      "title": "[Draft/HOLD] OBJECTSHARD-M4-RAPIER-CONVERGENCE-SCOUT-001 — segmented ownership reconnaissance",
+      "head": "3cc9cb2ed6a4d0ae7458a91f086da2b388ca6da9",
+      "branch": "scouting/objectshard-m4-rapier-convergence-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 866,
+      "url": "https://github.com/techrote/cybersand/pull/866",
+      "title": "[Draft/HOLD] OBJECTSHARD-M4-PHYSICAL-CONTINUITY-REVIEW-001 — independent identity replay and activation fencing",
+      "head": "688fc5531553cdb3fb65fd8609b80303ec665bb5",
+      "branch": "review/objectshard-m4-physical-continuity-001",
+      "base": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 864,
+      "url": "https://github.com/techrote/cybersand/pull/864",
+      "title": "MEGAFLORA-PERFORMANCE-001 — exact botanical computation and mature-world scheduling [Draft/HOLD]",
+      "head": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "branch": "research/megaflora-performance-001",
+      "base": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 868,
+      "url": "https://github.com/techrote/cybersand/pull/868",
+      "title": "[Draft/HOLD] MATERIAL-MEGAFLORA-CONVERGENCE-SCOUT-002 — cumulative lineage and evaluator contract repair",
+      "head": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "branch": "scouting/material-megaflora-convergence-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 876,
+      "url": "https://github.com/techrote/cybersand/pull/876",
+      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-CONVERGENCE-002 — cumulative ecosystem and production qualification",
+      "head": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "branch": "integration/material-renaissance-convergence-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and independent specialist epoch/certificate source review"
+    },
+    {
+      "pr": 816,
+      "url": "https://github.com/techrote/cybersand/pull/816",
+      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 — large worlds, hydromechanics and Physics Lab",
+      "head": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "branch": "integration/pixelboats-renaissance-001",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 860,
+      "url": "https://github.com/techrote/cybersand/pull/860",
+      "title": "PIXELTANKS-MECHANOGENESIS-001 — playable environmental machinery [Draft/HOLD]",
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "branch": "integration/pixeltanks-mechanogenesis-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 861,
+      "url": "https://github.com/techrote/cybersand/pull/861",
+      "title": "PIXELFLYERS-AEROGENESIS-002 — shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "branch": "integration/pixelflyers-aerogenesis-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 869,
+      "url": "https://github.com/techrote/cybersand/pull/869",
+      "title": "[HOLD] VEHICLE-PHYSICS-CONVERGENCE-SCOUT-001 — ownership seams and command witnesses",
+      "head": "80901977aa3e60293961b250584b05c232efc9e1",
+      "branch": "scouting/vehicle-physics-convergence-001",
+      "base": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and selected shared source paths"
+    },
+    {
+      "pr": 871,
+      "url": "https://github.com/techrote/cybersand/pull/871",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 A — verified save integrity",
+      "head": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "branch": "integration/workbench-maintenance-convergence-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 873,
+      "url": "https://github.com/techrote/cybersand/pull/873",
+      "title": "WORKBENCH-MAINTENANCE-CONVERGENCE-001 B — independent ergonomics, no NetGraph dependency",
+      "head": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "branch": "integration/workbench-maintenance-ergonomics-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 872,
+      "url": "https://github.com/techrote/cybersand/pull/872",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 C — recoverable creative authoring",
+      "head": "9ff27f77ec79b737e53892b65569188dea961137",
+      "branch": "integration/workbench-maintenance-creative-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 874,
+      "url": "https://github.com/techrote/cybersand/pull/874",
+      "title": "[Draft/HOLD] WORKBENCH-MAINTENANCE-CONVERGENCE-001 — cumulative A+B+C qualification",
+      "head": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "branch": "integration/workbench-maintenance-cumulative-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and selected shared source paths"
+    },
+    {
+      "pr": 849,
+      "url": "https://github.com/techrote/cybersand/pull/849",
+      "title": "NETGRAPH-OBSERVER-COST-001: bounded observer phases and bulk history copy (Draft/HOLD)",
+      "head": "8f44c4fda235bdf9b845cc4792b37e524d078694",
+      "branch": "performance/netgraph-observer-cost-001",
+      "base": "16ec87059af34637e33e438fa556a6f6792d2689",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 824,
+      "url": "https://github.com/techrote/cybersand/pull/824",
+      "title": "[Draft/HOLD] WEB-RENAISSANCE-002 — browser platform convergence and owner delivery",
+      "head": "e0d87528017e79a7457cca60b883976281a433f0",
+      "branch": "integration/web-renaissance-002",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 830,
+      "url": "https://github.com/techrote/cybersand/pull/830",
+      "title": "[Draft/HOLD] WEB-PERFORMANCE-LAB-001 — causal native/WASM and browser cost laboratory",
+      "head": "e68f27ccbda5268007e4dd8891b7484a5ab620f2",
+      "branch": "research/web-performance-lab-001",
+      "base": "4ce4532e6e4ffcfb5dac6065987d77cffe23e65a",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and PR handover; no feature qualification"
+    },
+    {
+      "pr": 875,
+      "url": "https://github.com/techrote/cybersand/pull/875",
+      "title": "[Draft/HOLD] WEB-DESKTOP-COMPATIBILITY-SCOUT-001 — source-bound compatibility seams",
+      "head": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "branch": "scouting/web-desktop-compatibility-001",
+      "base": "e0d87528017e79a7457cca60b883976281a433f0",
+      "state": "open",
+      "draft": true,
+      "review_scope": "frozen metadata and selected shared source paths"
+    }
+  ]
+}

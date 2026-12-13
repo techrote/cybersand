@@ -1,0 +1,46 @@
+{
+  "schema": "cybersand-native-source-admission-experiments-v1",
+  "base": "6dce82555a",
+  "botanical_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "production_changes": "B1 only; B3 profile compiled off; A1-A5 not included",
+  "compiler": "g++ (Debian14.2.0-19)14.2.0",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-pthread"
+  ],
+  "qualification": {
+    "exact_epoch_checks": 15924,
+    "trajectories": 11,
+    "ticks_each": 1024,
+    "control_and_both_variants_trace_sha256": "626ba12797499327efb9442b002b151ead3065ae090dc9f4273413c1f79f6626",
+    "megaflora_checks_each": 1544,
+    "both_variants_megaflora_stdout_sha256": "2bd7e201ea41795bcd7587a1dafb02aef5a09055709d080a112d049c9202bfd4",
+    "oracle": "CYBERSAND_VERIFY_ADMITTED_SOURCE compares each admitted source against ordinary address() and find_chunk(), including signed coordinates and chunk32/48/128"
+  },
+  "hardware_counter_probe": {
+    "source": "tools/megaflora_performance/experiments/source-admission/perf-access.cpp",
+    "result": "user-space cycles counter unavailable errno=2 message=No such file or directory",
+    "perf_executable": "unavailable",
+    "perf_event_paranoid": 2
+  },
+  "raw": {
+    "path": "source-admission-pairs.json.gz",
+    "sha256": "1dcc1a009395b2f75cac1d3ade97e187e847afd14c90140cab89953080c33c02",
+    "bytes": 1130124
+  },
+  "variants": {
+    "address": {
+      "patch_sha256": "a0f88f92b176f8e30ba39a8d16d6fe1cc116a259281219208134aafbb326d48e",
+      "world_source_sha256": "b288f9424f6d6df64cbc8140cc8927eaf286b061d1a6e118054d7c8a769117da",
+      "selected": false,
+      "reason": "Address variant has adverse88.57% heavy-growth retention and97.64% full forest retention; cursor variant has modest positive short observations but no complete forest or incremental A5 qualification."
+    },
+    "cursor": {
+      "patch_sha256": "7a17441429474cb1df6fd9da1b3af1b7122dc56c68a77c82de0115ca437af94c",
+      "world_source_sha256": "82968ce3120284c8c3af34fdce31fd7f37cea577e2c2b426672ce0122789cec7",
+      "selected": false,
+      "reason": "Address variant has adverse88.57% heavy-growth retention and97.64% full forest retention; cursor variant has modest positive short observations but no complete forest or incremental A5 qualification."
+    }
+  }
+}

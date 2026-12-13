@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tools/ci/check_docs.py"
+      ],
+      "output": "check_docs-auxiliary-source-check.json",
+      "returncode": 0,
+      "stdout_sha256": "7cb008ef29115d2e26cff0644b432be71421e4dccf98740d0d7968d669a364a4"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/ci/check_repository.py"
+      ],
+      "output": "check_repository-auxiliary-source-check.json",
+      "returncode": 1,
+      "stdout_sha256": "27b9ae4c2c5a0f6e5e6585c31b7f48f4e6a48cbd8ffee680b566a75df5abda87"
+    }
+  ],
+  "hosted_equivalent": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+  "local_delta": "New historical evidence only, excluded from canonical current documentation",
+  "observer_source": "b5a8690b16f20be5041be2cd7c09a19776165352",
+  "runtime_identity_scope": "The source-only checkout still has original unpublished LFS/runtime pins. check_repository retains source/runtime and Workbench/SWARM pin mismatches; no materialized final runtime is claimed."
+}

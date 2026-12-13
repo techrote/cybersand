@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-03",
+  "purpose": "Additive mechanical consumer questions; original frozen questions and historical negative records remain unchanged.",
+  "questions": [
+    {
+      "id": "MECHANICAL005-01",
+      "query": "Who owns bounded native mechanical segments, and can cancellation roll back committed material or solver time?",
+      "canonical": ["architecture/mechanical-consumers.md"],
+      "facts": ["One leased mechanical owner advances every solver segment.", "Actual native World preparation, lease and readback replace synthetic acknowledgements.", "Only unconsumed work cancels; irreversible partial progress is retained and requires explicit replacement."],
+      "sources": ["../godot/scripts/mechanical_interval_session.gd", "../godot/native_extension/mechanical_native_interval.inc", "../godot/tests/test_mechanical_interval_lifecycle.gd"]
+    },
+    {
+      "id": "MECHANICAL005-02",
+      "query": "How do empty and changing ObjectShard populations preserve material ownership and reject stale geometry?",
+      "canonical": ["architecture/mechanical-consumers.md", "operations/mechanical-consumer-convergence.md"],
+      "facts": ["Dynamic cohorts explicitly support zero bodies and generation/roster-fenced commands.", "Geometry acknowledgement and native inventory admission remain distinct from mechanical observations.", "Removed bodies detach physically; supported native reabsorption is not arbitrary solver-state rollback."],
+      "sources": ["../godot/scripts/mechanical_member_roster.gd", "../godot/scripts/object_shard_owned_session.gd", "../godot/tests/test_object_shard_owned_session.gd"]
+    },
+    {
+      "id": "MECHANICAL005-03",
+      "query": "Do shared vehicle force adapters admit complete PixelBoats PixelTanks and PixelFlyers applications?",
+      "canonical": ["architecture/mechanical-consumer-adapters.md", "operations/mechanical-consumer-convergence.md"],
+      "facts": ["Shared value commands preserve application-point forces and authored centre of mass.", "Prepared segment planning uses a separate read boundary and next command duration.", "Representative adapters and fixtures do not establish complete individual vehicle migration, arbitrary constrained actuation or reciprocal energy conservation."],
+      "sources": ["../godot/scripts/mechanical_consumer_adapter.gd", "../godot/scripts/mechanical_finite_actuator.gd", "../godot/scripts/rapier_semantic_reconstruction.gd"]
+    },
+    {
+      "id": "MECHANICAL005-04",
+      "query": "Does a source-matched native build or a successful CCD workflow authorize runtime publication and physical owner acceptance?",
+      "canonical": ["operations/mechanical-consumer-convergence.md"],
+      "facts": ["Build identity, numerical predicates, full application qualification, publication and extracted delivery are separate gates.", "The fixed-target CCD experiment retains failed physical predicates despite successful workflow completion.", "The candidate stays Draft/HOLD until explicit physical Windows owner acceptance; no automatic merge or Ready promotion follows."],
+      "sources": ["../tools/rapier_production/runtime_publication.py", "../tools/rapier_production/runtime-selection.json", "../tools/rapier_mechanical_consumers/campaign.json"]
+    }
+  ]
+}

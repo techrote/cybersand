@@ -1,0 +1,43 @@
+{
+  "schema": "cybersand.material-web-picker-apparatus-supplement.v1",
+  "observed_utc": "2026-12-03T09:10:09.533215+00:00",
+  "candidate_source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "qualification_source_commit": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+  "status": "passed",
+  "node_version": "v24.22.3",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "--test",
+    "tools/web/test_material_catalogue_identity.mjs"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.2929263390005872,
+  "watchdog_seconds": 60,
+  "inputs": [
+    {
+      "source_commit": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "path": "tools/web/material_catalogue_identity.mjs",
+      "git_blob": "1f05826f204fa47d596fc80cd0507289c491f6ca",
+      "bytes": 3534,
+      "sha256": "46139dd5c3760d94db6e495c76cb6239884bff377f0778c5b25061ec5563f435"
+    },
+    {
+      "source_commit": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "path": "tools/web/test_material_catalogue_identity.mjs",
+      "git_blob": "eaa0d4b56a22eef148a17bbb9d4f6e0f2866f7c8",
+      "bytes": 2356,
+      "sha256": "df7fcd69bc103c6733e6f33dd5cada1a3dedfdf1e90d60094b3167d0a10ba788"
+    },
+    {
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "path": "native/include/cybersand/material.hpp",
+      "git_blob": "4e008599ca597b8fe4ee2fe093ab54007d09169f",
+      "bytes": 43185,
+      "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+    }
+  ],
+  "log_sha256": "51048b8e87e747c038c4352da25625501971035d43882794030153c6272d6372",
+  "scope": "Unchanged Web scout source-header/picker qualification controls executed under Node against the actual final native material header. Picker options in this test are generated fixtures, not observations from a browser or delivered application. No cumulative WASM runtime was built or executed.",
+  "browser_runtime_executed": false,
+  "principal_source_modified": false
+}

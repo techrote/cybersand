@@ -118,6 +118,8 @@ func run() -> void:
 	panel.wb=workbench
 	root.add_child(panel)
 	await process_frame
+	check(panel.session.plan.is_empty(),"opening Architecture does not silently adopt an unrelated example")
+	panel.load_example() # This fixture explicitly exercises example-stage revision.
 	panel.library.add(harvested.module)
 	panel.search.text="ui-fixture"
 	panel._refresh_modules()

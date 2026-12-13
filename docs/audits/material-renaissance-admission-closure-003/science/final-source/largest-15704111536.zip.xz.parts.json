@@ -1,0 +1,35 @@
+{
+  "compressed_bytes": 19357264,
+  "compressed_sha256": "6201eeba356d6a751892d36ad4df9bfdc21c8b37f04106db93ed5cce18242989",
+  "encoding": "Concatenate parts in order, XZ-decompress to the unchanged original GitHub ZIP",
+  "original_archive_bytes": 43576549,
+  "original_archive_sha256": "3dfefc193b5fed7308c4fcb4d851d90045b871cc8ae4c1e9a6223e1f91e688ed",
+  "parts": [
+    {
+      "bytes": 4194304,
+      "path": "largest-15704111536.zip.xz.part-0001",
+      "sha256": "a41a6ffa5be6dbc66b114b81ce6a10782c724420cb37a016a99780f31b4998a0"
+    },
+    {
+      "bytes": 4194304,
+      "path": "largest-15704111536.zip.xz.part-0002",
+      "sha256": "07ce395b32fa09e3ebb72946140502b37a3db15af11e7a0c79d2e8eaf93cddee"
+    },
+    {
+      "bytes": 4194304,
+      "path": "largest-15704111536.zip.xz.part-0003",
+      "sha256": "82d7c23c9454bc775a20b00f22086f734825e6468799234a3c778ee2abcaadfb"
+    },
+    {
+      "bytes": 4194304,
+      "path": "largest-15704111536.zip.xz.part-0004",
+      "sha256": "61151c375534a56c4d8c121ad19251bdb03eb258a6119292481f6638ccfb5256"
+    },
+    {
+      "bytes": 2580048,
+      "path": "largest-15704111536.zip.xz.part-0005",
+      "sha256": "da4ed3bf0f4e78b6ad25e5ca32078a4cfad66e4a76472722ae1309ecf38c6152"
+    }
+  ],
+  "round_trip_verified": true
+}

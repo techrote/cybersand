@@ -1,0 +1,106 @@
+{
+  "schema": "production-convergence-art-retained-runtime-failure-v1",
+  "classification": "retained native runtime/source mismatch",
+  "source_commit": "fea527512eb737730d41c0c8a1e2828bcb9431e8",
+  "workflow_run": 46532238030,
+  "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46532238030",
+  "first_test": "test_art_session_log",
+  "test_budget_seconds": 240,
+  "source_defect_demonstrated": false,
+  "observed_failure": {
+    "marker": "SCRIPT ERROR: Parse Error: Static function \"precise_delay_usec()\" not found in base \"GDScriptNativeClass\".",
+    "worker_source": "godot/scripts/simulation_worker.gd",
+    "worker_lines": [
+      1803,
+      3603,
+      4161
+    ],
+    "missing_binding_count_per_platform": 3,
+    "consequence": "main.gd dependency compilation fails, producing Nil worker errors. The first Art case cannot complete and reaches the unchanged 240-second budget."
+  },
+  "platform_evidence": [
+    {
+      "platform": "linux",
+      "job_id": 142249642302,
+      "artifact_id": 15433181526,
+      "log": "test_art_session_log.log",
+      "log_sha256": "294579ab987d1bb3b7beecb09f4f85841caaeb145a9406f4e224f7fc33f829de",
+      "log_bytes": 47303813,
+      "artifact_name": "art-workbench-linux-fea527512eb737730d41c0c8a1e2828bcb9431e8",
+      "artifact_sha256": "2b94d13dd3d503bef61f6d4a8dacc0ea45f968881109c2581853b4abc6612293",
+      "artifact_bytes": 370157,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46532238030/artifacts/15433181526",
+      "download_digest_verified": true,
+      "retained_runtime": {
+        "platform": "linux",
+        "manifest_path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "size": 5633848,
+        "source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "kind": "source-matched-pubpres-mainline-draft-runtime",
+        "workflow_run": "46132881112",
+        "publication_run": "46143827387",
+        "has_worker_poll_wait_input": false
+      },
+      "retained_lfs_pointer_matches_provenance": true
+    },
+    {
+      "platform": "windows",
+      "job_id": 142249642300,
+      "artifact_id": 15431663076,
+      "log": "test_art_session_log.stderr.log",
+      "log_sha256": "1019b1eb63cd16d64cb9b1efcdbfc5b925bff9de6848b5029fceb6724adce67a",
+      "log_bytes": 43844744,
+      "artifact_name": "art-workbench-windows-evidence-fea527512eb737730d41c0c8a1e2828bcb9431e8",
+      "artifact_sha256": "06adf350ccc1bceb8917a7dcc217eeefc8b888606963970033ba5691d47286e8",
+      "artifact_bytes": 266725,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46532238030/artifacts/15431663076",
+      "download_digest_verified": true,
+      "retained_runtime": {
+        "platform": "windows",
+        "manifest_path": "godot/addons/cybersand_native/runtime-provenance.json",
+        "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "size": 6901760,
+        "source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "kind": "source-matched-pubpres-mainline-draft-runtime",
+        "workflow_run": "46132881112",
+        "publication_run": "46143827387",
+        "has_worker_poll_wait_input": false
+      },
+      "retained_lfs_pointer_matches_provenance": true
+    }
+  ],
+  "retained_runtime_identity_scope": "The exact source-commit LFS pointers and provenance manifests agree on these retained runtime bytes. The artifact logs directly prove the loaded binding is absent. These old binaries were not rebuilt or downloaded as part of this classification.",
+  "source_built_counterevidence": {
+    "workflow_run": 46521557117,
+    "source_commit": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+    "same_test": "test_art_session_log",
+    "linux": {
+      "job_id": 142217485687,
+      "checks": 35,
+      "failures": [],
+      "started_utc": "2026-11-30T22:09:24.5172935Z",
+      "completed_receipt_utc": "2026-11-30T22:09:30.5093117Z",
+      "runtime_sha256": "13e581b165f2d476b52b3a01b526fb4fb0c361cd3b5def0f0ea57ee60a661cc8"
+    },
+    "windows": {
+      "job_id": 142214135344,
+      "checks": 35,
+      "failures": [],
+      "started_utc": "2026-11-30T22:08:50.8015651Z",
+      "completed_receipt_utc": "2026-11-30T22:08:58.9023614Z",
+      "runtime_sha256": "816ef1f0226a0013309d1edc23ee99624ee4ce501a5acbea2653ccf93b952f13"
+    },
+    "scope": "Actual source-built development runtimes completed the identical Art case with 35 checks and no failures on each target OS. These are qualification artifacts, not a substitute for runtime publication."
+  },
+  "resolution": {
+    "implementation_change_required": false,
+    "tests_or_workflow_weakened": false,
+    "required": "Publish the source-matched native runtimes through the armed production publisher, then run the ordinary Art workflow against the authoritative new retained bytes.",
+    "post_publication_rerun_status": "pending"
+  }
+}

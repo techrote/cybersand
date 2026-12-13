@@ -1,0 +1,57 @@
+{
+  "schema": "cybersand.material-convergence.delivery-intake-checkpoint.v1",
+  "scope": "Immutable predecessor/source-specific observations; no transfer to a later implementation.",
+  "sources": [
+    "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "a569b1b7fc236b488ac89170da91ad2958268b1f"
+  ],
+  "files": {
+    "ccfc-relocated-independent-review.json": {
+      "bytes": 8434,
+      "sha256": "e6d3093b1de8498e796b2048447eefe5d359995831282de518f3866021f5c912"
+    },
+    "ccfc-relocated-package-receipt-summary.json": {
+      "bytes": 3531,
+      "sha256": "0f94e06947121a5dfb8c45971a6a42984c6cce749eedb6ea3285bc3805e395df"
+    },
+    "ccfc-assembly-artifact-intake.json": {
+      "bytes": 10919,
+      "sha256": "498b0ca52e578a3fa995e40c0d8218aec8a9fe7530788f2d736bf3d38ed02848"
+    },
+    "a569-cost-independent-intake.json": {
+      "bytes": 3150,
+      "sha256": "dd0c7b93ef1b81434faa6d420b56e9e8fa50a9ee8fd563d2ba8b8578dea2c629"
+    },
+    "a569-independent-delivery-timing-intake.json": {
+      "bytes": 4403,
+      "sha256": "0d5c5c26ae7f0cb9f3042bf1779f09774d44a9380e1a25e86397f1c375e7c5bf"
+    },
+    "ccfc-windows-assembly-143843216660.log.gz": {
+      "bytes": 35577,
+      "sha256": "f8ef93c052e1b2144dfe127409f7756df8b4842540f721c03c630ccfcfbf16cb"
+    },
+    "a569-botanical-cost-143868154129.log.gz": {
+      "bytes": 26803,
+      "sha256": "e048f4047da8f178317398573a38d350643031ce3e94cde76c209212604858af"
+    }
+  },
+  "native_or_graphical_execution_performed_by_this_review": false,
+  "actual_hosted_windows_receipts_independently_revalidated": true,
+  "final_candidate_qualification": false,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "raw_log_storage": {
+    "ccfc-windows-assembly-143843216660.log.gz": {
+      "original_file": "ccfc-windows-assembly-143843216660.log",
+      "raw_bytes": 207438,
+      "raw_sha256": "23e9f39c7823141335f2f6e2f5f216f72c877e2f91743fb1ba9438974090912d",
+      "line_endings_preserved": true
+    },
+    "a569-botanical-cost-143868154129.log.gz": {
+      "original_file": "a569-botanical-cost-143868154129.log",
+      "raw_bytes": 158549,
+      "raw_sha256": "8d21531e8711ce916fadd300431392b72580d8ca9ae4ed1a1e031fba962a808b",
+      "line_endings_preserved": true
+    }
+  }
+}

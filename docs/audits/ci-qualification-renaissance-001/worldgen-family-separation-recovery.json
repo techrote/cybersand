@@ -1,0 +1,956 @@
+{
+  "schema": "ci-renaissance-worldgen-split-recovery-v1",
+  "runs": [
+    {
+      "run_id": 44948256292,
+      "api_head_sha": "8fada1df005553eecb98935afdbcebd27615bd13",
+      "actual_checkout_sha": "8fada1df005553eecb98935afdbcebd27615bd13",
+      "source_tree": "704886453b1452f6481290f9ed94454cc3736ac3",
+      "run_attempt": 1,
+      "families": 6,
+      "commands": 20,
+      "expected_native_case_count": 192,
+      "required_result_elapsed_seconds": 2248.0,
+      "workflow_updated_elapsed_seconds": 2249.0,
+      "runner_seconds": 5854.0,
+      "runner_minutes": 97.56666666666666,
+      "first_queue_seconds": 3.0,
+      "first_functional_family_seconds": 181.0,
+      "verified_artifacts": [
+        14725871555,
+        14725866462,
+        14725295111,
+        14725276340,
+        14725108726,
+        14725009368,
+        14724925725,
+        14724907366,
+        14723888690
+      ],
+      "suite_records": [
+        {
+          "suite": "asan-ubsan",
+          "source_case_passes": 192,
+          "commands": [
+            {
+              "label": "asan-ubsan-build-tests-sanitized",
+              "elapsed_seconds": 256.715596261,
+              "command": [
+                "make",
+                "build/tests_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "asan-ubsan-tests-sanitized",
+              "elapsed_seconds": 443.78413089899993,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "./build/tests_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 700.980742035,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14725276340
+        },
+        {
+          "suite": "native-normal",
+          "source_case_passes": 192,
+          "commands": [
+            {
+              "label": "native-normal-benchmark",
+              "elapsed_seconds": 1.1702860519999945,
+              "command": [
+                "./build/benchmark"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-build-benchmark",
+              "elapsed_seconds": 18.263768164999988,
+              "command": [
+                "make",
+                "build/benchmark"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-build-tests",
+              "elapsed_seconds": 43.788605837999995,
+              "command": [
+                "make",
+                "build/tests"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-c-header-check",
+              "elapsed_seconds": 0.5949622879999907,
+              "command": [
+                "make",
+                "c-header-check"
+              ],
+              "timeout_seconds": 300.0
+            },
+            {
+              "label": "native-normal-shared",
+              "elapsed_seconds": 21.538321209000003,
+              "command": [
+                "make",
+                "shared"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-tests",
+              "elapsed_seconds": 308.36111068599996,
+              "command": [
+                "./build/tests"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 394.70300298,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14725295111
+        },
+        {
+          "suite": "soliding-asan",
+          "source_case_passes": 0,
+          "commands": [
+            {
+              "label": "soliding-asan-build-settled-regions-sanitized",
+              "elapsed_seconds": 701.299533828,
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "build/test_settled_regions_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-asan-build-soliding-sanitized",
+              "elapsed_seconds": 849.291533177,
+              "command": [
+                "make",
+                "build/test_soliding_lifecycle_sanitized",
+                "build/test_settled_discovery_sanitized",
+                "build/test_settled_regions_sanitized",
+                "build/test_settled_world_discovery_sanitized",
+                "build/test_stage3b_runtime_storage_sanitized",
+                "build/test_stage3b_bounded_spatial_index_sanitized",
+                "build/test_stage3b_sparse_mutation_witness_sanitized",
+                "build/test_stage3b_sparse_activity_deadline_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-asan-soliding-sanitize",
+              "elapsed_seconds": 2.236651552000012,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "make",
+                "soliding-sanitize"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 1553.2460536390001,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1017-azure #17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.376.1"
+          },
+          "artifact_id": 14725009368
+        },
+        {
+          "suite": "soliding-normal",
+          "source_case_passes": 0,
+          "commands": [
+            {
+              "label": "soliding-normal-soliding-benchmark-smoke",
+              "elapsed_seconds": 1.0092499120000014,
+              "command": [
+                "make",
+                "soliding-benchmark-smoke"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-normal-soliding-stage3-cost-smoke",
+              "elapsed_seconds": 22.09700591799998,
+              "command": [
+                "make",
+                "soliding-stage3-cost-smoke"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-normal-soliding-stage3b-validation-apparatus-test",
+              "elapsed_seconds": 0.45851258500002245,
+              "command": [
+                "make",
+                "soliding-stage3b-validation-apparatus-test"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-normal-soliding-test",
+              "elapsed_seconds": 103.27997144999999,
+              "command": [
+                "make",
+                "soliding-test"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 127.518310795,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14724925725
+        },
+        {
+          "suite": "tsan",
+          "source_case_passes": 192,
+          "commands": [
+            {
+              "label": "tsan-build-tests-tsan",
+              "elapsed_seconds": 83.10524438300001,
+              "command": [
+                "make",
+                "build/tests_tsan"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "tsan-tests-tsan",
+              "elapsed_seconds": 671.9921234419999,
+              "command": [
+                "env",
+                "TSAN_OPTIONS=halt_on_error=1",
+                "./build/tests_tsan"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 755.904392867,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14724907366
+        },
+        {
+          "suite": "worldgen",
+          "source_case_passes": 0,
+          "commands": [
+            {
+              "label": "worldgen-physics-characterisation-sanitize",
+              "elapsed_seconds": 96.55639194099999,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+                "make",
+                "physics-characterisation-sanitize"
+              ],
+              "timeout_seconds": 10200.0
+            },
+            {
+              "label": "worldgen-worldgen-sanitize",
+              "elapsed_seconds": 1691.766929179,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "worldgen-sanitize"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "worldgen-worldgen-test",
+              "elapsed_seconds": 354.881676539,
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "worldgen-test"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 2145.933234347,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1017-azure #17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.376.1"
+          },
+          "artifact_id": 14725108726
+        }
+      ],
+      "command_inventory": {
+        "build-tests-sanitized": [
+          "make",
+          "build/tests_sanitized"
+        ],
+        "tests-sanitized": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1",
+          "./build/tests_sanitized"
+        ],
+        "benchmark": [
+          "./build/benchmark"
+        ],
+        "build-benchmark": [
+          "make",
+          "build/benchmark"
+        ],
+        "build-tests": [
+          "make",
+          "build/tests"
+        ],
+        "c-header-check": [
+          "make",
+          "c-header-check"
+        ],
+        "shared": [
+          "make",
+          "shared"
+        ],
+        "tests": [
+          "./build/tests"
+        ],
+        "build-settled-regions-sanitized": [
+          "/usr/bin/time",
+          "-v",
+          "make",
+          "build/test_settled_regions_sanitized"
+        ],
+        "build-soliding-sanitized": [
+          "make",
+          "build/test_soliding_lifecycle_sanitized",
+          "build/test_settled_discovery_sanitized",
+          "build/test_settled_regions_sanitized",
+          "build/test_settled_world_discovery_sanitized",
+          "build/test_stage3b_runtime_storage_sanitized",
+          "build/test_stage3b_bounded_spatial_index_sanitized",
+          "build/test_stage3b_sparse_mutation_witness_sanitized",
+          "build/test_stage3b_sparse_activity_deadline_sanitized"
+        ],
+        "soliding-sanitize": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1",
+          "make",
+          "soliding-sanitize"
+        ],
+        "soliding-benchmark-smoke": [
+          "make",
+          "soliding-benchmark-smoke"
+        ],
+        "soliding-stage3-cost-smoke": [
+          "make",
+          "soliding-stage3-cost-smoke"
+        ],
+        "soliding-stage3b-validation-apparatus-test": [
+          "make",
+          "soliding-stage3b-validation-apparatus-test"
+        ],
+        "soliding-test": [
+          "make",
+          "soliding-test"
+        ],
+        "build-tests-tsan": [
+          "make",
+          "build/tests_tsan"
+        ],
+        "tests-tsan": [
+          "env",
+          "TSAN_OPTIONS=halt_on_error=1",
+          "./build/tests_tsan"
+        ],
+        "physics-characterisation-sanitize": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+          "make",
+          "physics-characterisation-sanitize"
+        ],
+        "worldgen-sanitize": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1",
+          "/usr/bin/time",
+          "-v",
+          "make",
+          "-j2",
+          "worldgen-sanitize"
+        ],
+        "worldgen-test": [
+          "/usr/bin/time",
+          "-v",
+          "make",
+          "-j2",
+          "worldgen-test"
+        ]
+      }
+    },
+    {
+      "run_id": 44948729271,
+      "api_head_sha": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+      "actual_checkout_sha": "9ae8b2a483d756af18ad21f1d99f529645640f12",
+      "source_tree": "b01d95a8cb90ae0be9fb36e368694167dd80efb6",
+      "run_attempt": 1,
+      "families": 7,
+      "commands": 20,
+      "expected_native_case_count": 192,
+      "required_result_elapsed_seconds": 2223.0,
+      "workflow_updated_elapsed_seconds": 2224.0,
+      "runner_seconds": 6152.0,
+      "runner_minutes": 102.53333333333333,
+      "first_queue_seconds": 3.0,
+      "first_functional_family_seconds": 390.0,
+      "verified_artifacts": [
+        14726151317,
+        14725892167,
+        14725619047,
+        14725566094,
+        14725526513,
+        14724877140,
+        14724867315,
+        14724548711,
+        14724538389,
+        14723519970
+      ],
+      "suite_records": [
+        {
+          "suite": "asan-ubsan",
+          "source_case_passes": 192,
+          "commands": [
+            {
+              "label": "asan-ubsan-build-tests-sanitized",
+              "elapsed_seconds": 314.56093644500004,
+              "command": [
+                "make",
+                "build/tests_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "asan-ubsan-tests-sanitized",
+              "elapsed_seconds": 629.9159575010001,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "./build/tests_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 944.882372995,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1017-azure #17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.376.1"
+          },
+          "artifact_id": 14725566094
+        },
+        {
+          "suite": "native-normal",
+          "source_case_passes": 192,
+          "commands": [
+            {
+              "label": "native-normal-benchmark",
+              "elapsed_seconds": 1.1707356450000361,
+              "command": [
+                "./build/benchmark"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-build-benchmark",
+              "elapsed_seconds": 18.320402478000005,
+              "command": [
+                "make",
+                "build/benchmark"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-build-tests",
+              "elapsed_seconds": 42.81070630900001,
+              "command": [
+                "make",
+                "build/tests"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-c-header-check",
+              "elapsed_seconds": 0.7397165939999866,
+              "command": [
+                "make",
+                "c-header-check"
+              ],
+              "timeout_seconds": 300.0
+            },
+            {
+              "label": "native-normal-shared",
+              "elapsed_seconds": 21.809090065999953,
+              "command": [
+                "make",
+                "shared"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "native-normal-tests",
+              "elapsed_seconds": 304.362224584,
+              "command": [
+                "./build/tests"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 389.78906878,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14724867315
+        },
+        {
+          "suite": "soliding-asan",
+          "source_case_passes": 0,
+          "commands": [
+            {
+              "label": "soliding-asan-build-settled-regions-sanitized",
+              "elapsed_seconds": 579.1483156649999,
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "build/test_settled_regions_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-asan-build-soliding-sanitized",
+              "elapsed_seconds": 684.0739018479999,
+              "command": [
+                "make",
+                "build/test_soliding_lifecycle_sanitized",
+                "build/test_settled_discovery_sanitized",
+                "build/test_settled_regions_sanitized",
+                "build/test_settled_world_discovery_sanitized",
+                "build/test_stage3b_runtime_storage_sanitized",
+                "build/test_stage3b_bounded_spatial_index_sanitized",
+                "build/test_stage3b_sparse_mutation_witness_sanitized",
+                "build/test_stage3b_sparse_activity_deadline_sanitized"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-asan-soliding-sanitize",
+              "elapsed_seconds": 1.5779622649999965,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "make",
+                "soliding-sanitize"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 1267.065924481,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14725526513
+        },
+        {
+          "suite": "soliding-normal",
+          "source_case_passes": 0,
+          "commands": [
+            {
+              "label": "soliding-normal-soliding-benchmark-smoke",
+              "elapsed_seconds": 1.0587306589999912,
+              "command": [
+                "make",
+                "soliding-benchmark-smoke"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-normal-soliding-stage3-cost-smoke",
+              "elapsed_seconds": 23.52538208499999,
+              "command": [
+                "make",
+                "soliding-stage3-cost-smoke"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-normal-soliding-stage3b-validation-apparatus-test",
+              "elapsed_seconds": 0.5590018800000109,
+              "command": [
+                "make",
+                "soliding-stage3b-validation-apparatus-test"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "soliding-normal-soliding-test",
+              "elapsed_seconds": 113.055572098,
+              "command": [
+                "make",
+                "soliding-test"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 138.872802841,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14724548711
+        },
+        {
+          "suite": "tsan",
+          "source_case_passes": 192,
+          "commands": [
+            {
+              "label": "tsan-build-tests-tsan",
+              "elapsed_seconds": 84.07127504600001,
+              "command": [
+                "make",
+                "build/tests_tsan"
+              ],
+              "timeout_seconds": 3600.0
+            },
+            {
+              "label": "tsan-tests-tsan",
+              "elapsed_seconds": 680.6879004289999,
+              "command": [
+                "env",
+                "TSAN_OPTIONS=halt_on_error=1",
+                "./build/tests_tsan"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 765.1014444150001,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14724877140
+        },
+        {
+          "suite": "worldgen",
+          "source_case_passes": 0,
+          "commands": [
+            {
+              "label": "worldgen-physics-characterisation-sanitize",
+              "elapsed_seconds": 100.78706521800001,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+                "make",
+                "physics-characterisation-sanitize"
+              ],
+              "timeout_seconds": 10200.0
+            },
+            {
+              "label": "worldgen-worldgen-test",
+              "elapsed_seconds": 241.81149529399997,
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "worldgen-test"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 343.086352852,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.133.1"
+          },
+          "artifact_id": 14724538389
+        },
+        {
+          "suite": "worldgen-sanitize",
+          "source_case_passes": 0,
+          "commands": [
+            {
+              "label": "worldgen-sanitize-worldgen-sanitize",
+              "elapsed_seconds": 2124.820510802,
+              "command": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "worldgen-sanitize"
+              ],
+              "timeout_seconds": 3600.0
+            }
+          ],
+          "family_elapsed_seconds": 2126.0591115529996,
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "hardware_cohort": "github-hosted",
+            "logical_cpu_count": 4,
+            "os": "Linux 7.0.0-1017-azure #17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026",
+            "platform": "Linux",
+            "runner_class": "github-hosted",
+            "runner_environment": "github-hosted",
+            "runner_image": "ubuntu24",
+            "runner_image_version": "20261116.376.1"
+          },
+          "artifact_id": 14725619047
+        }
+      ],
+      "command_inventory": {
+        "build-tests-sanitized": [
+          "make",
+          "build/tests_sanitized"
+        ],
+        "tests-sanitized": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1",
+          "./build/tests_sanitized"
+        ],
+        "benchmark": [
+          "./build/benchmark"
+        ],
+        "build-benchmark": [
+          "make",
+          "build/benchmark"
+        ],
+        "build-tests": [
+          "make",
+          "build/tests"
+        ],
+        "c-header-check": [
+          "make",
+          "c-header-check"
+        ],
+        "shared": [
+          "make",
+          "shared"
+        ],
+        "tests": [
+          "./build/tests"
+        ],
+        "build-settled-regions-sanitized": [
+          "/usr/bin/time",
+          "-v",
+          "make",
+          "build/test_settled_regions_sanitized"
+        ],
+        "build-soliding-sanitized": [
+          "make",
+          "build/test_soliding_lifecycle_sanitized",
+          "build/test_settled_discovery_sanitized",
+          "build/test_settled_regions_sanitized",
+          "build/test_settled_world_discovery_sanitized",
+          "build/test_stage3b_runtime_storage_sanitized",
+          "build/test_stage3b_bounded_spatial_index_sanitized",
+          "build/test_stage3b_sparse_mutation_witness_sanitized",
+          "build/test_stage3b_sparse_activity_deadline_sanitized"
+        ],
+        "soliding-sanitize": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1",
+          "make",
+          "soliding-sanitize"
+        ],
+        "soliding-benchmark-smoke": [
+          "make",
+          "soliding-benchmark-smoke"
+        ],
+        "soliding-stage3-cost-smoke": [
+          "make",
+          "soliding-stage3-cost-smoke"
+        ],
+        "soliding-stage3b-validation-apparatus-test": [
+          "make",
+          "soliding-stage3b-validation-apparatus-test"
+        ],
+        "soliding-test": [
+          "make",
+          "soliding-test"
+        ],
+        "build-tests-tsan": [
+          "make",
+          "build/tests_tsan"
+        ],
+        "tests-tsan": [
+          "env",
+          "TSAN_OPTIONS=halt_on_error=1",
+          "./build/tests_tsan"
+        ],
+        "physics-characterisation-sanitize": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+          "make",
+          "physics-characterisation-sanitize"
+        ],
+        "worldgen-test": [
+          "/usr/bin/time",
+          "-v",
+          "make",
+          "-j2",
+          "worldgen-test"
+        ],
+        "worldgen-sanitize": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+          "UBSAN_OPTIONS=halt_on_error=1",
+          "/usr/bin/time",
+          "-v",
+          "make",
+          "-j2",
+          "worldgen-sanitize"
+        ]
+      }
+    }
+  ],
+  "method": "Independent raw ZIP hash, receipt/log hash, source/run/attempt, complete command and job accounting",
+  "limitation": "Historical source evidence; not current-source qualification or a new hosted experiment",
+  "comparison": {
+    "complete_commands_identical": true,
+    "required_result_saved_seconds": 25.0,
+    "runner_seconds_added": 298.0,
+    "first_functional_feedback_delayed_seconds": 209.0
+  }
+}

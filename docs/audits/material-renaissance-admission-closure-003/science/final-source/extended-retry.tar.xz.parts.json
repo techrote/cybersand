@@ -1,0 +1,18 @@
+{
+  "compressed_bytes": 2617824,
+  "compressed_sha256": "160ea94f4dea97564ba207b30c34bae2a248bf14d3959124f2d87c4a5b606605",
+  "contains_actual_executables_and_compiler_objects": true,
+  "interrupted_predecessor_attempt_retained_separately": true,
+  "members": 261,
+  "original_members_round_trip_verified": true,
+  "parts": [
+    {
+      "bytes": 2617824,
+      "path": "extended-retry.tar.xz.part-0001",
+      "sha256": "160ea94f4dea97564ba207b30c34bae2a248bf14d3959124f2d87c4a5b606605"
+    }
+  ],
+  "raw_member_bytes": 11746003,
+  "schema": "cybersand.material-closure-003.segmented-evidence.v1",
+  "uncompressed_tar_bytes": 11950080
+}

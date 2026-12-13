@@ -1,0 +1,335 @@
+{
+  "original_outcomes": {
+    "failure": 4,
+    "skipped": 30,
+    "success": 12
+  },
+  "runs": [
+    {
+      "conclusion": "success",
+      "id": 49026069814,
+      "name": "Documentation and provenance",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069814"
+    },
+    {
+      "conclusion": "failure",
+      "id": 49026069578,
+      "name": "Native C++ validation",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069578"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069615,
+      "name": "PLAY desktop manual packet identity",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069615"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069817,
+      "name": "PressureFlow source-built Windows native qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069817"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069629,
+      "name": "Art Workbench collaborative qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069629"
+    },
+    {
+      "conclusion": "failure",
+      "id": 49026069612,
+      "name": "Wave Flow native qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069612"
+    },
+    {
+      "conclusion": "failure",
+      "id": 49026069614,
+      "name": "Palette shader actual backend qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069614"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069650,
+      "name": "GENTEK-2048-001 exact-source 2048-square Workbench",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069650"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069787,
+      "name": "PF-GAS #504 experimental source-matched Linux/Windows runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069787"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069796,
+      "name": "C2048 #491 PressureFlow C2048 opt-in source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069796"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069864,
+      "name": "MEGAFLORA-001 native landscape qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069864"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069631,
+      "name": "Mainline convergence source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069631"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069712,
+      "name": "PF504 post405 integrated source-matched Linux/Windows runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069712"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069806,
+      "name": "LCB-003 application host scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069806"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069580,
+      "name": "Wave Flow source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069580"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069810,
+      "name": "Material capability source-matched native runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069810"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069797,
+      "name": "LCB-001 residual shared-contract scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069797"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069845,
+      "name": "LCB-005 IN and pressure union scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069845"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069795,
+      "name": "GEN-006 RAM cache qualification and runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069795"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069874,
+      "name": "WAVE-WATERWALL-002 source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069874"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069809,
+      "name": "WAVE-WATER-RAMP-003 source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069809"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069695,
+      "name": "LCB-002 pressure variants scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069695"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069621,
+      "name": "GEN-008 Flatten + accepted MAT-AUTH/Workbench source-matched native runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069621"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069818,
+      "name": "Production convergence source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069818"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069842,
+      "name": "GEN-006 persistent areas qualification and runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069842"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069688,
+      "name": "WAVE-OIL-BUOYANCY source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069688"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069778,
+      "name": "R render-copy scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069778"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069747,
+      "name": "#201 P1 execution4 scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069747"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069883,
+      "name": "#201 moving-camera scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069883"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069826,
+      "name": "#406 ballistic-Water/workbench scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069826"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069872,
+      "name": "WAVE-WATER-FACE-004 source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069872"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069851,
+      "name": "EXPLORE-001 source-matched native runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069851"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069801,
+      "name": "WAVE-WATERWALL-001 source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069801"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069693,
+      "name": "MEGAFLORA-001 source-matched graphical landscapes",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069693"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069602,
+      "name": "MAT-AUTH + Workbench source-matched native runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069602"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069716,
+      "name": "Native #292 signed-copy source-matched runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069716"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069958,
+      "name": "LCB Water IN successor and complete pressure union scoped runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069958"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 49026069836,
+      "name": "SCRIPT-HOTPATH-PRODUCTION-001 source-locked runtime publication",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069836"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069808,
+      "name": "Architectural Generator A+B source qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069808"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069847,
+      "name": "Native source-scope advisory (report only)",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069847"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069820,
+      "name": "Godot CI rerun custody control (synthetic)",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069820"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069757,
+      "name": "Native",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069757"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069771,
+      "name": "World-art integrated preview real GUI qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069771"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069553,
+      "name": "Simulation derived-state invariants",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069553"
+    },
+    {
+      "conclusion": "success",
+      "id": 49026069627,
+      "name": "World-art integrated unattended capture qualification",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069627"
+    },
+    {
+      "conclusion": "failure",
+      "id": 49026069822,
+      "name": "GDExtension build and current Godot regression",
+      "status": "completed",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49026069822"
+    }
+  ],
+  "schema": "cybersand.repository-admission-013.intake.v1",
+  "scope": "Immutable original012 campaign. Successful, failed and scope-skipped outcomes are retained separately. Final admission register is the linked PR comment.",
+  "source": "144405449fbf9c6d500a44c4413e7097238f512d",
+  "tree": "f686b2f17869c970b5982651e07abfb6440c814f"
+}

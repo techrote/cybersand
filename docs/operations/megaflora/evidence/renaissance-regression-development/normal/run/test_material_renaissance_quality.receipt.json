@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-native/test_material_renaissance_quality"
+  ],
+  "elapsed_seconds": 6.486768566999672,
+  "exit_code": 0,
+  "log_sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+  "process_id": 29,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

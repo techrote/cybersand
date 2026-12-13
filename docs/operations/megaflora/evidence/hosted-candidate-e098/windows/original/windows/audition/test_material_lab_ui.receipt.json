@@ -1,0 +1,24 @@
+{
+  "command": [
+    "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "D:\\a\\cybersand\\cybersand\\godot",
+    "--headless",
+    "--script",
+    "res://tests/test_material_lab_ui.gd",
+    "--",
+    "--workbench-mount-only"
+  ],
+  "completion": {
+    "checks": 33,
+    "failures": 0
+  },
+  "elapsed_seconds": 9.422000000000025,
+  "exit_code": 0,
+  "log_sha256": "ac6d698d119c73e0f43e0dbf59b7d6493c430d1d2a6a7650ecea915a2989e1e6",
+  "process_id": 3092,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

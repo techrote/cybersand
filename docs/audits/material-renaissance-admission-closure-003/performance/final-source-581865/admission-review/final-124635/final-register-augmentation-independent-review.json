@@ -1,0 +1,266 @@
+{
+  "annotations": {
+    "botanical-original-costs": {
+      "bound_files": 3,
+      "original_artifact_ids": [
+        15702412719
+      ],
+      "owner_adjudication_required": true,
+      "status": "failed"
+    },
+    "documentation-and-provenance": {
+      "bound_files": 3,
+      "original_artifact_ids": [
+        15702551448
+      ],
+      "owner_adjudication_required": false,
+      "status": "passed"
+    },
+    "final-runtime-lfs-publication": {
+      "bound_files": 7,
+      "original_artifact_ids": [
+        15700096071,
+        15698704683,
+        15717910015
+      ],
+      "owner_adjudication_required": false,
+      "status": "incomplete"
+    },
+    "frozen-publication-source-contract": {
+      "bound_files": 6,
+      "original_artifact_ids": [
+        15716342504
+      ],
+      "owner_adjudication_required": false,
+      "status": "passed"
+    },
+    "matched-botanical-forest-8192x1024": {
+      "bound_files": 3,
+      "original_artifact_ids": [
+        15707154768
+      ],
+      "owner_adjudication_required": true,
+      "status": "failed"
+    },
+    "ordinary-material-tail": {
+      "bound_files": 4,
+      "original_artifact_ids": [
+        15701189590
+      ],
+      "owner_adjudication_required": false,
+      "status": "failed"
+    },
+    "original-early-cut-rest-precondition": {
+      "bound_files": 4,
+      "original_artifact_ids": [
+        15700394171
+      ],
+      "owner_adjudication_required": true,
+      "status": "failed"
+    }
+  },
+  "blocking_requirements": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024",
+    "ordinary-material-tail",
+    "original-early-cut-rest-precondition",
+    "final-runtime-lfs-publication"
+  ],
+  "every_annotation_file_rehashed": true,
+  "frozen_reducers": {
+    "tools/ci/godot_attempt_custody.py": {
+      "bytes": 10841,
+      "sha256": "ab3d143aee2ea149e986b44ed914371643d7f3d320b6410362c0337ad3096cd3"
+    },
+    "tools/material_convergence/admission.py": {
+      "bytes": 14943,
+      "sha256": "0dcb0f6cab3146773a0470dda379c76408fec177af220123d081700465b598d8"
+    },
+    "tools/material_convergence/closure_register.py": {
+      "bytes": 6075,
+      "sha256": "46dccad86630e27d2c38def8c02cdbefa929ade556c91ec5b8e3fe056c7b6781"
+    }
+  },
+  "input_files": {
+    "docs/audits/material-renaissance-admission-closure-003/botanical-original-costs.md": {
+      "bytes": 10170,
+      "path": "docs/audits/material-renaissance-admission-closure-003/botanical-original-costs.md",
+      "sha256": "0c84ca755bebba3da78cd732a71298c30e76235b703d58cf5475e824e8aa92bd"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/documentation-correction.md": {
+      "bytes": 5063,
+      "path": "docs/audits/material-renaissance-admission-closure-003/documentation-correction.md",
+      "sha256": "9f65641362110a1cae203b2289a36ccda3843d0ea63559f3f459b5f3c21e573e"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/early-cut-scientific-adjudication.md": {
+      "bytes": 10468,
+      "path": "docs/audits/material-renaissance-admission-closure-003/early-cut-scientific-adjudication.md",
+      "sha256": "97d0680ed99ecad677ee9d0431eb18608f4ba7247ce160f9f6ff4ed30703097d"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/final-qualification-register.json": {
+      "bytes": 184674,
+      "path": "docs/audits/material-renaissance-admission-closure-003/final-qualification-register.json",
+      "sha256": "720a591afdfc25639c4c19fd870eac8f3458b78454b8d4ead7993633e2badd4c"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json": {
+      "bytes": 65037,
+      "path": "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json",
+      "sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/documentation-reread.json": {
+      "bytes": 2942,
+      "path": "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/documentation-reread.json",
+      "sha256": "96dcc2d3d5241f28f1720f3b318d7202f97c3c2042158c3a78c74c74ce4911bd"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/full-independent/review.json": {
+      "bytes": 25474,
+      "path": "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/full-independent/review.json",
+      "sha256": "25a66dcd8d28e4825f49abc0a3ab87ece31e47fc9b1c84fbb1bfe92f2bdcd4f0"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/raw-and-canonical-source-review.json": {
+      "bytes": 12381,
+      "path": "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/raw-and-canonical-source-review.json",
+      "sha256": "4bb1155b0dcf91575a5aaa94e7fa75c7658fe4a48db4d905806e21141353c47f"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/review.json": {
+      "bytes": 4654,
+      "path": "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/original-output/review.json",
+      "sha256": "865cca0fa1dad88bf61f7ae20b0d3f236b700a3dfd83da5958ca68894c2cb0e5"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/review.json": {
+      "bytes": 2429,
+      "path": "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/owner-byte-observer/review.json",
+      "sha256": "3ec8de295145e9bd42f54b76bdc6f51c5f31c446365a67ccb2b56c5f6e50d18d"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/runtime-pointer-check/post-publisher-review.json": {
+      "bytes": 2418,
+      "path": "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/runtime-pointer-check/post-publisher-review.json",
+      "sha256": "7a0b8b4a77704dacd41cca1b23cac988806d5d8a0f184b236e30fecc143ecc41"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/runtime-producer-cross-review.json": {
+      "bytes": 1692,
+      "path": "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/runtime-producer-cross-review.json",
+      "sha256": "52ae26c9646c2c005cdd1cef7452f47b56bed7e1c6ede128f7e38e2828bb49c9"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/largest-forest-matched-controls.md": {
+      "bytes": 14322,
+      "path": "docs/audits/material-renaissance-admission-closure-003/largest-forest-matched-controls.md",
+      "sha256": "e8756f09fddd4eb4ce521723e8df1c8e22a502b9459387c8c3ff594463ec01ec"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/ordinary-material-performance.json": {
+      "bytes": 36823,
+      "path": "docs/audits/material-renaissance-admission-closure-003/ordinary-material-performance.json",
+      "sha256": "a5f89e92761711460fc95de16f218116edc452a8b97b2700c0559666ca47a002"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/ordinary-material-tail-investigation.md": {
+      "bytes": 22775,
+      "path": "docs/audits/material-renaissance-admission-closure-003/ordinary-material-tail-investigation.md",
+      "sha256": "a994fba7605be21373be39a94b5c4de64cad5ce73450cbf1f2ac557bc874c305"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/ordinary/independent-ordinary-review.json": {
+      "bytes": 96839,
+      "path": "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/ordinary/independent-ordinary-review.json",
+      "sha256": "b895b6465ddf837ef3f13db86125e609966bf21ed534093f6f62db20f47d8f86"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/publication-source-contract.md": {
+      "bytes": 10391,
+      "path": "docs/audits/material-renaissance-admission-closure-003/publication-source-contract.md",
+      "sha256": "9a1359b6005d8397d6f6f164dd1b42e942e4795c823fb6770269c37991e893a1"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/blocker-review-descriptors.json": {
+      "bytes": 9285,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/blocker-review-descriptors.json",
+      "sha256": "baaab4ab5dae6955adc51583fef264dc77204b213014e5a762ec5f8430d0e36f"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/build_review_register.py": {
+      "bytes": 8874,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/build_review_register.py",
+      "sha256": "fed22789faa32fd81f99cf8602292aa11b9ff7d84aa1f3104af6c951eec50872"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/controller-581865/independent-review.json": {
+      "bytes": 1678,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/controller-581865/independent-review.json",
+      "sha256": "47907b983ad779f032ba7bc8d25512454f99f0912eb5e995e309f8bd548c0e5d"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/final-source-integrated/review.json": {
+      "bytes": 17406,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/final-source-integrated/review.json",
+      "sha256": "ff35c64985c524b353ac98b61654abba81047cac1abe01a308ad9bbbb068a584"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/principal-execution-register-final.json": {
+      "bytes": 45030,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/principal-execution-register-final.json",
+      "sha256": "f56dd52be6dfd7585a62f093eec9feab0c04adc72bd4cfdd53fa0f036302c34d"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-final.json": {
+      "bytes": 150129,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-final.json",
+      "sha256": "ebe842e1dd3d9e41e3826c5725ce72129a08369cfc8b0d4e1739bedf14e8c7de"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/publication-tail-guard-581865.json": {
+      "bytes": 5518,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/publication-tail-guard-581865.json",
+      "sha256": "5db47568c24bb0ede10555906dc4e5235242662d49054e111287dfac33a84e9a"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/qualification/reviewed-findings-final.json": {
+      "bytes": 20514,
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/reviewed-findings-final.json",
+      "sha256": "fdc2fc7ffb9cb74db768d6a88a1c75fb2de592c5ca7fc40d00e69390cfbeac85"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/runtime-publication.json": {
+      "bytes": 13836,
+      "path": "docs/audits/material-renaissance-admission-closure-003/runtime-publication.json",
+      "sha256": "cd51de6fe9755925b657486b0aad3422852fd9fe68799db0f103b818c6211b19"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/science/final-source/costs-15702412719-independent-review.json": {
+      "bytes": 259577,
+      "path": "docs/audits/material-renaissance-admission-closure-003/science/final-source/costs-15702412719-independent-review.json",
+      "sha256": "8be9ac41ca03731821805ad5a3f420732838e3827cbdb4b5027f1b188e5bf07b"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/science/final-source/largest-15707154768-mixed-independent-review.json": {
+      "bytes": 169086,
+      "path": "docs/audits/material-renaissance-admission-closure-003/science/final-source/largest-15707154768-mixed-independent-review.json",
+      "sha256": "399d13157c0f7817e861397ceaf1fdbe4196d073d072c34e635bcb214a8862ad"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/science/final-source/maturity-15700394171-independent-review.json": {
+      "bytes": 28259,
+      "path": "docs/audits/material-renaissance-admission-closure-003/science/final-source/maturity-15700394171-independent-review.json",
+      "sha256": "dee487ab6238cb80ef25677e04145bac602300d49e26ae73b269450bd1dff303"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/science/final-source/owner-adjudication-proposal.json": {
+      "bytes": 26669,
+      "path": "docs/audits/material-renaissance-admission-closure-003/science/final-source/owner-adjudication-proposal.json",
+      "sha256": "a2066f06cdf4fa776a2d82acc391d62c53dfd559b9efd77d61356003fa4b816a"
+    },
+    "docs/audits/material-renaissance-admission-closure-003/science/late-cut-functional/independent-review.json": {
+      "bytes": 74846,
+      "path": "docs/audits/material-renaissance-admission-closure-003/science/late-cut-functional/independent-review.json",
+      "sha256": "eb2fa95fbd3a0283c40c1d8f74121d25dd9c703dc17f53207037906fce1ad8e0"
+    }
+  },
+  "main_run_terminal_not_required_for_original_population_review": true,
+  "mandatory_requirement_count": 37,
+  "new_native_executions": 0,
+  "observed_artifacts_preserve_failed_job_receipts": true,
+  "only_seven_historical_rows_annotated": true,
+  "physical_owner_acceptance": false,
+  "publication_performed": false,
+  "publisher_input_contains_no_audit_annotations": true,
+  "requirement_count": 45,
+  "review_stage": "handover",
+  "reviewer_sha256": "7d05e33dfb7570685b5571fa56813c02774e5e2e56f2868329dea82c1f8a0369",
+  "schema": "cybersand.material-closure-003.independent-augmentation-review.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed",
+  "status_counts": {
+    "failed": 4,
+    "incomplete": 3,
+    "invalid": 1,
+    "passed": 34,
+    "skipped": 1,
+    "unsupported": 2
+  },
+  "unchanged_bare_execution_reproduced": true,
+  "unchanged_closure_core_reproduced": true
+}

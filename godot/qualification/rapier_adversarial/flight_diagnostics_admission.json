@@ -1,0 +1,69 @@
+{
+  "schema": "rapier.flight_diagnostics.admission.v1",
+  "status": "prospective research predicates; not wired into production gates",
+  "architecture_owner": "RAPIER-RENAISSANCE-SYNTHESIS-001",
+  "scope": "Observable workload obligations. Interface design, scheduling and implementation remain with synthesis.",
+  "unsupported_operation_result": "NOT_MEASURED; never PASS",
+  "physical_violation_may_be_degraded": false,
+  "tolerances": {
+    "linear_velocity_error": 0.0001,
+    "angular_velocity_error": 0.0001,
+    "ccd_post_step_penetration": 0.25,
+    "ccd_final_abs_velocity_x": 1.0
+  },
+  "predicates": [
+    {
+      "id": "F01_FIRST_ACCEPTED_INPUT",
+      "requirement": "The first accepted force or impulse on an admitted custom-mass/custom-inertia/custom-COM body produces its declared linear and angular response.",
+      "quantities": ["delta_v = J/m", "delta_omega = cross(offset-COM,J)/I"],
+      "coverage": ["force", "impulse", "custom_both", "either_property_automatic", "properties_before_attachment", "properties_after_attachment"],
+      "forbidden_substitution": "An uncounted warm-up step, dropped first command or matching cached property readback does not satisfy the physical response predicate."
+    },
+    {
+      "id": "F02_ACCEPTED_PROPERTY_TRANSITION",
+      "requirement": "At the declared acceptance boundary for a mass, inertia or COM transition, the next accepted input uses the new effective properties.",
+      "coverage": ["mass_only", "inertia_only", "com_only", "combined", "reversed_setter_order"],
+      "oracle": "Compare immediate actual server velocity after a known impulse with independently computed new-property response; record pose and both pre/post input states.",
+      "limitation": "An interface that does not admit these operations has no measured result for this workload; raw property mutation is not silently attributed to an owner-command API."
+    },
+    {
+      "id": "F03_FORCE_TIME_BASIS",
+      "requirement": "For every supported semantic step delta, accepted force integrates over the declared interval exactly once.",
+      "coverage_seconds": [0.016666666666666666, 0.03333333333333333, 0.008333333333333333],
+      "fixed_step_boundary": "If only 1/60 is supported, the other deltas are explicitly outside the admitted interface rather than reported as measured PASS."
+    },
+    {
+      "id": "F04_OBSERVATION_CONSISTENCY",
+      "requirement": "Any published mass, COM, inertia or inverse property agrees with the corresponding actual impulse response at the publication's declared boundary.",
+      "forbidden_substitution": "A getter agreeing with a setter is insufficient evidence that the solver uses that value."
+    },
+    {
+      "id": "F05_CCD_TARGET_COVERAGE",
+      "requirement": "Thin-geometry acceptance identifies target body type and both bodies' delivered CCD flags, and checks penetration, full traversal, contact evidence and final velocity independently.",
+      "coverage": ["static target", "kinematic target", "dynamic target with CCD disabled", "dynamic target with CCD enabled"],
+      "geometries": [
+        {"projectile_radius": 1.0, "wall_width": 1.0},
+        {"projectile_radius": 0.125, "wall_width": 0.25}
+      ],
+      "launch": {"projectile_center_x": 16.0, "barrier_center_x": 128.0, "velocity_x": 12000.0, "dt": 0.016666666666666666, "steps": 12},
+      "observation_limit": "Post-step samples bound observed penetration, not unobserved substep penetration.",
+      "forbidden_substitution": "Stopping eventually, a nonzero contact count or an enabled CCD flag cannot erase an observed traversal."
+    },
+    {
+      "id": "F06_CONTROL_SENSITIVITY",
+      "requirement": "Each registered hostile control produces every expected physical failure, no unexpected failure and no runtime/evidence error; its paired treatment is separately reported.",
+      "control_pairs": [
+        {"control": "initial_{raw|node}_omitted_force_control", "positive": "initial_{raw|node}_custom_both_warm1_force", "expected_failure_codes": ["INPUT_LINEAR_RESPONSE", "INPUT_ANGULAR_RESPONSE"]},
+        {"control": "ccd_{raw|node}_kinematic_disabled_control", "positive": "ccd_{raw|node}_kinematic_tiny_enabled", "expected_failure_codes": ["CCD_PENETRATION", "CCD_FULL_TRAVERSAL", "CCD_CONTACT_MISSING", "CCD_VELOCITY_NOT_ARRESTED"]},
+        {"control": "ccd_{raw|node}_dynamic_disabled_control", "positive": "ccd_{raw|node}_dynamic_tiny_enabled", "expected_failure_codes": ["CCD_PENETRATION", "CCD_FULL_TRAVERSAL", "CCD_CONTACT_MISSING", "CCD_VELOCITY_NOT_ARRESTED"]}
+      ],
+      "retained_failed_control": "The original frozen thin_wall_no_ccd_control remains CONTROL_INVALID for its static geometry; automatic fixed-target CCD makes that intervention insensitive."
+    },
+    {
+      "id": "F07_RECEIPT_CUSTODY",
+      "requirement": "Retain source, exact engine/extension hashes, target commit, solver settings, API order, server observations, physical failures, logs, process exit and repeat digests.",
+      "digest_boundary": "Exact matching is a same-build observation; it is not a cross-platform determinism guarantee.",
+      "candidate_boundary": "Direct-backend diagnostics cannot be relabelled as owned-session or complete candidate architecture acceptance."
+    }
+  ]
+}

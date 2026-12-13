@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 
 from PIL import Image, ImageDraw
+from reciprocal_records import read_record
 from gallery import BG, FG, MUTED, ROOT as NATIVE_ROOT, font, overlays, raster
 
 MATERIAL_STATES = re.findall(r'\{"[^\"]+", MaterialState::(\w+)',
@@ -100,28 +101,6 @@ def row(panels, title, subtitle):
         canvas.paste(image, (x, header))
         x += image.width + 16
     return canvas
-
-
-def read_record(root, relative, storage):
-    path = (root / relative).resolve()
-    if not path.is_relative_to(root.resolve()):
-        raise ValueError("record escaped the evidence directory")
-    compressed = path.with_name(path.name + ".gz")
-    if path.is_file():
-        data = path.read_bytes()
-    elif compressed.is_file():
-        if compressed.stat().st_size > 64 * 1024 * 1024:
-            raise ValueError("compressed case exceeds its finite envelope")
-        with gzip.open(compressed, "rb") as source:
-            data = source.read(64 * 1024 * 1024 + 1)
-    else:
-        raise FileNotFoundError(relative)
-    if len(data) > 64 * 1024 * 1024:
-        raise ValueError("native case exceeds its finite serialized envelope")
-    receipt = storage.get(relative)
-    if receipt and hashlib.sha256(data).hexdigest() != receipt["raw_sha256"]:
-        raise ValueError("raw native evidence hash mismatch: " + relative)
-    return json.loads(data), hashlib.sha256(data).hexdigest()
 
 
 def request_for(document):

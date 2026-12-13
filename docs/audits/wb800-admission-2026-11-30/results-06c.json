@@ -1,0 +1,1418 @@
+{
+ "baseline": "68f08f8081c5d8ee31e494211605ad880e089813",
+ "blocks": {
+  "mixed2048-off": {
+   "all_cases": {
+    "draw_gap_p50": {
+     "B": 16654.0,
+     "B_range": [
+      16638,
+      16700
+     ],
+     "C": 16658.5,
+     "C_range": [
+      16623,
+      16689
+     ]
+    },
+    "draw_gap_p95": {
+     "B": 18837.0,
+     "B_range": [
+      18222,
+      19557
+     ],
+     "C": 18518.5,
+     "C_range": [
+      18043,
+      18841
+     ]
+    },
+    "draw_gap_p99": {
+     "B": 24212.5,
+     "B_range": [
+      19530,
+      29455
+     ],
+     "C": 21380.5,
+     "C_range": [
+      18830,
+      32478
+     ]
+    },
+    "first_coherent_draw": {
+     "B": 546959.0,
+     "B_range": [
+      510403,
+      668270
+     ],
+     "C": 419865.5,
+     "C_range": [
+      344384,
+      509688
+     ]
+    },
+    "main_request_sync": {
+     "B": 16935.5,
+     "B_range": [
+      13442,
+      20942
+     ],
+     "C": 15103.5,
+     "C_range": [
+      12172,
+      21565
+     ]
+    },
+    "owner_admission": {
+     "B": 551906.0,
+     "B_range": [
+      514010,
+      672612
+     ],
+     "C": 424749.5,
+     "C_range": [
+      344768,
+      517692
+     ]
+    },
+    "post_native_ticks_per_s_x1000": {
+     "B": 12967.334824048714,
+     "B_range": [
+      12441.496319117832,
+      14394.500254030216
+     ],
+     "C": 13574.318114001497,
+     "C_range": [
+      12725.24499359496,
+      15414.89012791079
+     ]
+    },
+    "post_physical_steps_per_s_x1000": {
+     "B": 31153.930408685854,
+     "B_range": [
+      23881.784512368315,
+      35029.618033116414
+     ],
+     "C": 32068.075565340303,
+     "C_range": [
+      24270.25254181699,
+      34756.924497467335
+     ]
+    },
+    "worst_draw_gap": {
+     "B": 74163.0,
+     "B_range": [
+      64878,
+      92890
+     ],
+     "C": 39464.5,
+     "C_range": [
+      27084,
+      61809
+     ]
+    }
+   },
+   "memory": {
+    "B": [
+     {
+      "arm": "B1",
+      "max_commit_mb": 984,
+      "peak_rss_mb": 874
+     },
+     {
+      "arm": "B2",
+      "max_commit_mb": 998,
+      "peak_rss_mb": 883
+     }
+    ],
+    "C": [
+     {
+      "arm": "C1",
+      "max_commit_mb": 1018,
+      "peak_rss_mb": 903
+     },
+     {
+      "arm": "C2",
+      "max_commit_mb": 958,
+      "peak_rss_mb": 870
+     }
+    ]
+   },
+   "per_case_owner_admission": {
+    "Place first-air-fire-off": {
+     "B": [
+      663117,
+      548108
+     ],
+     "C": [
+      433946,
+      381969
+     ]
+    },
+    "Place near-material-fire-on": {
+     "B": [
+      590258,
+      528579
+     ],
+     "C": [
+      448821,
+      448280
+     ]
+    },
+    "Place post-replacement-spawn": {
+     "B": [
+      609913,
+      552288
+     ],
+     "C": [
+      451910,
+      517692
+     ]
+    },
+    "Reset warm-air-fire-off": {
+     "B": [
+      672612,
+      514010
+     ],
+     "C": [
+      404059,
+      415553
+     ]
+    },
+    "Reset warm-air-fire-on": {
+     "B": [
+      551524,
+      560917
+     ],
+     "C": [
+      403547,
+      396363
+     ]
+    },
+    "Restore scene-replacement": {
+     "B": [
+      535485,
+      532474
+     ],
+     "C": [
+      455333,
+      344768
+     ]
+    }
+   },
+   "timeline_median": {}
+  },
+  "mixed2048-on": {
+   "all_cases": {
+    "builder": {
+     "B": 98023.5,
+     "B_range": [
+      83556,
+      129822
+     ],
+     "C": 97948.0,
+     "C_range": [
+      86253,
+      127645
+     ]
+    },
+    "builder_install": {
+     "B": 58751.5,
+     "B_range": [
+      49003,
+      68976
+     ],
+     "C": 57914.0,
+     "C_range": [
+      51374,
+      76400
+     ]
+    },
+    "candidate_facts_capture": {
+     "B": 78900.0,
+     "B_range": [
+      75492,
+      90702
+     ],
+     "C": 40910.0,
+     "C_range": [
+      36028,
+      49287
+     ]
+    },
+    "candidate_owner_sample": {
+     "B": 21191.0,
+     "B_range": [
+      15389,
+      34255
+     ],
+     "C": 21497.5,
+     "C_range": [
+      16243,
+      28152
+     ]
+    },
+    "commit_guard": {
+     "B": 59217.0,
+     "B_range": [
+      56974,
+      68203
+     ],
+     "C": 19332.0,
+     "C_range": [
+      18533,
+      33295
+     ]
+    },
+    "commit_turn_observe_to_snapshot": {
+     "B": 122177.0,
+     "B_range": [
+      110939,
+      138809
+     ],
+     "C": 64415.0,
+     "C_range": [
+      58391,
+      84724
+     ]
+    },
+    "draw_gap_p50": {
+     "B": 16680.0,
+     "B_range": [
+      16653,
+      16708
+     ],
+     "C": 16676.0,
+     "C_range": [
+      16602,
+      16723
+     ]
+    },
+    "draw_gap_p95": {
+     "B": 18567.0,
+     "B_range": [
+      18364,
+      19193
+     ],
+     "C": 18595.5,
+     "C_range": [
+      18088,
+      19505
+     ]
+    },
+    "draw_gap_p99": {
+     "B": 22970.5,
+     "B_range": [
+      19718,
+      29753
+     ],
+     "C": 22378.5,
+     "C_range": [
+      18780,
+      29679
+     ]
+    },
+    "first_coherent_draw": {
+     "B": 553381.5,
+     "B_range": [
+      510997,
+      643929
+     ],
+     "C": 409432.0,
+     "C_range": [
+      340715,
+      504629
+     ]
+    },
+    "first_snapshot": {
+     "B": 15126.5,
+     "B_range": [
+      11682,
+      17530
+     ],
+     "C": 14246.0,
+     "C_range": [
+      11126,
+      17043
+     ]
+    },
+    "host_evidence_commit_turn": {
+     "B": 26900.0,
+     "B_range": [
+      22680,
+      34266
+     ],
+     "C": 8990.5,
+     "C_range": [
+      8222,
+      13780
+     ]
+    },
+    "host_evidence_prepare_turn": {
+     "B": 26654.5,
+     "B_range": [
+      23560,
+      33659
+     ],
+     "C": 9085.0,
+     "C_range": [
+      8099,
+      11938
+     ]
+    },
+    "input": {
+     "B": 30452.5,
+     "B_range": [
+      11875,
+      43445
+     ],
+     "C": 30957.5,
+     "C_range": [
+      10910,
+      46530
+     ]
+    },
+    "main_request_sync": {
+     "B": 15589.5,
+     "B_range": [
+      12664,
+      24749
+     ],
+     "C": 16450.5,
+     "C_range": [
+      10340,
+      22488
+     ]
+    },
+    "main_terrain_install": {
+     "B": 24474.5,
+     "B_range": [
+      17208,
+      34380
+     ],
+     "C": 28590.0,
+     "C_range": [
+      16726,
+      34043
+     ]
+    },
+    "native_commit_total": {
+     "B": 76794.5,
+     "B_range": [
+      72717,
+      86589
+     ],
+     "C": 38342.0,
+     "C_range": [
+      34522,
+      55009
+     ]
+    },
+    "native_prepare_total": {
+     "B": 293960.0,
+     "B_range": [
+      261600,
+      344489
+     ],
+     "C": 216030.5,
+     "C_range": [
+      198001,
+      281805
+     ]
+    },
+    "owner_admission": {
+     "B": 557712.5,
+     "B_range": [
+      515079,
+      650519
+     ],
+     "C": 413960.0,
+     "C_range": [
+      343887,
+      510220
+     ]
+    },
+    "physical_gap_max": {
+     "B": 583229.5,
+     "B_range": [
+      534650,
+      683940
+     ],
+     "C": 439146.0,
+     "C_range": [
+      343807,
+      526849
+     ]
+    },
+    "post_native_ticks_per_s_x1000": {
+     "B": 13747.366139437578,
+     "B_range": [
+      12773.32039843589,
+      14479.26634873708
+     ],
+     "C": 13477.071311015086,
+     "C_range": [
+      12390.200003912694,
+      14731.551841313034
+     ]
+    },
+    "post_physical_steps_per_s_x1000": {
+     "B": 30858.91104644118,
+     "B_range": [
+      24566.145493160457,
+      35210.94316624699
+     ],
+     "C": 32114.245517997788,
+     "C_range": [
+      28693.094745903083,
+      35197.49578041237
+     ]
+    },
+    "release_nested_x1000": {
+     "B": null,
+     "B_range": null,
+     "C": 1000.0,
+     "C_range": [
+      1000,
+      1000
+     ]
+    },
+    "request_assembly": {
+     "B": 2317.0,
+     "B_range": [
+      1532,
+      3609
+     ],
+     "C": 1819.0,
+     "C_range": [
+      1346,
+      3395
+     ]
+    },
+    "retained_prepare_hash": {
+     "B": 60821.5,
+     "B_range": [
+      57870,
+      65021
+     ],
+     "C": 21495.5,
+     "C_range": [
+      18764,
+      27343
+     ]
+    },
+    "retired_release": {
+     "B": 17564.5,
+     "B_range": [
+      15359,
+      25322
+     ],
+     "C": 18780.5,
+     "C_range": [
+      15912,
+      23637
+     ]
+    },
+    "retired_release_candidate_storage": {
+     "B": null,
+     "B_range": null,
+     "C": 2.0,
+     "C_range": [
+      1,
+      5
+     ]
+    },
+    "retired_release_render_exchange": {
+     "B": null,
+     "B_range": null,
+     "C": 999.5,
+     "C_range": [
+      900,
+      1573
+     ]
+    },
+    "retired_release_workbench": {
+     "B": null,
+     "B_range": null,
+     "C": 145.0,
+     "C_range": [
+      115,
+      193
+     ]
+    },
+    "retired_release_world": {
+     "B": null,
+     "B_range": null,
+     "C": 17645.5,
+     "C_range": [
+      14894,
+      22198
+     ]
+    },
+    "token_match_x1000": {
+     "B": 1000.0,
+     "B_range": [
+      1000,
+      1000
+     ],
+     "C": 1000.0,
+     "C_range": [
+      1000,
+      1000
+     ]
+    },
+    "worst_draw_gap": {
+     "B": 74707.5,
+     "B_range": [
+      64192,
+      80423
+     ],
+     "C": 39030.0,
+     "C_range": [
+      29040,
+      55514
+     ]
+    }
+   },
+   "memory": {
+    "B": [
+     {
+      "arm": "B1",
+      "max_commit_mb": 994,
+      "peak_rss_mb": 872
+     },
+     {
+      "arm": "B2",
+      "max_commit_mb": 989,
+      "peak_rss_mb": 869
+     }
+    ],
+    "C": [
+     {
+      "arm": "C1",
+      "max_commit_mb": 995,
+      "peak_rss_mb": 870
+     },
+     {
+      "arm": "C2",
+      "max_commit_mb": 999,
+      "peak_rss_mb": 892
+     }
+    ]
+   },
+   "per_case_owner_admission": {
+    "Place first-air-fire-off": {
+     "B": [
+      628013,
+      591054
+     ],
+     "C": [
+      510220,
+      377107
+     ]
+    },
+    "Place near-material-fire-on": {
+     "B": [
+      647538,
+      532894
+     ],
+     "C": [
+      436716,
+      444316
+     ]
+    },
+    "Place post-replacement-spawn": {
+     "B": [
+      650519,
+      519298
+     ],
+     "C": [
+      401375,
+      410279
+     ]
+    },
+    "Reset warm-air-fire-off": {
+     "B": [
+      563690,
+      515079
+     ],
+     "C": [
+      343887,
+      360220
+     ]
+    },
+    "Reset warm-air-fire-on": {
+     "B": [
+      545462,
+      551735
+     ],
+     "C": [
+      417641,
+      379225
+     ]
+    },
+    "Restore scene-replacement": {
+     "B": [
+      581139,
+      536848
+     ],
+     "C": [
+      431475,
+      436595
+     ]
+    }
+   },
+   "timeline_median": {
+    "commit_host_observation_started_at_usec -> commit_host_observed_at_usec": {
+     "B": 26900.0,
+     "C": 8990.5
+    },
+    "host_native_prepare_started_at_usec -> host_native_prepared_at_usec": {
+     "B": 293994.5,
+     "C": 216070.5
+    },
+    "host_observation_started_at_usec -> host_observed_at_usec": {
+     "B": 26654.5,
+     "C": 9085.0
+    },
+    "main_ready_at_usec -> worker_ready_seen_at_usec": {
+     "B": 9080.5,
+     "C": 10814.5
+    },
+    "worker_apply_finished_at_usec -> worker_snapshot_started_at_usec": {
+     "B": 1149.5,
+     "C": 1065.0
+    },
+    "worker_commit_ended_at_usec -> worker_apply_finished_at_usec": {
+     "B": 2127.0,
+     "C": 2068.5
+    },
+    "worker_commit_started_at_usec -> worker_commit_ended_at_usec": {
+     "B": 76818.0,
+     "C": 38360.5
+    },
+    "worker_requested_at_usec -> worker_latched_at_usec": {
+     "B": 22097.5,
+     "C": 12930.5
+    },
+    "worker_sampled_at_usec -> worker_values_at_usec": {
+     "B": 4614.0,
+     "C": 4752.0
+    },
+    "worker_snapshot_started_at_usec -> worker_snapshot_published_at_usec": {
+     "B": 15126.5,
+     "C": 14246.0
+    },
+    "worker_values_at_usec -> main_ready_at_usec": {
+     "B": 24474.5,
+     "C": 28590.0
+    }
+   }
+  },
+  "wave512-off": {
+   "all_cases": {
+    "draw_gap_p50": {
+     "B": 16669.5,
+     "B_range": [
+      16652,
+      16686
+     ],
+     "C": 16661.5,
+     "C_range": [
+      16650,
+      16703
+     ]
+    },
+    "draw_gap_p95": {
+     "B": 17870.5,
+     "B_range": [
+      17699,
+      18400
+     ],
+     "C": 18029.5,
+     "C_range": [
+      17624,
+      18809
+     ]
+    },
+    "draw_gap_p99": {
+     "B": 18553.0,
+     "B_range": [
+      18093,
+      18995
+     ],
+     "C": 18739.0,
+     "C_range": [
+      18044,
+      19862
+     ]
+    },
+    "first_coherent_draw": {
+     "B": 184529.5,
+     "B_range": [
+      165295,
+      227771
+     ],
+     "C": 134066.0,
+     "C_range": [
+      115378,
+      192715
+     ]
+    },
+    "main_request_sync": {
+     "B": 8829.0,
+     "B_range": [
+      7018,
+      13805
+     ],
+     "C": 8444.5,
+     "C_range": [
+      6180,
+      10880
+     ]
+    },
+    "owner_admission": {
+     "B": 186423.5,
+     "B_range": [
+      166179,
+      228055
+     ],
+     "C": 135402.0,
+     "C_range": [
+      116441,
+      195479
+     ]
+    },
+    "post_native_ticks_per_s_x1000": {
+     "B": 29677.38748756555,
+     "B_range": [
+      23911.24408237653,
+      52878.22373559844
+     ],
+     "C": 26113.65057526732,
+     "C_range": [
+      22302.796541098644,
+      52518.69551389218
+     ]
+    },
+    "post_physical_steps_per_s_x1000": {
+     "B": 55082.914477273385,
+     "B_range": [
+      51268.82169879404,
+      56806.7922640902
+     ],
+     "C": 54566.35496396023,
+     "C_range": [
+      51655.054087418655,
+      57332.17970067361
+     ]
+    },
+    "worst_draw_gap": {
+     "B": 18924.5,
+     "B_range": [
+      18214,
+      28318
+     ],
+     "C": 19524.0,
+     "C_range": [
+      18375,
+      27763
+     ]
+    }
+   },
+   "memory": {
+    "B": [
+     {
+      "arm": "B1",
+      "max_commit_mb": 819,
+      "peak_rss_mb": 745
+     },
+     {
+      "arm": "B2",
+      "max_commit_mb": 815,
+      "peak_rss_mb": 742
+     }
+    ],
+    "C": [
+     {
+      "arm": "C1",
+      "max_commit_mb": 817,
+      "peak_rss_mb": 748
+     },
+     {
+      "arm": "C2",
+      "max_commit_mb": 825,
+      "peak_rss_mb": 750
+     }
+    ]
+   },
+   "per_case_owner_admission": {
+    "Place first-air-fire-off": {
+     "B": [
+      185060,
+      212949
+     ],
+     "C": [
+      131715,
+      172372
+     ]
+    },
+    "Place near-material-fire-on": {
+     "B": [
+      185397,
+      169311
+     ],
+     "C": [
+      116660,
+      134288
+     ]
+    },
+    "Place post-replacement-spawn": {
+     "B": [
+      187450,
+      227562
+     ],
+     "C": [
+      159073,
+      135739
+     ]
+    },
+    "Reset warm-air-fire-off": {
+     "B": [
+      184037,
+      202416
+     ],
+     "C": [
+      116441,
+      151893
+     ]
+    },
+    "Reset warm-air-fire-on": {
+     "B": [
+      166179,
+      167893
+     ],
+     "C": [
+      162721,
+      195479
+     ]
+    },
+    "Restore scene-replacement": {
+     "B": [
+      228055,
+      200662
+     ],
+     "C": [
+      135065,
+      133222
+     ]
+    }
+   },
+   "timeline_median": {}
+  },
+  "wave512-on": {
+   "all_cases": {
+    "builder": {
+     "B": 14079.0,
+     "B_range": [
+      12914,
+      21015
+     ],
+     "C": 19078.0,
+     "C_range": [
+      13314,
+      21257
+     ]
+    },
+    "builder_install": {
+     "B": 9945.5,
+     "B_range": [
+      8691,
+      14906
+     ],
+     "C": 12909.0,
+     "C_range": [
+      9287,
+      14594
+     ]
+    },
+    "candidate_facts_capture": {
+     "B": 9753.5,
+     "B_range": [
+      8971,
+      10947
+     ],
+     "C": 6205.0,
+     "C_range": [
+      3847,
+      7047
+     ]
+    },
+    "candidate_owner_sample": {
+     "B": 4181.5,
+     "B_range": [
+      2598,
+      5941
+     ],
+     "C": 5058.0,
+     "C_range": [
+      2424,
+      6097
+     ]
+    },
+    "commit_guard": {
+     "B": 7401.5,
+     "B_range": [
+      7243,
+      8139
+     ],
+     "C": 4486.5,
+     "C_range": [
+      2636,
+      4902
+     ]
+    },
+    "commit_turn_observe_to_snapshot": {
+     "B": 43517.0,
+     "B_range": [
+      37400,
+      53488
+     ],
+     "C": 25707.5,
+     "C_range": [
+      17606,
+      28010
+     ]
+    },
+    "draw_gap_p50": {
+     "B": 16665.5,
+     "B_range": [
+      16630,
+      16732
+     ],
+     "C": 16656.5,
+     "C_range": [
+      16622,
+      16688
+     ]
+    },
+    "draw_gap_p95": {
+     "B": 18277.0,
+     "B_range": [
+      17740,
+      18681
+     ],
+     "C": 18255.5,
+     "C_range": [
+      17853,
+      19002
+     ]
+    },
+    "draw_gap_p99": {
+     "B": 19330.0,
+     "B_range": [
+      18560,
+      23066
+     ],
+     "C": 19116.5,
+     "C_range": [
+      18244,
+      21798
+     ]
+    },
+    "first_coherent_draw": {
+     "B": 202234.5,
+     "B_range": [
+      170004,
+      239756
+     ],
+     "C": 159540.0,
+     "C_range": [
+      130213,
+      182084
+     ]
+    },
+    "first_snapshot": {
+     "B": 1576.0,
+     "B_range": [
+      1265,
+      2768
+     ],
+     "C": 1935.0,
+     "C_range": [
+      1165,
+      2230
+     ]
+    },
+    "host_evidence_commit_turn": {
+     "B": 28225.0,
+     "B_range": [
+      22680,
+      34664
+     ],
+     "C": 11664.5,
+     "C_range": [
+      8071,
+      13469
+     ]
+    },
+    "host_evidence_prepare_turn": {
+     "B": 25324.5,
+     "B_range": [
+      23012,
+      37136
+     ],
+     "C": 11257.5,
+     "C_range": [
+      8305,
+      12650
+     ]
+    },
+    "input": {
+     "B": 2388.0,
+     "B_range": [
+      1414,
+      4342
+     ],
+     "C": 3515.0,
+     "C_range": [
+      1794,
+      4221
+     ]
+    },
+    "main_request_sync": {
+     "B": 9008.0,
+     "B_range": [
+      6607,
+      19235
+     ],
+     "C": 11152.5,
+     "C_range": [
+      6619,
+      18043
+     ]
+    },
+    "main_terrain_install": {
+     "B": 27585.0,
+     "B_range": [
+      20284,
+      33519
+     ],
+     "C": 27551.0,
+     "C_range": [
+      17986,
+      32425
+     ]
+    },
+    "native_commit_total": {
+     "B": 11035.0,
+     "B_range": [
+      10388,
+      13250
+     ],
+     "C": 8413.5,
+     "C_range": [
+      5554,
+      9377
+     ]
+    },
+    "native_prepare_total": {
+     "B": 39375.0,
+     "B_range": [
+      35702,
+      50000
+     ],
+     "C": 37302.5,
+     "C_range": [
+      27808,
+      43945
+     ]
+    },
+    "owner_admission": {
+     "B": 204381.0,
+     "B_range": [
+      170237,
+      243498
+     ],
+     "C": 162191.0,
+     "C_range": [
+      130414,
+      185514
+     ]
+    },
+    "physical_gap_max": {
+     "B": 213162.5,
+     "B_range": [
+      184627,
+      257643
+     ],
+     "C": 174142.0,
+     "C_range": [
+      136944,
+      216123
+     ]
+    },
+    "post_native_ticks_per_s_x1000": {
+     "B": 27574.50213294798,
+     "B_range": [
+      22523.154782383892,
+      52314.83328243536
+     ],
+     "C": 29521.140281031017,
+     "C_range": [
+      22274.881206093094,
+      50812.85821016132
+     ]
+    },
+    "post_physical_steps_per_s_x1000": {
+     "B": 54847.285033925335,
+     "B_range": [
+      51037.116743151455,
+      56775.44360327814
+     ],
+     "C": 53611.069584686076,
+     "C_range": [
+      50521.453574392835,
+      55802.588065294905
+     ]
+    },
+    "release_nested_x1000": {
+     "B": null,
+     "B_range": null,
+     "C": 1000.0,
+     "C_range": [
+      1000,
+      1000
+     ]
+    },
+    "request_assembly": {
+     "B": 1416.0,
+     "B_range": [
+      896,
+      2432
+     ],
+     "C": 1762.5,
+     "C_range": [
+      1136,
+      2815
+     ]
+    },
+    "retained_prepare_hash": {
+     "B": 7566.5,
+     "B_range": [
+      7257,
+      8257
+     ],
+     "C": 4305.0,
+     "C_range": [
+      2886,
+      4961
+     ]
+    },
+    "retired_release": {
+     "B": 3437.0,
+     "B_range": [
+      2953,
+      5184
+     ],
+     "C": 3786.5,
+     "C_range": [
+      2841,
+      4371
+     ]
+    },
+    "retired_release_candidate_storage": {
+     "B": null,
+     "B_range": null,
+     "C": 9.5,
+     "C_range": [
+      2,
+      13
+     ]
+    },
+    "retired_release_render_exchange": {
+     "B": null,
+     "B_range": null,
+     "C": 7.5,
+     "C_range": [
+      4,
+      111
+     ]
+    },
+    "retired_release_workbench": {
+     "B": null,
+     "B_range": null,
+     "C": 176.5,
+     "C_range": [
+      114,
+      198
+     ]
+    },
+    "retired_release_world": {
+     "B": null,
+     "B_range": null,
+     "C": 3541.5,
+     "C_range": [
+      2707,
+      4154
+     ]
+    },
+    "token_match_x1000": {
+     "B": 1000.0,
+     "B_range": [
+      1000,
+      1000
+     ],
+     "C": 1000.0,
+     "C_range": [
+      1000,
+      1000
+     ]
+    },
+    "worst_draw_gap": {
+     "B": 21289.0,
+     "B_range": [
+      18775,
+      27695
+     ],
+     "C": 23795.5,
+     "C_range": [
+      18268,
+      33739
+     ]
+    }
+   },
+   "memory": {
+    "B": [
+     {
+      "arm": "B1",
+      "max_commit_mb": 818,
+      "peak_rss_mb": 745
+     },
+     {
+      "arm": "B2",
+      "max_commit_mb": 822,
+      "peak_rss_mb": 749
+     }
+    ],
+    "C": [
+     {
+      "arm": "C1",
+      "max_commit_mb": 823,
+      "peak_rss_mb": 749
+     },
+     {
+      "arm": "C2",
+      "max_commit_mb": 822,
+      "peak_rss_mb": 747
+     }
+    ]
+   },
+   "per_case_owner_admission": {
+    "Place first-air-fire-off": {
+     "B": [
+      204200,
+      184091
+     ],
+     "C": [
+      151234,
+      164506
+     ]
+    },
+    "Place near-material-fire-on": {
+     "B": [
+      207369,
+      212165
+     ],
+     "C": [
+      151037,
+      185514
+     ]
+    },
+    "Place post-replacement-spawn": {
+     "B": [
+      243498,
+      203820
+     ],
+     "C": [
+      174547,
+      168260
+     ]
+    },
+    "Reset warm-air-fire-off": {
+     "B": [
+      212118,
+      203640
+     ],
+     "C": [
+      136977,
+      180012
+     ]
+    },
+    "Reset warm-air-fire-on": {
+     "B": [
+      207362,
+      204562
+     ],
+     "C": [
+      153810,
+      159876
+     ]
+    },
+    "Restore scene-replacement": {
+     "B": [
+      200617,
+      170237
+     ],
+     "C": [
+      130414,
+      179221
+     ]
+    }
+   },
+   "timeline_median": {
+    "commit_host_observation_started_at_usec -> commit_host_observed_at_usec": {
+     "B": 28225.0,
+     "C": 11664.5
+    },
+    "host_native_prepare_started_at_usec -> host_native_prepared_at_usec": {
+     "B": 39409.0,
+     "C": 37332.5
+    },
+    "host_observation_started_at_usec -> host_observed_at_usec": {
+     "B": 25324.5,
+     "C": 11257.5
+    },
+    "main_ready_at_usec -> worker_ready_seen_at_usec": {
+     "B": 9496.5,
+     "C": 7655.5
+    },
+    "worker_commit_ended_at_usec -> worker_apply_finished_at_usec": {
+     "B": 1921.0,
+     "C": 2171.5
+    },
+    "worker_commit_started_at_usec -> worker_commit_ended_at_usec": {
+     "B": 11055.5,
+     "C": 8432.5
+    },
+    "worker_requested_at_usec -> worker_latched_at_usec": {
+     "B": 11651.5,
+     "C": 5635.0
+    },
+    "worker_snapshot_started_at_usec -> worker_snapshot_published_at_usec": {
+     "B": 1576.0,
+     "C": 1935.0
+    },
+    "worker_values_at_usec -> main_ready_at_usec": {
+     "B": 27585.0,
+     "C": 27551.0
+    }
+   }
+  }
+ },
+ "campaign": "WB800-06C",
+ "candidate": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+ "reproduce": "python tools/wb800_admission/reduce_bccb.py <work-dir> --json results-06c.json",
+ "schema": "wb800-bccb-reduction-v1",
+ "units": "microseconds unless suffixed"
+}

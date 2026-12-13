@@ -1,0 +1,6191 @@
+{
+  "kind": "actual native World captures; not application screenshots",
+  "core_manifest": {
+    "input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "flags": [
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "-pthread",
+      "-Inative/include",
+      "-Wall",
+      "-Wextra"
+    ],
+    "inputs": {
+      "native/include/cybersand/ballistic_water.hpp": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+      "native/include/cybersand/bounded_ordered_index.hpp": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+      "native/include/cybersand/c_api.h": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+      "native/include/cybersand/default_demo_recipe.hpp": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+      "native/include/cybersand/demo_snapshot.hpp": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d",
+      "native/include/cybersand/generation_fields.hpp": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+      "native/include/cybersand/generation_grammar.hpp": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+      "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+      "native/include/cybersand/generation_planes.hpp": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+      "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+      "native/include/cybersand/generation_typed_fields.hpp": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+      "native/include/cybersand/granular_contact_response.hpp": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+      "native/include/cybersand/inertial_cellular.hpp": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+      "native/include/cybersand/interaction_policy.hpp": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+      "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "native/include/cybersand/liquid_comparison.hpp": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+      "native/include/cybersand/liquid_construction_refusal.hpp": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+      "native/include/cybersand/liquid_policy_catalogue.hpp": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+      "native/include/cybersand/liquid_run_receipt.hpp": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+      "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2",
+      "native/include/cybersand/liquid_solver_policy.hpp": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "native/include/cybersand/material_appearance.hpp": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e",
+      "native/include/cybersand/material_audition.hpp": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+      "native/include/cybersand/material_baseline.hpp": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+      "native/include/cybersand/material_capabilities.hpp": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+      "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+      "native/include/cybersand/megaflora.hpp": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d",
+      "native/include/cybersand/megaflora_colonies.hpp": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+      "native/include/cybersand/megaflora_fungal.hpp": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5",
+      "native/include/cybersand/megaflora_woody.hpp": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085",
+      "native/include/cybersand/paint_fill_planner.hpp": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1",
+      "native/include/cybersand/persistent_area_continuation.hpp": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+      "native/include/cybersand/physics_diagnostics.hpp": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+      "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "native/include/cybersand/prepared_setup_identity.hpp": "c923cf352014e143abca6ce8837e536edf3b9d69ea444a6cef805ddc8ea034ee",
+      "native/include/cybersand/prepared_world.hpp": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2",
+      "native/include/cybersand/pressure_flow.hpp": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d",
+      "native/include/cybersand/pressure_optimization.hpp": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33",
+      "native/include/cybersand/pressure_setup_capacity.hpp": "8461ef15f8603a39ae1c45d9a983370131f90c28f646173d03927cc3689c0239",
+      "native/include/cybersand/quantity_ledger.hpp": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+      "native/include/cybersand/render_snapshot.hpp": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+      "native/include/cybersand/scheduler_geometry.hpp": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+      "native/include/cybersand/settled_discovery.hpp": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+      "native/include/cybersand/settled_regions.hpp": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+      "native/include/cybersand/settled_world_discovery.hpp": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+      "native/include/cybersand/sha256.hpp": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7",
+      "native/include/cybersand/soliding_lifecycle.hpp": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+      "native/include/cybersand/transport_policy.hpp": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+      "native/include/cybersand/water_cellular_yield.hpp": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+      "native/include/cybersand/water_experiment_policy.hpp": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+      "native/include/cybersand/water_normalization.hpp": "5f33817ee4b1600e8d16efb861b5a532222c8b8f95c05e05333c371518158d49",
+      "native/include/cybersand/wave_flow.hpp": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b",
+      "native/include/cybersand/workbench_authoring_patch.hpp": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+      "native/include/cybersand/world.hpp": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d",
+      "native/include/cybersand/world_generation.hpp": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+      "native/src/c_api.cpp": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+      "native/src/generation_architecture_classic.inc": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+      "native/src/generation_architecture_megablock.inc": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+      "native/src/generation_architecture_metabolist.inc": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+      "native/src/generation_architecture_modules.inc": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+      "native/src/generation_architecture_rosework.inc": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+      "native/src/generation_fields.cpp": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+      "native/src/generation_grammar.cpp": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+      "native/src/generation_interlaced_viaduct.inc": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+      "native/src/generation_interlock_brutalism.inc": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+      "native/src/generation_megablock_programme.hpp": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+      "native/src/generation_planes.cpp": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+      "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+      "native/src/generation_suspended_arcology.inc": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+      "native/src/generation_typed_fields.cpp": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+      "native/src/material_renaissance002_artistic.inc": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+      "native/src/material_renaissance002_living.inc": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+      "native/src/material_renaissance_exotic.inc": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+      "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "native/src/persistent_worker_pool.hpp": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+      "native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+      "native/src/render_snapshot_internal.hpp": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+      "native/src/scheduler_geometry.cpp": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+      "native/src/settled_world_discovery.cpp": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+      "native/src/world.cpp": "72c02ca9174392daca812b4f521ae73fbaaac21d228fdea6bbbbc7589e24896b",
+      "native/src/world_ballistic.inc": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc",
+      "native/src/world_generation.cpp": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+      "native/src/world_inertial.inc": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491",
+      "native/src/world_living_kernels.inc": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+      "native/src/world_material_audition.inc": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+      "native/src/world_megaflora.inc": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb",
+      "native/src/world_pressure.inc": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04",
+      "native/src/world_pressure_cache.inc": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7",
+      "native/src/world_pressure_cache_state.inc": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3",
+      "native/src/world_pressure_column_failure.inc": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+      "native/src/world_pressure_gas_cache.inc": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962",
+      "native/src/world_pressure_state.inc": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2",
+      "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+      "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+    },
+    "source": "11914c40fffa58be23eb926c9c509dc866aaf0bb",
+    "dirty": true,
+    "scope": "development execution; not clean-source release qualification",
+    "target": "native/bench/megaflora_gallery.cpp",
+    "target_sha256": "aeae2135d8fd6846d7675c7b3733032e001ef6bfdcee695342b801f4dd1dda1f",
+    "binary_sha256": "d8795911326d3fbfbca5ec723a2d29aeb0b93a1a2093c64b43c86f11e6a72151",
+    "evidence_only_change": "4096,8192,16384 capture milestones; identical frozen union8 core objects"
+  },
+  "scenes": {
+    "redwood-forest": {
+      "title": "Ancient Redwood Forest",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "authored_seed_count": 28,
+      "authored_seeds": [
+        {
+          "x": 141,
+          "y": 881,
+          "material": 186
+        },
+        {
+          "x": 46,
+          "y": 917,
+          "material": 190
+        },
+        {
+          "x": 253,
+          "y": 917,
+          "material": 177
+        },
+        {
+          "x": 239,
+          "y": 917,
+          "material": 177
+        },
+        {
+          "x": 397,
+          "y": 859,
+          "material": 186
+        },
+        {
+          "x": 295,
+          "y": 895,
+          "material": 173
+        },
+        {
+          "x": 502,
+          "y": 895,
+          "material": 190
+        },
+        {
+          "x": 653,
+          "y": 885,
+          "material": 186
+        },
+        {
+          "x": 544,
+          "y": 921,
+          "material": 173
+        },
+        {
+          "x": 751,
+          "y": 921,
+          "material": 177
+        },
+        {
+          "x": 737,
+          "y": 921,
+          "material": 177
+        },
+        {
+          "x": 888,
+          "y": 847,
+          "material": 186
+        },
+        {
+          "x": 793,
+          "y": 883,
+          "material": 190
+        },
+        {
+          "x": 1000,
+          "y": 883,
+          "material": 190
+        },
+        {
+          "x": 1144,
+          "y": 831,
+          "material": 186
+        },
+        {
+          "x": 1042,
+          "y": 867,
+          "material": 173
+        },
+        {
+          "x": 1249,
+          "y": 867,
+          "material": 177
+        },
+        {
+          "x": 1235,
+          "y": 867,
+          "material": 177
+        },
+        {
+          "x": 1400,
+          "y": 862,
+          "material": 186
+        },
+        {
+          "x": 1291,
+          "y": 898,
+          "material": 173
+        },
+        {
+          "x": 1498,
+          "y": 898,
+          "material": 190
+        },
+        {
+          "x": 1635,
+          "y": 893,
+          "material": 186
+        },
+        {
+          "x": 1540,
+          "y": 929,
+          "material": 190
+        },
+        {
+          "x": 1747,
+          "y": 929,
+          "material": 177
+        },
+        {
+          "x": 1733,
+          "y": 929,
+          "material": 177
+        },
+        {
+          "x": 1891,
+          "y": 874,
+          "material": 186
+        },
+        {
+          "x": 1789,
+          "y": 910,
+          "material": 173
+        },
+        {
+          "x": 1996,
+          "y": 910,
+          "material": 190
+        }
+      ],
+      "authored_rectangles_sha256": "815bacf9a2d46e9626ce9682d683554f527efc2459e5ca6bb1cc808bd97910cd",
+      "authored_rectangle_count": 64,
+      "census": [
+        {
+          "tick": 0,
+          "funded_tissue": 28,
+          "zero_energy_tissue": 0,
+          "stored_resource": 6272,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 295,
+              "y": 867,
+              "width": 1495,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 239,
+              "y": 867,
+              "width": 1509,
+              "height": 63
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 141,
+              "y": 831,
+              "width": 1751,
+              "height": 63
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 46,
+              "y": 883,
+              "width": 1951,
+              "height": 47
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 295,
+              "y": 867,
+              "width": 1495,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 239,
+              "y": 867,
+              "width": 1509,
+              "height": 63
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 141,
+              "y": 831,
+              "width": 1751,
+              "height": 63
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 46,
+              "y": 883,
+              "width": 1951,
+              "height": 47
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "ee26d5f5e4fc4aa7"
+        },
+        {
+          "tick": 64,
+          "funded_tissue": 20043,
+          "zero_energy_tissue": 4122,
+          "stored_resource": 859015,
+          "water_quantity": 0,
+          "active_chunks": 32,
+          "active_blocks": 313,
+          "last_tick_visits": 22869,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4270,
+            0,
+            0,
+            0,
+            1897,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            13142,
+            0,
+            0,
+            0,
+            4856,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            13371,
+            1915,
+            3682,
+            890,
+            3851,
+            0,
+            428
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 833,
+              "width": 1578,
+              "height": 93
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 176,
+              "y": 863,
+              "width": 1635,
+              "height": 71
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 108,
+              "y": 812,
+              "width": 1820,
+              "height": 135
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 857,
+              "width": 1999,
+              "height": 77
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 833,
+              "width": 1574,
+              "height": 89
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 184,
+              "y": 863,
+              "width": 1587,
+              "height": 67
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 126,
+              "y": 812,
+              "width": 1780,
+              "height": 82
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 857,
+              "width": 1999,
+              "height": 73
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "6f12a99c36015437"
+        },
+        {
+          "tick": 256,
+          "funded_tissue": 33291,
+          "zero_energy_tissue": 7265,
+          "stored_resource": 994652,
+          "water_quantity": 0,
+          "active_chunks": 32,
+          "active_blocks": 296,
+          "last_tick_visits": 38843,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6329,
+            0,
+            0,
+            0,
+            2504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19559,
+            0,
+            0,
+            0,
+            12164,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            15722,
+            2742,
+            11275,
+            1377,
+            8097,
+            0,
+            1315
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1592,
+              "height": 120
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 166,
+              "y": 863,
+              "width": 1837,
+              "height": 71
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 108,
+              "y": 785,
+              "width": 1820,
+              "height": 175
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 821,
+              "width": 1999,
+              "height": 113
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1589,
+              "height": 116
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 184,
+              "y": 863,
+              "width": 1587,
+              "height": 67
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 126,
+              "y": 785,
+              "width": 1780,
+              "height": 109
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 821,
+              "width": 1999,
+              "height": 109
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "91258be5e7e4ae92"
+        },
+        {
+          "tick": 1024,
+          "funded_tissue": 55408,
+          "zero_energy_tissue": 9911,
+          "stored_resource": 1079495,
+          "water_quantity": 0,
+          "active_chunks": 46,
+          "active_blocks": 255,
+          "last_tick_visits": 49579,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6676,
+            0,
+            0,
+            0,
+            3025,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            41236,
+            0,
+            0,
+            0,
+            14382,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            17439,
+            3658,
+            32292,
+            1441,
+            8916,
+            0,
+            1545
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1592,
+              "height": 120
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 166,
+              "y": 863,
+              "width": 1855,
+              "height": 71
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 108,
+              "y": 673,
+              "width": 1820,
+              "height": 287
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 133
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1589,
+              "height": 116
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 184,
+              "y": 863,
+              "width": 1837,
+              "height": 67
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 126,
+              "y": 673,
+              "width": 1780,
+              "height": 221
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 129
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "7fa2256d371d1077"
+        },
+        {
+          "tick": 4096,
+          "funded_tissue": 98879,
+          "zero_energy_tissue": 35856,
+          "stored_resource": 1007414,
+          "water_quantity": 0,
+          "active_chunks": 87,
+          "active_blocks": 697,
+          "last_tick_visits": 116971,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6676,
+            0,
+            0,
+            0,
+            3025,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            110652,
+            0,
+            0,
+            0,
+            14382,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            17439,
+            7259,
+            64894,
+            5930,
+            37640,
+            0,
+            1545
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1592,
+              "height": 120
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 166,
+              "y": 863,
+              "width": 1855,
+              "height": 71
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 216,
+              "width": 1950,
+              "height": 744
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 133
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1589,
+              "height": 116
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 184,
+              "y": 863,
+              "width": 1837,
+              "height": 67
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 216,
+              "width": 1950,
+              "height": 678
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 129
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "336136244372e80b"
+        },
+        {
+          "tick": 8192,
+          "funded_tissue": 157255,
+          "zero_energy_tissue": 46630,
+          "stored_resource": 933283,
+          "water_quantity": 0,
+          "active_chunks": 102,
+          "active_blocks": 753,
+          "last_tick_visits": 184183,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6676,
+            0,
+            0,
+            0,
+            3025,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            179802,
+            0,
+            0,
+            0,
+            14382,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            17439,
+            7554,
+            85354,
+            12205,
+            79760,
+            0,
+            1545
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1592,
+              "height": 120
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 166,
+              "y": 863,
+              "width": 1855,
+              "height": 71
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 93,
+              "width": 1950,
+              "height": 867
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 133
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1589,
+              "height": 116
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 184,
+              "y": 863,
+              "width": 1837,
+              "height": 67
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 93,
+              "width": 1950,
+              "height": 801
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 129
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "a7e4d6d814844f4b"
+        },
+        {
+          "tick": 16384,
+          "funded_tissue": 253271,
+          "zero_energy_tissue": 69748,
+          "stored_resource": 804689,
+          "water_quantity": 0,
+          "active_chunks": 44,
+          "active_blocks": 282,
+          "last_tick_visits": 115079,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6676,
+            0,
+            0,
+            0,
+            3025,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            298936,
+            0,
+            0,
+            0,
+            14382,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            17439,
+            7554,
+            116662,
+            24393,
+            155398,
+            0,
+            1545
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1592,
+              "height": 120
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 166,
+              "y": 863,
+              "width": 1855,
+              "height": 71
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 85,
+              "width": 1950,
+              "height": 875
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 133
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1589,
+              "height": 116
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 184,
+              "y": 863,
+              "width": 1837,
+              "height": 67
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 85,
+              "width": 1950,
+              "height": 809
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 129
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "73eff961bae8e20e"
+        },
+        {
+          "tick": 32768,
+          "funded_tissue": 281699,
+          "zero_energy_tissue": 75170,
+          "stored_resource": 768558,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6676,
+            0,
+            0,
+            0,
+            3025,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            332786,
+            0,
+            0,
+            0,
+            14382,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            28,
+            17439,
+            7554,
+            122546,
+            27915,
+            179842,
+            0,
+            1545
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1592,
+              "height": 120
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 166,
+              "y": 863,
+              "width": 1855,
+              "height": 71
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 85,
+              "width": 1950,
+              "height": 875
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 133
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 275,
+              "y": 806,
+              "width": 1589,
+              "height": 116
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 184,
+              "y": 863,
+              "width": 1837,
+              "height": 67
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 47,
+              "y": 85,
+              "width": 1950,
+              "height": 809
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 22,
+              "y": 801,
+              "width": 1999,
+              "height": 129
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "aedc3ce7b5f7695b"
+        }
+      ],
+      "run": {
+        "ticks": 32768,
+        "configured_workers": 4,
+        "observed_workers": 4,
+        "native_tick_seconds": 564.88856,
+        "ticks_per_second": 58.0079016,
+        "visited_cells": 3225574862,
+        "late_native_seconds": 0.351029893,
+        "late_visited_cells": 767926,
+        "failed": false
+      },
+      "frames": [
+        {
+          "tick": 0,
+          "file": "redwood-forest/tick-0.png",
+          "source_sha256": "27a59931c798587e5a45cee8e66b753264ffff0c79104de6c0834230d2c8e86e",
+          "png_sha256": "526179f4074d069d1ff087d0062eec2e11ce0c15377dc503fa216f6e60980d5c",
+          "rgb_sha256": "84bf8c1736c60e398ba6a72e071d8307378ddbfb8f6923ead1a2403102576cd4",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 64,
+          "file": "redwood-forest/tick-64.png",
+          "source_sha256": "e05145e4f78f113a4eb19da78699bf52b0a7539742dc6f6831bcf2e0dc36c54d",
+          "png_sha256": "3dab5f3bda9a9175365fb76a03d4b268297e05343954c4314d65778696c5b98d",
+          "rgb_sha256": "58ab87486ec5563e58d2552ddc990800a220eeba2c565f6ba9a7ce713136561c",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 256,
+          "file": "redwood-forest/tick-256.png",
+          "source_sha256": "237a7d63edee653498d3efd57035406dd8b28de17cc006c7bbde146ed3c3bac2",
+          "png_sha256": "1242d06721601f51b45f058366274f5eaeab17658df4e236febcc8f3048d6024",
+          "rgb_sha256": "b9239a6c45a5f74cbe43164f08dba93d4532f207b7515fc1d0d88cf02429c485",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 1024,
+          "file": "redwood-forest/tick-1024.png",
+          "source_sha256": "746d3a1819b42ed40b8319e257dde163bbac2dd8f706f50f5b29b46162d8e455",
+          "png_sha256": "35e14204ce80a4e2b953a0a7c2291a7070e87f6580b441d42d26b6ffd806601e",
+          "rgb_sha256": "46b50aeafd810daa30432e51046e1a4b9685e2876fd3bf2b2c8fb30a21aa2b08",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 4096,
+          "file": "redwood-forest/tick-4096.png",
+          "source_sha256": "1cd662ec2f41e2168f39261c1e294fd9c20caa9e9ab560655025b7560c190478",
+          "png_sha256": "b4649b47b3d33b5bc1a59a7191c34e09d0777a2beae86b1cddc0854cee9deaed",
+          "rgb_sha256": "2a025efa938c0f19d5bc2377cd3e85b52571e5a3df5bc80366b473e976a1c4d4",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 8192,
+          "file": "redwood-forest/tick-8192.png",
+          "source_sha256": "fcf544551730ad359669b2559d78d09fd0f1964849cc18e3d058cb555f4134ab",
+          "png_sha256": "56ce7c209344e3a77186099ad3184bec932ea05c649696e2897168d258196ef3",
+          "rgb_sha256": "b2c3299dd1379e4e2ec054fe9402e89df9add0ffe492ab2e2014566c745ac867",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 16384,
+          "file": "redwood-forest/tick-16384.png",
+          "source_sha256": "681148fff8001bde190487c79563bef868202fe9aa8151268bf6bce15f80a7c9",
+          "png_sha256": "52d431d5788c93521a2f0d21b11b2fb3c876cd87e5136e73f12519e8a66031ce",
+          "rgb_sha256": "f8acbf296957d2e672aa4c9b429ac70b0322feb0e1d0c9c3af216688de0da36e",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 32768,
+          "file": "redwood-forest/tick-32768.png",
+          "source_sha256": "264e99c4bf25536186c9dbdb40be152ff64e1f13bbb2063d4005991ceb3811ce",
+          "png_sha256": "727c57140f7e6733e8e6b949be01eb324133801278a6f8d0b0790959f036edb6",
+          "rgb_sha256": "21ba390015f650677a41c07036c8e4509f80cee002b5e23090cd529ae3a363d3",
+          "transform": "exact decoded RGB"
+        }
+      ]
+    },
+    "tree-sanctuary": {
+      "title": "Giant Tree Sanctuary",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "authored_seed_count": 7,
+      "authored_seeds": [
+        {
+          "x": 254,
+          "y": 877,
+          "material": 186
+        },
+        {
+          "x": 763,
+          "y": 851,
+          "material": 186
+        },
+        {
+          "x": 80,
+          "y": 877,
+          "material": 177
+        },
+        {
+          "x": 128,
+          "y": 877,
+          "material": 190
+        },
+        {
+          "x": 412,
+          "y": 877,
+          "material": 173
+        },
+        {
+          "x": 590,
+          "y": 851,
+          "material": 190
+        },
+        {
+          "x": 925,
+          "y": 851,
+          "material": 177
+        }
+      ],
+      "authored_rectangles_sha256": "1e7a8876bb5448fa1bdac880e72fe3c14e705af30e2fa7efa4bb257b07d4defb",
+      "authored_rectangle_count": 16,
+      "census": [
+        {
+          "tick": 0,
+          "funded_tissue": 7,
+          "zero_energy_tissue": 0,
+          "stored_resource": 1568,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 412,
+              "y": 877,
+              "width": 1,
+              "height": 1
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 80,
+              "y": 851,
+              "width": 846,
+              "height": 27
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 254,
+              "y": 851,
+              "width": 510,
+              "height": 27
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 128,
+              "y": 851,
+              "width": 463,
+              "height": 27
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 412,
+              "y": 877,
+              "width": 1,
+              "height": 1
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 80,
+              "y": 851,
+              "width": 846,
+              "height": 27
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 254,
+              "y": 851,
+              "width": 510,
+              "height": 27
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 128,
+              "y": 851,
+              "width": 463,
+              "height": 27
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "173c8ad4e3b5644e"
+        },
+        {
+          "tick": 64,
+          "funded_tissue": 6360,
+          "zero_energy_tissue": 1351,
+          "stored_resource": 268774,
+          "water_quantity": 0,
+          "active_chunks": 15,
+          "active_blocks": 139,
+          "last_tick_visits": 7148,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1327,
+            0,
+            0,
+            0,
+            853,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4020,
+            0,
+            0,
+            0,
+            1511,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            4185,
+            550,
+            1091,
+            272,
+            1474,
+            0,
+            132
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 349,
+              "y": 832,
+              "width": 127,
+              "height": 50
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 35
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 217,
+              "y": 832,
+              "width": 581,
+              "height": 110
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 104,
+              "y": 825,
+              "width": 550,
+              "height": 57
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 351,
+              "y": 832,
+              "width": 122,
+              "height": 46
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 31
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 239,
+              "y": 832,
+              "width": 538,
+              "height": 46
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 109,
+              "y": 825,
+              "width": 533,
+              "height": 53
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "7e22cf0fbabbcf7d"
+        },
+        {
+          "tick": 256,
+          "funded_tissue": 12797,
+          "zero_energy_tissue": 3711,
+          "stored_resource": 308788,
+          "water_quantity": 0,
+          "active_chunks": 13,
+          "active_blocks": 90,
+          "last_tick_visits": 15114,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2960,
+            0,
+            0,
+            0,
+            1270,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5751,
+            0,
+            0,
+            0,
+            6527,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            4940,
+            1381,
+            4136,
+            706,
+            4590,
+            0,
+            748
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 61
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 35
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 217,
+              "y": 805,
+              "width": 581,
+              "height": 144
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 104,
+              "y": 779,
+              "width": 657,
+              "height": 103
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 57
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 31
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 239,
+              "y": 805,
+              "width": 538,
+              "height": 73
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 779,
+              "width": 645,
+              "height": 99
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "19833de78a8e7b09"
+        },
+        {
+          "tick": 1024,
+          "funded_tissue": 19177,
+          "zero_energy_tissue": 5011,
+          "stored_resource": 300996,
+          "water_quantity": 0,
+          "active_chunks": 12,
+          "active_blocks": 57,
+          "last_tick_visits": 13635,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2960,
+            0,
+            0,
+            0,
+            1270,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11265,
+            0,
+            0,
+            0,
+            8693,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            4940,
+            1691,
+            10020,
+            710,
+            5729,
+            0,
+            1091
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 61
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 35
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 217,
+              "y": 692,
+              "width": 581,
+              "height": 257
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 104,
+              "y": 772,
+              "width": 657,
+              "height": 110
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 57
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 31
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 239,
+              "y": 692,
+              "width": 540,
+              "height": 186
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 772,
+              "width": 645,
+              "height": 106
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "bdf965f9e2613305"
+        },
+        {
+          "tick": 4096,
+          "funded_tissue": 31464,
+          "zero_energy_tissue": 11506,
+          "stored_resource": 281559,
+          "water_quantity": 0,
+          "active_chunks": 21,
+          "active_blocks": 174,
+          "last_tick_visits": 32298,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2960,
+            0,
+            0,
+            0,
+            1270,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            30047,
+            0,
+            0,
+            0,
+            8693,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            4940,
+            2593,
+            19522,
+            1806,
+            13011,
+            0,
+            1091
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 61
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 35
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 237,
+              "width": 700,
+              "height": 712
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 104,
+              "y": 772,
+              "width": 657,
+              "height": 110
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 57
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 31
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 237,
+              "width": 700,
+              "height": 641
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 772,
+              "width": 645,
+              "height": 106
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "b49c92127603e2ca"
+        },
+        {
+          "tick": 8192,
+          "funded_tissue": 46682,
+          "zero_energy_tissue": 13666,
+          "stored_resource": 262629,
+          "water_quantity": 0,
+          "active_chunks": 27,
+          "active_blocks": 186,
+          "last_tick_visits": 48602,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2960,
+            0,
+            0,
+            0,
+            1270,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            47425,
+            0,
+            0,
+            0,
+            8693,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            4940,
+            2723,
+            24312,
+            3488,
+            23787,
+            0,
+            1091
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 61
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 35
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 99,
+              "width": 700,
+              "height": 850
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 104,
+              "y": 772,
+              "width": 657,
+              "height": 110
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 57
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 31
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 99,
+              "width": 700,
+              "height": 779
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 772,
+              "width": 645,
+              "height": 106
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "3b7ed4e6f6e7ac43"
+        },
+        {
+          "tick": 16384,
+          "funded_tissue": 76186,
+          "zero_energy_tissue": 20108,
+          "stored_resource": 224456,
+          "water_quantity": 0,
+          "active_chunks": 28,
+          "active_blocks": 180,
+          "last_tick_visits": 76894,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2960,
+            0,
+            0,
+            0,
+            1270,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            83371,
+            0,
+            0,
+            0,
+            8693,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            4940,
+            2723,
+            33391,
+            6659,
+            47483,
+            0,
+            1091
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 61
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 35
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 89,
+              "width": 700,
+              "height": 860
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 104,
+              "y": 772,
+              "width": 657,
+              "height": 110
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 57
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 31
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 89,
+              "width": 700,
+              "height": 789
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 772,
+              "width": 645,
+              "height": 106
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "e4581e9568451d12"
+        },
+        {
+          "tick": 32768,
+          "funded_tissue": 96972,
+          "zero_energy_tissue": 24778,
+          "stored_resource": 197392,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2960,
+            0,
+            0,
+            0,
+            1270,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            108827,
+            0,
+            0,
+            0,
+            8693,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            7,
+            4940,
+            2723,
+            37478,
+            9281,
+            66230,
+            0,
+            1091
+          ],
+          "species_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 61
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 35
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 89,
+              "width": 700,
+              "height": 860
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 104,
+              "y": 772,
+              "width": 657,
+              "height": 110
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 256,
+              "y": 821,
+              "width": 225,
+              "height": 57
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 39,
+              "y": 847,
+              "width": 944,
+              "height": 31
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 162,
+              "y": 89,
+              "width": 700,
+              "height": 789
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 772,
+              "width": 645,
+              "height": 106
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "fb53ad547af4c50e"
+        }
+      ],
+      "run": {
+        "ticks": 32768,
+        "configured_workers": 4,
+        "observed_workers": 4,
+        "native_tick_seconds": 301.64381,
+        "ticks_per_second": 108.631435,
+        "visited_cells": 1307353274,
+        "late_native_seconds": 7.86649202,
+        "late_visited_cells": 21117227,
+        "failed": false
+      },
+      "frames": [
+        {
+          "tick": 0,
+          "file": "tree-sanctuary/tick-0.png",
+          "source_sha256": "f4843c122cd8aa375e89396bf7ec0fb1db2f1d70aae5fdbac2a185c505e7de8a",
+          "png_sha256": "17cc8c6cf16099ca219fc692b88a373046564ce258599b631dda52e53af24761",
+          "rgb_sha256": "418e25df5d2742ac43ef65d032378d8767d9d970c70305e99813031d223e7450",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 64,
+          "file": "tree-sanctuary/tick-64.png",
+          "source_sha256": "515ca57630d97d15c73bb9d2904f93d84c6b30ee93515537d25347c74798e769",
+          "png_sha256": "5bfe0705c174bead36dfeace71d01130a54145128e57b1c81562f255ba09626a",
+          "rgb_sha256": "892b2c42cbad1255bbe4be8c012ecaefc71bb9cbcca262edbfd188603d6fcf7b",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 256,
+          "file": "tree-sanctuary/tick-256.png",
+          "source_sha256": "8b5861436c7fec03cf022b508caad65ec8db9aec68aeacc6d880332a7cea3e1d",
+          "png_sha256": "b4105789172ddafa110051d04f5682b32c1550df5fdd417f0d482e05f5a04587",
+          "rgb_sha256": "d4c9059eb00dc48620ec8dac68e0eeb44e35b4bd6ec0fe88c6b4c3ea734b7240",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 1024,
+          "file": "tree-sanctuary/tick-1024.png",
+          "source_sha256": "bb6468f89f4bb02a1fe09b07ad79122b0c3945260b0048cf92e9f7427a426fd8",
+          "png_sha256": "535df39225509d1ed4b25d566378bb58586039c523dd31b6bd0ab911c745f635",
+          "rgb_sha256": "afeb1d414852de473504711faa3a2cb98645a8a74033effcf3e2ba45c449dad5",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 4096,
+          "file": "tree-sanctuary/tick-4096.png",
+          "source_sha256": "74d8904f701c8001009c43711d456ba3d706985754f60d05594fb09f0401a9b0",
+          "png_sha256": "9159d01b86825eb0725ef1bac1418d8ada40fba79d8959faa7364ee0cf7a3ae8",
+          "rgb_sha256": "34b69a74e2b3aee5dacef796c4256595ae6c8470c795adca43b6d42603e75456",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 8192,
+          "file": "tree-sanctuary/tick-8192.png",
+          "source_sha256": "52160b13ed5d4dc6dabf7ce26f44191ce689a0447fa1af2d6b8b90f2bd8c120c",
+          "png_sha256": "2afa6d9b9dfa972cd824b46ecef155f22ac6f47d0ad83fea614a642dee903c25",
+          "rgb_sha256": "7d14597c2e438728f6cf8acf5b58018f605cc84c3a322b4e3baf5bd4da138b53",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 16384,
+          "file": "tree-sanctuary/tick-16384.png",
+          "source_sha256": "0b221b237e6ebd9c8cec970bb87295113bd7454c0004f81d3c82d04c3bf83484",
+          "png_sha256": "d7fe97cf9b915c6daf4feacbc1fbee33f6f477bda2576297c3755df68bb7ed61",
+          "rgb_sha256": "e0d1a562007ce0d4306ad10c83e491e1255192591f96443445ce790802fb02c3",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 32768,
+          "file": "tree-sanctuary/tick-32768.png",
+          "source_sha256": "1ed01c595ba8fe0c6d0af663d6124c2025726e8a66a925031f8985c0ef5a0b82",
+          "png_sha256": "3ce8598290d3a353fce3533c4947604995b12321bfceb4d73bb3ca27d672d5dc",
+          "rgb_sha256": "7ed93f53b6da562c2122c1b0d8050abd30c9dde5b57319a8c8456a7a884a2ff8",
+          "transform": "exact decoded RGB"
+        }
+      ]
+    },
+    "temperate-woodland": {
+      "title": "Temperate Woodland",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "authored_seed_count": 15,
+      "authored_seeds": [
+        {
+          "x": 114,
+          "y": 791,
+          "material": 167
+        },
+        {
+          "x": 46,
+          "y": 827,
+          "material": 190
+        },
+        {
+          "x": 198,
+          "y": 827,
+          "material": 177
+        },
+        {
+          "x": 323,
+          "y": 773,
+          "material": 188
+        },
+        {
+          "x": 240,
+          "y": 809,
+          "material": 173
+        },
+        {
+          "x": 392,
+          "y": 809,
+          "material": 190
+        },
+        {
+          "x": 502,
+          "y": 750,
+          "material": 167
+        },
+        {
+          "x": 434,
+          "y": 786,
+          "material": 173
+        },
+        {
+          "x": 586,
+          "y": 786,
+          "material": 177
+        },
+        {
+          "x": 711,
+          "y": 781,
+          "material": 169
+        },
+        {
+          "x": 628,
+          "y": 817,
+          "material": 190
+        },
+        {
+          "x": 780,
+          "y": 817,
+          "material": 190
+        },
+        {
+          "x": 890,
+          "y": 803,
+          "material": 167
+        },
+        {
+          "x": 822,
+          "y": 839,
+          "material": 173
+        },
+        {
+          "x": 974,
+          "y": 839,
+          "material": 177
+        }
+      ],
+      "authored_rectangles_sha256": "66fae9b75a1667f92561919eafe3c612bfb945a3307b3babd406b75258744927",
+      "authored_rectangle_count": 39,
+      "census": [
+        {
+          "tick": 0,
+          "funded_tissue": 15,
+          "zero_energy_tissue": 0,
+          "stored_resource": 3360,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "species_bounds": [
+            {
+              "x": 114,
+              "y": 750,
+              "width": 777,
+              "height": 54
+            },
+            null,
+            {
+              "x": 711,
+              "y": 781,
+              "width": 1,
+              "height": 1
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 240,
+              "y": 786,
+              "width": 583,
+              "height": 54
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 198,
+              "y": 786,
+              "width": 777,
+              "height": 54
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 323,
+              "y": 773,
+              "width": 1,
+              "height": 1
+            },
+            null,
+            {
+              "x": 46,
+              "y": 809,
+              "width": 735,
+              "height": 19
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            {
+              "x": 114,
+              "y": 750,
+              "width": 777,
+              "height": 54
+            },
+            null,
+            {
+              "x": 711,
+              "y": 781,
+              "width": 1,
+              "height": 1
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 240,
+              "y": 786,
+              "width": 583,
+              "height": 54
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 198,
+              "y": 786,
+              "width": 777,
+              "height": 54
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 323,
+              "y": 773,
+              "width": 1,
+              "height": 1
+            },
+            null,
+            {
+              "x": 46,
+              "y": 809,
+              "width": 735,
+              "height": 19
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "a8abe8455414f3b9"
+        },
+        {
+          "tick": 64,
+          "funded_tissue": 11607,
+          "zero_energy_tissue": 2040,
+          "stored_resource": 539306,
+          "water_quantity": 0,
+          "active_chunks": 15,
+          "active_blocks": 155,
+          "last_tick_visits": 13207,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            4899,
+            0,
+            1531,
+            0,
+            0,
+            0,
+            1794,
+            0,
+            0,
+            0,
+            1041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1865,
+            0,
+            2517,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            15,
+            8359,
+            721,
+            1903,
+            416,
+            2035,
+            0,
+            198
+          ],
+          "species_bounds": [
+            {
+              "x": 77,
+              "y": 730,
+              "width": 834,
+              "height": 126
+            },
+            null,
+            {
+              "x": 677,
+              "y": 763,
+              "width": 60,
+              "height": 69
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 751,
+              "width": 654,
+              "height": 93
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 145,
+              "y": 782,
+              "width": 854,
+              "height": 62
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 288,
+              "y": 753,
+              "width": 70,
+              "height": 82
+            },
+            null,
+            {
+              "x": 22,
+              "y": 783,
+              "width": 783,
+              "height": 49
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            {
+              "x": 104,
+              "y": 730,
+              "width": 798,
+              "height": 74
+            },
+            null,
+            {
+              "x": 704,
+              "y": 763,
+              "width": 15,
+              "height": 19
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 751,
+              "width": 636,
+              "height": 89
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 157,
+              "y": 782,
+              "width": 842,
+              "height": 58
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 315,
+              "y": 753,
+              "width": 17,
+              "height": 21
+            },
+            null,
+            {
+              "x": 22,
+              "y": 783,
+              "width": 783,
+              "height": 45
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "1aa955cb7e1de9a9"
+        },
+        {
+          "tick": 256,
+          "funded_tissue": 17417,
+          "zero_energy_tissue": 3258,
+          "stored_resource": 652685,
+          "water_quantity": 0,
+          "active_chunks": 15,
+          "active_blocks": 151,
+          "last_tick_visits": 20022,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            8062,
+            0,
+            2016,
+            0,
+            0,
+            0,
+            2198,
+            0,
+            0,
+            0,
+            1081,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2418,
+            0,
+            4900,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            15,
+            10164,
+            1069,
+            4900,
+            604,
+            3416,
+            0,
+            507
+          ],
+          "species_bounds": [
+            {
+              "x": 77,
+              "y": 695,
+              "width": 834,
+              "height": 168
+            },
+            null,
+            {
+              "x": 677,
+              "y": 734,
+              "width": 60,
+              "height": 98
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 94
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 145,
+              "y": 782,
+              "width": 854,
+              "height": 62
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 288,
+              "y": 710,
+              "width": 70,
+              "height": 125
+            },
+            null,
+            {
+              "x": 22,
+              "y": 747,
+              "width": 785,
+              "height": 85
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            {
+              "x": 104,
+              "y": 695,
+              "width": 798,
+              "height": 109
+            },
+            null,
+            {
+              "x": 693,
+              "y": 734,
+              "width": 44,
+              "height": 48
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 90
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 157,
+              "y": 782,
+              "width": 842,
+              "height": 58
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 313,
+              "y": 710,
+              "width": 23,
+              "height": 64
+            },
+            null,
+            {
+              "x": 22,
+              "y": 747,
+              "width": 785,
+              "height": 81
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "453489b1d6156e1b"
+        },
+        {
+          "tick": 1024,
+          "funded_tissue": 24399,
+          "zero_energy_tissue": 9945,
+          "stored_resource": 642730,
+          "water_quantity": 0,
+          "active_chunks": 22,
+          "active_blocks": 219,
+          "last_tick_visits": 33026,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            15540,
+            0,
+            4175,
+            0,
+            0,
+            0,
+            2263,
+            0,
+            0,
+            0,
+            1081,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5173,
+            0,
+            6112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            15,
+            10229,
+            1606,
+            13292,
+            1743,
+            6771,
+            0,
+            688
+          ],
+          "species_bounds": [
+            {
+              "x": 14,
+              "y": 579,
+              "width": 943,
+              "height": 284
+            },
+            null,
+            {
+              "x": 644,
+              "y": 615,
+              "width": 119,
+              "height": 217
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 94
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 145,
+              "y": 782,
+              "width": 854,
+              "height": 62
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 249,
+              "y": 625,
+              "width": 150,
+              "height": 210
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 100
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            {
+              "x": 14,
+              "y": 579,
+              "width": 943,
+              "height": 225
+            },
+            null,
+            {
+              "x": 644,
+              "y": 615,
+              "width": 119,
+              "height": 167
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 90
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 157,
+              "y": 782,
+              "width": 842,
+              "height": 58
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 249,
+              "y": 625,
+              "width": 150,
+              "height": 149
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 96
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "ef58c17567d4256e"
+        },
+        {
+          "tick": 4096,
+          "funded_tissue": 53806,
+          "zero_energy_tissue": 16674,
+          "stored_resource": 604487,
+          "water_quantity": 0,
+          "active_chunks": 24,
+          "active_blocks": 249,
+          "last_tick_visits": 66392,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            37761,
+            0,
+            10638,
+            0,
+            0,
+            0,
+            2263,
+            0,
+            0,
+            0,
+            1081,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12625,
+            0,
+            6112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            15,
+            10229,
+            1639,
+            20540,
+            5326,
+            32043,
+            0,
+            688
+          ],
+          "species_bounds": [
+            {
+              "x": 11,
+              "y": 547,
+              "width": 979,
+              "height": 316
+            },
+            null,
+            {
+              "x": 644,
+              "y": 588,
+              "width": 124,
+              "height": 244
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 94
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 145,
+              "y": 782,
+              "width": 854,
+              "height": 62
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 247,
+              "y": 616,
+              "width": 160,
+              "height": 219
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 100
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            {
+              "x": 11,
+              "y": 547,
+              "width": 979,
+              "height": 257
+            },
+            null,
+            {
+              "x": 644,
+              "y": 588,
+              "width": 124,
+              "height": 194
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 90
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 157,
+              "y": 782,
+              "width": 842,
+              "height": 58
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 247,
+              "y": 616,
+              "width": 160,
+              "height": 160
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 96
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "51b3f4e7d3153979"
+        },
+        {
+          "tick": 8192,
+          "funded_tissue": 84170,
+          "zero_energy_tissue": 19096,
+          "stored_resource": 568659,
+          "water_quantity": 0,
+          "active_chunks": 18,
+          "active_blocks": 144,
+          "last_tick_visits": 63264,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            62676,
+            0,
+            13753,
+            0,
+            0,
+            0,
+            2263,
+            0,
+            0,
+            0,
+            1081,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17381,
+            0,
+            6112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            15,
+            10229,
+            1639,
+            25853,
+            9372,
+            55470,
+            0,
+            688
+          ],
+          "species_bounds": [
+            {
+              "x": 11,
+              "y": 533,
+              "width": 979,
+              "height": 330
+            },
+            null,
+            {
+              "x": 644,
+              "y": 588,
+              "width": 124,
+              "height": 244
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 94
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 145,
+              "y": 782,
+              "width": 854,
+              "height": 62
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 247,
+              "y": 616,
+              "width": 160,
+              "height": 219
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 100
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            {
+              "x": 11,
+              "y": 533,
+              "width": 979,
+              "height": 271
+            },
+            null,
+            {
+              "x": 644,
+              "y": 588,
+              "width": 124,
+              "height": 194
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 90
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 157,
+              "y": 782,
+              "width": 842,
+              "height": 58
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 247,
+              "y": 616,
+              "width": 160,
+              "height": 160
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 96
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "59da4cba1cc52ec4"
+        },
+        {
+          "tick": 16384,
+          "funded_tissue": 87842,
+          "zero_energy_tissue": 17782,
+          "stored_resource": 566210,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 8404992,
+          "owned_storage_estimate_bytes": 52733280,
+          "species": [
+            65034,
+            0,
+            13753,
+            0,
+            0,
+            0,
+            2263,
+            0,
+            0,
+            0,
+            1081,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17381,
+            0,
+            6112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            15,
+            10229,
+            1639,
+            25860,
+            9506,
+            57687,
+            0,
+            688
+          ],
+          "species_bounds": [
+            {
+              "x": 11,
+              "y": 533,
+              "width": 979,
+              "height": 330
+            },
+            null,
+            {
+              "x": 644,
+              "y": 588,
+              "width": 124,
+              "height": 244
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 94
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 145,
+              "y": 782,
+              "width": 854,
+              "height": 62
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 247,
+              "y": 616,
+              "width": 160,
+              "height": 219
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 100
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            {
+              "x": 11,
+              "y": 533,
+              "width": 979,
+              "height": 271
+            },
+            null,
+            {
+              "x": 644,
+              "y": 588,
+              "width": 124,
+              "height": 194
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 216,
+              "y": 750,
+              "width": 654,
+              "height": 90
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 157,
+              "y": 782,
+              "width": 842,
+              "height": 58
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 247,
+              "y": 616,
+              "width": 160,
+              "height": 160
+            },
+            null,
+            {
+              "x": 22,
+              "y": 732,
+              "width": 785,
+              "height": 96
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "bec0dc7c7bc5e591"
+        }
+      ],
+      "run": {
+        "ticks": 16384,
+        "configured_workers": 4,
+        "observed_workers": 4,
+        "native_tick_seconds": 73.5504211,
+        "ticks_per_second": 222.758752,
+        "visited_cells": 517554705,
+        "late_native_seconds": 0.011384066,
+        "late_visited_cells": 0,
+        "failed": false
+      },
+      "frames": [
+        {
+          "tick": 0,
+          "file": "temperate-woodland/tick-0.png",
+          "source_sha256": "f8067206f6c33d5f8f27246c02c149dece0e5a89508474aa8fe0e89b4ee34343",
+          "png_sha256": "64539211ad803ada6bf18ce2e230a475fe7d5a9c54bbb0464437ec25ddf66eac",
+          "rgb_sha256": "95b0c9f82eef6db00067449be0083d58ef77714f54e3fe682462695f2ff0e05c",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 64,
+          "file": "temperate-woodland/tick-64.png",
+          "source_sha256": "41fae0f8ff6331a907bd9aa4064eeafc0e2212836636fc228518c9f5fcd5cb9b",
+          "png_sha256": "015424a48e94d694a73a762daf8b9e589f6be491fa1a5cd7bc829d0607c14923",
+          "rgb_sha256": "06da1809ae5abe4325efc7f948805382566ff3d6d14e48ab583c7817ade4fcc8",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 256,
+          "file": "temperate-woodland/tick-256.png",
+          "source_sha256": "ef8fda9d6af5860f74c8a8adebdaec68c1e7b0642fb58ec8860e4225ebeb84bf",
+          "png_sha256": "6822383168dee6168497ad8c964d30acdbc0b3a64bf8d35e41ac5f681f07611a",
+          "rgb_sha256": "95f01deca0be1313706766fe93274eda1a79db6ed7658101c0b9c80088c1f5a4",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 1024,
+          "file": "temperate-woodland/tick-1024.png",
+          "source_sha256": "bafa520ceae9950c29255040adb134d74033c15cba009a8c33b4efea7fd553c2",
+          "png_sha256": "bcd6f9bf23a39cdf5a249f4f976983bae2839cec6832ce0a78983a653bd517b8",
+          "rgb_sha256": "0c274689d5b2861b1b2284b007cf6130abd9d79f82c480a3301ebc654099ce94",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 4096,
+          "file": "temperate-woodland/tick-4096.png",
+          "source_sha256": "03fafb236b45e96c06c23675047c34f7f1c461281531e45795e577aa7cd3d400",
+          "png_sha256": "4074866df6bdd7db6b656e1da1b60094ed4830937fb2656d195f2b0247a836ea",
+          "rgb_sha256": "cfb9e5adf6b696204dbf068fbfb264f3b809b1d0bd7e209880b9b8d3027690fe",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 8192,
+          "file": "temperate-woodland/tick-8192.png",
+          "source_sha256": "40eed4e8ca861b938c13730087bba2b1c5def3f2bd8c23b7b903947ed03f4a38",
+          "png_sha256": "a3fba094780721156e7b6710bdb8c96182df9c7e7e8f78c6aea2e5a8cf35dd82",
+          "rgb_sha256": "5787601b8476d07b39d7d931056cf4d18b2819b79804dc3760635547c5c0aa0b",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 16384,
+          "file": "temperate-woodland/tick-16384.png",
+          "source_sha256": "f6ed5e97d03e40e2fcfacb87c2d45f9a50bb29a7ab1503750bdef8b279f4dc66",
+          "png_sha256": "8f62e134acbf8723060b23fb4838a1579020e31bef72f2e8da000f805599eb7e",
+          "rgb_sha256": "2ccdd2e7c8466768c0beeea1f252e5db4d4687a09664e9c512c9c71259f62ca5",
+          "transform": "exact decoded RGB"
+        }
+      ]
+    },
+    "tropical-megaforest": {
+      "title": "Tropical Megaforest",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "authored_seed_count": 36,
+      "authored_seeds": [
+        {
+          "x": 137,
+          "y": 789,
+          "material": 187
+        },
+        {
+          "x": 46,
+          "y": 833,
+          "material": 173
+        },
+        {
+          "x": 253,
+          "y": 833,
+          "material": 177
+        },
+        {
+          "x": 239,
+          "y": 833,
+          "material": 191
+        },
+        {
+          "x": 57,
+          "y": 833,
+          "material": 176
+        },
+        {
+          "x": 394,
+          "y": 805,
+          "material": 168
+        },
+        {
+          "x": 295,
+          "y": 849,
+          "material": 190
+        },
+        {
+          "x": 502,
+          "y": 849,
+          "material": 190
+        },
+        {
+          "x": 488,
+          "y": 849,
+          "material": 191
+        },
+        {
+          "x": 651,
+          "y": 770,
+          "material": 171
+        },
+        {
+          "x": 544,
+          "y": 814,
+          "material": 173
+        },
+        {
+          "x": 751,
+          "y": 814,
+          "material": 177
+        },
+        {
+          "x": 737,
+          "y": 814,
+          "material": 191
+        },
+        {
+          "x": 555,
+          "y": 814,
+          "material": 176
+        },
+        {
+          "x": 884,
+          "y": 748,
+          "material": 187
+        },
+        {
+          "x": 793,
+          "y": 792,
+          "material": 173
+        },
+        {
+          "x": 1000,
+          "y": 792,
+          "material": 190
+        },
+        {
+          "x": 986,
+          "y": 792,
+          "material": 191
+        },
+        {
+          "x": 1141,
+          "y": 765,
+          "material": 168
+        },
+        {
+          "x": 1042,
+          "y": 809,
+          "material": 190
+        },
+        {
+          "x": 1249,
+          "y": 809,
+          "material": 177
+        },
+        {
+          "x": 1235,
+          "y": 809,
+          "material": 191
+        },
+        {
+          "x": 1053,
+          "y": 809,
+          "material": 176
+        },
+        {
+          "x": 1398,
+          "y": 798,
+          "material": 187
+        },
+        {
+          "x": 1291,
+          "y": 842,
+          "material": 173
+        },
+        {
+          "x": 1498,
+          "y": 842,
+          "material": 190
+        },
+        {
+          "x": 1484,
+          "y": 842,
+          "material": 191
+        },
+        {
+          "x": 1631,
+          "y": 815,
+          "material": 171
+        },
+        {
+          "x": 1540,
+          "y": 859,
+          "material": 173
+        },
+        {
+          "x": 1747,
+          "y": 859,
+          "material": 177
+        },
+        {
+          "x": 1733,
+          "y": 859,
+          "material": 191
+        },
+        {
+          "x": 1551,
+          "y": 859,
+          "material": 176
+        },
+        {
+          "x": 1888,
+          "y": 783,
+          "material": 168
+        },
+        {
+          "x": 1789,
+          "y": 827,
+          "material": 190
+        },
+        {
+          "x": 1996,
+          "y": 827,
+          "material": 190
+        },
+        {
+          "x": 1982,
+          "y": 827,
+          "material": 191
+        }
+      ],
+      "authored_rectangles_sha256": "82ab6b7e5a450d663794c883bd3143b41e624a8d583c08cd653920222b999343",
+      "authored_rectangle_count": 76,
+      "census": [
+        {
+          "tick": 0,
+          "funded_tissue": 36,
+          "zero_energy_tissue": 0,
+          "stored_resource": 8064,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            5,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            7,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            36,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "species_bounds": [
+            null,
+            {
+              "x": 394,
+              "y": 765,
+              "width": 1495,
+              "height": 41
+            },
+            null,
+            null,
+            {
+              "x": 651,
+              "y": 770,
+              "width": 981,
+              "height": 46
+            },
+            null,
+            {
+              "x": 46,
+              "y": 792,
+              "width": 1495,
+              "height": 68
+            },
+            null,
+            null,
+            {
+              "x": 57,
+              "y": 809,
+              "width": 1495,
+              "height": 51
+            },
+            {
+              "x": 253,
+              "y": 809,
+              "width": 1495,
+              "height": 51
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 137,
+              "y": 748,
+              "width": 1262,
+              "height": 51
+            },
+            null,
+            null,
+            {
+              "x": 295,
+              "y": 792,
+              "width": 1702,
+              "height": 58
+            },
+            {
+              "x": 239,
+              "y": 792,
+              "width": 1744,
+              "height": 68
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            {
+              "x": 394,
+              "y": 765,
+              "width": 1495,
+              "height": 41
+            },
+            null,
+            null,
+            {
+              "x": 651,
+              "y": 770,
+              "width": 981,
+              "height": 46
+            },
+            null,
+            {
+              "x": 46,
+              "y": 792,
+              "width": 1495,
+              "height": 68
+            },
+            null,
+            null,
+            {
+              "x": 57,
+              "y": 809,
+              "width": 1495,
+              "height": 51
+            },
+            {
+              "x": 253,
+              "y": 809,
+              "width": 1495,
+              "height": 51
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 137,
+              "y": 748,
+              "width": 1262,
+              "height": 51
+            },
+            null,
+            null,
+            {
+              "x": 295,
+              "y": 792,
+              "width": 1702,
+              "height": 58
+            },
+            {
+              "x": 239,
+              "y": 792,
+              "width": 1744,
+              "height": 68
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "a1370e8f185df9bd"
+        },
+        {
+          "tick": 64,
+          "funded_tissue": 20557,
+          "zero_energy_tissue": 5207,
+          "stored_resource": 936934,
+          "water_quantity": 0,
+          "active_chunks": 29,
+          "active_blocks": 318,
+          "last_tick_visits": 24323,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            3919,
+            0,
+            0,
+            4491,
+            0,
+            2798,
+            0,
+            0,
+            1024,
+            685,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6272,
+            0,
+            0,
+            3674,
+            2901,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            36,
+            14523,
+            2245,
+            3784,
+            656,
+            3083,
+            0,
+            1437
+          ],
+          "species_bounds": [
+            null,
+            {
+              "x": 359,
+              "y": 745,
+              "width": 1564,
+              "height": 99
+            },
+            null,
+            null,
+            {
+              "x": 588,
+              "y": 732,
+              "width": 1107,
+              "height": 148
+            },
+            null,
+            {
+              "x": 24,
+              "y": 754,
+              "width": 1528,
+              "height": 110
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 788,
+              "width": 1561,
+              "height": 76
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1565,
+              "height": 59
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 115,
+              "y": 723,
+              "width": 1330,
+              "height": 140
+            },
+            null,
+            null,
+            {
+              "x": 232,
+              "y": 764,
+              "width": 1790,
+              "height": 90
+            },
+            {
+              "x": 183,
+              "y": 760,
+              "width": 1807,
+              "height": 104
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            {
+              "x": 387,
+              "y": 745,
+              "width": 1509,
+              "height": 61
+            },
+            null,
+            null,
+            {
+              "x": 642,
+              "y": 732,
+              "width": 996,
+              "height": 84
+            },
+            null,
+            {
+              "x": 24,
+              "y": 754,
+              "width": 1528,
+              "height": 106
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 788,
+              "width": 1530,
+              "height": 72
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1525,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 128,
+              "y": 723,
+              "width": 1280,
+              "height": 76
+            },
+            null,
+            null,
+            {
+              "x": 277,
+              "y": 764,
+              "width": 1745,
+              "height": 86
+            },
+            {
+              "x": 190,
+              "y": 760,
+              "width": 1795,
+              "height": 100
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "43019b3fea4139a"
+        },
+        {
+          "tick": 256,
+          "funded_tissue": 41111,
+          "zero_energy_tissue": 15540,
+          "stored_resource": 1488320,
+          "water_quantity": 0,
+          "active_chunks": 30,
+          "active_blocks": 348,
+          "last_tick_visits": 54801,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            5882,
+            0,
+            0,
+            10466,
+            0,
+            3692,
+            0,
+            0,
+            1760,
+            949,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14407,
+            0,
+            0,
+            8729,
+            10766,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            36,
+            23411,
+            4022,
+            12529,
+            1408,
+            9078,
+            0,
+            6167
+          ],
+          "species_bounds": [
+            null,
+            {
+              "x": 359,
+              "y": 705,
+              "width": 1564,
+              "height": 139
+            },
+            null,
+            null,
+            {
+              "x": 573,
+              "y": 699,
+              "width": 1154,
+              "height": 215
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 130
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 742,
+              "width": 1561,
+              "height": 122
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1757,
+              "height": 59
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 647,
+              "width": 1344,
+              "height": 258
+            },
+            null,
+            null,
+            {
+              "x": 198,
+              "y": 735,
+              "width": 1828,
+              "height": 119
+            },
+            {
+              "x": 183,
+              "y": 717,
+              "width": 1827,
+              "height": 147
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            {
+              "x": 387,
+              "y": 705,
+              "width": 1509,
+              "height": 101
+            },
+            null,
+            null,
+            {
+              "x": 615,
+              "y": 699,
+              "width": 1050,
+              "height": 117
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 126
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 742,
+              "width": 1530,
+              "height": 118
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1525,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 105,
+              "y": 647,
+              "width": 1321,
+              "height": 152
+            },
+            null,
+            null,
+            {
+              "x": 262,
+              "y": 735,
+              "width": 1764,
+              "height": 115
+            },
+            {
+              "x": 184,
+              "y": 717,
+              "width": 1826,
+              "height": 143
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "9251cbdfe48bd65e"
+        },
+        {
+          "tick": 1024,
+          "funded_tissue": 72180,
+          "zero_energy_tissue": 37007,
+          "stored_resource": 1528470,
+          "water_quantity": 0,
+          "active_chunks": 45,
+          "active_blocks": 519,
+          "last_tick_visits": 105473,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            13381,
+            0,
+            0,
+            21426,
+            0,
+            4216,
+            0,
+            0,
+            2955,
+            968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            29142,
+            0,
+            0,
+            11705,
+            25394,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            36,
+            24939,
+            6016,
+            30580,
+            3499,
+            29583,
+            0,
+            14534
+          ],
+          "species_bounds": [
+            null,
+            {
+              "x": 345,
+              "y": 528,
+              "width": 1584,
+              "height": 316
+            },
+            null,
+            null,
+            {
+              "x": 573,
+              "y": 617,
+              "width": 1154,
+              "height": 297
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 130
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1561,
+              "height": 140
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 59
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 595,
+              "width": 1446,
+              "height": 310
+            },
+            null,
+            null,
+            {
+              "x": 198,
+              "y": 713,
+              "width": 1828,
+              "height": 141
+            },
+            {
+              "x": 177,
+              "y": 615,
+              "width": 1843,
+              "height": 249
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            {
+              "x": 345,
+              "y": 528,
+              "width": 1584,
+              "height": 278
+            },
+            null,
+            null,
+            {
+              "x": 575,
+              "y": 617,
+              "width": 1126,
+              "height": 221
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 126
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1530,
+              "height": 136
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 595,
+              "width": 1446,
+              "height": 222
+            },
+            null,
+            null,
+            {
+              "x": 262,
+              "y": 713,
+              "width": 1764,
+              "height": 137
+            },
+            {
+              "x": 177,
+              "y": 615,
+              "width": 1843,
+              "height": 245
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "5b24a49d597e17c1"
+        },
+        {
+          "tick": 4096,
+          "funded_tissue": 119824,
+          "zero_energy_tissue": 51789,
+          "stored_resource": 1486056,
+          "water_quantity": 0,
+          "active_chunks": 49,
+          "active_blocks": 417,
+          "last_tick_visits": 108953,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            37198,
+            0,
+            0,
+            32206,
+            0,
+            4216,
+            0,
+            0,
+            2964,
+            968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            53801,
+            0,
+            0,
+            11705,
+            28555,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            36,
+            25274,
+            7167,
+            48107,
+            7688,
+            67048,
+            0,
+            16293
+          ],
+          "species_bounds": [
+            null,
+            {
+              "x": 304,
+              "y": 83,
+              "width": 1661,
+              "height": 761
+            },
+            null,
+            null,
+            {
+              "x": 573,
+              "y": 599,
+              "width": 1154,
+              "height": 315
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 130
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1561,
+              "height": 140
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 59
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 583,
+              "width": 1446,
+              "height": 322
+            },
+            null,
+            null,
+            {
+              "x": 198,
+              "y": 713,
+              "width": 1828,
+              "height": 141
+            },
+            {
+              "x": 177,
+              "y": 570,
+              "width": 1844,
+              "height": 294
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            {
+              "x": 304,
+              "y": 83,
+              "width": 1661,
+              "height": 723
+            },
+            null,
+            null,
+            {
+              "x": 575,
+              "y": 599,
+              "width": 1126,
+              "height": 239
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 126
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1530,
+              "height": 136
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 583,
+              "width": 1446,
+              "height": 251
+            },
+            null,
+            null,
+            {
+              "x": 262,
+              "y": 713,
+              "width": 1764,
+              "height": 137
+            },
+            {
+              "x": 177,
+              "y": 570,
+              "width": 1844,
+              "height": 290
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "2b1373ff5d88f45d"
+        },
+        {
+          "tick": 8192,
+          "funded_tissue": 152312,
+          "zero_energy_tissue": 55239,
+          "stored_resource": 1447623,
+          "water_quantity": 0,
+          "active_chunks": 35,
+          "active_blocks": 242,
+          "last_tick_visits": 69680,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            63401,
+            0,
+            0,
+            32206,
+            0,
+            4216,
+            0,
+            0,
+            2964,
+            968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            63536,
+            0,
+            0,
+            11705,
+            28555,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            36,
+            25274,
+            7167,
+            55879,
+            10926,
+            91976,
+            0,
+            16293
+          ],
+          "species_bounds": [
+            null,
+            {
+              "x": 304,
+              "y": 69,
+              "width": 1661,
+              "height": 775
+            },
+            null,
+            null,
+            {
+              "x": 573,
+              "y": 599,
+              "width": 1154,
+              "height": 315
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 130
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1561,
+              "height": 140
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 59
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 576,
+              "width": 1446,
+              "height": 329
+            },
+            null,
+            null,
+            {
+              "x": 198,
+              "y": 713,
+              "width": 1828,
+              "height": 141
+            },
+            {
+              "x": 177,
+              "y": 570,
+              "width": 1844,
+              "height": 294
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            {
+              "x": 304,
+              "y": 69,
+              "width": 1661,
+              "height": 737
+            },
+            null,
+            null,
+            {
+              "x": 575,
+              "y": 599,
+              "width": 1126,
+              "height": 239
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 126
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1530,
+              "height": 136
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 576,
+              "width": 1446,
+              "height": 258
+            },
+            null,
+            null,
+            {
+              "x": 262,
+              "y": 713,
+              "width": 1764,
+              "height": 137
+            },
+            {
+              "x": 177,
+              "y": 570,
+              "width": 1844,
+              "height": 290
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "db84387aadd05122"
+        },
+        {
+          "tick": 16384,
+          "funded_tissue": 175334,
+          "zero_energy_tissue": 62795,
+          "stored_resource": 1415022,
+          "water_quantity": 0,
+          "active_chunks": 0,
+          "active_blocks": 0,
+          "last_tick_visits": 0,
+          "resident_cell_bytes": 16809984,
+          "owned_storage_estimate_bytes": 61152784,
+          "species": [
+            0,
+            93979,
+            0,
+            0,
+            32206,
+            0,
+            4216,
+            0,
+            0,
+            2964,
+            968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            63536,
+            0,
+            0,
+            11705,
+            28555,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "roles": [
+            36,
+            25274,
+            7167,
+            62805,
+            14071,
+            112483,
+            0,
+            16293
+          ],
+          "species_bounds": [
+            null,
+            {
+              "x": 304,
+              "y": 63,
+              "width": 1661,
+              "height": 781
+            },
+            null,
+            null,
+            {
+              "x": 573,
+              "y": 599,
+              "width": 1154,
+              "height": 315
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 130
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1561,
+              "height": 140
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 59
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 576,
+              "width": 1446,
+              "height": 329
+            },
+            null,
+            null,
+            {
+              "x": 198,
+              "y": 713,
+              "width": 1828,
+              "height": 141
+            },
+            {
+              "x": 177,
+              "y": 570,
+              "width": 1844,
+              "height": 294
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "species_aerial_bounds": [
+            null,
+            {
+              "x": 304,
+              "y": 63,
+              "width": 1661,
+              "height": 743
+            },
+            null,
+            null,
+            {
+              "x": 575,
+              "y": 599,
+              "width": 1126,
+              "height": 239
+            },
+            null,
+            {
+              "x": 11,
+              "y": 734,
+              "width": 1541,
+              "height": 126
+            },
+            null,
+            null,
+            {
+              "x": 49,
+              "y": 724,
+              "width": 1530,
+              "height": 136
+            },
+            {
+              "x": 246,
+              "y": 805,
+              "width": 1775,
+              "height": 55
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "x": 31,
+              "y": 576,
+              "width": 1446,
+              "height": 258
+            },
+            null,
+            null,
+            {
+              "x": 262,
+              "y": 713,
+              "width": 1764,
+              "height": 137
+            },
+            {
+              "x": 177,
+              "y": 570,
+              "width": 1844,
+              "height": 290
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "content_hash": "5c06cf5b9fb40137"
+        }
+      ],
+      "run": {
+        "ticks": 16384,
+        "configured_workers": 4,
+        "observed_workers": 4,
+        "native_tick_seconds": 257.75641,
+        "ticks_per_second": 63.5638898,
+        "visited_cells": 1196036227,
+        "late_native_seconds": 18.5407521,
+        "late_visited_cells": 104511136,
+        "failed": false
+      },
+      "frames": [
+        {
+          "tick": 0,
+          "file": "tropical-megaforest/tick-0.png",
+          "source_sha256": "f911f6c5779b9241f4065da1b47336d766be21535d6068e5643ce60a9d2097a4",
+          "png_sha256": "69644afb886cf1ea6424dae8da145fc0a866ed5a9cb227fb470354cb2549a2c3",
+          "rgb_sha256": "147aab3bffe640ce49f623ca4289e101d23a21c04ef6a287c3fde58c95b54952",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 64,
+          "file": "tropical-megaforest/tick-64.png",
+          "source_sha256": "ebcd549d11b4f2aef28b01887795dc6ca6b127f11aeaf7ba10052667b23da224",
+          "png_sha256": "8956a42b3973959cd373d7a7072d48803fe84f78aeab2d42801b27ef8617603b",
+          "rgb_sha256": "9567b1b99553fb7bd1a454a06453588a4e338630317233bd2b4cbce73533a048",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 256,
+          "file": "tropical-megaforest/tick-256.png",
+          "source_sha256": "51517a08c75bad2c50c45240479aef2a86a4c0beb393078d62347da1315e5692",
+          "png_sha256": "d2fabc0db2cbcf6c487a486714e2d051a4aae9467994b266545aa4383feea220",
+          "rgb_sha256": "8e1b8ea27786a9d6499fb5aef45d50be418d2b32bdf1624d88043e3b0d3e8fef",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 1024,
+          "file": "tropical-megaforest/tick-1024.png",
+          "source_sha256": "e868b566946ac6c3b67caa8209b655b6d856a2d3a83645568e81572ab8139c52",
+          "png_sha256": "f28ba5676fcb4db18c1caa25b205410db31d81e04abdbd8a539af7010a311b39",
+          "rgb_sha256": "95306ab0be432951a40a5017544f4e52b9c5a0b2d8a6e542c86cf16926425196",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 4096,
+          "file": "tropical-megaforest/tick-4096.png",
+          "source_sha256": "4ade04b235185b725b6ae7e94e1c8f976a8e7ba377b6eb4747f7ac87c28a309c",
+          "png_sha256": "8ed3128fa1b512bc7997d8762ab9c955d6be40540bf416363772fee3078a068f",
+          "rgb_sha256": "5a0af3ceeee5a79d1be453fd4bec49a01185712eac8bf5c981f6943c5915399d",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 8192,
+          "file": "tropical-megaforest/tick-8192.png",
+          "source_sha256": "8a647b08faa8cd961135e1d48dc82362a79776e18630ed985aadca185251a923",
+          "png_sha256": "975b25753a4fab3c28696d151a9b7ffa861d7e285eeb0d240bc25397f11be24e",
+          "rgb_sha256": "54908effc22d92473f64cf05f8bb22f5a20483dd791f10bc670904ac2dce02f4",
+          "transform": "exact decoded RGB"
+        },
+        {
+          "tick": 16384,
+          "file": "tropical-megaforest/tick-16384.png",
+          "source_sha256": "0ae7d4d03b08e2bdfc3bd4b764a774b0378cb7113d37675960ea705ab8bbe3b9",
+          "png_sha256": "d9dadb689700ca1c0a429f5d1e82fa08b195a9267e5a778f07d4821949959e6d",
+          "rgb_sha256": "d8985a74ef19bb2e092a3889e03c8bde177188b76fd683a63b3ff01362f9ef8c",
+          "transform": "exact decoded RGB"
+        }
+      ]
+    }
+  },
+  "timing_scope": "Concurrent capture jobs; cumulative timing is not an active/rest performance acceptance result.",
+  "contact_sheet": {
+    "file": "woody-landscape-contact.png",
+    "sha256": "61db520e8fa344e80a75390294a05020c342cf0b216b21c3b70fb04842c3a129",
+    "transform": "whole native frames fit into panels by nearest-neighbor reduction; panel scales differ; full-resolution PNGs are retained"
+  },
+  "authoring_provider": {
+    "file": "godot/scripts/megaflora002_woody_starts.gd",
+    "sha256": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "check": "fresh exported rectangles match all four captured authored starts byte-for-byte"
+  }
+}

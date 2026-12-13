@@ -1,0 +1,3794 @@
+{
+  "schema": "cybersand.cumulative-mechanical.native-comparison.v1",
+  "control": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+  "candidate": "a0d8c703254241a10db522810709682e68bd322d",
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "workloads": [
+    "sand_rain",
+    "dense_mixed",
+    "wave_dam",
+    "pf_dam",
+    "pf_sealed",
+    "game_mixed",
+    "react_acid",
+    "settled"
+  ],
+  "workers": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "warmup_ticks": [
+    0,
+    128
+  ],
+  "measured_ticks": 128,
+  "original_admission_replaced": false,
+  "performance_requirement_closed": false,
+  "physical_owner_acceptance": false,
+  "status": "FAIL",
+  "returncode": 1,
+  "natural_completion": true,
+  "scope": "First complete registered local native comparison; shared host concurrently used by independent diagnostic work.",
+  "timing_groups": 64,
+  "actual_timing_processes": 256,
+  "actual_semantic_processes": 64,
+  "exact_timing_groups": 56,
+  "exact_semantic_witnesses": 28,
+  "differing_workload": "react_acid",
+  "first_different_tick": 10,
+  "matching_first_difference_channels": [
+    "Water quantity",
+    "body contacts",
+    "dirty chunks",
+    "activity"
+  ],
+  "different_first_difference_channels": [
+    "physical hash",
+    "state hash",
+    "pressure-equivalence projection",
+    "quiescent projection"
+  ],
+  "median_ratio": 1.0037725580460042,
+  "minimum_ratio": 0.5195800347148724,
+  "profiles_below_0_95": 23,
+  "original_samples_removed": 0,
+  "interpretation": "The retained #886 World transition explicitly changes ordinary trapped-Acid wake scheduling. Causal diagnostic pending; this comparison remains FAIL. Acid throughput is different-work and cannot establish equal-work performance. Severe shared-host timing stalls remain retained.",
+  "original_archive": {
+    "path": "principal-native-comparison-local-001.tar.gz",
+    "bytes": 336366,
+    "sha256": "ce51d04a4de4390cf31e67ea1c621678576ed3a202e4dd281938fdcbe97c5443",
+    "members": 1039
+  },
+  "groups": [
+    {
+      "candidate_over_control_throughput": 1.091215462214882,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 39.599999999999994,
+          "destroy_ms": 4.8,
+          "hash_ms": 2.15,
+          "measured_elapsed_seconds": 0.5236485,
+          "peak_mb": 63.150000000000006,
+          "process_cpu_seconds": 0.521738,
+          "rss_after_destroy_mb": 2.8499999999999996,
+          "rss_mb": 63.150000000000006,
+          "tick_max_ms": 14.2565,
+          "tick_mean_ms": 4.091,
+          "tick_p50_ms": 3.7465,
+          "tick_p95_ms": 6.3815,
+          "tick_p99_ms": 9.9295,
+          "ticks_per_s": 244.465,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 46.3,
+          "destroy_ms": 9.25,
+          "hash_ms": 1.85,
+          "measured_elapsed_seconds": 0.5757650000000001,
+          "peak_mb": 63.1,
+          "process_cpu_seconds": 0.5731984999999999,
+          "rss_after_destroy_mb": 2.8,
+          "rss_mb": 63.1,
+          "tick_max_ms": 18.5285,
+          "tick_mean_ms": 4.4975,
+          "tick_p50_ms": 3.9295,
+          "tick_p95_ms": 8.648,
+          "tick_p99_ms": 13.0535,
+          "ticks_per_s": 224.03,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 18.213,
+        "control": 26.364
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.1506368423421398,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 75.15,
+          "destroy_ms": 3.1,
+          "hash_ms": 2.3,
+          "measured_elapsed_seconds": 0.501503,
+          "peak_mb": 63.150000000000006,
+          "process_cpu_seconds": 0.500927,
+          "rss_after_destroy_mb": 2.8499999999999996,
+          "rss_mb": 63.150000000000006,
+          "tick_max_ms": 7.4205,
+          "tick_mean_ms": 3.9175,
+          "tick_p50_ms": 3.689,
+          "tick_p95_ms": 5.051,
+          "tick_p99_ms": 7.134,
+          "ticks_per_s": 255.66000000000003,
+          "warmup_ms": 502.5
+        },
+        "control": {
+          "build_ms": 51.5,
+          "destroy_ms": 5.65,
+          "hash_ms": 1.7999999999999998,
+          "measured_elapsed_seconds": 0.5916105,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.590429,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 63.2,
+          "tick_max_ms": 20.078500000000002,
+          "tick_mean_ms": 4.6209999999999996,
+          "tick_p50_ms": 3.8810000000000002,
+          "tick_p95_ms": 9.5145,
+          "tick_p99_ms": 13.277,
+          "ticks_per_s": 222.19,
+          "warmup_ms": 514.3499999999999
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 9.139,
+        "control": 34.033
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.1879427722293256,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 54.15,
+          "destroy_ms": 4.15,
+          "hash_ms": 1.8499999999999999,
+          "measured_elapsed_seconds": 0.37322299999999997,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.5969344999999999,
+          "rss_after_destroy_mb": 2.95,
+          "rss_mb": 63.2,
+          "tick_max_ms": 5.8575,
+          "tick_mean_ms": 2.915,
+          "tick_p50_ms": 2.798,
+          "tick_p95_ms": 3.5330000000000004,
+          "tick_p99_ms": 5.146,
+          "ticks_per_s": 343.755,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 76.7,
+          "destroy_ms": 5.75,
+          "hash_ms": 1.55,
+          "measured_elapsed_seconds": 0.4431675,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.6941215000000001,
+          "rss_after_destroy_mb": 2.95,
+          "rss_mb": 63.2,
+          "tick_max_ms": 10.711,
+          "tick_mean_ms": 3.4615,
+          "tick_p50_ms": 3.1435,
+          "tick_p95_ms": 5.3815,
+          "tick_p99_ms": 9.666,
+          "ticks_per_s": 289.37,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 6.836,
+        "control": 13.801
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8633577829824831,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 39.3,
+          "destroy_ms": 5.1,
+          "hash_ms": 1.8,
+          "measured_elapsed_seconds": 0.4174525,
+          "peak_mb": 63.150000000000006,
+          "process_cpu_seconds": 0.6406895,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 63.150000000000006,
+          "tick_max_ms": 8.9625,
+          "tick_mean_ms": 3.261,
+          "tick_p50_ms": 2.865,
+          "tick_p95_ms": 6.254,
+          "tick_p99_ms": 8.562,
+          "ticks_per_s": 307.79999999999995,
+          "warmup_ms": 385.6
+        },
+        "control": {
+          "build_ms": 47.349999999999994,
+          "destroy_ms": 4.9,
+          "hash_ms": 1.65,
+          "measured_elapsed_seconds": 0.3592345,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.558474,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 63.2,
+          "tick_max_ms": 7.604,
+          "tick_mean_ms": 2.806,
+          "tick_p50_ms": 2.596,
+          "tick_p95_ms": 4.0215,
+          "tick_p99_ms": 6.7010000000000005,
+          "ticks_per_s": 356.515,
+          "warmup_ms": 362.55
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 10.538,
+        "control": 8.333
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.1361900263175653,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 89.55,
+          "destroy_ms": 5.2,
+          "hash_ms": 1.5,
+          "measured_elapsed_seconds": 0.304367,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.6672130000000001,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.2,
+          "tick_max_ms": 13.582,
+          "tick_mean_ms": 2.3775,
+          "tick_p50_ms": 2.1029999999999998,
+          "tick_p95_ms": 4.0785,
+          "tick_p99_ms": 5.318,
+          "ticks_per_s": 420.93,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 57.0,
+          "destroy_ms": 4.15,
+          "hash_ms": 1.6,
+          "measured_elapsed_seconds": 0.3455455,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.811667,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.2,
+          "tick_max_ms": 11.9115,
+          "tick_mean_ms": 2.699,
+          "tick_p50_ms": 2.347,
+          "tick_p95_ms": 5.2829999999999995,
+          "tick_p99_ms": 9.5475,
+          "ticks_per_s": 370.475,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 22.48,
+        "control": 14.345
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8199137089097406,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 37.5,
+          "destroy_ms": 4.9,
+          "hash_ms": 1.65,
+          "measured_elapsed_seconds": 0.386195,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.8658465,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 63.2,
+          "tick_max_ms": 15.957,
+          "tick_mean_ms": 3.0164999999999997,
+          "tick_p50_ms": 2.4154999999999998,
+          "tick_p95_ms": 7.8084999999999996,
+          "tick_p99_ms": 12.64,
+          "ticks_per_s": 331.61,
+          "warmup_ms": 324.4
+        },
+        "control": {
+          "build_ms": 85.69999999999999,
+          "destroy_ms": 4.0,
+          "hash_ms": 1.75,
+          "measured_elapsed_seconds": 0.324697,
+          "peak_mb": 63.2,
+          "process_cpu_seconds": 0.737805,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.2,
+          "tick_max_ms": 7.3660000000000005,
+          "tick_mean_ms": 2.5359999999999996,
+          "tick_p50_ms": 2.2945,
+          "tick_p95_ms": 4.5024999999999995,
+          "tick_p99_ms": 6.061,
+          "ticks_per_s": 404.445,
+          "warmup_ms": 266.3
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 16.887,
+        "control": 10.361
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8878045031891186,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 57.800000000000004,
+          "destroy_ms": 6.0,
+          "hash_ms": 1.65,
+          "measured_elapsed_seconds": 0.316836,
+          "peak_mb": 63.3,
+          "process_cpu_seconds": 0.783265,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.3,
+          "tick_max_ms": 6.8405000000000005,
+          "tick_mean_ms": 2.475,
+          "tick_p50_ms": 2.071,
+          "tick_p95_ms": 4.6625,
+          "tick_p99_ms": 5.769,
+          "ticks_per_s": 404.355,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 65.8,
+          "destroy_ms": 3.9,
+          "hash_ms": 1.6,
+          "measured_elapsed_seconds": 0.28684350000000003,
+          "peak_mb": 63.25,
+          "process_cpu_seconds": 0.790871,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.25,
+          "tick_max_ms": 6.775499999999999,
+          "tick_mean_ms": 2.2405,
+          "tick_p50_ms": 1.9665,
+          "tick_p95_ms": 4.5954999999999995,
+          "tick_p99_ms": 5.875,
+          "ticks_per_s": 455.455,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 8.038,
+        "control": 10.674
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9237125996957263,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 82.89999999999999,
+          "destroy_ms": 3.9000000000000004,
+          "hash_ms": 1.6,
+          "measured_elapsed_seconds": 0.3199285,
+          "peak_mb": 63.3,
+          "process_cpu_seconds": 0.7904515,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.3,
+          "tick_max_ms": 8.6395,
+          "tick_mean_ms": 2.499,
+          "tick_p50_ms": 2.0985,
+          "tick_p95_ms": 5.7455,
+          "tick_p99_ms": 8.0415,
+          "ticks_per_s": 400.725,
+          "warmup_ms": 266.75
+        },
+        "control": {
+          "build_ms": 66.8,
+          "destroy_ms": 5.449999999999999,
+          "hash_ms": 1.75,
+          "measured_elapsed_seconds": 0.2972715,
+          "peak_mb": 63.25,
+          "process_cpu_seconds": 0.7646735,
+          "rss_after_destroy_mb": 2.95,
+          "rss_mb": 63.25,
+          "tick_max_ms": 10.1875,
+          "tick_mean_ms": 2.3209999999999997,
+          "tick_p50_ms": 2.09,
+          "tick_p95_ms": 3.3095,
+          "tick_p99_ms": 7.962999999999999,
+          "ticks_per_s": 433.82000000000005,
+          "warmup_ms": 273.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "sand_rain",
+      "worst_native_tick_ms": {
+        "candidate": 8.83,
+        "control": 15.702
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.032287936782319,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 39.3,
+          "destroy_ms": 3.6,
+          "hash_ms": 4.300000000000001,
+          "measured_elapsed_seconds": 1.5311569999999999,
+          "peak_mb": 66.25,
+          "process_cpu_seconds": 1.5311425,
+          "rss_after_destroy_mb": 2.8499999999999996,
+          "rss_mb": 66.25,
+          "tick_max_ms": 25.497999999999998,
+          "tick_mean_ms": 11.9615,
+          "tick_p50_ms": 11.6335,
+          "tick_p95_ms": 13.8385,
+          "tick_p99_ms": 19.968,
+          "ticks_per_s": 83.605,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 50.45,
+          "destroy_ms": 4.25,
+          "hash_ms": 4.15,
+          "measured_elapsed_seconds": 1.582207,
+          "peak_mb": 66.3,
+          "process_cpu_seconds": 1.5820545,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 66.3,
+          "tick_max_ms": 28.941000000000003,
+          "tick_mean_ms": 12.36,
+          "tick_p50_ms": 11.8295,
+          "tick_p95_ms": 15.2715,
+          "tick_p99_ms": 18.1935,
+          "ticks_per_s": 80.99,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 28.445,
+        "control": 37.081
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.979764705882353,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 60.65,
+          "destroy_ms": 6.199999999999999,
+          "hash_ms": 6.199999999999999,
+          "measured_elapsed_seconds": 1.7567065,
+          "peak_mb": 67.05,
+          "process_cpu_seconds": 1.754966,
+          "rss_after_destroy_mb": 2.8499999999999996,
+          "rss_mb": 67.05,
+          "tick_max_ms": 25.8465,
+          "tick_mean_ms": 13.722999999999999,
+          "tick_p50_ms": 12.789000000000001,
+          "tick_p95_ms": 20.5595,
+          "tick_p99_ms": 24.955,
+          "ticks_per_s": 72.87,
+          "warmup_ms": 1576.95
+        },
+        "control": {
+          "build_ms": 42.25,
+          "destroy_ms": 4.6,
+          "hash_ms": 4.65,
+          "measured_elapsed_seconds": 1.7225625,
+          "peak_mb": 67.1,
+          "process_cpu_seconds": 1.7224585000000001,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 67.1,
+          "tick_max_ms": 18.962,
+          "tick_mean_ms": 13.4565,
+          "tick_p50_ms": 13.280000000000001,
+          "tick_p95_ms": 15.857500000000002,
+          "tick_p99_ms": 16.9795,
+          "ticks_per_s": 74.375,
+          "warmup_ms": 1905.5
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 25.873,
+        "control": 20.68
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0921154591243702,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 67.1,
+          "destroy_ms": 19.7,
+          "hash_ms": 27.45,
+          "measured_elapsed_seconds": 1.137911,
+          "peak_mb": 66.3,
+          "process_cpu_seconds": 1.9913385000000001,
+          "rss_after_destroy_mb": 2.95,
+          "rss_mb": 66.3,
+          "tick_max_ms": 91.11500000000001,
+          "tick_mean_ms": 8.8885,
+          "tick_p50_ms": 7.26,
+          "tick_p95_ms": 15.1365,
+          "tick_p99_ms": 22.006,
+          "ticks_per_s": 112.75,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 236.3,
+          "destroy_ms": 6.55,
+          "hash_ms": 5.2,
+          "measured_elapsed_seconds": 1.2790175,
+          "peak_mb": 66.3,
+          "process_cpu_seconds": 2.2206425,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 66.3,
+          "tick_max_ms": 249.911,
+          "tick_mean_ms": 9.991,
+          "tick_p50_ms": 7.2845,
+          "tick_p95_ms": 12.935,
+          "tick_p99_ms": 33.814,
+          "ticks_per_s": 103.24000000000001,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 161.485,
+        "control": 448.393
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0603424080830763,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 147.9,
+          "destroy_ms": 11.65,
+          "hash_ms": 5.199999999999999,
+          "measured_elapsed_seconds": 1.4899765,
+          "peak_mb": 67.05,
+          "process_cpu_seconds": 2.6776204999999997,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 67.05,
+          "tick_max_ms": 72.8305,
+          "tick_mean_ms": 11.6375,
+          "tick_p50_ms": 9.7415,
+          "tick_p95_ms": 17.122999999999998,
+          "tick_p99_ms": 68.0755,
+          "ticks_per_s": 94.45,
+          "warmup_ms": 1331.45
+        },
+        "control": {
+          "build_ms": 152.7,
+          "destroy_ms": 11.35,
+          "hash_ms": 5.85,
+          "measured_elapsed_seconds": 1.4959475,
+          "peak_mb": 67.1,
+          "process_cpu_seconds": 2.5473084999999998,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 67.1,
+          "tick_max_ms": 106.09450000000001,
+          "tick_mean_ms": 11.683,
+          "tick_p50_ms": 8.4815,
+          "tick_p95_ms": 16.9705,
+          "tick_p99_ms": 80.6755,
+          "ticks_per_s": 89.07499999999999,
+          "warmup_ms": 1527.75
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 121.219,
+        "control": 127.718
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.1393973353256133,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 122.85000000000001,
+          "destroy_ms": 5.0,
+          "hash_ms": 4.25,
+          "measured_elapsed_seconds": 0.6996614999999999,
+          "peak_mb": 66.4,
+          "process_cpu_seconds": 2.0895455,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 66.4,
+          "tick_max_ms": 14.764,
+          "tick_mean_ms": 5.465999999999999,
+          "tick_p50_ms": 5.161,
+          "tick_p95_ms": 7.739,
+          "tick_p99_ms": 10.368500000000001,
+          "ticks_per_s": 183.01,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 115.9,
+          "destroy_ms": 6.2,
+          "hash_ms": 4.55,
+          "measured_elapsed_seconds": 0.810651,
+          "peak_mb": 66.4,
+          "process_cpu_seconds": 2.483663,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 66.4,
+          "tick_max_ms": 19.361,
+          "tick_mean_ms": 6.3325,
+          "tick_p50_ms": 5.895,
+          "tick_p95_ms": 8.3035,
+          "tick_p99_ms": 12.743500000000001,
+          "ticks_per_s": 160.62,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 14.968,
+        "control": 24.62
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9379836107700653,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 58.099999999999994,
+          "destroy_ms": 5.1,
+          "hash_ms": 4.7,
+          "measured_elapsed_seconds": 0.7851725,
+          "peak_mb": 67.1,
+          "process_cpu_seconds": 2.3552155,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 67.1,
+          "tick_max_ms": 16.8365,
+          "tick_mean_ms": 6.1325,
+          "tick_p50_ms": 5.7575,
+          "tick_p95_ms": 8.689499999999999,
+          "tick_p99_ms": 13.6075,
+          "ticks_per_s": 164.255,
+          "warmup_ms": 793.55
+        },
+        "control": {
+          "build_ms": 138.5,
+          "destroy_ms": 6.25,
+          "hash_ms": 4.8,
+          "measured_elapsed_seconds": 0.7310760000000001,
+          "peak_mb": 67.1,
+          "process_cpu_seconds": 2.1997825,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 67.1,
+          "tick_max_ms": 11.5875,
+          "tick_mean_ms": 5.7105,
+          "tick_p50_ms": 4.9915,
+          "tick_p95_ms": 9.2675,
+          "tick_p99_ms": 10.9725,
+          "ticks_per_s": 175.115,
+          "warmup_ms": 679.35
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 20.584,
+        "control": 13.509
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9709822978132594,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 36.7,
+          "destroy_ms": 6.0,
+          "hash_ms": 4.45,
+          "measured_elapsed_seconds": 0.610363,
+          "peak_mb": 66.4,
+          "process_cpu_seconds": 2.2402205,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 66.4,
+          "tick_max_ms": 14.526,
+          "tick_mean_ms": 4.7675,
+          "tick_p50_ms": 4.323499999999999,
+          "tick_p95_ms": 8.5305,
+          "tick_p99_ms": 11.7425,
+          "ticks_per_s": 209.805,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 54.2,
+          "destroy_ms": 7.800000000000001,
+          "hash_ms": 4.95,
+          "measured_elapsed_seconds": 0.5939395,
+          "peak_mb": 66.4,
+          "process_cpu_seconds": 2.233466,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 66.4,
+          "tick_max_ms": 10.86,
+          "tick_mean_ms": 4.640000000000001,
+          "tick_p50_ms": 4.368499999999999,
+          "tick_p95_ms": 6.6945,
+          "tick_p99_ms": 8.692499999999999,
+          "ticks_per_s": 216.075,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 16.158,
+        "control": 12.146
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9114578230626041,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 50.3,
+          "destroy_ms": 6.45,
+          "hash_ms": 4.550000000000001,
+          "measured_elapsed_seconds": 0.6985165,
+          "peak_mb": 67.1,
+          "process_cpu_seconds": 2.574139,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 67.1,
+          "tick_max_ms": 14.310500000000001,
+          "tick_mean_ms": 5.4559999999999995,
+          "tick_p50_ms": 4.7509999999999994,
+          "tick_p95_ms": 10.052,
+          "tick_p99_ms": 13.412,
+          "ticks_per_s": 186.065,
+          "warmup_ms": 624.8
+        },
+        "control": {
+          "build_ms": 96.6,
+          "destroy_ms": 7.199999999999999,
+          "hash_ms": 6.699999999999999,
+          "measured_elapsed_seconds": 0.6271530000000001,
+          "peak_mb": 67.1,
+          "process_cpu_seconds": 2.5364115,
+          "rss_after_destroy_mb": 2.95,
+          "rss_mb": 67.1,
+          "tick_max_ms": 9.745999999999999,
+          "tick_mean_ms": 4.899,
+          "tick_p50_ms": 4.6545000000000005,
+          "tick_p95_ms": 6.614,
+          "tick_p99_ms": 8.464500000000001,
+          "ticks_per_s": 204.14,
+          "warmup_ms": 675.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "dense_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 16.492,
+        "control": 10.318
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.203017627726322,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 48.95,
+          "destroy_ms": 3.9499999999999997,
+          "hash_ms": 3.6999999999999997,
+          "measured_elapsed_seconds": 0.3974645,
+          "peak_mb": 65.5,
+          "process_cpu_seconds": 0.397,
+          "rss_after_destroy_mb": 5.2,
+          "rss_mb": 65.5,
+          "tick_max_ms": 7.2620000000000005,
+          "tick_mean_ms": 3.1045,
+          "tick_p50_ms": 2.9130000000000003,
+          "tick_p95_ms": 4.3065,
+          "tick_p99_ms": 6.8285,
+          "ticks_per_s": 322.12,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 196.10000000000002,
+          "destroy_ms": 3.95,
+          "hash_ms": 3.75,
+          "measured_elapsed_seconds": 0.499652,
+          "peak_mb": 65.5,
+          "process_cpu_seconds": 0.49963650000000004,
+          "rss_after_destroy_mb": 5.2,
+          "rss_mb": 65.5,
+          "tick_max_ms": 8.4465,
+          "tick_mean_ms": 3.903,
+          "tick_p50_ms": 3.7699999999999996,
+          "tick_p95_ms": 4.9115,
+          "tick_p99_ms": 5.6225,
+          "ticks_per_s": 267.76,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 7.857,
+        "control": 9.909
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0682695269327633,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 159.35,
+          "destroy_ms": 6.65,
+          "hash_ms": 4.050000000000001,
+          "measured_elapsed_seconds": 0.43482149999999997,
+          "peak_mb": 65.5,
+          "process_cpu_seconds": 0.4347725,
+          "rss_after_destroy_mb": 5.2,
+          "rss_mb": 65.5,
+          "tick_max_ms": 9.302999999999999,
+          "tick_mean_ms": 3.3964999999999996,
+          "tick_p50_ms": 3.0435,
+          "tick_p95_ms": 6.1715,
+          "tick_p99_ms": 7.916,
+          "ticks_per_s": 294.805,
+          "warmup_ms": 404.35
+        },
+        "control": {
+          "build_ms": 82.69999999999999,
+          "destroy_ms": 4.35,
+          "hash_ms": 3.25,
+          "measured_elapsed_seconds": 0.474739,
+          "peak_mb": 65.5,
+          "process_cpu_seconds": 0.47102700000000003,
+          "rss_after_destroy_mb": 5.2,
+          "rss_mb": 65.5,
+          "tick_max_ms": 10.259,
+          "tick_mean_ms": 3.708,
+          "tick_p50_ms": 3.7035,
+          "tick_p95_ms": 5.295999999999999,
+          "tick_p99_ms": 8.398,
+          "ticks_per_s": 275.965,
+          "warmup_ms": 494.59999999999997
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 11.078,
+        "control": 10.925
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9830482449405767,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 50.1,
+          "destroy_ms": 4.45,
+          "hash_ms": 5.300000000000001,
+          "measured_elapsed_seconds": 0.39997099999999997,
+          "peak_mb": 65.55,
+          "process_cpu_seconds": 0.673494,
+          "rss_after_destroy_mb": 5.25,
+          "rss_mb": 65.55,
+          "tick_max_ms": 7.2445,
+          "tick_mean_ms": 3.1239999999999997,
+          "tick_p50_ms": 2.9435000000000002,
+          "tick_p95_ms": 4.339,
+          "tick_p99_ms": 6.7225,
+          "ticks_per_s": 320.11,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 77.45,
+          "destroy_ms": 4.65,
+          "hash_ms": 5.5,
+          "measured_elapsed_seconds": 0.3932775,
+          "peak_mb": 65.5,
+          "process_cpu_seconds": 0.6656865000000001,
+          "rss_after_destroy_mb": 5.3,
+          "rss_mb": 65.5,
+          "tick_max_ms": 6.490500000000001,
+          "tick_mean_ms": 3.0715,
+          "tick_p50_ms": 2.9400000000000004,
+          "tick_p95_ms": 3.936,
+          "tick_p99_ms": 5.977,
+          "ticks_per_s": 325.63,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 7.661,
+        "control": 6.605
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9598712939554126,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 102.55000000000001,
+          "destroy_ms": 6.35,
+          "hash_ms": 4.45,
+          "measured_elapsed_seconds": 0.4094205,
+          "peak_mb": 65.5,
+          "process_cpu_seconds": 0.68538,
+          "rss_after_destroy_mb": 5.2,
+          "rss_mb": 65.5,
+          "tick_max_ms": 8.165,
+          "tick_mean_ms": 3.1975,
+          "tick_p50_ms": 3.025,
+          "tick_p95_ms": 4.4015,
+          "tick_p99_ms": 6.1415,
+          "ticks_per_s": 313.23,
+          "warmup_ms": 380.4
+        },
+        "control": {
+          "build_ms": 91.6,
+          "destroy_ms": 5.05,
+          "hash_ms": 4.05,
+          "measured_elapsed_seconds": 0.3930905,
+          "peak_mb": 65.5,
+          "process_cpu_seconds": 0.6572465000000001,
+          "rss_after_destroy_mb": 5.2,
+          "rss_mb": 65.5,
+          "tick_max_ms": 4.893000000000001,
+          "tick_mean_ms": 3.07,
+          "tick_p50_ms": 2.9595000000000002,
+          "tick_p95_ms": 4.0375,
+          "tick_p99_ms": 4.683,
+          "ticks_per_s": 326.325,
+          "warmup_ms": 380.05
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 8.331,
+        "control": 5.397
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.1474750651451162,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 78.6,
+          "destroy_ms": 3.65,
+          "hash_ms": 3.15,
+          "measured_elapsed_seconds": 0.2507085,
+          "peak_mb": 65.6,
+          "process_cpu_seconds": 0.6287045,
+          "rss_after_destroy_mb": 5.3,
+          "rss_mb": 65.6,
+          "tick_max_ms": 4.943,
+          "tick_mean_ms": 1.9575,
+          "tick_p50_ms": 1.8860000000000001,
+          "tick_p95_ms": 2.5505,
+          "tick_p99_ms": 3.8565000000000005,
+          "ticks_per_s": 510.80999999999995,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 92.55000000000001,
+          "destroy_ms": 3.5,
+          "hash_ms": 3.05,
+          "measured_elapsed_seconds": 0.28773899999999997,
+          "peak_mb": 65.6,
+          "process_cpu_seconds": 0.7030055,
+          "rss_after_destroy_mb": 5.3,
+          "rss_mb": 65.6,
+          "tick_max_ms": 6.3875,
+          "tick_mean_ms": 2.2475,
+          "tick_p50_ms": 2.078,
+          "tick_p95_ms": 3.447,
+          "tick_p99_ms": 4.813,
+          "ticks_per_s": 445.15999999999997,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 5.234,
+        "control": 6.647
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9461574020570901,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 48.95,
+          "destroy_ms": 4.9,
+          "hash_ms": 4.4,
+          "measured_elapsed_seconds": 0.3129925,
+          "peak_mb": 65.55,
+          "process_cpu_seconds": 0.7050004999999999,
+          "rss_after_destroy_mb": 5.25,
+          "rss_mb": 65.55,
+          "tick_max_ms": 9.115,
+          "tick_mean_ms": 2.4444999999999997,
+          "tick_p50_ms": 2.1435,
+          "tick_p95_ms": 4.277,
+          "tick_p99_ms": 7.711,
+          "ticks_per_s": 409.355,
+          "warmup_ms": 269.15
+        },
+        "control": {
+          "build_ms": 105.15,
+          "destroy_ms": 3.8,
+          "hash_ms": 3.25,
+          "measured_elapsed_seconds": 0.2963405,
+          "peak_mb": 65.6,
+          "process_cpu_seconds": 0.721985,
+          "rss_after_destroy_mb": 5.3,
+          "rss_mb": 65.6,
+          "tick_max_ms": 6.794499999999999,
+          "tick_mean_ms": 2.3145,
+          "tick_p50_ms": 2.1365,
+          "tick_p95_ms": 3.5095,
+          "tick_p99_ms": 5.932,
+          "ticks_per_s": 432.65,
+          "warmup_ms": 280.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 10.231,
+        "control": 7.981
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9040425556412708,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 44.6,
+          "destroy_ms": 4.449999999999999,
+          "hash_ms": 3.3,
+          "measured_elapsed_seconds": 0.326789,
+          "peak_mb": 65.6,
+          "process_cpu_seconds": 0.8358224999999999,
+          "rss_after_destroy_mb": 5.3,
+          "rss_mb": 65.6,
+          "tick_max_ms": 11.8305,
+          "tick_mean_ms": 2.5525,
+          "tick_p50_ms": 2.2744999999999997,
+          "tick_p95_ms": 3.6055,
+          "tick_p99_ms": 10.3265,
+          "ticks_per_s": 392.58500000000004,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 49.6,
+          "destroy_ms": 5.0,
+          "hash_ms": 4.0,
+          "measured_elapsed_seconds": 0.29914050000000003,
+          "peak_mb": 65.6,
+          "process_cpu_seconds": 0.7512355,
+          "rss_after_destroy_mb": 5.3,
+          "rss_mb": 65.6,
+          "tick_max_ms": 10.5465,
+          "tick_mean_ms": 2.3365,
+          "tick_p50_ms": 1.974,
+          "tick_p95_ms": 4.966,
+          "tick_p99_ms": 8.4955,
+          "ticks_per_s": 434.255,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 15.034,
+        "control": 16.689
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9969746909947028,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 102.5,
+          "destroy_ms": 4.55,
+          "hash_ms": 3.8499999999999996,
+          "measured_elapsed_seconds": 0.302669,
+          "peak_mb": 65.55,
+          "process_cpu_seconds": 0.8368869999999999,
+          "rss_after_destroy_mb": 5.25,
+          "rss_mb": 65.55,
+          "tick_max_ms": 6.866,
+          "tick_mean_ms": 2.364,
+          "tick_p50_ms": 2.2015000000000002,
+          "tick_p95_ms": 3.233,
+          "tick_p99_ms": 5.0895,
+          "ticks_per_s": 423.46500000000003,
+          "warmup_ms": 300.7
+        },
+        "control": {
+          "build_ms": 68.9,
+          "destroy_ms": 5.75,
+          "hash_ms": 3.7,
+          "measured_elapsed_seconds": 0.3059525,
+          "peak_mb": 65.55,
+          "process_cpu_seconds": 0.800942,
+          "rss_after_destroy_mb": 5.25,
+          "rss_mb": 65.55,
+          "tick_max_ms": 10.5505,
+          "tick_mean_ms": 2.3895,
+          "tick_p50_ms": 2.0460000000000003,
+          "tick_p95_ms": 3.9245,
+          "tick_p99_ms": 9.0455,
+          "ticks_per_s": 424.75,
+          "warmup_ms": 272.4
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "wave_dam",
+      "worst_native_tick_ms": {
+        "candidate": 9.302,
+        "control": 17.014
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.1090988119385685,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 100.39999999999999,
+          "destroy_ms": 3.8499999999999996,
+          "hash_ms": 3.1500000000000004,
+          "measured_elapsed_seconds": 3.3447135,
+          "peak_mb": 67.75,
+          "process_cpu_seconds": 3.3424395000000002,
+          "rss_after_destroy_mb": 5.65,
+          "rss_mb": 67.75,
+          "tick_max_ms": 54.7085,
+          "tick_mean_ms": 26.127000000000002,
+          "tick_p50_ms": 26.503999999999998,
+          "tick_p95_ms": 30.7155,
+          "tick_p99_ms": 36.99,
+          "ticks_per_s": 38.275,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 71.55,
+          "destroy_ms": 4.6,
+          "hash_ms": 2.95,
+          "measured_elapsed_seconds": 3.7380044999999997,
+          "peak_mb": 67.7,
+          "process_cpu_seconds": 3.737062,
+          "rss_after_destroy_mb": 5.75,
+          "rss_mb": 67.7,
+          "tick_max_ms": 81.348,
+          "tick_mean_ms": 29.201999999999998,
+          "tick_p50_ms": 28.5595,
+          "tick_p95_ms": 38.2025,
+          "tick_p99_ms": 58.783500000000004,
+          "ticks_per_s": 34.51,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 55.891,
+        "control": 115.519
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9163447251114414,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 87.75,
+          "destroy_ms": 4.8,
+          "hash_ms": 3.25,
+          "measured_elapsed_seconds": 4.1691650000000005,
+          "peak_mb": 67.8,
+          "process_cpu_seconds": 4.1560005,
+          "rss_after_destroy_mb": 5.7,
+          "rss_mb": 67.8,
+          "tick_max_ms": 84.3065,
+          "tick_mean_ms": 32.57,
+          "tick_p50_ms": 28.615000000000002,
+          "tick_p95_ms": 57.644999999999996,
+          "tick_p99_ms": 79.619,
+          "ticks_per_s": 30.835,
+          "warmup_ms": 3561.55
+        },
+        "control": {
+          "build_ms": 128.4,
+          "destroy_ms": 4.4,
+          "hash_ms": 3.75,
+          "measured_elapsed_seconds": 3.80484,
+          "peak_mb": 67.7,
+          "process_cpu_seconds": 3.7977394999999996,
+          "rss_after_destroy_mb": 5.75,
+          "rss_mb": 67.7,
+          "tick_max_ms": 87.957,
+          "tick_mean_ms": 29.723,
+          "tick_p50_ms": 28.479999999999997,
+          "tick_p95_ms": 34.4865,
+          "tick_p99_ms": 48.7485,
+          "ticks_per_s": 33.65,
+          "warmup_ms": 3362.45
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 88.875,
+        "control": 133.44
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.7328372093023255,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 153.25,
+          "destroy_ms": 5.65,
+          "hash_ms": 2.95,
+          "measured_elapsed_seconds": 4.495697,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 6.9655059999999995,
+          "rss_after_destroy_mb": 6.05,
+          "rss_mb": 68.1,
+          "tick_max_ms": 208.232,
+          "tick_mean_ms": 35.118,
+          "tick_p50_ms": 29.635,
+          "tick_p95_ms": 86.266,
+          "tick_p99_ms": 153.6355,
+          "ticks_per_s": 39.39,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 150.25,
+          "destroy_ms": 11.899999999999999,
+          "hash_ms": 4.800000000000001,
+          "measured_elapsed_seconds": 2.4133655000000003,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 3.8419945,
+          "rss_after_destroy_mb": 6.05,
+          "rss_mb": 68.1,
+          "tick_max_ms": 34.817,
+          "tick_mean_ms": 18.8535,
+          "tick_p50_ms": 18.7235,
+          "tick_p95_ms": 27.0425,
+          "tick_p99_ms": 30.4565,
+          "ticks_per_s": 53.75,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 387.262,
+        "control": 46.258
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0820340364822176,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 47.05,
+          "destroy_ms": 5.8,
+          "hash_ms": 3.4000000000000004,
+          "measured_elapsed_seconds": 2.4112975,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 4.128382,
+          "rss_after_destroy_mb": 6.0,
+          "rss_mb": 68.1,
+          "tick_max_ms": 31.019,
+          "tick_mean_ms": 18.836,
+          "tick_p50_ms": 18.266,
+          "tick_p95_ms": 24.0215,
+          "tick_p99_ms": 28.2515,
+          "ticks_per_s": 53.09,
+          "warmup_ms": 2376.55
+        },
+        "control": {
+          "build_ms": 121.4,
+          "destroy_ms": 5.75,
+          "hash_ms": 3.45,
+          "measured_elapsed_seconds": 2.642366,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 4.310777,
+          "rss_after_destroy_mb": 6.0,
+          "rss_mb": 68.1,
+          "tick_max_ms": 62.16250000000001,
+          "tick_mean_ms": 20.6415,
+          "tick_p50_ms": 18.6,
+          "tick_p95_ms": 32.835,
+          "tick_p99_ms": 39.712,
+          "ticks_per_s": 49.065,
+          "warmup_ms": 2189.25
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 31.481,
+        "control": 69.421
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9304725055692344,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 59.45,
+          "destroy_ms": 13.45,
+          "hash_ms": 6.1499999999999995,
+          "measured_elapsed_seconds": 1.6221755,
+          "peak_mb": 68.15,
+          "process_cpu_seconds": 3.926251,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.15,
+          "tick_max_ms": 22.4595,
+          "tick_mean_ms": 12.6725,
+          "tick_p50_ms": 12.923,
+          "tick_p95_ms": 15.1875,
+          "tick_p99_ms": 17.298000000000002,
+          "ticks_per_s": 79.36,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 133.85,
+          "destroy_ms": 6.85,
+          "hash_ms": 3.05,
+          "measured_elapsed_seconds": 1.5013395,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 3.572966,
+          "rss_after_destroy_mb": 6.05,
+          "rss_mb": 68.1,
+          "tick_max_ms": 21.036,
+          "tick_mean_ms": 11.7285,
+          "tick_p50_ms": 11.780999999999999,
+          "tick_p95_ms": 13.734000000000002,
+          "tick_p99_ms": 18.6755,
+          "ticks_per_s": 85.28999999999999,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 23.812,
+        "control": 24.875
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0043505774402783,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 123.75,
+          "destroy_ms": 5.9,
+          "hash_ms": 3.3,
+          "measured_elapsed_seconds": 2.057563,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 4.8040075,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.1,
+          "tick_max_ms": 32.266999999999996,
+          "tick_mean_ms": 16.073500000000003,
+          "tick_p50_ms": 14.246500000000001,
+          "tick_p95_ms": 25.6965,
+          "tick_p99_ms": 29.92,
+          "ticks_per_s": 63.485,
+          "warmup_ms": 1794.0500000000002
+        },
+        "control": {
+          "build_ms": 117.3,
+          "destroy_ms": 5.85,
+          "hash_ms": 3.25,
+          "measured_elapsed_seconds": 2.0278329999999998,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 4.8154875,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.1,
+          "tick_max_ms": 25.926499999999997,
+          "tick_mean_ms": 15.839500000000001,
+          "tick_p50_ms": 15.5145,
+          "tick_p95_ms": 19.5605,
+          "tick_p99_ms": 25.4025,
+          "ticks_per_s": 63.21000000000001,
+          "warmup_ms": 1726.7
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 45.912,
+        "control": 29.49
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9534729745997352,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 66.0,
+          "destroy_ms": 6.3,
+          "hash_ms": 3.4,
+          "measured_elapsed_seconds": 1.6163235,
+          "peak_mb": 68.15,
+          "process_cpu_seconds": 4.34737,
+          "rss_after_destroy_mb": 5.8,
+          "rss_mb": 68.15,
+          "tick_max_ms": 26.5805,
+          "tick_mean_ms": 12.626,
+          "tick_p50_ms": 12.362,
+          "tick_p95_ms": 15.3065,
+          "tick_p99_ms": 23.572499999999998,
+          "ticks_per_s": 79.205,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 140.35000000000002,
+          "destroy_ms": 7.5,
+          "hash_ms": 2.9,
+          "measured_elapsed_seconds": 1.542781,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 4.262495,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.1,
+          "tick_max_ms": 21.356,
+          "tick_mean_ms": 12.0515,
+          "tick_p50_ms": 12.029,
+          "tick_p95_ms": 14.777000000000001,
+          "tick_p99_ms": 20.253,
+          "ticks_per_s": 83.07,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 29.279,
+        "control": 23.193
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.012359720958447,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 129.0,
+          "destroy_ms": 8.15,
+          "hash_ms": 4.15,
+          "measured_elapsed_seconds": 1.9209715,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 5.1567605,
+          "rss_after_destroy_mb": 5.8,
+          "rss_mb": 68.1,
+          "tick_max_ms": 34.0715,
+          "tick_mean_ms": 15.0055,
+          "tick_p50_ms": 14.463000000000001,
+          "tick_p95_ms": 18.1325,
+          "tick_p99_ms": 28.8305,
+          "ticks_per_s": 66.755,
+          "warmup_ms": 1966.8
+        },
+        "control": {
+          "build_ms": 69.85,
+          "destroy_ms": 7.0,
+          "hash_ms": 3.2,
+          "measured_elapsed_seconds": 1.941561,
+          "peak_mb": 68.1,
+          "process_cpu_seconds": 5.1390355,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.1,
+          "tick_max_ms": 55.2475,
+          "tick_mean_ms": 15.167,
+          "tick_p50_ms": 13.9925,
+          "tick_p95_ms": 21.1205,
+          "tick_p99_ms": 37.305,
+          "ticks_per_s": 65.94,
+          "warmup_ms": 1696.3
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "pf_dam",
+      "worst_native_tick_ms": {
+        "candidate": 44.988,
+        "control": 71.241
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0201342281879195,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 89.1,
+          "destroy_ms": 5.55,
+          "hash_ms": 6.0,
+          "measured_elapsed_seconds": 7.0181965,
+          "peak_mb": 67.8,
+          "process_cpu_seconds": 7.008348,
+          "rss_after_destroy_mb": 5.7,
+          "rss_mb": 67.8,
+          "tick_max_ms": 101.6945,
+          "tick_mean_ms": 54.8285,
+          "tick_p50_ms": 54.542500000000004,
+          "tick_p95_ms": 67.3975,
+          "tick_p99_ms": 85.4725,
+          "ticks_per_s": 18.240000000000002,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 88.45,
+          "destroy_ms": 4.25,
+          "hash_ms": 5.1,
+          "measured_elapsed_seconds": 7.1583775,
+          "peak_mb": 67.8,
+          "process_cpu_seconds": 7.1321485,
+          "rss_after_destroy_mb": 5.8,
+          "rss_mb": 67.8,
+          "tick_max_ms": 123.9255,
+          "tick_mean_ms": 55.923500000000004,
+          "tick_p50_ms": 54.7115,
+          "tick_p95_ms": 73.1245,
+          "tick_p99_ms": 88.02250000000001,
+          "ticks_per_s": 17.88,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 110.449,
+        "control": 130.848
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8678678678678678,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 51.1,
+          "destroy_ms": 59.8,
+          "hash_ms": 19.9,
+          "measured_elapsed_seconds": 9.0257595,
+          "peak_mb": 67.8,
+          "process_cpu_seconds": 8.9969575,
+          "rss_after_destroy_mb": 5.7,
+          "rss_mb": 67.8,
+          "tick_max_ms": 197.2735,
+          "tick_mean_ms": 70.511,
+          "tick_p50_ms": 61.0225,
+          "tick_p95_ms": 133.91400000000002,
+          "tick_p99_ms": 167.88049999999998,
+          "ticks_per_s": 14.45,
+          "warmup_ms": 7954.55
+        },
+        "control": {
+          "build_ms": 93.94999999999999,
+          "destroy_ms": 7.45,
+          "hash_ms": 6.8,
+          "measured_elapsed_seconds": 7.688851,
+          "peak_mb": 67.8,
+          "process_cpu_seconds": 7.656305,
+          "rss_after_destroy_mb": 5.8,
+          "rss_mb": 67.8,
+          "tick_max_ms": 126.167,
+          "tick_mean_ms": 60.066,
+          "tick_p50_ms": 56.1435,
+          "tick_p95_ms": 91.374,
+          "tick_p99_ms": 109.548,
+          "ticks_per_s": 16.65,
+          "warmup_ms": 7884.75
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 246.973,
+        "control": 128.916
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9617989704687078,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 194.0,
+          "destroy_ms": 6.5,
+          "hash_ms": 6.35,
+          "measured_elapsed_seconds": 7.2118785,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 9.728163,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 121.9855,
+          "tick_mean_ms": 56.341499999999996,
+          "tick_p50_ms": 54.535,
+          "tick_p95_ms": 78.326,
+          "tick_p99_ms": 93.59100000000001,
+          "ticks_per_s": 17.75,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 130.35,
+          "destroy_ms": 6.7,
+          "hash_ms": 12.25,
+          "measured_elapsed_seconds": 6.956986000000001,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 10.1062385,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 108.62700000000001,
+          "tick_mean_ms": 54.349000000000004,
+          "tick_p50_ms": 52.5385,
+          "tick_p95_ms": 79.447,
+          "tick_p99_ms": 106.543,
+          "ticks_per_s": 18.455,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 141.796,
+        "control": 109.801
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.14987714987715,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 139.8,
+          "destroy_ms": 5.9,
+          "hash_ms": 6.85,
+          "measured_elapsed_seconds": 7.814127,
+          "peak_mb": 68.15,
+          "process_cpu_seconds": 10.597354,
+          "rss_after_destroy_mb": 6.05,
+          "rss_mb": 68.15,
+          "tick_max_ms": 106.60849999999999,
+          "tick_mean_ms": 61.045,
+          "tick_p50_ms": 59.8765,
+          "tick_p95_ms": 85.221,
+          "tick_p99_ms": 104.233,
+          "ticks_per_s": 16.380000000000003,
+          "warmup_ms": 7634.45
+        },
+        "control": {
+          "build_ms": 124.6,
+          "destroy_ms": 14.8,
+          "hash_ms": 5.5,
+          "measured_elapsed_seconds": 9.403566000000001,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 12.8378865,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 1110.5569999999998,
+          "tick_mean_ms": 73.4625,
+          "tick_p50_ms": 59.056,
+          "tick_p95_ms": 85.788,
+          "tick_p99_ms": 413.758,
+          "ticks_per_s": 14.245000000000001,
+          "warmup_ms": 7636.85
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 113.224,
+        "control": 2120.307
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.7846117867165574,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 322.95000000000005,
+          "destroy_ms": 81.55,
+          "hash_ms": 84.0,
+          "measured_elapsed_seconds": 7.6570205,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 13.719128000000001,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 206.767,
+          "tick_mean_ms": 59.8115,
+          "tick_p50_ms": 49.272499999999994,
+          "tick_p95_ms": 159.131,
+          "tick_p99_ms": 182.875,
+          "ticks_per_s": 16.775,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 269.85,
+          "destroy_ms": 7.95,
+          "hash_ms": 8.45,
+          "measured_elapsed_seconds": 5.988035,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 10.623995,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 104.202,
+          "tick_mean_ms": 46.7795,
+          "tick_p50_ms": 46.242000000000004,
+          "tick_p95_ms": 64.8065,
+          "tick_p99_ms": 88.17150000000001,
+          "ticks_per_s": 21.380000000000003,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 255.163,
+        "control": 131.255
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.2124902824565948,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 111.2,
+          "destroy_ms": 11.049999999999999,
+          "hash_ms": 13.55,
+          "measured_elapsed_seconds": 5.4760325000000005,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 11.7385095,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 103.37,
+          "tick_mean_ms": 42.7795,
+          "tick_p50_ms": 41.192499999999995,
+          "tick_p95_ms": 59.7355,
+          "tick_p99_ms": 74.044,
+          "ticks_per_s": 23.395,
+          "warmup_ms": 5455.7
+        },
+        "control": {
+          "build_ms": 170.0,
+          "destroy_ms": 11.15,
+          "hash_ms": 7.199999999999999,
+          "measured_elapsed_seconds": 6.6648914999999995,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 12.45367,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 148.4965,
+          "tick_mean_ms": 52.068,
+          "tick_p50_ms": 48.3995,
+          "tick_p95_ms": 93.8425,
+          "tick_p99_ms": 137.6875,
+          "ticks_per_s": 19.295,
+          "warmup_ms": 5685.4
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 107.763,
+        "control": 208.048
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.3576320939334638,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 192.35000000000002,
+          "destroy_ms": 12.9,
+          "hash_ms": 7.75,
+          "measured_elapsed_seconds": 4.6148715,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 11.604934499999999,
+          "rss_after_destroy_mb": 5.85,
+          "rss_mb": 68.2,
+          "tick_max_ms": 92.2325,
+          "tick_mean_ms": 36.051500000000004,
+          "tick_p50_ms": 34.1935,
+          "tick_p95_ms": 56.3535,
+          "tick_p99_ms": 82.461,
+          "ticks_per_s": 27.75,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 184.4,
+          "destroy_ms": 7.15,
+          "hash_ms": 7.75,
+          "measured_elapsed_seconds": 6.267015499999999,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 13.775224,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 140.649,
+          "tick_mean_ms": 48.959500000000006,
+          "tick_p50_ms": 42.62,
+          "tick_p95_ms": 90.044,
+          "tick_p99_ms": 123.10050000000001,
+          "ticks_per_s": 20.439999999999998,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 101.272,
+        "control": 155.679
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.1581259150805272,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 391.35,
+          "destroy_ms": 15.75,
+          "hash_ms": 8.9,
+          "measured_elapsed_seconds": 8.326098,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 18.068599,
+          "rss_after_destroy_mb": 5.85,
+          "rss_mb": 68.2,
+          "tick_max_ms": 163.763,
+          "tick_mean_ms": 65.04050000000001,
+          "tick_p50_ms": 57.159,
+          "tick_p95_ms": 126.143,
+          "tick_p99_ms": 154.8145,
+          "ticks_per_s": 15.82,
+          "warmup_ms": 6839.35
+        },
+        "control": {
+          "build_ms": 262.75,
+          "destroy_ms": 11.100000000000001,
+          "hash_ms": 11.9,
+          "measured_elapsed_seconds": 12.1693855,
+          "peak_mb": 68.2,
+          "process_cpu_seconds": 16.6185215,
+          "rss_after_destroy_mb": 6.1,
+          "rss_mb": 68.2,
+          "tick_max_ms": 643.734,
+          "tick_mean_ms": 95.071,
+          "tick_p50_ms": 70.8035,
+          "tick_p95_ms": 249.2685,
+          "tick_p99_ms": 489.756,
+          "ticks_per_s": 13.66,
+          "warmup_ms": 15664.2
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "pf_sealed",
+      "worst_native_tick_ms": {
+        "candidate": 209.739,
+        "control": 1196.309
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.2049976646426903,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 70.35,
+          "destroy_ms": 9.9,
+          "hash_ms": 2.45,
+          "measured_elapsed_seconds": 1.003974,
+          "peak_mb": 66.5,
+          "process_cpu_seconds": 0.922371,
+          "rss_after_destroy_mb": 6.85,
+          "rss_mb": 66.5,
+          "tick_max_ms": 26.255499999999998,
+          "tick_mean_ms": 7.843,
+          "tick_p50_ms": 7.144500000000001,
+          "tick_p95_ms": 15.3905,
+          "tick_p99_ms": 24.4075,
+          "ticks_per_s": 128.995,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 121.2,
+          "destroy_ms": 8.6,
+          "hash_ms": 6.0,
+          "measured_elapsed_seconds": 1.4867105,
+          "peak_mb": 66.55,
+          "process_cpu_seconds": 1.4035355,
+          "rss_after_destroy_mb": 6.85,
+          "rss_mb": 66.55,
+          "tick_max_ms": 63.057,
+          "tick_mean_ms": 11.6145,
+          "tick_p50_ms": 7.0569999999999995,
+          "tick_p95_ms": 37.635,
+          "tick_p99_ms": 53.1625,
+          "ticks_per_s": 107.05000000000001,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 30.275,
+        "control": 103.074
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.2115588949605343,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 59.3,
+          "destroy_ms": 5.9,
+          "hash_ms": 3.6500000000000004,
+          "measured_elapsed_seconds": 0.828528,
+          "peak_mb": 66.5,
+          "process_cpu_seconds": 0.82742,
+          "rss_after_destroy_mb": 6.8,
+          "rss_mb": 66.5,
+          "tick_max_ms": 16.969,
+          "tick_mean_ms": 6.471,
+          "tick_p50_ms": 5.9965,
+          "tick_p95_ms": 9.121,
+          "tick_p99_ms": 12.2355,
+          "ticks_per_s": 159.635,
+          "warmup_ms": 994.85
+        },
+        "control": {
+          "build_ms": 85.5,
+          "destroy_ms": 6.550000000000001,
+          "hash_ms": 3.5999999999999996,
+          "measured_elapsed_seconds": 0.9718420000000001,
+          "peak_mb": 66.55,
+          "process_cpu_seconds": 0.9341394999999999,
+          "rss_after_destroy_mb": 6.85,
+          "rss_mb": 66.55,
+          "tick_max_ms": 26.012,
+          "tick_mean_ms": 7.5915,
+          "tick_p50_ms": 6.7165,
+          "tick_p95_ms": 13.401,
+          "tick_p99_ms": 18.7755,
+          "ticks_per_s": 131.76,
+          "warmup_ms": 894.9
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 18.894,
+        "control": 34.343
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.150919772705384,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 59.0,
+          "destroy_ms": 10.45,
+          "hash_ms": 4.75,
+          "measured_elapsed_seconds": 1.072339,
+          "peak_mb": 66.55,
+          "process_cpu_seconds": 1.138749,
+          "rss_after_destroy_mb": 7.15,
+          "rss_mb": 66.55,
+          "tick_max_ms": 24.189500000000002,
+          "tick_mean_ms": 8.376999999999999,
+          "tick_p50_ms": 7.263,
+          "tick_p95_ms": 17.6375,
+          "tick_p99_ms": 21.8525,
+          "ticks_per_s": 119.5,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 67.75,
+          "destroy_ms": 96.5,
+          "hash_ms": 3.35,
+          "measured_elapsed_seconds": 1.2352935,
+          "peak_mb": 66.55,
+          "process_cpu_seconds": 1.259415,
+          "rss_after_destroy_mb": 6.9,
+          "rss_mb": 66.55,
+          "tick_max_ms": 25.8075,
+          "tick_mean_ms": 9.6495,
+          "tick_p50_ms": 8.1115,
+          "tick_p95_ms": 18.984,
+          "tick_p99_ms": 23.052,
+          "ticks_per_s": 103.83,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 26.131,
+        "control": 28.234
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0144024912417284,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 65.25,
+          "destroy_ms": 5.8,
+          "hash_ms": 2.95,
+          "measured_elapsed_seconds": 0.826692,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 1.0553685,
+          "rss_after_destroy_mb": 7.2,
+          "rss_mb": 66.6,
+          "tick_max_ms": 27.168999999999997,
+          "tick_mean_ms": 6.4575,
+          "tick_p50_ms": 5.013,
+          "tick_p95_ms": 14.9205,
+          "tick_p99_ms": 25.203000000000003,
+          "ticks_per_s": 156.36,
+          "warmup_ms": 1129.3
+        },
+        "control": {
+          "build_ms": 74.94999999999999,
+          "destroy_ms": 12.0,
+          "hash_ms": 3.6500000000000004,
+          "measured_elapsed_seconds": 0.840226,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 1.001107,
+          "rss_after_destroy_mb": 6.9,
+          "rss_mb": 66.6,
+          "tick_max_ms": 19.2225,
+          "tick_mean_ms": 6.563000000000001,
+          "tick_p50_ms": 5.470000000000001,
+          "tick_p95_ms": 13.529,
+          "tick_p99_ms": 17.382,
+          "ticks_per_s": 154.14,
+          "warmup_ms": 1126.45
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 33.65,
+        "control": 22.417
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.095436635205718,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 140.2,
+          "destroy_ms": 12.55,
+          "hash_ms": 2.2,
+          "measured_elapsed_seconds": 1.0714625,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 1.4685215,
+          "rss_after_destroy_mb": 6.85,
+          "rss_mb": 66.6,
+          "tick_max_ms": 32.4195,
+          "tick_mean_ms": 8.367999999999999,
+          "tick_p50_ms": 6.133,
+          "tick_p95_ms": 19.781,
+          "tick_p99_ms": 28.514499999999998,
+          "ticks_per_s": 119.545,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 58.7,
+          "destroy_ms": 5.65,
+          "hash_ms": 2.0,
+          "measured_elapsed_seconds": 1.1760234999999999,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 1.5907135000000001,
+          "rss_after_destroy_mb": 6.95,
+          "rss_mb": 66.6,
+          "tick_max_ms": 26.607999999999997,
+          "tick_mean_ms": 9.187000000000001,
+          "tick_p50_ms": 7.4405,
+          "tick_p95_ms": 20.5865,
+          "tick_p99_ms": 24.343,
+          "ticks_per_s": 109.13,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 37.377,
+        "control": 27.819
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.5195800347148724,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 144.1,
+          "destroy_ms": 7.5,
+          "hash_ms": 2.45,
+          "measured_elapsed_seconds": 2.72983,
+          "peak_mb": 66.5,
+          "process_cpu_seconds": 2.972275,
+          "rss_after_destroy_mb": 6.7,
+          "rss_mb": 66.5,
+          "tick_max_ms": 1292.4335,
+          "tick_mean_ms": 21.3235,
+          "tick_p50_ms": 6.904,
+          "tick_p95_ms": 24.158,
+          "tick_p99_ms": 176.20749999999998,
+          "ticks_per_s": 61.364999999999995,
+          "warmup_ms": 1533.65
+        },
+        "control": {
+          "build_ms": 68.9,
+          "destroy_ms": 21.1,
+          "hash_ms": 7.1,
+          "measured_elapsed_seconds": 1.0840125,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 1.4850655000000001,
+          "rss_after_destroy_mb": 7.0,
+          "rss_mb": 66.6,
+          "tick_max_ms": 31.290999999999997,
+          "tick_mean_ms": 8.467500000000001,
+          "tick_p50_ms": 6.731,
+          "tick_p95_ms": 19.843,
+          "tick_p99_ms": 28.4,
+          "ticks_per_s": 118.10499999999999,
+          "warmup_ms": 1124.5500000000002
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 2401.831,
+        "control": 31.941
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8099999999999999,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 348.90000000000003,
+          "destroy_ms": 14.700000000000001,
+          "hash_ms": 9.95,
+          "measured_elapsed_seconds": 2.8261365,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 2.6573995,
+          "rss_after_destroy_mb": 6.85,
+          "rss_mb": 66.6,
+          "tick_max_ms": 287.38800000000003,
+          "tick_mean_ms": 22.076,
+          "tick_p50_ms": 12.6795,
+          "tick_p95_ms": 48.778,
+          "tick_p99_ms": 239.95999999999998,
+          "ticks_per_s": 45.36,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 142.25,
+          "destroy_ms": 85.65,
+          "hash_ms": 8.15,
+          "measured_elapsed_seconds": 2.487525,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 2.8219205,
+          "rss_after_destroy_mb": 6.85,
+          "rss_mb": 66.6,
+          "tick_max_ms": 234.5895,
+          "tick_mean_ms": 19.4315,
+          "tick_p50_ms": 12.5195,
+          "tick_p95_ms": 50.205999999999996,
+          "tick_p99_ms": 182.2425,
+          "ticks_per_s": 56.0,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 348.336,
+        "control": 347.046
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.2633162804694553,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 71.15,
+          "destroy_ms": 7.8,
+          "hash_ms": 3.0,
+          "measured_elapsed_seconds": 1.241315,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 1.880808,
+          "rss_after_destroy_mb": 6.9,
+          "rss_mb": 66.6,
+          "tick_max_ms": 34.6425,
+          "tick_mean_ms": 9.6965,
+          "tick_p50_ms": 7.8095,
+          "tick_p95_ms": 20.988,
+          "tick_p99_ms": 28.3525,
+          "ticks_per_s": 104.95,
+          "warmup_ms": 1613.75
+        },
+        "control": {
+          "build_ms": 144.85,
+          "destroy_ms": 17.45,
+          "hash_ms": 5.45,
+          "measured_elapsed_seconds": 1.5428905,
+          "peak_mb": 66.6,
+          "process_cpu_seconds": 1.8496155,
+          "rss_after_destroy_mb": 6.8,
+          "rss_mb": 66.6,
+          "tick_max_ms": 46.339,
+          "tick_mean_ms": 12.0495,
+          "tick_p50_ms": 10.4095,
+          "tick_p95_ms": 25.7295,
+          "tick_p99_ms": 31.814999999999998,
+          "ticks_per_s": 83.075,
+          "warmup_ms": 1538.7
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "game_mixed",
+      "worst_native_tick_ms": {
+        "candidate": 40.131,
+        "control": 59.878
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.113412462908012,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 306.15,
+          "destroy_ms": 6.25,
+          "hash_ms": 2.0,
+          "measured_elapsed_seconds": 0.710169,
+          "peak_mb": 63.7,
+          "process_cpu_seconds": 0.707948,
+          "rss_after_destroy_mb": 3.4,
+          "rss_mb": 63.7,
+          "tick_max_ms": 38.6735,
+          "tick_mean_ms": 5.547499999999999,
+          "tick_p50_ms": 4.9835,
+          "tick_p95_ms": 7.990500000000001,
+          "tick_p99_ms": 10.341999999999999,
+          "ticks_per_s": 187.61,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 143.10000000000002,
+          "destroy_ms": 4.15,
+          "hash_ms": 2.9,
+          "measured_elapsed_seconds": 0.760138,
+          "peak_mb": 63.7,
+          "process_cpu_seconds": 0.75882,
+          "rss_after_destroy_mb": 3.4,
+          "rss_mb": 63.7,
+          "tick_max_ms": 14.7265,
+          "tick_mean_ms": 5.935499999999999,
+          "tick_p50_ms": 5.388999999999999,
+          "tick_p95_ms": 9.9575,
+          "tick_p99_ms": 13.4965,
+          "ticks_per_s": 168.5,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 67.588,
+        "control": 17.29
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8124678001030397,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 103.35000000000001,
+          "destroy_ms": 5.8,
+          "hash_ms": 3.6,
+          "measured_elapsed_seconds": 0.846898,
+          "peak_mb": 63.95,
+          "process_cpu_seconds": 0.8465975,
+          "rss_after_destroy_mb": 3.3499999999999996,
+          "rss_mb": 63.95,
+          "tick_max_ms": 16.374,
+          "tick_mean_ms": 6.615,
+          "tick_p50_ms": 6.34,
+          "tick_p95_ms": 10.8305,
+          "tick_p99_ms": 12.294,
+          "ticks_per_s": 173.47,
+          "warmup_ms": 953.65
+        },
+        "control": {
+          "build_ms": 46.05,
+          "destroy_ms": 3.5,
+          "hash_ms": 2.0,
+          "measured_elapsed_seconds": 0.6082160000000001,
+          "peak_mb": 64.0,
+          "process_cpu_seconds": 0.6077319999999999,
+          "rss_after_destroy_mb": 3.45,
+          "rss_mb": 64.0,
+          "tick_max_ms": 14.432,
+          "tick_mean_ms": 4.7490000000000006,
+          "tick_p50_ms": 4.0755,
+          "tick_p95_ms": 8.8795,
+          "tick_p99_ms": 14.05,
+          "ticks_per_s": 213.51,
+          "warmup_ms": 569.0
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 25.921,
+        "control": 21.17
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8049600254564256,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 77.7,
+          "destroy_ms": 6.2,
+          "hash_ms": 4.75,
+          "measured_elapsed_seconds": 0.7086790000000001,
+          "peak_mb": 63.7,
+          "process_cpu_seconds": 1.0729465,
+          "rss_after_destroy_mb": 3.5,
+          "rss_mb": 63.7,
+          "tick_max_ms": 14.474,
+          "tick_mean_ms": 5.536,
+          "tick_p50_ms": 5.25,
+          "tick_p95_ms": 8.779,
+          "tick_p99_ms": 11.1795,
+          "ticks_per_s": 202.375,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 80.6,
+          "destroy_ms": 6.75,
+          "hash_ms": 2.35,
+          "measured_elapsed_seconds": 0.5123855,
+          "peak_mb": 63.650000000000006,
+          "process_cpu_seconds": 0.6694575,
+          "rss_after_destroy_mb": 3.4,
+          "rss_mb": 63.650000000000006,
+          "tick_max_ms": 16.6655,
+          "tick_mean_ms": 4.0024999999999995,
+          "tick_p50_ms": 3.526,
+          "tick_p95_ms": 6.7475000000000005,
+          "tick_p99_ms": 8.2885,
+          "ticks_per_s": 251.41000000000003,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 22.74,
+        "control": 24.915
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0031945386517298,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 166.95,
+          "destroy_ms": 8.100000000000001,
+          "hash_ms": 2.7,
+          "measured_elapsed_seconds": 0.569581,
+          "peak_mb": 64.05,
+          "process_cpu_seconds": 0.7953925,
+          "rss_after_destroy_mb": 3.5,
+          "rss_mb": 64.05,
+          "tick_max_ms": 19.496000000000002,
+          "tick_mean_ms": 4.449,
+          "tick_p50_ms": 3.9005,
+          "tick_p95_ms": 7.369,
+          "tick_p99_ms": 14.786,
+          "ticks_per_s": 229.245,
+          "warmup_ms": 511.35
+        },
+        "control": {
+          "build_ms": 56.2,
+          "destroy_ms": 27.2,
+          "hash_ms": 3.65,
+          "measured_elapsed_seconds": 0.5636565,
+          "peak_mb": 64.05,
+          "process_cpu_seconds": 0.8945780000000001,
+          "rss_after_destroy_mb": 3.5,
+          "rss_mb": 64.05,
+          "tick_max_ms": 11.422,
+          "tick_mean_ms": 4.401999999999999,
+          "tick_p50_ms": 3.8495,
+          "tick_p95_ms": 7.808,
+          "tick_p99_ms": 9.227,
+          "ticks_per_s": 228.515,
+          "warmup_ms": 641.0999999999999
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 24.832,
+        "control": 14.093
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9436994100699684,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 63.400000000000006,
+          "destroy_ms": 4.9,
+          "hash_ms": 1.9000000000000001,
+          "measured_elapsed_seconds": 0.4654195,
+          "peak_mb": 63.8,
+          "process_cpu_seconds": 0.8553109999999999,
+          "rss_after_destroy_mb": 3.5,
+          "rss_mb": 63.8,
+          "tick_max_ms": 14.539,
+          "tick_mean_ms": 3.635,
+          "tick_p50_ms": 3.201,
+          "tick_p95_ms": 7.133,
+          "tick_p99_ms": 9.1905,
+          "ticks_per_s": 275.145,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 56.75,
+          "destroy_ms": 5.449999999999999,
+          "hash_ms": 1.7000000000000002,
+          "measured_elapsed_seconds": 0.4391935,
+          "peak_mb": 63.7,
+          "process_cpu_seconds": 0.8123720000000001,
+          "rss_after_destroy_mb": 3.5,
+          "rss_mb": 63.7,
+          "tick_max_ms": 23.6235,
+          "tick_mean_ms": 3.4305000000000003,
+          "tick_p50_ms": 2.612,
+          "tick_p95_ms": 6.7595,
+          "tick_p99_ms": 13.701,
+          "ticks_per_s": 291.56,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 16.101,
+        "control": 39.045
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8104343632924069,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 117.19999999999999,
+          "destroy_ms": 7.35,
+          "hash_ms": 2.0,
+          "measured_elapsed_seconds": 0.5859844999999999,
+          "peak_mb": 64.05,
+          "process_cpu_seconds": 1.097615,
+          "rss_after_destroy_mb": 3.6500000000000004,
+          "rss_mb": 64.05,
+          "tick_max_ms": 10.9705,
+          "tick_mean_ms": 4.577500000000001,
+          "tick_p50_ms": 4.1815,
+          "tick_p95_ms": 7.708,
+          "tick_p99_ms": 10.053,
+          "ticks_per_s": 218.485,
+          "warmup_ms": 458.35
+        },
+        "control": {
+          "build_ms": 128.70000000000002,
+          "destroy_ms": 6.8,
+          "hash_ms": 3.6,
+          "measured_elapsed_seconds": 0.4923915,
+          "peak_mb": 64.05,
+          "process_cpu_seconds": 0.8766974999999999,
+          "rss_after_destroy_mb": 3.6500000000000004,
+          "rss_mb": 64.05,
+          "tick_max_ms": 11.945,
+          "tick_mean_ms": 3.8465,
+          "tick_p50_ms": 3.3915,
+          "tick_p95_ms": 7.4015,
+          "tick_p99_ms": 10.8265,
+          "ticks_per_s": 269.59000000000003,
+          "warmup_ms": 499.45000000000005
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 11.26,
+        "control": 15.067
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9813632286995514,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 91.35,
+          "destroy_ms": 9.05,
+          "hash_ms": 3.05,
+          "measured_elapsed_seconds": 0.46804500000000004,
+          "peak_mb": 63.75,
+          "process_cpu_seconds": 0.9313575000000001,
+          "rss_after_destroy_mb": 3.45,
+          "rss_mb": 63.75,
+          "tick_max_ms": 12.189,
+          "tick_mean_ms": 3.6555,
+          "tick_p50_ms": 3.0155000000000003,
+          "tick_p95_ms": 7.282500000000001,
+          "tick_p99_ms": 10.5755,
+          "ticks_per_s": 273.55499999999995,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 191.9,
+          "destroy_ms": 10.5,
+          "hash_ms": 3.05,
+          "measured_elapsed_seconds": 0.46059700000000003,
+          "peak_mb": 63.75,
+          "process_cpu_seconds": 0.957023,
+          "rss_after_destroy_mb": 3.5,
+          "rss_mb": 63.75,
+          "tick_max_ms": 13.169,
+          "tick_mean_ms": 3.598,
+          "tick_p50_ms": 2.8339999999999996,
+          "tick_p95_ms": 7.0435,
+          "tick_p99_ms": 9.0885,
+          "ticks_per_s": 278.75,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 15.051,
+        "control": 17.936
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9179449906277496,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          5
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 51.05,
+          "destroy_ms": 6.35,
+          "hash_ms": 2.1,
+          "measured_elapsed_seconds": 0.535985,
+          "peak_mb": 64.05,
+          "process_cpu_seconds": 1.0144195,
+          "rss_after_destroy_mb": 3.6500000000000004,
+          "rss_mb": 64.05,
+          "tick_max_ms": 12.578,
+          "tick_mean_ms": 4.1865000000000006,
+          "tick_p50_ms": 3.4835,
+          "tick_p95_ms": 8.228,
+          "tick_p99_ms": 10.7515,
+          "ticks_per_s": 239.95999999999998,
+          "warmup_ms": 536.3
+        },
+        "control": {
+          "build_ms": 70.6,
+          "destroy_ms": 9.5,
+          "hash_ms": 3.75,
+          "measured_elapsed_seconds": 0.4903545,
+          "peak_mb": 64.05,
+          "process_cpu_seconds": 0.9661854999999999,
+          "rss_after_destroy_mb": 3.6500000000000004,
+          "rss_mb": 64.05,
+          "tick_max_ms": 25.5985,
+          "tick_mean_ms": 3.8295,
+          "tick_p50_ms": 2.865,
+          "tick_p95_ms": 7.102,
+          "tick_p99_ms": 12.185,
+          "ticks_per_s": 261.40999999999997,
+          "warmup_ms": 647.9000000000001
+        }
+      },
+      "state_and_work_equal": false,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "react_acid",
+      "worst_native_tick_ms": {
+        "candidate": 15.321,
+        "control": 37.897
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.080807118754762,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 73.1,
+          "destroy_ms": 4.1,
+          "hash_ms": 3.4,
+          "measured_elapsed_seconds": 0.3231385,
+          "peak_mb": 63.849999999999994,
+          "process_cpu_seconds": 0.3221465,
+          "rss_after_destroy_mb": 2.8499999999999996,
+          "rss_mb": 63.849999999999994,
+          "tick_max_ms": 15.378499999999999,
+          "tick_mean_ms": 2.5214999999999996,
+          "tick_p50_ms": 2.18,
+          "tick_p95_ms": 4.6915,
+          "tick_p99_ms": 10.209,
+          "ticks_per_s": 397.175,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 138.4,
+          "destroy_ms": 6.949999999999999,
+          "hash_ms": 3.05,
+          "measured_elapsed_seconds": 0.34847249999999996,
+          "peak_mb": 63.849999999999994,
+          "process_cpu_seconds": 0.3475635,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 63.849999999999994,
+          "tick_max_ms": 11.2555,
+          "tick_mean_ms": 2.722,
+          "tick_p50_ms": 2.3075,
+          "tick_p95_ms": 5.8134999999999994,
+          "tick_p99_ms": 9.814499999999999,
+          "ticks_per_s": 367.48,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 1,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 16.804,
+        "control": 11.822
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9355636236820964,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          1,
+          1
+        ],
+        "control": [
+          1,
+          1
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 57.650000000000006,
+          "destroy_ms": 4.75,
+          "hash_ms": 3.55,
+          "measured_elapsed_seconds": 0.17116,
+          "peak_mb": 64.05,
+          "process_cpu_seconds": 0.1710585,
+          "rss_after_destroy_mb": 2.8499999999999996,
+          "rss_mb": 64.05,
+          "tick_max_ms": 4.4030000000000005,
+          "tick_mean_ms": 1.3365,
+          "tick_p50_ms": 1.163,
+          "tick_p95_ms": 2.443,
+          "tick_p99_ms": 3.5519999999999996,
+          "ticks_per_s": 751.15,
+          "warmup_ms": 282.6
+        },
+        "control": {
+          "build_ms": 55.85,
+          "destroy_ms": 3.6500000000000004,
+          "hash_ms": 3.2,
+          "measured_elapsed_seconds": 0.1595115,
+          "peak_mb": 64.1,
+          "process_cpu_seconds": 0.15941149999999998,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 64.1,
+          "tick_max_ms": 3.0404999999999998,
+          "tick_mean_ms": 1.2454999999999998,
+          "tick_p50_ms": 1.1829999999999998,
+          "tick_p95_ms": 1.8205,
+          "tick_p99_ms": 2.513,
+          "ticks_per_s": 802.885,
+          "warmup_ms": 274.5
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 1,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 5.363,
+        "control": 3.153
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.8975597356380274,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 49.6,
+          "destroy_ms": 8.15,
+          "hash_ms": 3.25,
+          "measured_elapsed_seconds": 0.250599,
+          "peak_mb": 63.9,
+          "process_cpu_seconds": 0.33094,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.9,
+          "tick_max_ms": 5.872,
+          "tick_mean_ms": 1.9575,
+          "tick_p50_ms": 1.6125,
+          "tick_p95_ms": 3.8870000000000005,
+          "tick_p99_ms": 4.4175,
+          "ticks_per_s": 511.995,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 69.15,
+          "destroy_ms": 4.85,
+          "hash_ms": 4.25,
+          "measured_elapsed_seconds": 0.22446,
+          "peak_mb": 63.9,
+          "process_cpu_seconds": 0.308284,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.9,
+          "tick_max_ms": 4.907,
+          "tick_mean_ms": 1.7530000000000001,
+          "tick_p50_ms": 1.522,
+          "tick_p95_ms": 3.487,
+          "tick_p99_ms": 4.619,
+          "ticks_per_s": 570.4300000000001,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 2,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 7.758,
+        "control": 5.023
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.227987072085307,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          2,
+          2
+        ],
+        "control": [
+          2,
+          2
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 80.1,
+          "destroy_ms": 5.8,
+          "hash_ms": 3.9,
+          "measured_elapsed_seconds": 0.150681,
+          "peak_mb": 64.1,
+          "process_cpu_seconds": 0.1930105,
+          "rss_after_destroy_mb": 2.9,
+          "rss_mb": 64.1,
+          "tick_max_ms": 5.819,
+          "tick_mean_ms": 1.1755,
+          "tick_p50_ms": 1.0015,
+          "tick_p95_ms": 2.3665000000000003,
+          "tick_p99_ms": 3.5205,
+          "ticks_per_s": 856.785,
+          "warmup_ms": 270.05
+        },
+        "control": {
+          "build_ms": 75.1,
+          "destroy_ms": 10.15,
+          "hash_ms": 3.55,
+          "measured_elapsed_seconds": 0.18398150000000002,
+          "peak_mb": 64.15,
+          "process_cpu_seconds": 0.2152215,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 64.15,
+          "tick_max_ms": 4.5905000000000005,
+          "tick_mean_ms": 1.4365,
+          "tick_p50_ms": 1.019,
+          "tick_p95_ms": 3.2325,
+          "tick_p99_ms": 4.3615,
+          "ticks_per_s": 697.715,
+          "warmup_ms": 274.85
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 2,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 7.916,
+        "control": 4.91
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0300542251940412,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 56.05,
+          "destroy_ms": 8.45,
+          "hash_ms": 2.9,
+          "measured_elapsed_seconds": 0.295115,
+          "peak_mb": 63.9,
+          "process_cpu_seconds": 0.4667935,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.9,
+          "tick_max_ms": 8.5815,
+          "tick_mean_ms": 2.3055000000000003,
+          "tick_p50_ms": 1.788,
+          "tick_p95_ms": 5.3125,
+          "tick_p99_ms": 7.061999999999999,
+          "ticks_per_s": 435.95500000000004,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 107.85,
+          "destroy_ms": 8.85,
+          "hash_ms": 3.0999999999999996,
+          "measured_elapsed_seconds": 0.30271000000000003,
+          "peak_mb": 63.9,
+          "process_cpu_seconds": 0.46997999999999995,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.9,
+          "tick_max_ms": 8.3645,
+          "tick_mean_ms": 2.364,
+          "tick_p50_ms": 1.6965,
+          "tick_p95_ms": 5.761,
+          "tick_p99_ms": 7.732,
+          "ticks_per_s": 423.235,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 4,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 10.861,
+        "control": 9.425
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.0629782463892905,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 45.7,
+          "destroy_ms": 6.199999999999999,
+          "hash_ms": 3.4,
+          "measured_elapsed_seconds": 0.196606,
+          "peak_mb": 64.2,
+          "process_cpu_seconds": 0.246107,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 64.2,
+          "tick_max_ms": 6.167,
+          "tick_mean_ms": 1.5350000000000001,
+          "tick_p50_ms": 1.167,
+          "tick_p95_ms": 3.5439999999999996,
+          "tick_p99_ms": 4.5715,
+          "ticks_per_s": 654.295,
+          "warmup_ms": 286.95
+        },
+        "control": {
+          "build_ms": 79.2,
+          "destroy_ms": 9.15,
+          "hash_ms": 3.6999999999999997,
+          "measured_elapsed_seconds": 0.208657,
+          "peak_mb": 64.15,
+          "process_cpu_seconds": 0.2523555,
+          "rss_after_destroy_mb": 2.95,
+          "rss_mb": 64.15,
+          "tick_max_ms": 4.483,
+          "tick_mean_ms": 1.63,
+          "tick_p50_ms": 1.2075,
+          "tick_p95_ms": 3.346,
+          "tick_p99_ms": 4.057,
+          "ticks_per_s": 615.53,
+          "warmup_ms": 231.9
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 4,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 6.31,
+        "control": 4.973
+      }
+    },
+    {
+      "candidate_over_control_throughput": 0.9046013429061418,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          6,
+          6
+        ],
+        "control": [
+          6,
+          6
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 70.65,
+          "destroy_ms": 7.75,
+          "hash_ms": 2.95,
+          "measured_elapsed_seconds": 0.274545,
+          "peak_mb": 63.95,
+          "process_cpu_seconds": 0.4514335,
+          "rss_after_destroy_mb": 3.05,
+          "rss_mb": 63.95,
+          "tick_max_ms": 7.122,
+          "tick_mean_ms": 2.1445,
+          "tick_p50_ms": 1.6115,
+          "tick_p95_ms": 4.881,
+          "tick_p99_ms": 6.378,
+          "ticks_per_s": 466.815,
+          "warmup_ms": 0.0
+        },
+        "control": {
+          "build_ms": 102.9,
+          "destroy_ms": 5.65,
+          "hash_ms": 7.25,
+          "measured_elapsed_seconds": 0.249398,
+          "peak_mb": 63.9,
+          "process_cpu_seconds": 0.434209,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 63.9,
+          "tick_max_ms": 6.695,
+          "tick_mean_ms": 1.9475,
+          "tick_p50_ms": 1.556,
+          "tick_p95_ms": 3.8594999999999997,
+          "tick_p99_ms": 5.640499999999999,
+          "ticks_per_s": 516.0450000000001,
+          "warmup_ms": 0.0
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 0,
+      "workers": 6,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 7.24,
+        "control": 8.442
+      }
+    },
+    {
+      "candidate_over_control_throughput": 1.023045927762685,
+      "complete": true,
+      "observed_workers": {
+        "candidate": [
+          4,
+          4
+        ],
+        "control": [
+          4,
+          4
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "build_ms": 97.9,
+          "destroy_ms": 8.899999999999999,
+          "hash_ms": 3.75,
+          "measured_elapsed_seconds": 0.22847050000000002,
+          "peak_mb": 64.2,
+          "process_cpu_seconds": 0.27243249999999997,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 64.2,
+          "tick_max_ms": 5.7125,
+          "tick_mean_ms": 1.7825,
+          "tick_p50_ms": 1.405,
+          "tick_p95_ms": 3.6615,
+          "tick_p99_ms": 5.041,
+          "ticks_per_s": 561.1099999999999,
+          "warmup_ms": 251.75
+        },
+        "control": {
+          "build_ms": 137.95,
+          "destroy_ms": 9.7,
+          "hash_ms": 3.0,
+          "measured_elapsed_seconds": 0.23452699999999999,
+          "peak_mb": 64.2,
+          "process_cpu_seconds": 0.325334,
+          "rss_after_destroy_mb": 3.0,
+          "rss_mb": 64.2,
+          "tick_max_ms": 6.5945,
+          "tick_mean_ms": 1.8315000000000001,
+          "tick_p50_ms": 1.3575,
+          "tick_p95_ms": 4.258,
+          "tick_p99_ms": 5.1845,
+          "ticks_per_s": 548.47,
+          "warmup_ms": 301.9
+        }
+      },
+      "state_and_work_equal": true,
+      "warmup": 128,
+      "workers": 6,
+      "workload": "settled",
+      "worst_native_tick_ms": {
+        "candidate": 5.782,
+        "control": 8.758
+      }
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "classification": "Inherited source/runtime provenance mismatch; advanced Reciprocal assembly generation explicitly refused before native execution. Ordinary native/mechanical cumulative routes are separately qualified. Production source and immutable ZIP unchanged.",
+  "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "published_runtime_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "repository_gate": {
+    "command": [
+      "python",
+      "tools/ci/check_repository.py",
+      "--json",
+      "/workspace/scratch/b768da0f1685/workbench-evidence/final-audit-check-repository.json"
+    ],
+    "cwd": "/workspace/scratch/b768da0f1685/cybersand-workbench-pixel",
+    "returncode": 1,
+    "require_materialized": false,
+    "errors": [
+      "SWARM linux: requires rebuild for changed native definition inputs",
+      "SWARM windows: requires rebuild for changed native definition inputs"
+    ],
+    "report_sha256": "53276bce4f61c9fb789bea2631c3351215ef61c9b371c84f67abb78b74a779c3"
+  },
+  "mismatches": {
+    "linux": {
+      "artifact": "godot/tools/gentek_reciprocal",
+      "runtime_source": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
+      "sha256": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206",
+      "bytes": 1554128,
+      "current_definition": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+      "recorded_definition": "06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf",
+      "recorded_inputs": 52,
+      "current_inputs": 52,
+      "mismatches": [
+        {
+          "path": "native/include/cybersand/material.hpp",
+          "recorded": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+          "current": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+        }
+      ]
+    },
+    "windows": {
+      "artifact": "godot/tools/gentek_reciprocal.exe",
+      "runtime_source": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
+      "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d",
+      "bytes": 3283968,
+      "current_definition": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+      "recorded_definition": "06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf",
+      "recorded_inputs": 52,
+      "current_inputs": 52,
+      "mismatches": [
+        {
+          "path": "native/include/cybersand/material.hpp",
+          "recorded": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+          "current": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+        }
+      ]
+    }
+  },
+  "original_sources": [
+    {
+      "label": "original-e5",
+      "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "tree": "6c37c9df566cdf51b9c793e2b527afead2eb5f70",
+      "returncode": 1,
+      "scope": "Original source-specific unchanged static Python gate, with its exact required Git blobs and committed LFS pointers; no binary or Godot execution.",
+      "result": {
+        "status": "failed",
+        "platforms": {},
+        "errors": [
+          "SWARM linux: requires rebuild for changed native definition inputs",
+          "SWARM windows: requires rebuild for changed native definition inputs"
+        ],
+        "scope": "source identity and native executable binding; execution and owner acceptance are separate"
+      }
+    },
+    {
+      "label": "native-material-predecessor",
+      "source": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "tree": "a5de691cc3ee368e88b26da36f2db5cd60577cdc",
+      "returncode": 1,
+      "scope": "Original source-specific unchanged static Python gate, with its exact required Git blobs and committed LFS pointers; no binary or Godot execution.",
+      "result": {
+        "status": "failed",
+        "platforms": {},
+        "errors": [
+          "SWARM linux: requires rebuild for changed native definition inputs",
+          "SWARM windows: requires rebuild for changed native definition inputs"
+        ],
+        "scope": "source identity and native executable binding; execution and owner acceptance are separate"
+      }
+    },
+    {
+      "label": "accepted-main",
+      "source": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "returncode": 0,
+      "scope": "Original source-specific unchanged static Python gate, with its exact required Git blobs and committed LFS pointers; no binary or Godot execution.",
+      "result": {
+        "status": "passed",
+        "platforms": {
+          "linux": {
+            "artifact": "godot/tools/gentek_reciprocal",
+            "source": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
+            "sha256": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206",
+            "materialized": false
+          },
+          "windows": {
+            "artifact": "godot/tools/gentek_reciprocal.exe",
+            "source": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
+            "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d",
+            "materialized": false
+          }
+        },
+        "errors": [],
+        "scope": "source identity and native executable binding; execution and owner acceptance are separate"
+      }
+    }
+  ],
+  "unchanged_e5_to_R": {
+    "command": [
+      "git",
+      "diff",
+      "--name-only",
+      "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "--",
+      "tools/ci/check_swarm_runtime.py",
+      "godot/scripts/workbench_reciprocal_panel.gd",
+      "godot/scripts/workbench_reciprocal_protocol.gd",
+      "godot/tools/swarm004-runtime.linux.json",
+      "godot/tools/swarm004-runtime.windows.json",
+      "godot/tools/gentek_reciprocal",
+      "godot/tools/gentek_reciprocal.exe",
+      "native/experiments/gentek_swarm",
+      "native/src/generation_spatial.cpp",
+      "native/include/cybersand/material.hpp",
+      "native/include/cybersand/generation_spatial.hpp",
+      "native/include/cybersand/generation_numeric.hpp"
+    ],
+    "changed_paths": [],
+    "includes_all_52_definition_inputs": true
+  },
+  "original_actions": {
+    "run_id": 47272344481,
+    "attempt": 1,
+    "job_id": 144837731290,
+    "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+    "job_conclusion": "failure",
+    "inventory_step": {
+      "name": "Audit workflow inventory and scheduling policies",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 7,
+      "started_at": "2026-12-04T05:14:53Z",
+      "completed_at": "2026-12-04T05:15:00Z"
+    },
+    "runtime_identity_step": {
+      "name": "Validate dependency pins and published runtime provenance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 10,
+      "started_at": "2026-12-04T05:15:00Z",
+      "completed_at": "2026-12-04T05:15:00Z"
+    },
+    "interpretation": "The original cited Actions job did not execute this later gate. The retained original-source replay independently reproduces the inherited failure."
+  },
+  "actual_shipped_runtime_admission": {
+    "command": [
+      "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/b768da0f1685/workbench-evidence/T2-running-workshop-probe/project/godot",
+      "--script",
+      "res://tests/probe_swarm_definition_refusal.gd"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.217307142998834,
+    "watchdog_seconds": 60,
+    "natural_completion": true,
+    "log_sha256": "df69efd73006f6a0c81acf618109542ab0e053bcf004fc7691c730f4005a098f",
+    "fixture_sha256": "28b4befa4ffde7c50df8b81156623e783a5218a7a68e88f122286b72f55afe98",
+    "scope": "Pinned Linux Godot invokes the unchanged actual panel admission function for a Windows target and exact shipped Windows executable/manifest; no Windows executable or full Generate UI is run.",
+    "markers": [
+      {
+        "actual_binding_sha256": "6d839d6ad535862f10b4dc94b344f0c188401c113d14e9113a3c7a1c15ec8d50",
+        "actual_shipped_executable_sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d",
+        "manifest_definition": "06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf",
+        "native_definition": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+        "panel_sha256": "526d5c472357c3d6a364e2ab5ebfe31ac858b28d2774af29f223d6910c6fa61c",
+        "passed": true,
+        "protocol_sha256": "ff5e13a3ef80002ce1e412e94039e4eead4a1f8b03974ca476352d8eab057d95",
+        "result": {
+          "error": "Native reciprocal manifest belongs to a different qualified definition.",
+          "ok": false
+        },
+        "scope": "Actual unchanged runtime-admission function on pinned Linux Godot, using the Windows target argument and exact shipped Windows executable/binding bytes. No helper process or full UI Generate action executed."
+      }
+    ]
+  },
+  "consumer_route": {
+    "entry": "shared_workbench.gd: Reciprocal assembly\u2026 opens workbench_reciprocal_panel.gd",
+    "generation": "generate() calls _runtime_info() and returns its explicit error before requesting native capture or OS.create_process",
+    "refusal": "Native reciprocal manifest belongs to a different qualified definition.",
+    "normal_workbench": "The reciprocal helper is loaded lazily for its advanced authoring route; ordinary native canvas, authored save, and Structures do not invoke it.",
+    "windows_zip": "Windows executable and matching old binding are included. Linux executable and binding are absent."
+  },
+  "minimum_valid_repair": {
+    "bounded_existing_driver": "tools/material_convergence/reciprocal_renewal.py",
+    "required": [
+      "Register exact current source, legitimate branch/workflow and source custody with existing bounded renewal mechanism; do not spoof its currently hard-coded older branch/workflow.",
+      "Build existing unchanged generator for Linux and Windows against current 52-input definition (material.hpp is the sole changed definition input); execute all eight original native targets plus the two repeated original CLI cases on actual platforms.",
+      "Publish source-bound binaries and manifests only after original qualification and custody pass; retain current d23 protocol definition rather than reattest old 066 bytes.",
+      "Rerun static helper and materialized repository gates; execute ordinary Reciprocal Generate/Apply/Undo/authored-Save/fresh-Reopen consumers on renewed bytes."
+    ],
+    "not_performed": "No helper rebuild, publication, application mutation or ZIP replacement has been done by this investigation."
+  },
+  "receipts": [
+    {
+      "path": "workbench-evidence/swarm-final-gate/historical-source-replay.json",
+      "sha256": "4ee4991dd6edd2b3e942fdc2b34c9c003ce45839deef77ec1fc00b41a9e3fb57",
+      "bytes": 25967
+    },
+    {
+      "path": "workbench-evidence/swarm-final-gate/original-documentation-job-population.json",
+      "sha256": "c3b104f95be2addeca0f7d6f3e4c32059aeed2e2dc970aa8b1c398a23aa762a4",
+      "bytes": 6542
+    },
+    {
+      "path": "workbench-evidence/swarm-final-gate/actual-admission.log",
+      "sha256": "df69efd73006f6a0c81acf618109542ab0e053bcf004fc7691c730f4005a098f",
+      "bytes": 1131
+    },
+    {
+      "path": "workbench-evidence/swarm-final-gate/actual-admission.process.json",
+      "sha256": "744cc1ff7d34386ad9320150774dcbdbb9b9d326ae8517af505a042a62739108",
+      "bytes": 1814
+    },
+    {
+      "path": "workbench-evidence/final-swarm-definition-mismatch.json",
+      "sha256": "0e8563434d7879ccee1f5479f6d1b6672f22dfb490208da9aab0ba21fdae47e6",
+      "bytes": 1513
+    }
+  ]
+}

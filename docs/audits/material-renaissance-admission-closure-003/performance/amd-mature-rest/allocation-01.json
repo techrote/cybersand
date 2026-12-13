@@ -1,0 +1,43 @@
+{
+  "schema": "cybersand.material-closure-003.amd-mature-rest.receipt.v1",
+  "protocol": "MATERIAL-CLOSURE-003-AMD-MATURE-REST-001",
+  "candidate_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "botanical_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "allocation": 1,
+  "maximum_allocations": 4,
+  "hardware": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "logical_cpus": 4,
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "AMD EPYC 7763 64-Core Processor"
+  },
+  "execution_source": "a82aee095d4ed79167e7469ddce22b6a349d2725",
+  "execution_tree": "c710480aba12a25ed1b6adad3c34b476a8d8cdf2",
+  "run_id": 47075696474,
+  "run_attempt": 1,
+  "job": "original-amd-population",
+  "plan_sha256": "6d31795e4588e354a18e8c5eebae07c308daee7c6227233182eca4fc2d100284",
+  "request_sha256": "4c143f5169013690baa9f8cb49ae89d86b80eb82978e9049261cbcf347d95eda",
+  "execution_inputs": {
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/timing.py": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566",
+    "native/bench/megaflora_scale.cpp": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+    "tools/material_convergence/amd_mature_rest_plan.json": "6d31795e4588e354a18e8c5eebae07c308daee7c6227233182eca4fc2d100284",
+    "tools/material_convergence/amd_mature_rest_request.json": "4c143f5169013690baa9f8cb49ae89d86b80eb82978e9049261cbcf347d95eda",
+    ".github/workflows/material-amd-mature-rest.yml": "dd26b483d9f8a54ab817132269c31b891c4b1bd84b5f80ee2c70957b555ac255",
+    "tools/material_convergence/amd_mature_rest.py": "7a27632111208387b9f84edd6c4ebb752eccb3c8b641222a18b00b9b4e154b2b",
+    "tools/material_convergence/test_amd_mature_rest.py": "b5084b1b84524157fdb2dc93829a70125a7812fa809fb32724540bd43444d93d"
+  },
+  "original_gate_or_budget_changed": false,
+  "ordinary_tail_requirement_claimed": false,
+  "physical_owner_acceptance": false,
+  "supported_host": true,
+  "status": "supported-host",
+  "stop_after_this_allocation": true
+}

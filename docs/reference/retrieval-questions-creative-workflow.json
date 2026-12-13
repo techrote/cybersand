@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "frozen_date": "2026-11-29",
+  "purpose": "Additive workflow 003 owner routes and authority boundaries; no change to frozen historical questions.",
+  "questions": [
+    {
+      "id": "CREATIVE-WORKFLOW-001",
+      "query": "What changes between Rapid prototype, Guided, Structured collaborative and Advanced Art and Architecture workflows?",
+      "canonical": [
+        "systems/creative-workflow-modes.md"
+      ],
+      "facts": [
+        "Modes change navigation and detail over the same native owners; Guided remains initial.",
+        "Every external request needs explicit one-shot disclosure. Art Rapid/Guided can explicitly review and approve an immutable finite remaining sequence, with fresh native admission and exact readback at every stage.",
+        "Art Structured/Advanced and every Architecture mode retain individual-stage native approval; live AutoArt and the separate #790 wizard remain deferred."
+      ],
+      "sources": [
+        "../godot/scripts/creative_workflow_policy.gd",
+        "../godot/scripts/creative_plan_review.gd",
+        "../godot/scripts/art_collaboration_session.gd"
+      ]
+    },
+    {
+      "id": "CREATIVE-WORKFLOW-002",
+      "query": "Can I inspect another model context or correct an invalid Art proposal locally without losing my reusable geometry?",
+      "canonical": [
+        "operations/art-architecture-workflow-003-evaluation.md",
+        "systems/art-native-context-proposals.md"
+      ],
+      "facts": [
+        "Next-request disclosure is distinct from the proposal-bound capture.",
+        "An invalid revision preserves the earlier valid proposal; local correction must recompile and obtain fresh preview and native approval.",
+        "Real source, material, ownership, region and protection changes still refuse."
+      ],
+      "sources": [
+        "../godot/scripts/art_collaboration_session.gd",
+        "../godot/scripts/art_collaboration_workspace.gd"
+      ]
+    },
+    {
+      "id": "CREATIVE-WORKFLOW-003",
+      "query": "How do I find a foundation template, snap a pier and verify native Architecture construction?",
+      "canonical": [
+        "operations/art-architecture-workflow-003-evaluation.md"
+      ],
+      "facts": [
+        "Add curated templates on the routine Modules page; set the allowed region and destination, then propose, inspect and separately approve.",
+        "Connector candidates use inspected native targets; declarations do not prove installed contact.",
+        "Actual native results, Undo/Redo and choosing the next part remain visible. The original gallery still lacks underside bearing compatibility; a separate additive bearing gallery supports the new connected recipe."
+      ],
+      "sources": [
+        "../godot/scripts/batch_lab/architecture_stage_panel.gd",
+        "../godot/tests/test_architecture_workflow_003.gd"
+      ]
+    },
+    {
+      "id": "CREATIVE-WORKFLOW-004",
+      "query": "Can I save an Art proposal and reuse it later without retaining old native permissions?",
+      "canonical": [
+        "systems/art-native-context-proposals.md",
+        "operations/art-architecture-workflow-003-evaluation.md"
+      ],
+      "facts": [
+        "The bounded local notebook saves typed geometry and authored descriptions only, not captures, images, receipts or grants.",
+        "Reuse requires fresh native capture, compilation and preview under current region, material and protection policy before explicit construction approval.",
+        "Explicit translation may align saved geometry within an already selected region; invalid or corrupt reuse preserves the previous valid proposal and file."
+      ],
+      "sources": [
+        "../godot/scripts/art_proposal_notebook.gd",
+        "../godot/scripts/art_collaboration_session.gd"
+      ]
+    },
+    {
+      "id": "CREATIVE-WORKFLOW-005",
+      "query": "Does an Art remaining-plan approval allow automatic model calls or atomic construction?",
+      "canonical": [
+        "systems/creative-workflow-modes.md",
+        "operations/art-architecture-workflow-003-evaluation.md"
+      ],
+      "facts": [
+        "The explicit session-bound grant identifies an immutable ordered suffix and finite operation, material, region and execution bounds; it grants no provider authority.",
+        "The existing native executor admits each stage separately and verifies exact expected readback before later continuation.",
+        "Stop, expiry, changed policy/source/materials and interruption retire the remainder; actual acknowledged native work and individual-stage Undo/Redo remain truthful."
+      ],
+      "sources": [
+        "../godot/scripts/creative_plan_review.gd",
+        "../godot/scripts/art_collaboration_session.gd"
+      ]
+    },
+    {
+      "id": "CREATIVE-WORKFLOW-006",
+      "query": "How do the bearing gallery and twin-pier Architecture recipes differ from native previews and compatible next-part suggestions?",
+      "canonical": [
+        "operations/world-steer-collaborative-architecture.md",
+        "systems/architecture-staged-construction.md"
+      ],
+      "facts": [
+        "The three- and five-stage recipes use unchanged original foundation/pier parts and two additive compatible source parts; their declared drawing is not inspected or installed native evidence.",
+        "Every stage still needs its own actual-source preview and approval; the twin-bearing span requires both installed contacts.",
+        "Next-part suggestions use bounded searches against copied native target inspection, remain unapproved, and are rechecked by the existing native preview/approval route."
+      ],
+      "sources": [
+        "../godot/scripts/batch_lab/architecture_assembly_recipes.gd",
+        "../godot/scripts/batch_lab/architecture_next_part.gd"
+      ]
+    }
+  ],
+  "expectations_reviewed": "2026-12-01: existing query wording retained; current approval and additive connector facts reconciled with the owner-authorized extension. Three new extension questions are reported separately from the original three-question set and the unchanged general frozen set; no retrieval-quality improvement claim."
+}

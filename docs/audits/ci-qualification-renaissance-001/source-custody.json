@@ -1,0 +1,70 @@
+{
+  "schema": "ci-renaissance-source-custody-v1",
+  "programme": "CI-QUALIFICATION-RENAISSANCE-001",
+  "repository": "techrote/cybersand",
+  "disposition": "Draft/HOLD",
+  "accepted_main": {
+    "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "artifact_custody_pr": 845,
+    "accepted_custody_head": "2f8380cba228b0d5d131d605c25483ec49787a16"
+  },
+  "integration": {
+    "branch": "integration/ci-qualification-renaissance-001",
+    "pull_request": 877
+  },
+  "initial_publication": {
+    "mechanism": "Git Data API; shell push had no write credential",
+    "tree_identity_verified": true,
+    "commits": [
+      {
+        "local": "9f699b2d80a0e496bc6c901cc924d88fae5e4faa",
+        "remote": "b50bb28615b01d092e095880adf4cef0278369ed",
+        "tree": "07c0dd8b14a6d957ed30a808bdc918b8423c30df"
+      },
+      {
+        "local": "c9384bab8bfb49b641f0de3463b1278c2c7f1aef",
+        "remote": "92e0c3298849ca8f7cfd72cf02e7e0e9f60552a7",
+        "tree": "fd264daa9802953dbcd4c05ebf3dc4c60c4b920b"
+      },
+      {
+        "local": "0a7067435dc27b1223e71f1c6829d80f75838549",
+        "remote": "26d3025e1a0d4179a09c539b0ce8a2330d739672",
+        "tree": "464bc3fa676840f5a818224ec03168a9aa7d2e96"
+      },
+      {
+        "local": "baf7098545159364fbe57dd9f50398d8d836f079",
+        "remote": "14625c73005197370fd504d6e69f1e48bd631483",
+        "tree": "d86742b48182a4aba0c1549361f39f341edb9ad7"
+      }
+    ]
+  },
+  "trust_boundary": [
+    "API trigger SHA and actual checkout commit/tree are distinct identities.",
+    "Published commit IDs differ from local authoring commits; each tree object matched exactly.",
+    "No merge, Ready promotion, runtime publication or application feature import."
+  ],
+  "accepted_predecessors": [
+    {
+      "pr": 821,
+      "head": "2ec9dcfd09721a2c8fe1ec639b2104e0aad6d6b3",
+      "merge_commit": "164d58671994f3ef797cf9920a4490521cf1bf8f",
+      "merged": true,
+      "ancestor_of_main": true
+    },
+    {
+      "pr": 822,
+      "head": "0eddbef16ceae6e809151f78477b51fb58049042",
+      "merge_commit": "f84e904fcc5882db1a0a982415265198b23ec796",
+      "merged": true,
+      "ancestor_of_main": true
+    },
+    {
+      "pr": 845,
+      "head": "2f8380cba228b0d5d131d605c25483ec49787a16",
+      "merge_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "merged": true,
+      "ancestor_of_main": true
+    }
+  ]
+}

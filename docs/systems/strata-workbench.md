@@ -97,6 +97,13 @@ diagnostics retain source/variant hashes. One current derived program per kind
 is cached; a staged replacement resolves the original sources instead of
 wrapping an earlier Strata variant again.
 
+The palette retains one raw final-colour assignment for that validated adapter.
+Optional full-history transport uses compile-time guards within the same
+fragment, so ordinary, selected ANGLE and explicitly selected transport sources
+each expose one opacity seam. The [dated source-seam correction](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-strata-source-seams.md)
+records the cumulative split-source admission failure and original regressions;
+it changes neither this adapter's unknown-seam refusal nor decorative ownership.
+
 The host's normal shader alias continues receiving current texture, actor and
 camera updates. Disable restores both exact original material/program pairs and
 host aliases with the current frame parameters. No second play upload, render ACK, worker scheduling policy or

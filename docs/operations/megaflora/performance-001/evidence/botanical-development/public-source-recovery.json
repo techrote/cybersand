@@ -1,0 +1,52 @@
+{
+  "scope": "Source-only recovery verification; no compiler or timing claim",
+  "public_base": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "variants": {
+    "control": {
+      "native_inputs_verified": 95,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    },
+    "a1": {
+      "native_inputs_verified": 95,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    },
+    "a2": {
+      "native_inputs_verified": 96,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    },
+    "a3a": {
+      "native_inputs_verified": 96,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    },
+    "a3b": {
+      "native_inputs_verified": 96,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    },
+    "a4": {
+      "native_inputs_verified": 96,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    },
+    "a5": {
+      "native_inputs_verified": 96,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    },
+    "a1-census": {
+      "native_inputs_verified": 96,
+      "source_patch_verified": true,
+      "target_source_verified": false
+    },
+    "a5-census": {
+      "native_inputs_verified": 96,
+      "source_patch_verified": true,
+      "target_source_verified": true
+    }
+  },
+  "all_pass": true
+}

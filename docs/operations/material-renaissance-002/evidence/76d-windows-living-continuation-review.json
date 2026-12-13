@@ -1,0 +1,297 @@
+{
+  "schema": "cybersand.material-renaissance-002.windows-living-continuation-closing-review",
+  "schema_version": 1,
+  "executed_source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "executed_source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "original_run_id": 46552888724,
+  "original_job_id": 142335527230,
+  "original_artifacts": {
+    "windows_candidate": {
+      "id": 15442486563,
+      "bytes": 11008890,
+      "sha256": "027d97859fbaa697f839fcee707ad51629538f4855440a239062f7a692f49924"
+    },
+    "windows_evidence": {
+      "id": 15446412173,
+      "bytes": 25517786,
+      "sha256": "f75c4fe10d14d7860bc729553ba81f03aea38e509a33b5726389ae00c7e9efff"
+    },
+    "owner_wrapper": {
+      "id": 15445999094,
+      "bytes": 1424790138,
+      "sha256": "90292799713279a8c866662914036dced4ab084623c2e07c337effbe71d62854"
+    }
+  },
+  "audit": {
+    "source_commit": "3e7452deba46e208ecc38a71e8c17599716918ee",
+    "run_id": 46563715133,
+    "run_attempt": 1,
+    "job_id": 142357324158,
+    "job_conclusion": "success",
+    "helper_path": "tools/material_renaissance_002/audit_living_custody.py",
+    "helper_git_blob": "661571487cc4d74f0a4b7f77fc814edbe14c789a",
+    "artifact": {
+      "id": 15447332145,
+      "bytes": 28980,
+      "sha256": "312ea6e7480667b4dd2f0437a2d81f4a9131cf46163076eb158b887374113b5e"
+    },
+    "full_report_member": "living-custody.json",
+    "full_report_sha256": "b2676ab95c9e01146124f4ef46a22ce87dbf192cf66199dce2cd41cf76b48e61",
+    "status": "PASS_ORIGINAL_WINDOWS_AND_RELOCATED_CUSTODY",
+    "verification_location": "Hosted Ubuntu read-only audit. The reviewed helper streamed and authenticated original artifact bytes and reapplied frozen 76d Python receipt verifiers. No native/Godot/compiler/benchmark process was run.",
+    "review_basis": "GitHub run/job/step result, exact reviewed helper blob at the audit commit, its decoded MR002_LIVING_CUSTODY success marker and report digest. This closing summary does not reconstruct or relabel original raw native events.",
+    "local_limitation": "The local executor was unavailable; final owner-byte and Windows-receipt authentication ran on the hosted audit worker, not in a second local download."
+  },
+  "native_suite": {
+    "status": "passed",
+    "platform": "Windows",
+    "binary_bytes_rehashed_in_audit": true,
+    "build_manifest_sha256": "c68423b712403bad5ebfcc784b1f64fcec962fe6154b6bfe4e96e5b4fb9ba11c",
+    "tests": [
+      {
+        "name": "test_material_renaissance_quality",
+        "binary_sha256": "14b7432c29a057cdec54346d272fe40c0580e1cd59026d69834d91190872fb53",
+        "source_sha256": "8e440bb5bfba497ae819e041f9dd401698e339e8d1c6595f9e3e1539ab0bc916",
+        "actual_execution_receipt_authenticated": true
+      },
+      {
+        "name": "test_material_renaissance_exotic",
+        "binary_sha256": "ec9ee413eb77d9915a728b5ff896cfc81a782a2b3c6a30a0d71af973ae58b479",
+        "source_sha256": "e010a4e09dfd117bbe63c126595b6c5c63caeff8efa57f1873d7ab5a8374c7fd",
+        "actual_execution_receipt_authenticated": true
+      },
+      {
+        "name": "test_material_renaissance_living",
+        "binary_sha256": "351f8e4eda2748f64b07d83d79a78f7ce8e3f558f98a5fa0eb5e40404b399934",
+        "source_sha256": "fc2b52488f77bb3e7e45478493264b715a5e15574d3108ce05d8ea20e5fe91d9",
+        "actual_execution_receipt_authenticated": true
+      },
+      {
+        "name": "test_material_renaissance_persistence",
+        "binary_sha256": "ef13c8bbd2d9aa0c76581fcece88b0a92617fdaaa4813a1857f4a7f626583d20",
+        "source_sha256": "7c857e6e44b553de726a64d68e4671b620ce75781ad55cdac1444484c80988d6",
+        "actual_execution_receipt_authenticated": true
+      },
+      {
+        "name": "material_renaissance002_artistic_tests",
+        "binary_sha256": "0f3a340688e3b2690890c946e23d95755adb6fb5bf530c40758c750c3224880e",
+        "source_sha256": "a57cde4bec9742ac0a45e7d4d3ea7fe7b40353bbb3d5262e2baa9086db1e840c",
+        "actual_execution_receipt_authenticated": true
+      },
+      {
+        "name": "material_renaissance002_living_tests",
+        "binary_sha256": "7cfef1f5b2a69bb98831f55ce51f3ae6c801c4ff79df5cb90aba8c7886c9a078",
+        "source_sha256": "6a405e3e9f620728276a751105f9ad2cac5c68dbb465a78acd496b8dcfecd43a",
+        "actual_execution_receipt_authenticated": true
+      }
+    ],
+    "living_assertions": 774,
+    "requested_workers": 4,
+    "observed_workers": 4,
+    "continuation_ticks": 128,
+    "capture_count_note": "788 in historical local runs includes optional capture checks; the hosted normal/sanitized/native target runs use 774 without those captures.",
+    "witnesses": {
+      "scar_outline": 71,
+      "outline_potential": 97,
+      "resting_visited": 0,
+      "memory_path": 80,
+      "receiver_owned_synaptech_output": true,
+      "paid_scar_cells": 128,
+      "residual_nutrient": 29,
+      "paid_composition_potential": 158,
+      "coral_cells": 52,
+      "nutrient_potential_before": 97,
+      "nutrient_potential_after": 52
+    }
+  },
+  "ramcache": {
+    "process_scope": "Each successor and inherited RAMCACHE process is headless with one configured native worker; parent Windows galleries are graphical.",
+    "successor": {
+      "checks_per_process": 605,
+      "material_ids": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        166
+      ],
+      "test_sha256": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945",
+      "stages": [
+        "HOT",
+        "HOT",
+        "HOT",
+        "WARM",
+        "CONTINUATION"
+      ],
+      "hot_areas": [
+        "b",
+        "a",
+        "b"
+      ],
+      "retained_tick": 17,
+      "continuation_ticks": 32,
+      "final_tick": 49,
+      "warm_fresh_handle_required": true,
+      "hot_no_rebuild_restore_or_capture_verified": true,
+      "byte_exact_against_uninterrupted_control": true,
+      "continued_capsule_sha256": "a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b",
+      "original_and_relocated_same_runtime_digest_and_samples_equal": true,
+      "comparison_with_linux": "The final capsule digest also matches the two already authenticated Linux runs. This is not cross-runtime restoration or admission evidence."
+    },
+    "inherited": {
+      "checks_per_process": 391,
+      "material_ids": "132..160",
+      "stages": [
+        "HOT",
+        "HOT",
+        "HOT",
+        "WARM",
+        "WORKER_HOT"
+      ],
+      "unchanged_probe": true,
+      "simulation_worker_main_ownership_and_handoff_tickets": true,
+      "test_sha256": "a19d5e01ece1a3836f69d6e0dba371ec3cfd5c3965df4d6d115bfe4ffc257a74"
+    },
+    "executions": [
+      {
+        "prefix": "windows/renaissance/",
+        "successor_checks": 605,
+        "inherited_checks": 391,
+        "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+        "godot_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot": "4.7-stable (official)",
+        "os": "Windows",
+        "gallery_checks": 234,
+        "gallery_process_log_sha256": "13e1b94e28e5aafbcf2fd8a015e1630756fd82dc79881b1a96de7b8716e004b7",
+        "gallery_command": [
+          "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\cybersand\\cybersand\\godot",
+          "--rendering-method",
+          "gl_compatibility",
+          "--max-fps",
+          "30",
+          "--rendering-driver",
+          "opengl3_angle",
+          "--script",
+          "res://tests/material_renaissance_002_test.gd"
+        ]
+      },
+      {
+        "prefix": "relocated-package/renaissance/",
+        "successor_checks": 605,
+        "inherited_checks": 391,
+        "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+        "godot_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot": "4.7-stable (official)",
+        "os": "Windows",
+        "gallery_checks": 234,
+        "gallery_process_log_sha256": "88f628f66708b31d5bc385ad0a2f7db143dccb0d3af8d07869129effd59132c0",
+        "gallery_command": [
+          "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Renaissance Relocated fvuv3irx\\writable evaluation\\Godot_v4.7-stable_win64_console.exe",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Renaissance Relocated fvuv3irx\\writable evaluation\\source\\godot",
+          "--rendering-method",
+          "gl_compatibility",
+          "--max-fps",
+          "30",
+          "--rendering-driver",
+          "opengl3_angle",
+          "--script",
+          "res://tests/material_renaissance_002_test.gd"
+        ]
+      }
+    ],
+    "raw_events": "Complete actual compact-state samples, counter transitions, handle values and Store-file inventories remain in the original Windows evidence artifact and authenticated full living-custody.json report; no events were fabricated from Linux observations."
+  },
+  "composition_observations": {
+    "boundary_exact_native_witnesses": {
+      "139,404": 140,
+      "160,419": 145,
+      "192,419": 164,
+      "193,419": 0,
+      "210,299": 164,
+      "366,299": 164
+    },
+    "conservatory_counts": {
+      "after": {
+        "fed": {
+          "counts": {
+            "139": 0,
+            "140": 3,
+            "150": 129,
+            "154": 104,
+            "155": 80,
+            "166": 156
+          },
+          "region": [
+            10,
+            10,
+            492,
+            277
+          ]
+        },
+        "unfed": {
+          "counts": {
+            "139": 0,
+            "140": 0,
+            "150": 97,
+            "154": 101,
+            "155": 63,
+            "166": 156
+          },
+          "region": [
+            10,
+            289,
+            492,
+            213
+          ]
+        }
+      },
+      "before": {
+        "fed": {
+          "counts": {
+            "139": 3,
+            "140": 0,
+            "150": 1,
+            "154": 1,
+            "155": 1,
+            "166": 156
+          },
+          "region": [
+            10,
+            10,
+            492,
+            277
+          ]
+        },
+        "unfed": {
+          "counts": {
+            "139": 0,
+            "140": 0,
+            "150": 1,
+            "154": 1,
+            "155": 1,
+            "166": 156
+          },
+          "region": [
+            10,
+            289,
+            492,
+            213
+          ]
+        }
+      }
+    },
+    "causal_scope": "Fed versus unfed rows are an observed composition contrast; position-dependent deterministic growth is a confound. No exact-coordinate authored counterfactual replay was executed. The focused exhausted-receiver native test establishes paid delivery."
+  },
+  "limits": [
+    "No physical-owner acceptance, Godot four-worker parity, actorful persistence, cross-process HOT handles or cross-version saved-start migration is claimed.",
+    "Ordinary authored Save/reopen and exact-source evolved RAMCACHE continuation remain different claims."
+  ]
+}

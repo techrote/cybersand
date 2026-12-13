@@ -1,0 +1,944 @@
+{
+  "disposition": "Draft/HOLD",
+  "final_source_hosted_qualification_required": true,
+  "limitations": [
+    "Local host Intel8573C, affinity0\u20133; concurrent independent mission work on other CPUs.",
+    "Native elapsed and whole-child CPU are different scopes.",
+    "CPUquota/pressure files unavailable(errno2); a specific host-interference cause is unproven.",
+    "No observations removed, no threshold weakened, no prior adverse population retroactively reclassified.",
+    "No layout change or additional favorable local-run search selected."
+  ],
+  "ordinary_requirement_closed": false,
+  "original_amd_requirement": {
+    "cpu": "AMD EPYC 7763",
+    "maximum_ratio": 1.1,
+    "median_retention_floor": 0.95,
+    "outcome": "FAIL",
+    "p99_ratio": 1.11289273209581,
+    "requirement": "ordinary-material-tail",
+    "waived": false
+  },
+  "physical_owner_acceptance": false,
+  "populations": [
+    {
+      "executed_sources": {
+        "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "candidate": "3ac523bc8c4006d623989102707f209d3eab8a23",
+        "frozen": "58186571629d0eba0cd9616b14b04b60921c77a5"
+      },
+      "groups": [
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": true,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 0.9711164865834048,
+                "p95": 1.029211478333187,
+                "p99": 0.883357403872563,
+                "throughput": 0.9572126792431861
+              },
+              "frozen": {
+                "p50": 0.9787669214060254,
+                "p95": 0.984982118244229,
+                "p99": 0.8478711056837682,
+                "throughput": 0.9468205872427268
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 0.9921835989189025,
+                "p95": 1.044903718828722,
+                "p99": 1.041853411386365,
+                "throughput": 1.0109757773969856
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 512,
+          "state_and_work_equal": true,
+          "workers": 4
+        },
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": false,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 0.9765766839230913,
+                "p95": 1.0983022281038186,
+                "p99": 1.2172017987025021,
+                "throughput": 1.0157382838311673
+              },
+              "frozen": {
+                "p50": 0.8960932610934662,
+                "p95": 1.2318187133415748,
+                "p99": 1.3263390613986823,
+                "throughput": 1.0115468644555787
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 1.0898159001122432,
+                "p95": 0.8916102801559461,
+                "p99": 0.9177154123915418,
+                "throughput": 1.0041435740872415
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 1024,
+          "state_and_work_equal": true,
+          "workers": 4
+        },
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": false,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 0.9745827408047302,
+                "p95": 1.0170065711747815,
+                "p99": 1.1042118203373255,
+                "throughput": 0.9978946200455776
+              },
+              "frozen": {
+                "p50": 0.8637737024807708,
+                "p95": 0.8743219733079124,
+                "p99": 0.9557790208072808,
+                "throughput": 1.1783452270214476
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 1.1282848019171159,
+                "p95": 1.163194569303841,
+                "p99": 1.1553003322929953,
+                "throughput": 0.8468610023295103
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 512,
+          "state_and_work_equal": true,
+          "workers": 1
+        }
+      ],
+      "population": "Water-only",
+      "processes": 108,
+      "registration": {
+        "cases": [
+          [
+            512,
+            4
+          ],
+          [
+            1024,
+            4
+          ],
+          [
+            512,
+            1
+          ]
+        ],
+        "maximum_p99_ratio": 1.1,
+        "measured_ticks": 128,
+        "median_floor": 0.95,
+        "observations_removed": 0,
+        "order": "three rotating source positions; reverse every three repeats",
+        "repeats_per_role": 12,
+        "seed": 807,
+        "statistic": "ratio of medians of per-process percentiles",
+        "warmup_ticks": 32
+      },
+      "report_sha256": "f96fba567b5142bf6aec14cf4f4be1ef530b2ca7aaa74d84422ddf0b7b143d21",
+      "selection_or_outcome": "UNSELECTED"
+    },
+    {
+      "executed_sources": {
+        "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "candidate": "2773e5f39ced48c7bf7e553c3c0f6d7e6ce7b5ba",
+        "frozen": "58186571629d0eba0cd9616b14b04b60921c77a5"
+      },
+      "groups": [
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": true,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 1.0227864386889083,
+                "p95": 0.8190981754141581,
+                "p99": 0.5873627825293871,
+                "throughput": 1.0463291361998512
+              },
+              "frozen": {
+                "p50": 0.9654688114295171,
+                "p95": 0.786034069937153,
+                "p99": 0.597261114271576,
+                "throughput": 1.1234929119522559
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 1.059367663233496,
+                "p95": 1.0420644686300287,
+                "p99": 0.9834271284273027,
+                "throughput": 0.9313179683365161
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 512,
+          "state_and_work_equal": true,
+          "workers": 4
+        },
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": true,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 0.9879469759330634,
+                "p95": 0.9986499113610863,
+                "p99": 0.9173878394059999,
+                "throughput": 1.0265903310777256
+              },
+              "frozen": {
+                "p50": 0.9905532746231069,
+                "p95": 0.9514306515126324,
+                "p99": 0.8598800913195439,
+                "throughput": 1.0255204822697832
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 0.997368845516123,
+                "p95": 1.049629744189324,
+                "p99": 1.0668787993430648,
+                "throughput": 1.0010432251977792
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 1024,
+          "state_and_work_equal": true,
+          "workers": 4
+        },
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": true,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 0.9819915367039039,
+                "p95": 0.8137589205016624,
+                "p99": 0.8971528754906122,
+                "throughput": 1.0571643380747462
+              },
+              "frozen": {
+                "p50": 1.0010546745536075,
+                "p95": 0.9644505886419793,
+                "p99": 0.9692530554211184,
+                "throughput": 1.011377732152441
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 0.9809569463743784,
+                "p95": 0.8437538740553807,
+                "p99": 0.9256126359084003,
+                "throughput": 1.045271518708308
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 512,
+          "state_and_work_equal": true,
+          "workers": 1
+        }
+      ],
+      "population": "Ordinary-family isolated",
+      "processes": 108,
+      "registration": {
+        "cases": [
+          [
+            512,
+            4
+          ],
+          [
+            1024,
+            4
+          ],
+          [
+            512,
+            1
+          ]
+        ],
+        "maximum_p99_ratio": 1.1,
+        "measured_ticks": 128,
+        "median_floor": 0.95,
+        "observations_removed": 0,
+        "order": "three rotating source positions; reverse every three repeats",
+        "repeats_per_role": 12,
+        "seed": 807,
+        "statistic": "ratio of medians of per-process percentiles",
+        "warmup_ticks": 32
+      },
+      "report_sha256": "b3f13c573e80df076c53534bb89e597a0a364105f3b9de749dd0fad0f6e29927",
+      "selection_or_outcome": "LOCAL_DEVELOPMENT_PASSED"
+    },
+    {
+      "executed_sources": {
+        "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "candidate": "34d3e50a4cd9262e685cbab2860da9289bd42cdd",
+        "frozen": "58186571629d0eba0cd9616b14b04b60921c77a5"
+      },
+      "groups": [
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": false,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 1.143869785033418,
+                "p95": 0.9558256432179052,
+                "p99": 1.1000071270268466,
+                "throughput": 0.9619073135049537
+              },
+              "frozen": {
+                "p50": 1.3231198394341281,
+                "p95": 1.0783992991028757,
+                "p99": 1.1264208087982397,
+                "throughput": 0.8920906894402417
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 0.8645247021030448,
+                "p95": 0.8863374113958161,
+                "p99": 0.9765507867352224,
+                "throughput": 1.0782618010602931
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 512,
+          "state_and_work_equal": true,
+          "workers": 4
+        },
+        {
+          "candidate_median_floor_met": true,
+          "candidate_tail_limit_met": false,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 1.0062031805437675,
+                "p95": 1.1420693099266737,
+                "p99": 1.2142066072441584,
+                "throughput": 0.9855781148156111
+              },
+              "frozen": {
+                "p50": 0.9905964298385869,
+                "p95": 0.8863237684179227,
+                "p99": 1.1030815357164117,
+                "throughput": 1.129917240653295
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 1.015754903041316,
+                "p95": 1.2885464100384598,
+                "p99": 1.1007405780349457,
+                "throughput": 0.872256904625838
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 1024,
+          "state_and_work_equal": true,
+          "workers": 4
+        },
+        {
+          "candidate_median_floor_met": false,
+          "candidate_tail_limit_met": false,
+          "ratios": {
+            "candidate": {
+              "baseline": {
+                "p50": 1.031298085179528,
+                "p95": 1.26919103611488,
+                "p99": 1.4424921058602775,
+                "throughput": 0.9326619484638016
+              },
+              "frozen": {
+                "p50": 1.0108187590258046,
+                "p95": 1.1464473037112424,
+                "p99": 1.3294844783039674,
+                "throughput": 0.9699628141399362
+              }
+            },
+            "frozen": {
+              "baseline": {
+                "p50": 1.0202601366178252,
+                "p95": 1.107064434628871,
+                "p99": 1.0850010883169354,
+                "throughput": 0.9615440250570748
+              },
+              "frozen": {
+                "p50": 1.0,
+                "p95": 1.0,
+                "p99": 1.0,
+                "throughput": 1.0
+              }
+            }
+          },
+          "side": 512,
+          "state_and_work_equal": true,
+          "workers": 1
+        }
+      ],
+      "population": "Combined source first confirmation",
+      "processes": 54,
+      "registration": {
+        "cases": [
+          [
+            512,
+            4
+          ],
+          [
+            1024,
+            4
+          ],
+          [
+            512,
+            1
+          ]
+        ],
+        "maximum_p99_ratio": 1.1,
+        "measured_ticks": 128,
+        "median_floor": 0.95,
+        "observations_removed": 0,
+        "order": "three rotating source positions; reverse every three repeats",
+        "repeats_per_role": 6,
+        "seed": 807,
+        "statistic": "ratio of medians of per-process percentiles",
+        "warmup_ticks": 32
+      },
+      "report_sha256": "16b41e8597ff2d72da192552d353a6208b91638e415e13157b8c43f5631c18a8",
+      "selection_or_outcome": "FAIL"
+    },
+    {
+      "candidate_source": "1f472d37cadedcbca972b269e0dcfb2adf2256ef",
+      "groups": [
+        {
+          "development95pct_met": true,
+          "original_elapsed_ms": {
+            "candidate": [
+              2057.9,
+              2074.2,
+              1900.65,
+              5979.47
+            ],
+            "control": [
+              3006.42,
+              2253.95,
+              4632.49,
+              3975.75
+            ]
+          },
+          "scenario": "dense",
+          "state_and_reported_work_equal": true,
+          "throughput_retention": 1.6897388736961834,
+          "workers": 1
+        },
+        {
+          "development95pct_met": false,
+          "original_elapsed_ms": {
+            "candidate": [
+              2579.74,
+              1769.85,
+              1243.25,
+              1006.54
+            ],
+            "control": [
+              1427.52,
+              2590.54,
+              1086.55,
+              1165.68
+            ]
+          },
+          "scenario": "dense",
+          "state_and_reported_work_equal": true,
+          "throughput_retention": 0.8606418638611396,
+          "workers": 4
+        },
+        {
+          "development95pct_met": true,
+          "original_elapsed_ms": {
+            "candidate": [
+              157.53,
+              182.64,
+              172.75,
+              191.05
+            ],
+            "control": [
+              283.97,
+              188.21,
+              177.42,
+              181.25
+            ]
+          },
+          "scenario": "sparse",
+          "state_and_reported_work_equal": true,
+          "throughput_retention": 1.039590309237739,
+          "workers": 1
+        },
+        {
+          "development95pct_met": true,
+          "original_elapsed_ms": {
+            "candidate": [
+              190.55,
+              204.32,
+              194.48,
+              197.69
+            ],
+            "control": [
+              183.08,
+              195.57,
+              199.16,
+              189.66
+            ]
+          },
+          "scenario": "sparse",
+          "state_and_reported_work_equal": true,
+          "throughput_retention": 0.9823035928296403,
+          "workers": 4
+        }
+      ],
+      "negative_enum_guard_passed": true,
+      "outcome": "MIXED_WITH_DENSE_FOUR_WORKER_FAILURE",
+      "population": "Original dense/sparse breadth",
+      "processes": 32,
+      "world_object_identical_to_measured_source": true
+    },
+    {
+      "groups": {
+        "tick_observer": {
+          "literal_equal": true,
+          "state_and_reported_work_equal": true,
+          "summary": {
+            "combined": {
+              "child_cpu_seconds": 3.472820000000005,
+              "cold_settled": {
+                "cold": {
+                  "native_ns": 243590960.0,
+                  "observed_workers": 4.0,
+                  "p50_ns": 7492362.75,
+                  "p99_ns": 10499931.5
+                },
+                "settled": {
+                  "native_ns": 819037460.0,
+                  "observed_workers": 4.0,
+                  "p50_ns": 7676971.25,
+                  "p99_ns": 27077214.0
+                }
+              },
+              "native_retention_vs_frozen": 1.1497414868127913,
+              "native_seconds": 1.070545,
+              "native_seconds_all": [
+                1.0078,
+                1.54635,
+                1.37945,
+                0.96694,
+                0.9519500000000001,
+                1.13329
+              ],
+              "whole_child_cpu_retention_vs_frozen": 1.0082800145126984
+            },
+            "frozen": {
+              "child_cpu_seconds": 3.5015749999999946,
+              "cold_settled": {
+                "cold": {
+                  "native_ns": 281853133.5,
+                  "observed_workers": 4.0,
+                  "p50_ns": 8751074.0,
+                  "p99_ns": 11614713.5
+                },
+                "settled": {
+                  "native_ns": 978195997.5,
+                  "observed_workers": 4.0,
+                  "p50_ns": 9016200.5,
+                  "p99_ns": 23234467.5
+                }
+              },
+              "native_retention_vs_frozen": 1.0,
+              "native_seconds": 1.2308499999999998,
+              "native_seconds_all": [
+                1.44496,
+                0.99226,
+                1.19637,
+                1.13846,
+                1.28753,
+                1.2653299999999998
+              ],
+              "whole_child_cpu_retention_vs_frozen": 1.0
+            },
+            "ordinary": {
+              "child_cpu_seconds": 3.4619795,
+              "cold_settled": {
+                "cold": {
+                  "native_ns": 284509356.0,
+                  "observed_workers": 4.0,
+                  "p50_ns": 8822912.5,
+                  "p99_ns": 12488407.0
+                },
+                "settled": {
+                  "native_ns": 961514435.0,
+                  "observed_workers": 4.0,
+                  "p50_ns": 8739894.25,
+                  "p99_ns": 20553200.5
+                }
+              },
+              "native_retention_vs_frozen": 0.9827773430638284,
+              "native_seconds": 1.2524199999999999,
+              "native_seconds_all": [
+                0.98798,
+                1.26727,
+                1.53688,
+                1.35055,
+                1.2375699999999998,
+                0.99827
+              ],
+              "whole_child_cpu_retention_vs_frozen": 1.0114372427681892
+            }
+          },
+          "tick_work_equal": true
+        },
+        "unchanged": {
+          "state_and_reported_work_equal": true,
+          "summary": {
+            "combined": {
+              "child_cpu_seconds": 3.315102499999994,
+              "native_retention_vs_frozen": 1.0619280489440504,
+              "native_seconds": 0.9692700000000001,
+              "native_seconds_all": [
+                0.96325,
+                0.96339,
+                1.23252,
+                0.9875,
+                0.9662000000000001,
+                0.9718,
+                1.0699400000000001,
+                1.04086,
+                0.96674,
+                0.94973,
+                0.96068,
+                1.01032
+              ],
+              "whole_child_cpu_retention_vs_frozen": 1.0390594257643657
+            },
+            "frozen": {
+              "child_cpu_seconds": 3.444588500000007,
+              "native_retention_vs_frozen": 1.0,
+              "native_seconds": 1.0292949999999998,
+              "native_seconds_all": [
+                1.0775899999999998,
+                1.10017,
+                1.26173,
+                0.9992000000000001,
+                1.02176,
+                1.03683,
+                1.95781,
+                1.20529,
+                0.9879199999999999,
+                1.00248,
+                1.01209,
+                1.00743
+              ],
+              "whole_child_cpu_retention_vs_frozen": 1.0
+            },
+            "ordinary": {
+              "child_cpu_seconds": 3.3228225000000036,
+              "native_retention_vs_frozen": 1.0600196701389781,
+              "native_seconds": 0.971015,
+              "native_seconds_all": [
+                0.96848,
+                1.01226,
+                0.9735499999999999,
+                0.93679,
+                0.96084,
+                1.07012,
+                1.05968,
+                1.31508,
+                0.96458,
+                0.95341,
+                0.94517,
+                2.09298
+              ],
+              "whole_child_cpu_retention_vs_frozen": 1.0366453519560566
+            }
+          }
+        }
+      },
+      "literal_byte_verification": {
+        "full_literal_byte_equality": true,
+        "literal_bytes_each": 3947592,
+        "original_payloads": 18,
+        "original_report_sha256": "27f98ee56e2830f469c223ab32d9d0b6c3f0a32c94b0455fa6b6686a8bd939b2",
+        "original_sha256": "bc3485ed4b83416eafce86ad77b1842a8cc4a0b595075ee14a31c6ed2f6e7291",
+        "status": "passed"
+      },
+      "outcome": "NO_SUSTAINED_ADDED_CPU_COST_IDENTIFIED; ORIGINAL_ADVERSE_RETAINED",
+      "population": "Registered dense CPU/wall discrimination",
+      "processes": 54,
+      "refs": {
+        "combined": "34d3e50a4cd9262e685cbab2860da9289bd42cdd",
+        "frozen": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "ordinary": "1f472d37cadedcbca972b269e0dcfb2adf2256ef"
+      }
+    },
+    {
+      "cpu_context": {
+        "/proc/pressure/cpu": {
+          "available": false,
+          "errno": 2
+        },
+        "/proc/self/cgroup": "0::/\n",
+        "/sys/fs/cgroup/cpu.max": {
+          "available": false,
+          "errno": 2
+        },
+        "/sys/fs/cgroup/cpu.pressure": {
+          "available": false,
+          "errno": 2
+        },
+        "/sys/fs/cgroup/cpu.stat": {
+          "available": false,
+          "errno": 2
+        },
+        "/sys/fs/cgroup/cpu/cpu.cfs_period_us": {
+          "available": false,
+          "errno": 2
+        },
+        "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": {
+          "available": false,
+          "errno": 2
+        }
+      },
+      "groups": [
+        {
+          "side": 512,
+          "state_and_work_equal": true,
+          "summary": {
+            "baseline": {
+              "child_cpu_retention_vs_ordinary": 0.9797887730524266,
+              "child_cpu_seconds": 3.4762609999999996,
+              "involuntary_context_switches": 260.5,
+              "major_faults": 0.0,
+              "median_tick_ms": 6.139044,
+              "minor_faults": 12296.5,
+              "p95_tick_ms": 8.265615,
+              "p99_tick_ms": 14.045951500000001,
+              "p99_vs_baseline": 1.0,
+              "throughput_vs_baseline": 1.0,
+              "ticks_per_second": 155.10323289849998,
+              "voluntary_context_switches": 3227.5
+            },
+            "combined": {
+              "child_cpu_retention_vs_ordinary": 1.007432100777475,
+              "child_cpu_seconds": 3.3808745000000058,
+              "involuntary_context_switches": 233.0,
+              "major_faults": 0.0,
+              "median_tick_ms": 6.03232,
+              "minor_faults": 12305.5,
+              "p95_tick_ms": 7.216554,
+              "p99_tick_ms": 8.7339185,
+              "p99_vs_baseline": 0.62181038429472,
+              "throughput_vs_baseline": 1.030414082619974,
+              "ticks_per_second": 159.8205554385,
+              "voluntary_context_switches": 3227.0
+            },
+            "frozen": {
+              "child_cpu_retention_vs_ordinary": 0.96146261377138,
+              "child_cpu_seconds": 3.5425209999999985,
+              "involuntary_context_switches": 242.0,
+              "major_faults": 0.0,
+              "median_tick_ms": 6.2292205,
+              "minor_faults": 12308.5,
+              "p95_tick_ms": 7.7824185,
+              "p99_tick_ms": 10.8571365,
+              "p99_vs_baseline": 0.7729726604851226,
+              "throughput_vs_baseline": 0.9952079285736979,
+              "ticks_per_second": 154.359967128,
+              "voluntary_context_switches": 3234.0
+            },
+            "ordinary": {
+              "child_cpu_retention_vs_ordinary": 1.0,
+              "child_cpu_seconds": 3.4060015000000012,
+              "involuntary_context_switches": 237.5,
+              "major_faults": 0.0,
+              "median_tick_ms": 6.102299,
+              "minor_faults": 12313.0,
+              "p95_tick_ms": 7.6640645,
+              "p99_tick_ms": 12.3828765,
+              "p99_vs_baseline": 0.8815975549965411,
+              "throughput_vs_baseline": 1.0184445211040323,
+              "ticks_per_second": 157.964037751,
+              "voluntary_context_switches": 3225.0
+            }
+          },
+          "workers": 4
+        },
+        {
+          "side": 512,
+          "state_and_work_equal": true,
+          "summary": {
+            "baseline": {
+              "child_cpu_retention_vs_ordinary": 1.0160799879199316,
+              "child_cpu_seconds": 2.0496595000000135,
+              "involuntary_context_switches": 34.5,
+              "major_faults": 0.0,
+              "median_tick_ms": 12.6002745,
+              "minor_faults": 12266.5,
+              "p95_tick_ms": 16.0935075,
+              "p99_tick_ms": 19.5425535,
+              "p99_vs_baseline": 1.0,
+              "throughput_vs_baseline": 1.0,
+              "ticks_per_second": 76.793563915,
+              "voluntary_context_switches": 1.0
+            },
+            "combined": {
+              "child_cpu_retention_vs_ordinary": 1.0140480916404089,
+              "child_cpu_seconds": 2.053766499999985,
+              "involuntary_context_switches": 37.5,
+              "major_faults": 0.0,
+              "median_tick_ms": 12.435771500000001,
+              "minor_faults": 12275.0,
+              "p95_tick_ms": 16.0847895,
+              "p99_tick_ms": 22.7921005,
+              "p99_vs_baseline": 1.1662805733140247,
+              "throughput_vs_baseline": 0.9971759475424263,
+              "ticks_per_second": 76.5766948621,
+              "voluntary_context_switches": 1.0
+            },
+            "frozen": {
+              "child_cpu_retention_vs_ordinary": 1.0098849160109389,
+              "child_cpu_seconds": 2.0622330000000004,
+              "involuntary_context_switches": 40.5,
+              "major_faults": 0.0,
+              "median_tick_ms": 12.659953,
+              "minor_faults": 12276.5,
+              "p95_tick_ms": 16.581844500000003,
+              "p99_tick_ms": 21.731896,
+              "p99_vs_baseline": 1.1120295001367144,
+              "throughput_vs_baseline": 0.9886854655070869,
+              "ticks_per_second": 75.92468048725,
+              "voluntary_context_switches": 1.0
+            },
+            "ordinary": {
+              "child_cpu_retention_vs_ordinary": 1.0,
+              "child_cpu_seconds": 2.0826179999999868,
+              "involuntary_context_switches": 28.5,
+              "major_faults": 0.0,
+              "median_tick_ms": 12.634060999999999,
+              "minor_faults": 12277.0,
+              "p95_tick_ms": 17.509916,
+              "p99_tick_ms": 21.511049,
+              "p99_vs_baseline": 1.1007286739678108,
+              "throughput_vs_baseline": 0.9961067524847405,
+              "ticks_per_second": 76.4945875631,
+              "voluntary_context_switches": 1.0
+            }
+          },
+          "workers": 1
+        }
+      ],
+      "outcome": "MIXED_WITH_RETAINED_SINGLE_WORKER_TAIL_FAILURE",
+      "population": "Registered original-liquid four-source CPU/wall discrimination",
+      "processes": 64,
+      "registration": {
+        "cases": [
+          [
+            512,
+            4
+          ],
+          [
+            512,
+            1
+          ]
+        ],
+        "cpu_scope": "whole-child CPU includes setup/warmup/teardown; native intervals remain separate",
+        "native_ticks": 128,
+        "observations_removed": 0,
+        "order": "four rotating source positions, reverse after four repeats",
+        "repeats_per_role": 8,
+        "seed": 807,
+        "warmup_ticks": 32
+      }
+    }
+  ],
+  "schema": "cybersand.material-closure-004.ordinary-selection.v1",
+  "selection": "RECOMMENDED_FOR_HOSTED_QUALIFICATION_WITH_RETAINED_ADVERSE_OBSERVATIONS",
+  "semantic_qualification": {
+    "cross_worker_cell_pairs": 105,
+    "cross_worker_groups": 15,
+    "cross_worker_hash_rows": 7680,
+    "forest_processes": 8,
+    "forest_qualified_comparison": true,
+    "forest_retention": {
+      "active": 1.0116086535952014,
+      "all": 1.011606049627464,
+      "rest": 0.9513404896219927,
+      "rest_epoch_wraps": 1.0014287264141666,
+      "rest_nonwrap": 0.9510617227446754
+    },
+    "forest_ticks_each": 32768,
+    "forest_work_equal": true,
+    "literal_cell_and_cyps_pairs": 420,
+    "matched_tick_work_rows": 16896,
+    "native_world_suite_renewal": "PASS; original partial-stage missing-reference invocation retained as INVALID apparatus evidence",
+    "native_world_suite_tests": 192,
+    "physical_owner_acceptance": false,
+    "source_comparisons": 33
+  }
+}

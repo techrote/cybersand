@@ -1,0 +1,4 @@
+MEGAFLORA_COLONY water-lily cells=244 stored_energy=173 aerial_width=84 aerial_height=6 roots=8 stems=0 branches=74 foliage=136 water=650250
+MEGAFLORA_COLONY hanging-epiphyte cells=444 stored_energy=165 aerial_width=40 aerial_height=58 roots=0 stems=57 branches=29 foliage=286 water=0
+MEGAFLORA_COLONY humus-fed-epiphyte cells=2774 stored_energy=3720 aerial_width=50 aerial_height=262 roots=98 stems=261 branches=53 foliage=2184 water=0
+MEGAFLORA_COLONIES PASS checks=22

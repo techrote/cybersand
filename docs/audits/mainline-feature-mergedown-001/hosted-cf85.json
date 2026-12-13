@@ -1,0 +1,1046 @@
+{
+  "schema": "cybersand-mainline-feature-hosted-development-v1",
+  "source_commit": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+  "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+  "workflow_url": "https://github.com/techrote/cybersand/actions/runs/47700488330",
+  "run_id": 47700488330,
+  "run_attempt": 1,
+  "disposition": "Experimental / Draft / HOLD",
+  "final_qualification": false,
+  "foundation_prerequisite": false,
+  "overall_status": "failed-portable-invocation",
+  "jobs": [
+    {
+      "id": 146243177296,
+      "name": "Authenticated five-source union and documentation controls",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Authenticate selected ancestry and foundation disposition",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Retain original portfolio and documentation controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": 146243476650,
+      "name": "Pinned fresh native build (linux)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set pinned build paths on the runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Recover exact existing pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Compile all actual cumulative native inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 146243476742,
+      "name": "Actual native differential (optimized)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Compile and execute retained complete authoring oracle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 146243476746,
+      "name": "Pinned fresh native build (windows)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set pinned build paths on the runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Recover exact existing pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Compile all actual cumulative native inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 146243476794,
+      "name": "Actual native differential (asan-ubsan)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Compile and execute retained complete authoring oracle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 146245749975,
+      "name": "Ten actual graphical cumulative processes (windows)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact line endings and support long paths",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify candidate and materialize actual foundation Rapier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Prepare exact foundation official Godot 4.7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Import native extension and compile cumulative scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Execute every graphical interaction witness with natural shutdown",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Retain source-bound logs, captures, observations and refusals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 146245750006,
+      "name": "Ten actual graphical cumulative processes (linux)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact line endings and support long paths",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify candidate and materialize actual foundation Rapier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Prepare exact foundation official Godot 4.7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Import native extension and compile cumulative scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Execute every graphical interaction witness with natural shutdown",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Retain source-bound logs, captures, observations and refusals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 146255249560,
+      "name": "Assemble cumulative Windows evaluator from the tested source",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact source line endings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Authenticate source-built DLL and committed Windows dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Recover pinned engine and app-local licensed dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Build and verify complete immutable evaluator",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Publish exact experimental bytes for independent execution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 146255743548,
+      "name": "Independent downloaded evaluator (short path)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact verifier source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Authenticate the original published outer archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify pristine extraction and actual ordinary plus A-F execution",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6
+        },
+        {
+          "name": "Retain complete independent execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 146255743584,
+      "name": "Independent downloaded evaluator (spaced path)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact verifier source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Authenticate the original published outer archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify pristine extraction and actual ordinary plus A-F execution",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6
+        },
+        {
+          "name": "Retain complete independent execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 146256088574,
+      "name": "Require both complete independent extraction populations",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47700488330,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16011076000,
+      "name": "mainline-feature-portable-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 103433047,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16011076000",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16011076000/zip",
+      "expired": false,
+      "created_at": "2026-12-06T21:31:57Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T21:31:57Z",
+      "digest": "sha256:815d751759da93477eb7c325c3cfa79ad71293237c7f88986a50b76e18a5e574",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16010486433,
+      "name": "mainline-feature-interactions-windows-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 16454470,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16010486433",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16010486433/zip",
+      "expired": false,
+      "created_at": "2026-12-06T21:30:28Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T21:30:28Z",
+      "digest": "sha256:0d562b3b4f51ee764ee10391c3c7f3592d393a363c2343c1d03f5c41c3cc4314",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16010308980,
+      "name": "mainline-feature-extracted-short-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 103435055,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16010308980",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16010308980/zip",
+      "expired": false,
+      "created_at": "2026-12-06T21:32:55Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T21:32:55Z",
+      "digest": "sha256:1faedeb91265157f89533023a75367644a621fe48530bff6bc2631b9cb64ee89",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16009828420,
+      "name": "mainline-feature-extracted-spaced-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 103435156,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009828420",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009828420/zip",
+      "expired": false,
+      "created_at": "2026-12-06T21:33:00Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T21:33:00Z",
+      "digest": "sha256:a3a54a1209eff33faeb29ea92674a2ff10d2dd8cd797e66ea5403e0398f39dcc",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16009621428,
+      "name": "mainline-feature-runtime-linux-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 2618881,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009621428",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009621428/zip",
+      "expired": false,
+      "created_at": "2026-12-06T21:02:02Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T21:02:02Z",
+      "digest": "sha256:73be7d63b13f13e89bf8eb6791a4692ddd70788ea8949cf50887add8daac03ba",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16009485334,
+      "name": "mainline-feature-oracle-optimized-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 633482,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009485334",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009485334/zip",
+      "expired": false,
+      "created_at": "2026-12-06T20:56:03Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T20:56:03Z",
+      "digest": "sha256:bd85a479315f1c7fd8fe1abc8ac605f0ebd769c8275780053a01b9a398d9ab05",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16009240750,
+      "name": "mainline-feature-source-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 423013,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009240750",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009240750/zip",
+      "expired": false,
+      "created_at": "2026-12-06T20:55:00Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T20:55:00Z",
+      "digest": "sha256:1857efe38db9e16d944b787a70d249fa98604c5703ad4369b17a0cfc413ea5f8",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16009178027,
+      "name": "mainline-feature-runtime-windows-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 2927686,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009178027",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009178027/zip",
+      "expired": false,
+      "created_at": "2026-12-06T21:00:07Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T21:00:07Z",
+      "digest": "sha256:d9e2495db3b0b6b91cd19954b3251eb3bf2b2552b6f96270ffbe776e6061f614",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16009079367,
+      "name": "mainline-feature-interactions-linux-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 33798711,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009079367",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16009079367/zip",
+      "expired": false,
+      "created_at": "2026-12-06T21:12:28Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T21:12:28Z",
+      "digest": "sha256:01a468784b6ab8dd3bffe8824f86d8512a7e57d5f94f54e561510a533a759691",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    },
+    {
+      "id": 16008792441,
+      "name": "mainline-feature-oracle-asan-ubsan-cf85f9e0a02474321cc60316ad3192adf31cf46f-47700488330-1",
+      "size_in_bytes": 14478365,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16008792441",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16008792441/zip",
+      "expired": false,
+      "created_at": "2026-12-06T20:57:58Z",
+      "expires_at": "2027-03-06T20:54:06Z",
+      "updated_at": "2026-12-06T20:57:58Z",
+      "digest": "sha256:fe7ee72e4983ea9fb65e0c08dbcdbdefbd693f1f5df794e987c7f40dd315cea1",
+      "workflow_run": {
+        "id": 47700488330,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/mainline-feature-mergedown-001",
+        "head_sha": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+      }
+    }
+  ],
+  "windows_application": {
+    "register_footer": {
+      "status": "passed",
+      "completed": true,
+      "processes": 10,
+      "errors": [],
+      "register": "D:\\a\\cybersand\\cybersand\\build\\mainline\\interactions\\register.json"
+    },
+    "authoring": [
+      {
+        "phase": "author",
+        "arm": "scalar",
+        "checks": 552,
+        "failures": [],
+        "completed": true,
+        "source_revision": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+        "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+        "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+        "natural_teardown_observed": true
+      },
+      {
+        "phase": "reopen",
+        "arm": "scalar",
+        "checks": 453,
+        "failures": [],
+        "completed": true,
+        "source_revision": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+        "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+        "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+        "natural_teardown_observed": true
+      },
+      {
+        "phase": "author",
+        "arm": "native-single",
+        "checks": 552,
+        "failures": [],
+        "completed": true,
+        "source_revision": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+        "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+        "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+        "natural_teardown_observed": true
+      },
+      {
+        "phase": "reopen",
+        "arm": "native-single",
+        "checks": 453,
+        "failures": [],
+        "completed": true,
+        "source_revision": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+        "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+        "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+        "natural_teardown_observed": true
+      },
+      {
+        "phase": "author",
+        "arm": "native-burst",
+        "checks": 552,
+        "failures": [],
+        "completed": true,
+        "source_revision": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+        "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+        "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+        "natural_teardown_observed": true
+      },
+      {
+        "phase": "reopen",
+        "arm": "native-burst",
+        "checks": 453,
+        "failures": [],
+        "completed": true,
+        "source_revision": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+        "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+        "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+        "natural_teardown_observed": true
+      }
+    ],
+    "water": [
+      {
+        "assertions": 213,
+        "failures": 0,
+        "witnesses": [
+          "E_inventory",
+          "B_native_water_paint",
+          "B",
+          "E_confirmation",
+          "C_native_erase",
+          "C_native_terrain",
+          "C"
+        ]
+      },
+      {
+        "assertions": 216,
+        "failures": 0,
+        "witnesses": [
+          "E_inventory",
+          "B_native_water_paint",
+          "B",
+          "E_confirmation",
+          "C_native_erase",
+          "C_native_terrain",
+          "C"
+        ]
+      },
+      {
+        "assertions": 216,
+        "failures": 0,
+        "witnesses": [
+          "E_inventory",
+          "B_native_water_paint",
+          "B",
+          "E_confirmation",
+          "C_native_erase",
+          "C_native_terrain",
+          "C"
+        ]
+      }
+    ],
+    "strata": [
+      {
+        "checks": 482,
+        "failures": [],
+        "phase": "interaction",
+        "scene": "mainline-feature-strata-controls"
+      }
+    ],
+    "scope_limit": "Historical protocol did not yet verify primary --workbench Water defaults or a changed saved Water policy; later corrective source requires renewal."
+  },
+  "native": {
+    "linux": {
+      "sha256": "c4fb5517ec2ab5daa26a0dcf6edeefe0ca89d0578e10eeea535dc3dafdc52ad4",
+      "bytes": 6716320,
+      "compiler": "pinned GCC 13.3"
+    },
+    "windows": {
+      "sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+      "bytes": 7884288,
+      "compiler": "pinned LLVM-MinGW 23.1 UCRT"
+    },
+    "optimized": {
+      "assertions": 1179971,
+      "comparisons": 4,
+      "samples_per_arm": 6
+    },
+    "asan_ubsan": {
+      "assertions": 1179205,
+      "oracle_only": true,
+      "detect_leaks": 1,
+      "halt_on_error": 1,
+      "status": "passed"
+    }
+  },
+  "portable": {
+    "status": "assembled-not-execution-qualified",
+    "artifact_id": 16011076000,
+    "outer_sha256": "815d751759da93477eb7c325c3cfa79ad71293237c7f88986a50b76e18a5e574",
+    "inner_sha256": "0fef7fa862ed9e1ecb52c0bba5c457f5c43ab9503e1d72eb7f82b694681d519b",
+    "manifest_sha256": "3d1f65ea131132ffbf1cf75a6dc3e4bce654acccb391eaa484129a02b05ce0eb",
+    "immutable_files": 2766,
+    "ordinary_launches_passed": 0,
+    "extracted_interaction_processes_run": 0,
+    "short": "failed before Godot startup",
+    "spaced": "failed before Godot startup",
+    "reducer": "skipped; not counted as passed",
+    "actual_error": "The network path was not found.",
+    "timeout": false,
+    "causal_status": "Double-wrapped CMD command passed as Python argv list; invocation correction pending actual Windows renewal."
+  },
+  "limitations": [
+    "Corrected foundation not yet accepted on main; final-source campaigns remain required.",
+    "Hosted rendering is not physical Windows 11/Ryzen 5600X/TITAN RTX acceptance.",
+    "Later source/runtime modifications require affected qualification.",
+    "No Draft-skipped workflow is counted as passed."
+  ]
+}

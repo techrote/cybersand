@@ -1,0 +1,293 @@
+{
+  "scope": "development observation, shared cloud host; exact observer columns are checked separately from timings",
+  "cases": {
+    "botanical-forest-512x512": {
+      "nontiming_tick_columns_identical": true,
+      "snapshot_jsonl_bytes_identical": true,
+      "snapshot_sha256": "9520e8823a6050143ee59d23437c9ca371bf7b3c0adac6e921ee98a16c66ca2a",
+      "variants": {
+        "a3a": [
+          {
+            "order": 0,
+            "native": {
+              "count": 32768,
+              "seconds": 67.984713018,
+              "p50_ms": 0.001382,
+              "p95_ms": 10.181319,
+              "p99_ms": 14.558698,
+              "maximum_ms": 55.155909
+            },
+            "active": {
+              "count": 9005,
+              "seconds": 67.884334853,
+              "p50_ms": 7.383057,
+              "p95_ms": 13.886846,
+              "p99_ms": 19.711058,
+              "maximum_ms": 55.155909
+            },
+            "rest": {
+              "count": 23763,
+              "seconds": 0.10037816499999999,
+              "p50_ms": 0.001242,
+              "p95_ms": 0.001492,
+              "p99_ms": 0.004697,
+              "maximum_ms": 16.76961
+            },
+            "process_cpu_seconds": 68.336415,
+            "completed_window": true,
+            "final_hash": "611de37796636853",
+            "final_flora": 47847,
+            "visited_cells": 226780225
+          },
+          {
+            "order": 3,
+            "native": {
+              "count": 32768,
+              "seconds": 70.463164303,
+              "p50_ms": 0.001452,
+              "p95_ms": 10.637553,
+              "p99_ms": 14.508767,
+              "maximum_ms": 84.91689
+            },
+            "active": {
+              "count": 9005,
+              "seconds": 70.41702876400001,
+              "p50_ms": 7.196634,
+              "p95_ms": 14.187708,
+              "p99_ms": 19.231496,
+              "maximum_ms": 84.91689
+            },
+            "rest": {
+              "count": 23763,
+              "seconds": 0.046135539,
+              "p50_ms": 0.001433,
+              "p95_ms": 0.001493,
+              "p99_ms": 0.001692,
+              "maximum_ms": 0.725519
+            },
+            "process_cpu_seconds": 70.60317999999998,
+            "completed_window": true,
+            "final_hash": "611de37796636853",
+            "final_flora": 47847,
+            "visited_cells": 226780225
+          }
+        ],
+        "a4": [
+          {
+            "order": 1,
+            "native": {
+              "count": 32768,
+              "seconds": 69.042697902,
+              "p50_ms": 0.000742,
+              "p95_ms": 10.635069,
+              "p99_ms": 14.257635,
+              "maximum_ms": 81.154392
+            },
+            "active": {
+              "count": 9005,
+              "seconds": 69.015960783,
+              "p50_ms": 7.579466,
+              "p95_ms": 13.710438,
+              "p99_ms": 21.730583,
+              "maximum_ms": 81.154392
+            },
+            "rest": {
+              "count": 23763,
+              "seconds": 0.026737119,
+              "p50_ms": 0.000741,
+              "p95_ms": 0.000801,
+              "p99_ms": 0.001342,
+              "maximum_ms": 0.225392
+            },
+            "process_cpu_seconds": 69.15874500000001,
+            "completed_window": true,
+            "final_hash": "611de37796636853",
+            "final_flora": 47847,
+            "visited_cells": 226780225
+          },
+          {
+            "order": 2,
+            "native": {
+              "count": 32768,
+              "seconds": 70.018489905,
+              "p50_ms": 0.000741,
+              "p95_ms": 10.415105,
+              "p99_ms": 14.801114,
+              "maximum_ms": 72.738258
+            },
+            "active": {
+              "count": 9005,
+              "seconds": 69.989056334,
+              "p50_ms": 7.558986,
+              "p95_ms": 14.304218,
+              "p99_ms": 20.807064,
+              "maximum_ms": 72.738258
+            },
+            "rest": {
+              "count": 23763,
+              "seconds": 0.029433571000000002,
+              "p50_ms": 0.000741,
+              "p95_ms": 0.000751,
+              "p99_ms": 0.001462,
+              "maximum_ms": 0.375303
+            },
+            "process_cpu_seconds": 70.18162300000002,
+            "completed_window": true,
+            "final_hash": "611de37796636853",
+            "final_flora": 47847,
+            "visited_cells": 226780225
+          }
+        ]
+      },
+      "mean_active_seconds": {
+        "a3a": 69.1506818085,
+        "a4": 69.5025085585
+      },
+      "active_speed_ratio_first_to_second": 0.9949379273166252
+    },
+    "botanical-fungal-512x512": {
+      "nontiming_tick_columns_identical": true,
+      "snapshot_jsonl_bytes_identical": true,
+      "snapshot_sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af",
+      "variants": {
+        "a3a": [
+          {
+            "order": 0,
+            "native": {
+              "count": 8192,
+              "seconds": 1.9752635600000001,
+              "p50_ms": 0.000671,
+              "p95_ms": 1.335087,
+              "p99_ms": 1.755055,
+              "maximum_ms": 6.834127
+            },
+            "active": {
+              "count": 1669,
+              "seconds": 1.9686503709999998,
+              "p50_ms": 1.161861,
+              "p95_ms": 1.747754,
+              "p99_ms": 2.00286,
+              "maximum_ms": 6.834127
+            },
+            "rest": {
+              "count": 6523,
+              "seconds": 0.006613189,
+              "p50_ms": 0.000671,
+              "p95_ms": 0.000681,
+              "p99_ms": 0.000781,
+              "maximum_ms": 0.155529
+            },
+            "process_cpu_seconds": 2.170459,
+            "completed_window": true,
+            "final_hash": "a0162a6ae863851d",
+            "final_flora": 8323,
+            "visited_cells": 8614610
+          },
+          {
+            "order": 3,
+            "native": {
+              "count": 8192,
+              "seconds": 2.038894041,
+              "p50_ms": 0.000681,
+              "p95_ms": 1.363298,
+              "p99_ms": 2.346807,
+              "maximum_ms": 7.151805
+            },
+            "active": {
+              "count": 1669,
+              "seconds": 2.027561238,
+              "p50_ms": 1.062044,
+              "p95_ms": 2.343251,
+              "p99_ms": 2.536697,
+              "maximum_ms": 7.151805
+            },
+            "rest": {
+              "count": 6523,
+              "seconds": 0.011332803,
+              "p50_ms": 0.000681,
+              "p95_ms": 0.001302,
+              "p99_ms": 0.001592,
+              "maximum_ms": 2.739901
+            },
+            "process_cpu_seconds": 2.1497379999999997,
+            "completed_window": true,
+            "final_hash": "a0162a6ae863851d",
+            "final_flora": 8323,
+            "visited_cells": 8614610
+          }
+        ],
+        "a4": [
+          {
+            "order": 1,
+            "native": {
+              "count": 8192,
+              "seconds": 1.695463324,
+              "p50_ms": 0.000671,
+              "p95_ms": 1.225285,
+              "p99_ms": 1.404349,
+              "maximum_ms": 6.234995
+            },
+            "active": {
+              "count": 1669,
+              "seconds": 1.6889773190000001,
+              "p50_ms": 0.953445,
+              "p95_ms": 1.401805,
+              "p99_ms": 2.17218,
+              "maximum_ms": 6.234995
+            },
+            "rest": {
+              "count": 6523,
+              "seconds": 0.006486005,
+              "p50_ms": 0.000671,
+              "p95_ms": 0.000681,
+              "p99_ms": 0.000791,
+              "maximum_ms": 0.124002
+            },
+            "process_cpu_seconds": 1.8063309999999997,
+            "completed_window": true,
+            "final_hash": "a0162a6ae863851d",
+            "final_flora": 8323,
+            "visited_cells": 8614610
+          },
+          {
+            "order": 2,
+            "native": {
+              "count": 8192,
+              "seconds": 1.8527011150000001,
+              "p50_ms": 0.000681,
+              "p95_ms": 1.286525,
+              "p99_ms": 1.445029,
+              "maximum_ms": 15.658303
+            },
+            "active": {
+              "count": 1669,
+              "seconds": 1.845731097,
+              "p50_ms": 1.048064,
+              "p95_ms": 1.442225,
+              "p99_ms": 2.541199,
+              "maximum_ms": 15.658303
+            },
+            "rest": {
+              "count": 6523,
+              "seconds": 0.006970018,
+              "p50_ms": 0.000681,
+              "p95_ms": 0.000691,
+              "p99_ms": 0.001492,
+              "maximum_ms": 0.125956
+            },
+            "process_cpu_seconds": 1.9855190000000003,
+            "completed_window": true,
+            "final_hash": "a0162a6ae863851d",
+            "final_flora": 8323,
+            "visited_cells": 8614610
+          }
+        ]
+      },
+      "mean_active_seconds": {
+        "a3a": 1.9981058045,
+        "a4": 1.767354208
+      },
+      "active_speed_ratio_first_to_second": 1.1305632993406152
+    }
+  }
+}

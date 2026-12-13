@@ -1,0 +1,64 @@
+{
+  "schema": "cybersand.material-closure.raw-evidence-archive.v1",
+  "archive": "raw-evidence.zip",
+  "archive_bytes": 1555770,
+  "archive_sha256": "8b84e430589f7d9cc00bd2a3ece11f4cda408a9bfea0f91288e4c276930ce8a4",
+  "members": [
+    {
+      "path": "documentation.log",
+      "bytes": 470,
+      "sha256": "7cb008ef29115d2e26cff0644b432be71421e4dccf98740d0d7968d669a364a4"
+    },
+    {
+      "path": "historical-integrity.log",
+      "bytes": 308,
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 3255,
+      "sha256": "05badfd94d44266ebbb79d4b9f67cf4f0b144330f19d6d2f9765b92d887f1077"
+    },
+    {
+      "path": "retrieval-challenges.contexts.md",
+      "bytes": 2516522,
+      "sha256": "510bcd3899c6dd5498667902398794e7683608b3e85d0e6212d25c67a3ed1056"
+    },
+    {
+      "path": "retrieval-challenges.json",
+      "bytes": 2907348,
+      "sha256": "3139e12c19ae9969b03d33555b79c00559231ed8fdc56f817d535ec2689c54a2"
+    },
+    {
+      "path": "retrieval-challenges.log",
+      "bytes": 26338,
+      "sha256": "e1ae8dcc8a18776fcf08029dbd15988d4037b1f5a198a9bcdc26fedd26f22970"
+    },
+    {
+      "path": "retrieval-frozen.contexts.md",
+      "bytes": 367778,
+      "sha256": "09e5c5f7ad37bb5177368d1edbdf85d0fa25321d6e52962495ec22bbcf1b32e3"
+    },
+    {
+      "path": "retrieval-frozen.json",
+      "bytes": 478140,
+      "sha256": "a6fb99b39a7d95de618695677ed4f28ca5ae482cc41f98877e7d35470d289ff2"
+    },
+    {
+      "path": "retrieval-frozen.log",
+      "bytes": 4582,
+      "sha256": "7c997cf2d50d77dcebf431f52b716b6f2a96003111267d1fa392f83ce6e04eec"
+    }
+  ],
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "raw_files_preserved": true,
+  "source_mutated": false,
+  "parts": [
+    {
+      "file": "raw-evidence.zip.part001",
+      "bytes": 1555770,
+      "sha256": "8b84e430589f7d9cc00bd2a3ece11f4cda408a9bfea0f91288e4c276930ce8a4"
+    }
+  ],
+  "reconstruction": "Copy the single part byte-for-byte to raw-evidence.zip, then verify archive_sha256 and every declared raw member."
+}

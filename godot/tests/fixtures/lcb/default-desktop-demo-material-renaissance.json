@@ -1,0 +1,209 @@
+{
+  "catalogue_digest": "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d",
+  "cohorts": [
+    {
+      "coherence_ticks": 12,
+      "components": {
+        "backend": "1",
+        "catalogue_digest": "none",
+        "diagnostic_physics": "0:-1",
+        "execution": "window:nolod:adhesion",
+        "interaction_policy": "8:9:30",
+        "native_binary_sha256": "none",
+        "normalization_receipt": "none",
+        "physical_state_hash_version": "2",
+        "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+        "scheduler": "128:32:64:2:3",
+        "seed": "none",
+        "setup_hash": "none",
+        "simulation_region": "0:0:320:180",
+        "source_revision": "none",
+        "transport_profile": "baseline",
+        "water_policy": "1:8:12:0",
+        "workers": "1"
+      },
+      "continuation_transport_words": 0,
+      "mass_bits": 8,
+      "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+      "physical_continuation_bytes": [
+        6312100,
+        6312132,
+        6312132,
+        6312132,
+        6312132
+      ],
+      "physical_continuation_sha256": [
+        "dd95d1c4475bd763d4218b996cbc18122ac038c274339bbed1486d16f2a166e0",
+        "c87690ed644408a4d662c4931c40eed827faf7718f423e9e94080a4ba7714a09",
+        "bbd8ea1f2f6f49957149fa13f20265cbb5613fad409a568e7dd5f39a812fcd73",
+        "23fa611d0bb5ff9dfa481fe21b2397070d1431e648b3f0d738fe8bab1c812459",
+        "569074fad7386a142f3fccecb6737f61c55a6ad24874cebfb309ae125c1b3de2"
+      ],
+      "physical_hash": "f5106657ceadb925",
+      "profile": -1,
+      "ticks": [
+        "11c45b0785ccab54",
+        "5e077e6cb610481a",
+        "357cdda7a1811afd",
+        "91f188a758235690"
+      ]
+    },
+    {
+      "coherence_ticks": 0,
+      "components": {
+        "backend": "1",
+        "catalogue_digest": "none",
+        "diagnostic_physics": "0:-1",
+        "execution": "window:nolod:adhesion",
+        "interaction_policy": "8:9:30",
+        "native_binary_sha256": "none",
+        "normalization_receipt": "none",
+        "physical_state_hash_version": "2",
+        "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+        "scheduler": "128:32:64:2:3",
+        "seed": "none",
+        "setup_hash": "none",
+        "simulation_region": "0:0:320:180",
+        "source_revision": "none",
+        "transport_profile": "08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee",
+        "water_policy": "1:3:0:0",
+        "workers": "1"
+      },
+      "continuation_transport_words": 39529,
+      "mass_bits": 3,
+      "payload_sha256": "e71ea9846802abdab6d8d2c21acbe10bb1554af7ebb43da907b0f541ef7ae69c",
+      "physical_continuation_bytes": [
+        6470216,
+        6470248,
+        6470248,
+        6470248,
+        6470248
+      ],
+      "physical_continuation_sha256": [
+        "8d7487be64dc72a1e3059eb29913a23c1ff23aec3e30947a3ee80469c72d0f54",
+        "ebe66fc7d8b0c463eb036af03cfa4b0c7a17e4eb72ed308ab51f3898210812f7",
+        "138b02f1cc7ae9ce6a8227bdb70fac2ab7fa8290f00bf4ed57394bb6098bf325",
+        "cd7760dba4c7812406724b6ce0f70adf47699d06edc7ea1c1e2b355c580a1853",
+        "11422783430496c401d40ebf1988a7ebf52156f478b3c25dd62140256b657594"
+      ],
+      "physical_hash": "593504587e7a53df",
+      "profile": 1,
+      "ticks": [
+        "3e9501ff554fd8c8",
+        "a26c71e0265a7274",
+        "ff93c1f58b1d13c1",
+        "cb0c34798396b362"
+      ]
+    },
+    {
+      "coherence_ticks": 5,
+      "components": {
+        "backend": "1",
+        "catalogue_digest": "none",
+        "diagnostic_physics": "0:-1",
+        "execution": "window:nolod:adhesion",
+        "interaction_policy": "8:9:30",
+        "native_binary_sha256": "none",
+        "normalization_receipt": "none",
+        "physical_state_hash_version": "2",
+        "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+        "scheduler": "128:32:64:2:3",
+        "seed": "none",
+        "setup_hash": "none",
+        "simulation_region": "0:0:320:180",
+        "source_revision": "none",
+        "transport_profile": "89eb9b9ac12349de69d9c58e540610037e4b6410c1da7dc2fe3ef90593143fb4",
+        "water_policy": "1:5:5:0",
+        "workers": "1"
+      },
+      "continuation_transport_words": 39529,
+      "mass_bits": 5,
+      "payload_sha256": "9df80800044454fb3d8d030207aa2184bc3264f4105849e6fc04cb889ccbdcdd",
+      "physical_continuation_bytes": [
+        6470216,
+        6470248,
+        6470248,
+        6470248,
+        6470248
+      ],
+      "physical_continuation_sha256": [
+        "ec944c8e129d0b7b44888e3c189d954b9825cd7bd0bdbd643dcfeb74162a09d5",
+        "0da1a81638691c161a0c6bfcf46030c05048cc94e53b24cfd3eb39bb2531d5fc",
+        "b0954a2b2d4c49edffe7dcbaa844ccfee38e641c0dfe83c7cfcb9756f020975d",
+        "55de60aa8804507f8c7920908837236ce0594ff9497ee165104deedd65a7938d",
+        "ff1056636416f95731940cac65c2cd5877d9a5bb87f3b18f047afcd9a8d17f11"
+      ],
+      "physical_hash": "0e83303299710bc9",
+      "profile": 0,
+      "ticks": [
+        "ba65d8dc64b0dcd5",
+        "4ebe86b35e4a0ddd",
+        "e6809d1f823bcc87",
+        "eb66b8d540155c52"
+      ]
+    },
+    {
+      "coherence_ticks": 12,
+      "components": {
+        "backend": "1",
+        "catalogue_digest": "none",
+        "diagnostic_physics": "0:-1",
+        "execution": "window:nolod:adhesion",
+        "interaction_policy": "8:9:30",
+        "native_binary_sha256": "none",
+        "normalization_receipt": "none",
+        "physical_state_hash_version": "2",
+        "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+        "scheduler": "128:32:64:2:3",
+        "seed": "none",
+        "setup_hash": "none",
+        "simulation_region": "0:0:320:180",
+        "source_revision": "none",
+        "transport_profile": "08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee",
+        "water_policy": "1:8:12:0",
+        "workers": "1"
+      },
+      "continuation_transport_words": 39529,
+      "mass_bits": 8,
+      "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+      "physical_continuation_bytes": [
+        6470216,
+        6470248,
+        6470248,
+        6470248,
+        6470248
+      ],
+      "physical_continuation_sha256": [
+        "d684b2f226bb9d7fc9ce299871c1588781a0b95143916fe296b87458677e115a",
+        "db7acb7e652a11bf29f2babea6415c133f4ea9fbf2655c61073039be4e6d96bc",
+        "82cc5992b2efe6208e187183345e0440c500cb715b6732050700810df82fb6fb",
+        "d67b634bdac93f91a89a092d1f496a9cea617392fd3e52e687e8de8242782671",
+        "09f431f634181046fbbda442f59097382fb6e7a4c5088cad358cc2678d6070cc"
+      ],
+      "physical_hash": "3972563877397e3d",
+      "profile": 1,
+      "ticks": [
+        "996a9c495c03d130",
+        "9cc0534a3cdcbcd6",
+        "71b9fc0cf88071ed",
+        "7a3317885ea0f428"
+      ]
+    }
+  ],
+  "continuation_contract": "All CYPS2 bytes except independently validated liquid-policy count/envelope and verified full-state SHA256 footer; transport and all native physical state retained.",
+  "legacy_fixture": "default-desktop-demo-legacy.json",
+  "legacy_fixture_sha256": "c557604e68790f289633b6b8a0d496ed5d5a084f451f2ca1143528da595dcb4d",
+  "namespace": {
+    "capability_matrix_digest": "c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92",
+    "physical_state_hash_version": 2,
+    "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8"
+  },
+  "original_control_runtime_sha256": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+  "original_control_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52 authenticated native-candidate.json; reproduces all20 preexisting Water/IN raw hashes",
+  "original_control_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+  "runtime_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+  "schema": "cybersand-default-demo-material-renaissance-v1",
+  "scope": "Four exact default native recipe controls in Water-IN capability namespace. Old fixture unchanged; all initial/full-CYSD and four per-tick tuple hashes and clocks match old DLL. No browser/publication claim.",
+  "source": "625f3d9fdc9421049db720d60a33baa0157efcfd cumulative native inputs; paired full continuation controls",
+  "water_in_fixture_sha256": "414daaabb8a193d325e4ab19533fabf29dd28fd2c76643e33b05ec622f7ab4c7"
+}

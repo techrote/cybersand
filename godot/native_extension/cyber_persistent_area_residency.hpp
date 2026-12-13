@@ -145,7 +145,7 @@ inline void CyberDemoBridge::resident_install(CyberNativeCellWorld& adapter,
     adapter.last_horizontal_buffer_=adapter.last_vertical_buffer_=0;
     adapter.worker_threads_=adapter.world_->config().worker_threads;
     adapter.default_demo_recipe_active_=false;
-    adapter.current_bodies_={}; adapter.previous_bodies_={}; adapter.clear_observations();
+    adapter.reset_body_states(); adapter.clear_observations();
     adapter.raster_indices_.clear(); adapter.last_stats_={};
     adapter.spray_tick_={}; adapter.spray_total_={}; adapter.spray_budget_used_.fill(0); adapter.spray_jet_phase_=0;
     adapter.simulation_time_ms_=0; adapter.tick_failure_count_=0; adapter.last_tick_error_=String();

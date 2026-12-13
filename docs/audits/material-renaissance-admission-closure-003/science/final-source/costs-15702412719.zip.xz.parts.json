@@ -1,0 +1,29 @@
+{
+  "compressed_bytes": 13444216,
+  "compressed_sha256": "aa861903eb10bf1ddc28715d63d64fad05cbafa0e8717690c88f37e75da7348d",
+  "original_archive_bytes": 14638771,
+  "original_archive_sha256": "9f7f93e340fe694dfa7752dfbe2506d3b0826feca3d319c53a0eca16abff3965",
+  "parts": [
+    {
+      "bytes": 4194304,
+      "path": "costs-15702412719.zip.xz.part-0001",
+      "sha256": "7b0b9cae07fbfffedbc9df7856ee71b5db6f7eb1ed2335c77a9a5f727cb61e9a"
+    },
+    {
+      "bytes": 4194304,
+      "path": "costs-15702412719.zip.xz.part-0002",
+      "sha256": "1caa309e00d9abaa06e666f61e86ff33d098991cbad5aec46bf020a01fdde20e"
+    },
+    {
+      "bytes": 4194304,
+      "path": "costs-15702412719.zip.xz.part-0003",
+      "sha256": "9c43d1d8fc39e93f8c97870167f06f3517ddbb3614bc94e09fd930bcbd65d8c4"
+    },
+    {
+      "bytes": 861304,
+      "path": "costs-15702412719.zip.xz.part-0004",
+      "sha256": "79f2d16f3f94d55270f812eb5bd36ccef4d5dcf1973613faabb6a5e0a65a5f29"
+    }
+  ],
+  "round_trip_verified": true
+}

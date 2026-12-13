@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "programme_issue": 838,
+  "pull_request": 878,
+  "integration_branch": "integration/mainline-convergence-002",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "donor_815": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+  "donor_800": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+  "union_source": "40df42bf1159aad9da480195b61028597c60f153",
+  "union_tree": "fc9d3043c7424f7cdd9ed8dc4f0f0440152a7fc1",
+  "normal_merges": [
+    {
+      "source": "71cda0c564688c5eb7435678f1e55abedc8a1825",
+      "tree": "78d7cd465755435221c37914348e394bacecf305",
+      "parents": [
+        "7b991938a2b66e3d82e062873eac654eada02282",
+        "dcb3d450e14232cea143ff8b2227b9e9f2792c05"
+      ]
+    },
+    {
+      "source": "40df42bf1159aad9da480195b61028597c60f153",
+      "tree": "fc9d3043c7424f7cdd9ed8dc4f0f0440152a7fc1",
+      "parents": [
+        "71cda0c564688c5eb7435678f1e55abedc8a1825",
+        "485cb89e7e50bdddb7681abfc6b271ed430cfc84"
+      ]
+    }
+  ],
+  "all_ancestors_retained": true,
+  "local_to_published_identical_tree": {
+    "c63fc1bbaedbc37d076f926e9f6b6854d3296a2a": "71cda0c564688c5eb7435678f1e55abedc8a1825",
+    "4a2a0c978469ac1dff45cf0b848047ed44cd963f": "40df42bf1159aad9da480195b61028597c60f153"
+  },
+  "textual_conflicts": [
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "resolution": "Retain worker_poll_wait.hpp and cybersand/hard_surface_rectangles.hpp includes."
+    }
+  ],
+  "protected_lf_sha256": {
+    "native/src/world.cpp": {
+      "7b991938a2b66e3d82e062873eac654eada02282": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+      "dcb3d450e14232cea143ff8b2227b9e9f2792c05": "4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97",
+      "485cb89e7e50bdddb7681abfc6b271ed430cfc84": "ef6923075e79557dee0d070d75acf6ef2406b12a72c5d4a90152067d7974327a",
+      "40df42bf1159aad9da480195b61028597c60f153": "c64f2cd9c5925d65ce38b0dad94abab55477743dc6975b3a1d05c690a9e3af3b"
+    },
+    "native/src/world_pressure.inc": {
+      "7b991938a2b66e3d82e062873eac654eada02282": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+      "dcb3d450e14232cea143ff8b2227b9e9f2792c05": "1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485",
+      "485cb89e7e50bdddb7681abfc6b271ed430cfc84": "96a5a9b0de19509d0719dfc831131fb515835e0001852d57854ab1a95d022a85",
+      "40df42bf1159aad9da480195b61028597c60f153": "d1c7985bc310c2303afb5965939b209c91e3303524a957123d2bced9025f5c95"
+    },
+    "native/src/world_quantity.inc": {
+      "7b991938a2b66e3d82e062873eac654eada02282": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+      "dcb3d450e14232cea143ff8b2227b9e9f2792c05": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+      "485cb89e7e50bdddb7681abfc6b271ed430cfc84": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97",
+      "40df42bf1159aad9da480195b61028597c60f153": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97"
+    }
+  },
+  "runtime_status": "STALE_DONOR_POINTERS_NOT_CUMULATIVE_RUNTIME",
+  "disposition": "DRAFT_HOLD"
+}

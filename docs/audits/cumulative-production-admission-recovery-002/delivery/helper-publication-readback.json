@@ -1,0 +1,127 @@
+{
+  "allowed_changed_paths": [
+    "godot/tools/gentek_reciprocal",
+    "godot/tools/gentek_reciprocal.exe",
+    "godot/tools/swarm004-runtime.linux.json",
+    "godot/tools/swarm004-runtime.windows.json"
+  ],
+  "closure_scope": "Inherited helper provenance mismatch corrected by actual current-definition Linux and Windows rebuilds, original native executions, graphical consumers, guarded publication and fresh remote payload readback. Full Reciprocal research acceptance remains separate.",
+  "consumer_population_per_platform": {
+    "fully_decoded_pngs": 95,
+    "graphical_processes": 16,
+    "material_planes": 97,
+    "native_suites_on_actual_target": 8,
+    "original_processes": 22,
+    "protected_original_stage_files": 1722,
+    "recipes": 9,
+    "verified_generated_sidecars": 1227
+  },
+  "consumer_readback_files": {
+    "linux": "retry-linux-consumer-readback.json",
+    "windows": "retry-windows-consumer-readback.json"
+  },
+  "disposition": "Draft/HOLD",
+  "fresh_source_bound_evaluator_required": true,
+  "helpers": {
+    "linux": {
+      "binding_sha256": "72bb1dcbd76e81e7b6642d264b9aa046d9ac8d131fa1ec048fb0fece010edcbf",
+      "bytes": 1562360,
+      "native_build_manifest_sha256": "a8467c44b0a42862df43f260730b133503f66cc70194d4c4bbe2f492a343b81c",
+      "native_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+      "native_execution_sha256": "b218c2ec57d924f8857553fdbf56eb0c9ea330aab80906e35e93ceebc5847690",
+      "path": "godot/tools/gentek_reciprocal",
+      "sha256": "4fb6cc14cbb06deb699b2cfabc9b32ee4b4c4cac169aadd8f684c7b50cac308d"
+    },
+    "windows": {
+      "binding_sha256": "5db8d17b07fefedd9e9dd3e08d8585a37946e343fbcdea01900fcc6fc01bd68a",
+      "bytes": 3290624,
+      "native_build_manifest_sha256": "23029b6cc0228ba55668d0a58b89f7e93b7225b81b8a554f68eaaca5187af82b",
+      "native_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+      "native_execution_sha256": "ca0d77d85cd29921cdcecee619b88142e2dc3ba59c0440e23ae3b3a27779fc46",
+      "path": "godot/tools/gentek_reciprocal.exe",
+      "sha256": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440"
+    }
+  },
+  "independent_observations": {
+    "both_committed_manifest_objects_equal_independently_verified_native_bindings": true,
+    "both_git_lfs_pointer_oids_and_sizes_equal_original_qualified_payloads": true,
+    "both_hosted_full_consumer_readbacks_equal_independent_local_readbacks": true,
+    "fresh_remote_lfs_fetch_into_previously_absent_storage": true,
+    "fresh_remote_lfs_objects_sha256_and_bytes_equal_original_qualified_payloads": true,
+    "helper_git_modes_preserved": true,
+    "native_libraries_changed": false,
+    "new_engine_executions_in_independent_readback": 0,
+    "only_four_allowed_git_paths_changed": true,
+    "only_ignored_readback_field": "native_review.cli_payload absolute path relocation; relative path remains exact",
+    "predecessor_remote_branch": "integration/cumulative-production-admission-closure-001",
+    "predecessor_remote_head": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+    "publication_commit_has_exact_single_request_parent": true,
+    "publication_tree_recomputed": true,
+    "recovery_remote_head_at_readback": "8533389b30e1be8d79eacbe79998ca380c979e9f"
+  },
+  "nine_recipe_material_planes_identical_across_platforms": true,
+  "original_artifacts": {
+    "linux": {
+      "digest": "sha256:ea71dceb113ca40aad38e44f0ae2abdcd0c8fa1c59f98d730177bcd548630a74",
+      "id": 15854673590,
+      "name": "cumulative-recovery-reciprocal-linux-108592f32add50cfbc125168e8f1a1089f93b9be-47361202591-1",
+      "size_in_bytes": 51149599
+    },
+    "windows": {
+      "digest": "sha256:ebc046aeed51f2b2afae0da21d12539662a6923c324359ec44c2f7db799671d0",
+      "id": 15856986209,
+      "name": "cumulative-recovery-reciprocal-windows-108592f32add50cfbc125168e8f1a1089f93b9be-47361202591-1",
+      "size_in_bytes": 28182759
+    },
+    "windows_build": {
+      "digest": "sha256:8b510882c0a18a1bf89d661811647e3f98f78bf732a39da5b2876ad15f879399",
+      "id": 15855022885,
+      "name": "cumulative-recovery-reciprocal-windows-build-108592f32add50cfbc125168e8f1a1089f93b9be-47361202591-1",
+      "size_in_bytes": 19691481
+    }
+  },
+  "original_publication_evidence_sha256": {
+    "gate.json": "7b3c9ab892b3729aafcead1de31e4d7ff47328623745bf1e0ae03e32116a762f",
+    "guards.log": "8ba944c65bd8b04d8a0fdf37e172acf0ffd98578e34910715a92e38ea63a649b",
+    "index.json": "7f46dcc46c03dd0d8ca81f4d519e6b16945acb8552f3da18b44cd03930c5b350",
+    "payload/publication-plan.json": "1a0fd4e5c27b92297545a965a406991605af17edca2ef8990a063e6b00f8f899",
+    "provider.json": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+    "published.json": "6c16859194c0e261b69b6e822bf8fc1e8b5abeb882b3f6ff15f509cca928197d"
+  },
+  "physical_owner_acceptance": false,
+  "prior_failure_retention": "Run47354869059 remains failed with its original Windows180s input timeout and early hidden-tab route failures. Successful retry and source-archive corrections do not relabel those receipts.",
+  "publication": {
+    "draft_hold": true,
+    "native_libraries_changed": false,
+    "parent_request": "c267db0fbbe6715e4f00c70d496a58a9aa0dd927",
+    "physical_owner_acceptance": false,
+    "predecessor_branch_changed": false,
+    "published_commit": "8533389b30e1be8d79eacbe79998ca380c979e9f",
+    "published_tree": "b53ba08c9222e23957206565b36797ce10fd9b0b",
+    "ready_or_merge": false,
+    "status": "published"
+  },
+  "publication_artifact": {
+    "bytes": 159444,
+    "id": 15859140233,
+    "sha256": "ce0ef24c10016856437f14c5688de600be23b48c3bf383dafe40086fa82d49b9"
+  },
+  "publication_job_conclusion": "success",
+  "publication_job_id": 145160749304,
+  "publication_run_attempt": 1,
+  "publication_run_id": 47367379872,
+  "published_payload_sha256": {
+    "godot/tools/gentek_reciprocal": "4fb6cc14cbb06deb699b2cfabc9b32ee4b4c4cac169aadd8f684c7b50cac308d",
+    "godot/tools/gentek_reciprocal.exe": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440",
+    "godot/tools/swarm004-runtime.linux.json": "72bb1dcbd76e81e7b6642d264b9aa046d9ac8d131fa1ec048fb0fece010edcbf",
+    "godot/tools/swarm004-runtime.windows.json": "5db8d17b07fefedd9e9dd3e08d8585a37946e343fbcdea01900fcc6fc01bd68a"
+  },
+  "qualification_run_attempt": 1,
+  "qualification_run_id": 47361202591,
+  "qualified_source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+  "qualified_tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef",
+  "ready_or_merge_authorized": false,
+  "schema": "cybersand.cumulative-recovery.reciprocal-publication-readback.v1",
+  "status": "passed",
+  "unrestricted_production_admission": false
+}

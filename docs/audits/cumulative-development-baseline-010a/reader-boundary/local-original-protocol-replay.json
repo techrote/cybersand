@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/fff78be83af3/runtime-evidence/reader-boundary-repair/source/native/experiments/gentek_swarm/test_reciprocal_io.py",
+    "--binary",
+    "/workspace/scratch/fff78be83af3/runtime-evidence/producer-836-linux/cli/gentek_reciprocal",
+    "-v"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 0.5192322420007258,
+  "original_test_assertion_ast_unchanged": true,
+  "original_fixture_sha256": "5e64a636fc9b2fef94e5c656c5437f1ece01bf377f4be543f2b00ff8a372246e",
+  "patched_fixture_sha256": "276b0832feb842956abc58acaa6a915bc25a4bf343681be81505633f9ae86a81",
+  "native_cli_sha256": "2d1b09c3d49fcdecbcabe467df6cb07e19b885454602f719d43f5ba0805521aa",
+  "source_runtime": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+  "scope": "Actual original Linux CLI protocol/compression controls with import-only reader wiring correction; not hosted Q admission."
+}

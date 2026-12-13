@@ -1,0 +1,171 @@
+{
+  "schema": "rapier-one-way-owned-evidence/v1",
+  "scope": "Local Linux owned-process successor. Numerical source/runtime identities in retained receipts; Windows hosted execution remains separate.",
+  "entries": [
+    {
+      "path": "backend-one-way-formal-owned/backend.gdextension",
+      "bytes": 288,
+      "sha256": "b68bfee574e612953978c80bd581e34b693442fd08b6bc37270e2f6f3a503685"
+    },
+    {
+      "path": "backend-one-way-formal-owned/baseline-r0.json",
+      "bytes": 1140867,
+      "sha256": "aa7b23349ad0c944873b52d1aef0707f528cd12cd5f326c8835f76bd614aa5f7"
+    },
+    {
+      "path": "backend-one-way-formal-owned/baseline-r0.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "path": "backend-one-way-formal-owned/baseline-r0.process.json",
+      "bytes": 783,
+      "sha256": "c3f9586c2a930bfee42358779c47287828e8ee2e4e51745d39777c4a7aea3ba3"
+    },
+    {
+      "path": "backend-one-way-formal-owned/baseline-r1.json",
+      "bytes": 1140867,
+      "sha256": "aa7b23349ad0c944873b52d1aef0707f528cd12cd5f326c8835f76bd614aa5f7"
+    },
+    {
+      "path": "backend-one-way-formal-owned/baseline-r1.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "path": "backend-one-way-formal-owned/baseline-r1.process.json",
+      "bytes": 785,
+      "sha256": "f4d226a59daae82bc5ee9af311feb01553bc9df44e2bc6d4bcd6e209553f7ee5"
+    },
+    {
+      "path": "backend-one-way-formal-owned/baseline-rapier-build.json",
+      "bytes": 7730,
+      "sha256": "c6a5d715532a0ade68ff7f14ee1d65ccd29890852a8246804438a4eaa5de220a"
+    },
+    {
+      "path": "backend-one-way-formal-owned/candidate-r0.json",
+      "bytes": 1135075,
+      "sha256": "5a14708c79ffc526c298b072c520cd7d86a5375f2948a8ccf6582d184f3820e7"
+    },
+    {
+      "path": "backend-one-way-formal-owned/candidate-r0.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "path": "backend-one-way-formal-owned/candidate-r0.process.json",
+      "bytes": 785,
+      "sha256": "d9f2d6f9273b49c50b37128f1a81d2ff81d8705c04a290d69eec716ff0993beb"
+    },
+    {
+      "path": "backend-one-way-formal-owned/candidate-r1.json",
+      "bytes": 1135075,
+      "sha256": "5a14708c79ffc526c298b072c520cd7d86a5375f2948a8ccf6582d184f3820e7"
+    },
+    {
+      "path": "backend-one-way-formal-owned/candidate-r1.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "path": "backend-one-way-formal-owned/candidate-r1.process.json",
+      "bytes": 785,
+      "sha256": "365fac8aaaf3f1ecab27ee63587f01480732d5f15d279bbeada4a1cf8de66a11"
+    },
+    {
+      "path": "backend-one-way-formal-owned/candidate-rapier-build.json",
+      "bytes": 8077,
+      "sha256": "92b2bf3c747219424b513335c3c83a3497e1c3e5f71ef59d6d5cd82363b6372c"
+    },
+    {
+      "path": "backend-one-way-formal-owned/evidence.json",
+      "bytes": 20516,
+      "sha256": "52f39df3a383faab4572d61107b5923296ecffe311ce9c7e11fc8128d8c94751"
+    },
+    {
+      "path": "backend-one-way-formal-owned/one_way_mutation.gd",
+      "bytes": 4344,
+      "sha256": "ec7c08f24fde4994ba9fb64b35956f9dbd717537fa1b63068b60d5967acf8c80"
+    },
+    {
+      "path": "backend-one-way-formal-owned/one_way_mutation.py",
+      "bytes": 15258,
+      "sha256": "61b0e74a43e3388cf0b013c781ca87c0278f1a3e1ecbff4574d3e4efaaf11c8d"
+    },
+    {
+      "path": "backend-one-way-formal-owned/probe.gd",
+      "bytes": 34811,
+      "sha256": "92eadd8628884b730063ab87aeee34d0a56d700f035e0254d560fec8556478f7"
+    },
+    {
+      "path": "backend-one-way-formal-owned/process_owner.py",
+      "bytes": 12809,
+      "sha256": "55590c18d86807d3d2afc640cf90dad380525e97adb67e9290c77823d34a5b8a"
+    },
+    {
+      "path": "backend-one-way-formal-owned/project.godot",
+      "bytes": 194,
+      "sha256": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6"
+    },
+    {
+      "path": "backend-one-way-formal-owned/run_candidate_adversarial.py",
+      "bytes": 15220,
+      "sha256": "dcad9af397938d31a15d4f8aa2c9923a641e2953ac45668b853a2ef57057acc3"
+    },
+    {
+      "path": "backend-one-way-formal-owned/workbench-godot.lock.json",
+      "bytes": 3709,
+      "sha256": "f828469561d88530dc3bb2779ce7a3ea19b3d97af7910e38f2784278bd6657c3"
+    },
+    {
+      "path": "backend-one-way-process-controls/evidence.json",
+      "bytes": 1272,
+      "sha256": "be8bccdecbbc8791432c036595711495e742a0ce2d10e69b31eaa734fe4c0188"
+    },
+    {
+      "path": "backend-one-way-process-controls/lingering_child.child-started.json",
+      "bytes": 12,
+      "sha256": "3e220b52c4a84b775ec0f0a77a658da38349c8d814115450cb5d5ad67711990f"
+    },
+    {
+      "path": "backend-one-way-process-controls/lingering_child.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend-one-way-process-controls/lingering_child.process.json",
+      "bytes": 845,
+      "sha256": "c5715c2c155a20fbee8c7732f36ad8b39a9464663e505d771e33f21541fe17c4"
+    },
+    {
+      "path": "backend-one-way-process-controls/natural.log",
+      "bytes": 24,
+      "sha256": "9d24014c4eb6014f50f6ea6a41186f2e49880fc9dc7fd28efb0ba7f277dbcfaa"
+    },
+    {
+      "path": "backend-one-way-process-controls/natural.process.json",
+      "bytes": 595,
+      "sha256": "7392593f3a41491a44cb9dfd994895b87e4cb4996a0a6d04c08139285a9b7909"
+    },
+    {
+      "path": "backend-one-way-process-controls/timeout.child-started.json",
+      "bytes": 12,
+      "sha256": "04dbae1c8f05b20367454728f76e977ad28f1ab01702e7a666006a6fe07376e2"
+    },
+    {
+      "path": "backend-one-way-process-controls/timeout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend-one-way-process-controls/timeout.process.json",
+      "bytes": 832,
+      "sha256": "2653000b4bba48957b74f42e1a62993a5ca26b78b08c2ce94cbe32d705ebcde0"
+    }
+  ],
+  "archive": {
+    "bytes": 172289,
+    "sha256": "2e88de6e064ffe99e19710122d9d92bad4865ee77a41c74aeacb7982dc9cb4da",
+    "all_entry_hashes_reverified": true
+  }
+}

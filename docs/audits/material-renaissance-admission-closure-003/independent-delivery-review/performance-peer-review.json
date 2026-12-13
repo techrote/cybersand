@@ -1,0 +1,41 @@
+{
+  "new_native_or_application_execution": false,
+  "observed_utc": "2026-12-03T09:44:07.408568+00:00",
+  "physical_owner_acceptance": false,
+  "principal_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "publication_authorized": false,
+  "reviewer_role": "production_delivery",
+  "reviews": [
+    {
+      "actual_local_evidence_commit": "408178d335f591cbf5da8fd2b508a5dbdf885916",
+      "files_sha256": {
+        "ordinary-material-performance.json": "339fdfcdfea3c33e4a58f211c474f9275a03fb983c37b983e3527dbbce0c59b5",
+        "ordinary-material-tail-investigation.md": "6d47d0c5e38280e5e1a5a5fcddb0685cf9749f80af59ad1abe3c443ff92530d4"
+      },
+      "findings": [
+        "The fresh AMD EPYC 7763 p99 failure leads the recommendation and remains distinct from passing median throughput.",
+        "The final selected source, historical original failure, unselected helper experiment, different-processor populations and bounded unsupported host screen retain separate attribution.",
+        "Equal work and no epoch rollover do not establish a unique latency mechanism. Overlapping fresh repeats are not used to waive the tail failure.",
+        "One minor overlap description was corrected: candidate repeat 2 is below all three fresh control p99 values."
+      ],
+      "scope": "Independent reading of conclusions and source/requirement interpretation. Botanical-science specialist separately owns independent raw statistical recomputation; this receipt does not duplicate that claim.",
+      "subject": "ordinary-material interpretation and source scopes"
+    },
+    {
+      "auxiliary_execution_source": "a82aee095d4ed79167e7469ddce22b6a349d2725",
+      "auxiliary_run_id": 47075696474,
+      "findings": [
+        "The exact native candidate, original botanical control, auxiliary controller source, plan/request, original raw report and complete 16-process worker/ABBA population are separately bound.",
+        "The original 600-native-second budget, 1800-second process watchdog, 49152-tick window and 32768 cut are preserved.",
+        "The reviewed false-pass path was corrected: a failed, incomplete or nonzero controller result cannot acquire passing overall qualification from otherwise complete raw timing groups. The native-population finding remains separately visible.",
+        "The reader now verifies exact repository IDs and the original SHA-256 digest algorithm label."
+      ],
+      "reader_bytes": 20152,
+      "reader_sha256": "7ed9539572da4f72384ae299fed4b93581e20e123ccdad5b4c9fb3ad039f5aa1",
+      "scope": "Static apparatus review only. No actual auxiliary artifact execution or qualification result had been read at review time. Five targeted controls were reported separately by the implementation specialist, not reexecuted by this reviewer.",
+      "subject": "AMD mature-rest auxiliary artifact reader"
+    }
+  ],
+  "schema": "material-closure-003-delivery-specialist-independent-peer-review/v1",
+  "status": "passed"
+}

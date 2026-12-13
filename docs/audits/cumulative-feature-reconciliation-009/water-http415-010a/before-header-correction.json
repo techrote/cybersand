@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tools/water_dynamics/test_cumulative_fidelity.py",
+    "EvidenceBoundaryTests.test_artifact_api_request_uses_github_redirect_media_type",
+    "-v"
+  ],
+  "returncode": 1,
+  "seconds": 0.16456663899953128,
+  "scope": "New transport control against unchanged Q helper; expected415 refusal, not a hosted rerun"
+}

@@ -1,0 +1,4 @@
+MEGAFLORA_COLONY shallow-kelp cells=14 stored_energy=211 aerial_width=2 aerial_height=5 roots=9 stems=4 branches=0 foliage=0 water=64770
+MEGAFLORA_COLONY stream-fed-kelp cells=8826 stored_energy=37347 aerial_width=342 aerial_height=350 roots=711 stems=1426 branches=1387 foliage=4962 water=8675100
+MEGAFLORA_COLONY_WET_REPLAY bytes=1779930 workers_observed=4
+MEGAFLORA_COLONIES PASS checks=20

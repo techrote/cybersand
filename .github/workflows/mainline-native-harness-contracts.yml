@@ -1,0 +1,39 @@
+name: Mainline native harness completion contracts
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-native-harness-001]
+    paths: ['.github/mainline-native-harness-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: mainline-native-harness-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  protocols:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-native-harness-001'
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Execute completion refusals and actual Windows crash protocol
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+          if not "%errorlevel%"=="0" exit /b 1
+          python tools\ci\test_native_completion.py
+          if not "%errorlevel%"=="0" exit /b 1
+          python tools\ci\check_ci_provider_policy.py
+          if not "%errorlevel%"=="0" exit /b 1
+          python tools\ci\test_msvc_batch_protocol.py --output "%RUNNER_TEMP%\Mainline native harness protocol"
+          if not "%errorlevel%"=="0" exit /b 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-native-harness-protocol-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/Mainline native harness protocol/
+          if-no-files-found: error
+          retention-days: 90

@@ -197,7 +197,7 @@ class Campaign:
             raise RuntimeError("Qualification is missing source inputs: " + str(self.identity["missing_source_inputs"]))
         if self.report["engine_version"] != GODOT_VERSION:
             raise RuntimeError("Unpinned Godot engine.")
-        expected_rapier = RAPIER_SHA256 if os.name == "nt" else "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        expected_rapier = RAPIER_SHA256 if os.name == "nt" else "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
         if self.report["rapier_sha256"] != expected_rapier:
             raise RuntimeError("Unpinned Rapier runtime.")
         if args.require_clean_source and self.identity["local_delta"]:

@@ -3,9 +3,11 @@ extends RefCounted
 ## copied native materials. Only the ordinary Art executor may later mutate.
 const Context = preload("res://scripts/art_world_context.gd")
 const Plan = preload("res://scripts/art_batch_plan.gd")
+const PlanReview = preload("res://scripts/creative_plan_review.gd")
 var active := false
 var result: Dictionary = {}
 var _compiled: Dictionary = {}
+var _executable_fingerprint := ""
 var _materials := PackedInt32Array()
 var _region := Rect2i()
 var _extent := Vector2i()
@@ -14,6 +16,9 @@ var _index := 0
 var _stage: Dictionary = {}
 var _stage_stats: Dictionary = {}
 var _stages: Array = []
+# At most nine bounded copied planes (initial plus eight stages): 9 MiB.
+# Private diagnostic data only; never serialized to model context or receipts.
+var _visual_planes: Array = []
 var _conflicts: Array = []
 var _conflict_count := 0
 var _requested := 0
@@ -26,17 +31,28 @@ var _configure_usec := 0
 func configure(compiled: Dictionary, context: Dictionary) -> bool:
 	var configure_started := Time.get_ticks_usec()
 	if active: return false
+	_visual_planes.clear()
+	_executable_fingerprint = ""
 	if not compiled.get("ok",false) or not context.get("ok",false) \
 			or not context.has("_capture") or compiled.get("context_digest") != context.get("digest") \
 			or compiled.get("source") != context.get("source") \
 			or compiled.get("policy_digest") != context.get("policy_digest"):
-		result = {"ok":false,"status":"refused","error":"Preview requires the exact captured source and owner constraints.","zero_native_writes":true}
+		result = {"ok":false,"status":"refused","error":"Preview requires the exact captured source and owner constraints.","zero_native_writes":true,
+			"reason_code":"captured_identity_mismatch","identity_differences":{
+				"context":compiled.get("context_digest") != context.get("digest"),
+				"source":compiled.get("source") != context.get("source"),
+				"policy":compiled.get("policy_digest") != context.get("policy_digest"),
+				"capture_missing":not context.has("_capture")}}
 		return false
 	var capture: Dictionary = context._capture
 	if not capture.get("materials") is PackedInt32Array or not capture.get("region") is Rect2i:
 		result = {"ok":false,"status":"refused","error":"Missing copied native material plane.","zero_native_writes":true}
 		return false
 	_compiled = compiled.duplicate(true)
+	_executable_fingerprint = PlanReview.executable_fingerprint(_compiled)
+	if _executable_fingerprint.is_empty():
+		result = {"ok":false,"status":"refused","error":"The admitted executable proposal exceeds its immutable preview bound.","zero_native_writes":true}
+		return false
 	_region = capture.region
 	_materials = capture.materials.duplicate()
 	if _materials.size() != _region.size.x*_region.size.y:
@@ -45,6 +61,7 @@ func configure(compiled: Dictionary, context: Dictionary) -> bool:
 	_extent = Vector2i(int(context.model.world_size[0]),int(context.model.world_size[1]))
 	_index = 0
 	_stages.clear()
+	_visual_planes = [_materials.duplicate()] if _materials.size() <= Context.MAX_CAPTURE_CELLS else []
 	_conflicts.clear()
 	_conflict_count = 0
 	_requested = 0
@@ -120,12 +137,14 @@ func poll() -> Dictionary:
 	if _plan.exhausted():
 		_stage_stats.after_materials_sha256 = Context.hash_materials(_materials)
 		_stages.append(_stage_stats.duplicate(true))
+		if _visual_planes.size() < 9 and _materials.size() <= Context.MAX_CAPTURE_CELLS:
+			_visual_planes.append(_materials.duplicate())
 		_index += 1
 		if _index >= _compiled.stages.size():
 			if _conflict_count > 0:
 				_finish("refused","Proposal has "+str(_conflict_count)+" requested cells conflicting with owner/native policy. Revise it before approval.")
 			elif not _compiled.proposal.get("unresolved",[]).is_empty():
-				_finish("refused","Resolve the proposal's outstanding questions before native approval.")
+				_finish("needs_decision","Geometry has no native conflicts. Review the outstanding questions: correct the proposal, or explicitly accept harmless uncertainty as assumptions. Native approval remains separate.")
 			else:
 				_finish("ready","")
 		else: _begin_stage()
@@ -144,9 +163,13 @@ func cancel() -> void:
 
 func _finish(status: String, error: String) -> void:
 	active = false
+	if status not in ["ready","needs_decision"]: _visual_planes.clear()
 	result = {"ok":status == "ready","status":status,"error":error,
+		"geometry_ok":status in ["ready","needs_decision"] and _conflict_count == 0,
+		"decision_required":status == "needs_decision",
 		"proposal_digest":_compiled.get("proposal_digest",""),"context_digest":_compiled.get("context_digest",""),
 		"policy_digest":_compiled.get("policy_digest",""),"source":_compiled.get("source",{}).duplicate(),
+		"executable_fingerprint":_executable_fingerprint,
 		"stages":_stages.duplicate(true),"requested":_requested,"predicted_changed":_changed,
 		"predicted_unchanged":_unchanged,"conflict_count":_conflict_count,"conflicts":_conflicts.duplicate(true),
 		"conflicts_omitted":maxi(0,_conflict_count-_conflicts.size()),
@@ -159,3 +182,23 @@ func _finish(status: String, error: String) -> void:
 func predicted_materials() -> PackedInt32Array:
 	# Developer/UI diagnostic only; not part of model-visible context.
 	return _materials.duplicate()
+
+
+func stage_difference(index: int) -> Dictionary:
+	if active or not bool(result.get("geometry_ok",false)) or index < 0 \
+			or index >= _stages.size() or index+1 >= _visual_planes.size():
+		return {"ok":false,"error":"A complete conflict-free geometry preview is required for this stage.","zero_native_writes":true}
+	var before: PackedInt32Array = _visual_planes[index]
+	var after: PackedInt32Array = _visual_planes[index+1]
+	return {"ok":true,"index":index,"id":str(_stages[index].id),"region":_region,
+		"before":before.duplicate(),"after":after.duplicate(),"zero_native_writes":true,
+		"notice":"This stage's predicted change after its ordered predecessors, not installed native material."}
+
+func visual_cache_bytes() -> int:
+	var bytes := 0
+	for plane: PackedInt32Array in _visual_planes: bytes += plane.size()*4
+	return bytes
+
+func matches_compiled(compiled: Dictionary) -> bool:
+	return not _executable_fingerprint.is_empty() \
+		and _executable_fingerprint == PlanReview.executable_fingerprint(compiled)

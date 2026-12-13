@@ -1,0 +1,20 @@
+{
+  "original_bytes": 7225752,
+  "original_name": "raw-evidence.zip",
+  "original_sha256": "ef9c5e260e158f8d15f5a88997c8f7d82f7565772a7606cbef9f50dbe135b97e",
+  "part_bytes": 4194304,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "file": "raw-evidence.zip.part-0001",
+      "sha256": "bc1700ee0fe65e1b235de96764d647b72e801f3840b9d387fa7aea96ba51c0db"
+    },
+    {
+      "bytes": 3031448,
+      "file": "raw-evidence.zip.part-0002",
+      "sha256": "35e4e6c86be4c8f644a5ecc1defa71f570d90561128880dda9ca78bb1d555218"
+    }
+  ],
+  "schema": "cybersand.megaflora-performance.multipart-archive.v1",
+  "scope": "Transport representation only; concatenated original archive bytes are unchanged."
+}

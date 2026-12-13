@@ -1,0 +1,1392 @@
+{
+  "schema": "cybersand.megaflora002.hosted-evidence-retention.v1",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "run_id": 46812216516,
+  "run_attempt": 1,
+  "job_id": 143225010491,
+  "job_url": "https://github.com/techrote/cybersand/actions/runs/46812216516/job/143225010491",
+  "artifact_id": 15576816185,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46812216516/artifacts/15576816185",
+  "artifact_name": "megaflora-002-linux-e098bbf679189432328120f0b064029af3fe7bc0-46812216516-1",
+  "artifact_bytes": 48780767,
+  "artifact_sha256": "7bfc91885cb21da966aca912ac4c3eb5ad2bb86ab992ef657d826a7fb0ea174f",
+  "original_members": [
+    {
+      "original_archive_member": "evidence/botanical/app.log",
+      "path": "botanical/app.log",
+      "original_bytes": 161872,
+      "original_sha256": "d251c76bc28d9ab894a283cb4e61f6511f675fce0f4c5dc9e47d1cc6042064a8",
+      "retained_bytes": 161872,
+      "retained_sha256": "d251c76bc28d9ab894a283cb4e61f6511f675fce0f4c5dc9e47d1cc6042064a8",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/botanical/execution.json",
+      "path": "botanical/execution.json",
+      "original_bytes": 269778,
+      "original_sha256": "61f29912bfac60f30ea0c3da0259ef97edff2094ec030a8833dd8f8655a73398",
+      "retained_bytes": 269778,
+      "retained_sha256": "61f29912bfac60f30ea0c3da0259ef97edff2094ec030a8833dd8f8655a73398",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/botanical/app.receipt.json",
+      "path": "botanical/app.receipt.json",
+      "original_bytes": 119268,
+      "original_sha256": "31cf7d895754d4c53c8e6bd2b8569ad0f4c6d2ec86805e9bbf51d796c4bd3d7d",
+      "retained_bytes": 119268,
+      "retained_sha256": "31cf7d895754d4c53c8e6bd2b8569ad0f4c6d2ec86805e9bbf51d796c4bd3d7d",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora-app-readback.json",
+      "path": "botanical/frames/megaflora-app-readback.json",
+      "original_bytes": 74556,
+      "original_sha256": "6f5ea5fe9fbf874b23d80df8a5e0d103248fd0ee08450ec8faf0e6fa488eadb0",
+      "retained_bytes": 74556,
+      "retained_sha256": "6f5ea5fe9fbf874b23d80df8a5e0d103248fd0ee08450ec8faf0e6fa488eadb0",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-alien-biosphere-before.png",
+      "path": "botanical/frames/megaflora002-alien-biosphere-before.png",
+      "original_bytes": 506354,
+      "original_sha256": "f66f9cd9eadcb7628d6ede1c58eadb79a5038bb4a006831ce77363c270182315",
+      "retained_bytes": 506354,
+      "retained_sha256": "f66f9cd9eadcb7628d6ede1c58eadb79a5038bb4a006831ce77363c270182315",
+      "storage": "original-bytes",
+      "original_crlf_count": 7
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-alien-biosphere.png",
+      "path": "botanical/frames/megaflora002-alien-biosphere.png",
+      "original_bytes": 669115,
+      "original_sha256": "1a9a1530f83f6a4398505fe1e3f0880a1db68807908be868ac33740a48583e95",
+      "retained_bytes": 669115,
+      "retained_sha256": "1a9a1530f83f6a4398505fe1e3f0880a1db68807908be868ac33740a48583e95",
+      "storage": "original-bytes",
+      "original_crlf_count": 2
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-fungal-undercity-before.png",
+      "path": "botanical/frames/megaflora002-fungal-undercity-before.png",
+      "original_bytes": 629706,
+      "original_sha256": "14c262a47cbe7100c69406dba093ac6868d1a286a569d983e7346ff60961ca19",
+      "retained_bytes": 629706,
+      "retained_sha256": "14c262a47cbe7100c69406dba093ac6868d1a286a569d983e7346ff60961ca19",
+      "storage": "original-bytes",
+      "original_crlf_count": 7
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-fungal-undercity.png",
+      "path": "botanical/frames/megaflora002-fungal-undercity.png",
+      "original_bytes": 791125,
+      "original_sha256": "1c86b984a29516034f2201b3014e02db3efdff7f5a4970d3a25d018f6b0311d9",
+      "retained_bytes": 791125,
+      "retained_sha256": "1c86b984a29516034f2201b3014e02db3efdff7f5a4970d3a25d018f6b0311d9",
+      "storage": "original-bytes",
+      "original_crlf_count": 8
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-lantern-grotto-before.png",
+      "path": "botanical/frames/megaflora002-lantern-grotto-before.png",
+      "original_bytes": 325967,
+      "original_sha256": "154970d5e2e52646a086464874d5188c09cb902e44c7dbd57c47c01cb19a5af6",
+      "retained_bytes": 325967,
+      "retained_sha256": "154970d5e2e52646a086464874d5188c09cb902e44c7dbd57c47c01cb19a5af6",
+      "storage": "original-bytes",
+      "original_crlf_count": 9
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-lantern-grotto.png",
+      "path": "botanical/frames/megaflora002-lantern-grotto.png",
+      "original_bytes": 504655,
+      "original_sha256": "156c03c4c39b15c9a89ecba279a1421b112d97e9ad28703a47cf74da14b81ffe",
+      "retained_bytes": 504655,
+      "retained_sha256": "156c03c4c39b15c9a89ecba279a1421b112d97e9ad28703a47cf74da14b81ffe",
+      "storage": "original-bytes",
+      "original_crlf_count": 6
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-megatransect-before.png",
+      "path": "botanical/frames/megaflora002-megatransect-before.png",
+      "original_bytes": 201789,
+      "original_sha256": "00b6e09b93bb50683ac540ffbbdb29027695feb08a8c0ae6e7ba78d055d79793",
+      "retained_bytes": 201789,
+      "retained_sha256": "00b6e09b93bb50683ac540ffbbdb29027695feb08a8c0ae6e7ba78d055d79793",
+      "storage": "original-bytes",
+      "original_crlf_count": 3
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-megatransect.png",
+      "path": "botanical/frames/megaflora002-megatransect.png",
+      "original_bytes": 232191,
+      "original_sha256": "5d5050c9febe9802f1048252b1a90eeef013eefb4d7db4e3cdfc861a76a63971",
+      "retained_bytes": 232191,
+      "retained_sha256": "5d5050c9febe9802f1048252b1a90eeef013eefb4d7db4e3cdfc861a76a63971",
+      "storage": "original-bytes",
+      "original_crlf_count": 2
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-overgrown-cloister-before.png",
+      "path": "botanical/frames/megaflora002-overgrown-cloister-before.png",
+      "original_bytes": 433809,
+      "original_sha256": "568ac8cf006035d27b2f8e334ecf9072b6379a5f26495bcf8463bc15202b7691",
+      "retained_bytes": 433809,
+      "retained_sha256": "568ac8cf006035d27b2f8e334ecf9072b6379a5f26495bcf8463bc15202b7691",
+      "storage": "original-bytes",
+      "original_crlf_count": 7
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-overgrown-cloister.png",
+      "path": "botanical/frames/megaflora002-overgrown-cloister.png",
+      "original_bytes": 579510,
+      "original_sha256": "4f1921fb4a2884de901fd96824d0fc82cad67a39768851e2dc6f068a5569dbcf",
+      "retained_bytes": 579510,
+      "retained_sha256": "4f1921fb4a2884de901fd96824d0fc82cad67a39768851e2dc6f068a5569dbcf",
+      "storage": "original-bytes",
+      "original_crlf_count": 6
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-prehistoric-understory-before.png",
+      "path": "botanical/frames/megaflora002-prehistoric-understory-before.png",
+      "original_bytes": 436646,
+      "original_sha256": "b5ee0c60663a28643088447abe0375976520c9d3624432ac9be9d1a5baed87e9",
+      "retained_bytes": 436646,
+      "retained_sha256": "b5ee0c60663a28643088447abe0375976520c9d3624432ac9be9d1a5baed87e9",
+      "storage": "original-bytes",
+      "original_crlf_count": 7
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-prehistoric-understory.png",
+      "path": "botanical/frames/megaflora002-prehistoric-understory.png",
+      "original_bytes": 515482,
+      "original_sha256": "586006235a0c01f51fa998fc8320fdc2100951a4d61d2ef9e09081961dab8421",
+      "retained_bytes": 515482,
+      "retained_sha256": "586006235a0c01f51fa998fc8320fdc2100951a4d61d2ef9e09081961dab8421",
+      "storage": "original-bytes",
+      "original_crlf_count": 7
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-recovery-nursery-before.png",
+      "path": "botanical/frames/megaflora002-recovery-nursery-before.png",
+      "original_bytes": 445274,
+      "original_sha256": "99e6d8537de9927a6be49dba00f19b8bdd7a0c8d7ac37a1368ee438c21efc1a1",
+      "retained_bytes": 445274,
+      "retained_sha256": "99e6d8537de9927a6be49dba00f19b8bdd7a0c8d7ac37a1368ee438c21efc1a1",
+      "storage": "original-bytes",
+      "original_crlf_count": 6
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-recovery-nursery.png",
+      "path": "botanical/frames/megaflora002-recovery-nursery.png",
+      "original_bytes": 503507,
+      "original_sha256": "a9672b801977df83088b8a4afa33bd1734aa9faa4f6c607492ad89f36be0b379",
+      "retained_bytes": 503507,
+      "retained_sha256": "a9672b801977df83088b8a4afa33bd1734aa9faa4f6c607492ad89f36be0b379",
+      "storage": "original-bytes",
+      "original_crlf_count": 10
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-redwood-forest-before.png",
+      "path": "botanical/frames/megaflora002-redwood-forest-before.png",
+      "original_bytes": 346002,
+      "original_sha256": "6642c51a14e0097573a96e06fca144f69b2e85ffbe59ef98807ae37ca51e95be",
+      "retained_bytes": 346002,
+      "retained_sha256": "6642c51a14e0097573a96e06fca144f69b2e85ffbe59ef98807ae37ca51e95be",
+      "storage": "original-bytes",
+      "original_crlf_count": 5
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-redwood-forest.png",
+      "path": "botanical/frames/megaflora002-redwood-forest.png",
+      "original_bytes": 476278,
+      "original_sha256": "a87829f1c00dc80f5b39d999e662ed0fa7b1970b10842988dd63de04f7403f0b",
+      "retained_bytes": 476278,
+      "retained_sha256": "a87829f1c00dc80f5b39d999e662ed0fa7b1970b10842988dd63de04f7403f0b",
+      "storage": "original-bytes",
+      "original_crlf_count": 3
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-shoreline-kelp-before.png",
+      "path": "botanical/frames/megaflora002-shoreline-kelp-before.png",
+      "original_bytes": 455745,
+      "original_sha256": "b6945a0da8f46d28f260c233353ca73aeb9405c69e8f370601f6c59d66b0b954",
+      "retained_bytes": 455745,
+      "retained_sha256": "b6945a0da8f46d28f260c233353ca73aeb9405c69e8f370601f6c59d66b0b954",
+      "storage": "original-bytes",
+      "original_crlf_count": 6
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-shoreline-kelp.png",
+      "path": "botanical/frames/megaflora002-shoreline-kelp.png",
+      "original_bytes": 486271,
+      "original_sha256": "1cfd363fd6fcafecaf1a191d0af4eee00c34a781adcd1c4c5babe608d6e4302d",
+      "retained_bytes": 486271,
+      "retained_sha256": "1cfd363fd6fcafecaf1a191d0af4eee00c34a781adcd1c4c5babe608d6e4302d",
+      "storage": "original-bytes",
+      "original_crlf_count": 6
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-temperate-woodland-before.png",
+      "path": "botanical/frames/megaflora002-temperate-woodland-before.png",
+      "original_bytes": 318950,
+      "original_sha256": "7d4fdc299a9ee6b11f14f25041b70a0d4b618ce7c720792e082df7b281b13550",
+      "retained_bytes": 318950,
+      "retained_sha256": "7d4fdc299a9ee6b11f14f25041b70a0d4b618ce7c720792e082df7b281b13550",
+      "storage": "original-bytes",
+      "original_crlf_count": 5
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-temperate-woodland.png",
+      "path": "botanical/frames/megaflora002-temperate-woodland.png",
+      "original_bytes": 388992,
+      "original_sha256": "7bcef2c247837b1028ab9f0e3aa5764df8cd4e470299290d138fb8df90489fe6",
+      "retained_bytes": 388992,
+      "retained_sha256": "7bcef2c247837b1028ab9f0e3aa5764df8cd4e470299290d138fb8df90489fe6",
+      "storage": "original-bytes",
+      "original_crlf_count": 5
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-tree-sanctuary-before.png",
+      "path": "botanical/frames/megaflora002-tree-sanctuary-before.png",
+      "original_bytes": 234351,
+      "original_sha256": "f561c5c20763d2def49b4b14e9bf2092c96f74fc9850d48e60bb7f01feddefa5",
+      "retained_bytes": 234351,
+      "retained_sha256": "f561c5c20763d2def49b4b14e9bf2092c96f74fc9850d48e60bb7f01feddefa5",
+      "storage": "original-bytes",
+      "original_crlf_count": 2
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-tree-sanctuary.png",
+      "path": "botanical/frames/megaflora002-tree-sanctuary.png",
+      "original_bytes": 286921,
+      "original_sha256": "57518783758f8362bc8a79fad41f66f28b329f49649ad2aea48aa617e85129e5",
+      "retained_bytes": 286921,
+      "retained_sha256": "57518783758f8362bc8a79fad41f66f28b329f49649ad2aea48aa617e85129e5",
+      "storage": "original-bytes",
+      "original_crlf_count": 1
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-tropical-megaforest-before.png",
+      "path": "botanical/frames/megaflora002-tropical-megaforest-before.png",
+      "original_bytes": 532261,
+      "original_sha256": "3ea4ef2c0aa78f148ef1f988d406e5a2879275ba02ac512aee5cd5d7a3db0ad4",
+      "retained_bytes": 532261,
+      "retained_sha256": "3ea4ef2c0aa78f148ef1f988d406e5a2879275ba02ac512aee5cd5d7a3db0ad4",
+      "storage": "original-bytes",
+      "original_crlf_count": 4
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-tropical-megaforest.png",
+      "path": "botanical/frames/megaflora002-tropical-megaforest.png",
+      "original_bytes": 722631,
+      "original_sha256": "5b9bd8de8448b8b529342af90e678980d7d349a5a640ba50de24607e93992c43",
+      "retained_bytes": 722631,
+      "retained_sha256": "5b9bd8de8448b8b529342af90e678980d7d349a5a640ba50de24607e93992c43",
+      "storage": "original-bytes",
+      "original_crlf_count": 7
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-wetland-mosaic-before.png",
+      "path": "botanical/frames/megaflora002-wetland-mosaic-before.png",
+      "original_bytes": 589455,
+      "original_sha256": "e4f4f6bac451e1d218ffce0e5a747c2e196099288136d4fdddf05deb27bb96ef",
+      "retained_bytes": 589455,
+      "retained_sha256": "e4f4f6bac451e1d218ffce0e5a747c2e196099288136d4fdddf05deb27bb96ef",
+      "storage": "original-bytes",
+      "original_crlf_count": 12
+    },
+    {
+      "original_archive_member": "evidence/botanical/frames/megaflora002-wetland-mosaic.png",
+      "path": "botanical/frames/megaflora002-wetland-mosaic.png",
+      "original_bytes": 667901,
+      "original_sha256": "f4ba1bb1f3e102a803ee1477322d181f855b12ba8bd24f3a8c6537f6f9ef38e2",
+      "retained_bytes": 667901,
+      "retained_sha256": "f4ba1bb1f3e102a803ee1477322d181f855b12ba8bd24f3a8c6537f6f9ef38e2",
+      "storage": "original-bytes",
+      "original_crlf_count": 8
+    },
+    {
+      "original_archive_member": "evidence/botanical/import.log",
+      "path": "botanical/import.log",
+      "original_bytes": 1165,
+      "original_sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51",
+      "retained_bytes": 1165,
+      "retained_sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/botanical/import.receipt.json",
+      "path": "botanical/import.receipt.json",
+      "original_bytes": 469,
+      "original_sha256": "dfac41de0d3aa171eb41422c365e906917434b37ed34a852843c0458b2135eca",
+      "retained_bytes": 469,
+      "retained_sha256": "dfac41de0d3aa171eb41422c365e906917434b37ed34a852843c0458b2135eca",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/material_renaissance_002_test/command.log",
+      "path": "catalogue-app/processes/material_renaissance_002_test/command.log.gz",
+      "original_bytes": 30656,
+      "original_sha256": "71d5a13363e981afc44ec43d869d3215abc2c59bf9865f4353d31c65cbc0bd77",
+      "retained_bytes": 5614,
+      "retained_sha256": "6db4d64702a9f3f51751a489e30ba1044a2337207f5f523541c5579301c4d16f",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/material_renaissance_002_test/receipt.json",
+      "path": "catalogue-app/processes/material_renaissance_002_test/receipt.json",
+      "original_bytes": 2462,
+      "original_sha256": "1b6a024fdda420f99296f868b236cc0b71e99b05b513c75f582d816fd4d9b717",
+      "retained_bytes": 2462,
+      "retained_sha256": "1b6a024fdda420f99296f868b236cc0b71e99b05b513c75f582d816fd4d9b717",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/material_renaissance_test/command.log",
+      "path": "catalogue-app/processes/material_renaissance_test/command.log.gz",
+      "original_bytes": 26684,
+      "original_sha256": "61ecf2a654e512491df3050991a78660466c7eebb4f5f4f3090f9f3bc152a158",
+      "retained_bytes": 4880,
+      "retained_sha256": "d57ddb8f9524ef584e3a8c42bc4aeeaafefffae1868fca45df91a8576c67554d",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/material_renaissance_test/receipt.json",
+      "path": "catalogue-app/processes/material_renaissance_test/receipt.json",
+      "original_bytes": 2459,
+      "original_sha256": "7c06b767565799387d208c86bd4345fc393a1d00f7a89f12ad5d00a0c09442f5",
+      "retained_bytes": 2459,
+      "retained_sha256": "7c06b767565799387d208c86bd4345fc393a1d00f7a89f12ad5d00a0c09442f5",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-history-author/command.log",
+      "path": "catalogue-app/processes/paint-history-author/command.log.gz",
+      "original_bytes": 641,
+      "original_sha256": "728e86b112c8b4352cfa74b03c77d5c5d5d0a0b598483b018bdbda8ff380acc2",
+      "retained_bytes": 461,
+      "retained_sha256": "def555f52733105c6d23dffa3c0331cd96730717debed2ac7403bf92fa11aac1",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-history-author/receipt.json",
+      "path": "catalogue-app/processes/paint-history-author/receipt.json",
+      "original_bytes": 2452,
+      "original_sha256": "8ef91e549bc78ec6085ec9329d1a5fa28eb65ff06f0071947bbb6eab94c7bb0e",
+      "retained_bytes": 2452,
+      "retained_sha256": "8ef91e549bc78ec6085ec9329d1a5fa28eb65ff06f0071947bbb6eab94c7bb0e",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-history-reopen/command.log",
+      "path": "catalogue-app/processes/paint-history-reopen/command.log.gz",
+      "original_bytes": 581,
+      "original_sha256": "6117ee431a58913c99b24fb46cf1c51f8ce60012ab1266ecd08aafd4257d85f5",
+      "retained_bytes": 430,
+      "retained_sha256": "321506e77d59337dca9084d5d57cf65c54281f5d91b252fdd589255feaa7d1de",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-history-reopen/receipt.json",
+      "path": "catalogue-app/processes/paint-history-reopen/receipt.json",
+      "original_bytes": 2452,
+      "original_sha256": "7ee823a1bcf7d16b2465088f5f450cde71e83a2d961c6068dbfd00c94155c36a",
+      "retained_bytes": 2452,
+      "retained_sha256": "7ee823a1bcf7d16b2465088f5f450cde71e83a2d961c6068dbfd00c94155c36a",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-native-1/command.log",
+      "path": "catalogue-app/processes/paint-native-1/command.log.gz",
+      "original_bytes": 6777,
+      "original_sha256": "2cf4189b4dd766347abe2ca9f797fa102e5c106a5bcc0f9ca85c537bc0cad97f",
+      "retained_bytes": 2300,
+      "retained_sha256": "05098fc30453bf81a927195f9a38cba429903313898436681eca6f06fecb805c",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-native-1/receipt.json",
+      "path": "catalogue-app/processes/paint-native-1/receipt.json",
+      "original_bytes": 2441,
+      "original_sha256": "5b6e92e1321e59a4270190fca777221c4435d71e308a8307e20ee77fce19439c",
+      "retained_bytes": 2441,
+      "retained_sha256": "5b6e92e1321e59a4270190fca777221c4435d71e308a8307e20ee77fce19439c",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-native-4/command.log",
+      "path": "catalogue-app/processes/paint-native-4/command.log.gz",
+      "original_bytes": 6767,
+      "original_sha256": "83340a5ce70c1b4074ae44e799df68060c61cbdbb92c7e515ae51f68d5734880",
+      "retained_bytes": 2288,
+      "retained_sha256": "07990a64f371b66b17f24850d2b2e1fbc66bee625f33ae6091ffe2436f42d18f",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/paint-native-4/receipt.json",
+      "path": "catalogue-app/processes/paint-native-4/receipt.json",
+      "original_bytes": 2441,
+      "original_sha256": "9e3615638640fdef915ce773f7dd4fee978eefc3c107aebe4efb248695ea3fd0",
+      "retained_bytes": 2441,
+      "retained_sha256": "9e3615638640fdef915ce773f7dd4fee978eefc3c107aebe4efb248695ea3fd0",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_appearance_lut/command.log",
+      "path": "catalogue-app/processes/test_material_appearance_lut/command.log.gz",
+      "original_bytes": 627,
+      "original_sha256": "51ae3031f22ffe0e5fba27932534fce60a4f6e089cf9281729a1d405d9b2dbf1",
+      "retained_bytes": 450,
+      "retained_sha256": "1f8310d06cf35ff82b976ad1fbdfc48e3aaa830dc59f45f403388da1574bd496",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_appearance_lut/receipt.json",
+      "path": "catalogue-app/processes/test_material_appearance_lut/receipt.json",
+      "original_bytes": 2463,
+      "original_sha256": "1980f3c94744e31a34f31af8083b200f47b447bfdaee7d275cee2ca41c60ed16",
+      "retained_bytes": 2463,
+      "retained_sha256": "1980f3c94744e31a34f31af8083b200f47b447bfdaee7d275cee2ca41c60ed16",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_audition_profile/command.log",
+      "path": "catalogue-app/processes/test_material_audition_profile/command.log.gz",
+      "original_bytes": 606,
+      "original_sha256": "37a248692b717e9b03cfe697dd34aa9de5c2252f9e2d389902a3859cebd9f142",
+      "retained_bytes": 445,
+      "retained_sha256": "ecb42622af97a80b11129146e1bb63675347a6a4028351f8a924c78b1f8770a3",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_audition_profile/receipt.json",
+      "path": "catalogue-app/processes/test_material_audition_profile/receipt.json",
+      "original_bytes": 2466,
+      "original_sha256": "254afd0eb35e65a5948b5269789447f0ee8b4c7bd84979dc45203924dfe878a8",
+      "retained_bytes": 2466,
+      "retained_sha256": "254afd0eb35e65a5948b5269789447f0ee8b4c7bd84979dc45203924dfe878a8",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_catalogue/command.log",
+      "path": "catalogue-app/processes/test_material_lab_catalogue/command.log.gz",
+      "original_bytes": 632,
+      "original_sha256": "ee501279995e9c11b5bde32e8506fff242fa8281f33a5bcb14b5584032db8d6f",
+      "retained_bytes": 462,
+      "retained_sha256": "9df82dba0bb1495aff8be841a583f31fef223ce2e4dec1b489012a43d0cd9b22",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_catalogue/receipt.json",
+      "path": "catalogue-app/processes/test_material_lab_catalogue/receipt.json",
+      "original_bytes": 2461,
+      "original_sha256": "b484a502ee6539a470c2ac532f11e173b058b13b9b0e81ef2aba9dbc4536aeec",
+      "retained_bytes": 2461,
+      "retained_sha256": "b484a502ee6539a470c2ac532f11e173b058b13b9b0e81ef2aba9dbc4536aeec",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_diagnostics/command.log",
+      "path": "catalogue-app/processes/test_material_lab_diagnostics/command.log.gz",
+      "original_bytes": 576,
+      "original_sha256": "0085879c32ce5714f5139405209658ac9faf7a184d1feb0b943a95ad3904f155",
+      "retained_bytes": 425,
+      "retained_sha256": "6b83c50c6d332b79cdb79bc079bb88a01bacceec2e51208192d8a9c510a0c3c8",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_diagnostics/receipt.json",
+      "path": "catalogue-app/processes/test_material_lab_diagnostics/receipt.json",
+      "original_bytes": 2599,
+      "original_sha256": "a0dfbd900cfb1e749d002d1cd6bbccc889941aa0aea9bbd7ffc616e140508130",
+      "retained_bytes": 2599,
+      "retained_sha256": "a0dfbd900cfb1e749d002d1cd6bbccc889941aa0aea9bbd7ffc616e140508130",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_experiment/command.log",
+      "path": "catalogue-app/processes/test_material_lab_experiment/command.log.gz",
+      "original_bytes": 575,
+      "original_sha256": "1bcc0bcce92b1111b3649aff86fc6a52a1d7d31b8ce10bb476233358050d4da6",
+      "retained_bytes": 424,
+      "retained_sha256": "378b02cdbcc1d9c9d3e7419fc451d3397c7e73109a7645434962065775d0028a",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_experiment/receipt.json",
+      "path": "catalogue-app/processes/test_material_lab_experiment/receipt.json",
+      "original_bytes": 2464,
+      "original_sha256": "208203bba003d978ade5600a71efb88bcd064403816849d4cc78823495086a24",
+      "retained_bytes": 2464,
+      "retained_sha256": "208203bba003d978ade5600a71efb88bcd064403816849d4cc78823495086a24",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_ui/command.log",
+      "path": "catalogue-app/processes/test_material_lab_ui/command.log.gz",
+      "original_bytes": 9170,
+      "original_sha256": "bbb8e7cf9dc94b2ffbf7b04fd1dc40af4468625b4c30c2adb7d47cae0c9e47c6",
+      "retained_bytes": 1750,
+      "retained_sha256": "0ca0e00bd5ac6826d70e57b92a4c27eee22da92e2f2edbe11afa848d5963b1b6",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_ui/receipt.json",
+      "path": "catalogue-app/processes/test_material_lab_ui/receipt.json",
+      "original_bytes": 2570,
+      "original_sha256": "685a1f81d658ef37e29e7a455bda4675fba7c46afe7a6ddc88057b6dbb2458f2",
+      "retained_bytes": 2570,
+      "retained_sha256": "685a1f81d658ef37e29e7a455bda4675fba7c46afe7a6ddc88057b6dbb2458f2",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_world/command.log",
+      "path": "catalogue-app/processes/test_material_lab_world/command.log.gz",
+      "original_bytes": 766,
+      "original_sha256": "713a79c9f4d195146cb29c3cd86ab80d350a07a0d9685dbd429131a35208b69a",
+      "retained_bytes": 539,
+      "retained_sha256": "59ab94f75de896c84dc30cef1a29ca0641b0150ddf8917b3f49ad51a125984e8",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_material_lab_world/receipt.json",
+      "path": "catalogue-app/processes/test_material_lab_world/receipt.json",
+      "original_bytes": 2584,
+      "original_sha256": "d07ad9201728e20b5c33ce80bdcbc1fa6103c12181305a4474b07da484541df0",
+      "retained_bytes": 2584,
+      "retained_sha256": "d07ad9201728e20b5c33ce80bdcbc1fa6103c12181305a4474b07da484541df0",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_paint_editor_shapes/command.log",
+      "path": "catalogue-app/processes/test_paint_editor_shapes/command.log.gz",
+      "original_bytes": 1235,
+      "original_sha256": "42eec6d0a16ee5d330fdd38e3605959fc820c78b57bb8b704d7b7ac8bebdc7b8",
+      "retained_bytes": 718,
+      "retained_sha256": "64dc43241ed0a056d90a1940700ba48ac672e3afbdc5730a6695c16b94989d2c",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/test_paint_editor_shapes/receipt.json",
+      "path": "catalogue-app/processes/test_paint_editor_shapes/receipt.json",
+      "original_bytes": 2455,
+      "original_sha256": "f085938a320b885856655539df49fcc8a3a94cc9f7c7626352fcbc7bea0fd89b",
+      "retained_bytes": 2455,
+      "retained_sha256": "f085938a320b885856655539df49fcc8a3a94cc9f7c7626352fcbc7bea0fd89b",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-1-author/command.log",
+      "path": "catalogue-app/processes/workbench-1-author/command.log.gz",
+      "original_bytes": 161309,
+      "original_sha256": "532c5c5bcd9510b8908c82d32553fc5590a84928771e44a7ae53995630e374a1",
+      "retained_bytes": 24229,
+      "retained_sha256": "ed6d6e4a89b19041c624209d46109a4648da3c0cf597c3e9b858699d646b16b8",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-1-author/receipt.json",
+      "path": "catalogue-app/processes/workbench-1-author/receipt.json",
+      "original_bytes": 2486,
+      "original_sha256": "acfe788f605820bef0ea3816bbb24fb1fd7ceb893d7a0f419919761cf5f6653e",
+      "retained_bytes": 2486,
+      "retained_sha256": "acfe788f605820bef0ea3816bbb24fb1fd7ceb893d7a0f419919761cf5f6653e",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-1-reopen/command.log",
+      "path": "catalogue-app/processes/workbench-1-reopen/command.log.gz",
+      "original_bytes": 5259,
+      "original_sha256": "322ead6244a878a382c907cec3b68c961e25fa16a737296252807bff6f8eb2de",
+      "retained_bytes": 2347,
+      "retained_sha256": "3317581f5c907f28feb4544465a5a535cd267dcf4520f14435b7008f607557ca",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-1-reopen/receipt.json",
+      "path": "catalogue-app/processes/workbench-1-reopen/receipt.json",
+      "original_bytes": 2490,
+      "original_sha256": "9ee4b41a046764c60f57e693d0d04a48810edabc5144aef1d895f3656086eae6",
+      "retained_bytes": 2490,
+      "retained_sha256": "9ee4b41a046764c60f57e693d0d04a48810edabc5144aef1d895f3656086eae6",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-4-author/command.log",
+      "path": "catalogue-app/processes/workbench-4-author/command.log.gz",
+      "original_bytes": 161309,
+      "original_sha256": "89b39be225e38abbc72c8b93ca14a0eb7316e4e2158a51ec45d3468a3a94fe3b",
+      "retained_bytes": 24233,
+      "retained_sha256": "6f55dd215322a94a61c397a72fff427980017883c6a58f804aeb1e7090e60e3e",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-4-author/receipt.json",
+      "path": "catalogue-app/processes/workbench-4-author/receipt.json",
+      "original_bytes": 2491,
+      "original_sha256": "a30087466e5cbeed50a722cf0d4562ae89d01292f90641076601446858b38d6a",
+      "retained_bytes": 2491,
+      "retained_sha256": "a30087466e5cbeed50a722cf0d4562ae89d01292f90641076601446858b38d6a",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-4-reopen/command.log",
+      "path": "catalogue-app/processes/workbench-4-reopen/command.log.gz",
+      "original_bytes": 5259,
+      "original_sha256": "dc1f3e58587c9be63bfced7fe839326a8122cd81ce1abc18b9282ad6fdfda201",
+      "retained_bytes": 2347,
+      "retained_sha256": "56c2e5acab30098d136f5e9104feb7ab54fada4f9c49d552a4ff0c4dc3f38825",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/processes/workbench-4-reopen/receipt.json",
+      "path": "catalogue-app/processes/workbench-4-reopen/receipt.json",
+      "original_bytes": 2486,
+      "original_sha256": "11e884ac7e78fabdd8553a254ca0c31c06b94a320624d517032b7302e758c060",
+      "retained_bytes": 2486,
+      "retained_sha256": "11e884ac7e78fabdd8553a254ca0c31c06b94a320624d517032b7302e758c060",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/graphical/presentation/frames/material-id-slots-000-197.png",
+      "path": "graphical/presentation/frames/material-id-slots-000-197.png",
+      "original_bytes": 462049,
+      "original_sha256": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12",
+      "retained_bytes": 462049,
+      "retained_sha256": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12",
+      "storage": "original-bytes",
+      "original_crlf_count": 4
+    },
+    {
+      "original_archive_member": "evidence/graphical/presentation/material-presentation.log",
+      "path": "graphical/presentation/material-presentation.log",
+      "original_bytes": 2531,
+      "original_sha256": "f3828856a6da2e6d8181883e0561dadcd2a53887bb639bbb94be04433bde1555",
+      "retained_bytes": 2531,
+      "retained_sha256": "f3828856a6da2e6d8181883e0561dadcd2a53887bb639bbb94be04433bde1555",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/graphical/presentation/material-presentation.receipt.json",
+      "path": "graphical/presentation/material-presentation.receipt.json",
+      "original_bytes": 556,
+      "original_sha256": "d335b6358f8fafe63ecf9c714d6d9010757e1c03e895157747a1d80c47643ed9",
+      "retained_bytes": 556,
+      "retained_sha256": "d335b6358f8fafe63ecf9c714d6d9010757e1c03e895157747a1d80c47643ed9",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/graphical/presentation/presentation.json",
+      "path": "graphical/presentation/presentation.json",
+      "original_bytes": 1712,
+      "original_sha256": "e5b48dfbab20b95b4cbf9efb3c00aa02cee159a5c28a84449f8057ff0b4c5977",
+      "retained_bytes": 1712,
+      "retained_sha256": "e5b48dfbab20b95b4cbf9efb3c00aa02cee159a5c28a84449f8057ff0b4c5977",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/botanical-retained/retained-botany.json",
+      "path": "botanical-retained/retained-botany.json",
+      "original_bytes": 17563,
+      "original_sha256": "b1710d611b0d8057e33d54139b5e3249d56a7973bd6dec2bd6ab7f22128439cd",
+      "retained_bytes": 17563,
+      "retained_sha256": "b1710d611b0d8057e33d54139b5e3249d56a7973bd6dec2bd6ab7f22128439cd",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/botanical-retained.log",
+      "path": "botanical-retained.log",
+      "original_bytes": 8476,
+      "original_sha256": "e3cd7af0d2c49f44cab874cefc694192822395c655674e080a749178180c3a28",
+      "retained_bytes": 8476,
+      "retained_sha256": "e3cd7af0d2c49f44cab874cefc694192822395c655674e080a749178180c3a28",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "build/renaissance-linux/material-audition-candidate.json",
+      "path": "candidate.json",
+      "original_bytes": 356907,
+      "original_sha256": "79395a588d5f67a39d0deff8d369748920193fa3f6f01e04f7a5dbb07df454dd",
+      "retained_bytes": 356907,
+      "retained_sha256": "79395a588d5f67a39d0deff8d369748920193fa3f6f01e04f7a5dbb07df454dd",
+      "storage": "original-bytes",
+      "original_crlf_count": 0
+    },
+    {
+      "original_archive_member": "evidence/catalogue-app/receipt.json",
+      "path": "catalogue-app/receipt.json.gz",
+      "original_bytes": 1723726,
+      "original_sha256": "ddd079b9314cebe4ddf01174437368b2506e9cc76367c617a261be867ad7a83d",
+      "retained_bytes": 152946,
+      "retained_sha256": "272195793cd7818cf750645fb49e0a67041f3da5071caf019fc52e91644fab04",
+      "storage": "lossless-gzip",
+      "original_crlf_count": 0
+    }
+  ],
+  "job_log": {
+    "path": "linux-job-143225010491.log.gz",
+    "original_decoded_utf8_bytes": 618302,
+    "original_decoded_utf8_sha256": "6ea2a8753854af2da0d5830f6e2725edc698a92bd5d26fc99cd00770b18a7216",
+    "stored_bytes": 99298,
+    "stored_sha256": "e78a4fd1d0a4f3d97dc33707a6644d4257fa8af473cbb23b24078eefd4d3f0fb",
+    "storage": "lossless-gzip of exact decoded GitHub job log"
+  },
+  "review_sha256": "8f23c76fe37c48a1aa5d87cc7086e2dc78f5f7685bd5a3335b44036179fe0437",
+  "physical_owner_acceptance": false,
+  "source_scope": "This pinned e098 Linux evidence does not qualify later commits, Windows execution, or physical owner acceptance.",
+  "inspection_derivative": {
+    "path": "after-scenes-contact.png",
+    "operation": "Pillow LANCZOS thumbnail composition of the thirteen original after frames, with scene/extent/tick labels; no simulation or content editing",
+    "source_frames": [
+      "megaflora002-redwood-forest.png",
+      "megaflora002-tree-sanctuary.png",
+      "megaflora002-temperate-woodland.png",
+      "megaflora002-tropical-megaforest.png",
+      "megaflora002-prehistoric-understory.png",
+      "megaflora002-overgrown-cloister.png",
+      "megaflora002-wetland-mosaic.png",
+      "megaflora002-shoreline-kelp.png",
+      "megaflora002-fungal-undercity.png",
+      "megaflora002-alien-biosphere.png",
+      "megaflora002-lantern-grotto.png",
+      "megaflora002-megatransect.png",
+      "megaflora002-recovery-nursery.png"
+    ]
+  },
+  "recovery": {
+    "cause": "Executor filesystem reset observed 2026-12-02 06:37 UTC, before the local Linux-evidence commit was published.",
+    "original_unpublished_snapshot": "807c3d04530012301280c2b2b5ba491c30035d66",
+    "original_unpublished_provenance_git_sha": "b1ffa0a7df0efaf5e559b398cf9e13d72e71706c",
+    "old_provenance_bytes_recovered": false,
+    "exact_original_files": 80,
+    "exact_original_mapping": [
+      {
+        "path": "after-scenes-contact.png",
+        "original_git_sha": "beaecee0ecdaa3f70a98ef62aafaee230b19d824",
+        "recovered_git_sha": "beaecee0ecdaa3f70a98ef62aafaee230b19d824",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-fungal-undercity-before.png",
+        "original_git_sha": "37fb15625ae8cc6200a7a67afd23e5e3413e824c",
+        "recovered_git_sha": "37fb15625ae8cc6200a7a67afd23e5e3413e824c",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-tropical-megaforest-before.png",
+        "original_git_sha": "b694d324c7f3bbb2d517336b3c1f05459a4f1dc6",
+        "recovered_git_sha": "b694d324c7f3bbb2d517336b3c1f05459a4f1dc6",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-lantern-grotto.png",
+        "original_git_sha": "b6a33f66478be7834cf586157b1d906d4828856b",
+        "recovered_git_sha": "b6a33f66478be7834cf586157b1d906d4828856b",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-redwood-forest.png",
+        "original_git_sha": "b75739b32ee90066d6db8e3c60cec9c2f5e9603f",
+        "recovered_git_sha": "b75739b32ee90066d6db8e3c60cec9c2f5e9603f",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-recovery-nursery-before.png",
+        "original_git_sha": "880a19da2f35ec0a564ddbc74ade0ce0d11b9299",
+        "recovered_git_sha": "880a19da2f35ec0a564ddbc74ade0ce0d11b9299",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-temperate-woodland.png",
+        "original_git_sha": "32d3674a0d91ab9159ae0e8da8db4d0d2dc88be9",
+        "recovered_git_sha": "32d3674a0d91ab9159ae0e8da8db4d0d2dc88be9",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-lantern-grotto-before.png",
+        "original_git_sha": "44473897ebca42fb4243a65c5c48ceef3dfd2f60",
+        "recovered_git_sha": "44473897ebca42fb4243a65c5c48ceef3dfd2f60",
+        "exact": true
+      },
+      {
+        "path": "botanical/execution.json",
+        "original_git_sha": "9d28e0b04279040f09d6a8f520f710072fdfd444",
+        "recovered_git_sha": "9d28e0b04279040f09d6a8f520f710072fdfd444",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-megatransect.png",
+        "original_git_sha": "003aee174a1d8cb8054bdf86a830a5ad0e32364e",
+        "recovered_git_sha": "003aee174a1d8cb8054bdf86a830a5ad0e32364e",
+        "exact": true
+      },
+      {
+        "path": "botanical/app.receipt.json",
+        "original_git_sha": "105c9ea4290a722e463a136d3d5283fedbfd1403",
+        "recovered_git_sha": "105c9ea4290a722e463a136d3d5283fedbfd1403",
+        "exact": true
+      },
+      {
+        "path": "linux-job-143225010491.log.gz",
+        "original_git_sha": "b0c35ba205e162c64f0bbdcd4233c9ec1e47ffe1",
+        "recovered_git_sha": "b0c35ba205e162c64f0bbdcd4233c9ec1e47ffe1",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-1-author/command.log.gz",
+        "original_git_sha": "638241812b5958ecf04fcf7fee6207d92a73239f",
+        "recovered_git_sha": "638241812b5958ecf04fcf7fee6207d92a73239f",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/material_renaissance_002_test/command.log.gz",
+        "original_git_sha": "c0714e4536b8c6c18c3a331188c8018ad0bc1e36",
+        "recovered_git_sha": "c0714e4536b8c6c18c3a331188c8018ad0bc1e36",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_diagnostics/receipt.json",
+        "original_git_sha": "407d806dc2dd5b9a3d6876fe72f4bb26525a95a4",
+        "recovered_git_sha": "407d806dc2dd5b9a3d6876fe72f4bb26525a95a4",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_ui/receipt.json",
+        "original_git_sha": "bb99ae45dda239ca43d6840b44393208eb4e859b",
+        "recovered_git_sha": "bb99ae45dda239ca43d6840b44393208eb4e859b",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-1-reopen/receipt.json",
+        "original_git_sha": "2fdccf41d89c27ad27770970a8e933f1e32a013d",
+        "recovered_git_sha": "2fdccf41d89c27ad27770970a8e933f1e32a013d",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_audition_profile/receipt.json",
+        "original_git_sha": "bb521a8bebfaad809311cb849b081273532fbfa8",
+        "recovered_git_sha": "bb521a8bebfaad809311cb849b081273532fbfa8",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/material_renaissance_002_test/receipt.json",
+        "original_git_sha": "df78ee3527ccef555eb3cdab1baadb42b9018e18",
+        "recovered_git_sha": "df78ee3527ccef555eb3cdab1baadb42b9018e18",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_paint_editor_shapes/receipt.json",
+        "original_git_sha": "44bf397c4a1e146917d22d7802a18a21aded3c50",
+        "recovered_git_sha": "44bf397c4a1e146917d22d7802a18a21aded3c50",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-native-1/receipt.json",
+        "original_git_sha": "532beb72b7a225b42712524e9c0af81b1cde2f2e",
+        "recovered_git_sha": "532beb72b7a225b42712524e9c0af81b1cde2f2e",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-4-reopen/command.log.gz",
+        "original_git_sha": "c8300d6da66166c02498091d955f21432a82a09f",
+        "recovered_git_sha": "c8300d6da66166c02498091d955f21432a82a09f",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_ui/command.log.gz",
+        "original_git_sha": "7b4417b7266ce218bb0af8e64f70939dff8e5e0a",
+        "recovered_git_sha": "7b4417b7266ce218bb0af8e64f70939dff8e5e0a",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_paint_editor_shapes/command.log.gz",
+        "original_git_sha": "005ec02c63387ada6669cdceea47f593570cc4ce",
+        "recovered_git_sha": "005ec02c63387ada6669cdceea47f593570cc4ce",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_world/command.log.gz",
+        "original_git_sha": "2f41692fc7ca8a1790ea0cf96d7015530795d1d4",
+        "recovered_git_sha": "2f41692fc7ca8a1790ea0cf96d7015530795d1d4",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-history-author/command.log.gz",
+        "original_git_sha": "41fac9ad4a5e3671177e56349818b70304daa48f",
+        "recovered_git_sha": "41fac9ad4a5e3671177e56349818b70304daa48f",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_diagnostics/command.log.gz",
+        "original_git_sha": "4719d17f54de2b00acaa1ec479f65cd7f9a30825",
+        "recovered_git_sha": "4719d17f54de2b00acaa1ec479f65cd7f9a30825",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-tropical-megaforest.png",
+        "original_git_sha": "b52135c3dc75871e15f3dac056a1d58a5fa5e447",
+        "recovered_git_sha": "b52135c3dc75871e15f3dac056a1d58a5fa5e447",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-alien-biosphere.png",
+        "original_git_sha": "73e8cd5f1a7369481dfd96c3033f61fc1d694b10",
+        "recovered_git_sha": "73e8cd5f1a7369481dfd96c3033f61fc1d694b10",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-wetland-mosaic-before.png",
+        "original_git_sha": "19908a2be2da74f48d48cdf68d03d1b985706ac4",
+        "recovered_git_sha": "19908a2be2da74f48d48cdf68d03d1b985706ac4",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-prehistoric-understory.png",
+        "original_git_sha": "1e8404c3280da613b85265aa603c90ac556a4f19",
+        "recovered_git_sha": "1e8404c3280da613b85265aa603c90ac556a4f19",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-recovery-nursery.png",
+        "original_git_sha": "96e4859c51214360c2f31bb15f099327bb20291c",
+        "recovered_git_sha": "96e4859c51214360c2f31bb15f099327bb20291c",
+        "exact": true
+      },
+      {
+        "path": "graphical/presentation/frames/material-id-slots-000-197.png",
+        "original_git_sha": "09260c4669a7bc38ef4463059bf8b8ece3b526fe",
+        "recovered_git_sha": "09260c4669a7bc38ef4463059bf8b8ece3b526fe",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-prehistoric-understory-before.png",
+        "original_git_sha": "b3e7fb292ba10aa20772f51bb500e0adbb5cc1c1",
+        "recovered_git_sha": "b3e7fb292ba10aa20772f51bb500e0adbb5cc1c1",
+        "exact": true
+      },
+      {
+        "path": "candidate.json",
+        "original_git_sha": "fa5a7b1eaf621bf54abe5282969456175d847df8",
+        "recovered_git_sha": "fa5a7b1eaf621bf54abe5282969456175d847df8",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-temperate-woodland-before.png",
+        "original_git_sha": "f6e1f371d6e959e2c5096e456cc23a2ff61896c8",
+        "recovered_git_sha": "f6e1f371d6e959e2c5096e456cc23a2ff61896c8",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-megatransect-before.png",
+        "original_git_sha": "6dc5780d0e7c41063451e73852929b385133b4a1",
+        "recovered_git_sha": "6dc5780d0e7c41063451e73852929b385133b4a1",
+        "exact": true
+      },
+      {
+        "path": "botanical/app.log",
+        "original_git_sha": "6ce567ec7161f08826d9b1db3e9e86166e1289bc",
+        "recovered_git_sha": "6ce567ec7161f08826d9b1db3e9e86166e1289bc",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora-app-readback.json",
+        "original_git_sha": "b9513b6efabd3c88318aaf3383a75d8533fe815d",
+        "recovered_git_sha": "b9513b6efabd3c88318aaf3383a75d8533fe815d",
+        "exact": true
+      },
+      {
+        "path": "botanical-retained.log",
+        "original_git_sha": "551c7d65f9f068b6992dad2c7d7ea4b974635c46",
+        "recovered_git_sha": "551c7d65f9f068b6992dad2c7d7ea4b974635c46",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_world/receipt.json",
+        "original_git_sha": "f23d6b748a023f7e5c2ed59713b1afc77460c2d8",
+        "recovered_git_sha": "f23d6b748a023f7e5c2ed59713b1afc77460c2d8",
+        "exact": true
+      },
+      {
+        "path": "graphical/presentation/material-presentation.log",
+        "original_git_sha": "205314c3070ad343c03caeece49228a05ad1957c",
+        "recovered_git_sha": "205314c3070ad343c03caeece49228a05ad1957c",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-1-author/receipt.json",
+        "original_git_sha": "ec3d9461911274d4ee8caa44a9bec0d53609f002",
+        "recovered_git_sha": "ec3d9461911274d4ee8caa44a9bec0d53609f002",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_experiment/receipt.json",
+        "original_git_sha": "8aaf574e79e9f28c27210ede4e9d76a4e77348d5",
+        "recovered_git_sha": "8aaf574e79e9f28c27210ede4e9d76a4e77348d5",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_catalogue/receipt.json",
+        "original_git_sha": "7f5093b03e0d97b553fe646478dd168028f59461",
+        "recovered_git_sha": "7f5093b03e0d97b553fe646478dd168028f59461",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-history-author/receipt.json",
+        "original_git_sha": "224d9be7ae698af6df2c933459ceefba6e69c116",
+        "recovered_git_sha": "224d9be7ae698af6df2c933459ceefba6e69c116",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-native-4/receipt.json",
+        "original_git_sha": "7a1b4fee2f9a227632ef7903b81f597c13482f17",
+        "recovered_git_sha": "7a1b4fee2f9a227632ef7903b81f597c13482f17",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-native-1/command.log.gz",
+        "original_git_sha": "9c639250c323eab76382bb9eb3dce37cb8bd4a66",
+        "recovered_git_sha": "9c639250c323eab76382bb9eb3dce37cb8bd4a66",
+        "exact": true
+      },
+      {
+        "path": "graphical/presentation/presentation.json",
+        "original_git_sha": "1963f3f75d17b9c7d1914b168307012be999d394",
+        "recovered_git_sha": "1963f3f75d17b9c7d1914b168307012be999d394",
+        "exact": true
+      },
+      {
+        "path": "graphical/presentation/material-presentation.receipt.json",
+        "original_git_sha": "ba49567ea87be86468870abcf596fc53f242d4fd",
+        "recovered_git_sha": "ba49567ea87be86468870abcf596fc53f242d4fd",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_catalogue/command.log.gz",
+        "original_git_sha": "e5359b030b824965aac2547be4591a1bd10497f3",
+        "recovered_git_sha": "e5359b030b824965aac2547be4591a1bd10497f3",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_audition_profile/command.log.gz",
+        "original_git_sha": "ecf8672e32e6c0c624b7533bac92ab2763e3d53b",
+        "recovered_git_sha": "ecf8672e32e6c0c624b7533bac92ab2763e3d53b",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_lab_experiment/command.log.gz",
+        "original_git_sha": "6407ce4d6457ff44373f88abeeb17dcb8fdeb1c3",
+        "recovered_git_sha": "6407ce4d6457ff44373f88abeeb17dcb8fdeb1c3",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-fungal-undercity.png",
+        "original_git_sha": "d438cec57745311018fcd72f0db5ceb0f76307c2",
+        "recovered_git_sha": "d438cec57745311018fcd72f0db5ceb0f76307c2",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-wetland-mosaic.png",
+        "original_git_sha": "8f32f19c6fee027c24cb3a6b5107da4bec3a0ed1",
+        "recovered_git_sha": "8f32f19c6fee027c24cb3a6b5107da4bec3a0ed1",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-overgrown-cloister.png",
+        "original_git_sha": "abf904db96ec8313444e657eed07e42290a4e6e5",
+        "recovered_git_sha": "abf904db96ec8313444e657eed07e42290a4e6e5",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-alien-biosphere-before.png",
+        "original_git_sha": "ccbe326b7fc61eb99ba48ecd2f00725d469e43be",
+        "recovered_git_sha": "ccbe326b7fc61eb99ba48ecd2f00725d469e43be",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-shoreline-kelp.png",
+        "original_git_sha": "68ed19f05d55cce8c5cb6cdadc09b5da7b7bf0fb",
+        "recovered_git_sha": "68ed19f05d55cce8c5cb6cdadc09b5da7b7bf0fb",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-shoreline-kelp-before.png",
+        "original_git_sha": "ceaf2d08b2da842c7443d4fb203cd226ae5ccf44",
+        "recovered_git_sha": "ceaf2d08b2da842c7443d4fb203cd226ae5ccf44",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-overgrown-cloister-before.png",
+        "original_git_sha": "cd498593126f2c569c32eff80c179a1ce66dccc4",
+        "recovered_git_sha": "cd498593126f2c569c32eff80c179a1ce66dccc4",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-redwood-forest-before.png",
+        "original_git_sha": "54380a877733f5f833e686284606ea4f48331a4d",
+        "recovered_git_sha": "54380a877733f5f833e686284606ea4f48331a4d",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-tree-sanctuary.png",
+        "original_git_sha": "3c17e209a1c8635921bf1962f09db03f487f0f20",
+        "recovered_git_sha": "3c17e209a1c8635921bf1962f09db03f487f0f20",
+        "exact": true
+      },
+      {
+        "path": "botanical/frames/megaflora002-tree-sanctuary-before.png",
+        "original_git_sha": "f1439f00e80140777728ae826e06ebef812a03a4",
+        "recovered_git_sha": "f1439f00e80140777728ae826e06ebef812a03a4",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/receipt.json.gz",
+        "original_git_sha": "a035cedc55bfad9b488a1805b16de4c97363766c",
+        "recovered_git_sha": "a035cedc55bfad9b488a1805b16de4c97363766c",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-4-author/command.log.gz",
+        "original_git_sha": "9a029bd376e314436c6973f111068af5390e8170",
+        "recovered_git_sha": "9a029bd376e314436c6973f111068af5390e8170",
+        "exact": true
+      },
+      {
+        "path": "botanical-retained/retained-botany.json",
+        "original_git_sha": "a759616d579c3a2ad374a780ed65ed4693582660",
+        "recovered_git_sha": "a759616d579c3a2ad374a780ed65ed4693582660",
+        "exact": true
+      },
+      {
+        "path": "README.md",
+        "original_git_sha": "55e8769247d7941e677a54d0893d7f26ef8a0a9d",
+        "recovered_git_sha": "55e8769247d7941e677a54d0893d7f26ef8a0a9d",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/material_renaissance_test/command.log.gz",
+        "original_git_sha": "b072b270c83db60227ea383ab11e2ed2078683e5",
+        "recovered_git_sha": "b072b270c83db60227ea383ab11e2ed2078683e5",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-4-author/receipt.json",
+        "original_git_sha": "b7960a3316b15e109278450c14275ba1ae38b939",
+        "recovered_git_sha": "b7960a3316b15e109278450c14275ba1ae38b939",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-4-reopen/receipt.json",
+        "original_git_sha": "e91136b00acbc92780c8aa9ee42ff2e7c41d3202",
+        "recovered_git_sha": "e91136b00acbc92780c8aa9ee42ff2e7c41d3202",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_appearance_lut/receipt.json",
+        "original_git_sha": "47905cf1f0c34f65896f25636fc948954a07ae15",
+        "recovered_git_sha": "47905cf1f0c34f65896f25636fc948954a07ae15",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/material_renaissance_test/receipt.json",
+        "original_git_sha": "517fcd8b67a55f4287a283867ef3b981b4e8bd1e",
+        "recovered_git_sha": "517fcd8b67a55f4287a283867ef3b981b4e8bd1e",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-history-reopen/receipt.json",
+        "original_git_sha": "732aaa8c03f8e43542d69e435501c3dcc808f871",
+        "recovered_git_sha": "732aaa8c03f8e43542d69e435501c3dcc808f871",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/workbench-1-reopen/command.log.gz",
+        "original_git_sha": "adafc3593095024352dd62213c4108f70cb43c76",
+        "recovered_git_sha": "adafc3593095024352dd62213c4108f70cb43c76",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-native-4/command.log.gz",
+        "original_git_sha": "784f92cd195133ed827c135cddb552b8e40c642b",
+        "recovered_git_sha": "784f92cd195133ed827c135cddb552b8e40c642b",
+        "exact": true
+      },
+      {
+        "path": "botanical/import.log",
+        "original_git_sha": "39c4cc755613ddea9ce3bb51a266466971a810a7",
+        "recovered_git_sha": "39c4cc755613ddea9ce3bb51a266466971a810a7",
+        "exact": true
+      },
+      {
+        "path": "botanical/import.receipt.json",
+        "original_git_sha": "b03d9931ffb4280bd1d3f045f302c347115de5ad",
+        "recovered_git_sha": "b03d9931ffb4280bd1d3f045f302c347115de5ad",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/test_material_appearance_lut/command.log.gz",
+        "original_git_sha": "73f49f7265b60d13d587e2ea28f52ed464f54fe2",
+        "recovered_git_sha": "73f49f7265b60d13d587e2ea28f52ed464f54fe2",
+        "exact": true
+      },
+      {
+        "path": "catalogue-app/processes/paint-history-reopen/command.log.gz",
+        "original_git_sha": "4ac7889a9c149f64f90bc462cc7661ad05d10171",
+        "recovered_git_sha": "4ac7889a9c149f64f90bc462cc7661ad05d10171",
+        "exact": true
+      },
+      {
+        "path": ".gitattributes",
+        "original_git_sha": "e2e7c85059235c7729c92a7b21b039e7d5a23d23",
+        "recovered_git_sha": "e2e7c85059235c7729c92a7b21b039e7d5a23d23",
+        "exact": true
+      }
+    ],
+    "reconstructed_metadata": [
+      {
+        "path": "review.json",
+        "original_git_sha": "71bea1cb9f95c7d9c42e2c79cc3e54abf829cee0",
+        "recovered_git_sha": "310114bce27ca8d48ad90d455c8584366d984746",
+        "exact": false
+      },
+      {
+        "path": "provenance.json",
+        "original_git_sha": "b1ffa0a7df0efaf5e559b398cf9e13d72e71706c",
+        "exact": false
+      }
+    ],
+    "recovered_utc": "2026-12-02T06:44:23.596572+00:00"
+  },
+  "retained_files_sha256": {
+    ".gitattributes": "fdba4a5f534aec444393246387b604a158205c56597fd52ace836137ac9a67c9",
+    "README.md": "253dddc7393e9f0a003d5bee0ea54e9a17223f8b73eeb48a3339f8569fac7ae9",
+    "after-scenes-contact.png": "c10ec6f05e9ee3aa6e1b249edd40cef293abc31a23584e64af79f45e213ce4e5",
+    "botanical/app.log": "d251c76bc28d9ab894a283cb4e61f6511f675fce0f4c5dc9e47d1cc6042064a8",
+    "botanical/app.receipt.json": "31cf7d895754d4c53c8e6bd2b8569ad0f4c6d2ec86805e9bbf51d796c4bd3d7d",
+    "botanical/execution.json": "61f29912bfac60f30ea0c3da0259ef97edff2094ec030a8833dd8f8655a73398",
+    "botanical/frames/megaflora-app-readback.json": "6f5ea5fe9fbf874b23d80df8a5e0d103248fd0ee08450ec8faf0e6fa488eadb0",
+    "botanical/frames/megaflora002-alien-biosphere-before.png": "f66f9cd9eadcb7628d6ede1c58eadb79a5038bb4a006831ce77363c270182315",
+    "botanical/frames/megaflora002-alien-biosphere.png": "1a9a1530f83f6a4398505fe1e3f0880a1db68807908be868ac33740a48583e95",
+    "botanical/frames/megaflora002-fungal-undercity-before.png": "14c262a47cbe7100c69406dba093ac6868d1a286a569d983e7346ff60961ca19",
+    "botanical/frames/megaflora002-fungal-undercity.png": "1c86b984a29516034f2201b3014e02db3efdff7f5a4970d3a25d018f6b0311d9",
+    "botanical/frames/megaflora002-lantern-grotto-before.png": "154970d5e2e52646a086464874d5188c09cb902e44c7dbd57c47c01cb19a5af6",
+    "botanical/frames/megaflora002-lantern-grotto.png": "156c03c4c39b15c9a89ecba279a1421b112d97e9ad28703a47cf74da14b81ffe",
+    "botanical/frames/megaflora002-megatransect-before.png": "00b6e09b93bb50683ac540ffbbdb29027695feb08a8c0ae6e7ba78d055d79793",
+    "botanical/frames/megaflora002-megatransect.png": "5d5050c9febe9802f1048252b1a90eeef013eefb4d7db4e3cdfc861a76a63971",
+    "botanical/frames/megaflora002-overgrown-cloister-before.png": "568ac8cf006035d27b2f8e334ecf9072b6379a5f26495bcf8463bc15202b7691",
+    "botanical/frames/megaflora002-overgrown-cloister.png": "4f1921fb4a2884de901fd96824d0fc82cad67a39768851e2dc6f068a5569dbcf",
+    "botanical/frames/megaflora002-prehistoric-understory-before.png": "b5ee0c60663a28643088447abe0375976520c9d3624432ac9be9d1a5baed87e9",
+    "botanical/frames/megaflora002-prehistoric-understory.png": "586006235a0c01f51fa998fc8320fdc2100951a4d61d2ef9e09081961dab8421",
+    "botanical/frames/megaflora002-recovery-nursery-before.png": "99e6d8537de9927a6be49dba00f19b8bdd7a0c8d7ac37a1368ee438c21efc1a1",
+    "botanical/frames/megaflora002-recovery-nursery.png": "a9672b801977df83088b8a4afa33bd1734aa9faa4f6c607492ad89f36be0b379",
+    "botanical/frames/megaflora002-redwood-forest-before.png": "6642c51a14e0097573a96e06fca144f69b2e85ffbe59ef98807ae37ca51e95be",
+    "botanical/frames/megaflora002-redwood-forest.png": "a87829f1c00dc80f5b39d999e662ed0fa7b1970b10842988dd63de04f7403f0b",
+    "botanical/frames/megaflora002-shoreline-kelp-before.png": "b6945a0da8f46d28f260c233353ca73aeb9405c69e8f370601f6c59d66b0b954",
+    "botanical/frames/megaflora002-shoreline-kelp.png": "1cfd363fd6fcafecaf1a191d0af4eee00c34a781adcd1c4c5babe608d6e4302d",
+    "botanical/frames/megaflora002-temperate-woodland-before.png": "7d4fdc299a9ee6b11f14f25041b70a0d4b618ce7c720792e082df7b281b13550",
+    "botanical/frames/megaflora002-temperate-woodland.png": "7bcef2c247837b1028ab9f0e3aa5764df8cd4e470299290d138fb8df90489fe6",
+    "botanical/frames/megaflora002-tree-sanctuary-before.png": "f561c5c20763d2def49b4b14e9bf2092c96f74fc9850d48e60bb7f01feddefa5",
+    "botanical/frames/megaflora002-tree-sanctuary.png": "57518783758f8362bc8a79fad41f66f28b329f49649ad2aea48aa617e85129e5",
+    "botanical/frames/megaflora002-tropical-megaforest-before.png": "3ea4ef2c0aa78f148ef1f988d406e5a2879275ba02ac512aee5cd5d7a3db0ad4",
+    "botanical/frames/megaflora002-tropical-megaforest.png": "5b9bd8de8448b8b529342af90e678980d7d349a5a640ba50de24607e93992c43",
+    "botanical/frames/megaflora002-wetland-mosaic-before.png": "e4f4f6bac451e1d218ffce0e5a747c2e196099288136d4fdddf05deb27bb96ef",
+    "botanical/frames/megaflora002-wetland-mosaic.png": "f4ba1bb1f3e102a803ee1477322d181f855b12ba8bd24f3a8c6537f6f9ef38e2",
+    "botanical/import.log": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51",
+    "botanical/import.receipt.json": "dfac41de0d3aa171eb41422c365e906917434b37ed34a852843c0458b2135eca",
+    "botanical-retained/retained-botany.json": "b1710d611b0d8057e33d54139b5e3249d56a7973bd6dec2bd6ab7f22128439cd",
+    "botanical-retained.log": "e3cd7af0d2c49f44cab874cefc694192822395c655674e080a749178180c3a28",
+    "candidate.json": "79395a588d5f67a39d0deff8d369748920193fa3f6f01e04f7a5dbb07df454dd",
+    "catalogue-app/processes/material_renaissance_002_test/command.log.gz": "6db4d64702a9f3f51751a489e30ba1044a2337207f5f523541c5579301c4d16f",
+    "catalogue-app/processes/material_renaissance_002_test/receipt.json": "1b6a024fdda420f99296f868b236cc0b71e99b05b513c75f582d816fd4d9b717",
+    "catalogue-app/processes/material_renaissance_test/command.log.gz": "d57ddb8f9524ef584e3a8c42bc4aeeaafefffae1868fca45df91a8576c67554d",
+    "catalogue-app/processes/material_renaissance_test/receipt.json": "7c06b767565799387d208c86bd4345fc393a1d00f7a89f12ad5d00a0c09442f5",
+    "catalogue-app/processes/paint-history-author/command.log.gz": "def555f52733105c6d23dffa3c0331cd96730717debed2ac7403bf92fa11aac1",
+    "catalogue-app/processes/paint-history-author/receipt.json": "8ef91e549bc78ec6085ec9329d1a5fa28eb65ff06f0071947bbb6eab94c7bb0e",
+    "catalogue-app/processes/paint-history-reopen/command.log.gz": "321506e77d59337dca9084d5d57cf65c54281f5d91b252fdd589255feaa7d1de",
+    "catalogue-app/processes/paint-history-reopen/receipt.json": "7ee823a1bcf7d16b2465088f5f450cde71e83a2d961c6068dbfd00c94155c36a",
+    "catalogue-app/processes/paint-native-1/command.log.gz": "05098fc30453bf81a927195f9a38cba429903313898436681eca6f06fecb805c",
+    "catalogue-app/processes/paint-native-1/receipt.json": "5b6e92e1321e59a4270190fca777221c4435d71e308a8307e20ee77fce19439c",
+    "catalogue-app/processes/paint-native-4/command.log.gz": "07990a64f371b66b17f24850d2b2e1fbc66bee625f33ae6091ffe2436f42d18f",
+    "catalogue-app/processes/paint-native-4/receipt.json": "9e3615638640fdef915ce773f7dd4fee978eefc3c107aebe4efb248695ea3fd0",
+    "catalogue-app/processes/test_material_appearance_lut/command.log.gz": "1f8310d06cf35ff82b976ad1fbdfc48e3aaa830dc59f45f403388da1574bd496",
+    "catalogue-app/processes/test_material_appearance_lut/receipt.json": "1980f3c94744e31a34f31af8083b200f47b447bfdaee7d275cee2ca41c60ed16",
+    "catalogue-app/processes/test_material_audition_profile/command.log.gz": "ecb42622af97a80b11129146e1bb63675347a6a4028351f8a924c78b1f8770a3",
+    "catalogue-app/processes/test_material_audition_profile/receipt.json": "254afd0eb35e65a5948b5269789447f0ee8b4c7bd84979dc45203924dfe878a8",
+    "catalogue-app/processes/test_material_lab_catalogue/command.log.gz": "9df82dba0bb1495aff8be841a583f31fef223ce2e4dec1b489012a43d0cd9b22",
+    "catalogue-app/processes/test_material_lab_catalogue/receipt.json": "b484a502ee6539a470c2ac532f11e173b058b13b9b0e81ef2aba9dbc4536aeec",
+    "catalogue-app/processes/test_material_lab_diagnostics/command.log.gz": "6b83c50c6d332b79cdb79bc079bb88a01bacceec2e51208192d8a9c510a0c3c8",
+    "catalogue-app/processes/test_material_lab_diagnostics/receipt.json": "a0dfbd900cfb1e749d002d1cd6bbccc889941aa0aea9bbd7ffc616e140508130",
+    "catalogue-app/processes/test_material_lab_experiment/command.log.gz": "378b02cdbcc1d9c9d3e7419fc451d3397c7e73109a7645434962065775d0028a",
+    "catalogue-app/processes/test_material_lab_experiment/receipt.json": "208203bba003d978ade5600a71efb88bcd064403816849d4cc78823495086a24",
+    "catalogue-app/processes/test_material_lab_ui/command.log.gz": "0ca0e00bd5ac6826d70e57b92a4c27eee22da92e2f2edbe11afa848d5963b1b6",
+    "catalogue-app/processes/test_material_lab_ui/receipt.json": "685a1f81d658ef37e29e7a455bda4675fba7c46afe7a6ddc88057b6dbb2458f2",
+    "catalogue-app/processes/test_material_lab_world/command.log.gz": "59ab94f75de896c84dc30cef1a29ca0641b0150ddf8917b3f49ad51a125984e8",
+    "catalogue-app/processes/test_material_lab_world/receipt.json": "d07ad9201728e20b5c33ce80bdcbc1fa6103c12181305a4474b07da484541df0",
+    "catalogue-app/processes/test_paint_editor_shapes/command.log.gz": "64dc43241ed0a056d90a1940700ba48ac672e3afbdc5730a6695c16b94989d2c",
+    "catalogue-app/processes/test_paint_editor_shapes/receipt.json": "f085938a320b885856655539df49fcc8a3a94cc9f7c7626352fcbc7bea0fd89b",
+    "catalogue-app/processes/workbench-1-author/command.log.gz": "ed6d6e4a89b19041c624209d46109a4648da3c0cf597c3e9b858699d646b16b8",
+    "catalogue-app/processes/workbench-1-author/receipt.json": "acfe788f605820bef0ea3816bbb24fb1fd7ceb893d7a0f419919761cf5f6653e",
+    "catalogue-app/processes/workbench-1-reopen/command.log.gz": "3317581f5c907f28feb4544465a5a535cd267dcf4520f14435b7008f607557ca",
+    "catalogue-app/processes/workbench-1-reopen/receipt.json": "9ee4b41a046764c60f57e693d0d04a48810edabc5144aef1d895f3656086eae6",
+    "catalogue-app/processes/workbench-4-author/command.log.gz": "6f55dd215322a94a61c397a72fff427980017883c6a58f804aeb1e7090e60e3e",
+    "catalogue-app/processes/workbench-4-author/receipt.json": "a30087466e5cbeed50a722cf0d4562ae89d01292f90641076601446858b38d6a",
+    "catalogue-app/processes/workbench-4-reopen/command.log.gz": "56c2e5acab30098d136f5e9104feb7ab54fada4f9c49d552a4ff0c4dc3f38825",
+    "catalogue-app/processes/workbench-4-reopen/receipt.json": "11e884ac7e78fabdd8553a254ca0c31c06b94a320624d517032b7302e758c060",
+    "catalogue-app/receipt.json.gz": "272195793cd7818cf750645fb49e0a67041f3da5071caf019fc52e91644fab04",
+    "graphical/presentation/frames/material-id-slots-000-197.png": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12",
+    "graphical/presentation/material-presentation.log": "f3828856a6da2e6d8181883e0561dadcd2a53887bb639bbb94be04433bde1555",
+    "graphical/presentation/material-presentation.receipt.json": "d335b6358f8fafe63ecf9c714d6d9010757e1c03e895157747a1d80c47643ed9",
+    "graphical/presentation/presentation.json": "e5b48dfbab20b95b4cbf9efb3c00aa02cee159a5c28a84449f8057ff0b4c5977",
+    "linux-job-143225010491.log.gz": "e78a4fd1d0a4f3d97dc33707a6644d4257fa8af473cbb23b24078eefd4d3f0fb",
+    "review.json": "8f23c76fe37c48a1aa5d87cc7086e2dc78f5f7685bd5a3335b44036179fe0437"
+  }
+}

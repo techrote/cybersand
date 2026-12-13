@@ -1,0 +1,117 @@
+{
+  "additive_witness": {
+    "original_checks": 102,
+    "original_failures": [
+      "paused_host_preserves_pose_and_queued_work",
+      "suspended_session_preserves_pose_and_queued_work",
+      "no_outstanding_wait_preserves_pose_and_queued_work",
+      "pending_actor_reset_preserves_pose_and_queued_work",
+      "pending_world_replacement_preserves_pose_and_queued_work",
+      "frame_refusal_preserves_pose_and_queued_work",
+      "worker_paused_preserves_pose_and_queued_work",
+      "worker_persistent_lease_preserves_pose_and_queued_work",
+      "worker_reset_requested_preserves_pose_and_queued_work",
+      "worker_world_change_inflight_preserves_pose_and_queued_work",
+      "worker_simulation_failed_preserves_pose_and_queued_work",
+      "stopped_worker_preserves_pose_and_queued_work",
+      "prepared_owner_hold_preserves_pose_and_queued_work",
+      "pending_lab_operation_preserves_pose_and_queued_work",
+      "wrong_current_world_preserves_pose_and_queued_work",
+      "refresh_adds_no_step_pose_change_or_force_application",
+      "resume_observation_has_no_hidden_mechanical_step",
+      "step_retirement_real_interstitial_response_is_eligible"
+    ],
+    "process": {
+      "argv": [
+        "/home/runner/work/_temp/workbench-engine/engine/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/candidate/godot",
+        "--render-thread",
+        "safe",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_workbench_response_retirement.gd"
+      ],
+      "cleanup_confirmed": true,
+      "exit_code": 1,
+      "log_sha256": "c95879c9d80566f9c35823cfb9b0bf50d1c15ba76836eeb81ef5231244900000",
+      "pid": 9392,
+      "seconds": 3.724,
+      "timed_out": false
+    },
+    "qualification_sha256": "743b8c0872c58ec61a594c27d08747b9103c91eadf9f47cae74cffb88e7f4e91",
+    "resource_leak_diagnostics_present": false,
+    "scope": "Original fixture failed physical-state comparisons, later controlled lifecycle setup and cleanup; Q5 corrects fixture only. This failed gate is retained.",
+    "status": "failed"
+  },
+  "all_declared_artifacts_rehashed": true,
+  "all_original_logs_reparsed": true,
+  "application_process_executed_locally": false,
+  "artifact": {
+    "archive_bytes": 28468686,
+    "archive_sha256": "b296e1eafadd97e4618eb8b978c1a70108aee3f6939b360383181df1deed089b",
+    "artifact_id": 15680831665,
+    "artifact_source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+    "attempt": 1,
+    "declared_archive_paths_checked": true,
+    "extracted_to": "/home/agent/wpc002-c-final-evidence/q4-linux",
+    "job_id": 143963390215,
+    "run_id": 47021301269,
+    "schema": "workbench-c-original-artifact-download-v1",
+    "scope": "Downloaded Q4 Linux source evidence; additive fixture failed and no package is claimed.",
+    "zip_crc_checked": true
+  },
+  "attempt": 1,
+  "campaign": 47021301269,
+  "creative_status": "passed",
+  "cross_proof": {
+    "case": "test_native_module_catalogue_native",
+    "library_sha256": "811040c3ed47a608e21746d9172320ba8db0c880133ca051228e878ae1ddb462",
+    "platform": "linux",
+    "report_sha256": "ff008b2219f865914351e5b6db07f9b7fe23a36d1ebf6b7784736d22ec3a58e6",
+    "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority",
+    "source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+    "source_tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e",
+    "summary_sha256": "776684c25c5fdd314c32b56ca59d7e53d9d6932e477e0ab7901103d2e39a03eb"
+  },
+  "displayed": {
+    "artifact_count": 57,
+    "case_count": 11,
+    "checks": 1834,
+    "runtime": {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "c9040c5b9bf09f812944b7dc55b6ad040a6ae1cbdcf6030b867576d5acc0e6c8"
+  },
+  "headless": {
+    "artifact_count": 319,
+    "case_count": 32,
+    "checks": 4505,
+    "runtime": {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "776684c25c5fdd314c32b56ca59d7e53d9d6932e477e0ab7901103d2e39a03eb"
+  },
+  "job_id": 143963390215,
+  "original_readers_sha256": {
+    "tools/ci/report_creative_workflow_003.py": "294a12c7ba26ecb3e85018e1a1e19d4c5dfb3aae9c74474db7d1b9e0c738ba47",
+    "tools/ci/run_creative_workflow_003.py": "898e93a17ec4a966119452a5be04dabd45c36a36a7888f3c2c136526d21bfd4e"
+  },
+  "physical_acceptance": false,
+  "schema": "workbench-creative-original-replay-v1",
+  "scope": "Original complete creative source evidence replay; the overall Q4 Linux job failed its subsequent additive fixture and did not generate a final gallery.",
+  "source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+  "source_tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e"
+}

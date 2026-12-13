@@ -1,0 +1,122 @@
+{
+  "id": "waterlab-candidate-002",
+  "name": "Water Lab and CPU performance candidate — revision 002",
+  "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+  "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+  "branch": "integration/admission-003-performance-purge-007-water-pause-candidate",
+  "file": "CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+  "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+  "previous_source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "changed_git_blobs": {
+    "godot/scripts/simulation_worker.gd": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+    "godot/tests/test_waterlab_owner_transition_007.gd": "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b"
+  },
+  "ordinary_run": 48711714219,
+  "ordinary_job": 149736379078,
+  "functional_run": 48712081208,
+  "functional_job": 149737609904,
+  "status": "PASS ordinary packaged candidate/literal launches, original integrity/native custody, focused actual owner transition, original pause/Step controls and all four public Water cells; selected experimental standalone",
+  "selected_experimental": true,
+  "physical_owner_acceptance": false,
+  "merge_authorized": false,
+  "scope": [
+    "Full original graphical feature scope retained; optional graphical and scheduling mechanisms remain off by default.",
+    "Candidate and literal profiles both retain C2 copy reductions, genuine native constructor normalization, successful owner handoff and common publication of the existing pause acknowledgement.",
+    "Unchanged7e native inputs are verified by the original153-definition and complete163-input guards; no second rebuild or runtime relabeling.",
+    "Earlier8eed eight original application passes remain attributed to8eed; the successor executes only the explicitly declared affected follow-up.",
+    "Original Mature deadline failure, cold90 and broad qualification limitations, ten006B participation differences and elevenunticketedStep observations remain separate."
+  ],
+  "entrypoints": {
+    "000PLAY.bat": "Ordinary Workbench play",
+    "001CONFIGURE.bat": "Candidate or literal existing007 settings",
+    "002BENCHMARK.bat": "Original common gameplay observer; use separately delivered Water Feel add-on for public mode1/2 comparisons",
+    "003VERIFY.bat": "Full immutable package integrity"
+  },
+  "bytes": 110193923,
+  "sha256": "1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c",
+  "run": 48711714219,
+  "job": 149736379078,
+  "artifact": 16485129541,
+  "outer_bytes": 110194133,
+  "outer_sha256": "92cd61502f48f5f6cb189823044c70830b3963061b276cf5e30660de20b0fd27",
+  "package_sha256": "367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340",
+  "immutable_files": 1962,
+  "url": "https://github.com/techrote/cybersand/actions/runs/48711714219/artifacts/16485129541",
+  "ordinary": [
+    {
+      "profile": "candidate",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 42.702999999999975,
+      "timed_out": false,
+      "natural_retirement": "PASS",
+      "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "generation": 2,
+      "first_draw_generation": 2,
+      "first_draw": true,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "source_bound": true,
+      "source_file_bound": true,
+      "log_sha256": "507aad9b606b64913dccc723a35a85eb9ff901881728db08776b8e09f755c159"
+    },
+    {
+      "profile": "literal",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 8.328000000000031,
+      "timed_out": false,
+      "natural_retirement": "PASS",
+      "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "generation": 2,
+      "first_draw_generation": 2,
+      "first_draw": true,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "source_bound": true,
+      "source_file_bound": true,
+      "log_sha256": "98ea116777a16d369fd410f4ec2851586ca59def5baa2c1faa114326781b3d78"
+    }
+  ],
+  "evidence": {
+    "artifact": 16485453967,
+    "bytes": 251549,
+    "sha256": "ff236a1c9d24f4c4c158deea822e3934c9ec96d05297196c97a4d55fe63b6572"
+  },
+  "expires_at": "2027-03-11T04:14:21Z",
+  "functional": {
+    "status": "PASS",
+    "run": 48712081208,
+    "job": 149737609904,
+    "new_processes": 8,
+    "owner_checks": 42,
+    "original_paused_intent_checks": 302,
+    "original_step_completion_checks": 268,
+    "public_waterlab_cells": 4,
+    "frame_populations": [
+      33,
+      51,
+      51,
+      32
+    ],
+    "artifact": {
+      "id": 16485813376,
+      "name": "cybersand007-water-pause-followup-48712081208",
+      "bytes": 10149844,
+      "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+      "control_member": "application-control/control.json",
+      "control_schema": "cybersand007.water-transition-pause-followup.v1",
+      "inner_control_sha256_scope": "Independently read back from the exact authenticated outer archive before the separate wrapper's bootstrap precondition; no extra application execution.",
+      "control_bytes": 689173,
+      "control_sha256": "a9cfda3825dc8e6a27f7def00c3cac66fc4e7dc3a092dae31524f8fc8d046446"
+    },
+    "report": "waterlab_lifecycle/PAUSE-FOLLOWUP-RESULT-007.json",
+    "retained_originals_scope": "Eight original application controls and import passed on8eed; they are not newly executed on311.",
+    "physical_gpu_acceptance": false
+  },
+  "native_equivalence": "WATER-PAUSE-NATIVE-EQUIVALENCE.json",
+  "source_patch": "WATER-PAUSE-PROJECTION-007.patch",
+  "profile_scope": "Both profiles retain C2 structural copy changes and the native/owner/common-ACK corrections. Literal selects existing rendering/seed/padded reference settings; separately authenticated source products provide code comparisons.",
+  "external_waterfeel_addon": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251"
+}

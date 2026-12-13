@@ -1,0 +1,61 @@
+{
+  "schema": "cybersand.cmr001.candidate-002-intake.v1",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "application_cases": 99,
+  "original_application_cases": 82,
+  "cumulative_application_cases": 17,
+  "mechanical_segments": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "native_build_source": "6a21e6276a58725e108f93ba3768777f4208bd15",
+  "native_build_run": 47267723795,
+  "native_build_jobs": {
+    "linux_native": 144822382452,
+    "linux_normal": 144822382697,
+    "linux_asan_ubsan": 144822382734,
+    "windows_native": 144822382843,
+    "windows_msvc": 144822383024
+  },
+  "native_build_job_conclusions": "All five completed success; fetched independently from original workflow API. All compiled and build inputs verified against this candidate before selecting artifacts.",
+  "shader_change": {
+    "source_commit": "53600a152e29495e7e2b0fd8c24034042c8b2722",
+    "sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+    "visual_evidence": "All198 IDs in full/bounded variants, blocks/bars and condition0/128/255 preserve complete raw frame bytes. Windows improvement remains NOT-RUN at intake."
+  },
+  "capsule_independent_readback": [
+    {
+      "manifest": "tools/cumulative_mechanical/evidence/palette-dispatch-cold-qualification.json",
+      "archive": "tools/cumulative_mechanical/evidence/palette-dispatch-cold-qualification.tar.gz",
+      "sha256": "8129bd10085b39ca146ce9ea5086df28663c6b8093e407b256c71d5ba7ce8e87",
+      "bytes": 1909340,
+      "independently_verified_members": 128
+    },
+    {
+      "manifest": "tools/cumulative_mechanical/evidence/specialist-c-local-evidence-001.json",
+      "archive": "tools/cumulative_mechanical/evidence/specialist-c-local-evidence-001.tar.gz",
+      "sha256": "5ad2641741fed838f8dbd5189cd22fd1226f514de70088b12894dcba68d99871",
+      "bytes": 3100284,
+      "independently_verified_members": 173
+    }
+  ],
+  "worker_fixture_cleanup_source": "56eb49b423b17ab484b88ebf271588dd7c5a59ca",
+  "mask_fastpath": "NOT ADMITTED: exact semantic controls pass, but original sequential inclusive candidate/control ratios1.362/1.084/1.312 and interleaved capacity1.041 remain adverse. Proposal retained independently.",
+  "strict_mature_biology": "One original strict crown-retirement failure retained; additional natural dead-Wood motion/cut/burn evidence does not close it. Separate Linux/Windows strict jobs remain failed if original assertions fail.",
+  "delivery_status": "Prepared for actual complete99-case execution and independent extracted Windows evaluation; no claim of completion at intake."
+}

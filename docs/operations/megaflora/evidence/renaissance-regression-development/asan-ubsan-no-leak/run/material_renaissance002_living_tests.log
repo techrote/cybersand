@@ -1,0 +1,8 @@
+LIVINGLAB_EDGE scars=71 potential=97 resting_visited=0
+LIVINGLAB_MEMORY recorded=80 old_wire_output=1 local_reset=1
+LIVINGLAB_COMPOSITION scars=128 initial_tip_budget=96 residual_resource=29 potential=158
+LIVINGLAB_VEIN initial_potential=97 final_potential=52 coral=52
+LIVINGLAB_PARITY requested=4 observed=4 continuation_ticks=128
+LIVINGLAB_COST ticks=256 requested=1 observed=1 seconds=2.57223 ticks_per_second=99.5244 visits=372214 (advisory; not the registered performance gate)
+LIVINGLAB_COST ticks=256 requested=4 observed=4 seconds=2.96342 ticks_per_second=86.3865 visits=372214 (advisory; not the registered performance gate)
+MATERIAL_RENAISSANCE002_LIVING: PASS assertions=774

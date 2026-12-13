@@ -1,0 +1,59 @@
+name: Cumulative recovery matched Architecture observation
+on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths:
+      - '.github/workflows/cumulative-recovery-architecture.yml'
+      - 'tools/cumulative_recovery/observe_architecture.py'
+      - 'godot/tests/probe_cumulative_architecture_recovery.gd'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cumulative-recovery-architecture-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    # Two complete original components + imports: 17,480 seconds of child
+    # allowances. Leave explicit acquisition, readback and upload reserve.
+    timeout-minutes: 340
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize unchanged published native and backend
+        timeout-minutes: 15
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/architecture-lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Acquire pinned official engine archive
+        timeout-minutes: 10
+        run: curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/architecture-godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Execute original and observation-only full route populations
+        timeout-minutes: 310
+        run: python tools/cumulative_recovery/observe_architecture.py --godot-archive "$RUNNER_TEMP/architecture-godot.zip" --output build/architecture-observation
+      - name: Retain every original result, failure and timing observation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-recovery-architecture-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/architecture-observation/
+            build/architecture-lfs/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

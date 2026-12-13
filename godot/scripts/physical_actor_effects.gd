@@ -1,6 +1,8 @@
 class_name CyberPhysicalActorEffects
 extends RefCounted
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 # Exclusive cellular-owner consumer for value-only physical usable requests.
 # Recoil belongs to the main-thread actor rig; these receipts report only the
 # cells actually changed through the existing adapter, including refusals.
@@ -79,7 +81,7 @@ func reset(epoch: int = -1) -> void:
 func apply(world: Object, requests: Array, epoch: int,
 		extent: Vector2i = Vector2i(WORLD_LIMIT, WORLD_LIMIT)) -> Array:
 	var receipts: Array = []
-	if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048:
+	if extent.x < 1 or extent.y < 1 or extent.x > CanvasLimits.MAX_SIDE or extent.y > CanvasLimits.MAX_SIDE or extent.x*extent.y > CanvasLimits.MAX_CELLS:
 		return [_receipt({}, epoch, false, "world_extent", 0)]
 	if epoch < 0 or epoch < _epoch:
 		return [_receipt({}, epoch, false, "epoch", 0)]

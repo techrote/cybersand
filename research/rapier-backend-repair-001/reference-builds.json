@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source_sha": "53f66a81b3f59a7a28ad80cc6585b767555673fa",
+  "run_id": 46786815018,
+  "run_attempt": 1,
+  "input_blobs": {
+    "research/rapier-backend-repair-001/build.py": "1b0b035aa810ccaa146c7322fce3b09c9b61aa71",
+    "research/rapier-backend-repair-001/core_boundary_probe.rs": "2a47b9d20fd19c430add97b1f86fcd86b75526f1",
+    "research/rapier-backend-repair-001/patch-applicability.json": "c44c60dcfff32bb51dd17a0c4d7b8eb7b6974b47",
+    "research/rapier-backend-repair-001/patches/addon-0.35.2-pending-capture-guard.patch": "844cdfb68e8c034ba323d68dd10bd613a4be8011",
+    "research/rapier-backend-repair-001/patches/addon-0.35.2-query-view.patch": "73dbd829ba5b1eb068f36794608e3a203767b728",
+    "research/rapier-backend-repair-001/patches/addon-0.35.2-retired-object-shape-owners.patch": "ad0026c518ba6bef8ab9bd21b2916b6461dd7d7f",
+    "research/rapier-backend-repair-001/patches/addon-0.35.2-shape-replacement-ownership.patch": "241a1483c1a86650e628cc2e293384231cb5614e",
+    "research/rapier-backend-repair-001/patches/rapier-0.35.1-ccd-invalidation.patch": "a3e46fb3d479552aff51718fb23d551051b7d9d9",
+    "research/rapier-backend-repair-001/patches/rapier-0.35.1-pending-island-guard.patch": "5a54198a831f295e1b62b7fe925763cb94539fb4",
+    "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch": "463ed3511949d6cd95ec0fed8ce72254f87ab3b0",
+    "third_party/rapier-bvh-build.lock.json": "5bb93166e7e040950c1523b591c7d477ff261852"
+  },
+  "note": "Runtime patch, lock and compiler configuration are unchanged from the reference build. build.py differs only in post-compile raw-core diagnostic retention and artifact receipt handling; core_boundary_probe.rs adds the exact-continuation gate. Recheck raw-core output independently. A changed input blob requires a fresh build; old observation fixtures never count as new observations."
+}

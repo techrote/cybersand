@@ -1,0 +1,40 @@
+{
+  "disposition": "Draft/HOLD",
+  "findings": [
+    "Original 132-row canonical bytes and their independent SHA256 remain mandatory.",
+    "New 198-row namespace has an exact full-image digest; original prefix and neutral 198..255 tail remain unchanged.",
+    "Rendered population 132, assertion count 1274, 24 retained images, HDR negative and numerical thresholds unchanged.",
+    "Unknown or mixed namespace and modified cumulative suffix refuse independently.",
+    "Authored Setup-v2 liquid policy remains authoritative while every other example constructor field is compared exactly."
+  ],
+  "initial_failed_invocation": {
+    "cause": "Wrong unittest working directory omitted sibling module import path; no tests executed.",
+    "raw": {
+      "gzip_sha256": "129d5419b6b76d53a923aa6108a480f1c5e729f7da069d32f47f53103db0c575",
+      "original_bytes": 876,
+      "original_sha256": "1b0227d45ab6a897f12c58ae86411e57f30f21481d14cb4a16567339b0e4aff0",
+      "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/palette-independent-import-failure.log.gz"
+    },
+    "status": "FAIL_APPARATUS"
+  },
+  "inputs": {
+    "godot/tests/test_ambient_authoring.gd": "47faef0bc365d3df3a3d9fcd8943a7038415d1d95d062a8b18e0bd9317380a07",
+    "godot/tests/test_palette_crossfade_render.gd": "884a4afe1f119c7c5c565a5f62fb1a355d41e29d451593c6e265e2e0f2a6047c",
+    "tools/play/palette_qualification_contract.py": "4fe451128fc18070c29e412f95eaff274e69968c103927de17712f1f99926a23",
+    "tools/play/test_palette_qualification.py": "34a94d95208dc76f897354d6abd372623323adfd396bcbe798aa83012daa0aad"
+  },
+  "own_execution": {
+    "raw": {
+      "gzip_sha256": "8970ee58c6b61e71f798262c5dd103f262357a01e0dce9ee177eb1f22efe8aa2",
+      "original_bytes": 4756,
+      "original_sha256": "7a0d6a2c69fdc4bd7873f3135d0633c6990fffa37898030c5e77ce5de85b3338",
+      "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/palette-independent-controls.log.gz"
+    },
+    "returncode": 0,
+    "tests": 40
+  },
+  "render_scope": "C actual graphical receipt is separate. A ran independent reader/control suite only.",
+  "schema": "cybersand.cmr001.palette-independent-review.v1",
+  "source": "078dfc619688751a620cb4c0061931f89ea48504",
+  "status": "PASS_SCOPED_FIXTURE_REVIEW"
+}

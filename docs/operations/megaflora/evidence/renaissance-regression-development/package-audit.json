@@ -1,0 +1,57 @@
+{
+  "botanical_species": 31,
+  "capture_watchdogs_seconds": {
+    "fresh_extraction_outer": 7800,
+    "graphical_process_aggregate": 7200,
+    "megatransect_scene": 1200,
+    "modified": false,
+    "ordinary_scene": 480,
+    "sum_of_scene_allowances": 7440,
+    "throughput_acceptance_thresholds_modified": false,
+    "woody_scene": 600
+  },
+  "catalogue_slots": 198,
+  "guard_execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/megaflora002/test_qualification.py",
+    "exit_code": 0,
+    "status": "passed",
+    "synthetic_fixtures": true,
+    "test_source_edits": false,
+    "tests": 18
+  },
+  "native_or_header_edits": [],
+  "package_path_unchanged": true,
+  "physical_windows_acceptance": false,
+  "required_scenes": 13,
+  "retained_preparation_coverage": {
+    "candidate_authenticated_and_installed_earlier": true,
+    "hosted_output": "evidence/windows-botanical-retained",
+    "packaged_graphical_output": "evidence/windows-botanical",
+    "probe_records_runtime_and_source_before_after": true,
+    "retained_original_result_packaged": false,
+    "retained_probe_reexecuted_in_fresh_extraction": false,
+    "scope": "Stored tuple admission and preservation with Wave Flow disabled; no exact scheduler continuation claim",
+    "subsequent_botanical_graphical_run_enforces_candidate_native_sha256": true,
+    "workflow_supplies_optional_expected_native_sha256": false
+  },
+  "reviewed_at_utc": "2026-12-02T05:20:22.222546+00:00",
+  "schema": "cybersand.megaflora002.package-readonly-audit.v1",
+  "scope": "Read-only package/workflow audit and existing synthetic custody guards; no actual Windows or extraction execution",
+  "shared_source_edits": [],
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_sha256": {
+    ".github/workflows/megaflora-002.yml": "7225c9aa3f7efa1a4773eb600918721e7b2f2cf278941ec683280314355d330e",
+    "godot/tests/test_megaflora002_app.gd": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+    "godot/tests/test_megaflora002_retained.gd": "39c31b8baf5a49c8d3a5fc68bcfb6f348270848fef194628b70b8fb5e89c866e",
+    "godot/tests/test_megaflora_app.gd": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+    "tools/ci/run_material_audition_qualification.py": "6787abd6bc14c684fbe2f8a6f4fe62243e8f258aaae282bd2913e209afb6ea63",
+    "tools/material_renaissance_002/package.py": "8c36328970d8fc5eada7665a03079c723a36512064158f0d20009059388affaf",
+    "tools/material_renaissance_002/qualification.py": "60400ed2ccbcd985eaf134c518c017f0ebfe97202a106dfc1455bcbab3bbc13b",
+    "tools/megaflora002/package.py": "3e6f23568ebd30c7717be3cc62f7944df86cbc3f44ce592226b0bdc3743dafbe",
+    "tools/megaflora002/qualification.py": "8964111ce5babda9f84682161964047df1fc561927294bb3946fff9d32ee62da",
+    "tools/megaflora002/test_qualification.py": "33d656b66374ba35b44bd997aeea433a347f916a48eff143cceb9301472500c1",
+    "tools/package_material_audition_candidate.py": "7807dfe4d63cbce62aecefdeff972b013db0b9e79ead7dbbd6a893df13696c59",
+    "tools/package_materials_lab_candidate.py": "529eca30903cd1185dbc6d909b75903ee500e344399301c4be9051cddcd16455"
+  },
+  "stale_catalogue_or_scene_blocker_found": false
+}

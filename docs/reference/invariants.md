@@ -22,6 +22,10 @@ below explain enforcement and detecting fixtures; only the
 [validation ledger](validation-evidence.md) establishes dated execution.
 Existing IDs are retained, including when an earlier description was corrected.
 
+## Megaflora candidate invariants
+
+Scoped Draft/HOLD source contract: [MEGAFLORA-001](../operations/megaflora/mission.md). Native World owns mutations; one cell uses its existing material identity and two local state bytes. Each update proposes at most four radius-one buds. New biomass and packet transfer have explicit finite debits; generated depleted timber cannot supply fresh food repeatedly. Exact parent links own support loss, and transient masks pause parent observation. An aquatic birth either preserves a whole Water tuple in a prepared local vacancy or refuses. Mature/blocked tissue uses ordinary activity sleep and edit wakeups. These are implementation requirements with source-specific qualification, not a claim that the predecessor performance gate is closed.
+
 ## Current baseline invariants
 
 | ID | Status and narrow claim | Authoritative contract |

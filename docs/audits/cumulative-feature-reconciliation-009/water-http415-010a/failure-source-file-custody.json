@@ -1,0 +1,33 @@
+{
+  "actual_execution_archive_sha256": "cb7509d8bf5d4bbf5aee235802709f14b2802025bd9a5efaefbd422b962499ed",
+  "files": [
+    {
+      "member": "baseline010-water-reference/reference-staging.json",
+      "raw_bytes": 793,
+      "raw_sha256": "b7ce348f367241e5843bb63408e87a99dc898f705ce74f07772ce90b9f2eca3f",
+      "committed_lf_copy": "reference-staging.json",
+      "committed_lf_bytes": 777,
+      "committed_lf_sha256": "86183827999af4e8ce7d0d63a0dc2fc8d0bf19702e0f592ef6ae51a6580c172f",
+      "conversion": "CRLF to LF only; JSON fields unchanged"
+    },
+    {
+      "member": "baseline010-water-reference/original-artifact.json",
+      "raw_bytes": 845,
+      "raw_sha256": "1d2956624b7c7447fd9adc688a250226a5b4f8c498da84eeb24a09d75851ea6c",
+      "committed_lf_copy": "original-artifact.json",
+      "committed_lf_bytes": 825,
+      "committed_lf_sha256": "6f5e9c3abd04d1c56581c918c606d0abaee0a39bdac241c178d21a2d2b695e18",
+      "conversion": "CRLF to LF only; JSON fields unchanged"
+    },
+    {
+      "member": "baseline010-water-reference/original-run.json",
+      "raw_bytes": 13628,
+      "raw_sha256": "a2cfde534720c4d49b98e50056b7c950733ab196fc73ab179eeaa5d9a8eb11a1",
+      "committed_lf_copy": "original-run.json",
+      "committed_lf_bytes": 13404,
+      "committed_lf_sha256": "d22834bdd47cbab70afa00aa477461983cb6586910f4d88cb235b7423df74ab7",
+      "conversion": "CRLF to LF only; JSON fields unchanged"
+    }
+  ],
+  "scope": "Exact raw bytes retained in the authenticated archive and task evidence. Git audit copies use the repository LF convention; raw and committed hashes are distinguished."
+}

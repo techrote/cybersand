@@ -1,0 +1,662 @@
+{
+  "scope": "native owner boundary and complete native interval microbenchmarks; fixed prescribed body poses, no selected-solver throughput claim",
+  "baseline": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+  "correctness": "3c34b391ce90fb44350df3805077d2ae57f10032",
+  "lean": "uncommitted bounded read-only payload optimization after 3c34b391",
+  "lean_source_sha256": "f4334994f09aaecdcc89e916c53ba3647e3012daabdafafcd2116186d26fdb97",
+  "fixture_sha256": "f2a21043ab85dd10ccbabab0ae9c43f8082e151e31b2d5cb35a0c0de8c37b587",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "shared_host": true,
+  "fixed_process_cpu": 8,
+  "identical_object_link_order": true,
+  "corrects_exploratory_apparatus": "Earlier exploratory measurements mixed object link order and unpinned processes; retained as confounded",
+  "executable_sha256": {
+    "baseline": "ee56238cd6b5e0172680291e0eed4a4b4de98b924423cdcfd49adb2248509397",
+    "correctness": "56fcf0027850823da5097291b0a5db7376d1d53db7c9173ecc078d3a759b4367",
+    "lean": "7ceb3d7a9788c232e8bc6cd26c2ef93d52013b531e988ac784b3c4d5e7624770"
+  },
+  "ordinary_workbench_claim": false,
+  "summaries": [
+    {
+      "complete_native_intervals": false,
+      "bodies": 1,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 27774.0,
+        "correctness": 28530.0,
+        "lean": 27657.5
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          26017.0,
+          50928.0
+        ],
+        "correctness": [
+          25509.0,
+          99128.0
+        ],
+        "lean": [
+          26390.0,
+          31012.0
+        ]
+      },
+      "lean_over_baseline": 0.9958054295384172,
+      "lean_over_correctness": 0.9694181563266737,
+      "physical_hashes": {
+        "baseline": [
+          "2f4d688c94960a56"
+        ],
+        "correctness": [
+          "2f4d688c94960a56"
+        ],
+        "lean": [
+          "2f4d688c94960a56"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": false,
+      "bodies": 1,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 31051.5,
+        "correctness": 27616.5,
+        "lean": 26655.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          28171.0,
+          83256.0
+        ],
+        "correctness": [
+          25517.0,
+          30750.0
+        ],
+        "lean": [
+          23941.0,
+          29551.0
+        ]
+      },
+      "lean_over_baseline": 0.858412637070673,
+      "lean_over_correctness": 0.9651838574765086,
+      "physical_hashes": {
+        "baseline": [
+          "596a180d45c0e5c6"
+        ],
+        "correctness": [
+          "66f137af1135e18e"
+        ],
+        "lean": [
+          "66f137af1135e18e"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": false,
+      "bodies": 4,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 72510.0,
+        "correctness": 71149.5,
+        "lean": 59983.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          63411.0,
+          181002.0
+        ],
+        "correctness": [
+          67273.0,
+          76805.0
+        ],
+        "lean": [
+          57625.0,
+          72685.0
+        ]
+      },
+      "lean_over_baseline": 0.8272376223969108,
+      "lean_over_correctness": 0.8430558190851657,
+      "physical_hashes": {
+        "baseline": [
+          "a1b7cc5835a22c0b"
+        ],
+        "correctness": [
+          "a1b7cc5835a22c0b"
+        ],
+        "lean": [
+          "a1b7cc5835a22c0b"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": false,
+      "bodies": 4,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 68962.0,
+        "correctness": 66215.0,
+        "lean": 59947.5
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          63443.0,
+          72086.0
+        ],
+        "correctness": [
+          62104.0,
+          70365.0
+        ],
+        "lean": [
+          54229.0,
+          63472.0
+        ]
+      },
+      "lean_over_baseline": 0.8692830834372554,
+      "lean_over_correctness": 0.905346220644869,
+      "physical_hashes": {
+        "baseline": [
+          "0d8d5528d26aa27b"
+        ],
+        "correctness": [
+          "2cfadaaf37c31a7b"
+        ],
+        "lean": [
+          "2cfadaaf37c31a7b"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": false,
+      "bodies": 8,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 126023.0,
+        "correctness": 171484.5,
+        "lean": 112955.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          120203.0,
+          131476.0
+        ],
+        "correctness": [
+          127471.0,
+          366647.0
+        ],
+        "lean": [
+          110760.0,
+          161717.0
+        ]
+      },
+      "lean_over_baseline": 0.8963046428032978,
+      "lean_over_correctness": 0.65868926929256,
+      "physical_hashes": {
+        "baseline": [
+          "de52dae4e71b8c7e"
+        ],
+        "correctness": [
+          "de52dae4e71b8c7e"
+        ],
+        "lean": [
+          "de52dae4e71b8c7e"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": false,
+      "bodies": 8,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 139480.0,
+        "correctness": 118435.0,
+        "lean": 105469.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          114421.0,
+          197324.0
+        ],
+        "correctness": [
+          113528.0,
+          123855.0
+        ],
+        "lean": [
+          100865.0,
+          167053.0
+        ]
+      },
+      "lean_over_baseline": 0.7561585890450244,
+      "lean_over_correctness": 0.8905222273821083,
+      "physical_hashes": {
+        "baseline": [
+          "a045ffdd2645fefe"
+        ],
+        "correctness": [
+          "ff0f873bdc0f463e"
+        ],
+        "lean": [
+          "ff0f873bdc0f463e"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": false,
+      "bodies": 16,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 232261.5,
+        "correctness": 232758.0,
+        "lean": 201465.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          214606.0,
+          260708.0
+        ],
+        "correctness": [
+          226649.0,
+          294143.0
+        ],
+        "lean": [
+          190947.0,
+          208021.0
+        ]
+      },
+      "lean_over_baseline": 0.8674059196207723,
+      "lean_over_correctness": 0.8655556414817106,
+      "physical_hashes": {
+        "baseline": [
+          "6e420e2228a20f1c"
+        ],
+        "correctness": [
+          "6e420e2228a20f1c"
+        ],
+        "lean": [
+          "6e420e2228a20f1c"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": false,
+      "bodies": 16,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 227838.5,
+        "correctness": 223395.0,
+        "lean": 201155.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          215302.0,
+          310562.0
+        ],
+        "correctness": [
+          217767.0,
+          241035.0
+        ],
+        "lean": [
+          189983.0,
+          222593.0
+        ]
+      },
+      "lean_over_baseline": 0.8828841482014673,
+      "lean_over_correctness": 0.900445399404642,
+      "physical_hashes": {
+        "baseline": [
+          "63048d6225effa4c"
+        ],
+        "correctness": [
+          "66ef20d673564fcc"
+        ],
+        "lean": [
+          "66ef20d673564fcc"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 1,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 38897.0,
+        "correctness": 39388.5,
+        "lean": 38216.5
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          36279.0,
+          43014.0
+        ],
+        "correctness": [
+          37141.0,
+          43164.0
+        ],
+        "lean": [
+          34400.0,
+          40756.0
+        ]
+      },
+      "lean_over_baseline": 0.9825050775124046,
+      "lean_over_correctness": 0.9702451223072724,
+      "physical_hashes": {
+        "baseline": [
+          "84800791c7000f8f"
+        ],
+        "correctness": [
+          "84800791c7000f8f"
+        ],
+        "lean": [
+          "84800791c7000f8f"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 1,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 42153.0,
+        "correctness": 38040.0,
+        "lean": 38406.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          36966.0,
+          45874.0
+        ],
+        "correctness": [
+          33760.0,
+          110159.0
+        ],
+        "lean": [
+          35177.0,
+          42193.0
+        ]
+      },
+      "lean_over_baseline": 0.911109529570849,
+      "lean_over_correctness": 1.0096214511041008,
+      "physical_hashes": {
+        "baseline": [
+          "903d51ada4649a57"
+        ],
+        "correctness": [
+          "5cf02dd06e12e2af"
+        ],
+        "lean": [
+          "5cf02dd06e12e2af"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 4,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 104110.0,
+        "correctness": 112605.5,
+        "lean": 100764.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          97220.0,
+          193188.0
+        ],
+        "correctness": [
+          96715.0,
+          170382.0
+        ],
+        "lean": [
+          95057.0,
+          109722.0
+        ]
+      },
+      "lean_over_baseline": 0.9678609163384881,
+      "lean_over_correctness": 0.8948408381473374,
+      "physical_hashes": {
+        "baseline": [
+          "9b10fefc4f969d01"
+        ],
+        "correctness": [
+          "9b10fefc4f969d01"
+        ],
+        "lean": [
+          "9b10fefc4f969d01"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 4,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 101250.0,
+        "correctness": 103936.5,
+        "lean": 97379.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          97788.0,
+          135937.0
+        ],
+        "correctness": [
+          93651.0,
+          113169.0
+        ],
+        "lean": [
+          90774.0,
+          117452.0
+        ]
+      },
+      "lean_over_baseline": 0.9617679012345679,
+      "lean_over_correctness": 0.9369085932275957,
+      "physical_hashes": {
+        "baseline": [
+          "f5a6a1540e98b621"
+        ],
+        "correctness": [
+          "46bc506235900ee1"
+        ],
+        "lean": [
+          "46bc506235900ee1"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 8,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 182765.0,
+        "correctness": 187245.5,
+        "lean": 179626.0
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          169439.0,
+          239353.0
+        ],
+        "correctness": [
+          186396.0,
+          191636.0
+        ],
+        "lean": [
+          169607.0,
+          186633.0
+        ]
+      },
+      "lean_over_baseline": 0.9828249391294832,
+      "lean_over_correctness": 0.9593074332894516,
+      "physical_hashes": {
+        "baseline": [
+          "7c456689722557bc"
+        ],
+        "correctness": [
+          "7c456689722557bc"
+        ],
+        "lean": [
+          "7c456689722557bc"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 8,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 203351.0,
+        "correctness": 204868.0,
+        "lean": 183453.5
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          171903.0,
+          229695.0
+        ],
+        "correctness": [
+          178785.0,
+          430438.0
+        ],
+        "lean": [
+          166152.0,
+          216527.0
+        ]
+      },
+      "lean_over_baseline": 0.9021519441753422,
+      "lean_over_correctness": 0.8954717183747584,
+      "physical_hashes": {
+        "baseline": [
+          "67919cd89e9b96fc"
+        ],
+        "correctness": [
+          "e508182c16fc567c"
+        ],
+        "lean": [
+          "e508182c16fc567c"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 16,
+      "hard_contact": false,
+      "cpu_ns_median": {
+        "baseline": 355521.5,
+        "correctness": 380999.5,
+        "lean": 378234.5
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          333986.0,
+          584561.0
+        ],
+        "correctness": [
+          336065.0,
+          606445.0
+        ],
+        "lean": [
+          305782.0,
+          928763.0
+        ]
+      },
+      "lean_over_baseline": 1.063886431622279,
+      "lean_over_correctness": 0.9927427726283106,
+      "physical_hashes": {
+        "baseline": [
+          "7bf81c462beb804c"
+        ],
+        "correctness": [
+          "7bf81c462beb804c"
+        ],
+        "lean": [
+          "7bf81c462beb804c"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    },
+    {
+      "complete_native_intervals": true,
+      "bodies": 16,
+      "hard_contact": true,
+      "cpu_ns_median": {
+        "baseline": 421542.5,
+        "correctness": 398355.0,
+        "lean": 359541.5
+      },
+      "cpu_ns_minmax": {
+        "baseline": [
+          348648.0,
+          459243.0
+        ],
+        "correctness": [
+          374793.0,
+          494418.0
+        ],
+        "lean": [
+          322330.0,
+          438110.0
+        ]
+      },
+      "lean_over_baseline": 0.8529187448477912,
+      "lean_over_correctness": 0.9025655508277792,
+      "physical_hashes": {
+        "baseline": [
+          "ba1e7ec560656884"
+        ],
+        "correctness": [
+          "fc892a8b20108d84"
+        ],
+        "lean": [
+          "fc892a8b20108d84"
+        ]
+      },
+      "optimized_physical_state_matches": true
+    }
+  ],
+  "schema": "cybersand.cumulative-admission.native-mask-cost.v1",
+  "report_sha256": "1ba8f70f5bfd5abbb1cd9989cfde4b4822b477fdbdf1a9560e6415d6081775e1",
+  "process_executions": 288,
+  "all_processes_natural_success": true,
+  "recorded_source_sha256_matches_commit": "adce38779a60a4520cdaf45f6ff82414889ad600",
+  "original_raw_report": "contact-interval-matched-comparison.json",
+  "original_apparatus_receipts": [
+    {
+      "path": "contact-mask-comparison.json",
+      "sha256": "95ab87dffb10aec5b6c0d80c2549fc1039839372aaec6be396f9536ebcfb3399",
+      "classification": "CONFOUNDED: object link order and process affinity were not matched"
+    },
+    {
+      "path": "contact-interval-comparison.json",
+      "sha256": "c3395d8facd7dbf2637f3a978370842700abc34422a690df863bf99568beeb98",
+      "classification": "CONFOUNDED: object link order and process affinity were not matched"
+    }
+  ],
+  "boundary_geomean_cpu_cost_ratio": {
+    "lean_over_baseline": 0.8669261273034177,
+    "lean_over_correctness": 0.8694282425293293
+  },
+  "complete_native_interval_geomean_cpu_cost_ratio": {
+    "lean_over_baseline": 0.951247276416883,
+    "lean_over_correctness": 0.9442805152577475
+  },
+  "limits": [
+    "Shared host, six balanced permutations per profile, CPU8 fixed; retain full observed spread.",
+    "Stationary prescribed body poses; no selected Rapier solver throughput, graphical FPS or production performance acceptance claim.",
+    "16-body Empty complete interval median cost remains1.063886431622279x original with broad spread.",
+    "One-body hard complete interval lean/correctness1.0096214511041008 retained.",
+    "Performance obligations from prior mechanical and material programmes remain unchanged."
+  ]
+}

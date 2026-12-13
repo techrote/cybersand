@@ -1,0 +1,103 @@
+name: Mainline convergence corrected Windows native comparison
+
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-windows-launcher-001]
+    paths: ['.github/mainline-windows-recovery-request.json']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: mainline-native-windows-recovery-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  NATIVE_SOURCE: 20f7486413eae49c62dc81b59a6f006b1daac6d9
+
+jobs:
+  execution:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-windows-launcher-001'
+    runs-on: windows-2022
+    timeout-minutes: 270
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Authenticate pinned producer and isolated wrapper correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tools/mainline_convergence -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/recover_windows_comparison.py origin --source "$env:GITHUB_SHA" --output build/recovery-origin.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Download the original successful control artifact by ID
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15671631897'
+          run-id: '47003623589'
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build
+      - name: Verify original sources and rebuild only the comparison wrapper
+        run: |
+          python tools/ci/mainline_control_manifest.py build/mainline-windows-controls --source-sha "$env:NATIVE_SOURCE" --platform windows --output build/mainline-windows-performance/identity.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/recover_windows_comparison.py repackage --source "$env:GITHUB_SHA" --archive build/mainline-windows-owner/CyberSand-Native-Comparison.zip --custody build/recovery-origin.json --output build/mainline-windows-corrected-owner
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Execute the corrected shipped launcher from an unrelated directory
+        run: |
+          $extracted = Join-Path $env:RUNNER_TEMP 'Independent corrected native package'
+          if (Test-Path $extracted) { throw 'Extraction directory is not fresh' }
+          Expand-Archive -LiteralPath build/mainline-windows-corrected-owner/CyberSand-Native-Comparison-Corrected.zip -DestinationPath $extracted
+          $payload = Join-Path $extracted 'CyberSand Native Comparison'
+          python tools/mainline_convergence/windows_native_benchmark.py verify $payload --source-sha "$env:NATIVE_SOURCE"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $unrelated = Join-Path $env:RUNNER_TEMP 'Unrelated corrected launcher working directory'
+          New-Item -ItemType Directory -Path $unrelated | Out-Null
+          Push-Location $unrelated
+          try {
+            & (Join-Path $payload 'Compare Native.cmd') -Smoke
+            if ($LASTEXITCODE -ne 0) { throw 'Corrected shipped launcher failed' }
+          } finally {
+            Pop-Location
+            Get-ChildItem $extracted -Directory -Filter 'CyberSand-native-results-*' | Copy-Item -Destination build/mainline-windows-performance -Recurse
+          }
+          python tools/mainline_convergence/windows_native_benchmark.py verify $payload --source-sha "$env:NATIVE_SOURCE"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Execute complete matched cold and warm populations
+        run: |
+          foreach ($control in 'accepted_main','native_donor','admission_donor') {
+            python tools/simulation_qualification/performance.py "build/mainline-windows-controls/$control/engine_bench.exe" build/mainline-windows-controls/cumulative/engine_bench.exe --plan all --reps 3 --max-side 4096 --out "build/mainline-windows-performance/$control.jsonl"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Execute complete lifecycle and worker observations
+        run: |
+          python tools/simulation_qualification/lifecycle.py build/mainline-windows-controls/accepted_main/world_lifecycle.exe build/mainline-windows-controls/cumulative/world_lifecycle.exe --max-side 16384 --reps 3 --out build/mainline-windows-performance/lifecycle.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/verify_windows_results.py --directory build/mainline-windows-performance --source-sha "$env:NATIVE_SOURCE"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/native_worker_scaling.py --controls build/mainline-windows-controls --identity build/mainline-windows-performance/identity.json --source-sha "$env:NATIVE_SOURCE" --out build/mainline-windows-performance/worker-scaling.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mainline_convergence/summarize_performance.py --directory build/mainline-windows-performance --source-sha "$env:NATIVE_SOURCE" --platform windows --output build/mainline-windows-performance/reduced.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-windows-native-corrected-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/recovery-origin.json
+            build/mainline-windows-performance/
+            build/mainline-windows-corrected-owner/CyberSand-Native-Comparison-Corrected.zip
+            build/mainline-windows-corrected-owner/CyberSand-Native-Comparison-Corrected.zip.sha256
+            build/mainline-windows-corrected-owner/package-receipt.json
+          if-no-files-found: error
+          retention-days: 90

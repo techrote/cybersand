@@ -1,6 +1,8 @@
 class_name CyberPhysicalActorSession
 extends Node2D
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 signal input_cancelled(actor_id: int, actor_epoch: int)
 
 # ACT-004 main-thread owner. Only copied commands/observations/effects cross its
@@ -28,10 +30,50 @@ const VERSION: int = 2
 const MAX_BUTTON_EDGES: int = 24
 const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable"]
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
-const ACTION_KEYS: Array[String] = ["move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
+const Boats = preload("res://scripts/pixelboat_profile.gd")
+const BoatInput = preload("res://scripts/pixelboats_input.gd")
+const BoatTowing = preload("res://scripts/pixelboat_towing.gd")
+const ACTION_KEYS: Array[String] = ["boat", "move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
 const COMMAND_KEYS: Array[String] = ["version", "kind", "run_id", "actor_id", "epoch", "sequence", "observed_tick", "observation_id", "lease_ticks", "action"]
 
+# A caller retains this value owner when close() cannot release every raw RID.
+# It performs no scheduling or integration. The existing Main process retries
+# it, and keeps its exact World2D alive after unrelated scene nodes are freed.
+class RetirementCustody extends RefCounted:
+	var _bridge: RefCounted
+	var _world: World2D
+	var _terrain: Dictionary = {}
+	var _owner_id: int = 0
+
+	func _init(resource_owner: RefCounted, space_lifetime: World2D) -> void:
+		_bridge = resource_owner
+		_world = space_lifetime
+		_owner_id = resource_owner.get_instance_id()
+		_terrain = resource_owner.terrain_resource_accounting()
+
+	func retry() -> Dictionary:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			return {"complete":false,"reason":"owner_thread"}
+		if _bridge != null:
+			_bridge.shutdown()
+			_terrain = _bridge.terrain_resource_accounting()
+			if not _bridge.is_initialized() and _terrain.unreleased.is_empty() \
+					and int(_terrain.registered_bodies) == 0 and int(_terrain.registered_shapes) == 0:
+				_bridge = null
+				_world = null
+		return rows()
+
+	func rows() -> Dictionary:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			return {"complete":false,"reason":"owner_thread"}
+		var raw: int = int(_terrain.get("registered_bodies",0)) + int(_terrain.get("registered_shapes",0)) + _terrain.get("unreleased",[]).size()
+		return {"owner_id":_owner_id,"complete":_bridge == null and _world == null and raw == 0,
+			"terrain_rids":raw,"retained_worlds":int(_world != null),"terrain":_terrain.duplicate(true),
+			"scope":"raw resource custody; no physics stepping or backend allocator reclamation claim"}
+
 var bridge: CyberRapierPhysicsBridge = CyberRapierPhysicsBridge.new()
+var _space_lifetime: World2D
+var _retirement: RefCounted
 var last_error: String = ""
 var epoch: int = 0
 var tick: int = 0
@@ -86,6 +128,8 @@ var _ambient_peer_tick := -1
 var _ambient_slots: Dictionary = {}
 var _ambient_peer_observations: Array[Dictionary] = []
 var _workbench_group_applying := false
+var _boat_towing: RefCounted
+var _boat_tow_pressed: Dictionary = {}
 
 
 static func _valid_retained_motion(value: Variant) -> bool:
@@ -159,6 +203,7 @@ static func valid_definitions(definitions: Array) -> bool:
 		if workbench != value.has("workbench_options"): return false
 		if workbench and value.get("workbench_capacity", Capacity.defaults()) != limits: return false
 		if not workbench and value.has("workbench_capacity"): return false
+		if value.has("pixelboat_state") and (not workbench or model not in Boats.IDS or not value.pixelboat_state is Dictionary): return false
 		if not value.get("position") is Vector2 or not value.position.is_finite(): return false
 		var prepared: Dictionary
 		if workbench:
@@ -172,7 +217,7 @@ static func valid_definitions(definitions: Array) -> bool:
 			if not value.get("canvas_extent") is Vector2i: return false
 			if extent != Vector2i.ZERO and extent != value.canvas_extent: return false
 			extent = value.canvas_extent
-			if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048: return false
+			if extent.x < 1 or extent.y < 1 or extent.x > CanvasLimits.MAX_SIDE or extent.y > CanvasLimits.MAX_SIDE or extent.x*extent.y > CanvasLimits.MAX_CELLS: return false
 			if value.has("workbench_control"):
 				if not WorkbenchCatalog.control_error(str(model), value.workbench_control).is_empty(): return false
 				if value.workbench_control.policy == "ambient": ambient_slots += 1
@@ -204,9 +249,16 @@ static func valid_definitions(definitions: Array) -> bool:
 
 func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_observer: Callable = Callable()) -> bool:
 	var configuration_started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
-	if _active or not is_inside_tree() or not valid_definitions(definitions) or new_epoch < 1:
+	if _active or not is_inside_tree() or not valid_definitions(definitions) or new_epoch < 1 \
+			or (_retirement != null and not _retirement.rows().complete):
 		last_error = "Invalid physical actor configuration or live owner"
 		return false
+	var world: World2D = get_world_2d()
+	if world == null or world.space != space:
+		last_error = "Physical actor space differs from its owned World2D lifetime"
+		return false
+	_space_lifetime = world
+	_retirement = null
 	if diagnostic_observer.is_valid():
 		diagnostic_observer.call("session_validation",configuration_started,{"expected_epoch":new_epoch})
 	epoch = new_epoch
@@ -232,6 +284,7 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 	_definitions = definitions.duplicate(true)
 	if _definitions[0].has("workbench_options"):
 		bridge = WorkbenchBridge.new()
+		bridge.production_owned_requested = OS.get_cmdline_user_args().has("--rapier-production-owned")
 	var all_bodies: Array[RigidBody2D] = []
 	var sizes := PackedVector2Array()
 	for index: int in range(definitions.size()):
@@ -271,6 +324,10 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 				var body: RigidBody2D = rig_bodies[part]
 				body.global_transform = Transform2D(float(motion.rotation), motion.position)
 				PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, body.global_transform)
+		if definition.has("pixelboat_state") and not rig.restore_pixelboat_state(definition.pixelboat_state):
+			last_error = "Saved Pixelboats apparatus or mass properties were refused."
+			close()
+			return false
 		if definition.has("retained_motion") or definition.has("retained_parts"):
 			rig.refresh_observation()
 		var item = Equipment.new()
@@ -336,6 +393,12 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 	_ambient_completed_physics_step = bridge.manual_step_count()
 	_flight_pause_step = _flight_completed_step
 	_active = true
+	if bridge is WorkbenchBridge:
+		_boat_towing = BoatTowing.new()
+		if not _boat_towing.configure(self):
+			last_error = "Saved marine attachments no longer match the restored physical roster."
+			close()
+			return false
 	if diagnostic_observer.is_valid():
 		diagnostic_observer.call("session_configuration",configuration_started,{"expected_epoch":new_epoch,"bodies":all_bodies.size()})
 	return true
@@ -381,6 +444,40 @@ func slot_for_instance(instance_id: int) -> int:
 	for slot: int in range(_definitions.size()):
 		if int(_definitions[slot].instance_id) == instance_id: return slot
 	return -1
+
+
+func pixelboat_tow_attach(source: int, target: int, target_part: int, expected_epoch: int) -> bool:
+	# Explicit main-thread equipment command. The manager additionally binds
+	# both actual body identities and rejects stale, distant or invalid targets.
+	if not _active or expected_epoch != epoch or _boat_towing == null: return false
+	return _boat_towing.attach(source,target,target_part)
+
+
+func pixelboat_tow_release(source: int, expected_epoch: int) -> bool:
+	if not _active or expected_epoch != epoch or _boat_towing == null: return false
+	if not _boat_towing.has_line(source): return false
+	_boat_towing.release(source)
+	return true
+
+
+func pixelboat_tow_state(source: int) -> Dictionary:
+	return _boat_towing.observation(source) if _active and _boat_towing != null else {}
+
+
+func pixelboat_tow_targets(source: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not _active or _boat_towing == null: return result
+	for slot: int in range(_rigs.size()):
+		var id := int(_definitions[slot].get("instance_id",-1))
+		if id <= 0 or id == source: continue
+		var rig = _rigs[slot]
+		if not str(rig.fault).is_empty(): continue
+		for part: int in range(rig.bodies().size()):
+			if part > 0 and not rig._detached.has(part): continue
+			result.append({"instance_id":id,"part":part,
+				"label":"%d · %s%s" % [id,str(_catalogue[slot].get("name",_definitions[slot].model)),
+					" / "+str(rig._part_defs[part].get("id",part)) if part > 0 else ""]})
+	return result
 
 
 func _workbench_configuration(slot: int) -> Dictionary:
@@ -809,7 +906,8 @@ func pack_workbench_sample() -> Dictionary:
 		var driven: bool = not rig._action.is_empty() and (rig._last_impulse != Vector2.ZERO or rig._last_torque_impulse != 0.0)
 		for part: int in range(rig.bodies().size()):
 			var grabbed: bool = slot == _manipulated_actor and _manipulator != null and _manipulator.grabs_part(slot, part)
-			drives.append(grabbed or (driven and not rig._detached.has(part)))
+			var towed: bool = _boat_towing != null and _boat_towing.is_driven(int(_definitions[slot].instance_id),part)
+			drives.append(grabbed or towed or rig.pixelboat_external_drive(part) or (driven and not rig._detached.has(part)))
 	var packet: Dictionary = bridge.pack_sample(drives)
 	if packet.is_empty(): return packet
 	packet["emitters"] = []
@@ -916,7 +1014,7 @@ static func _integer(value: Variant, minimum: int, maximum: int) -> bool:
 		and float(value) == floorf(float(value)) and float(value) >= minimum and float(value) <= maximum
 
 
-static func normalized_action(value: Variant) -> Dictionary:
+static func normalized_action(value: Variant, boat_axes: bool = false) -> Dictionary:
 	if not value is Dictionary or value.is_empty():
 		return {}
 	var result: Dictionary = {"move": Vector2.ZERO, "aim": Vector2.ZERO, "effort": 0.7,
@@ -929,7 +1027,11 @@ static func normalized_action(value: Variant) -> Dictionary:
 		if name not in ACTION_KEYS:
 			return {}
 		var item: Variant = value[key]
-		if name == "equipment":
+		if name == "boat":
+			var boat_action: Dictionary = BoatInput.normalized(item)
+			if boat_action.is_empty(): return {}
+			result[name] = boat_action
+		elif name == "equipment":
 			var equipment_action: Dictionary = Equipment.normalized_action(item)
 			if equipment_action.is_empty():
 				return {}
@@ -941,7 +1043,7 @@ static func normalized_action(value: Variant) -> Dictionary:
 				item = Vector2(float(item[0]), float(item[1]))
 			if not item is Vector2 or not item.is_finite():
 				return {}
-			result[name] = item.limit_length(1.0)
+			result[name] = Vector2(clampf(item.x,-1.0,1.0),clampf(item.y,-1.0,1.0)) if name == "move" and boat_axes else item.limit_length(1.0)
 		elif name in ["effort", "trim", "reel"]:
 			if not (item is int or item is float) or not is_finite(float(item)):
 				return {}
@@ -1005,9 +1107,12 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		or command.get("observation_id") != _observation_id(actor_id, observed):
 		return _reject("observation_not_issued", actor_id)
 	var flight: bool = is_flight_actor(actor_id)
-	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"))
+	var boat_axes: bool = StringName(str(_definitions[actor_id].model)) in Boats.IDS
+	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"),boat_axes)
 	if action.is_empty():
 		return _reject("action", actor_id)
+	if action.has("boat") and str(_definitions[actor_id].model) not in Boats.IDS:
+		return _reject("boat_action_requires_vessel", actor_id)
 	var equipment_action: Dictionary = action.get("equipment", {})
 	if not equipment_action.is_empty():
 		if not _equipment[actor_id].matches(action.equipment):
@@ -1026,6 +1131,11 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		var key: String = "equipment_" + button
 		if bool(equipment_action.get(button, false)) != bool(_accepted_buttons[actor_id].get(key, false)):
 			edges.append({"button": key, "pressed": bool(equipment_action.get(button, false))})
+	for button: String in BoatInput.EDGES:
+		var key: String = "boat_" + button
+		var pressed := bool(action.get("boat",{}).get(button,false))
+		if pressed != bool(_accepted_buttons[actor_id].get(key,false)):
+			edges.append({"button":key,"pressed":pressed})
 	if _button_edges[actor_id].size() + edges.size() > MAX_BUTTON_EDGES:
 		return _reject("button_edge_capacity", actor_id)
 	_button_edges[actor_id].append_array(edges)
@@ -1033,6 +1143,8 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		_accepted_buttons[actor_id][button] = action.get(button, false)
 	for button: String in Equipment.BUTTON_KEYS:
 		_accepted_buttons[actor_id]["equipment_" + button] = bool(equipment_action.get(button, false))
+	for button: String in BoatInput.EDGES:
+		_accepted_buttons[actor_id]["boat_" + button] = bool(action.get("boat",{}).get(button,false))
 	_sequences[actor_id] = int(command.sequence)
 	_deadlines[actor_id] = observed + int(command.lease_ticks)
 	_commands[actor_id] = action
@@ -1085,6 +1197,8 @@ func cancel_input(actor_id: int, expected_epoch: int, producer: StringName, pres
 	_effects = _effects.filter(func(effect: Dictionary) -> bool: return int(effect.actor_slot) != actor_id)
 	_workbench_ports.erase(actor_id)
 	_rigs[actor_id].cancel()
+	_boat_tow_pressed.erase(actor_id)
+	if _boat_towing != null: _boat_towing.cancel_controls(int(_definitions[actor_id].get("instance_id",-1)))
 	if bridge is WorkbenchBridge: _scripts[actor_id].cancel(preserve_ambient)
 	else: _scripts[actor_id].cancel()
 	_workbench_decision_ticks[actor_id] = -1
@@ -1125,6 +1239,23 @@ func set_suspended(value: bool) -> void:
 			_flight_prepared = false
 
 
+func can_prepare_physics_turn(delta: float) -> Dictionary:
+	# Main checks this before spending input edges, native responses or actuators.
+	if not _active or not bridge.is_initialized():
+		return {"accepted": false, "reason": "retired_actor_session"}
+	if _suspended:
+		return {"accepted": false, "reason": "actor_session_suspended"}
+	if not is_finite(delta) or delta <= 0.0:
+		return {"accepted": false, "reason": "invalid_delta"}
+	if bridge.manual_step_count() != _ambient_completed_physics_step:
+		return {"accepted": false, "reason": "actor_completion_pending"}
+	if _has_flight and (not _flight_step_fault.is_empty() or _flight_prepared
+			or bridge.manual_step_count() != _flight_completed_step
+			or absf(delta - Flight.FIXED_DELTA) > 0.000000001):
+		return {"accepted": false, "reason": "flight_turn_not_ready"}
+	return {"accepted": true, "reason": "ready", "next_step": bridge.manual_step_count() + 1}
+
+
 func advance(delta: float) -> void:
 	if not _active or _suspended:
 		return
@@ -1137,10 +1268,11 @@ func advance(delta: float) -> void:
 			return
 	if not is_finite(delta) or delta <= 0.0:
 		for index: int in range(_rigs.size()):
-			if is_flight_actor(index):
+			var boat := StringName(str(_definitions[index].model)) in Boats.IDS
+			if is_flight_actor(index) or boat:
 				cancel_input(index, epoch, StringName(str(_definitions[index].producer)))
 				_fallback_reasons[index] = "invalid_cadence"
-				last_error = "flight_requires_fixed_60_hz"
+				last_error = "boat_invalid_cadence" if boat else "flight_requires_fixed_60_hz"
 		return
 	if _has_flight:
 		_flight_prepared = true
@@ -1203,11 +1335,20 @@ func advance(delta: float) -> void:
 				changed[edge.button] = true
 			for button: String in BUTTON_KEYS:
 				command[button] = bool(_applied_buttons[index].get(button, false))
+			if command.has("boat"):
+				for button: String in BoatInput.EDGES:
+					command.boat[button] = bool(_applied_buttons[index].get("boat_" + button,false))
 			if not command.equipment.is_empty():
 				for button: String in Equipment.BUTTON_KEYS:
 					command.equipment[button] = bool(_applied_buttons[index].get("equipment_" + button, false))
 		_equipment[index].pre_advance(command.get("equipment", {}), command.get("aim", Vector2.ZERO), not command.is_empty())
 		_rigs[index].advance(command, delta, not command.is_empty())
+		if _boat_towing != null and StringName(str(_definitions[index].model)) in Boats.IDS:
+			var source := int(_definitions[index].instance_id)
+			var pressed := bool(command.get("boat",{}).get("tow",false))
+			if pressed and not bool(_boat_tow_pressed.get(index,false)): _boat_towing.toggle(source)
+			_boat_tow_pressed[index] = pressed
+			_boat_towing.set_reel(source,float(command.get("reel",0.0)))
 		if is_flight_actor(index):
 			var view: Dictionary = _rigs[index].observation()
 			_flight_applied[index] = {"run_id": run_id, "epoch": epoch, "actor_id": index,
@@ -1227,6 +1368,9 @@ func advance(delta: float) -> void:
 	# This is the existing authoritative prepare-before-Rapier-step boundary.
 	# The spring is never advanced by UI frames or by the native cell worker.
 	if _manipulator != null: _manipulator.advance(delta)
+	# All vessel actuators have published their forces first. Every bilateral
+	# cable is then advanced once at this same authoritative Rapier boundary.
+	if _boat_towing != null: _boat_towing.advance(delta)
 
 
 func _capture_flight_step(actor_id: int) -> void:
@@ -1249,6 +1393,17 @@ func _fault_flight_step(reason: String) -> void:
 
 func complete_step() -> void:
 	if not _active:
+		return
+	# Quarantine is an authority/lifetime boundary, not a simulated-time update.
+	# Retire already accepted work even when no new integration can complete.
+	# The subsequent completion guard still prevents duplicate semantic time.
+	for index: int in range(_rigs.size()):
+		if not str(_rigs[index].fault).is_empty() and not _commands[index].is_empty():
+			cancel_input(index, epoch, StringName(str(_definitions[index].producer)))
+			_fallback_reasons[index] = "fault"
+	# Every rig family must observe a new actual integration before completion.
+	if bridge.manual_step_count() <= _ambient_completed_physics_step:
+		last_error = "physics_step_not_completed"
 		return
 	if _has_flight:
 		if not _flight_step_fault.is_empty():
@@ -1433,6 +1588,10 @@ func snapshot() -> Dictionary:
 
 func close() -> void:
 	if _manipulator != null: _manipulator.end_grab("session_closed")
+	if _boat_towing != null:
+		_boat_towing.close()
+		_boat_towing = null
+	_boat_tow_pressed.clear()
 	_manipulated_actor = -1
 	_active = false
 	_ambient_perception.reset()
@@ -1447,7 +1606,10 @@ func close() -> void:
 	_ambient_peer_tick = -1
 	_ambient_peer_observations.clear()
 	_workbench_group_applying = false
-	bridge.shutdown()
+	if _retirement == null:
+		_retirement = RetirementCustody.new(bridge,_space_lifetime)
+		_space_lifetime = null
+	_retirement.retry()
 	for rig in _rigs:
 		if is_instance_valid(rig):
 			rig.close()
@@ -1482,6 +1644,16 @@ func close() -> void:
 	_effects.clear()
 	_workbench_ports.clear()
 	_workbench_emitted_at.clear()
+
+
+func retirement_custody() -> RefCounted:
+	# Call after close(), before freeing this Node or its private viewport. A
+	# pending value must remain retained and retried until its final rows close.
+	return _retirement
+
+
+func retirement_rows() -> Dictionary:
+	return _retirement.rows() if _retirement != null else {"complete":false,"reason":"session_not_closed"}
 
 
 func _exit_tree() -> void:

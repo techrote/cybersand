@@ -1,0 +1,5140 @@
+{
+  "schema": "ci-renaissance-native-reuse-inventory-v1",
+  "source": "0b81a48ef56715d8b1331daa18bc3855f5d7a866",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "scope": "Source-derived cold dry runs only; no compiler, linker, configuration query, scientific test or prior result is executed/reused. TU counts exclude linker LTO passes and C header syntax checks.",
+  "files": {
+    "Makefile": {
+      "sha256": "5603bbd1ec61599977a367535eaee7765ee364820c4c1ff0b40b11741cac24bb",
+      "identical_to_accepted_main": true
+    },
+    "tools/ci/native_execution_policy.py": {
+      "sha256": "365aa41843222b6fc4e9f316235f28da0384cf7dbfbee807a08bc296905349cb",
+      "identical_to_accepted_main": true
+    },
+    "tools/ci/run_native_family.sh": {
+      "sha256": "34e5d9da827a02b8846ad27c5b85277dcf4e419bd9483cf599359221e300a607",
+      "identical_to_accepted_main": true
+    },
+    ".github/workflows/native.yml": {
+      "sha256": "a73ad24005f0a1d4ed899475bd6cc01466dab3f3aad8fc9a4e5375f6618b5919",
+      "identical_to_accepted_main": true
+    }
+  },
+  "families": {
+    "tsan": {
+      "dry_run_command": [
+        "make",
+        "--no-print-directory",
+        "--dry-run",
+        "--always-make",
+        "-j1",
+        "CXX=native-audit-compiler-must-not-execute",
+        "CC=native-audit-c-compiler-must-not-execute",
+        "build/tests_tsan"
+      ],
+      "dry_run_sha256": "db834954e6719e02cc3e4520add981aa0b16cd6dce69772697c6899fac7db04a",
+      "original_outer_commands": [
+        {
+          "label": "build-tests-tsan",
+          "argv": [
+            "make",
+            "build/tests_tsan"
+          ]
+        },
+        {
+          "label": "tests-tsan",
+          "argv": [
+            "env",
+            "TSAN_OPTIONS=halt_on_error=1",
+            "./build/tests_tsan"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "output": "build/tests_tsan",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=thread",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp",
+            "-o",
+            "build/tests_tsan"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=thread"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp"
+          ],
+          "compile_only": false
+        }
+      ],
+      "compile_link_driver_count": 1,
+      "translation_unit_count": 20,
+      "same_family_exact_source_flag_repeat_count": 0
+    },
+    "native-normal": {
+      "dry_run_command": [
+        "make",
+        "--no-print-directory",
+        "--dry-run",
+        "--always-make",
+        "-j1",
+        "CXX=native-audit-compiler-must-not-execute",
+        "CC=native-audit-c-compiler-must-not-execute",
+        "c-header-check",
+        "build/tests",
+        "shared",
+        "build/benchmark"
+      ],
+      "dry_run_sha256": "3b07f07ed4f56bc3e174d53670b9849e6a3e4a8331187546a71dfe8460bd1301",
+      "original_outer_commands": [
+        {
+          "label": "c-header-check",
+          "argv": [
+            "make",
+            "c-header-check"
+          ]
+        },
+        {
+          "label": "build-tests",
+          "argv": [
+            "make",
+            "build/tests"
+          ]
+        },
+        {
+          "label": "tests",
+          "argv": [
+            "./build/tests"
+          ]
+        },
+        {
+          "label": "shared",
+          "argv": [
+            "make",
+            "shared"
+          ]
+        },
+        {
+          "label": "build-benchmark",
+          "argv": [
+            "make",
+            "build/benchmark"
+          ]
+        },
+        {
+          "label": "benchmark",
+          "argv": [
+            "./build/benchmark"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "output": "build/tests",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp",
+            "-o",
+            "build/tests"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/libcybersand.so",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-flto",
+            "-DCYBERSAND_BUILD_SHARED",
+            "-fPIC",
+            "-shared",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "-o",
+            "build/libcybersand.so"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-flto",
+            "-DCYBERSAND_BUILD_SHARED",
+            "-fPIC",
+            "-shared"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/benchmark",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-flto",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/bench/benchmark.cpp",
+            "-o",
+            "build/benchmark"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-flto"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/bench/benchmark.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/bench/benchmark.cpp"
+          ],
+          "compile_only": false
+        }
+      ],
+      "compile_link_driver_count": 3,
+      "translation_unit_count": 31,
+      "same_family_exact_source_flag_repeat_count": 0
+    },
+    "asan-ubsan": {
+      "dry_run_command": [
+        "make",
+        "--no-print-directory",
+        "--dry-run",
+        "--always-make",
+        "-j1",
+        "CXX=native-audit-compiler-must-not-execute",
+        "CC=native-audit-c-compiler-must-not-execute",
+        "build/tests_sanitized"
+      ],
+      "dry_run_sha256": "a8f9050ba42aefe100edbbca540b2039f90ade37ec4f7ae7952a80776e72178e",
+      "original_outer_commands": [
+        {
+          "label": "build-tests-sanitized",
+          "argv": [
+            "make",
+            "build/tests_sanitized"
+          ]
+        },
+        {
+          "label": "tests-sanitized",
+          "argv": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1",
+            "./build/tests_sanitized"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "output": "build/tests_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp",
+            "-o",
+            "build/tests_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_lcb_inertial.cpp",
+            "native/tests/test_water_inertial.cpp",
+            "native/tests/test_world.cpp",
+            "native/tests/test_liquid_solver_policy.cpp",
+            "native/tests/test_lcb_pressure.cpp",
+            "native/tests/test_pressure_moving_mask.cpp",
+            "native/tests/test_pressure_setup_capacity.cpp",
+            "native/tests/test_water_cellular_yield.cpp",
+            "native/tests/test_water_normalization.cpp",
+            "native/tests/test_liquid_run_receipt.cpp",
+            "native/tests/test_liquid_construction_refusal.cpp",
+            "native/tests/test_quantity_ledger.cpp",
+            "native/tests/test_ballistic_water.cpp",
+            "native/tests/test_workbench_pressure_heads.cpp"
+          ],
+          "compile_only": false
+        }
+      ],
+      "compile_link_driver_count": 1,
+      "translation_unit_count": 20,
+      "same_family_exact_source_flag_repeat_count": 0
+    },
+    "worldgen": {
+      "dry_run_command": [
+        "make",
+        "--no-print-directory",
+        "--dry-run",
+        "--always-make",
+        "-j1",
+        "CXX=native-audit-compiler-must-not-execute",
+        "CC=native-audit-c-compiler-must-not-execute",
+        "physics-characterisation-sanitize",
+        "worldgen-test",
+        "worldgen-sanitize"
+      ],
+      "dry_run_sha256": "209fa42109e30ef206c94f62c6089eaf5d07cb0ac61a5dcc2182285881a89151",
+      "original_outer_commands": [
+        {
+          "label": "physics-characterisation-sanitize",
+          "argv": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+            "make",
+            "physics-characterisation-sanitize"
+          ]
+        },
+        {
+          "label": "worldgen-test",
+          "argv": [
+            "/usr/bin/time",
+            "-v",
+            "make",
+            "-j2",
+            "--output-sync=target",
+            "worldgen-test"
+          ]
+        },
+        {
+          "label": "worldgen-sanitize",
+          "argv": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1",
+            "/usr/bin/time",
+            "-v",
+            "make",
+            "-j2",
+            "--output-sync=target",
+            "worldgen-sanitize"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "output": "build/physics_characterisation_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-pthread",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/bench/physics_characterisation.cpp",
+            "-o",
+            "build/physics_characterisation_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-pthread"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/bench/physics_characterisation.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/bench/physics_characterisation.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/worldgen-objects/normal-threaded/world_generation.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "-c",
+            "native/src/world_generation.cpp",
+            "-o",
+            "build/worldgen-objects/normal-threaded/world_generation.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/world_generation.cpp"
+          ],
+          "translation_units": [
+            "native/src/world_generation.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal-threaded/generation_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "-c",
+            "native/src/generation_fields.cpp",
+            "-o",
+            "build/worldgen-objects/normal-threaded/generation_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "-c",
+            "native/src/generation_typed_fields.cpp",
+            "-o",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal-threaded/generation_spatial.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "-c",
+            "native/src/generation_spatial.cpp",
+            "-o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal-threaded/generation_grammar.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "-c",
+            "native/src/generation_grammar.cpp",
+            "-o",
+            "build/worldgen-objects/normal-threaded/generation_grammar.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal-threaded/generation_planes.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "-c",
+            "native/src/generation_planes.cpp",
+            "-o",
+            "build/worldgen-objects/normal-threaded/generation_planes.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_planes.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_planes.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/test_generation_planes",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal-threaded/world_generation.o",
+            "build/worldgen-objects/normal-threaded/generation_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "build/worldgen-objects/normal-threaded/generation_grammar.o",
+            "build/worldgen-objects/normal-threaded/generation_planes.o",
+            "native/tests/test_generation_planes.cpp",
+            "-o",
+            "build/test_generation_planes"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal-threaded/world_generation.o",
+            "build/worldgen-objects/normal-threaded/generation_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "build/worldgen-objects/normal-threaded/generation_grammar.o",
+            "build/worldgen-objects/normal-threaded/generation_planes.o",
+            "native/tests/test_generation_planes.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_planes.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_grammar",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal-threaded/world_generation.o",
+            "build/worldgen-objects/normal-threaded/generation_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "build/worldgen-objects/normal-threaded/generation_grammar.o",
+            "build/worldgen-objects/normal-threaded/generation_planes.o",
+            "native/tests/test_generation_grammar.cpp",
+            "-o",
+            "build/test_generation_grammar"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal-threaded/world_generation.o",
+            "build/worldgen-objects/normal-threaded/generation_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "build/worldgen-objects/normal-threaded/generation_grammar.o",
+            "build/worldgen-objects/normal-threaded/generation_planes.o",
+            "native/tests/test_generation_grammar.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_grammar.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_typed_integration",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal-threaded/world_generation.o",
+            "build/worldgen-objects/normal-threaded/generation_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "build/worldgen-objects/normal-threaded/generation_grammar.o",
+            "build/worldgen-objects/normal-threaded/generation_planes.o",
+            "native/tests/test_generation_typed_integration.cpp",
+            "-o",
+            "build/test_generation_typed_integration"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal-threaded/world_generation.o",
+            "build/worldgen-objects/normal-threaded/generation_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "build/worldgen-objects/normal-threaded/generation_grammar.o",
+            "build/worldgen-objects/normal-threaded/generation_planes.o",
+            "native/tests/test_generation_typed_integration.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_typed_integration.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_typed",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "native/tests/test_generation_typed.cpp",
+            "-o",
+            "build/test_generation_typed"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "native/tests/test_generation_typed.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_typed.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_spatial",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "native/tests/test_generation_spatial.cpp",
+            "-o",
+            "build/test_generation_spatial"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal-threaded/generation_spatial.o",
+            "native/tests/test_generation_spatial.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_spatial.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/worldgen-objects/normal/world_generation.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "-c",
+            "native/src/world_generation.cpp",
+            "-o",
+            "build/worldgen-objects/normal/world_generation.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/world_generation.cpp"
+          ],
+          "translation_units": [
+            "native/src/world_generation.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal/generation_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "-c",
+            "native/src/generation_fields.cpp",
+            "-o",
+            "build/worldgen-objects/normal/generation_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal/generation_typed_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "-c",
+            "native/src/generation_typed_fields.cpp",
+            "-o",
+            "build/worldgen-objects/normal/generation_typed_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal/generation_spatial.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "-c",
+            "native/src/generation_spatial.cpp",
+            "-o",
+            "build/worldgen-objects/normal/generation_spatial.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal/generation_grammar.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "-c",
+            "native/src/generation_grammar.cpp",
+            "-o",
+            "build/worldgen-objects/normal/generation_grammar.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/normal/generation_planes.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "-c",
+            "native/src/generation_planes.cpp",
+            "-o",
+            "build/worldgen-objects/normal/generation_planes.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_planes.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_planes.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/test_world_generation",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_world_generation.cpp",
+            "-o",
+            "build/test_world_generation"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_world_generation.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_world_generation.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_world_generation_install",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_world_generation_install.cpp",
+            "-o",
+            "build/test_world_generation_install"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_world_generation_install.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_world_generation_install.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_fields",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "native/tests/test_generation_fields.cpp",
+            "-o",
+            "build/test_generation_fields"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/generation_fields.o",
+            "native/tests/test_generation_fields.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_fields.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_modifiers",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_generation_modifiers.cpp",
+            "-o",
+            "build/test_generation_modifiers"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_generation_modifiers.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_modifiers.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_megatruss_station",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_megatruss_station.cpp",
+            "-o",
+            "build/test_megatruss_station"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_megatruss_station.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_megatruss_station.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_seeded_typology_megablock",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_seeded_typology_megablock.cpp",
+            "-o",
+            "build/test_seeded_typology_megablock"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_seeded_typology_megablock.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_seeded_typology_megablock.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_metabolist_spine",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_metabolist_spine.cpp",
+            "-o",
+            "build/test_metabolist_spine"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_metabolist_spine.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_metabolist_spine.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_interlaced_viaduct",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_interlaced_viaduct.cpp",
+            "-o",
+            "build/test_interlaced_viaduct"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_interlaced_viaduct.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_interlaced_viaduct.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_rosework_gatehouse",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_rosework_gatehouse.cpp",
+            "-o",
+            "build/test_rosework_gatehouse"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_rosework_gatehouse.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_rosework_gatehouse.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_interlock_brutalism",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_interlock_brutalism.cpp",
+            "-o",
+            "build/test_interlock_brutalism"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_interlock_brutalism.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_interlock_brutalism.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_suspended_arcology",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror",
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_suspended_arcology.cpp",
+            "-o",
+            "build/test_suspended_arcology"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O2",
+            "-g",
+            "-pthread",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/normal/world_generation.o",
+            "build/worldgen-objects/normal/generation_fields.o",
+            "build/worldgen-objects/normal/generation_typed_fields.o",
+            "build/worldgen-objects/normal/generation_spatial.o",
+            "build/worldgen-objects/normal/generation_grammar.o",
+            "build/worldgen-objects/normal/generation_planes.o",
+            "native/tests/test_suspended_arcology.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_suspended_arcology.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/worldgen-objects/sanitized-threaded/world_generation.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/world_generation.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized-threaded/world_generation.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/world_generation.cpp"
+          ],
+          "translation_units": [
+            "native/src/world_generation.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized-threaded/generation_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_fields.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized-threaded/generation_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_typed_fields.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_spatial.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized-threaded/generation_grammar.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_grammar.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized-threaded/generation_grammar.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized-threaded/generation_planes.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_planes.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized-threaded/generation_planes.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_planes.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_planes.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/test_generation_planes_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized-threaded/world_generation.o",
+            "build/worldgen-objects/sanitized-threaded/generation_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "build/worldgen-objects/sanitized-threaded/generation_grammar.o",
+            "build/worldgen-objects/sanitized-threaded/generation_planes.o",
+            "native/tests/test_generation_planes.cpp",
+            "-o",
+            "build/test_generation_planes_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized-threaded/world_generation.o",
+            "build/worldgen-objects/sanitized-threaded/generation_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "build/worldgen-objects/sanitized-threaded/generation_grammar.o",
+            "build/worldgen-objects/sanitized-threaded/generation_planes.o",
+            "native/tests/test_generation_planes.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_planes.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_grammar_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized-threaded/world_generation.o",
+            "build/worldgen-objects/sanitized-threaded/generation_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "build/worldgen-objects/sanitized-threaded/generation_grammar.o",
+            "build/worldgen-objects/sanitized-threaded/generation_planes.o",
+            "native/tests/test_generation_grammar.cpp",
+            "-o",
+            "build/test_generation_grammar_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized-threaded/world_generation.o",
+            "build/worldgen-objects/sanitized-threaded/generation_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "build/worldgen-objects/sanitized-threaded/generation_grammar.o",
+            "build/worldgen-objects/sanitized-threaded/generation_planes.o",
+            "native/tests/test_generation_grammar.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_grammar.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_typed_integration_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized-threaded/world_generation.o",
+            "build/worldgen-objects/sanitized-threaded/generation_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "build/worldgen-objects/sanitized-threaded/generation_grammar.o",
+            "build/worldgen-objects/sanitized-threaded/generation_planes.o",
+            "native/tests/test_generation_typed_integration.cpp",
+            "-o",
+            "build/test_generation_typed_integration_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized-threaded/world_generation.o",
+            "build/worldgen-objects/sanitized-threaded/generation_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "build/worldgen-objects/sanitized-threaded/generation_grammar.o",
+            "build/worldgen-objects/sanitized-threaded/generation_planes.o",
+            "native/tests/test_generation_typed_integration.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_typed_integration.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_typed_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "native/tests/test_generation_typed.cpp",
+            "-o",
+            "build/test_generation_typed_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized-threaded/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "native/tests/test_generation_typed.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_typed.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_spatial_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "native/tests/test_generation_spatial.cpp",
+            "-o",
+            "build/test_generation_spatial_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized-threaded/generation_spatial.o",
+            "native/tests/test_generation_spatial.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_spatial.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/worldgen-objects/sanitized/world_generation.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/world_generation.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized/world_generation.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/world_generation.cpp"
+          ],
+          "translation_units": [
+            "native/src/world_generation.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized/generation_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_fields.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized/generation_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized/generation_typed_fields.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_typed_fields.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_typed_fields.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized/generation_spatial.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_spatial.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized/generation_spatial.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_spatial.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized/generation_grammar.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_grammar.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized/generation_grammar.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_grammar.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/worldgen-objects/sanitized/generation_planes.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/generation_planes.cpp",
+            "-o",
+            "build/worldgen-objects/sanitized/generation_planes.o"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/generation_planes.cpp"
+          ],
+          "translation_units": [
+            "native/src/generation_planes.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/test_world_generation_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_world_generation.cpp",
+            "-o",
+            "build/test_world_generation_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_world_generation.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_world_generation.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_world_generation_install_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_world_generation_install.cpp",
+            "-o",
+            "build/test_world_generation_install_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_world_generation_install.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/tests/test_world_generation_install.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_fields_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "native/tests/test_generation_fields.cpp",
+            "-o",
+            "build/test_generation_fields_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "native/tests/test_generation_fields.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_fields.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_generation_modifiers_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_generation_modifiers.cpp",
+            "-o",
+            "build/test_generation_modifiers_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_generation_modifiers.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_generation_modifiers.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_megatruss_station_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_megatruss_station.cpp",
+            "-o",
+            "build/test_megatruss_station_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_megatruss_station.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_megatruss_station.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_seeded_typology_megablock_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_seeded_typology_megablock.cpp",
+            "-o",
+            "build/test_seeded_typology_megablock_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_seeded_typology_megablock.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_seeded_typology_megablock.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_metabolist_spine_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_metabolist_spine.cpp",
+            "-o",
+            "build/test_metabolist_spine_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_metabolist_spine.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_metabolist_spine.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_interlaced_viaduct_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_interlaced_viaduct.cpp",
+            "-o",
+            "build/test_interlaced_viaduct_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_interlaced_viaduct.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_interlaced_viaduct.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_rosework_gatehouse_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_rosework_gatehouse.cpp",
+            "-o",
+            "build/test_rosework_gatehouse_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_rosework_gatehouse.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_rosework_gatehouse.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_interlock_brutalism_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_interlock_brutalism.cpp",
+            "-o",
+            "build/test_interlock_brutalism_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_interlock_brutalism.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_interlock_brutalism.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_suspended_arcology_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_suspended_arcology.cpp",
+            "-o",
+            "build/test_suspended_arcology_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/worldgen-objects/sanitized/world_generation.o",
+            "build/worldgen-objects/sanitized/generation_fields.o",
+            "build/worldgen-objects/sanitized/generation_typed_fields.o",
+            "build/worldgen-objects/sanitized/generation_spatial.o",
+            "build/worldgen-objects/sanitized/generation_grammar.o",
+            "build/worldgen-objects/sanitized/generation_planes.o",
+            "native/tests/test_suspended_arcology.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_suspended_arcology.cpp"
+          ],
+          "compile_only": false
+        }
+      ],
+      "compile_link_driver_count": 57,
+      "translation_unit_count": 74,
+      "same_family_exact_source_flag_repeat_count": 0
+    },
+    "soliding-normal": {
+      "dry_run_command": [
+        "make",
+        "--no-print-directory",
+        "--dry-run",
+        "--always-make",
+        "-j1",
+        "CXX=native-audit-compiler-must-not-execute",
+        "CC=native-audit-c-compiler-must-not-execute",
+        "soliding-test",
+        "soliding-benchmark-smoke",
+        "soliding-stage3b-validation-apparatus-test",
+        "soliding-stage3-cost-smoke"
+      ],
+      "dry_run_sha256": "5afc3eab259da180dc1ed4b6063df295f550ba112f85c525b9cec1f749766b2c",
+      "original_outer_commands": [
+        {
+          "label": "soliding-test",
+          "argv": [
+            "make",
+            "soliding-test"
+          ]
+        },
+        {
+          "label": "soliding-benchmark-smoke",
+          "argv": [
+            "make",
+            "soliding-benchmark-smoke"
+          ]
+        },
+        {
+          "label": "soliding-stage3b-validation-apparatus-test",
+          "argv": [
+            "make",
+            "soliding-stage3b-validation-apparatus-test"
+          ]
+        },
+        {
+          "label": "soliding-stage3-cost-smoke",
+          "argv": [
+            "make",
+            "soliding-stage3-cost-smoke"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "output": "build/test_soliding_lifecycle",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "native/tests/test_soliding_lifecycle.cpp",
+            "-o",
+            "build/test_soliding_lifecycle"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/tests/test_soliding_lifecycle.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_soliding_lifecycle.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/soliding-objects/normal/world.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "-c",
+            "native/src/world.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/normal/material_rules.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "-c",
+            "native/src/material_rules.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/src/material_rules.cpp"
+          ],
+          "translation_units": [
+            "native/src/material_rules.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/normal/scheduler_geometry.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "-c",
+            "native/src/scheduler_geometry.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/src/scheduler_geometry.cpp"
+          ],
+          "translation_units": [
+            "native/src/scheduler_geometry.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/normal/settled_world_discovery.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "-c",
+            "native/src/settled_world_discovery.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/src/settled_world_discovery.cpp"
+          ],
+          "translation_units": [
+            "native/src/settled_world_discovery.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/normal/render_snapshot.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "-c",
+            "native/src/render_snapshot.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/src/render_snapshot.cpp"
+          ],
+          "translation_units": [
+            "native/src/render_snapshot.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/normal/c_api.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "-c",
+            "native/src/c_api.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/src/c_api.cpp"
+          ],
+          "translation_units": [
+            "native/src/c_api.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/test_settled_discovery",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_settled_discovery.cpp",
+            "-o",
+            "build/test_settled_discovery"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_settled_discovery.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_settled_discovery.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_settled_regions",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "native/tests/test_settled_regions.cpp",
+            "-o",
+            "build/test_settled_regions"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "native/tests/test_settled_regions.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_settled_regions.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_settled_world_discovery",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_settled_world_discovery.cpp",
+            "-o",
+            "build/test_settled_world_discovery"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_settled_world_discovery.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_settled_world_discovery.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_runtime_storage",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_runtime_storage.cpp",
+            "-o",
+            "build/test_stage3b_runtime_storage"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_runtime_storage.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_runtime_storage.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_bounded_spatial_index",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_bounded_spatial_index.cpp",
+            "-o",
+            "build/test_stage3b_bounded_spatial_index"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_bounded_spatial_index.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_bounded_spatial_index.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_sparse_mutation_witness",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_sparse_mutation_witness.cpp",
+            "-o",
+            "build/test_stage3b_sparse_mutation_witness"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_sparse_mutation_witness.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_sparse_mutation_witness.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_sparse_activity_deadline",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3",
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_sparse_activity_deadline.cpp",
+            "-o",
+            "build/test_stage3b_sparse_activity_deadline"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O0",
+            "-g3"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/normal/world.o",
+            "build/soliding-objects/normal/material_rules.o",
+            "build/soliding-objects/normal/scheduler_geometry.o",
+            "build/soliding-objects/normal/settled_world_discovery.o",
+            "build/soliding-objects/normal/render_snapshot.o",
+            "build/soliding-objects/normal/c_api.o",
+            "native/tests/test_stage3b_sparse_activity_deadline.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_sparse_activity_deadline.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/settled_discovery",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-Werror",
+            "native/bench/settled_discovery.cpp",
+            "-o",
+            "build/settled_discovery"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-Werror"
+          ],
+          "ordered_inputs": [
+            "native/bench/settled_discovery.cpp"
+          ],
+          "translation_units": [
+            "native/bench/settled_discovery.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/stage3_cost",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-flto",
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/bench/stage3_cost.cpp",
+            "-o",
+            "build/stage3_cost"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O3",
+            "-DNDEBUG",
+            "-flto"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/bench/stage3_cost.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp",
+            "native/src/material_rules.cpp",
+            "native/src/scheduler_geometry.cpp",
+            "native/src/settled_world_discovery.cpp",
+            "native/src/render_snapshot.cpp",
+            "native/src/c_api.cpp",
+            "native/bench/stage3_cost.cpp"
+          ],
+          "compile_only": false
+        }
+      ],
+      "compile_link_driver_count": 16,
+      "translation_unit_count": 22,
+      "same_family_exact_source_flag_repeat_count": 0
+    },
+    "soliding-asan": {
+      "dry_run_command": [
+        "make",
+        "--no-print-directory",
+        "--dry-run",
+        "--always-make",
+        "-j1",
+        "CXX=native-audit-compiler-must-not-execute",
+        "CC=native-audit-c-compiler-must-not-execute",
+        "soliding-sanitize"
+      ],
+      "dry_run_sha256": "26fd2a1832a0a8008c9aad1aa67e302f3c1a6eaad0625f980738f7912a2e34a6",
+      "original_outer_commands": [
+        {
+          "label": "build-settled-regions-sanitized",
+          "argv": [
+            "/usr/bin/time",
+            "-v",
+            "make",
+            "build/test_settled_regions_sanitized"
+          ]
+        },
+        {
+          "label": "build-soliding-sanitized",
+          "argv": [
+            "make",
+            "build/test_soliding_lifecycle_sanitized",
+            "build/test_settled_discovery_sanitized",
+            "build/test_settled_regions_sanitized",
+            "build/test_settled_world_discovery_sanitized",
+            "build/test_stage3b_runtime_storage_sanitized",
+            "build/test_stage3b_bounded_spatial_index_sanitized",
+            "build/test_stage3b_sparse_mutation_witness_sanitized",
+            "build/test_stage3b_sparse_activity_deadline_sanitized"
+          ]
+        },
+        {
+          "label": "soliding-sanitize",
+          "argv": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1",
+            "make",
+            "soliding-sanitize"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "output": "build/test_soliding_lifecycle_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "native/tests/test_soliding_lifecycle.cpp",
+            "-o",
+            "build/test_soliding_lifecycle_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/tests/test_soliding_lifecycle.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_soliding_lifecycle.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/soliding-objects/sanitized/world.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/world.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/world.cpp"
+          ],
+          "translation_units": [
+            "native/src/world.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/sanitized/material_rules.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/material_rules.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/material_rules.cpp"
+          ],
+          "translation_units": [
+            "native/src/material_rules.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/sanitized/scheduler_geometry.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/scheduler_geometry.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/scheduler_geometry.cpp"
+          ],
+          "translation_units": [
+            "native/src/scheduler_geometry.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/sanitized/settled_world_discovery.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/settled_world_discovery.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/settled_world_discovery.cpp"
+          ],
+          "translation_units": [
+            "native/src/settled_world_discovery.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/sanitized/render_snapshot.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/render_snapshot.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/render_snapshot.cpp"
+          ],
+          "translation_units": [
+            "native/src/render_snapshot.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/soliding-objects/sanitized/c_api.o",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "-c",
+            "native/src/c_api.cpp",
+            "-o",
+            "$temporary"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/src/c_api.cpp"
+          ],
+          "translation_units": [
+            "native/src/c_api.cpp"
+          ],
+          "compile_only": true
+        },
+        {
+          "output": "build/test_settled_discovery_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_settled_discovery.cpp",
+            "-o",
+            "build/test_settled_discovery_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_settled_discovery.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_settled_discovery.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_settled_regions_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "native/tests/test_settled_regions.cpp",
+            "-o",
+            "build/test_settled_regions_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "native/tests/test_settled_regions.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_settled_regions.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_settled_world_discovery_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_settled_world_discovery.cpp",
+            "-o",
+            "build/test_settled_world_discovery_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_settled_world_discovery.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_settled_world_discovery.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_runtime_storage_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_runtime_storage.cpp",
+            "-o",
+            "build/test_stage3b_runtime_storage_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_runtime_storage.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_runtime_storage.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_bounded_spatial_index_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_bounded_spatial_index.cpp",
+            "-o",
+            "build/test_stage3b_bounded_spatial_index_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_bounded_spatial_index.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_bounded_spatial_index.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_sparse_mutation_witness_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_sparse_mutation_witness.cpp",
+            "-o",
+            "build/test_stage3b_sparse_mutation_witness_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_sparse_mutation_witness.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_sparse_mutation_witness.cpp"
+          ],
+          "compile_only": false
+        },
+        {
+          "output": "build/test_stage3b_sparse_activity_deadline_sanitized",
+          "argv": [
+            "native-audit-compiler-must-not-execute",
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined",
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_sparse_activity_deadline.cpp",
+            "-o",
+            "build/test_stage3b_sparse_activity_deadline_sanitized"
+          ],
+          "flags": [
+            "-std=c++20",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Wconversion",
+            "-Wshadow",
+            "-Inative/include",
+            "-O1",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fsanitize=address,undefined"
+          ],
+          "ordered_inputs": [
+            "build/soliding-objects/sanitized/world.o",
+            "build/soliding-objects/sanitized/material_rules.o",
+            "build/soliding-objects/sanitized/scheduler_geometry.o",
+            "build/soliding-objects/sanitized/settled_world_discovery.o",
+            "build/soliding-objects/sanitized/render_snapshot.o",
+            "build/soliding-objects/sanitized/c_api.o",
+            "native/tests/test_stage3b_sparse_activity_deadline.cpp"
+          ],
+          "translation_units": [
+            "native/tests/test_stage3b_sparse_activity_deadline.cpp"
+          ],
+          "compile_only": false
+        }
+      ],
+      "compile_link_driver_count": 14,
+      "translation_unit_count": 14,
+      "same_family_exact_source_flag_repeat_count": 0
+    }
+  },
+  "recipe_compatible_repeats_across_families": [
+    {
+      "source": "native/src/world.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O0",
+        "-g3"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/tests"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/soliding-objects/normal/world.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/material_rules.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O0",
+        "-g3"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/tests"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/soliding-objects/normal/material_rules.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/scheduler_geometry.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O0",
+        "-g3"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/tests"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/soliding-objects/normal/scheduler_geometry.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/settled_world_discovery.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O0",
+        "-g3"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/tests"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/soliding-objects/normal/settled_world_discovery.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/render_snapshot.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O0",
+        "-g3"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/tests"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/soliding-objects/normal/render_snapshot.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/c_api.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O0",
+        "-g3"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/tests"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/soliding-objects/normal/c_api.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/world.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O3",
+        "-DNDEBUG",
+        "-flto"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/benchmark"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/stage3_cost"
+        }
+      ]
+    },
+    {
+      "source": "native/src/material_rules.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O3",
+        "-DNDEBUG",
+        "-flto"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/benchmark"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/stage3_cost"
+        }
+      ]
+    },
+    {
+      "source": "native/src/scheduler_geometry.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O3",
+        "-DNDEBUG",
+        "-flto"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/benchmark"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/stage3_cost"
+        }
+      ]
+    },
+    {
+      "source": "native/src/settled_world_discovery.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O3",
+        "-DNDEBUG",
+        "-flto"
+      ],
+      "occurrences": [
+        {
+          "family": "native-normal",
+          "output": "build/benchmark"
+        },
+        {
+          "family": "soliding-normal",
+          "output": "build/stage3_cost"
+        }
+      ]
+    },
+    {
+      "source": "native/src/world.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "occurrences": [
+        {
+          "family": "asan-ubsan",
+          "output": "build/tests_sanitized"
+        },
+        {
+          "family": "worldgen",
+          "output": "build/test_world_generation_install_sanitized"
+        },
+        {
+          "family": "soliding-asan",
+          "output": "build/soliding-objects/sanitized/world.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/material_rules.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "occurrences": [
+        {
+          "family": "asan-ubsan",
+          "output": "build/tests_sanitized"
+        },
+        {
+          "family": "worldgen",
+          "output": "build/test_world_generation_install_sanitized"
+        },
+        {
+          "family": "soliding-asan",
+          "output": "build/soliding-objects/sanitized/material_rules.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/scheduler_geometry.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "occurrences": [
+        {
+          "family": "asan-ubsan",
+          "output": "build/tests_sanitized"
+        },
+        {
+          "family": "worldgen",
+          "output": "build/test_world_generation_install_sanitized"
+        },
+        {
+          "family": "soliding-asan",
+          "output": "build/soliding-objects/sanitized/scheduler_geometry.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/settled_world_discovery.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "occurrences": [
+        {
+          "family": "asan-ubsan",
+          "output": "build/tests_sanitized"
+        },
+        {
+          "family": "worldgen",
+          "output": "build/test_world_generation_install_sanitized"
+        },
+        {
+          "family": "soliding-asan",
+          "output": "build/soliding-objects/sanitized/settled_world_discovery.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/render_snapshot.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "occurrences": [
+        {
+          "family": "asan-ubsan",
+          "output": "build/tests_sanitized"
+        },
+        {
+          "family": "worldgen",
+          "output": "build/test_world_generation_install_sanitized"
+        },
+        {
+          "family": "soliding-asan",
+          "output": "build/soliding-objects/sanitized/render_snapshot.o"
+        }
+      ]
+    },
+    {
+      "source": "native/src/c_api.cpp",
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "occurrences": [
+        {
+          "family": "asan-ubsan",
+          "output": "build/tests_sanitized"
+        },
+        {
+          "family": "worldgen",
+          "output": "build/test_world_generation_install_sanitized"
+        },
+        {
+          "family": "soliding-asan",
+          "output": "build/soliding-objects/sanitized/c_api.o"
+        }
+      ]
+    }
+  ],
+  "outer_command_count": 20,
+  "translation_unit_count": 181,
+  "scope_limits": [
+    "Exact ordered recipe flags are compared; this is not a complete authenticated compiler/sysroot/transitive-header identity.",
+    "Families execute on separate hosted VMs; no cross-job reuse is authorised.",
+    "Current existing object reuse is counted once per cold combined family; original repeated warm make invocations and all twenty outer commands remain mandatory.",
+    "No time saving is derived from translation-unit counts."
+  ]
+}

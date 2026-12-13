@@ -1,0 +1,261 @@
+{
+  "all_declared_artifacts_rehashed": true,
+  "all_original_logs_reparsed": true,
+  "application_process_executed_locally": false,
+  "artifact": {
+    "archive_bytes": 29504962,
+    "archive_sha256": "1d03414fa44f676417abab27604e347db3a30e549856a143e2fb1f9bb96d917c",
+    "artifact_id": 15681498307,
+    "artifact_source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "attempt": 1,
+    "declared_archive_paths_checked": true,
+    "extracted_to": "/home/agent/wpc002-c-final-evidence/q5-linux",
+    "job_id": 143971535996,
+    "run_id": 47023753750,
+    "schema": "workbench-c-original-artifact-download-v1",
+    "scope": "Independently downloaded final Q5 Linux source original evidence and actual gallery; Windows package remains a separate gate.",
+    "zip_crc_checked": true
+  },
+  "attempt": 1,
+  "authority": {
+    "checks": 54,
+    "evidence_kind": "ordinary Workbench and real native operations",
+    "failures": [],
+    "model_requests": 0,
+    "observations": [
+      {
+        "changed": 128,
+        "checked": 128,
+        "excluded": 0,
+        "human_admitted": 0,
+        "human_pending": 0,
+        "human_refused": 0,
+        "reason": "",
+        "refused": 0,
+        "status": "completed",
+        "unchanged": 0
+      },
+      {
+        "changed": 4096,
+        "checked": 4096,
+        "excluded": 0,
+        "human_admitted": 0,
+        "human_pending": 0,
+        "human_refused": 0,
+        "reason": "Approved native source changed; inspect and approve a fresh preview.",
+        "refused": 4096,
+        "status": "partial",
+        "unchanged": 0
+      }
+    ]
+  },
+  "campaign": 47023753750,
+  "cross_proof": {
+    "case": "test_native_module_catalogue_native",
+    "library_sha256": "c4665a581cf5c517260858e1a8e235e93d57aed100271c3e1117ede6e5ae9e5a",
+    "platform": "linux",
+    "report_sha256": "aa363b098e5cdc2518a0f000daec1cd5bfa7c95d1ba22a4db3f0526cd9fe570c",
+    "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority",
+    "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "summary_sha256": "131cf562f64e0639b577e87411f19333cc9adab9a1d609b7294d0b630b482a7b"
+  },
+  "displayed": {
+    "artifact_count": 57,
+    "case_count": 11,
+    "checks": 1834,
+    "runtime": {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "a1ef37a07e3ba3e61ae9e1deaad81909681d6c3fc321c8eda0fd2b61c4cbab8f"
+  },
+  "gallery": {
+    "exact_export_replay_matches_original_bytes": true,
+    "frame_count": 10,
+    "frame_manifest": [
+      {
+        "bytes": 112354,
+        "caption": "Ordinary material and camera controls. A still image does not certify a gesture or material edit.",
+        "file": "professional-workspace/workspace-after-normal.png",
+        "height": 900,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "36c04e8141cc810acae3582ba09db842c8c83892e98123360c62b05a8c57ca61",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Classic Workbench",
+        "width": 1440
+      },
+      {
+        "bytes": 95002,
+        "caption": "The presentation preset exposes the existing creative controls; it grants no construction permission.",
+        "file": "professional-workspace/workspace-professional-creative.png",
+        "height": 900,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "4972c2402a1069bb212810df745ff4623e1f5b2ff2b171232a9c21fb349dc6b6",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Creative workspace",
+        "width": 1440
+      },
+      {
+        "bytes": 122948,
+        "caption": "The 1920-pixel-wide layout from the actual graphical fixture.",
+        "file": "professional-workspace/workspace-professional-architecture-1920.png",
+        "height": 1080,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "24ec1e90950dc7b81355593e1aa99f7a9d21333e84972d812f1e1141ae4dab72",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Architecture workspace",
+        "width": 1920
+      },
+      {
+        "bytes": 56652,
+        "caption": "The actual Ctrl+K Workbench palette. Available commands belong to the ordinary application.",
+        "file": "commands/command-palette.png",
+        "height": 440,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "9fb4c464d304bf58e22d20eb5cadfb19eb650d00bf6ee7af72645772120a9a97",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Command palette",
+        "width": 680
+      },
+      {
+        "bytes": 42570,
+        "caption": "The separate-process preference reopen at 130% text scale and a 1280 by 720 window.",
+        "file": "preferences-reopen/workspace-preferences-reopen.png",
+        "height": 720,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "26f88f2d70c66a7c5f9b4a44df88ad02790e64d70f8c4637efeaa34993506e14",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Restored text scale",
+        "width": 1280
+      },
+      {
+        "bytes": 136448,
+        "caption": "The finite-plan preview before its separately approved native construction.",
+        "case": "test_art_workflow_extension",
+        "file": "test_art_workflow_extension/05-art-menu-arcology-review.png",
+        "height": 800,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "c40dfbf38f4c77ef0e23526faf595e11261f005f571331b73900ea2ffd8a6af4",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Staged Art review",
+        "width": 1280
+      },
+      {
+        "bytes": 147981,
+        "caption": "The displayed result accompanies the original native readback receipt; appearance alone is not verification.",
+        "case": "test_art_workflow_extension",
+        "file": "test_art_workflow_extension/06-art-menu-arcology-verified.png",
+        "height": 800,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "b4c2bdad36808a3bd9853b1fc091c22201a38341cafc856b82b80600eef9b129",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Verified arcology",
+        "width": 1280
+      },
+      {
+        "bytes": 152627,
+        "caption": "The five-stage twin-pier crossing after individual stage approvals. Construction does not prove structural strength.",
+        "case": "test_architecture_assembly_workflow",
+        "file": "test_architecture_assembly_workflow/05-native-twin-bearing-span.png",
+        "height": 780,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "124a1da78b24299859e673499ddb656e3fe0bd64ac8431115edf019af67aed8e",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Multipart Architecture",
+        "width": 1160
+      },
+      {
+        "bytes": 136765,
+        "caption": "Recoverable local geometry remains subject to fresh context, preview and construction admission.",
+        "case": "test_art_workflow_extension",
+        "file": "test_art_workflow_extension/04-art-notebook-compact.png",
+        "height": 800,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "5130bc49b45d3ed95b02e514629d911def4b979455c6679ff9e9548929762b7e",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Geometry notebook",
+        "width": 1280
+      },
+      {
+        "bytes": 105155,
+        "caption": "The actual 960-pixel-wide layout. Physical display scaling and human usability remain owner observations.",
+        "file": "professional-workspace/workspace-professional-architecture-960.png",
+        "height": 640,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "af6b6a4bbde9d38d93320b0a47189f9c5bb5b5e5cd9484aff3492b75b6577bf8",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Compact Architecture layout",
+        "width": 960
+      }
+    ],
+    "original_files_sha256": {
+      "gallery.html": "2c7ded63bbd3b9244e89364e55df55db37f0f8a2f90e5d16799740d93c52d985",
+      "gallery.json": "8e66d85e9707addc67b0bde5fb8ccc3e357e509323544b156d5de9bdfffa7605"
+    },
+    "original_png_bytes": 1108502,
+    "visual_inspection": {
+      "actual_frames_reviewed": 10,
+      "additional_supplement_required": false,
+      "architecture_and_notebook": "The five-stage crossing displays retained native result and continuation controls. The notebook visibly requires reuse with fresh preview and shows its 24-entry bound; close/reuse/save controls remain reachable in the capture.",
+      "camera_navigation": "Classic and compact layouts expose Free camera, zoom and Focus controls; the actual popup separately shows Fit World, Fit Selection, previous view, Follow and fine-navigation actions. A still image does not establish a gesture.",
+      "creative_review": "The finite review displays three ordered stages, explicit region/material limits, a 120-second ceiling and separate approval. The completed arcology displays native readback verified and corrected 1,449-cell context feedback alongside 4,071 construction cells.",
+      "ordinary_material_editing": "Classic Workbench displays Paint, material and radius selection, Brush, Undo/Redo, authored Save/Load and the native Sand/Water/Wall World. These are visible editing affordances; native editing and exact cell behavior are qualified separately by the original functional cases.",
+      "physical_display_input_responsiveness_and_artistic_acceptance": false,
+      "presentation": "Observed layouts include 1440x900, 1920x1080, 1280x800, 1280x720 at 130 percent text and 960x640. Protected review text scrolls; its approval and cancel actions remain visible.",
+      "scope": "Direct visual inspection of all ten original Q5 Linux PNGs after native/log/inventory replay; no generated or altered images.",
+      "status": "reviewed"
+    }
+  },
+  "headless": {
+    "artifact_count": 319,
+    "case_count": 32,
+    "checks": 4505,
+    "runtime": {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "131cf562f64e0639b577e87411f19333cc9adab9a1d609b7294d0b630b482a7b"
+  },
+  "job_id": 143971535996,
+  "original_readers_sha256": {
+    "tools/ci/report_creative_workflow_003.py": "294a12c7ba26ecb3e85018e1a1e19d4c5dfb3aae9c74474db7d1b9e0c738ba47",
+    "tools/ci/run_creative_workflow_003.py": "898e93a17ec4a966119452a5be04dabd45c36a36a7888f3c2c136526d21bfd4e",
+    "tools/wb_production/gallery.py": "b668c12ecf645b37df30892294a19a1eb547c2b9e8d638567e34adbeb30110a0"
+  },
+  "physical_owner_acceptance": false,
+  "retirement_receipt_sha256": "033b89bf282e6f69873b5a4581b2357a8f37c5a5e34e60aaf8839f28ade97a66",
+  "schema": "workbench-creative-final-source-original-replay-v1",
+  "scope": "Independent original Q5 Linux creative log/artifact/cross-proof replay and exact original gallery reconstruction; Windows portable/extracted qualification remains separate.",
+  "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+  "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+  "status": "passed"
+}

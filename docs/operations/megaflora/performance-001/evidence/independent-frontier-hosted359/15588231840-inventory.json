@@ -1,0 +1,31 @@
+{
+  "artifact": {
+    "id": 15588231840,
+    "name": "megaflora-performance-001-registration-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1",
+    "size_in_bytes": 852,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15588231840",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15588231840/zip",
+    "expired": false,
+    "created_at": "2026-12-02T09:22:34Z",
+    "expires_at": "2027-03-02T09:21:58Z",
+    "updated_at": "2026-12-02T09:22:34Z",
+    "digest": "sha256:8f281657937e20e56e518094f523f5b0cd6c9cf855f018d16f88aa67661c1ab3",
+    "workflow_run": {
+      "id": 46850251237,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "research/megaflora-performance-001",
+      "head_sha": "359ef65a8f754528cda3207ade903454ec6f436c"
+    }
+  },
+  "archive_sha256": "8f281657937e20e56e518094f523f5b0cd6c9cf855f018d16f88aa67661c1ab3",
+  "status": "downloaded-and-byte-verified",
+  "members": [
+    {
+      "path": "campaign-registration.json",
+      "bytes": 1217,
+      "sha256": "86988e7728eabbcbb8e373aa8c6cef4c82d7f4d21e03fcca1333d988b60c9304"
+    }
+  ],
+  "executed": false
+}

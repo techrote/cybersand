@@ -1,0 +1,106 @@
+{
+  "baseline_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+  "candidate_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+  "original_calls": [
+    {
+      "id": 90,
+      "variable": "crack",
+      "expression": "cell_field(pixel * vec2(1.0, 1.6), 3.4, 17.0)",
+      "arguments": "pixel * vec2(1.0, 1.6), 3.4, 17.0",
+      "parsed_arguments": [
+        "pixel * vec2(1.0, 1.6)",
+        "3.4",
+        "17.0"
+      ]
+    },
+    {
+      "id": 101,
+      "variable": "shell",
+      "expression": "cell_field(pixel, 6.0, 29.0)",
+      "arguments": "pixel, 6.0, 29.0",
+      "parsed_arguments": [
+        "pixel",
+        "6.0",
+        "29.0"
+      ]
+    },
+    {
+      "id": 106,
+      "variable": "crystal",
+      "expression": "cell_field(pixel, 4.0, 37.0)",
+      "arguments": "pixel, 4.0, 37.0",
+      "parsed_arguments": [
+        "pixel",
+        "4.0",
+        "37.0"
+      ]
+    },
+    {
+      "id": 108,
+      "variable": "craze",
+      "expression": "cell_field(pixel, 5.0, 43.0)",
+      "arguments": "pixel, 5.0, 43.0",
+      "parsed_arguments": [
+        "pixel",
+        "5.0",
+        "43.0"
+      ]
+    },
+    {
+      "id": 111,
+      "variable": "chip",
+      "expression": "cell_field(pixel, 2.6, 61.0)",
+      "arguments": "pixel, 2.6, 61.0",
+      "parsed_arguments": [
+        "pixel",
+        "2.6",
+        "61.0"
+      ]
+    },
+    {
+      "id": 112,
+      "variable": "stone",
+      "expression": "cell_field(pixel, 3.2, 71.0)",
+      "arguments": "pixel, 3.2, 71.0",
+      "parsed_arguments": [
+        "pixel",
+        "3.2",
+        "71.0"
+      ]
+    },
+    {
+      "id": 113,
+      "variable": "spangle",
+      "expression": "cell_field(pixel, 5.5, 83.0)",
+      "arguments": "pixel, 5.5, 83.0",
+      "parsed_arguments": [
+        "pixel",
+        "5.5",
+        "83.0"
+      ]
+    },
+    {
+      "id": 122,
+      "variable": "facet",
+      "expression": "cell_field(pixel * vec2(0.6, 1.2), 3.5, 97.0)",
+      "arguments": "pixel * vec2(0.6, 1.2), 3.5, 97.0",
+      "parsed_arguments": [
+        "pixel * vec2(0.6, 1.2)",
+        "3.5",
+        "97.0"
+      ]
+    },
+    {
+      "id": 126,
+      "variable": "cluster",
+      "expression": "cell_field(pixel, 4.0, 113.0)",
+      "arguments": "pixel, 4.0, 113.0",
+      "parsed_arguments": [
+        "pixel",
+        "4.0",
+        "113.0"
+      ]
+    }
+  ],
+  "scope": "Selected bounded pure-kernel argument hoist; exact nine argument tuples, arithmetic kernel and material finish branch bodies unchanged. No catalogue, renderer default or quality change."
+}

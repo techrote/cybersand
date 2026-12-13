@@ -1,0 +1,168 @@
+{
+  "controls": {
+    "elapsed_seconds": 0.685,
+    "original_output_sha256": "7c9e322cffa482d5c9e64410369884e4dc15bb7970aefe5e5b99c8f9a512b497",
+    "passed": 20
+  },
+  "corrected_witnesses": [
+    {
+      "mutation": "invalid-source-tree",
+      "reason": "Original trial differs from registered execution source/run/attempt",
+      "refused": true
+    },
+    {
+      "mutation": "invalid-tree-digest",
+      "reason": "Malformed original source digest: head_tree_manifest_sha256",
+      "refused": true
+    },
+    {
+      "mutation": "validated envelope0 despite checkout20/15 plus controls5",
+      "reason": "Invalid original timing: validated_preparation_seconds",
+      "refused": true
+    }
+  ],
+  "disposition": "PERFORMANCE HOLD for production adoption; source-input experiment passed",
+  "exact_excluded_bytes": 226722110,
+  "exact_excluded_tracked_files": 25,
+  "hosted_performance_observations": true,
+  "hosted_readback": {
+    "attempt": 1,
+    "disposition": "PERFORMANCE HOLD \u2014 correct source-input experiment, modest observed differences with fetched-ref and cache confounders",
+    "platforms": [
+      {
+        "all_six_receipts_match_original_reduction": true,
+        "archive_sha256": "ba33177b1f17571f13a75b8c600f3197ee26e3f18bbceb1005cf61e6a12fb5de",
+        "archive_size": 167757,
+        "artifact_id": 15670895551,
+        "case_counts": {
+          "linux": 565,
+          "windows": 533
+        },
+        "fetched_ref_counts": [
+          950,
+          951,
+          951,
+          951,
+          951,
+          951
+        ],
+        "fetched_ref_hash_count": 2,
+        "fetched_refs_comparability": "changed-between-arms",
+        "full_median_validated_preparation_seconds": 27.902223,
+        "observed_difference_seconds": -0.467607000000001,
+        "observed_reduction_percent": 1.6758772231158823,
+        "original_producer_job_id": 143894189462,
+        "platform": "ubuntu-24.04",
+        "reachable_object_counts": [
+          39947
+        ],
+        "shard_counts": {
+          "linux": 36,
+          "windows": 34
+        },
+        "sparse_median_validated_preparation_seconds": 27.434616,
+        "zip_members_crc_verified": 31
+      },
+      {
+        "all_six_receipts_match_original_reduction": true,
+        "archive_sha256": "eef75b638fda75ddf38151062a5d6ed900d887351c2ad46478f437758d01c524",
+        "archive_size": 167793,
+        "artifact_id": 15669807498,
+        "case_counts": {
+          "linux": 565,
+          "windows": 533
+        },
+        "fetched_ref_counts": [
+          951,
+          951,
+          951,
+          951,
+          951,
+          951
+        ],
+        "fetched_ref_hash_count": 3,
+        "fetched_refs_comparability": "changed-between-arms",
+        "full_median_validated_preparation_seconds": 39.078,
+        "observed_difference_seconds": -1.4370000000000047,
+        "observed_reduction_percent": 3.677260862889617,
+        "original_producer_job_id": 143895715242,
+        "platform": "windows-2022",
+        "reachable_object_counts": [
+          39947
+        ],
+        "shard_counts": {
+          "linux": 36,
+          "windows": 34
+        },
+        "sparse_median_validated_preparation_seconds": 37.641,
+        "zip_members_crc_verified": 31
+      }
+    ],
+    "qualification": "input-preparation-only; no behavioral or production adoption claim",
+    "run_id": 47001251488,
+    "schema": "ci-checkout-hosted-independent-review-v1",
+    "source": "20be9f151771daa149d08299ac9c51aecfcc54c5",
+    "tree": "2f2e53be3814030dff57970a9d2f50b77e9ef3ec"
+  },
+  "original_witnesses": [
+    {
+      "mutation": "invalid-source-tree",
+      "status": "complete-input-experiment"
+    },
+    {
+      "mutation": "invalid-tree-digest",
+      "status": "complete-input-experiment"
+    },
+    {
+      "medians": {
+        "full": {
+          "checkout_envelope_seconds": 20,
+          "compatibility_seconds": 2,
+          "control_envelope_seconds": 5,
+          "guard_seconds": 1,
+          "plan_seconds": 1,
+          "validated_preparation_seconds": 0
+        },
+        "sparse": {
+          "checkout_envelope_seconds": 15,
+          "compatibility_seconds": 2,
+          "control_envelope_seconds": 5,
+          "guard_seconds": 1,
+          "plan_seconds": 1,
+          "validated_preparation_seconds": 0
+        }
+      },
+      "mutation": "validated envelope0 despite checkout20/15 plus controls5",
+      "status": "complete-input-experiment"
+    }
+  ],
+  "production_checkout_changed": false,
+  "real_cleanup_controls": [
+    {
+      "case": "owned tree with nested external symlink",
+      "outside_and_evidence_preserved": true,
+      "returncode": 0
+    },
+    {
+      "case": "registered target itself is symlink outside workspace",
+      "outside_preserved": true,
+      "returncode": 1
+    }
+  ],
+  "schema": "ci-checkout-independent-review-v1",
+  "snapshot": {
+    "commit": "5279b1c85a9e9751336d776b21040019b6deb3dc",
+    "files": {
+      ".github/workflows/ci-checkout-archive-experiment.yml": "63ed42ff6f4619da888c9759ca2055c296ad721db4be6c77f10d11e8e178d32d",
+      "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "tools/ci/check_ci_scheduling_policy.py": "ebf09d714cf906a4319341e56d3cbd239e12a68882df44a653bb654366ae6ff8",
+      "tools/ci/ci_run_metrics.py": "2bd1523b35e43ffb94fc0d5efbdd4c42abd852bb770ebe296a9e7f34141af706",
+      "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+      "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+      "tools/ci/performance_history.py": "dd0994efd22585e2194cbcc7e81c08d23a9b25bc6179b4ddb3a0380d1b2b937a",
+      "tools/ci/regression_checkout_experiment.py": "185d9f8d5deda207a00bae3452d1a48909a14a28393de5a6602fc306ad13399c",
+      "tools/ci/regression_checkout_policy.json": "63b936d81ba1bebae3e7138139c62d4e3b6076139f674edb0605dea2bdcc6783",
+      "tools/ci/test_regression_checkout_experiment.py": "1041837c2b20b10f6d6254ead08a1a35466a1afecda28805a2493d1fbe094dd1"
+    }
+  }
+}

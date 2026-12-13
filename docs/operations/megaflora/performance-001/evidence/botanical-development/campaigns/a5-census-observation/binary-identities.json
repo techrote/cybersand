@@ -1,0 +1,10 @@
+{
+  "normal": {
+    "path": "/workspace/scratch/f77d6abb986b/botanical/build/botanical-a5/megaflora_scale",
+    "sha256": "3f23017c668a80652a55ac4e0d951669a17ed361febc1b0ca88a0ab67845c041"
+  },
+  "census": {
+    "path": "/workspace/scratch/f77d6abb986b/botanical/build/experiments/megaflora-work-census-a5",
+    "sha256": "cca9e59d3fd887b04671ff16122a98417e1aadcbc0eb76a214fab797165a2d1b"
+  }
+}

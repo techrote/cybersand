@@ -1,0 +1,38 @@
+{
+  "actual_compact_qualification_established": false,
+  "controls": [
+    {
+      "control": "status",
+      "status": "refused-as-required"
+    },
+    {
+      "control": "conclusion",
+      "status": "refused-as-required"
+    },
+    {
+      "control": "head_sha",
+      "status": "refused-as-required"
+    },
+    {
+      "control": "run_attempt",
+      "status": "refused-as-required"
+    },
+    {
+      "control": "skipped-actual-application-step",
+      "status": "refused-as-required"
+    },
+    {
+      "control": "other-consumer-route-artifact",
+      "status": "refused-as-required"
+    },
+    {
+      "control": "actual-still-running-job-144231925338",
+      "status": "refused-as-required"
+    }
+  ],
+  "reader_sha256": "d4d85e340ade914ccbc8d526557a09dd5384e0b12c204c94b9ba568530509319",
+  "schema": "material-closure-003-compact-reader-consumer-identity-controls/v1",
+  "scope": "The audit reader refuses a failed/running/wrong-source/wrong-attempt/other-route artifact population and the actual running compact job. These controls execute no application and do not qualify the pending compact archive.",
+  "status": "passed",
+  "synthetic_positive_control": true
+}

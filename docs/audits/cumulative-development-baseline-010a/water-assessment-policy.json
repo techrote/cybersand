@@ -1,0 +1,33 @@
+{
+  "baseline": "0622eada8ac16ab5d67857ccc27a6a5e482a74b0",
+  "files": {
+    "tools/rapier_production/application_cases.py": {
+      "bytes": 1938,
+      "existed_at_0622": true,
+      "sha256": "94f425d21a1f30754a7e2e25cf294b66f6f1fa692af1dcf7ed2fc6307d7594ac",
+      "unchanged_from_0622": true,
+      "unchanged_from_q3": true
+    },
+    "tools/rapier_production/runtime_publication.py": {
+      "bytes": 48405,
+      "existed_at_0622": true,
+      "sha256": "adfa5aeba8c8ac93dcf63a035b3bd9febd4416a30a743ea86d74497e50e51cca",
+      "unchanged_from_0622": true,
+      "unchanged_from_q3": true
+    },
+    "tools/water_dynamics/claude_fidelity_probe.gd": {
+      "bytes": 10853,
+      "existed_at_0622": false,
+      "sha256": "04b4cf48d45a23f1d58874a52a553296cc9b7824d6d5ba5977a52cdf4b319aa1",
+      "unchanged_from_q3": true
+    },
+    "tools/water_dynamics/run_cumulative_fidelity.py": {
+      "bytes": 12885,
+      "existed_at_0622": false,
+      "sha256": "d7d781f91e703ecc726581f91a98bb94555daa22b624ef03d6cca41069487c43",
+      "unchanged_from_q3": true
+    }
+  },
+  "qualified_source": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+  "scope": "Independent integration review before Q4 assessment implementation. The strict comparator and inherited publication validator bodies remain unchanged."
+}

@@ -1,0 +1,99 @@
+{
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "combined_execution_qualification": false,
+  "coordination_issue": "https://github.com/techrote/cybersand/issues/838",
+  "donor_adoption": false,
+  "donors": [
+    {
+      "draft": true,
+      "head": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+      "pull_request": 815,
+      "state": "open"
+    },
+    {
+      "draft": true,
+      "head": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "pull_request": 800,
+      "state": "open"
+    }
+  ],
+  "native_and_pin_path_diff": [],
+  "observed_utc": "2026-12-03T00:03:18.936195+00:00",
+  "ordinary_candidate_checkpoint": "092913d6a4778010c6eb164af434e9733859669b",
+  "schema": "workbench-production-002-native-performance-interface-review-v1",
+  "scope": "Read-only authenticated source review; no imports, build, runtime qualification or performance inference",
+  "unchanged_files": [
+    {
+      "base_blob": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+      "candidate_blob": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+      "equal": true,
+      "path": "godot/scripts/simulation_worker.gd",
+      "sha256": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5"
+    },
+    {
+      "base_blob": "cfab23a66d46ece446ea37ab31c50590ab9db5b5",
+      "candidate_blob": "cfab23a66d46ece446ea37ab31c50590ab9db5b5",
+      "equal": true,
+      "path": "godot/scripts/microscenario_host.gd",
+      "sha256": "5cf0e058c628f29f2cc56bfbb0d1e0b783943548a92a2e91f288db25823e19ff"
+    },
+    {
+      "base_blob": "305ad5ed2d8a43cf8696cb73bf30aef82dd97b17",
+      "candidate_blob": "305ad5ed2d8a43cf8696cb73bf30aef82dd97b17",
+      "equal": true,
+      "path": "godot/scripts/prepared_physical_session.gd",
+      "sha256": "450a8196b58a5af0149daf6f6e227d3f7c82ef1ded10351a5cfecfa87fc7a065"
+    },
+    {
+      "base_blob": "f52e5eecebe33f3682e9fa34d9d09704d048d541",
+      "candidate_blob": "f52e5eecebe33f3682e9fa34d9d09704d048d541",
+      "equal": true,
+      "path": "godot/native_extension/cyber_demo_bridge.hpp",
+      "sha256": "8e09e35203218d2f48aa1f74c3caa9d7cfd26d6a7679823c8ca2ae307f1aaffe"
+    },
+    {
+      "base_blob": "a83ba70c9e3402a09a66e5c617f5549f9d95753d",
+      "candidate_blob": "a83ba70c9e3402a09a66e5c617f5549f9d95753d",
+      "equal": true,
+      "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "sha256": "4787da8332205117603c53d95d2742aa3808d2699e6211934f28d9319753aade"
+    },
+    {
+      "base_blob": "f186c95fc353addd2068cca28f5c101859c329cc",
+      "candidate_blob": "f186c95fc353addd2068cca28f5c101859c329cc",
+      "equal": true,
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "sha256": "b1fd6f02787d3293795a681feb0893aadb7935c655fa61ec17a27b58ef47faf9"
+    },
+    {
+      "base_blob": "4a6c1c742a31ea1938f2829a17fb9e61ad1e0e2a",
+      "candidate_blob": "4a6c1c742a31ea1938f2829a17fb9e61ad1e0e2a",
+      "equal": true,
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "sha256": "6aec9297fd67a219ad8cd21f598bc8893eb0e1143bf4b2c88bfb91b7ae4e6d2d"
+    }
+  ],
+  "unchanged_functions": [
+    {
+      "body_sha256": "6037aa697c07bbfc616a0209bf43a61dcf9da2360b497e532d5d9fc77be3e7c7",
+      "candidate_line": 6250,
+      "equal_to_accepted_main": true,
+      "function": "_advance_prepared_physical_candidate",
+      "path": "godot/scripts/main.gd"
+    },
+    {
+      "body_sha256": "a38007a90425dab60d92ba324b3fe8c6fdcd8c43b37e9e10b51b2188a3b27576",
+      "candidate_line": 6280,
+      "equal_to_accepted_main": true,
+      "function": "_adopt_prepared_physical_candidate",
+      "path": "godot/scripts/main.gd"
+    },
+    {
+      "body_sha256": "6a039454b6fd561f9fdfebeba7bededa476f8f127f72c370ba2dfa8a4e2c5658",
+      "candidate_line": 639,
+      "equal_to_accepted_main": true,
+      "function": "rectangles",
+      "path": "godot/scripts/workbench_setup.gd"
+    }
+  ]
+}

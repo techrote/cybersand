@@ -1,0 +1,9 @@
+{
+  "schema": "cybersand.mechanical-foundation-010b.request.v1",
+  "phase": "required-foundation",
+  "product_predecessor": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+  "purpose": "Original shared-owner, material, save/custody and bounded M5 controls on fresh Linux and Windows native builds",
+  "full_m5_qualification": false,
+  "runtime_publication": false,
+  "physical_owner_acceptance": false
+}

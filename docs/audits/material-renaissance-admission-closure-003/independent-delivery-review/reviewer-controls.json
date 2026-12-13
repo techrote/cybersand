@@ -1,0 +1,40 @@
+{
+  "historical_run_id": 47004333542,
+  "historical_source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "negative_controls": [
+    {
+      "name": "changed_outer_digest",
+      "refusal": "Downloaded outer ZIP differs from the original hosted artifact: runtime",
+      "retained_status": "failed",
+      "status": "passed"
+    },
+    {
+      "name": "changed_source_metadata",
+      "refusal": "Artifact belongs to a different source/run/attempt/repository: runtime",
+      "retained_status": "failed",
+      "status": "passed"
+    },
+    {
+      "name": "changed_producer_attempt",
+      "refusal": "Artifact belongs to a different source/run/attempt/repository: runtime",
+      "retained_status": "failed",
+      "status": "passed"
+    },
+    {
+      "name": "changed_origin_repository",
+      "refusal": "Artifact belongs to a different source/run/attempt/repository: runtime",
+      "retained_status": "failed",
+      "status": "passed"
+    }
+  ],
+  "new_target_execution": false,
+  "positive": {
+    "archive_sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5",
+    "members": 24,
+    "status": "passed"
+  },
+  "reviewer_sha256": "ac3247d35914fa08c088e82aa9675d786bb9ffa597431399b189ac1a43c98488",
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-closure.independent-review-controls.v1",
+  "scope": "One actual historical artifact inventory and four negative metadata controls. No final-source runtime or application results; final hosted artifacts are pending."
+}

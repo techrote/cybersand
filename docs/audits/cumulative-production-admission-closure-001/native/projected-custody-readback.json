@@ -1,0 +1,2615 @@
+{
+  "native_commit": "879d00288a1c4c66033e22f311220ee6cd20dc44",
+  "published_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "implementation": "Separately committed sorted complete physical projection protects host single/batch edits; authoritative native hard terrain remains outside the source-freeze proxy. Refused scratch poses cannot replace accepted custody. Existing native cell laws unchanged.",
+  "T_negative_control": {
+    "returncode": 1,
+    "natural_completion": true,
+    "seconds": 9.803665702998842,
+    "binary_sha256": "f80abf21127437870b74c735e524c367936a6715a2f4db0fd5d599c3548f0947",
+    "log_sha256": "d4e4993dc819d3eced2f2ea699fe4b7d6cba1a2992a93702fb65b199ab8b500b",
+    "compiler": "GCC14.2 diagnostic",
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "test_source": "879d00288a1c4c66033e22f311220ee6cd20dc44",
+    "scope": "T implementation with new edit custody regressions; initial compile omitted private .inc include directory, corrected without source change"
+  },
+  "U_positive_control": {
+    "returncode": 0,
+    "natural_completion": true,
+    "seconds": 8.5350574339991,
+    "binary_sha256": "693e538fa2799af09d18385fc05f944c75661261f802853a9584bc3dc697029c",
+    "log_sha256": "83b9f01136dce79ed1e628b205495cd74c0557492354cc8fea018cceda092b86",
+    "compiler": "GCC14.2 diagnostic",
+    "source": "native branch uncommitted accepted projection cache and new native regressions"
+  },
+  "principal_independent_positive": {
+    "schema": "cybersand.cumulative-admission.principal-native-replay.v1",
+    "native_commit": "879d00288a1c4c66033e22f311220ee6cd20dc44",
+    "scope": "Independent execution of specialist-built immutable diagnostic binary after direct source review; not a new independent compile.",
+    "binary_sha256": "693e538fa2799af09d18385fc05f944c75661261f802853a9584bc3dc697029c",
+    "diagnostic_compiler": "GCC14.2; production13.3/MSVC qualification follows",
+    "returncode": 0,
+    "natural_completion": true,
+    "elapsed_seconds": 10.679312408001351,
+    "log_sha256": "af2b32d4a890b3b46c11adbbe80f652fdd8dcbab7c48d81aa3f591a8bc50e36b",
+    "terminal": "ObjectShard coordinator: 20665 checks, 0 failures"
+  },
+  "native_tests": {
+    "checks": 20665,
+    "T_failures": 17,
+    "U_failures": 0,
+    "controls": [
+      "Attached and standalone projected hard-terrain single/no-op/replacement edit refusal",
+      "Atomic two-target native batch refusal, original witnesses and quantities unchanged",
+      "Precommit pose Capacity refusal retains old footprint and releases rejected destination",
+      "Accepted physical movement releases old footprint",
+      "Native burning Wood-to-Empty retirement retains edit refusal and re-proxies stationary body",
+      "Geometry retirement releases accepted projection",
+      "Two-body reabsorption release Capacity refusal, cancellation, successful retry and surviving hard contact"
+    ]
+  },
+  "retained_initial_fixture_failure": {
+    "report": {
+      "returncode": 1,
+      "natural_completion": true,
+      "seconds": 7.929656913000144,
+      "binary_sha256": "a0f9ae9f4af86f06e41b2df61611d96d76ed8e041fef99c33098172656b1bf30",
+      "log_sha256": "62af91794a9d32ef6c55a02e4c558277134bdd70dba94dee343563c41ead832b",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "scope": "Local diagnostic compiler14.2, not pinned production13.3; original complete coordinator test plus accepted-projection regressions."
+    },
+    "diagnosis": "New attached fixture accidentally promoted detached Wall10,10; new burning fixture promoted larger native Wood+Wall instead of intended Steel. Actual poses/raster authenticated, setup ordering/size corrected with explicit inventory checks. Original suite had no new failures. Initial attempt remains FAIL.",
+    "debug_log_sha256": "53201820b9bad5f7d0b61659b502593dbb0ced23c6801708ebfaca07d83901f5"
+  },
+  "performance_short_ABBA": {
+    "scope": "Bounded prescribed-body native boundary and complete-native-interval diagnostic; not selected-engine throughput or ordinary Workbench admission",
+    "T": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "U_native_commit": "879d00288a1c4c66033e22f311220ee6cd20dc44",
+    "compiler": "GCC14.2 -O2, diagnostic compiler drift from production13.3",
+    "fixture_sha256": "f2a21043ab85dd10ccbabab0ae9c43f8082e151e31b2d5cb35a0c0de8c37b587",
+    "fixed_cpu": 8,
+    "shared_host": true,
+    "identical_link_order": true,
+    "rows": [
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.08271010800126533,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 33394.0,
+          "p50_ns": 20018,
+          "p95_ns": 46321,
+          "p99_ns": 186488,
+          "worst_ns": 3432884,
+          "occupancy_ns_per_call": 32329.3,
+          "relocation_ns_per_call": 28009.2,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "7511c0855810996913c401972f08ab729161b618046c11ed197aeabcb99a7666",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.176704757999687,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 35957.0,
+          "p50_ns": 20043,
+          "p95_ns": 88298,
+          "p99_ns": 298491,
+          "worst_ns": 3034384,
+          "occupancy_ns_per_call": 35259.5,
+          "relocation_ns_per_call": 26320.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "7a1460215910eb026cb8e76d1f20b8c0e0577dd2f3fef8ad04ff1c6fa367ddf4",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.0953230920003989,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 36592.0,
+          "p50_ns": 19955,
+          "p95_ns": 83285,
+          "p99_ns": 401555,
+          "worst_ns": 2293014,
+          "occupancy_ns_per_call": 34939.8,
+          "relocation_ns_per_call": 25397.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "66c2ef05e2c041e918a6210394d1e66cce5893c850d6554d0dca7857f2b3bf97",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.07723658899885777,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 25643.0,
+          "p50_ns": 19822,
+          "p95_ns": 67530,
+          "p99_ns": 125670,
+          "worst_ns": 470717,
+          "occupancy_ns_per_call": 24962.3,
+          "relocation_ns_per_call": 19326.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "a52407bfef0e98f439bc884b0b4b6efce277dacb0e6e0363d55a355b8c0337b6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.251912956000524,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 30362.0,
+          "p50_ns": 20024,
+          "p95_ns": 79474,
+          "p99_ns": 217978,
+          "worst_ns": 533417,
+          "occupancy_ns_per_call": 29164.9,
+          "relocation_ns_per_call": 22336.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66f137af1135e18e"
+        },
+        "stdout_sha256": "0778eb25506a990da563f71fd20be8cc5a5b1bb428f90c6102fda1887c67c17e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.12064760100111016,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 34830.0,
+          "p50_ns": 19683,
+          "p95_ns": 86295,
+          "p99_ns": 311480,
+          "worst_ns": 1619803,
+          "occupancy_ns_per_call": 32893.4,
+          "relocation_ns_per_call": 24283.2,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66f137af1135e18e"
+        },
+        "stdout_sha256": "50ab328844470b1fdec8ecc85d90e75b37bd0c6444fdc8b511e23c12e08a675d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.08590706900031364,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 30774.0,
+          "p50_ns": 19729,
+          "p95_ns": 82024,
+          "p99_ns": 257458,
+          "worst_ns": 944428,
+          "occupancy_ns_per_call": 30138.7,
+          "relocation_ns_per_call": 23273.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66f137af1135e18e"
+        },
+        "stdout_sha256": "2bc626eb833e676c818e4473db8db0236b180990b974f8a970aad418fd75e266",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.08395155900143436,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 31195.0,
+          "p50_ns": 19631,
+          "p95_ns": 91947,
+          "p99_ns": 230687,
+          "worst_ns": 508993,
+          "occupancy_ns_per_call": 30286.3,
+          "relocation_ns_per_call": 23386.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66f137af1135e18e"
+        },
+        "stdout_sha256": "d4f98a8e3bde5f7d3319764f9f9a810b7727afeb1ec0017a47bd02f14a9ad129",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.13786347699897306,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 75908.0,
+          "p50_ns": 47195,
+          "p95_ns": 197942,
+          "p99_ns": 505025,
+          "worst_ns": 1096443,
+          "occupancy_ns_per_call": 73817.5,
+          "relocation_ns_per_call": 50551.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "a1b7cc5835a22c0b"
+        },
+        "stdout_sha256": "df41a34e0fde52aebb4036944ae8e099c0beaad450fc2eafd099ba13fbf736c5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.12870951500008232,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 55598.0,
+          "p50_ns": 47102,
+          "p95_ns": 108914,
+          "p99_ns": 175697,
+          "worst_ns": 587762,
+          "occupancy_ns_per_call": 53833.8,
+          "relocation_ns_per_call": 36949.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "a1b7cc5835a22c0b"
+        },
+        "stdout_sha256": "91a452f94611d2eb7c2059279899bbcc2e0fc5252196feb2b185fb0dd40cd40b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.1483984189999319,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 83596.0,
+          "p50_ns": 47083,
+          "p95_ns": 176116,
+          "p99_ns": 772350,
+          "worst_ns": 3748112,
+          "occupancy_ns_per_call": 79886.6,
+          "relocation_ns_per_call": 54760.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "a1b7cc5835a22c0b"
+        },
+        "stdout_sha256": "e05103c6da84359cd58b77fe859588f474415e4a94b807fdf733118dc8853285",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.13896526300050027,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 67529.0,
+          "p50_ns": 47108,
+          "p95_ns": 121183,
+          "p99_ns": 392735,
+          "worst_ns": 2313197,
+          "occupancy_ns_per_call": 64801.1,
+          "relocation_ns_per_call": 47672.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "a1b7cc5835a22c0b"
+        },
+        "stdout_sha256": "ddf4c286ef3b897236b8218c3fe3ca60037c51b005d6ea2b6e5e82e831fa97d9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.13883048400020925,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 61505.0,
+          "p50_ns": 45933,
+          "p95_ns": 117749,
+          "p99_ns": 286719,
+          "worst_ns": 2954229,
+          "occupancy_ns_per_call": 59512.0,
+          "relocation_ns_per_call": 42940.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2cfadaaf37c31a7b"
+        },
+        "stdout_sha256": "e82d15843697a619613d643a908be3ace9fcd27c06eaf058462f3b9cbb3685d6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.13780460999987554,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 70163.0,
+          "p50_ns": 46032,
+          "p95_ns": 179139,
+          "p99_ns": 420208,
+          "worst_ns": 1167821,
+          "occupancy_ns_per_call": 67938.7,
+          "relocation_ns_per_call": 46565.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2cfadaaf37c31a7b"
+        },
+        "stdout_sha256": "fbcfd0e77984c96e696f243de5075a61a6044be644cd3c158720455eff9884e6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.12405707300058566,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 55102.0,
+          "p50_ns": 45656,
+          "p95_ns": 110698,
+          "p99_ns": 181920,
+          "worst_ns": 417147,
+          "occupancy_ns_per_call": 53317.6,
+          "relocation_ns_per_call": 37157.1,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2cfadaaf37c31a7b"
+        },
+        "stdout_sha256": "c2dbe8808f7387bcc89c627c9090186e2dad17321dbc25a214365f91089f6b7f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.12877466099962476,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 57012.0,
+          "p50_ns": 45519,
+          "p95_ns": 119212,
+          "p99_ns": 219219,
+          "worst_ns": 573591,
+          "occupancy_ns_per_call": 55329.9,
+          "relocation_ns_per_call": 37829.1,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2cfadaaf37c31a7b"
+        },
+        "stdout_sha256": "f8bf39615f9a89ef92db968f27c49b01aa5b8478d60d074068b05af04406d76b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.21072137900046073,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 117171.0,
+          "p50_ns": 83908,
+          "p95_ns": 238350,
+          "p99_ns": 474164,
+          "worst_ns": 2174622,
+          "occupancy_ns_per_call": 113434.6,
+          "relocation_ns_per_call": 75771.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "de52dae4e71b8c7e"
+        },
+        "stdout_sha256": "ecc4e395276650307a2edf5b12ac6665fa4779149d8de655be151ef123c8bda9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.2031747910004924,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 116456.0,
+          "p50_ns": 83878,
+          "p95_ns": 246422,
+          "p99_ns": 525964,
+          "worst_ns": 1524243,
+          "occupancy_ns_per_call": 111928.6,
+          "relocation_ns_per_call": 70714.2,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "de52dae4e71b8c7e"
+        },
+        "stdout_sha256": "c41bf64396c2663e139790a46a55de8828ecc2f7a3502b1920d904742991dd06",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.18970285199975478,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 113901.0,
+          "p50_ns": 83405,
+          "p95_ns": 224459,
+          "p99_ns": 488326,
+          "worst_ns": 1149147,
+          "occupancy_ns_per_call": 110459.1,
+          "relocation_ns_per_call": 74061.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "de52dae4e71b8c7e"
+        },
+        "stdout_sha256": "8979654fb9a3101e53de8f3b7dd641fd3b7ddebd71dbb8a55b31049678c354cf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.23249063000002934,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 121755.0,
+          "p50_ns": 84138,
+          "p95_ns": 268719,
+          "p99_ns": 580745,
+          "worst_ns": 1525784,
+          "occupancy_ns_per_call": 117024.2,
+          "relocation_ns_per_call": 78487.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "de52dae4e71b8c7e"
+        },
+        "stdout_sha256": "e73588123698a41860832d3e785053ac41362ef48466959501635252050b3bbe",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.31935867500033055,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 125495.0,
+          "p50_ns": 81846,
+          "p95_ns": 273426,
+          "p99_ns": 646976,
+          "worst_ns": 2520207,
+          "occupancy_ns_per_call": 120946.4,
+          "relocation_ns_per_call": 75044.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "ff0f873bdc0f463e"
+        },
+        "stdout_sha256": "ca7751c59865add89c84787618f815e7d50b938aeeeef71da698ba1df162698f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.20170491199860408,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 115281.0,
+          "p50_ns": 81623,
+          "p95_ns": 235178,
+          "p99_ns": 508900,
+          "worst_ns": 1329866,
+          "occupancy_ns_per_call": 112025.5,
+          "relocation_ns_per_call": 73166.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "ff0f873bdc0f463e"
+        },
+        "stdout_sha256": "08c5b7b9d89a27095e8079b4e78eb59b6349ae29f1b88feadd9b11ab427571e7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.1949692319994938,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 114635.0,
+          "p50_ns": 81729,
+          "p95_ns": 243210,
+          "p99_ns": 511327,
+          "worst_ns": 3098048,
+          "occupancy_ns_per_call": 110681.6,
+          "relocation_ns_per_call": 72008.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "ff0f873bdc0f463e"
+        },
+        "stdout_sha256": "dab9cc7c24fa242e4eaf44f0377f1c7f74e61dcf610f7d2f82cdb291f70dbf99",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.25748693400055345,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 173125.0,
+          "p50_ns": 82015,
+          "p95_ns": 479522,
+          "p99_ns": 2002799,
+          "worst_ns": 4831250,
+          "occupancy_ns_per_call": 167072.8,
+          "relocation_ns_per_call": 110925.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "ff0f873bdc0f463e"
+        },
+        "stdout_sha256": "6b6f7ba86a26b1c0eaa2d51a4f302096d003fe76f7fbee16de209c37a7dd42bf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.3547580759986886,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 236187.0,
+          "p50_ns": 180551,
+          "p95_ns": 508961,
+          "p99_ns": 896469,
+          "worst_ns": 2815515,
+          "occupancy_ns_per_call": 228834.6,
+          "relocation_ns_per_call": 144004.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "6e420e2228a20f1c"
+        },
+        "stdout_sha256": "49ec5eb90ff4086df6323d7bcd7bf775e3e856ed27c32f419c8f1a6a732379ea",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.40144543099995644,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 223409.0,
+          "p50_ns": 173692,
+          "p95_ns": 423919,
+          "p99_ns": 768080,
+          "worst_ns": 3629201,
+          "occupancy_ns_per_call": 215218.5,
+          "relocation_ns_per_call": 132118.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "6e420e2228a20f1c"
+        },
+        "stdout_sha256": "8666da28d05315694d4b42ed5db8a5d3558de13c2a2bf5e85e767acca21d8ae1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.36613558400131296,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 240044.0,
+          "p50_ns": 179316,
+          "p95_ns": 436916,
+          "p99_ns": 1195509,
+          "worst_ns": 7747378,
+          "occupancy_ns_per_call": 231161.2,
+          "relocation_ns_per_call": 145257.2,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "6e420e2228a20f1c"
+        },
+        "stdout_sha256": "e96c731c3b4e28cb3cb6b237210dd8e369bd6234afd84eb0ebb75425253da228",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.3744743560000643,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 218595.0,
+          "p50_ns": 174438,
+          "p95_ns": 422063,
+          "p99_ns": 738255,
+          "worst_ns": 2136209,
+          "occupancy_ns_per_call": 211132.7,
+          "relocation_ns_per_call": 136584.3,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "6e420e2228a20f1c"
+        },
+        "stdout_sha256": "540fbba6e81c201a07a359ddb2761b3fbb9eaa8ca0f07f0dec9079c17671f856",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.3501338730002317,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 212701.0,
+          "p50_ns": 157424,
+          "p95_ns": 386518,
+          "p99_ns": 944643,
+          "worst_ns": 1969133,
+          "occupancy_ns_per_call": 205516.0,
+          "relocation_ns_per_call": 128976.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66ef20d673564fcc"
+        },
+        "stdout_sha256": "5e1c147de9a2de79f2155ecef377d3950d372846a55b9821d957bbc49191651e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.39001732199903927,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 235960.0,
+          "p50_ns": 176140,
+          "p95_ns": 486000,
+          "p99_ns": 883068,
+          "worst_ns": 5406710,
+          "occupancy_ns_per_call": 226817.4,
+          "relocation_ns_per_call": 136878.2,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66ef20d673564fcc"
+        },
+        "stdout_sha256": "d09bd73fb7670c2ff07e383ca13be363aa01aa8656e6234f72851e7cc468e2c0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.35978351999983715,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 223667.0,
+          "p50_ns": 166896,
+          "p95_ns": 460377,
+          "p99_ns": 739651,
+          "worst_ns": 5024093,
+          "occupancy_ns_per_call": 216331.1,
+          "relocation_ns_per_call": 137081.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66ef20d673564fcc"
+        },
+        "stdout_sha256": "e360c7cb98f21bacd53c337462c925b245824dc27d90b634395d800fd2d3baf7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.3313783339999645,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 208385.0,
+          "p50_ns": 165897,
+          "p95_ns": 403771,
+          "p99_ns": 620685,
+          "worst_ns": 955504,
+          "occupancy_ns_per_call": 201061.5,
+          "relocation_ns_per_call": 123057.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "66ef20d673564fcc"
+        },
+        "stdout_sha256": "88907e41ed9bc2eafa9506a909a5fc59ee53b5de238c1c2416929801b71946bd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.12826562699956412,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 36583.0,
+          "p50_ns": 29025,
+          "p95_ns": 71695,
+          "p99_ns": 205891,
+          "worst_ns": 672378,
+          "occupancy_ns_per_call": 23511.2,
+          "relocation_ns_per_call": 19023.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "84800791c7000f8f"
+        },
+        "stdout_sha256": "3e3bed8fd1d6813a07b009a6ca8daab297546858460ba25763f2b94f6f8410b4",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.08739020599932701,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 35697.0,
+          "p50_ns": 29473,
+          "p95_ns": 78228,
+          "p99_ns": 148972,
+          "worst_ns": 442927,
+          "occupancy_ns_per_call": 22682.0,
+          "relocation_ns_per_call": 17445.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "84800791c7000f8f"
+        },
+        "stdout_sha256": "8e4e7f5b1a27d11524eb798209c78a6ed6fdfd5eeb1f78e8792185ae70c001da",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.10447070699956384,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 36009.0,
+          "p50_ns": 29214,
+          "p95_ns": 77582,
+          "p99_ns": 150668,
+          "worst_ns": 437543,
+          "occupancy_ns_per_call": 23111.5,
+          "relocation_ns_per_call": 17548.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "84800791c7000f8f"
+        },
+        "stdout_sha256": "8b7cb4d007f7b173fdb8f374fba75feb7975813bac2011bb627d626550149b97",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.08277476100010972,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 34975.0,
+          "p50_ns": 29692,
+          "p95_ns": 58253,
+          "p99_ns": 155033,
+          "worst_ns": 507946,
+          "occupancy_ns_per_call": 21499.4,
+          "relocation_ns_per_call": 16914.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "84800791c7000f8f"
+        },
+        "stdout_sha256": "e2fbc57dc9dcc805af35f866f020a79d8eac598fa1628e922aa201ad91f727ab",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.09616756600007648,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 37974.0,
+          "p50_ns": 29389,
+          "p95_ns": 89513,
+          "p99_ns": 182110,
+          "worst_ns": 449338,
+          "occupancy_ns_per_call": 24596.3,
+          "relocation_ns_per_call": 18793.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "5cf02dd06e12e2af"
+        },
+        "stdout_sha256": "c603cd74045a7250ee74ded65749c630b9f9dcf604b147f5b4e44e818250ee5c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.08568835400001262,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 35187.0,
+          "p50_ns": 29555,
+          "p95_ns": 64286,
+          "p99_ns": 119774,
+          "worst_ns": 672859,
+          "occupancy_ns_per_call": 21270.4,
+          "relocation_ns_per_call": 16741.1,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "5cf02dd06e12e2af"
+        },
+        "stdout_sha256": "0e95b5803ec206df1e01af554155c55285029e3c927ad556479f64145e1a937f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.10291405899988604,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 42229.0,
+          "p50_ns": 29572,
+          "p95_ns": 81406,
+          "p99_ns": 223815,
+          "worst_ns": 2458192,
+          "occupancy_ns_per_call": 27325.9,
+          "relocation_ns_per_call": 22680.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "5cf02dd06e12e2af"
+        },
+        "stdout_sha256": "181289322b3b3404a6fefa6dd5df5d5474e3e6077623a5c66614856d3b0954b7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.09877925199907622,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 38143.0,
+          "p50_ns": 29385,
+          "p95_ns": 85479,
+          "p99_ns": 174962,
+          "worst_ns": 494086,
+          "occupancy_ns_per_call": 22890.3,
+          "relocation_ns_per_call": 17964.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "5cf02dd06e12e2af"
+        },
+        "stdout_sha256": "8b92a0c21a004dac0f461b7b6e593ad98dbbfdadaa5784db504ff6c6ee7dde3e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.17884558900004777,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 104118.0,
+          "p50_ns": 73907,
+          "p95_ns": 229247,
+          "p99_ns": 433676,
+          "worst_ns": 2128242,
+          "occupancy_ns_per_call": 64669.3,
+          "relocation_ns_per_call": 43200.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "9b10fefc4f969d01"
+        },
+        "stdout_sha256": "11ea8a145a2e68913930c56d6402d895f8c2be34b59cf5e12ce9f41f71a54bab",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.1682934140008001,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 96562.0,
+          "p50_ns": 73613,
+          "p95_ns": 200961,
+          "p99_ns": 321054,
+          "worst_ns": 562095,
+          "occupancy_ns_per_call": 59104.2,
+          "relocation_ns_per_call": 41750.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "9b10fefc4f969d01"
+        },
+        "stdout_sha256": "ad503fc158efb86f79fdd0cd22786bcc755b583c7287f21a3cc5db78f3ef5619",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.17402683799991792,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 109727.0,
+          "p50_ns": 73620,
+          "p95_ns": 251628,
+          "p99_ns": 554030,
+          "worst_ns": 2052486,
+          "occupancy_ns_per_call": 68694.8,
+          "relocation_ns_per_call": 45759.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "9b10fefc4f969d01"
+        },
+        "stdout_sha256": "84d99130ef12a6b19fc7f8cac384a9897cbcb32636a5f8fd4dde2315c1d02897",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.18717223500061664,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 108460.0,
+          "p50_ns": 74313,
+          "p95_ns": 237324,
+          "p99_ns": 491714,
+          "worst_ns": 1181058,
+          "occupancy_ns_per_call": 68099.2,
+          "relocation_ns_per_call": 48787.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "9b10fefc4f969d01"
+        },
+        "stdout_sha256": "9c20a68523816d471a1edb637fa1fbadf7e17fd8dc8c19a1b8a0aaa7d1687eef",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.2076546429998416,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 97493.0,
+          "p50_ns": 72358,
+          "p95_ns": 201483,
+          "p99_ns": 418065,
+          "worst_ns": 659393,
+          "occupancy_ns_per_call": 59384.1,
+          "relocation_ns_per_call": 40376.6,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "46bc506235900ee1"
+        },
+        "stdout_sha256": "e716eceb6c36e28c38885eae28d17e9dc15b649b87a635061828b7422572f23f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.2110879579995526,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 113726.0,
+          "p50_ns": 72390,
+          "p95_ns": 261860,
+          "p99_ns": 730675,
+          "worst_ns": 1802727,
+          "occupancy_ns_per_call": 65619.5,
+          "relocation_ns_per_call": 44411.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "46bc506235900ee1"
+        },
+        "stdout_sha256": "b9c180c8b3d052438743f7956926c4eb57c87c619fe489cb94e7e60da47186a1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.21764583900039725,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 128557.0,
+          "p50_ns": 91624,
+          "p95_ns": 357243,
+          "p99_ns": 612148,
+          "worst_ns": 2070755,
+          "occupancy_ns_per_call": 73132.9,
+          "relocation_ns_per_call": 48445.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "46bc506235900ee1"
+        },
+        "stdout_sha256": "d34da80297a391128e4602743b19d21fd926f8cdc0053f7d04ce392afb09e883",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.22517356900061714,
+        "measurement": {
+          "bodies": 4,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 126161.0,
+          "p50_ns": 72546,
+          "p95_ns": 320915,
+          "p99_ns": 1098354,
+          "worst_ns": 2144894,
+          "occupancy_ns_per_call": 76414.8,
+          "relocation_ns_per_call": 54779.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 256,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "46bc506235900ee1"
+        },
+        "stdout_sha256": "5a140ddf8ec86c4ca53041c38b2acadbd23cf07ed4af6fdc80a14e241f24d3d1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.2760862849991099,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 180848.0,
+          "p50_ns": 133285,
+          "p95_ns": 369265,
+          "p99_ns": 651663,
+          "worst_ns": 1284378,
+          "occupancy_ns_per_call": 111623.6,
+          "relocation_ns_per_call": 70824.2,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7c456689722557bc"
+        },
+        "stdout_sha256": "e73add69819365bfd99e0233442558ca6ba6a8becec03a46c9838b0e98567bb1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.27408465500047896,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 183588.0,
+          "p50_ns": 133940,
+          "p95_ns": 370521,
+          "p99_ns": 583312,
+          "worst_ns": 1137673,
+          "occupancy_ns_per_call": 113056.9,
+          "relocation_ns_per_call": 75790.2,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7c456689722557bc"
+        },
+        "stdout_sha256": "1337eb1e697b9424f39d8d6d4916e5aae9190aab52cbf291d689f6c0e66ae3b5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.2672383310000441,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 172733.0,
+          "p50_ns": 133531,
+          "p95_ns": 324648,
+          "p99_ns": 502579,
+          "worst_ns": 829315,
+          "occupancy_ns_per_call": 105043.0,
+          "relocation_ns_per_call": 69507.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7c456689722557bc"
+        },
+        "stdout_sha256": "eb5bd45843b8ba3411a8228b74347d23f77c4f4fc7cbe7284b482273367d911b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.27596316600102,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 177698.0,
+          "p50_ns": 134864,
+          "p95_ns": 316864,
+          "p99_ns": 488377,
+          "worst_ns": 1069323,
+          "occupancy_ns_per_call": 109762.6,
+          "relocation_ns_per_call": 71600.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7c456689722557bc"
+        },
+        "stdout_sha256": "fa11b423021765e685d2a8df6459ddd4da72a65bcdf5215d29c2bd5650c24437",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.2954664409990073,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 203708.0,
+          "p50_ns": 132937,
+          "p95_ns": 466819,
+          "p99_ns": 1016301,
+          "worst_ns": 2142224,
+          "occupancy_ns_per_call": 125972.0,
+          "relocation_ns_per_call": 83276.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "e508182c16fc567c"
+        },
+        "stdout_sha256": "28c8d006f0ea44f44b97a80ff63e2fab0bb37be20a62bc8e9802017950a1141f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.29068136699970637,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 185366.0,
+          "p50_ns": 132655,
+          "p95_ns": 366434,
+          "p99_ns": 706829,
+          "worst_ns": 1480034,
+          "occupancy_ns_per_call": 110777.3,
+          "relocation_ns_per_call": 73404.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "e508182c16fc567c"
+        },
+        "stdout_sha256": "bc90038752b1d15f36f41392565b3c8f8e401f307275fa1be29ba19e36c2f118",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.37310496299869556,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 219057.0,
+          "p50_ns": 142540,
+          "p95_ns": 397003,
+          "p99_ns": 1104173,
+          "worst_ns": 19620485,
+          "occupancy_ns_per_call": 125564.6,
+          "relocation_ns_per_call": 79892.3,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "e508182c16fc567c"
+        },
+        "stdout_sha256": "5bafb98aa04363ca0c8dc8c711af88f13406e69b0b50150eae4798c4049e6e7c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.3005293400001392,
+        "measurement": {
+          "bodies": 8,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 174654.0,
+          "p50_ns": 131027,
+          "p95_ns": 355790,
+          "p99_ns": 630092,
+          "worst_ns": 1126577,
+          "occupancy_ns_per_call": 105629.3,
+          "relocation_ns_per_call": 69534.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 512,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "e508182c16fc567c"
+        },
+        "stdout_sha256": "560498d2ab686abc2611e54dfeaceadc0a5e87cf38665a14efc2f022b3d7d8e6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.5695882799991523,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 420408.0,
+          "p50_ns": 285126,
+          "p95_ns": 749237,
+          "p99_ns": 1480038,
+          "worst_ns": 43362436,
+          "occupancy_ns_per_call": 225117.1,
+          "relocation_ns_per_call": 143831.1,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7bf81c462beb804c"
+        },
+        "stdout_sha256": "016fa62e4251ef787b00abcc69af36c61875f2063d6750f14c091f0236172721",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.4741473619997123,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 336460.0,
+          "p50_ns": 279000,
+          "p95_ns": 619574,
+          "p99_ns": 1114980,
+          "worst_ns": 2985842,
+          "occupancy_ns_per_call": 205855.5,
+          "relocation_ns_per_call": 131137.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7bf81c462beb804c"
+        },
+        "stdout_sha256": "31600bc63559486659cb69ad56e8c02f35630d40c842945282b256c3f7509d37",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.5212942840007599,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 352942.0,
+          "p50_ns": 282566,
+          "p95_ns": 692714,
+          "p99_ns": 1178956,
+          "worst_ns": 2347934,
+          "occupancy_ns_per_call": 211384.6,
+          "relocation_ns_per_call": 128114.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7bf81c462beb804c"
+        },
+        "stdout_sha256": "8a9f190269947eeeeba1f62b5b7d5e0defff6f1920c471119295ba36a76f0e92",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.6077385839998897,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": false,
+          "iterations": 1000,
+          "cpu_ns_per_call": 344260.0,
+          "p50_ns": 274991,
+          "p95_ns": 623090,
+          "p99_ns": 1213610,
+          "worst_ns": 2987963,
+          "occupancy_ns_per_call": 211316.2,
+          "relocation_ns_per_call": 134114.3,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "7bf81c462beb804c"
+        },
+        "stdout_sha256": "3f1f9e470347af234f23f15d501ca94f734d381e327938f29583b8dd4e92aeb8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "elapsed": 0.4943770540012338,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 351620.0,
+          "p50_ns": 272390,
+          "p95_ns": 695313,
+          "p99_ns": 1179580,
+          "worst_ns": 3154759,
+          "occupancy_ns_per_call": 214287.5,
+          "relocation_ns_per_call": 132509.3,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "fc892a8b20108d84"
+        },
+        "stdout_sha256": "3a6b0178e556e6f3e71e7800f7e858bab9a686484677d128d04cee0dc496135f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "elapsed": 0.49221995300104027,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 343552.0,
+          "p50_ns": 272730,
+          "p95_ns": 665996,
+          "p99_ns": 1242449,
+          "worst_ns": 3411222,
+          "occupancy_ns_per_call": 203803.6,
+          "relocation_ns_per_call": 124448.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "fc892a8b20108d84"
+        },
+        "stdout_sha256": "359222c4e05e52f7ebbfebe6dcd63a3ef7ef38f901fd516f280cb4a984d2da86",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "elapsed": 0.6323539140012144,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 428691.0,
+          "p50_ns": 310026,
+          "p95_ns": 913518,
+          "p99_ns": 1981025,
+          "worst_ns": 19835782,
+          "occupancy_ns_per_call": 251148.3,
+          "relocation_ns_per_call": 156398.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "fc892a8b20108d84"
+        },
+        "stdout_sha256": "db3b9931a1f55024acdd1039a5eac93ba4bc2b2e72fc7c6af4a39f9d4babe499",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "elapsed": 0.5117052209989197,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 1000,
+          "cpu_ns_per_call": 329507.0,
+          "p50_ns": 275014,
+          "p95_ns": 579994,
+          "p99_ns": 953056,
+          "worst_ns": 1312681,
+          "occupancy_ns_per_call": 198336.6,
+          "relocation_ns_per_call": 125697.1,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 1000,
+          "physical_hash": "fc892a8b20108d84"
+        },
+        "stdout_sha256": "654b878a4e708ade9f53472c212c6eee243f0ccc9d5dc286e0430fa3029e5386",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summaries": [
+      {
+        "complete_native_intervals": false,
+        "bodies": 1,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 29518.5,
+          "U": 36274.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            25643.0,
+            33394.0
+          ],
+          "U": [
+            35957.0,
+            36592.0
+          ]
+        },
+        "U_over_T": 1.2288734183647543,
+        "exact_physical_hashes": {
+          "T": [
+            "2f4d688c94960a56"
+          ],
+          "U": [
+            "2f4d688c94960a56"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": false,
+        "bodies": 1,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 30778.5,
+          "U": 32802.0
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            30362.0,
+            31195.0
+          ],
+          "U": [
+            30774.0,
+            34830.0
+          ]
+        },
+        "U_over_T": 1.065743944636678,
+        "exact_physical_hashes": {
+          "T": [
+            "66f137af1135e18e"
+          ],
+          "U": [
+            "66f137af1135e18e"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": false,
+        "bodies": 4,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 71718.5,
+          "U": 69597.0
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            67529.0,
+            75908.0
+          ],
+          "U": [
+            55598.0,
+            83596.0
+          ]
+        },
+        "U_over_T": 0.9704190689989334,
+        "exact_physical_hashes": {
+          "T": [
+            "a1b7cc5835a22c0b"
+          ],
+          "U": [
+            "a1b7cc5835a22c0b"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": false,
+        "bodies": 4,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 59258.5,
+          "U": 62632.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            57012.0,
+            61505.0
+          ],
+          "U": [
+            55102.0,
+            70163.0
+          ]
+        },
+        "U_over_T": 1.0569369795050498,
+        "exact_physical_hashes": {
+          "T": [
+            "2cfadaaf37c31a7b"
+          ],
+          "U": [
+            "2cfadaaf37c31a7b"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": false,
+        "bodies": 8,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 119463.0,
+          "U": 115178.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            117171.0,
+            121755.0
+          ],
+          "U": [
+            113901.0,
+            116456.0
+          ]
+        },
+        "U_over_T": 0.9641353389752476,
+        "exact_physical_hashes": {
+          "T": [
+            "de52dae4e71b8c7e"
+          ],
+          "U": [
+            "de52dae4e71b8c7e"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": false,
+        "bodies": 8,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 149310.0,
+          "U": 114958.0
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            125495.0,
+            173125.0
+          ],
+          "U": [
+            114635.0,
+            115281.0
+          ]
+        },
+        "U_over_T": 0.7699283370169446,
+        "exact_physical_hashes": {
+          "T": [
+            "ff0f873bdc0f463e"
+          ],
+          "U": [
+            "ff0f873bdc0f463e"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": false,
+        "bodies": 16,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 227391.0,
+          "U": 231726.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            218595.0,
+            236187.0
+          ],
+          "U": [
+            223409.0,
+            240044.0
+          ]
+        },
+        "U_over_T": 1.019066277908976,
+        "exact_physical_hashes": {
+          "T": [
+            "6e420e2228a20f1c"
+          ],
+          "U": [
+            "6e420e2228a20f1c"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": false,
+        "bodies": 16,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 210543.0,
+          "U": 229813.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            208385.0,
+            212701.0
+          ],
+          "U": [
+            223667.0,
+            235960.0
+          ]
+        },
+        "U_over_T": 1.0915276214360012,
+        "exact_physical_hashes": {
+          "T": [
+            "66ef20d673564fcc"
+          ],
+          "U": [
+            "66ef20d673564fcc"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 1,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 35779.0,
+          "U": 35853.0
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            34975.0,
+            36583.0
+          ],
+          "U": [
+            35697.0,
+            36009.0
+          ]
+        },
+        "U_over_T": 1.0020682523267839,
+        "exact_physical_hashes": {
+          "T": [
+            "84800791c7000f8f"
+          ],
+          "U": [
+            "84800791c7000f8f"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 1,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 38058.5,
+          "U": 38708.0
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            37974.0,
+            38143.0
+          ],
+          "U": [
+            35187.0,
+            42229.0
+          ]
+        },
+        "U_over_T": 1.0170658328625668,
+        "exact_physical_hashes": {
+          "T": [
+            "5cf02dd06e12e2af"
+          ],
+          "U": [
+            "5cf02dd06e12e2af"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 4,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 106289.0,
+          "U": 103144.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            104118.0,
+            108460.0
+          ],
+          "U": [
+            96562.0,
+            109727.0
+          ]
+        },
+        "U_over_T": 0.9704155651102183,
+        "exact_physical_hashes": {
+          "T": [
+            "9b10fefc4f969d01"
+          ],
+          "U": [
+            "9b10fefc4f969d01"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 4,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 111827.0,
+          "U": 121141.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            97493.0,
+            126161.0
+          ],
+          "U": [
+            113726.0,
+            128557.0
+          ]
+        },
+        "U_over_T": 1.083293837803035,
+        "exact_physical_hashes": {
+          "T": [
+            "46bc506235900ee1"
+          ],
+          "U": [
+            "46bc506235900ee1"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 8,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 179273.0,
+          "U": 178160.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            177698.0,
+            180848.0
+          ],
+          "U": [
+            172733.0,
+            183588.0
+          ]
+        },
+        "U_over_T": 0.9937943806373519,
+        "exact_physical_hashes": {
+          "T": [
+            "7c456689722557bc"
+          ],
+          "U": [
+            "7c456689722557bc"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 8,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 189181.0,
+          "U": 202211.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            174654.0,
+            203708.0
+          ],
+          "U": [
+            185366.0,
+            219057.0
+          ]
+        },
+        "U_over_T": 1.0688784814542687,
+        "exact_physical_hashes": {
+          "T": [
+            "e508182c16fc567c"
+          ],
+          "U": [
+            "e508182c16fc567c"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 16,
+        "hard_contact": false,
+        "cpu_ns_median": {
+          "T": 382334.0,
+          "U": 344701.0
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            344260.0,
+            420408.0
+          ],
+          "U": [
+            336460.0,
+            352942.0
+          ]
+        },
+        "U_over_T": 0.9015703547160336,
+        "exact_physical_hashes": {
+          "T": [
+            "7bf81c462beb804c"
+          ],
+          "U": [
+            "7bf81c462beb804c"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "complete_native_intervals": true,
+        "bodies": 16,
+        "hard_contact": true,
+        "cpu_ns_median": {
+          "T": 340563.5,
+          "U": 386121.5
+        },
+        "cpu_ns_minmax": {
+          "T": [
+            329507.0,
+            351620.0
+          ],
+          "U": [
+            343552.0,
+            428691.0
+          ]
+        },
+        "U_over_T": 1.1337724095506418,
+        "exact_physical_hashes": {
+          "T": [
+            "fc892a8b20108d84"
+          ],
+          "U": [
+            "fc892a8b20108d84"
+          ]
+        },
+        "all_quantities_and_ticks_exact": true
+      }
+    ],
+    "binaries": {
+      "T": "11476725700bb40c4cf5b365384241c5665c3531c0d147a817af7445514ed500",
+      "U": "ab431041573555a38dfc305dac133c5e2024f0eacb5db20e4f16aa85031ae8d9"
+    },
+    "geomean_U_over_T": {
+      "0": 1.0130345050200975,
+      "1": 1.019090132603947
+    }
+  },
+  "performance_adverse_followup": {
+    "purpose": "Resolve two adverse profiles in retained short ABBA receipt without replacing original observations",
+    "compiler": "GCC14.2 diagnostic",
+    "shared_host": true,
+    "cpu": 8,
+    "iterations_per_process": 10000,
+    "rows": [
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "wall_seconds": 0.4776458119995368,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 33037.4,
+          "p50_ns": 20180,
+          "p95_ns": 87570,
+          "p99_ns": 271004,
+          "worst_ns": 5803881,
+          "occupancy_ns_per_call": 32113.6,
+          "relocation_ns_per_call": 24960.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "dfc1327749539765e8b7a2ccbf32b2332dcde406ac8ee6da12b7cf5bb209133d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "wall_seconds": 0.36933162700006505,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 31707.1,
+          "p50_ns": 20174,
+          "p95_ns": 75116,
+          "p99_ns": 227507,
+          "worst_ns": 4734183,
+          "occupancy_ns_per_call": 30963.0,
+          "relocation_ns_per_call": 24504.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "515de9097d116100254cc07dc909ad0c22225de7bf49fb69fa1f9742710fce45",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "wall_seconds": 0.33292927000002237,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 28576.3,
+          "p50_ns": 20117,
+          "p95_ns": 69150,
+          "p99_ns": 167431,
+          "worst_ns": 4087549,
+          "occupancy_ns_per_call": 27608.4,
+          "relocation_ns_per_call": 21008.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "be0b8b254d36e250211b8c180ad060d727e1b815f2622d45fd4e600f019e9e83",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "wall_seconds": 0.3450355370005127,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 29227.6,
+          "p50_ns": 20023,
+          "p95_ns": 67214,
+          "p99_ns": 195098,
+          "worst_ns": 3003794,
+          "occupancy_ns_per_call": 28388.6,
+          "relocation_ns_per_call": 22121.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "47dd555cd403a9b836ea27941abda3a0b2fd677407e597187d84aa9425b22efc",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 4,
+        "returncode": 0,
+        "wall_seconds": 0.3259241400010069,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 28041.1,
+          "p50_ns": 19865,
+          "p95_ns": 70756,
+          "p99_ns": 174753,
+          "worst_ns": 2760658,
+          "occupancy_ns_per_call": 27245.6,
+          "relocation_ns_per_call": 21789.9,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "5439f67c0710b48b8aa6b42827a25919ee7b49c7fa99062395e654479514c446",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 5,
+        "returncode": 0,
+        "wall_seconds": 0.31616602599933685,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 26840.9,
+          "p50_ns": 19982,
+          "p95_ns": 67072,
+          "p99_ns": 157922,
+          "worst_ns": 2701877,
+          "occupancy_ns_per_call": 26219.6,
+          "relocation_ns_per_call": 20705.3,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "1cb610233ce9251b665a1f9beb12fac7db65d0b39a3fd50cce9ff0ddbd0850fb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 6,
+        "returncode": 0,
+        "wall_seconds": 0.3272385780001059,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 27931.3,
+          "p50_ns": 19889,
+          "p95_ns": 72147,
+          "p99_ns": 179380,
+          "worst_ns": 1637527,
+          "occupancy_ns_per_call": 27093.3,
+          "relocation_ns_per_call": 21137.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "3ca390ad660a6f3c552d79277f58efecb87ac6ed5b7c9ac402ce53edf3d8b7f7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 7,
+        "returncode": 0,
+        "wall_seconds": 0.3410116420000122,
+        "measurement": {
+          "bodies": 1,
+          "hard_contact": false,
+          "iterations": 10000,
+          "cpu_ns_per_call": 27442.5,
+          "p50_ns": 19962,
+          "p95_ns": 64754,
+          "p99_ns": 160972,
+          "worst_ns": 2285680,
+          "occupancy_ns_per_call": 26561.2,
+          "relocation_ns_per_call": 20694.4,
+          "quantities_unchanged": true,
+          "coherent_cells": 64,
+          "complete_native_intervals": false,
+          "native_ticks": 0,
+          "physical_hash": "2f4d688c94960a56"
+        },
+        "stdout_sha256": "723a61b57b8e31042c92d3d4aaba49a15fc064872288ffb491c7b05776ed023d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 0,
+        "returncode": 0,
+        "wall_seconds": 4.6099529870007245,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 436291.8,
+          "p50_ns": 293971,
+          "p95_ns": 1023696,
+          "p99_ns": 2587658,
+          "worst_ns": 67599444,
+          "occupancy_ns_per_call": 266590.4,
+          "relocation_ns_per_call": 163943.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "f0ff623954855722a301d1948ef11df7ea79cfe5930df79782a9e1c8284c9575",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 1,
+        "returncode": 0,
+        "wall_seconds": 4.3559767059996375,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 409085.6,
+          "p50_ns": 300520,
+          "p95_ns": 838545,
+          "p99_ns": 2133443,
+          "worst_ns": 45354117,
+          "occupancy_ns_per_call": 251918.2,
+          "relocation_ns_per_call": 156854.7,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "796e504c3d841d65d431cdebefffe72583a820971f64a9aef8b2dcc6af2d16c2",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 2,
+        "returncode": 0,
+        "wall_seconds": 4.01451749700027,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 369848.6,
+          "p50_ns": 297721,
+          "p95_ns": 703296,
+          "p99_ns": 1492031,
+          "worst_ns": 18651027,
+          "occupancy_ns_per_call": 224391.4,
+          "relocation_ns_per_call": 138577.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "7c0201e7b24299fed1db00a8e9f17ee6e2ec2b3b385e7311c942ec15dae526b0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 3,
+        "returncode": 0,
+        "wall_seconds": 3.8287030730007245,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 364825.9,
+          "p50_ns": 277494,
+          "p95_ns": 663982,
+          "p99_ns": 1328548,
+          "worst_ns": 74456846,
+          "occupancy_ns_per_call": 219524.4,
+          "relocation_ns_per_call": 132642.8,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "bdd4e53de2eecb82611cc098cf5e8f502769167c532df37e192a7690b258a351",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 4,
+        "returncode": 0,
+        "wall_seconds": 3.682358481999472,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 351326.8,
+          "p50_ns": 279999,
+          "p95_ns": 687713,
+          "p99_ns": 1238195,
+          "worst_ns": 3411265,
+          "occupancy_ns_per_call": 211488.4,
+          "relocation_ns_per_call": 130367.1,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "a3e2f6adfcae3663620796d74ff4eaaace5e029916fdfad09856e4ee837cdda5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 5,
+        "returncode": 0,
+        "wall_seconds": 3.7249092969996127,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 354353.2,
+          "p50_ns": 282793,
+          "p95_ns": 656951,
+          "p99_ns": 1253719,
+          "worst_ns": 16036238,
+          "occupancy_ns_per_call": 215637.4,
+          "relocation_ns_per_call": 133008.0,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "a114c258d672282db453f8c48e0631e18532e3ac93e87b15174d65cabc8eedb9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "T",
+        "order": 6,
+        "returncode": 0,
+        "wall_seconds": 3.699551274999976,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 354675.7,
+          "p50_ns": 285584,
+          "p95_ns": 645739,
+          "p99_ns": 1199312,
+          "worst_ns": 11871265,
+          "occupancy_ns_per_call": 213543.8,
+          "relocation_ns_per_call": 130917.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "920655b39034e348c445d1f4c96dfb0d5b103a620a709310293c4135e65ad4de",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "U",
+        "order": 7,
+        "returncode": 0,
+        "wall_seconds": 3.7221666099994763,
+        "measurement": {
+          "bodies": 16,
+          "hard_contact": true,
+          "iterations": 10000,
+          "cpu_ns_per_call": 353256.6,
+          "p50_ns": 278543,
+          "p95_ns": 664448,
+          "p99_ns": 1175552,
+          "worst_ns": 60911668,
+          "occupancy_ns_per_call": 211150.8,
+          "relocation_ns_per_call": 129228.5,
+          "quantities_unchanged": true,
+          "coherent_cells": 1024,
+          "complete_native_intervals": true,
+          "native_ticks": 10000,
+          "physical_hash": "6341d44e7f14edcd"
+        },
+        "stdout_sha256": "dc24559fe1b67d13c14e9fb6b33b772ba6d6ecae16b26e8b8cb011a801cd1474",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "summary": [
+      {
+        "bodies": 1,
+        "hard_contact": false,
+        "complete_native_interval": false,
+        "cpu_ns_values": {
+          "T": [
+            33037.4,
+            29227.6,
+            26840.9,
+            27931.3
+          ],
+          "U": [
+            31707.1,
+            28576.3,
+            28041.1,
+            27442.5
+          ]
+        },
+        "cpu_ns_median": {
+          "T": 28579.449999999997,
+          "U": 28308.699999999997
+        },
+        "U_over_T": 0.9905264097104738,
+        "physical_hash": "2f4d688c94960a56",
+        "all_quantities_and_ticks_exact": true
+      },
+      {
+        "bodies": 16,
+        "hard_contact": true,
+        "complete_native_interval": true,
+        "cpu_ns_values": {
+          "T": [
+            436291.8,
+            364825.9,
+            354353.2,
+            354675.7
+          ],
+          "U": [
+            409085.6,
+            369848.6,
+            351326.8,
+            353256.6
+          ]
+        },
+        "cpu_ns_median": {
+          "T": 359750.80000000005,
+          "U": 361552.6
+        },
+        "U_over_T": 1.005008466972137,
+        "physical_hash": "6341d44e7f14edcd",
+        "all_quantities_and_ticks_exact": true
+      }
+    ],
+    "original_sha256": "77e872d8961abfca5a4a0ea362dcf25a6da899210a48ce9eb77207fb366591e3"
+  },
+  "interpretation": "All hashes, quantities and native ticks exact. Initial64-process CPU geomeans1.0130345 boundary/1.0190901 full interval; longer16-process targeted adverse controls0.9905264 and1.0050085. Shared-host/compiler14.2 diagnostic, no production owned/legacy performance claim."
+}

@@ -1,0 +1,959 @@
+{
+  "schema": "rapier-tightened-ccd-evidence/v1",
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "production_runtime_selection_changed": false,
+  "backend_source": "c079bee0dadf9486a180008f822a1a8a03b9ec05",
+  "backend_tree": "ad9c0fc9124d6fc387de4b600c06bd37e19752ac",
+  "manifest": {
+    "file": "backend-built-ccd-tightened/rapier-build.json",
+    "sha256": "718d5f5ed7b1af427ea00e65b09b4c6854d005aaa86011622d053c89944bd4a3"
+  },
+  "runtime_sha256": "57648bcb62f82b307cccb185867a0d072c868edf756771d87ca29349f9846d55",
+  "experimental_input": {
+    "status": "EXPERIMENTAL_NOT_ADOPTED",
+    "builder_sha256": "f22ddee0cde197278c69e5d05510402a45971893cd974161930a9a2ea9b7ac16",
+    "applicability_sha256": "bac5aefa78bafbbca31122cb63f193c3b968d3e5873636a302e39443d8076fbc",
+    "patch_sha256": {
+      "experimental-rapier-0.35.1-translated-ccd.patch": "511c360b46cc9e4893a2e6a9d547188973fe34a8397259ef6b8f5e48905a4867"
+    },
+    "core_result_sha256": {
+      "src/dynamics/ccd/sweeps.rs": "591c75fbc0a8ac09d1290751b5f7d482d11121df719d00c644ed78139340432c"
+    },
+    "baseline_manifest_sha256": "4d6aad58439eeaa63b583663467906fb8eda39f58f24ddfdfcc1db5137b84d0f",
+    "baseline_source_sha": "98a07013f5d90cfe115669290ad273c1511df9b6",
+    "baseline_source_tree": "ac4fa30f90aafacf23ea1df708590383d5535402",
+    "baseline_runtime_sha256": {
+      "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf"
+    }
+  },
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+  "build_gates": {
+    "core_probe_exit": 0,
+    "join_regression_exit": 0
+  },
+  "raw_core": {
+    "receipt": {
+      "file": "backend-artifacts/ccd-tightened-raw-c079/receipt.json",
+      "sha256": "050ac6749a9743fb9d4b76643738b9b964043fe6d3a5e576ea25074eb225c45f"
+    },
+    "execution_ok": true,
+    "comparison": {
+      "baseline_required_pass": 432,
+      "refined_required_pass": 555,
+      "regressions": [],
+      "improvements": [
+        "impact-static-ball-1-0.125-6000-0",
+        "impact-static-ball-1-0.125-6000-10000",
+        "impact-static-ball-1-0.125-12000-0",
+        "impact-static-ball-1-0.125-12000-10000",
+        "impact-static-ball-1-0.125-30000-0",
+        "impact-static-ball-1-0.125-30000-10000",
+        "impact-static-ball-1-0.5-6000-0",
+        "impact-static-ball-1-0.5-6000-10000",
+        "impact-static-ball-1-0.5-12000-0",
+        "impact-static-ball-1-0.5-12000-10000",
+        "impact-static-ball-1-0.5-30000-0",
+        "impact-static-ball-1-0.5-30000-10000",
+        "impact-static-ball-2-0.125-12000-0",
+        "impact-static-ball-2-0.125-12000-10000",
+        "impact-static-ball-2-0.125-30000-0",
+        "impact-static-ball-2-0.125-30000-10000",
+        "impact-static-ball-2-0.5-12000-0",
+        "impact-static-ball-2-0.5-12000-10000",
+        "impact-static-ball-2-0.5-30000-0",
+        "impact-static-ball-2-0.5-30000-10000",
+        "impact-static-ball-5-0.125-600-0",
+        "impact-static-ball-5-0.125-600-10000",
+        "impact-static-ball-5-0.125-30000-0",
+        "impact-static-ball-5-0.125-30000-10000",
+        "impact-static-ball-5-0.5-600-0",
+        "impact-static-ball-5-0.5-600-10000",
+        "impact-static-ball-5-0.5-30000-0",
+        "impact-static-ball-5-0.5-30000-10000",
+        "impact-static-capsule-1-0.125-12000-0",
+        "impact-static-capsule-5-0.125-600-0",
+        "impact-static-capsule-5-0.125-600-10000",
+        "impact-static-capsule-5-0.5-600-0",
+        "impact-static-capsule-5-0.5-600-10000",
+        "oblique-static-0",
+        "oblique-static-10000",
+        "impact-kinematic-ball-1-0.125-6000-0",
+        "impact-kinematic-ball-1-0.125-6000-10000",
+        "impact-kinematic-ball-1-0.125-12000-0",
+        "impact-kinematic-ball-1-0.125-12000-10000",
+        "impact-kinematic-ball-1-0.125-30000-0",
+        "impact-kinematic-ball-1-0.125-30000-10000",
+        "impact-kinematic-ball-1-0.5-6000-0",
+        "impact-kinematic-ball-1-0.5-6000-10000",
+        "impact-kinematic-ball-1-0.5-12000-0",
+        "impact-kinematic-ball-1-0.5-12000-10000",
+        "impact-kinematic-ball-1-0.5-30000-0",
+        "impact-kinematic-ball-1-0.5-30000-10000",
+        "impact-kinematic-ball-2-0.125-6000-0",
+        "impact-kinematic-ball-2-0.125-6000-10000",
+        "impact-kinematic-ball-2-0.125-12000-0",
+        "impact-kinematic-ball-2-0.125-12000-10000",
+        "impact-kinematic-ball-2-0.125-30000-0",
+        "impact-kinematic-ball-2-0.125-30000-10000",
+        "impact-kinematic-ball-2-0.5-6000-0",
+        "impact-kinematic-ball-2-0.5-6000-10000",
+        "impact-kinematic-ball-2-0.5-12000-0",
+        "impact-kinematic-ball-2-0.5-12000-10000",
+        "impact-kinematic-ball-2-0.5-30000-0",
+        "impact-kinematic-ball-2-0.5-30000-10000",
+        "impact-kinematic-ball-5-0.125-600-0",
+        "impact-kinematic-ball-5-0.125-600-10000",
+        "impact-kinematic-ball-5-0.125-12000-0",
+        "impact-kinematic-ball-5-0.125-12000-10000",
+        "impact-kinematic-ball-5-0.125-30000-0",
+        "impact-kinematic-ball-5-0.125-30000-10000",
+        "impact-kinematic-ball-5-0.5-600-0",
+        "impact-kinematic-ball-5-0.5-600-10000",
+        "impact-kinematic-ball-5-0.5-12000-0",
+        "impact-kinematic-ball-5-0.5-12000-10000",
+        "impact-kinematic-ball-5-0.5-30000-0",
+        "impact-kinematic-ball-5-0.5-30000-10000",
+        "impact-kinematic-capsule-1-0.125-12000-0",
+        "impact-kinematic-capsule-5-0.125-600-0",
+        "impact-kinematic-capsule-5-0.125-600-10000",
+        "impact-kinematic-capsule-5-0.125-30000-0",
+        "impact-kinematic-capsule-5-0.5-600-0",
+        "impact-kinematic-capsule-5-0.5-600-10000",
+        "impact-kinematic-capsule-5-0.5-30000-0",
+        "oblique-kinematic-0",
+        "oblique-kinematic-10000",
+        "impact-dynamic-ball-1-0.125-6000-0",
+        "impact-dynamic-ball-1-0.125-6000-10000",
+        "impact-dynamic-ball-1-0.125-12000-0",
+        "impact-dynamic-ball-1-0.125-12000-10000",
+        "impact-dynamic-ball-1-0.125-30000-0",
+        "impact-dynamic-ball-1-0.125-30000-10000",
+        "impact-dynamic-ball-1-0.5-6000-0",
+        "impact-dynamic-ball-1-0.5-6000-10000",
+        "impact-dynamic-ball-1-0.5-12000-0",
+        "impact-dynamic-ball-1-0.5-12000-10000",
+        "impact-dynamic-ball-1-0.5-30000-0",
+        "impact-dynamic-ball-1-0.5-30000-10000",
+        "impact-dynamic-ball-2-0.125-6000-0",
+        "impact-dynamic-ball-2-0.125-6000-10000",
+        "impact-dynamic-ball-2-0.125-12000-0",
+        "impact-dynamic-ball-2-0.125-12000-10000",
+        "impact-dynamic-ball-2-0.125-30000-0",
+        "impact-dynamic-ball-2-0.125-30000-10000",
+        "impact-dynamic-ball-2-0.5-6000-0",
+        "impact-dynamic-ball-2-0.5-6000-10000",
+        "impact-dynamic-ball-2-0.5-12000-0",
+        "impact-dynamic-ball-2-0.5-12000-10000",
+        "impact-dynamic-ball-2-0.5-30000-0",
+        "impact-dynamic-ball-2-0.5-30000-10000",
+        "impact-dynamic-ball-5-0.125-600-0",
+        "impact-dynamic-ball-5-0.125-600-10000",
+        "impact-dynamic-ball-5-0.125-12000-0",
+        "impact-dynamic-ball-5-0.125-12000-10000",
+        "impact-dynamic-ball-5-0.125-30000-0",
+        "impact-dynamic-ball-5-0.125-30000-10000",
+        "impact-dynamic-ball-5-0.5-600-0",
+        "impact-dynamic-ball-5-0.5-600-10000",
+        "impact-dynamic-ball-5-0.5-12000-0",
+        "impact-dynamic-ball-5-0.5-12000-10000",
+        "impact-dynamic-ball-5-0.5-30000-0",
+        "impact-dynamic-ball-5-0.5-30000-10000",
+        "impact-dynamic-capsule-1-0.125-12000-0",
+        "impact-dynamic-capsule-5-0.125-600-0",
+        "impact-dynamic-capsule-5-0.125-600-10000",
+        "impact-dynamic-capsule-5-0.5-600-0",
+        "impact-dynamic-capsule-5-0.5-600-10000",
+        "oblique-dynamic-0",
+        "oblique-dynamic-10000"
+      ],
+      "remaining_required_failures": [
+        "impact-static-ball-0.5-0.125-6000-0",
+        "impact-static-ball-0.5-0.125-6000-10000",
+        "impact-static-ball-0.5-0.125-12000-0",
+        "impact-static-ball-0.5-0.125-12000-10000",
+        "impact-static-ball-0.5-0.125-30000-10000",
+        "impact-static-ball-0.5-0.5-6000-0",
+        "impact-static-ball-0.5-0.5-6000-10000",
+        "impact-static-ball-0.5-0.5-12000-0",
+        "impact-static-ball-0.5-0.5-12000-10000",
+        "impact-static-ball-0.5-0.5-30000-0",
+        "impact-static-ball-0.5-0.5-30000-10000",
+        "impact-static-ball-2-0.125-6000-0",
+        "impact-static-ball-2-0.125-6000-10000",
+        "impact-static-ball-2-0.5-600-0",
+        "impact-static-ball-2-0.5-600-10000",
+        "impact-static-ball-2-0.5-6000-0",
+        "impact-static-ball-2-0.5-6000-10000",
+        "impact-static-ball-5-0.125-6000-0",
+        "impact-static-ball-5-0.125-6000-10000",
+        "impact-static-ball-5-0.125-12000-0",
+        "impact-static-ball-5-0.125-12000-10000",
+        "impact-static-ball-5-0.5-6000-0",
+        "impact-static-ball-5-0.5-6000-10000",
+        "impact-static-ball-5-0.5-12000-0",
+        "impact-static-ball-5-0.5-12000-10000",
+        "impact-static-capsule-0.5-0.125-6000-0",
+        "impact-static-capsule-0.5-0.125-6000-10000",
+        "impact-static-capsule-0.5-0.125-12000-0",
+        "impact-static-capsule-0.5-0.125-12000-10000",
+        "impact-static-capsule-0.5-0.125-30000-10000",
+        "impact-static-capsule-0.5-0.5-6000-0",
+        "impact-static-capsule-0.5-0.5-6000-10000",
+        "impact-static-capsule-0.5-0.5-12000-0",
+        "impact-static-capsule-0.5-0.5-12000-10000",
+        "impact-static-capsule-0.5-0.5-30000-0",
+        "impact-static-capsule-0.5-0.5-30000-10000",
+        "impact-static-capsule-1-0.125-6000-0",
+        "impact-static-capsule-1-0.125-6000-10000",
+        "impact-static-capsule-1-0.125-12000-10000",
+        "impact-static-capsule-1-0.125-30000-0",
+        "impact-static-capsule-1-0.125-30000-10000",
+        "impact-static-capsule-1-0.5-6000-0",
+        "impact-static-capsule-1-0.5-6000-10000",
+        "impact-static-capsule-1-0.5-12000-0",
+        "impact-static-capsule-1-0.5-12000-10000",
+        "impact-static-capsule-1-0.5-30000-0",
+        "impact-static-capsule-1-0.5-30000-10000",
+        "impact-static-capsule-2-0.125-6000-0",
+        "impact-static-capsule-2-0.125-6000-10000",
+        "impact-static-capsule-2-0.125-12000-0",
+        "impact-static-capsule-2-0.125-12000-10000",
+        "impact-static-capsule-2-0.125-30000-0",
+        "impact-static-capsule-2-0.125-30000-10000",
+        "impact-static-capsule-2-0.5-600-0",
+        "impact-static-capsule-2-0.5-600-10000",
+        "impact-static-capsule-2-0.5-6000-0",
+        "impact-static-capsule-2-0.5-6000-10000",
+        "impact-static-capsule-2-0.5-12000-0",
+        "impact-static-capsule-2-0.5-12000-10000",
+        "impact-static-capsule-2-0.5-30000-0",
+        "impact-static-capsule-2-0.5-30000-10000",
+        "impact-static-capsule-5-0.125-6000-0",
+        "impact-static-capsule-5-0.125-6000-10000",
+        "impact-static-capsule-5-0.125-12000-0",
+        "impact-static-capsule-5-0.125-12000-10000",
+        "impact-static-capsule-5-0.125-30000-0",
+        "impact-static-capsule-5-0.125-30000-10000",
+        "impact-static-capsule-5-0.5-6000-0",
+        "impact-static-capsule-5-0.5-6000-10000",
+        "impact-static-capsule-5-0.5-12000-0",
+        "impact-static-capsule-5-0.5-12000-10000",
+        "impact-static-capsule-5-0.5-30000-0",
+        "impact-static-capsule-5-0.5-30000-10000",
+        "impact-kinematic-ball-0.5-0.125-6000-0",
+        "impact-kinematic-ball-0.5-0.125-6000-10000",
+        "impact-kinematic-ball-0.5-0.125-12000-0",
+        "impact-kinematic-ball-0.5-0.125-12000-10000",
+        "impact-kinematic-ball-0.5-0.125-30000-10000",
+        "impact-kinematic-ball-0.5-0.5-6000-0",
+        "impact-kinematic-ball-0.5-0.5-6000-10000",
+        "impact-kinematic-ball-0.5-0.5-12000-0",
+        "impact-kinematic-ball-0.5-0.5-12000-10000",
+        "impact-kinematic-ball-0.5-0.5-30000-0",
+        "impact-kinematic-ball-0.5-0.5-30000-10000",
+        "impact-kinematic-ball-2-0.5-600-0",
+        "impact-kinematic-ball-2-0.5-600-10000",
+        "impact-kinematic-ball-5-0.125-6000-0",
+        "impact-kinematic-ball-5-0.125-6000-10000",
+        "impact-kinematic-ball-5-0.5-6000-0",
+        "impact-kinematic-ball-5-0.5-6000-10000",
+        "impact-kinematic-capsule-0.5-0.125-6000-0",
+        "impact-kinematic-capsule-0.5-0.125-6000-10000",
+        "impact-kinematic-capsule-0.5-0.125-12000-0",
+        "impact-kinematic-capsule-0.5-0.125-12000-10000",
+        "impact-kinematic-capsule-0.5-0.125-30000-10000",
+        "impact-kinematic-capsule-0.5-0.5-6000-0",
+        "impact-kinematic-capsule-0.5-0.5-6000-10000",
+        "impact-kinematic-capsule-0.5-0.5-12000-0",
+        "impact-kinematic-capsule-0.5-0.5-12000-10000",
+        "impact-kinematic-capsule-0.5-0.5-30000-0",
+        "impact-kinematic-capsule-0.5-0.5-30000-10000",
+        "impact-kinematic-capsule-1-0.125-6000-0",
+        "impact-kinematic-capsule-1-0.125-6000-10000",
+        "impact-kinematic-capsule-1-0.125-12000-10000",
+        "impact-kinematic-capsule-1-0.125-30000-0",
+        "impact-kinematic-capsule-1-0.125-30000-10000",
+        "impact-kinematic-capsule-1-0.5-6000-0",
+        "impact-kinematic-capsule-1-0.5-6000-10000",
+        "impact-kinematic-capsule-1-0.5-12000-0",
+        "impact-kinematic-capsule-1-0.5-12000-10000",
+        "impact-kinematic-capsule-1-0.5-30000-0",
+        "impact-kinematic-capsule-1-0.5-30000-10000",
+        "impact-kinematic-capsule-2-0.125-6000-0",
+        "impact-kinematic-capsule-2-0.125-6000-10000",
+        "impact-kinematic-capsule-2-0.125-12000-0",
+        "impact-kinematic-capsule-2-0.125-12000-10000",
+        "impact-kinematic-capsule-2-0.125-30000-0",
+        "impact-kinematic-capsule-2-0.125-30000-10000",
+        "impact-kinematic-capsule-2-0.5-600-0",
+        "impact-kinematic-capsule-2-0.5-600-10000",
+        "impact-kinematic-capsule-2-0.5-6000-0",
+        "impact-kinematic-capsule-2-0.5-6000-10000",
+        "impact-kinematic-capsule-2-0.5-12000-0",
+        "impact-kinematic-capsule-2-0.5-12000-10000",
+        "impact-kinematic-capsule-2-0.5-30000-0",
+        "impact-kinematic-capsule-2-0.5-30000-10000",
+        "impact-kinematic-capsule-5-0.125-6000-0",
+        "impact-kinematic-capsule-5-0.125-6000-10000",
+        "impact-kinematic-capsule-5-0.125-12000-0",
+        "impact-kinematic-capsule-5-0.125-12000-10000",
+        "impact-kinematic-capsule-5-0.125-30000-10000",
+        "impact-kinematic-capsule-5-0.5-6000-0",
+        "impact-kinematic-capsule-5-0.5-6000-10000",
+        "impact-kinematic-capsule-5-0.5-12000-0",
+        "impact-kinematic-capsule-5-0.5-12000-10000",
+        "impact-kinematic-capsule-5-0.5-30000-10000",
+        "impact-dynamic-ball-0.5-0.125-6000-0",
+        "impact-dynamic-ball-0.5-0.125-6000-10000",
+        "impact-dynamic-ball-0.5-0.125-12000-0",
+        "impact-dynamic-ball-0.5-0.125-12000-10000",
+        "impact-dynamic-ball-0.5-0.125-30000-10000",
+        "impact-dynamic-ball-0.5-0.5-6000-0",
+        "impact-dynamic-ball-0.5-0.5-6000-10000",
+        "impact-dynamic-ball-0.5-0.5-12000-0",
+        "impact-dynamic-ball-0.5-0.5-12000-10000",
+        "impact-dynamic-ball-0.5-0.5-30000-0",
+        "impact-dynamic-ball-0.5-0.5-30000-10000",
+        "impact-dynamic-ball-2-0.5-600-0",
+        "impact-dynamic-ball-2-0.5-600-10000",
+        "impact-dynamic-ball-5-0.125-6000-0",
+        "impact-dynamic-ball-5-0.125-6000-10000",
+        "impact-dynamic-ball-5-0.5-6000-0",
+        "impact-dynamic-ball-5-0.5-6000-10000",
+        "impact-dynamic-capsule-0.5-0.125-6000-0",
+        "impact-dynamic-capsule-0.5-0.125-6000-10000",
+        "impact-dynamic-capsule-0.5-0.125-12000-0",
+        "impact-dynamic-capsule-0.5-0.125-12000-10000",
+        "impact-dynamic-capsule-0.5-0.125-30000-10000",
+        "impact-dynamic-capsule-0.5-0.5-6000-0",
+        "impact-dynamic-capsule-0.5-0.5-6000-10000",
+        "impact-dynamic-capsule-0.5-0.5-12000-0",
+        "impact-dynamic-capsule-0.5-0.5-12000-10000",
+        "impact-dynamic-capsule-0.5-0.5-30000-0",
+        "impact-dynamic-capsule-0.5-0.5-30000-10000",
+        "impact-dynamic-capsule-1-0.125-6000-0",
+        "impact-dynamic-capsule-1-0.125-6000-10000",
+        "impact-dynamic-capsule-1-0.125-12000-10000",
+        "impact-dynamic-capsule-1-0.125-30000-0",
+        "impact-dynamic-capsule-1-0.125-30000-10000",
+        "impact-dynamic-capsule-1-0.5-6000-0",
+        "impact-dynamic-capsule-1-0.5-6000-10000",
+        "impact-dynamic-capsule-1-0.5-12000-0",
+        "impact-dynamic-capsule-1-0.5-12000-10000",
+        "impact-dynamic-capsule-1-0.5-30000-0",
+        "impact-dynamic-capsule-1-0.5-30000-10000",
+        "impact-dynamic-capsule-2-0.125-6000-0",
+        "impact-dynamic-capsule-2-0.125-6000-10000",
+        "impact-dynamic-capsule-2-0.125-12000-0",
+        "impact-dynamic-capsule-2-0.125-12000-10000",
+        "impact-dynamic-capsule-2-0.125-30000-0",
+        "impact-dynamic-capsule-2-0.125-30000-10000",
+        "impact-dynamic-capsule-2-0.5-600-0",
+        "impact-dynamic-capsule-2-0.5-600-10000",
+        "impact-dynamic-capsule-2-0.5-6000-0",
+        "impact-dynamic-capsule-2-0.5-6000-10000",
+        "impact-dynamic-capsule-2-0.5-12000-0",
+        "impact-dynamic-capsule-2-0.5-12000-10000",
+        "impact-dynamic-capsule-2-0.5-30000-0",
+        "impact-dynamic-capsule-2-0.5-30000-10000",
+        "impact-dynamic-capsule-5-0.125-6000-0",
+        "impact-dynamic-capsule-5-0.125-6000-10000",
+        "impact-dynamic-capsule-5-0.125-12000-0",
+        "impact-dynamic-capsule-5-0.125-12000-10000",
+        "impact-dynamic-capsule-5-0.125-30000-0",
+        "impact-dynamic-capsule-5-0.125-30000-10000",
+        "impact-dynamic-capsule-5-0.5-6000-0",
+        "impact-dynamic-capsule-5-0.5-6000-10000",
+        "impact-dynamic-capsule-5-0.5-12000-0",
+        "impact-dynamic-capsule-5-0.5-12000-10000",
+        "impact-dynamic-capsule-5-0.5-30000-0",
+        "impact-dynamic-capsule-5-0.5-30000-10000"
+      ]
+    },
+    "rotation_controls": {
+      "required_unchanged": 198,
+      "changed_rotating_trajectories": [],
+      "required_overlap_motion": 30,
+      "baseline_motion_failures": [],
+      "refined_motion_failures": []
+    },
+    "runs": [
+      {
+        "id": "baseline-mirror",
+        "observations": 7,
+        "executable_sha256": "b847133312ffe49cdab5ea0699e33a87c35a62fceb803f665357533e5ef8d76e",
+        "result_sha256": "e0e3aa4e53e638031e13ab129df6b66d39313673f84053a734344868c02bb24f",
+        "cargo_lock_sha256": "de713f89c7d03c54739ef5bd8fdf08e3c86962fd23d79b73e52bee40c83297ff",
+        "inactive_addon_edges_pruned": [
+          {
+            "package": "hashbrown",
+            "removed": [
+              "serde",
+              "serde_core"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "baseline-translation",
+        "observations": 758,
+        "executable_sha256": "7a6966431c3c51be216c890c6648846fffdb30d07e0d4c70fdb078bdcec52e5f",
+        "result_sha256": "768e32c40a856d1e8ecacd682beba0f1f62867af5db04cbd632d6cff10ba933e",
+        "cargo_lock_sha256": "de713f89c7d03c54739ef5bd8fdf08e3c86962fd23d79b73e52bee40c83297ff",
+        "inactive_addon_edges_pruned": [
+          {
+            "package": "hashbrown",
+            "removed": [
+              "serde",
+              "serde_core"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "baseline-rotation",
+        "observations": 252,
+        "executable_sha256": "c91b5f9199bbb4cb0809c061a309af018d8124691ec487fef30677daa6c54c69",
+        "result_sha256": "45bb434ea5ba8292827c55416ee53ec11bbb2cd094990923f34b86c6f5fa7cf1",
+        "cargo_lock_sha256": "de713f89c7d03c54739ef5bd8fdf08e3c86962fd23d79b73e52bee40c83297ff",
+        "inactive_addon_edges_pruned": [
+          {
+            "package": "hashbrown",
+            "removed": [
+              "serde",
+              "serde_core"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refined-mirror",
+        "observations": 7,
+        "executable_sha256": "0df2eac2a327cc37bd5762980c3d6e9b3790cb11036643dcfcfbd536678540d8",
+        "result_sha256": "7feba8f9624e1e86dce480d81b5c882b159df833078b622821f75c16076df6f0",
+        "cargo_lock_sha256": "de713f89c7d03c54739ef5bd8fdf08e3c86962fd23d79b73e52bee40c83297ff",
+        "inactive_addon_edges_pruned": [
+          {
+            "package": "hashbrown",
+            "removed": [
+              "serde",
+              "serde_core"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refined-translation",
+        "observations": 758,
+        "executable_sha256": "a34738f012f931e04bcd29a23546ae2284ad890a2582bece12bbc77d5a07db7c",
+        "result_sha256": "d4396a9f6f5d37f9d5086e631aa11b1e5a3cc36674b67058151e46be8327c9f8",
+        "cargo_lock_sha256": "de713f89c7d03c54739ef5bd8fdf08e3c86962fd23d79b73e52bee40c83297ff",
+        "inactive_addon_edges_pruned": [
+          {
+            "package": "hashbrown",
+            "removed": [
+              "serde",
+              "serde_core"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refined-rotation",
+        "observations": 252,
+        "executable_sha256": "0c89083b3fe757f4db0abee97cb59950a203641f11279b7375395de4e819b18f",
+        "result_sha256": "7cff0e0cbfa31ead19800cdba69734b196a08969477603a390a828c7337eafc4",
+        "cargo_lock_sha256": "de713f89c7d03c54739ef5bd8fdf08e3c86962fd23d79b73e52bee40c83297ff",
+        "inactive_addon_edges_pruned": [
+          {
+            "package": "hashbrown",
+            "removed": [
+              "serde",
+              "serde_core"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "admission_controls": {
+    "receipt": {
+      "file": "backend-artifacts/ccd-tightened-admission-c079/receipt.json",
+      "sha256": "d31db6ad3531f6f5963145dbee205929807f5cd677110d20de98d006567f0552"
+    },
+    "ok": true,
+    "controls": 13,
+    "original_artifacts_unchanged": true
+  },
+  "actual_godot": {
+    "original": {
+      "receipt": {
+        "file": "backend-artifacts/ccd-tightened-original-162/campaign.json",
+        "sha256": "c2deb11714b8115ac4739a25a13af0b86289e8c44f5371b8942faa4ec5b0d2d0"
+      },
+      "observations": 162,
+      "all_cases_correct": true,
+      "expected_signature_ok": true
+    },
+    "supplement": {
+      "receipt": {
+        "file": "backend-artifacts/ccd-tightened-supplement/campaign.json",
+        "sha256": "e40b15f129a8f076840316b747c8a26cd1c1b38238553621a8f7f2a2e5963b20"
+      },
+      "observations": 128,
+      "variant": "experimental-translated-ccd",
+      "apparatus_ok": true,
+      "required_pass": 108,
+      "exploratory_pass": 16,
+      "exploratory_fail": [
+        "ccd-dynamic-crossing-t1-r0",
+        "ccd-dynamic-crossing-t1-r1",
+        "ccd-dynamic-crossing-t4-r0",
+        "ccd-dynamic-crossing-t4-r1"
+      ]
+    },
+    "frozen_flight": {
+      "receipt": {
+        "file": "backend-artifacts/ccd-tightened-flight-study/campaign.json",
+        "sha256": "1b574268a5b227e186a742de1f88c42eb88242a906c1afe47973c8261f4f1617"
+      },
+      "apparatus_ok": true,
+      "default_explicit_default_trace_equal": true,
+      "observations": 240,
+      "default_rows": [
+        {
+          "id": "default-r0",
+          "summary": {
+            "controls_detected": 6,
+            "controls_invalid": 0,
+            "failing_treatments": 2,
+            "manual_steps": 240,
+            "probes": 20,
+            "selection_complete": true
+          },
+          "statuses": {
+            "PASS": 12,
+            "FAIL": 2,
+            "CONTROL_DETECTED": 6
+          },
+          "failures": [
+            "ccd_raw_both_dynamic_flagged_tiny",
+            "ccd_node_both_dynamic_flagged_tiny"
+          ]
+        },
+        {
+          "id": "default-r1",
+          "summary": {
+            "controls_detected": 6,
+            "controls_invalid": 0,
+            "failing_treatments": 2,
+            "manual_steps": 240,
+            "probes": 20,
+            "selection_complete": true
+          },
+          "statuses": {
+            "PASS": 12,
+            "FAIL": 2,
+            "CONTROL_DETECTED": 6
+          },
+          "failures": [
+            "ccd_raw_both_dynamic_flagged_tiny",
+            "ccd_node_both_dynamic_flagged_tiny"
+          ]
+        }
+      ]
+    }
+  },
+  "refinement_cost": {
+    "receipt": {
+      "file": "backend-artifacts/ccd-cost-measurement-c079/receipt.json",
+      "sha256": "52dfafe3abac8a5de9b774d256f89544a2fc57df798bd6433d09aadca4d9acbe"
+    },
+    "compiled_preparation": {
+      "file": "backend-artifacts/ccd-cost-preparation-c079/receipt.json",
+      "sha256": "f55b32102450949f1cc6749a27712b67e10c50902d827ce8e70c8d9466f82a54"
+    },
+    "ok": true,
+    "scope": "Raw-core diagnostic instrumentation. Timers exclude sample-vector locking/allocation but include two Instant calls and query-counter increments. Wall-clock latency includes host scheduling. This is not full application throughput or an instrumented addon release.",
+    "measurement_process_has_no_compilation": true,
+    "coordinated_quiet_interval": true,
+    "runs": [
+      {
+        "id": 0,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "7ffe84ecfaaaf19693a7989796aa620056802f14a17492974ae6c3f94ad5e7f5"
+      },
+      {
+        "id": 1,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "03485b877358550154caa15044aab1785528760bb011b0ab0bb847ba184aa664"
+      },
+      {
+        "id": 2,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "1db96e205bbb3424b92cb92672823e88b542312bbe42fc4433bad389b1ff849c"
+      },
+      {
+        "id": 3,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "e318b9c5ae7a566ef99d3e11980173cdc407665ff1f4a5d305dd862da09c4e0a"
+      },
+      {
+        "id": 4,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "8733061dc1830b5024aff77a9a9a9b2089cae351991eadc64566f880132606b6"
+      },
+      {
+        "id": 5,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "28fe342ab0226cefe920bb2ece7474047d2da23ab7a9233a3b89aa89fcecd78d"
+      },
+      {
+        "id": 6,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "878635485e21d17464078890d451bf9f33f2dea4948b5500f23eaec9275dd936"
+      },
+      {
+        "id": 7,
+        "samples": 1372,
+        "physical_rows_exact": true,
+        "sha256": "424aaf1407b9ff089a09accf886a076b7b2cb0dc1c05b834bc8a9d1ea6a91084"
+      }
+    ],
+    "distribution_ns": {
+      "bounded-bisection": {
+        "n": 560,
+        "min": 1062,
+        "p50": 2764.5,
+        "p95": 30165.5,
+        "p99": 35020.249999999905,
+        "worst": 44636,
+        "contact_query_counts": [
+          25,
+          26,
+          34
+        ],
+        "cast_query_counts": [
+          1
+        ],
+        "bisection_iteration_counts": [
+          23,
+          24,
+          32
+        ]
+      },
+      "exact-cast": {
+        "n": 4336,
+        "min": 310,
+        "p50": 851.0,
+        "p95": 2013.0,
+        "p99": 2429.8499999999967,
+        "worst": 58406,
+        "contact_query_counts": [
+          1
+        ],
+        "cast_query_counts": [
+          1
+        ],
+        "bisection_iteration_counts": [
+          0
+        ]
+      },
+      "initial-closing": {
+        "n": 1696,
+        "min": 70,
+        "p50": 141.0,
+        "p95": 1622.0,
+        "p99": 2544.0,
+        "worst": 519792,
+        "contact_query_counts": [
+          1
+        ],
+        "cast_query_counts": [
+          0
+        ],
+        "bisection_iteration_counts": [
+          0
+        ]
+      },
+      "initial-unmodified": {
+        "n": 144,
+        "min": 360,
+        "p50": 621.0,
+        "p95": 889.5,
+        "p99": 1159.1,
+        "worst": 1743,
+        "contact_query_counts": [
+          1
+        ],
+        "cast_query_counts": [
+          0
+        ],
+        "bisection_iteration_counts": [
+          0
+        ]
+      },
+      "no-overlap-bracket": {
+        "n": 4240,
+        "min": 350,
+        "p50": 881.0,
+        "p95": 2263.0499999999997,
+        "p99": 3841.489999999997,
+        "worst": 53399,
+        "contact_query_counts": [
+          2
+        ],
+        "cast_query_counts": [
+          1
+        ],
+        "bisection_iteration_counts": [
+          0
+        ]
+      }
+    }
+  },
+  "unadopted_initial_contact_followup": {
+    "receipt": {
+      "file": "backend-artifacts/ccd-initial-touch-next/receipt.json",
+      "sha256": "6d6ddf78a18acb4061f55b331554c9e6fbcbd53c5d16a6dd1a2be605687e17de"
+    },
+    "source": "f7fdd102b4a450b698f59af8f88ca11cf9808b6f",
+    "scope": "Separate raw-core investigation. Not the hosted c079 experimental candidate; no addon build or application qualification.",
+    "comparison": {
+      "reference_required_pass": 555,
+      "study_required_pass": 583,
+      "improvements": [
+        "impact-static-ball-0.5-0.125-6000-0",
+        "impact-static-ball-0.5-0.125-6000-10000",
+        "impact-static-ball-0.5-0.125-12000-0",
+        "impact-static-ball-0.5-0.125-12000-10000",
+        "impact-static-ball-0.5-0.125-30000-10000",
+        "impact-static-ball-0.5-0.5-6000-0",
+        "impact-static-ball-0.5-0.5-6000-10000",
+        "impact-static-ball-0.5-0.5-12000-0",
+        "impact-static-ball-0.5-0.5-12000-10000",
+        "impact-static-ball-0.5-0.5-30000-0",
+        "impact-static-ball-0.5-0.5-30000-10000",
+        "impact-kinematic-ball-0.5-0.125-6000-0",
+        "impact-kinematic-ball-0.5-0.125-6000-10000",
+        "impact-kinematic-ball-0.5-0.125-12000-0",
+        "impact-kinematic-ball-0.5-0.125-12000-10000",
+        "impact-kinematic-ball-0.5-0.125-30000-10000",
+        "impact-kinematic-ball-0.5-0.5-6000-0",
+        "impact-kinematic-ball-0.5-0.5-6000-10000",
+        "impact-kinematic-ball-0.5-0.5-12000-0",
+        "impact-kinematic-ball-0.5-0.5-12000-10000",
+        "impact-kinematic-ball-0.5-0.5-30000-0",
+        "impact-kinematic-ball-0.5-0.5-30000-10000",
+        "impact-dynamic-ball-0.5-0.125-6000-10000",
+        "impact-dynamic-ball-0.5-0.125-12000-10000",
+        "impact-dynamic-ball-0.5-0.125-30000-10000",
+        "impact-dynamic-ball-0.5-0.5-6000-10000",
+        "impact-dynamic-ball-0.5-0.5-12000-10000",
+        "impact-dynamic-ball-0.5-0.5-30000-10000"
+      ],
+      "regressions": [],
+      "remaining_required_failures": [
+        "impact-static-ball-2-0.125-6000-0",
+        "impact-static-ball-2-0.125-6000-10000",
+        "impact-static-ball-2-0.5-600-0",
+        "impact-static-ball-2-0.5-600-10000",
+        "impact-static-ball-2-0.5-6000-0",
+        "impact-static-ball-2-0.5-6000-10000",
+        "impact-static-ball-5-0.125-6000-0",
+        "impact-static-ball-5-0.125-6000-10000",
+        "impact-static-ball-5-0.125-12000-0",
+        "impact-static-ball-5-0.125-12000-10000",
+        "impact-static-ball-5-0.5-6000-0",
+        "impact-static-ball-5-0.5-6000-10000",
+        "impact-static-ball-5-0.5-12000-0",
+        "impact-static-ball-5-0.5-12000-10000",
+        "impact-static-capsule-0.5-0.125-6000-0",
+        "impact-static-capsule-0.5-0.125-6000-10000",
+        "impact-static-capsule-0.5-0.125-12000-0",
+        "impact-static-capsule-0.5-0.125-12000-10000",
+        "impact-static-capsule-0.5-0.125-30000-10000",
+        "impact-static-capsule-0.5-0.5-6000-0",
+        "impact-static-capsule-0.5-0.5-6000-10000",
+        "impact-static-capsule-0.5-0.5-12000-0",
+        "impact-static-capsule-0.5-0.5-12000-10000",
+        "impact-static-capsule-0.5-0.5-30000-0",
+        "impact-static-capsule-0.5-0.5-30000-10000",
+        "impact-static-capsule-1-0.125-6000-0",
+        "impact-static-capsule-1-0.125-6000-10000",
+        "impact-static-capsule-1-0.125-12000-10000",
+        "impact-static-capsule-1-0.125-30000-0",
+        "impact-static-capsule-1-0.125-30000-10000",
+        "impact-static-capsule-1-0.5-6000-0",
+        "impact-static-capsule-1-0.5-6000-10000",
+        "impact-static-capsule-1-0.5-12000-0",
+        "impact-static-capsule-1-0.5-12000-10000",
+        "impact-static-capsule-1-0.5-30000-0",
+        "impact-static-capsule-1-0.5-30000-10000",
+        "impact-static-capsule-2-0.125-6000-0",
+        "impact-static-capsule-2-0.125-6000-10000",
+        "impact-static-capsule-2-0.125-12000-0",
+        "impact-static-capsule-2-0.125-12000-10000",
+        "impact-static-capsule-2-0.125-30000-0",
+        "impact-static-capsule-2-0.125-30000-10000",
+        "impact-static-capsule-2-0.5-600-0",
+        "impact-static-capsule-2-0.5-600-10000",
+        "impact-static-capsule-2-0.5-6000-0",
+        "impact-static-capsule-2-0.5-6000-10000",
+        "impact-static-capsule-2-0.5-12000-0",
+        "impact-static-capsule-2-0.5-12000-10000",
+        "impact-static-capsule-2-0.5-30000-0",
+        "impact-static-capsule-2-0.5-30000-10000",
+        "impact-static-capsule-5-0.125-6000-0",
+        "impact-static-capsule-5-0.125-6000-10000",
+        "impact-static-capsule-5-0.125-12000-0",
+        "impact-static-capsule-5-0.125-12000-10000",
+        "impact-static-capsule-5-0.125-30000-0",
+        "impact-static-capsule-5-0.125-30000-10000",
+        "impact-static-capsule-5-0.5-6000-0",
+        "impact-static-capsule-5-0.5-6000-10000",
+        "impact-static-capsule-5-0.5-12000-0",
+        "impact-static-capsule-5-0.5-12000-10000",
+        "impact-static-capsule-5-0.5-30000-0",
+        "impact-static-capsule-5-0.5-30000-10000",
+        "impact-kinematic-ball-2-0.5-600-0",
+        "impact-kinematic-ball-2-0.5-600-10000",
+        "impact-kinematic-ball-5-0.125-6000-0",
+        "impact-kinematic-ball-5-0.125-6000-10000",
+        "impact-kinematic-ball-5-0.5-6000-0",
+        "impact-kinematic-ball-5-0.5-6000-10000",
+        "impact-kinematic-capsule-0.5-0.125-6000-0",
+        "impact-kinematic-capsule-0.5-0.125-6000-10000",
+        "impact-kinematic-capsule-0.5-0.125-12000-0",
+        "impact-kinematic-capsule-0.5-0.125-12000-10000",
+        "impact-kinematic-capsule-0.5-0.125-30000-10000",
+        "impact-kinematic-capsule-0.5-0.5-6000-0",
+        "impact-kinematic-capsule-0.5-0.5-6000-10000",
+        "impact-kinematic-capsule-0.5-0.5-12000-0",
+        "impact-kinematic-capsule-0.5-0.5-12000-10000",
+        "impact-kinematic-capsule-0.5-0.5-30000-0",
+        "impact-kinematic-capsule-0.5-0.5-30000-10000",
+        "impact-kinematic-capsule-1-0.125-6000-0",
+        "impact-kinematic-capsule-1-0.125-6000-10000",
+        "impact-kinematic-capsule-1-0.125-12000-10000",
+        "impact-kinematic-capsule-1-0.125-30000-0",
+        "impact-kinematic-capsule-1-0.125-30000-10000",
+        "impact-kinematic-capsule-1-0.5-6000-0",
+        "impact-kinematic-capsule-1-0.5-6000-10000",
+        "impact-kinematic-capsule-1-0.5-12000-0",
+        "impact-kinematic-capsule-1-0.5-12000-10000",
+        "impact-kinematic-capsule-1-0.5-30000-0",
+        "impact-kinematic-capsule-1-0.5-30000-10000",
+        "impact-kinematic-capsule-2-0.125-6000-0",
+        "impact-kinematic-capsule-2-0.125-6000-10000",
+        "impact-kinematic-capsule-2-0.125-12000-0",
+        "impact-kinematic-capsule-2-0.125-12000-10000",
+        "impact-kinematic-capsule-2-0.125-30000-0",
+        "impact-kinematic-capsule-2-0.125-30000-10000",
+        "impact-kinematic-capsule-2-0.5-600-0",
+        "impact-kinematic-capsule-2-0.5-600-10000",
+        "impact-kinematic-capsule-2-0.5-6000-0",
+        "impact-kinematic-capsule-2-0.5-6000-10000",
+        "impact-kinematic-capsule-2-0.5-12000-0",
+        "impact-kinematic-capsule-2-0.5-12000-10000",
+        "impact-kinematic-capsule-2-0.5-30000-0",
+        "impact-kinematic-capsule-2-0.5-30000-10000",
+        "impact-kinematic-capsule-5-0.125-6000-0",
+        "impact-kinematic-capsule-5-0.125-6000-10000",
+        "impact-kinematic-capsule-5-0.125-12000-0",
+        "impact-kinematic-capsule-5-0.125-12000-10000",
+        "impact-kinematic-capsule-5-0.125-30000-10000",
+        "impact-kinematic-capsule-5-0.5-6000-0",
+        "impact-kinematic-capsule-5-0.5-6000-10000",
+        "impact-kinematic-capsule-5-0.5-12000-0",
+        "impact-kinematic-capsule-5-0.5-12000-10000",
+        "impact-kinematic-capsule-5-0.5-30000-10000",
+        "impact-dynamic-ball-0.5-0.125-6000-0",
+        "impact-dynamic-ball-0.5-0.125-12000-0",
+        "impact-dynamic-ball-0.5-0.5-6000-0",
+        "impact-dynamic-ball-0.5-0.5-12000-0",
+        "impact-dynamic-ball-0.5-0.5-30000-0",
+        "impact-dynamic-ball-2-0.5-600-0",
+        "impact-dynamic-ball-2-0.5-600-10000",
+        "impact-dynamic-ball-5-0.125-6000-0",
+        "impact-dynamic-ball-5-0.125-6000-10000",
+        "impact-dynamic-ball-5-0.5-6000-0",
+        "impact-dynamic-ball-5-0.5-6000-10000",
+        "impact-dynamic-capsule-0.5-0.125-6000-0",
+        "impact-dynamic-capsule-0.5-0.125-6000-10000",
+        "impact-dynamic-capsule-0.5-0.125-12000-0",
+        "impact-dynamic-capsule-0.5-0.125-12000-10000",
+        "impact-dynamic-capsule-0.5-0.125-30000-10000",
+        "impact-dynamic-capsule-0.5-0.5-6000-0",
+        "impact-dynamic-capsule-0.5-0.5-6000-10000",
+        "impact-dynamic-capsule-0.5-0.5-12000-0",
+        "impact-dynamic-capsule-0.5-0.5-12000-10000",
+        "impact-dynamic-capsule-0.5-0.5-30000-0",
+        "impact-dynamic-capsule-0.5-0.5-30000-10000",
+        "impact-dynamic-capsule-1-0.125-6000-0",
+        "impact-dynamic-capsule-1-0.125-6000-10000",
+        "impact-dynamic-capsule-1-0.125-12000-10000",
+        "impact-dynamic-capsule-1-0.125-30000-0",
+        "impact-dynamic-capsule-1-0.125-30000-10000",
+        "impact-dynamic-capsule-1-0.5-6000-0",
+        "impact-dynamic-capsule-1-0.5-6000-10000",
+        "impact-dynamic-capsule-1-0.5-12000-0",
+        "impact-dynamic-capsule-1-0.5-12000-10000",
+        "impact-dynamic-capsule-1-0.5-30000-0",
+        "impact-dynamic-capsule-1-0.5-30000-10000",
+        "impact-dynamic-capsule-2-0.125-6000-0",
+        "impact-dynamic-capsule-2-0.125-6000-10000",
+        "impact-dynamic-capsule-2-0.125-12000-0",
+        "impact-dynamic-capsule-2-0.125-12000-10000",
+        "impact-dynamic-capsule-2-0.125-30000-0",
+        "impact-dynamic-capsule-2-0.125-30000-10000",
+        "impact-dynamic-capsule-2-0.5-600-0",
+        "impact-dynamic-capsule-2-0.5-600-10000",
+        "impact-dynamic-capsule-2-0.5-6000-0",
+        "impact-dynamic-capsule-2-0.5-6000-10000",
+        "impact-dynamic-capsule-2-0.5-12000-0",
+        "impact-dynamic-capsule-2-0.5-12000-10000",
+        "impact-dynamic-capsule-2-0.5-30000-0",
+        "impact-dynamic-capsule-2-0.5-30000-10000",
+        "impact-dynamic-capsule-5-0.125-6000-0",
+        "impact-dynamic-capsule-5-0.125-6000-10000",
+        "impact-dynamic-capsule-5-0.125-12000-0",
+        "impact-dynamic-capsule-5-0.125-12000-10000",
+        "impact-dynamic-capsule-5-0.125-30000-0",
+        "impact-dynamic-capsule-5-0.125-30000-10000",
+        "impact-dynamic-capsule-5-0.5-6000-0",
+        "impact-dynamic-capsule-5-0.5-6000-10000",
+        "impact-dynamic-capsule-5-0.5-12000-0",
+        "impact-dynamic-capsule-5-0.5-12000-10000",
+        "impact-dynamic-capsule-5-0.5-30000-0",
+        "impact-dynamic-capsule-5-0.5-30000-10000"
+      ]
+    },
+    "rotation_changes": [],
+    "overlap_motion_failures": [
+      "overlap-static-128-0-300-0",
+      "overlap-static-128-0-300-10000",
+      "overlap-kinematic-128-0-300-0",
+      "overlap-kinematic-128-0-300-10000",
+      "overlap-dynamic-128-0-300-0",
+      "overlap-dynamic-128-0-300-10000"
+    ],
+    "disposition": "REJECTED: extending initial-contact clamping beyond accepted proxy hits improves28 translation witnesses but suppresses required tangential motion in6 deeply overlapped controls. It is not part of the hosted candidate or this runtime."
+  },
+  "limits": [
+    "Target-only angular velocity/torque and fixed-to-dynamic transition trajectories are not covered by the198 fast-body angular controls.",
+    "Target motion retains selected frozen end-pose approximation. Both-CCD dynamic targets and transverse crossing remain unresolved.",
+    "The tightened raw matrix still contains201 required failures; passing the frozen thin-wall subset does not erase them.",
+    "Raw path timing is not whole-application throughput, rendering FPS or universal latency.",
+    "No Windows execution of this tightened source has completed at this evidence checkpoint; hosted run46849565340 remains independently pending.",
+    "No physical owner acceptance or production adoption."
+  ]
+}

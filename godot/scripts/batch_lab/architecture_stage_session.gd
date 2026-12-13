@@ -61,6 +61,7 @@ func _observation_fence() -> Dictionary:
 	if not is_instance_valid(wb) or wb.host==null: return {}
 	var state: Dictionary = wb.host.simulation_worker.paint_state()
 	return {"generation":int(state.get("generation",-1)),"tick":int(state.get("tick",-1)),
+		"revision":int(state.get("revision",-1)),"authoring_generation":int(state.get("authoring_generation",1)),
 		"paused":bool(wb.host.paused),"manual_actions":int(wb.paint_editor.completed_actions) if wb.paint_editor!=null else -1,
 		"art_submission":int(wb.art_batches.executor.batch_sequence) if is_instance_valid(wb.art_batches) else -1}
 

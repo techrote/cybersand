@@ -21,7 +21,7 @@ env:
   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
-  RAPIER_WINDOWS_SHA256: b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7
+  RAPIER_WINDOWS_SHA256: 8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf
 jobs:
   cross-build:
     name: Pinned LLVM-MinGW x86_64 source-matched DLL

@@ -6,6 +6,7 @@ import io
 import inspect
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -32,6 +33,17 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(self.raw["watchdogs"][key], value)
         self.assertGreater(policy.complex_process_seconds(), policy.watchdog_seconds("complex_fixture_seconds"))
         self.assertLess(policy.aggregate_seconds([policy.complex_process_seconds()] * 2), 180 * 60)
+
+    def test_large_world_retains_its_original_inner_wall_deadline(self):
+        source = (policy.ROOT / "godot/tests/test_pixelboats_large_world.gd").read_text()
+        declared = re.search(r"^const WALL_LIMIT_MS := ([0-9]+)$", source, re.M)
+        self.assertIsNotNone(declared)
+        inner_seconds = int(declared.group(1)) / 1000
+        self.assertEqual(inner_seconds, 1800)
+        self.assertGreater(policy.case_seconds("test_pixelboats_large_world"), inner_seconds)
+        self.assertEqual(policy.case_seconds("test_pixelboats_large_world"), policy.complex_process_seconds())
+        self.assertEqual(policy.case_seconds("test_pixelboats_breach_aperture"),
+                         policy.watchdog_seconds("ordinary_case_seconds"))
 
     def test_scale_enlarges_without_silent_shortening(self):
         with mock.patch.dict(os.environ, {policy.SCALE_ENV: "2"}):

@@ -1,0 +1,150 @@
+{
+  "schema": "cybersand.cmr001.material-admission-readback.v1",
+  "run_id": 47229042816,
+  "artifact_id": 15804460656,
+  "artifact_sha256": "6d8eeea9d2862cd59d064b9ed14ad3740316c52250e9913ac63764d499ab479a",
+  "artifact_bytes": 225901,
+  "register_sha256": "39c57e65e6040fc7d2022bca53ffca3e5d25d6351e74d39cfe05a379ae17287e",
+  "source_commit": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+  "blocking_requirements": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024"
+  ],
+  "physical_owner_acceptance": "incomplete",
+  "hosted_execution_gates_passed": false,
+  "requirements": [
+    {
+      "id": "registration",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "native-materials",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "material-retention",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "native-exactness",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "windows-build",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "windows-msvc",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "linux-build",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "linux-application",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "windows-application",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "linux-legacy-application",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "windows-legacy-application",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "botanical-original-costs",
+      "status": "failed",
+      "reason": "Job concluded failure",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "windows-package",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "windows-assembly",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "windows-independent-extraction",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "matched-botanical-monument-512x512",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "matched-botanical-forest-512x512",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "matched-botanical-fungal-512x512",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "matched-botanical-forest-2048x1024",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "matched-botanical-forest-8192x1024",
+      "status": "invalid",
+      "reason": "Extended predecessor comparison remains invalid; original and supplementary outcomes are retained",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "matched-botanical-fungal-8192x1024",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    },
+    {
+      "id": "matched-botanical-rested-cut-recovery-2048x1024",
+      "status": "passed",
+      "reason": "Exact-source job, required steps and retained producer artifacts agree",
+      "required_for_hosted_admission": true
+    }
+  ],
+  "mission_obligations": "This donor register does not remove the separately retained adverse AMD0.949912/0.95 result or change the original8192-tick scientific contract."
+}

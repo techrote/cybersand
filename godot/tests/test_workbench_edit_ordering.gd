@@ -49,16 +49,21 @@ func drain_art(worker: RefCounted) -> Dictionary:
 # Script-initialized Nodes are not automatically owned by their script object
 # before mount(). This is only for the unmounted Save fixture; mounted scene
 # children remain owned by their parent and are not freed separately.
-func free_detached_script_nodes(owner: Object) -> void:
-	if not is_instance_valid(owner): return
+func free_detached_script_nodes(owner: Object, visited: Dictionary = {}) -> void:
+	if not is_instance_valid(owner) or visited.has(owner.get_instance_id()): return
+	visited[owner.get_instance_id()] = true
 	for property: Dictionary in owner.get_property_list():
 		if (int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE) == 0: continue
 		var value: Variant = owner.get(property.name)
-		if typeof(value) != TYPE_OBJECT or not is_instance_valid(value) or not (value is Node): continue
-		var node: Node = value
-		if node.get_parent() != null: continue
-		free_detached_script_nodes(node)
-		node.free()
+		if typeof(value) != TYPE_OBJECT or not is_instance_valid(value): continue
+		# Current Workbench controllers are RefCounted objects with their own
+		# script-created dialogs. Traverse those holders without freeing them;
+		# only detached Nodes belong to this unmounted fixture's cleanup.
+		if value is RefCounted:
+			free_detached_script_nodes(value,visited)
+		elif value is Node and value.get_parent() == null and not visited.has(value.get_instance_id()):
+			free_detached_script_nodes(value,visited)
+			value.free()
 
 func save_file_case(worker: RefCounted,save_host: Control,save_editor: Control,workers: int) -> bool:
 	# Exercise the public Save method and real atomic file writer. The worker's
@@ -133,8 +138,7 @@ func save_file_case(worker: RefCounted,save_host: Control,save_editor: Control,w
 	# This fixture deliberately never mounts its Workbench in the SceneTree.
 	# Free detached, script-constructed controls recursively: GEN-007 adds a
 	# nested architecture dialog whose own UI fields are otherwise orphaned.
-	for owner: Object in [bench._generated_dialog,bench.water_spray,bench.equipment,bench]:
-		free_detached_script_nodes(owner)
+	free_detached_script_nodes(bench)
 	bench.free()
 	return true
 

@@ -1,0 +1,115 @@
+{
+  "changed_paths": [],
+  "file_objects": {
+    "godot/addons/cybersand_native/runtime-provenance.json": {
+      "first_git_blob": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb",
+      "second_git_blob": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+    },
+    "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+      "first_git_blob": "d826897c9067d8ae5e38477af73715b2e06cab56",
+      "second_git_blob": "d826897c9067d8ae5e38477af73715b2e06cab56"
+    },
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+      "first_git_blob": "a84e3aa920bac79d5999db802992fd92c128d4e8",
+      "second_git_blob": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+    },
+    "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+      "first_git_blob": "d4e9870d87c0711303f173ba4424ada468613380",
+      "second_git_blob": "d4e9870d87c0711303f173ba4424ada468613380"
+    },
+    "godot/scripts/demo_save_codec.gd": {
+      "first_git_blob": "b2cc562f4d93cb19143b261d4877749c4e649a85",
+      "second_git_blob": "b2cc562f4d93cb19143b261d4877749c4e649a85"
+    },
+    "godot/scripts/rapier_owned_session.gd": {
+      "first_git_blob": "9a2ed171b7d7442cb8fb176b68a3354a85309c0b",
+      "second_git_blob": "9a2ed171b7d7442cb8fb176b68a3354a85309c0b"
+    },
+    "godot/scripts/rapier_physics_bridge.gd": {
+      "first_git_blob": "c92d89ae454879565e5ab42ece704cd336e6aa9c",
+      "second_git_blob": "c92d89ae454879565e5ab42ece704cd336e6aa9c"
+    },
+    "godot/scripts/rigid_body_coupling.gd": {
+      "first_git_blob": "70ce5e87468055f669f92f52692f42cabcaf37bf",
+      "second_git_blob": "70ce5e87468055f669f92f52692f42cabcaf37bf"
+    },
+    "godot/scripts/web_demo_controller.gd": {
+      "first_git_blob": "cd450431343e74335e0837cb2369d84c1d0290cf",
+      "second_git_blob": "cd450431343e74335e0837cb2369d84c1d0290cf"
+    },
+    "godot/tests/test_rapier_synthesis_reconstruction.gd": {
+      "first_git_blob": "8d163aea58163681bed4141cfa3af4e4fff4b6d6",
+      "second_git_blob": "8d163aea58163681bed4141cfa3af4e4fff4b6d6"
+    },
+    "tools/rapier_synthesis/run_reconstruction.py": {
+      "first_git_blob": "f1d240c7228243dcd29a8906f3dfb0e7656e79ee",
+      "second_git_blob": "f1d240c7228243dcd29a8906f3dfb0e7656e79ee"
+    }
+  },
+  "interpretation": "No native/capture/codec/bridge/reconstruction source or runtime change observed. Later owner qualification passed; generated Windows launcher failed separately. Do not convert package failure to a pass or relabel earlier evidence as final-head execution.",
+  "later_qualification": {
+    "capture_gate_passes": 8,
+    "capture_gates": 8,
+    "complete": true,
+    "ok": true,
+    "reconstruction_passes": 34,
+    "reconstruction_processes": 34,
+    "runtime_unchanged": true,
+    "source_unchanged": true
+  },
+  "launcher_negative": {
+    "get_file_hash_diagnostic_present": true,
+    "log_sha256": "b63241f72f25fd7485a3bf45c53ac76379eb87278b9e6060f55a3770e814f4af",
+    "process_receipt": {
+      "command": [
+        "C:\\Windows\\system32\\cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\_temp\\rapier-owner-package\\Open Physics Workshop.cmd",
+        "-Smoke"
+      ],
+      "diagnostics": [],
+      "joined": true,
+      "label": "owner-launcher",
+      "log_sha256": "b63241f72f25fd7485a3bf45c53ac76379eb87278b9e6060f55a3770e814f4af",
+      "marker_present": false,
+      "pid": 1408,
+      "returncode": 1,
+      "seconds": 5.406999999999925,
+      "status": "fail",
+      "terminal_error": "Expected exactly one terminal JSON record for RAPIER_SYNTHESIS_WORKSHOP_SMOKE",
+      "timeout_seconds": 240
+    }
+  },
+  "native_source_receipt_identical": true,
+  "negative_archive": {
+    "bytes": 1518683,
+    "members": 407,
+    "path": "build/rapier-synthesis/hosted-58424-windows-negative.zip",
+    "sha256": "2c5e046416cfc653e08a920a5770c0bed8ac5b9ac97cd3d2050663a62719edbf",
+    "source": "58424f003a6dafe03332914237cdbe8320539eee"
+  },
+  "runtime_executed_during_review": false,
+  "schema": "rapier-synthesis-capture-source-binding-review-v1",
+  "source_paths_checked": [
+    "native",
+    "godot/native_extension",
+    "godot/scripts/web_demo_controller.gd",
+    "godot/scripts/rapier_physics_bridge.gd",
+    "godot/scripts/rapier_owned_session.gd",
+    "godot/scripts/rigid_body_coupling.gd",
+    "godot/scripts/demo_save_codec.gd",
+    "godot/tests/test_rapier_synthesis_reconstruction.gd",
+    "tools/rapier_synthesis/run_reconstruction.py",
+    "godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "godot/addons/cybersand_native/runtime-provenance.json",
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+  ],
+  "sources": {
+    "later_windows_negative_package": "58424f003a6dafe03332914237cdbe8320539eee",
+    "qualified_owner_corpus": "2266f547aa4e299e34c94ff17c723428b4b3c691"
+  },
+  "windows_engine_identity_identical": true,
+  "windows_runtime_artifacts_identical": true
+}

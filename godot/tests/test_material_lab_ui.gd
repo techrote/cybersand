@@ -20,6 +20,7 @@ var window_observations: Array[Dictionary] = []
 var window_capture_directory: String = ""
 var window_source_hashes: Dictionary = {}
 var window_ids_before: PackedInt32Array = PackedInt32Array()
+var workbench_canvas_before_lab: Dictionary = {}
 
 func _initialize() -> void:
 	window_capture_directory = OS.get_environment("CYBERSAND_MATERIAL_LAB_WINDOW_OUTPUT")
@@ -569,9 +570,10 @@ func workbench_popup_controls(workbench: Variant, main: Control) -> void:
 			"Embedded Lab shares the existing native window without a second GL context")
 	expect(popup.content_scale_mode == Window.CONTENT_SCALE_MODE_DISABLED and popup.handle_input_locally,
 		"Lab owns its pixel scaling and local input without changing the game")
-	expect(root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS and root.content_scale_size == Vector2i(1920,1080) \
-		and root.gui_embed_subwindows,
-		"Opening Lab preserves the stretched game canvas")
+	expect(root.content_scale_mode == workbench_canvas_before_lab.scale_mode
+		and root.content_scale_size == workbench_canvas_before_lab.scale_size
+		and root.gui_embed_subwindows == workbench_canvas_before_lab.embed_subwindows,
+		"Opening Lab preserves the active Workbench canvas")
 	var bounds: Rect2i = DisplayServer.screen_get_usable_rect(root.current_screen) if native else Rect2i(Vector2i.ZERO,Vector2i(root.get_visible_rect().size))
 	popup_bounds(popup,bounds,native,"initial")
 	if native:
@@ -626,8 +628,9 @@ func workbench_popup_controls(workbench: Variant, main: Control) -> void:
 		for dimensions: Vector2i in [Vector2i(1600,900),Vector2i(1280,720)]:
 			root.size = dimensions
 			for frame: int in range(4): await process_frame
-			expect(root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS and root.content_scale_size == Vector2i(1920,1080),
-				"Resizing an embedded Lab preserves the game's declared canvas")
+			expect(root.content_scale_mode == workbench_canvas_before_lab.scale_mode
+				and root.content_scale_size == workbench_canvas_before_lab.scale_size,
+				"Resizing an embedded Lab preserves the active Workbench canvas")
 			if DisplayServer.get_name() != "headless":
 				expect(physical_control_transform(mounted).get_scale().is_equal_approx(Vector2.ONE),
 					"Parent resize preserves actual Lab physical-pixel scale at %s" % dimensions)
@@ -728,6 +731,11 @@ func workbench_mount() -> void:
 		expect(open_button != null,"Existing shared Workbench has a mounted Materials Lab button")
 		if open_button != null:
 			window_ids_before = DisplayServer.get_window_list()
+			# The workspace owns a scoped physical-pixel reflow lease. Capture
+			# its admitted layout before opening the Lab; the Lab must preserve
+			# that current owner, not restore the pre-Workbench stretch policy.
+			workbench_canvas_before_lab = {"scale_mode":root.content_scale_mode,
+				"scale_size":root.content_scale_size,"embed_subwindows":root.gui_embed_subwindows}
 			open_button.pressed.emit()
 			await process_frame
 			var mounted: Variant = workbench._materials_lab_panel
@@ -835,7 +843,7 @@ func run() -> void:
 		expect(false,"Matching rebuilt native inspector is required: " + str(panel.catalogue.error))
 		finish()
 		return
-	expect(panel.catalogue.materials.size() == 132,"All 132 stable native slots are visible")
+	expect(panel.catalogue.materials.size() == 198,"All 198 stable native slots are visible")
 	for id: int in [3,2,21,36,10]:
 		if not search_select(id): continue
 		expect(panel._property_tree.get_root() != null and panel._property_tree.get_root().get_child_count() >= 10,
@@ -858,7 +866,7 @@ func run() -> void:
 	if not await authoring("New powder (definition test only)"):
 		finish()
 		return
-	expect(panel.candidate_state == "Draft" and panel.candidate.target_id == 132,"Create uses isolated candidate identity and Draft status")
+	expect(panel.candidate_state == "Draft" and panel.candidate.target_id == 198,"Create uses isolated candidate identity and Draft status")
 	expect(panel._hard.disabled and not panel._hard.button_pressed,"Synthetic powder has explicit non-hard capability")
 	panel._fields.density.value = 1437
 	panel._colour.color = Color8(210,90,180,255)
@@ -902,7 +910,7 @@ func run() -> void:
 		return
 	var compiled: Dictionary = panel.last_backend_result
 	expect(panel.candidate_state.begins_with("Compiled/tested"),"Compiled status requires executed C++ receipt")
-	expect(not compiled.runtime_active and compiled.receipt.observed.candidate_material.id == 132,
+	expect(not compiled.runtime_active and compiled.receipt.observed.candidate_material.id == 198,
 		"Actual compiled synthetic descriptor remains separate from runtime activation")
 	expect(compiled.receipt.observed.candidate_material.density == 1440 and panel.candidate.descriptor.density == 1440 and not compiled.receipt.observed.candidate_material.hard_surface,
 		"Immediate Compile commits the displayed density before capturing request data or revision")
@@ -928,7 +936,7 @@ func run() -> void:
 	var published_receipt: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(bundle.path_join("native-receipt.json")))
 	expect(published_receipt.candidate_digest == exported_digest and published_receipt.observed.production_registry_unchanged,
 		"Published native receipt binds the exported candidate while preserving production identities")
-	var export_path: String = output_directory.path_join("powder-132.json")
+	var export_path: String = output_directory.path_join("powder-198.json")
 	if not await selected_file("Save material preset…",export_path):
 		finish()
 		return

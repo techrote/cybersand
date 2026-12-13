@@ -1,0 +1,4 @@
+# Qualification compares compiled Rust source bytes to their exact Git blobs.
+# Windows checkout must preserve those bytes just as it does for the Python
+# readers and patch files covered by the repository attributes.
+*.rs text eol=lf

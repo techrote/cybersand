@@ -1,0 +1,273 @@
+{
+  "schema": "cybersand.cmr001.transient-composition-proposal.v1",
+  "disposition": "HOLD_PROPOSAL_OUTSIDE_CUMULATIVE_SOURCE",
+  "reason": "Inclusive capacity cost remains adverse after bounded interleaving; occupancy-only improvement is insufficient. No further timing repeats.",
+  "proposal_branch": "work/cmr001-identical-occupancy-proposal",
+  "proposal_checkpoint": "81b49366540e4c503073d051c029f9b6986cd295",
+  "base": "2827248c31c924ee040683afbd9054e81e2be01c",
+  "native_source": "27ec7a088b44e01afddf4befa24430ecebd2e270",
+  "old_world_sha256": "41b910937856bc42692bc4d126f372078cc8d7e38c4b5b213b3faee1b04ae488",
+  "new_world_sha256": "5fdb07e50ac524639668ecaba7b99c84c9231d64402dd818df16a61dfacac04e",
+  "native_candidate_sha256": "a62ea1bb4e6efbb98c6514105f6039989c1073a8dac7f2f726867216d49986a0",
+  "native_control_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+  "control_native_source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+  "build_scope": "Development GCC14.2 and pinned godot-cpp101ae; all native inputs exact committed source; only World.cpp differs from control. No hosted/Windows/owner claim.",
+  "candidate_contract": "Complete admission; exact coordinate+body-ID raster; SAME native frontier only; fresh revision; reset contact/granular/arrival/ballistic accumulators; prior chemistry claims ended; every NEW native tick retains literal invalidation/contact wake.",
+  "rejected_cross_tick": {
+    "status": "FAIL_REJECTED",
+    "ticks": 96,
+    "literal_contacts": 288,
+    "naive_contacts": 48,
+    "first_different_tick": 17,
+    "different_contact_ticks": 80,
+    "material_content_equal": true
+  },
+  "native_original_seam": {
+    "status": "PASS",
+    "checks": 63606,
+    "workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "families": [
+      "cellular",
+      "wave"
+    ],
+    "ticks_per_case": 544
+  },
+  "native_literal_frontier": {
+    "status": "PASS",
+    "checks": 173222,
+    "workers": [
+      1,
+      4
+    ],
+    "segments": [
+      1,
+      2,
+      4,
+      16
+    ],
+    "families": [
+      "cellular",
+      "wave"
+    ],
+    "ticks_per_case": 96,
+    "contacts_per_case": 288,
+    "physical_activity_epoch_ledger_all_contact_fields_equal": true
+  },
+  "independent_discovery": {
+    "specialist": "ObjectShard/material",
+    "source": "76757cbaf6",
+    "status": "PASS",
+    "checks": 18796,
+    "semantic_payload_coverage_state_equal": true,
+    "literal_witnesses": 3073,
+    "candidate_witnesses": 193,
+    "intentional_difference": "reduced redundant mask observer revision/metrics"
+  },
+  "actual_regressions": [
+    {
+      "case": "test_cumulative_mechanical_workbench",
+      "returncode": 0,
+      "natural_completion": true,
+      "checks": 122,
+      "ok": true,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_cumulative_mechanical_workbench.json"
+    },
+    {
+      "case": "test_cumulative_mechanical_worker_lease",
+      "returncode": -9,
+      "natural_completion": false,
+      "checks": null,
+      "ok": null,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_cumulative_mechanical_worker_lease.json"
+    },
+    {
+      "case": "test_cumulative_mechanical_worker_lease002",
+      "returncode": 0,
+      "natural_completion": true,
+      "checks": 2330,
+      "ok": true,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_cumulative_mechanical_worker_lease002.json"
+    },
+    {
+      "case": "test_mechanical_material_flight",
+      "returncode": 0,
+      "natural_completion": true,
+      "checks": 40420,
+      "ok": true,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_mechanical_material_flight.json"
+    },
+    {
+      "case": "test_object_shard_owned_chemistry",
+      "returncode": 0,
+      "natural_completion": true,
+      "checks": 2072,
+      "ok": true,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_object_shard_owned_chemistry.json"
+    },
+    {
+      "case": "test_object_shard_owned_lifecycle",
+      "returncode": 0,
+      "natural_completion": true,
+      "checks": 4580,
+      "ok": true,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_object_shard_owned_lifecycle.json"
+    },
+    {
+      "case": "test_workbench_mechanical_material_ecosystem",
+      "returncode": 0,
+      "natural_completion": true,
+      "checks": 392,
+      "ok": true,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_workbench_mechanical_material_ecosystem.json"
+    },
+    {
+      "case": "test_workbench_mechanical_retirement",
+      "returncode": 0,
+      "natural_completion": true,
+      "checks": 45,
+      "ok": true,
+      "diagnostics": [],
+      "inputs_unchanged": true,
+      "raw": "engine/test_workbench_mechanical_retirement.json"
+    }
+  ],
+  "worker_cleanup_source": "56eb49b423: release only already-stopped Worlds from emergency roster; all32cases/assertions retained",
+  "retained_external_failures": [
+    "extension build001 compiler killed; no runtime",
+    "extension build002 compiler killed; no runtime",
+    "sanitizer build001 cc1plus killed at103.73s; sanitizer execution NOT-RUN",
+    "worker sweep001 external-9; no completion receipt; separate corrected sweep retained"
+  ],
+  "strict_biology": {
+    "status": "FAIL_RETAINED",
+    "checks": 24901,
+    "returncode": 1,
+    "natural_completion": true,
+    "failures": [
+      "severed old crown retires while supported native roots remain"
+    ],
+    "all_recorded_non_timing_fields_equal_reference": true,
+    "only_timing_differences": 15,
+    "original8192_maturity_unclosed": true
+  },
+  "sequential_ABBA": [
+    {
+      "bodies": 1,
+      "segments": 1,
+      "complete_trace_equal": true,
+      "frames_per_process": 97,
+      "candidate_over_control_mean_p50": {
+        "population_synchronization_usec": 1.1929005137786082,
+        "native_occupancy_usec": 1.0044758918281471,
+        "total_interval_usec": 1.3621501114689125
+      }
+    },
+    {
+      "bodies": 4,
+      "segments": 4,
+      "complete_trace_equal": true,
+      "frames_per_process": 97,
+      "candidate_over_control_mean_p50": {
+        "population_synchronization_usec": 1.0191355988122732,
+        "native_occupancy_usec": 0.8608613607131572,
+        "total_interval_usec": 1.0837691771269178
+      }
+    },
+    {
+      "bodies": 16,
+      "segments": 16,
+      "complete_trace_equal": true,
+      "frames_per_process": 97,
+      "candidate_over_control_mean_p50": {
+        "population_synchronization_usec": 1.373734647050884,
+        "native_occupancy_usec": 0.8758446848743385,
+        "total_interval_usec": 1.311735415257884
+      }
+    }
+  ],
+  "interleaved_actual_complete_intervals": [
+    {
+      "bodies": 4,
+      "segments": 4,
+      "native_trace_equal": true,
+      "completed_intervals_per_owner": 64,
+      "candidate_over_control_p50": {
+        "native_occupancy_usec": 0.7870491575467377,
+        "population_synchronization_usec": 0.900625,
+        "native_preparation_usec": 0.9389002036659878,
+        "segment_delivery_observation_native_commit_usec": 0.8357021034678794,
+        "total_interval_usec": 0.8887124940466741
+      },
+      "natural_exits": {
+        "control": 0,
+        "candidate": 0
+      },
+      "checks": {
+        "control": 1587,
+        "candidate": 1587
+      },
+      "all_pass": true,
+      "seconds": 6.509977827998227
+    },
+    {
+      "bodies": 16,
+      "segments": 16,
+      "native_trace_equal": true,
+      "completed_intervals_per_owner": 64,
+      "candidate_over_control_p50": {
+        "native_occupancy_usec": 0.7946837042137567,
+        "population_synchronization_usec": 1.1009251471825063,
+        "native_preparation_usec": 1.1227280595464775,
+        "segment_delivery_observation_native_commit_usec": 1.0021492604847149,
+        "total_interval_usec": 1.0408417703832678
+      },
+      "natural_exits": {
+        "control": 0,
+        "candidate": 0
+      },
+      "checks": {
+        "control": 4203,
+        "candidate": 4203
+      },
+      "all_pass": true,
+      "seconds": 23.65972131399758
+    }
+  ],
+  "quantile_recomputation": {
+    "status": "PASS",
+    "checks": 832,
+    "formula": "original nearest rank, p50/p95/p99/worst from retained raw intervals"
+  },
+  "remaining": [
+    "Capacity inclusive performance adverse",
+    "Proposal sanitizer build inconclusive",
+    "No cumulative source/runtime/Windows admission",
+    "Masked-crown biological suspension and original maturity remain unresolved"
+  ],
+  "archive": {
+    "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/transient-composition-proposal-held.zip",
+    "bytes": 823512,
+    "sha256": "3966d3db95d0b62799b600d66016eab35729a14c2ec2e46a089dfd659f67849d",
+    "entries": 350,
+    "every_member_reopened_and_verified": true
+  }
+}

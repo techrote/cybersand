@@ -1,0 +1,274 @@
+{
+  "base_source": "7b991938a2b66e3d82e062873eac654eada02282",
+  "candidate_input_sha256": {
+    "tools/ci/godot_job_plan.py": "d686a40d1084deaf4f475e941bdcb4d0031a99572c1a1029319fa38de546b158",
+    "tools/ci/godot_scheduling.py": "62d7d150e5bec770c28cd7b2362557787ccc7cb2ab02c9b4a0851eefda61c0eb",
+    "tools/ci/run_godot_regressions.py": "d41b8252f0b93c72150f7c950e00849155b5514213c16a82272492f297a1e017"
+  },
+  "checks": {
+    "estimator": {
+      "passed": 10
+    },
+    "linux_coverage_reader": {
+      "passed": 16
+    },
+    "offline_model": {
+      "passed": 16
+    },
+    "planner": {
+      "passed": 16
+    },
+    "provider_policy": "passed",
+    "scheduling_policy": "passed",
+    "sharding": {
+      "passed": 103,
+      "skip_reason": "actual Windows process/thread observation requires Windows",
+      "skipped": 1
+    },
+    "windows_coverage_reader": {
+      "passed": 50
+    },
+    "windows_runner_controls": {
+      "passed": 22
+    }
+  },
+  "platforms": {
+    "linux": {
+      "case_count": 565,
+      "commands_flags_watchdogs_display_identical": true,
+      "dependency_components": [
+        {
+          "component": "stages",
+          "environment_keys": [
+            "ARCHITECTURE_EVIDENCE_DIR",
+            "ARCHITECTURE_MODULE_COMPOSITIONS_DIR"
+          ],
+          "members": [
+            "test_architecture_stage_native",
+            "test_architecture_stage_reopen",
+            "test_architecture_module_compositions",
+            "test_architecture_stage_render"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "catalogue",
+          "environment_keys": [
+            "ARCHITECTURE_COLLABORATIVE_UI_DIR",
+            "ARCHITECTURE_MODULE_CATALOGUE_DIR",
+            "NATIVE_CATALOGUE_EVIDENCE_DIR",
+            "NATIVE_CATALOGUE_RENDER_DIR"
+          ],
+          "members": [
+            "test_native_module_catalogue_native",
+            "test_native_module_catalogue_render",
+            "test_architecture_collaborative_ui"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "flagships-and-gameplay",
+          "environment_keys": [
+            "ARCHITECTURE_FLAGSHIP_DIR",
+            "ARCHITECTURE_GAMEPLAY_EVIDENCE_DIR",
+            "ARCHITECTURE_GAMEPLAY_MANIFEST"
+          ],
+          "members": [
+            "test_architecture_flagships_native",
+            "test_architecture_flagships_render",
+            "test_architecture_gameplay",
+            "test_architecture_gameplay_reopen"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "hierarchy",
+          "environment_keys": [
+            "ARCHITECTURE_HIERARCHY_DIR"
+          ],
+          "members": [
+            "test_architecture_hierarchy_native",
+            "test_architecture_hierarchy_reopen",
+            "test_architecture_hierarchy_render"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "comparison",
+          "environment_keys": [
+            "ARCHITECTURE_COMPARISON_DIR"
+          ],
+          "members": [
+            "test_architecture_comparison"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "composition-comparison",
+          "environment_keys": [
+            "M67_COMPARISON_EVIDENCE_DIR"
+          ],
+          "members": [
+            "test_architecture_composition_comparison"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "detail",
+          "environment_keys": [
+            "NATIVE_DETAIL_EVIDENCE_DIR"
+          ],
+          "members": [
+            "test_native_detail_jobs_native"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "batch-provider-workbench",
+          "environment_keys": [],
+          "members": [
+            "test_batch_lab_provider",
+            "test_batch_lab_workbench"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "batch-ui",
+          "environment_keys": [
+            "BATCH_LAB_EVIDENCE_DIR"
+          ],
+          "members": [
+            "test_batch_lab_ui"
+          ],
+          "preserved_order_and_colocation": true
+        }
+      ],
+      "execution_policy_identical": true,
+      "largest_unit_estimate_seconds": 1125.0,
+      "maximum_cases_in_shard": 16,
+      "planning_target_seconds": 1125.0,
+      "shard_count": 36
+    },
+    "windows": {
+      "case_count": 533,
+      "commands_flags_watchdogs_display_identical": true,
+      "dependency_components": [
+        {
+          "component": "stages",
+          "environment_keys": [
+            "ARCHITECTURE_EVIDENCE_DIR",
+            "ARCHITECTURE_MODULE_COMPOSITIONS_DIR"
+          ],
+          "members": [
+            "test_architecture_stage_native",
+            "test_architecture_stage_reopen",
+            "test_architecture_module_compositions",
+            "test_architecture_stage_render"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "catalogue",
+          "environment_keys": [
+            "ARCHITECTURE_COLLABORATIVE_UI_DIR",
+            "ARCHITECTURE_MODULE_CATALOGUE_DIR",
+            "NATIVE_CATALOGUE_EVIDENCE_DIR",
+            "NATIVE_CATALOGUE_RENDER_DIR"
+          ],
+          "members": [
+            "test_native_module_catalogue_native",
+            "test_native_module_catalogue_render",
+            "test_architecture_collaborative_ui"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "flagships-and-gameplay",
+          "environment_keys": [
+            "ARCHITECTURE_FLAGSHIP_DIR",
+            "ARCHITECTURE_GAMEPLAY_EVIDENCE_DIR",
+            "ARCHITECTURE_GAMEPLAY_MANIFEST"
+          ],
+          "members": [
+            "test_architecture_flagships_native",
+            "test_architecture_flagships_render",
+            "test_architecture_gameplay",
+            "test_architecture_gameplay_reopen"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "hierarchy",
+          "environment_keys": [
+            "ARCHITECTURE_HIERARCHY_DIR"
+          ],
+          "members": [
+            "test_architecture_hierarchy_native",
+            "test_architecture_hierarchy_reopen",
+            "test_architecture_hierarchy_render"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "comparison",
+          "environment_keys": [
+            "ARCHITECTURE_COMPARISON_DIR"
+          ],
+          "members": [
+            "test_architecture_comparison"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "composition-comparison",
+          "environment_keys": [
+            "M67_COMPARISON_EVIDENCE_DIR"
+          ],
+          "members": [
+            "test_architecture_composition_comparison"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "detail",
+          "environment_keys": [
+            "NATIVE_DETAIL_EVIDENCE_DIR"
+          ],
+          "members": [
+            "test_native_detail_jobs_native"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "batch-provider-workbench",
+          "environment_keys": [],
+          "members": [
+            "test_batch_lab_provider",
+            "test_batch_lab_workbench"
+          ],
+          "preserved_order_and_colocation": true
+        },
+        {
+          "component": "batch-ui",
+          "environment_keys": [
+            "BATCH_LAB_EVIDENCE_DIR"
+          ],
+          "members": [
+            "test_batch_lab_ui"
+          ],
+          "preserved_order_and_colocation": true
+        }
+      ],
+      "execution_policy_identical": true,
+      "largest_unit_estimate_seconds": 1125.0,
+      "maximum_cases_in_shard": 16,
+      "planning_target_seconds": 1125.0,
+      "shard_count": 34
+    }
+  },
+  "prospective_hosted_validation": "NOT RUN at this checkpoint",
+  "qualification_is_not_game_acceptance": true,
+  "runtime_publication": "unchanged",
+  "schema": "ci-renaissance-scheduling-inventory-v1",
+  "status": "apparatus-passed-hosted-not-run"
+}

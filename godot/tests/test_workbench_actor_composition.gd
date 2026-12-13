@@ -539,14 +539,23 @@ func handoff_and_inspection() -> void:
 	check(ui.actor_observation(1).lease_remaining==0,"held human input cannot rearm on focus return")
 	key(KEY_W,false)
 	await process_frame
-	# Inline Details uses a non-focusable toolbar button. Opening it must
+	# Inline Details uses a non-focusable Tools & settings button. Opening it must
 	# retire the held human lease even when no OS or text focus event fires.
 	if not await until(func() -> bool: return not host._actor_input_rearm,
 		"released controls rearm before inline Details check"): return
 	var details_button: Button
 	for candidate: Node in ui.find_children("*","Button",true,false):
 		if candidate.text == "Details": details_button = candidate
-	if not check(details_button != null and not ui._details.visible,"ordinary inline Details starts closed"): return
+	# The production shelf starts on Paint & save. Prepare the visible Tools
+	# group before holding the key; emitting a hidden Details button cannot
+	# exercise visibility-driven input cancellation.
+	ui.workspace_layout.set_collapsed(false)
+	var tabs: TabContainer = ui.workspace_layout.tabs
+	for index: int in tabs.get_tab_count():
+		if tabs.get_tab_title(index) == "Tools & settings": tabs.current_tab = index
+	for frame: int in 3: await process_frame
+	if not check(details_button != null and details_button.is_visible_in_tree() and not ui._details.visible,
+		"ordinary visible Tools & settings Details starts closed"): return
 	key(KEY_W,true)
 	await phase("human pilot holds drive before opening Details",6)
 	check(ui.actor_observation(1).lease_remaining>0 and not host._actor_input_rearm,

@@ -1,0 +1,336 @@
+{
+  "source": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+  "tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "native_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "results": [
+    {
+      "name": "disabled",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_disabled.gd"
+      ],
+      "return_code": 0,
+      "seconds": 0.872,
+      "log_sha256": "f879c0fe396b26e99440ab9a1487c4bbe4f3e950622f6ef395002e4a2fe50407",
+      "log_bytes": 10240,
+      "markers": [
+        {
+          "marker": "M5_SYNTHESIS_DISABLED",
+          "checks": 448,
+          "ok": true,
+          "failures": []
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/synthesis_qualification/reduce_auxiliary.py",
+        "module_sha256": "799ea432c6b85db00e299f0c98d6dee5fa205207264d72a687c78db7e2dd3015",
+        "function": "reduce_disabled",
+        "ok": true,
+        "adverse_controls": 0,
+        "reduction_sha256": "9972763bbc16147ceb1e33ce3cdaff0baa4d63893eb211e0e857ed7e0a4ee377",
+        "seconds": 0.015
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_disabled.gd",
+        "selected_donor_blob": "5a4407a0551353c9b78f12304d96075b37242be4",
+        "executed_blob": "5a4407a0551353c9b78f12304d96075b37242be4",
+        "exact_selected_donor": true
+      },
+      "qualified": true
+    },
+    {
+      "name": "material_eligibility",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_material_eligibility.gd"
+      ],
+      "return_code": 0,
+      "seconds": 0.922,
+      "log_sha256": "a5d46a833e1d717ac565db14fde4d30b0aadb2af4d892c8559173a5f221b3d2a",
+      "log_bytes": 332095,
+      "markers": [
+        {
+          "marker": "M5_MATERIAL_ELIGIBILITY_RESULT",
+          "checks": 598,
+          "ok": true,
+          "failures": []
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/synthesis_qualification/reduce_material_eligibility.py",
+        "module_sha256": "00c084ecc09eab41a3358937a6b692f43340947e8de3866ec4647e4c6704d137",
+        "function": "reduce_material_eligibility",
+        "ok": true,
+        "adverse_controls": 2,
+        "reduction_sha256": "a4464d1839c09bb69be43f14b79693a5a8ad4bf77c67227b6d926bb73218b938",
+        "seconds": 0.234
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_material_eligibility.gd",
+        "selected_donor_blob": "05b235afab9cbb82747b56462a935a5aeafaa5b2",
+        "executed_blob": "05b235afab9cbb82747b56462a935a5aeafaa5b2",
+        "exact_selected_donor": true
+      },
+      "qualified": true
+    },
+    {
+      "name": "destruction_tools",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_destruction_tools.gd"
+      ],
+      "return_code": 0,
+      "seconds": 2.94,
+      "log_sha256": "300e27f6365886417d9729a183d63b1fa7ce6616f2bb65563d5b0cdf95136892",
+      "log_bytes": 7769927,
+      "markers": [
+        {
+          "marker": "M5_RENAISSANCE_TOOLS_RESULT",
+          "checks": 196,
+          "ok": true,
+          "failures": []
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/synthesis_qualification/reduce_destruction_tools.py",
+        "module_sha256": "d7879e3bb528474bf6ab6b4e955d15919b41fccfea675a58838f506162b0358b",
+        "function": "reduce_report",
+        "ok": true,
+        "adverse_controls": 33,
+        "reduction_sha256": "5f3df42cb8b2453953291db1342354516413f1297b27fced6fa58a95101d452f",
+        "seconds": 11.545
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_destruction_tools.gd",
+        "selected_donor_blob": "7d173b2e0c48d2645a143fe78c301793e8df5b48",
+        "executed_blob": "7d173b2e0c48d2645a143fe78c301793e8df5b48",
+        "exact_selected_donor": true
+      },
+      "qualified": true
+    },
+    {
+      "name": "recut_gallery",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_recut_gallery.gd"
+      ],
+      "return_code": 0,
+      "seconds": 1.688,
+      "log_sha256": "32a54055df8233a6c355fe13c9c9c0f9f562be4d1e3ffa7e5cff684305019b0b",
+      "log_bytes": 1208718,
+      "markers": [
+        {
+          "marker": "M5_RENAISSANCE_RECUT_GALLERY_RESULT",
+          "checks": 204,
+          "ok": true,
+          "failures": []
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/synthesis_qualification/reduce_recut_gallery.py",
+        "module_sha256": "0770b7f1bc35e25f90b5841a0993eb1449c12585ded596978aaae425a5d3d860",
+        "function": "reduce_report",
+        "ok": true,
+        "adverse_controls": 11,
+        "reduction_sha256": "2583029acf60c9d7687783920773ec382a407127f5d74a01823e6e2d8f8dd1d0",
+        "seconds": 0.432
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_recut_gallery.gd",
+        "selected_donor_blob": "5db356507bc7e9476b62a56763aa44e55af26dd8",
+        "executed_blob": "5db356507bc7e9476b62a56763aa44e55af26dd8",
+        "exact_selected_donor": true
+      },
+      "qualified": true
+    },
+    {
+      "name": "navigation_retirement",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_navigation_retirement.gd"
+      ],
+      "return_code": 0,
+      "seconds": 3.771,
+      "log_sha256": "541bd57686c31e88024c597e9c840dd494f78de3072c6a7c8e7628507535fef3",
+      "log_bytes": 4355510,
+      "markers": [
+        {
+          "marker": "M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT",
+          "checks": 295,
+          "ok": true,
+          "failures": []
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/synthesis_qualification/reduce_navigation_retirement.py",
+        "module_sha256": "7ac1cc3eb13fb05cb4d475bfdff3c6ed1ffd3b535171d150680d323c3f807b37",
+        "function": "reduce_report",
+        "ok": true,
+        "adverse_controls": 25,
+        "reduction_sha256": "b07d589f1f98de930a77a1a008ff2b102be9caddf27d3ff65ff14de805f5f89b",
+        "seconds": 3.792
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_navigation_retirement.gd",
+        "selected_donor_blob": "2ccdd3ca666a83ea8d0b121821f901a109c68377",
+        "executed_blob": "2ccdd3ca666a83ea8d0b121821f901a109c68377",
+        "exact_selected_donor": true
+      },
+      "qualified": true
+    },
+    {
+      "name": "continuing_mixed",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_continuing_mixed.gd"
+      ],
+      "return_code": 1,
+      "seconds": 1.897,
+      "log_sha256": "874df53d2cc88fa19f0e7ef82ff354bce13743251b0eae2ed5b50c275d36a704",
+      "log_bytes": 3651832,
+      "markers": [
+        {
+          "marker": "M5_RENAISSANCE_MIXED_RESULT",
+          "checks": 1651,
+          "ok": false,
+          "failures": [
+            "cut-after-acknowledged-retirement:unrelated compact resources unchanged by cut"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/synthesis_qualification/reduce_continuing_mixed.py",
+        "module_sha256": "2c02850e3793e16452f9b3474b852b79d5df162cf1ccdaeb9f8be3eeb9b72d22",
+        "function": "reduce_report",
+        "ok": false,
+        "error": "ValueError: Actual continuing mixed specimen failed",
+        "seconds": 0.033
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_continuing_mixed.gd",
+        "selected_donor_blob": "a4e40cb48f8f12a4933676bb90fb52168ba36ba2",
+        "executed_blob": "a4e40cb48f8f12a4933676bb90fb52168ba36ba2",
+        "exact_selected_donor": true
+      },
+      "qualified": false
+    },
+    {
+      "name": "native_contact_support",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_native_contact_support.gd"
+      ],
+      "return_code": 0,
+      "seconds": 4.923,
+      "log_sha256": "5e8b369cc9b0ce837186fc9d5aeaedaf3069a63e7a0c7cee2f3c46059c6a7c69",
+      "log_bytes": 10907034,
+      "markers": [
+        {
+          "marker": "M5_RENAISSANCE_NATIVE_CONTACT",
+          "checks": 20542,
+          "ok": true,
+          "failures": []
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/native_debris/reduce_native_contact_support.py",
+        "module_sha256": "fdbea5a0fa2defa6049c510b2edaf60df4203094d3139014d7dd32e8d5f09fae",
+        "function": "reduce_report",
+        "ok": false,
+        "error": "ValueError: Actual contact counter differs",
+        "seconds": 0.146
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_native_contact_support.gd",
+        "selected_donor_blob": "fee1463e6177f3dd1e9ee9a69fe9d30a20c4c816",
+        "executed_blob": "fee1463e6177f3dd1e9ee9a69fe9d30a20c4c816",
+        "exact_selected_donor": true
+      },
+      "qualified": false
+    },
+    {
+      "name": "cut_geometry_boundaries",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_cut_geometry_boundaries.gd"
+      ],
+      "return_code": 1,
+      "seconds": 0.858,
+      "log_sha256": "067d947d76c602115d6ead08935f8f93a80fe63471747f21e07de319b94aa54c",
+      "log_bytes": 3919127,
+      "markers": [
+        {
+          "marker": "M5_RENAISSANCE_CUT_GEOMETRY_RESULT",
+          "checks": 410,
+          "ok": false,
+          "failures": [
+            "M5-R8-actual-continuing-geometry-boundaries-001:unsupported final-body retirement refuses before debit",
+            "M5-R8-actual-continuing-geometry-boundaries-001:repeated edits and final refusal preserve exact paused frontier"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "independent_reduction": {
+        "module": "tools/objectshard_m5/synthesis_qualification/reduce_cut_geometry_boundaries.py",
+        "module_sha256": "1078e9f4cb212ec975c0b88b39d888bb81a0fd347f0062a1901d9149891d96f7",
+        "function": "reduce_report",
+        "ok": false,
+        "error": "ValueError: Actual continuing-cut boundary campaign failed",
+        "seconds": 0.045
+      },
+      "test_source": {
+        "path": "godot/tests/test_object_shard_m5_cut_geometry_boundaries.gd",
+        "selected_donor_blob": "a0633ae729d25c07b29d670457d2d5ee56b57596",
+        "executed_blob": "a0633ae729d25c07b29d670457d2d5ee56b57596",
+        "exact_selected_donor": true
+      },
+      "qualified": false
+    }
+  ],
+  "qualified_suites": 5,
+  "failed_suites": 3,
+  "qualified_adverse_controls": 71,
+  "scope": "Eight selected original actual-engine fixtures and their unchanged independent reducers/adverse controls. Five qualified, three preserved005-C failures. Execution success alone is not qualification. No original405 or full product acceptance.",
+  "historical_failure_comparison": "All three failing suite outcomes and detailed assertions match authenticated005-C Linux/Windows run47664616450. See m5-historical-engine-failures.json."
+}

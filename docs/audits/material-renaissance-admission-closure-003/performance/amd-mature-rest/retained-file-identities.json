@@ -1,0 +1,62 @@
+{
+  "README.md": {
+    "bytes": 6951,
+    "sha256": "95b6d3442c766467945a25fa8574043b8f1100d0c4f2800bbc67b721bec09aa2"
+  },
+  "REGISTRATION.md": {
+    "bytes": 2839,
+    "sha256": "a33d6fe3ae84cfffd10f61e1d1fc4d6b06a6116e7c5b6cf3546304d25a60cdd6"
+  },
+  "allocation-01.json": {
+    "bytes": 2155,
+    "sha256": "9b22e08449f2f7b7dc14203ad9cb1a52ce1dd05c9967efa62ebd910de4789314"
+  },
+  "controller-controls.log": {
+    "bytes": 2063,
+    "sha256": "ffa23211462aff4f830ae1e7432a55b75a2cd49adff3f6548127c3f37ba243b7"
+  },
+  "download-receipt.json": {
+    "bytes": 88260,
+    "sha256": "4ad4d67fe7faee7b28d7650a9a6a34afde33e1cced14b7d6657a59cb640a9f8b"
+  },
+  "execution-result.json": {
+    "bytes": 976,
+    "sha256": "d0337f549ace84fcccb48867245a9eee3a87861e3819fa9506cdeca73e2ec752"
+  },
+  "independent-review.json": {
+    "bytes": 188572,
+    "sha256": "419fa9cae3aef849a105132164ffc343b24291d738e5a157c1d2edfd2e2b3cc2"
+  },
+  "original-plan.json": {
+    "bytes": 1426,
+    "sha256": "6d31795e4588e354a18e8c5eebae07c308daee7c6227233182eca4fc2d100284"
+  },
+  "original-report.json": {
+    "bytes": 972995,
+    "sha256": "10d7066949948c1dad4fe6c202017f3c686bf454a25edfd9086f628050d4f7d6"
+  },
+  "original-request.json": {
+    "bytes": 177,
+    "sha256": "4c143f5169013690baa9f8cb49ae89d86b80eb82978e9049261cbcf347d95eda"
+  },
+  "provider-policy.json": {
+    "bytes": 280,
+    "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+  },
+  "review_amd_mature_artifact.py": {
+    "bytes": 20634,
+    "sha256": "5fd16759fe56f13e5f5c96eb9ec28b410af138fdfcdaf8ea02960625e4e93e55"
+  },
+  "reviewer-controls.json": {
+    "bytes": 1175,
+    "sha256": "e6d624ffd5a1e43631e49bac16a8a3a4454ca7585d9e6a1004d159fde02298f4"
+  },
+  "source-publication-map.json": {
+    "bytes": 2903,
+    "sha256": "762197dfd7b66b90ba39f39a81980fda86d63172689f0a122660c2f304cf1ada"
+  },
+  "summary.json": {
+    "bytes": 8047,
+    "sha256": "f75314b56a0cb80195d109391551e4340d05b177cfaf288a6a4549e1f87583d0"
+  }
+}

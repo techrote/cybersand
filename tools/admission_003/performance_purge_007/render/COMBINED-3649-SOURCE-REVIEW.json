@@ -1,0 +1,355 @@
+{
+  "schema": "cybersand.007.combined-render-review.v1",
+  "combined_source": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+  "reviewer": "render_simplification specialist",
+  "files": [
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "sha256": "3cda35834a743a62d7548bb8d37b2d1ef56f7c3210d28d2152cf321df293bcd9",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/palette_presentation_cache.gd",
+      "sha256": "a344d8bd084beae907d5e585eea623805259ab9fe5b1a0161fd10ba49de8f629",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/palette_static_region_cache.gd",
+      "sha256": "ef156e17464584a8ad24fb694ac1dd73f154c479a6019726d51474fd7e860cf7",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/palette_material_domain_variant.gd",
+      "sha256": "0ea1c4b3cfaee65b141ab3c969eaa1d9fa3a90f206bccdacb597ba09d9146da8",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/palette_material_domain_certificate.gd",
+      "sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/emission_presentation_reuse.gd",
+      "sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/exact_material_upload.gd",
+      "sha256": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+      "exact_source": "441a659e39fe1fce178c457a6502d6805cf27ecf"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "sha256": "aed8795d3909d13bd0c1138be30d8a37b6778b5bea45e849864b5fb372b924ba",
+      "exact_composition": "006C exact Main + reviewed9-line CPU insertion; no other delta"
+    },
+    {
+      "path": "godot/scripts/vapour_source_certificate.gd",
+      "sha256": "8f868e85e499b1e0dd66cc447b877b5c11651971e40a0f6ae632584d8f58de23",
+      "scanner_and_ownership_exact_source": "a3cc9d7331286bb229c016749a4e048f15685155",
+      "registered_palette_sha256": [
+        "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+        "f5af16183b1c8e3a7639534f52496440f2d80d447c4ea2ee49b04e4dd898816b",
+        "02605ed8c53e9cd38dabe9a11ae3f432d6b1ede45c4ee1e9877db45f450371ee",
+        "594cde86058047c29d5dc0905a7c0545ad8d7d0aba6cef88e91928b7f637369a",
+        "ed331b7a1cbdc7b84d388999c5de005e0952e0a3e1f808bfeedb054107121509"
+      ]
+    }
+  ],
+  "conclusion": "Exact tested union shader/helper bytes; exact selected C production plus only reviewed CPU-copy hunk; parent native scan and all ownership bodies retained; five exact palette registrations correct. Independent original Main full-upload passes with exact-uploadOFF/ON (real C reuse observed), and handoff passes. No hardware performance or Main emission-rendering claim.",
+  "scope": "Independent committed-source composition review. Existing focused shader corpus applies to identical bytes; combined Main lifecycle execution is separate.",
+  "critical_body_proof": [
+    {
+      "function": "apply_vapour_trail",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "60d29dccc542dd0ef76dedd1e67c95d157e10f2d9f4c47203c9dccca6f085640",
+      "exact": true
+    },
+    {
+      "function": "apply_building_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "a9998b43c4962bc65a3cefbfc018fa6a0c3e60ac65eb4a09506651d3a9974b1d",
+      "exact": true
+    },
+    {
+      "function": "apply_exotic_material_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "a7233affa851f62cac4d6b3336b6c9072e7398426ea01714b9fabab85766b99b",
+      "exact": true
+    },
+    {
+      "function": "apply_living_material_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "e24679be56536e1c773ee2a68fca18b755ce26cf7dba94cc3576a5dfa9802f85",
+      "exact": true
+    },
+    {
+      "function": "apply_laboratory_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "e597131570292927abf82e24f349ed2298b754fcb3370218db08dee2df1fa09a",
+      "exact": true
+    },
+    {
+      "function": "apply_megaflora_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "99a9c1ce2bfcf909ca5cc09026aba27fd34f0a22c60c797ffef3b9f4c7c9c97d",
+      "exact": true
+    }
+  ],
+  "independent_options": {
+    "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "defaultOFF; compile define only for ANGLE; literal preprocessing whenOFF",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "defaultOFF; standalone and domain full-image owners share explicit request",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "defaultOFF; source owner request independent of exact upload",
+    "CYBERSAND_PALETTE_RGBA_CACHE": "defaultOFF; selected-history contract only; full-history stays paired and regional reuse refuses",
+    "CYBERSAND_RENDER_PADDED_COPY": "literal preserves byte loop; default selects row operations only for padded rows>=16 bytes",
+    "CYBERSAND_VAPOUR_SEED_SCAN": "literal preserves original scan; selected native helper preserves full source/ownership predicates"
+  },
+  "combined_main_controls": {
+    "scope": "Independent original Main correctness controls; compression may run concurrently; elapsed time is not performance evidence.",
+    "runs": [
+      {
+        "name": "full_upload_literal",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-combined-3649-app",
+          "--script",
+          "res://tests/test_render_full_upload.gd"
+        ],
+        "environment": {
+          "CYBERSAND_SOURCE_REVISION": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+          "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+          "CYBERSAND_FULL_UPLOAD_OUTPUT": "/workspace/library-files/cybersand-007-workspace/render-evidence/combined-3649-main/full_upload_literal.json"
+        },
+        "padded_copy_environment": "unset: selected default",
+        "returncode": 0,
+        "elapsed_sec": 3.7429005860030884,
+        "log_sha256": "c1fc7193cfd795bdfbe84bc8e65fc8ad8f36dc46f2e694254bba1c385a096836",
+        "script_errors": 0,
+        "engine_errors": 0,
+        "tail": [
+          "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+          "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+          "",
+          "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+          "RENDER_FULL_UPLOAD: 265 assertions, 0 failures"
+        ]
+      },
+      {
+        "name": "full_upload_exact",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-combined-3649-app",
+          "--script",
+          "res://tests/test_render_full_upload.gd"
+        ],
+        "environment": {
+          "CYBERSAND_SOURCE_REVISION": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+          "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+          "CYBERSAND_FULL_UPLOAD_OUTPUT": "/workspace/library-files/cybersand-007-workspace/render-evidence/combined-3649-main/full_upload_exact.json"
+        },
+        "padded_copy_environment": "unset: selected default",
+        "returncode": 0,
+        "elapsed_sec": 2.7048231729932013,
+        "log_sha256": "c1fc7193cfd795bdfbe84bc8e65fc8ad8f36dc46f2e694254bba1c385a096836",
+        "script_errors": 0,
+        "engine_errors": 0,
+        "tail": [
+          "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+          "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+          "",
+          "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+          "RENDER_FULL_UPLOAD: 265 assertions, 0 failures"
+        ]
+      },
+      {
+        "name": "handoff",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-combined-3649-app",
+          "--script",
+          "res://tests/test_render_patch_handoff_regression.gd"
+        ],
+        "environment": {
+          "CYBERSAND_SOURCE_REVISION": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+          "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1"
+        },
+        "padded_copy_environment": "unset: selected default",
+        "returncode": 0,
+        "elapsed_sec": 3.571516509000503,
+        "log_sha256": "08263aedb595ff899a3fe56ccdf61b3337c034a5b930b1214bc9b8d008a7a51a",
+        "script_errors": 0,
+        "engine_errors": 0,
+        "tail": [
+          "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+          "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+          "",
+          "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+          "Render patch handoff regression passed"
+        ]
+      }
+    ],
+    "source_identity": {
+      "schema": "cybersand.007.combined-main-specimen.v1",
+      "selected_source": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+      "base_complete_application": "dea8c13bedfd2fc8c58e1303ee634b5aa2b6ef80",
+      "base_stage": "/workspace/library-files/cybersand-007-workspace/parent-cpu-full-app",
+      "changed_godot_files": [
+        {
+          "path": "godot/scripts/emission_presentation_reuse.gd",
+          "sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20"
+        },
+        {
+          "path": "godot/scripts/exact_material_upload.gd",
+          "sha256": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa"
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "sha256": "aed8795d3909d13bd0c1138be30d8a37b6778b5bea45e849864b5fb372b924ba"
+        },
+        {
+          "path": "godot/scripts/palette_material_domain_certificate.gd",
+          "sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b"
+        },
+        {
+          "path": "godot/scripts/palette_material_domain_variant.gd",
+          "sha256": "0ea1c4b3cfaee65b141ab3c969eaa1d9fa3a90f206bccdacb597ba09d9146da8"
+        },
+        {
+          "path": "godot/scripts/palette_presentation_cache.gd",
+          "sha256": "a344d8bd084beae907d5e585eea623805259ab9fe5b1a0161fd10ba49de8f629"
+        },
+        {
+          "path": "godot/scripts/palette_shader_selector.gd",
+          "sha256": "3cda35834a743a62d7548bb8d37b2d1ef56f7c3210d28d2152cf321df293bcd9"
+        },
+        {
+          "path": "godot/scripts/vapour_source_certificate.gd",
+          "sha256": "8f868e85e499b1e0dd66cc447b877b5c11651971e40a0f6ae632584d8f58de23"
+        },
+        {
+          "path": "godot/shaders/material_palette.gdshader",
+          "sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840"
+        },
+        {
+          "path": "godot/tests/probe_graphical_006c_emission_reuse.gd",
+          "sha256": "2d994200e644a62d337b7753dfa0ba65d1856d144aaf4d52a0fa1c54a1b3357c"
+        },
+        {
+          "path": "godot/tests/probe_palette_rgba_cache_007.gd",
+          "sha256": "7661d45e5ad99be179e0eb13c1685b2bb96976d2beb3797f7bdf2dc58d2c70d9"
+        },
+        {
+          "path": "godot/tests/test_exact_material_upload_006c.gd",
+          "sha256": "b23037ebefee55fa13a00526219c2dfc1aa96190b5bfa8c8a1929da7f9fcdc5f"
+        },
+        {
+          "path": "godot/tests/test_selective_render_union_007.gd",
+          "sha256": "4175576187ea18e5bf270a2b4853bd0cfcdfe4e9089c1b308153dffe32ffb3a8"
+        }
+      ],
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "main_sha256": "aed8795d3909d13bd0c1138be30d8a37b6778b5bea45e849864b5fb372b924ba",
+      "scope": "Complete source-staged application for original Main controls; no runtime mutation of parent or delivery stages."
+    },
+    "reports": [
+      {
+        "name": "full_upload_literal",
+        "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/combined-3649-main/full_upload_literal.json",
+        "sha256": "9bf7cf19984eb9a05876240a2a14d77a67edb9a45fc3f4936ecb19d9b26c8533",
+        "original_assertions": 264,
+        "extra_evidence_file_assertion": true,
+        "publication_endpoints": [
+          {
+            "channels": 1,
+            "exact_upload": {
+              "avoided_bytes": 0,
+              "enabled": false,
+              "engine_supported": true,
+              "literal_uploads": 0,
+              "publications": 0,
+              "retained_bytes": 0,
+              "reused_uploads": 0,
+              "scope": "identical full input transfer only; all rendering and completion authority retained",
+              "textures": 0
+            },
+            "emission_proof_supported": false
+          },
+          {
+            "channels": 2,
+            "exact_upload": {
+              "avoided_bytes": 0,
+              "enabled": false,
+              "engine_supported": true,
+              "literal_uploads": 0,
+              "publications": 0,
+              "retained_bytes": 0,
+              "reused_uploads": 0,
+              "scope": "identical full input transfer only; all rendering and completion authority retained",
+              "textures": 0
+            },
+            "emission_proof_supported": false
+          }
+        ]
+      },
+      {
+        "name": "full_upload_exact",
+        "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/combined-3649-main/full_upload_exact.json",
+        "sha256": "ea817eed0d83082a0acc81c48c527f5fac2250172fa570e5ba56845eaae850b7",
+        "original_assertions": 264,
+        "extra_evidence_file_assertion": true,
+        "publication_endpoints": [
+          {
+            "channels": 1,
+            "exact_upload": {
+              "avoided_bytes": 8388608,
+              "enabled": true,
+              "engine_supported": true,
+              "literal_uploads": 12,
+              "publications": 14,
+              "retained_bytes": 8388608,
+              "reused_uploads": 2,
+              "scope": "identical full input transfer only; all rendering and completion authority retained",
+              "textures": 2
+            },
+            "emission_proof_supported": false
+          },
+          {
+            "channels": 2,
+            "exact_upload": {
+              "avoided_bytes": 16777216,
+              "enabled": true,
+              "engine_supported": true,
+              "literal_uploads": 12,
+              "publications": 14,
+              "retained_bytes": 16777216,
+              "reused_uploads": 2,
+              "scope": "identical full input transfer only; all rendering and completion authority retained",
+              "textures": 2
+            },
+            "emission_proof_supported": false
+          }
+        ]
+      }
+    ]
+  }
+}

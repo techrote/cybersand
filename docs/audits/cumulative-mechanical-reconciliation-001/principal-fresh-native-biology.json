@@ -1,0 +1,18 @@
+{
+  "schema": "cybersand.cmr001.principal-independent-biology.v1",
+  "source": "289a9da23663783ce0017e4fc0a414ce17b17867",
+  "status": "FAIL",
+  "complete": true,
+  "experiment_completed": true,
+  "checks": 24901,
+  "failures": [
+    "severed old crown retires while supported native roots remain"
+  ],
+  "archive": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/principal-fresh-native-biology.zip",
+  "archive_sha256": "e5f2a06d65a2cae8e68b3530711b0cece62dc0bafca2a964cae95e0bceff4d37",
+  "archive_bytes": 385910,
+  "fresh_native_build_source": "6a21e6276a58725e108f93ba3768777f4208bd15",
+  "native_runtime_sha256": "751a18c83adbe208d066dcbacb123fb7c77a2e5d5cd7a6dfec002b7cdb686aec",
+  "disposition": "Draft/HOLD",
+  "qualification": "The complete strict original fixture independently reproduced one crown-retirement failure with natural exit1. Separate impulse recovery does not erase the failure. Original8192 growth, later rest and original runtime/source custody are preserved in the capsule."
+}

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ordinary-material-tail",
+    "status": "failed",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Fresh original AMD EPYC7763 again exceeds1.10:512x512/four-worker p99 ratio1.11289273209581, identical work and no epoch wrap. Separate95%median gate passes with minimum retention0.9696320210333581. Historical failure remains.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/ordinary-material-performance.json",
+      "docs/audits/material-renaissance-admission-closure-003/ordinary-material-tail-investigation.md",
+      "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/ordinary/independent-ordinary-review.json"
+    ]
+  },
+  {
+    "id": "independent-linux-exact-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Actual final-source80 normal native processes independently establish40 source/60 worker comparisons,2700 literal/27400 trace pairs;32 ASan/UBSan processes establish16 source/16 worker comparisons,864 literal/2688 trace pairs. Build-only populations are not executed populations.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/exact/independent-full-review.json",
+      "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/exact/independent-sanitized-review.json"
+    ]
+  },
+  {
+    "id": "independent-msvc-native-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Fresh actual Windows MSVC19.44 execution independently reauthenticated:19 native regressions and32 quick processes;16 source/16 worker comparisons,864 literal/2688 trace pairs. Gallery/scale were built only in this job.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/msvc/independent-native-qualification.json",
+      "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/msvc/independent-exact-review.json",
+      "docs/audits/material-renaissance-admission-closure-003/performance/final-source-581865/native-comparison/independent-bundle-review.json"
+    ]
+  },
+  {
+    "id": "original-largest-candidate-single-worker",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Fresh original-cost AMD EPYC7763 final candidate completes8192x1024 forest32768 ticks with812661 botanical cells in549.076617470 native seconds at one worker, within unchanged600. Complete historical-control timing is separate.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/costs-15702412719-independent-review.json"
+    ]
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/maturity-15700394171-independent-review.json"
+    ],
+    "id": "original-early-cut-rest-precondition",
+    "reason": "Fresh unchanged control and final candidate one/four-worker executables refuse the original tick-8192 precondition. The separate cut before tick 8550 cannot replace it without owner adjudication.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "failed"
+  },
+  {
+    "id": "amd-mature-rest-coverage",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Separately preregistered renewal first eligible allocation is AMD EPYC7763. All16 original49152-tick ABBA processes complete at1/2/4/6 workers with cut32768, unchanged600-native/1800-wall bounds and identical work. One-worker active/rest ratios3.3302105711/3.6970352940; no ordinary-tail inference.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/performance/amd-mature-rest/summary.json",
+      "docs/audits/material-renaissance-admission-closure-003/performance/amd-mature-rest/independent-review.json",
+      "docs/audits/material-renaissance-admission-closure-003/performance/amd-mature-rest/REGISTRATION.md"
+    ]
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/monumental-15700529049-independent-review.json"
+    ],
+    "id": "renewed-monumental-native-preservation",
+    "reason": "Fresh final source preserves all four woody 32768-tick specimens and complete 8192x1024/16384-tick Megatransect: ten native processes, 84+21 exact image/tuple/CYPS pairs and 24+7 complete non-timing censuses.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/residency-15701101501-independent-review.json"
+    ],
+    "id": "renewed-native-world-residency",
+    "reason": "Fresh final source completes all 112 original World lifetimes and eight natural processes, actual one/four workers, exact physical state and all native retirement observations; process RSS and retained free allocator capacity remain separate.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  {
+    "id": "source-bound-desktop-runtime-custody",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed",
+    "reason": "Both actual final-source producer ZIPs were independently downloaded, matched against their original GitHub SHA-256 and byte size, completely inventoried, and reread through the frozen source's native candidate and ELF/PE validators. Both immutable manifests bind tree ded21457c3c6dbdee19a1c0c52032825272bafb5, primary run 47066389080 attempt 1, identical 128 native and 2,926 execution-input ledgers. Windows DLL: aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40, 7,030,272 bytes. Linux SO: 2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56, 5,770,104 bytes. The original requirement is build custody; application execution and retained LFS publication remain separate requirements.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/runtime-producer-cross-review.json",
+      "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15700096071",
+      "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15698704683"
+    ]
+  },
+  {
+    "id": "final-runtime-lfs-publication",
+    "status": "incomplete",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Final LFS publication has not executed. Original-cost and largest matched-control jobs failed; independent fresh AMD ordinary p99 remains above1.10. The unchanged publication stage independently refuses the real tail artifact. A fresh four-path checkout still records inherited b7c79f07 runtime provenance, distinct from newly built581865 candidates.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/runtime-publication.json",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/publication-tail-guard-581865.json",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-1113.json"
+    ]
+  },
+  {
+    "id": "documentation-and-provenance",
+    "status": "passed",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Recovered seven-file correction is integrated and qualified at exact581865. The source artifact records unchanged documentation/link/historical-integrity/retained-checker executions with pinned companion identity. Candidate runtime custody is verified separately; this does not claim LFS publication.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/documentation-correction.md",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/final-source-integrated/review.json",
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/documentation-reread.json"
+    ]
+  },
+  {
+    "id": "standard-draft-suppressed-pr-gates",
+    "status": "skipped",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Principal remains Draft/HOLD. Draft-suppressed standard PR work supplies no execution pass; actual manual source-bound jobs are recorded individually. Ready promotion is not authorized.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/pull/876",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-1113.json"
+    ]
+  },
+  {
+    "id": "pre-reset-unpublished-raw-custody",
+    "status": "invalid",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Original pre-reset unpublished raw-custody gap remains invalid. Fresh observations do not recreate unavailable bytes; the complete historical record remains beneath this finding.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json"
+    ]
+  },
+  {
+    "id": "exact-live-wave-save-continuation",
+    "status": "unsupported",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Save Setup/Reopen reconstructs authored starting state and supported recorded edits. Exact live mature-World and live Wave continuation remain outside the supported contract.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/cumulative-native-compatibility.md",
+      "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json"
+    ]
+  },
+  {
+    "id": "cumulative-wasm-runtime-execution",
+    "status": "unsupported",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "No cumulative material WASM runtime has executed. Native compilation and five Node picker controls do not establish browser runtime compatibility.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/cumulative-native-compatibility.md",
+      "docs/audits/material-renaissance-admission-closure-003/native-compatibility/web-picker-controls/receipt.json"
+    ]
+  },
+  {
+    "id": "physical-owner-windows-acceptance",
+    "status": "incomplete",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "No physical owner acceptance has been received. Hosted execution is separate from Windows11/Ryzen5600X/TITANRTX/1920x1080 owner evaluation.",
+    "evidence": [
+      "https://github.com/techrote/cybersand/pull/876",
+      "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json"
+    ]
+  },
+  {
+    "id": "independent-desktop-application-byte-review",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed",
+    "reason": "Both actual final-source Linux and Windows application producer chains completed. This independent observer downloaded and rehashed all six original build/current/legacy ZIPs and all 1,055 members, then ran the unchanged frozen 581865 validators for identical 128 native and 2,926 execution inputs, all 23 scenes, complete 198-slot presentation, exact 40 current/26 extended/20 original graphical frames per platform, mature rest/cutting/live editing and authored reopening. All original import/application natural-exit receipts passed under unchanged watchdogs. The six original ZIPs are retained in lossless ordered parts with full provider custody and part/archive inventories. These byte reviews do not establish the separately required delivered-archive consumer passes, LFS publication or physical owner acceptance.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/independent-delivery-review/final-581865/desktop-producer-cross-review.json",
+      "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15706041043",
+      "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15709856133"
+    ]
+  },
+  {
+    "id": "independent-intel-tail-causal-byte-review",
+    "status": "passed",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Fresh byte review of the exact three historical Intel archives: all1,827 members,192 original processes and24,576 intervals independently reread with the unchanged original reader and exact producer-attempt identities. Actual historical source6571/observer4b442 remains explicit; zero new native execution and no AMD or final-source timing transfer.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/qualification/historical-causal-reread/reread.json",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/historical-causal-reread/raw-custody.json",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/historical-causal-reread/current-api-metadata.json"
+    ]
+  },
+  {
+    "id": "restored-c9-unselected-evidence-custody",
+    "status": "passed",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "Fresh independent Git/archive custody review authenticates seven original Git blobs and all95 raw members of the recovered c9 experiment. Its original source/publication remains unchanged and unselected. Zero new native execution; this does not repair the separately invalid pre-reset unpublished custody gap.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/qualification/restored-c9-byte-review.json",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/review_historical_c9.py"
+    ]
+  },
+  {
+    "id": "final-largest-amd-candidate-window-completion",
+    "status": "incomplete",
+    "required_for_hosted_admission": false,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "All eight fresh original matched-largest candidate windows completed, but the actual host was Intel Xeon6975P-C. This does not renew the separate eight-window AMD population. Fresh original-cost AMD candidate windows at one/two/four workers pass independently and retain their distinct scope.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/largest-15707154768-mixed-independent-review.json",
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/costs-15702412719-independent-review.json"
+    ]
+  },
+  {
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/science/final-source/largest-15704111536-independent-review.json"
+    ],
+    "id": "largest-forest-literal-state-and-supported-restore",
+    "reason": "Actual final source and unchanged botanical control complete all32768 ticks, thirteen dense checkpoints/twenty-six literal pairs, complete work/census equality and supported Restore plus64 continuation ticks. Distinct original3600-wall functional bound preserved; no original600-native timed qualification claimed.",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  {
+    "id": "independent-sealed-owner-archive-byte-review",
+    "status": "incomplete",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "The final full engineering archive is assembled with authenticated producer identity, while both original Windows archive consumers remain running. The approved distinct read-only observer awaits their successful actual receipts and will reread the entire original archive and both frozen consumer contracts.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-1113.json",
+      "docs/audits/material-renaissance-admission-closure-003/owner-evaluator.md"
+    ]
+  },
+  {
+    "id": "frozen-publication-source-contract",
+    "status": "incomplete",
+    "required_for_hosted_admission": true,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "reason": "The reviewed raw-before-canonical source correction is integrated and exact-source controls pass. Both full archive consumers remain running; complete modified publication-consumer replay against the actual final archive has not yet completed. Original failure and source attribution remain preserved.",
+    "evidence": [
+      "docs/audits/material-renaissance-admission-closure-003/publication-source-contract.md",
+      "docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-1113.json"
+    ]
+  }
+]

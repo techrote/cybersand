@@ -1,0 +1,39 @@
+{
+  "boat_boundaries": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/fff78be83af3/product/tools/objectshard_m5/synthesis_qualification/reduce_boat_boundaries.py",
+      "/workspace/scratch/fff78be83af3/runtime-evidence/qualification-q-linux-summary/baseline010-application-controls/mechanical-boat-boundaries/mechanical-boat-boundaries.log",
+      "--output",
+      "/workspace/scratch/fff78be83af3/runtime-evidence/reader-boundary-repair/hosted-q-boat-reduction.json"
+    ],
+    "reducer_sha256": "17c7d4a5cf5e0e3eb30af1571cf3f21c0ea49e012dcf7eac52b00832f298ea81",
+    "reduction": {
+      "acknowledged_retirements": 4,
+      "actual_source_quantity": 25704000,
+      "actual_wet_quantity": 204,
+      "adverse_controls_rejected": 26,
+      "empty_mask_pressure_schema_refusals": 2,
+      "engine_checks": 174,
+      "mechanical_cases": 3,
+      "mechanical_operations": 12,
+      "native_only_lease_cases": 1,
+      "ok": true,
+      "paired_continuation_ticks": 4,
+      "pressure_ticks_after_refusal": 2,
+      "schema": "cybersand.mechanical-boat-boundaries.reduction.v2",
+      "scope": "shared mechanical resource isolation and paired native/reservoir custody; prescribed native boat, not free Rapier voyage or full M5 qualification"
+    },
+    "returncode": 0
+  },
+  "native_sha256": "f5b48c64f5c4758446f6a588281ccca5436142f5b484e78ae52a7e542783753a",
+  "original_execution_zip_sha256": "a60de11b3b2627f8e8985ce6d4f1f2b97b2ee57f09818081ed768e1b79a2cff6",
+  "scope": "Re-reduction of preserved actual Q Linux observations; original Q reports remain FAIL; no new engine execution claimed.",
+  "source": "f41e27a0725d1a10a8c6f4ef4c9cdcb4a67904a5",
+  "vehicle_native_admission": {
+    "engine_checks": 60,
+    "new_validation_passed": true,
+    "original_process_returncode": 0,
+    "stored_receipt_sha256": "304364f92701b7c607951176db50f5bf422f9a1e752369514ffa5085e1c6659f"
+  }
+}

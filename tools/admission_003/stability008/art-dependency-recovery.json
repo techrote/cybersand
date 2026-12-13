@@ -1,0 +1,51 @@
+{
+  "schema": "cybersand008.art-dependency-recovery.v1",
+  "recorded_utc": "2026-12-11T18:50:00Z",
+  "original_source": "d8a1166528af8d2e60119610e529b0301ea69909",
+  "original_run": 48845359205,
+  "original_windows_job": 150197176668,
+  "original_overall_result": "FAIL",
+  "application_steps": {
+    "Import and execute fresh user-data Workbench tests": "SUCCESS",
+    "Execute fresh collaborative native and displayed owner-control gates": "SUCCESS"
+  },
+  "failed_step": "Package exact source with retained Windows runtime",
+  "error": "HTTP 404 fetching legacy Microsoft Visual-C-Runtime-2015-2022-License-1.docx; Microsoft runtime licence download failed",
+  "original_extracted_launcher_result": "SKIPPED",
+  "original_windows_evidence": {
+    "artifact_id": 16557566559,
+    "bytes": 12531604,
+    "sha256": "1d99e2f0214bac7a049e7760d168bd6abb61a170ad6bc12160abb24453f731a8"
+  },
+  "original_linux_result": "PASS",
+  "retained_windows_native_markers": {
+    "native_batch_checks": 148,
+    "native_batch_failures": 0,
+    "undo_checks": 260,
+    "undo_failures": 0,
+    "headless_collaborative_cases_passed": 9,
+    "displayed_collaborative_cases_passed": 9
+  },
+  "correction": {
+    "path": ".github/workflows/art-session-logging.yml",
+    "sha256": "6beb0b08c0a53ff7b0c72e4ac808452da88704db7b234cc842a36d8a64d08ae4",
+    "only_yaml_delta": "/jobs/windows/steps/9/run",
+    "existing_helper": "tools/pubpres_final/prepare_windows_dependencies.ps1",
+    "helper_sha256": "ef53a43ea5a4f9fe13c41ab58118f25e7025ee85b9f501beb11696a0ae33fe18",
+    "effect": "Replace duplicate external dependency downloads with already authenticated retained licence captures and original signed-runtime staging guard. Original test, build, zip, installed smoke, module, source and timeout gates are unchanged."
+  },
+  "dispatch_change": "Update the exact Art workflow SHA pin to the independently reviewed corrected bytes; identity check remains required.",
+  "source_qualification": "Fresh selected-native qualification and full original Art populations required for successor. No historical reuse or retroactive PASS.",
+  "local_dispatch_publication_controls": {
+    "tests": 48,
+    "failures": 0
+  },
+  "owner_evaluator": {
+    "application": "5418b00bc9a997278a8f2eae5934d9c41676f2ca",
+    "artifact": 16551429328,
+    "disposition": "Unchanged qualified primary evaluator; no duplicate owner product required."
+  },
+  "owner_physical_acceptance": false,
+  "merge_authorized": false,
+  "disposition": "Draft/HOLD"
+}

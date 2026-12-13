@@ -1,0 +1,181 @@
+{
+  "actual_observer_local_commit": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+  "actual_site_ledgers": {
+    "candidate-w1": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+    "candidate-w4": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+    "control-w1": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+    "control-w4": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274"
+  },
+  "all_flora_to_nonflora_boundary_transitions": 59,
+  "all_four_site_ledgers_identical": true,
+  "all_nonflora_to_flora_boundary_transitions": 2064,
+  "complete_internal_birth_or_retirement_event_ledger": false,
+  "control_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "erased_sites": 2670,
+  "final_endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+  "final_erased_site_materials": [
+    {
+      "material": 0,
+      "name": "Empty",
+      "sites": 269
+    },
+    {
+      "material": 7,
+      "name": "Wood",
+      "sites": 28
+    },
+    {
+      "material": 14,
+      "name": "Dust",
+      "sites": 368
+    },
+    {
+      "material": 167,
+      "name": "BroadOak",
+      "sites": 190
+    },
+    {
+      "material": 168,
+      "name": "SpireTree",
+      "sites": 121
+    },
+    {
+      "material": 169,
+      "name": "BlueConifer",
+      "sites": 111
+    },
+    {
+      "material": 170,
+      "name": "DrywoodTree",
+      "sites": 167
+    },
+    {
+      "material": 171,
+      "name": "MangroveTree",
+      "sites": 157
+    },
+    {
+      "material": 172,
+      "name": "LatticeTree",
+      "sites": 78
+    },
+    {
+      "material": 173,
+      "name": "MeadowGrass",
+      "sites": 1181
+    }
+  ],
+  "final_flora_sites": 2005,
+  "first_material_transition_tick": 32768,
+  "historical_observation_replaced": false,
+  "last_material_transition_tick": 33072,
+  "material_header_bytes_identical_between_native_sources": true,
+  "material_header_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+  "new_native_execution": false,
+  "pairs": [
+    {
+      "after": 14,
+      "after_name": "Dust",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 1129
+    },
+    {
+      "after": 167,
+      "after_name": "BroadOak",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 189
+    },
+    {
+      "after": 168,
+      "after_name": "SpireTree",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 121
+    },
+    {
+      "after": 169,
+      "after_name": "BlueConifer",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 142
+    },
+    {
+      "after": 170,
+      "after_name": "DrywoodTree",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 167
+    },
+    {
+      "after": 171,
+      "after_name": "MangroveTree",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 178
+    },
+    {
+      "after": 172,
+      "after_name": "LatticeTree",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 85
+    },
+    {
+      "after": 173,
+      "after_name": "MeadowGrass",
+      "before": 0,
+      "before_name": "Empty",
+      "transitions": 1175
+    },
+    {
+      "after": 0,
+      "after_name": "Empty",
+      "before": 14,
+      "before_name": "Dust",
+      "transitions": 785
+    },
+    {
+      "after": 167,
+      "after_name": "BroadOak",
+      "before": 14,
+      "before_name": "Dust",
+      "transitions": 1
+    },
+    {
+      "after": 173,
+      "after_name": "MeadowGrass",
+      "before": 14,
+      "before_name": "Dust",
+      "transitions": 6
+    },
+    {
+      "after": 14,
+      "after_name": "Dust",
+      "before": 169,
+      "before_name": "BlueConifer",
+      "transitions": 31
+    },
+    {
+      "after": 7,
+      "after_name": "Wood",
+      "before": 171,
+      "before_name": "MangroveTree",
+      "transitions": 21
+    },
+    {
+      "after": 7,
+      "after_name": "Wood",
+      "before": 172,
+      "before_name": "LatticeTree",
+      "transitions": 7
+    }
+  ],
+  "performance_claimed": false,
+  "schema": "cybersand.material-closure-003.erased-site-material-transition-census.v1",
+  "scoped_to_original_erased_sites_only": true,
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "sub_tick_transitions_may_be_unobserved": true,
+  "total_observed_material_transitions": 4037
+}

@@ -1,0 +1,46 @@
+{
+  "accepted": {
+    "begin_tick": {
+      "sha256": "722d21d97bcdf383681f2bc21a2d95386ad24cf179bf15072a4cdc020fb0cd7a",
+      "bytes": 5133
+    },
+    "finish_tick": {
+      "sha256": "6957e90ea974a297d32a6ad634089b8b627b459582ccdc938dd20581e9cbae46",
+      "bytes": 1704
+    },
+    "gather_active_cores": {
+      "sha256": "76d472c6c947ebc400b2c3b491b618cf05ef5f9b3af74e4a37d1ae562234084d",
+      "bytes": 3453
+    },
+    "tick_phased": {
+      "sha256": "e79fa42b1dc195c9798f40eee7c490f18c50f82fa376b22595f66400bc6865c6",
+      "bytes": 3084
+    },
+    "tick": {
+      "sha256": "8cf0a4a1899ea7ff27ec95cdfddde0438ac726c84b584f9fc1a4d365b1f72995",
+      "bytes": 1648
+    }
+  },
+  "predecessor": {
+    "begin_tick": {
+      "sha256": "722d21d97bcdf383681f2bc21a2d95386ad24cf179bf15072a4cdc020fb0cd7a",
+      "bytes": 5133
+    },
+    "finish_tick": {
+      "sha256": "6957e90ea974a297d32a6ad634089b8b627b459582ccdc938dd20581e9cbae46",
+      "bytes": 1704
+    },
+    "gather_active_cores": {
+      "sha256": "76d472c6c947ebc400b2c3b491b618cf05ef5f9b3af74e4a37d1ae562234084d",
+      "bytes": 3453
+    },
+    "tick_phased": {
+      "sha256": "e79fa42b1dc195c9798f40eee7c490f18c50f82fa376b22595f66400bc6865c6",
+      "bytes": 3084
+    },
+    "tick": {
+      "sha256": "8cf0a4a1899ea7ff27ec95cdfddde0438ac726c84b584f9fc1a4d365b1f72995",
+      "bytes": 1648
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schema": "cybersand.material-closure.delivery-controls.v1",
+  "observed_utc": "2026-12-03T07:39:24.413490+00:00",
+  "base_source": "ba8df97caebeb1701ebdbc3814bbdfb201f3eeec",
+  "execution_inputs": {
+    "tools/material_convergence/publication.py": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+    "tools/material_convergence/test_archive_source_inputs.py": "876a82d0690adb2cddb3741b057624c180fc99a33a4af271a0e80b161a868071",
+    "tools/material_convergence/delivery_review.py": "ad19d19cf0cd10af31c6e558f389d60f4989da7195b423d0bf4279e282f671e1",
+    "tools/material_convergence/test_delivery_review.py": "69a51b003ddf0f6c34083c0fbf9d923b8610a4e73ca97472b4a20f705b6520e4",
+    "docs/reference/retrieval-corpus.json": "d4de76d81f2eaf00963ff31b9caed9ebe528859b5ae7a5061a313674a4bb4fc5"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "cpu_affinity": [
+    3,
+    4
+  ],
+  "apparatus_tests": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/material_convergence",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "............................................................\n----------------------------------------------------------------------\nRan 60 tests in 1.288s\n\nOK\n",
+    "tests": 60,
+    "scope": "48 retained +6 production canonical-ledger +6 synthetic full-consumer join controls. No Windows/native application execution."
+  },
+  "documentation_corrected": {
+    "status": "passed",
+    "documents": 242,
+    "navigation_link_documents": 8,
+    "canonical_claims": 403,
+    "local_links": 5244,
+    "heading_anchors": 850,
+    "questions": 33,
+    "errors": [],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "documentation_original_negative": {
+    "status": "failed",
+    "documents": 240,
+    "navigation_link_documents": 8,
+    "canonical_claims": 401,
+    "local_links": 5235,
+    "heading_anchors": 850,
+    "questions": 33,
+    "errors": [
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/megaflora/performance-002/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/megaflora/performance-002/additional-observations.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/cross-programme/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/process-residency/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/intake/a569-amd-cost/README.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-convergence-002/intake/early-rest/README.md"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "initial_missing_companion_context": {
+    "status": "failed",
+    "documents": 242,
+    "navigation_link_documents": 8,
+    "canonical_claims": 403,
+    "local_links": 5244,
+    "heading_anchors": 850,
+    "questions": 33,
+    "errors": [
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "companion": {
+    "source": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "scope": "Exact pinned expected-fact files required by documentation workflow; no companion tools executed",
+    "files": [
+      {
+        "path": "SOURCE-PROVENANCE.json",
+        "bytes": 74804,
+        "sha256": "49b86e67fa7b753f7e0904923a66192aed0348c280a46ef6750c0392e193f30d"
+      },
+      {
+        "path": "docs/WEB_THREADING.md",
+        "bytes": 540,
+        "sha256": "85b13f5d943ad6017fa4fa264bf8f9a54c9d49f80e40697a770d0524a3b9cd34"
+      },
+      {
+        "path": "docs/LOCAL_DEVELOPMENT.md",
+        "bytes": 6224,
+        "sha256": "fafc00052588507c63380fbe312b875345699a5a145a4135ea81de461d0ab95d"
+      },
+      {
+        "path": "tools/dev.py",
+        "bytes": 10390,
+        "sha256": "e9aaee35d135012f24b030acccb25d76f0e38893c58ff019138880f73f50f8ea"
+      },
+      {
+        "path": "validation/browser-results.json",
+        "bytes": 5978,
+        "sha256": "de154dd896b78384069be360c0f9424efa2ade182e6729eca6a242fcf9839839"
+      }
+    ]
+  },
+  "historical_m11": {
+    "status": "passed",
+    "scope": "historical M11 integrity; no current runtime acceptance",
+    "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+    "records_checked": 18,
+    "source_hashes_checked": 28,
+    "compare_working_tree": false,
+    "working_tree_differences": [],
+    "errors": []
+  },
+  "repository_prepublication_failure": {
+    "status": "failed",
+    "scope": "current source/documentation and artifact identity",
+    "documentation": {
+      "status": "failed",
+      "documents": 242,
+      "navigation_link_documents": 8,
+      "canonical_claims": 403,
+      "local_links": 5244,
+      "heading_anchors": 850,
+      "questions": 33,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    },
+    "materialized_runtime_files": [],
+    "unmaterialized_runtime_files": [
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+      "godot/tools/gentek_reciprocal",
+      "godot/tools/gentek_reciprocal.exe"
+    ],
+    "errors": [
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/material_audition_adapter.inc",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/material_lab_inspection.inc",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_retained_setup.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/liquid_policy_catalogue.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_appearance.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_audition.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_capabilities.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/prepared_setup_identity.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/pressure_setup_capacity.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/water_normalization.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world.cpp",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+      "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_wave.inc",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/material_audition_adapter.inc",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/material_lab_inspection.inc",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_retained_setup.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/liquid_policy_catalogue.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_appearance.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_audition.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_capabilities.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/prepared_setup_identity.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/pressure_setup_capacity.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/water_normalization.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world.cpp",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+      "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_wave.inc",
+      "Workbench native definition admission pin differs from current source",
+      "SWARM linux: requires rebuild for changed native definition inputs",
+      "SWARM windows: requires rebuild for changed native definition inputs"
+    ],
+    "limitations": [
+      "Identity is not execution evidence; read the dated runtime acceptance report",
+      "Retained vendor binaries and platform execution have separate dated provenance",
+      "Historical M11 integrity is checked separately by check_m11_consistency.py"
+    ]
+  },
+  "retrieval": {
+    "before": {
+      "questions": 33,
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7348,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    "after": {
+      "questions": 33,
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7348,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    "all_canonical_ranks_equal": true,
+    "before_output_sha256": "a82a710fceab206cd37dedcfd411a8645d1f72cf7797eaf1702dc9f9ce9d2860",
+    "after_output_sha256": "cecb25ac6598cb5a6cc4961f32fdc9cbf630083efcc72a2e68e45c3bdf748465"
+  },
+  "proposal_custody": {
+    "schema": "cybersand.material-closure.delivery-patch-custody.v1",
+    "base_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "documentation_donor": "ba8df97caebeb1701ebdbc3814bbdfb201f3eeec",
+    "source_contract_donor": "cb6359aaee99c458739925828d6a98c021cb5169",
+    "proposal_path": "docs/audits/material-renaissance-convergence-002/cloud-delivery-review/publication-source-identity-successor.patch",
+    "helper_ast_matches_reviewed_proposal": true,
+    "remaining_module_ast_unchanged": true,
+    "replaced_predicates": 1,
+    "production_publication_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+    "reviewed_helper_sha256": "b88f3e925b1e357a8f44a9d36ce5d216b743fdda3756a96ce192847e2ca0f607"
+  },
+  "new_native_execution": false,
+  "new_windows_execution": false,
+  "runtime_publication_performed": false
+}

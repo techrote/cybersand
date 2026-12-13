@@ -1,0 +1,369 @@
+{
+  "schema": "workbench-production-002-installed-creative-gallery-review-v1",
+  "source": {
+    "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+  },
+  "campaign": {
+    "run_id": 47023753750,
+    "run_attempt": 1,
+    "job_id": 143992634486,
+    "job_key": "extracted-windows",
+    "job_conclusion": "success",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47023753750/job/143992634486"
+  },
+  "original_artifact": {
+    "id": 15685756288,
+    "bytes": 37032685,
+    "sha256": "c5c2e8acac2a1f81cc3c46afc9e9040d1b860f95377f4c65dab071b263fbae4b",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47023753750/artifacts/15685756288"
+  },
+  "review_scope": "Direct inspection of actual original hosted reader JSON and ten original PNG frame records decoded from completed job log. Semantic comparisons below use those original records. This is not a new local archive-byte/hash replay or new application execution; separately acquired originals are replayed by the read-only audit.",
+  "reports": [
+    {
+      "platform": "windows",
+      "graphical": false,
+      "status": "passed",
+      "case_count": 32,
+      "checks": 4505,
+      "artifact_count": 319,
+      "summary_sha256": "03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa",
+      "source": {
+        "clean": true,
+        "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "inventory_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8",
+        "kind": "extracted-package",
+        "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+      },
+      "runtime": {
+        "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        "version": "4.7.stable.official.5b4e0cb0f"
+      }
+    },
+    {
+      "platform": "windows",
+      "graphical": true,
+      "status": "passed",
+      "case_count": 11,
+      "checks": 1834,
+      "artifact_count": 57,
+      "summary_sha256": "f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116",
+      "source": {
+        "clean": true,
+        "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "inventory_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8",
+        "kind": "extracted-package",
+        "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+      },
+      "runtime": {
+        "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        "version": "4.7.stable.official.5b4e0cb0f"
+      }
+    }
+  ],
+  "native_specimens": {
+    "relay_nine": [
+      {
+        "mode": "rapid",
+        "changed": 3840,
+        "checked": 3840,
+        "materials_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+        "verified_stage_readbacks": 3,
+        "undo": 3,
+        "redo": 3,
+        "construction_control_activations": 2,
+        "physical_pointer_events": false,
+        "model_requests": 0
+      },
+      {
+        "mode": "guided",
+        "changed": 3840,
+        "checked": 3840,
+        "materials_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+        "verified_stage_readbacks": 3,
+        "undo": 3,
+        "redo": 3,
+        "construction_control_activations": 2,
+        "physical_pointer_events": false,
+        "model_requests": 0
+      },
+      {
+        "mode": "structured",
+        "changed": 3840,
+        "checked": 3840,
+        "materials_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+        "verified_stage_readbacks": 3,
+        "undo": 3,
+        "redo": 3,
+        "construction_control_activations": 3,
+        "physical_pointer_events": false,
+        "model_requests": 0
+      }
+    ],
+    "relay_count_scope": "Shipped widget signals after common proposal/context setup; no human timing or minimum-click claim.",
+    "terraced_arcology": {
+      "changed_by_stage": [
+        2184,
+        1247,
+        640
+      ],
+      "evidence_kind": "actual shipped control signals, native capture, native admissions and per-stage readback; no model inference",
+      "id": "revised_arcology",
+      "material_sha256": "896a66d1bca2c4216504358d01aa80fe88734858ec0bb137a59dfda13021f91e",
+      "menu_label": "Terraced arcology study",
+      "model_requests": 0,
+      "protected_regions_checked": 1,
+      "region": [
+        512,
+        0,
+        192,
+        160
+      ],
+      "stage_ids": [
+        "terraces",
+        "supports",
+        "crown"
+      ],
+      "total_acknowledged_changed": 4071,
+      "verified_frame_caption": "Art window repositioned to the right to expose verified native geometry, then restored; camera, authorization region and native source unchanged.",
+      "verified_receipts": 3
+    },
+    "architecture": [
+      {
+        "recipe": "pier-gallery",
+        "changed_cells": [
+          624,
+          928,
+          934
+        ],
+        "construction_approvals": 3,
+        "contact_cells": [
+          0,
+          24,
+          24
+        ],
+        "native_result_sha256": "6a375dd0f77a7e5ee32d89c9312004b9e6851f6b8503927ffd7ed68a69161b1e",
+        "model_requests": 0
+      },
+      {
+        "recipe": "twin-pier-span",
+        "changed_cells": [
+          624,
+          624,
+          928,
+          928,
+          1877
+        ],
+        "construction_approvals": 5,
+        "contact_cells": [
+          0,
+          0,
+          24,
+          24,
+          48
+        ],
+        "native_result_sha256": "137c393cc329b7369218051944ea3a91598cd8582a886e516fc48a7e508312bc",
+        "model_requests": 0
+      },
+      {
+        "recipe": "native-next-part-gallery",
+        "changed_cells": [
+          838
+        ],
+        "construction_approvals": 1,
+        "contact_cells": [
+          4
+        ],
+        "native_result_sha256": "8220405679f527c6bdb1100b176d539470e474a0d8b7d6baa6563c9deb29791e",
+        "model_requests": 0
+      }
+    ],
+    "architecture_approval_policy": "each_stage",
+    "architecture_report_sha256": "ad0df3615ec72d4f1e4dcf88861355decd50eb616e000642cbeed0dfa53cebc4",
+    "context_authority": {
+      "checks": 54,
+      "failures": 0,
+      "model_requests": 0
+    }
+  },
+  "gallery": {
+    "component_receipts_sha256": {
+      "creative-displayed/summary.json": "f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116",
+      "creative-headless/summary.json": "03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa",
+      "ergonomics/qualification.json": "d1125f310f68c1c4291c2248bcd6d3dfca286c8df97fe824c6eeb3d3472e321f",
+      "persistence/qualification.json": "2c23be3b2639038b148cc5ebee3529894b7d4a5abe0e05cbe046cd160bed3221"
+    },
+    "cumulative_receipt_sha256": "1cc9f30f7b0698e17de95bb3fdec83e49d5d811bb1d0456e746937a47a3e3c4e",
+    "frame_count": 10,
+    "frames": [
+      {
+        "bytes": 112844,
+        "caption": "Ordinary material and camera controls. A still image does not certify a gesture or material edit.",
+        "file": "professional-workspace/workspace-after-normal.png",
+        "height": 900,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "02e7220b691330d359fc42a3b38a08a6aaf00b8647167ce5f95115cba7216241",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Classic Workbench",
+        "width": 1440
+      },
+      {
+        "bytes": 95320,
+        "caption": "The presentation preset exposes the existing creative controls; it grants no construction permission.",
+        "file": "professional-workspace/workspace-professional-creative.png",
+        "height": 900,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "ec4bfc0425ec63cb6c432482b7b1592938f66aa4bf162970192d934f46c56fc1",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Creative workspace",
+        "width": 1440
+      },
+      {
+        "bytes": 123868,
+        "caption": "The 1920-pixel-wide layout from the actual graphical fixture.",
+        "file": "professional-workspace/workspace-professional-architecture-1920.png",
+        "height": 1080,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "95f2a81102cdf234f9cad358443e99439e9050ade63db8342e20885ddc1f38eb",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Architecture workspace",
+        "width": 1920
+      },
+      {
+        "bytes": 56250,
+        "caption": "The actual Ctrl+K Workbench palette. Available commands belong to the ordinary application.",
+        "file": "commands/command-palette.png",
+        "height": 440,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "d6bd656565396cea059dd25b3b97b30b8c8283668d33aa02d2e9799cdb094214",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Command palette",
+        "width": 680
+      },
+      {
+        "bytes": 41710,
+        "caption": "The separate-process preference reopen at 130% text scale and a 1280 by 720 window.",
+        "file": "preferences-reopen/workspace-preferences-reopen.png",
+        "height": 720,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "a89fb57246cd429b0a5e215d8087a59bd8c555dc71e84c8de8206e77db4ba705",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Restored text scale",
+        "width": 1280
+      },
+      {
+        "bytes": 137649,
+        "caption": "The finite-plan preview before its separately approved native construction.",
+        "case": "test_art_workflow_extension",
+        "file": "test_art_workflow_extension/05-art-menu-arcology-review.png",
+        "height": 800,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "01ed4969cfb90d1874ac20795bdc6cc409f4cc798698c74bf4a0f4ac5b4fca4d",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Staged Art review",
+        "width": 1280
+      },
+      {
+        "bytes": 148148,
+        "caption": "The displayed result accompanies the original native readback receipt; appearance alone is not verification.",
+        "case": "test_art_workflow_extension",
+        "file": "test_art_workflow_extension/06-art-menu-arcology-verified.png",
+        "height": 800,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "646393a55bea0cd7cad069621be41cc363cb28e05392c9ed63d66558b11963ef",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Verified arcology",
+        "width": 1280
+      },
+      {
+        "bytes": 152685,
+        "caption": "The five-stage twin-pier crossing after individual stage approvals. Construction does not prove structural strength.",
+        "case": "test_architecture_assembly_workflow",
+        "file": "test_architecture_assembly_workflow/05-native-twin-bearing-span.png",
+        "height": 780,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "0713fd389e496789b36ea859ed3291a5865b18626f23ee4455d25ae978f32567",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Multipart Architecture",
+        "width": 1160
+      },
+      {
+        "bytes": 137290,
+        "caption": "Recoverable local geometry remains subject to fresh context, preview and construction admission.",
+        "case": "test_art_workflow_extension",
+        "file": "test_art_workflow_extension/04-art-notebook-compact.png",
+        "height": 800,
+        "lane": "creative-displayed",
+        "mime": "image/png",
+        "sha256": "97155c30bcdcf0c2a018d4cdad0d14dc4f87623c825ba12e009a269d289f322a",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Geometry notebook",
+        "width": 1280
+      },
+      {
+        "bytes": 106631,
+        "caption": "The actual 960-pixel-wide layout. Physical display scaling and human usability remain owner observations.",
+        "file": "professional-workspace/workspace-professional-architecture-960.png",
+        "height": 640,
+        "lane": "ergonomics",
+        "mime": "image/png",
+        "sha256": "5b0b7cf4c2900542cda7e8749a4da5172c40eb86e7408ee687d19771f45b5f22",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "title": "Compact Architecture layout",
+        "width": 960
+      }
+    ],
+    "generated_images": false,
+    "original_png_bytes": 1112395,
+    "physical_owner_acceptance": false,
+    "platform": "windows",
+    "schema": "workbench-production-002-actual-gallery-v1",
+    "scope": "independent-extracted",
+    "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "reviewed_frames": 10,
+    "review_findings": [
+      "Classic shows ordinary material selection, brush radius, native history, Save start/Load start and camera controls.",
+      "Ctrl+K popup exposes camera/navigation commands and keyboard guidance.",
+      "Creative and Architecture presets preserve ordinary controls; 1920x1080 and 960x640 views are actual output.",
+      "The separate-process 130% text-scale reopen retains a visible top-level camera/workspace/command strip.",
+      "Finite-plan review shows region/material/protection bounds, 120-second duration and explicit approval/cancel.",
+      "Verified arcology distinguishes captured context count 1449 from acknowledged native changes 4071.",
+      "Twin-pier result identifies stage 5/5 and 1877 final-stage changes, with continuation and native Undo/Redo.",
+      "Notebook visibly retains fresh-preview reuse, geometry-only/no previous approval wording and the 24-entry bound."
+    ]
+  },
+  "limitations": [
+    "Static frames do not independently prove gestures, native material results, physical display scaling or human usability.",
+    "Native construction/readback does not establish structural strength or actor traversability.",
+    "Selected specimens make no model request; separate registered transport tests use local mock facilities. No paid or live external inference is claimed.",
+    "Archive transport, full inventory/source/runtime/VC comparison and raw launcher/cwd/teardown receipts remain separately attributed to their original executed gates and read-only audit.",
+    "Physical owner acceptance remains pending."
+  ]
+}

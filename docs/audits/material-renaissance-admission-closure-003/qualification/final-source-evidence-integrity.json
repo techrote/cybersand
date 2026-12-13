@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand.material-closure.final-source-evidence-integrity.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "implementation_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "reviewed_evidence_local_head": "c51b464d74bda30d82f2ed8e327b39cf0b4739f3",
+  "reviewed_evidence_tree": "07cce7b4bde9699df895ef6131abfdc12109efaf",
+  "frozen_input_ledger_sha256": "4cb44e6db43d96c4a95bd84c9ff26c37462e4c7275641b4b1bbf36a4a61d99aa",
+  "checks": {
+    "native_inputs": {
+      "count": 128,
+      "all_exact_git_blob_modes_equal": true
+    },
+    "execution_inputs": {
+      "count": 2926,
+      "all_exact_git_blob_modes_equal": true
+    }
+  },
+  "changed_committed_paths": 631,
+  "all_changed_paths_are_audit_evidence": true,
+  "final_register_sha256": "720a591afdfc25639c4c19fd870eac8f3458b78454b8d4ead7993633e2badd4c",
+  "historical_register_sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd",
+  "bound_blocker_evidence_files": 25,
+  "all_bound_blocker_file_sizes_and_hashes_equal": true,
+  "principal_native_and_application_inputs_changed": false,
+  "runtime_publication_claimed": false,
+  "scope": "Compare every declared frozen input by exact committed Git blob and mode. The audit branch is not a new executed source or a runtime publication.",
+  "review_provenance_file_identities_rechecked": [
+    {
+      "role": "snapshots",
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/principal-snapshot-final.json"
+    },
+    {
+      "role": "findings",
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/reviewed-findings-final.json"
+    },
+    {
+      "role": "descriptors",
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/blocker-review-descriptors.json"
+    },
+    {
+      "role": "review_builder",
+      "path": "docs/audits/material-renaissance-admission-closure-003/qualification/build_review_register.py"
+    }
+  ],
+  "all_review_provenance_file_sizes_and_hashes_equal": true,
+  "distinct_bound_evidence_and_provenance_files": 28
+}

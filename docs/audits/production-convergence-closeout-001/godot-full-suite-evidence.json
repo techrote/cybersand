@@ -1,0 +1,106 @@
+{
+  "schema": "production-convergence-hosted-godot-evidence-v1",
+  "source_commit": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+  "accepted_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "workflow": {
+    "name": "GDExtension build and current Godot regression",
+    "id": 46521557117,
+    "attempt": 1,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46521557117",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:54:14Z",
+    "completed_observed_at": "2026-11-30T22:27:23Z"
+  },
+  "jobs": {
+    "total": 79,
+    "succeeded": 77,
+    "failed": 0,
+    "conditional_skips": [
+      {
+        "name": "ready validation scope",
+        "id": 142211390696
+      },
+      {
+        "name": "physical-actor-stress",
+        "id": 142211391653
+      }
+    ]
+  },
+  "linux": {
+    "unique_cases": 565,
+    "shards": 36,
+    "coverage_job": 142230513070,
+    "runtime": {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "13e581b165f2d476b52b3a01b526fb4fb0c361cd3b5def0f0ea57ee60a661cc8",
+      "readback_job": 142217489002,
+      "readback": "4LY003_INDEPENDENT_READBACK after_external_Godot_exit PASS"
+    },
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "windows": {
+    "unique_cases": 533,
+    "shards": 34,
+    "hash_verified_logs": 567,
+    "coverage_job": 142228144478,
+    "runtime": {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "816ef1f0226a0013309d1edc23ee99624ee4ce501a5acbea2653ccf93b952f13",
+      "readback_job": 142214132022,
+      "readback": "PUBPRES_MEMBER_PRESENTATION_RESULT, 569 checks, failures empty, matching source_revision"
+    },
+    "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+  },
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "artifacts": [
+    {
+      "id": 15430745690,
+      "name": "physical-timing-46521557117-1",
+      "sha256": "2d2d445c46bbe3b21f6578beca69287524d3e4b2d4fb15e42f62175f33b1e462",
+      "size_bytes": 4322,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46521557117/artifacts/15430745690"
+    },
+    {
+      "id": 15430740663,
+      "name": "linux-coverage-46521557117-1",
+      "sha256": "0a607868fb5a61f4e902a915ecafa400b4a24fbf58cb2f55a29905cd5dc17961",
+      "size_bytes": 85350,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46521557117/artifacts/15430740663"
+    },
+    {
+      "id": 15430541402,
+      "name": "windows-coverage-46521557117-1",
+      "sha256": "591b6213248fb08b1c83b0c80b616bd1cd20f6ffc02766454aaf4c62c60df97c",
+      "size_bytes": 86771,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46521557117/artifacts/15430541402"
+    },
+    {
+      "id": 15429050858,
+      "name": "linux-runtime-46521557117-1",
+      "sha256": "273b4fe32530b6137a79224ffa6ade735841bef0cbf9167269b196b49489a6d2",
+      "size_bytes": 22406378,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46521557117/artifacts/15429050858"
+    },
+    {
+      "id": 15427202630,
+      "name": "native-candidate-windows-46521557117-1",
+      "sha256": "e2b5dba59da64758bb758f96a4da853f0d55c72132265ffe39229546880989a3",
+      "size_bytes": 2489621,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46521557117/artifacts/15427202630"
+    },
+    {
+      "id": 15426993921,
+      "name": "art-final-graphical-46521557117-1",
+      "sha256": "727eee0c03edf75c932972dda002993417dd4e6d530d8ceaad731da385c85cba",
+      "size_bytes": 3094910,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46521557117/artifacts/15426993921"
+    }
+  ],
+  "scope_notes": [
+    "Both source-matched development native builds, all registered platform shards, independent coverage aggregation, Workbench graphical smoke and retained timing history passed.",
+    "These development artifacts are not relabelled as published runtimes. Dedicated runtime publication has separate source/run/artifact custody.",
+    "Draft-only ready validation and physical-actor-stress gates were conditionally skipped. This record does not establish owner physical acceptance, the requested comparative graphical performance campaign, or application retained-memory qualification."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "build_sha256": "91cf89ecdc1644cb31467a7d2cd6e13f179f6fef7d6a7d5e0af26722ce0085cf",
+  "files_sha256": {
+    "material_renaissance002_artistic_tests.log": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+    "material_renaissance002_artistic_tests.receipt.json": "3546e289ae0d11198b61ae9175d3216d4a6f6c04c88b797712e7375f40378453",
+    "material_renaissance002_living_tests.log": "a54b0cfeca9a9b7cd1db79334d8c537dfde4749ae961443678734b79a8bfe6c1",
+    "material_renaissance002_living_tests.receipt.json": "e0587f41f7a592b386094358b9b0519d59ed7bb6e6ccd33591ba8969ffe192e9",
+    "test_material_renaissance_exotic.log": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+    "test_material_renaissance_exotic.receipt.json": "f348f4238f76aaa31e76414ecd8c173ffafa5dc651ea3c34ece24f51a1b65d74",
+    "test_material_renaissance_living.log": "bdfbc686d5c9a65736901dca6c1b1708a51c78604781373c99864e28e9918bd8",
+    "test_material_renaissance_living.receipt.json": "77ac06fcd089a7b00634a30d739f5aefe5d71403e3d8f48f5ad8b9b5c0ed05b1",
+    "test_material_renaissance_persistence.log": "8892cfbb90fdeb600ec920a4567865d89a437eebf91c422f3ed5dc684f6860b3",
+    "test_material_renaissance_persistence.receipt.json": "a8109f7e75b8110e9f937cc4c99df4fe5943dbbde781619d997a871ccd6f0438",
+    "test_material_renaissance_quality.log": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+    "test_material_renaissance_quality.receipt.json": "bd1dbd4659bfd885ba358776f41435475cc1dd774cc1a133489ce460973e2364"
+  },
+  "platform": "linux",
+  "platform_detail": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "schema": "cybersand.material-renaissance.native-execution",
+  "source_commit": "240d56ff07b2a0a57d237ce60183d6eb2123a212",
+  "source_tree": "193004bf3d52f4fab8237d6fb718a2ef54b825ea",
+  "status": "passed",
+  "tests": [
+    {
+      "binary_sha256": "5b96a80d2578e142352838e897dc7976221ba8595f16639049d988e341febd80",
+      "command": [
+        "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-native/test_material_renaissance_quality"
+      ],
+      "elapsed_seconds": 6.486768566999672,
+      "exit_code": 0,
+      "log_sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+      "name": "test_material_renaissance_quality",
+      "process_id": 29,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "9468c761166883c90c53f631f39852ff638474712d15c2f2ff7bd123ebe43a00",
+      "command": [
+        "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-native/test_material_renaissance_exotic"
+      ],
+      "elapsed_seconds": 12.474197683999591,
+      "exit_code": 0,
+      "log_sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+      "name": "test_material_renaissance_exotic",
+      "process_id": 34,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "4f13435247217a66fe119db3e54179141e541995a33e0c51e11f32d62c270d3c",
+      "command": [
+        "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-native/test_material_renaissance_living"
+      ],
+      "elapsed_seconds": 8.077776391000953,
+      "exit_code": 0,
+      "log_sha256": "bdfbc686d5c9a65736901dca6c1b1708a51c78604781373c99864e28e9918bd8",
+      "name": "test_material_renaissance_living",
+      "process_id": 155,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "884805af726ebd41ead3f79313be6be0f6305c6a37c1ffb97067430c6516135d",
+      "command": [
+        "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-native/test_material_renaissance_persistence"
+      ],
+      "elapsed_seconds": 6.133722874001251,
+      "exit_code": 0,
+      "log_sha256": "8892cfbb90fdeb600ec920a4567865d89a437eebf91c422f3ed5dc684f6860b3",
+      "name": "test_material_renaissance_persistence",
+      "process_id": 172,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "d49e93f59c57b14a36a1e6e11677403f6e1da4e3b9756343c15b52fa064d05b5",
+      "command": [
+        "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-native/material_renaissance002_artistic_tests"
+      ],
+      "elapsed_seconds": 14.21646650600087,
+      "exit_code": 0,
+      "log_sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+      "name": "material_renaissance002_artistic_tests",
+      "process_id": 197,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "363e1b8de2ad777b763c35d80fd46b3cfc167a4576706b8fc2b50fb4dd1e37ac",
+      "command": [
+        "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-native/material_renaissance002_living_tests"
+      ],
+      "elapsed_seconds": 8.604656030000115,
+      "exit_code": 0,
+      "log_sha256": "a54b0cfeca9a9b7cd1db79334d8c537dfde4749ae961443678734b79a8bfe6c1",
+      "name": "material_renaissance002_living_tests",
+      "process_id": 218,
+      "status": "passed",
+      "timeout_seconds": 1200
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "application": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15709856133/zip",
+    "created_at": "2026-12-03T10:35:49Z",
+    "digest": "sha256:51188a2b086bb7454d6991c05cea1e163c2ba1ee99bfd461c4a8a54f885153c9",
+    "expired": false,
+    "expires_at": "2027-03-03T08:25:30Z",
+    "id": 15709856133,
+    "name": "megaflora-performance-001-windows-application-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "size_in_bytes": 41806179,
+    "updated_at": "2026-12-03T10:35:49Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15709856133",
+    "workflow_run": {
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_repository_id": 1350077435,
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "id": 47066389080,
+      "repository_id": 1350077435
+    }
+  },
+  "legacy": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701445683/zip",
+    "created_at": "2026-12-03T08:43:27Z",
+    "digest": "sha256:9d6cd92bb80800638e7e6128bda67db3f7b7f80fa25a6cb019703ed8c9e4b297",
+    "expired": false,
+    "expires_at": "2027-03-03T08:25:30Z",
+    "id": 15701445683,
+    "name": "megaflora-performance-001-windows-legacy-botanical-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "size_in_bytes": 9633055,
+    "updated_at": "2026-12-03T08:43:27Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701445683",
+    "workflow_run": {
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_repository_id": 1350077435,
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "id": 47066389080,
+      "repository_id": 1350077435
+    }
+  },
+  "runtime": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683/zip",
+    "created_at": "2026-12-03T08:32:32Z",
+    "digest": "sha256:df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+    "expired": false,
+    "expires_at": "2027-03-03T08:25:30Z",
+    "id": 15698704683,
+    "name": "megaflora-performance-001-windows-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "size_in_bytes": 11431491,
+    "updated_at": "2026-12-03T08:32:32Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683",
+    "workflow_run": {
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_repository_id": 1350077435,
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "id": 47066389080,
+      "repository_id": 1350077435
+    }
+  }
+}

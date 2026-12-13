@@ -1,0 +1,757 @@
+{
+  "schema": "cybersand.cumulative-admission.original-application-readback-map.v1",
+  "planning_source": "df837758478a3d713f5f9f126149bb77f584d17f",
+  "original_run": 47269697940,
+  "original_attempt": 1,
+  "original_source": "289a9da23663783ce0017e4fc0a414ce17b17867",
+  "original_failure_register_sha256": "6971f62fb9b6ce40bdb9b3f81c0af335c0206de9b688db8a4b6658726d8fac9f",
+  "plan_sha256": "2a8d6127212058a5fe3a6edb611ce35d91b353422195b3664877b04a6bddfb31",
+  "platform_populations": {
+    "linux": {
+      "case_count": 679,
+      "shard_count": 43,
+      "execution_seconds": 16800,
+      "job_minutes": 360
+    },
+    "windows": {
+      "case_count": 647,
+      "shard_count": 41,
+      "execution_seconds": 16800,
+      "job_minutes": 360
+    }
+  },
+  "required_readback": [
+    "Reauthenticate actual final campaign source, attempt and exact native/backend/engine identities.",
+    "Download original execution-plan artifact and refresh assignments if final planning changes.",
+    "Read original case logs and timings; assertions followed by abnormal exit remain failure.",
+    "Windows restart families require independent actual engine PID/creation/image observations and fresh producer/reopen processes.",
+    "Retain original1200s Megaflora timeouts and all historical scientific requirements.",
+    "Historical103jobs:41success,57failed regression shards,2failed rollups,3skipped;33Linux cache-only is distinct from10Linux concrete fixture failures."
+  ],
+  "families": [
+    {
+      "case_name": "test_art_local_close",
+      "fixture": "godot/tests/test_art_local_close.gd",
+      "owner": "B",
+      "reviewable_checkpoint": "b700555391e79ebb864ca0fb2b92ca19f4796f5c",
+      "first_cause_classification": "Application/fixture boundary",
+      "selected_correction": "Use actual persistent toolbar ancestor; absent optional audit directory is empty. Preserve request retirement and native actions.",
+      "original_observations": [
+        {
+          "job_id": 144831395030,
+          "job_name": "full-godot / windows regression shard 36",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:23:04.0413105Z test_art_local_close failed; elapsed=11.186s; exit=0; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-36\\test_art_local_close.log; snapshot=None"
+        },
+        {
+          "job_id": 144831466870,
+          "job_name": "full-godot / linux regression shard 30",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:14:58.4336723Z test_art_local_close failed; elapsed=8.000s; exit=0; log=build/godot-regressions/shard-30/test_art_local_close.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 30",
+          "shard_index": 30,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 2,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-30/test_art_local_close.log",
+          "timing_case_key": "test_art_local_close",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 36",
+          "shard_index": 36,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 4,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-36/test_art_local_close.log",
+          "timing_case_key": "test_art_local_close",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_batch_lab_ui",
+      "fixture": "godot/tests/test_batch_lab_ui.gd",
+      "owner": "B",
+      "reviewable_checkpoint": "7ded9b2672f1d697818bb78fc45c25bf0082faa4",
+      "first_cause_classification": "Application implementation",
+      "selected_correction": "Defer expensive final tile preview until queued/active capture leases retire; original15s capture/90s owner limits and final preview remain.",
+      "original_observations": [
+        {
+          "job_id": 144831396238,
+          "job_name": "full-godot / windows regression shard 39",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:26:20.4495222Z test_batch_lab_ui failed; elapsed=46.675s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-39\\test_batch_lab_ui.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 32",
+          "shard_index": 32,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 5,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-32/test_batch_lab_ui.log",
+          "timing_case_key": "test_batch_lab_ui",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 39",
+          "shard_index": 39,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 6,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-39/test_batch_lab_ui.log",
+          "timing_case_key": "test_batch_lab_ui",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_material_lab_ui",
+      "fixture": "godot/tests/test_material_lab_ui.gd",
+      "owner": "B/C",
+      "reviewable_checkpoint": "b700555391e79ebb864ca0fb2b92ca19f4796f5c",
+      "first_cause_classification": "Qualification apparatus and explicit scope",
+      "selected_correction": "Current toolbar/palette identity plus exact reviewed shader-source transitions. Full source-checkout Lab234checks passed; compiler authoring explicitly unavailable in portable scope.",
+      "original_observations": [
+        {
+          "job_id": 144831391477,
+          "job_name": "full-godot / windows regression shard 2",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:10:52.9174065Z test_material_lab_ui failed; elapsed=664.468s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-2\\test_material_lab_ui.log; snapshot=None"
+        },
+        {
+          "job_id": 144831463777,
+          "job_name": "full-godot / linux regression shard 2",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:02:43.5558039Z test_material_lab_ui failed; elapsed=171.539s; exit=1; log=build/godot-regressions/shard-2/test_material_lab_ui.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 2",
+          "shard_index": 2,
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "position_in_shard": 0,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-2/test_material_lab_ui.log",
+          "timing_case_key": "test_material_lab_ui",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 2",
+          "shard_index": 2,
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "position_in_shard": 0,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-2/test_material_lab_ui.log",
+          "timing_case_key": "test_material_lab_ui",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_megaflora002_app",
+      "fixture": "godot/tests/test_megaflora002_app.gd",
+      "owner": "A",
+      "reviewable_checkpoint": "",
+      "first_cause_classification": "Unresolved censored runtime observation",
+      "selected_correction": "Retain original13scene HEADLESS fixture and1200s watchdog. Separate graphical supplement cannot close original Windows headless timeout.",
+      "original_observations": [
+        {
+          "job_id": 144831391342,
+          "job_name": "full-godot / windows regression shard 12",
+          "original_outcome": "timeout",
+          "original_case_receipt": "2026-12-04T05:27:21.8285301Z test_megaflora002_app timeout; elapsed=1200.000s; exit=None; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-12\\test_megaflora002_app.log; snapshot=test_megaflora002_app.timeout-diagnostics.txt"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 7",
+          "shard_index": 7,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 0,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-7/test_megaflora002_app.log",
+          "timing_case_key": "test_megaflora002_app",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 12",
+          "shard_index": 12,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 4,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-12/test_megaflora002_app.log",
+          "timing_case_key": "test_megaflora002_app",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_megaflora_performance_app",
+      "fixture": "godot/tests/test_megaflora_performance_app.gd",
+      "owner": "A",
+      "reviewable_checkpoint": "",
+      "first_cause_classification": "Unresolved censored runtime observation",
+      "selected_correction": "Retain original32768growth/rest/damage/recovery/final-rest graphical sequence and1200s. Both local shader arms still timeout despite recovery and no observed failed assertions.",
+      "original_observations": [
+        {
+          "job_id": 144831394829,
+          "job_name": "full-godot / windows regression shard 31",
+          "original_outcome": "timeout",
+          "original_case_receipt": "2026-12-04T05:40:39.1527256Z test_megaflora_performance_app timeout; elapsed=1200.207s; exit=None; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-31\\test_megaflora_performance_app.log; snapshot=test_megaflora_performance_app.timeout-diagnostics.txt"
+        },
+        {
+          "job_id": 144831466858,
+          "job_name": "full-godot / linux regression shard 28",
+          "original_outcome": "timeout",
+          "original_case_receipt": "2026-12-04T05:35:27.0134932Z test_megaflora_performance_app timeout; elapsed=1200.001s; exit=None; log=build/godot-regressions/shard-28/test_megaflora_performance_app.log; snapshot=test_megaflora_performance_app.timeout-diagnostics.txt"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 28",
+          "shard_index": 28,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 8,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-28/test_megaflora_performance_app.log",
+          "timing_case_key": "test_megaflora_performance_app",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 31",
+          "shard_index": 31,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 9,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-31/test_megaflora_performance_app.log",
+          "timing_case_key": "test_megaflora_performance_app",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_paint_editor_workbench",
+      "fixture": "godot/tests/test_paint_editor_workbench.gd",
+      "owner": "B",
+      "reviewable_checkpoint": "b700555391e79ebb864ca0fb2b92ca19f4796f5c",
+      "first_cause_classification": "Qualification apparatus",
+      "selected_correction": "Select exact current catalogue identities via authoritative native/palette map; retain painting and expanded catalogue coverage.",
+      "original_observations": [
+        {
+          "job_id": 144831394847,
+          "job_name": "full-godot / windows regression shard 34",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:22:18.3146674Z test_paint_editor_workbench failed; elapsed=7.132s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-34\\test_paint_editor_workbench.log; snapshot=None"
+        },
+        {
+          "job_id": 144831466870,
+          "job_name": "full-godot / linux regression shard 30",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:15:49.8232323Z test_paint_editor_workbench failed; elapsed=7.739s; exit=1; log=build/godot-regressions/shard-30/test_paint_editor_workbench.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 30",
+          "shard_index": 30,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 9,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-30/test_paint_editor_workbench.log",
+          "timing_case_key": "test_paint_editor_workbench",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 34",
+          "shard_index": 34,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 10,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-34/test_paint_editor_workbench.log",
+          "timing_case_key": "test_paint_editor_workbench",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_physical_actor_session",
+      "fixture": "godot/tests/test_physical_actor_session.gd",
+      "owner": "Root",
+      "reviewable_checkpoint": "4608a8b9",
+      "first_cause_classification": "Application ownership implementation",
+      "selected_correction": "Faulted input retirement must not require an unavailable fresh completed physical step. Keep quarantine and ownership refusal.",
+      "original_observations": [
+        {
+          "job_id": 144831393460,
+          "job_name": "full-godot / windows regression shard 27",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:19:29.7907173Z test_physical_actor_session failed; elapsed=1.023s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-27\\test_physical_actor_session.log; snapshot=None"
+        },
+        {
+          "job_id": 144831466870,
+          "job_name": "full-godot / linux regression shard 30",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:15:50.7106818Z test_physical_actor_session failed; elapsed=0.921s; exit=1; log=build/godot-regressions/shard-30/test_physical_actor_session.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 30",
+          "shard_index": 30,
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "position_in_shard": 10,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-30/test_physical_actor_session.log",
+          "timing_case_key": "test_physical_actor_session",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 27",
+          "shard_index": 27,
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "position_in_shard": 13,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-27/test_physical_actor_session.log",
+          "timing_case_key": "test_physical_actor_session",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_physical_flight_lab",
+      "fixture": "godot/tests/test_physical_flight_lab.gd",
+      "owner": "Root",
+      "reviewable_checkpoint": "4608a8b9",
+      "first_cause_classification": "Application construction-state implementation",
+      "selected_correction": "Publish authored awake state once at new actor/reference construction; backend initial sleep cache is not a completed owner observation.",
+      "original_observations": [
+        {
+          "job_id": 144831395030,
+          "job_name": "full-godot / windows regression shard 36",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:23:44.3686100Z test_physical_flight_lab failed; elapsed=4.456s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-36\\test_physical_flight_lab.log; snapshot=None"
+        },
+        {
+          "job_id": 144831467083,
+          "job_name": "full-godot / linux regression shard 35",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:20:03.3494614Z test_physical_flight_lab failed; elapsed=5.121s; exit=1; log=build/godot-regressions/shard-35/test_physical_flight_lab.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 35",
+          "shard_index": 35,
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "position_in_shard": 11,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-35/test_physical_flight_lab.log",
+          "timing_case_key": "test_physical_flight_lab",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 36",
+          "shard_index": 36,
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "position_in_shard": 13,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-36/test_physical_flight_lab.log",
+          "timing_case_key": "test_physical_flight_lab",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_rapier_manual_step",
+      "fixture": "godot/tests/test_rapier_manual_step.gd",
+      "owner": "Root",
+      "reviewable_checkpoint": "4608a8b9",
+      "first_cause_classification": "Application construction-state implementation",
+      "selected_correction": "Same new-body awake publication, retaining exactly-one-step semantic time and gravity predicates.",
+      "original_observations": [
+        {
+          "job_id": 144831391422,
+          "job_name": "full-godot / windows regression shard 17",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:12:36.5264547Z test_rapier_manual_step failed; elapsed=3.161s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-17\\test_rapier_manual_step.log; snapshot=None"
+        },
+        {
+          "job_id": 144831463839,
+          "job_name": "full-godot / linux regression shard 13",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:07:41.5946597Z test_rapier_manual_step failed; elapsed=3.079s; exit=1; log=build/godot-regressions/shard-13/test_rapier_manual_step.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 13",
+          "shard_index": 13,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 10,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-13/test_rapier_manual_step.log",
+          "timing_case_key": "test_rapier_manual_step",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 17",
+          "shard_index": 17,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 12,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-17/test_rapier_manual_step.log",
+          "timing_case_key": "test_rapier_manual_step",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_workbench_canvas_reopen",
+      "fixture": "godot/tests/test_workbench_canvas_reopen.gd",
+      "owner": "B",
+      "reviewable_checkpoint": "9fad996cec1b8b9dbb9b1ff78c74cc781efd4688",
+      "first_cause_classification": "Windows process custody apparatus",
+      "selected_correction": "Independently observe one exact direct Godot engine child under retained console wrapper with image and creation-time fence. Actual Windows producer/reopen closure remains mandatory.",
+      "original_observations": [
+        {
+          "job_id": 144831395054,
+          "job_name": "full-godot / windows regression shard 37",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:28:50.3195407Z test_workbench_canvas_reopen failed; elapsed=12.219s; exit=0; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-37\\test_workbench_canvas_reopen.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 38",
+          "shard_index": 38,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 15,
+          "ordered_restart_family": [
+            "test_workbench_canvas",
+            "test_workbench_canvas_reopen"
+          ],
+          "log_path": "build/godot-regressions/shard-38/test_workbench_canvas_reopen.log",
+          "timing_case_key": "test_workbench_canvas_reopen",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 37",
+          "shard_index": 37,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 15,
+          "ordered_restart_family": [
+            "test_workbench_canvas",
+            "test_workbench_canvas_reopen"
+          ],
+          "log_path": "build/godot-regressions/windows-37/test_workbench_canvas_reopen.log",
+          "timing_case_key": "test_workbench_canvas_reopen",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_workbench_desktop_interest",
+      "fixture": "godot/tests/test_workbench_desktop_interest.gd",
+      "owner": "Root",
+      "reviewable_checkpoint": "4608a8b9",
+      "first_cause_classification": "Qualification apparatus",
+      "selected_correction": "Retain falling on near needle and actual distant passive barrel; observe powered Scooper hover command before pause cancels it. No actuator law change.",
+      "original_observations": [
+        {
+          "job_id": 144831391335,
+          "job_name": "full-godot / windows regression shard 8",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:06:07.0659186Z test_workbench_desktop_interest failed; elapsed=9.058s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-8\\test_workbench_desktop_interest.log; snapshot=None"
+        },
+        {
+          "job_id": 144831463810,
+          "job_name": "full-godot / linux regression shard 4",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:02:29.4655208Z test_workbench_desktop_interest failed; elapsed=7.033s; exit=1; log=build/godot-regressions/shard-4/test_workbench_desktop_interest.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 4",
+          "shard_index": 4,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 7,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-4/test_workbench_desktop_interest.log",
+          "timing_case_key": "test_workbench_desktop_interest",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 8",
+          "shard_index": 8,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 11,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-8/test_workbench_desktop_interest.log",
+          "timing_case_key": "test_workbench_desktop_interest",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_workbench_maintenance_preferences_restart_reopen",
+      "fixture": "godot/tests/test_workbench_maintenance_preferences_restart_reopen.gd",
+      "owner": "B",
+      "reviewable_checkpoint": "9fad996cec1b8b9dbb9b1ff78c74cc781efd4688",
+      "first_cause_classification": "Windows process custody apparatus",
+      "selected_correction": "Same independent exact engine child PID custody with distinct fresh profile producer/reopen processes; no fixture self-report shortcut.",
+      "original_observations": [
+        {
+          "job_id": 144831396132,
+          "job_name": "full-godot / windows regression shard 38",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:27:16.5224188Z test_workbench_maintenance_preferences_restart_reopen failed; elapsed=11.080s; exit=0; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-38\\test_workbench_maintenance_preferences_restart_reopen.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 39",
+          "shard_index": 39,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 15,
+          "ordered_restart_family": [
+            "test_workbench_maintenance_preferences_restart",
+            "test_workbench_maintenance_preferences_restart_reopen"
+          ],
+          "log_path": "build/godot-regressions/shard-39/test_workbench_maintenance_preferences_restart_reopen.log",
+          "timing_case_key": "test_workbench_maintenance_preferences_restart_reopen",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 38",
+          "shard_index": 38,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 15,
+          "ordered_restart_family": [
+            "test_workbench_maintenance_preferences_restart",
+            "test_workbench_maintenance_preferences_restart_reopen"
+          ],
+          "log_path": "build/godot-regressions/windows-38/test_workbench_maintenance_preferences_restart_reopen.log",
+          "timing_case_key": "test_workbench_maintenance_preferences_restart_reopen",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_workbench_mechanical_biology_capacity",
+      "fixture": "godot/tests/test_workbench_mechanical_biology_capacity.gd",
+      "owner": "A",
+      "reviewable_checkpoint": "3c34b391",
+      "first_cause_classification": "Native derived occupancy implementation",
+      "selected_correction": "Do not mask retained native hard BroadOak source cells during coherent-body raster displacement; support/roots/material quantity predicates retained.",
+      "original_observations": [
+        {
+          "job_id": 144831391396,
+          "job_name": "full-godot / windows regression shard 10",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:07:51.4642935Z test_workbench_mechanical_biology_capacity failed; elapsed=44.695s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-10\\test_workbench_mechanical_biology_capacity.log; snapshot=None"
+        },
+        {
+          "job_id": 144831463871,
+          "job_name": "full-godot / linux regression shard 7",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:21:16.5097563Z test_workbench_mechanical_biology_capacity failed; elapsed=42.596s; exit=1; log=build/godot-regressions/shard-7/test_workbench_mechanical_biology_capacity.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 7",
+          "shard_index": 7,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 13,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-7/test_workbench_mechanical_biology_capacity.log",
+          "timing_case_key": "test_workbench_mechanical_biology_capacity",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 10",
+          "shard_index": 10,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 14,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-10/test_workbench_mechanical_biology_capacity.log",
+          "timing_case_key": "test_workbench_mechanical_biology_capacity",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_workbench_native_rendezvous_integration",
+      "fixture": "godot/tests/test_workbench_native_rendezvous_integration.gd",
+      "owner": "Root",
+      "reviewable_checkpoint": "4608a8b9",
+      "first_cause_classification": "Qualification observation ordering",
+      "selected_correction": "Capture original early rendezvous window while active; original admission and waiting predicates retained.",
+      "original_observations": [
+        {
+          "job_id": 144831391346,
+          "job_name": "full-godot / windows regression shard 6",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:01:49.1812707Z test_workbench_native_rendezvous_integration failed; elapsed=7.237s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-6\\test_workbench_native_rendezvous_integration.log; snapshot=None"
+        },
+        {
+          "job_id": 144831463788,
+          "job_name": "full-godot / linux regression shard 5",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:01:51.2460792Z test_workbench_native_rendezvous_integration failed; elapsed=5.624s; exit=1; log=build/godot-regressions/shard-5/test_workbench_native_rendezvous_integration.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 6",
+          "shard_index": 6,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 13,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-6/test_workbench_native_rendezvous_integration.log",
+          "timing_case_key": "test_workbench_native_rendezvous_integration",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 7",
+          "shard_index": 7,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 14,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-7/test_workbench_native_rendezvous_integration.log",
+          "timing_case_key": "test_workbench_native_rendezvous_integration",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_workbench_water_composition",
+      "fixture": "godot/tests/test_workbench_water_composition.gd",
+      "owner": "Root",
+      "reviewable_checkpoint": "4608a8b9",
+      "first_cause_classification": "Qualification apparatus",
+      "selected_correction": "Supply mandatory local COM and COM-relative exact geometry with registered selectors; retain exact physical/native basis predicates.",
+      "original_observations": [
+        {
+          "job_id": 144831391477,
+          "job_name": "full-godot / windows regression shard 2",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:13:30.7015539Z test_workbench_water_composition failed; elapsed=2.508s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-2\\test_workbench_water_composition.log; snapshot=None"
+        },
+        {
+          "job_id": 144831463824,
+          "job_name": "full-godot / linux regression shard 1",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:09:47.4470477Z test_workbench_water_composition failed; elapsed=2.045s; exit=1; log=build/godot-regressions/shard-1/test_workbench_water_composition.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 2",
+          "shard_index": 2,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 12,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-2/test_workbench_water_composition.log",
+          "timing_case_key": "test_workbench_water_composition",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 1",
+          "shard_index": 1,
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 9,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-1/test_workbench_water_composition.log",
+          "timing_case_key": "test_workbench_water_composition",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    },
+    {
+      "case_name": "test_workbench_water_composition_native",
+      "fixture": "godot/tests/test_workbench_water_composition_native.gd",
+      "owner": "B",
+      "reviewable_checkpoint": "9a2faa8172fcae8a0e61cd56e7b3fbd091cc0046",
+      "first_cause_classification": "Application layout implementation",
+      "selected_correction": "Reserve theme-correct existing two-line status height so same-state restore cannot move canvas21px; all5actual-pixel/owner/material controls retained.",
+      "original_observations": [
+        {
+          "job_id": 144831391299,
+          "job_name": "full-godot / windows regression shard 0",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:13:20.3350306Z test_workbench_water_composition_native failed; elapsed=746.315s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-0\\test_workbench_water_composition_native.log; snapshot=None"
+        },
+        {
+          "job_id": 144831463826,
+          "job_name": "full-godot / linux regression shard 0",
+          "original_outcome": "failed",
+          "original_case_receipt": "2026-12-04T05:05:41.1696613Z test_workbench_water_composition_native failed; elapsed=335.755s; exit=1; log=build/godot-regressions/shard-0/test_workbench_water_composition_native.log; snapshot=None"
+        }
+      ],
+      "planned_full_campaign": {
+        "linux": {
+          "job_name": "full-godot / linux regression shard 0",
+          "shard_index": 0,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 4,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/shard-0/test_workbench_water_composition_native.log",
+          "timing_case_key": "test_workbench_water_composition_native",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        },
+        "windows": {
+          "job_name": "full-godot / windows regression shard 0",
+          "shard_index": 0,
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "position_in_shard": 4,
+          "ordered_restart_family": [],
+          "log_path": "build/godot-regressions/windows-0/test_workbench_water_composition_native.log",
+          "timing_case_key": "test_workbench_water_composition_native",
+          "hosted_result": "NOT-RUN for final candidate at this planning checkpoint"
+        }
+      }
+    }
+  ]
+}

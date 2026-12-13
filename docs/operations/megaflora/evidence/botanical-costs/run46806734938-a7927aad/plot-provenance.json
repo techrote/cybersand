@@ -1,0 +1,12 @@
+{
+  "source_commit": "a7927aad8b0906006a44f928c56a4657d7662f69",
+  "plot": "costs.png",
+  "plot_sha256": "99a86cbf46b9fb55321ce05f0728acdba9375692fd936f71d9440345bad6134e",
+  "script_sha256": "1a630ddc2535438cd32370c8a989382b6551e5cc5b8e7779c114f130a52b3e24",
+  "analysis_sha256": "ff1d68c9a149455f729d0ced2a3203ea1b4dc934d3ea5510438f312636ce2f3b",
+  "interval_table_sha256": "cfaaacc75487bfbe32c851dd2ecc63ac64f91775633761b37304e1a63f3d9c56",
+  "native_simulation_image": false,
+  "kind": "Derived scientific cost chart from original hosted timing intervals",
+  "incomplete_windows_marked": true,
+  "registered_95_percent_gate_evaluated": false
+}

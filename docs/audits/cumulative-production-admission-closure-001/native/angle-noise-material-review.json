@@ -1,0 +1,148 @@
+{
+  "schema": "cybersand.cumulative-admission.independent-angle-noise-material-review.v1",
+  "disposition": "Draft/HOLD",
+  "selected_in_application_at_review": false,
+  "candidate_path": "tools/cumulative_mechanical/experiments/material_palette_angle_noise.gdshader",
+  "candidate_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+  "control_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+  "control_shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+  "review_scope": "Independent source audit and original raw-frame readback by native/material specialist; no production mutation or new native qualification claimed.",
+  "source_findings": {
+    "diff_scope": [
+      "One ANGLE-only integer uniform with default3",
+      "The ANGLE value_noise four-corner evaluation uses a runtime-bound loop; original OpenGL branch retained"
+    ],
+    "preserved": [
+      "The four corner coordinates and evaluation order at default3",
+      "Smoothstep polynomial and nested mix interpolation",
+      "cheap_hash body",
+      "Material ID and condition decoding",
+      "Native pixel mapping and world texture transport",
+      "Neighbour/structural-support sampling and material dispatch",
+      "Material identity catalogue and all native simulation/build inputs"
+    ],
+    "full_opengl_preprocessed_token_equal": true,
+    "full_opengl_token_count": 35533,
+    "full_opengl_token_sha256": "0d7484233b1fcad58a385226eef95518133ac866f0a2baff884f9048ba216cc6",
+    "application_scripts_assigning_new_uniform": 0,
+    "uniform_contract": "Current application retains default3, evaluating exactly corners0..3. Other bounds are not qualified and are not exposed as an owner control."
+  },
+  "independent_raw_frame_readback": {
+    "verified_raw_frames": 38,
+    "identical_raw_frames": 32,
+    "differences": [
+      {
+        "frame": "bounded/captures/bounded-bars-0.raw",
+        "changed_components": 86,
+        "changed_pixels": 60,
+        "maximum_absolute_component_delta": 0.0009765625,
+        "maximum_alpha_delta": 0.0,
+        "nonfinite_components": 0,
+        "affected_source_ids": {
+          "56": 30,
+          "60": 8,
+          "105": 22
+        }
+      },
+      {
+        "frame": "bounded/captures/bounded-bars-128.raw",
+        "changed_components": 86,
+        "changed_pixels": 60,
+        "maximum_absolute_component_delta": 0.0009765625,
+        "maximum_alpha_delta": 0.0,
+        "nonfinite_components": 0,
+        "affected_source_ids": {
+          "56": 30,
+          "60": 8,
+          "105": 22
+        }
+      },
+      {
+        "frame": "bounded/captures/bounded-bars-255.raw",
+        "changed_components": 86,
+        "changed_pixels": 60,
+        "maximum_absolute_component_delta": 0.0009765625,
+        "maximum_alpha_delta": 0.0,
+        "nonfinite_components": 0,
+        "affected_source_ids": {
+          "56": 30,
+          "60": 8,
+          "105": 22
+        }
+      },
+      {
+        "frame": "bounded/captures/bounded-blocks-0.raw",
+        "changed_components": 486,
+        "changed_pixels": 280,
+        "maximum_absolute_component_delta": 0.0009765625,
+        "maximum_alpha_delta": 0.0,
+        "nonfinite_components": 0,
+        "affected_source_ids": {
+          "56": 147,
+          "60": 5,
+          "61": 10,
+          "105": 118
+        }
+      },
+      {
+        "frame": "bounded/captures/bounded-blocks-128.raw",
+        "changed_components": 486,
+        "changed_pixels": 280,
+        "maximum_absolute_component_delta": 0.0009765625,
+        "maximum_alpha_delta": 0.0,
+        "nonfinite_components": 0,
+        "affected_source_ids": {
+          "56": 147,
+          "60": 5,
+          "61": 10,
+          "105": 118
+        }
+      },
+      {
+        "frame": "bounded/captures/bounded-blocks-255.raw",
+        "changed_components": 486,
+        "changed_pixels": 280,
+        "maximum_absolute_component_delta": 0.0009765625,
+        "maximum_alpha_delta": 0.0,
+        "nonfinite_components": 0,
+        "affected_source_ids": {
+          "56": 147,
+          "60": 5,
+          "61": 10,
+          "105": 118
+        }
+      }
+    ]
+  },
+  "affected_source_material_names": {
+    "56": "PackedEarth",
+    "60": "WetAsphalt",
+    "61": "WetCobblestone",
+    "105": "PackedSnow"
+  },
+  "botanical_scope": "No167..197 source-pixel probe differences in these six198-ID frames; this is a finite visual witness, not botanical maturity qualification.",
+  "strict_raw_equality": "FAIL: six of38paired raw frames differ. This result is preserved, not softened to tolerance.",
+  "independent_crossfade_readback": {
+    "log_sha256": "752b67804a01b700050dc12e00f07bec6123f27df3884e065bc4a686675f7164",
+    "assertions": 1274,
+    "failures": 0,
+    "tolerance": 0.00784313725490196,
+    "fixture": "palette-bounded-crossfade-v3",
+    "shader": {
+      "source_bound": true,
+      "source_file_bound": true,
+      "source_file_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "source_path": "res://shaders/material_palette.gdshader",
+      "source_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "variant": "angle_bounded_crossfade",
+      "variant_sha256": "13cb5cc05274e7599f20d002f251bc4a3c8f740ee29c21e4fd34eb6195d5fe9a"
+    }
+  },
+  "scientific_limits": [
+    "Presentation arithmetic does not alter native material quantities, state ownership or botanical laws; that finding follows the bounded source diff, not a new physical benchmark.",
+    "Original8192maturity, forest and AMD performance failures remain binding.",
+    "Local test forces the ANGLE-selected source branch on Mesa; it is not actual Windows D3DCompile or physical NVIDIA evidence.",
+    "Selection and runtime publication still require the original application/startup and visual gates."
+  ],
+  "review_result": "Presentation-only candidate with unchanged native/material semantics at its current default. Strict raw rendering equivalence remains failed for the six identified frames; no admission or threshold change granted."
+}

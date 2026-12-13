@@ -101,6 +101,7 @@ func _ready() -> void:
 	page_jump.custom_minimum_size.x = 56
 	page_jump.max_length = 12
 	page_jump.select_all_on_focus = true
+	page_jump.set_meta("workbench_numeric_field",true)
 	page_jump.placeholder_text = "Part"
 	page_jump.tooltip_text = "Go to a part number and press Enter. Apply saves all parts."
 	page_jump.text_submitted.connect(_jump_page)

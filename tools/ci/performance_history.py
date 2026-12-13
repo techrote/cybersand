@@ -10,13 +10,16 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
+import http.client
 import io
 import json
 import math
 import os
 from pathlib import Path, PurePosixPath
 import re
+import socket
 import stat
 import subprocess
 import sys
@@ -40,6 +43,9 @@ MAX_LINE_BYTES = 1024 * 1024
 MAX_RECORDS = 25000
 UNKNOWN = {"", "unknown", "unavailable", "unset", "unspecified", "none", "null"}
 HASH = re.compile(r"[0-9a-f]{40}")
+TRANSIENT_HTTP_CODES = frozenset((408, 429, 500, 502, 503, 504))
+MAX_READ_RETRIES = 2
+MAX_RETRY_DELAY_SECONDS = 30.0
 
 
 def sha(data: bytes) -> str:
@@ -261,11 +267,68 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 class GitHub:
     def __init__(self, token: str, *, timeout: float | None = None):
+        allowance = execution_policy.watchdog_seconds("operation_seconds") if timeout is None else timeout
+        if type(allowance) not in (int, float):
+            raise ValueError("history collection allowance must be a finite positive number")
+        try:
+            allowance = float(allowance)
+        except OverflowError as error:
+            raise ValueError("history collection allowance must be a finite positive number") from error
+        if not math.isfinite(allowance) or allowance <= 0:
+            raise ValueError("history collection allowance must be a finite positive number")
         self.token = token
-        self.until = time.monotonic() + (timeout or execution_policy.watchdog_seconds("operation_seconds"))
+        self.until = time.monotonic() + allowance
         self.opener = urllib.request.build_opener(NoRedirect())
+        # Sanitized observations only: neither API paths nor signed storage URLs
+        # belong in diagnostics. The same deadline covers every page and retry.
+        self.read_retries = []
 
     def request(self, path: str, *, limit: int = MAX_MEMBER_BYTES) -> bytes:
+        for retry in range(MAX_READ_RETRIES + 1):
+            try:
+                return self._request_once(path, limit=limit)
+            except (OSError, http.client.HTTPException) as error:
+                delay = self._retry_delay(error, retry)
+                if isinstance(error, urllib.error.HTTPError):
+                    error.close()
+                if (retry == MAX_READ_RETRIES or delay is None or
+                        delay >= self.until - time.monotonic()):
+                    raise
+                self.read_retries.append({"reason": error_name(error), "delay_seconds": delay})
+                time.sleep(delay)
+        raise AssertionError("unreachable read retry")
+
+    @staticmethod
+    def _retry_delay(error: Exception, retry: int) -> float | None:
+        if isinstance(error, urllib.error.HTTPError):
+            if error.code not in TRANSIENT_HTTP_CODES:
+                return None
+            value = error.headers.get("Retry-After") if error.headers else None
+            if value is not None:
+                try:
+                    if re.fullmatch(r"[0-9]+", value):
+                        delay = float(value)
+                    else:
+                        date = parsedate_to_datetime(value)
+                        if date.tzinfo is None:
+                            return None
+                        delay = max(0.0, date.timestamp() - time.time())
+                    # Do not ignore a server's longer backoff or wait beyond the
+                    # collector's single allowance. Such a read remains failed.
+                    return delay if math.isfinite(delay) and delay <= MAX_RETRY_DELAY_SECONDS else None
+                except (TypeError, ValueError, OverflowError):
+                    return None
+        else:
+            cause = error.reason if isinstance(error, urllib.error.URLError) else error
+            transient = isinstance(cause, (ConnectionError, TimeoutError, http.client.IncompleteRead))
+            transient |= isinstance(cause, socket.gaierror) and cause.errno == socket.EAI_AGAIN
+            if not transient:
+                return None
+        return float(2 ** retry)
+
+    def _request_once(self, path: str, *, limit: int) -> bytes:
+        # Restart the original API GET after a transient failure. This acquires
+        # a fresh signed redirect and discards any partial prior response bytes.
         url = "https://api.github.com" + path
         for _ in range(6):
             remaining = self.until - time.monotonic()
@@ -289,14 +352,22 @@ class GitHub:
                 error.close()
                 continue
             with response:
-                if int(response.headers.get("Content-Length", "0")) > limit:
+                length = response.headers.get("Content-Length")
+                expected = int(length) if length is not None else None
+                if expected is not None and (expected < 0 or expected > limit):
                     raise ValueError("download exceeds byte bound")
                 chunks, size = [], 0
                 while True:
                     if time.monotonic() >= self.until:
                         raise TimeoutError("history collection allowance exhausted")
                     chunk = response.read(min(65536, limit + 1 - size))
+                    # A blocked read can finish after the operation allowance,
+                    # including its final EOF. Never admit those late bytes.
+                    if time.monotonic() >= self.until:
+                        raise TimeoutError("history collection allowance exhausted")
                     if not chunk:
+                        if expected is not None and size < expected:
+                            raise http.client.IncompleteRead(b"", expected - size)
                         return b"".join(chunks)
                     chunks.append(chunk)
                     size += len(chunk)
@@ -377,7 +448,8 @@ def collect_history(repository: str, branch: str | None, limit: int, *, token: s
                     entries.extend(authenticated)
                     receipt["unavailable"].extend(errors)
                     receipt["artifacts"].append({**location, "sha256": sha(data), "records": len(rows)})
-                except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError) as error:
+                except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError,
+                        http.client.HTTPException) as error:
                     receipt["unavailable"].append({**location, "reason": error_name(error)})
                 if selected >= limit:
                     break
@@ -387,12 +459,15 @@ def collect_history(repository: str, branch: str | None, limit: int, *, token: s
             "available" if receipt["artifacts"] else "unavailable")
         if not selected:
             receipt["unavailable"].append({"scope": "history", "reason": "no_completed_default_branch_artifacts"})
-    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, http.client.HTTPException) as error:
         receipt["unavailable"].append({"scope": "history_lookup", "reason": error_name(error)})
         if receipt["artifacts"]:
             receipt["status"] = "partial"
     receipt["distinct_artifact_runs"] = len({item["run_id"] for item in receipt["artifacts"]})
     receipt["window_unit"] = "artifacts; multiple shard artifacts may belong to one workflow run"
+    retries = getattr(api, "read_retries", None)
+    if isinstance(retries, list):
+        receipt["read_retries"] = list(retries)
     return deduplicate(entries), receipt
 
 

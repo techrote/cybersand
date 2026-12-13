@@ -1,0 +1,31 @@
+{
+  "admission_or_source_selection_changed": false,
+  "auxiliary_b2_quick_vs_later_capacity85_sources_separate": true,
+  "new_native_execution": false,
+  "ordinary_median_and_tail_dispositions_separate": true,
+  "performance_source_and_threshold_facts_agree": true,
+  "publication_and_materialized_checkout_gaps_explicit": true,
+  "reviewed_files": {
+    "INTEGRATION-HANDOVER.md": {
+      "bytes": 15411,
+      "sha256": "ab79b97ceff36b6293371fe6f6745d954e14bd90ab83b23382781a2ce19f3745"
+    },
+    "README.md": {
+      "bytes": 7836,
+      "sha256": "25eec865007fde8110cd62dbf74df7b96e0d874b9df27222cb999d8e741a518c"
+    }
+  },
+  "root_compatibility_final83_paragraph_corrected_directly_to_original_b2_and_later85": true,
+  "schema": "cybersand.material-closure-003.integration-draft-performance-review.v1",
+  "scope": "Performance, source selection, computational architecture and auxiliary-native compatibility; scientific/delivery findings retain their independent reviewers",
+  "selected_demand_allocated_architecture_preserved": true,
+  "selected_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "review-complete",
+  "suggested_precision_updates": [
+    "Describe complete consumer replay as the adopted verifier/apparatus while actual final consumer execution remains pending.",
+    "Name the separate unselected c6 kernel helper/fb543 evidence alongside the dispatch-value experiment; identify1a2 as a public commit alias of locally executedeec, rather than a tree alias.",
+    "Qualify botanical preservation wording to complete matched groups; largest one/two-worker full-window ratios remain unestablished.",
+    "Make final-source full-package fallback conditional on its own completed consumers, retaining6571 only as the independently qualified predecessor."
+  ],
+  "unselected_dispatch_experiment_not_promoted": true
+}

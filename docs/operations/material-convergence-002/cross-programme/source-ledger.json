@@ -1,0 +1,112 @@
+{
+  "schema": "cybersand.material-convergence.interface-source-ledger.v1",
+  "material_source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+  "scope": "read-only interface audit; no feature integration or runtime qualification",
+  "sources": [
+    {
+      "pr": 863,
+      "commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "path": "docs/architecture/rapier-owned-physics-sessions.md",
+      "sha256": "8cb2bf08b6856b88303d332dc466645982e09d9ae532d91cd11b7249c6da4657",
+      "url": "https://github.com/techrote/cybersand/blob/ec3755372b78ab6929c86492b8e2a9eeeb3cfe52/docs/architecture/rapier-owned-physics-sessions.md"
+    },
+    {
+      "pr": 863,
+      "commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "path": "docs/operations/rapier-production-convergence.md",
+      "sha256": "a3af2911bd8a4b30d0dd4993fb6c1d1552650e672c5d5371bbc80e4268ce6ecb",
+      "url": "https://github.com/techrote/cybersand/blob/ec3755372b78ab6929c86492b8e2a9eeeb3cfe52/docs/operations/rapier-production-convergence.md"
+    },
+    {
+      "pr": 863,
+      "commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "path": "godot/native_extension/workbench_granular_coupling.inc",
+      "sha256": "d6955d4bfafda0f3977aeaec87e4586ecea16b6b161b2e8a76dd137910d5beb6",
+      "url": "https://github.com/techrote/cybersand/blob/ec3755372b78ab6929c86492b8e2a9eeeb3cfe52/godot/native_extension/workbench_granular_coupling.inc"
+    },
+    {
+      "pr": 863,
+      "commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "path": "godot/native_extension/water_spray_coupling.inc",
+      "sha256": "2e8679b597b4b85bfdca3a707016f9a4e3e35b8ce7e8f06e7f32755b9d80d60b",
+      "url": "https://github.com/techrote/cybersand/blob/ec3755372b78ab6929c86492b8e2a9eeeb3cfe52/godot/native_extension/water_spray_coupling.inc"
+    },
+    {
+      "pr": 851,
+      "commit": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "path": "native/include/cybersand/object_shard_mutation.hpp",
+      "sha256": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266",
+      "url": "https://github.com/techrote/cybersand/blob/7d8dee034ef3411e3a45638b2c6488ed09273e9b/native/include/cybersand/object_shard_mutation.hpp"
+    },
+    {
+      "pr": 851,
+      "commit": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "path": "native/include/cybersand/material_lifecycle.hpp",
+      "sha256": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75",
+      "url": "https://github.com/techrote/cybersand/blob/7d8dee034ef3411e3a45638b2c6488ed09273e9b/native/include/cybersand/material_lifecycle.hpp"
+    },
+    {
+      "pr": 851,
+      "commit": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "path": "native/src/world_quantity.inc",
+      "sha256": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5",
+      "url": "https://github.com/techrote/cybersand/blob/7d8dee034ef3411e3a45638b2c6488ed09273e9b/native/src/world_quantity.inc"
+    },
+    {
+      "pr": 869,
+      "commit": "80901977aa3e60293961b250584b05c232efc9e1",
+      "path": "docs/audits/vehicle-physics-convergence-scout-001/mechanical-contract-map.md",
+      "sha256": "ace6f1e7f8524a5c47e299aa8ae8a779d9ab5b590f5e353b9cb5df934a875913",
+      "url": "https://github.com/techrote/cybersand/blob/80901977aa3e60293961b250584b05c232efc9e1/docs/audits/vehicle-physics-convergence-scout-001/mechanical-contract-map.md"
+    },
+    {
+      "pr": 869,
+      "commit": "80901977aa3e60293961b250584b05c232efc9e1",
+      "path": "docs/audits/vehicle-physics-convergence-scout-001/qualification-register.json",
+      "sha256": "29d098d241518cd443e26d684bd488a97c129699e66af1d10a5408d19b72d812",
+      "url": "https://github.com/techrote/cybersand/blob/80901977aa3e60293961b250584b05c232efc9e1/docs/audits/vehicle-physics-convergence-scout-001/qualification-register.json"
+    },
+    {
+      "pr": 870,
+      "commit": "4a6455c945aef1f832437ddc3ed5c09edee4d005",
+      "path": "docs/audits/cumulative-runtime-lifecycle-001/qualification-and-handover.md",
+      "sha256": "a0a18b786c54c10dd424f2559dff39704d162d2ffb249e82433eb8631ea6e6b8",
+      "url": "https://github.com/techrote/cybersand/blob/4a6455c945aef1f832437ddc3ed5c09edee4d005/docs/audits/cumulative-runtime-lifecycle-001/qualification-and-handover.md"
+    },
+    {
+      "pr": 875,
+      "commit": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "path": "docs/audits/web-desktop-compatibility-scout-001/native-portability.md",
+      "sha256": "84c7a5534508fb6e92ebd347273d042745bc4824c34b6495466c6993ce48f821",
+      "url": "https://github.com/techrote/cybersand/blob/ddceec3955bbb06f8c70e983e6608e1780d4a7c0/docs/audits/web-desktop-compatibility-scout-001/native-portability.md"
+    },
+    {
+      "pr": 875,
+      "commit": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "path": "docs/audits/web-desktop-compatibility-scout-001/material-catalogue-compatibility.md",
+      "sha256": "99c3cfb04e5c0cdacd08257a265817237af57f162e1a3a45a5df5d1b91b302d4",
+      "url": "https://github.com/techrote/cybersand/blob/ddceec3955bbb06f8c70e983e6608e1780d4a7c0/docs/audits/web-desktop-compatibility-scout-001/material-catalogue-compatibility.md"
+    },
+    {
+      "pr": 876,
+      "commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "path": "native/src/world.cpp",
+      "sha256": "23923b61749a263be5d3b55be7e5528299e8a80d901a3afa624138ecf7ba3bdd",
+      "url": "https://github.com/techrote/cybersand/blob/a569b1b7fc236b488ac89170da91ad2958268b1f/native/src/world.cpp"
+    },
+    {
+      "pr": 863,
+      "commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "sha256": "da31312ff09015e13b8a3d5488d8683119163d953bc3659b0fd78e4272824468",
+      "url": "https://github.com/techrote/cybersand/blob/ec3755372b78ab6929c86492b8e2a9eeeb3cfe52/godot/native_extension/cyber_native_cell_world.cpp"
+    },
+    {
+      "pr": 851,
+      "commit": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "path": "native/src/world.cpp",
+      "sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
+      "url": "https://github.com/techrote/cybersand/blob/7d8dee034ef3411e3a45638b2c6488ed09273e9b/native/src/world.cpp"
+    }
+  ]
+}

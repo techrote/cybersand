@@ -1,0 +1,76 @@
+{
+  "schema": "cybersand-rapier-synthesis-recovered-observations/v1",
+  "kind": "assistant-observed results preserved after executor loss; not original raw campaign receipts",
+  "source_sha256": {
+    "godot/scripts/rapier_owned_session.gd": "1dcf98380fe7696db0cdc1a2a3c98ee4210cb233ba9b1979c747a410bb7e5637"
+  },
+  "runtime": {
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d"
+  },
+  "completed_processes": {
+    "owned_workers1": 26,
+    "owned_workers4": 26,
+    "legacy_workers1": 4,
+    "total": 56,
+    "passed": 56
+  },
+  "selected_body_traces": {
+    "all_13_cases_exact_repeats": true,
+    "all_13_cases_cross_worker_equal": true,
+    "legacy_32_and_256_equal_owned": true,
+    "scope": "Selected sampled bodies only; no full native-state or cross-platform determinism claim"
+  },
+  "maximum_anchor_error_pixels": {
+    "chain": 0.496677160263062,
+    "vehicle": 0.00809367652982473
+  },
+  "independent_process_medians_microseconds": {
+    "32": {
+      "legacy_bridge": [
+        196,
+        217
+      ],
+      "owned_bridge": [
+        301,
+        301
+      ],
+      "legacy_transaction": [
+        1497.5,
+        1476
+      ],
+      "owned_transaction": [
+        1601,
+        1745
+      ]
+    },
+    "256": {
+      "legacy_bridge": [
+        729.5,
+        734.5
+      ],
+      "owned_bridge": [
+        1139,
+        1190
+      ],
+      "legacy_transaction": [
+        5433.5,
+        5598
+      ],
+      "owned_transaction": [
+        5829,
+        5805
+      ]
+    }
+  },
+  "terrain_anchor_removal": "query and physical support checks passed",
+  "limitations": [
+    "Original JSON corpus was collected locally (about 5.739 MB) but this summary does not establish its durable remote custody",
+    "Owned-session terrain-pending fix landed after these completed campaigns; no relabelling as final source",
+    "Later full qualifier passed import/preflight/manual/Web host/owner before executor loss during reconstruction; campaign incomplete",
+    "Legacy comparator was reconstructed from retained pre-comparator source after executor loss and requires fresh execution"
+  ],
+  "final_physical_acceptance": false
+}

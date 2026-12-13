@@ -1,0 +1,19 @@
+{
+  "all_four_final_rss_rows_match_original_review": true,
+  "all_mandatory_performance_handover_fields_present": true,
+  "final_source_observer_control_and_process_population_explicit": true,
+  "final_source_residency_review_sha256": "cb6bf2cb4e3489d040050b1b3e61df96daa286eef0f6fb136cf6e388bb451f76",
+  "memory_metric_and_zero_by_construction_and_allocator_limits_preserved": true,
+  "new_native_execution": false,
+  "new_timing_or_optional_test": false,
+  "prior_document_navigation_gap_closed": true,
+  "prior_review_sha256": "d466ef065e69914b7d7825c755e367c6a08e640ede6e4d5d6c13229f42815515",
+  "reviewed_memory_document": {
+    "bytes": 4287,
+    "path": "docs/audits/material-renaissance-admission-closure-003/memory-and-residency.md",
+    "sha256": "d8da401f0741e5fa7a8630320fc88b9097104fb475cffa6c868a648326847e33"
+  },
+  "schema": "cybersand.material-closure-003.performance-handover-gap-closure.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed"
+}

@@ -1,0 +1,58 @@
+{
+  "all_prior_test_methods_except_fixture_setup_ast_unchanged": [
+    "BotanicalFacts.setUpClass",
+    "BotanicalFacts.test_frozen_schema5_append_only_semantics",
+    "BotanicalFacts.catalogue_refusal",
+    "BotanicalFacts.test_coherent_old_material_edits_refused",
+    "BotanicalFacts.test_new_identity_cannot_buy_unbounded_or_free_growth",
+    "BotanicalFacts.test_invalid_hole_and_future_tail_remain_closed",
+    "BotanicalFacts.test_new_capability_is_exact",
+    "BotanicalFacts.test_legacy_laws_and_storage_cannot_be_repin_excuses",
+    "BotanicalFacts.test_kernel_or_material_ordinal_change_refused",
+    "BotanicalSourceBoundary.setUp",
+    "BotanicalSourceBoundary.check",
+    "BotanicalSourceBoundary.refuse",
+    "BotanicalSourceBoundary.test_committed_source_and_all_predecessors_reauthenticate",
+    "BotanicalSourceBoundary.test_pending_checkpoint_refused",
+    "BotanicalSourceBoundary.test_uncommitted_protected_source_drift_refused",
+    "BotanicalSourceBoundary.test_pin_inventory_cannot_be_shortened_or_expanded",
+    "BotanicalSourceBoundary.test_forged_retained_pin_and_abbreviated_source_refused",
+    "BotanicalSourceBoundary.test_new_capability_consumer_refused",
+    "BotanicalSourceBoundary.test_each_recovered_reader_refuses_unregistered_drift",
+    "BotanicalSourceBoundary.test_each_recovered_reader_remains_required_and_regular",
+    "BotanicalSourceBoundary.test_reader_registration_cannot_expand_or_repin",
+    "BotanicalSourceBoundary.test_symlinked_protected_input_refused",
+    "DevelopmentMechanicalReaderBoundary.check",
+    "DevelopmentMechanicalReaderBoundary.test_real_m5_source_remains_distinct_from_current_010a_source",
+    "DevelopmentMechanicalReaderBoundary.test_missing_corrupt_and_reordered_predecessor_is_refused",
+    "DevelopmentMechanicalReaderBoundary.test_new_or_edited_capability_reader_still_refuses_under_010a"
+  ],
+  "existing_checker_and_registration_sha256": {
+    "tools/material_catalogue/botanical_optimizations.py": "b863977d610e3b4a8d71e33db6934f892ee2b8a4a7f5fce3ea549e4b01cf75fd",
+    "tools/material_catalogue/botanical_successor.py": "a0e47e9cae0b6551f3e4dc6d30978ecc8f96ff1b5fd899c59476a78fec7ecb38",
+    "tools/material_catalogue/compatibility.py": "62063a279c5aa35c25e34414ea94396875cf7e4cf0e54695a49f55b03bf6927c",
+    "tools/material_catalogue/lab.py": "be53e6a4372ade2c7822c3595e3c31fbcd0f05f3fd05d635f8e2a2583dfd5068",
+    "tools/material_catalogue/mechanical_consumers.py": "00236b409133555b34ba365e1796e50046e568d82565495429000c00d7ac9fec"
+  },
+  "failed_job": 150520796279,
+  "failed_source": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+  "failed_terminal": {
+    "elapsed_seconds": 1579.557,
+    "errors": 2,
+    "failures": 3,
+    "tests": 454
+  },
+  "failed_workflow": "https://github.com/techrote/cybersand/actions/runs/48939515384",
+  "fixture_source_after": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+  "fixture_source_before": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+  "original_world_candidate_test_file_sha256": "6309b8fd2f0234752bb26b86cc6ec9f17e643989446ce4a28f3fe95a272b126f",
+  "original_world_candidate_test_file_unchanged": true,
+  "raw_failed_log_bytes": 379605,
+  "raw_failed_log_sha256": "c79f80f477cf00518a2739bce03637021a54e2770c02b49425b4dc6d4c00b85c",
+  "schema": "cybersand-010a-material-staging-recovery-v1",
+  "tested_changed_files_sha256": {
+    "tools/material_catalogue/test_botanical_successor.py": "98b36d562e9c63ca3567dd33dd06ab7e646743658f986eab0f07690a8dec1e2e",
+    "tools/material_catalogue/test_development_staging_boundary.py": "d50522c4eb37b354f6c6aedffe1808b458ae3a5903a0843f7ed446f02c43c7bf",
+    "tools/material_catalogue/world_candidate.py": "f3ea98912b67cc1c633c5cf676821f299cd7dd5afb917a1471a2c76563e4d94c"
+  }
+}

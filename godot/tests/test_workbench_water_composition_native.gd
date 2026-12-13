@@ -10,7 +10,14 @@ const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const WAIT_MS := 60000
 
 class FocusHost extends "res://scripts/main.gd":
+	# Observe the existing Main-owned engine pre-draw callback after its complete
+	# production guard. A separate RenderingServer callback would revoke the
+	# material-domain owner contract and select a different full-shader path.
+	signal fixture_frame_pre_draw
 	var dependency_witnesses: Dictionary = {}
+	func _guard_palette_material_domain() -> void:
+		super._guard_palette_material_domain()
+		fixture_frame_pre_draw.emit()
 	func _actor_window_has_focus() -> bool: return true
 	func _capture_workbench_water_dependencies(native_snapshot: CyberSimulationSnapshot) -> void:
 		super._capture_workbench_water_dependencies(native_snapshot)
@@ -140,7 +147,39 @@ func record_stock_draw() -> void:
 func record_atomic_draw(frame: Dictionary) -> void:
 	record_restored_draw(frame,"atomic_submission")
 
+func _foreign_pre_draw_control() -> void:
+	pass
+
+func check_palette_fixture() -> void:
+	if not graphical or RenderingServer.get_current_rendering_driver_name() != "opengl3_angle": return
+	if host._workbench_submission_requested:
+		check(not host._palette_domain_owner_supported(),"actual-submission fixture retains its original full-shader contract")
+		return
+	if OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN") != "baseline010-compact": return
+	var domain: Dictionary = host._palette_domain_certificate.status()
+	var mask := int(domain.get("absent_families",0))
+	var exact := int(domain.get("exact_absent_families",0))
+	check(host._palette_domain_policy == "baseline010-compact" and domain.get("active",false)
+		and ((mask == 30 and exact in [30,31] and domain.get("program_construction","") == "compact-v1"
+			and domain.get("program_sha256","") == "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3")
+			or (mask == 7 and exact == 7)),
+		"actual Main rendering uses the supported Q9 compact-v1 evaluator policy")
+	check(host._palette_domain_owner_supported(),"read-only fixture observation retains Main-owned pre-draw custody")
+	# No await or draw occurs during this adverse control. Unknown callbacks
+	# must still refuse the production certificate; no allowlist is extended.
+	RenderingServer.frame_pre_draw.connect(_foreign_pre_draw_control)
+	check(not host._palette_domain_owner_supported(),"foreign pre-draw callback still refuses the original owner guard")
+	RenderingServer.frame_pre_draw.disconnect(_foreign_pre_draw_control)
+	check(host._palette_domain_owner_supported(),"removing the foreign callback restores the same owner contract")
+
 func _initialize() -> void:
+	# The accepted Q9 evaluator selects compact-v1 through this existing policy.
+	# Keep its original cold-start and operation deadlines; do not prewarm.
+	# Explicit reversal profiles and the separate actual-submission experiment
+	# retain their original full-path contracts.
+	if not OS.has_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN") \
+			and OS.get_environment("CYBERSAND_DIAG_ACTUAL_SUBMISSION") != "1":
+		OS.set_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN", "baseline010-compact")
 	# This fixture exercises the historical material-occlusion presentation policy.
 	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	Engine.max_fps = 60
@@ -385,6 +424,20 @@ func install() -> bool:
 	ui._set_view(Vector2(70,380),Vector2i(160,100))
 	return true
 
+func paused_history_progress(phase: String, completed: int, required: int,
+		started_msec: int, first_frames: int) -> void:
+	# Read-only progress survives an outer watchdog through the original raw
+	# process log. It grants no frame, publication, physics or native credit.
+	var bridge: Variant = host.physical_actor_session.bridge
+	print("WATER_HISTORY_PROGRESS ",JSON.stringify({"stage":stage,"phase":phase,
+		"completed":completed,"required":required,"elapsed_msec":Time.get_ticks_msec()-started_msec,
+		"actual_presentation_frames":observed_frames-first_frames,"body_sample":bridge._serial,
+		"physics_step":host.physical_actor_session.tick,
+		"native_tick":host.latest_snapshot.tick_index if host.latest_snapshot != null else -1,
+		"frame_valid":host.workbench_presentation_frame.get("valid",false),
+		"water_proofs":host.workbench_presentation_frame.get("water_proofs",{}).size()}))
+
+
 func paused_history_retention(label: String) -> void:
 	stage = label
 	if not await pause_owner(): return
@@ -394,8 +447,11 @@ func paused_history_retention(label: String) -> void:
 	var first_frames: int = observed_frames
 	var first_coverage_hits: int = host._workbench_water_coverage_cache_hits
 	var first_omitted: int = int(omitted_by_stage.get(stage+":0",0))
+	var history_started := Time.get_ticks_msec()
+	paused_history_progress("ordinary_pause_begin",0,280,history_started,first_frames)
 	check(await until(func() -> bool: return observed_frames >= first_frames+280),
 		label+" 280 actual presentation frames complete while paused")
+	paused_history_progress("ordinary_pause_end",observed_frames-first_frames,280,history_started,first_frames)
 	check(host.physical_actor_session.tick == first_step,label+" long paused presentation creates no physical steps")
 	check(host.workbench_presentation_frame.get("water_proofs",{}).has(0),label+" exact submerged Needle authority survives paused presentation")
 	check(int(omitted_by_stage.get(stage+":0",0)) == first_omitted,label+" paused submerged Needle is never omitted during retained authority")
@@ -405,10 +461,14 @@ func paused_history_retention(label: String) -> void:
 	# API on actual unchanged poses. Ordinary paused frames above do not do this.
 	# Every admitted sample is real; none authorizes a native/Rapier step.
 	var sample_capacity: int = host.PRESENTATION_SAMPLE_HISTORY
+	var publication_started := Time.get_ticks_msec()
+	paused_history_progress("publication_history_begin",0,sample_capacity+8,publication_started,first_frames)
 	for ignored: int in range(sample_capacity+8):
 		host._publish_physical_body_state()
 		await process_frame
 		if not graphical: observe_frame()
+		if (ignored+1)%256 == 0 or ignored+1 == sample_capacity+8:
+			paused_history_progress("publication_history_progress",ignored+1,sample_capacity+8,publication_started,first_frames)
 	var last_sample: int = bridge._serial
 	check(last_sample >= first_sample+sample_capacity,label+" explicit real-publication adversary turns over actual bounded sample history")
 	check(host._workbench_sample_steps.get(first_sample%sample_capacity,{}).get("serial",-1) != first_sample,
@@ -835,16 +895,24 @@ func moving_multipart() -> void:
 	if not await pause_owner(): return
 	await framebuffer_visibility("multipart_limb_framebuffer",4)
 
+func mounted_host_script() -> Script:
+	return FocusHost
+
 func _run() -> void:
 	if not output.is_empty(): DirAccess.make_dir_recursive_absolute(output.get_base_dir())
 	var loaded: Control = load("res://main.tscn").instantiate()
-	loaded.set_script(FocusHost)
+	loaded.set_script(mounted_host_script())
 	host = loaded
 	root.add_child(host)
 	root.size = Vector2i(1280,800)
 	if graphical:
 		RenderingServer.frame_post_draw.connect(observe_frame)
-		RenderingServer.frame_pre_draw.connect(record_stock_draw)
+		if RenderingServer.frame_pre_draw.is_connected(host._guard_palette_material_domain):
+			host.fixture_frame_pre_draw.connect(record_stock_draw)
+		else:
+			# Explicit palette-off without an emission guard keeps the original
+			# observer; no material-domain certificate is active on this path.
+			RenderingServer.frame_pre_draw.connect(record_stock_draw)
 		host.workbench_presentation_submitted.connect(record_atomic_draw)
 	if check(await until(func() -> bool: return host.shared_workbench != null and not host.shared_workbench.applied.is_empty(),90000),
 			"ordinary Workbench startup with real native runtime"):
@@ -856,6 +924,7 @@ func _run() -> void:
 			await paused_history_retention("initialized_paused_history")
 			if not host.workbench_presentation_frame.get("water_proofs",{}).is_empty():
 				await framebuffer_visibility("initial_authoring_framebuffer")
+			check_palette_fixture()
 			if await movement():
 				await paused_history_retention("completed_paused_history")
 				await framebuffer_visibility("submerged_framebuffer")
@@ -877,7 +946,10 @@ func _run() -> void:
 	key(KEY_W,false)
 	if graphical:
 		RenderingServer.frame_post_draw.disconnect(observe_frame)
-		RenderingServer.frame_pre_draw.disconnect(record_stock_draw)
+		if host.fixture_frame_pre_draw.is_connected(record_stock_draw):
+			host.fixture_frame_pre_draw.disconnect(record_stock_draw)
+		else:
+			RenderingServer.frame_pre_draw.disconnect(record_stock_draw)
 		host.workbench_presentation_submitted.disconnect(record_atomic_draw)
 	var inputs: Dictionary = {}
 	for path: String in [get_script().resource_path,"res://scripts/main.gd","res://scripts/simulation_worker.gd",
@@ -891,6 +963,8 @@ func _run() -> void:
 	var report := {"schema":"pubpres-water-composition-native-v1","source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"display":DisplayServer.get_name(),"graphical":graphical,"input_hashes":inputs,"checks":checks,"failures":failures,
 		"selectors":{"water_composition":OS.get_environment("CYBERSAND_DIAG_WATER_COMPOSITION"),
+			"palette_material_domain":OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN"),
+			"palette_material_domain_actual":host._palette_domain_certificate.status(),
 			"actual_submission":OS.get_environment("CYBERSAND_DIAG_ACTUAL_SUBMISSION"),
 			"actual_submission_status":host.workbench_presentation_submission_status() \
 				if host.has_method("workbench_presentation_submission_status") else {}},

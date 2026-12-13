@@ -1,0 +1,22 @@
+{
+  "archive_bytes": 2427746,
+  "archive_sha256": "cbbe1e7316a6febfd0b5d591c93c152b071bdd59c530280e4643ca5e6f5b42de",
+  "artifact_id": 15720895578,
+  "candidate_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "observer_source": "8767c0604e1567a0237c9ae0e9a030d6a90386e8",
+  "parts": [
+    {
+      "bytes": 2097152,
+      "path": "original-observer-artifact.zip.part001",
+      "sha256": "bbbe1ed98e10976ec4ff59e96c51a1f99b7752a09e1e739eb5f3169ca6e6c09d"
+    },
+    {
+      "bytes": 330594,
+      "path": "original-observer-artifact.zip.part002",
+      "sha256": "0b8f6c6556dd35e3b022ca005d6dc0bcd056a624f74c6f907529cf49b0b0601d"
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": 47105952265,
+  "schema": "material-closure-003-original-observer-zip-parts/v1"
+}

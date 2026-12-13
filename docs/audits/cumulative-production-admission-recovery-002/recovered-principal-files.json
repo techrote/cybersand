@@ -1,0 +1,25 @@
+{
+  "schema": "cybersand.cumulative-admission.recovery.v1",
+  "authenticated_predecessor": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "recovered_from": "surviving predecessor final staging directory; no transcript reconstruction",
+  "files": [
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/CLOSURE.md",
+      "bytes": 2693,
+      "sha256": "2a3595d11ba0bec0a62705710b0899e8c24b409119cf0ded269d3f58c1bfe2f5",
+      "recovery": "byte-identical to surviving predecessor final staging directory"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/principal-final-closure.json",
+      "bytes": 3477,
+      "sha256": "591206bd285178a7f26d77c979296c9024c3cf5f0586f928659151ba3ba46f7b",
+      "recovery": "byte-identical to surviving predecessor final staging directory"
+    },
+    {
+      "path": "docs/operations/cumulative-mechanical-owner-evaluation.md",
+      "bytes": 7197,
+      "sha256": "e8303490818adc36489977e859e1a93df652aec11ddd92758deda096248b38b3",
+      "recovery": "byte-identical to surviving predecessor final staging directory"
+    }
+  ]
+}

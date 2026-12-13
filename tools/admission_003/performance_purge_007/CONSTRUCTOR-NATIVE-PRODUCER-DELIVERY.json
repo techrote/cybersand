@@ -1,0 +1,79 @@
+{
+  "schema": "cybersand007.constructor-native-delivery.v1",
+  "status": "genuine-build-passed; runtime-controls-pending",
+  "producer": {
+    "run": 48703192056,
+    "job": 149707627370,
+    "attempt": 1,
+    "orchestration_source": "8aef2171d6b24c8f55910d28ba85e3b862e17830",
+    "orchestration_tree": "8e99a99a2ff7622c28cd80a54185f24af3739d0b",
+    "workflow": ".github/workflows/admission-003-performance-purge-007-constructor-producer.yml",
+    "conclusion": "success"
+  },
+  "compiled": {
+    "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+    "parent": "c09271a33dbb1fc3352ea8ae6603ba03f00ed623",
+    "base": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+    "changed_git_blobs": {
+      "godot/native_extension/cyber_demo_bridge.hpp": "edcd6b8ec44eba03db17f9e4ec3a8cde14b41b09",
+      "godot/native_extension/cyber_native_cell_world.cpp": "b502e0c8c78726dec673f096ea3652ee31d0bd1f",
+      "godot/native_extension/cyber_native_cell_world.hpp": "98227f278d40e1ecfe6595c72934f8adcd080fca"
+    }
+  },
+  "original_guard_readback": {
+    "status": "PASS",
+    "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+    "native": {
+      "file": "cybersand_native.windows.x86_64.dll",
+      "bytes": 7893504,
+      "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e"
+    },
+    "complete_native_build_inputs": 163,
+    "manifest_sha256": "6d6b24701c5e64564cbfb7cebfc4a50472c2b5aa1b731ae7849a5a8c51917481",
+    "native_input_custody_sha256": "31d2af94cf0b922ed8a22ea91522f35350c4daa7bd434a63aa383dee7094980e",
+    "runtime_execution": false
+  },
+  "artifacts": [
+    {
+      "id": 16483320438,
+      "name": "cybersand007-constructor-compiler-custody-48703192056-1",
+      "bytes": 3008402,
+      "sha256": "fcf3eb3591addf57bc6c96a5bef886c622e05a837a9a5bfd0763f89c17aeb251",
+      "expires_at": "2027-03-11T03:05:37Z",
+      "download": "https://github.com/techrote/cybersand/actions/runs/48703192056/artifacts/16483320438"
+    },
+    {
+      "id": 16482231391,
+      "name": "cybersand007-constructor-native-windows-48703192056-1",
+      "bytes": 2981837,
+      "sha256": "de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a",
+      "expires_at": "2027-03-11T03:05:37Z",
+      "download": "https://github.com/techrote/cybersand/actions/runs/48703192056/artifacts/16482231391"
+    }
+  ],
+  "original_producer_reuse": {
+    "commands": "Original pinned006B Windows cross-build commands; original cumulative fixed SCons2, original compiler timing policy and original manifest/fullcustody guards",
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "llvm_mingw_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65",
+    "scons": "4.10.1",
+    "scons_workers": 2,
+    "extension_translation_unit_workers": 2,
+    "dynamic_capacity_helper_executed": false,
+    "github_sha_overridden": false,
+    "original_full_input_count": 163,
+    "original_definition_count": 153
+  },
+  "scope": "One genuine Windows native DLL for the reviewed inherited PF/legacy-owner constructor corrections; no existing DLL relabelled, no engine/Rapier rebuild, no runtime campaign in producer.",
+  "controls_status": "Native original/transition and public UI controls remain separately owned and pending; successful compilation does not establish gameplay, correctness qualification or hardware acceptance.",
+  "retained_products_unchanged": [
+    "Kit004",
+    "C2 standalone",
+    "Kit004 comparison add-on"
+  ],
+  "accepted_runtime_publication": false,
+  "physical_acceptance": false,
+  "merge_authorized": false,
+  "pr966_disposition": "Draft/HOLD"
+}

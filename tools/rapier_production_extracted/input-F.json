@@ -1,0 +1,23 @@
+{
+  "schema": "cybersand.production-extracted-replay-input.v1",
+  "source": "48f476d0adb7baa91cbc65baed684f116df9f436",
+  "tree": "0ba436bb11b2c1f6940ace755794cebe5954d153",
+  "run_id": 46861192456,
+  "artifact_id": 15594302078,
+  "artifact_name": "rapier-production-windows-evaluator-46861192456-1",
+  "archive_bytes": 101237328,
+  "archive_sha256": "e73b371a640683939ff147b9170591670c2b8f57cde980177508f09f81d92dea",
+  "inner_name": "CyberSand-Production-Physics-Windows.zip",
+  "inner_bytes": 101236176,
+  "inner_sha256": "72c0089341197fc68dd3e9b9aca607f61b662f7270a418e3f9215132bc367d87",
+  "delivery_sha256": "ba81dca4dd52a795ba5928e98d1eeba63a83d5354da15d29e284412684653298",
+  "manifest_sha256": "3044c73afcff7d177d9d09d37738f2ea5255e03becc6255d29ec966758d84473",
+  "qualification_sha256": "27ff3921a8713717b68fe9db78fb9642d40584cac8576db1ce1a3917dbacaf73",
+  "plan_sha256": "d26c001b777096a520b5b6b7bb9810625d7740ba261eaebb9771cf585cc083f1",
+  "payload_count": 2365,
+  "case_count": 38,
+  "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "gui_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "native_sha256": "c8d97999ef811e5f589d50e065f986502e7db1bf12cf9914c3a6cc41b69af99d",
+  "backend_sha256": "8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf"
+}

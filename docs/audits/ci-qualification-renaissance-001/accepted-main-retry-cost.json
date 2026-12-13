@@ -1,0 +1,1230 @@
+{
+  "actual_executions": 80,
+  "actual_peak_active_jobs": 17,
+  "actual_runner_minutes": 297.45,
+  "actual_runner_seconds": 17847.0,
+  "api_head_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+  "attempts": [
+    {
+      "api_attempt_created_at": "2026-12-01T23:43:19Z",
+      "api_creation_to_start_seconds": 0.0,
+      "attempt": 1,
+      "new_executions": 77,
+      "new_runner_seconds": 17419.0,
+      "original_conclusion": "failure",
+      "represented_jobs": 79,
+      "represented_runner_seconds": 17419.0,
+      "retained_executions": 0,
+      "retained_runner_seconds": 0,
+      "run_started_at": "2026-12-01T23:43:19Z",
+      "skipped_records": 2,
+      "step_clock_limitations": []
+    },
+    {
+      "api_attempt_created_at": "2026-12-02T00:14:15Z",
+      "api_creation_to_start_seconds": null,
+      "attempt": 2,
+      "new_executions": 3,
+      "new_runner_seconds": 428.0,
+      "original_conclusion": "success",
+      "represented_jobs": 79,
+      "represented_runner_seconds": 17462.0,
+      "retained_executions": 74,
+      "retained_runner_seconds": 17034.0,
+      "run_started_at": "2026-12-02T00:14:13Z",
+      "skipped_records": 2,
+      "step_clock_limitations": []
+    }
+  ],
+  "clock_limitations": [
+    {
+      "attempt": 2,
+      "code": "api-attempt-creation-after-start",
+      "created_at": "2026-12-02T00:14:15Z",
+      "run_started_at": "2026-12-02T00:14:13Z"
+    }
+  ],
+  "created_at": "2026-12-01T23:43:19Z",
+  "duplicated_representation_seconds": 17034.0,
+  "event_clock_status": "consistent-api-observation",
+  "event_to_first_failed_step_seconds": 568.0,
+  "event_to_last_observed_completion_seconds": 2406.0,
+  "event_to_required_metadata_seconds": 2359.0,
+  "executions": [
+    {
+      "completed_at": "2026-12-01T23:47:54Z",
+      "conclusion": "success",
+      "execution_seconds": 272.0,
+      "group": "other",
+      "name": "windows x86_64",
+      "producer_attempt": 1,
+      "producer_job_id": 143089163476,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:43:22Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:49:37Z",
+      "conclusion": "success",
+      "execution_seconds": 375.0,
+      "group": "other",
+      "name": "linux build x86_64",
+      "producer_attempt": 1,
+      "producer_job_id": 143089163642,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:43:22Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:44:37Z",
+      "conclusion": "success",
+      "execution_seconds": 74.0,
+      "group": "other",
+      "name": "complete execution budgets",
+      "producer_attempt": 1,
+      "producer_job_id": 143089163949,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:43:23Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:51:58Z",
+      "conclusion": "success",
+      "execution_seconds": 241.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 1",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553135,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:47:57Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:57:17Z",
+      "conclusion": "success",
+      "execution_seconds": 239.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 14",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553156,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:53:18Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:51:41Z",
+      "conclusion": "success",
+      "execution_seconds": 224.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 7",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553166,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:47:57Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:52:02Z",
+      "conclusion": "success",
+      "execution_seconds": 245.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 0",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553183,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:47:57Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:01:14Z",
+      "conclusion": "success",
+      "execution_seconds": 796.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 3",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553185,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:47:58Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:50:22Z",
+      "conclusion": "success",
+      "execution_seconds": 145.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 5",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553187,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:47:57Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:55:53Z",
+      "conclusion": "success",
+      "execution_seconds": 228.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 12",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553192,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:52:05Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:52:14Z",
+      "conclusion": "success",
+      "execution_seconds": 256.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 2",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553200,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:47:58Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:57:58Z",
+      "conclusion": "success",
+      "execution_seconds": 313.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 13",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553213,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:52:45Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:52:52Z",
+      "conclusion": "failure",
+      "execution_seconds": 295.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 6",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553216,
+      "represented_in_attempts": [
+        1
+      ],
+      "started_at": "2026-12-01T23:47:57Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:56:18Z",
+      "conclusion": "success",
+      "execution_seconds": 275.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 10",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553219,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:51:43Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:51:32Z",
+      "conclusion": "success",
+      "execution_seconds": 215.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 4",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553232,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:47:57Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:23Z",
+      "conclusion": "success",
+      "execution_seconds": 267.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 16",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553264,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:54:56Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:54:53Z",
+      "conclusion": "success",
+      "execution_seconds": 173.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 11",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553275,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:52:00Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:55:31Z",
+      "conclusion": "success",
+      "execution_seconds": 236.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 9",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553344,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:51:35Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:53:31Z",
+      "conclusion": "success",
+      "execution_seconds": 187.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 8",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553350,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:50:24Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:56:01Z",
+      "conclusion": "success",
+      "execution_seconds": 141.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 15",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553374,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:53:40Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:58:46Z",
+      "conclusion": "success",
+      "execution_seconds": 193.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 17",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553405,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:55:33Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:18Z",
+      "conclusion": "success",
+      "execution_seconds": 203.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 18",
+      "producer_attempt": 1,
+      "producer_job_id": 143091555529,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:55:55Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:00:17Z",
+      "conclusion": "success",
+      "execution_seconds": 253.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 19",
+      "producer_attempt": 1,
+      "producer_job_id": 143091555729,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:56:04Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:10Z",
+      "conclusion": "success",
+      "execution_seconds": 169.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 20",
+      "producer_attempt": 1,
+      "producer_job_id": 143091555824,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:56:21Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:09:53Z",
+      "conclusion": "success",
+      "execution_seconds": 753.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 21",
+      "producer_attempt": 1,
+      "producer_job_id": 143091555930,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:57:20Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:05:58Z",
+      "conclusion": "success",
+      "execution_seconds": 427.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 23",
+      "producer_attempt": 1,
+      "producer_job_id": 143091555964,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:58:51Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:02:38Z",
+      "conclusion": "success",
+      "execution_seconds": 278.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 22",
+      "producer_attempt": 1,
+      "producer_job_id": 143091556084,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:58:00Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:04:08Z",
+      "conclusion": "success",
+      "execution_seconds": 273.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 24",
+      "producer_attempt": 1,
+      "producer_job_id": 143091556277,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:59:35Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:03:27Z",
+      "conclusion": "success",
+      "execution_seconds": 187.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 26",
+      "producer_attempt": 1,
+      "producer_job_id": 143091556384,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:00:20Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:05:13Z",
+      "conclusion": "success",
+      "execution_seconds": 319.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 25",
+      "producer_attempt": 1,
+      "producer_job_id": 143091556418,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:59:54Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:03:48Z",
+      "conclusion": "success",
+      "execution_seconds": 201.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 27",
+      "producer_attempt": 1,
+      "producer_job_id": 143091556479,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:00:27Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:06:18Z",
+      "conclusion": "success",
+      "execution_seconds": 301.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 28",
+      "producer_attempt": 1,
+      "producer_job_id": 143091557809,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:01:17Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:04:52Z",
+      "conclusion": "success",
+      "execution_seconds": 132.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 29",
+      "producer_attempt": 1,
+      "producer_job_id": 143091558143,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:02:40Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:09:34Z",
+      "conclusion": "success",
+      "execution_seconds": 365.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 30",
+      "producer_attempt": 1,
+      "producer_job_id": 143091558153,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:03:29Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:08:54Z",
+      "conclusion": "success",
+      "execution_seconds": 283.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 32",
+      "producer_attempt": 1,
+      "producer_job_id": 143091558210,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:04:11Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:06:09Z",
+      "conclusion": "success",
+      "execution_seconds": 136.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 31",
+      "producer_attempt": 1,
+      "producer_job_id": 143091558255,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:03:53Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:07:32Z",
+      "conclusion": "success",
+      "execution_seconds": 157.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 33",
+      "producer_attempt": 1,
+      "producer_job_id": 143091558538,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:04:55Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:51:51Z",
+      "conclusion": "success",
+      "execution_seconds": 131.0,
+      "group": "other",
+      "name": "art workbench graphical smoke",
+      "producer_attempt": 1,
+      "producer_job_id": 143092444287,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:40Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:53:26Z",
+      "conclusion": "success",
+      "execution_seconds": 226.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 0",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445369,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:40Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:12Z",
+      "conclusion": "success",
+      "execution_seconds": 215.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 16",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445380,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:55:37Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:55:06Z",
+      "conclusion": "success",
+      "execution_seconds": 180.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 8",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445415,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:52:06Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:56:22Z",
+      "conclusion": "success",
+      "execution_seconds": 185.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 11",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445480,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:53:17Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:52:45Z",
+      "conclusion": "success",
+      "execution_seconds": 185.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 4",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445492,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:40Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:52:35Z",
+      "conclusion": "success",
+      "execution_seconds": 174.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 5",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445494,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:41Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:58:49Z",
+      "conclusion": "success",
+      "execution_seconds": 549.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 2",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445523,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:40Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:57:54Z",
+      "conclusion": "success",
+      "execution_seconds": 260.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 12",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445540,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:53:34Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:52:03Z",
+      "conclusion": "success",
+      "execution_seconds": 143.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 1",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445541,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:40Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:56:57Z",
+      "conclusion": "success",
+      "execution_seconds": 109.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 15",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445590,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:55:08Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:55:39Z",
+      "conclusion": "success",
+      "execution_seconds": 171.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 9",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445596,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:52:48Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:56:39Z",
+      "conclusion": "success",
+      "execution_seconds": 164.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 13",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445617,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:53:55Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:14Z",
+      "conclusion": "success",
+      "execution_seconds": 212.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 17",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445628,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:55:42Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:55:34Z",
+      "conclusion": "success",
+      "execution_seconds": 159.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 10",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445667,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:52:55Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:53:31Z",
+      "conclusion": "success",
+      "execution_seconds": 230.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 7",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445715,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:41Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:52:47Z",
+      "conclusion": "success",
+      "execution_seconds": 186.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 3",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445757,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:41Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:56:52Z",
+      "conclusion": "success",
+      "execution_seconds": 155.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 14",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445816,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:54:17Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:54:14Z",
+      "conclusion": "success",
+      "execution_seconds": 273.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 6",
+      "producer_attempt": 1,
+      "producer_job_id": 143092445991,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:49:41Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:32Z",
+      "conclusion": "success",
+      "execution_seconds": 187.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 18",
+      "producer_attempt": 1,
+      "producer_job_id": 143092447887,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:56:25Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:59Z",
+      "conclusion": "success",
+      "execution_seconds": 198.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 19",
+      "producer_attempt": 1,
+      "producer_job_id": 143092447915,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:56:41Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:03:03Z",
+      "conclusion": "success",
+      "execution_seconds": 306.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 22",
+      "producer_attempt": 1,
+      "producer_job_id": 143092448087,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:57:57Z"
+    },
+    {
+      "completed_at": "2026-12-01T23:59:21Z",
+      "conclusion": "success",
+      "execution_seconds": 145.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 20",
+      "producer_attempt": 1,
+      "producer_job_id": 143092448124,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:56:56Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:06:26Z",
+      "conclusion": "success",
+      "execution_seconds": 567.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 21",
+      "producer_attempt": 1,
+      "producer_job_id": 143092448132,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:56:59Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:02:02Z",
+      "conclusion": "success",
+      "execution_seconds": 161.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 23",
+      "producer_attempt": 1,
+      "producer_job_id": 143092448201,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-01T23:59:21Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:02:31Z",
+      "conclusion": "success",
+      "execution_seconds": 149.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 25",
+      "producer_attempt": 1,
+      "producer_job_id": 143092448223,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:00:02Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:02:11Z",
+      "conclusion": "success",
+      "execution_seconds": 129.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 24",
+      "producer_attempt": 1,
+      "producer_job_id": 143092448268,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:00:02Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:03:06Z",
+      "conclusion": "success",
+      "execution_seconds": 162.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 26",
+      "producer_attempt": 1,
+      "producer_job_id": 143092448518,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:00:24Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:03:14Z",
+      "conclusion": "success",
+      "execution_seconds": 155.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 27",
+      "producer_attempt": 1,
+      "producer_job_id": 143092449401,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:00:39Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:04:45Z",
+      "conclusion": "success",
+      "execution_seconds": 226.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 28",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450153,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:00:59Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:04:08Z",
+      "conclusion": "success",
+      "execution_seconds": 115.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 30",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450371,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:02:13Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:04:18Z",
+      "conclusion": "success",
+      "execution_seconds": 134.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 29",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450391,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:02:04Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:08:02Z",
+      "conclusion": "success",
+      "execution_seconds": 231.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 35",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450527,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:04:11Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:05:28Z",
+      "conclusion": "success",
+      "execution_seconds": 174.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 31",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450564,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:02:34Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:05:48Z",
+      "conclusion": "success",
+      "execution_seconds": 160.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 32",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450633,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:03:08Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:06:01Z",
+      "conclusion": "success",
+      "execution_seconds": 155.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 34",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450654,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:03:26Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:06:13Z",
+      "conclusion": "success",
+      "execution_seconds": 184.0,
+      "group": "linux_regression",
+      "name": "linux regression shard 33",
+      "producer_attempt": 1,
+      "producer_job_id": 143092450697,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:03:09Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:09:05Z",
+      "conclusion": "success",
+      "execution_seconds": 57.0,
+      "group": "other",
+      "name": "linux x86_64",
+      "producer_attempt": 1,
+      "producer_job_id": 143102110602,
+      "represented_in_attempts": [
+        1,
+        2
+      ],
+      "started_at": "2026-12-02T00:08:08Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:11:06Z",
+      "conclusion": "success",
+      "execution_seconds": 70.0,
+      "group": "other",
+      "name": "retained execution and physical timing history",
+      "producer_attempt": 1,
+      "producer_job_id": 143103054543,
+      "represented_in_attempts": [
+        1
+      ],
+      "started_at": "2026-12-02T00:09:56Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:10:16Z",
+      "conclusion": "failure",
+      "execution_seconds": 20.0,
+      "group": "other",
+      "name": "windows sharded execution coverage",
+      "producer_attempt": 1,
+      "producer_job_id": 143103054578,
+      "represented_in_attempts": [
+        1
+      ],
+      "started_at": "2026-12-02T00:09:56Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:19:18Z",
+      "conclusion": "success",
+      "execution_seconds": 298.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 6",
+      "producer_attempt": 2,
+      "producer_job_id": 143105321654,
+      "represented_in_attempts": [
+        2
+      ],
+      "started_at": "2026-12-02T00:14:20Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:23:25Z",
+      "conclusion": "success",
+      "execution_seconds": 71.0,
+      "group": "other",
+      "name": "retained execution and physical timing history",
+      "producer_attempt": 2,
+      "producer_job_id": 143107921499,
+      "represented_in_attempts": [
+        2
+      ],
+      "started_at": "2026-12-02T00:22:14Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:22:38Z",
+      "conclusion": "success",
+      "execution_seconds": 59.0,
+      "group": "other",
+      "name": "windows sharded execution coverage",
+      "producer_attempt": 2,
+      "producer_job_id": 143107921510,
+      "represented_in_attempts": [
+        2
+      ],
+      "started_at": "2026-12-02T00:21:39Z"
+    }
+  ],
+  "failed_step_clock_status": "consistent-api-observation",
+  "input_sha256": "07c475df99c39c8286333195917436cd7b34f4d1940b5575b5fefff2934c0293",
+  "limitations": [
+    "Unweighted runner time from one-second API clocks is not billed minutes or money.",
+    "Complete attempt history is mandatory; retention uses accepted #845 execution identity.",
+    "An API event origin after the original attempt start leaves event intervals unavailable; complete per-job execution costs remain countable.",
+    "API trigger SHA is not proof of checked-out source/tree, runtime identity, case coverage or human acceptance.",
+    "First failed step is an observation, not a source/infrastructure failure classification.",
+    "Required job names are caller-registered metadata requirements, not inferred programme acceptance."
+  ],
+  "original_non_success_executions": [
+    {
+      "completed_at": "2026-12-01T23:52:52Z",
+      "conclusion": "failure",
+      "execution_seconds": 295.0,
+      "group": "windows_regression",
+      "name": "windows regression shard 6",
+      "producer_attempt": 1,
+      "producer_job_id": 143091553216,
+      "represented_in_attempts": [
+        1
+      ],
+      "started_at": "2026-12-01T23:47:57Z"
+    },
+    {
+      "completed_at": "2026-12-02T00:10:16Z",
+      "conclusion": "failure",
+      "execution_seconds": 20.0,
+      "group": "other",
+      "name": "windows sharded execution coverage",
+      "producer_attempt": 1,
+      "producer_job_id": 143103054578,
+      "represented_in_attempts": [
+        1
+      ],
+      "started_at": "2026-12-02T00:09:56Z"
+    }
+  ],
+  "qualification": "not-established-by-metadata",
+  "repository": "techrote/cybersand",
+  "required_jobs": [
+    {
+      "completed_at": "2026-12-02T00:09:05Z",
+      "conclusion": "success",
+      "name": "linux x86_64"
+    },
+    {
+      "completed_at": "2026-12-02T00:22:38Z",
+      "conclusion": "success",
+      "name": "windows sharded execution coverage"
+    },
+    {
+      "completed_at": "2026-12-01T23:51:51Z",
+      "conclusion": "success",
+      "name": "art workbench graphical smoke"
+    }
+  ],
+  "required_metadata_status": "reported-success",
+  "run_id": 46772438207,
+  "schema": "github-actions-retry-cost-v1",
+  "selected_attempt": 2
+}

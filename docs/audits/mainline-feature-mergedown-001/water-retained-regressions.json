@@ -1,0 +1,304 @@
+{
+  "schema": "mainline-feature-water-retained-regressions-v1",
+  "source": "ae92d7c2120dca424e9f7370aef11acbb5cdd8ff",
+  "tree": "d913a62c427cd89a962ec5640682b0cc18b2e587",
+  "scope": "Preliminary provisional-foundation application regression; actual Godot4.7 X11 llvmpipe. Source recorded from committed worktree; original receipt GITHUB_SHA was unset. No final Windows/pinnedcompiler/owner acceptance.",
+  "command": "godot --path godot --rendering-method gl_compatibility --audio-driver Dummy --script res://tests/test_workbench_wave_render.gd",
+  "environment": {
+    "CYBERSAND_PAINT_NATIVE_SLICES": "0",
+    "CYBERSAND_PAINT_NATIVE_BURST": "0",
+    "isolated_user_data": true
+  },
+  "natural_exit_code": 0,
+  "completion": {
+    "assertions": 716,
+    "captures": 17,
+    "failures": 0
+  },
+  "godot": "4.7-stable (official)",
+  "display": "X11",
+  "native_sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+  "raw_receipt_sha256": "9ea3e9a6fea3e34ce857b55b9f124bdf9fbe84cf9543ec51f67031acda5d327a",
+  "raw_log_sha256": "e59f436bce31ee8da3f7a61cad9a6ee5c44f1b5d40fa5cf1ebacd502f50101e1",
+  "captures": [
+    {
+      "name": "interference",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 535,
+      "screenshot": "workbench-wave-interference.png",
+      "screenshot_sha256": "259b3023ef6e2d0c5d8ac5c0bf377f2ad02aea19eab4a51492396bacf8cadd8e",
+      "native": {
+        "completed_tick": 36,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "13378320",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "tuning",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 0,
+      "screenshot": "workbench-wave-tuning.png",
+      "screenshot_sha256": "d1866018330411bfaf0166ca053179f43555d23e5761332ca64a8fb8cec65f9c",
+      "native": {
+        "completed_tick": 36,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "13378320",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "impacts",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 343,
+      "screenshot": "workbench-wave-impacts.png",
+      "screenshot_sha256": "6952c18ffa1e271023b6b143c7e586b8e9a64cbdfb8ebd32711f52faaab1601f",
+      "native": {
+        "completed_tick": 183,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "12036000",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "sparse",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 125,
+      "screenshot": "workbench-wave-sparse.png",
+      "screenshot_sha256": "c6a833b0307aae34777f4a6d1a9cb134824dbbc3e0049a74c8d25c4a0d06556e",
+      "native": {
+        "completed_tick": 37,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "12852000",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "cascade",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 563,
+      "screenshot": "workbench-wave-cascade.png",
+      "screenshot_sha256": "4f136e860001910938e69bd2f08ff6f8eef30eacc99c630c92c6917ce87948a2",
+      "native": {
+        "completed_tick": 33,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "108474960",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "lip-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 557,
+      "screenshot": "workbench-wave-lip-006.png",
+      "screenshot_sha256": "524cdf894c53481bdfc61daaa27d4807e4bf081e9aa692c5abb83d83502fcfa7",
+      "native": {
+        "completed_tick": 35,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "14231040",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "gorge-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 336,
+      "screenshot": "workbench-wave-gorge-006.png",
+      "screenshot_sha256": "742d2284982ab92f9d47e42d7da221a8de407a482370925b45c48613d543e5d6",
+      "native": {
+        "completed_tick": 38,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "70099500",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "reservoir-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 797,
+      "screenshot": "workbench-wave-reservoir-006.png",
+      "screenshot_sha256": "c65aecd3b2795c4e2d64f4cd2f5f6bfb78bc7e0792f6862bbc642347063f35e5",
+      "native": {
+        "completed_tick": 35,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "169144560",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "spillway-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 511,
+      "screenshot": "workbench-wave-spillway-006.png",
+      "screenshot_sha256": "06133ec2f8e0b22a1c1630d6da5c072e4e926a3ff08158b2e034db0236f6def5",
+      "native": {
+        "completed_tick": 37,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "53293980",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "floodplain-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 448,
+      "screenshot": "workbench-wave-floodplain-006.png",
+      "screenshot_sha256": "f6a614791f74f79fb1e5c2d1e4230bcaa264b399f9ee35bf24e615a3327b703e",
+      "native": {
+        "completed_tick": 37,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "96357360",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "coast-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 678,
+      "screenshot": "workbench-wave-coast-006.png",
+      "screenshot_sha256": "59604a89ae02856e3cc8f7960c8d78e0f0ccf7f8d34763c2a22f2bf69279d5f5",
+      "native": {
+        "completed_tick": 37,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "141624960",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "river-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 289,
+      "screenshot": "workbench-wave-river-006.png",
+      "screenshot_sha256": "e7eba9e4ebca9a55aada5fe4be4b1def0fd9923ecb49bc79b0f8a2e1f7c2cf24",
+      "native": {
+        "completed_tick": 36,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "62722930",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "cavern-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 698,
+      "screenshot": "workbench-wave-cavern-006.png",
+      "screenshot_sha256": "99b76d87fc2b8877c93f8e5f7606915e0cdac30593b6212dc33c6c11f9b3af0e",
+      "native": {
+        "completed_tick": 37,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "69963840",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "oil-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (352.5, 209.0), S: (575.0, 575.0)]",
+      "water_samples": 871,
+      "screenshot": "workbench-wave-oil-006.png",
+      "screenshot_sha256": "49057f22492cfd4f502f71806783a324c4612965b933694a9589418ff5d9bb57",
+      "native": {
+        "completed_tick": 36,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "92112120",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "mountain-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 108,
+      "screenshot": "workbench-wave-mountain-006.png",
+      "screenshot_sha256": "bdc2ce89648995fac0dae11988ac07c6c5d9324447ec69c2bee9579d3fcb3392",
+      "native": {
+        "completed_tick": 36,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "27038160",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "canal-006",
+      "window": "(1280, 800)",
+      "canvas": "[P: (65.0, 209.0), S: (1150.0, 575.0)]",
+      "water_samples": 1346,
+      "screenshot": "workbench-wave-canal-006.png",
+      "screenshot_sha256": "f03e92c5e2dd7f84933266bcd54458365abf9aa1d7cb73d8683a2e173afe53fe",
+      "native": {
+        "completed_tick": 37,
+        "enabled": true,
+        "healthy": true,
+        "substeps": 2,
+        "water_quantity": "286299720",
+        "workers_requested": 4
+      }
+    },
+    {
+      "name": "pressure-1280x720",
+      "window": "(1280, 720)",
+      "canvas": "[P: (392.5, 209.0), S: (495.0, 495.0)]",
+      "water_samples": 540,
+      "screenshot": "workbench-wave-pressure-1280x720.png",
+      "screenshot_sha256": "35bf17fea2e03d22fcdf7e6a2a634fab46daaad111c17293b8be0e6d3a5fabac",
+      "native": {
+        "completed_tick": 34,
+        "enabled": false,
+        "healthy": true,
+        "substeps": 1,
+        "water_quantity": "13378320",
+        "workers_requested": 4
+      }
+    }
+  ],
+  "selected_gallery": {
+    "command": "godot --headless --path godot --script res://tests/test_water_dynamics_gallery.gd",
+    "scope": "Structural scene validation only; not graphical qualification",
+    "natural_exit_code": 0,
+    "marker": "Water dynamics gallery errors=0",
+    "log_sha256": "fd779f8ba3e90a8e90bcaab2a65c499e3074a9ec9a11a59f3a1bbe989eb383d7"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "addon": {
+    "commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+    "files": [
+      {
+        "functions": [
+          {
+            "end_line": 272,
+            "name": "mass_properties_changed",
+            "sha256": "6aba28e85d3141de70991f172e5886a41555fa06c62df2f6f9979e2ce277199f",
+            "start_line": 253
+          },
+          {
+            "end_line": 299,
+            "name": "apply_mass_properties",
+            "sha256": "a928ebbed5937bb8eab7fd58b27b234e3a9ed0fcd1dc09a44d19cda2270ea483",
+            "start_line": 274
+          },
+          {
+            "end_line": 1129,
+            "name": "force_mass_update",
+            "sha256": "ed04820664e0ae27808f0343c1754683c83c0dd638828cfa5da71077aaaa7322",
+            "start_line": 1114
+          },
+          {
+            "end_line": 1215,
+            "name": "apply_force",
+            "sha256": "e7d6c593f049e57027f5ae37c787e04c8fad69654f66f560b85b2940e7cd4ce4",
+            "start_line": 1193
+          },
+          {
+            "end_line": 1639,
+            "name": "set_param",
+            "sha256": "bc9095ce68295b05208e686d4d1f07435edd6a51f5e69c6bd3b416cbfa795181",
+            "start_line": 1435
+          },
+          {
+            "end_line": 2024,
+            "name": "update_mass_properties",
+            "sha256": "3816c94b255eac86fc5d5e0e708d8a646d41a54692668105f7e38e5d22f1a59a",
+            "start_line": 1973
+          },
+          {
+            "end_line": 2047,
+            "name": "get_inv_mass",
+            "sha256": "5890d00093a21525d1dacb7c94ac7a26938b2b298b00a3cd590b4d005e8f3d01",
+            "start_line": 2045
+          },
+          {
+            "end_line": 2051,
+            "name": "get_inv_inertia",
+            "sha256": "e2cc608d22d1f5fe3127c72771eccef0beaf43ca25dd3b3df84a775e9bc41711",
+            "start_line": 2049
+          },
+          {
+            "end_line": 1967,
+            "name": "set_continuous_collision_detection_mode",
+            "sha256": "545994258f0c67d13c98afa234fc92d82e541f822d7ca3992afcf6746ccf24d2",
+            "start_line": 1953
+          }
+        ],
+        "git_blob": "379758b5aed667990c6248af92cb0b81bcf57310",
+        "path": "src/bodies/rapier_body.rs",
+        "sha256": "87fc1d1a8dda56f22460ff9ded9081018ed2a73c40c8de3d94b96a290fdbaf38",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/bodies/rapier_body.rs"
+      },
+      {
+        "functions": [
+          {
+            "end_line": 96,
+            "name": "body_create",
+            "sha256": "bf665b2b03ab943ac8fc405bd4888c0421a848529dbe23feb33e381f6a5a74f5",
+            "start_line": 62
+          },
+          {
+            "end_line": 529,
+            "name": "body_set_mass_properties",
+            "sha256": "26e6536d46874cff8479fc5575baaf463eb919e16db049ce4a28d0edb1f84e11",
+            "start_line": 487
+          },
+          {
+            "end_line": 622,
+            "name": "body_apply_impulse_at_point",
+            "sha256": "1e38ef1ada28fc6c3dc4de2656251478f685aa63d2e5e592ab58594766bf336c",
+            "start_line": 604
+          },
+          {
+            "end_line": 484,
+            "name": "body_set_ccd_enabled",
+            "sha256": "54aa7ef19dab6f80cf552dcfcb21d2392a2536a3dc90226b68e02f36b12de547",
+            "start_line": 469
+          }
+        ],
+        "git_blob": "6e2624bf453fad049ae7ceaa2f1e297f2d7167b8",
+        "path": "src/rapier_wrapper/body.rs",
+        "sha256": "3153a3e7a8d3af2804db05a1c232a44dafb6191f52a2ed9cfbddddae21e2abf9",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/rapier_wrapper/body.rs"
+      },
+      {
+        "functions": [
+          {
+            "end_line": 1308,
+            "name": "body_apply_force",
+            "sha256": "ab51a67ff20525c2dda1905b1ecee263375638e79110142a46e9cb67a036b790",
+            "start_line": 1296
+          },
+          {
+            "end_line": 1280,
+            "name": "body_apply_impulse",
+            "sha256": "0b3fbbd2543ac560193e07f3c96ebf97e1f4424a4f87b9b09d743f9678d27463",
+            "start_line": 1268
+          },
+          {
+            "end_line": 1252,
+            "name": "body_apply_central_impulse",
+            "sha256": "5482e99b6c0a20b8e3e47ff72d3ceac6fb88f7eaefe6e4ddd3034fa0db1fb49b",
+            "start_line": 1240
+          },
+          {
+            "end_line": 1086,
+            "name": "body_set_continuous_collision_detection_mode",
+            "sha256": "3e02628e7faa082b75a72b335f36c1c55f8705220f03ee9e4a6b95beb86a6a9d",
+            "start_line": 1072
+          },
+          {
+            "end_line": 1098,
+            "name": "body_get_continuous_collision_detection_mode",
+            "sha256": "0fa40eb62e37ff5bd0eebd6f08f250fd70ca94f6775da60337b1b5e60afaf5df",
+            "start_line": 1089
+          },
+          {
+            "end_line": 2695,
+            "name": "space_step",
+            "sha256": "7e603ea98c07cddacbf6504df5a7bfcacb6516a9400d72d986a267f49ce3ee1a",
+            "start_line": 2672
+          }
+        ],
+        "git_blob": "3bda2d705f0d8e81101e5d043f7465189ce12f0a",
+        "path": "src/servers/rapier_physics_server_impl.rs",
+        "sha256": "0144fbe3cbfb31ae0dd903fad0196b2f6509b6483c16d067a9b8a9e0c8c146dd",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/servers/rapier_physics_server_impl.rs"
+      },
+      {
+        "functions": [
+          {
+            "end_line": 584,
+            "name": "get_last_step",
+            "sha256": "89d61082c85987258fd44e4c13c8e646f60480131fa001c769cbb1e80646f078",
+            "start_line": 575
+          },
+          {
+            "end_line": 573,
+            "name": "step",
+            "sha256": "4a6e0dacd6c65e55fc3a7d54ff95ab161001c393682f4f3b8777e57edb86ef50",
+            "start_line": 471
+          }
+        ],
+        "git_blob": "b701bd2cc55b1fef6a456a70370ce7dc0ae765c0",
+        "path": "src/spaces/rapier_space.rs",
+        "sha256": "67861cfb32924ff153f93fa783ce36325809e9d3ad510e6911388bbf5d7534b8",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/spaces/rapier_space.rs"
+      },
+      {
+        "functions": [
+          {
+            "end_line": 107,
+            "name": "get_inverse_mass",
+            "sha256": "a33c946e52644210c5b241e845b4e42e37fd3d9e086876472ca94f0728845dd6",
+            "start_line": 99
+          },
+          {
+            "end_line": 117,
+            "name": "get_inverse_inertia",
+            "sha256": "0b28d01eb1781bbfbba42560adb915c5b5c20a2202791879714775deafb1880f",
+            "start_line": 109
+          }
+        ],
+        "git_blob": "c7932212ef9f11d9aa49d7f0b692f2901fa49b29",
+        "path": "src/bodies/rapier_direct_body_state_impl.rs",
+        "sha256": "bf2429e0ec54982a97edf1e5e5631451603f50a754fc552cccfb4986375a1f59",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/bodies/rapier_direct_body_state_impl.rs"
+      },
+      {
+        "functions": [
+          {
+            "end_line": 437,
+            "name": "get_length_unit",
+            "sha256": "2398ede7ed9454c9a82d5c09a334ffa6f5c00bb2005c5a329f162b2b32f2ca98",
+            "start_line": 435
+          },
+          {
+            "end_line": 441,
+            "name": "get_normalized_allowed_linear_error",
+            "sha256": "aa02a0b8348dc97994d894481347e7ea8014a88e1ff2f7e32d028b3cc9833c0a",
+            "start_line": 439
+          },
+          {
+            "end_line": 411,
+            "name": "get_solver_max_ccd_substeps",
+            "sha256": "ac943849f69761d50a74885b5f3c81d65a0ae9beb8991021227c69472ea630e8",
+            "start_line": 409
+          }
+        ],
+        "git_blob": "6f4b4a91abb4f4f029119c54cd75b289b9f3a306",
+        "path": "src/servers/rapier_project_settings.rs",
+        "sha256": "84f13546ec61caea2d26d0f0c274d665278fe2954280655dd1d5321e1dd7507f",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/servers/rapier_project_settings.rs"
+      }
+    ],
+    "repository": "https://github.com/appsinacup/godot-rapier-physics"
+  },
+  "candidate_source_comparison": {
+    "conclusion": "Owner/bridge methods, project settings and selected Rapier bytes unchanged in these scoped paths; no hosted or complete exact-head runtime acceptance is implied.",
+    "files": [
+      {
+        "identical": true,
+        "path": "godot/scripts/rapier_owned_session.gd",
+        "sha256_at_2266": "574a4a5d640deabef6a48131ff939ba5e08e18f916ee2843d931da50a3ca2eb5",
+        "sha256_at_98e8": "574a4a5d640deabef6a48131ff939ba5e08e18f916ee2843d931da50a3ca2eb5"
+      },
+      {
+        "identical": true,
+        "path": "godot/scripts/rapier_physics_bridge.gd",
+        "sha256_at_2266": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+        "sha256_at_98e8": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3"
+      },
+      {
+        "identical": true,
+        "path": "godot/project.godot",
+        "sha256_at_2266": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+        "sha256_at_98e8": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa"
+      },
+      {
+        "identical": true,
+        "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "sha256_at_2266": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+        "sha256_at_98e8": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14"
+      },
+      {
+        "identical": true,
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha256_at_2266": "585cf8178b49a2c467ed77f728cf2bdb0b29704e1e4476a2f78b9c78e41f8197",
+        "sha256_at_98e8": "585cf8178b49a2c467ed77f728cf2bdb0b29704e1e4476a2f78b9c78e41f8197"
+      },
+      {
+        "identical": true,
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "sha256_at_2266": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d",
+        "sha256_at_98e8": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d"
+      },
+      {
+        "identical": true,
+        "path": "godot/third_party/rapier2d.lock.json",
+        "sha256_at_2266": "df24cf6fb1adc17b2c1675b1387db19c93ee31d6cbf497c9295647ec98371285",
+        "sha256_at_98e8": "df24cf6fb1adc17b2c1675b1387db19c93ee31d6cbf497c9295647ec98371285"
+      },
+      {
+        "identical": true,
+        "path": "third_party/rapier-bvh-build.lock.json",
+        "sha256_at_2266": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+        "sha256_at_98e8": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b"
+      },
+      {
+        "identical": true,
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "sha256_at_2266": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "sha256_at_98e8": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b"
+      },
+      {
+        "identical": true,
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "sha256_at_2266": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+        "sha256_at_98e8": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0"
+      }
+    ],
+    "from": "2266f547aa4e299e34c94ff17c723428b4b3c691",
+    "to": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+  },
+  "crate": {
+    "archive_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+    "archive_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+    "files": [
+      {
+        "path": "src/dynamics/rigid_body.rs",
+        "sha256": "8fb30500fb4c0b190cb8142a5f164c15cd0a5c236be596de5fe8ba9172dd9f57",
+        "url": "https://docs.rs/crate/rapier2d/0.35.1/source/src/dynamics/rigid_body.rs"
+      },
+      {
+        "path": "src/dynamics/ccd/ccd_solver.rs",
+        "sha256": "181fbbbdac622c5f0cb1efee246ad916db06d28445b03bb9884a674cda838ea4",
+        "url": "https://docs.rs/crate/rapier2d/0.35.1/source/src/dynamics/ccd/ccd_solver.rs"
+      },
+      {
+        "path": "src/dynamics/ccd/sweeps.rs",
+        "sha256": "1523b56e9c9cd7fe95918be84e721f12977abfbc6f8f3d4ccb1ce154263c2ab9",
+        "url": "https://docs.rs/crate/rapier2d/0.35.1/source/src/dynamics/ccd/sweeps.rs"
+      },
+      {
+        "path": "src/dynamics/integration_parameters.rs",
+        "sha256": "7c4fb56ad1e7e87dfdb240823d2d5695aa51c7953ada9e5881ffd4df88eec282",
+        "url": "https://docs.rs/crate/rapier2d/0.35.1/source/src/dynamics/integration_parameters.rs"
+      }
+    ],
+    "name": "rapier2d",
+    "published_vcs_info": {
+      "git": {
+        "dirty": true,
+        "sha1": "3e12c2679cb1940a876bde93af9cec0cf2f57944"
+      },
+      "path_in_vcs": "crates/rapier2d"
+    },
+    "source_authority_note": "The published archive declares dirty=true; the verified archive bytes, not a Git commit alone, bind this source analysis.",
+    "version": "0.35.1"
+  },
+  "schema": "rapier.flight_diagnostics.sources.v1",
+  "status": "source verification; Linux runtime evidence is separate"
+}

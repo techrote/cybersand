@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "scope": "Focused ordinary Workbench sessions; supplementary to the complete Godot regression corpus.",
+  "families": {
+    "S01": "Ordinary application launch",
+    "S02": "New World creation",
+    "S03": "Environment selection",
+    "S04": "Place, Reset and Restore",
+    "S05": "Application mode transitions",
+    "S06": "Save and fresh-process Reopen",
+    "S07": "User-requested cancellation",
+    "S08": "Settings persistence",
+    "S09": "Repeated scene changes",
+    "S10": "Return to launcher and natural close"
+  },
+  "cases": [
+    {
+      "name": "test_feature_launcher",
+      "families": ["S01", "S03", "S05", "S09", "S10"],
+      "marker": "Feature launcher:",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Existing eleven destinations, their original assertions and F2 return."
+    },
+    {
+      "name": "test_workbench_session_navigation",
+      "families": ["S01", "S03", "S05", "S07", "S09", "S10"],
+      "marker": "WORKBENCH_SESSION_NAVIGATION_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Ordinary launcher admission, returned transition errors, duplicate input, Menu/F2 and installed Water help."
+    },
+    {
+      "name": "test_workbench_navigation_status",
+      "families": ["S03", "S07", "S10"],
+      "marker": "WORKBENCH_NAVIGATION_STATUS_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Baseline-comparable navigation button and successful-installation status checks."
+    },
+    {
+      "name": "test_workbench_instance_selection",
+      "families": ["S04", "S07"],
+      "marker": "WORKBENCH_INSTANCE_SELECTION_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Real pending Reset/Restore preserves the visible admitted Instance on selection refusal, then admits the same choice after acknowledgement."
+    },
+    {
+      "name": "test_workbench_canvas",
+      "families": ["S02", "S03", "S04", "S06"],
+      "marker": "WORKBENCH_CANVAS",
+      "phases": [
+        {"id": "author", "environment": {"CYBERSAND_WORKBENCH_REOPEN": "0"}},
+        {"id": "reopen", "environment": {"CYBERSAND_WORKBENCH_REOPEN": "1"}}
+      ],
+      "scope": "Original authored canvas and a new process reading the same isolated saved project."
+    },
+    {
+      "name": "test_workbench_generator_installed",
+      "families": ["S02", "S03", "S04", "S06"],
+      "marker": "WB_GENERATOR_INSTALLED",
+      "phases": [
+        {"id": "author", "environment": {"WB_GENERATOR_REOPEN": "0"}},
+        {"id": "reopen", "environment": {"WB_GENERATOR_REOPEN": "1"}}
+      ],
+      "scope": "Discovered native profile, preview, install, paint, Save and separate-process native material readback."
+    },
+    {
+      "name": "test_feature_worker_preference",
+      "families": ["S08"],
+      "marker": "WORKER_PREFERENCE_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Original Engine Lab preference format, supported numeric range and launcher-to-new-worker request."
+    },
+    {
+      "name": "test_workbench_session_preferences",
+      "families": ["S08", "S09", "S10"],
+      "marker": "WORKBENCH_SESSION_PREFERENCES_RESULT",
+      "phases": [
+        {"id": "unit", "environment": {"WB_SESSION_PREFERENCES_PHASE": ""}, "receipt_phase": "unit"},
+        {"id": "write", "environment": {"WB_SESSION_PREFERENCES_PHASE": "write"}, "receipt_phase": "write"},
+        {"id": "read", "environment": {"WB_SESSION_PREFERENCES_PHASE": "read"}, "receipt_phase": "read"}
+      ],
+      "scope": "Full invalid-profile and advanced-control checks, unchanged active worker, and the next new worker plus fresh process consuming the saved request."
+    },
+    {
+      "name": "test_workbench_engine_lab",
+      "families": ["S01", "S04", "S05", "S08"],
+      "marker": "ENGINE_LAB_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Existing full native Workbench, live controls, reset, panel ownership and original display-dependent checks."
+    },
+    {
+      "name": "test_workbench_engine_lab_session_native",
+      "families": ["S01", "S05", "S07", "S09", "S10"],
+      "marker": "ENGINE_LAB_SESSION_NATIVE_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Two actual native Workbench sessions, uninterrupted and successor ten-second captures, active-capture F2 retirement, restored clocks and Pause cancellation (41 headless checks; graphical VSync checks remain additional)."
+    },
+    {
+      "name": "test_workbench_engine_lab_sessions",
+      "families": ["S07", "S09", "S10"],
+      "marker": "ENGINE_LAB_SESSION_RESULT",
+      "phases": [{"id": "exercise", "environment": {}}],
+      "scope": "Stop/restart, delayed completion, independent request deadlines and World-specific benchmark ownership."
+    }
+  ]
+}

@@ -1,0 +1,1186 @@
+{
+  "schema": "cybersand.rapier-adversarial.candidate-boundary-coverage.v1",
+  "disposition": "Research/Draft-HOLD",
+  "production_acceptance": false,
+  "candidate_commit": "2266f547aa4e299e34c94ff17c723428b4b3c691",
+  "scope": "Receipt-bound coverage snapshot for the inspected synthesis prototype, not an exhaustive capability claim for later candidates or all laboratory campaigns.",
+  "evidence_location_base": "lifecycle-followup/",
+  "evidence_location_rule": "Paths are relative to the retained lifecycle-followup evidence root. Each run identity binds its actual laboratory, reader, policy and runtime bytes.",
+  "recorded_verdict_rule": "Dispositions are the archived readers' recorded results. Historical records are not silently re-certified by a later reader or oracle overlay.",
+  "candidate_sources_sha256": {
+    "scripts/rapier_owned_session.gd": "574a4a5d640deabef6a48131ff939ba5e08e18f916ee2843d931da50a3ca2eb5",
+    "scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+    "scripts/rigid_body_coupling.gd": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703"
+  },
+  "runtime_identity": {
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "runtimes": {
+      "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "size": 5633848
+      },
+      "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "size": 117275416
+      }
+    }
+  },
+  "declared_public_command_kinds": [
+    "velocity",
+    "impulse",
+    "sleep"
+  ],
+  "runs": {
+    "command-corrected-even2": {
+      "identity_path": "command-corrected-even2/identity.json",
+      "identity_sha256": "3a6628502948b895007dfbe416cd704675bb9eb6b5030ca34df33ed3485cfe64",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "a9b638f8d2010eeed42c3a2e5ae4cd8cb69d2dd5ab547e0dabe94bf8609eb88a",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/command_diagnostics.gd": "14daf27276eb4a7cefe92c95e672fb54f7638343fb3ce4753a18b5e7893a4c8a",
+        "qualification/rapier_adversarial/lab_context.gd": "1918cf3cd68a28ace0516b7e3cd2952c2e3094dca504c92b51e00ac1727d05e6",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "37cdf1fe8b1d03ed2b37a48749cc0aef423e72c0b3b0a7fa6da2c8b8f7c9e27e",
+        "qualification/rapier_adversarial/run.gd": "899dbeb346e0fd1d548fe18002ec9bcf5370f04af9abbf9c216d0b9842b9db28"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "owned-v2": {
+      "identity_path": "owned-v2/identity.json",
+      "identity_sha256": "46cf25849ddaffcbbb2f4383acbd06953f4e5f93e09c3e165e3d4261dc6e6817",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "d1ce2c2c7496c6cd98e1b7b9f25af95c97cd7ffd5f55f5dab441827de327a23a",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/lab_context.gd": "d47307027579f15bda4c5456d06d37c7e8350cd53d553cb63f691e13cdba4bcb",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "d0f79f374909e4bab5a49f0710d6565d8bb2d714b0f3c23f903164056d463175",
+        "qualification/rapier_adversarial/run.gd": "0fa46196a095dc567f4f25f2fa3b65532444646a147f7afbd63c1817d2be1cea"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "sleep-direct-v1": {
+      "identity_path": "sleep-direct-v1/identity.json",
+      "identity_sha256": "46cf25849ddaffcbbb2f4383acbd06953f4e5f93e09c3e165e3d4261dc6e6817",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "d1ce2c2c7496c6cd98e1b7b9f25af95c97cd7ffd5f55f5dab441827de327a23a",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/lab_context.gd": "d47307027579f15bda4c5456d06d37c7e8350cd53d553cb63f691e13cdba4bcb",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "d0f79f374909e4bab5a49f0710d6565d8bb2d714b0f3c23f903164056d463175",
+        "qualification/rapier_adversarial/run.gd": "0fa46196a095dc567f4f25f2fa3b65532444646a147f7afbd63c1817d2be1cea"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "sleep-bridge-v1": {
+      "identity_path": "sleep-bridge-v1/identity.json",
+      "identity_sha256": "46cf25849ddaffcbbb2f4383acbd06953f4e5f93e09c3e165e3d4261dc6e6817",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "d1ce2c2c7496c6cd98e1b7b9f25af95c97cd7ffd5f55f5dab441827de327a23a",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/lab_context.gd": "d47307027579f15bda4c5456d06d37c7e8350cd53d553cb63f691e13cdba4bcb",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "d0f79f374909e4bab5a49f0710d6565d8bb2d714b0f3c23f903164056d463175",
+        "qualification/rapier_adversarial/run.gd": "0fa46196a095dc567f4f25f2fa3b65532444646a147f7afbd63c1817d2be1cea"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "memory-long-bounded": {
+      "identity_path": "memory-long-bounded/identity.json",
+      "identity_sha256": "9a06a803d4f4161bb4503cf6d3661b7edcd6e4dfa6cf6946906012ec4c430c10",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "ca0fda60399e117f18c179a5e338bd2d1f2de2756485ac7ccfdd4c96e8928fec",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/lab_context.gd": "d47307027579f15bda4c5456d06d37c7e8350cd53d553cb63f691e13cdba4bcb",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "d0f79f374909e4bab5a49f0710d6565d8bb2d714b0f3c23f903164056d463175",
+        "qualification/rapier_adversarial/run.gd": "0fa46196a095dc567f4f25f2fa3b65532444646a147f7afbd63c1817d2be1cea"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "memory-long-retained": {
+      "identity_path": "memory-long-retained/identity.json",
+      "identity_sha256": "9a06a803d4f4161bb4503cf6d3661b7edcd6e4dfa6cf6946906012ec4c430c10",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "ca0fda60399e117f18c179a5e338bd2d1f2de2756485ac7ccfdd4c96e8928fec",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/lab_context.gd": "d47307027579f15bda4c5456d06d37c7e8350cd53d553cb63f691e13cdba4bcb",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "d0f79f374909e4bab5a49f0710d6565d8bb2d714b0f3c23f903164056d463175",
+        "qualification/rapier_adversarial/run.gd": "0fa46196a095dc567f4f25f2fa3b65532444646a147f7afbd63c1817d2be1cea"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "drain-short-none": {
+      "identity_path": "drain-short-none/identity.json",
+      "identity_sha256": "e4a61eee93d447769b56a2f2596e2087ba8a12917f9af7cc72af9725892c309c",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "37cb11a16c19ff5e341ec90f4aaf35abad1bcce45ca930dd9b9fcccca4fc35e1",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/lab_context.gd": "d47307027579f15bda4c5456d06d37c7e8350cd53d553cb63f691e13cdba4bcb",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "37cdf1fe8b1d03ed2b37a48749cc0aef423e72c0b3b0a7fa6da2c8b8f7c9e27e",
+        "qualification/rapier_adversarial/run.gd": "5ab8d408872d26d54243607d3abd4ae1c547442766c3182971b5f4f78a21c848"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "drain-short-enabled": {
+      "identity_path": "drain-short-enabled/identity.json",
+      "identity_sha256": "e4a61eee93d447769b56a2f2596e2087ba8a12917f9af7cc72af9725892c309c",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "37cb11a16c19ff5e341ec90f4aaf35abad1bcce45ca930dd9b9fcccca4fc35e1",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/lab_context.gd": "d47307027579f15bda4c5456d06d37c7e8350cd53d553cb63f691e13cdba4bcb",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "37cdf1fe8b1d03ed2b37a48749cc0aef423e72c0b3b0a7fa6da2c8b8f7c9e27e",
+        "qualification/rapier_adversarial/run.gd": "5ab8d408872d26d54243607d3abd4ae1c547442766c3182971b5f4f78a21c848"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "public-sleep-v1": {
+      "identity_path": "public-sleep-v1/identity.json",
+      "identity_sha256": "516902b68598d103279056b65e9dfeeabf2562735b2fe1080440b274291716f6",
+      "candidate_sources_match": true,
+      "runtime_matches_common_identity": true,
+      "runner_sha256": "5d4084a80b4dcb3eabbf3b2d5edb2152462ebe4c2c058d99e1c8df46b7e10cde",
+      "policy_sha256": "825866f0a8ece5c9bf036025ce4b4ffa60dec511f9f67e163c8d4a107b56f19d",
+      "lab_sources": {
+        "qualification/rapier_adversarial/command_diagnostics.gd": "14daf27276eb4a7cefe92c95e672fb54f7638343fb3ce4753a18b5e7893a4c8a",
+        "qualification/rapier_adversarial/lab_context.gd": "e9ebf14f32a350de6d9770188da9133c4baabe3c6187d90cab38ffa4a6632247",
+        "qualification/rapier_adversarial/lifecycle_diagnostics.gd": "37cdf1fe8b1d03ed2b37a48749cc0aef423e72c0b3b0a7fa6da2c8b8f7c9e27e",
+        "qualification/rapier_adversarial/oracle_contracts.json": "f58fbec105505a230a2b32228f419407fbf1becc592935d7bbe2ca020e1c0174",
+        "qualification/rapier_adversarial/owned_sleep_diagnostics.gd": "d7495d44880d43f38182052fcceaae87ebf638bd29702af1d03856ecf2674b01",
+        "qualification/rapier_adversarial/run.gd": "e8f01a0d93e7cfe1c279d4f32491f35414f3760f32b76d9362a16a352bce9cc2"
+      },
+      "source_drift_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "receipts": {
+    "commands": {
+      "run": "command-corrected-even2",
+      "path": "command-corrected-even2/cases/owned_command_bursts/receipt.json",
+      "sha256": "df77212bbf7d3952012093b2175dcb06272d3499e5c96071d5793b212b767ee5",
+      "evaluation_path": "command-corrected-even2/cases/owned_command_bursts/evaluation.json",
+      "evaluation_sha256": "8e2aaad2c73a55901570b295be0cf48bb48e50b50a543bdbe625310db19a570d",
+      "sample_stream_sha256": "7f7babaf2ba9c851636f5226ef0af13a33603713623bbf40e20391dbe43b202e",
+      "event_stream_sha256": "44ff4c88eeef4688f0a282731b8ee1f60dadb9da3f0f1e78b73f2794b748b515",
+      "case": "owned_command_bursts",
+      "adapter": "owned",
+      "bodies": 2,
+      "semantic_steps": 90,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "command_capacity_declared": {
+          "failed": 0,
+          "passed": 1
+        },
+        "command_burst_velocity": {
+          "failed": 0,
+          "passed": 180
+        },
+        "command_burst_motion": {
+          "failed": 0,
+          "passed": 180
+        },
+        "command_burst_consumption": {
+          "failed": 0,
+          "passed": 90
+        },
+        "command_publication_physical_state": {
+          "failed": 0,
+          "passed": 180
+        }
+      }
+    },
+    "command_atomicity_control": {
+      "run": "command-corrected-even2",
+      "path": "command-corrected-even2/cases/owned_command_partial_refusal_control/receipt.json",
+      "sha256": "49ed28d8b79d427c7efe5ee49dd3c2d5768e59b525c66184e51045f67a7553ea",
+      "evaluation_path": "command-corrected-even2/cases/owned_command_partial_refusal_control/evaluation.json",
+      "evaluation_sha256": "3754a5b6579e283fbe3d98ce390bb15dd2e3d5aa859dddb3d2e643649826044f",
+      "sample_stream_sha256": "843875bc0251bc2ed550170069bc7fc383ce68de49866e27010175266d43be3a",
+      "event_stream_sha256": "6b1a944e68af95cfe8e7956108ace7a47625ebb8e11ea035353993830de5519a",
+      "case": "owned_command_partial_refusal_control",
+      "adapter": "owned",
+      "bodies": 2,
+      "semantic_steps": 90,
+      "physics_outcome": "FAIL",
+      "recorded_reader_disposition": "CONTROL_DETECTED",
+      "failed_codes": [
+        "command_refusal_atomicity"
+      ],
+      "essential_witnesses": {
+        "command_refusal_atomicity": {
+          "failed": 1,
+          "passed": 9
+        }
+      }
+    },
+    "command_delivery_control": {
+      "run": "command-corrected-even2",
+      "path": "command-corrected-even2/cases/owned_command_omitted_batch_control/receipt.json",
+      "sha256": "f08777880f0ae2aef88fde4e87411ce027bbba18922da341a2be7d29891360e8",
+      "evaluation_path": "command-corrected-even2/cases/owned_command_omitted_batch_control/evaluation.json",
+      "evaluation_sha256": "da11b4802006a509640f70d412cd9cecb60b831e2bf50d489e261e41b51ae2de",
+      "sample_stream_sha256": "7241b7bca4db03a8fceae8ea36277cd34ca43fd6063b2f1ec7b51c6689c3b967",
+      "event_stream_sha256": "732ebb3cf8dec58cff91b14034a97d8f923026d7bbdd958666653459acecfed5",
+      "case": "owned_command_omitted_batch_control",
+      "adapter": "owned",
+      "bodies": 2,
+      "semantic_steps": 90,
+      "physics_outcome": "FAIL",
+      "recorded_reader_disposition": "CONTROL_DETECTED",
+      "failed_codes": [
+        "command_burst_consumption",
+        "command_burst_motion",
+        "command_burst_velocity"
+      ],
+      "essential_witnesses": {
+        "command_burst_consumption": {
+          "failed": 1,
+          "passed": 89
+        },
+        "command_burst_velocity": {
+          "failed": 1,
+          "passed": 179
+        },
+        "command_burst_motion": {
+          "failed": 1,
+          "passed": 179
+        }
+      }
+    },
+    "generation_fence": {
+      "run": "owned-v2",
+      "path": "owned-v2/cases/lifecycle_owned_generation_fence/receipt.json",
+      "sha256": "5f8c14c07f5e3610b8543b79c4128b05ab68d9bbc6bd63998942cabb20675d97",
+      "evaluation_path": "owned-v2/cases/lifecycle_owned_generation_fence/evaluation.json",
+      "evaluation_sha256": "01cd172858fc7c1bb1bff0db931da37caec540b21e5d3589e630444b155ad17e",
+      "sample_stream_sha256": "9294352dcaa6dd320759a6be7d06ddd12b1d4698f88caca35ac44876914188bf",
+      "event_stream_sha256": "156c692726a9a36a46b417f75fce4a47e7eb1b467a32167bff766cbe9d76337e",
+      "case": "lifecycle_owned_generation_fence",
+      "adapter": "owned",
+      "bodies": 4,
+      "semantic_steps": 180,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_stale_generation_refused": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 2,
+          "physical_failures": 0
+        },
+        "lifecycle_stale_command_no_effect": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 2,
+          "physical_failures": 0
+        },
+        "lifecycle_partial_batch_refused": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 3,
+          "physical_failures": 0
+        },
+        "lifecycle_valid_command_admitted": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 6,
+          "physical_failures": 0
+        },
+        "lifecycle_retired_command_refused": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 2,
+          "physical_failures": 0
+        },
+        "lifecycle_retired_step_refused": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 2,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 72,
+          "physical_failures": 0
+        }
+      }
+    },
+    "generation_control": {
+      "run": "owned-v2",
+      "path": "owned-v2/cases/lifecycle_owned_stale_reroute_control/receipt.json",
+      "sha256": "1f5f05ac1085996341f9d63d4a95f69a387c78c9be7b2b291d66f566ae070418",
+      "evaluation_path": "owned-v2/cases/lifecycle_owned_stale_reroute_control/evaluation.json",
+      "evaluation_sha256": "eb1eeeca278e6b8521bd9b4270327c21ca936e76c16cac7cf2005b1571df1b2c",
+      "sample_stream_sha256": "9c8f958dc4359d91ae9a798f3d615cd2dd2e1c184a99cb1e2abae0cf607d5300",
+      "event_stream_sha256": "41e322af136d041a1aec20119b42c0a37f774007de4e07001baf17f01df38c16",
+      "case": "lifecycle_owned_stale_reroute_control",
+      "adapter": "owned",
+      "bodies": 4,
+      "semantic_steps": 180,
+      "physics_outcome": "FAIL",
+      "recorded_reader_disposition": "CONTROL_DETECTED",
+      "failed_codes": [
+        "lifecycle_motion_witness",
+        "lifecycle_stale_command_no_effect",
+        "lifecycle_stale_generation_refused"
+      ],
+      "essential_witnesses": {
+        "lifecycle_stale_generation_refused": {
+          "failed": 1,
+          "passed": 0,
+          "physical_observations": 2,
+          "physical_failures": 1
+        },
+        "lifecycle_stale_command_no_effect": {
+          "failed": 1,
+          "passed": 0,
+          "physical_observations": 2,
+          "physical_failures": 1
+        },
+        "lifecycle_motion_witness": {
+          "failed": 1,
+          "passed": 0,
+          "physical_observations": 72,
+          "physical_failures": 6
+        }
+      }
+    },
+    "world_replacement": {
+      "run": "owned-v2",
+      "path": "owned-v2/cases/lifecycle_world_identity_reuse/receipt.json",
+      "sha256": "ca7894e5e827d8821689c4547e4fa7523bc347c251b5901f3ec81dd7dba0b3c8",
+      "evaluation_path": "owned-v2/cases/lifecycle_world_identity_reuse/evaluation.json",
+      "evaluation_sha256": "14a6458f10908462005b01e6e4ecfafa4de1036d6324cd0a93b8466131f910e7",
+      "sample_stream_sha256": "0f516c4720e02ab0e406e7104f937db65345e0088cd9b63496f2c407c4465cd3",
+      "event_stream_sha256": "156c692726a9a36a46b417f75fce4a47e7eb1b467a32167bff766cbe9d76337e",
+      "case": "lifecycle_world_identity_reuse",
+      "adapter": "owned",
+      "bodies": 4,
+      "semantic_steps": 180,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_world_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 2,
+          "physical_failures": 0
+        },
+        "lifecycle_body_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 2,
+          "physical_failures": 0
+        },
+        "lifecycle_shape_resources_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 2,
+          "physical_failures": 0
+        },
+        "lifecycle_reused_id_new_body": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 8,
+          "physical_failures": 0
+        },
+        "lifecycle_body_in_current_world": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 8,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 72,
+          "physical_failures": 0
+        }
+      }
+    },
+    "body_admission": {
+      "run": "owned-v2",
+      "path": "owned-v2/cases/lifecycle_admission_atomicity/receipt.json",
+      "sha256": "d8087b037c823c5e12487fa9b0a1460093beb5a4624e88bea96488b14e960d68",
+      "evaluation_path": "owned-v2/cases/lifecycle_admission_atomicity/evaluation.json",
+      "evaluation_sha256": "ef31f5fd25ee9168ed4d1f213267cc57cd2100e465a8607f591f3abe675f79be",
+      "sample_stream_sha256": "7c2a7b6d249070b48ec7e763fa5d2d8315ef3e0e240eb3eed4b761431546987a",
+      "event_stream_sha256": "21ac6160f22e52dbd074648ddd9c68cd65f43d3328ca563a0f8c27b5dcda500b",
+      "case": "lifecycle_admission_atomicity",
+      "adapter": "owned",
+      "bodies": 4,
+      "semantic_steps": 180,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_admission_refused": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 9,
+          "physical_failures": 0
+        },
+        "lifecycle_refusal_atomic": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 9,
+          "physical_failures": 0
+        },
+        "lifecycle_slot_physically_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 3,
+          "physical_failures": 0
+        },
+        "lifecycle_slot_recovered": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 3,
+          "physical_failures": 0
+        },
+        "lifecycle_slot_recovery_exact": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 3,
+          "physical_failures": 0
+        }
+      }
+    },
+    "initial_sleep_owned": {
+      "run": "owned-v2",
+      "path": "owned-v2/cases/lifecycle_sleeping_world_replacement/receipt.json",
+      "sha256": "eba04d1bf14ca585d9ad98f7e45a8d2330b7872b8a3d3e259da61095cd6b18a6",
+      "evaluation_path": "owned-v2/cases/lifecycle_sleeping_world_replacement/evaluation.json",
+      "evaluation_sha256": "b517df6ec5225832bf557d6c665147cbd2ae6b5bd89f54a84bc54df152bbacd8",
+      "sample_stream_sha256": "db34c97455dd7bbaeda9e6f5a6bdbab9447fd3ea6a24d12796cc3bdda4de5bb7",
+      "event_stream_sha256": "cb04a2d1da18ec341c6afd6fa1e3716b9e20b393199e0c4d98b6e930742d9eca",
+      "case": "lifecycle_sleeping_world_replacement",
+      "adapter": "owned",
+      "bodies": 4,
+      "semantic_steps": 180,
+      "physics_outcome": "FAIL",
+      "recorded_reader_disposition": "FAIL",
+      "failed_codes": [
+        "lifecycle_replacement_starts_asleep"
+      ],
+      "essential_witnesses": {
+        "lifecycle_replacement_starts_asleep": {
+          "failed": 1,
+          "passed": 0,
+          "physical_observations": 12,
+          "physical_failures": 12
+        },
+        "lifecycle_sleep_wake_applied": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 12,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 72,
+          "physical_failures": 0
+        }
+      }
+    },
+    "initial_sleep_direct": {
+      "run": "sleep-direct-v1",
+      "path": "sleep-direct-v1/cases/lifecycle_sleeping_world_replacement/receipt.json",
+      "sha256": "c19569c628256fbf7c941e4578f96c73b65c94a2dcd5c53794e12053f2f1d840",
+      "evaluation_path": "sleep-direct-v1/cases/lifecycle_sleeping_world_replacement/evaluation.json",
+      "evaluation_sha256": "3c85a6b1b3240c39481cbca7e1fb69fc9141578ff39d2daf9249c76d01ca0e06",
+      "sample_stream_sha256": "b429c1e1a194485b0be529683df27f0f87e9e0f37ba7588997272d5a37768553",
+      "event_stream_sha256": "156c692726a9a36a46b417f75fce4a47e7eb1b467a32167bff766cbe9d76337e",
+      "case": "lifecycle_sleeping_world_replacement",
+      "adapter": "direct",
+      "bodies": 4,
+      "semantic_steps": 180,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_replacement_starts_asleep": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 12,
+          "physical_failures": 0
+        },
+        "lifecycle_sleep_wake_applied": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 12,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 72,
+          "physical_failures": 0
+        }
+      }
+    },
+    "initial_sleep_bridge": {
+      "run": "sleep-bridge-v1",
+      "path": "sleep-bridge-v1/cases/lifecycle_sleeping_world_replacement/receipt.json",
+      "sha256": "65a3882d4a3816cf5a62fd40f9b197b5c741a638cc4ae78f9b6e4d09fc12b877",
+      "evaluation_path": "sleep-bridge-v1/cases/lifecycle_sleeping_world_replacement/evaluation.json",
+      "evaluation_sha256": "fb0bbb28b30d2d5c8d0b2e9a517d43244993872f976bb95c502c91aab1b38b44",
+      "sample_stream_sha256": "334d430ec6198d4f94ce26b3db4e57c6b1d6aea9f32d1f19dd5d1adca756d74f",
+      "event_stream_sha256": "cb04a2d1da18ec341c6afd6fa1e3716b9e20b393199e0c4d98b6e930742d9eca",
+      "case": "lifecycle_sleeping_world_replacement",
+      "adapter": "bridge",
+      "bodies": 4,
+      "semantic_steps": 180,
+      "physics_outcome": "FAIL",
+      "recorded_reader_disposition": "FAIL",
+      "failed_codes": [
+        "lifecycle_replacement_starts_asleep"
+      ],
+      "essential_witnesses": {
+        "lifecycle_replacement_starts_asleep": {
+          "failed": 1,
+          "passed": 0,
+          "physical_observations": 12,
+          "physical_failures": 12
+        },
+        "lifecycle_sleep_wake_applied": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 12,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 72,
+          "physical_failures": 0
+        }
+      }
+    },
+    "memory_bounded": {
+      "run": "memory-long-bounded",
+      "path": "memory-long-bounded/cases/lifecycle_memory_soak/receipt.json",
+      "sha256": "621b20de12ac1151d93f7007aef1f7639b9229bf43e8aaa5c19e6254b9a2cab4",
+      "evaluation_path": "memory-long-bounded/cases/lifecycle_memory_soak/evaluation.json",
+      "evaluation_sha256": "7c7028a32860088248c6cb486b6a6763c1ca1a8abf344168cc177358d4d6ece1",
+      "sample_stream_sha256": "86add2b80aa86f707daef43673ebc1d4d5e79b32eb204df707297b0a1f99f659",
+      "event_stream_sha256": "1e884d3fabc73350df34c58581cc51c6f231ab6727477f1e23fa0b466cfa8d35",
+      "case": "lifecycle_memory_soak",
+      "adapter": "owned",
+      "bodies": 32,
+      "semantic_steps": 36000,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_world_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 599,
+          "physical_failures": 0
+        },
+        "lifecycle_body_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 599,
+          "physical_failures": 0
+        },
+        "lifecycle_shape_resources_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 599,
+          "physical_failures": 0
+        },
+        "lifecycle_fixture_observer_bounded": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 36001,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 115200,
+          "physical_failures": 0
+        }
+      }
+    },
+    "memory_retained": {
+      "run": "memory-long-retained",
+      "path": "memory-long-retained/cases/lifecycle_memory_soak/receipt.json",
+      "sha256": "e0d0127d5f087a1531ed1b6512727ad1f44f79d09f430c91392240536b25b83c",
+      "evaluation_path": "memory-long-retained/cases/lifecycle_memory_soak/evaluation.json",
+      "evaluation_sha256": "7db301650d02f12dd28b6eb38ea110daba7f8a9443d3fb7158f43fc2bd335a62",
+      "sample_stream_sha256": "db3ef739b33f017c8032a41b4736dc073d4709e1584cc1c276729a2efa61137b",
+      "event_stream_sha256": "1e884d3fabc73350df34c58581cc51c6f231ab6727477f1e23fa0b466cfa8d35",
+      "case": "lifecycle_memory_soak",
+      "adapter": "owned",
+      "bodies": 32,
+      "semantic_steps": 36000,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "DEGRADED",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_world_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 599,
+          "physical_failures": 0
+        },
+        "lifecycle_body_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 599,
+          "physical_failures": 0
+        },
+        "lifecycle_shape_resources_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 599,
+          "physical_failures": 0
+        },
+        "lifecycle_fixture_observer_bounded": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 36001,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 115200,
+          "physical_failures": 0
+        }
+      }
+    },
+    "memory_no_drain": {
+      "run": "drain-short-none",
+      "path": "drain-short-none/cases/lifecycle_memory_soak/receipt.json",
+      "sha256": "643b81b57c013a4de19d01dfb970a80cfe347a8ef89c852c9324933d51515100",
+      "evaluation_path": "drain-short-none/cases/lifecycle_memory_soak/evaluation.json",
+      "evaluation_sha256": "05b161355be5744efce1529ee99862d5e1df7455af1737217a57b45354b9c14c",
+      "sample_stream_sha256": "25d221e19abb4bedfa402b554433e9aca7b787ada8bac2a7a3c20df543dab3ed",
+      "event_stream_sha256": "3689508b68874ddd73590c187431cc722071f03b46c93e058fdc8d47a6f5528b",
+      "case": "lifecycle_memory_soak",
+      "adapter": "owned",
+      "bodies": 32,
+      "semantic_steps": 3600,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_world_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 59,
+          "physical_failures": 0
+        },
+        "lifecycle_body_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 59,
+          "physical_failures": 0
+        },
+        "lifecycle_shape_resources_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 59,
+          "physical_failures": 0
+        },
+        "lifecycle_fixture_observer_bounded": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 3601,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 11520,
+          "physical_failures": 0
+        }
+      }
+    },
+    "memory_drain": {
+      "run": "drain-short-enabled",
+      "path": "drain-short-enabled/cases/lifecycle_memory_soak/receipt.json",
+      "sha256": "fdede2d48b5c1d77cebad48722945463f879bc691262b608c5971a1ca9c38c9e",
+      "evaluation_path": "drain-short-enabled/cases/lifecycle_memory_soak/evaluation.json",
+      "evaluation_sha256": "f0e561eaa161e6599cf6035b8e5a484728c5fee0e25dff8e7eb1a0b076347c25",
+      "sample_stream_sha256": "546aeb5ec52d6399a51a9c970c77345dad6b4b1b8e383bee079842d77681fbac",
+      "event_stream_sha256": "0251ad1bdc21314e19a290887ac6aaa01fbc18a166ba1076ff3e032a8290f7dd",
+      "case": "lifecycle_memory_soak",
+      "adapter": "owned",
+      "bodies": 32,
+      "semantic_steps": 3600,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "lifecycle_world_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 59,
+          "physical_failures": 0
+        },
+        "lifecycle_body_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 59,
+          "physical_failures": 0
+        },
+        "lifecycle_shape_resources_retired": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 59,
+          "physical_failures": 0
+        },
+        "lifecycle_fixture_observer_bounded": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 3601,
+          "physical_failures": 0
+        },
+        "lifecycle_motion_witness": {
+          "failed": 0,
+          "passed": 1,
+          "physical_observations": 11520,
+          "physical_failures": 0
+        }
+      }
+    },
+    "sleep_commands": {
+      "run": "public-sleep-v1",
+      "path": "public-sleep-v1/cases/owned_sleep_commands/receipt.json",
+      "sha256": "4e9f6b2402b736b6dfd296ba8d98435eabac34a484b5800c0e2804a0b9f50811",
+      "evaluation_path": "public-sleep-v1/cases/owned_sleep_commands/evaluation-with-frozen-overlay.json",
+      "evaluation_sha256": "8fadd920402c7f71cc33e51daa28a4b5db559fa2446775df022182882d30d373",
+      "sample_stream_sha256": "54d28de249a25c837b59702d326142d99110a207daed4bd1407672ee7524478c",
+      "event_stream_sha256": "6f81882992edb322865beea7d702cfcf5ac73bdb58079dac683e3d7df6b76152",
+      "case": "owned_sleep_commands",
+      "adapter": "owned",
+      "bodies": 4,
+      "semantic_steps": 90,
+      "physics_outcome": "PASS",
+      "recorded_reader_disposition": "PASS",
+      "failed_codes": [],
+      "essential_witnesses": {
+        "sleep_command_admitted": {
+          "failed": 0,
+          "passed": 3
+        },
+        "sleep_command_consumed": {
+          "failed": 0,
+          "passed": 90
+        },
+        "sleep_hold_asleep": {
+          "failed": 0,
+          "passed": 120
+        },
+        "sleep_hold_stopped": {
+          "failed": 0,
+          "passed": 120
+        },
+        "sleep_wake_awake": {
+          "failed": 0,
+          "passed": 120
+        },
+        "sleep_wake_velocity": {
+          "failed": 0,
+          "passed": 120
+        },
+        "sleep_wake_motion": {
+          "failed": 0,
+          "passed": 120
+        },
+        "sleep_publication_physical_state": {
+          "failed": 0,
+          "passed": 360
+        }
+      },
+      "evaluation_note": "Original evaluation.json is preserved with oracle_contract_unregistered from a relocated reader layout. Same raw data and identical reader/policy/overlay bytes were re-evaluated in the correct package layout; see reevaluation-provenance.json.",
+      "original_evaluation_sha256": "dc8addd5723df9cf351a1098b52f917c77009c5b89f798f7c29876d29835dbea",
+      "reevaluation_provenance_sha256": "2c41b82bfbb1a89d27cc4c0859e5377cc6f0a6e3c03398876fcfca3796b982cd"
+    },
+    "sleep_delivery_control": {
+      "run": "public-sleep-v1",
+      "path": "public-sleep-v1/cases/owned_sleep_omitted_wake_control/receipt.json",
+      "sha256": "a33a4ee510c467a52af790ff3661201d314800d5a98ad20590ad474350c5cec2",
+      "evaluation_path": "public-sleep-v1/cases/owned_sleep_omitted_wake_control/evaluation-with-frozen-overlay.json",
+      "evaluation_sha256": "4e39bb275505e91ca50c771818a8728e6f68cf182d455d524c71148dead2c371",
+      "sample_stream_sha256": "ca140eaf739ae2e44ca192ce9dc208c031149e4e6867527812264a645112171a",
+      "event_stream_sha256": "da76851519aff23312eeeb7ffa291949612cc181c7a6e9afc81c7bfa7f6f1c0d",
+      "case": "owned_sleep_omitted_wake_control",
+      "adapter": "owned",
+      "bodies": 4,
+      "semantic_steps": 90,
+      "physics_outcome": "FAIL",
+      "recorded_reader_disposition": "CONTROL_DETECTED",
+      "failed_codes": [
+        "sleep_command_consumed",
+        "sleep_publication_phase",
+        "sleep_wake_awake",
+        "sleep_wake_motion",
+        "sleep_wake_velocity"
+      ],
+      "essential_witnesses": {
+        "sleep_command_consumed": {
+          "failed": 1,
+          "passed": 89
+        },
+        "sleep_wake_awake": {
+          "failed": 120,
+          "passed": 0
+        },
+        "sleep_wake_velocity": {
+          "failed": 120,
+          "passed": 0
+        },
+        "sleep_wake_motion": {
+          "failed": 120,
+          "passed": 0
+        },
+        "sleep_publication_phase": {
+          "failed": 120,
+          "passed": 240
+        }
+      },
+      "evaluation_note": "Original evaluation.json is preserved with oracle_contract_unregistered from a relocated reader layout. Same raw data and identical reader/policy/overlay bytes were re-evaluated in the correct package layout; see reevaluation-provenance.json.",
+      "original_evaluation_sha256": "b48c4dac1e585488731f89fa7fd6b518c61962c8b8f6aec64888aaab16742b86",
+      "reevaluation_provenance_sha256": "2c41b82bfbb1a89d27cc4c0859e5377cc6f0a6e3c03398876fcfca3796b982cd"
+    }
+  },
+  "capabilities": [
+    {
+      "id": "public_linear_velocity",
+      "route": "PUBLIC_COMMAND",
+      "coverage": "MEASURED",
+      "declared_kinds": [
+        "velocity"
+      ],
+      "evidence": [
+        "commands",
+        "generation_fence",
+        "sleep_commands"
+      ],
+      "scope": "Ordered x-velocity assignments with real motion; the public-sleep pair also uses nonzero x and y wake velocity.",
+      "limits": [
+        "Angular velocity is always zero.",
+        "No concurrent producers."
+      ]
+    },
+    {
+      "id": "public_central_impulse",
+      "route": "PUBLIC_COMMAND",
+      "coverage": "MEASURED",
+      "declared_kinds": [
+        "impulse"
+      ],
+      "evidence": [
+        "commands",
+        "command_delivery_control"
+      ],
+      "scope": "Two-unit x impulse on two-unit-mass bodies, interleaved after velocity assignments on the same logical body.",
+      "limits": [
+        "Torque is always zero.",
+        "No y impulse or contact-loaded impulse acceptance claim."
+      ]
+    },
+    {
+      "id": "public_sleep_true_then_velocity_wake",
+      "route": "PUBLIC_COMMAND",
+      "coverage": "MEASURED",
+      "declared_kinds": [
+        "sleep",
+        "velocity"
+      ],
+      "evidence": [
+        "sleep_commands",
+        "sleep_delivery_control"
+      ],
+      "scope": "Explicit awake warmup, public sleep:true, actual stopped sleeping bodies, public velocity wake and independent publication rows.",
+      "limits": [
+        "Does not qualify sleeping initialization.",
+        "Does not measure sleep:false or contact-loaded sleep."
+      ]
+    },
+    {
+      "id": "public_sleep_false",
+      "route": "PUBLIC_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [
+        "sleep"
+      ],
+      "evidence": [],
+      "scope": "Declared sleeping:false operation has no selected delivery receipt."
+    },
+    {
+      "id": "public_nonzero_angular_velocity_or_torque",
+      "route": "PUBLIC_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [
+        "velocity",
+        "impulse"
+      ],
+      "evidence": [],
+      "scope": "Fields are declared, but selected command workloads use zero angular velocity and zero torque."
+    },
+    {
+      "id": "command_queue_and_ordering",
+      "route": "PUBLIC_COMMAND",
+      "coverage": "MEASURED",
+      "evidence": [
+        "commands",
+        "command_atomicity_control",
+        "command_delivery_control"
+      ],
+      "fixed_required_capacity": 4096,
+      "fixed_batch_sizes": [
+        1,
+        10,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1000,
+        4096
+      ],
+      "batches_per_size": {
+        "1": 10,
+        "10": 10,
+        "1000": 10,
+        "128": 10,
+        "256": 10,
+        "32": 10,
+        "4096": 10,
+        "512": 10,
+        "64": 10
+      },
+      "scope": "Capacity-plus-one refusal, queue backpressure, deferred effects, copied input values, same-body ordering and physical delivery."
+    },
+    {
+      "id": "session_generation_and_retirement",
+      "route": "PUBLIC_COMMAND_AND_SESSION_LIFECYCLE",
+      "coverage": "MEASURED",
+      "evidence": [
+        "generation_fence",
+        "generation_control",
+        "world_replacement"
+      ],
+      "scope": "Retired commands/steps refused, stale generation refused, invalid mixed batch atomic, queued old command abandoned and valid new generation moves.",
+      "limits": [
+        "Session and World construction/retirement are invoked by the laboratory; no application admission queue is exercised."
+      ]
+    },
+    {
+      "id": "publication_current_physical_rows",
+      "route": "PUBLIC_OBSERVATION",
+      "coverage": "MEASURED",
+      "evidence": [
+        "commands",
+        "sleep_commands"
+      ],
+      "scope": "Schema, identity, stride, unique IDs and all ten row fields agree with independent server state; detached observations remain independent.",
+      "limits": [
+        "Mass remains 2 and width/height remain 4.",
+        "Mutable mass/shape publication freshness is not established."
+      ]
+    },
+    {
+      "id": "world_replacement_and_body_identity_reuse",
+      "route": "OWNER_STEP_WITH_DIRECT_LAB_STIMULUS",
+      "coverage": "MEASURED",
+      "evidence": [
+        "world_replacement",
+        "memory_bounded",
+        "memory_retained",
+        "memory_no_drain",
+        "memory_drain"
+      ],
+      "scope": "Laboratory resets World, shuts down/reinitializes owner, recreates registered nodes, reuses logical IDs and verifies actual identities and motion.",
+      "production_boundary_coverage": "NOT_MEASURED"
+    },
+    {
+      "id": "body_admission_removal_recovery",
+      "route": "OWNER_STEP_WITH_DIRECT_LAB_STIMULUS",
+      "coverage": "MEASURED",
+      "evidence": [
+        "body_admission"
+      ],
+      "scope": "Laboratory admission capacity, duplicate rejection, removal and slot recreation with a new RID, mass 2 and two shapes; member changes rebuild the owner.",
+      "production_boundary_coverage": "NOT_MEASURED",
+      "limits": [
+        "Admission refusal is laboratory policy.",
+        "No live public create/destroy or mass/shape-update command is exercised."
+      ]
+    },
+    {
+      "id": "initial_sleep_and_direct_impulse_wake",
+      "route": "OWNER_STEP_WITH_DIRECT_LAB_STIMULUS",
+      "coverage": "MEASURED_FAILURE",
+      "evidence": [
+        "initial_sleep_owned",
+        "initial_sleep_direct",
+        "initial_sleep_bridge"
+      ],
+      "scope": "Direct initial sleeping state is lost before the owned/bridge sleeping checkpoint; direct adapter preserves it. Later wake stimulus is a direct laboratory impulse.",
+      "production_boundary_coverage": "NOT_MEASURED",
+      "limits": [
+        "This is not a public sleep-command submission.",
+        "Public-sleep success would not erase this separate initial-state failure."
+      ]
+    },
+    {
+      "id": "production_boundary_force",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    },
+    {
+      "id": "production_boundary_mass",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    },
+    {
+      "id": "production_boundary_inertia",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    },
+    {
+      "id": "production_boundary_center_of_mass",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    },
+    {
+      "id": "production_boundary_body_mode",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    },
+    {
+      "id": "production_boundary_shape_update",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    },
+    {
+      "id": "production_boundary_body_create_destroy",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    },
+    {
+      "id": "production_boundary_joint_create_update_destroy",
+      "route": "UNDECLARED_OWNED_COMMAND",
+      "coverage": "NOT_MEASURED",
+      "declared_kinds": [],
+      "evidence": [],
+      "scope": "No matching operation in the inspected submit_commands contract; direct fixture setters or inherited bridge methods do not establish public-boundary acceptance.",
+      "candidate_defect_claim": false
+    }
+  ],
+  "resource_inventory": {
+    "receipt_scope": "FIXTURE_REGISTERED_RESOURCES",
+    "measured": [
+      "Registered bodies and their colliders",
+      "Registered joints in shared counters",
+      "WeakRef retirement of registered body nodes, shape nodes/resources, World2D, viewport and owner nodes",
+      "Live replacement body RID/space identity and scalar owner lease counts"
+    ],
+    "source_inspected_outside_registry": [
+      {
+        "owner": "rapier_physics_bridge.gd",
+        "resource": "_hard_surface_body",
+        "creation": "initialize -> _create_hard_surface_body",
+        "count": "One raw static body per initialized bridge, even with no terrain shapes."
+      },
+      {
+        "owner": "rapier_physics_bridge.gd",
+        "resource": "_hard_surface_chunk_bodies and terrain shape RID arrays",
+        "creation": "Terrain installation methods",
+        "count": "Depends on installed terrain; not exercised by selected separated-body receipts."
+      }
+    ],
+    "teardown_source_path": "shutdown -> _destroy_hard_surface_collider",
+    "not_established": [
+      "Total backend body/RID inventory",
+      "Every internal terrain RID reclaimed",
+      "Native allocator leak freedom",
+      "Joint WeakRef retirement in these selected lifecycle specimens"
+    ],
+    "interpretation": "For example, 32 registered bodies can coexist with an additional bridge-owned raw static body. Balanced registered counters are not a total-backend reclamation proof."
+  },
+  "publication_limitations": {
+    "inspected_source": "rapier_owned_session._publish reads live pose/velocity/sleep arrays; mass and declared bounds come from bridge _body_masses/_body_sizes initialized during initialize.",
+    "checked_constant_values": {
+      "mass": 2.0,
+      "declared_width": 4.0,
+      "declared_height": 4.0
+    },
+    "mutable_metadata_freshness": "NOT_MEASURED",
+    "interpretation": "Directly mutating mass or collider dimensions outside the declared owned command contract would not, by itself, prove a candidate contract violation."
+  },
+  "memory_interpretation": {
+    "evidence": [
+      "memory_bounded",
+      "memory_retained",
+      "memory_no_drain",
+      "memory_drain"
+    ],
+    "leak_verdict": "NOT_ESTABLISHED",
+    "comparison_files": [
+      {
+        "path": "memory-long-comparison-v2.json",
+        "sha256": "3f6ac859c0708725baf4b753f21577af8c3186c18ae824e4f27957fca599e76f"
+      },
+      {
+        "path": "memory-drain-comparison-v2.json",
+        "sha256": "02a4c3f62392099760d10b959831854cc20998a552c6a5c80d88b4d1cb6f58ce"
+      }
+    ],
+    "scope": "Constant-sized observer and matched retention/frame-drain comparisons isolate observation and cleanup-opportunity effects. They do not prove native RID reclamation."
+  },
+  "acceptance_rule": "Method presence, a declared opcode, an acknowledgement, a direct-backend PASS, or owner stepping after direct fixture mutation is insufficient to mark an unmeasured production boundary accepted."
+}

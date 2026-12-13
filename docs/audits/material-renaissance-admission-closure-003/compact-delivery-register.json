@@ -1,0 +1,400 @@
+{
+  "compact_archive": {
+    "artifact_id": 15710202344,
+    "download_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15710202344",
+    "inner_bytes": 97455689,
+    "inner_sha256": "b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74",
+    "longest_relative_path": 82,
+    "outer_bytes": 97041314,
+    "outer_sha256": "a8610c39ce893906a33fe8b0335b088cde3ee1e21ca647659f9b5cae63317b07",
+    "payload_bytes": 222206602,
+    "payload_files": 1657
+  },
+  "compact_delivery_qualified": false,
+  "disposition": "Draft/HOLD",
+  "evidence": [
+    "independent-delivery-review/final-581865/compact-producer/review.json",
+    "science/compact-scope/independent-review.json",
+    "owner-evaluator.md"
+  ],
+  "full_engineering_fallback": {
+    "already_independently_qualified_at_this_observation": true,
+    "evidence": [
+      "independent-delivery-review/final-581865/full-relocated/review.json",
+      "independent-delivery-review/final-581865/full-independent/review.json",
+      "independent-delivery-review/final-581865/owner-byte-observer/review.json"
+    ],
+    "original_archive_artifact": {
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15709387705/zip",
+      "created_at": "2026-12-03T10:45:26Z",
+      "digest": "sha256:3c6e8497f9cee408c6960cd636ffc6cc46bee8b72860150cf70c68a890424893",
+      "expired": false,
+      "expires_at": "2027-03-03T08:25:30Z",
+      "id": 15709387705,
+      "name": "megaflora-performance-001-owner-windows-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "node_id": "MDg6QXJ0aWZhY3QxNTcwOTM4NzcwNQ==",
+      "size_in_bytes": 2187677370,
+      "updated_at": "2026-12-03T10:45:26Z",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15709387705",
+      "workflow_run": {
+        "head_branch": "integration/material-renaissance-convergence-002",
+        "head_repository_id": 1350077435,
+        "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "id": 47066389080,
+        "repository_id": 1350077435
+      }
+    },
+    "original_two_150_minute_consumer_budgets_preserved": true,
+    "permitted": true,
+    "qualification_replaced_by_compact": false,
+    "scope": "Both original full Windows consumers, the actual complete frozen consumer replay and the distinct full sealed-owner byte observer passed. The original engineering archive is the permitted owner-evaluation fallback while compact execution remains pending. This archive-delivery qualification does not waive production scientific/performance, LFS-publication or physical-owner requirements."
+  },
+  "observed_utc": "2026-12-03T12:31:25Z",
+  "original_22_execution_gates_modified": false,
+  "original_45_requirements_modified": false,
+  "physical_owner_acceptance": false,
+  "remaining_conditions": [
+    "Both actual compact Windows jobs must complete their original five application families, shipped-launcher execution, natural exits and immutable payload/archive checks.",
+    "Independently reread both actual compact consumer artifacts against this exact source, runtime and archive before declaring this compact package qualified.",
+    "Retain independent original full-engineering qualification; compact success does not waive scientific, ordinary-tail, publication or physical-owner requirements."
+  ],
+  "requirements": [
+    {
+      "actual_artifacts": [
+        {
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710202344/zip",
+          "created_at": "2026-12-03T10:47:25Z",
+          "digest": "sha256:a8610c39ce893906a33fe8b0335b088cde3ee1e21ca647659f9b5cae63317b07",
+          "expired": false,
+          "expires_at": "2027-03-03T08:25:30Z",
+          "id": 15710202344,
+          "name": "material-closure-003-owner-compact-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+          "node_id": "MDg6QXJ0aWZhY3QxNTcxMDIwMjM0NA==",
+          "size_in_bytes": 97041314,
+          "updated_at": "2026-12-03T10:47:25Z",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710202344",
+          "workflow_run": {
+            "head_branch": "integration/material-renaissance-convergence-002",
+            "head_repository_id": 1350077435,
+            "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "id": 47066389080,
+            "repository_id": 1350077435
+          }
+        },
+        {
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710267315/zip",
+          "created_at": "2026-12-03T10:47:26Z",
+          "digest": "sha256:c050f514983569b5858824b9d7dbd86202f207e4474c15772d51f29d8a32aa9b",
+          "expired": false,
+          "expires_at": "2027-03-03T08:25:30Z",
+          "id": 15710267315,
+          "name": "material-closure-003-compact-package-evidence-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+          "node_id": "MDg6QXJ0aWZhY3QxNTcxMDI2NzMxNQ==",
+          "size_in_bytes": 99582,
+          "updated_at": "2026-12-03T10:47:26Z",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710267315",
+          "workflow_run": {
+            "head_branch": "integration/material-renaissance-convergence-002",
+            "head_repository_id": 1350077435,
+            "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "id": 47066389080,
+            "repository_id": 1350077435
+          }
+        }
+      ],
+      "actual_job": {
+        "completed_at": "2026-12-03T10:47:28Z",
+        "conclusion": "success",
+        "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144193471430",
+        "id": 144193471430,
+        "name": "Derive compact ordinary evaluator from the unchanged engineering archive",
+        "run_attempt": 1,
+        "run_id": 47066389080,
+        "started_at": "2026-12-03T10:45:39Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T10:45:42Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T10:45:39Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:46:32Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-03T10:45:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:46:32Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-03T10:46:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:46:55Z",
+            "conclusion": "success",
+            "name": "Download the exact complete engineering producer artifact",
+            "number": 4,
+            "started_at": "2026-12-03T10:46:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:47:22Z",
+            "conclusion": "success",
+            "name": "Verify every original member and seal the additive compact package",
+            "number": 5,
+            "started_at": "2026-12-03T10:46:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:47:26Z",
+            "conclusion": "success",
+            "name": "Retain compact Draft evaluator for both independent consumers",
+            "number": 6,
+            "started_at": "2026-12-03T10:47:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:47:26Z",
+            "conclusion": "success",
+            "name": "Retain compact derivation and original engineering identity",
+            "number": 7,
+            "started_at": "2026-12-03T10:47:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:47:27Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 13,
+            "started_at": "2026-12-03T10:47:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:47:27Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 14,
+            "started_at": "2026-12-03T10:47:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T10:47:27Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-03T10:47:27Z",
+            "status": "completed"
+          }
+        ]
+      },
+      "current_disposition": "passed",
+      "id": "compact-package-producer",
+      "independent_byte_review": "independent-delivery-review/final-581865/compact-producer/review.json",
+      "part_of_original_45": false,
+      "required_for_this_compact_delivery": true,
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "scope": "Actual source-bound compact archive construction and complete producer-byte review. No Windows execution is supplied by this row.",
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "workflow_job_budget_minutes": 60
+    },
+    {
+      "actual_artifacts": [],
+      "actual_job": {
+        "completed_at": null,
+        "conclusion": null,
+        "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144231925338",
+        "id": 144231925338,
+        "name": "Compact evaluator independently relocated Windows execution",
+        "run_attempt": 1,
+        "run_id": 47066389080,
+        "started_at": "2026-12-03T11:53:46Z",
+        "status": "in_progress",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T11:53:48Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T11:53:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T11:54:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-03T11:53:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T11:54:29Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-03T11:54:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T11:54:32Z",
+            "conclusion": "success",
+            "name": "Download the exact compact producer artifact",
+            "number": 4,
+            "started_at": "2026-12-03T11:54:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Execute actual shipped compact launcher and complete application population",
+            "number": 5,
+            "started_at": "2026-12-03T11:54:32Z",
+            "status": "in_progress"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Retain complete compact relocated execution and failures",
+            "number": 6,
+            "started_at": null,
+            "status": "pending"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 11,
+            "started_at": null,
+            "status": "pending"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 12,
+            "started_at": null,
+            "status": "pending"
+          }
+        ]
+      },
+      "current_disposition": "incomplete",
+      "id": "compact-relocated-windows",
+      "independent_byte_review": null,
+      "part_of_original_45": false,
+      "required_for_this_compact_delivery": true,
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "scope": "Actual shipped compact launcher and all five registered application families from the downloaded archive; currently executing in its separate 360-minute job after its original full engineering consumer passed.",
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "workflow_job_budget_minutes": 360
+    },
+    {
+      "actual_artifacts": [],
+      "actual_job": {
+        "completed_at": null,
+        "conclusion": null,
+        "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144243703485",
+        "id": 144243703485,
+        "name": "Compact evaluator independently downloaded Windows execution",
+        "run_attempt": 1,
+        "run_id": 47066389080,
+        "started_at": "2026-12-03T12:14:35Z",
+        "status": "in_progress",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T12:14:37Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T12:14:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T12:15:27Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-03T12:14:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T12:15:27Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-03T12:15:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T12:15:29Z",
+            "conclusion": "success",
+            "name": "Download the exact compact producer artifact",
+            "number": 4,
+            "started_at": "2026-12-03T12:15:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Execute actual shipped compact launcher and complete application population",
+            "number": 5,
+            "started_at": "2026-12-03T12:15:29Z",
+            "status": "in_progress"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Retain complete compact independent execution and failures",
+            "number": 6,
+            "started_at": null,
+            "status": "pending"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 11,
+            "started_at": null,
+            "status": "pending"
+          },
+          {
+            "completed_at": null,
+            "conclusion": null,
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 12,
+            "started_at": null,
+            "status": "pending"
+          }
+        ]
+      },
+      "current_disposition": "incomplete",
+      "id": "compact-independent-windows",
+      "independent_byte_review": null,
+      "part_of_original_45": false,
+      "required_for_this_compact_delivery": true,
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "scope": "Actual shipped compact launcher and all five registered application families from the downloaded archive; currently executing in its separate 360-minute job after its original full engineering consumer passed.",
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "workflow_job_budget_minutes": 360
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "runtime_lfs_publication_performed": false,
+  "schema": "cybersand.material-closure.compact-delivery-register.v1",
+  "scope": "Separate additive compact-delivery population. The original 45 historical admission records and original 22 execution gates are unchanged; these records cannot substitute for the full engineering evaluator or qualify runtime publication.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5"
+}

@@ -1,0 +1,36 @@
+{
+  "source": "f41e27a0725d1a10a8c6f4ef4c9cdcb4a67904a5",
+  "run_id": 48932778947,
+  "artifact_id": 16599621880,
+  "zip_sha256": "a60de11b3b2627f8e8985ce6d4f1f2b97b2ee57f09818081ed768e1b79a2cff6",
+  "native_original_status": "FAIL",
+  "native_arms": 14,
+  "native_passed": 13,
+  "native_failed": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "native/experiments/gentek_swarm/test_reciprocal_io.py",
+        "--binary",
+        "/home/runner/work/cybersand/cybersand/build/baseline010-runtime/cli/gentek_reciprocal",
+        "-v"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.21448295300000098,
+      "log_sha256": "cfd67d223ac3e064abcf99d0329efb311380a39b7ae21e25ce02f3e819c20385",
+      "name": "v1-v2-request",
+      "passed": false,
+      "returncode": 1,
+      "timed_out": false
+    }
+  ],
+  "application_original_status": "FAIL",
+  "application_wrapper_cases": 23,
+  "application_wrapper_passed": 21,
+  "application_errors": [
+    "cumulative-vehicle-native-admission: TypeError: can only concatenate str (not \"int\") to str",
+    "mechanical-boat-boundaries: ModuleNotFoundError: No module named 'reduce_persistence_boundaries'"
+  ],
+  "actual_engine_natural_exit_zero": true,
+  "scope": "Original Q failed receipts retained, not rewritten or promoted. Re-reduction and local protocol replay are distinct evidence; final hosted successor remains required."
+}

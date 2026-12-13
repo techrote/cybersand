@@ -1,0 +1,4888 @@
+{
+  "additional_retained_source_cells": 93,
+  "cases": [
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0006-1-single-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          1,
+          1
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          64.5,
+          32.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 2,
+        "occupied_cells": 1,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 1,
+        "shape": "single",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              136,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "99a81e9bcbd3be92ce261a3271f54cb0b27d370a6f750d0625384843ff68cd67"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0036-2-splinter-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          2,
+          1
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          65.0,
+          32.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 6,
+        "occupied_cells": 2,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 2,
+        "shape": "splinter",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "steps",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              80,
+              92,
+              16,
+              4
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              96,
+              88,
+              16,
+              8
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              112,
+              84,
+              16,
+              12
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              128,
+              80,
+              16,
+              16
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "c18b0a9ce77c57b521c3dc930be1bb50a453adf10231f08355cec7f38fd668b1"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0051-4-compact-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          2,
+          2
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          65.0,
+          33.0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 4,
+        "occupied_cells": 4,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 4,
+        "shape": "compact",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "4596e33947aefa740f21b5a62fc643fbc153de5794fe9966f6ded5030764980b"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0081-4-L-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          2,
+          3
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          64.75,
+          33.25
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 1,
+        "occupied_cells": 4,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 16,
+        "shape": "L",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              136,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "e552179cf5a4c044cd501c15cc9ac2ff85d53e01c89b6b3c35335d4541366be7"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0111-8-compact-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          3,
+          3
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          65.375,
+          33.375
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 4,
+        "occupied_cells": 8,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 1,
+        "shape": "compact",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "steps",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              80,
+              92,
+              16,
+              4
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              96,
+              88,
+              16,
+              8
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              112,
+              84,
+              16,
+              12
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              128,
+              80,
+              16,
+              16
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "e8ccfc8204bca75502fbad628884c45433eeeeebacfec0bce993a3387f285a06"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0126-8-splinter-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          8,
+          1
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          68.0,
+          32.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 2,
+        "occupied_cells": 8,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 2,
+        "shape": "splinter",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "9d91383510bd605f9dd70975c67256ffa0738daaabb20725fd2dc6dd35c6590b"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0156-8-irregular-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          4,
+          3
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          66.0,
+          33.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 6,
+        "occupied_cells": 8,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 4,
+        "shape": "irregular",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              136,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "92bd53aff226091c13905c2c28c205f0c86bfc8f18214458a4ed01537caad011"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0186-16-splinter-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 8,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 9,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 10,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 11,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 12,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 13,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 14,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 15,
+            "y": 0
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          16,
+          1
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          72.0,
+          32.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 2,
+        "occupied_cells": 16,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 16,
+        "shape": "splinter",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "steps",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              80,
+              92,
+              16,
+              4
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              96,
+              88,
+              16,
+              8
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              112,
+              84,
+              16,
+              12
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              128,
+              80,
+              16,
+              16
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "d50b741a65ffcaedffafb192847cbfb14c0e7ff6f5f1e4f21af6a58571595249"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0201-16-L-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 8
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          8,
+          9
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          66.25,
+          34.75
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 1,
+        "occupied_cells": 16,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 1,
+        "shape": "L",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "da69f6e5f5a320482f5e5d1ba3dbec3a8917159d99e360c3121c554a50029937"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0231-17-compact-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "17",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          5,
+          4
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          66.32352941176471,
+          33.73529411764706
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 4,
+        "occupied_cells": 17,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 2,
+        "shape": "compact",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              136,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "c10481cf8b0a8a55bb94633b882f4f66c5acd7e819b048ec7284191dc0dd6dbd"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0261-17-L-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 8,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "17",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 8
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          9,
+          9
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          66.61764705882354,
+          34.61764705882353
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 1,
+        "occupied_cells": 17,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 8,
+        "shape": "L",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "steps",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              80,
+              92,
+              16,
+              4
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              96,
+              88,
+              16,
+              8
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              112,
+              84,
+              16,
+              12
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              128,
+              80,
+              16,
+              16
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "b2938a7f7c29a4cf9e1d41c392f8b711d720328278da99f024dd515102b2433d"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0276-17-irregular-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 8,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "17",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 2
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          9,
+          3
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          68.26470588235294,
+          33.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 6,
+        "occupied_cells": 17,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 8,
+        "shape": "irregular",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "19edcd60efc5c56bb4bcafff4f44540ebd3052d59858dfc2b86d95799f52c1d8"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0306-32-splinter-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 8,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 9,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 10,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 11,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 12,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 13,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 14,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 15,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "17",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 16,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "18",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 17,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "19",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 18,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "20",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 19,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "21",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 20,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "22",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 21,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "23",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 22,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "24",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 23,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "25",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 24,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "26",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 25,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "27",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 26,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "28",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 27,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "29",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 28,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "30",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 29,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "31",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 30,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "32",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 31,
+            "y": 0
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          32,
+          1
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          80.0,
+          32.5
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 2,
+        "occupied_cells": 32,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 1,
+        "shape": "splinter",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              136,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "07ffb5c1b02c1708c50f965fc8f509d3c31845d668a668d2eab80cd6f50e8ac2"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0351-64-compact-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "17",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "18",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "19",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "20",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "21",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "22",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "23",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "24",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "25",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "26",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "27",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "28",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "29",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "30",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "31",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "32",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "33",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "34",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "35",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "36",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "37",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "38",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "39",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "40",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "41",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "42",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "43",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "44",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "45",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "46",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "47",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "48",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "49",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "50",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "51",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "52",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "53",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "54",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "55",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "56",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "57",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "58",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "59",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "60",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "61",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "62",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "63",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "64",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 7
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          8,
+          8
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          68.0,
+          36.0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 4,
+        "occupied_cells": 64,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 4,
+        "shape": "compact",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "c1d4d7027162df65c493a00e050a8b443761347e02651ac362bafb2229febfd2"
+    },
+    {
+      "fixture": {
+        "angle_rad": 0,
+        "blocked_deposition_cell": null,
+        "case_id": "M5-v1-0381-64-L-43-rest",
+        "cells": [
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "1",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "2",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "3",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "4",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "5",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "6",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "7",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "8",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "9",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 8,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "10",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 9,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "11",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 10,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "12",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 11,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "13",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 12,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "14",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 13,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "15",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 14,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "16",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 15,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "17",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 16,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "18",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 17,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "19",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 18,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "20",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 19,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "21",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 20,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "22",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 21,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "23",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 22,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "24",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 23,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "25",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 24,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "26",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 25,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "27",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 26,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "28",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 27,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "29",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 28,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "30",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 29,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "31",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 30,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "32",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 31,
+            "y": 0
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "33",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "34",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 2
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "35",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "36",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 4
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "37",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 5
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "38",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 6
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "39",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 7
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "40",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 8
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "41",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 9
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "42",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 10
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "43",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 11
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "44",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 12
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "45",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 13
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "46",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 14
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "47",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 15
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "48",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 16
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "49",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 17
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "50",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 18
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "51",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 19
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "52",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 20
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "53",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 21
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "54",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 22
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "55",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 23
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "56",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 24
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "57",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 25
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "58",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 26
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "59",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 27
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "60",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 28
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "61",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 29
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "62",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 30
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "63",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 31
+          },
+          {
+            "birth": 0,
+            "due": 1,
+            "id": "64",
+            "incarnation": 1,
+            "material": 43,
+            "role": "structural",
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200,
+            "x": 0,
+            "y": 32
+          }
+        ],
+        "domain": "comparison",
+        "duration_s": 2,
+        "extent": [
+          32,
+          33
+        ],
+        "fixture_revision": 1,
+        "gravity_cells_s2": [
+          0,
+          60
+        ],
+        "initial_com_world": [
+          72.25,
+          40.75
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": "RedBrick",
+        "material_id": 43,
+        "motion": "rest",
+        "native_intervals": 120,
+        "native_workers": 1,
+        "occupied_cells": 64,
+        "omega_rad_s": 0,
+        "parent_com_world": [
+          64.5,
+          32.5
+        ],
+        "parent_omega_rad_s": 0,
+        "parent_velocity_cells_s": [
+          0,
+          0
+        ],
+        "segments_per_interval": 16,
+        "shape": "L",
+        "status": "NOT_RUN",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              136,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "velocity_cells_s": [
+          0,
+          0
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "fixture_sha256": "4306e27974a6bb3a9693a9715e21b3188363b1814efe50d2f9d92bc9fcef063f"
+    }
+  ],
+  "common_registry_digest_scheme": "sha256 of original fixture.v1 canonical sorted compact UTF-8 JSON",
+  "common_registry_sha256": "00446a4420fc3828d90a63302ca0fb1b00844cf2ac9c56f8b721b90a8a009148",
+  "fixture_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+  "matched_execution_authorized": false,
+  "schema": "cybersand.m5.common-renaissance-subset.v1",
+  "selection_scope": "PARTIAL_COMPARISON"
+}

@@ -1,0 +1,738 @@
+{
+  "T_linux_original_headless": {
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+    "original_e5_fixture_unchanged": true,
+    "fixture_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+    "registered_mode": "headless",
+    "godot": "4.7-stable (official)",
+    "original_case_result": {
+      "capture_error": null,
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--script",
+        "res://tests/test_megaflora002_app.gd"
+      ],
+      "diagnostic_error": false,
+      "diagnostic_seconds": 0.0,
+      "diagnostics": null,
+      "engine_process": null,
+      "execution_policy": {
+        "advisories": {
+          "drift_ratio": 1.2,
+          "drift_window": 5,
+          "minimum_baseline_samples": 3,
+          "prominent_ratio": 2.0,
+          "rolling_window": 10,
+          "warning_ratio": 1.5
+        },
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "policy_id": "github-hosted-complete-execution-v1",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "aggregate_headroom_seconds": 600.0,
+          "complex_fixture_seconds": 3600.0,
+          "dependency_prepare_seconds": 1200.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "godot_job_minutes": 360.0,
+          "godot_metadata_seconds": 900.0,
+          "godot_setup_seconds": 4200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "native_case_seconds": 3600.0,
+          "native_compile_seconds": 3600.0,
+          "native_suite_seconds": 7200.0,
+          "operation_seconds": 300.0,
+          "ordinary_case_seconds": 1200.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "last_heartbeat": null,
+      "last_progress": null,
+      "launch_error": null,
+      "log": "test_megaflora002_app.log",
+      "log_sha256": "906ebed609996b6ffd39b7eda186b70dccc05343b031b885a0c1cfd81b4cf6c8",
+      "name": "test_megaflora002_app",
+      "natural_completion": true,
+      "pid": 2366,
+      "requires_display": false,
+      "resources": {
+        "available": true,
+        "cpu_seconds": 827.81,
+        "peak_rss_bytes": null,
+        "scope": "direct_process_only"
+      },
+      "returncode": 0,
+      "role": "case",
+      "seconds": 1035.48,
+      "skip_messages": [],
+      "status": "passed",
+      "timeout_diagnostic_error": null,
+      "timeout_diagnostics": null,
+      "timeout_kind": null,
+      "timeout_seconds": 1200.0
+    },
+    "checks": 1871,
+    "failures": [],
+    "complete_13_scene_population": true,
+    "semantic_ticks": 34816,
+    "scene_window_seconds": 785.774787,
+    "case_seconds": 1035.48,
+    "per_scene_windows": [
+      {
+        "completed_window": true,
+        "elapsed_seconds": 88.342847,
+        "frame_ms_max": 10.328,
+        "frame_ms_p50": 6.902,
+        "frame_ms_p95": 7.055,
+        "frames": 12805,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-redwood-forest",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 4096,
+        "semantic_ticks_per_second": 46.3648177424031,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 68.277324,
+        "frame_ms_max": 7.895,
+        "frame_ms_p50": 6.902,
+        "frame_ms_p95": 7.039,
+        "frames": 9897,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-tree-sanctuary",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 4096,
+        "semantic_ticks_per_second": 59.9906346651782,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 68.277494,
+        "frame_ms_max": 8.028,
+        "frame_ms_p50": 6.902,
+        "frame_ms_p95": 7.038,
+        "frames": 9897,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-temperate-woodland",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 4096,
+        "semantic_ticks_per_second": 59.9904852981277,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 91.109612,
+        "frame_ms_max": 7.806,
+        "frame_ms_p50": 6.899,
+        "frame_ms_p95": 7.039,
+        "frames": 13206,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-tropical-megaforest",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 4096,
+        "semantic_ticks_per_second": 44.9568372654249,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 34.143057,
+        "frame_ms_max": 9.387,
+        "frame_ms_p50": 6.896,
+        "frame_ms_p95": 7.051,
+        "frames": 4950,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-prehistoric-understory",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 59.98291248496,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 44.575874,
+        "frame_ms_max": 7.68,
+        "frame_ms_p50": 6.9,
+        "frame_ms_p95": 7.048,
+        "frames": 6462,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-overgrown-cloister",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 45.9441356102182,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 36.985011,
+        "frame_ms_max": 7.912,
+        "frame_ms_p50": 6.899,
+        "frame_ms_p95": 7.046,
+        "frames": 5362,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-wetland-mosaic",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 55.373783720113,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 64.702616,
+        "frame_ms_max": 10.745,
+        "frame_ms_p50": 6.899,
+        "frame_ms_p95": 7.04,
+        "frames": 9379,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-shoreline-kelp",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 31.6525069094579,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 50.688361,
+        "frame_ms_max": 7.985,
+        "frame_ms_p50": 6.9,
+        "frame_ms_p95": 7.064,
+        "frames": 7348,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-fungal-undercity",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 40.403752648463,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 43.395865,
+        "frame_ms_max": 8.26,
+        "frame_ms_p50": 6.899,
+        "frame_ms_p95": 7.04,
+        "frames": 6291,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-alien-biosphere",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 47.1934365175115,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 36.336285,
+        "frame_ms_max": 7.767,
+        "frame_ms_p50": 6.899,
+        "frame_ms_p95": 7.027,
+        "frames": 5268,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-lantern-grotto",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 56.3623936789355,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 124.804808,
+        "frame_ms_max": 16.001,
+        "frame_ms_p50": 6.899,
+        "frame_ms_p95": 7.05,
+        "frames": 18089,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-megatransect",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 16.4096242189644,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 1200
+      },
+      {
+        "completed_window": true,
+        "elapsed_seconds": 34.135633,
+        "frame_ms_max": 7.842,
+        "frame_ms_p50": 6.898,
+        "frame_ms_p95": 7.028,
+        "frames": 4949,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-recovery-nursery",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 59.9959578895168,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      }
+    ],
+    "source_identity": {
+      "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+      "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+      "display": "headless",
+      "expected_native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+      "godot": "4.7-stable (official)",
+      "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+      "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+      "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+      "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+      "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+      "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+      "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+      "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+      "os": "Linux",
+      "selected_scenes": "",
+      "shared_workbench.gd": "cb1231b666fd83ebe6f17034f3111c04b041a665aaa7b2fe8460d3a2503852e1",
+      "simulation_worker.gd": "4073b1ea2ac4d447ff24f544e61d3f33acc230d135118f96c4499fe712016cd0",
+      "source_sha": "162fec06b38c161f2645dc31ca45386136eaed99",
+      "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+      "workbench_paint_editor_controller.gd": "c74baf17fff6cee60126aa5373f696e55476c668e27175806865faeacf4f9602",
+      "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+      "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+      "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+    },
+    "original_artifact_id": 15834727317,
+    "original_artifact_sha256": "bcee59f62121b78e98a08ff278dd96c8c57c8b8e1f302c66a34c1203e36f5e40",
+    "raw_result_sha256": "a7990689d7a2227b2818435af34f39f13c86180d65084c5d2bcd3ebc50fbfd56",
+    "scope": "Linux original headless13-scene population passes under unchanged1200. Does not erase original Windows timeout or localdfa+305 timeouts; no graphical or ownerNVIDIA performance inference."
+  },
+  "T_windows_original_headless": {
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "tree": "98973bcd22b8abd58798eea7e881eaaaaaa5293e",
+    "artifact_id": 15834798033,
+    "artifact_sha256": "76323ccef8b1ca2d5843f396b1ea73622494a7f871bd05c3b62bcec8d0441baf",
+    "raw_receipt_sha256": "541c845ff4cb247bcf1338cf5e1980ae311e1eab5c326c96c7720aed283a806d",
+    "original_case": {
+      "capture_error": null,
+      "command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_megaflora002_app.gd"
+      ],
+      "diagnostic_error": false,
+      "diagnostic_seconds": 0.569,
+      "diagnostics": "test_megaflora002_app-diagnostics",
+      "engine_process": null,
+      "execution_policy": {
+        "advisories": {
+          "drift_ratio": 1.2,
+          "drift_window": 5,
+          "minimum_baseline_samples": 3,
+          "prominent_ratio": 2.0,
+          "rolling_window": 10,
+          "warning_ratio": 1.5
+        },
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "policy_id": "github-hosted-complete-execution-v1",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "aggregate_headroom_seconds": 600.0,
+          "complex_fixture_seconds": 3600.0,
+          "dependency_prepare_seconds": 1200.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "godot_job_minutes": 360.0,
+          "godot_metadata_seconds": 900.0,
+          "godot_setup_seconds": 4200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "native_case_seconds": 3600.0,
+          "native_compile_seconds": 3600.0,
+          "native_suite_seconds": 7200.0,
+          "operation_seconds": 300.0,
+          "ordinary_case_seconds": 1200.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "last_heartbeat": null,
+      "last_progress": null,
+      "launch_error": null,
+      "log": "test_megaflora002_app.log",
+      "log_sha256": "c08e6334f997b8ccbaed51f22d13b86b5b5c1d16413dec43939865d24abc2ae4",
+      "name": "test_megaflora002_app",
+      "natural_completion": false,
+      "pid": 5452,
+      "requires_display": false,
+      "resources": {
+        "available": false,
+        "scope": "direct_process_only"
+      },
+      "returncode": null,
+      "role": "case",
+      "seconds": 1200.0,
+      "skip_messages": [],
+      "status": "timeout",
+      "timeout_diagnostic_error": null,
+      "timeout_diagnostics": "test_megaflora002_app.timeout-diagnostics.txt",
+      "timeout_kind": "case_deadline",
+      "timeout_seconds": 1200.0
+    },
+    "checks_observed_true": 1731,
+    "assertions_observed_false": 0,
+    "completed_scenes": [
+      {
+        "ticks": 4096,
+        "scene": "megaflora002-redwood-forest"
+      },
+      {
+        "ticks": 4096,
+        "scene": "megaflora002-tree-sanctuary"
+      },
+      {
+        "ticks": 4096,
+        "scene": "megaflora002-temperate-woodland"
+      },
+      {
+        "ticks": 4096,
+        "scene": "megaflora002-tropical-megaforest"
+      },
+      {
+        "ticks": 2048,
+        "scene": "megaflora002-prehistoric-understory"
+      },
+      {
+        "ticks": 2048,
+        "scene": "megaflora002-overgrown-cloister"
+      },
+      {
+        "ticks": 2048,
+        "scene": "megaflora002-wetland-mosaic"
+      },
+      {
+        "ticks": 2048,
+        "scene": "megaflora002-shoreline-kelp"
+      },
+      {
+        "ticks": 2048,
+        "scene": "megaflora002-fungal-undercity"
+      },
+      {
+        "ticks": 2048,
+        "scene": "megaflora002-alien-biosphere"
+      },
+      {
+        "ticks": 2048,
+        "scene": "megaflora002-lantern-grotto"
+      }
+    ],
+    "minimum_completed_native_ticks": 30720,
+    "started_play_windows": 12,
+    "last_window": "megaflora002-megatransect",
+    "last_window_native_tick_censored": true,
+    "last_window_target": 2048,
+    "final_recovery_nursery_play_not_run": true,
+    "terminal_json_absent": true,
+    "native_identity": {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "31604dd7be5dd157e287fa7f66b6aa9188736b9bf259c82271f920987c1a2159",
+      "size": 7746048
+    },
+    "backend_identity": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "size": 9985536
+    },
+    "registered_mode": "headless",
+    "scope": "Actual frozenT original Windows13-scene app timeout, not graphical startup and not assertionPASS. Matches original preceding11-window frontier; no watchdog or scene population changed. Precise partial native ticks and per-scene times unavailable because final report was never reached."
+  },
+  "earlier_local_dfa305_full_timeouts": {
+    "schema": "cybersand.cumulative-admission.megaflora-timeout-coarse-frontiers.v1",
+    "scope": "Read-only external sampling of original log frontiers,1s nominal cadence. Native timing/frame distributions were only written at natural terminal, so not available for censored runs. Coarse rates use minimum target counts and may include boundary publication.",
+    "runs": {
+      "graphical": {
+        "source": "dfa3b2d1f6ee1d7f8ab3352e1ab72722058517d0",
+        "execution_mode": {
+          "original_registry_requires_display": false,
+          "fresh_requires_display": true,
+          "scope": "Explicit actual graphical supplement of the unchanged complete original fixture; does not substitute for original Windows headless mode"
+        },
+        "process": {
+          "status": "timeout",
+          "seconds": 1200.0,
+          "natural_completion": false,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 6456.13,
+            "peak_rss_bytes": 1269911552
+          },
+          "log_sha256": "20d77e49c3fd21754e85ac2f04053ef113fffee3db93375f224e27b8edb2220b"
+        },
+        "scenes": [
+          {
+            "scene": "megaflora002-redwood-forest",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796379950.3556132,
+            "first_completed_window_observation": 1796380197.5595865,
+            "coarse_seconds": 247.20397329330444,
+            "coarse_minimum_ticks_per_second": 16.56931296626105,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-tree-sanctuary",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796380217.683299,
+            "first_completed_window_observation": 1796380339.722376,
+            "coarse_seconds": 122.03907704353333,
+            "coarse_minimum_ticks_per_second": 33.56302013443522,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-temperate-woodland",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796380351.9847398,
+            "first_completed_window_observation": 1796380498.7698848,
+            "coarse_seconds": 146.78514504432678,
+            "coarse_minimum_ticks_per_second": 27.904731086807683,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-tropical-megaforest",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796380517.4469512,
+            "first_completed_window_observation": 1796380842.5669515,
+            "coarse_seconds": 325.12000036239624,
+            "coarse_minimum_ticks_per_second": 12.598425182807512,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-prehistoric-understory",
+            "minimum_target_ticks": 2048,
+            "play_start_log_mtime": 1796380865.5841093,
+            "first_completed_window_observation": 1796380915.1648016,
+            "coarse_seconds": 49.580692291259766,
+            "coarse_minimum_ticks_per_second": 41.30640185435708,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-overgrown-cloister",
+            "minimum_target_ticks": 2048,
+            "play_start_log_mtime": 1796380937.8548026,
+            "first_completed_window_observation": 1796381077.5433218,
+            "coarse_seconds": 139.68851923942566,
+            "coarse_minimum_ticks_per_second": 14.661190562767258,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-wetland-mosaic",
+            "minimum_target_ticks": 2048,
+            "play_start_log_mtime": 1796381101.3155813,
+            "first_completed_window_observation": null,
+            "coarse_seconds": null,
+            "coarse_minimum_ticks_per_second": null,
+            "completed": false
+          }
+        ]
+      },
+      "headless": {
+        "source": "dfa3b2d1f6ee1d7f8ab3352e1ab72722058517d0",
+        "execution_mode": {
+          "original_registry_requires_display": false,
+          "fresh_requires_display": false,
+          "scope": "Exact original registered headless execution mode of the complete unchanged fixture"
+        },
+        "process": {
+          "status": "timeout",
+          "seconds": 1200.0,
+          "natural_completion": false,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 1461.09,
+            "peak_rss_bytes": 806764544
+          },
+          "log_sha256": "6585b4a2ca5bfd063482f8ab343325fa4002a65ee202275d72fc4ca8516c8ab0"
+        },
+        "scenes": [
+          {
+            "scene": "megaflora002-redwood-forest",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796380059.1202824,
+            "first_completed_window_observation": 1796380377.874614,
+            "coarse_seconds": 318.7543315887451,
+            "coarse_minimum_ticks_per_second": 12.850021455660197,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-tree-sanctuary",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796380395.0322785,
+            "first_completed_window_observation": 1796380477.3433626,
+            "coarse_seconds": 82.31108403205872,
+            "coarse_minimum_ticks_per_second": 49.762435377532874,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-temperate-woodland",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796380487.8312757,
+            "first_completed_window_observation": 1796380635.3136866,
+            "coarse_seconds": 147.48241090774536,
+            "coarse_minimum_ticks_per_second": 27.772803378988495,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-tropical-megaforest",
+            "minimum_target_ticks": 4096,
+            "play_start_log_mtime": 1796380651.4735713,
+            "first_completed_window_observation": 1796380941.7624805,
+            "coarse_seconds": 290.28890919685364,
+            "coarse_minimum_ticks_per_second": 14.110080923630393,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-prehistoric-understory",
+            "minimum_target_ticks": 2048,
+            "play_start_log_mtime": 1796380967.2105165,
+            "first_completed_window_observation": 1796381023.8188848,
+            "coarse_seconds": 56.60836839675903,
+            "coarse_minimum_ticks_per_second": 36.17839655165283,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-overgrown-cloister",
+            "minimum_target_ticks": 2048,
+            "play_start_log_mtime": 1796381045.192445,
+            "first_completed_window_observation": 1796381155.9509609,
+            "coarse_seconds": 110.75851583480835,
+            "coarse_minimum_ticks_per_second": 18.49067752997436,
+            "completed": true
+          },
+          {
+            "scene": "megaflora002-wetland-mosaic",
+            "minimum_target_ticks": 2048,
+            "play_start_log_mtime": 1796381174.9705415,
+            "first_completed_window_observation": null,
+            "coarse_seconds": null,
+            "coarse_minimum_ticks_per_second": null,
+            "completed": false
+          }
+        ]
+      }
+    }
+  },
+  "retained_local_single_scene_overlap": {
+    "observed_utc": "2026-12-04T11:00:13.184103+00:00",
+    "event": "SpecialistB begins higher-priority original full99 application failure replay during sequential single-scene pair. Native specialist also prepares acid differential probes.",
+    "scope": "Actual per-thread counters retained; pair wall ratios are confounded and cannot establish a causal cumulative regression."
+  },
+  "interpretation": "T Linux original13 scenes PASS1871/0,34816 ticks,1035.480s under1200. T Windows original headless timeout1200 after11 complete Play windows/30720 ticks and12th Megatransect start. Localdfa+rejected305 headless and graphical supplements remain timeouts, not currentT graphical failure. Original graphical performance-app separately unresolved. Native and mainframe rates distinct.",
+  "T_linux_original_graphical_performance": {
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "artifact_id": 15837198416,
+    "artifact_sha256": "1142c1651f2c9ca6b06f44263953f18433c1f7b2c60d3fbc635abc6c36d3ff75",
+    "original_case": {
+      "capture_error": null,
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--display-driver",
+        "x11",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--script",
+        "res://tests/test_megaflora_performance_app.gd"
+      ],
+      "diagnostic_error": false,
+      "diagnostic_seconds": 0.093,
+      "diagnostics": "test_megaflora_performance_app-diagnostics",
+      "engine_process": null,
+      "execution_policy": {
+        "advisories": {
+          "drift_ratio": 1.2,
+          "drift_window": 5,
+          "minimum_baseline_samples": 3,
+          "prominent_ratio": 2.0,
+          "rolling_window": 10,
+          "warning_ratio": 1.5
+        },
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "policy_id": "github-hosted-complete-execution-v1",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "aggregate_headroom_seconds": 600.0,
+          "complex_fixture_seconds": 3600.0,
+          "dependency_prepare_seconds": 1200.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "godot_job_minutes": 360.0,
+          "godot_metadata_seconds": 900.0,
+          "godot_setup_seconds": 4200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "native_case_seconds": 3600.0,
+          "native_compile_seconds": 3600.0,
+          "native_suite_seconds": 7200.0,
+          "operation_seconds": 300.0,
+          "ordinary_case_seconds": 1200.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "last_heartbeat": null,
+      "last_progress": null,
+      "launch_error": null,
+      "log": "test_megaflora_performance_app.log",
+      "log_sha256": "f66ee89538dfa596b681412e505e4438e96c62119604427dc94e882bea005612",
+      "name": "test_megaflora_performance_app",
+      "natural_completion": false,
+      "pid": 3436,
+      "requires_display": true,
+      "resources": {
+        "available": true,
+        "cpu_seconds": 2676.03,
+        "peak_rss_bytes": 1329704960,
+        "scope": "direct_process_only"
+      },
+      "returncode": null,
+      "role": "case",
+      "seconds": 1200.0,
+      "skip_messages": [],
+      "status": "timeout",
+      "timeout_diagnostic_error": null,
+      "timeout_diagnostics": "test_megaflora_performance_app.timeout-diagnostics.txt",
+      "timeout_kind": "case_deadline",
+      "timeout_seconds": 1200.0
+    },
+    "checks_observed_true": 994,
+    "checks_observed_false": 0,
+    "growth_window_completed": true,
+    "growth_window_target": 32768,
+    "mature_before_cut_steps_admitted": 257,
+    "damage_response_steps_admitted": 402,
+    "last_admitted_step_completion_censored": true,
+    "post_damage_rest_not_reached": true,
+    "scope": "Original graphical fixture1200s timeout remains failure; step admission is not proof the final admitted tick completed. No shader or native-rate causal inference from unmatched hosts."
+  }
+}

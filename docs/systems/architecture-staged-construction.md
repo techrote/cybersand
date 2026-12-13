@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: WORLD-STEER-BATCH-M3-M5-001 Draft prototype, offline typed plans and ordinary native Workbench authoring
 canonical-for: [native-architecture-stages, architecture-plan-adapter]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-01
 related-documents: [native-architectural-modules.md, workbench-direct-art-batches.md, ../operations/world-steer-batch-lab.md, ../architecture/shared-workbench-authoring-data.md]
 ---
 
@@ -49,10 +49,11 @@ rather than implying that a destination palette grants arbitrary overwrite.
 Host protection refuses any intersecting proposed footprint. Clearances require
 actual projected Empty cells. Module-declared protected geometry must survive
 composition; its protected regions are retained by the active session after
-successful placement. Required authored point sockets/receptors require a
-compatible opposite-facing placed partner. Required attachment lines currently
-refuse explicitly; optional lines remain inspectable declarations. None of these
-static semantic checks establishes physical support or actor traversability.
+successful placement. Required authored contacts need a compatible opposite-facing occupied partner.
+Legacy v1 required lines refuse explicitly; v2 lines use the existing
+[complete occupied-face contract](native-module-connections-v2.md), explicit or
+uniquely resolved partners, full/overlap rules and finite reservations. None of
+these static checks establishes physical support or actor traversability.
 
 `architecture_stage_session.gd` captures native stored materials through the
 existing `capture_batch_source` boundary with `commit=false`. It does not Flatten,
@@ -115,6 +116,57 @@ module metadata. Observed source statements, interpretation, schema/native
 admission, graphical qualification and physical acceptance retain separate
 meanings. No card or Gold recommendation is itself permission to place geometry.
 
+## Connected recipes and native next-part assistance
+
+WORKFLOW-003's `architecture_assembly_recipes.gd` is a proposal factory over
+these same owners. Its three-part gallery and five-part twin-pier crossing have
+one pinned module per stage, explicit instance/connector bindings, all earlier
+stages as dependencies, identity poses, Hard Wall/Metal roles and bounded cell
+budgets. The user-selected region is retained exactly. An out-of-region recipe
+refuses instead of increasing authority or clipping geometry. Anchor fitting moves
+only the destination inside those selected bounds. A separately labelled explicit
+region-resize action prepares larger controls when required; it grants no native
+construction authority. Routine stage titles describe the foundation, pier or span
+action rather than exposing generated instance identities.
+
+The complete **Declared arrangement** image is compiled from those module
+documents on a private empty drawing plane, with planned contact and clearance
+checks. It is neither a complete-plan native preflight nor actual execution
+evidence. Architecture still supports **per-stage approval only**. No shared
+workflow mode or image review creates a whole-plan grant.
+
+The session itself remains responsible for fresh material capture, actual
+completed-dependency receipts, current connector reservations, module identity,
+protection and exact post-execution readback. The twin span has two required
+bearing faces; removing a binding or weakening a proposed dependency cannot
+manufacture the missing native partner. Later stages remain unexecuted until
+separately inspected and approved. Stopping between stages preserves the verified
+prefix without implying atomicity.
+
+`architecture_next_part.gd` queries a copied native target inventory and
+uses `native_module_connections.gd` for finite fitting candidates. It
+examines at most 64 library modules, 32 connector searches, eight suggestions and
+262,144 scanned source cells. It reports search limits and retains source,
+generation, region and manifest identity. **Review selected library match**
+recaptures actual native material and compares it with the pinned suggestion
+before preparing the existing exact snap controls. It admits no plan and performs
+no native mutation. This comparison does not rely solely on lightweight edit
+counters. Fresh target/search navigation may restore the same still-fitting
+selection, but no approval survives that restoration. The subsequent proposal, native preview and approval keep their
+ordinary contracts. Native permissions and protection are not inferred from a
+suggestion.
+
+The source fixtures are `test_architecture_assembly_recipes.gd` and
+`test_architecture_assembly_workflow.gd`. The latter uses actual native
+three-/five-part recipes, separately verifies full contacts and outside-region
+cells, challenges the absent second bearing, source/protection/material and
+dependency conflicts, cancels approval during its fresh-source recheck, and
+compares exact Undo/Redo material planes. It separately exercises acknowledged
+ordinary manual edits and legacy source mutation, without inventing manual Undo
+history for the latter. The first-use route checks default-region fitting and an
+explicitly required resize at 1024 × 720. Its screenshots and platform receipts
+remain separate from physical-owner acceptance.
+
 ## Persistence and adapter handoff
 
 `save_session` atomically writes `cybersand-architecture-session-v1` through the
@@ -135,9 +187,10 @@ resumption or assumed current-World completion. The user reinspects and approves
 before replaying. Changing native history from the architecture window invalidates
 its approval preview and completed dependency state.
 
-The future Art successor can call `load_plan(plan)`, `revise(stage)`,
-`preview_selected()`, `approve()`, `skip()` and `cancel()` on the session adapter,
-subscribe to `changed`/`terminal`, and consume compact retrieval context. It must
+The integrated Art proposal route hands admitted geometry to the existing
+session adapter through `load_plan(plan)` or `revise(stage)`. Its native-stage API
+retains `preview_selected()`, `approve()`, `skip()` and `cancel()`; adapters can
+observe `changed`/`terminal` and consume compact retrieval context. They must
 not bypass the host inspection, permission, budget, decision or native receipt
 boundaries. Provider/model selection, network lifecycle, conversations and shared
 logging remain owned by the independent Art mission. Genuine model quality,

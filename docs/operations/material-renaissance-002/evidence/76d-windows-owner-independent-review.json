@@ -1,0 +1,138 @@
+{
+  "schema": "cybersand.material-renaissance-002.windows-owner-custody-closing-review",
+  "schema_version": 1,
+  "executed_source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "executed_source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "original_run_id": 46552888724,
+  "original_job_id": 142335527230,
+  "original_job_conclusion": "success",
+  "original_artifacts": {
+    "windows_candidate": {
+      "id": 15442486563,
+      "bytes": 11008890,
+      "sha256": "027d97859fbaa697f839fcee707ad51629538f4855440a239062f7a692f49924"
+    },
+    "windows_evidence": {
+      "id": 15446412173,
+      "bytes": 25517786,
+      "sha256": "f75c4fe10d14d7860bc729553ba81f03aea38e509a33b5726389ae00c7e9efff"
+    },
+    "owner_wrapper": {
+      "id": 15445999094,
+      "bytes": 1424790138,
+      "sha256": "90292799713279a8c866662914036dced4ab084623c2e07c337effbe71d62854"
+    }
+  },
+  "audit": {
+    "source_commit": "3e7452deba46e208ecc38a71e8c17599716918ee",
+    "run_id": 46563715133,
+    "run_attempt": 1,
+    "job_id": 142357324158,
+    "job_conclusion": "success",
+    "helper_path": "tools/material_renaissance_002/audit_living_custody.py",
+    "helper_git_blob": "661571487cc4d74f0a4b7f77fc814edbe14c789a",
+    "artifact": {
+      "id": 15447332145,
+      "bytes": 28980,
+      "sha256": "312ea6e7480667b4dd2f0437a2d81f4a9131cf46163076eb158b887374113b5e"
+    },
+    "full_report_member": "living-custody.json",
+    "full_report_sha256": "b2676ab95c9e01146124f4ef46a22ce87dbf192cf66199dce2cd41cf76b48e61",
+    "status": "PASS_ORIGINAL_WINDOWS_AND_RELOCATED_CUSTODY",
+    "verification_location": "Hosted Ubuntu read-only audit. The reviewed helper streamed and authenticated original artifact bytes and reapplied frozen 76d Python receipt verifiers. No native/Godot/compiler/benchmark process was run.",
+    "review_basis": "GitHub run/job/step result, exact reviewed helper blob at the audit commit, its decoded MR002_LIVING_CUSTODY success marker and report digest. This closing summary does not reconstruct or relabel original raw native events.",
+    "local_limitation": "The local executor was unavailable; final owner-byte and Windows-receipt authentication ran on the hosted audit worker, not in a second local download."
+  },
+  "owner_archive": {
+    "bytes": 1431624528,
+    "candidate_manifest_sha256": "164ea430d2949a5d791bd0602ffb5ad042eb13d92c95067e0d04fb1836cb9dcf",
+    "download_url": "https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15445999094",
+    "expanded_bytes": 2425853676,
+    "file": "CyberSand-Material-Renaissance-002-Windows.zip",
+    "godot_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "godot_gui_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "inventory_files": 25988,
+    "native_bytes": 6945280,
+    "native_input_count": 119,
+    "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+    "owner_acceptance": "PENDING",
+    "package_manifest_sha256": "89fabbd37130edab2e4f0fa409ae77cb7ef110a80e43aca13335a8cbabe504a3",
+    "performance": {
+      "disposition": "HOLD_FOR_TAIL_REVIEW",
+      "experimental_gallery": true,
+      "files_sha256": {
+        "accepted-source.txt": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51",
+        "baseline-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidate-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidate-source.txt": "dd5924a08d577454e3618ed7516dee544918e2299c3813d216ef65212ff36437",
+        "performance.json": "25bfe61ac904d416fb7cf22f4e0e4b975a0a91e26110e0be787ff6313652f2ba",
+        "performance.runs.jsonl": "a1ee879504520669f07a1b37602bdb4404787ac5af144e1b7c0cc33badef3d16",
+        "probe-binaries.sha256": "0d31f3b40229c0eb5863839848d9aecf88894148a69cbe06f0a918522d080964"
+      },
+      "minimum_throughput_retention": 0.95,
+      "owner_acceptance": "PENDING",
+      "production_promotion": false,
+      "publication_hold_reason": "Experimental gallery; production promotion and runtime publication are not enabled.",
+      "registered_evidence_directory": "D:\\a\\cybersand\\cybersand\\evidence\\performance",
+      "registered_performance_eligible": false,
+      "registered_performance_status": {
+        "disposition": "HOLD_FOR_TAIL_REVIEW",
+        "files_sha256": {
+          "accepted-source.txt": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51",
+          "baseline-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "candidate-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "candidate-source.txt": "dd5924a08d577454e3618ed7516dee544918e2299c3813d216ef65212ff36437",
+          "performance.json": "25bfe61ac904d416fb7cf22f4e0e4b975a0a91e26110e0be787ff6313652f2ba",
+          "performance.runs.jsonl": "a1ee879504520669f07a1b37602bdb4404787ac5af144e1b7c0cc33badef3d16",
+          "probe-binaries.sha256": "0d31f3b40229c0eb5863839848d9aecf88894148a69cbe06f0a918522d080964"
+        },
+        "minimum_throughput_retention": 0.95,
+        "owner_acceptance": "PENDING",
+        "runtime_publication_eligible": false,
+        "schema": "cybersand.material-renaissance.performance-status",
+        "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+        "tail_review_required": true,
+        "workflow_job_result": "success",
+        "workflow_run_id": "46552888724"
+      },
+      "runtime_publication_eligible": false,
+      "schema": "cybersand.material-renaissance-002.performance-status",
+      "schema_version": 1,
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "tail_review_required": true,
+      "workflow_job_result": "success",
+      "workflow_run_id": "46552888724"
+    },
+    "sha256": "3b35d561d97c3f674c14f1996a5ff3bbd8400f52fe3b573fc415b34092b0dbaf",
+    "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+    "source_input_count": 2775,
+    "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1"
+  },
+  "verified_scope": [
+    "Exact API artifact name/id/source/run/attempt, download byte count and SHA256 for candidate, Windows evidence and owner wrapper.",
+    "Inner delivered ZIP SHA256 and byte count; complete 25,988-file payload inventory; all 2,775 source inputs with canonical text normalization and 119 native inputs.",
+    "Actual candidate DLL, installed packaged DLL, candidate-copy DLL, pinned console, GUI engine and original candidate manifest bytes.",
+    "All six Windows standalone executable bytes, build manifests/logs/receipts and actual target-OS execution receipts.",
+    "Original Windows full audition/Renaissance source receipts and both independent delivered-ZIP extractions: inherited audition/shipped launcher/bundled isolated authoring, then separate Renaissance gallery and continuation.",
+    "Original and relocated successor 605-check and inherited 391-check RAMCACHE receipts, inventories and native-owner identities."
+  ],
+  "owner_launch": [
+    "Download the GitHub Actions artifact; its wrapper contains CyberSand-Material-Renaissance-002-Windows.zip.",
+    "Extract that inner ZIP completely into a writable folder; its uncompressed payload is 2,425,853,676 bytes.",
+    "Run Open Workbench.cmd and use Materials Lab / Current scene / Demonstration scene."
+  ],
+  "disposition": {
+    "draft_hold": true,
+    "performance": "HOLD_FOR_TAIL_REVIEW",
+    "owner_acceptance": "PENDING",
+    "runtime_publication": false,
+    "production_promotion": false,
+    "mainline_merge": false
+  },
+  "limits": [
+    "Hosted Windows qualification and byte authentication do not replace physical Windows 11 / Ryzen 5 5600X / TITAN RTX / 1920x1080 evaluation.",
+    "The executed source and runtime are 76d; later closing documents and read-only audit/verifier code have their own source identity.",
+    "The registered package status remains HOLD_FOR_TAIL_REVIEW even though its workflow job succeeded."
+  ]
+}

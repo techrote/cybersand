@@ -1,0 +1,61 @@
+{
+  "artifact": {
+    "id": 15588594303,
+    "name": "megaflora-performance-001-performance-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1",
+    "size_in_bytes": 274913,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15588594303",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15588594303/zip",
+    "expired": false,
+    "created_at": "2026-12-02T09:45:32Z",
+    "expires_at": "2027-03-02T09:21:58Z",
+    "updated_at": "2026-12-02T09:45:32Z",
+    "digest": "sha256:8e634294e88889ffb96ac91eaf80e23fceb01ca2e4c296f7a449497277a68319",
+    "workflow_run": {
+      "id": 46850251237,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "research/megaflora-performance-001",
+      "head_sha": "359ef65a8f754528cda3207ade903454ec6f436c"
+    }
+  },
+  "archive_sha256": "8e634294e88889ffb96ac91eaf80e23fceb01ca2e4c296f7a449497277a68319",
+  "status": "downloaded-and-byte-verified",
+  "members": [
+    {
+      "path": "accepted-source.txt",
+      "bytes": 41,
+      "sha256": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51"
+    },
+    {
+      "path": "baseline-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate-source.txt",
+      "bytes": 41,
+      "sha256": "e5ff44e85b74682c2d17400d93bfe87e6243307421c1fa50a47dbab773a5e459"
+    },
+    {
+      "path": "performance.json",
+      "bytes": 35047,
+      "sha256": "7ed21b96712c23398a3a6695d3a460ac5d1606ad4d34bcbc2346a7f4642c6a35"
+    },
+    {
+      "path": "performance.runs.jsonl",
+      "bytes": 1676181,
+      "sha256": "847ac3fd70330e915a847663a84dac081be5dbc577541f039c331dec3dcc786c"
+    },
+    {
+      "path": "probe-binaries.sha256",
+      "bytes": 321,
+      "sha256": "b67b59d1a9068c83ae4091ed3e4545876b583ff8aaadd4191b3316063b6fa62b"
+    }
+  ],
+  "executed": false
+}

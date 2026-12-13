@@ -1,0 +1,105 @@
+{
+  "schema": "cybersand.performance-purge007.checkpoint6.v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "main_advanced": false,
+  "pr966_ready": false,
+  "previous_checkpoint": "cb372da107f94e37d151ad29543889fec035fc38",
+  "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "production_changes_in_this_checkpoint": false,
+  "correction": {
+    "file": "tools/admission_003/performance_purge_007/Launch.ps1",
+    "old_blob": "abab0fee2e367d453d5e55ec071a7d0dc7ed9b39",
+    "cause": "Windows PowerShell 5.1 wraps the root JSON array in a single pipeline result under the outer @(...). Multi-profile selection then enumerates array metadata instead of a profile environment.",
+    "change": "Assign ConvertFrom-Json output directly; preserve all profile-name, environment-name, immutable-file and source guards.",
+    "causal_run": 48683840381,
+    "job": 149641339427,
+    "artifact": 16473821652,
+    "artifact_sha256": "b4cd59b9ad26d653d9109fec576c18d6d990c22b8cea49dda301b0d7ddabf344",
+    "original_root_count": 1,
+    "corrected_root_count": 10,
+    "selected_ordinary_workbench_ready": true,
+    "elapsed_seconds_including_first_import": 47.688,
+    "frame_performance_claim": false
+  },
+  "original_windows_request": {
+    "run": 48679567466,
+    "job": 149626527919,
+    "artifact": 16473380349,
+    "artifact_sha256": "cdf3f72ed976088263c5d1889192a1ba6f9745b90d49e91379f6c96398618b46",
+    "accepted_main_ordinary_launch": "passed",
+    "published_B_ordinary_launch": "passed",
+    "common_gameplay_cases_passed": 16,
+    "selected_original_launch": "failed before Godot: profile enumeration",
+    "adapter": "Microsoft Basic Render Driver / ANGLE D3D11 WARP",
+    "physical_gpu_acceptance": false,
+    "scope": "All original populations and failures retained. Main/B source-default content raster sizes differ; no universal or hardware ranking."
+  },
+  "preferred_product": {
+    "file": "CYBERSAND-007-Physical-Comparison-Kit-003.zip",
+    "bytes": 216876411,
+    "sha256": "7c26457925954611684c8e5eee90902cf80979d34a067e411a885ae4b657f74a",
+    "arms": 8,
+    "immutable_files_verified": 15056,
+    "zip_crc_and_pe64_readback": "passed",
+    "library_delivery": "pending: execution host offline; upload failed with exec-server502",
+    "full_kit_windows_execution": "not claimed",
+    "launcher_sha256": "9352dabdcc507ead1fa0005038173c5033e3908ffdfbf66a2a4e8c3a998cb7bc",
+    "note": "The eight-arm kit additionally contains the reviewed extended fixture/collector tooling. This minimal checkpoint changes only the proven one-line boundary in the currently published launcher."
+  },
+  "standalone_products": [
+    {
+      "file": "CYBERSAND-007-Accepted-Main-Windows-003.zip",
+      "bytes": 101416599,
+      "sha256": "690c78eff12d8c95de6daf5794bc8f107f2b5bb6478ecd2da0611eb4a9f925ec",
+      "sealed": true,
+      "separate_final_readback": "pending host reconnection"
+    },
+    {
+      "file": "CYBERSAND-007-Selected-Performance-Windows-003.zip",
+      "bytes": 103686597,
+      "sha256": "cb18d16d3af83f5dc1ced0c48358a91f52a474d258882a18c71c91c1cf1c696c",
+      "sealed": true,
+      "separate_final_readback": "pending host reconnection"
+    }
+  ],
+  "original_mature": {
+    "attempts": 2,
+    "status": "failed_incomplete",
+    "growth_target": 32768,
+    "rest_ticks": 257,
+    "original_watchdog_seconds": 1200,
+    "second_attempt": {
+      "return_code": -9,
+      "elapsed_seconds": 130.992,
+      "last_observed_growth_tick": 5587,
+      "terminal_missing": true,
+      "engine_script_errors_observed": 0,
+      "oom_counter_before": 44,
+      "oom_counter_after": 45,
+      "peak_simultaneous_engine_tree_rss_bytes": 1421094912,
+      "host_shmem_start_kib": 5298656,
+      "host_shmem_end_kib": 6472260,
+      "allocation_origin": "not established",
+      "xorg_rss": "not captured by engine-rooted sampler"
+    },
+    "local_third_retry": "not authorized by current engineering plan; no automatic repetition",
+    "qualification_pass": false
+  },
+  "independent_work": {
+    "native_original_primary_assertions": 566,
+    "native_original_ABC_assertions": 566,
+    "primary_canvas_save_reopen_assertions": 236,
+    "shader_features_removed": false,
+    "graphics_performance_authority": "owner physical NVIDIA gameplay",
+    "new_graphics_options": "remain explicit opt-in",
+    "original_adverse_evidence_retained": true
+  },
+  "pending_local_integrations": [
+    "5847b774b331610439fa7984c958a6bb388d801e",
+    "efff517878e614c4449aaef48d6432f8c9a7b74b",
+    "332565e17c6a0132c7c7fa6f317ccd26b6e4fb94",
+    "5310f30df19396a5833fe04a28d6498e48360a42",
+    "e2bde0b6d51ae660810990644fa2002734e90036"
+  ]
+}

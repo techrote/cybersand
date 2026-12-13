@@ -1,0 +1,8 @@
+{
+  "scope": "retained lane artifact integrity, not a runtime requalification",
+  "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+  "checks": 256,
+  "full_resolution_images_verified": 75,
+  "normalized_recipes_verified": 9,
+  "status": "passed"
+}

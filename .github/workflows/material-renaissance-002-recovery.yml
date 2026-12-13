@@ -1,0 +1,35 @@
+name: MATERIAL-RENAISSANCE-002 canonical source recovery
+on:
+  push:
+    branches: [recovery/material-renaissance-002-source]
+    paths:
+      - '.github/material-renaissance-002-recovery.json'
+permissions:
+  contents: read
+concurrency:
+  group: material-renaissance-002-recovery-${{ github.sha }}
+  cancel-in-progress: false
+
+# Read-only source regeneration after the local executor disconnected.
+# This produces reviewable patches; it cannot publish commits or runtimes.
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/recovery/material-renaissance-002-source'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run canonical generators and retain exact output patches
+        run: python3 tools/material_renaissance_002/recover_generated.py --output evidence/canonical-recovery.json
+      - name: Retain original regeneration evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-renaissance-002-canonical-recovery-${{ github.sha }}-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,15 @@
+{
+  "schema": "cybersand.material-closure.owner-adjudication-index.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "proposal-awaiting-explicit-owner-decision",
+  "owner_approval_received": false,
+  "automatic_publication_authorized": false,
+  "original_requirement_status_unchanged": true,
+  "canonical_proposal": "science/final-source/owner-adjudication-proposal.json",
+  "canonical_proposal_sha256": "a2066f06cdf4fa776a2d82acc391d62c53dfd559b9efd77d61356003fa4b816a",
+  "canonical_interpretation": "science/final-source/owner-adjudication-findings.md",
+  "historical_initial_draft": "qualification/owner-adjudication-initial-draft.json",
+  "historical_initial_draft_sha256": "b364fe0940f9b856768b1f15d72ba13b63ab82696d8fc12536a5c1a8231ff86b",
+  "reason": "Use the complete independently reviewed final-source science proposal, including the 358-update recovery-horizon difference, mixed completed/censored original largest controls and separately observed late-cut recovery. Initial draft remains historical and is not the current acceptance proposal.",
+  "ordinary_material_tail": "No proposed scientific adjudication waives the independent AMD p99 requirement."
+}

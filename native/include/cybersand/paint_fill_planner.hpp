@@ -2,6 +2,8 @@
 
 // SCRIPT-HOTPATH-001: pure, value-only connected-component planner.
 // No Godot API, World access, threads, rendering, or mutable live state.
+#include "cybersand/material.hpp"
+
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -10,8 +12,11 @@
 namespace cybersand::paint_fill {
 
 constexpr std::int64_t kMaxSampleCells = 262144;
-constexpr std::int32_t kMaxExtent = 2048;
-constexpr std::int32_t kMaxMaterialId = 131;
+// Match the ordinary Workbench's existing side and total-area admission. The
+// source sample and each fill remain independently bounded to 262,144 cells.
+constexpr std::int32_t kMaxExtent = 8192;
+constexpr std::int64_t kMaxCanvasCells = 8388608;
+constexpr std::int32_t kMaxMaterialId = static_cast<std::int32_t>(kLastMaterial);
 
 enum class Outcome {
     accepted,
@@ -38,7 +43,7 @@ struct Plan {
 inline const char* error(Outcome outcome) {
     switch (outcome) {
         case Outcome::invalid_limit: return "Operation cell budget must be between 1 and 262144.";
-        case Outcome::invalid_extent: return "Canvas extent is not an admitted 512–2048 multiple of 64.";
+        case Outcome::invalid_extent: return "Canvas extent exceeds the admitted side or 8,388,608-cell budget.";
         case Outcome::empty_sample: return "Connected fill requires a nonempty native source sample.";
         case Outcome::outside_source: return "Connected fill source sample lies outside the native canvas.";
         case Outcome::oversized_sample: return "Connected fill source sample exceeds 262144 material cells.";
@@ -68,7 +73,8 @@ inline Plan plan(
     if (cell_limit < 1 || cell_limit > kMaxSampleCells)
         return refuse(Outcome::invalid_limit);
     if (extent_w < 512 || extent_h < 512 || extent_w > kMaxExtent ||
-        extent_h > kMaxExtent || extent_w % 64 != 0 || extent_h % 64 != 0)
+        extent_h > kMaxExtent || extent_w % 64 != 0 || extent_h % 64 != 0 ||
+        static_cast<std::int64_t>(extent_w) * extent_h > kMaxCanvasCells)
         return refuse(Outcome::invalid_extent);
     if (sample_w <= 0 || sample_h <= 0)
         return refuse(Outcome::empty_sample);
@@ -87,7 +93,8 @@ inline Plan plan(
         return refuse(Outcome::seed_outside);
     // Match the script's all-sample validation before exploring the seed component.
     for (std::size_t i = 0; i < material_count; ++i)
-        if (materials[i] < 0 || materials[i] > kMaxMaterialId || materials[i] == 10)
+        if (materials[i] < 0 || materials[i] > kMaxMaterialId ||
+            !valid_material(static_cast<std::uint16_t>(materials[i])))
             return refuse(Outcome::invalid_material);
 
     const std::int32_t local_x = seed_x - origin_x;

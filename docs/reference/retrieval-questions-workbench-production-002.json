@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-02",
+  "purpose": "Additive ordinary Workbench production owner routes; original creative and general populations remain unchanged.",
+  "questions": [
+    {
+      "id": "WORKBENCH-PRODUCTION-001",
+      "query": "How do I open the portable ordinary Workbench production evaluator without a compiler or earlier evaluator?",
+      "canonical": [
+        "operations/workbench-production-002-evaluation.md"
+      ],
+      "facts": [
+        "Extract the complete archive and run Open Workbench.cmd.",
+        "The package starts ordinary Workbench with Art closed and no automatic model request; physical Windows acceptance remains pending."
+      ],
+      "sources": [
+        "../tools/package_workbench_production_002.py"
+      ]
+    },
+    {
+      "id": "WORKBENCH-PRODUCTION-002",
+      "query": "Where are the Workbench command palette, camera bookmarks, workspace presets and independent text scaling?",
+      "canonical": [
+        "operations/workbench-production-002-evaluation.md"
+      ],
+      "facts": [
+        "Ctrl+K opens searchable commands; five bookmarks belong to the current World.",
+        "Workspace presets change presentation, not construction permission or native material authority."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_workspace_layout.gd"
+      ]
+    },
+    {
+      "id": "WORKBENCH-PRODUCTION-003",
+      "query": "How should I check Save Reopen and recover interface preferences in the ordinary portable Workbench?",
+      "canonical": [
+        "operations/workbench-production-002-evaluation.md"
+      ],
+      "facts": [
+        "Use the owner guide's Save start, Load start and Workspace camera-preference recovery routes.",
+        "Verified application replacement does not establish physical-media durability."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_workspace_layout.gd"
+      ]
+    },
+    {
+      "id": "WORKBENCH-PRODUCTION-004",
+      "query": "Which offline creative proposal recovery, terraced arcology and multipart Architecture routes are included in Workbench production?",
+      "canonical": [
+        "operations/workbench-production-002-evaluation.md",
+        "operations/art-architecture-workflow-003-evaluation.md"
+      ],
+      "facts": [
+        "Offline examples need no paid model; old proposal reuse still requires fresh preview and native approval.",
+        "Architecture retains separate approval for each stage and native Undo/Redo.",
+        "Optional NetGraph remains separate and is not part of ordinary Workbench admission."
+      ],
+      "sources": [
+        "../godot/scripts/art_collaboration_session.gd"
+      ]
+    }
+  ]
+}

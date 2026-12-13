@@ -1,0 +1,114 @@
+{
+  "source_commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+  "status": "failed",
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "cpu_model_source": "/proc/cpuinfo:model name",
+    "frequency_or_contention_controlled": false,
+    "logical_cpus": 4,
+    "machine": "x86_64"
+  },
+  "largest": [
+    {
+      "path": "scale/w1/botanical-forest-8192x1024/summary.json",
+      "case": "botanical-forest-8192x1024",
+      "configured_workers": 1,
+      "observed_workers": 1,
+      "completed_ticks": 32768,
+      "planned_ticks": 32768,
+      "completed_window": true,
+      "native_seconds": 533.322770934,
+      "native_budget_seconds": 600,
+      "active_ticks": 21246,
+      "rest_ticks": 11522,
+      "final_flora": 812661,
+      "content_hash": "417c0de03731a2d1",
+      "owned_storage_estimate_bytes": 156265528,
+      "resident_cell_bytes": 67502592
+    },
+    {
+      "path": "scale/w2/botanical-forest-8192x1024/summary.json",
+      "case": "botanical-forest-8192x1024",
+      "configured_workers": 2,
+      "observed_workers": 2,
+      "completed_ticks": 32768,
+      "planned_ticks": 32768,
+      "completed_window": true,
+      "native_seconds": 279.316665191,
+      "native_budget_seconds": 600,
+      "active_ticks": 21246,
+      "rest_ticks": 11522,
+      "final_flora": 812661,
+      "content_hash": "417c0de03731a2d1",
+      "owned_storage_estimate_bytes": 156265856,
+      "resident_cell_bytes": 67502592
+    },
+    {
+      "path": "scale/w4/botanical-forest-8192x1024/summary.json",
+      "case": "botanical-forest-8192x1024",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "completed_ticks": 32768,
+      "planned_ticks": 32768,
+      "completed_window": true,
+      "native_seconds": 247.596499485,
+      "native_budget_seconds": 600,
+      "active_ticks": 21246,
+      "rest_ticks": 11522,
+      "final_flora": 812661,
+      "content_hash": "417c0de03731a2d1",
+      "owned_storage_estimate_bytes": 156265888,
+      "resident_cell_bytes": 67502592
+    }
+  ],
+  "failed_processes": [
+    {
+      "name": "compare-rested-cut-recovery-2048x1024-candidate-w1",
+      "returncode": 1,
+      "log_sha256": "4b76d8deeb10e9109f4d46c77bd58ffa1471bac00f6ae5535f81ff89255c7571"
+    },
+    {
+      "name": "compare-rested-cut-recovery-2048x1024-candidate-w4",
+      "returncode": 1,
+      "log_sha256": "4b76d8deeb10e9109f4d46c77bd58ffa1471bac00f6ae5535f81ff89255c7571"
+    }
+  ],
+  "worker_parity": [
+    {
+      "case": "botanical-fungal-8192x1024",
+      "equal_complete_content": true,
+      "workers": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_complete_content": true,
+      "workers": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "botanical-forest-8192x1024",
+      "equal_complete_content": true,
+      "workers": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "wake_observer_content_equal": true,
+  "raw_logs_hashes_verified": true,
+  "raw_archive_sha256": "24b3ecebe1821f399754b567692854a845fbf679f1a1730f0ab7db4b2ef4eb24"
+}

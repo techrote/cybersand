@@ -1,0 +1,183 @@
+{
+  "schema": "cybersand.cumulative-admission.cold-independent-readback.v1",
+  "run_id": 47308687853,
+  "job_id": 144958149775,
+  "attempt": 1,
+  "source": "0d3ed44fbc18954e9ac8ebbf5a630832c69748ee",
+  "artifact_id": 15827798792,
+  "artifact_bytes": 2462859,
+  "artifact_sha256": "fde4d007ab1252f65261e99f7cae482051fb089cd97e0c3a80ed4c45562d91dc",
+  "comparison_sha256": "8e12cbe5864622ff0f0f74cdf6446437e72bfba9555cd5c44e71d47520da0268",
+  "comparison": {
+    "archive_sha256": "115bb48085371a0a25dceebc3498c30aa9405faf96beed50926fc0bb0dee14fc",
+    "archive_source": "2a76b5781edf9ee91b5769811c6bf72981fe2322",
+    "candidate_arm_ok": false,
+    "candidate_shader_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+    "complete_later_application_qualified": false,
+    "control_shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+    "control_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+    "disposition": "Draft/HOLD",
+    "external_probe_sha256": "780fe3e45589a75f58e6ef025085b3c421de68709855ae3b187ff1d35854a69c",
+    "observer_and_shader_source": "0d3ed44fbc18954e9ac8ebbf5a630832c69748ee",
+    "ok": false,
+    "only_replaced_path": "godot/shaders/material_palette.gdshader",
+    "original_main_deadline_seconds": 60,
+    "original_shader_sha256": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+    "owner_evaluator": false,
+    "physical_owner_acceptance": false,
+    "process_watchdog_seconds": 600,
+    "raw_frames_identical": true,
+    "schema": "cybersand.cmr001.cold-shader-diagnostic.v2"
+  },
+  "original_deadline_seconds": 60,
+  "original_process_watchdog_seconds": 600,
+  "first_rendering_server_intervals_ms": {
+    "control": 76486,
+    "candidate": 85835
+  },
+  "failure": "Both actual Main initializes assertions fail; each graphical process naturally exits1 after14checks and produces no scenario captures",
+  "rows": [
+    {
+      "arm": "control",
+      "mode": "headless",
+      "process": {
+        "command": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\control extraction with spaces\\Open Cumulative Workbench.cmd",
+          "-Smoke"
+        ],
+        "cwd": "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\unrelated launch directory",
+        "diagnostics": [],
+        "joined": true,
+        "label": "control-primary-headless",
+        "log_sha256": "cc148ae9ad97b69ef40b008a19a2f9986ea85a7528bfee675af210b795f853e9",
+        "marker_present": true,
+        "pid": 7708,
+        "returncode": 0,
+        "seconds": 31.89099999999999,
+        "status": "pass",
+        "timeout_seconds": 600
+      },
+      "log_sha256": "cc148ae9ad97b69ef40b008a19a2f9986ea85a7528bfee675af210b795f853e9"
+    },
+    {
+      "arm": "control",
+      "mode": "graphical",
+      "process": {
+        "command": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\control extraction with spaces\\Open Cumulative Workbench.cmd",
+          "-Smoke",
+          "-GraphicalSmoke"
+        ],
+        "cwd": "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\unrelated launch directory",
+        "diagnostics": [
+          "ERROR: CUMULATIVE_MECHANICAL_WORKBENCH actual Main initializes"
+        ],
+        "joined": true,
+        "label": "control-primary-graphical",
+        "log_sha256": "a32a48ad56efa585dd9b7646ac3e54f7c6c22a357ada26ed3bf5e2410bace30f",
+        "marker_present": true,
+        "pid": 2064,
+        "returncode": 1,
+        "seconds": 108.43800000000002,
+        "status": "fail",
+        "timeout_seconds": 600
+      },
+      "log_sha256": "a32a48ad56efa585dd9b7646ac3e54f7c6c22a357ada26ed3bf5e2410bace30f"
+    },
+    {
+      "arm": "candidate",
+      "mode": "headless",
+      "process": {
+        "command": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\candidate extraction with spaces\\Open Cumulative Workbench.cmd",
+          "-Smoke"
+        ],
+        "cwd": "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\unrelated launch directory",
+        "diagnostics": [],
+        "joined": true,
+        "label": "candidate-primary-headless",
+        "log_sha256": "0f7da9f9eac8256294bd9681ae7b4c777ab31e8f61e1e7347c23accc8a888f7a",
+        "marker_present": true,
+        "pid": 6220,
+        "returncode": 0,
+        "seconds": 24.468000000000018,
+        "status": "pass",
+        "timeout_seconds": 600
+      },
+      "log_sha256": "0f7da9f9eac8256294bd9681ae7b4c777ab31e8f61e1e7347c23accc8a888f7a"
+    },
+    {
+      "arm": "candidate",
+      "mode": "graphical",
+      "process": {
+        "command": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\candidate extraction with spaces\\Open Cumulative Workbench.cmd",
+          "-Smoke",
+          "-GraphicalSmoke"
+        ],
+        "cwd": "D:\\a\\cybersand\\cybersand\\build\\cold-shader-diagnosis\\unrelated launch directory",
+        "diagnostics": [
+          "ERROR: CUMULATIVE_MECHANICAL_WORKBENCH actual Main initializes"
+        ],
+        "joined": true,
+        "label": "candidate-primary-graphical",
+        "log_sha256": "59cf223e0828a2549b1c1aa595be1986fe96904342c1146836d4339b8574e52e",
+        "marker_present": true,
+        "pid": 2388,
+        "returncode": 1,
+        "seconds": 116.56200000000001,
+        "status": "fail",
+        "timeout_seconds": 600
+      },
+      "log_sha256": "59cf223e0828a2549b1c1aa595be1986fe96904342c1146836d4339b8574e52e"
+    }
+  ],
+  "raw_frames": [
+    {
+      "name": "bounded-bars-0.raw",
+      "bytes": 819200,
+      "sha256": "34936946295f57caaaa20781e03ff8788aa89807f694a8525b46988501920d9d"
+    },
+    {
+      "name": "bounded-bars-128.raw",
+      "bytes": 819200,
+      "sha256": "030cc35dbbbcf95ffb8c2425434cd4ed21c3edeaf964dbfd8292575c176de01d"
+    },
+    {
+      "name": "bounded-bars-255.raw",
+      "bytes": 819200,
+      "sha256": "f33529eacce4adfe18c14d5077a15161b0c0d8e208e74a7fb253ee97646731c2"
+    },
+    {
+      "name": "bounded-blocks-0.raw",
+      "bytes": 819200,
+      "sha256": "99187742ed3948b6b16c06615b94a5916cccbc9e537e379843e0d748b37f88d3"
+    },
+    {
+      "name": "bounded-blocks-128.raw",
+      "bytes": 819200,
+      "sha256": "41a2258b466e11f627aee541ba6a93908aa22cfbba57204495fa23e24de5ff63"
+    },
+    {
+      "name": "bounded-blocks-255.raw",
+      "bytes": 819200,
+      "sha256": "68358093568a4e74df32e89615e35936bb7bb7eace5a0954406dcce9622645fc"
+    }
+  ],
+  "raw_frames_identical": true,
+  "classification": "FAIL graphical initialization; PASS diagnostic custody and visual equivalence; not a source-matched owner evaluator",
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD"
+}

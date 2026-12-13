@@ -1,0 +1,13 @@
+✔ compiled source shape: every explicit descriptor identity, including Empty and excluding 10 (2.40893ms)
+✔ old and new slot envelopes use the same exact picker contract (2.065986ms)
+✔ truncation, reorder, duplicate, invalid slot and malformed labels refuse (0.78039ms)
+✔ native source digest must match the package receipt (1.468549ms)
+✔ unknown source grammar is a refusal, not a reduced list (0.351732ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.596702

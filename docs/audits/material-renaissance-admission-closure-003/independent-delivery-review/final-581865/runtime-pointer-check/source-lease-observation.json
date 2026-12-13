@@ -1,0 +1,8 @@
+{
+  "expected_source_lease": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "four_path_pointer_review": "review.json",
+  "observed_ls_remote": "58186571629d0eba0cd9616b14b04b60921c77a5\trefs/heads/integration/material-renaissance-convergence-002\n",
+  "observed_utc": "2026-12-03T10:05:14.022942+00:00",
+  "remote_ref": "refs/heads/integration/material-renaissance-convergence-002",
+  "source_lease_mutated": false
+}

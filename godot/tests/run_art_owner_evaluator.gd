@@ -22,8 +22,13 @@ var finishing := false
 var ready_usec := 0
 var output_path := ""
 var teardown_usec := -1
+var ordinary_workbench := false
+
+func _evaluation_title() -> String:
+	return "CyberSand · Workbench evaluation" if ordinary_workbench else "CyberSand · Art evaluation"
 
 func _initialize() -> void:
+	ordinary_workbench = OS.get_environment("WB_WORKBENCH_EVALUATOR")=="1"
 	began_usec = Time.get_ticks_usec()
 	previous_usec = began_usec
 	output_path = OS.get_environment("WB_ART_DIAGNOSTIC_PATH")
@@ -38,7 +43,7 @@ func _initialize() -> void:
 func _start() -> void:
 	host = load("res://main.tscn").instantiate()
 	root.add_child(host)
-	root.title = "CyberSand · Art evaluation · Ctrl+F12 saves timing"
+	root.title = _evaluation_title()+" · Ctrl+F12 saves timing"
 	print("ART_OWNER_EVALUATOR ", JSON.stringify({"godot":Engine.get_version_info().string,
 		"display":DisplayServer.get_name(), "source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"automatic_requests":false, "report":output_path}))
@@ -58,8 +63,9 @@ func _process(_delta: float) -> bool:
 			# The evaluator starts with the owner's text-only no-server protocol.
 			# This is an isolated launch setting, not a production default.
 			panel.image_input.button_pressed = false
-			panel.show()
-			panel.position = Vector2i(32, 130)
+			if not ordinary_workbench:
+				panel.show()
+				panel.position = Vector2i(32, 130)
 			ready_usec = now
 			_event("workbench_ready")
 		else:
@@ -194,12 +200,12 @@ func _write_report(reason: String) -> void:
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
-		root.title = "CyberSand · Art evaluation · Could not save timing"
+		root.title = _evaluation_title()+" · Could not save timing"
 		push_warning("Could not save Art timing report.")
 		return
 	file.store_string(JSON.stringify(report, "\t") + "\n")
 	if reason == "manual_checkpoint":
-		root.title = "CyberSand · Art evaluation · Timing saved · Ctrl+F12 saves again"
+		root.title = _evaluation_title()+" · Timing saved · Ctrl+F12 saves again"
 	print("ART_OWNER_TIMING_SAVED ", path)
 
 func _finish() -> void:

@@ -1,0 +1,59 @@
+[
+  {
+    "case": "tank-water",
+    "script": "pixeltanks/test_cumulative_water_configuration.gd",
+    "command": [
+      "timeout",
+      "--kill-after=5s",
+      "180s",
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/application-59c2-c97-diagnostic/source/godot",
+      "--script",
+      "res://tests/pixeltanks/test_cumulative_water_configuration.gd"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 4.080916164999508,
+    "scope": "pre-correction diagnostic; original299 native build inputs match c97",
+    "source": "59c2dc75c9e12a9dfe58cbf0d873c87083adf668"
+  },
+  {
+    "case": "vehicle-native-admission",
+    "script": "test_cumulative_vehicle_native_admission.gd",
+    "command": [
+      "timeout",
+      "--kill-after=5s",
+      "300s",
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/application-59c2-c97-diagnostic/source/godot",
+      "--script",
+      "res://tests/test_cumulative_vehicle_native_admission.gd"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 5.149340191000192,
+    "scope": "pre-correction diagnostic; original299 native build inputs match c97",
+    "source": "59c2dc75c9e12a9dfe58cbf0d873c87083adf668"
+  },
+  {
+    "case": "water-original-access",
+    "script": "test_water_original_access.gd",
+    "command": [
+      "timeout",
+      "--kill-after=5s",
+      "300s",
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/application-59c2-c97-diagnostic/source/godot",
+      "--script",
+      "res://tests/test_water_original_access.gd"
+    ],
+    "returncode": -6,
+    "elapsed_seconds": 12.656554686999698,
+    "scope": "pre-correction diagnostic; original299 native build inputs match c97",
+    "source": "59c2dc75c9e12a9dfe58cbf0d873c87083adf668"
+  }
+]

@@ -1,0 +1,728 @@
+{
+  "after": {
+    "checks": 213,
+    "failures": [],
+    "log_sha256": "4fc22f800f240f53639b159eee88cce797577c9bb27a22ed8dcdd9af150f9f83",
+    "marker": "RAPIER_NATIVE_ROSTER_LIFETIME",
+    "ok": true,
+    "raw_stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_NATIVE_ROSTER_LIFETIME {\"checks\":213,\"failures\":[],\"ok\":true,\"records\":[{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":0},\"case\":\"bodies_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_rig/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_rig/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part_queued/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part_queued/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":0},\"case\":\"bodies_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_rig/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_rig/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part_queued/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part_queued/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0}]}\n",
+    "runtime_diagnostics": false,
+    "script_errors": 0,
+    "terminal": {
+      "checks": 213,
+      "failures": [],
+      "ok": true,
+      "records": [
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "unchanged/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 0
+          },
+          "case": "bodies_self/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_self/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_part/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_part/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_rig/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_rig/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_part_queued/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_part_queued/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "unchanged/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 0
+          },
+          "case": "bodies_self/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_self/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_part/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_part/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_rig/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_rig/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_part_queued/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_part_queued/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 30,
+          "steps": 0
+        }
+      ]
+    }
+  },
+  "before": {
+    "checks": 173,
+    "failures": [
+      "bodies_self/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "bodies_self/ownedfalse: retired callback preserves private roster and allocator",
+      "bodies_self/ownedfalse: healthy provider retries unchanged body owner",
+      "rectangles_self/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "rectangles_self/ownedfalse: retired callback preserves private roster and allocator",
+      "rectangles_self/ownedfalse: healthy provider retries unchanged body owner",
+      "bodies_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "rectangles_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "bodies_rig/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "rectangles_rig/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "bodies_part_queued/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "bodies_part_queued/ownedfalse: retired callback preserves private roster and allocator",
+      "rectangles_part_queued/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "rectangles_part_queued/ownedfalse: retired callback preserves private roster and allocator",
+      "bodies_self/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "bodies_self/ownedtrue: retired callback preserves private roster and allocator",
+      "bodies_self/ownedtrue: healthy provider retries unchanged body owner",
+      "rectangles_self/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "rectangles_self/ownedtrue: retired callback preserves private roster and allocator",
+      "rectangles_self/ownedtrue: healthy provider retries unchanged body owner",
+      "bodies_part/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "rectangles_part/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "bodies_rig/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "rectangles_rig/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "bodies_part_queued/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "bodies_part_queued/ownedtrue: retired callback preserves private roster and allocator",
+      "rectangles_part_queued/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "rectangles_part_queued/ownedtrue: retired callback preserves private roster and allocator"
+    ],
+    "log_sha256": "eedb572c547e72d3bd57ce321d0d0017cea2ba0c88a49a4924c6df18d2b1e5bb",
+    "marker": "RAPIER_NATIVE_ROSTER_LIFETIME",
+    "ok": false,
+    "raw_stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:103)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:72)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:113)\nRAPIER_NATIVE_ROSTER_LIFETIME {\"checks\":173,\"failures\":[\"bodies_self/ownedfalse: retired provider or part returns ordinary admission refusal\",\"bodies_self/ownedfalse: retired callback preserves private roster and allocator\",\"bodies_self/ownedfalse: healthy provider retries unchanged body owner\",\"rectangles_self/ownedfalse: retired provider or part returns ordinary admission refusal\",\"rectangles_self/ownedfalse: retired callback preserves private roster and allocator\",\"rectangles_self/ownedfalse: healthy provider retries unchanged body owner\",\"bodies_part/ownedfalse: retired provider or part returns ordinary admission refusal\",\"rectangles_part/ownedfalse: retired provider or part returns ordinary admission refusal\",\"bodies_rig/ownedfalse: retired provider or part returns ordinary admission refusal\",\"rectangles_rig/ownedfalse: retired provider or part returns ordinary admission refusal\",\"bodies_part_queued/ownedfalse: retired provider or part returns ordinary admission refusal\",\"bodies_part_queued/ownedfalse: retired callback preserves private roster and allocator\",\"rectangles_part_queued/ownedfalse: retired provider or part returns ordinary admission refusal\",\"rectangles_part_queued/ownedfalse: retired callback preserves private roster and allocator\",\"bodies_self/ownedtrue: retired provider or part returns ordinary admission refusal\",\"bodies_self/ownedtrue: retired callback preserves private roster and allocator\",\"bodies_self/ownedtrue: healthy provider retries unchanged body owner\",\"rectangles_self/ownedtrue: retired provider or part returns ordinary admission refusal\",\"rectangles_self/ownedtrue: retired callback preserves private roster and allocator\",\"rectangles_self/ownedtrue: healthy provider retries unchanged body owner\",\"bodies_part/ownedtrue: retired provider or part returns ordinary admission refusal\",\"rectangles_part/ownedtrue: retired provider or part returns ordinary admission refusal\",\"bodies_rig/ownedtrue: retired provider or part returns ordinary admission refusal\",\"rectangles_rig/ownedtrue: retired provider or part returns ordinary admission refusal\",\"bodies_part_queued/ownedtrue: retired provider or part returns ordinary admission refusal\",\"bodies_part_queued/ownedtrue: retired callback preserves private roster and allocator\",\"rectangles_part_queued/ownedtrue: retired provider or part returns ordinary admission refusal\",\"rectangles_part_queued/ownedtrue: retired callback preserves private roster and allocator\"],\"ok\":false,\"records\":[{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":30,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":30,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_rig/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_rig/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_part_queued/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_part_queued/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":30,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":30,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_rig/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_rig/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_part_queued/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_part_queued/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":0}]}\n",
+    "runtime_diagnostics": true,
+    "script_errors": 8,
+    "terminal": {
+      "checks": 173,
+      "failures": [
+        "bodies_self/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "bodies_self/ownedfalse: retired callback preserves private roster and allocator",
+        "bodies_self/ownedfalse: healthy provider retries unchanged body owner",
+        "rectangles_self/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "rectangles_self/ownedfalse: retired callback preserves private roster and allocator",
+        "rectangles_self/ownedfalse: healthy provider retries unchanged body owner",
+        "bodies_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "rectangles_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "bodies_rig/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "rectangles_rig/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "bodies_part_queued/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "bodies_part_queued/ownedfalse: retired callback preserves private roster and allocator",
+        "rectangles_part_queued/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "rectangles_part_queued/ownedfalse: retired callback preserves private roster and allocator",
+        "bodies_self/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "bodies_self/ownedtrue: retired callback preserves private roster and allocator",
+        "bodies_self/ownedtrue: healthy provider retries unchanged body owner",
+        "rectangles_self/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "rectangles_self/ownedtrue: retired callback preserves private roster and allocator",
+        "rectangles_self/ownedtrue: healthy provider retries unchanged body owner",
+        "bodies_part/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "rectangles_part/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "bodies_rig/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "rectangles_rig/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "bodies_part_queued/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "bodies_part_queued/ownedtrue: retired callback preserves private roster and allocator",
+        "rectangles_part_queued/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "rectangles_part_queued/ownedtrue: retired callback preserves private roster and allocator"
+      ],
+      "ok": false,
+      "records": [
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "unchanged/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_self/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 30,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_self/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 30,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_part/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_part/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_rig/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_rig/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_part_queued/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_part_queued/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "unchanged/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_self/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 30,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_self/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 30,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_part/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_part/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "bodies_rig/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_rig/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_part_queued/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_part_queued/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        }
+      ]
+    }
+  },
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "invalid_apparatus_attempt": {
+    "checks": 117,
+    "classification": "CONTROL_INVALID for immediate self.free during a callback; Godot protects the active object with a lock. Independent real body-retirement failures are superseded by the final valid fixture.",
+    "failures": [
+      "bodies_self/ownedfalse: provider actually retired itself",
+      "rectangles_self/ownedfalse: provider actually retired itself",
+      "bodies_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "rectangles_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+      "bodies_self/ownedtrue: provider actually retired itself",
+      "rectangles_self/ownedtrue: provider actually retired itself",
+      "bodies_part/ownedtrue: retired provider or part returns ordinary admission refusal",
+      "rectangles_part/ownedtrue: retired provider or part returns ordinary admission refusal"
+    ],
+    "log_sha256": "a30b94a03f21f9e2ff5f225a3079d916da1032a94230bc44a95bf4a459b02a79",
+    "marker": "RAPIER_NATIVE_ROSTER_LIFETIME",
+    "ok": false,
+    "raw_stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: Object is locked and can't be freed.\n   at: callp (core/object/object.cpp:787)\n   GDScript backtrace (most recent call first):\n       [0] bodies (res://tests/test_rapier_native_roster_lifetime.gd:11)\n       [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:105)\n       [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n       [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n       [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Attempted to free a locked object (calling or emitting).\n          at: LifetimeRig.bodies (res://tests/test_rapier_native_roster_lifetime.gd:11)\n          GDScript backtrace (most recent call first):\n              [0] bodies (res://tests/test_rapier_native_roster_lifetime.gd:11)\n              [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:105)\n              [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nERROR: Object is locked and can't be freed.\n   at: callp (core/object/object.cpp:787)\n   GDScript backtrace (most recent call first):\n       [0] collision_rects (res://tests/test_rapier_native_roster_lifetime.gd:19)\n       [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:112)\n       [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n       [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n       [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Attempted to free a locked object (calling or emitting).\n          at: LifetimeRig.collision_rects (res://tests/test_rapier_native_roster_lifetime.gd:19)\n          GDScript backtrace (most recent call first):\n              [0] collision_rects (res://tests/test_rapier_native_roster_lifetime.gd:19)\n              [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:112)\n              [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nERROR: Object is locked and can't be freed.\n   at: callp (core/object/object.cpp:787)\n   GDScript backtrace (most recent call first):\n       [0] bodies (res://tests/test_rapier_native_roster_lifetime.gd:11)\n       [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:105)\n       [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n       [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n       [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Attempted to free a locked object (calling or emitting).\n          at: LifetimeRig.bodies (res://tests/test_rapier_native_roster_lifetime.gd:11)\n          GDScript backtrace (most recent call first):\n              [0] bodies (res://tests/test_rapier_native_roster_lifetime.gd:11)\n              [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:105)\n              [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nERROR: Object is locked and can't be freed.\n   at: callp (core/object/object.cpp:787)\n   GDScript backtrace (most recent call first):\n       [0] collision_rects (res://tests/test_rapier_native_roster_lifetime.gd:19)\n       [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:112)\n       [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n       [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n       [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Attempted to free a locked object (calling or emitting).\n          at: LifetimeRig.collision_rects (res://tests/test_rapier_native_roster_lifetime.gd:19)\n          GDScript backtrace (most recent call first):\n              [0] collision_rects (res://tests/test_rapier_native_roster_lifetime.gd:19)\n              [1] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:112)\n              [2] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [3] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [4] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nSCRIPT ERROR: Left operand of 'is' is a previously freed instance.\n          at: _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n          GDScript backtrace (most recent call first):\n              [0] _prepare_instance_roster (res://scripts/workbench_physics_bridge.gd:113)\n              [1] configure_instances (res://scripts/workbench_physics_bridge.gd:55)\n              [2] lifetime_specimen (res://tests/test_rapier_native_roster_lifetime.gd:53)\n              [3] run (res://tests/test_rapier_native_roster_lifetime.gd:86)\nRAPIER_NATIVE_ROSTER_LIFETIME {\"checks\":117,\"failures\":[\"bodies_self/ownedfalse: provider actually retired itself\",\"rectangles_self/ownedfalse: provider actually retired itself\",\"bodies_part/ownedfalse: retired provider or part returns ordinary admission refusal\",\"rectangles_part/ownedfalse: retired provider or part returns ordinary admission refusal\",\"bodies_self/ownedtrue: provider actually retired itself\",\"rectangles_self/ownedtrue: provider actually retired itself\",\"bodies_part/ownedtrue: retired provider or part returns ordinary admission refusal\",\"rectangles_part/ownedtrue: retired provider or part returns ordinary admission refusal\"],\"ok\":false,\"records\":[{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":0},\"case\":\"bodies_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":0},\"case\":\"bodies_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"bodies_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"rectangles_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":0,\"steps\":0}]}\n",
+    "runtime_diagnostics": true,
+    "script_errors": 8,
+    "terminal": {
+      "checks": 117,
+      "failures": [
+        "bodies_self/ownedfalse: provider actually retired itself",
+        "rectangles_self/ownedfalse: provider actually retired itself",
+        "bodies_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "rectangles_part/ownedfalse: retired provider or part returns ordinary admission refusal",
+        "bodies_self/ownedtrue: provider actually retired itself",
+        "rectangles_self/ownedtrue: provider actually retired itself",
+        "bodies_part/ownedtrue: retired provider or part returns ordinary admission refusal",
+        "rectangles_part/ownedtrue: retired provider or part returns ordinary admission refusal"
+      ],
+      "ok": false,
+      "records": [
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "unchanged/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 0
+          },
+          "case": "bodies_self/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_self/ownedfalse",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_part/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_part/ownedfalse",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "unchanged/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": -1,
+          "returned": 0,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 0
+          },
+          "case": "bodies_self/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 1
+          },
+          "case": "rectangles_self/ownedtrue",
+          "configuring": false,
+          "members": 2,
+          "retried": 0,
+          "returned": 30,
+          "steps": 1
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "bodies_part/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        },
+        {
+          "calls": {
+            "bodies": 1,
+            "rectangles": 2
+          },
+          "case": "rectangles_part/ownedtrue",
+          "configuring": false,
+          "members": 0,
+          "retried": -1,
+          "returned": 0,
+          "steps": 0
+        }
+      ]
+    }
+  },
+  "owner_physical_acceptance": false,
+  "performance_claim": false,
+  "platform": "local_linux",
+  "regressions": {
+    "lifetime-final-native-space": {
+      "checks": 87,
+      "failures": [],
+      "log_sha256": "7ca239f4eaa44418c607065077ef157b41aca6b62679c0b319f36753af04c59a",
+      "marker": "RAPIER_NATIVE_SPACE_AUTHORITY",
+      "ok": true,
+      "runtime_diagnostics": false,
+      "script_errors": 0
+    },
+    "lifetime-final-roster": {
+      "checks": 277,
+      "failures": [],
+      "log_sha256": "462523fae855f46ce70f3ba77db24f9c2d3c2649234183cd6c8009548d493743",
+      "marker": "RAPIER_NATIVE_ROSTER_ADMISSION",
+      "ok": true,
+      "runtime_diagnostics": false,
+      "script_errors": 0
+    },
+    "lifetime-final-structural-native": {
+      "checks": 167,
+      "failures": [],
+      "log_sha256": "69ef0ed6b2095a85ece20c140d70e46d39ac344fef9d509e020373afe49fc0a3",
+      "marker": "RAPIER_STRUCTURAL_NATIVE_CONTINUATION",
+      "ok": true,
+      "runtime_diagnostics": false,
+      "script_errors": 0
+    }
+  },
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
+  },
+  "schema": "cybersand.rapier-production.mechanical-roster-lifetime.v1",
+  "scope": "Actual ordinary Node callbacks can retire registered parts or later providers; queued self/body retirement explicitly refuses. Complete private roster and allocator preserved; healthy provider retries and actual native Water response and one step continue. No hot-path polling, native schema or general callback exception catcher.",
+  "source_after_basis": "source_before plus exact source_sha256 in this receipt",
+  "source_before": "110fd98f392509275ffe73d5770dc9d9a8361875",
+  "source_sha256": {
+    "godot/scripts/workbench_physics_bridge.gd": "2ff6f680d4edd1308e70d0718c12888ca763f66cb5a8284110ee81c645dcb335",
+    "godot/tests/test_rapier_native_roster_lifetime.gd": "e19adcd04bd0ea3f6dc4576b5866595de04bcc20521965aaceb8eb590adf3afc"
+  }
+}

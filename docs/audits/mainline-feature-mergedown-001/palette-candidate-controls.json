@@ -1,0 +1,77 @@
+{
+  "control_executions": 154,
+  "controls": [
+    {
+      "controls": 15,
+      "path": "build/palette-candidate-controls/test_palette_checkout_custody-optimized.txt",
+      "sha256": "eb08125d8c95da11dec322c1c62c4694e52497976a154b3d2969bb2dffb6c9bc",
+      "status": "passed"
+    },
+    {
+      "controls": 15,
+      "path": "build/palette-candidate-controls/test_palette_checkout_custody.txt",
+      "sha256": "187c0ec928401632f245699188a20ff21b1462fc4de8141c8270ecbe91c781a2",
+      "status": "passed"
+    },
+    {
+      "controls": 8,
+      "path": "build/palette-candidate-controls/test_palette_native_candidate-optimized.txt",
+      "sha256": "3c6930ad80a80da6b14f72c89dec23780587ed72bef484c29300fe7ffda68803",
+      "status": "passed"
+    },
+    {
+      "controls": 8,
+      "path": "build/palette-candidate-controls/test_palette_native_candidate.txt",
+      "sha256": "812a2436eb6d7de1a4e4c06e3a94c952a6f42e98ba47531e9cc4b85da20fb4a0",
+      "status": "passed"
+    },
+    {
+      "controls": 40,
+      "path": "build/palette-candidate-controls/test_palette_qualification-optimized.txt",
+      "sha256": "813f5543521c82659a720302befbae1dc9d8c333edddff379c281d3c776283ab",
+      "status": "passed"
+    },
+    {
+      "controls": 40,
+      "path": "build/palette-candidate-controls/test_palette_qualification.txt",
+      "sha256": "6cd19b286b44a62838b0a07dcced4a8ddc0a23308cb521ac4b1aefe41ea02994",
+      "status": "passed"
+    },
+    {
+      "controls": 14,
+      "path": "build/palette-candidate-controls/test_palette_windows_compiler-optimized.txt",
+      "sha256": "0260e214729c702b84c456f147b8706544607bd0627f233650d0f9e4d00df805",
+      "status": "passed"
+    },
+    {
+      "controls": 14,
+      "path": "build/palette-candidate-controls/test_palette_windows_compiler.txt",
+      "sha256": "9ae0b8ae13751cf38dbdef65879750dff7e424bc06193b3cd0f352ac967047fe",
+      "status": "passed"
+    }
+  ],
+  "graphical_cases_executed": 0,
+  "inputs_sha256": {
+    ".github/workflows/palette-shader-qualification.yml": "7ab16bf0229b335ee5adeace56e2f5f8afbe0da740e5d58a2872c8663c5e0066",
+    "tools/ci/native_candidate_identity.py": "51fdf546b8217935628e41b44e514fe757f48d62d4a15985334bf6f99c4e8720",
+    "tools/mainline_feature/runtime_identity.py": "52a9024115eb12b4fb00b95ff8034903a10b4671dbf079d05c2ea2f199a8cd2d",
+    "tools/play/palette_native_candidate.py": "33016feb6a32265614d387428e0d0455775d2d4b3503189d12d366a052c5a454",
+    "tools/play/palette_qualification_contract.py": "d16ef5b3f009ccc93cf0980873c788954392a6c77beaa95dc11da1b0e0bd3f8c",
+    "tools/play/run_palette_shader_qualification.py": "5e6c9b9b72069d32e35dc4365908edd58fedfc6e7af793c11e93efaa50d01d12",
+    "tools/play/test_palette_checkout_custody.py": "fa361f45cc0ef7b0237cac0160e9d3cb1ddea5bf3539d811034e044e62f63b27",
+    "tools/play/test_palette_native_candidate.py": "84021218f54882a677e7e79256f5a27d6cb39c786283a548b761b2fccf886607",
+    "tools/play/test_palette_qualification.py": "cef238f629828ccf9e450ce8e14ec67b40d7638ad4c0e80cbf54c0cf690ed4fb",
+    "tools/play/test_palette_windows_compiler.py": "fce0fcf964206dda438d5ca3f9fd22dd3ce4b61024d9ec18d919c69e3f9108ce"
+  },
+  "production_runtime_pointer_changes": false,
+  "schema": "palette-candidate-controls-v1",
+  "scope": "Portable custody controls; no native compilation or graphical qualification claim",
+  "tested_checkout_commit": "df55f8415f338ff2740f28e2c45ed9ac012d91e2",
+  "tested_state": "Uncommitted scoped palette correction atop checkout; exact tested input hashes below",
+  "workflow_checks": {
+    "actionlint": "unavailable",
+    "bash_syntax": "passed",
+    "provider_policy": "passed",
+    "yaml": "passed"
+  }
+}

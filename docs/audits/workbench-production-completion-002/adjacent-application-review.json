@@ -1,0 +1,1346 @@
+{
+  "schema": "workbench-adjacent-application-review-v1",
+  "method": "Exact top-level GDScript function-region comparisons (including intervening comments); read-only source review, no joint execution or branch adoption. Reconstructed from published commits after local environment reset.",
+  "reference_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+  "reference_tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
+  "comparisons": [
+    {
+      "pull_request": 863,
+      "commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "url": "https://github.com/techrote/cybersand/pull/863",
+      "files": {
+        "godot/scripts/main.gd": {
+          "reference_blob": "8787a05a0a4b8a4bdfc233e8a342160baa08cfed",
+          "adjacent_blob": "8d6630b6626e9c1d1e225c8869d0bef68fcf93f4",
+          "functions": [
+            {
+              "function": "select_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185",
+              "adjacent_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185"
+            },
+            {
+              "function": "cycle_material",
+              "comparison": "identical",
+              "reference_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb",
+              "adjacent_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb"
+            },
+            {
+              "function": "cycle_material_group",
+              "comparison": "identical",
+              "reference_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29",
+              "adjacent_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29"
+            },
+            {
+              "function": "effective_secondary_material_id",
+              "comparison": "identical",
+              "reference_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3",
+              "adjacent_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3"
+            },
+            {
+              "function": "brush_material_for_buttons",
+              "comparison": "identical",
+              "reference_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db",
+              "adjacent_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db"
+            },
+            {
+              "function": "material_id_for_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e",
+              "adjacent_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e"
+            },
+            {
+              "function": "set_camera_follow",
+              "comparison": "identical",
+              "reference_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a",
+              "adjacent_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a"
+            },
+            {
+              "function": "reset_world",
+              "comparison": "identical",
+              "reference_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214",
+              "adjacent_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214"
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3",
+              "adjacent_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3"
+            },
+            {
+              "function": "clamped_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507",
+              "adjacent_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507"
+            },
+            {
+              "function": "presentation_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f",
+              "adjacent_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f"
+            },
+            {
+              "function": "presentation_camera_screen_transform",
+              "comparison": "identical",
+              "reference_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34",
+              "adjacent_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34"
+            },
+            {
+              "function": "configure_pixel_camera",
+              "comparison": "identical",
+              "reference_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75",
+              "adjacent_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75"
+            },
+            {
+              "function": "world_position_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb",
+              "adjacent_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb"
+            },
+            {
+              "function": "_world_view_pointer_screen_position",
+              "comparison": "identical",
+              "reference_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c",
+              "adjacent_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c"
+            },
+            {
+              "function": "world_cell_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3",
+              "adjacent_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3"
+            },
+            {
+              "function": "handle_painting",
+              "comparison": "identical",
+              "reference_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11",
+              "adjacent_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11"
+            },
+            {
+              "function": "actor_pointer_aim",
+              "comparison": "identical",
+              "reference_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab",
+              "adjacent_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab"
+            },
+            {
+              "function": "actor_pointer_aim_at",
+              "comparison": "identical",
+              "reference_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3",
+              "adjacent_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3"
+            },
+            {
+              "function": "material_name",
+              "comparison": "identical",
+              "reference_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3",
+              "adjacent_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3"
+            }
+          ]
+        },
+        "godot/scripts/shared_workbench.gd": {
+          "reference_blob": "90991cb17d4c60cfd92b4af4241edce9a691d1d8",
+          "adjacent_blob": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109",
+          "functions": [
+            {
+              "function": "apply",
+              "comparison": "identical",
+              "reference_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3",
+              "adjacent_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3"
+            },
+            {
+              "function": "installed",
+              "comparison": "different",
+              "reference_sha256": "2e82ae5e77e899755c6d816752fe9011d3710fcec9c9d534e0f106c9d6963f19",
+              "adjacent_sha256": "73ae902dea61edcecd07e98ee2fc8ffe6d0b0f959e8b0d2e0122d18b7d8d9d25"
+            },
+            {
+              "function": "place",
+              "comparison": "identical",
+              "reference_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0",
+              "adjacent_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0"
+            },
+            {
+              "function": "reset_selected",
+              "comparison": "identical",
+              "reference_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692",
+              "adjacent_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692"
+            },
+            {
+              "function": "restore_start",
+              "comparison": "identical",
+              "reference_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc",
+              "adjacent_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc"
+            },
+            {
+              "function": "paint",
+              "comparison": "identical",
+              "reference_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099",
+              "adjacent_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099"
+            },
+            {
+              "function": "_select_camera_mode",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "102e9617f734015f1c4d783404b46c45632f3d5121fbd7535a2445ee53d93de3",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "set_camera",
+              "comparison": "different",
+              "reference_sha256": "06a2d670d740b5cdae16b5b9a5b741dec5e6cb29504ff9f9c65e29afbab33a9e",
+              "adjacent_sha256": "0a391db2eeb7b1b1a5ddb928da9968316c54fb21d0762205e893994dcdb64aa2"
+            },
+            {
+              "function": "_camera_gesture_active",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "dd513581dc3ee7d2b340363c1d4c38c2badee556dadd77169a3c8ab6f1fc1845",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "_camera_world_input",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "07a5630531135ceb301fc9f23af1bb4e987c5d5804c73df6c99e239e22341861",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c",
+              "adjacent_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c"
+            },
+            {
+              "function": "persistent_restore_camera",
+              "comparison": "different",
+              "reference_sha256": "6ccfcb96f90b199d5a5aceac3072d1a516cb39286b4c4b082ee0dda12b55f945",
+              "adjacent_sha256": "066c72d5091bb05572e229430d639443203702674af5d6fdb261e213f37440b2"
+            },
+            {
+              "function": "focus_selected",
+              "comparison": "identical",
+              "reference_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798",
+              "adjacent_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798"
+            },
+            {
+              "function": "_world_input",
+              "comparison": "different",
+              "reference_sha256": "948a03af7b1fe76c853f024ea78a1a142e3c323673a2b3aadac5427957e0d144",
+              "adjacent_sha256": "6cc5a9f398da3f8c5cc6cf4c927f558e52bc09b012fb72287e94eeb06abcfb16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pull_request": 851,
+      "commit": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "url": "https://github.com/techrote/cybersand/pull/851",
+      "files": {
+        "godot/scripts/main.gd": {
+          "reference_blob": "8787a05a0a4b8a4bdfc233e8a342160baa08cfed",
+          "adjacent_blob": "190c7f5ca5472fc99ae8ee7feedc2e63a0ed0493",
+          "functions": [
+            {
+              "function": "select_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185",
+              "adjacent_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185"
+            },
+            {
+              "function": "cycle_material",
+              "comparison": "identical",
+              "reference_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb",
+              "adjacent_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb"
+            },
+            {
+              "function": "cycle_material_group",
+              "comparison": "identical",
+              "reference_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29",
+              "adjacent_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29"
+            },
+            {
+              "function": "effective_secondary_material_id",
+              "comparison": "identical",
+              "reference_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3",
+              "adjacent_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3"
+            },
+            {
+              "function": "brush_material_for_buttons",
+              "comparison": "identical",
+              "reference_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db",
+              "adjacent_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db"
+            },
+            {
+              "function": "material_id_for_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e",
+              "adjacent_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e"
+            },
+            {
+              "function": "set_camera_follow",
+              "comparison": "identical",
+              "reference_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a",
+              "adjacent_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a"
+            },
+            {
+              "function": "reset_world",
+              "comparison": "different",
+              "reference_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214",
+              "adjacent_sha256": "db5975f20b37d891244e0d650a187f84351ce53571712d4179c090ab59729889"
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3",
+              "adjacent_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3"
+            },
+            {
+              "function": "clamped_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507",
+              "adjacent_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507"
+            },
+            {
+              "function": "presentation_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f",
+              "adjacent_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f"
+            },
+            {
+              "function": "presentation_camera_screen_transform",
+              "comparison": "identical",
+              "reference_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34",
+              "adjacent_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34"
+            },
+            {
+              "function": "configure_pixel_camera",
+              "comparison": "identical",
+              "reference_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75",
+              "adjacent_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75"
+            },
+            {
+              "function": "world_position_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb",
+              "adjacent_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb"
+            },
+            {
+              "function": "_world_view_pointer_screen_position",
+              "comparison": "identical",
+              "reference_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c",
+              "adjacent_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c"
+            },
+            {
+              "function": "world_cell_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3",
+              "adjacent_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3"
+            },
+            {
+              "function": "handle_painting",
+              "comparison": "identical",
+              "reference_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11",
+              "adjacent_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11"
+            },
+            {
+              "function": "actor_pointer_aim",
+              "comparison": "identical",
+              "reference_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab",
+              "adjacent_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab"
+            },
+            {
+              "function": "actor_pointer_aim_at",
+              "comparison": "identical",
+              "reference_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3",
+              "adjacent_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3"
+            },
+            {
+              "function": "material_name",
+              "comparison": "identical",
+              "reference_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3",
+              "adjacent_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3"
+            }
+          ]
+        },
+        "godot/scripts/shared_workbench.gd": {
+          "reference_blob": "90991cb17d4c60cfd92b4af4241edce9a691d1d8",
+          "adjacent_blob": "866a816c0d0d89ce804f03bc06af398731f751a2",
+          "functions": [
+            {
+              "function": "apply",
+              "comparison": "different",
+              "reference_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3",
+              "adjacent_sha256": "18a73a6d3b96badfc9b3f0043c30306ec6dccc68711803ccf590ad225eb9a2f0"
+            },
+            {
+              "function": "installed",
+              "comparison": "different",
+              "reference_sha256": "2e82ae5e77e899755c6d816752fe9011d3710fcec9c9d534e0f106c9d6963f19",
+              "adjacent_sha256": "e951c0e2c190a670d391f0f15d0c577353ff4c6d68c706e6aa52330b285102c1"
+            },
+            {
+              "function": "place",
+              "comparison": "identical",
+              "reference_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0",
+              "adjacent_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0"
+            },
+            {
+              "function": "reset_selected",
+              "comparison": "identical",
+              "reference_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692",
+              "adjacent_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692"
+            },
+            {
+              "function": "restore_start",
+              "comparison": "identical",
+              "reference_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc",
+              "adjacent_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc"
+            },
+            {
+              "function": "paint",
+              "comparison": "different",
+              "reference_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099",
+              "adjacent_sha256": "d001dc97b1e44a97830a284facaa80cc324733b5fe60ea7b32914ae3194ea9c0"
+            },
+            {
+              "function": "_select_camera_mode",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "102e9617f734015f1c4d783404b46c45632f3d5121fbd7535a2445ee53d93de3",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "set_camera",
+              "comparison": "different",
+              "reference_sha256": "06a2d670d740b5cdae16b5b9a5b741dec5e6cb29504ff9f9c65e29afbab33a9e",
+              "adjacent_sha256": "0a391db2eeb7b1b1a5ddb928da9968316c54fb21d0762205e893994dcdb64aa2"
+            },
+            {
+              "function": "_camera_gesture_active",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "dd513581dc3ee7d2b340363c1d4c38c2badee556dadd77169a3c8ab6f1fc1845",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "_camera_world_input",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "07a5630531135ceb301fc9f23af1bb4e987c5d5804c73df6c99e239e22341861",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c",
+              "adjacent_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c"
+            },
+            {
+              "function": "persistent_restore_camera",
+              "comparison": "different",
+              "reference_sha256": "6ccfcb96f90b199d5a5aceac3072d1a516cb39286b4c4b082ee0dda12b55f945",
+              "adjacent_sha256": "066c72d5091bb05572e229430d639443203702674af5d6fdb261e213f37440b2"
+            },
+            {
+              "function": "focus_selected",
+              "comparison": "identical",
+              "reference_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798",
+              "adjacent_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798"
+            },
+            {
+              "function": "_world_input",
+              "comparison": "different",
+              "reference_sha256": "948a03af7b1fe76c853f024ea78a1a142e3c323673a2b3aadac5427957e0d144",
+              "adjacent_sha256": "0f13192475fbce2ae276fd4d3c26c43eeac5ad74751dc561ab130f64048dbcff"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pull_request": 876,
+      "commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "url": "https://github.com/techrote/cybersand/pull/876",
+      "files": {
+        "godot/scripts/main.gd": {
+          "reference_blob": "8787a05a0a4b8a4bdfc233e8a342160baa08cfed",
+          "adjacent_blob": "08570462a1486b40bd8c1053e5cce1790880c71e",
+          "functions": [
+            {
+              "function": "select_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185",
+              "adjacent_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185"
+            },
+            {
+              "function": "cycle_material",
+              "comparison": "identical",
+              "reference_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb",
+              "adjacent_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb"
+            },
+            {
+              "function": "cycle_material_group",
+              "comparison": "identical",
+              "reference_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29",
+              "adjacent_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29"
+            },
+            {
+              "function": "effective_secondary_material_id",
+              "comparison": "identical",
+              "reference_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3",
+              "adjacent_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3"
+            },
+            {
+              "function": "brush_material_for_buttons",
+              "comparison": "identical",
+              "reference_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db",
+              "adjacent_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db"
+            },
+            {
+              "function": "material_id_for_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e",
+              "adjacent_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e"
+            },
+            {
+              "function": "set_camera_follow",
+              "comparison": "identical",
+              "reference_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a",
+              "adjacent_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a"
+            },
+            {
+              "function": "reset_world",
+              "comparison": "identical",
+              "reference_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214",
+              "adjacent_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214"
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3",
+              "adjacent_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3"
+            },
+            {
+              "function": "clamped_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507",
+              "adjacent_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507"
+            },
+            {
+              "function": "presentation_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f",
+              "adjacent_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f"
+            },
+            {
+              "function": "presentation_camera_screen_transform",
+              "comparison": "identical",
+              "reference_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34",
+              "adjacent_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34"
+            },
+            {
+              "function": "configure_pixel_camera",
+              "comparison": "identical",
+              "reference_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75",
+              "adjacent_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75"
+            },
+            {
+              "function": "world_position_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb",
+              "adjacent_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb"
+            },
+            {
+              "function": "_world_view_pointer_screen_position",
+              "comparison": "identical",
+              "reference_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c",
+              "adjacent_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c"
+            },
+            {
+              "function": "world_cell_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3",
+              "adjacent_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3"
+            },
+            {
+              "function": "handle_painting",
+              "comparison": "identical",
+              "reference_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11",
+              "adjacent_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11"
+            },
+            {
+              "function": "actor_pointer_aim",
+              "comparison": "identical",
+              "reference_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab",
+              "adjacent_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab"
+            },
+            {
+              "function": "actor_pointer_aim_at",
+              "comparison": "identical",
+              "reference_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3",
+              "adjacent_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3"
+            },
+            {
+              "function": "material_name",
+              "comparison": "different",
+              "reference_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3",
+              "adjacent_sha256": "2121796ce7669ca34f89b955d718a98ad2eae4b24359d4dd15addbab2779b5ef"
+            }
+          ]
+        },
+        "godot/scripts/shared_workbench.gd": {
+          "reference_blob": "90991cb17d4c60cfd92b4af4241edce9a691d1d8",
+          "adjacent_blob": "95ef297bc7cc115b47666a9f04127f9fa83c7ce4",
+          "functions": [
+            {
+              "function": "apply",
+              "comparison": "identical",
+              "reference_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3",
+              "adjacent_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3"
+            },
+            {
+              "function": "installed",
+              "comparison": "different",
+              "reference_sha256": "2e82ae5e77e899755c6d816752fe9011d3710fcec9c9d534e0f106c9d6963f19",
+              "adjacent_sha256": "eb9fe18c749d5d9858a81d1dda2611a353e79bba9836548b8524ef4ef4bace88"
+            },
+            {
+              "function": "place",
+              "comparison": "identical",
+              "reference_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0",
+              "adjacent_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0"
+            },
+            {
+              "function": "reset_selected",
+              "comparison": "identical",
+              "reference_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692",
+              "adjacent_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692"
+            },
+            {
+              "function": "restore_start",
+              "comparison": "identical",
+              "reference_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc",
+              "adjacent_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc"
+            },
+            {
+              "function": "paint",
+              "comparison": "identical",
+              "reference_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099",
+              "adjacent_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099"
+            },
+            {
+              "function": "_select_camera_mode",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "102e9617f734015f1c4d783404b46c45632f3d5121fbd7535a2445ee53d93de3",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "set_camera",
+              "comparison": "different",
+              "reference_sha256": "06a2d670d740b5cdae16b5b9a5b741dec5e6cb29504ff9f9c65e29afbab33a9e",
+              "adjacent_sha256": "0a391db2eeb7b1b1a5ddb928da9968316c54fb21d0762205e893994dcdb64aa2"
+            },
+            {
+              "function": "_camera_gesture_active",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "dd513581dc3ee7d2b340363c1d4c38c2badee556dadd77169a3c8ab6f1fc1845",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "_camera_world_input",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "07a5630531135ceb301fc9f23af1bb4e987c5d5804c73df6c99e239e22341861",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c",
+              "adjacent_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c"
+            },
+            {
+              "function": "persistent_restore_camera",
+              "comparison": "different",
+              "reference_sha256": "6ccfcb96f90b199d5a5aceac3072d1a516cb39286b4c4b082ee0dda12b55f945",
+              "adjacent_sha256": "066c72d5091bb05572e229430d639443203702674af5d6fdb261e213f37440b2"
+            },
+            {
+              "function": "focus_selected",
+              "comparison": "identical",
+              "reference_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798",
+              "adjacent_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798"
+            },
+            {
+              "function": "_world_input",
+              "comparison": "different",
+              "reference_sha256": "948a03af7b1fe76c853f024ea78a1a142e3c323673a2b3aadac5427957e0d144",
+              "adjacent_sha256": "6cc5a9f398da3f8c5cc6cf4c927f558e52bc09b012fb72287e94eeb06abcfb16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pull_request": 816,
+      "commit": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "url": "https://github.com/techrote/cybersand/pull/816",
+      "files": {
+        "godot/scripts/main.gd": {
+          "reference_blob": "8787a05a0a4b8a4bdfc233e8a342160baa08cfed",
+          "adjacent_blob": "a31fbf3219f0c19c55130e65a9ad2908eacaaa00",
+          "functions": [
+            {
+              "function": "select_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185",
+              "adjacent_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185"
+            },
+            {
+              "function": "cycle_material",
+              "comparison": "identical",
+              "reference_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb",
+              "adjacent_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb"
+            },
+            {
+              "function": "cycle_material_group",
+              "comparison": "identical",
+              "reference_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29",
+              "adjacent_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29"
+            },
+            {
+              "function": "effective_secondary_material_id",
+              "comparison": "identical",
+              "reference_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3",
+              "adjacent_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3"
+            },
+            {
+              "function": "brush_material_for_buttons",
+              "comparison": "identical",
+              "reference_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db",
+              "adjacent_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db"
+            },
+            {
+              "function": "material_id_for_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e",
+              "adjacent_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e"
+            },
+            {
+              "function": "set_camera_follow",
+              "comparison": "identical",
+              "reference_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a",
+              "adjacent_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a"
+            },
+            {
+              "function": "reset_world",
+              "comparison": "identical",
+              "reference_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214",
+              "adjacent_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214"
+            },
+            {
+              "function": "update_camera",
+              "comparison": "different",
+              "reference_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3",
+              "adjacent_sha256": "d8c5ef4a7a83898815b579363f44fe07effb9a0da8af6a73b2f043aff4cc941c"
+            },
+            {
+              "function": "clamped_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507",
+              "adjacent_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507"
+            },
+            {
+              "function": "presentation_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f",
+              "adjacent_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f"
+            },
+            {
+              "function": "presentation_camera_screen_transform",
+              "comparison": "identical",
+              "reference_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34",
+              "adjacent_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34"
+            },
+            {
+              "function": "configure_pixel_camera",
+              "comparison": "identical",
+              "reference_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75",
+              "adjacent_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75"
+            },
+            {
+              "function": "world_position_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb",
+              "adjacent_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb"
+            },
+            {
+              "function": "_world_view_pointer_screen_position",
+              "comparison": "identical",
+              "reference_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c",
+              "adjacent_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c"
+            },
+            {
+              "function": "world_cell_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3",
+              "adjacent_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3"
+            },
+            {
+              "function": "handle_painting",
+              "comparison": "identical",
+              "reference_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11",
+              "adjacent_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11"
+            },
+            {
+              "function": "actor_pointer_aim",
+              "comparison": "identical",
+              "reference_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab",
+              "adjacent_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab"
+            },
+            {
+              "function": "actor_pointer_aim_at",
+              "comparison": "identical",
+              "reference_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3",
+              "adjacent_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3"
+            },
+            {
+              "function": "material_name",
+              "comparison": "identical",
+              "reference_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3",
+              "adjacent_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3"
+            }
+          ]
+        },
+        "godot/scripts/shared_workbench.gd": {
+          "reference_blob": "90991cb17d4c60cfd92b4af4241edce9a691d1d8",
+          "adjacent_blob": "7995fc0dff314c38e63d59b1c661e951c29ba715",
+          "functions": [
+            {
+              "function": "apply",
+              "comparison": "different",
+              "reference_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3",
+              "adjacent_sha256": "2313e4f53507a244943aadd458438c8f4fc4525d7728a79ccfe7c3758d11506c"
+            },
+            {
+              "function": "installed",
+              "comparison": "different",
+              "reference_sha256": "2e82ae5e77e899755c6d816752fe9011d3710fcec9c9d534e0f106c9d6963f19",
+              "adjacent_sha256": "f85b36b48cf52492b721f3e28c5a722d75b8e57eac0ad5de07e101bdfa82ce77"
+            },
+            {
+              "function": "place",
+              "comparison": "identical",
+              "reference_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0",
+              "adjacent_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0"
+            },
+            {
+              "function": "reset_selected",
+              "comparison": "identical",
+              "reference_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692",
+              "adjacent_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692"
+            },
+            {
+              "function": "restore_start",
+              "comparison": "identical",
+              "reference_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc",
+              "adjacent_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc"
+            },
+            {
+              "function": "paint",
+              "comparison": "identical",
+              "reference_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099",
+              "adjacent_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099"
+            },
+            {
+              "function": "_select_camera_mode",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "102e9617f734015f1c4d783404b46c45632f3d5121fbd7535a2445ee53d93de3",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "set_camera",
+              "comparison": "different",
+              "reference_sha256": "06a2d670d740b5cdae16b5b9a5b741dec5e6cb29504ff9f9c65e29afbab33a9e",
+              "adjacent_sha256": "0a391db2eeb7b1b1a5ddb928da9968316c54fb21d0762205e893994dcdb64aa2"
+            },
+            {
+              "function": "_camera_gesture_active",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "dd513581dc3ee7d2b340363c1d4c38c2badee556dadd77169a3c8ab6f1fc1845",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "_camera_world_input",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "07a5630531135ceb301fc9f23af1bb4e987c5d5804c73df6c99e239e22341861",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "update_camera",
+              "comparison": "different",
+              "reference_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c",
+              "adjacent_sha256": "938fa98b6ae912cc6be83e97abc7cb7cfdffc7c683d6bac555ec33f8f08f70a7"
+            },
+            {
+              "function": "persistent_restore_camera",
+              "comparison": "different",
+              "reference_sha256": "6ccfcb96f90b199d5a5aceac3072d1a516cb39286b4c4b082ee0dda12b55f945",
+              "adjacent_sha256": "5af1f075f2ae6b3c831df57bf5c17f0db653c4979f070792c7ac2fd9dd03bd68"
+            },
+            {
+              "function": "focus_selected",
+              "comparison": "identical",
+              "reference_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798",
+              "adjacent_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798"
+            },
+            {
+              "function": "_world_input",
+              "comparison": "different",
+              "reference_sha256": "948a03af7b1fe76c853f024ea78a1a142e3c323673a2b3aadac5427957e0d144",
+              "adjacent_sha256": "6cc5a9f398da3f8c5cc6cf4c927f558e52bc09b012fb72287e94eeb06abcfb16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pull_request": 860,
+      "commit": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "url": "https://github.com/techrote/cybersand/pull/860",
+      "files": {
+        "godot/scripts/main.gd": {
+          "reference_blob": "8787a05a0a4b8a4bdfc233e8a342160baa08cfed",
+          "adjacent_blob": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd",
+          "functions": [
+            {
+              "function": "select_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185",
+              "adjacent_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185"
+            },
+            {
+              "function": "cycle_material",
+              "comparison": "identical",
+              "reference_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb",
+              "adjacent_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb"
+            },
+            {
+              "function": "cycle_material_group",
+              "comparison": "identical",
+              "reference_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29",
+              "adjacent_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29"
+            },
+            {
+              "function": "effective_secondary_material_id",
+              "comparison": "identical",
+              "reference_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3",
+              "adjacent_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3"
+            },
+            {
+              "function": "brush_material_for_buttons",
+              "comparison": "identical",
+              "reference_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db",
+              "adjacent_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db"
+            },
+            {
+              "function": "material_id_for_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e",
+              "adjacent_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e"
+            },
+            {
+              "function": "set_camera_follow",
+              "comparison": "identical",
+              "reference_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a",
+              "adjacent_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a"
+            },
+            {
+              "function": "reset_world",
+              "comparison": "identical",
+              "reference_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214",
+              "adjacent_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214"
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3",
+              "adjacent_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3"
+            },
+            {
+              "function": "clamped_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507",
+              "adjacent_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507"
+            },
+            {
+              "function": "presentation_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f",
+              "adjacent_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f"
+            },
+            {
+              "function": "presentation_camera_screen_transform",
+              "comparison": "identical",
+              "reference_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34",
+              "adjacent_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34"
+            },
+            {
+              "function": "configure_pixel_camera",
+              "comparison": "identical",
+              "reference_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75",
+              "adjacent_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75"
+            },
+            {
+              "function": "world_position_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb",
+              "adjacent_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb"
+            },
+            {
+              "function": "_world_view_pointer_screen_position",
+              "comparison": "identical",
+              "reference_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c",
+              "adjacent_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c"
+            },
+            {
+              "function": "world_cell_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3",
+              "adjacent_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3"
+            },
+            {
+              "function": "handle_painting",
+              "comparison": "identical",
+              "reference_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11",
+              "adjacent_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11"
+            },
+            {
+              "function": "actor_pointer_aim",
+              "comparison": "identical",
+              "reference_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab",
+              "adjacent_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab"
+            },
+            {
+              "function": "actor_pointer_aim_at",
+              "comparison": "identical",
+              "reference_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3",
+              "adjacent_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3"
+            },
+            {
+              "function": "material_name",
+              "comparison": "identical",
+              "reference_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3",
+              "adjacent_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3"
+            }
+          ]
+        },
+        "godot/scripts/shared_workbench.gd": {
+          "reference_blob": "90991cb17d4c60cfd92b4af4241edce9a691d1d8",
+          "adjacent_blob": "5181cf236fe567389988b4e9ad071fd55312af8b",
+          "functions": [
+            {
+              "function": "apply",
+              "comparison": "identical",
+              "reference_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3",
+              "adjacent_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3"
+            },
+            {
+              "function": "installed",
+              "comparison": "different",
+              "reference_sha256": "2e82ae5e77e899755c6d816752fe9011d3710fcec9c9d534e0f106c9d6963f19",
+              "adjacent_sha256": "73ae902dea61edcecd07e98ee2fc8ffe6d0b0f959e8b0d2e0122d18b7d8d9d25"
+            },
+            {
+              "function": "place",
+              "comparison": "identical",
+              "reference_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0",
+              "adjacent_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0"
+            },
+            {
+              "function": "reset_selected",
+              "comparison": "identical",
+              "reference_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692",
+              "adjacent_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692"
+            },
+            {
+              "function": "restore_start",
+              "comparison": "identical",
+              "reference_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc",
+              "adjacent_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc"
+            },
+            {
+              "function": "paint",
+              "comparison": "identical",
+              "reference_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099",
+              "adjacent_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099"
+            },
+            {
+              "function": "_select_camera_mode",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "102e9617f734015f1c4d783404b46c45632f3d5121fbd7535a2445ee53d93de3",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "set_camera",
+              "comparison": "different",
+              "reference_sha256": "06a2d670d740b5cdae16b5b9a5b741dec5e6cb29504ff9f9c65e29afbab33a9e",
+              "adjacent_sha256": "0a391db2eeb7b1b1a5ddb928da9968316c54fb21d0762205e893994dcdb64aa2"
+            },
+            {
+              "function": "_camera_gesture_active",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "dd513581dc3ee7d2b340363c1d4c38c2badee556dadd77169a3c8ab6f1fc1845",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "_camera_world_input",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "07a5630531135ceb301fc9f23af1bb4e987c5d5804c73df6c99e239e22341861",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c",
+              "adjacent_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c"
+            },
+            {
+              "function": "persistent_restore_camera",
+              "comparison": "different",
+              "reference_sha256": "6ccfcb96f90b199d5a5aceac3072d1a516cb39286b4c4b082ee0dda12b55f945",
+              "adjacent_sha256": "066c72d5091bb05572e229430d639443203702674af5d6fdb261e213f37440b2"
+            },
+            {
+              "function": "focus_selected",
+              "comparison": "identical",
+              "reference_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798",
+              "adjacent_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798"
+            },
+            {
+              "function": "_world_input",
+              "comparison": "different",
+              "reference_sha256": "948a03af7b1fe76c853f024ea78a1a142e3c323673a2b3aadac5427957e0d144",
+              "adjacent_sha256": "6cc5a9f398da3f8c5cc6cf4c927f558e52bc09b012fb72287e94eeb06abcfb16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pull_request": 861,
+      "commit": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "url": "https://github.com/techrote/cybersand/pull/861",
+      "files": {
+        "godot/scripts/main.gd": {
+          "reference_blob": "8787a05a0a4b8a4bdfc233e8a342160baa08cfed",
+          "adjacent_blob": "4c2b46a4403b5d6117e40c5eed34d3063ee4a189",
+          "functions": [
+            {
+              "function": "select_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185",
+              "adjacent_sha256": "91d08ee0f9c8c15e67872551524680b3d179c556cc33d9c22b16c7435c710185"
+            },
+            {
+              "function": "cycle_material",
+              "comparison": "identical",
+              "reference_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb",
+              "adjacent_sha256": "660e163966f3970631f01c5fa999c7f7b66fc518ed70500a0d24266f5ba655fb"
+            },
+            {
+              "function": "cycle_material_group",
+              "comparison": "identical",
+              "reference_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29",
+              "adjacent_sha256": "e41495951413374edda35c589114ccbf728980d5a178633b469cd9d47150eb29"
+            },
+            {
+              "function": "effective_secondary_material_id",
+              "comparison": "identical",
+              "reference_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3",
+              "adjacent_sha256": "f2a71a6eac4afc6e72df8998ceb24cff4386487b81ee9a7b275fe97824068ce3"
+            },
+            {
+              "function": "brush_material_for_buttons",
+              "comparison": "identical",
+              "reference_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db",
+              "adjacent_sha256": "17176e3230c74699504cd6205c185be1ee867bc47e77c3534ed51c7e541804db"
+            },
+            {
+              "function": "material_id_for_paint_slot",
+              "comparison": "identical",
+              "reference_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e",
+              "adjacent_sha256": "6045cedf1f0c8219906f1b43c77563e9ce5e4b2ad4e80dbaf61688058f60685e"
+            },
+            {
+              "function": "set_camera_follow",
+              "comparison": "identical",
+              "reference_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a",
+              "adjacent_sha256": "269c9688db9629af163a420d42a071ea25d9679f655f05fef56457b41d65844a"
+            },
+            {
+              "function": "reset_world",
+              "comparison": "identical",
+              "reference_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214",
+              "adjacent_sha256": "c4b94a3e52ea3413f47e730745605aa1e97a277a60f889c2ff2549feeb428214"
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3",
+              "adjacent_sha256": "575ee22dddd943f173adb9d0f953dc827b6ebe0add9c3ad9f7fc3337c8b8ffc3"
+            },
+            {
+              "function": "clamped_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507",
+              "adjacent_sha256": "cade70d6537260bdd749db220fc0015e0c684d004e12e981357278fad631e507"
+            },
+            {
+              "function": "presentation_camera_origin",
+              "comparison": "identical",
+              "reference_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f",
+              "adjacent_sha256": "f7cb230f9cc25a4ef68c13936ea1cbd237f9e5e4db36a0347fd85283900b205f"
+            },
+            {
+              "function": "presentation_camera_screen_transform",
+              "comparison": "identical",
+              "reference_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34",
+              "adjacent_sha256": "ab4789fedc40d29f8d3991d1f91f605e3a4aa8a65e0ec181a4a981faf5047a34"
+            },
+            {
+              "function": "configure_pixel_camera",
+              "comparison": "identical",
+              "reference_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75",
+              "adjacent_sha256": "b42c66cc4ff43aa11430e6d6728bdf4a5441d390f89a015b707d8a51befe0d75"
+            },
+            {
+              "function": "world_position_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb",
+              "adjacent_sha256": "fb945db5521ee295fefd764f584fc2f2f8775f28397db39f4617f49f06adf6fb"
+            },
+            {
+              "function": "_world_view_pointer_screen_position",
+              "comparison": "identical",
+              "reference_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c",
+              "adjacent_sha256": "e072b970e0361c88390eb183c102e378ca59cfff389217a071b36d6e3ccee82c"
+            },
+            {
+              "function": "world_cell_from_local_point",
+              "comparison": "identical",
+              "reference_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3",
+              "adjacent_sha256": "5a282ca6d5cbd320f9d7c733d01e74d093e681aef591ff6e0635c604280232d3"
+            },
+            {
+              "function": "handle_painting",
+              "comparison": "identical",
+              "reference_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11",
+              "adjacent_sha256": "5ec88d366bff88cde45e5eedf83c7a4cfbc22e6b9dc3a0b37885443252756d11"
+            },
+            {
+              "function": "actor_pointer_aim",
+              "comparison": "identical",
+              "reference_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab",
+              "adjacent_sha256": "0d7c1172cfc80206f6834c876db5ffa214882f21c72be88a11330a6f11eabeab"
+            },
+            {
+              "function": "actor_pointer_aim_at",
+              "comparison": "identical",
+              "reference_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3",
+              "adjacent_sha256": "a611882624db26c6334d9919c18fb4b822a528526cb5c0b9da2fe437ae18f1f3"
+            },
+            {
+              "function": "material_name",
+              "comparison": "identical",
+              "reference_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3",
+              "adjacent_sha256": "d6a9d8bf21a03a8baac902171a223fc56e85e5de42258e1d7c5b2533da2be4d3"
+            }
+          ]
+        },
+        "godot/scripts/shared_workbench.gd": {
+          "reference_blob": "90991cb17d4c60cfd92b4af4241edce9a691d1d8",
+          "adjacent_blob": "3ca077ce0bdb32157b9b97a52a701d8ca693a02a",
+          "functions": [
+            {
+              "function": "apply",
+              "comparison": "different",
+              "reference_sha256": "5e2e2f1cbd8ccca86593269405b071801066742efc3ab1d811a42d00bce790c3",
+              "adjacent_sha256": "1c6b6db2c5f0a5321331e9cc8949c3fd28387bc346b52786290fbaaafb2c53e8"
+            },
+            {
+              "function": "installed",
+              "comparison": "different",
+              "reference_sha256": "2e82ae5e77e899755c6d816752fe9011d3710fcec9c9d534e0f106c9d6963f19",
+              "adjacent_sha256": "acb0396d65163fae91e6b451ce7e426e9bad13f9c8ed8f2b96273ab6e31fe865"
+            },
+            {
+              "function": "place",
+              "comparison": "identical",
+              "reference_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0",
+              "adjacent_sha256": "1a5dbf7a76f4187f0724cf2b9bf7e09096cc2ffcd31a9f04e831f65a1ca509c0"
+            },
+            {
+              "function": "reset_selected",
+              "comparison": "identical",
+              "reference_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692",
+              "adjacent_sha256": "beb4e63568d098e18c03138a3b3453cf6947e11a5bd90dfd3687662853607692"
+            },
+            {
+              "function": "restore_start",
+              "comparison": "different",
+              "reference_sha256": "ea4dbace4a74631d48fa922f1f952379b032d8c8a49522bad5db70125f8d60fc",
+              "adjacent_sha256": "c61689b364588bf9b3ede7f48dd1d6aae68a4ab2ddd5cc316d75cd58f1836385"
+            },
+            {
+              "function": "paint",
+              "comparison": "identical",
+              "reference_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099",
+              "adjacent_sha256": "7c98a3b60ced0c728a626485ef60d34d3e8adc7155625b0aee3055aa8e09e099"
+            },
+            {
+              "function": "_select_camera_mode",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "102e9617f734015f1c4d783404b46c45632f3d5121fbd7535a2445ee53d93de3",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "set_camera",
+              "comparison": "different",
+              "reference_sha256": "06a2d670d740b5cdae16b5b9a5b741dec5e6cb29504ff9f9c65e29afbab33a9e",
+              "adjacent_sha256": "0a391db2eeb7b1b1a5ddb928da9968316c54fb21d0762205e893994dcdb64aa2"
+            },
+            {
+              "function": "_camera_gesture_active",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "dd513581dc3ee7d2b340363c1d4c38c2badee556dadd77169a3c8ab6f1fc1845",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "_camera_world_input",
+              "comparison": "absent_in_adjacent",
+              "reference_sha256": "07a5630531135ceb301fc9f23af1bb4e987c5d5804c73df6c99e239e22341861",
+              "adjacent_sha256": null
+            },
+            {
+              "function": "update_camera",
+              "comparison": "identical",
+              "reference_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c",
+              "adjacent_sha256": "80e57114c8f02a1054f45011968fcc5fff565ffd6192dac51e7e99dad59dff5c"
+            },
+            {
+              "function": "persistent_restore_camera",
+              "comparison": "different",
+              "reference_sha256": "6ccfcb96f90b199d5a5aceac3072d1a516cb39286b4c4b082ee0dda12b55f945",
+              "adjacent_sha256": "066c72d5091bb05572e229430d639443203702674af5d6fdb261e213f37440b2"
+            },
+            {
+              "function": "focus_selected",
+              "comparison": "different",
+              "reference_sha256": "79c954d69bd9bd0a1f8861718c7777fcb606793a99957553f414b80bda7bf798",
+              "adjacent_sha256": "69389424bca7061420cdd557396ba53a2377dfd6aa56b650387a153ba250fc20"
+            },
+            {
+              "function": "_world_input",
+              "comparison": "different",
+              "reference_sha256": "948a03af7b1fe76c853f024ea78a1a142e3c323673a2b3aadac5427957e0d144",
+              "adjacent_sha256": "eed64725ef040777c1b4c69bbdc3a410948fdb2b7b4feabd825261987f6ac516"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

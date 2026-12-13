@@ -1,0 +1,6 @@
+compiled material_rules 0.61
+compiled scheduler_geometry 0.27
+compiled settled_world_discovery 4.39
+compiled world 27.36
+/workspace/scratch/ee877c5686f4/cybersand/build/megaflora002-principal-native/megaflora_gallery
+objects /workspace/scratch/ee877c5686f4/cybersand/build/megaflora002-principal-native/3ca366b121201a5f

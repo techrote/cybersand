@@ -1,0 +1,18 @@
+FUNGAL_SPECIMEN id=180 ticks=4096 cells=21846 width=510 height=200 aerial_width=498 aerial_height=174 resource=80415 roots=1600 stems=1477 branches=864 twigs=14782 foliage=3122 late64_visits=0 physical_hash=c5e799367ea400ee
+FUNGAL_SPECIMEN id=181 ticks=4096 cells=6236 width=225 height=366 aerial_width=163 aerial_height=340 resource=38633 roots=698 stems=338 branches=160 twigs=4234 foliage=805 late64_visits=0 physical_hash=9d5a28e6a9eddfc8
+FUNGAL_SPECIMEN id=182 ticks=4096 cells=6618 width=173 height=213 aerial_width=155 aerial_height=187 resource=28592 roots=549 stems=79 branches=447 twigs=4100 foliage=1442 late64_visits=0 physical_hash=450988829910d41a
+FUNGAL_SPECIMEN id=183 ticks=4096 cells=5856 width=109 height=251 aerial_width=84 aerial_height=226 resource=15651 roots=333 stems=148 branches=272 twigs=4559 foliage=543 late64_visits=0 physical_hash=3e62a8fcfc231438
+FUNGAL_SPECIMEN id=184 ticks=4096 cells=3635 width=107 height=204 aerial_width=53 aerial_height=179 resource=17724 roots=331 stems=320 branches=109 twigs=1791 foliage=1083 late64_visits=0 physical_hash=f99500882fd748db
+FUNGAL_SPECIMEN id=185 ticks=4096 cells=6088 width=143 height=206 aerial_width=94 aerial_height=181 resource=22163 roots=438 stems=179 branches=223 twigs=4477 foliage=770 late64_visits=0 physical_hash=cb8d65c1846fdc33
+FUNGAL_SPECIMEN id=194 ticks=4096 cells=720 width=183 height=31 aerial_width=47 aerial_height=5 resource=36365 roots=576 stems=3 branches=46 twigs=90 foliage=4 late64_visits=0 physical_hash=10e7965d993e9d8d
+FUNGAL_SPECIMEN id=195 ticks=4096 cells=1356 width=109 height=64 aerial_width=51 aerial_height=39 resource=20132 roots=333 stems=37 branches=48 twigs=868 foliage=69 late64_visits=0 physical_hash=6da8697648e6f00b
+FUNGAL_SPECIMEN id=196 ticks=4096 cells=5109 width=169 height=148 aerial_width=82 aerial_height=123 resource=28313 roots=520 stems=116 branches=445 twigs=3206 foliage=821 late64_visits=0 physical_hash=97d4251d8aa4bcec
+FUNGAL_SPECIMEN id=197 ticks=4096 cells=9215 width=151 height=257 aerial_width=109 aerial_height=232 resource=19161 roots=446 stems=384 branches=612 twigs=6469 foliage=1303 late64_visits=0 physical_hash=a284328b4ab2618
+MYCO_FRUIT_DISTRIBUTION width=128 origins=5 min=208 max=310 left=192 right=320
+MYCO_SOIL_NETWORK world=512x512 soil_width=128 roots=247 fruit_origins=5 flora=2624 root_width=128 late128_visits=0 active_replay_ticks=64 potential_bound=65761 physical_hash=adee975d951ec8b3
+MYCO_FRUIT_DISTRIBUTION width=2046 origins=65 min=15 max=2041 left=1 right=2047
+MYCO_SOIL_NETWORK world=2048x1024 soil_width=2046 roots=6443 fruit_origins=65 flora=79654 root_width=2046 late128_visits=0 active_replay_ticks=64 potential_bound=4190433 physical_hash=9b77ffe03a5a6828
+FUNGAL_WORKERS configured=4 observed=4 continuation_ticks=128
+SHELF_DEADWOOD host_side=-1 runners=113 brackets=6 vertical_extent=113 late128_visits=0 remaining_wood=6825 active_replay_ticks=64
+SHELF_DEADWOOD host_side=1 runners=113 brackets=6 vertical_extent=113 late128_visits=0 remaining_wood=6791 active_replay_ticks=64
+MEGAFLORA_FUNGAL PASS checks=7901

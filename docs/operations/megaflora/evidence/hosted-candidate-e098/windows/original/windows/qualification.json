@@ -1,0 +1,8 @@
+{
+  "audition_sha256": "68b6539277fdae26e8ed217b8e8978ac75359bd46984dd2b2d8da330719a27ec",
+  "graphical": true,
+  "renaissance_sha256": "8e30a3af4124e2380f14158bbb54770597801bc574243fbc43ff14627c06a1ca",
+  "schema": "cybersand.material-renaissance-002.qualification",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "status": "passed"
+}

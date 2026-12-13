@@ -9,6 +9,7 @@ const Identity = preload("res://scripts/microscenario_identity.gd")
 const Characterisation = preload("res://scripts/physics_characterisation.gd")
 const Effects = preload("res://scripts/actor_rig_effects.gd")
 const Rig = preload("res://scripts/actor_rig_motor.gd")
+const CATALOGUE_COUNT: int = 198 # Frozen cumulative catalogue; buildings stay 81..131.
 
 var assertions: int = 0
 var failures: int = 0
@@ -39,6 +40,7 @@ func _run() -> void:
 		return
 	_test_metadata()
 	_test_native_construction_and_save()
+	_test_expanded_boundary_continuity()
 	_test_diagnostics()
 	_test_fallback_and_tools()
 	print("BUILDING_MATERIAL_INTEGRATION: %d assertions; %d failures" % [assertions, failures])
@@ -46,14 +48,18 @@ func _run() -> void:
 
 
 func _test_metadata() -> void:
-	_expect(Cell.FIRST_BUILDING_MATERIAL == 81 and Cell.LAST_MATERIAL == 131,
+	_expect(Cell.FIRST_BUILDING_MATERIAL == 81 and Cell.LAST_BUILDING_MATERIAL == 131,
 		"authored building catalogue range changed")
-	_expect(int(Identity.current().material_catalogue.count) == 132,
+	_expect(Cell.LAST_MATERIAL == 197, "complete material catalogue boundary changed")
+	_expect(int(Identity.current().material_catalogue.count) == CATALOGUE_COUNT,
 		"MicroScenario evidence advertises the old material catalogue")
 	for id: int in range(81, 132):
 		_expect(Codec.validate_metadata(_metadata(id)).is_empty(),
 			"save metadata rejects selected building material %d" % id)
-	for invalid: Variant in [-1, 0, 10, 132, 255, 65536, 131.5, INF, NAN, "131", true]:
+	for boundary: int in [132, 160, 161, 162, 167, 186, 197]:
+		_expect(Codec.validate_metadata(_metadata(boundary)).is_empty(),
+			"save metadata rejects valid appended boundary %d" % boundary)
+	for invalid: Variant in [-1, 0, 10, 198, 255, 65536, 131.5, INF, NAN, "131", true]:
 		_expect(not Codec.validate_metadata(_metadata(invalid)).is_empty(),
 			"save metadata accepted invalid selected material %s" % str(invalid))
 
@@ -87,15 +93,46 @@ func _test_native_construction_and_save() -> void:
 		"old material constructor control failed")
 	_expect(bridge.import_level(world, decoded.world), "native restore rejects building IDs")
 	_expect(bridge.export_level(world) == original, "building restore is not byte exact")
-	for invalid: int in [10, 132, 255]:
+	for invalid: int in [10, 198, 255]:
 		var corrupt: PackedByteArray = original.duplicate()
 		corrupt[0] = invalid
 		_expect(not bridge.import_level(world, corrupt), "native import accepts material %d" % invalid)
 		_expect(bridge.export_level(world) == original, "rejected import mutated the active level")
-	for invalid: int in [-1, 10, 132, 65536, 2147483647]:
+	for invalid: int in [-1, 10, 198, 65536, 2147483647]:
 		_expect(not bridge.build_world(world, PackedInt32Array([16, 48, 1, 1, invalid])),
 			"native constructor accepts material %d" % invalid)
 		_expect(bridge.export_level(world) == original, "rejected constructor mutated the active level")
+
+
+func _test_expanded_boundary_continuity() -> void:
+	# ID161 is now CrystalSolution. Prove its real admission separately from the
+	# unchanged original building population and the new first-invalid ID198.
+	var ids: Array[int] = [160,161,162,167,186,197]
+	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
+	var rectangles := PackedInt32Array()
+	for index: int in range(ids.size()):
+		rectangles.append_array(PackedInt32Array([16 + index * 2,48,1,1,ids[index]]))
+	_expect(bridge.build_world(world,rectangles),"expanded boundary native constructor")
+	var original: PackedByteArray = bridge.export_level(world)
+	for index: int in range(ids.size()):
+		_expect(int(world.material_at(16 + index * 2,48)) == ids[index],"expanded native identity %d" % ids[index])
+		var encoded: Dictionary = Codec.encode(original,_metadata(ids[index]))
+		_expect(encoded.get("ok",false),"expanded selection and payload encode %d" % ids[index])
+		var decoded: Dictionary = Codec.decode_text(str(encoded.get("text","")))
+		_expect(decoded.get("ok",false) and decoded.get("world",PackedByteArray()) == original
+			and int(decoded.get("metadata",{}).get("material",-1)) == ids[index],"expanded payload/selection round trip %d" % ids[index])
+	_expect(bridge.build_world(world,PackedInt32Array([16,48,1,1,1])) and bridge.import_level(world,original),
+		"expanded reconstruction after a different installed World")
+	_expect(bridge.export_level(world) == original,"expanded native reconstruction is byte exact")
+	var generation: int = world.get_liquid_policy_session_generation()
+	var physical: String = world.get_physical_state_hash()
+	for invalid: int in [10,198,255]:
+		var corrupt: PackedByteArray = original.duplicate()
+		corrupt[0] = invalid
+		_expect(not bridge.import_level(world,corrupt),"expanded restore refuses reserved/outside ID %d" % invalid)
+		_expect(world.get_liquid_policy_session_generation() == generation and world.get_physical_state_hash() == physical
+			and bridge.export_level(world) == original,"refusal preserves generation, full physical identity and every tuple")
 
 
 func _test_diagnostics() -> void:
@@ -105,11 +142,11 @@ func _test_diagnostics() -> void:
 		_expect(world.diagnostic_fill_rect(Vector2i(16 + id - 81, 48), Vector2i.ONE, id),
 			"diagnostic constructor rejects material %d" % id)
 	var snapshot: Dictionary = world.diagnostic_snapshot(Vector2i(16, 48), Vector2i(51, 1))
-	_expect(snapshot.counts.size() == 132, "native diagnostic count extent differs from catalogue")
+	_expect(snapshot.counts.size() == CATALOGUE_COUNT, "native diagnostic count extent differs from catalogue")
 	for id: int in range(81, 132):
 		_expect(int(snapshot.counts[id]) == 1, "native histogram loses material %d" % id)
 	var before: String = str(snapshot.hash)
-	for invalid: int in [-1, 10, 132, 65536, 4294967296]:
+	for invalid: int in [-1, 10, 198, 65536, 4294967296]:
 		_expect(not world.diagnostic_fill_rect(Vector2i(16, 48), Vector2i.ONE, invalid),
 			"diagnostics accept invalid or narrowing-wrapped ID %d" % invalid)
 	_expect(str(world.diagnostic_snapshot(Vector2i(16, 48), Vector2i(51, 1)).hash) == before,
@@ -129,11 +166,11 @@ func _test_diagnostics() -> void:
 	_expect(metrics.size() == 1, "missing body diagnostic row")
 	if metrics.size() == 1:
 		var faces: Array = metrics[0][16]
-		_expect(faces.size() == 4 * 132, "face histogram has the wrong catalogue stride")
-		if faces.size() == 4 * 132:
+		_expect(faces.size() == 4 * CATALOGUE_COUNT, "face histogram has the wrong catalogue stride")
+		if faces.size() == 4 * CATALOGUE_COUNT:
 			for index: int in range(faces.size()):
-				var face: int = index / 132
-				var expected: int = 1 if index % 132 == materials[face] else 0
+				var face: int = index / CATALOGUE_COUNT
+				var expected: int = 1 if index % CATALOGUE_COUNT == materials[face] else 0
 				_expect(int(faces[index]) == expected,
 					"face/material histogram misattributes bin %d" % index)
 
@@ -144,9 +181,9 @@ func _test_fallback_and_tools() -> void:
 	for id: int in range(81, 132):
 		world.set_cell(16 + id - 81, 48, id)
 	var sampled: Dictionary = Characterisation.sample(world, Vector2i(16, 48), Vector2i(51, 1), false)
-	_expect(sampled.has("counts") and sampled.counts.size() == 132,
+	_expect(sampled.has("counts") and sampled.counts.size() == CATALOGUE_COUNT,
 		"fallback diagnostic histogram does not cover the building catalogue")
-	if sampled.has("counts") and sampled.counts.size() == 132:
+	if sampled.has("counts") and sampled.counts.size() == CATALOGUE_COUNT:
 		for id: int in range(81, 132):
 			_expect(int(sampled.counts[id]) == 1, "fallback histogram loses material %d" % id)
 	var effects = Effects.new()

@@ -1,0 +1,68 @@
+{
+  "status": "reproduced-failed-development-screen",
+  "original_report_sha256": "fa52134c786fcaedc122c2f87794afd5c2afe04a0651630ca9932517bd4aed9c",
+  "groups": [
+    {
+      "scene": "active_liquids",
+      "workers": 1,
+      "retention": 0.9644529423512619,
+      "screen_pass": true,
+      "raw_semantic_fields_equal": true
+    },
+    {
+      "scene": "active_liquids",
+      "workers": 4,
+      "retention": 1.0056701412353704,
+      "screen_pass": true,
+      "raw_semantic_fields_equal": true
+    },
+    {
+      "scene": "heavy_growth",
+      "workers": 1,
+      "retention": 0.9399232863828338,
+      "screen_pass": false,
+      "raw_semantic_fields_equal": true
+    },
+    {
+      "scene": "heavy_growth",
+      "workers": 4,
+      "retention": 0.9357981181305909,
+      "screen_pass": false,
+      "raw_semantic_fields_equal": true
+    },
+    {
+      "scene": "sparse_rest",
+      "workers": 1,
+      "retention": 0.8855190154908137,
+      "screen_pass": false,
+      "raw_semantic_fields_equal": true
+    },
+    {
+      "scene": "sparse_rest",
+      "workers": 4,
+      "retention": 1.1539140960041965,
+      "screen_pass": true,
+      "raw_semantic_fields_equal": true
+    }
+  ],
+  "processes": 48,
+  "recorded_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source_candidate": "5414ead06a1bb840a42b8e0c155d31f50aa43b89",
+  "registered_material_retention_closed": false,
+  "selected359_changed": false,
+  "caveat": "Recorded affinity is CPUs 0\u20137. The ordinary report existed complete before C started the later fresh Linux evidence readback; that later readback is not an explanation for this failure. Other shared-host contention was not controlled, so the failed development screen is retained without a microarchitectural causal claim.",
+  "timestamp_bounds": {
+    "ordinary_report_file_mtime_utc": "2026-12-02T09:57:38.501941+00:00",
+    "fresh_linux_review_script_written_utc": "2026-12-02T10:02:44.358395+00:00",
+    "scope": "Observed local file timestamps, retained separately from unsupported process-isolation claims"
+  }
+}

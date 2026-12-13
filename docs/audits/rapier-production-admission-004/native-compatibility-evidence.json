@@ -1,0 +1,909 @@
+{
+  "compiled_input_identity_preserved": true,
+  "corrected": {
+    "complete": true,
+    "diagnostic_count": 0,
+    "immutable_project_unchanged": true,
+    "ok": true,
+    "original_receipt_sha256": "dcecff8476c68b75fa47e09a918991d3a93ca40224921b11e553e5145cabaff1",
+    "passed": 26,
+    "process_count": 26,
+    "processes": [
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "import",
+        "log_sha256": "e819d083d5fbb1c0fdb2ea0ef51b228ec2bcc7d6802cda8248694275f15a2bce",
+        "returncode": 0,
+        "seconds": 9.543773356000202,
+        "status": "pass"
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "consumer-vehicle-wrenches",
+        "log_sha256": "e78b22bac80db13769307113f281436e92b355daa4b55055de28ea76ecb3f404",
+        "returncode": 0,
+        "seconds": 0.6159469069998522,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "04969017393bad931c1c722829e1a206821a79ff81694942d7d88d89e931adea",
+        "terminal_summary": {
+          "checks": 55,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "consumer-objectshard-boundary",
+        "log_sha256": "a98714c1f62724eb34f4bd0929c1ced63b0b10fc5efe7e415f8b604231b8eb24",
+        "returncode": 0,
+        "seconds": 0.5149115840004015,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "a68c3742ebafc29b36f762a84fe3e3428b965875e1d9045e6e92ba0941c0f917",
+        "terminal_summary": {
+          "assertions": 10,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "structural-native-continuation",
+        "log_sha256": "69ef0ed6b2095a85ece20c140d70e46d39ac344fef9d509e020373afe49fc0a3",
+        "returncode": 0,
+        "seconds": 6.742746263999834,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "34a87e529e366fe9fdeb8f0f47da0e5b813e5f3e10cf2cbe7a37c1f317c12126",
+        "terminal_summary": {
+          "checks": 167,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-property-frontier",
+        "log_sha256": "9cd299dc5de28e29deb1e0bf2c253c81c168877023aa71dec59b6d89673d12c0",
+        "returncode": 0,
+        "seconds": 2.1691349319999063,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "11bc34771b742356eb747c6f610f67bfa3b3f9cc4c69765f7feb4a34a8df1ed8",
+        "terminal_summary": {
+          "checks": 581,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-roster-frontier",
+        "log_sha256": "9de8546cedfdbf8e375415a82b01bae0f86f352a9fb728e6dfa67d5cf8dff980",
+        "returncode": 0,
+        "seconds": 0.9705401010000969,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "dde747a91780bcfc3fe6d5873eed9da505ac09da704f84b3402f14521709cb05",
+        "terminal_summary": {
+          "checks": 81,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-roster-admission",
+        "log_sha256": "462523fae855f46ce70f3ba77db24f9c2d3c2649234183cd6c8009548d493743",
+        "returncode": 0,
+        "seconds": 1.865347691000352,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "672a099abbc3549bb81bfdfc3a3b901c4ee53158c95af478f98172d494e55466",
+        "terminal_summary": {
+          "checks": 277,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-space-authority",
+        "log_sha256": "7ca239f4eaa44418c607065077ef157b41aca6b62679c0b319f36753af04c59a",
+        "returncode": 0,
+        "seconds": 0.8659066739996888,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "3d31c6f30da9123e9b3231fcd899773319e8456d2ad88b7eaeb53f7ccabfda18",
+        "terminal_summary": {
+          "checks": 87,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-application-points",
+        "log_sha256": "a44114bf04c678259894bedeb62c923ccdf1ed6b5492fe1176b5c8e73f17d46a",
+        "returncode": 0,
+        "seconds": 2.2712303550001707,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "e79dccea0b7e60e89060197ab99b3a325406080c099e2a27ddad46f4fd831a8e",
+        "terminal_summary": {
+          "assertions": 404,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-geometry-admission",
+        "log_sha256": "49e40d67e0eae12da338638197245cd4bff14e25d636a7b44173d3ed20d866e6",
+        "returncode": 0,
+        "seconds": 2.3694268240001293,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "57b0e3d4766f0c6d2f2a19e5157304066007ca395e9ff67a6c8789057e10375b",
+        "terminal_summary": {
+          "checks": 486,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-com-response",
+        "log_sha256": "cb3b51fd7d620a4ffb80f992d488c2e6914814bdf5196b26c1c11702f8a0e974",
+        "returncode": 0,
+        "seconds": 2.1684847189999346,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "32b2a6fc5e8e0fc42f416510b221cb26895027c31847190c408178c7b26e1148",
+        "terminal_summary": {
+          "checks": 825,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-replacement-legacy",
+        "log_sha256": "503ffb7b9eb3a15bc00708b193a4e9f81bf13230b1344dfbbeb2d61e64aecf1d",
+        "returncode": 0,
+        "seconds": 10.292403456000102,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "15e92e8473bc4f2932793903fce6ff0dffe05472fa639ab6779d69c74cb175ff",
+        "terminal_summary": {
+          "checks": 660,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-replacement-owned",
+        "log_sha256": "28120e32909dced4b3cf6d46dd75512886fe1b0101f75a90ecefca6f8a1ec857",
+        "returncode": 0,
+        "seconds": 8.393324705000396,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "019f5f3099f8c67fea6c6a6b65f7274a359aceb9c53d4ee0d9b5b647f82baa6d",
+        "terminal_summary": {
+          "checks": 698,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-origin-precision",
+        "log_sha256": "ec14e9a84ecc843db1416cee2149cf3c8fd50dc07bcd8075c11010e5e402af84",
+        "returncode": 0,
+        "seconds": 4.176575658999809,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "52fbd5e50223f06d9c0c15c1e56c4ec542156619bfbb8313ee75fc3332097fc4",
+        "terminal_summary": {
+          "checks": 240,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "consumed-origin-identity",
+        "log_sha256": "d239064bad120920fe6a17fbffe2cef22e51956b20bf4f1ed2953df3cd917f36",
+        "returncode": 0,
+        "seconds": 4.537902961999862,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "e46ee2caffd87e9046ed43ec37c4bb423a117762c3e848deab2e64355d4c6d89",
+        "terminal_summary": {
+          "checks": 319,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "reference-trial-retirement",
+        "log_sha256": "4d3f051f6e7297892c1cd13ad655457ac526d7b4a939fb5d89dd681639a64894",
+        "returncode": 0,
+        "seconds": 4.528143272000307,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "91f1edd3704a6635cf7e588631a8533d0c9c0afd138514eeadd8b3e998787d97",
+        "terminal_summary": {
+          "checks": 112,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "reference-body-poses",
+        "log_sha256": "558b82b13803fda6c40d30f3d02f36c8392b8b4969ea71b29ed194c80029ea9b",
+        "returncode": 0,
+        "seconds": 4.429990989000089,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "51b11a326a3c78c3309f888149d86cb06b5121410d41f536dc81b307ce4e7cc3",
+        "terminal_summary": {
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-trial-continuation",
+        "log_sha256": "8438e939dc63f92e85becd6f30d26831c679ada375c95e827be0331d15420063",
+        "returncode": 0,
+        "seconds": 22.29535841699999,
+        "status": "pass"
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "workbench-legacy",
+        "log_sha256": "d6b15079d61385666b2172b42d906d49e28f29ef307262b2123b87fe40af78b2",
+        "returncode": 0,
+        "seconds": 10.328670820000298,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "869c5084836f90ccf27c180b3e6073d432af8a1c969f546d6cd70bc390aa650b",
+        "terminal_summary": {
+          "checks": 18,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "workbench-owned",
+        "log_sha256": "859c4e38ca95d5b2c0450fc79a4989ffbec6d4eb0f5244d3a6959ef0acd7be02",
+        "returncode": 0,
+        "seconds": 8.202158161999705,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "80cdd0b039b7f080dc6414aa280cda5ce876682040efc6a0c21b9ffe62a98538",
+        "terminal_summary": {
+          "checks": 30,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "response-retirement-legacy",
+        "log_sha256": "13643ef4d26a75fe648f36907036ec734d95c960792538453a13c6b906c26af6",
+        "returncode": 0,
+        "seconds": 5.089441848000206,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "9967a55fd2e826808055cac339e37b19bb62a7fecde30e0c50135b02a4f86b70",
+        "terminal_summary": {
+          "checks": 118,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "response-retirement-owned",
+        "log_sha256": "1fcf4a388a2fa58f5bf467a35036a556918662f82d0b400df73b92ea1aeba911",
+        "returncode": 0,
+        "seconds": 5.328459742000632,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "7d6f468d29010866f3abe4b909eb9594f83815a08c5b24a5771a72ed0051dd0c",
+        "terminal_summary": {
+          "checks": 118,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-physical-owner",
+        "log_sha256": "df7d998e9a3a4bdffac20c0085c3dd338f02a921792059ccfeaa9fe24ce65e3c",
+        "returncode": 0,
+        "seconds": 1.2181649710000784,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "eb3f4f136c336417ce590b8a5489a7adc7d4e2958802c8bef766929f297a9ac7",
+        "terminal_summary": {
+          "checks": 49,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-native-host",
+        "log_sha256": "5e67da33ba707fd30fa300e4998e050e1cee949dd93cf0f848906fba557355b4",
+        "returncode": 0,
+        "seconds": 6.657104437999806,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "4940ebb314f20eba7c75de68bad37aa01cf28564179744c460ec77fafb7c6780",
+        "terminal_summary": {
+          "checks": 72,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-admission-diagnostics",
+        "log_sha256": "78d657f14ec4577544536c570b7fb13b96cf5af1e0e9cea1d9910b8a1f73df52",
+        "returncode": 0,
+        "seconds": 10.74055542699989,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "51f309179c7456608bb562d312380a3dcd5696163f113bcecb6f2e1386f15dbc",
+        "terminal_summary": {
+          "checks": 199,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-capacity",
+        "log_sha256": "54612bee6ae88e916c34cae9273ceb2463be201fa9c9d15f0e32368194538a95",
+        "returncode": 0,
+        "seconds": 0.7166148469996187,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "cdc2b5d4896f1db6750e7a7db4ab295d644b79b9e37d6b46b5b1397c29a9b8c2",
+        "terminal_summary": {
+          "checks": 18,
+          "failures": 0,
+          "ok": true
+        }
+      }
+    ],
+    "source": "ab6d0045a2c89608f49f3ba321658019d1747470",
+    "tree": "3d0fcb0f9034edc60e56ca533cbe629aeb45a1bc"
+  },
+  "disposition": "ISOLATED REHEARSAL / HOLD",
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "native_build": {
+    "command": [
+      "bash",
+      "tools/build_native_extension.sh"
+    ],
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "godot_cpp_library_sha256": "007a8e0048aca9b1680390e12f7fa0c34e1ee96ae6baf512526cad55910e486a",
+    "linker": "GNU ld (GNU Binutils for Debian) 2.44",
+    "log_sha256": "ad546de14da8835ebbf0f09291ca8efcde4b2cd6cbf11cd73e4bc202e7daa449",
+    "parents": [
+      "77cf7c9b0650bcfc17c8b864b6f674e756d34681",
+      "ac0c0da661f56ed017243e214742b74e287bd3d5"
+    ],
+    "release_qualification": false,
+    "returncode": 0,
+    "runtime_bytes": 5592928,
+    "runtime_sha256": "3856d1d7e561731df65739d748a333cf7feedf2db1bba8fc3f13638e521039bf",
+    "scope": "isolated compiled compatibility; non-release local toolchain, not production build qualification",
+    "seconds": 146.14061670399997,
+    "source": "6c332b798e8d09e2f43150aa533e9a88d2ac4983",
+    "toolchain_drift": true,
+    "tree": "730bd477c383c03e3016601650344138d6decc95"
+  },
+  "native_donor": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+  "native_tests": {
+    "build": {
+      "command": [
+        "make",
+        "build/tests"
+      ],
+      "complete": true,
+      "elapsed_seconds": 92.56844362999982,
+      "execution_policy": {
+        "advisories": {
+          "drift_ratio": 1.2,
+          "drift_window": 5,
+          "minimum_baseline_samples": 3,
+          "prominent_ratio": 2.0,
+          "rolling_window": 10,
+          "warning_ratio": 1.5
+        },
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "policy_id": "github-hosted-complete-execution-v1",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "aggregate_headroom_seconds": 600.0,
+          "complex_fixture_seconds": 3600.0,
+          "dependency_prepare_seconds": 1200.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "godot_job_minutes": 360.0,
+          "godot_metadata_seconds": 900.0,
+          "godot_setup_seconds": 4200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "native_case_seconds": 3600.0,
+          "native_compile_seconds": 3600.0,
+          "native_suite_seconds": 7200.0,
+          "operation_seconds": 300.0,
+          "ordinary_case_seconds": 1200.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "label": "native-union-tests-build",
+      "log": "command.log",
+      "log_sha256": "a66b4f1ad8ae5e7c3e0811adfbc72706082e66d6562c89f22dcb1954eb23d47f",
+      "natural_completion": true,
+      "pid": 24,
+      "resources": {
+        "available": true,
+        "cpu_seconds": 0.02,
+        "peak_rss_bytes": 2985984,
+        "scope": "direct_process_only"
+      },
+      "returncode": 0,
+      "schema": "execution-command-v1",
+      "source": {
+        "commit": "1d33eb326165632ac923971bdb74e7269e10200e",
+        "job": null,
+        "run_attempt": null,
+        "run_id": null,
+        "runner_name_sha256": null,
+        "tracked_delta_sha256": null,
+        "tree": "380df11aad296ff6d24b389e09594a0e97a690df"
+      },
+      "started_utc": "2026-12-03T07:49:58.102119+00:00",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 3600.0
+    },
+    "execution": {
+      "command": [
+        "./build/tests"
+      ],
+      "complete": true,
+      "elapsed_seconds": 705.237120623,
+      "execution_policy": {
+        "advisories": {
+          "drift_ratio": 1.2,
+          "drift_window": 5,
+          "minimum_baseline_samples": 3,
+          "prominent_ratio": 2.0,
+          "rolling_window": 10,
+          "warning_ratio": 1.5
+        },
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "policy_id": "github-hosted-complete-execution-v1",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "aggregate_headroom_seconds": 600.0,
+          "complex_fixture_seconds": 3600.0,
+          "dependency_prepare_seconds": 1200.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "godot_job_minutes": 360.0,
+          "godot_metadata_seconds": 900.0,
+          "godot_setup_seconds": 4200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "native_case_seconds": 3600.0,
+          "native_compile_seconds": 3600.0,
+          "native_suite_seconds": 7200.0,
+          "operation_seconds": 300.0,
+          "ordinary_case_seconds": 1200.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "label": "native-union-tests",
+      "log": "command.log",
+      "log_sha256": "cc0d06f49897afe64a9cb55be59b8296e1f9afeaee604faa648f62fba8f91552",
+      "natural_completion": true,
+      "pid": 24,
+      "resources": {
+        "available": true,
+        "cpu_seconds": 724.21,
+        "peak_rss_bytes": 1291063296,
+        "scope": "direct_process_only"
+      },
+      "returncode": 0,
+      "schema": "execution-command-v1",
+      "source": {
+        "commit": "1d33eb326165632ac923971bdb74e7269e10200e",
+        "job": null,
+        "run_attempt": null,
+        "run_id": null,
+        "runner_name_sha256": null,
+        "tracked_delta_sha256": null,
+        "tree": "380df11aad296ff6d24b389e09594a0e97a690df"
+      },
+      "started_utc": "2026-12-03T07:52:08.321084+00:00",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 3600.0
+    }
+  },
+  "original": {
+    "complete": true,
+    "diagnostic_count": 514,
+    "immutable_project_unchanged": true,
+    "ok": false,
+    "original_receipt_sha256": "2a90c0b54c64178a656bc3665f2a3df618895577e1df06a54293a568505bbbea",
+    "passed": 22,
+    "process_count": 23,
+    "processes": [
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "import",
+        "log_sha256": "b02034cba197a5755d818ad68dfd60c9ef9f9911885efb23c21a886cd62fac1f",
+        "returncode": 0,
+        "seconds": 10.52859516100034,
+        "status": "pass"
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "consumer-vehicle-wrenches",
+        "log_sha256": "e78b22bac80db13769307113f281436e92b355daa4b55055de28ea76ecb3f404",
+        "returncode": 0,
+        "seconds": 0.4653718409999783,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "04969017393bad931c1c722829e1a206821a79ff81694942d7d88d89e931adea",
+        "terminal_summary": {
+          "checks": 55,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "consumer-objectshard-boundary",
+        "log_sha256": "a98714c1f62724eb34f4bd0929c1ced63b0b10fc5efe7e415f8b604231b8eb24",
+        "returncode": 0,
+        "seconds": 0.4149267489997328,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "a68c3742ebafc29b36f762a84fe3e3428b965875e1d9045e6e92ba0941c0f917",
+        "terminal_summary": {
+          "assertions": 10,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "structural-native-continuation",
+        "log_sha256": "69ef0ed6b2095a85ece20c140d70e46d39ac344fef9d509e020373afe49fc0a3",
+        "returncode": 0,
+        "seconds": 4.507992108000053,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "34a87e529e366fe9fdeb8f0f47da0e5b813e5f3e10cf2cbe7a37c1f317c12126",
+        "terminal_summary": {
+          "checks": 167,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-property-frontier",
+        "log_sha256": "9cd299dc5de28e29deb1e0bf2c253c81c168877023aa71dec59b6d89673d12c0",
+        "returncode": 0,
+        "seconds": 1.9205503940002018,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "11bc34771b742356eb747c6f610f67bfa3b3f9cc4c69765f7feb4a34a8df1ed8",
+        "terminal_summary": {
+          "checks": 581,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-roster-frontier",
+        "log_sha256": "9de8546cedfdbf8e375415a82b01bae0f86f352a9fb728e6dfa67d5cf8dff980",
+        "returncode": 0,
+        "seconds": 0.8684535980000874,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "dde747a91780bcfc3fe6d5873eed9da505ac09da704f84b3402f14521709cb05",
+        "terminal_summary": {
+          "checks": 81,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-roster-admission",
+        "log_sha256": "462523fae855f46ce70f3ba77db24f9c2d3c2649234183cd6c8009548d493743",
+        "returncode": 0,
+        "seconds": 1.5207842539998637,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "672a099abbc3549bb81bfdfc3a3b901c4ee53158c95af478f98172d494e55466",
+        "terminal_summary": {
+          "checks": 277,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-space-authority",
+        "log_sha256": "7ca239f4eaa44418c607065077ef157b41aca6b62679c0b319f36753af04c59a",
+        "returncode": 0,
+        "seconds": 0.8670961950001583,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "3d31c6f30da9123e9b3231fcd899773319e8456d2ad88b7eaeb53f7ccabfda18",
+        "terminal_summary": {
+          "checks": 87,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-application-points",
+        "log_sha256": "a44114bf04c678259894bedeb62c923ccdf1ed6b5492fe1176b5c8e73f17d46a",
+        "returncode": 0,
+        "seconds": 1.819906906000142,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "e79dccea0b7e60e89060197ab99b3a325406080c099e2a27ddad46f4fd831a8e",
+        "terminal_summary": {
+          "assertions": 404,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-geometry-admission",
+        "log_sha256": "49e40d67e0eae12da338638197245cd4bff14e25d636a7b44173d3ed20d866e6",
+        "returncode": 0,
+        "seconds": 2.1772310659998766,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "57b0e3d4766f0c6d2f2a19e5157304066007ca395e9ff67a6c8789057e10375b",
+        "terminal_summary": {
+          "checks": 486,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-com-response",
+        "log_sha256": "cb3b51fd7d620a4ffb80f992d488c2e6914814bdf5196b26c1c11702f8a0e974",
+        "returncode": 0,
+        "seconds": 4.00827560100015,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "32b2a6fc5e8e0fc42f416510b221cb26895027c31847190c408178c7b26e1148",
+        "terminal_summary": {
+          "checks": 825,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-replacement-legacy",
+        "log_sha256": "503ffb7b9eb3a15bc00708b193a4e9f81bf13230b1344dfbbeb2d61e64aecf1d",
+        "returncode": 0,
+        "seconds": 13.183362951999698,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "15e92e8473bc4f2932793903fce6ff0dffe05472fa639ab6779d69c74cb175ff",
+        "terminal_summary": {
+          "checks": 660,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-replacement-owned",
+        "log_sha256": "28120e32909dced4b3cf6d46dd75512886fe1b0101f75a90ecefca6f8a1ec857",
+        "returncode": 0,
+        "seconds": 8.326435264000338,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "019f5f3099f8c67fea6c6a6b65f7274a359aceb9c53d4ee0d9b5b647f82baa6d",
+        "terminal_summary": {
+          "checks": 698,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "native-origin-precision",
+        "log_sha256": "ec14e9a84ecc843db1416cee2149cf3c8fd50dc07bcd8075c11010e5e402af84",
+        "returncode": 0,
+        "seconds": 2.8306660449998162,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "52fbd5e50223f06d9c0c15c1e56c4ec542156619bfbb8313ee75fc3332097fc4",
+        "terminal_summary": {
+          "checks": 240,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "consumed-origin-identity",
+        "log_sha256": "d239064bad120920fe6a17fbffe2cef22e51956b20bf4f1ed2953df3cd917f36",
+        "returncode": 0,
+        "seconds": 2.8272282500001893,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "e46ee2caffd87e9046ed43ec37c4bb423a117762c3e848deab2e64355d4c6d89",
+        "terminal_summary": {
+          "checks": 319,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "workbench-legacy",
+        "log_sha256": "f77174b03f8f6a514d499063d6ad69e3d82674aacc5d98a7eef02e4f4e06ebca",
+        "returncode": 0,
+        "seconds": 9.304915211000207,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "5ae7d815d45a250b17cace4c4812650a593aee48b89ebeb80763de39a1b62aac",
+        "terminal_summary": {
+          "checks": 18,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "workbench-owned",
+        "log_sha256": "413527445c867ed7ac2bc54fde7716c16e1ea85dc79c55e5e4e7db01ef3b748b",
+        "returncode": 0,
+        "seconds": 8.744310955999936,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "5e9394b6439ed84c6546663f92be9fc60fa9ac56efe1901cd36f9748fcf110db",
+        "terminal_summary": {
+          "checks": 30,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "response-retirement-legacy",
+        "log_sha256": "b54abd18f0ca34be21e3cc12354f551edeb864759626dddab504cb3eb1951865",
+        "returncode": 0,
+        "seconds": 5.712397924000015,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "0ea8dfecd87067e12cbfd91ebd93bce7def537a7aa344c8249fcd35664aebef5",
+        "terminal_summary": {
+          "checks": 118,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "response-retirement-owned",
+        "log_sha256": "ec26f32e30fde24d9909e02a37e2f95450fdb39cfa55b7d3a4874e2d79dd9aa1",
+        "returncode": 0,
+        "seconds": 6.777320738000071,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "032ad0b19d2ed2512ca5b67351a1977f1d0fa64bf19128ccdd28c18fc268df27",
+        "terminal_summary": {
+          "checks": 118,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-physical-owner",
+        "log_sha256": "df7d998e9a3a4bdffac20c0085c3dd338f02a921792059ccfeaa9fe24ce65e3c",
+        "returncode": 0,
+        "seconds": 1.9209833919999255,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "eb3f4f136c336417ce590b8a5489a7adc7d4e2958802c8bef766929f297a9ac7",
+        "terminal_summary": {
+          "checks": 49,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-native-host",
+        "log_sha256": "5e67da33ba707fd30fa300e4998e050e1cee949dd93cf0f848906fba557355b4",
+        "returncode": 0,
+        "seconds": 9.745356008999806,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "4940ebb314f20eba7c75de68bad37aa01cf28564179744c460ec77fafb7c6780",
+        "terminal_summary": {
+          "checks": 72,
+          "failures": 0,
+          "ok": true
+        }
+      },
+      {
+        "diagnostic_count": 514,
+        "joined": true,
+        "label": "prepared-admission-diagnostics",
+        "log_sha256": "5def864b31e197ce1124e6cd4ce515a2a2a1c20024000058c2bc40322bf3f305",
+        "returncode": 0,
+        "seconds": 12.257435388999966,
+        "status": "fail"
+      },
+      {
+        "diagnostic_count": 0,
+        "joined": true,
+        "label": "prepared-capacity",
+        "log_sha256": "54612bee6ae88e916c34cae9273ceb2463be201fa9c9d15f0e32368194538a95",
+        "returncode": 0,
+        "seconds": 1.0680250139998861,
+        "status": "pass",
+        "terminal_report_canonical_sha256": "cdc2b5d4896f1db6750e7a7db4ab295d644b79b9e37d6b46b5b1397c29a9b8c2",
+        "terminal_summary": {
+          "checks": 18,
+          "failures": 0,
+          "ok": true
+        }
+      }
+    ],
+    "source": "1d33eb326165632ac923971bdb74e7269e10200e",
+    "tree": "380df11aad296ff6d24b389e09594a0e97a690df"
+  },
+  "physical_owner_acceptance": false,
+  "production_build_qualification": false,
+  "raw_evidence": "Original logs and complete source/input maps are retained separately; no raw runtime or archive is committed here.",
+  "schema": "cybersand.rapier-production.native-compatibility-evidence.v1"
+}

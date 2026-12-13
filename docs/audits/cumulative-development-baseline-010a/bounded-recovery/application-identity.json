@@ -1,0 +1,13 @@
+{
+  "scope": "Pre-correction source-matched application diagnostics; not corrected-source admission",
+  "application_source": "59c2dc75c9e12a9dfe58cbf0d873c87083adf668",
+  "application_tree": "2d7bc71a564824039a0de51114f7b35f15dd05bb",
+  "runtime_source": "c97ba10d7621ddcd65f3cc085f2255fc451c9d9d",
+  "compiled_input_count": 299,
+  "compiled_input_equality_verified": true,
+  "native_and_backend": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "a7c2181ecb283df088944e6623c3b51bde91ced0110801944e882b7c8cbc0faa",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "engine": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+}

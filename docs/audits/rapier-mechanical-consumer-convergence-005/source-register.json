@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-MECHANICAL-CONSUMER-CONVERGENCE-005",
+  "intake_date": "2026-12-03",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "production_head": "44a31859e10d270505d17a78d099d6088328581c",
+  "consumer_donor": "1ac591e5ec40742d4d6806df577b0ce13d3726f9",
+  "disposition": "Draft/HOLD",
+  "owner_acceptance": false,
+  "sources": [
+    {
+      "number": 867,
+      "title": "[Draft/HOLD] Independent full extracted Windows production-physics evaluator qualification",
+      "url": "https://github.com/techrote/cybersand/pull/867",
+      "head": "69a89249af282f00d722a3aef0e355f0a6055b16",
+      "base": "0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8",
+      "branch": "qualification/rapier-production-extracted-registry-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 865,
+      "title": "[Draft/HOLD] OBJECTSHARD-M4-RAPIER-CONVERGENCE-SCOUT-001 — segmented ownership reconnaissance",
+      "url": "https://github.com/techrote/cybersand/pull/865",
+      "head": "3cc9cb2ed6a4d0ae7458a91f086da2b388ca6da9",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "scouting/objectshard-m4-rapier-convergence-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 869,
+      "title": "[HOLD] VEHICLE-PHYSICS-CONVERGENCE-SCOUT-001 — ownership seams and command witnesses",
+      "url": "https://github.com/techrote/cybersand/pull/869",
+      "head": "80901977aa3e60293961b250584b05c232efc9e1",
+      "base": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+      "branch": "scouting/vehicle-physics-convergence-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 851,
+      "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/851",
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "integration/objectshard-m4-admission-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 866,
+      "title": "[Draft/HOLD] OBJECTSHARD-M4-PHYSICAL-CONTINUITY-REVIEW-001 — independent identity replay and activation fencing",
+      "url": "https://github.com/techrote/cybersand/pull/866",
+      "head": "688fc5531553cdb3fb65fd8609b80303ec665bb5",
+      "base": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "branch": "review/objectshard-m4-physical-continuity-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 816,
+      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 — large worlds, hydromechanics and Physics Lab",
+      "url": "https://github.com/techrote/cybersand/pull/816",
+      "head": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "integration/pixelboats-renaissance-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 860,
+      "title": "PIXELTANKS-MECHANOGENESIS-001 — playable environmental machinery [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/860",
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "integration/pixeltanks-mechanogenesis-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 861,
+      "title": "PIXELFLYERS-AEROGENESIS-002 — shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/861",
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "integration/pixelflyers-aerogenesis-002",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 825,
+      "title": "RAPIER-RENAISSANCE-SYNTHESIS-001: owned physics architecture and qualification",
+      "url": "https://github.com/techrote/cybersand/pull/825",
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "integration/rapier-renaissance-synthesis-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 826,
+      "title": "PHYSICS-COUPLING-LAB-001 — bounded matter/body experiments and accounting",
+      "url": "https://github.com/techrote/cybersand/pull/826",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "research/physics-coupling-lab-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 835,
+      "title": "RAPIER-ADVERSARIAL-LAB-001: hostile rigid-body workloads and qualification corpus",
+      "url": "https://github.com/techrote/cybersand/pull/835",
+      "head": "2527391887398b44346f02ca399ce6850a69c232",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "research/rapier-adversarial-lab-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 854,
+      "title": "RAPIER-ADVERSARIAL-CLOSURE-001: historical failure ledger and public wrench qualification",
+      "url": "https://github.com/techrote/cybersand/pull/854",
+      "head": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+      "base": "2527391887398b44346f02ca399ce6850a69c232",
+      "branch": "fix/rapier-adversarial-closure-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 856,
+      "title": "RAPIER-BACKEND-REPAIR-001: selected 0.35.2 ownership, query, CCD and capture corrections [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/856",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "fix/rapier-backend-repair-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 857,
+      "title": "RAPIER-STATE-CONTINUITY-001 — isolated semantic reconstruction and continuation lab [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/857",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "base": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "branch": "research/rapier-state-continuity-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 858,
+      "title": "[Draft/HOLD] RAPIER-JOINT-MACHINERY-001 — actuators, transmission, impact, native work and scaling laboratory",
+      "url": "https://github.com/techrote/cybersand/pull/858",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "base": "d21ebc4fcaa43fc83298b4ef7549246d12fe913c",
+      "branch": "research/rapier-joint-machinery-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 878,
+      "title": "MAINLINE-CONVERGENCE-002: cumulative native performance and exact Workbench admission",
+      "url": "https://github.com/techrote/cybersand/pull/878",
+      "head": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "integration/mainline-convergence-002",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 876,
+      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-ADMISSION-CLOSURE-003 — cumulative ecosystem qualification",
+      "url": "https://github.com/techrote/cybersand/pull/876",
+      "head": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "integration/material-renaissance-convergence-002",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 877,
+      "title": "CI-QUALIFICATION-RENAISSANCE-001 — bounded builds, exact retry custody and qualification economics",
+      "url": "https://github.com/techrote/cybersand/pull/877",
+      "head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "integration/ci-qualification-renaissance-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 879,
+      "title": "Workbench session reliability: navigation, settings and owned Engine Lab requests",
+      "url": "https://github.com/techrote/cybersand/pull/879",
+      "head": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "maintenance/workbench-session-reliability-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 880,
+      "title": "[Draft/HOLD] WORKBENCH-PRODUCTION-COMPLETION-002 — dependable ordinary Workbench and independent delivery",
+      "url": "https://github.com/techrote/cybersand/pull/880",
+      "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "integration/workbench-production-completion-002",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 870,
+      "title": "[Draft/HOLD] CUMULATIVE-RUNTIME-LIFECYCLE-REVIEW-001 — independent Windows exit evidence and receipt qualification",
+      "url": "https://github.com/techrote/cybersand/pull/870",
+      "head": "4a6455c945aef1f832437ddc3ed5c09edee4d005",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "review/cumulative-runtime-lifecycle-001",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 853,
+      "title": "[Draft] LIQUID-DESKTOP-EXIT-LIFETIME-001 — retire transaction coroutine references before subsequent host cohorts",
+      "url": "https://github.com/techrote/cybersand/pull/853",
+      "head": "4bc71dfce50a696b3d88512ce6b575a79245baa4",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "fix/liquid-desktop-exit-lifetime-001",
+      "draft": true,
+      "state": "open"
+    }
+  ],
+  "runs": [
+    {
+      "id": 47069862757,
+      "name": "Rapier bounded consumer research qualification",
+      "head": "1ac591e5ec40742d4d6806df577b0ce13d3726f9",
+      "status": "completed",
+      "workflow_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47069862757",
+      "interpretation": "Workflow conclusion alone does not establish physical capability; see qualification register."
+    },
+    {
+      "id": 47077852615,
+      "name": "Rapier native segment boundary and complete consumer qualification",
+      "head": "0d1173d268662b75761901330febc89e103dee6f",
+      "status": "completed",
+      "workflow_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47077852615",
+      "interpretation": "Workflow conclusion alone does not establish physical capability; see qualification register."
+    },
+    {
+      "id": 47076857413,
+      "name": "Rapier isolated ball fixed-target CCD admission experiment",
+      "head": "83d391ce42a2267fa1db7ddfa69a25fe60fc6715",
+      "status": "completed",
+      "workflow_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47076857413",
+      "interpretation": "Workflow conclusion alone does not establish physical capability; see qualification register."
+    },
+    {
+      "id": 46963575174,
+      "name": "Rapier production cumulative applications and portable evaluator",
+      "head": "86499bdab5bb281b8eae8b338675f9d3fcb87b26",
+      "status": "completed",
+      "workflow_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46963575174",
+      "interpretation": "Workflow conclusion alone does not establish physical capability; see qualification register."
+    },
+    {
+      "id": 46963575232,
+      "name": "Rapier production native coupling builds",
+      "head": "86499bdab5bb281b8eae8b338675f9d3fcb87b26",
+      "status": "completed",
+      "workflow_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46963575232",
+      "interpretation": "Workflow conclusion alone does not establish physical capability; see qualification register."
+    },
+    {
+      "id": 46965946555,
+      "name": "Rapier portable evaluator complete extracted registry",
+      "head": "69a89249af282f00d722a3aef0e355f0a6055b16",
+      "status": "completed",
+      "workflow_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46965946555",
+      "interpretation": "Workflow conclusion alone does not establish physical capability; see qualification register."
+    },
+    {
+      "id": 46949229514,
+      "name": "ObjectShard M4 cumulative admission closure",
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "status": "completed",
+      "workflow_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46949229514",
+      "interpretation": "Workflow conclusion alone does not establish physical capability; see qualification register."
+    }
+  ]
+}

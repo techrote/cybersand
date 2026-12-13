@@ -1,0 +1,13 @@
+{
+  "schema": "cybersand.parallel-portfolio-qualification-request.v1",
+  "mission": "PARALLEL-PORTFOLIO-CONVERGENCE-001",
+  "date": "2026-12-06",
+  "disposition": "Experimental / Draft / HOLD",
+  "request": "Fresh candidate-only native, portfolio, original readiness and full consumers after directly measured same-clock process custody correction",
+  "previous_source": "1f338cd3ab716e794da938d037f2026bb5552f6e",
+  "previous_run": 47706702562,
+  "preserve_previous_outcomes": true,
+  "native_inputs_changed_by_correction": false,
+  "runtime_publication_authorized": false,
+  "final_external_join_admitted": false
+}

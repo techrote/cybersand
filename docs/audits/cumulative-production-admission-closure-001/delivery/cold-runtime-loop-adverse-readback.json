@@ -1,0 +1,87 @@
+{
+  "schema": "cybersand.cumulative-admission.cold-independent-readback.v1",
+  "source": "b92f41d514490c63129e0b3313385f7a05f6c4c6",
+  "run_id": 47313400052,
+  "job_id": 144974207450,
+  "attempt": 1,
+  "artifact_id": 15831080006,
+  "artifact_bytes": 2463061,
+  "artifact_sha256": "102f6f2f88ac4318c582b65070e133798b8cc1d83fd816a1e441461099313c7d",
+  "candidate_shader_sha256": "9334061e4ba397d86645af9ba87f0c74d9724bcec41119fb20c9c541db864520",
+  "candidate_selected_in_application": false,
+  "first_rendering_server_interval_ms": {
+    "control": 62865,
+    "candidate": 63019
+  },
+  "original_main_deadline_seconds": 60,
+  "original_process_watchdog_seconds": 600,
+  "rows": [
+    {
+      "label": "control-primary-headless",
+      "status": "pass",
+      "returncode": 0,
+      "seconds": 30.390999999999963,
+      "log_sha256": "b1cd9c8e59127782eafb07c12486e6b644e22bbd275008cb306bbe216f289385",
+      "joined": true
+    },
+    {
+      "label": "control-primary-graphical",
+      "status": "fail",
+      "returncode": 1,
+      "seconds": 91.906,
+      "log_sha256": "75ea06acda1a5c608ca5e311e7cf84346c81a913ab2aff7c5a39071dfdb92a45",
+      "joined": true
+    },
+    {
+      "label": "candidate-primary-headless",
+      "status": "pass",
+      "returncode": 0,
+      "seconds": 23.812999999999988,
+      "log_sha256": "14b4c71d6856708a2f2b642bd064f7d3dd9cdc9f1d0b4960c328590af7934d01",
+      "joined": true
+    },
+    {
+      "label": "candidate-primary-graphical",
+      "status": "fail",
+      "returncode": 1,
+      "seconds": 91.57900000000001,
+      "log_sha256": "68e9f8e2e05d4d4e7c151ed54655530d3e473a1f3584b6db499954329c0c3801",
+      "joined": true
+    }
+  ],
+  "raw_frames": [
+    {
+      "file": "bounded-bars-0.raw",
+      "bytes": 819200,
+      "sha256": "34936946295f57caaaa20781e03ff8788aa89807f694a8525b46988501920d9d"
+    },
+    {
+      "file": "bounded-bars-128.raw",
+      "bytes": 819200,
+      "sha256": "030cc35dbbbcf95ffb8c2425434cd4ed21c3edeaf964dbfd8292575c176de01d"
+    },
+    {
+      "file": "bounded-bars-255.raw",
+      "bytes": 819200,
+      "sha256": "f33529eacce4adfe18c14d5077a15161b0c0d8e208e74a7fb253ee97646731c2"
+    },
+    {
+      "file": "bounded-blocks-0.raw",
+      "bytes": 819200,
+      "sha256": "99187742ed3948b6b16c06615b94a5916cccbc9e537e379843e0d748b37f88d3"
+    },
+    {
+      "file": "bounded-blocks-128.raw",
+      "bytes": 819200,
+      "sha256": "41a2258b466e11f627aee541ba6a93908aa22cfbba57204495fa23e24de5ff63"
+    },
+    {
+      "file": "bounded-blocks-255.raw",
+      "bytes": 819200,
+      "sha256": "68358093568a4e74df32e89615e35936bb7bb7eace5a0954406dcce9622645fc"
+    }
+  ],
+  "raw_frames_identical": true,
+  "classification": "FAIL both actual Main graphical initialization predicates; both headless and visual probes PASS. The candidate remains unselected. No full source-matched evaluator or physical owner qualification.",
+  "disposition": "Draft/HOLD"
+}

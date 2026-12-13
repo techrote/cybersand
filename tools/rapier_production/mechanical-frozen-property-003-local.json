@@ -1,0 +1,629 @@
+{
+  "after": {
+    "case_count": 36,
+    "cases": [
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      }
+    ],
+    "engine_diagnostics": false,
+    "log": "native-property-frozen-after.log",
+    "sha256": "9cd299dc5de28e29deb1e0bf2c253c81c168877023aa71dec59b6d89673d12c0",
+    "terminal": {
+      "checks": 581,
+      "failures": [],
+      "ok": true
+    }
+  },
+  "before": {
+    "case_count": 36,
+    "cases": [
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedfalse/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "inertia/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedfalse/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "inertia/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedfalse/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedtrue/angle0.000/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "inertia/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle0.000/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "inertia/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "static/ownedtrue/angle1.571/frozenfalse",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "unchanged/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "mass/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      },
+      {
+        "applied": 2,
+        "case": "inertia/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "",
+          ""
+        ]
+      },
+      {
+        "applied": 1,
+        "case": "com/ownedtrue/angle1.571/frozentrue",
+        "refusals": [
+          "mass_properties",
+          ""
+        ]
+      }
+    ],
+    "engine_diagnostics": false,
+    "log": "native-property-frozen-before.log",
+    "sha256": "1076d56e76d842eb6b18b4badbccd5a51805ebf7e6f1a7f0b89d69f6fad9391b",
+    "terminal": {
+      "checks": 581,
+      "failures": [
+        "inertia/ownedfalse/angle0.000/frozentrue:only current physical properties receive native delivery",
+        "inertia/ownedfalse/angle0.000/frozentrue:stale properties have explicit refusal",
+        "inertia/ownedfalse/angle0.000/frozentrue:refusal preserves unconsumed sample for exact-property retry",
+        "inertia/ownedfalse/angle1.571/frozentrue:only current physical properties receive native delivery",
+        "inertia/ownedfalse/angle1.571/frozentrue:stale properties have explicit refusal",
+        "inertia/ownedfalse/angle1.571/frozentrue:refusal preserves unconsumed sample for exact-property retry",
+        "inertia/ownedtrue/angle0.000/frozentrue:only current physical properties receive native delivery",
+        "inertia/ownedtrue/angle0.000/frozentrue:stale properties have explicit refusal",
+        "inertia/ownedtrue/angle0.000/frozentrue:refusal preserves unconsumed sample for exact-property retry",
+        "inertia/ownedtrue/angle1.571/frozentrue:only current physical properties receive native delivery",
+        "inertia/ownedtrue/angle1.571/frozentrue:stale properties have explicit refusal",
+        "inertia/ownedtrue/angle1.571/frozentrue:refusal preserves unconsumed sample for exact-property retry"
+      ],
+      "ok": false
+    }
+  },
+  "date": "2026-12-02",
+  "finding": "Fixed-body inertia getter changes while direct-state inverse-inertia retains its previous value; exact sampled authored getter comparison is required.",
+  "independent_review": "Specialist C proposed the frozen-at-sampling boundary after initial48a66 implementation.",
+  "owner_physical_acceptance": false,
+  "predecessor_source": "48a66b3c7cc9aad377f0f668d219c05ef7e59b0d",
+  "runtime_scope": "same exact Godot4.7 and selected Linux libraries as mechanical-completion-003-local.json",
+  "schema": "cybersand.rapier-production.frozen-property-003.v1",
+  "scope": "additive frozen mass/inertia/COM controls and actual first dynamic response after unfreezing; no geometry-bypass or general material continuity claim",
+  "source_sha256": {
+    "godot/scripts/workbench_physics_bridge.gd": "fa96aaca55b8fcf3607be14d022e09dad519d63fe54cf5929a08e56f10d1d013",
+    "godot/tests/test_rapier_native_property_frontier.gd": "ae12f324d1f8dd52473b0fb3217c87f66ead55e6b6929910860d3ffc6738b04b"
+  }
+}

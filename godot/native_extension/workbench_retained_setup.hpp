@@ -3,6 +3,7 @@
 #include "cybersand/water_normalization.hpp"
 #include "cybersand/world.hpp"
 #include "cybersand/workbench_authoring_patch.hpp"
+#include "workbench_extent.hpp"
 
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
@@ -31,6 +32,7 @@ inline bool workbench_same_authoring_physics(const cybersand::WorldConfig& sourc
         source.pressure_bulk_ballistic_pour == target.pressure_bulk_ballistic_pour &&
         source.pressure_bulk_inertia == target.pressure_bulk_inertia &&
         source.workbench_parallel_pressure_heads == target.workbench_parallel_pressure_heads &&
+        source.pressure_bulk_transport == target.pressure_bulk_transport &&
         source.maximum_chunk_count == target.maximum_chunk_count &&
         source.active_chunk_capacity == target.active_chunk_capacity &&
         source.active_core_capacity == target.active_core_capacity &&
@@ -49,7 +51,7 @@ inline bool workbench_same_authoring_physics(const cybersand::WorldConfig& sourc
 inline void workbench_copy_retained_cells(const cybersand::World& source,
                                           cybersand::normalization::FinalSetupInput& input) {
     const auto& domain = input.setup.domain;
-    if (domain.x != 0 || domain.y != 0 || domain.width > 2048 || domain.height > 2048 ||
+    if (domain.x != 0 || domain.y != 0 || !cybersand::workbench::valid_extent(domain.width, domain.height) ||
         input.mass_bits != source.config().water_experiment_policy.mass_bits() ||
         input.ambient_temperature != source.config().ambient_temperature)
         throw std::invalid_argument("Incompatible retained workbench extent, Water precision or ambient temperature");

@@ -1,0 +1,133 @@
+{
+  "schema": "material-closure-003-independent-final-desktop-cross-review/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "run_id": 47066389080,
+  "run_attempt": 1,
+  "status": "passed",
+  "original_artifact_count": 6,
+  "complete_raw_member_count": 1055,
+  "original_bytes_preserved": true,
+  "new_application_execution": false,
+  "runtime_publication_performed": false,
+  "physical_owner_acceptance": false,
+  "reviews": {
+    "linux-desktop": {
+      "path": "linux-desktop/review.json",
+      "sha256": "98d3bfeecec6aea9fbd050aff9eedb639a0390f5fb4646346229d3786cc51ef9",
+      "original_archive_parts_inventory_sha256": "fff94f5fb4ea3a81fb2c5dffa1fb7d174ab148d972edbd931a5c418de5290ad3",
+      "original_artifact_ids": [
+        15706041043,
+        15701360473,
+        15700096071
+      ],
+      "checks": [
+        {
+          "name": "original_material_audition",
+          "receipt_sha256": "d5e2e277f16010563e592977341d57bf68c6509b9d5a353912ddf43267c9bfe7",
+          "status": "passed"
+        },
+        {
+          "name": "cumulative_renaissance",
+          "receipt_sha256": "fcbbf5ba8d77d61a2bc171544ee471babae5b75150e1bd2c4304a27263d7fd0d",
+          "status": "passed"
+        },
+        {
+          "name": "graphical_material_audition",
+          "receipt_sha256": "fa925fa15af78acc90535b24237979712e9041cfb1243b83b7d3e96ab0b9a914",
+          "status": "passed"
+        },
+        {
+          "name": "graphical_cumulative_renaissance",
+          "receipt_sha256": "6184f910679eea81fb509760b8c814b3ea3fb73060da838c0aadeaa9d3cbea5b",
+          "status": "passed"
+        },
+        {
+          "name": "all_198_actual_material_slots",
+          "receipt_sha256": "2bbd2e82cb3bd8a06afe594ddd0af3d4bad9f52b459d6844e9f2d1d894364ae5",
+          "status": "passed"
+        },
+        {
+          "name": "all_13_extended_botanical_landscapes",
+          "receipt_sha256": "8c12ceecd980d0adf980e5301e88f7ee8260b64e440cbe36d7bfd2cb4f890081",
+          "status": "passed"
+        },
+        {
+          "name": "all_10_original_botanical_landscapes_and_exact_20_frames",
+          "receipt_sha256": "b29ad55080a784aa3630a5969d00fd7b077f6054b5fc2805b14953a372f1a791",
+          "status": "passed"
+        },
+        {
+          "name": "mature_rest_cut_edit_and_authored_reopen",
+          "receipt_sha256": "c36338362f65909a97cd8c353f15209b7f041aa354ab4b0504d1e5602b0152fd",
+          "status": "passed"
+        },
+        {
+          "name": "native-profile",
+          "receipt_sha256": "b2328f19b0aef160e6076de411765f8e049db25eba9eecaa118585175e41ea91",
+          "status": "passed"
+        },
+        {
+          "name": "native-profile-sanitized",
+          "receipt_sha256": "85f46dbb6632de13c3388eafbd264627fbf5851bc2b9f4cab05fc5ee0973538e",
+          "status": "passed"
+        }
+      ],
+      "runtime_sha256": "2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56"
+    },
+    "windows-desktop": {
+      "path": "windows-desktop/review.json",
+      "sha256": "a3aa824fcae9020e9a196f2e00f07a7e794848553086cc1c7ec18b83a2b278eb",
+      "original_archive_parts_inventory_sha256": "b02dafbf045ecf57b8a1d898dff3311cdd22a91cef3effd7ecb5ce0aa8abb6a9",
+      "original_artifact_ids": [
+        15709856133,
+        15701445683,
+        15698704683
+      ],
+      "checks": [
+        {
+          "name": "original_material_audition",
+          "receipt_sha256": "a663f912c3c41d060f112f25ce8f5332e0c6b95bc33697a073896555481f8a8d",
+          "status": "passed"
+        },
+        {
+          "name": "cumulative_renaissance",
+          "receipt_sha256": "045123754b5349911db3ea7575f29548bfbf621a10d998228b652e317d650801",
+          "status": "passed"
+        },
+        {
+          "name": "all_198_actual_material_slots",
+          "receipt_sha256": "1c2aaa3339f87bd7d6d498dcc6fcdb78bb71c13a9aed0cd225f5366dc9451369",
+          "status": "passed"
+        },
+        {
+          "name": "all_13_extended_botanical_landscapes",
+          "receipt_sha256": "617d517b220fe1dc71cd479b1a62888cb74cd32ddc1b2cd40d6cf7577ca147ac",
+          "status": "passed"
+        },
+        {
+          "name": "all_10_original_botanical_landscapes_and_exact_20_frames",
+          "receipt_sha256": "767867129100888c203377b4bb94cf63d63661bc3fb82a86981326f05bac380a",
+          "status": "passed"
+        },
+        {
+          "name": "mature_rest_cut_edit_and_authored_reopen",
+          "receipt_sha256": "589656dcd5833d5ae09fba935121a4723f06fca82281a0b3f421ba8d3af82b9d",
+          "status": "passed"
+        },
+        {
+          "name": "actual_windows_native_consumer",
+          "receipt_sha256": "9db5b816038c920aab2c421d7800cc5d558e2d02e33d54c749ea19a221264327",
+          "status": "passed"
+        },
+        {
+          "name": "actual_windows_retained_material_native_execution",
+          "receipt_sha256": "bccb87b5e0e9eb53b13862f906d5569c4cdb05bd60b0712a3dd2218617947334",
+          "status": "passed"
+        }
+      ],
+      "runtime_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40"
+    }
+  },
+  "scope": "Independent original-byte and unchanged-validator review of actual final-source desktop producer execution. Actual shipped archive consumers and publication remain separate mandatory observations."
+}

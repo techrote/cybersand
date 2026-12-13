@@ -1,0 +1,101 @@
+{
+  "artifacts": {
+    "consumer": {
+      "bytes": 32931763,
+      "id": 15716342504,
+      "members_sha256": "d51902b106aab2d2d14b03e90c1179ec53459a2534771c45c57d1a60e1ca8b7e",
+      "regular_members": 344,
+      "sha256": "527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b"
+    },
+    "owner": {
+      "bytes": 2187677370,
+      "id": 15709387705,
+      "members_sha256": "c252d320f7568770a3db934a845113f8e35e2111e1f107e31119c3280957208a",
+      "regular_members": 2,
+      "sha256": "3c6e8497f9cee408c6960cd636ffc6cc46bee8b72860150cf70c68a890424893"
+    },
+    "relocated": {
+      "bytes": 37655020,
+      "id": 15715182027,
+      "members_sha256": "75af6aef6c1098fa56d461f02588802523d1a5948f7e170ac0f7f937681b5204",
+      "regular_members": 664,
+      "sha256": "9e108f33b039d7bbae1de170ca7647c6eba317e7f4d196b9054a3493789969d0"
+    }
+  },
+  "candidate_source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "candidate_source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "complete_actual_archive_reread": true,
+  "complete_frozen_consumer_replay_executed": true,
+  "complete_frozen_relocated_replay_executed": true,
+  "disposition": "Draft/HOLD",
+  "execution_inputs": 2926,
+  "frozen_delivery_reviewer_sha256": "ad19d19cf0cd10af31c6e558f389d60f4989da7195b423d0bf4279e282f671e1",
+  "frozen_publication_validator_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+  "longest_relative_path": 242,
+  "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+  "new_target_execution": false,
+  "normalization_count": 35,
+  "observed_utc": "2026-12-03T12:29:21.204339+00:00",
+  "observer_run_attempt": "1",
+  "observer_run_id": "47105952265",
+  "observer_sha256": "645814def28c1c005aa91a03f20982d5763f70adc3c1209f27364d82a1543c7b",
+  "observer_workflow_commit": "8767c0604e1567a0237c9ae0e9a030d6a90386e8",
+  "observer_workflow_ref": "techrote/cybersand/.github/workflows/material-closure-003-owner-observer.yml@refs/heads/work/material-closure-003-owner-observer",
+  "original_owner_archive_bytes": 2196721808,
+  "original_owner_archive_sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+  "original_owner_manifest_sha256": "156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a",
+  "original_producers": {
+    "consumer": {
+      "conclusion": "success",
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144193471474",
+      "id": 144193471474,
+      "name": "Independently downloaded Windows archive and shipped commands",
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "status": "completed"
+    },
+    "owner": {
+      "conclusion": "success",
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144187846521",
+      "id": 144187846521,
+      "name": "Assemble immutable cumulative Windows evaluator",
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "status": "completed"
+    },
+    "relocated": {
+      "conclusion": "success",
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144193471470",
+      "id": 144193471470,
+      "name": "Qualified Windows assembly and relocated offline evaluator",
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "status": "completed"
+    }
+  },
+  "payload_files": 31413,
+  "physical_owner_acceptance": false,
+  "primary_run_attempt": 1,
+  "primary_run_id": 47066389080,
+  "retained_raw_native_bundle": {
+    "native-comparison/candidate-megaflora-scale.exe": {
+      "bytes": 1062400,
+      "sha256": "7e53a548ba2e1050060743d62d67e464c92725cd230fdf894743c3e182e1a14e"
+    },
+    "native-comparison/control-megaflora-scale.exe": {
+      "bytes": 1056768,
+      "sha256": "3c34aa8469f4ab5e50ee8ee7064ee369e7aa1c9d617b559bb1e45553e1444d80"
+    },
+    "native-comparison/manifest.json": {
+      "bytes": 60792,
+      "sha256": "73d74d13e399764f8a676311ee2624fb8f721d401ab5a0b782cdd98dd36491dc"
+    }
+  },
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-closure.independent-sealed-owner-byte-review.v1",
+  "scope": "Distinct hosted read-only observer: actual original archive, raw members, canonical source inputs, runtime, native control bundle and both original Windows consumers' execution receipts revalidated by unchanged frozen-source tooling. No new Windows execution, publication, gate waiver or physical acceptance.",
+  "status": "passed"
+}

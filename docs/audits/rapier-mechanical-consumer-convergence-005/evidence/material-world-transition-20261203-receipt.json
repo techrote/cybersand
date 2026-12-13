@@ -1,0 +1,14 @@
+{
+  "world": {
+    "archive": "material-world-transition-20261203.zip",
+    "bytes": 344661,
+    "sha256": "8a242e235bd26241878d495e0b8200b1aa83b2daa00f15b0d8b88aeb6833bf93",
+    "members": 46,
+    "independent_checks": 215
+  },
+  "formula": {
+    "archive": "material-formula-equivalence-linux-20261203.zip",
+    "bytes": 205848,
+    "sha256": "43da08fc7c8277498f29c51459f19230af73afeb99bf66b61978057a755b6917"
+  }
+}

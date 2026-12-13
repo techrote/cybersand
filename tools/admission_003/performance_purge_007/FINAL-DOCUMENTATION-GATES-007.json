@@ -1,0 +1,374 @@
+{
+  "schema": "cybersand007.documentation-gates-independent-result.v1",
+  "reported_date_utc": "2026-12-11",
+  "source": "9cfa524a892beccd700ff1d11cc8915c3169ecdf",
+  "tree": "4c224a0c466bd1bd102270e7b54b160c32978ea4",
+  "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+  "qualified_application": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "orchestration": {
+    "source": "31e5856a79eeec5ccae2e8a7e2d02c9e2b082768",
+    "tree": "fcb6801e008f23cfd359f2ffac947e2cdd6684b9",
+    "workflow_blob": "5d7fe55f113dfb9ae68292e7476d5566de748c8b",
+    "request_blob": "643b0a610220a4a3bed4f733acc4965dae81b63e",
+    "branch": "integration/admission-003-performance-purge-007-documentation-gates"
+  },
+  "execution": {
+    "run_id": 48714888458,
+    "job_id": 149746874008,
+    "job_status": "completed",
+    "job_conclusion": "failure",
+    "started_at": "2026-12-11T04:39:44Z",
+    "completed_at": "2026-12-11T04:44:00Z",
+    "elapsed_seconds": 256,
+    "job_limit_seconds": 3600,
+    "remaining_seconds_at_completion": 3344,
+    "source_unchanged": true,
+    "checker_and_fixture_inputs_unchanged": true,
+    "engine_executed": false,
+    "native_built": false,
+    "LFS_materialized": false
+  },
+  "artifact": {
+    "id": 16487499876,
+    "name": "cybersand007-final-documentation-48714888458",
+    "size_bytes": 1638889,
+    "sha256": "4fb8e6b0e5d816ed3366d5fba8edba4e9276d083dc342199da098abb4a926e1b",
+    "created_at": "2026-12-11T04:43:56Z",
+    "expires_at": "2027-03-11T04:39:40Z",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48714888458/artifacts/16487499876",
+    "complete_top_five_contexts_retained": true
+  },
+  "overall_status": "FAILED_ORIGINAL_REPOSITORY_GATE_RETAINED",
+  "original_step_outcomes": {
+    "provider": "success",
+    "docs": "success",
+    "m11": "success",
+    "repository": "failure",
+    "frozen": "success",
+    "challenges": "success",
+    "supplement": "success",
+    "whitespace": "success"
+  },
+  "original_stdout_objects": [
+    {
+      "status": "passed",
+      "scope": "active CI provider and runner routing",
+      "errors": [],
+      "policy": {
+        "routine_provider": "GitHub-hosted Actions",
+        "external_provider_config": "forbidden unless policy is explicitly changed",
+        "runner_indirection": "forbidden"
+      }
+    },
+    {
+      "status": "passed",
+      "documents": 260,
+      "navigation_link_documents": 8,
+      "canonical_claims": 424,
+      "local_links": 5601,
+      "heading_anchors": 909,
+      "questions": 33,
+      "errors": [],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    },
+    {
+      "status": "passed",
+      "scope": "historical M11 integrity; no current runtime acceptance",
+      "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+      "records_checked": 18,
+      "source_hashes_checked": 28,
+      "compare_working_tree": false,
+      "working_tree_differences": [],
+      "errors": []
+    },
+    {
+      "status": "failed",
+      "scope": "current source/documentation and artifact identity",
+      "documentation": {
+        "status": "passed",
+        "documents": 260,
+        "navigation_link_documents": 8,
+        "canonical_claims": 424,
+        "local_links": 5601,
+        "heading_anchors": 909,
+        "questions": 33,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      },
+      "materialized_runtime_files": [],
+      "unmaterialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "godot/tools/gentek_reciprocal",
+        "godot/tools/gentek_reciprocal.exe"
+      ],
+      "errors": [
+        "windows production native provenance: Native compiled source coverage or hashes differ",
+        "linux production native provenance: Native compiled source coverage or hashes differ"
+      ],
+      "limitations": [
+        "Identity is not execution evidence; read the dated runtime acceptance report",
+        "Retained vendor binaries and platform execution have separate dated provenance",
+        "Historical M11 integrity is checked separately by check_m11_consistency.py"
+      ]
+    },
+    {
+      "documents": 260,
+      "chunks": 3119,
+      "questions": 33,
+      "canonical_hit_at_1": 20,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7409,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    {
+      "documents": 260,
+      "chunks": 3119,
+      "questions": 170,
+      "canonical_hit_at_1": 127,
+      "canonical_hit_at_k": 164,
+      "mrr_at_k": 0.8445,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    {
+      "documents": 260,
+      "chunks": 3119,
+      "questions": 6,
+      "canonical_hit_at_1": 5,
+      "canonical_hit_at_k": 6,
+      "mrr_at_k": 0.9167,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    }
+  ],
+  "original_final_receipt": {
+    "schema": "cybersand007.final-documentation-gates.v1",
+    "source": "9cfa524a892beccd700ff1d11cc8915c3169ecdf",
+    "tree": "4c224a0c466bd1bd102270e7b54b160c32978ea4",
+    "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+    "source_integrity_unchanged": true,
+    "dirty_status": "",
+    "input_drift": [],
+    "original_step_outcomes": {
+      "provider": "success",
+      "docs": "success",
+      "m11": "success",
+      "repository": "failure",
+      "frozen": "success",
+      "challenges": "success",
+      "supplement": "success",
+      "whitespace": "success"
+    },
+    "all_original_steps_success": false,
+    "failed_steps_remain_failed": true,
+    "native_build": false,
+    "engine_execution": false,
+    "LFS_materialization": false,
+    "accepted_runtime_publication": false,
+    "merge_authorized": false,
+    "retrieval_scope": "Lexical metrics and contexts only; actual expected-fact review remains separate.",
+    "repository_scope": "Unmodified pointer-mode original gate; B native-input drift is not waived."
+  },
+  "original_source_identity": {
+    "schema": "cybersand007.documentation-source-identity.v1",
+    "source": "9cfa524a892beccd700ff1d11cc8915c3169ecdf",
+    "tree": "4c224a0c466bd1bd102270e7b54b160c32978ea4",
+    "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+    "source_clean": true,
+    "companion_source": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "companion_tree": "2d52f4046458ce90ce7a884d733cff5789b67f21",
+    "checker_and_fixture_inputs": {
+      "tools/ci/check_docs.py": {
+        "git_blob": "10d4793e6a0db8b1ac153c78a6acf5b2cc3effd2",
+        "sha256": "69cec3189b81770c26b368884f37c6351a5a2a150ac0c57aa06cfec9e5e55e5e"
+      },
+      "tools/ci/check_m11_consistency.py": {
+        "git_blob": "e708fee2656ba215f705f5d8f4efe49051e86ed8",
+        "sha256": "8d1e3ce2f92c02b388b243082b08a8b27fac2e0e02d652935a7a7cb6b9885a7c"
+      },
+      "tools/ci/check_repository.py": {
+        "git_blob": "435f89d07f3ebaebb5bcc09a33e766b7fc611cbc",
+        "sha256": "c75bb4863ee2f7dd0ca108182034dbfc066cbf27725a42c449495039f9e69cff"
+      },
+      "tools/docs/retrieval_eval.py": {
+        "git_blob": "22c80abd1e5fda6d23f27409271c4320d38a9a3c",
+        "sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195"
+      },
+      "tools/ci/execution_policy.py": {
+        "git_blob": "6d515e4afd6b0902bd1743dcaf10c83b7c041046",
+        "sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6"
+      },
+      "godot/tests/support/ci_execution_policy.json": {
+        "git_blob": "62adc3c50ae9284f608dde8e690228c9f0a67ac3",
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+      },
+      "docs/reference/retrieval-questions.json": {
+        "git_blob": "67202640bef9dc9c8d1e6fa37a4f7e33c78331b9",
+        "sha256": "9e9bcda73e112e76506affc01e85b28af8b0e0adf92445fb7c1b70e8123884c4"
+      },
+      "docs/reference/retrieval-challenges.json": {
+        "git_blob": "83bbd862630445d9448d4f502a82f350c155fff1",
+        "sha256": "7fc65b65b5d66662e6ba9e276f00c4eabc91214c075d1977a3f9b78a703dd517"
+      },
+      "docs/reference/retrieval-corpus.json": {
+        "git_blob": "f114a2e4eaae2ced30712d238e3bf32370fd4e69",
+        "sha256": "455bdc22f560ee6164eb705da08be61630467c55cb9c9b1471efadc7b8edf390"
+      },
+      "tools/ci/check_ci_provider_policy.py": {
+        "git_blob": "a34b78bec898939a1d2382eebf12987bb820c41f",
+        "sha256": "7b5ff825db5945b257cb57e4ebfebc8a46b94b7033f44df2dde6a5e5336092a6"
+      }
+    },
+    "policy": {
+      "advisories": {
+        "drift_ratio": 1.2,
+        "drift_window": 5,
+        "minimum_baseline_samples": 3,
+        "prominent_ratio": 2,
+        "rolling_window": 10,
+        "warning_ratio": 1.5
+      },
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1,
+      "schema_version": 1,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "watchdogs": {
+        "aggregate_headroom_seconds": 600,
+        "complex_fixture_seconds": 3600,
+        "dependency_prepare_seconds": 1200,
+        "diagnostic_capture_seconds": 30,
+        "godot_import_seconds": 1200,
+        "godot_job_minutes": 360,
+        "godot_metadata_seconds": 900,
+        "godot_setup_seconds": 4200,
+        "graphical_case_seconds": 1200,
+        "hosted_job_minutes": 180,
+        "main_ack_seconds": 600,
+        "native_case_seconds": 3600,
+        "native_compile_seconds": 3600,
+        "native_suite_seconds": 7200,
+        "operation_seconds": 300,
+        "ordinary_case_seconds": 1200,
+        "terminate_grace_seconds": 10
+      }
+    },
+    "runtime_scope": "Original committed B pointers; no materialization or accepted runtime relabelling.",
+    "orchestration_source": "31e5856a79eeec5ccae2e8a7e2d02c9e2b082768",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "source_gate_explanation": {
+    "observed_errors": [
+      "windows production native provenance: Native compiled source coverage or hashes differ",
+      "linux production native provenance: Native compiled source coverage or hashes differ"
+    ],
+    "classification": "Expected genuine committed B provenance/current native source mismatch; not waived or converted to PASS.",
+    "native_production_paths": [
+      "godot/native_extension/cyber_demo_bridge.hpp",
+      "godot/native_extension/cyber_native_cell_world.cpp",
+      "godot/native_extension/cyber_native_cell_world.hpp"
+    ],
+    "committed_native_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "experimental_portable_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "experimental_windows_dll_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+    "runtime_custody_scope": "Separate genuine producer 153-definition and full163-native/build-input receipts; does not establish committed accepted runtime publication or Linux fresh build.",
+    "full_materialized_repository_runtime_test": false,
+    "merge_authorization": "WITHHELD"
+  },
+  "retrieval_review": {
+    "type": "Executed original lexical populations plus source-backed review of logged top-route sections.",
+    "k": 5,
+    "maximum_body_words": 420,
+    "source_documents": 260,
+    "chunks": 3119,
+    "original_frozen_fixture_unchanged": true,
+    "original_challenge_fixture_unchanged": true,
+    "logged_supplement_routes": [
+      "PP00701 rank=2 operations/cybersand-codex-development-handover.md :: Development handover > Performance purge 007 — superseding owner mandate",
+      "PP00702 rank=1 operations/performance-purge-007.md :: Performance purge and selective convergence 007 > Workbench to Water Feel successor",
+      "PP00703 rank=1 operations/performance-purge-007.md :: Performance purge and selective convergence 007 > Workbench to Water Feel successor",
+      "PP00704 rank=1 operations/performance-purge-007.md :: Performance purge and selective convergence 007 > Runtime identity and repository gates",
+      "PP00705 rank=1 operations/performance-purge-007.md :: Performance purge and selective convergence 007 > Qualification limits and owner decisions",
+      "PP00706 rank=1 operations/performance-purge-007.md :: Performance purge and selective convergence 007 > Qualification limits and owner decisions"
+    ],
+    "logged_no_canonical_hit_at_5": [
+      "Q19 rank=None tools/world-art-capture.md :: World Art unattended capture — real Godot PNGs and manifests > Optional bounded streamed full PNG above 50 million pixels",
+      "Q32 rank=None operations/microscenarios-programme.md :: CyberSand MicroScenarios and intermaterial-interactions programme > Agent checkpoint protocol",
+      "C03 rank=None systems/activity-dirty-regions-and-waking.md :: Activity, dirty regions, and waking > What wakes a region?",
+      "C09 rank=None operations/physics-characterisation-plan.md :: Physics characterisation and soliding plan > Phase 3: parameter experiments, then model changes",
+      "USABLE02 rank=None systems/actor-usables.md :: Actor usables — 32-item catalogue and physical equipment > Desktop controls",
+      "PLAY03 rank=None architecture/pressure-flow-v1.md :: pressure_flow_v1 reference — corrected Water pressure family > Kernel (`update_water_pressure`)",
+      "LCB03 rank=None architecture/liquid-solver-family-policy.md :: Liquid solver family policy and API specification > Status",
+      "MEGAFLORA-01 rank=None operations/megaflora/botanical-renaissance-owner.md :: Botanical Renaissance owner evaluation > Growing and inspecting"
+    ],
+    "exact_sources_read": [
+      {
+        "path": "docs/operations/performance-purge-007.md",
+        "blob": "51761b74224358baabaa86253a2455d867717723"
+      },
+      {
+        "path": "docs/operations/cybersand-codex-development-handover.md",
+        "blob": "05c907aed28137e3205d217bac3acb46c04ae0d5"
+      },
+      {
+        "path": "docs/reference/retrieval-questions-performance-purge-007.json",
+        "blob": "a3d7e6e6a5c8e113897c01d29891b7d96cf50dc2"
+      }
+    ],
+    "findings": [
+      "The logged PP00701 top section expressly supersedes conditional merge authorization and names selected311, retained predecessors, genuine7e and separate qualification. Its canonical route ranks2.",
+      "PP00702/03 log the Water successor section, whose exact source preserves candidate-local policy normalization, successful ownership transfer, unchanged ACK writers, actual42/302/268 controls and four-cell results, while distinguishing predecessor evidence and physical acceptance.",
+      "PP00704 logs the runtime identity section, explicitly separating genuine7e/275 portable overlay from retained B pointer/provenance and an expected failed original repository checker.",
+      "PP00705/06 log qualification limits, including source-specific literal-profile boundaries, preserved Mature failure, ten participation differences, eleven unticketed Step observations and withheld merge authority."
+    ],
+    "limitations": [
+      "Process exit0 for retrieval means evaluation completed; it is not an answer-correctness pass.",
+      "The full original JSON and Markdown top-five contexts are retained in the authenticated artifact. Their extracted bytes were not manually read in this offline executor session.",
+      "Job stdout identifies top path/heading and canonical rank but not chunk part or all top-five texts; the section-source review therefore does not attest full returned-context sufficiency.",
+      "No reranker, historical-question rewrite or replacement benchmark was introduced to improve reported ranks."
+    ]
+  },
+  "apparatus_budget": {
+    "unchanged_original_operation_seconds": 300,
+    "workflow_job_seconds": 3600,
+    "retained_dormant_defect": "Admission elapsed<=2700 plus300 operation+300 final-integrity+600 upload can reach3900, exceeding3600.",
+    "actual_effect": "None observed: all original steps, final integrity and artifact upload completed; actual total256seconds.",
+    "future_correction": "Use elapsed<=2400 for full300 operation+300 final-integrity+600 upload reserve, or enlarge only orchestration outer budget before another independently needed run.",
+    "current_workflow_modified_or_reexecuted": false
+  },
+  "remaining_limits": [
+    "No materialized all-platform runtime gate was executed.",
+    "Original Mature and broader cold/startup/platform obligations remain separate and are not converted to PASS.",
+    "Physical Windows11/Ryzen5600X/TITAN RTX performance remains owner acceptance.",
+    "Later report-only integration commits are not falsely called newly executed source9cfa checks."
+  ],
+  "merge_authorized": false,
+  "pr966_state": "Draft/HOLD"
+}

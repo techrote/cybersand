@@ -1,0 +1,18 @@
+{
+  "exact_native_inputs_equal": true,
+  "integrated_source": "359ef65a8f754528cda3207ade903454ec6f436c",
+  "native_input_digest": "a0a4872c5c7a3eae88388abd6d0e8aa47e80ade2f426c9b704c19fbb2416a48d",
+  "qualified_source": "ce75b9ca4ca5b706ddbaa75a4eeeed30a6789dff",
+  "schema": "cybersand.megaflora-performance.native-source-equivalence.v1",
+  "scope": "All native source/include bytes and file paths are identical; this does not transfer application, platform, compiler or physical owner qualification.",
+  "subtree_objects": {
+    "integrated": {
+      "native/include": "653aba9b4ccdabc2e0697dcb36c7b88c2029f7b3",
+      "native/src": "8fbf80e5ac385e9062ec1721a3cfc2f51cbd0231"
+    },
+    "qualified": {
+      "native/include": "653aba9b4ccdabc2e0697dcb36c7b88c2029f7b3",
+      "native/src": "8fbf80e5ac385e9062ec1721a3cfc2f51cbd0231"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "archive_bytes": 2196721808,
+  "archive_sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+  "candidate_manifest_sha256": "6c9db494da3a324e1d529754f2cc8a3092d0b975804984954d61b5461f9f6b72",
+  "complete_verify_independent_executed": true,
+  "disposition": "Draft/HOLD",
+  "execution_inputs": 2926,
+  "independent_execution_sha256": "bba143207c37a4491386e044aa0ea469ddc5014f2edb76fd4da0050fe3e10d5e",
+  "native_inputs": 128,
+  "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+  "new_application_execution": false,
+  "package_manifest_sha256": "156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a",
+  "physical_owner_acceptance": false,
+  "publication_validator_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+  "reviewer_sha256": "ad19d19cf0cd10af31c6e558f389d60f4989da7195b423d0bf4279e282f671e1",
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-closure.complete-consumer-review.v1",
+  "scope": "Complete unchanged consumer checks after the reviewed source-ledger correction; authenticates the original actual Windows execution and archive. Other admission requirements and runtime staging remain separate.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

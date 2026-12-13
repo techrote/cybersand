@@ -1,0 +1,479 @@
+{
+  "schema_version": 2,
+  "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+  "recorded_utc": "2026-12-11T22:28:05.424213+00:00",
+  "source_runtime": {
+    "source_commit": "3924c8b18847081c1d73a9b5cb988aec166ec1da",
+    "source_tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+    "native_source_commit": "a56a38638771ef5389eaaeb18f6543afd25d86a7",
+    "native_runtime_sha256": "608d4215a6e583b634845e7d4a9a8f817e03bf9a36381a5dd9c898e16c6d733a",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "scope": "Local resulting-source diagnostic qualification; no runtime promotion; published provenance untouched",
+    "toolchain": "GCC14.2.0 ld2.44; exact godot-cpp101ae38034304346a46ea9ea84ae156d3e860496; local Godot4.7.2",
+    "published_equivalent_commit": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+    "published_equivalent_tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+    "native_source_tree": "cdee98ee0e5c7fe7a0270cc988cdb5aa37f9d00e",
+    "local_reparent_commit": "b11398570170f013fb2e23c0b2ca97a6818ed23d",
+    "exact_tree_mapping": {
+      "tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+      "executed_local_source": "3924c8b18847081c1d73a9b5cb988aec166ec1da",
+      "local_reparent": "b11398570170f013fb2e23c0b2ca97a6818ed23d",
+      "verified_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed"
+    }
+  },
+  "native_harness_sha256": "5bdb7a7f919a55826a3647d04f7ba6a0bb07a42375f5de482b57ab7a12c6f2ee",
+  "original_native_function_sha256": "cb76c4e5e4ffc2feca7d2a52140fdf659b18d6351e0fabf1a70bb1839f67a88c",
+  "results": [
+    {
+      "case": "prepared_native_fast_lip",
+      "command": "timeout 180s godot --headless --path /dev/shm/cybersand009/water-native-project --script res://native_capacity_009.gd",
+      "status": "PASS",
+      "scope": "133 native assertions; exact recovered #929 capacity function; 120 native ticks, capacity32768, quantity1836000, launched4843, peak2238; cancellation and threshold/release controls",
+      "log_path": "/dev/shm/cybersand009/water-logs/native-capacity-3924c8b.log",
+      "log_sha256": "20e459d7d2561f349ca9b83bb7f10251ad81b2b45a680bfc30aa2a2733b6036c",
+      "source": {
+        "source_commit": "3924c8b18847081c1d73a9b5cb988aec166ec1da",
+        "source_tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+        "published_equal_tree_commit": "85cd549d4b88556256d9e82c604bebc602ae46ed"
+      }
+    },
+    {
+      "case": "ordinary_workbench_fast_lip_attempt1",
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_wave_fast_lip_workbench_apply.gd",
+      "status": "INCOMPLETE_EXIT137",
+      "scope": "Actual new-generation FastLip Apply32768/coast256/3rounds/throw512/budget1024; retainednonemptyWater and120ticks; visiblemetrics; killed duringPFreplacement, no final pass",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_wave_fast_lip_workbench_apply-3924c8b.log",
+      "log_sha256": "e97814975820cbc4cf8f9287f2c57fae3ed07734e619ab2b1393aade6686a786",
+      "source": {
+        "source_commit": "3924c8b18847081c1d73a9b5cb988aec166ec1da",
+        "source_tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+        "published_equal_tree_commit": "85cd549d4b88556256d9e82c604bebc602ae46ed"
+      }
+    },
+    {
+      "case": "ordinary_workbench_fast_lip_attempt2_exclusive",
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_wave_fast_lip_workbench_apply.gd",
+      "exit_code": 124,
+      "status": "FAIL_TEST_PRECONDITIONS",
+      "scope": "Native correctly refused retained evolved Wave overfill into PF; test wrongly expected successful conversion after nonempty120tickevolution. Follow-on RawWave assertion wronglyexpected4096 allocatedslots withballisticsdisabled. Both original log and refusalretained; corrected positive conversionordering plus explicitnegativeownershipcase in2afc750a7a4be6cddf4356785c26a5b8a7af9cf7, subsequently passed on7ea5978; this failure evidence remains unchanged.",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_wave_fast_lip_workbench_apply-exclusive-3924c8b.log",
+      "log_sha256": "2563af89d4622f3b594ccafc804b3789a7aa95c1431ddda3564f94358f4af127",
+      "source": {
+        "source_commit": "3924c8b18847081c1d73a9b5cb988aec166ec1da",
+        "source_tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+        "published_equal_tree_commit": "85cd549d4b88556256d9e82c604bebc602ae46ed"
+      }
+    },
+    {
+      "case": "test_wave_fast_lip_workbench_apply",
+      "source": {
+        "source_commit": "7ea5978353b33215273341e0afaedde7a5215bad",
+        "source_tree": "fc0f5874de709bc9057d542178fd55d620adb2d1",
+        "base_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "source_delta_commits": [
+          "8d214a8350508474afcae00ac0276298a7a17827",
+          "7ea5978353b33215273341e0afaedde7a5215bad"
+        ],
+        "native_inputs_changed": false
+      },
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_wave_fast_lip_workbench_apply.gd",
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_seconds": 8.504,
+      "scope": "Six paused nonempty solver/profile conversions retain14231040units and zero clipped cells; FastLip actual3/256/512/1024/32768; PF bulk inertia pour8 actual32768; Raw disabled pool0;120native ticks; explicit evolved-Wave-to-PF refusal retains generation/revision/tick/config/inventory; performance backend/lifecycle and stale-readback controls",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_wave_fast_lip_workbench_apply-7ea5978.log",
+      "log_sha256": "ac08c7685d98d09e016c1fca22e234443816e0b3990f6fed562d05cfe9f30e53"
+    },
+    {
+      "case": "test_water_dynamics_profiles",
+      "source": {
+        "source_commit": "7ea5978353b33215273341e0afaedde7a5215bad",
+        "source_tree": "fc0f5874de709bc9057d542178fd55d620adb2d1",
+        "base_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "source_delta_commits": [
+          "8d214a8350508474afcae00ac0276298a7a17827",
+          "7ea5978353b33215273341e0afaedde7a5215bad"
+        ],
+        "native_inputs_changed": false
+      },
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_water_dynamics_profiles.gd",
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_seconds": 11.096,
+      "scope": "Original twelve authored profile transitions pass without population changes; 24 native ticks each; actual native readback",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_water_dynamics_profiles-7ea5978.log",
+      "log_sha256": "638b2b77a782c0a6d304ff7603b915d16bb8ba23692e8ed9b2ce0146f4a123d6"
+    },
+    {
+      "case": "test_workbench_wave_spill",
+      "source": {
+        "source_commit": "7ea5978353b33215273341e0afaedde7a5215bad",
+        "source_tree": "fc0f5874de709bc9057d542178fd55d620adb2d1",
+        "base_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "source_delta_commits": [
+          "8d214a8350508474afcae00ac0276298a7a17827",
+          "7ea5978353b33215273341e0afaedde7a5215bad"
+        ],
+        "native_inputs_changed": false
+      },
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_workbench_wave_spill.gd",
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_seconds": 6.42,
+      "scope": "Original complete942checks pass, including exact native133capacity/cancel/threshold controls,120FastLip native ticks and real application Apply, ballistic, conservation/body-reaction coverage",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_workbench_wave_spill-7ea5978.log",
+      "log_sha256": "2173a2a04417da3cf34b66c9fd8104832bfb6016b1604048d059dc59c91fa0ee"
+    },
+    {
+      "case": "test_water_workbench_accessibility",
+      "source": {
+        "source_commit": "cb9868d4a2aae0afab69cccec943f1fdc881b31f",
+        "source_tree": "0ac3da19bf1d9584b725dc51a5f2f4c4f1f349d3",
+        "native_inputs_changed": false
+      },
+      "command": "godot --path /dev/shm/cybersand009/application/godot --rendering-method gl_compatibility --audio-driver Dummy --script res://tests/test_water_workbench_accessibility.gd -- --wb-evidence=/dev/shm/cybersand009/evidence/water/accessibility-cb9868d",
+      "environment": {
+        "display": "X11 via Xvfb1920x1080",
+        "render_device": "llvmpipe LLVM19.1.7 256bits",
+        "renderer": "OpenGL compatibility Mesa25.0.7",
+        "native_worker_request": 2
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 23.501,
+      "status": "PASS",
+      "checks": 33,
+      "scope": "Actual pointer and viewport bounds at1280x720 and960x640; both performance lines unclipped; ordinary three-actor fixture then coast-006 + existing Midge placement; no PixelBoats/PixelFlyers programme acceptance",
+      "log_path": "/dev/shm/cybersand009/evidence/water/accessibility-cb9868d/run.log",
+      "log_sha256": "9bf949d912b49687b40b1753c267ab8290a4a8436175010104fb7d6e2af42374",
+      "layout_report": {
+        "before": false,
+        "checks": 33,
+        "display": "X11",
+        "errors": [],
+        "failures": 0,
+        "godot": {
+          "build": "official",
+          "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+          "hex": 263938,
+          "major": 4,
+          "minor": 7,
+          "patch": 2,
+          "status": "stable",
+          "string": "4.7.2-stable (official)",
+          "timestamp": 0
+        },
+        "graphical": true,
+        "metrics": {
+          "water-coast-vehicle-collapsed": {
+            "actors": 1,
+            "generation": 5,
+            "performance": "[P: (20.0, 46.0), S: (1240.0, 39.0)]",
+            "performance_lines": 2,
+            "text": "FPS 36 · frame 20.83 ms · native-phased 0.0 Hz · tick 0.00 ms · worker step 0.14 ms · Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms · snapshot copy 0.01 ms · upload 3.56 ms · workers 2 requested / 2 capacity",
+            "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+            "visible_lines": 2,
+            "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+          },
+          "water-vehicle-collapsed": {
+            "actors": 3,
+            "generation": 3,
+            "performance": "[P: (20.0, 46.0), S: (1240.0, 39.0)]",
+            "performance_lines": 2,
+            "text": "FPS 53 · frame 16.67 ms · native-phased 0.0 Hz · tick 0.00 ms · worker step 0.15 ms · Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms · snapshot copy 0.03 ms · upload 0.55 ms · workers 2 requested / 2 capacity",
+            "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+            "visible_lines": 2,
+            "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+          },
+          "water-vehicle-compact": {
+            "actors": 3,
+            "generation": 3,
+            "performance": "[P: (20.0, 75.0), S: (920.0, 39.0)]",
+            "performance_lines": 2,
+            "text": "FPS 53 · frame 22.22 ms · native-phased 0.0 Hz · tick 0.00 ms · worker step 0.13 ms · Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms · snapshot copy 0.01 ms · upload 0.55 ms · workers 2 requested / 2 capacity",
+            "viewport": "[P: (0.0, 0.0), S: (960.0, 640.0)]",
+            "visible_lines": 2,
+            "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+          }
+        },
+        "process_id": 9,
+        "schema": 1,
+        "screenshots": [
+          "workspace-water-vehicle-collapsed.png",
+          "workspace-water-vehicle-compact.png",
+          "workspace-water-coast-vehicle-collapsed.png"
+        ]
+      },
+      "artifacts": [
+        {
+          "filename": "workspace-water-coast-vehicle-collapsed.png",
+          "sha256": "8aae20bfd9f17163f46cab8273b1a78c47ca9f8921bcd6a57068eb2f28055156"
+        },
+        {
+          "filename": "workspace-water-vehicle-collapsed.png",
+          "sha256": "9371badbeeadc726d8d9f98a1b8f2280621ca68e655b10373e652acdabb0d626"
+        },
+        {
+          "filename": "workspace-water-vehicle-compact.png",
+          "sha256": "ba7ef300efe433f778193a143e6c58a08252173d3d88bc0a0b14fe92b22db379"
+        }
+      ]
+    }
+  ],
+  "qualification_limit": "Linux diagnostic only, no Windows or physical-owner qualification, no committed-runtime promotion.",
+  "tested_source_checkpoints": [
+    {
+      "tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+      "executed_local_source": "3924c8b18847081c1d73a9b5cb988aec166ec1da",
+      "local_reparent": "b11398570170f013fb2e23c0b2ca97a6818ed23d",
+      "verified_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed"
+    },
+    {
+      "source_commit": "7ea5978353b33215273341e0afaedde7a5215bad",
+      "source_tree": "fc0f5874de709bc9057d542178fd55d620adb2d1",
+      "base_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+      "source_delta_commits": [
+        "8d214a8350508474afcae00ac0276298a7a17827",
+        "7ea5978353b33215273341e0afaedde7a5215bad"
+      ],
+      "native_inputs_changed": false
+    }
+  ],
+  "interpretation": "Every result names its executed source. source_runtime records the original import and common diagnostic runtime; later application revisions are not implied by that original commit.",
+  "selected_donors": [
+    {
+      "pr": 672,
+      "commit": "5c415245b6ccf45168a60f0afb5e3626618795b7",
+      "tree": "ecca857905825ce6c478952eb0a1ad3902569007",
+      "authenticated_git": true
+    },
+    {
+      "pr": 676,
+      "commit": "57de8e73f93f10e63761b7e8d2430ddafcb970cb",
+      "tree": "611db5ea8b651fab7ec9009c0486f38ac681c866",
+      "authenticated_git": true
+    },
+    {
+      "pr": 677,
+      "commit": "f83e959e5ff2a5d14d8543c2e32a8f5666b1317f",
+      "tree": "a35d3bbd3fdf826ea50346348cd07197b19f5cce",
+      "authenticated_git": true
+    },
+    {
+      "pr": 678,
+      "commit": "2beee34807b74a157eadce1adbbf12adab0c39bd",
+      "tree": "d588b4c55630ac0e1b15a686de800bb66779ac42",
+      "authenticated_git": true
+    },
+    {
+      "pr": 679,
+      "commit": "e0817d3fe5b83e69b8fd42b4f522788ac4c4c814",
+      "tree": "78ac5d52e4da5693193198ac9ee46113eaf39797",
+      "authenticated_git": true
+    },
+    {
+      "pr": 920,
+      "commit": "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d",
+      "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+      "authenticated_git": true
+    },
+    {
+      "pr": 922,
+      "commit": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+      "tree": "9bbcecd916194401354f71018fdb64ea80dc0d9f",
+      "authenticated_git": true
+    },
+    {
+      "pr": 929,
+      "commit": "260e8242b4af6c49f5a678cc7d5f627e80bc4751",
+      "tree": "9106043e11b907132ed6420e5e9bbc635ebb8e0f",
+      "authenticated_git": true
+    },
+    {
+      "pr": 947,
+      "commit": "54f5c6262127045820db8b59e403685b62487d77",
+      "tree": "e96584a529b63f262817a3e4c5c767041352e7e1",
+      "authenticated_git": true
+    }
+  ],
+  "additional_recovered_donor": {
+    "commit": "52e06d60946c938820e3a32f9a597193527d9338",
+    "tree": "a02cef2fe667cc922b3e4a463b1a6688a14d78bc",
+    "scope": "#929 prepared-native capacity/cancel/threshold and actual Workbench Apply fixtures"
+  },
+  "original_waterwall_population_coverage": [
+    {
+      "population": "original vertical owner Waterwall",
+      "historical_fixture": "setup-water-wall.json",
+      "historical_sha256": "925096d1e9984b855b5465309ef12869a47e29052e0cabd5a25788a051b77107",
+      "historical_reference": "docs/audits/2026-11-17-wave-waterwall-001.md",
+      "executed_here": false,
+      "disposition": "NOT RERUN; historical source reference retained, no physical acceptance claim"
+    },
+    {
+      "population": "original angled owner Waterwall",
+      "historical_fixture": null,
+      "executed_here": false,
+      "disposition": "NOT RERUN; exact owner fixture identity not newly authenticated in009; historical adverse observations remain outstanding"
+    },
+    {
+      "population": "original shallow-angle owner Waterwall",
+      "historical_fixture": null,
+      "executed_here": false,
+      "disposition": "NOT RERUN; exact owner fixture identity not newly authenticated in009; historical adverse observations remain outstanding"
+    }
+  ],
+  "native_wave_regression_population": [
+    {
+      "source": "native/tests/test_wave_flow.cpp",
+      "make_target": "wave-flow-test",
+      "registered_cases": 34,
+      "case_names": [
+        "disabled default and typed refusal",
+        "coherent Water edits refuse before zero-mass normalization",
+        "dam break conserves and spreads",
+        "worker counts are cell identical",
+        "waves propagate and interfere",
+        "quiet water sleeps and wakes",
+        "sealed passage equalises",
+        "bodies block water and receive contacts",
+        "other materials still interact",
+        "documented Water-owned chemistry is disabled",
+        "ledger population follows spreading",
+        "chunk capacity is an explicit outcome",
+        "tiny drops cross sleep and chunk boundaries",
+        "erasing support reactivates a dormant film",
+        "region pause freezes cells and reentry resumes",
+        "fixed-seed edits masks and seams conserve",
+        "physical identity names Wave and substeps",
+        "paused flux is retained and edits retire faces",
+        "region boundary flux freezes while source falls",
+        "C API construction and overfill are lossless",
+        "extreme legal overfill conserves and remains editable",
+        "coordinate extrema refuse before mutation",
+        "distant positive masks preserve Wave transport",
+        "distant negative masks preserve Wave transport",
+        "mask overlap at signed bounds preserves bodies",
+        "sparse mask bounds follow clear move and reconfigure",
+        "tall extreme column preserves head sign",
+        "disturbed water reaches exact rest",
+        "films level and rest",
+        "supported film uses an adhesion threshold",
+        "state hash binds retained momentum",
+        "prepared uint16 payload and quantity are lossless",
+        "slosh short ripples and shallow front",
+        "slosh admission identity and worker parity"
+      ],
+      "executed_here": true,
+      "status": "PASS34/34 on distinct M5 source",
+      "source_sha256": "4d980af234f37d082819fc56e66735338f4c13bd647efb093b2b9090d78973a1",
+      "executed_on_initial_foundation": false,
+      "resulting_source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+      "resulting_source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+      "receipt": "water-m5-receipt.json"
+    },
+    {
+      "source": "native/tests/test_wave_spill.cpp",
+      "make_target": "wave-spill-test",
+      "registered_cases": 47,
+      "case_names": [
+        "wave crosses a floating Oil blanket",
+        "mobile Oil only rises into accessible headroom",
+        "warm Oil surface move carries its tuple across chunks",
+        "thick Oil brush spreads on Water",
+        "floating Oil preserves paused face momentum",
+        "buried Oil surfaces and disturbed tank settles",
+        "Oil exchange preserves partial overfull and paused cells",
+        "Oil exchange moves Water only once per tick",
+        "Oil lid pressure respects walls and masks",
+        "dry Oil keeps its cellular spread",
+        "deep draw limits opposing pool faces",
+        "floor gain requires real level terrain and conserves both shares",
+        "crest Apply adopts the replacement flight law",
+        "sheet starts with zero ordinary gain",
+        "sheet releases deep rows and keeps crest spray",
+        "full face covers dry and falling receivers",
+        "full face curtain head is independent of slots",
+        "full face respects paused receivers and maximal overfill",
+        "full face shares slots across tall walls",
+        "sheet and coyote budget each side of a ridge",
+        "coyote flight pauses expires and leaves jets alone",
+        "spill is off by default and admission is typed",
+        "disabled spill reproduces the base law",
+        "disabled spill preserves Wave identity",
+        "cleared World matches a fresh World",
+        "paused floor is solid to spill",
+        "parcels are not born in paused cores",
+        "full parcel pool is counted and clamped",
+        "diagonal one-cell wall holds",
+        "wet and dry corners stop ballistic Water",
+        "automatic spill bounds parcel coordinates",
+        "blobs and stream share conserve and are deterministic",
+        "body push scales with water amount",
+        "generic Ballistic Water runs under Wave",
+        "face release without spill conserves",
+        "stream draw keeps the throw and conserves",
+        "stream draw zero is the earlier spill World",
+        "exposed reservoir collapses and conserves",
+        "worker counts and repeats are identical",
+        "waterfall lands fills and rejoins",
+        "sealed reservoir is untouched",
+        "contained pool still waves and rests",
+        "capacity and budget are explicit outcomes",
+        "overfilled cells never wrap or overfill parcels",
+        "thin walls and masks stop spill",
+        "paused region does not spill",
+        "thin film is not thrown"
+      ],
+      "executed_here": true,
+      "status": "FAIL2/47 on distinct M5 source;45 passed; pinned base-law and earlier-spill identity failures retained",
+      "source_sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb",
+      "executed_on_initial_foundation": false,
+      "resulting_source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+      "resulting_source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+      "receipt": "water-m5-receipt.json"
+    }
+  ],
+  "retained_apparatus": [
+    "native/bench/wave_waterwall.cpp",
+    "godot/tests/workbench_waterwall_capture.gd",
+    "godot/tests/workbench_waterwall_crest_probe.gd",
+    "native/bench/data/pf_renaissance/water-silly-canvas.txt",
+    "native/bench/data/pf_renaissance/water-silly-adv-canvas.txt",
+    "native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt"
+  ],
+  "scope_limits": [
+    "Original vertical, angled and shallow-angle owner Waterwall population not rerun.",
+    "No Windows evaluator produced by Water specialist.",
+    "No FPS/frametime performance acceptance or physical-machine qualification.",
+    "All eleven original Water Dynamics profiles retained; original twelve-transition headless population runs lip-006, not all eleven environments. Graphical accessibility additionally loads coast-006, paused.",
+    "No PressureFlow numerical change, gas allocator redesign, new capacity increase, global default promotion or runtime promotion.",
+    "Native selected-input build was diagnostic GCC14.2/ld2.44, not production toolchain qualification."
+  ],
+  "retained_failures": [
+    "Owner-deferred PressureFlow spiking and persistent oscillation.",
+    "Owner-deferred connected-column instability and fast PressureFlow gas instability.",
+    "Owner-deferred sensitivity to sealed and evacuated atmospheres.",
+    "Owner-deferred Sand/Water compartment exhaustion under C2048.",
+    "Historical angled and shallow-angle Waterwall adverse observations.",
+    "009 first full Workbench attempt killed exit137 under resource pressure; no functional pass attributed.",
+    "009 second full Workbench attempt outer timeout124 after wrongly expecting evolved overfilled Wave to convert to PF; original refusal log retained. Positive representable conversions and negative ownership refusal subsequently passed without changing native admission.",
+    "M5 native spill control: disabled spill reproduces the base law fails pinned identity atscene0/substeps1/workers1.",
+    "M5 native spill control: stream draw zero is the earlier spill World fails pinned identity atballistic0/share0. Same first failing values reproduce on85cd and M5; inherited foundation physical-hash pin divergence, not owner-deferred PF; root cause remains unresolved."
+  ],
+  "m5_preservation_supplement": {
+    "receipt": "water-m5-receipt.json",
+    "source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+    "source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+    "native_runtime_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+    "interface_status": "PASS all four suites",
+    "native_flow": {
+      "passed": 34,
+      "failed": 0
+    },
+    "native_spill": {
+      "passed": 45,
+      "failed": 2
+    },
+    "bounded_pin_comparison": "Two original failures reproduce identically on85cd and M5 at first failing inputs; physical-hash-only mismatch while observed state/content match. Details inwater-m5-receipt.json."
+  }
+}

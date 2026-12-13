@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.material-closure.documentation-execution-custody-review.v1",
+  "run_id": 47061100306,
+  "job_id": 144096515447,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/47061100306",
+  "job_url": "https://github.com/techrote/cybersand/actions/runs/47061100306/job/144096515447",
+  "overall_job_conclusion": "success",
+  "tested_source_commit": "e69df9a373305db83be0e7bc61b736664d798b9e",
+  "execution_scope": "GitHub synthetic PR merge checkout, not a relabelled direct-head execution",
+  "principal_source_parent": "bc6d54d53ad0aac84703a9832010fd785217addc",
+  "main_parent": "7b991938a2b66e3d82e062873eac654eada02282",
+  "companion_source": "6a58311982941b75f46e22109a0829e5acb83c7e",
+  "decoded_original_job_log_sha256": "481c1d1320ca002a90cf85963590cd90a3ccd56bf441b31b6ccf6bb49ec3223b",
+  "decoded_original_job_log_bytes": 418990,
+  "checkout_log_lines": [
+    "2026-12-03T07:49:29.0779564Z HEAD is now at 6a58311 Pin published source milestone in companion workspace",
+    "2026-12-03T07:50:31.9428367Z HEAD is now at e69df9a37 Merge bc6d54d53ad0aac84703a9832010fd785217addc into 7b991938a2b66e3d82e062873eac654eada02282"
+  ],
+  "documentation": {
+    "documents": 242,
+    "canonical_claims": 403,
+    "status": "passed"
+  },
+  "retained_runtime_provenance_step": "skipped",
+  "exact_principal_source_result_transferred": false,
+  "runtime_publication_qualified": false,
+  "physical_owner_acceptance": false,
+  "limitation": "Final exact-head source job remains required; this receipt preserves the actual preliminary PR-merge execution identity.",
+  "compressed_decoded_log": {
+    "file": "docs-47061100306-job144096515447.log.gz",
+    "bytes": 78058,
+    "sha256": "205b5341107e3c7e4409c979b75a8a894da0caf23af659a3fdc5e2d7569c22c0",
+    "decompressed_identity": "exact UTF-8 bytes returned by GitHub connector job log decoder; not a hash of the provider redirect transport"
+  }
+}

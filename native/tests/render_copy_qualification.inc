@@ -346,6 +346,121 @@ void subsequent_simulation(Counts& count) {
         }
     }
 }
+
+// Additional owner-lifetime controls for the resident-Empty bulk projection.
+// The original five populations above remain unchanged.
+void resident_empty_lifetimes(Counts& count) {
+    for (const auto backend : {cybersand::SimulationBackend::SerialInPlace,
+                               cybersand::SimulationBackend::PhasedInPlace}) {
+        for (const auto chunk_size : {16, 128}) {
+            WorldConfig config;
+            config.backend = backend;
+            config.chunk_size = chunk_size;
+            config.activity_block_size = std::min(chunk_size, 32);
+            config.scheduling_core_size = chunk_size;
+            config.worker_threads = backend == cybersand::SimulationBackend::SerialInPlace ? 1U : 4U;
+            config.parallel_job_threshold = 1;
+            World world(config);
+            world.reserve_region({-2 * chunk_size, -2 * chunk_size,
+                                  4 * chunk_size, 4 * chunk_size});
+            const std::vector<Case> regions{
+                {{-chunk_size - 3, -chunk_size + 2, 3 * chunk_size + 5, 2 * chunk_size - 4}, 7},
+                {{-4 * chunk_size, -1, 6 * chunk_size + 1, 3}, 11}};
+            compare_batch(world, regions, count);
+            // These nonzero Empty registers and temperature must still project
+            // to zero without being changed or mistaken for nonempty authority.
+            set_and_verify(world, -1, -1, Material::Empty, 255, 255, count);
+            world.set_temperature(-1, -1, 1700);
+            compare_batch(world, regions, count);
+            world.set(-1, -1, Material::Wall);
+            compare_batch(world, regions, count);
+            world.set(-1, -1, Material::Empty);
+            compare_batch(world, regions, count);
+            // The successful tick crosses a storage boundary and merges the
+            // deferred source/destination nonempty effects before observation.
+            world.set(2, -1, Material::Sand);
+            (void)world.tick();
+            count.check(!world.has_failed() && !world.is_tick_in_progress() &&
+                        world.stored_material(2, 0) == Material::Sand,
+                        "Empty-count boundary movement fixture failed");
+            compare_batch(world, regions, count);
+            world.set(2, 0, Material::Empty);
+            compare_batch(world, regions, count);
+            const auto saved = world.save_physical_state();
+            auto restored = World::restore_physical_state(config, saved);
+            compare_batch(*restored, regions, count);
+            world.clear();
+            world.reserve_region({-chunk_size, -chunk_size, 2 * chunk_size, 2 * chunk_size});
+            compare_batch(world, regions, count);
+        }
+    }
+}
+
+void failed_world_literal_projection(Counts& count) {
+    for (const auto workers : {1U, 4U}) {
+        WorldConfig config;
+        config.worker_threads = workers;
+        config.parallel_job_threshold = 1;
+        config.initial_chunk_reserve = 1;
+        config.maximum_chunk_count = 1;
+        World world(config);
+        world.set(80, 20, Material::Sand);
+        world.set(10, 127, Material::Sand);
+        bool threw = false;
+        try { (void)world.tick(); } catch (const std::runtime_error&) { threw = true; }
+        count.check(threw && world.has_failed() && world.completed_tick_index() == 0 &&
+                    world.stored_material(80, 21) == Material::Sand,
+                    "Failed-tick copy fixture lost its partial earlier phase");
+        const auto before = world.state_hash(), content = world.content_hash();
+        const auto dirty = world.dirty_chunk_count();
+        const Case fixture{{-3, -2, 134, 133}, 9};
+        GuardedBuffer expected(fixture), actual(fixture);
+        render_copy_reference::copy(world, fixture.region, expected.payload(), expected.stride);
+        world.copy_render_cells(fixture.region, actual.payload(), actual.stride);
+        count.check(expected.bytes == actual.bytes,
+                    "Failed-World diagnostic render differs from literal stored cells");
+        expected.verify_guards(fixture, count);
+        actual.verify_guards(fixture, count);
+        count.check(before == world.state_hash() && content == world.content_hash() &&
+                    dirty == world.dirty_chunk_count() && world.has_failed(),
+                    "Failed-World render changed retained diagnostic authority");
+        ++count.regions;
+        count.compared_bytes += static_cast<std::uint64_t>(fixture.region.width) *
+                                static_cast<std::uint64_t>(fixture.region.height) * 2U;
+    }
+}
+
+void empty_chunk_ballistic_overlay(Counts& count) {
+    WorldConfig config;
+    config.ballistic_water.enabled = true;
+    World world(config);
+    world.reserve_region({128, -256, 128, 128});
+    constexpr auto q = cybersand::BallisticWaterConfig::kQ;
+    const auto launched = world.inject_ballistic_water(140 * q + q / 2,
+        -150 * q + q / 2, 0, 0, 255);
+    count.check(launched.outcome == cybersand::BallisticLaunchOutcome::Launched &&
+                world.stored_material(140, -150) == Material::Empty,
+                "Empty resident chunk parcel fixture failed");
+    const StateReceipt before(world);
+    const Case fixture{{128, -256, 128, 128}, 7};
+    GuardedBuffer actual(fixture);
+    world.copy_render_cells(fixture.region, actual.payload(), actual.stride);
+    actual.verify_guards(fixture, count);
+    const auto water = static_cast<std::uint8_t>(Material::Water);
+    const auto state = cybersand::project_visual_state(Material::Water, 255, 0,
+                                                       config.water_experiment_policy);
+    for (std::size_t y = 0; y < 128; ++y) for (std::size_t x = 0; x < 128; ++x) {
+        const auto at = GuardedBuffer::prefix + y * actual.stride + x * 2U;
+        const bool parcel = x == 12U && y == 106U;
+        count.check(actual.bytes[at] == (parcel ? water : 0U) &&
+                    actual.bytes[at + 1U] == (parcel ? state : 0U),
+                    "Bulk Empty fill erased or displaced the final ballistic overlay");
+    }
+    before.verify(world, count);
+    ++count.regions;
+    count.compared_bytes += 128U * 128U * 2U;
+}
+
 }  // namespace render_copy_qualification
 
 void test_render_copy_production_qualification() {
@@ -357,6 +472,9 @@ void test_render_copy_production_qualification() {
         randomized_worlds(count);
         endpoints_and_refusals(count);
         subsequent_simulation(count);
+        resident_empty_lifetimes(count);
+        failed_world_literal_projection(count);
+        empty_chunk_ballistic_overlay(count);
     } catch (...) {
         std::cerr << "RENDER_COPY_QUALIFICATION {\"assertions\":" << count.assertions
                   << ",\"regions\":" << count.regions << ",\"failures\":1}\n";

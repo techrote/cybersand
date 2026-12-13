@@ -1,0 +1,187 @@
+{
+  "archives": {
+    "application": {
+      "archive_bytes": 41806179,
+      "archive_sha256": "51188a2b086bb7454d6991c05cea1e163c2ba1ee99bfd461c4a8a54f885153c9",
+      "artifact_id": 15709856133,
+      "artifact_name": "megaflora-performance-001-windows-application-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part001",
+          "sha256": "31c3db5db1db6463671563e8b4f7e703f6e89c27ba1bc80fdc543e8847b11a14"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part002",
+          "sha256": "d90e5f373ffb61db6a9b8ca26f7eb6ced0f68506ba748ff11d0d71148acf990b"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part003",
+          "sha256": "8ee9e4cf0698c164c9fa37f2d20c34bb9011b8948a387d431e33abe47ef82668"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part004",
+          "sha256": "536795811dee32db384fa56e7d57ed1d92eb9d8717823b5f27a9bc0a38bec054"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part005",
+          "sha256": "63279566e86dfc36e1ae106de278428b059c04723f2065170857ba7f44baaba2"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part006",
+          "sha256": "104fb6a3aa41a4ba66fdde05ab21e2971f606c7658ad43814d2e5467980ed470"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part007",
+          "sha256": "42f677ba30500c9b044af030598285698b03e0aab72a422b285b9a8ba01604b5"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part008",
+          "sha256": "438df56914115c49bacadaaf4b0e07cc5eb2ea78d559a372d2745520092f9ff1"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part009",
+          "sha256": "5c1e765278a1e8ffa6b262d9a749f10526263ef90a5a9cef4130cda4898e0c3c"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part010",
+          "sha256": "390880ebd3de865a519f857901dbf02b5981e84887dbea0d842590fe42ce690b"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part011",
+          "sha256": "4c4b6738be95268fcef9c3bf2e74a06ba1a622a6798de495ff880b62ba9f8645"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part012",
+          "sha256": "7daeba7da8a8455c9d0d35337b0a5433c209d488cdba80df7747c9b5ec2badda"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part013",
+          "sha256": "88c6e92414a291798f79f0b4408038605c787baa80c108cf3dfa4f439eb275a5"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part014",
+          "sha256": "dbf4ae52da6ea72a36bce3eb3e67baaa26b5ea938ca731dcd818bee74bde9f35"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part015",
+          "sha256": "3dd11f555e6be736b6c3843e55dc073e868e2d0ab03d1127150a398b9658a626"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part016",
+          "sha256": "8c0e78300a1cccda7c5a4e399a917bec1efe3d012802b11d349db8c9a87a4def"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part017",
+          "sha256": "96fad89683ea9b538892caa87e279c741da709a088ddb3bc1a2ca0ca7f957eac"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part018",
+          "sha256": "a42e0a2e6df60c02839df91e84f930115a995cb34bdd64cb714b41fdc2285751"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-application-artifact.zip.part019",
+          "sha256": "2f4ff2072e7681a458050a7f5261aa0e302c5411b38d9d19d3871864b9aa3ca1"
+        },
+        {
+          "bytes": 1960291,
+          "path": "original-application-artifact.zip.part020",
+          "sha256": "432c385175a5ca18a53f551134ca4530cfda7d11c437570dd21920c9300716cb"
+        }
+      ]
+    },
+    "legacy": {
+      "archive_bytes": 9633055,
+      "archive_sha256": "9d6cd92bb80800638e7e6128bda67db3f7b7f80fa25a6cb019703ed8c9e4b297",
+      "artifact_id": 15701445683,
+      "artifact_name": "megaflora-performance-001-windows-legacy-botanical-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-legacy-artifact.zip.part001",
+          "sha256": "10820ed2bef6491704f64ab2c64ae6ab32d115343a4f4baa9c4bc8420aab1a35"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-legacy-artifact.zip.part002",
+          "sha256": "9d788b58fcd0be864849427c2620426f969a1fff1f60736493d907e23f953c73"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-legacy-artifact.zip.part003",
+          "sha256": "3b8e95844acb4f21ef1c066959c3551b0d3c92d63819a71ddba2e18c4eb12a8d"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-legacy-artifact.zip.part004",
+          "sha256": "bd4822ee3401c5f516581d46a7fa65e68969ecbba55fd336c2dc832fcf52aed4"
+        },
+        {
+          "bytes": 1244447,
+          "path": "original-legacy-artifact.zip.part005",
+          "sha256": "4a07fbfac147ffeb5edebd1a7c5eab441f379636f4b8a87b7f3f57a491fd66c6"
+        }
+      ]
+    },
+    "runtime": {
+      "archive_bytes": 11431491,
+      "archive_sha256": "df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+      "artifact_id": 15698704683,
+      "artifact_name": "megaflora-performance-001-windows-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-runtime-artifact.zip.part001",
+          "sha256": "03028fdb5535ea9507f1bb28a79b9027478393894b6ca25d3f983bf702e761ec"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-runtime-artifact.zip.part002",
+          "sha256": "a34138629dc30d0c6972c28e713eccfee3885ec499d567b57d1fddfd62fad3ed"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-runtime-artifact.zip.part003",
+          "sha256": "9fe013a1da7c17d70c6cacf936ab060e4841c6e59f5e59829aa06baf2e4e03e9"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-runtime-artifact.zip.part004",
+          "sha256": "b8e1da2871e7cce4cdcf06a2f1a8854b76d10e917ebbfe47a68589f3a7a20b11"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-runtime-artifact.zip.part005",
+          "sha256": "9a146c1062ffa122bfbbc3f4f80296458f236633ac00060d56b337fa9ce23bb7"
+        },
+        {
+          "bytes": 945731,
+          "path": "original-runtime-artifact.zip.part006",
+          "sha256": "c0b99a386765abe480d61ead0f7c8145984b2fb2bf1c19d87030a871ae03946e"
+        }
+      ]
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "material-closure-003-original-desktop-zip-parts/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

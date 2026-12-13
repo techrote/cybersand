@@ -1,0 +1,14 @@
+; Minimal reproduction project. Install the pinned Rapier2D addon in addons/.
+; No CyberSand native extension, autoload, adapter, scene, or gameplay is used.
+config_version=5
+
+[application]
+config/name="Rapier flight diagnostic reproduction"
+config/features=PackedStringArray("4.7")
+
+[physics]
+2d/physics_engine="Rapier2D"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

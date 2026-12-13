@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-11",
+  "purpose": "Additive 007 documentation-development questions; original frozen and challenge populations remain unchanged. No runtime, hardware or admission claim follows from retrieval rank.",
+  "questions": [
+    {
+      "id": "PP00701",
+      "query": "Which CyberSand performance-purge evaluator is selected, and does passing CI let PR 966 merge?",
+      "canonical": [
+        "operations/performance-purge-007.md",
+        "reference/status-and-roadmap.md"
+      ],
+      "facts": [
+        "311da0ce is now the selected experimental standalone after its focused owner, original pause/Step and four public Water cells passed; sealed C2/Kit004/8eed comparisons remain.",
+        "Accepted main 05e804 remains the user-facing performance reference; eight original controls on 8eed are retained predecessor evidence, not new execution on 311.",
+        "Merge authorization is expressly withheld; Draft/HOLD and physical-owner acceptance remain even after focused and ordinary portable passes."
+      ],
+      "sources": [
+        "operations/performance-purge-007.md",
+        "reference/status-and-roadmap.md"
+      ]
+    },
+    {
+      "id": "PP00702",
+      "query": "Why does entering ordinary Water Feel from PressureFlow Workbench need a constructor and owner handoff correction?",
+      "canonical": [
+        "operations/performance-purge-007.md",
+        "operations/workbench-water-lab.md",
+        "architecture/data-ownership-and-lifetimes.md"
+      ],
+      "facts": [
+        "Inherited PF-only construction options can be incompatible with the selected destination family; the candidate normalizes those options before constructing, preserving compatible PF values.",
+        "Invalid input retains the previous World. Legacy Workbench native ownership is retired only after successful installation; full physical-state import is unchanged.",
+        "Main preserves the old actor graph until the matching request/applied/new-generation disposition. The selected experimental successor passed bounded hosted owner and public Water controls; broader qualification and physical acceptance remain separate."
+      ],
+      "sources": [
+        "../godot/native_extension/cyber_demo_bridge.hpp",
+        "../godot/native_extension/cyber_native_cell_world.cpp",
+        "../godot/scripts/main.gd",
+        "../godot/scripts/simulation_worker.gd"
+      ]
+    },
+    {
+      "id": "PP00703",
+      "query": "After leaving Workbench, does exposing the Water pause acknowledgement complete Step early?",
+      "canonical": [
+        "architecture/simulation-tick-and-threading.md",
+        "reference/interfaces-and-message-contracts.md",
+        "operations/performance-purge-007.md"
+      ],
+      "facts": [
+        "The same existing pause acknowledgement scalar moves into common Water/Workbench lab context; its owner writers and Step semantics remain unchanged.",
+        "The generic writer still requires a paused turn with no native tick. The public toggle submits frame state synchronously before the caller reads the new request serial.",
+        "The prior four Water observations omitted the field and did not separately record the request. The corrected actual owner control records request 4→5 and ACK 5 while paused; earlier failures remain retained."
+      ],
+      "sources": [
+        "../godot/scripts/simulation_worker.gd",
+        "../godot/scripts/shared_workbench.gd",
+        "operations/performance-purge-007.md"
+      ]
+    },
+    {
+      "id": "PP00704",
+      "query": "Can a source-matched Water portable use a genuine new native DLL while the repository checker rejects the committed B provenance?",
+      "canonical": [
+        "operations/performance-purge-007.md",
+        "operations/current-and-historical-validation.md"
+      ],
+      "facts": [
+        "The separate experimental overlay identifies compiled source 7e7eb82 and DLL 275aaca6; original 153-definition/full 163-input custody qualifies that identity.",
+        "Committed B pointer/provenance remain original B records, so their unmodified current-source checker can fail after the native changes.",
+        "Retain that failure separately; candidate identity, actual execution and accepted runtime publication are distinct. Historical hashes must not be rewritten."
+      ],
+      "sources": [
+        "operations/performance-purge-007.md",
+        "../tools/ci/check_repository.py",
+        "../tools/rapier_production/runtime_publication.py"
+      ]
+    },
+    {
+      "id": "PP00705",
+      "query": "Does choosing the literal profile remove C2 copy changes and the Water successor source fixes?",
+      "canonical": [
+        "operations/performance-purge-007.md",
+        "reference/interfaces-and-message-contracts.md"
+      ],
+      "facts": [
+        "Literal restores only its documented optional rendering, seed-scan and padded-copy paths.",
+        "Both profiles keep the source-specific C2 copy changes and any installed Water constructor/owner/pause fixes.",
+        "Use separately authenticated source products such as cb372/C2/8eed for source-reversion comparisons; the public step return and detached snapshot semantics remain unchanged."
+      ],
+      "sources": [
+        "operations/performance-purge-007.md",
+        "../godot/scripts/physical_usable_runtime.gd",
+        "../godot/scripts/usable_runtime.gd"
+      ]
+    },
+    {
+      "id": "PP00706",
+      "query": "Do software renderer timings or the 006B worker-participation explanation settle physical gameplay acceptance?",
+      "canonical": [
+        "operations/performance-purge-007.md"
+      ],
+      "facts": [
+        "No WARP or llvmpipe result establishes TITAN RTX gameplay performance or justifies permanent graphical feature rejection by itself.",
+        "The ten 006B participation differences across seven widths remain recorded and unresolved for admission; scheduling-dependent counter semantics do not expand earlier scientific approval.",
+        "Eleven unticketed Step observations, original Mature failure and physical owner acceptance remain separate limits."
+      ],
+      "sources": [
+        "operations/performance-purge-007.md"
+      ]
+    }
+  ]
+}

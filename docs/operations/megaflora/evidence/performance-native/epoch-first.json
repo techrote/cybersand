@@ -1,0 +1,38 @@
+{
+  "schema": "megaflora-performance-native-epoch/v1",
+  "date": "2026-12-02",
+  "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "control_world_sha256": "72c02ca9174392daca812b4f521ae73fbaaac21d228fdea6bbbbc7589e24896b",
+  "candidate_world_sha256": "919591b3243a245f3d4c136aaaaec633a5fddb8324dd2fa2809d7282ab166e5a",
+  "fixture_sha256": "f2875c32d082fcbaac9cb55a4644791afa90539512461491eab1fbaf3b0d1eae",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-pthread",
+    "-Inative/include",
+    "-Inative/src"
+  ],
+  "candidate_only_define": "CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "control_executable_sha256": "2b8baffc9f6ba290dcb085e566ac591198da1c0758e4dfa80a1c5bfdc22f7c35",
+  "candidate_executable_sha256": "d18ba9b8a59e91b1446f38dedb12fd36af718aa1ac2dbd67e2afa75900585c03",
+  "both_complete_output_sha256": "626ba12797499327efb9442b002b151ead3065ae090dc9f4273413c1f79f6626",
+  "full_output_byte_equality": true,
+  "check_count_per_binary": 15924,
+  "checkpoint_rows": 220,
+  "row_stream_sha256": "747459a3440590cad5c25ed09fa352643281058b499707ceffc16e97f133f81d",
+  "tick_trajectories": 11,
+  "ticks_per_trajectory": 1024,
+  "physical_and_state_hashes_observed_every_tick": true,
+  "supported_restore_and_reserialization_byte_equality": true,
+  "families": [
+    "quiet",
+    "flora",
+    "freemass",
+    "pressure",
+    "wave",
+    "serial"
+  ],
+  "note": "Development correctness evidence only. Compile-time certificate oracle intentionally scans every chunk on wrap; these timings are not production performance evidence. Wave physical-state serialization remains unsupported."
+}

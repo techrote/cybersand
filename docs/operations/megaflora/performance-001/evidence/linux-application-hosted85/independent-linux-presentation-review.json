@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "source": "85fcad8363c90688d9049eb90000575bf8e6ecbc",
+  "native_sha256": "c1027f1ab73189fa44cfd1b9df0db157f512a87550c0ce700fe6cdce2fbc8c28",
+  "all_198_material_slots_original_actual_pixel_receipt": true,
+  "atlas_sha256": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12",
+  "execution_repeated": false,
+  "physical_owner_acceptance": false
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Actual corrected-source original Water access control; not complete package admission",
+  "application_source": "9fb1eabbec7e0c1a6a5bae5e99bbb1c3654647f4",
+  "application_tree": "677b68b45a68b195ad91c2d3c2802261f214ebda",
+  "runtime_source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+  "runtime_manifest_sha256": "533179c29d3cbdb24a8e49f3a446064f35877ff63bb065b0cd7c149b92e97a47",
+  "compiled_input_count": 299,
+  "all_compiled_and_definition_inputs_equal": true,
+  "native_and_backend": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "f5b48c64f5c4758446f6a588281ccca5436142f5b484e78ae52a7e542783753a",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "engine": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "editor_import_run": false
+}

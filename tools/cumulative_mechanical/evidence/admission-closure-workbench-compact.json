@@ -1,0 +1,590 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "date_utc": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "scope": "Causal corrections and independently executed Linux application checkpoint; subsequent source, hosted Windows, final archive and physical owner acceptance remain separate.",
+  "accepted_production_admission": false,
+  "physical_owner_acceptance": false,
+  "independent_final_windows_archive_execution": false,
+  "original_campaign": {
+    "run_id": 47269697940,
+    "attempt": 1,
+    "source": "289a9da23663783ce0017e4fc0a414ce17b17867",
+    "complete_jobs": 103,
+    "conclusions": {
+      "success": 41,
+      "skipped": 3,
+      "failure": 59
+    },
+    "linux_regression_jobs_failed": 43,
+    "linux_cache_only_jobs": 33,
+    "linux_concrete_fixture_and_cache_jobs": 10,
+    "windows_regression_jobs_failed": 14,
+    "aggregate_failures": [
+      {
+        "job_id": 144846736296,
+        "name": "full-godot / linux x86_64",
+        "original_conclusion": "failure",
+        "classification": "Correct downstream custody and coverage refusal after required original shard failure",
+        "causal_receipt": "2026-12-04T05:37:22.0412472Z GODOT_ARTIFACT_CUSTODY FAIL: CustodyError: Latest execution not successful: full-godot / linux regression shard 0 (status=completed, conclusion=failure)",
+        "log_sha256": "60f1c3407459aaa16583418dbd48f64545c334130e8c88b3628323587453fe22"
+      },
+      {
+        "job_id": 144848838556,
+        "name": "full-godot / windows sharded execution coverage",
+        "original_conclusion": "failure",
+        "classification": "Correct downstream custody and coverage refusal after required original shard failure",
+        "causal_receipt": "2026-12-04T05:42:47.2080759Z GODOT_ARTIFACT_CUSTODY FAIL: CustodyError: Latest execution not successful: full-godot / windows regression shard 0 (status=completed, conclusion=failure)",
+        "log_sha256": "34beab9144d33e4329c451d85902616de253634974c3b8b17b331bade72bd39a"
+      }
+    ],
+    "failure_register_sha256": "6971f62fb9b6ce40bdb9b3f81c0af335c0206de9b688db8a4b6658726d8fac9f"
+  },
+  "corrections": [
+    {
+      "commit": "84bdac7be452ece1978c70a68cc936465b64c294",
+      "boundary": "Cold shader diagnostic custody",
+      "change": "Seal a deliberate single-shader overlay before launch with separate provenance; preserve inventory and original60/600s limits.",
+      "qualification": "Three custody controls; actual hosted47303881673 attempt1 executed both arms. Old2a76 application only; no demonstrated shader-only first-draw improvement."
+    },
+    {
+      "commit": "9fad996cec1b8b9dbb9b1ff78c74cc781efd4688",
+      "boundary": "Windows restart PID custody",
+      "change": "Retain console process and job containment; identify one direct exact-image engine child through independent Win32 process identity.",
+      "qualification": "Six adversarial observer controls;116 runner tests passed and1 prior skip. Fresh Linux graphical restart pairs pass; actual Windows replay still mandatory."
+    },
+    {
+      "commit": "9a2faa8172fcae8a0e61cd56e7b3fbd091cc0046",
+      "boundary": "Canvas identity during status publication",
+      "change": "Reserve theme-aware two-line status height to avoid a21px canvas shift on status wrapping.",
+      "qualification": "Original full graphical Water/native213 checks pass on baseline and fresh strict runtime. Original five framebuffer and pixel predicates retained."
+    },
+    {
+      "commit": "b700555391e79ebb864ca0fb2b92ca19f4796f5c",
+      "boundary": "Retained fixture ownership",
+      "change": "Check actual toolbar ancestor, exact native palette IDs/names and existing Workbench scaling lease; treat absent optional audit directory as empty.",
+      "qualification": "Paint64/0, Art82/0, graphical Lab mount88/0. Earlier full Lab Validate timeouts remain retained, not a full Lab pass."
+    },
+    {
+      "commit": "7ded9b2672f1d697818bb78fc45c25bf0082faa4",
+      "boundary": "Batch capture and shader-preview scheduling",
+      "change": "Render full previews after native capture/source owners retire; preserve native ID interim images and existing stale-owner guards.",
+      "qualification": "Graphical166/0, all4 then16 tiles complete and20 shader previews; lifecycle68/0. Original15s capture and90s owner limits unchanged."
+    },
+    {
+      "commit": "045cdd74",
+      "boundary": "Portable Lab availability",
+      "change": "Remove false automatic toolchain promise; show source-checkout requirement when tools are absent.",
+      "qualification": "Godot-only staging8/0, natural0:198 native slots, explicit refusal before subprocess launch, one actual existing-material native experiment tick. Not a sealed evaluator; two observer apparatus errors retained."
+    }
+  ],
+  "strict_native_checkpoint": {
+    "candidate_source": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+    "candidate_tree": "48f4efb8a9b3db16d3bec7ba667ee6506fc7630f",
+    "manifest_sha256": "f8a05f6f2c7a26f2566db42305034a7904a24a92e6739ba0d6b2976b96c42abd",
+    "source_inputs_match": true,
+    "runtime_sha256": "ce3294947ae97ef1ed35ca78977f2cfad347bb8df8117f696d278bc73adfd1b5",
+    "runtime_size": 6557000,
+    "accepted_runtime_publication": false,
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "native_source": "efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3",
+    "native_tree": "79d99762f2e4a23d6fe0b3be70fbc887e562e82b",
+    "source_input_count": 150,
+    "build_input_count": 6,
+    "toolchain": {
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+      "platform": "linux",
+      "scons": "4.10.1",
+      "toolchain_drift": false,
+      "windows_toolchain_archive_sha256": null
+    }
+  },
+  "executions": [
+    {
+      "name": "test_material_lab_ui",
+      "status": "failed",
+      "seconds": 116.114,
+      "returncode": 1,
+      "natural_completion": true,
+      "diagnostic_error": true,
+      "restart_error": null,
+      "pid": 11,
+      "log_sha256": "8a048960f8fb37a233e58b2fcc3cc52c3ac00401f86885ec6cde10aca4e8c943",
+      "receipt": "focused-ui-corrected/focused-results.json",
+      "receipt_sha256": "5b2ae824c67fc6d3d22a7624fc9a8daf7b65057ee57987f37056f01324946c3e",
+      "checkpoint": null,
+      "scope": "Earlier focused working-tree control; not final source-bound qualification"
+    },
+    {
+      "name": "test_art_local_close",
+      "status": "passed",
+      "seconds": 21.876,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 398,
+      "log_sha256": "bb7d07ec1d64545004ccdaa01238b4a60b3b45c1d14c6cf0fee88bb064ea26e7",
+      "receipt": "focused-ui-corrected/focused-results.json",
+      "receipt_sha256": "5b2ae824c67fc6d3d22a7624fc9a8daf7b65057ee57987f37056f01324946c3e",
+      "checkpoint": null,
+      "scope": "Earlier focused working-tree control; not final source-bound qualification"
+    },
+    {
+      "name": "test_paint_editor_workbench",
+      "status": "passed",
+      "seconds": 20.594,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 595,
+      "log_sha256": "27720e687eede53f38306390256882e70ba247d684c9d274d15f90eb0cb655bd",
+      "receipt": "focused-ui-corrected/focused-results.json",
+      "receipt_sha256": "5b2ae824c67fc6d3d22a7624fc9a8daf7b65057ee57987f37056f01324946c3e",
+      "checkpoint": null,
+      "scope": "Earlier focused working-tree control; not final source-bound qualification"
+    },
+    {
+      "name": "test_workbench_water_composition_native",
+      "status": "passed",
+      "seconds": 300.614,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 11,
+      "log_sha256": "453593d01d0367f34778826e8879d3b5c3b93a486c127c3e824dea336a5f43e2",
+      "receipt": "focused-water-corrected/focused-results.json",
+      "receipt_sha256": "8e041bae5d5d866376584375a0fb703361106165cc15437f1c0f379c1b7f2267",
+      "checkpoint": null,
+      "scope": "Earlier focused working-tree control; not final source-bound qualification"
+    },
+    {
+      "name": "test_batch_lab_ui",
+      "status": "passed",
+      "seconds": 40.524,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 11,
+      "log_sha256": "bb24a35cde95178d4726a4aff36991cd973814d8149a84f3f172704f78153252",
+      "receipt": "focused-batch-corrected/focused-results.json",
+      "receipt_sha256": "1f93cc5ec51e3f71b8135145996401f7a7d741bc6d4ee54cbf4733cc71c53596",
+      "checkpoint": null,
+      "scope": "Earlier focused working-tree control; not final source-bound qualification"
+    },
+    {
+      "name": "test_cumulative_mechanical_navigation_recovery",
+      "status": "passed",
+      "seconds": 10.941,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 5,
+      "log_sha256": "1ae69cd33121bd409ae6db39b517a507e83fc66113cacb5b3aae8c0ff62d0f81",
+      "receipt": "qualified-lifecycle/focused-results.json",
+      "receipt_sha256": "737bb3a474e099af6624f03674bf1542e73c860a7148bf9af8bbe0d52799de7e",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_cumulative_mechanical_navigation_recovery.gd",
+        "sha256": "32b742a822ac1b8c6ecb456ced9f7279d5bec381ff0909b7510ddd19fb4e047c"
+      }
+    },
+    {
+      "name": "test_cumulative_mechanical_worker_lease",
+      "status": "passed",
+      "seconds": 3.401,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 307,
+      "log_sha256": "043311f9fc32cb731b39356f84f6247d7431d0a821aa64087f4d4290258dc9fb",
+      "receipt": "qualified-lifecycle/focused-results.json",
+      "receipt_sha256": "737bb3a474e099af6624f03674bf1542e73c860a7148bf9af8bbe0d52799de7e",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_cumulative_mechanical_worker_lease.gd",
+        "sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753"
+      }
+    },
+    {
+      "name": "test_cumulative_mechanical_callback_exit",
+      "status": "passed",
+      "seconds": 11.067,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 522,
+      "log_sha256": "d85ceb22cf813ad9524e405dc1c41b229ebb9d323b5b8f0e7b8bc258a856c212",
+      "receipt": "qualified-lifecycle/focused-results.json",
+      "receipt_sha256": "737bb3a474e099af6624f03674bf1542e73c860a7148bf9af8bbe0d52799de7e",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_cumulative_mechanical_callback_exit.gd",
+        "sha256": "9e7e99d67ca68ed63ba7ba8d9c1c73a10f6a7c434a8b9520e22c58233a905ed2"
+      }
+    },
+    {
+      "name": "test_cumulative_mechanical_scene_lifecycle",
+      "status": "passed",
+      "seconds": 28.972,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 659,
+      "log_sha256": "051d918d19b26f72d22e5745c555f1f743c55f44ada871a3c399f5c9b19e75ba",
+      "receipt": "qualified-lifecycle/focused-results.json",
+      "receipt_sha256": "737bb3a474e099af6624f03674bf1542e73c860a7148bf9af8bbe0d52799de7e",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_cumulative_mechanical_scene_lifecycle.gd",
+        "sha256": "5545ee4aff7bc075d93786aa419ffac53d98f1d66db4acacbf51fc430b1bfb53"
+      }
+    },
+    {
+      "name": "test_workbench_maintenance_preferences_restart",
+      "status": "passed",
+      "seconds": 15.502,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 11,
+      "log_sha256": "334b8eddfada5a5dd654dd79b26ef13bc39c165a5be40bddbe980cb4dd8b090a",
+      "receipt": "qualified-preferences-restart/cases/focused-results.json",
+      "receipt_sha256": "56be870901744f42ddeb575416000e6996b3539842cfe6522b72401485b42bc9",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_workbench_maintenance_preferences_restart.gd",
+        "sha256": "ec15315782df1e50a2c21888c2046f399f377dc123149355ee5594450284c757"
+      }
+    },
+    {
+      "name": "test_workbench_maintenance_preferences_restart_reopen",
+      "status": "passed",
+      "seconds": 17.968,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 289,
+      "log_sha256": "fbe5cad53b6291e2e225a697d948cf5657944fd964b11b7ff6b29602c2f6c8e0",
+      "receipt": "qualified-preferences-restart/cases/focused-results.json",
+      "receipt_sha256": "56be870901744f42ddeb575416000e6996b3539842cfe6522b72401485b42bc9",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_workbench_maintenance_preferences_restart_reopen.gd",
+        "sha256": "8a7c5d2b8034b971bce35406cc3a2f16f4a95bae5079fab8de88204b1959bae5"
+      }
+    },
+    {
+      "name": "test_workbench_canvas",
+      "status": "passed",
+      "seconds": 88.837,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 11,
+      "log_sha256": "bb96adcbbd7931f3bee1298a4c0fc43f22b19e18bd74b6532b844b43bdc77ca8",
+      "receipt": "qualified-canvas-restart/cases/focused-results.json",
+      "receipt_sha256": "46856d6aacb016a65c356c729825713e0899247af8ca97bcd66012200c21ac42",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_workbench_canvas.gd",
+        "sha256": "327eb1d04f327721c3795b22f75afa997262e28f55a8d2f2824fa5c0400078aa"
+      }
+    },
+    {
+      "name": "test_workbench_canvas_reopen",
+      "status": "passed",
+      "seconds": 12.586,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 858,
+      "log_sha256": "6d351a4bc5bba3708b22caa6271cc23bf5a6a850a028ef708a29da4dc45300e8",
+      "receipt": "qualified-canvas-restart/cases/focused-results.json",
+      "receipt_sha256": "46856d6aacb016a65c356c729825713e0899247af8ca97bcd66012200c21ac42",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_workbench_canvas_reopen.gd",
+        "sha256": "258eb18c6cb3f8c63eb31b2c0283e6dc9efa9d493ca3f04f50af2c780cc45e40"
+      }
+    },
+    {
+      "name": "test_workbench_water_composition_native",
+      "status": "passed",
+      "seconds": 197.679,
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "restart_error": null,
+      "pid": 11,
+      "log_sha256": "ad81a06a7960fed535dd62db6977d849cf4b3e6d26f0b2f98d855bb312958ce4",
+      "receipt": "qualified-water-framebuffer/cases/focused-results.json",
+      "receipt_sha256": "80c37e6780c19dc598c431222e52cf9fc78e1bf6a3c9514f3c41289874d42615",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "scope": "Strict native source-matched application checkpoint",
+      "fixture": {
+        "path": "godot/tests/test_workbench_water_composition_native.gd",
+        "sha256": "ce92f6f09cf93658a29bc6d08b0cf0fa01ae00e7c4e2f467a724e377fe49b2ea"
+      }
+    },
+    {
+      "checks": 126,
+      "failures": [],
+      "native_sha256": "ce3294947ae97ef1ed35ca78977f2cfad347bb8df8117f696d278bc73adfd1b5",
+      "display": "X11",
+      "renderer": "gl_compatibility",
+      "name": "qualified-cumulative-core",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "status": "passed",
+      "seconds": 26.985,
+      "returncode": 0,
+      "natural_completion": true,
+      "receipt_sha256": "cf4269a328d3aa6cf31fefbe2fc0fd82b4e78ec8917cae28203246e2b74cef31",
+      "log_sha256": "15da2e5156619dacfb17569c20390e18673ec8b57d5d28c67062653aa4e3bf91",
+      "captures": [
+        {
+          "specimen": "cumulative-mechanical-authoring",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "fb7535eca8eb652fb87f75c3af29037e0c573cb5c7619d3a3bdecc96ea710bd5"
+        },
+        {
+          "specimen": "cumulative-mechanical-fragments",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "eceddab28a98c135c6285c50e1bfc1bf7741cbbc0a7d35c01c63309552e48d8a"
+        },
+        {
+          "specimen": "cumulative-mechanical-controls",
+          "width": 780,
+          "height": 620,
+          "sha256": "329ea4718f143cb033830f0dc7e946aaf5154c3ea21446e81e11c5cd8e747ac0"
+        },
+        {
+          "specimen": "cumulative-mechanical-inspector",
+          "width": 780,
+          "height": 620,
+          "sha256": "0a2f5883d38615b027aa4dabfc16baa2cda3056001dd45afa00b16d02af1d6f1"
+        }
+      ],
+      "gallery": [
+        {
+          "phase": "admitted",
+          "scenario": "authoring"
+        }
+      ],
+      "fixture": {
+        "path": "godot/tests/test_cumulative_mechanical_workbench.gd",
+        "sha256": "4a88490a50a9d5c6acc7e340f1615820c70bb7cc4ad054d4f874bcde464ca8a9"
+      }
+    },
+    {
+      "checks": 1377,
+      "failures": [],
+      "native_sha256": "ce3294947ae97ef1ed35ca78977f2cfad347bb8df8117f696d278bc73adfd1b5",
+      "display": "X11",
+      "renderer": "gl_compatibility",
+      "name": "qualified-cumulative-gallery",
+      "checkpoint": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "status": "passed",
+      "seconds": 254.169,
+      "returncode": 0,
+      "natural_completion": true,
+      "receipt_sha256": "7ef2a197d28b2aec7805900ddd03ebf53078e87bcf8a7ba369ebac2a08755968",
+      "log_sha256": "5d2a7e6997f7c144eeec1942eadadbbb57dd949ae09bc282490cebd589a573af",
+      "captures": [
+        {
+          "specimen": "cumulative-mechanical-authoring",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "b8e9398ecb0f895a35c288a67789ebe9ab5be16d4bcb78e06fb65ac7caee3d40"
+        },
+        {
+          "specimen": "cumulative-mechanical-fragments",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "8602bf045d3fde86db2e631da766b33c15e9babd0a91467dc68bcb31abce553e"
+        },
+        {
+          "specimen": "cumulative-mechanical-controls",
+          "width": 780,
+          "height": 620,
+          "sha256": "eaa71b20a7af197f744af8d9fd0e98df4a2951d512af8f5c809b9b5ce1541889"
+        },
+        {
+          "specimen": "cumulative-mechanical-inspector",
+          "width": 780,
+          "height": 620,
+          "sha256": "243f31a698b3c2e6e82e95866c93f4f776b3a147f38961ea363c9b7a94e1f17a"
+        },
+        {
+          "specimen": "cumulative-timber-acid",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "46a980ff1db2086ff9f0272ef09a1c5981d2e83edb89767572e92488c6f0287c"
+        },
+        {
+          "specimen": "cumulative-mechanical-controls",
+          "width": 780,
+          "height": 620,
+          "sha256": "eaa71b20a7af197f744af8d9fd0e98df4a2951d512af8f5c809b9b5ce1541889"
+        },
+        {
+          "specimen": "cumulative-mechanical-inspector",
+          "width": 780,
+          "height": 620,
+          "sha256": "243f31a698b3c2e6e82e95866c93f4f776b3a147f38961ea363c9b7a94e1f17a"
+        },
+        {
+          "specimen": "cumulative-fire-water",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "f6375dcd8f4d4b52c61bdd89d15ddd43ab70b505259a5f54f6844921347d60fa"
+        },
+        {
+          "specimen": "cumulative-granular",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "71711606d1890692e429cedaa707f1b5878853f0bf4f15f0af7d47518262a586"
+        },
+        {
+          "specimen": "cumulative-living-edge",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "29ad0994557a0131bd64dc100dfd650028c237c872a3cf15bf3fdcab49f3ac6c"
+        },
+        {
+          "specimen": "cumulative-mixed-large",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "0dcdd9cb6891884797d445018314162baaed6f3976e41f7422cafcc11392e5e0"
+        }
+      ],
+      "gallery": [
+        {
+          "phase": "admitted",
+          "scenario": "authoring"
+        },
+        {
+          "phase": "ordinary_gallery",
+          "scenario": "timber-acid",
+          "initial_bodies": 1,
+          "final_bodies": 7,
+          "native_intervals": 120,
+          "mechanical_segments": 480,
+          "living_ids_owned": 0,
+          "public_turn_usec": {
+            "p50": 15101,
+            "p95": 31560,
+            "p99": 49874,
+            "worst": 51507
+          }
+        },
+        {
+          "phase": "ordinary_gallery",
+          "scenario": "fire-water",
+          "initial_bodies": 2,
+          "final_bodies": 2,
+          "native_intervals": 120,
+          "mechanical_segments": 480,
+          "living_ids_owned": 0,
+          "public_turn_usec": {
+            "p50": 12960,
+            "p95": 29875,
+            "p99": 99621,
+            "worst": 124514
+          }
+        },
+        {
+          "phase": "ordinary_gallery",
+          "scenario": "granular",
+          "initial_bodies": 8,
+          "final_bodies": 8,
+          "native_intervals": 120,
+          "mechanical_segments": 480,
+          "living_ids_owned": 0,
+          "public_turn_usec": {
+            "p50": 23975,
+            "p95": 55859,
+            "p99": 66160,
+            "worst": 66987
+          }
+        },
+        {
+          "phase": "ordinary_gallery",
+          "scenario": "living-edge",
+          "initial_bodies": 2,
+          "final_bodies": 2,
+          "native_intervals": 120,
+          "mechanical_segments": 480,
+          "living_ids_owned": 0,
+          "public_turn_usec": {
+            "p50": 44835,
+            "p95": 82586,
+            "p99": 127476,
+            "worst": 154350
+          }
+        },
+        {
+          "phase": "ordinary_gallery",
+          "scenario": "mixed-large",
+          "initial_bodies": 12,
+          "final_bodies": 16,
+          "native_intervals": 120,
+          "mechanical_segments": 480,
+          "living_ids_owned": 0,
+          "public_turn_usec": {
+            "p50": 135070,
+            "p95": 206497,
+            "p99": 285538,
+            "worst": 443210
+          }
+        }
+      ],
+      "fixture": {
+        "path": "godot/tests/test_cumulative_mechanical_gallery.gd",
+        "sha256": "bd26c5b507d9a97801b80fe23aa10282f1f5d5ad3c87945f9840f2c7ea4a3bb4"
+      }
+    }
+  ],
+  "remaining": [
+    "Full current-source Windows regression and original restart observer execution.",
+    "Fresh independently extracted graphical cumulative archive under original60s initialization predicate.",
+    "Full Materials Lab authoring replay after reviewed source registration; earlier local lazy-fetch timeouts remain.",
+    "Original botanical8192 maturity, forest/AMD tail and mechanical CCD/performance obligations unchanged.",
+    "Shared-host llvmpipe timings are not matched regressions or physical NVIDIA measurements."
+  ],
+  "archive": {
+    "filename": "admission-closure-workbench-checkpoint-001.tar.gz",
+    "bytes": 11801753,
+    "sha256": "76781a76eee389bb5155dc97f96db1605dd052ccf5ce9299385e7f9dfd8f1ac3",
+    "files": 252,
+    "location": "Retained locally outside repository; complete logs/captures are not embedded in this compact register."
+  },
+  "local_inventory": {
+    "files": 252,
+    "complete_report_sha256": "1e870d95669642da63ff2c176a5a4fda02d14c7ce9870e3cf2d1687eb0940aea",
+    "complete_report_filename": "admission-closure-workbench-checkpoint-001.json"
+  }
+}

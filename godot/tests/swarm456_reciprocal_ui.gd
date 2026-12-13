@@ -35,6 +35,7 @@ var native_evidence:Dictionary={}
 var inspector_evidence:Dictionary={}
 var native_transactions:Dictionary={}
 var saved_artifacts:Dictionary={}
+var pointer_routes:Array[Dictionary]=[]
 
 func _initialize() -> void:
 	ProjectSettings.set_setting("cybersand/native_worker_threads",1)
@@ -115,13 +116,47 @@ func find_button(node:Node,text:String)->Button:
 		if found!=null: return found
 	return null
 
-func click(control:Control)->void:
-	var position:=control.get_global_rect().get_center()
+func click_point(position:Vector2)->void:
 	var motion:=InputEventMouseMotion.new();motion.position=position;Input.parse_input_event(motion)
 	await process_frame
 	for down:bool in [true,false]:
 		var event:=InputEventMouseButton.new();event.position=position;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down
 		Input.parse_input_event(event);await process_frame
+
+func click(control:Control)->void:
+	if not check(is_instance_valid(control),"requested real pointer control exists"):return
+	# These same production buttons now live in ordinary Workbench tabs.
+	# A hidden page retains a rectangle that can overlap the visible tab bar.
+	# Reveal ancestors through actual pointer input before measuring the target;
+	# never emit pressed or call the production action to bypass this route.
+	var required_tabs:Array[Dictionary]=[]
+	var child:Node=control
+	var parent:Node=child.get_parent()
+	while parent!=null:
+		if parent is TabContainer:
+			required_tabs.push_front({"tabs":parent,"index":parent.get_tab_idx_from_control(child)})
+		child=parent;parent=parent.get_parent()
+	for entry:Dictionary in required_tabs:
+		var tabs:TabContainer=entry.tabs
+		if tabs.current_tab==entry.index:continue
+		var bar:TabBar=tabs.get_tab_bar()
+		var target:Vector2=bar.get_global_transform_with_canvas()*bar.get_tab_rect(entry.index).get_center()
+		await click_point(target)
+		if not check(tabs.current_tab==entry.index,"real tab input reveals the requested control group"):return
+	var ancestor:Node=control.get_parent()
+	while ancestor!=null and not ancestor is ScrollContainer:ancestor=ancestor.get_parent()
+	if ancestor!=null:
+		ancestor.ensure_control_visible(control)
+		await process_frame
+	await process_frame
+	if not check(control.is_visible_in_tree(),"requested control is visible before real pointer delivery"):return
+	var position:Vector2=control.get_global_rect().get_center()
+	var route:Dictionary={"control":str(control.get_path()),"point":[position.x,position.y],
+		"visible":control.is_visible_in_tree(),"text":control.text if control is Button else ""}
+	await click_point(position)
+	if pointer_routes.size()<64:pointer_routes.append(route)
+	if control is Button and control.text=="Reciprocal assembly…":
+		print("SWARM004_POINTER_ROUTE ",JSON.stringify(route))
 
 func type_spin_text(field:SpinBox,text:String)->bool:
 	var scroll:Node=field.get_parent()
@@ -821,6 +856,7 @@ func run()->void:
 		"native_evidence_sha256":native_evidence,
 		"native_transactions":native_transactions,"saved_artifacts":saved_artifacts,
 		"inspector_evidence":inspector_evidence,"integration_refusals":integration_refusals,"timeout_diagnostics":timeout_diagnostics,
+		"pointer_routes":pointer_routes,
 		"owner_visual_acceptance":"pending","reciprocal_programme_acceptance":false,
 		"test_sha256":FileAccess.get_sha256("res://tests/swarm456_reciprocal_ui.gd")}
 	if panel!=null:

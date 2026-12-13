@@ -1,0 +1,26 @@
+# MSVC pressure-capacity fixture recovery
+
+The x64 and x86 Debug test executables built from `f3dde5acf4242ae94d79e1a10795b59fbebea135` each completed all 197 registered cases in source order and reported 43,592 production fingerprints compared with the per-byte oracle, with zero differences. Both processes exited zero. These are results for the corrected test fixture against the frozen production source `20f7486413eae49c62dc81b59a6f006b1daac6d9`. [Recovery run 47012568247, attempt 1](https://github.com/techrote/cybersand/actions/runs/47012568247)
+
+## Original failure and reproduction
+
+The original x64 job reported success after logging 152 passes. Its last native case was `LCB-002 #201 moving region keeps exact warm pressure caches`. The log then entered benchmark and library compilation without either native completion trailer. The batch used `if errorlevel 1`, which can let a negative Windows process status through. The original log omitted the child status. Its x86 sibling did finish all 197 cases and 43,592 comparisons. [Original x64 job](https://github.com/techrote/cybersand/actions/runs/47003623589/job/143903862727) · [Original x86 job](https://github.com/techrote/cybersand/actions/runs/47003623589/job/143903862703)
+
+On frozen test and production source, a separate x64 driver invoked case 153, `LCB-003 prepared initial pressure gas capacity`, in isolation and ran the full executable independently. Both returned Windows stack-overflow status `0xC00000FD` (signed −1,073,741,571). The isolated run logged zero passes and the full run logged 152. The executable reserved 1,048,576 stack bytes and committed 4,096. Both invocations lacked completion trailers. [Diagnostic job and raw process receipt](https://github.com/techrote/cybersand/actions/runs/47010401525/job/143926459144) · [Diagnostic artifact 15674323442](https://github.com/techrote/cybersand/actions/runs/47010401525/artifacts/15674323442)
+
+## Source change
+
+The only changed native file is `native/tests/test_pressure_setup_capacity.cpp`. Eight automatic `World` fixtures now construct their objects under local `std::unique_ptr<World>` ownership. They comprise three expected constructor refusals, the old-format control, both receipt specimens, the per-variant demo and the outer large world that stays live during the nested capacity test. The existing call sites use references where needed. The patch preserves constructor arguments, scope, construction and destruction order, assertions, serialized-state expectations and registration. The recovery branch also carries its diagnostic request, workflow, driver and earlier investigation record. [Complete source comparison](https://github.com/techrote/cybersand/compare/20f7486413eae49c62dc81b59a6f006b1daac6d9...f3dde5acf4242ae94d79e1a10795b59fbebea135)
+
+The corrected tree is `c0b9b1e1e452074af4f96984fbfd72fe3f95c031`. The `native/include` and `native/src` trees match the frozen implementation at `613d85a9347737ee1d1ef1a370c0d48d8a52a7a9` and `3036fda127ff1f2ddd1c8262a9f9d9a6de3f05be`, respectively. Both architectures used the original `/Od /Zi` compilation prefix with the production physical-hash oracle enabled. Their 290-input ledger SHA-256 was `6c10ee0be2d19944b2a744c4d0297cee021691f0111c35308cdfad2f07fb98d7` before and after execution. The recovery driver records its separate production source and corrected test source in each receipt. [Recovery driver](https://github.com/techrote/cybersand/blob/f3dde5acf4242ae94d79e1a10795b59fbebea135/tools/mainline_convergence/msvc_recovery.py)
+
+## Corrected execution
+
+Each executable passed isolated case 153 with 83 assertions, zero failures, a one-case trailer and 10 production comparisons with zero differences. Each independent unfiltered invocation produced all 197 case passes, the 197-case completion line and the final 43,592-comparison trailer. Both PE headers retained a 1 MiB stack reserve and 4 KiB initial commit.
+
+| Target | Executable SHA-256 | Full native log SHA-256 | Job and retained archive |
+| --- | --- | --- | --- |
+| x64 | `af164278e9d2ec573c949768db7dd9d3b228256890d0aafd72fba1847cd6fd3f` | `1d553d35cf8033e079d265e02098993074beb615cfca947446b85624baabc6c7` | [Job 143933880199](https://github.com/techrote/cybersand/actions/runs/47012568247/job/143933880199) · [Artifact 15675193036](https://github.com/techrote/cybersand/actions/runs/47012568247/artifacts/15675193036) |
+| x86 | `197fa3dae0455fc570a5da0c8a8d54653154f725565639e44474cb32a13a4330` | `e08f6dfd7f0bc474a219234904ff1506f2338ace9e45b3e5b7a772c032d04246` | [Job 143933880619](https://github.com/techrote/cybersand/actions/runs/47012568247/job/143933880619) · [Artifact 15675813687](https://github.com/techrote/cybersand/actions/runs/47012568247/artifacts/15675813687) |
+
+The x64 worker-poll process also completed 2,000 joined worker lifetimes and the fixture's 12-simultaneous-worker exercise. Six checks passed with zero failures. The process handle count was 47 before and 47 after the lifetime test. The worker executable SHA-256 was `143346a1db419eb2980c41fd1ec77663a2607b70ba246fdd882f436390ecfb63`. The original incomplete run, its failing reproduction and the corrected run remain separate evidence for integration review. [x64 worker receipt](https://github.com/techrote/cybersand/actions/runs/47012568247/job/143933880199)

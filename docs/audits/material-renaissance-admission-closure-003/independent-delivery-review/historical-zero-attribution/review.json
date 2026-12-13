@@ -1,0 +1,146 @@
+{
+  "schema": "material-closure-003-historical-zero-attribution-review/v1",
+  "status": "historical-zero-raw-attribution-unresolved",
+  "metadata": {
+    "id": 15596079869,
+    "name": "megaflora-performance-001-windows-application-359ef65a8f754528cda3207ade903454ec6f436c-46850251237-1",
+    "size_in_bytes": 41797990,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15596079869",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15596079869/zip",
+    "expired": false,
+    "created_at": "2026-12-02T11:04:57Z",
+    "expires_at": "2027-03-02T09:21:58Z",
+    "updated_at": "2026-12-02T11:04:57Z",
+    "digest": "sha256:f84a6acae7b73ab8ecd412180b88934479de98a1320c6cf52aaaa30ff8df14fe",
+    "workflow_run": {
+      "id": 46850251237,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "research/megaflora-performance-001",
+      "head_sha": "359ef65a8f754528cda3207ade903454ec6f436c"
+    }
+  },
+  "downloaded_archive_sha256": "f84a6acae7b73ab8ecd412180b88934479de98a1320c6cf52aaaa30ff8df14fe",
+  "downloaded_archive_bytes": 41797990,
+  "all_original_members_hashed": 421,
+  "actual_original_application": {
+    "source_commit": "359ef65a8f754528cda3207ade903454ec6f436c",
+    "source_tree": "ce2d0c33753865ac3b504d6fab95b7e3fe51e065",
+    "runtime_sha256": "17785f08e339fd9d5bf577bb5bab9e6409479e3905d6ae365c16f3c7926f60db",
+    "receipt_member": "windows-performance-app/execution.json",
+    "receipt_sha256": "65331f4d1e1fdcabd43a25656c2d818c117b824b9ccf4c3346282e4c4ea60155",
+    "complete_receipt_member_inventory_verified": 10,
+    "native_species_ids_from_exact_source": [
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197
+    ],
+    "exact_source_catalogue_sha256": "d5b359741232c6660858f254a26658545279b1c3f2473e895447a88711d6df0f",
+    "cut_tick": 33026,
+    "complete_cut_plane_cells": 4608,
+    "removed_botanical_cells": 2670,
+    "recolonized_previously_botanical_coordinates": 1968,
+    "recorded_recolonized_cells": 1968,
+    "response_steps": 677,
+    "final_consecutive_rest_steps": 32,
+    "mature_botanical_cells": 130711,
+    "recovered_botanical_cells": 58706,
+    "processes": [
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 4.5789999999997235,
+        "timeout_seconds": 900,
+        "log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+      },
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 1895.6090000000004,
+        "timeout_seconds": 3600,
+        "log_sha256": "a0fe5c8d5dc41ee4f6679ff2d51a235073b5d256e2fe1533cd36875372a4e64c"
+      }
+    ]
+  },
+  "retained_original_members": {
+    "execution.json": {
+      "file": "execution.json.gz",
+      "original_bytes": 2780990,
+      "original_sha256": "65331f4d1e1fdcabd43a25656c2d818c117b824b9ccf4c3346282e4c4ea60155",
+      "gzip_sha256": "daa90a1530a25c876ea8b7b250aef7fa3a541bcbe15756c0236f643ae8c07b63"
+    },
+    "app.receipt.json": {
+      "file": "app.receipt.json.gz",
+      "original_bytes": 1271524,
+      "original_sha256": "6385761136cafacb2283183020c1fd4751c9ff3c29787d65924b44b7e53bd89b",
+      "gzip_sha256": "9ca544acb58ef29a390a443cc81ce6dc03b4c1d6f8784837aba072055d27dc6b"
+    },
+    "app.log": {
+      "file": "app.log.gz",
+      "original_bytes": 826487,
+      "original_sha256": "a0fe5c8d5dc41ee4f6679ff2d51a235073b5d256e2fe1533cd36875372a4e64c",
+      "gzip_sha256": "6b817014cb4b6345b0d1cad6b1569e14f5266d47efe6c5a8a8579cc4bc645a45"
+    },
+    "import.receipt.json": {
+      "file": "import.receipt.json.gz",
+      "original_bytes": 456,
+      "original_sha256": "6223aec1dd006f54bd01627c36a5d7dcdc55b00b065fd582afd7e1b7b3330f24",
+      "gzip_sha256": "94f46098c6893d3d46ffbbc3ccc8effbbddb2ec063ac8cce0e546237c3031ad2"
+    },
+    "import.log": {
+      "file": "import.log.gz",
+      "original_bytes": 1182,
+      "original_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+      "gzip_sha256": "935f3518625cd94f8f325c04a20d75fce00b12606b355c2ce1364d014f039c00"
+    },
+    "frames/megaflora-performance-app.json": {
+      "file": "frames-megaflora-performance-app.json.gz",
+      "original_bytes": 1152769,
+      "original_sha256": "f2c57c2cfdb8f8bea152454d4fa4600560121384040e27ba1541843efb622dc2",
+      "gzip_sha256": "fa64962321f393fd796a3c71549e6ab2bb8f40e7cdeae2fa6f4e5aade4594932"
+    }
+  },
+  "historical_documentary_records": [
+    {
+      "source_commit": "593a7d7db0c9c322db92180e746a079c6205732c",
+      "path": "docs/operations/megaflora/performance-001/performance-atlas.md",
+      "claim_scope": "The paragraph describes an ordinary Workbench mature-forest exercise and calls zero regrown cut coordinates a recorded adverse result."
+    },
+    {
+      "source_commit": "cb6359aaee99c458739925828d6a98c021cb5169",
+      "path": "docs/audits/material-renaissance-convergence-002/cloud-delivery-review/final-delivery/README.md",
+      "claim_scope": "The later clarification explicitly attributes zero regrowth to the original fixed native cutting fixture."
+    }
+  ],
+  "interpretation": "The original hosted 359 Windows application receipt is a positive 1,968-coordinate observation, so it cannot be used as the missing zero receipt. Both historical documentary statements remain preserved. This search neither disproves an earlier zero observation nor establishes a native positional zero; the original zero raw receipt has not been identified here. A separately registered native positional observer is a new experiment and cannot rewrite historical observations.",
+  "new_application_or_native_execution": false,
+  "physical_owner_acceptance": false
+}

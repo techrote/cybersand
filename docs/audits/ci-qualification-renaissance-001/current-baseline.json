@@ -1,0 +1,2029 @@
+{
+  "build_phases": [
+    {
+      "artifact_id": 15553378709,
+      "elapsed_seconds": 254.81238371300003,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261129.29.1"
+      },
+      "label": "godot-cpp-linux",
+      "log_sha256": "2048378bad489346bdc7c994fb47570c254661ad24ae7a085032642f83b00409",
+      "natural_completion": true,
+      "receipt_sha256": "b208f1c3c9a309f1a42d5fcbfc2e03193ad2fded9d52ce9d6bfd8ca0f637c12a",
+      "resources": {
+        "available": true,
+        "cpu_seconds": 0.0,
+        "peak_rss_bytes": 3739648,
+        "scope": "direct_process_only"
+      },
+      "source": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "job": "linux-build",
+        "run_attempt": "1",
+        "run_id": "46772438207",
+        "runner_name_sha256": "4b6bb0bdf90ff8b052146f56502ed87a372491b7885aae41ed10fe526d609fca",
+        "tracked_delta_sha256": null,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "passed"
+    },
+    {
+      "artifact_id": 15553378709,
+      "elapsed_seconds": 75.30283088100003,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261129.29.1"
+      },
+      "label": "extension-linux",
+      "log_sha256": "4848f8997cc6b05fe46b8bd02bc9e2775d90b1365f5b4c2205c97edb63512289",
+      "natural_completion": true,
+      "receipt_sha256": "5770241c2a144a9ee91e17fb8949b5be16fe7c37e9be0c7a2bb5e77301790e94",
+      "resources": {
+        "available": true,
+        "cpu_seconds": 0.0,
+        "peak_rss_bytes": 3801088,
+        "scope": "direct_process_only"
+      },
+      "source": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "job": "linux-build",
+        "run_attempt": "1",
+        "run_id": "46772438207",
+        "runner_name_sha256": "4b6bb0bdf90ff8b052146f56502ed87a372491b7885aae41ed10fe526d609fca",
+        "tracked_delta_sha256": null,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "passed"
+    },
+    {
+      "artifact_id": 15551774428,
+      "elapsed_seconds": 183.757924677,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      },
+      "label": "godot-cpp-windows",
+      "log_sha256": "089bd5c567bc2c82c15a3869f150975e214f813e353de1b622dd73c0e2c62abf",
+      "natural_completion": true,
+      "receipt_sha256": "2da95ecf3bcea89527edfa40c1b5fdd2922633fa724ea8974f8ae9dfab3cb489",
+      "resources": {
+        "available": true,
+        "cpu_seconds": 0.0,
+        "peak_rss_bytes": null,
+        "scope": "direct_process_only"
+      },
+      "source": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "job": "windows-build",
+        "run_attempt": "1",
+        "run_id": "46772438207",
+        "runner_name_sha256": "487ecf4465fd3ba3b83959b2a7b6881c07784f023aa4f1a1e6942c677d25f79c",
+        "tracked_delta_sha256": null,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "passed"
+    },
+    {
+      "artifact_id": 15551774428,
+      "elapsed_seconds": 53.667399319000026,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      },
+      "label": "extension-windows",
+      "log_sha256": "1159470d4fd3c47ac0753d872adc8e4a936880336bf0c85bb8ee4d50cefe91fa",
+      "natural_completion": true,
+      "receipt_sha256": "50d45e04997b8dce48e7e2e730560a01c1ea45f61df209562f42950cc88049a3",
+      "resources": {
+        "available": true,
+        "cpu_seconds": 0.0,
+        "peak_rss_bytes": 3768320,
+        "scope": "direct_process_only"
+      },
+      "source": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "job": "windows-build",
+        "run_attempt": "1",
+        "run_id": "46772438207",
+        "runner_name_sha256": "487ecf4465fd3ba3b83959b2a7b6881c07784f023aa4f1a1e6942c677d25f79c",
+        "tracked_delta_sha256": null,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "passed"
+    }
+  ],
+  "coverage": {
+    "linux": {
+      "artifact_id": 15554192250,
+      "case_count": 565,
+      "run_attempt": "1",
+      "run_id": "46772438207",
+      "shard_count": 36,
+      "source_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "source_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "status": "passed"
+    },
+    "native": {
+      "artifact_id": 15552684697,
+      "expected_native_case_count": 192,
+      "expected_suites": [
+        "asan-ubsan",
+        "native-normal",
+        "soliding-asan",
+        "soliding-normal",
+        "tsan",
+        "worldgen"
+      ],
+      "received_suites": [
+        "asan-ubsan",
+        "native-normal",
+        "soliding-asan",
+        "soliding-normal",
+        "tsan",
+        "worldgen"
+      ],
+      "run_attempt": 1,
+      "run_id": 46772438057,
+      "source_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "source_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "status": "passed"
+    },
+    "windows": {
+      "artifact_id": 15554423847,
+      "attempt": "2",
+      "raw_logs_verified": 567,
+      "run_id": "46772438207",
+      "shard_count": 34,
+      "source_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "source_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "status": "passed",
+      "unique_case_count": 533
+    }
+  },
+  "gdextension_retry_report": "accepted-main-retry-cost.json",
+  "limitations": [
+    "One accepted-main campaign is not a statistical baseline.",
+    "Palette uses an older main source and is excluded from same-source costs.",
+    "Job time is unweighted; billing and account-wide capacity are unobserved.",
+    "Queue timestamps combine admission, dispatch and provisioning.",
+    "Build resource counters cover the wrapper, not compiler descendants.",
+    "Original reducers establish historical coverage; this report executes no case."
+  ],
+  "original_artifacts": [
+    {
+      "bytes": 19796,
+      "id": 15552901575,
+      "member_count": 1,
+      "metadata_digest": "sha256:64b4b43d7de5e09497d6d776557061fa9d9dea65439dd348af194f7c352f8534",
+      "name": "godot-execution-plan-46772438207-1",
+      "sha256": "64b4b43d7de5e09497d6d776557061fa9d9dea65439dd348af194f7c352f8534"
+    },
+    {
+      "bytes": 986533,
+      "id": 15555257042,
+      "member_count": 3,
+      "metadata_digest": "sha256:123a02a3d894b10d422c3adff3af4d780ec80b5dfb454ff418f635122f2d8280",
+      "name": "execution-performance-godot-46772438207-1",
+      "sha256": "123a02a3d894b10d422c3adff3af4d780ec80b5dfb454ff418f635122f2d8280"
+    },
+    {
+      "bytes": 991655,
+      "id": 15554933605,
+      "member_count": 3,
+      "metadata_digest": "sha256:f09997ae9111a6e72f4f5b740003c4e2e7a720fceb7be4d49eb05509aedba0f8",
+      "name": "execution-performance-godot-46772438207-2",
+      "sha256": "f09997ae9111a6e72f4f5b740003c4e2e7a720fceb7be4d49eb05509aedba0f8"
+    },
+    {
+      "bytes": 701,
+      "id": 15554623867,
+      "member_count": 1,
+      "metadata_digest": "sha256:1e02c0e40620779d78fd06c1ac44c2816b081699dfa50bdb0d2c36a99e844094",
+      "name": "windows-coverage-46772438207-1",
+      "sha256": "1e02c0e40620779d78fd06c1ac44c2816b081699dfa50bdb0d2c36a99e844094"
+    },
+    {
+      "bytes": 92633,
+      "id": 15554423847,
+      "member_count": 48,
+      "metadata_digest": "sha256:bc1ac94c474576fff297f68d8e39fc0e715607872bd91915fa6a82bb396034d8",
+      "name": "windows-coverage-46772438207-2",
+      "sha256": "bc1ac94c474576fff297f68d8e39fc0e715607872bd91915fa6a82bb396034d8"
+    },
+    {
+      "bytes": 91378,
+      "id": 15554192250,
+      "member_count": 47,
+      "metadata_digest": "sha256:2a46079e7b01c63cd00bf5ff77cd29bfaaf4988662570474d63ff78de5795b1f",
+      "name": "linux-coverage-46772438207-1",
+      "sha256": "2a46079e7b01c63cd00bf5ff77cd29bfaaf4988662570474d63ff78de5795b1f"
+    },
+    {
+      "bytes": 16791,
+      "id": 15553378709,
+      "member_count": 9,
+      "metadata_digest": "sha256:d955d78fbb0c7fe760b0852aaf05f4679bee5898b0aa93c59e9845d9ef14966a",
+      "name": "godot-build-timing-linux-46772438207-1",
+      "sha256": "d955d78fbb0c7fe760b0852aaf05f4679bee5898b0aa93c59e9845d9ef14966a"
+    },
+    {
+      "bytes": 13491,
+      "id": 15551774428,
+      "member_count": 6,
+      "metadata_digest": "sha256:2b9e2ff5b68669798949eacca13b516ef985ba4da5e8386e4de28d1d301eecbb",
+      "name": "godot-build-timing-windows-46772438207-1",
+      "sha256": "2b9e2ff5b68669798949eacca13b516ef985ba4da5e8386e4de28d1d301eecbb"
+    },
+    {
+      "bytes": 12300,
+      "id": 15552684697,
+      "member_count": 1,
+      "metadata_digest": "sha256:763d812be66d08c9f3b70284de7534567ea827638b76422c9bb21263a2b7a68c",
+      "name": "native-qualification-46772438057-1",
+      "sha256": "763d812be66d08c9f3b70284de7534567ea827638b76422c9bb21263a2b7a68c"
+    },
+    {
+      "bytes": 11664,
+      "id": 15553353592,
+      "member_count": 3,
+      "metadata_digest": "sha256:adc06970886a65b9edd3d87b17460da74ea5ef00f30de9b204aa02a084862b1b",
+      "name": "execution-performance-native-46772438057-1",
+      "sha256": "adc06970886a65b9edd3d87b17460da74ea5ef00f30de9b204aa02a084862b1b"
+    },
+    {
+      "bytes": 173463,
+      "id": 15554952242,
+      "member_count": 341,
+      "metadata_digest": "sha256:13a2b9422ea3c0331c1f7bbe9f70e63c63141606511a0afd37010782c3e14ae3",
+      "name": "native-shard-worldgen-46772438057-1",
+      "sha256": "13a2b9422ea3c0331c1f7bbe9f70e63c63141606511a0afd37010782c3e14ae3"
+    },
+    {
+      "bytes": 31090,
+      "id": 15552018316,
+      "member_count": 1,
+      "metadata_digest": "sha256:5b2c6091e169c56f54465ddb7fcfcf94936a8e35477eed9e3873ab766d578d2f",
+      "name": "ci-workflow-inventory-46772438073-1",
+      "sha256": "5b2c6091e169c56f54465ddb7fcfcf94936a8e35477eed9e3873ab766d578d2f"
+    }
+  ],
+  "raw_api_sha256": {
+    "docs-artifacts1.json": "e7491f3cbe4bd430418bffbf4d51def9e80c801a7e937cb95413de8d83124e15",
+    "docs-run.json": "2357aa0f3cbfda16323d0242b492c43a8229c13d3d07bb55a891975dc554342d",
+    "docs1-jobs1.json": "ac61a6e056264f431e8c3e21cd9e56ac13464105a588a15b4d2b6a310c079b13",
+    "gd-artifacts1.json": "9afb536b80a93302734873289b470ea129fc5590b5e3e34eb659b69511be4d00",
+    "gd-artifacts2.json": "2ce506cfe128e9d3eee5b68c86d56aef0257e23074bf9d23afbc39ff05475ae3",
+    "gd-run.json": "f863821db32987dfa11c461dd8990a1ba2596652d4e462739404fdf396f50fd8",
+    "gd1-jobs1.json": "880b9154ae328f73c22a3b7ad61360ec4f08304107f5007ee0ff8c95656c3838",
+    "gd1-jobs2.json": "910e8635d671d3de55a418946c9371a908b89fa761deaa64e47846d55faeb82a",
+    "gd1-jobs3.json": "05f9e23812dcd77da7de0eaa7d52ad40704c9a6bd42c13ef5112831e8e74fb2a",
+    "gd1-run.json": "0258ca3330ce07c745197c307afb0afd8261276710f4f1ceec4d823ad11db147",
+    "gd2-jobs1.json": "bf37777f6152c4841ebefc274cff5961ed3f6ac529490f7b9b4b8d53fee5183f",
+    "gd2-jobs2.json": "61c85eabfd4a0db29e58abf53a60f1361943b88ada1ee1c3a0ad24f1afef3723",
+    "gd2-jobs3.json": "95de73dc6ff3938d73c430a45868436eb24507fd8b508159d8850365792f31d9",
+    "gd2-run.json": "1bcef4ce7eafb208cbf772b679dafadd83c765cca58cdaa887d7bb266fe6fe78",
+    "native-artifacts1.json": "de8b07cfc714b2ab92adcb2b7a03d5f239b46988d1b0d42715563a95f9e8267a",
+    "native-run.json": "13203e6c7b5cadc65913adac1a0501230abe30687111a9103bdf41fbcf04118c",
+    "native1-jobs1.json": "6aa1d435d3add18cb678cd8f378e31fead66581b887db5d419ba3c97c53b343c",
+    "palette-run.json": "f91831ac176d6f044fff948555eef0a02129b8a05213dd7071daa6a6c59beebb",
+    "palette1-jobs1.json": "92b9564e6463e0a2146b9d9aaab9bdd55e3ca0bfc7e5ccbbb06c6503e29656a2"
+  },
+  "same_source_core_runner_minutes": 390.85,
+  "same_source_core_workflow_peak": 23,
+  "schema": "ci-renaissance-contemporary-baseline-v1",
+  "source_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+  "source_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+  "workflows": {
+    "docs": {
+      "accounting_scope": "API attempt representation; retained jobs may describe earlier executions",
+      "attempt": 1,
+      "executed_jobs": 1,
+      "first_job_created_at": "2026-12-01T23:43:19Z",
+      "groups": {
+        "other": {
+          "conclusions": {
+            "success": 1
+          },
+          "execution_seconds": {
+            "count": 1,
+            "max": 533.0,
+            "median": 533.0,
+            "p95": 533.0,
+            "total": 533.0
+          },
+          "jobs": 1,
+          "peak_active_jobs": 1,
+          "phase_seconds": {
+            "preparation_and_controls": {
+              "count": 1,
+              "max": 523.0,
+              "median": 523.0,
+              "p95": 523.0,
+              "total": 523.0
+            },
+            "publication_and_teardown": {
+              "count": 1,
+              "max": 6.0,
+              "median": 6.0,
+              "p95": 6.0,
+              "total": 6.0
+            },
+            "regression_step": {
+              "count": 1,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "total": 0
+            }
+          },
+          "queue_seconds": {
+            "count": 1,
+            "max": 4.0,
+            "median": 4.0,
+            "p95": 4.0,
+            "total": 4.0
+          },
+          "successful_execution_seconds": {
+            "count": 1,
+            "max": 533.0,
+            "median": 533.0,
+            "p95": 533.0,
+            "total": 533.0
+          }
+        }
+      },
+      "job_records": 1,
+      "jobs": [
+        {
+          "completed_at": "2026-12-01T23:52:16Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:43:19Z",
+          "execution_seconds": 533.0,
+          "group": "other",
+          "id": 143089160824,
+          "name": "consistency",
+          "phase_seconds": {
+            "preparation_and_controls": 523.0,
+            "publication_and_teardown": 6.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 4.0,
+          "started_at": "2026-12-01T23:43:23Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out pinned companion workspace documentation",
+              "phase": "preparation_and_controls",
+              "seconds": 5.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out current source and complete audited history",
+              "phase": "preparation_and_controls",
+              "seconds": 40.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate active CI provider policy",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Test CI provider policy checker",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate Actions syntax with pinned actionlint",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Audit workflow inventory and scheduling policies",
+              "phase": "preparation_and_controls",
+              "seconds": 8.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain machine-readable workflow inventory",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate current documentation",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate dependency pins and published runtime provenance",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify read-only CI coordination and publication custody contracts",
+              "phase": "preparation_and_controls",
+              "seconds": 11.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify soliding object reuse and original compiler contracts",
+              "phase": "preparation_and_controls",
+              "seconds": 9.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain soliding build contract evidence",
+              "phase": "publication_and_teardown",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check LCB capability matrix is source-derived",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check LCB policy wire/hash contract vectors",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check native LCB setup and run receipt canonical vectors",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check material catalogue shadow compatibility",
+              "phase": "preparation_and_controls",
+              "seconds": 403.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check LCB scenario definitions and registry are source-derived",
+              "phase": "preparation_and_controls",
+              "seconds": 34.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify retained M11 records against their audited Git revision",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Test validation failure contracts",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Test soliding evidence integrity contracts",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Test coupled-lockstep evidence reducer contracts",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Evaluate current retrieval routes",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate Git LFS objects and whitespace",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain retrieval evidence",
+              "phase": "publication_and_teardown",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain material catalogue parity evidence",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out current source and complete audited history",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out pinned companion workspace documentation",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        }
+      ],
+      "jobs_created_to_last_completed_seconds": 537.0,
+      "last_job_completed_at": "2026-12-01T23:52:16Z",
+      "limitations": [
+        "Pre-dispatch interval includes workflow scheduling; concurrency causation needs other run evidence.",
+        "Job creation-to-start includes matrix admission, dispatch and runner capacity; API does not distinguish them.",
+        "Regression step includes import, evidence and readbacks; use case telemetry for useful process execution.",
+        "Peak is this workflow only; other repositories and account capacity are not observed.",
+        "API head_sha is a PR head; checkout may execute its merge SHA. Original artifacts own tested source identity.",
+        "Summing attempt reports double-counts retained jobs; use complete attempt-history accounting.",
+        "Step timestamps have one-second precision; phase sums exclude inter-step gaps."
+      ],
+      "metrics_complete": true,
+      "peak_active_jobs": 1,
+      "pre_dispatch_seconds": 0.0,
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-01T23:43:19Z",
+        "event": "push",
+        "head_branch": "main",
+        "head_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46772438073",
+        "id": 46772438073,
+        "run_number": 7172,
+        "run_started_at": "2026-12-01T23:43:19Z",
+        "updated_at": "2026-12-01T23:52:17Z"
+      },
+      "same_accepted_main": true,
+      "schema": "github-actions-scheduling-v2",
+      "successful_runner_execution_seconds": 533.0,
+      "total_runner_execution_seconds": 533.0,
+      "unsuccessful_runner_execution_seconds": 0,
+      "workflow_created_to_last_job_seconds": 537.0
+    },
+    "native": {
+      "accounting_scope": "API attempt representation; retained jobs may describe earlier executions",
+      "attempt": 1,
+      "executed_jobs": 8,
+      "first_job_created_at": "2026-12-01T23:43:20Z",
+      "groups": {
+        "other": {
+          "conclusions": {
+            "skipped": 1,
+            "success": 8
+          },
+          "execution_seconds": {
+            "count": 8,
+            "max": 1281.0,
+            "median": 695.0,
+            "p95": 1281.0,
+            "total": 5071.0
+          },
+          "jobs": 9,
+          "peak_active_jobs": 6,
+          "phase_seconds": {
+            "preparation_and_controls": {
+              "count": 8,
+              "max": 1277.0,
+              "median": 692.5,
+              "p95": 1277.0,
+              "total": 5029.0
+            },
+            "publication_and_teardown": {
+              "count": 8,
+              "max": 16.0,
+              "median": 0.5,
+              "p95": 16.0,
+              "total": 22.0
+            },
+            "regression_step": {
+              "count": 8,
+              "max": 0,
+              "median": 0.0,
+              "p95": 0,
+              "total": 0
+            }
+          },
+          "queue_seconds": {
+            "count": 8,
+            "max": 4.0,
+            "median": 3.0,
+            "p95": 4.0,
+            "total": 26.0
+          },
+          "successful_execution_seconds": {
+            "count": 8,
+            "max": 1281.0,
+            "median": 695.0,
+            "p95": 1281.0,
+            "total": 5071.0
+          }
+        }
+      },
+      "job_records": 9,
+      "jobs": [
+        {
+          "completed_at": "2026-12-01T23:44:12Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:43:20Z",
+          "execution_seconds": 49.0,
+          "group": "other",
+          "id": 143089162852,
+          "name": "Native evidence and provider policy",
+          "phase_seconds": {
+            "preparation_and_controls": 46.0,
+            "publication_and_teardown": 0.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 3.0,
+          "started_at": "2026-12-01T23:43:23Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out source",
+              "phase": "preparation_and_controls",
+              "seconds": 13.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Derive complete family and hosted job allowances",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check hosted provider and evidence failure controls",
+              "phase": "preparation_and_controls",
+              "seconds": 29.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve Native policy check results",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T23:43:19Z",
+          "conclusion": "skipped",
+          "created_at": "2026-12-01T23:43:26Z",
+          "execution_seconds": null,
+          "group": "other",
+          "id": 143089222364,
+          "name": "ready validation scope",
+          "phase_seconds": {
+            "preparation_and_controls": 0,
+            "publication_and_teardown": 0,
+            "regression_step": 0
+          },
+          "queue_seconds": null,
+          "started_at": "2026-12-01T23:43:26Z",
+          "steps": []
+        },
+        {
+          "completed_at": "2026-12-01T23:51:19Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:44:12Z",
+          "execution_seconds": 424.0,
+          "group": "other",
+          "id": 143089623208,
+          "name": "Native family / native-normal",
+          "phase_seconds": {
+            "preparation_and_controls": 421.0,
+            "publication_and_teardown": 1.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 3.0,
+          "started_at": "2026-12-01T23:44:15Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out source",
+              "phase": "preparation_and_controls",
+              "seconds": 11.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Record compiler, linker and exact source identity",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute complete test family with shared watchdogs",
+              "phase": "preparation_and_controls",
+              "seconds": 406.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain original family outcome and source fingerprints",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve original family logs and scientific outputs",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-02T00:00:21Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:44:12Z",
+          "execution_seconds": 966.0,
+          "group": "other",
+          "id": 143089623215,
+          "name": "Native family / soliding-asan",
+          "phase_seconds": {
+            "preparation_and_controls": 964.0,
+            "publication_and_teardown": 0.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 3.0,
+          "started_at": "2026-12-01T23:44:15Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out source",
+              "phase": "preparation_and_controls",
+              "seconds": 10.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Record compiler, linker and exact source identity",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute complete test family with shared watchdogs",
+              "phase": "preparation_and_controls",
+              "seconds": 952.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain original family outcome and source fingerprints",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve original family logs and scientific outputs",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-02T00:04:15Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:44:12Z",
+          "execution_seconds": 1200.0,
+          "group": "other",
+          "id": 143089623238,
+          "name": "Native family / tsan",
+          "phase_seconds": {
+            "preparation_and_controls": 1195.0,
+            "publication_and_teardown": 2.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 3.0,
+          "started_at": "2026-12-01T23:44:15Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out source",
+              "phase": "preparation_and_controls",
+              "seconds": 12.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Record compiler, linker and exact source identity",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute complete test family with shared watchdogs",
+              "phase": "preparation_and_controls",
+              "seconds": 1181.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain original family outcome and source fingerprints",
+              "phase": "publication_and_teardown",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve original family logs and scientific outputs",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-02T00:01:14Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:44:12Z",
+          "execution_seconds": 1019.0,
+          "group": "other",
+          "id": 143089623261,
+          "name": "Native family / asan-ubsan",
+          "phase_seconds": {
+            "preparation_and_controls": 1014.0,
+            "publication_and_teardown": 3.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 3.0,
+          "started_at": "2026-12-01T23:44:15Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out source",
+              "phase": "preparation_and_controls",
+              "seconds": 9.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Record compiler, linker and exact source identity",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute complete test family with shared watchdogs",
+              "phase": "preparation_and_controls",
+              "seconds": 1004.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain original family outcome and source fingerprints",
+              "phase": "publication_and_teardown",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve original family logs and scientific outputs",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-02T00:05:37Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:44:12Z",
+          "execution_seconds": 1281.0,
+          "group": "other",
+          "id": 143089623327,
+          "name": "Native family / worldgen",
+          "phase_seconds": {
+            "preparation_and_controls": 1277.0,
+            "publication_and_teardown": 0.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 4.0,
+          "started_at": "2026-12-01T23:44:16Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out source",
+              "phase": "preparation_and_controls",
+              "seconds": 18.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Record compiler, linker and exact source identity",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute complete test family with shared watchdogs",
+              "phase": "preparation_and_controls",
+              "seconds": 1254.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain original family outcome and source fingerprints",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve original family logs and scientific outputs",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T23:45:57Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:44:12Z",
+          "execution_seconds": 101.0,
+          "group": "other",
+          "id": 143089623335,
+          "name": "Native family / soliding-normal",
+          "phase_seconds": {
+            "preparation_and_controls": 98.0,
+            "publication_and_teardown": 0.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 4.0,
+          "started_at": "2026-12-01T23:44:16Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 3.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out source",
+              "phase": "preparation_and_controls",
+              "seconds": 15.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Record compiler, linker and exact source identity",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute complete test family with shared watchdogs",
+              "phase": "preparation_and_controls",
+              "seconds": 77.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain original family outcome and source fingerprints",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve original family logs and scientific outputs",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-02T00:06:11Z",
+          "conclusion": "success",
+          "created_at": "2026-12-02T00:05:37Z",
+          "execution_seconds": 31.0,
+          "group": "other",
+          "id": 143100840481,
+          "name": "native",
+          "phase_seconds": {
+            "preparation_and_controls": 14.0,
+            "publication_and_teardown": 16.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 3.0,
+          "started_at": "2026-12-02T00:05:40Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact verifier source",
+              "phase": "preparation_and_controls",
+              "seconds": 10.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Download all original family evidence",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify complete exact-source Native qualification",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain Native aggregate proof and failures",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain advisory history across comparable native runs",
+              "phase": "publication_and_teardown",
+              "seconds": 15.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Publish native execution performance observations",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact verifier source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        }
+      ],
+      "jobs_created_to_last_completed_seconds": 1371.0,
+      "last_job_completed_at": "2026-12-02T00:06:11Z",
+      "limitations": [
+        "Pre-dispatch interval includes workflow scheduling; concurrency causation needs other run evidence.",
+        "Job creation-to-start includes matrix admission, dispatch and runner capacity; API does not distinguish them.",
+        "Regression step includes import, evidence and readbacks; use case telemetry for useful process execution.",
+        "Peak is this workflow only; other repositories and account capacity are not observed.",
+        "API head_sha is a PR head; checkout may execute its merge SHA. Original artifacts own tested source identity.",
+        "Summing attempt reports double-counts retained jobs; use complete attempt-history accounting.",
+        "Step timestamps have one-second precision; phase sums exclude inter-step gaps."
+      ],
+      "metrics_complete": true,
+      "peak_active_jobs": 6,
+      "pre_dispatch_seconds": 1.0,
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-01T23:43:19Z",
+        "event": "push",
+        "head_branch": "main",
+        "head_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46772438057",
+        "id": 46772438057,
+        "run_number": 6961,
+        "run_started_at": "2026-12-01T23:43:19Z",
+        "updated_at": "2026-12-02T00:06:12Z"
+      },
+      "same_accepted_main": true,
+      "schema": "github-actions-scheduling-v2",
+      "successful_runner_execution_seconds": 5071.0,
+      "total_runner_execution_seconds": 5071.0,
+      "unsuccessful_runner_execution_seconds": 0,
+      "workflow_created_to_last_job_seconds": 1372.0
+    },
+    "palette": {
+      "accounting_scope": "API attempt representation; retained jobs may describe earlier executions",
+      "attempt": 1,
+      "executed_jobs": 8,
+      "first_job_created_at": "2026-12-01T22:09:31Z",
+      "groups": {
+        "other": {
+          "conclusions": {
+            "success": 8
+          },
+          "execution_seconds": {
+            "count": 8,
+            "max": 292.0,
+            "median": 150.0,
+            "p95": 292.0,
+            "total": 1367.0
+          },
+          "jobs": 8,
+          "peak_active_jobs": 5,
+          "phase_seconds": {
+            "preparation_and_controls": {
+              "count": 8,
+              "max": 288.0,
+              "median": 147.0,
+              "p95": 288.0,
+              "total": 1335.0
+            },
+            "publication_and_teardown": {
+              "count": 8,
+              "max": 5.0,
+              "median": 1.0,
+              "p95": 5.0,
+              "total": 10.0
+            },
+            "regression_step": {
+              "count": 8,
+              "max": 0,
+              "median": 0.0,
+              "p95": 0,
+              "total": 0
+            }
+          },
+          "queue_seconds": {
+            "count": 8,
+            "max": 550.0,
+            "median": 89.0,
+            "p95": 550.0,
+            "total": 1293.0
+          },
+          "successful_execution_seconds": {
+            "count": 8,
+            "max": 292.0,
+            "median": 150.0,
+            "p95": 292.0,
+            "total": 1367.0
+          }
+        }
+      },
+      "job_records": 8,
+      "jobs": [
+        {
+          "completed_at": "2026-12-01T22:10:16Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:09:31Z",
+          "execution_seconds": 42.0,
+          "group": "other",
+          "id": 143034177034,
+          "name": "plan",
+          "phase_seconds": {
+            "preparation_and_controls": 36.0,
+            "publication_and_teardown": 5.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 3.0,
+          "started_at": "2026-12-01T22:09:34Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 3.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact source and preserved native baseline",
+              "phase": "preparation_and_controls",
+              "seconds": 26.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Derive complete registered inventory and every outer budget",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Acquire all four exact retained runtimes once for this attempt",
+              "phase": "preparation_and_controls",
+              "seconds": 5.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain original runtime acquisition and exact payload",
+              "phase": "publication_and_teardown",
+              "seconds": 4.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain exact plan and provider control",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact source and preserved native baseline",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T22:21:41Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:10:16Z",
+          "execution_seconds": 135.0,
+          "group": "other",
+          "id": 143034660030,
+          "name": "linux (linux, main-cache, 0, 1, 350, 235, 66, 14082, 3910, 15, 300, 240, 41, 300, 300, 300, 300, ...",
+          "phase_seconds": {
+            "preparation_and_controls": 132.0,
+            "publication_and_teardown": 0.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 550.0,
+          "started_at": "2026-12-01T22:19:26Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact source",
+              "phase": "preparation_and_controls",
+              "seconds": 26.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Download exact same-attempt retained runtime payload",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Materialize source-pinned dependencies and run portable adverse controls",
+              "phase": "preparation_and_controls",
+              "seconds": 17.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute actual native GL cohort with full source-policy allowances",
+              "phase": "preparation_and_controls",
+              "seconds": 60.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Independently reread retained source, pixels and cache lineage",
+              "phase": "preparation_and_controls",
+              "seconds": 5.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve every original success, failure, raw frame and managed cache",
+              "phase": "preparation_and_controls",
+              "seconds": 21.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T22:16:02Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:10:16Z",
+          "execution_seconds": 146.0,
+          "group": "other",
+          "id": 143034660060,
+          "name": "linux (linux, visual, 0, 2, 320, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 300,...",
+          "phase_seconds": {
+            "preparation_and_controls": 142.0,
+            "publication_and_teardown": 1.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 200.0,
+          "started_at": "2026-12-01T22:13:36Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact source",
+              "phase": "preparation_and_controls",
+              "seconds": 28.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Download exact same-attempt retained runtime payload",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Materialize source-pinned dependencies and run portable adverse controls",
+              "phase": "preparation_and_controls",
+              "seconds": 15.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute actual native GL cohort with full source-policy allowances",
+              "phase": "preparation_and_controls",
+              "seconds": 72.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Independently reread retained source, pixels and cache lineage",
+              "phase": "preparation_and_controls",
+              "seconds": 6.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve every original success, failure, raw frame and managed cache",
+              "phase": "preparation_and_controls",
+              "seconds": 18.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T22:15:37Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:10:16Z",
+          "execution_seconds": 225.0,
+          "group": "other",
+          "id": 143034660074,
+          "name": "windows (win32, main-cache, 0, 1, 350, 235, 66, 14082, 3910, 15, 300, 240, 41, 300, 300, 300, 300...",
+          "phase_seconds": {
+            "preparation_and_controls": 221.0,
+            "publication_and_teardown": 1.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 96.0,
+          "started_at": "2026-12-01T22:11:52Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve exact source text bytes before checkout",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact source",
+              "phase": "preparation_and_controls",
+              "seconds": 35.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Download exact same-attempt retained runtime payload",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Materialize source-pinned dependencies and run portable adverse controls",
+              "phase": "preparation_and_controls",
+              "seconds": 32.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute actual Windows ANGLE cohort with full source-policy allowances",
+              "phase": "preparation_and_controls",
+              "seconds": 120.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Independently reread retained source, pixels and cache lineage",
+              "phase": "preparation_and_controls",
+              "seconds": 10.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve every original success, failure, raw frame and managed cache",
+              "phase": "preparation_and_controls",
+              "seconds": 19.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact source",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T22:15:34Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:10:16Z",
+          "execution_seconds": 292.0,
+          "group": "other",
+          "id": 143034660093,
+          "name": "windows (win32, visual, 0, 2, 330, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 30...",
+          "phase_seconds": {
+            "preparation_and_controls": 288.0,
+            "publication_and_teardown": 1.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 26.0,
+          "started_at": "2026-12-01T22:10:42Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve exact source text bytes before checkout",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact source",
+              "phase": "preparation_and_controls",
+              "seconds": 32.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Download exact same-attempt retained runtime payload",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Materialize source-pinned dependencies and run portable adverse controls",
+              "phase": "preparation_and_controls",
+              "seconds": 31.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute actual Windows ANGLE cohort with full source-policy allowances",
+              "phase": "preparation_and_controls",
+              "seconds": 190.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Independently reread retained source, pixels and cache lineage",
+              "phase": "preparation_and_controls",
+              "seconds": 10.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve every original success, failure, raw frame and managed cache",
+              "phase": "preparation_and_controls",
+              "seconds": 20.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact source",
+              "phase": "publication_and_teardown",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T22:17:49Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:10:16Z",
+          "execution_seconds": 154.0,
+          "group": "other",
+          "id": 143034660210,
+          "name": "linux (linux, visual, 1, 2, 320, 213, 66, 12764, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 300,...",
+          "phase_seconds": {
+            "preparation_and_controls": 152.0,
+            "publication_and_teardown": 0.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 299.0,
+          "started_at": "2026-12-01T22:15:15Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact source",
+              "phase": "preparation_and_controls",
+              "seconds": 23.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Download exact same-attempt retained runtime payload",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Materialize source-pinned dependencies and run portable adverse controls",
+              "phase": "preparation_and_controls",
+              "seconds": 13.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute actual native GL cohort with full source-policy allowances",
+              "phase": "preparation_and_controls",
+              "seconds": 90.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Independently reread retained source, pixels and cache lineage",
+              "phase": "preparation_and_controls",
+              "seconds": 5.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve every original success, failure, raw frame and managed cache",
+              "phase": "preparation_and_controls",
+              "seconds": 18.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T22:16:27Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:10:16Z",
+          "execution_seconds": 289.0,
+          "group": "other",
+          "id": 143034660244,
+          "name": "windows (win32, visual, 1, 2, 290, 179, 66, 10683, 3910, 15, 300, 240, 41, 300, 300, 300, 300, 30...",
+          "phase_seconds": {
+            "preparation_and_controls": 284.0,
+            "publication_and_teardown": 2.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 82.0,
+          "started_at": "2026-12-01T22:11:38Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve exact source text bytes before checkout",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out exact source",
+              "phase": "preparation_and_controls",
+              "seconds": 50.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Download exact same-attempt retained runtime payload",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Materialize source-pinned dependencies and run portable adverse controls",
+              "phase": "preparation_and_controls",
+              "seconds": 40.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Execute actual Windows ANGLE cohort with full source-policy allowances",
+              "phase": "preparation_and_controls",
+              "seconds": 155.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Independently reread retained source, pixels and cache lineage",
+              "phase": "preparation_and_controls",
+              "seconds": 12.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve every original success, failure, raw frame and managed cache",
+              "phase": "preparation_and_controls",
+              "seconds": 20.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out exact source",
+              "phase": "publication_and_teardown",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-12-01T22:23:42Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T22:21:41Z",
+          "execution_seconds": 84.0,
+          "group": "other",
+          "id": 143041832503,
+          "name": "readback",
+          "phase_seconds": {
+            "preparation_and_controls": 80.0,
+            "publication_and_teardown": 0.0,
+            "regression_step": 0
+          },
+          "queue_seconds": 37.0,
+          "started_at": "2026-12-01T22:22:18Z",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "phase": "preparation_and_controls",
+              "seconds": 2.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out the independently expected source",
+              "phase": "preparation_and_controls",
+              "seconds": 21.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Select Python",
+              "phase": "preparation_and_controls",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Retrieve all six original cohorts without merging their files",
+              "phase": "preparation_and_controls",
+              "seconds": 18.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare the independently pinned pixel readers",
+              "phase": "preparation_and_controls",
+              "seconds": 14.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Require the complete source-bound inventory and same-variant native versus ANGLE pixels",
+              "phase": "preparation_and_controls",
+              "seconds": 24.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve the final independent verdict, including missing or failed cohorts",
+              "phase": "preparation_and_controls",
+              "seconds": 1.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Select Python",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out the independently expected source",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "phase": "publication_and_teardown",
+              "seconds": 0.0
+            }
+          ]
+        }
+      ],
+      "jobs_created_to_last_completed_seconds": 851.0,
+      "last_job_completed_at": "2026-12-01T22:23:42Z",
+      "limitations": [
+        "Pre-dispatch interval includes workflow scheduling; concurrency causation needs other run evidence.",
+        "Job creation-to-start includes matrix admission, dispatch and runner capacity; API does not distinguish them.",
+        "Regression step includes import, evidence and readbacks; use case telemetry for useful process execution.",
+        "Peak is this workflow only; other repositories and account capacity are not observed.",
+        "API head_sha is a PR head; checkout may execute its merge SHA. Original artifacts own tested source identity.",
+        "Summing attempt reports double-counts retained jobs; use complete attempt-history accounting.",
+        "Step timestamps have one-second precision; phase sums exclude inter-step gaps."
+      ],
+      "metrics_complete": true,
+      "peak_active_jobs": 5,
+      "pre_dispatch_seconds": 0.0,
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-01T22:09:31Z",
+        "event": "push",
+        "head_branch": "main",
+        "head_sha": "164d58671994f3ef797cf9920a4490521cf1bf8f",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46756720380",
+        "id": 46756720380,
+        "run_number": 2348,
+        "run_started_at": "2026-12-01T22:09:31Z",
+        "updated_at": "2026-12-01T22:23:42Z"
+      },
+      "same_accepted_main": false,
+      "schema": "github-actions-scheduling-v2",
+      "successful_runner_execution_seconds": 1367.0,
+      "total_runner_execution_seconds": 1367.0,
+      "unsuccessful_runner_execution_seconds": 0,
+      "workflow_created_to_last_job_seconds": 851.0
+    }
+  }
+}

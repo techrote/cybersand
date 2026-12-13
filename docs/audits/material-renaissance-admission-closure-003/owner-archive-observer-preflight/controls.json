@@ -1,0 +1,40 @@
+{
+  "actual_consumer_artifact_selected": false,
+  "actual_owner_artifact_selected": false,
+  "candidate_source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        ".github/material-closure-003-owner-observer-tests.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "name": "controls",
+      "sha256": "b9721b13b576e0d6807a59030860d9004f989ac1d76c32ae689655a9a03cd739"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "/workspace/scratch/53dd52080383/cybersand/tools/ci/check_ci_provider_policy.py",
+        "--root",
+        "/workspace/scratch/53dd52080383/material-owner-observer"
+      ],
+      "exit_code": 0,
+      "name": "provider-policy",
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+    }
+  ],
+  "hosted_observer_executed": false,
+  "local_observer_commit": "315ea6f38c11e08ade31222dd436005fd4d9df86",
+  "observer_sha256": "79c770ffc06983d99adb52673553af271c678180b36df34de2233efb193e0543",
+  "primary_run_attempt": 1,
+  "primary_run_id": 47066389080,
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-closure.owner-observer-preflight.v1",
+  "scope": "Local synthetic guard controls and provider policy only. Actual producer IDs deliberately remain zero until independent Windows execution completes; no staged remote observer or full archive replay is claimed.",
+  "status": "passed",
+  "workflow_sha256": "02b549736be787bae406b1abdc15c66ac4f333619aef6127c17ac68ef69d09e7"
+}

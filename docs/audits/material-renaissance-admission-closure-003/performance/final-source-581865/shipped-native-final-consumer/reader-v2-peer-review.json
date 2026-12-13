@@ -1,0 +1,60 @@
+{
+  "schema": "cybersand.material-closure-003.shipped-native-reader-independent-review.v2",
+  "status": "passed-static-review",
+  "reviewer_lane": "botanical_science",
+  "reader_sha256": "1e5415c32553ee0015d1063744ffa0bb964c050fc8af2044f06b16143d72c638",
+  "superseded_reader_sha256": "d5e03a73e7fdbc997da2686d4400cfc58a973d7232b299a06634a9ed40efa8da",
+  "scope": "Narrow v1-to-v2 source review and seven independent path-predicate controls; no native or full artifact execution by this peer review.",
+  "changes": [
+    "Frozen owner_tools.py and all six Python helpers are additionally bound to actual engineering manifest members.",
+    "Actual original diagnostics source/runtime/manifest and natural process/log receipt are verified; three common hardware fields agree with native timing report.",
+    "Only the observed Windows RUNNER~1 versus runneradmin profile spelling is admitted; every remaining component, drive and extraction suffix is identical under Windows case semantics.",
+    "All twelve actual children must use one resolved bundle root and exact role binary; both root spellings are preserved."
+  ],
+  "unchanged_contracts": [
+    "Actual shipped binary/raw archive hashes",
+    "Frozen source/native input identity",
+    "Original three-case ABBA population and all raw ledgers",
+    "600 native,1800 child and7800 launcher bounds",
+    "No native execution or ordinary-tail waiver"
+  ],
+  "path_controls": [
+    {
+      "name": "observed_alias",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "identical",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "windows_case",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "other_profile",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "other_extraction",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "other_drive",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "short_suffix",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "finding": "No blocking scope or source-custody issue found in the narrow change. Full actual-byte reader execution remains separate and pending its observer inputs.",
+  "dynamic_path_identity_limit": "This is a bounded interpretation of recorded Windows profile spellings, supported by frozen Path.resolve and identical source-bound bundle bytes; it does not observe OS filesystem alias resolution independently."
+}

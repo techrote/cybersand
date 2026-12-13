@@ -1,0 +1,90 @@
+{
+  "schema": "cybersand.cumulative-admission.principal-final-closure.v1",
+  "disposition": "CUMULATIVE WORKBENCH ACCEPTABLE FOR OWNER EVALUATION WITH EXPLICIT LIMITATIONS",
+  "draft_hold": true,
+  "physical_owner_acceptance": false,
+  "principal_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "principal_tree": "60054427e7f9d228dc77caedeb188ba4bd48a420",
+  "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "application_tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+  "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "observer_source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+  "archive_bytes": 109621073,
+  "archive_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+  "original_application_run": 47327522673,
+  "complete_native_godot_run": 47327522963,
+  "corrected_independent_run": 47335119954,
+  "full_godot": {
+    "linux": {
+      "passed": 678,
+      "timeout": 1
+    },
+    "windows": {
+      "passed": 640,
+      "failed": 4,
+      "timeout": 3
+    },
+    "overall": "FAIL",
+    "shards": 84,
+    "raw_processes": 1410
+  },
+  "extracted_review": {
+    "status": "PASS",
+    "positive_natural_zero": 17,
+    "expected_integrity_refusals": 9,
+    "engine_exit_propagation": 23,
+    "graphical_routes": 10,
+    "captures": 15,
+    "immutable_entries": 2808
+  },
+  "current_zip_startup": "Cold FAIL; warm PASS; no isolated shader cause or owner GPU claim",
+  "repository_gate": "FAIL: inherited SWARM Linux/Windows definition mismatch; shipped reciprocal Generate explicitly refuses before spawn",
+  "remaining_holds": [
+    "Full Godot nonpassing rows",
+    "Cold startup and first presentation",
+    "Acid future-deadline comparison",
+    "Original maturity/forest/AMD-tail",
+    "Native/mechanical performance floors",
+    "Historical CCD and full-law TSan spill",
+    "SWARM helper source provenance",
+    "Physical owner acceptance"
+  ],
+  "principal_independent_readbacks": [
+    {
+      "path": "principal-final-source-authentication.json",
+      "bytes": 38198,
+      "sha256": "5f2af5a505739eadd2be14a637c8447fb6b18720b88b3e93748b5ed21e11a4a9"
+    },
+    {
+      "path": "principal-T2-full-native-readback.json",
+      "bytes": 18981,
+      "sha256": "cbb89eb48f09e1e348eb01414d849395fc899ad0bdbc2e17eac9c407b76477ad"
+    },
+    {
+      "path": "principal-T2-biology-readback.json",
+      "bytes": 4372,
+      "sha256": "64d65b3a1337aa9e7083f563bc123c6796059002bebc44733b938bd2ed12a20e"
+    },
+    {
+      "path": "principal-T2-complete-godot-independent-readback.json",
+      "bytes": 390751,
+      "sha256": "ac318ac843a8bc6b74f5fe121021f688c860aa0c4f4073ef97cba64c5c2cb34b"
+    },
+    {
+      "path": "principal-D3-windows-runtime-pause-independent-readback.json",
+      "bytes": 19112,
+      "sha256": "53cf14a2bf7dfc0b50471c132e4ad46f86dcdcc1a18a28c825ea930045bfc10f"
+    },
+    {
+      "path": "principal-D3-complete-extracted-evaluator-readback.json",
+      "bytes": 16628,
+      "sha256": "587f3cc3f24c1de492c6a44489f569019f4c93d1f40e4b9e7fdc9c1985f7c945"
+    },
+    {
+      "path": "principal-current-startup/principal-current-startup-readback.json",
+      "bytes": 31363,
+      "sha256": "44561bf8cbd34403b42155733137c468d8e0885d196916ee05a1ef4e68fb217d"
+    }
+  ],
+  "source_frontier": "Documentation-only separate qualification/audit branch. R remains frozen; actual D3 execution identity preserved. No application, runtime, launcher, threshold or default changes."
+}

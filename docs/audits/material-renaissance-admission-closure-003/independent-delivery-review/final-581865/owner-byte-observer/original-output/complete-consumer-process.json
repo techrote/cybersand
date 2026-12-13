@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+    "-B",
+    "/home/runner/work/cybersand/cybersand/tools/material_convergence/delivery_review.py",
+    "--source-sha",
+    "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "--archive",
+    "/home/runner/work/_temp/material-owner-byte-review-2vmlkwvg/owner/CyberSand-Megaflora-Performance-001-Windows.zip",
+    "--archive-sha256",
+    "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+    "--evidence",
+    "/home/runner/work/_temp/material-owner-byte-review-2vmlkwvg/consumer/evidence/independent-windows",
+    "--output",
+    "/home/runner/work/cybersand/cybersand/evidence/sealed-owner-observer/complete-consumer-review.json"
+  ],
+  "exit_code": 0,
+  "log_sha256": "1971cbd4f2dc69b72b656295e822477e7d6796c8ad500b9fb066d2fff52c50d5",
+  "timeout_seconds": 2700
+}

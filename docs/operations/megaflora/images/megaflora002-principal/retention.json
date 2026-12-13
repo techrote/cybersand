@@ -1,0 +1,219 @@
+{
+  "scope": "actual native World; not Workbench or physical Windows acceptance",
+  "timing_scope": "concurrent development run; not controlled performance qualification",
+  "source_input_key": "3ca366b121201a5f06244436c5ed3f6c116b40f6b1dac9e87041b28d0476c1df",
+  "binary_sha256": "8631fc514762927f23f095e6d4bc3423def9271e2c75bd86bf8f9c6172f59ea2",
+  "status": "passed",
+  "checks": 89,
+  "retained_sha256": {
+    "ledger.json": "e09254954406b1d252503e711712e7c1be0b1242ae0ca84e43cc35e80fe69c4b",
+    "source-inputs.json": "b9e95647233cf002dd1825f1af9cd0e9fa75231ad1ca3fd814b491d17e802288",
+    "megatransect/authored.rects": "e963036df2f5445f87f2ede6534aaf84223465d2bab06dc9dabb394d257af5f9",
+    "megatransect/authored-start.json": "6438633e5b5a41bc4977b1672b70a22ea2b00c7730d42c4b58aae56e1406a93f",
+    "megatransect/native-capture.txt": "0cae6c7b1d5c703cb62d89d74a104713c8fd7b649c1bff096902449eed7b5d1c",
+    "megatransect/pixel-consolidation.json": "928641222f622e423ac3d1b1b0691119bc21c150372ef818fc0aa5cd6aeb37e1",
+    "megatransect/tick-000000.png": "71e389065b87700d116fb08884a295487d9bb1e908aabcbb828e2bdd9b54f77f",
+    "megatransect/tick-64.png": "4e6dc655d41823b32869033616a54aeba28fbf814a9a970a55c500c28493fc25",
+    "megatransect/tick-256.png": "9c90e0be597061d8decac8a493772d0e8c12d1972c1ebe5cd401cbe1602c6b87",
+    "megatransect/tick-1024.png": "7d6a282bda9f6c551a25787fc4f3b0f2fb0cbe660cd50e6a1efa6e32b1ea6681",
+    "megatransect/tick-4096.png": "50f1eb99556504900ecbdb9343b765ed3d4d50acc6e4ffa46482eafb6fa4c0d5",
+    "megatransect/tick-8192.png": "1435be4fec8457c6676606d5b354ebe69318bb64463bef404748a6f611f4f036",
+    "megatransect/tick-16384.png": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+    "recovery/authored.rects": "694dcc1aae4a90f0bd58220f680d7597dba2d8ee8f69221d4066340da49ef2c0",
+    "recovery/authored-start.json": "9dfb077c1a286471860284c2451279065068fd22800f26bbb112e799741561d5",
+    "recovery/native-capture.txt": "e4efad5ea04418afe12e113d3df027cdbea7461f47ae2673bd6cf7264cef62b8",
+    "recovery/pixel-consolidation.json": "811113ef2c05f2275efc71c3e01346ce06d3a90be6c37e468c7e81373c4f037d",
+    "recovery/tick-000000.png": "60299ccf5baa7c06f1cc18c1fe4d66813bfdafebc4e8de038d623083465837e8",
+    "recovery/tick-64.png": "4a736c79b5f8c7fad1b84c7c4156f0cca5fc4efa2899df74bada61177754d84d",
+    "recovery/tick-256.png": "999fdd6dac1ccefcb37c249af977b1b909c42116ebc414e1b72998092306af6d",
+    "recovery/tick-1024.png": "3641e1d7af2658f7c3a049a7c6b1cad3a72d272c4d029c6ed91081275f0d255c",
+    "recovery/tick-4096.png": "5b28a80d4878761c5267203d7b48908d8e44e0469f96e6b43d0bd4e55c700226",
+    "recovery/tick-8192.png": "499f483b4939265027fb9be529a1afc3761a770d26b922bd03ae7d303eccf581"
+  },
+  "contact_sheets": {
+    "overview.png": "30ca6bcad227e8da1f6c9cffe4c1cfc9990adb4402aa565a20bc29071b996265",
+    "megatransect-regions.png": "d170fdf08dd3340dcb43672857c7f5d0a13aa883c0041b7d481daa88cd198f8f"
+  },
+  "transforms": [
+    {
+      "sheet": "overview.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        0,
+        0,
+        8192,
+        1024
+      ],
+      "destination_xywh": [
+        16,
+        112,
+        2048,
+        256
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "overview.png",
+      "source": "recovery/tick-8192.png",
+      "source_sha256": "499f483b4939265027fb9be529a1afc3761a770d26b922bd03ae7d303eccf581",
+      "crop_xyxy": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "destination_xywh": [
+        16,
+        424,
+        1024,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "destination_xywh": [
+        16,
+        110,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        1024,
+        0,
+        2048,
+        1024
+      ],
+      "destination_xywh": [
+        532,
+        110,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        2048,
+        0,
+        3072,
+        1024
+      ],
+      "destination_xywh": [
+        1048,
+        110,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        3072,
+        0,
+        4096,
+        1024
+      ],
+      "destination_xywh": [
+        1564,
+        110,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        4096,
+        0,
+        5120,
+        1024
+      ],
+      "destination_xywh": [
+        16,
+        658,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        5120,
+        0,
+        6144,
+        1024
+      ],
+      "destination_xywh": [
+        532,
+        658,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        6144,
+        0,
+        7168,
+        1024
+      ],
+      "destination_xywh": [
+        1048,
+        658,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    },
+    {
+      "sheet": "megatransect-regions.png",
+      "source": "megatransect/tick-16384.png",
+      "source_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+      "crop_xyxy": [
+        7168,
+        0,
+        8192,
+        1024
+      ],
+      "destination_xywh": [
+        1564,
+        658,
+        512,
+        512
+      ],
+      "resampling": "nearest-neighbor"
+    }
+  ]
+}

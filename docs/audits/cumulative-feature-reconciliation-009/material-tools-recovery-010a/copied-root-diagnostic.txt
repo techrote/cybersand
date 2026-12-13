@@ -1,0 +1,16 @@
+test_source_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_source_change_after_validation_before_toolchain_cannot_be_qualified) ... FAIL
+
+======================================================================
+FAIL: test_source_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_source_change_after_validation_before_toolchain_cannot_be_qualified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/fff78be83af3/product/tools/material_catalogue/test_lab.py", line 698, in test_source_change_after_validation_before_toolchain_cannot_be_qualified
+    toolchain.assert_called_once()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected '_toolchain' to have been called once. Called 0 times.
+
+----------------------------------------------------------------------
+Ran 1 test in 11.124s
+
+FAILED (failures=1)

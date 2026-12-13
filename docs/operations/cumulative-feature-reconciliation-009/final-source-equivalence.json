@@ -1,0 +1,125 @@
+{
+  "schema": "cybersand.cumulative009.final-source-equivalence.v1",
+  "published_product": {
+    "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+    "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
+  },
+  "published_m5_source": {
+    "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+    "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+  },
+  "local_executed_application_source": {
+    "commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+    "tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc",
+    "identity_kind": "Local executed commit; the complete Godot tree is published in the product above"
+  },
+  "local_executed_m5_engine_source": {
+    "commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+    "tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+    "identity_kind": "Local executed commit; publication relationship is the explicit normalization bridge below"
+  },
+  "native_runtime_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+  "verified_git_objects": [
+    {
+      "path": "native",
+      "published_product_object": "3eb295ec372040cae119ec2055e67c916d523256",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "3eb295ec372040cae119ec2055e67c916d523256",
+      "equal": true
+    },
+    {
+      "path": "godot/native_extension",
+      "published_product_object": "d8062e4a7ea579e159ccd322070b28c6c52236f4",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "d8062e4a7ea579e159ccd322070b28c6c52236f4",
+      "equal": true
+    },
+    {
+      "path": "godot/addons",
+      "published_product_object": "31c82d760abc90f1ea5996df654774920d67045d",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "31c82d760abc90f1ea5996df654774920d67045d",
+      "equal": true
+    },
+    {
+      "path": "materials",
+      "published_product_object": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "equal": true
+    },
+    {
+      "path": "third_party",
+      "published_product_object": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "equal": true
+    },
+    {
+      "path": "Makefile",
+      "published_product_object": "da3468719bde73a9a851e5fb65614f48c52c947c",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "da3468719bde73a9a851e5fb65614f48c52c947c",
+      "equal": true
+    },
+    {
+      "path": "tools/build_native_extension.sh",
+      "published_product_object": "314c6be0fe006dd7d85d9604edbb0f49719c3ada",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "314c6be0fe006dd7d85d9604edbb0f49719c3ada",
+      "equal": true
+    },
+    {
+      "path": "tools/toolchains/g++",
+      "published_product_object": "b27331cd33f0a05e3139b4b20043319cd3b86aff",
+      "reference_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+      "reference_object": "b27331cd33f0a05e3139b4b20043319cd3b86aff",
+      "equal": true
+    },
+    {
+      "path": "godot",
+      "published_product_object": "a832a36279bd3bd414bed11478fac3df084a3787",
+      "reference_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "reference_commit_kind": "Local executed source identity; not independently published as this commit",
+      "reference_object": "a832a36279bd3bd414bed11478fac3df084a3787",
+      "equal": true
+    }
+  ],
+  "normalization_bridge": {
+    "receipt": "docs/operations/cumulative-feature-reconciliation-009/m5-eof-normalization.json",
+    "preprocessed_units_compared": 36,
+    "all_identical": true,
+    "scope": "Nine donor EOF-only normalizations preserve all native/extension preprocessed inputs; GDScript complete non-EOF byte prefixes remain identical. This bounded bridge does not relabel the executed commit."
+  },
+  "standing_contracts": {
+    "rectangle_cap": 32768,
+    "rectangle_cap_source": "godot/scripts/rapier_physics_bridge.gd",
+    "retained_rapier_pointer": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "blob": "2ce64981f722dbbed2f9abebfb7046699a30df23",
+      "runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    "persistent_cell_and_material_inputs": "The complete native and material source trees are identical to published M5. This final binding introduces no cell, save, material or runtime-input edit."
+  },
+  "functional_scope": {
+    "m5_original_actual_engine_suites_qualified": 5,
+    "m5_original_actual_engine_suites_failed": 3,
+    "scalar_author_checks_passed": 1440,
+    "fresh_scalar_reopen_checks_passed": 469,
+    "native_burst_author_attempts": "Two SIGKILL (-9) attempts without terminal receipt; cause unknown",
+    "native_burst_reopen": "Unstarted",
+    "ordinary_strata_controls": "SIGKILL (-9) after controls opened; no terminal receipt or reducer; cause unknown",
+    "native_environment_generation_count": 17,
+    "ordinary_main_install_reopen_of_all_17_claimed": false
+  },
+  "canonical_receipts": [
+    "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json",
+    "docs/audits/cumulative-feature-reconciliation-009/material-strata-qualification.json",
+    "docs/audits/cumulative-feature-reconciliation-009/final-static-gate-receipt.json"
+  ],
+  "limits": [
+    "These exact tree/blob comparisons connect the published source to separately scoped executed evidence; they do not convert incomplete or failed suites into passes.",
+    "No production runtime pointer, Windows application evaluator, ordinary M5 default, owner acceptance, Ready status or mainline merge is promoted.",
+    "A subsequent register-only publication must preserve these product objects."
+  ]
+}

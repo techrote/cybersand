@@ -4,6 +4,7 @@ extends RefCounted
 # Main-thread ownership for one physical piece of equipment. The cellular owner
 # receives copied poses/identities and returns receipts; it never sees this rig.
 const Catalog = preload("res://scripts/usable_catalog.gd")
+const Boats = preload("res://scripts/pixelboat_profile.gd")
 const VERSION: int = 1
 const MAX_PARTS: int = 8
 const SETTLE_SPEED: float = 3.0
@@ -53,12 +54,14 @@ var _absent: bool = false
 static func definition(base: Dictionary, _loadout: Dictionary = {}) -> Dictionary:
 	var data: Dictionary = base.duplicate(true)
 	if str(data.get("equipment_preparation", "mounted")) == "none":
-		# Explicit absence differs from an empty usable on a permanent chassis.
-		# Callers which prepare catalogue geometry without a loadout still retain
-		# this declared topology. A supplied contradictory loadout is refused.
-		if data.get("parts", []).size() != 1 or not data.get("mounts", []).is_empty() \
-			or not data.get("joints", []).is_empty() \
-			or (not _loadout.is_empty() and (_loadout.get("preparation") != "none" or _loadout.get("usable_index") != -1)):
+		# Boats own a separate bounded apparatus graph; generic absence retains
+		# its single-body contract. Only the canonical boat topology is admitted.
+		var valid_topology: bool=data.get("parts",[]).size()==1 and data.get("joints",[]).is_empty()
+		if StringName(str(data.get("id",""))) in Boats.IDS:
+			var expected:=Boats.definition(StringName(str(data.id)))
+			valid_topology=data.get("parts")==expected.parts and data.get("joints")==expected.joints and data.get("boat_equipment")==expected.boat_equipment
+		if not valid_topology or not data.get("mounts",[]).is_empty() \
+			or (not _loadout.is_empty() and (_loadout.get("preparation")!="none" or _loadout.get("usable_index")!=-1)):
 			return {}
 		data["equipment_managed"] = true
 		return data

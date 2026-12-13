@@ -1,0 +1,428 @@
+{
+  "schema": "cybersand.cumulative-admission.megaflora-graphical-frontiers.v1",
+  "disposition": "Draft/HOLD",
+  "original_campaign": {
+    "run": 47269697940,
+    "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+    "rows": [
+      {
+        "artifact": 15813290641,
+        "platform": "Linux",
+        "fixture": "test_megaflora_performance_app",
+        "log_sha256": "810e46b251465016fcda737a4bd4fb8d902fc8c230094ea0efdd13917e973cba",
+        "status": "TIMEOUT",
+        "outer_watchdog_seconds": 1200,
+        "assertions_observed": 1181,
+        "false_assertions": [],
+        "literal_steps_admitted": {
+          "mature-before-cut": 257,
+          "damage-response": 589,
+          "mature-after-cut": 0
+        },
+        "latest_verified_rest_tick": 33029,
+        "completed_gallery_windows": [],
+        "last_assertions": [
+          "ART_UNDO_CHECK ordinary Step admitted: damage-response true",
+          "ART_UNDO_CHECK ordinary Step admitted: damage-response true",
+          "ART_UNDO_CHECK ordinary Step admitted: damage-response true"
+        ],
+        "growth_window_completed": true,
+        "step_completion_frontier": {
+          "mature-before-cut": {
+            "admitted": 257,
+            "acknowledgement_lower_bound": 257,
+            "last_admitted_step_may_be_pending": false
+          },
+          "damage-response": {
+            "admitted": 589,
+            "acknowledgement_lower_bound": 588,
+            "last_admitted_step_may_be_pending": true
+          },
+          "mature-after-cut": {
+            "admitted": 0,
+            "acknowledgement_lower_bound": 0,
+            "last_admitted_step_may_be_pending": false
+          }
+        },
+        "literal_rest_steps_independently_asserted": 257,
+        "execution_mode": "graphical compatibility"
+      },
+      {
+        "artifact": 15813331402,
+        "platform": "Windows",
+        "fixture": "test_megaflora_performance_app",
+        "log_sha256": "5de7dbde7b61a964b3c5529cbef215721fb183960bacc19009b90be643b5405a",
+        "status": "TIMEOUT",
+        "outer_watchdog_seconds": 1200,
+        "assertions_observed": 567,
+        "false_assertions": [],
+        "literal_steps_admitted": {
+          "mature-before-cut": 253,
+          "damage-response": 0,
+          "mature-after-cut": 0
+        },
+        "latest_verified_rest_tick": 33031,
+        "completed_gallery_windows": [],
+        "last_assertions": [
+          "ART_UNDO_CHECK ordinary Step admitted: mature-before-cut true",
+          "ART_UNDO_CHECK literal native rest tick: 33031 true",
+          "ART_UNDO_CHECK ordinary Step admitted: mature-before-cut true"
+        ],
+        "growth_window_completed": true,
+        "step_completion_frontier": {
+          "mature-before-cut": {
+            "admitted": 253,
+            "acknowledgement_lower_bound": 252,
+            "last_admitted_step_may_be_pending": true
+          },
+          "damage-response": {
+            "admitted": 0,
+            "acknowledgement_lower_bound": 0,
+            "last_admitted_step_may_be_pending": false
+          },
+          "mature-after-cut": {
+            "admitted": 0,
+            "acknowledgement_lower_bound": 0,
+            "last_admitted_step_may_be_pending": false
+          }
+        },
+        "literal_rest_steps_independently_asserted": 252,
+        "execution_mode": "graphical compatibility"
+      },
+      {
+        "artifact": 15811603894,
+        "platform": "Windows",
+        "fixture": "test_megaflora002_app",
+        "log_sha256": "c08e6334f997b8ccbaed51f22d13b86b5b5c1d16413dec43939865d24abc2ae4",
+        "status": "TIMEOUT",
+        "outer_watchdog_seconds": 1200,
+        "assertions_observed": 1731,
+        "false_assertions": [],
+        "literal_steps_admitted": {
+          "mature-before-cut": 0,
+          "damage-response": 0,
+          "mature-after-cut": 0
+        },
+        "latest_verified_rest_tick": null,
+        "completed_gallery_windows": [
+          "megaflora002-redwood-forest",
+          "megaflora002-tree-sanctuary",
+          "megaflora002-temperate-woodland",
+          "megaflora002-tropical-megaforest",
+          "megaflora002-prehistoric-understory",
+          "megaflora002-overgrown-cloister",
+          "megaflora002-wetland-mosaic",
+          "megaflora002-shoreline-kelp",
+          "megaflora002-fungal-undercity",
+          "megaflora002-alien-biosphere",
+          "megaflora002-lantern-grotto"
+        ],
+        "last_assertions": [
+          "ART_UNDO_CHECK complete real native landscape census true",
+          "ART_UNDO_CHECK real native start contains only its authored seed population true",
+          "ART_UNDO_CHECK ordinary landscape Play starts true"
+        ],
+        "growth_window_completed": false,
+        "step_completion_frontier": {
+          "mature-before-cut": {
+            "admitted": 0,
+            "acknowledgement_lower_bound": 0,
+            "last_admitted_step_may_be_pending": false
+          },
+          "damage-response": {
+            "admitted": 0,
+            "acknowledgement_lower_bound": 0,
+            "last_admitted_step_may_be_pending": false
+          },
+          "mature-after-cut": {
+            "admitted": 0,
+            "acknowledgement_lower_bound": 0,
+            "last_admitted_step_may_be_pending": false
+          }
+        },
+        "literal_rest_steps_independently_asserted": 0,
+        "execution_mode": "headless"
+      }
+    ],
+    "timing_censoring": "Original artifacts contain no final in-process timing report: absolute phase duration and final native tick at kill cannot be reconstructed from assertion lines alone. Admitted Step counts may include one outstanding unacknowledged step.",
+    "execution_mode_note": "The thirteen-scene test_megaflora002_app was registered headless. Its original Windows timeout is distinct from a later explicit full graphical supplement of the unchanged fixture."
+  },
+  "matched_diagnostic": {
+    "identity": {
+      "scope": "Matched diagnostic; application source34fb5a3 with exactly one shader overlay, not source-matched b79 native qualification",
+      "base_application_source": "34fb5a3bbcbcbd9ff083253a1537a8d9595faafa",
+      "overlay_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+      "changed_paths": [
+        "godot/shaders/material_palette.gdshader"
+      ],
+      "baseline_shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+      "successor_shader_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+      "baseline_immutable_inputs_after_execution": true,
+      "native_runtime_sha256": "ce3294947ae97ef1ed35ca78977f2cfad347bb8df8117f696d278bc73adfd1b5",
+      "backend_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "preserved_fixture": "test_megaflora_performance_app.gd",
+      "external_watchdog_seconds": 1200,
+      "independent_fresh_userdata_and_driver_cache": true,
+      "shared_host": true,
+      "physical_owner_acceptance": false
+    },
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "renderer": "Compatibility / OpenGL 4.5 Core Profile / Mesa25.0.7-2+deb13u1 / llvmpipe LLVM19.1.7 256 bits",
+    "viewport": [
+      1600,
+      900
+    ],
+    "fixture_inputs": {
+      "test_megaflora_performance_app.gd": "a8b89bd4cacf79376b939800e7e53a64adfbd16673ca8c843bfc2fb491526f97",
+      "test_megaflora002_app.gd": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "test_megaflora_app.gd": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "material_renaissance_002_test.gd": "e33ba973dd55030cf9c45ddbb45686549162a2e5fb1b97db300ab43fe0d0a917"
+    },
+    "arms": [
+      {
+        "arm": "baseline",
+        "shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+        "status": "TIMEOUT",
+        "returncode": null,
+        "natural_completion": false,
+        "seconds": 1200.0,
+        "timeout_seconds": 1200.0,
+        "timeout_kind": "case_deadline",
+        "observed_assertions": 1417,
+        "false_assertions": [],
+        "first_verified_rest_tick": 32772,
+        "last_verified_rest_tick": 33762,
+        "native_growth_requested_ticks": 32768,
+        "growth_completed": true,
+        "damaged_region_recovered_to_32_zero_work_intervals": true,
+        "stages": {
+          "mature-before-cut": {
+            "steps_admitted": 257,
+            "acknowledged_lower_bound": 257,
+            "last_step_may_be_pending": false,
+            "external_first_count": 1,
+            "external_last_count": 257,
+            "external_admission_frontier_seconds": 128.97454023361206
+          },
+          "damage-response": {
+            "steps_admitted": 672,
+            "acknowledged_lower_bound": 672,
+            "last_step_may_be_pending": false,
+            "external_first_count": 1,
+            "external_last_count": 672,
+            "external_admission_frontier_seconds": 307.5718927383423
+          },
+          "mature-after-cut": {
+            "steps_admitted": 63,
+            "acknowledged_lower_bound": 62,
+            "last_step_may_be_pending": true,
+            "external_first_count": 2,
+            "external_last_count": 63,
+            "external_admission_frontier_seconds": 28.931696891784668
+          }
+        },
+        "resources": {
+          "scope": "direct_process_only",
+          "available": true,
+          "cpu_seconds": 6492.45,
+          "peak_rss_bytes": 1347776512
+        },
+        "case_report_sha256": "8060f4301820bdcbb50d0a4fa70aec2ca414f3dfdc831fe2a1f96e4be815ea9e",
+        "log_sha256": "234dd5eb26ea3f57499df0640c57f25196d93a365943d2665a282921ddda190e",
+        "project_ledger_sha256": "57b2c83bb66fee3e14679d2edecc6c1773c8a4f2263b88995d36a73efc9d186a",
+        "project_entries": 1724,
+        "external_frontier_sha256": "7f27ca591a99246ce0f8c4a318954c623d35000181ec275fba0d2fe278bf1192"
+      },
+      {
+        "arm": "successor",
+        "shader_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+        "status": "TIMEOUT",
+        "returncode": null,
+        "natural_completion": false,
+        "seconds": 1200.0,
+        "timeout_seconds": 1200.0,
+        "timeout_kind": "case_deadline",
+        "observed_assertions": 1824,
+        "false_assertions": [],
+        "first_verified_rest_tick": 32773,
+        "last_verified_rest_tick": 33993,
+        "native_growth_requested_ticks": 32768,
+        "growth_completed": true,
+        "damaged_region_recovered_to_32_zero_work_intervals": true,
+        "stages": {
+          "mature-before-cut": {
+            "steps_admitted": 257,
+            "acknowledged_lower_bound": 257,
+            "last_step_may_be_pending": false,
+            "external_first_count": 1,
+            "external_last_count": 257,
+            "external_admission_frontier_seconds": 108.74250435829163
+          },
+          "damage-response": {
+            "steps_admitted": 725,
+            "acknowledged_lower_bound": 725,
+            "last_step_may_be_pending": false,
+            "external_first_count": 3,
+            "external_last_count": 725,
+            "external_admission_frontier_seconds": 282.1048004627228
+          },
+          "mature-after-cut": {
+            "steps_admitted": 240,
+            "acknowledged_lower_bound": 239,
+            "last_step_may_be_pending": true,
+            "external_first_count": 2,
+            "external_last_count": 240,
+            "external_admission_frontier_seconds": 88.1139087677002
+          }
+        },
+        "resources": {
+          "scope": "direct_process_only",
+          "available": true,
+          "cpu_seconds": 7329.65,
+          "peak_rss_bytes": 1306386432
+        },
+        "case_report_sha256": "7fc68c873d726f8300938ff82938f65bdb50bf25618c43c8441f121fbf5e706e",
+        "log_sha256": "b57ff30b37585f5b1af2c2931ff295200eceebc557def1eee0096a15baf0edd9",
+        "project_ledger_sha256": "cd8a9635a72d9f00e71f48169af0feb0996212a166f1bdc63aee41c964e965ab",
+        "project_entries": 1724,
+        "external_frontier_sha256": "0f53be6c1e7465db353c8c8a0642e6b1015a4239de14879972968bb7f3211c07"
+      }
+    ],
+    "controls": "Same tracked application project, same strict efc native runtime and selected backend, same unmodified original fixture and 1200-second watchdog, separate fresh profiles and driver caches. Exactly one tracked shader file differs.",
+    "limitations": [
+      "Shared host with other concurrent productive engineering; not isolated or repeated physical performance qualification.",
+      "Original real-time Play/pause polls the rendered frame, so intervention frontiers differ by one native tick; complete post-cut semantic trajectories are not matched.",
+      "External stage clocks come from file-write times sampled approximately once per second. They are approximate admission-frontier spans, not in-process acknowledgment latency distributions.",
+      "These checkpoint arms use first-corrected efc native bytes, not the later optimized b79 runtime.",
+      "Both cases time out without natural shutdown and therefore remain unsuccessful original application executions."
+    ],
+    "successor_immutable_inputs_after_execution": true
+  },
+  "rested_step_diagnostic": {
+    "scope": "Separate actual graphical static-terrain diagnostic; original botanical fixture unchanged",
+    "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+    "native_runtime_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+    "shader_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+    "specimen": "rest-publication-specimen.gd",
+    "specimen_sha256": "a5c84fa3db2c1683c2d1c7c9be7ee87470adcf28b147ca1548b1a3e379786604",
+    "result": {
+      "ok": true,
+      "checks": 160,
+      "failures": [],
+      "returncode": 0,
+      "seconds": 58.352588726999784,
+      "immutable_project_unchanged": true,
+      "source_unchanged": true
+    },
+    "method": "Actual ordinary graphical Workbench, 2048x1024 authored static Wall floor, 8 warmup literal Steps followed by 48 zero-work literal Steps, 1600x900 viewport. Existing production Step, acknowledgment, native sampling and shader path unchanged.",
+    "timings_ms": {
+      "native_ms": {
+        "p50": 16.24671,
+        "p95": 46.683734,
+        "p99": 80.379029,
+        "maximum": 80.379029
+      },
+      "acknowledgement_ms": {
+        "p50": 575.804,
+        "p95": 659.355,
+        "p99": 734.434,
+        "maximum": 734.434
+      },
+      "copy_ms": {
+        "p50": 0.009,
+        "p95": 0.033,
+        "p99": 0.088,
+        "maximum": 0.088
+      },
+      "publication_ms": {
+        "p50": 0.551,
+        "p95": 0.96,
+        "p99": 1.577,
+        "maximum": 1.577
+      },
+      "render_exchange_ms": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      },
+      "hard_surface_ms": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      },
+      "main_frame_ms": {
+        "p50": 133.507,
+        "p95": 142.79046,
+        "p99": 148.591667,
+        "maximum": 148.591667
+      }
+    },
+    "phase_durations_ms": {
+      "request_to_native_start": {
+        "p50": 194.342,
+        "p95": 258.975,
+        "p99": 277.486,
+        "maximum": 277.486
+      },
+      "native_interval": {
+        "p50": 16.255,
+        "p95": 46.694,
+        "p99": 80.39,
+        "maximum": 80.39
+      },
+      "native_complete_to_observed": {
+        "p50": 360.182,
+        "p95": 438.999,
+        "p99": 445.648,
+        "maximum": 445.648
+      },
+      "latest_status_handoff_to_observed": {
+        "p50": 196.87,
+        "p95": 241.628,
+        "p99": 264.79,
+        "maximum": 264.79
+      }
+    },
+    "observed_values": {
+      "render_serial": [
+        3
+      ],
+      "upload_serial": [
+        3
+      ],
+      "native_revision": [
+        3
+      ],
+      "render_revision": [
+        3
+      ],
+      "patch_bytes": [
+        0
+      ],
+      "visited_cells": [
+        0
+      ],
+      "scheduled_jobs": [
+        0
+      ],
+      "eligible_cores": [
+        0
+      ],
+      "moves": [
+        0
+      ]
+    },
+    "classification": "Static material was not regenerated, copied or uploaded on these rested ticks. Slow software-rendered frame/receipt scheduling dominated acknowledgment delay. No cache, step gate or biological qualification change enacted.",
+    "limitations": [
+      "Separate static-terrain control does not establish original botanical maturity or complete the full original performance fixture.",
+      "One shared software-rendered Linux host, concurrent graphical work; absolute latency is not owner Windows/NVIDIA performance.",
+      "Snapshot metadata timings come from the latest status publication; completion timestamps identify the actual preceding native Step."
+    ],
+    "report_sha256": "47c9f00630ff87ecbe5215162dddc27da8ac965e54712e7e9a3043396c97fef9",
+    "log_sha256": "a19d5c9cd502e31ef4614cb5df57d501af92eeb7462401b3ced48d7809d47de2"
+  },
+  "remaining": "Original full botanical application performance gate remains unresolved. Original 8192 maturity, forest, AMD and full-law TSan requirements are not altered by these application diagnostics."
+}

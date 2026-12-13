@@ -1,0 +1,347 @@
+{
+  "schema": "cybersand.mr002.crystal-valve-independent-observations.v1",
+  "disposition": "GALLERY",
+  "experimental_gallery": true,
+  "production_promotion": false,
+  "runtime_publication_eligible": false,
+  "owner_physical_windows_acceptance": "PENDING",
+  "native_runtime_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "metric_interval_ticks": 16,
+  "exact_closure_time_observed": false,
+  "cost_scope": "Native tick loop only; two raw processes per arm per runner. Excludes authoring, census, path witness and capture writes. Advisory; no registered gate or cross-runner speedup inference.",
+  "frame_scope": "Actual native material planes rendered with material-descriptor RGB, not Godot Workbench framebuffers.",
+  "preset_export_commit": "1c4ca4fb299b6a1a0fa34f5fb50450fc9b498dd5",
+  "full_preset_workbench_load": "NOT_OBSERVED",
+  "retained_export_failure": {
+    "source_commit": "6431b7f165994615fcb373fdc2b9cb861f497c0d",
+    "kind": "Source-review discovery before owner use; no observed load attempt.",
+    "problem": "Setup-v2 schema admitted the placeholder liquid_policy [1], but native policy admission requires a complete source-bound envelope.",
+    "resolution": "Only the policy field was replaced with the exact 70-word ordinary default emitted by an actual source-76d native Save/reopen. No loader or validator relaxation."
+  },
+  "runs": [
+    {
+      "name": "a88ea024",
+      "source_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+      "run_id": 46554635112,
+      "job_id": 142326493262,
+      "artifact_id": 15442397657,
+      "zip_sha256": "ad71971ed0f14f75665abef379a63333c35edf6298b93c400f6b0ca48aabc9ec",
+      "reason": "Original registered isolated experiment.",
+      "artifact_bytes": 1004303,
+      "source_tree": "e181a631319c43d20460e6ef50387e868764bf79",
+      "binary_sha256": "f4b50b2868573fff8c30fb29ef59333f824b28a66d2ea470f04197af7f3dee63",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "manifest_files_verified": 304,
+      "manifest_sha256": "07587a5e727759881e83886965b309096ce11d034eb1ff49109fd974bda86013",
+      "registration_sha256": "dd87b6b9a22f7824f78c97bb6dbf6efc8749115c70260bd48269e4c24037fd83",
+      "native_source_input_digests": 320,
+      "independent_processes": 10,
+      "paired_metric_records_verified": 325,
+      "paired_material_planes_verified": 45,
+      "material_planes_independently_counted": 90,
+      "arms": [
+        {
+          "arm": "narrow-unseeded",
+          "initial_solution_plus_quartz_cells": 9524,
+          "first_sampled_closed_tick": null,
+          "receiver_cells_at_1024": 2325,
+          "first_sample_of_final_receiver_plateau": 1024,
+          "receiver_change_last_64_ticks": 144,
+          "final": {
+            "arm": "narrow-unseeded",
+            "tick": 1024,
+            "solution": 9524,
+            "quartz": 0,
+            "receiver_solution": 2325,
+            "receiver_quartz": 0,
+            "reservoir_solution": 6852,
+            "neck_solution": 347,
+            "neck_quartz": 0,
+            "neck_open": true,
+            "physical_hash": "7435559006227470057",
+            "visited_cells": 9752576,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            2.1213320615234377,
+            2.1123152216796877
+          ]
+        },
+        {
+          "arm": "narrow-seeded",
+          "initial_solution_plus_quartz_cells": 9525,
+          "first_sampled_closed_tick": 48,
+          "receiver_cells_at_1024": 209,
+          "first_sample_of_final_receiver_plateau": 96,
+          "receiver_change_last_64_ticks": 0,
+          "final": {
+            "arm": "narrow-seeded",
+            "tick": 1024,
+            "solution": 7174,
+            "quartz": 2351,
+            "receiver_solution": 209,
+            "receiver_quartz": 0,
+            "reservoir_solution": 6937,
+            "neck_solution": 28,
+            "neck_quartz": 203,
+            "neck_open": false,
+            "physical_hash": "4963309704907671056",
+            "visited_cells": 8698626,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            1.85334308203125,
+            1.8265850556640626
+          ]
+        },
+        {
+          "arm": "wide-unseeded",
+          "initial_solution_plus_quartz_cells": 10268,
+          "first_sampled_closed_tick": null,
+          "receiver_cells_at_1024": 6975,
+          "first_sample_of_final_receiver_plateau": 1024,
+          "receiver_change_last_64_ticks": 432,
+          "final": {
+            "arm": "wide-unseeded",
+            "tick": 1024,
+            "solution": 10268,
+            "quartz": 0,
+            "receiver_solution": 6975,
+            "receiver_quartz": 0,
+            "reservoir_solution": 2259,
+            "neck_solution": 1034,
+            "neck_quartz": 0,
+            "neck_open": true,
+            "physical_hash": "11279352297720617682",
+            "visited_cells": 10514432,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            2.3011657578125,
+            2.3634234765625
+          ]
+        },
+        {
+          "arm": "wide-seeded",
+          "initial_solution_plus_quartz_cells": 10269,
+          "first_sampled_closed_tick": 96,
+          "receiver_cells_at_1024": 793,
+          "first_sample_of_final_receiver_plateau": 144,
+          "receiver_change_last_64_ticks": 0,
+          "final": {
+            "arm": "wide-seeded",
+            "tick": 1024,
+            "solution": 7269,
+            "quartz": 3000,
+            "receiver_solution": 793,
+            "receiver_quartz": 0,
+            "reservoir_solution": 6371,
+            "neck_solution": 105,
+            "neck_quartz": 588,
+            "neck_open": false,
+            "physical_hash": "1953768209413740080",
+            "visited_cells": 9380318,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            2.0328750654296877,
+            2.037131931640625
+          ]
+        },
+        {
+          "arm": "narrow-presealed",
+          "initial_solution_plus_quartz_cells": 9524,
+          "first_sampled_closed_tick": 0,
+          "receiver_cells_at_1024": 140,
+          "first_sample_of_final_receiver_plateau": 64,
+          "receiver_change_last_64_ticks": 0,
+          "final": {
+            "arm": "narrow-presealed",
+            "tick": 1024,
+            "solution": 5547,
+            "quartz": 3977,
+            "receiver_solution": 140,
+            "receiver_quartz": 0,
+            "reservoir_solution": 5383,
+            "neck_solution": 24,
+            "neck_quartz": 208,
+            "neck_open": false,
+            "physical_hash": "17382240671841081828",
+            "visited_cells": 8295381,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            1.811334126953125,
+            1.8457075927734374
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6431b7f",
+      "source_commit": "6431b7f165994615fcb373fdc2b9cb861f497c0d",
+      "run_id": 46557603025,
+      "job_id": 142336517434,
+      "artifact_id": 15444846324,
+      "zip_sha256": "8e76c35e569b37a633962e60b3cd880c1ae7a7a225f4e1d78322114cad212841",
+      "reason": "Automatic replay caused by the then-broad push trigger on a documentation/preset export commit. Native laws and probe unchanged; optional authored JSON files are not read by this probe.",
+      "artifact_bytes": 1004226,
+      "source_tree": "82474ae90d47a5e3a1a2c504b04bb00c5f022716",
+      "binary_sha256": "f4b50b2868573fff8c30fb29ef59333f824b28a66d2ea470f04197af7f3dee63",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "manifest_files_verified": 304,
+      "manifest_sha256": "1c7ada962ee6174539aa2906cd8bbe0b2b852405c96aa5b38713813d74f27dc7",
+      "registration_sha256": "fe737418e64addd3bc95241fb1151fd8f918509bf96200083b2dbabd28b416ba",
+      "native_source_input_digests": 320,
+      "independent_processes": 10,
+      "paired_metric_records_verified": 325,
+      "paired_material_planes_verified": 45,
+      "material_planes_independently_counted": 90,
+      "arms": [
+        {
+          "arm": "narrow-unseeded",
+          "initial_solution_plus_quartz_cells": 9524,
+          "first_sampled_closed_tick": null,
+          "receiver_cells_at_1024": 2325,
+          "first_sample_of_final_receiver_plateau": 1024,
+          "receiver_change_last_64_ticks": 144,
+          "final": {
+            "arm": "narrow-unseeded",
+            "tick": 1024,
+            "solution": 9524,
+            "quartz": 0,
+            "receiver_solution": 2325,
+            "receiver_quartz": 0,
+            "reservoir_solution": 6852,
+            "neck_solution": 347,
+            "neck_quartz": 0,
+            "neck_open": true,
+            "physical_hash": "7435559006227470057",
+            "visited_cells": 9752576,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            1.397885578125,
+            1.4019849208984374
+          ]
+        },
+        {
+          "arm": "narrow-seeded",
+          "initial_solution_plus_quartz_cells": 9525,
+          "first_sampled_closed_tick": 48,
+          "receiver_cells_at_1024": 209,
+          "first_sample_of_final_receiver_plateau": 96,
+          "receiver_change_last_64_ticks": 0,
+          "final": {
+            "arm": "narrow-seeded",
+            "tick": 1024,
+            "solution": 7174,
+            "quartz": 2351,
+            "receiver_solution": 209,
+            "receiver_quartz": 0,
+            "reservoir_solution": 6937,
+            "neck_solution": 28,
+            "neck_quartz": 203,
+            "neck_open": false,
+            "physical_hash": "4963309704907671056",
+            "visited_cells": 8698626,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            1.213007296875,
+            1.20860225
+          ]
+        },
+        {
+          "arm": "wide-unseeded",
+          "initial_solution_plus_quartz_cells": 10268,
+          "first_sampled_closed_tick": null,
+          "receiver_cells_at_1024": 6975,
+          "first_sample_of_final_receiver_plateau": 1024,
+          "receiver_change_last_64_ticks": 432,
+          "final": {
+            "arm": "wide-unseeded",
+            "tick": 1024,
+            "solution": 10268,
+            "quartz": 0,
+            "receiver_solution": 6975,
+            "receiver_quartz": 0,
+            "reservoir_solution": 2259,
+            "neck_solution": 1034,
+            "neck_quartz": 0,
+            "neck_open": true,
+            "physical_hash": "11279352297720617682",
+            "visited_cells": 10514432,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            1.5141091630859376,
+            1.518596201171875
+          ]
+        },
+        {
+          "arm": "wide-seeded",
+          "initial_solution_plus_quartz_cells": 10269,
+          "first_sampled_closed_tick": 96,
+          "receiver_cells_at_1024": 793,
+          "first_sample_of_final_receiver_plateau": 144,
+          "receiver_change_last_64_ticks": 0,
+          "final": {
+            "arm": "wide-seeded",
+            "tick": 1024,
+            "solution": 7269,
+            "quartz": 3000,
+            "receiver_solution": 793,
+            "receiver_quartz": 0,
+            "reservoir_solution": 6371,
+            "neck_solution": 105,
+            "neck_quartz": 588,
+            "neck_open": false,
+            "physical_hash": "1953768209413740080",
+            "visited_cells": 9380318,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            1.34080297265625,
+            1.397686849609375
+          ]
+        },
+        {
+          "arm": "narrow-presealed",
+          "initial_solution_plus_quartz_cells": 9524,
+          "first_sampled_closed_tick": 0,
+          "receiver_cells_at_1024": 140,
+          "first_sample_of_final_receiver_plateau": 64,
+          "receiver_change_last_64_ticks": 0,
+          "final": {
+            "arm": "narrow-presealed",
+            "tick": 1024,
+            "solution": 5547,
+            "quartz": 3977,
+            "receiver_solution": 140,
+            "receiver_quartz": 0,
+            "reservoir_solution": 5383,
+            "neck_solution": 24,
+            "neck_quartz": 208,
+            "neck_open": false,
+            "physical_hash": "17382240671841081828",
+            "visited_cells": 8295381,
+            "observed_workers": 1
+          },
+          "native_mean_ms_per_tick": [
+            1.18272253515625,
+            1.184852203125
+          ]
+        }
+      ]
+    }
+  ],
+  "automatic_replay_comparison": {
+    "native_binary_identical": true,
+    "all_320_native_source_input_digests_equal": true,
+    "all_650_semantic_metric_records_equal": true,
+    "all_90_material_planes_equal": true,
+    "timing_values_retained_separately": true,
+    "optional_json_loader_exercised": false
+  }
+}

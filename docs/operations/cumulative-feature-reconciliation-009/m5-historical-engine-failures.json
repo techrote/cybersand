@@ -1,0 +1,103 @@
+{
+  "schema": "cybersand.m5.historical-failures.v1",
+  "records": [
+    {
+      "job": 146133305484,
+      "platform": "linux",
+      "source": "35a741e8350422b44cffe6ac98311d69f7d6c5ac",
+      "run": 47664616450,
+      "summary": [
+        {
+          "checks": 1651,
+          "failures": [
+            "cut-after-acknowledged-retirement:unrelated compact resources unchanged by cut"
+          ],
+          "test": "test_object_shard_m5_continuing_mixed.gd"
+        },
+        {
+          "checks": 1651,
+          "failures": [
+            "cut-after-acknowledged-retirement:unrelated compact resources unchanged by cut"
+          ],
+          "ok": false,
+          "test": "test_object_shard_m5_continuing_mixed.gd"
+        },
+        {
+          "checks": 20542,
+          "failures": [],
+          "ok": true,
+          "test": "test_object_shard_m5_native_contact_support.gd"
+        },
+        {
+          "checks": 410,
+          "failures": [
+            "M5-R8-actual-continuing-geometry-boundaries-001:unsupported final-body retirement refuses before debit",
+            "M5-R8-actual-continuing-geometry-boundaries-001:repeated edits and final refusal preserve exact paused frontier"
+          ],
+          "test": "test_object_shard_m5_cut_geometry_boundaries.gd"
+        },
+        {
+          "checks": 410,
+          "failures": [
+            "M5-R8-actual-continuing-geometry-boundaries-001:unsupported final-body retirement refuses before debit",
+            "M5-R8-actual-continuing-geometry-boundaries-001:repeated edits and final refusal preserve exact paused frontier"
+          ],
+          "ok": false,
+          "test": "test_object_shard_m5_cut_geometry_boundaries.gd"
+        }
+      ],
+      "contact_counter_adverse": [
+        "2026-12-06T15:25:40.9062099Z M5_FAILURE_TAIL test_object_shard_m5_native_contact_support: Actual contact counter differs"
+      ]
+    },
+    {
+      "job": 146131579486,
+      "platform": "windows",
+      "source": "35a741e8350422b44cffe6ac98311d69f7d6c5ac",
+      "run": 47664616450,
+      "summary": [
+        {
+          "checks": 1651,
+          "failures": [
+            "cut-after-acknowledged-retirement:unrelated compact resources unchanged by cut"
+          ],
+          "test": "test_object_shard_m5_continuing_mixed.gd"
+        },
+        {
+          "checks": 1651,
+          "failures": [
+            "cut-after-acknowledged-retirement:unrelated compact resources unchanged by cut"
+          ],
+          "ok": false,
+          "test": "test_object_shard_m5_continuing_mixed.gd"
+        },
+        {
+          "checks": 20542,
+          "failures": [],
+          "ok": true,
+          "test": "test_object_shard_m5_native_contact_support.gd"
+        },
+        {
+          "checks": 410,
+          "failures": [
+            "M5-R8-actual-continuing-geometry-boundaries-001:unsupported final-body retirement refuses before debit",
+            "M5-R8-actual-continuing-geometry-boundaries-001:repeated edits and final refusal preserve exact paused frontier"
+          ],
+          "test": "test_object_shard_m5_cut_geometry_boundaries.gd"
+        },
+        {
+          "checks": 410,
+          "failures": [
+            "M5-R8-actual-continuing-geometry-boundaries-001:unsupported final-body retirement refuses before debit",
+            "M5-R8-actual-continuing-geometry-boundaries-001:repeated edits and final refusal preserve exact paused frontier"
+          ],
+          "ok": false,
+          "test": "test_object_shard_m5_cut_geometry_boundaries.gd"
+        }
+      ],
+      "contact_counter_adverse": [
+        "2026-12-06T15:24:11.7947380Z M5_FAILURE_TAIL test_object_shard_m5_native_contact_support: Actual contact counter differs"
+      ]
+    }
+  ]
+}

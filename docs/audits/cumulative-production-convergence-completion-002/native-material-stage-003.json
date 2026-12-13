@@ -1,0 +1,104 @@
+{
+  "schema": "cumulative-native-material-stage-v1",
+  "disposition": "EXPERIMENTAL_SOURCE_INTEGRATION_QUALIFICATION_PENDING",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "previous_stage": "fa4184f39ded704d42b743431bc7a452765ccacd",
+  "material_source": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+  "material_tree": "baa6053d24f0122d42e41c987097c6cd8d16e65f",
+  "material_delta_paths": 6249,
+  "material_applied_paths": 6243,
+  "shared_identical": 0,
+  "resolved_paths": {
+    "Makefile": "af88c88a149a5a31a60b0ea7e3e2f6d8868b8327",
+    "README.md": "314ab435a234cacd9dcac9d1f3aa806ac9a91d1d",
+    "docs/README.md": "20aaf25c3d3edbd03f8ff14f553a9580537644ee",
+    "docs/architecture/liquid-prepared-setup-and-receipts.md": "c00f6b091786513e014694def21eaf07509859c0",
+    "docs/architecture/simulation-tick-and-threading.md": "db0da2a24bd6cffc7fccf5ec9adeab57b0762fb7",
+    "docs/operations/cybersand-codex-development-handover.md": "505424efa254cc12fe451febca576dfda27ffa46",
+    "docs/reference/retrieval-corpus.json": "e36b62d24146d24babb8835519f64070e5ef3074",
+    "docs/reference/retrieval-index.md": "5bc7fc26905c8914817dfdc6fc22a354911a2bc3",
+    "docs/reference/status-and-roadmap.md": "ce62ccdc02731445597a76d4267c5399619f583f",
+    "godot/native_extension/cyber_prepared_liquid_world.hpp": "fb66d1f8451c5c0059b24e56b1f70ada673826d8",
+    "godot/scripts/main.gd": "d10adcf0ac12da30a5ca6a994735dfb7908402e8",
+    "godot/scripts/material_lab_panel.gd": "0cdcf809758ce347c6b30046a9336cf8b102e29f",
+    "godot/scripts/shared_workbench.gd": "5ea8ee9df4a05070ab1f4a5930aa6550dc807cd0",
+    "godot/scripts/workbench_setup.gd": "b3349c411fefab73b9b4cd7f794f307999ab4e1b",
+    "godot/tests/test_art_collaboration_authority.gd": "61a0b8488dbbc06270b8827c27051b8afab2eb9b",
+    "native/include/cybersand/water_normalization.hpp": "0c513df949707ece55c9ec1ad09cdb9f9e7ac319",
+    "native/include/cybersand/world.hpp": "be1761b0d7f9f7679070e7aadaa97ac144256dfa",
+    "native/src/world.cpp": "0603d9e8a3a7840945b6b071a9151ba521633804",
+    "native/src/world_pressure.inc": "eaf581cf1ab2223d11f08f4d7f8fa07ba220ff46",
+    "native/src/world_wave.inc": "1459510a64d5301598d05a15c653667f0cca41a4",
+    "native/tests/test_liquid_run_receipt.cpp": "3da0da961091e2f80e652dd4af1807b4e4645220",
+    "native/tests/test_liquid_solver_policy.cpp": "ae45bd26298f947664e6f0a3b3c06a95d514733a",
+    "native/tests/test_pressure_setup_capacity.cpp": "e2b76630dd84e84b002fc11b74478ab3365e4509",
+    "native/tests/test_world.cpp": "f5998864da751f1d1d088252be4f02aa6993a52a",
+    "tools/ci/test_worldgen_build_inventory.py": "ac8c3ca62bb95d905bf57d9bb3665150a4ad6364",
+    "tools/material_catalogue/compatibility.py": "09e9666aac132d6f02fba896de1a1ec48ed41ee9"
+  },
+  "excluded_stale_donor_dispatch_requests": [
+    ".github/material-convergence-publication.json",
+    ".github/material-renaissance-002-recovery.json",
+    ".github/material-renaissance-002-run.json",
+    ".github/material-renaissance-run.json",
+    ".github/megaflora-002-run.json",
+    ".github/megaflora-performance-001-run.json"
+  ],
+  "new_qualification": {
+    "native/tests/test_cumulative_native_material.cpp": "096a9f4e896d419e6cf346612acd76845e105d8f",
+    ".github/workflows/cumulative-native-material-003.yml": "7b87cd55701c5dc523aba10a35440d311c6699a4"
+  },
+  "implementation": [
+    "retain directory-parallel epoch clearing and sparse-outlier owner fallback; skip only proven zero chunks; owner publishes certificates after synchronous join",
+    "harvest serialized epoch mutation witness before native deadline fast path; retain full literal epoch verification modes",
+    "combine conservative deadline lower bound with stronger resting metadata certificate; preserve material cache invalidation and owner-only metadata",
+    "retain material dispatch, species, prepared identity and native Workbench edits; keep original fixture populations unchanged"
+  ],
+  "previous_stage_evidence": {
+    "native_run": 47244961430,
+    "observed": {
+      "success": 15,
+      "skipped": 2,
+      "failure": 7,
+      "in_progress": 6
+    },
+    "godot_run": 47244961570,
+    "retained_application_failures": [
+      "specialized preferences restart lacks explicit writer/reopen parameters",
+      "specialized canvas reopen invoked without writer inputs",
+      "actor composition lease assertions",
+      "material lab UI",
+      "Workbench Wave",
+      "combined authoring palette mount",
+      "additional failures not adjudicated"
+    ]
+  },
+  "material_evidence": {
+    "run": 47229042816,
+    "observed": {
+      "success": 27,
+      "failure": 3,
+      "run_status": "in_progress"
+    },
+    "failed": [
+      "Source-bound AMD ordinary and mature-rest renewal 1",
+      "Matched ABBA botanical-forest-8192x1024",
+      "Botanical active growth, maturity and predecessor comparison"
+    ],
+    "original_gates_retained": [
+      "ordinary-material-tail",
+      "botanical-original-costs",
+      "matched-botanical-forest-8192x1024",
+      "original-early-cut-rest-precondition",
+      "final-runtime-lfs-publication"
+    ]
+  },
+  "qualification_boundary": "Previous native normal and ASan/UBSan passed; previous Godot regression is not green. This is a new experimental source stage, not admission. Cumulative native/material compilation and behavioral tests pending; predecessor committed binaries are not source-matched cumulative binaries. No production publication or Ready promotion. No performance threshold modified.",
+  "next": [
+    "Read exact-source hosted build and mixed-world results",
+    "Correct any native/material failures",
+    "Resolve retained prior-stage application failures",
+    "Measure matched ordinary and botanical performance on original AMD populations",
+    "Then mechanical and session convergence"
+  ]
+}

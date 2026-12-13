@@ -63,6 +63,7 @@ func native_admission() -> void:
 		"workbench_wave_spill_blobs":1,"workbench_wave_spill_stream_share":32,"workbench_wave_spill_stream_draw":48,
 		"workbench_wave_spill_coyote_ticks":4,"workbench_wave_spill_sheet_rate":60,
 		"workbench_wave_flux_smoothing":48,"workbench_wave_deep_gain":15,"workbench_wave_floor_gain":4096},true)
+	native_fast_lip_capacity(bridge,args.duplicate(),base,hybrid)
 	args[6] = hybrid
 	var token: int = bridge.callv("prepare_liquid_world",args)
 	if not require(token > 0 and bridge.commit_liquid_world(world,token),"native admits Wave with Waterwall spill / "+str(bridge.get_last_error())):
@@ -145,6 +146,68 @@ func native_admission() -> void:
 	native_lava_quench(bridge, args.duplicate(), base)
 	sections.native_conservation = failures.size() == start
 	native_generic_ballistic(bridge,args,base)
+
+# Exercise the actual adapter capacity threshold on the same reservoir geometry
+# as the existing conservation test. This is not the owner-canvas timing oracle.
+func native_fast_lip_capacity(bridge: Variant, args: Array, base: Dictionary, hybrid: Dictionary) -> void:
+	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+	args[0] = world
+	var high := hybrid.duplicate(true)
+	high.merge({"workbench_ballistic":true,"workbench_wave_coast":256,"workbench_wave_substeps":3,
+		"workbench_wave_spill_launch_speed":512,"workbench_wave_spill_launch_budget":1024},true)
+	args[6] = high
+	var token: int = bridge.callv("prepare_liquid_world",args)
+	if not require(token > 0 and bridge.commit_liquid_world(world,token),"high-release native World admitted"): return
+	var status: Dictionary = world.get_wave_flow_status()
+	require(int(status.spill.parcels_capacity) == 32768,"high-release capacity is exactly 32768")
+	var quantity := str(status.water_quantity)
+	require(int(quantity) > 0,"nonempty native reservoir")
+	for tick: int in 120:
+		if not require(world.simulation_tick(),"high-release native tick"): return
+	status = world.get_wave_flow_status()
+	require(str(status.water_quantity) == quantity and status.healthy == true,"high-release quantity closure and health")
+	require(int(status.spill.launched_parcels) > 0,"high-release reservoir launched parcels")
+	print("WAVE_FAST_LIP_CAPACITY ",JSON.stringify({"capacity":status.spill.parcels_capacity,
+		"peak":status.spill.parcels_peak,"launched":status.spill.launched_parcels,
+		"capacity_skips":status.spill.launch_capacity_skips,"in_flight":status.spill.in_flight_units,
+		"quantity":status.water_quantity,"ticks":120}))
+	var before: String = world.get_physical_state_hash()
+	var revision: int = world.get_revision()
+	var old_generation: int = world.get_liquid_policy_session_generation()
+	var low := high.duplicate(true)
+	low.workbench_wave_spill_launch_budget = 256
+	args[6] = low
+	token = bridge.callv("prepare_liquid_world",args)
+	if not require(token > 0,"ordinary-capacity replacement prepared"): return
+	bridge.discard_liquid_world(world,token)
+	require(world.get_physical_state_hash() == before and world.get_revision() == revision
+		and world.get_liquid_policy_session_generation() == old_generation
+		and int(world.get_wave_flow_status().spill.parcels_capacity) == 32768,
+		"discarded prepared World preserves high-release authority")
+	token = bridge.callv("prepare_liquid_world",args)
+	if not require(token > 0 and bridge.commit_liquid_world(world,token),"ordinary-capacity replacement committed"): return
+	status = world.get_wave_flow_status()
+	require(int(status.spill.parcels_capacity) == 4096 and int(status.spill.launch_budget) == 256
+		and world.get_liquid_policy_session_generation() > old_generation,
+		"budget 256 restores ordinary pool in a new generation")
+	var no_release := high.duplicate(true)
+	no_release.workbench_wave_spill_parcels = false
+	no_release.workbench_wave_spill_full_face = false
+	args[6] = no_release
+	token = bridge.callv("prepare_liquid_world",args)
+	if not require(token > 0 and bridge.commit_liquid_world(world,token),"grid-only high requested budget admitted"): return
+	status = world.get_wave_flow_status()
+	require(status.spill.enabled == true and status.spill.parcels == false and int(status.spill.launch_budget) == 0
+		and int(status.spill.parcels_capacity) == 4096,"disabled release cannot expand the pool")
+	var no_spill := base.duplicate(true)
+	no_spill.merge({"workbench_ballistic":true,"workbench_wave_spill":false},true)
+	args[6] = no_spill
+	token = bridge.callv("prepare_liquid_world",args)
+	if not require(token > 0 and bridge.commit_liquid_world(world,token),"disabled spill with ordinary Ballistic Water admitted"): return
+	status = world.get_wave_flow_status()
+	require(status.spill.enabled == false and status.spill.parcels == false
+		and int(status.spill.parcels_capacity) == 4096,"disabled spill retains ordinary pool")
+
 
 # Compress Water under a shelf using the ordinary Wave solver. Seal one cell and
 # add Lava beside it through the same brush and spray readback as the Workbench.

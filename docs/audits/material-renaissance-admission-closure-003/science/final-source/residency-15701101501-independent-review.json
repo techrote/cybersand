@@ -1,0 +1,146 @@
+{
+  "application_leak_freedom_claimed": false,
+  "artifact_id": 15701101501,
+  "artifact_sha256": "2e9a24d00e4119a10bb86663074335214009fe6d4aeec3042e5a63cf48af2430",
+  "cohorts": {
+    "full": {
+      "botanical-resident": {
+        "control_minus_candidate_rss_bytes": 7354368.0,
+        "median_process_rss_bytes": {
+          "candidate": 161781760.0,
+          "control": 169136128.0
+        }
+      },
+      "cleared-live-world": {
+        "control_minus_candidate_rss_bytes": 9568256.0,
+        "median_process_rss_bytes": {
+          "candidate": 159526912.0,
+          "control": 169095168.0
+        }
+      },
+      "ordinary-resident": {
+        "control_minus_candidate_rss_bytes": 8294400.0,
+        "median_process_rss_bytes": {
+          "candidate": 160837632.0,
+          "control": 169132032.0
+        }
+      },
+      "world-destroyed": {
+        "control_minus_candidate_rss_bytes": 9568256.0,
+        "median_process_rss_bytes": {
+          "candidate": 73261056.0,
+          "control": 82829312.0
+        }
+      }
+    },
+    "sparse": {
+      "botanical-resident": {
+        "control_minus_candidate_rss_bytes": 8331264.0,
+        "median_process_rss_bytes": {
+          "candidate": 160460800.0,
+          "control": 168792064.0
+        }
+      },
+      "cleared-live-world": {
+        "control_minus_candidate_rss_bytes": 11436032.0,
+        "median_process_rss_bytes": {
+          "candidate": 157339648.0,
+          "control": 168775680.0
+        }
+      },
+      "ordinary-resident": {
+        "control_minus_candidate_rss_bytes": 8323072.0,
+        "median_process_rss_bytes": {
+          "candidate": 160460800.0,
+          "control": 168783872.0
+        }
+      },
+      "world-destroyed": {
+        "control_minus_candidate_rss_bytes": 12210176.0,
+        "median_process_rss_bytes": {
+          "candidate": 70311936.0,
+          "control": 82522112.0
+        }
+      }
+    }
+  },
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "local_exact_tree_mapping": "b5a8690b16f20be5041be2cd7c09a19776165352",
+  "native_processes": [
+    {
+      "cohort": "sparse",
+      "lifetimes": 12,
+      "natural_exit": true,
+      "raw_stdout_sha256": "c4703e5c79049a42125a3abfbc1b1e7dc8329d2c6bc37388c1f5357107202c0d",
+      "role": "control",
+      "sequence": 1
+    },
+    {
+      "cohort": "sparse",
+      "lifetimes": 12,
+      "natural_exit": true,
+      "raw_stdout_sha256": "21eb738fedb52e012099d725a393fc93a624a35f347b2394dc3cec5d672e0044",
+      "role": "candidate",
+      "sequence": 2
+    },
+    {
+      "cohort": "sparse",
+      "lifetimes": 12,
+      "natural_exit": true,
+      "raw_stdout_sha256": "be829e484c6728680ff17cde1f12325d34f2b3a2aa4c02970ee3d2dbf8735a05",
+      "role": "candidate",
+      "sequence": 3
+    },
+    {
+      "cohort": "sparse",
+      "lifetimes": 12,
+      "natural_exit": true,
+      "raw_stdout_sha256": "734309b6d26319541c22a85160e4f68f8c7233b54bc20bb4daa3f0aee209b5b7",
+      "role": "control",
+      "sequence": 4
+    },
+    {
+      "cohort": "full",
+      "lifetimes": 16,
+      "natural_exit": true,
+      "raw_stdout_sha256": "f94ab2d380cffe6d61d0c7c6c9384cecb5868a7f3ba83c32fba620bf9d118e5e",
+      "role": "control",
+      "sequence": 1
+    },
+    {
+      "cohort": "full",
+      "lifetimes": 16,
+      "natural_exit": true,
+      "raw_stdout_sha256": "1dff71dee85ee9b65a0c3a935b44fcfdf6637ff14d23aead257ac6b7acbdf95c",
+      "role": "candidate",
+      "sequence": 2
+    },
+    {
+      "cohort": "full",
+      "lifetimes": 16,
+      "natural_exit": true,
+      "raw_stdout_sha256": "30d5cf2401495ea1997c4ca08a39383b22c429e0f72d5f77b88d16145aea1ec6",
+      "role": "candidate",
+      "sequence": 3
+    },
+    {
+      "cohort": "full",
+      "lifetimes": 16,
+      "natural_exit": true,
+      "raw_stdout_sha256": "c10e4c58af931b6d03be50607fbd2a9e95b339bde566a60178cf300873d10c88",
+      "role": "control",
+      "sequence": 4
+    }
+  ],
+  "observer_commit": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+  "observer_tree": "87e07d77c40b2ac2539e12b7a77b7b36a6dbe85b",
+  "physical_owner_acceptance": false,
+  "raw_inventory_members": 249,
+  "run_attempt": 1,
+  "run_id": 47068777381,
+  "schema": "cybersand.material-closure-003.independent-residency-review.v1",
+  "scope": "112 original Linux native World lifetimes; actual process RSS differs from native live/reservation estimates and retained free allocator capacity",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed",
+  "world_lifetimes": 112
+}

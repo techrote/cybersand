@@ -1,5 +1,7 @@
 """Exercise actual workflow selectors and bounded download retry behavior."""
 
+import io
+import json
 import os
 from pathlib import Path
 import re
@@ -12,6 +14,8 @@ import subprocess
 import tempfile
 import threading
 import unittest
+from unittest import mock
+import urllib.error
 
 import execution_policy
 import godot_attempt_custody as custody
@@ -122,6 +126,36 @@ class ArtifactAttemptTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "job matrix"):
             self.select(attempt=1)
 
+    def test_reusable_workflow_preserves_original_attempt_custody(self):
+        self.retained()
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        for job in self.jobs:
+            job["name"] = "full-godot / " + job["name"]
+        result = custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+            run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+            job_prefix="full-godot / ")
+        self.assertEqual(result["job_prefix"], "full-godot / ")
+        self.assertEqual([result["shards"][str(i)]["producer_attempt"] for i in range(3)], ["1", "2", "1"])
+        self.assertTrue(all(row["job_name"].startswith("full-godot / ")
+                            for row in result["shards"].values()))
+        # Explicit prefix never falls back to unprefixed or missing jobs.
+        self.jobs.pop()
+        with self.assertRaisesRegex(ValueError, "not successful"):
+            custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+                run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+                job_prefix="full-godot / ")
+
+    def test_reusable_prefix_cannot_select_standalone_or_partial_matrix(self):
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        with self.assertRaisesRegex(ValueError, "job matrix"):
+            custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+                run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+                job_prefix="full-godot / ")
+        with self.assertRaisesRegex(ValueError, "Unregistered"):
+            custody.select_coverage(self.jobs, self.artifacts, platform="linux",
+                run_id=RUN_ID, attempt=2, source=self.source, shard_count=self.count,
+                job_prefix="foreign / ")
+
     def test_workflow_keeps_immutable_uploads_and_uses_explicit_custody(self):
         downloads = []
         for job, label, body in workflow_steps():
@@ -138,10 +172,170 @@ class ArtifactAttemptTests(unittest.TestCase):
                     self.assertIn("artifact-ids: ", body, label)
                     self.assertIn(" || '0'", body, label)
                     self.assertNotIn("          pattern:", body, label)
-        self.assertEqual(len(downloads), 12)
+        direct = [(label, body) for _, label, body in workflow_steps() if "download_godot_custody.py --custody" in body]
+        self.assertEqual(len(direct), 6)
+        for label, body in direct:
+            self.assertIn("timeout-minutes: 20" if "--group shards " in body else "timeout-minutes: 5", body, label)
+        # Only advisory timing reports may enumerate by pattern. Required
+        # runtime consumers use exact successful-prerequisite IDs and digests.
+        self.assertEqual(len(downloads), 2)
+        self.assertTrue(all(job == "physical-timing" for job, _ in downloads))
+        producers = [(label, body) for _, label, body in workflow_steps()
+                     if "download_godot_custody.py --producer-id" in body]
+        self.assertEqual(len(producers), 4)
+        for label, body in producers:
+            self.assertIn("timeout-minutes: 5", body, label)
+            self.assertIn("--producer-digest", body, label)
+            self.assertIn("--producer-attempt", body, label)
+            self.assertIn("--producer-source", body, label)
+            self.assertIn(" || '0'", body, label)
+        self.assertEqual(SOURCE.count("download_godot_custody.py --custody"), 6)
+        for platform in ("linux", "windows"):
+            for group in ("shards", "plan", "runtime"):
+                self.assertIn(f"--custody build/{platform}-custody.json --group {group}", SOURCE)
         self.assertIn("needs.windows-build.outputs.producer_attempt", SOURCE)
-        self.assertEqual(SOURCE.count("--custody build/"), 2)
+        self.assertEqual(SOURCE.count("--custody build/"), 8)
         self.assertEqual(SOURCE.count("godot_attempt_custody.py --platform"), 2)
+
+
+class ResolutionReceiptTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = ArtifactAttemptTests()
+        self.fixture.setUp()
+        self.fixture.retained()
+        self.fixture.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.receipt = self.root / "custody.json"
+        self.outputs = self.root / "outputs.txt"
+        self.env = {"GITHUB_REPOSITORY": "owner/repo", "GITHUB_RUN_ID": RUN_ID,
+                    "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": self.fixture.source,
+                    "GITHUB_TOKEN": "fixture-secret", "GITHUB_OUTPUT": str(self.outputs)}
+        self.api = mock.Mock(read_retries=[])
+        self.api.json.side_effect = self.inventory
+
+    def inventory(self, path):
+        key = "jobs" if "/jobs?" in path else "artifacts"
+        rows = self.fixture.jobs if key == "jobs" else self.fixture.artifacts
+        return {key: rows, "total_count": len(rows)}
+
+    def run_cli(self, count="3", prefix=""):
+        with mock.patch.dict(os.environ, self.env), \
+                mock.patch("performance_history.GitHub", return_value=self.api), \
+                mock.patch("sys.stdout", new=io.StringIO()):
+            return custody.main(["--platform", "linux", "--shard-count", count,
+                                 "--job-prefix", prefix, "--output", str(self.receipt)])
+
+    def test_resolved_receipt_preserves_original_mixed_attempt_selection(self):
+        original = json.dumps([self.fixture.jobs, self.fixture.artifacts], sort_keys=True)
+        self.assertEqual(self.run_cli(), 0)
+        receipt = json.loads(self.receipt.read_text())
+        self.assertEqual(receipt["status"], "resolved")
+        self.assertEqual(receipt["runtime"]["producer_attempt"], "1")
+        self.assertEqual([receipt["shards"][str(i)]["producer_attempt"] for i in range(3)], ["1", "2", "1"])
+        self.assertEqual(self.outputs.read_text(), "shard_ids=200,50,202\nruntime_id=102\nplan_id=101\n")
+        self.assertEqual(json.dumps([self.fixture.jobs, self.fixture.artifacts], sort_keys=True), original)
+
+    def test_reusable_job_prefix_survives_classified_cli_resolution(self):
+        for job in self.fixture.jobs:
+            job["name"] = "full-godot / " + job["name"]
+        self.assertEqual(self.run_cli(), 1)
+        rejected = json.loads(self.receipt.read_text())
+        self.assertEqual(rejected["status"], "failed")
+        self.assertEqual(rejected["stage"], "artifact_selection")
+        self.assertEqual(rejected["job_prefix"], "")
+        self.assertFalse(self.outputs.exists())
+        self.assertEqual(self.run_cli(prefix="full-godot / "), 0)
+        receipt = json.loads(self.receipt.read_text())
+        self.assertEqual(receipt["status"], "resolved")
+        self.assertEqual(receipt["job_prefix"], "full-godot / ")
+        self.assertEqual([receipt["shards"][str(i)]["producer_attempt"] for i in range(3)], ["1", "2", "1"])
+        self.assertEqual(self.outputs.read_text(), "shard_ids=200,50,202\nruntime_id=102\nplan_id=101\n")
+
+    def test_missing_latest_artifact_leaves_failed_receipt_without_consumer_ids(self):
+        self.fixture.artifacts.pop()
+        self.assertEqual(self.run_cli(), 1)
+        receipt = json.loads(self.receipt.read_text())
+        self.assertEqual(receipt["status"], "failed")
+        self.assertEqual(receipt["failure_class"], "artifact_retrieval_failure")
+        self.assertEqual(receipt["stage"], "artifact_selection")
+        self.assertEqual(receipt["source_sha"], self.fixture.source)
+        self.assertFalse(self.outputs.exists())
+        self.assertNotIn("shards", receipt)
+
+    def test_foreign_artifact_and_failed_producer_keep_distinct_refusals(self):
+        self.fixture.artifacts[-1]["workflow_run"]["head_sha"] = "c" * 40
+        self.assertEqual(self.run_cli(), 1)
+        self.assertEqual(json.loads(self.receipt.read_text())["failure_class"], "artifact_identity_mismatch")
+        self.fixture.artifacts[-1]["workflow_run"]["head_sha"] = self.fixture.head
+        self.fixture.jobs[-1]["conclusion"] = "failure"
+        self.assertEqual(self.run_cli(), 1)
+        receipt = json.loads(self.receipt.read_text())
+        self.assertEqual(receipt["failure_class"], "producer_execution_not_successful")
+        self.assertIn("conclusion=failure", receipt["error"])
+        self.assertFalse(self.outputs.exists())
+
+    def test_transport_failure_is_sanitized_and_never_becomes_custody_success(self):
+        self.api.json.side_effect = urllib.error.HTTPError("https://storage.invalid/?sig=private",
+                                                         503, "fixture-secret", {}, None)
+        self.api.read_retries = [{"reason": "HTTP 503", "delay_seconds": 1.0}]
+        self.assertEqual(self.run_cli(), 1)
+        raw = self.receipt.read_text()
+        receipt = json.loads(raw)
+        self.assertEqual(receipt["failure_class"], "artifact_retrieval_failure")
+        self.assertEqual(receipt["stage"], "artifact_inventory")
+        self.assertEqual(receipt["error"], "HTTP 503")
+        self.assertEqual(receipt["read_retries"], self.api.read_retries)
+        self.assertNotIn("fixture-secret", raw)
+        self.assertNotIn("private", raw)
+        self.assertFalse(self.outputs.exists())
+
+    def test_invalid_shard_count_writes_nonpassing_request_receipt(self):
+        for count in ("", "0", "257", "false"):
+            with self.subTest(count=count):
+                self.assertEqual(self.run_cli(count), 1)
+                receipt = json.loads(self.receipt.read_text())
+                self.assertEqual(receipt["status"], "failed")
+                self.assertEqual(receipt["stage"], "source_admission")
+                self.assertFalse(self.outputs.exists())
+        self.api.json.assert_not_called()
+
+    def test_interruption_retains_initial_incomplete_receipt(self):
+        self.receipt.write_text('{"status":"resolved","stale":true}')
+        self.api.json.side_effect = KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_cli()
+        receipt = json.loads(self.receipt.read_text())
+        self.assertEqual(receipt["status"], "incomplete")
+        self.assertEqual(receipt["stage"], "artifact_inventory")
+        self.assertNotIn("stale", receipt)
+        self.assertFalse(self.outputs.exists())
+
+    def test_failed_or_duplicate_custody_receipt_is_rejected_before_plan_access(self):
+        self.assertEqual(self.run_cli(), 0)
+        raw = self.receipt.read_text()
+        options = {"platform": "linux", "source": self.fixture.source, "run_id": RUN_ID,
+                   "attempt": "2", "shard_count": 3}
+        for status in ("failed", "incomplete"):
+            with self.subTest(status=status):
+                value = json.loads(raw)
+                value["status"] = status
+                self.receipt.write_text(json.dumps(value))
+                with self.assertRaisesRegex(ValueError, "Coverage custody receipt identity mismatch"):
+                    custody.verify_plan(self.receipt, self.root / "absent-plan.json", **options)
+        self.receipt.write_text(raw.replace('"status": "resolved"', '"status": "failed", "status": "resolved"'))
+        with self.assertRaisesRegex(ValueError, "duplicate JSON field"):
+            custody.verify_plan(self.receipt, self.root / "absent-plan.json", **options)
+
+    def test_atomic_receipt_write_never_truncates_existing_evidence_on_failure(self):
+        original = '{"status":"incomplete"}\n'
+        self.receipt.write_text(original)
+        with mock.patch.object(custody.os, "replace", side_effect=OSError("disk fixture")):
+            with self.assertRaises(OSError):
+                custody.write_receipt(self.receipt, {"status": "resolved"})
+        self.assertEqual(self.receipt.read_text(), original)
+        self.assertEqual(list(self.root.glob("*.tmp")), [])
 
 
 class ResetHandler(socketserver.BaseRequestHandler):

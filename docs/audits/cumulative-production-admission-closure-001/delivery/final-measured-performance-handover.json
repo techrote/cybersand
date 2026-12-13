@@ -1,0 +1,662 @@
+{
+  "schema": "cybersand.cumulative-admission.measured-performance-handover.v1",
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "source_runtime": "U934d / Linux8c251a / Windowscaa4a",
+  "full_matrix_readback": "T2-owned-legacy-independent-summary.json",
+  "rows": [
+    {
+      "platform": "linux",
+      "original_summary_sha256": "3415900f8a261766b498ebfd6c91e257eae9f60865d59c83235ac6703bdea91e",
+      "worst_three_profiles": [
+        {
+          "profile": "w4-vehicle",
+          "semantic_throughput_ratio": 0.881163038775526,
+          "original_same_profile_physical_trace_exact": true,
+          "paired_ratios": [
+            0.8799223952598187,
+            0.7976927490713618,
+            0.9224965706447188,
+            0.8700318213015537
+          ],
+          "configurations": {
+            "current-legacy": {
+              "semantic_ticks_s": 6268.762589584912,
+              "phase_median_us": {
+                "apply_results_us": 4.0,
+                "bridge_physics_us": 45.0,
+                "command_latency_us": 0.0,
+                "mutation_us": 0.0,
+                "native_tick_us": 35.0,
+                "pack_prepare_us": 73.0,
+                "publication_us": 0.0,
+                "space_step_us": 32.0,
+                "transaction_us": 157.5
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  5609,
+                  175,
+                  192,
+                  179
+                ],
+                "median": [
+                  158.0,
+                  149.0,
+                  161.5,
+                  157.0
+                ],
+                "p95": [
+                  175.04999999999998,
+                  166.04999999999998,
+                  185.04999999999998,
+                  174.0
+                ],
+                "p99": [
+                  189.40000000000032,
+                  170.21,
+                  191.0,
+                  177.21
+                ]
+              },
+              "process_seconds": [
+                0.46508120199996483,
+                0.3645999059999667,
+                0.4649614789999532,
+                0.4650727780000352
+              ]
+            },
+            "current-owned": {
+              "semantic_ticks_s": 5523.801892800977,
+              "phase_median_us": {
+                "apply_results_us": 5.0,
+                "bridge_physics_us": 74.0,
+                "command_latency_us": 4.0,
+                "mutation_us": 0.5,
+                "native_tick_us": 35.0,
+                "pack_prepare_us": 71.0,
+                "publication_us": 4.0,
+                "space_step_us": 34.0,
+                "transaction_us": 180.75
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  1898,
+                  233,
+                  221,
+                  260
+                ],
+                "median": [
+                  199.0,
+                  182.5,
+                  179.0,
+                  179.0
+                ],
+                "p95": [
+                  230.0,
+                  210.19999999999993,
+                  199.0,
+                  199.09999999999997
+                ],
+                "p99": [
+                  391.06000000000546,
+                  219.05000000000004,
+                  211.63000000000002,
+                  208.5200000000001
+                ]
+              },
+              "process_seconds": [
+                0.4667173120000143,
+                0.4649844640000538,
+                0.4649758219999285,
+                0.4650242039999739
+              ]
+            }
+          }
+        },
+        {
+          "profile": "w1-vehicle",
+          "semantic_throughput_ratio": 0.891130472823636,
+          "original_same_profile_physical_trace_exact": true,
+          "paired_ratios": [
+            0.912483145715092,
+            0.8706487835308796,
+            0.9016232607920086,
+            0.8749253449847547
+          ],
+          "configurations": {
+            "current-legacy": {
+              "semantic_ticks_s": 6317.087592855711,
+              "phase_median_us": {
+                "apply_results_us": 4.0,
+                "bridge_physics_us": 46.0,
+                "command_latency_us": 0.0,
+                "mutation_us": 0.0,
+                "native_tick_us": 35.0,
+                "pack_prepare_us": 73.5,
+                "publication_us": 0.0,
+                "space_step_us": 29.5,
+                "transaction_us": 158.0
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  202,
+                  180,
+                  229,
+                  179
+                ],
+                "median": [
+                  159.0,
+                  157.0,
+                  170.0,
+                  157.0
+                ],
+                "p95": [
+                  188.09999999999997,
+                  173.09999999999997,
+                  192.09999999999997,
+                  173.0
+                ],
+                "p99": [
+                  197.84000000000003,
+                  177.0,
+                  196.63000000000002,
+                  176.0
+                ]
+              },
+              "process_seconds": [
+                0.4651268000000073,
+                0.4648535029999721,
+                0.4650156830000469,
+                0.364816860000019
+              ]
+            },
+            "current-owned": {
+              "semantic_ticks_s": 5629.349253489834,
+              "phase_median_us": {
+                "apply_results_us": 5.0,
+                "bridge_physics_us": 68.5,
+                "command_latency_us": 4.0,
+                "mutation_us": 0.5,
+                "native_tick_us": 35.0,
+                "pack_prepare_us": 71.0,
+                "publication_us": 4.0,
+                "space_step_us": 30.0,
+                "transaction_us": 179.25
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  206,
+                  203,
+                  231,
+                  202
+                ],
+                "median": [
+                  178.5,
+                  179.5,
+                  185.0,
+                  179.0
+                ],
+                "p95": [
+                  197.09999999999997,
+                  197.04999999999998,
+                  212.0,
+                  195.04999999999998
+                ],
+                "p99": [
+                  202.42000000000002,
+                  201.42000000000002,
+                  219.21,
+                  201.21
+                ]
+              },
+              "process_seconds": [
+                0.4650216250000767,
+                0.4650536550000197,
+                0.4650142689999939,
+                0.46507850700004383
+              ]
+            }
+          }
+        },
+        {
+          "profile": "w4-terrain_removal",
+          "semantic_throughput_ratio": 0.8937709379197977,
+          "original_same_profile_physical_trace_exact": true,
+          "paired_ratios": [
+            0.9341351389743834,
+            0.9253436068304873,
+            0.8737239343945039,
+            0.9061520275479262
+          ],
+          "configurations": {
+            "current-legacy": {
+              "semantic_ticks_s": 10047.24066464489,
+              "phase_median_us": {
+                "apply_results_us": 3.0,
+                "bridge_physics_us": 33.0,
+                "command_latency_us": 0.0,
+                "mutation_us": 0.0,
+                "native_tick_us": 24.0,
+                "pack_prepare_us": 27.5,
+                "publication_us": 0.0,
+                "space_step_us": 23.0,
+                "transaction_us": 82.75
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  1047,
+                  939,
+                  946,
+                  936
+                ],
+                "median": [
+                  83.0,
+                  82.0,
+                  83.0,
+                  82.5
+                ],
+                "p95": [
+                  163.19999999999993,
+                  152.09999999999997,
+                  154.09999999999997,
+                  149.0
+                ],
+                "p99": [
+                  977.0400000000002,
+                  215.45000000000115,
+                  236.62000000000177,
+                  193.87000000000117
+                ]
+              },
+              "process_seconds": [
+                0.465007460000038,
+                0.3648763080000208,
+                0.4651398400000062,
+                0.364645620000033
+              ]
+            },
+            "current-owned": {
+              "semantic_ticks_s": 8979.931712345595,
+              "phase_median_us": {
+                "apply_results_us": 3.5,
+                "bridge_physics_us": 47.0,
+                "command_latency_us": 0.0,
+                "mutation_us": 0.5,
+                "native_tick_us": 22.0,
+                "pack_prepare_us": 27.0,
+                "publication_us": 4.0,
+                "space_step_us": 27.0,
+                "transaction_us": 95.25
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  1055,
+                  879,
+                  918,
+                  875
+                ],
+                "median": [
+                  99.0,
+                  91.0,
+                  97.0,
+                  93.5
+                ],
+                "p95": [
+                  186.14999999999995,
+                  161.09999999999997,
+                  185.19999999999993,
+                  162.04999999999998
+                ],
+                "p99": [
+                  242.7700000000011,
+                  210.61000000000112,
+                  231.60000000000127,
+                  210.09000000000103
+                ]
+              },
+              "process_seconds": [
+                0.4650918569999476,
+                0.46508373500000744,
+                0.46499454499996773,
+                0.3647370479999381
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "original_summary_sha256": "e2b83d631c1231f84fda1fa4e389499dbb7dcbcedaf74a7ac5bbf55fb30d670f",
+      "worst_three_profiles": [
+        {
+          "profile": "w1-vehicle",
+          "semantic_throughput_ratio": 0.8055096288640635,
+          "original_same_profile_physical_trace_exact": true,
+          "paired_ratios": [
+            0.8140408320493067,
+            0.7968792773063237,
+            0.8061539077514414,
+            0.8175750387004684
+          ],
+          "configurations": {
+            "current-legacy": {
+              "semantic_ticks_s": 4421.468798287646,
+              "phase_median_us": {
+                "apply_results_us": 9.0,
+                "bridge_physics_us": 115.5,
+                "command_latency_us": 0.0,
+                "mutation_us": 1.0,
+                "native_tick_us": 29.0,
+                "pack_prepare_us": 72.0,
+                "publication_us": 0.0,
+                "space_step_us": 75.0,
+                "transaction_us": 225.25
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  350,
+                  308,
+                  282,
+                  289
+                ],
+                "median": [
+                  232.0,
+                  225.5,
+                  225.0,
+                  224.5
+                ],
+                "p95": [
+                  271.15,
+                  258.04999999999995,
+                  247.04999999999998,
+                  255.2999999999999
+                ],
+                "p99": [
+                  304.20000000000016,
+                  294.1000000000001,
+                  267.57000000000016,
+                  281.47
+                ]
+              },
+              "process_seconds": [
+                0.5779999999999745,
+                0.5779999999999745,
+                0.5780000000002019,
+                0.5779999999999745
+              ]
+            },
+            "current-owned": {
+              "semantic_ticks_s": 3561.5356907427185,
+              "phase_median_us": {
+                "apply_results_us": 10.0,
+                "bridge_physics_us": 164.5,
+                "command_latency_us": 10.0,
+                "mutation_us": 1.0,
+                "native_tick_us": 29.25,
+                "pack_prepare_us": 74.25,
+                "publication_us": 9.0,
+                "space_step_us": 76.5,
+                "transaction_us": 278.25
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  441,
+                  359,
+                  354,
+                  413
+                ],
+                "median": [
+                  286.0,
+                  280.5,
+                  276.0,
+                  275.0
+                ],
+                "p95": [
+                  325.04999999999995,
+                  319.15,
+                  310.04999999999995,
+                  316.04999999999995
+                ],
+                "p99": [
+                  354.26000000000005,
+                  351.21000000000004,
+                  327.09000000000026,
+                  362.9400000000001
+                ]
+              },
+              "process_seconds": [
+                0.5779999999999745,
+                0.5779999999999745,
+                0.5789999999999509,
+                0.5620000000001255
+              ]
+            }
+          }
+        },
+        {
+          "profile": "w4-vehicle",
+          "semantic_throughput_ratio": 0.8212370862083576,
+          "original_same_profile_physical_trace_exact": true,
+          "paired_ratios": [
+            0.8203445120738355,
+            0.8268563912471601,
+            0.8171840332999547,
+            0.7936362944355637
+          ],
+          "configurations": {
+            "current-legacy": {
+              "semantic_ticks_s": 4331.619309505171,
+              "phase_median_us": {
+                "apply_results_us": 9.0,
+                "bridge_physics_us": 115.0,
+                "command_latency_us": 0.0,
+                "mutation_us": 1.0,
+                "native_tick_us": 29.5,
+                "pack_prepare_us": 73.5,
+                "publication_us": 0.0,
+                "space_step_us": 75.0,
+                "transaction_us": 228.5
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  311,
+                  354,
+                  296,
+                  301
+                ],
+                "median": [
+                  227.5,
+                  228.0,
+                  229.0,
+                  229.0
+                ],
+                "p95": [
+                  267.0,
+                  268.0,
+                  260.0,
+                  262.04999999999995
+                ],
+                "p99": [
+                  302.26000000000005,
+                  286.84000000000003,
+                  280.1000000000001,
+                  283.84000000000003
+                ]
+              },
+              "process_seconds": [
+                0.5630000000001019,
+                0.5620000000001255,
+                0.5620000000001255,
+                0.5630000000001019
+              ]
+            },
+            "current-owned": {
+              "semantic_ticks_s": 3557.2864203018844,
+              "phase_median_us": {
+                "apply_results_us": 10.0,
+                "bridge_physics_us": 164.5,
+                "command_latency_us": 10.0,
+                "mutation_us": 1.0,
+                "native_tick_us": 29.0,
+                "pack_prepare_us": 73.5,
+                "publication_us": 9.0,
+                "space_step_us": 76.0,
+                "transaction_us": 278.5
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  353,
+                  373,
+                  695,
+                  491
+                ],
+                "median": [
+                  278.0,
+                  278.0,
+                  279.0,
+                  281.0
+                ],
+                "p95": [
+                  308.04999999999995,
+                  310.0,
+                  313.19999999999993,
+                  372.3499999999999
+                ],
+                "p99": [
+                  322.4100000000002,
+                  335.1000000000001,
+                  333.6700000000002,
+                  484.21000000000004
+                ]
+              },
+              "process_seconds": [
+                0.5630000000001019,
+                0.5780000000002019,
+                0.6559999999999491,
+                0.5789999999999509
+              ]
+            }
+          }
+        },
+        {
+          "profile": "w1-terrain_removal",
+          "semantic_throughput_ratio": 0.8588953289159442,
+          "original_same_profile_physical_trace_exact": true,
+          "paired_ratios": [
+            0.8507673363966725,
+            0.859980937630309,
+            0.8671165718436025,
+            0.8564347402992336
+          ],
+          "configurations": {
+            "current-legacy": {
+              "semantic_ticks_s": 6318.100977315526,
+              "phase_median_us": {
+                "apply_results_us": 7.0,
+                "bridge_physics_us": 90.0,
+                "command_latency_us": 0.0,
+                "mutation_us": 1.0,
+                "native_tick_us": 19.0,
+                "pack_prepare_us": 25.5,
+                "publication_us": 0.0,
+                "space_step_us": 64.5,
+                "transaction_us": 144.5
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  1078,
+                  1100,
+                  979,
+                  1012
+                ],
+                "median": [
+                  142.0,
+                  145.5,
+                  148.0,
+                  143.5
+                ],
+                "p95": [
+                  197.04999999999998,
+                  203.04999999999998,
+                  202.14999999999995,
+                  196.04999999999998
+                ],
+                "p99": [
+                  281.8600000000013,
+                  264.22000000000145,
+                  261.75000000000136,
+                  258.27000000000146
+                ]
+              },
+              "process_seconds": [
+                0.5939999999998236,
+                0.5780000000002019,
+                0.5789999999999509,
+                0.5629999999998745
+              ]
+            },
+            "current-owned": {
+              "semantic_ticks_s": 5426.587417035567,
+              "phase_median_us": {
+                "apply_results_us": 8.0,
+                "bridge_physics_us": 115.5,
+                "command_latency_us": 0.0,
+                "mutation_us": 1.0,
+                "native_tick_us": 19.0,
+                "pack_prepare_us": 26.0,
+                "publication_us": 9.0,
+                "space_step_us": 66.75,
+                "transaction_us": 172.75
+              },
+              "per_attempt_transaction_distribution_us": {
+                "max": [
+                  1044,
+                  1036,
+                  1006,
+                  1014
+                ],
+                "median": [
+                  174.0,
+                  178.0,
+                  171.5,
+                  171.0
+                ],
+                "p95": [
+                  222.04999999999998,
+                  222.2999999999999,
+                  234.0,
+                  220.39999999999986
+                ],
+                "p99": [
+                  297.70000000000135,
+                  299.91000000000133,
+                  294.13000000000125,
+                  301.0700000000013
+                ]
+              },
+              "process_seconds": [
+                0.5779999999999745,
+                0.5779999999999745,
+                0.5779999999999745,
+                0.5779999999999745
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "These are measured semantic CPU transactions, not rendered FPS or main-thread interaction latency.",
+    "Each transaction distribution retains four individual original-attempt p50,p95,p99 and maximum observations; no pooled percentile is invented.",
+    "On Windows w1-vehicle, native tick phase medians are29.0us legacy versus29.25us owned and selected physical space step75.0us versus76.5us, while bridge phase115.5us versus164.5us and transaction225.25us versus278.25us. This directs the successor investigation toward ownership/bridge work, without proving a specific cause.",
+    "On Linux w4-vehicle, native tick phase medians are35us in both modes; original timing outliers and all paired ratios remain recorded.",
+    "Host contention was not controlled. Do not infer a causal source regression from differences between separate historical and current hosted campaigns.",
+    "Phase medians and nested timings must not be summed as if independent wall intervals. Preserve original physical oracle and0.95 performance threshold."
+  ],
+  "recommended_smallest_followup": "Repeat the exact frozen worst-profile owned/legacy pairs on the same controlled host, then instrument bridge command/publication and roster/geometry work separately before choosing a bounded correction.",
+  "new_benchmark_execution": false,
+  "performance_admitted": false,
+  "physical_owner_acceptance": false
+}

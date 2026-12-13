@@ -1,0 +1,493 @@
+{
+  "actual_artifact_id": 15717910015,
+  "actual_controller": "failure",
+  "actual_publisher": "skipped",
+  "all_original_api_bodies_unchanged_by_wrapper_correction": true,
+  "exact_admission_differences": [
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        0,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        0,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        1,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        1,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        2,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        2,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        3,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        3,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        4,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        4,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        5,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        5,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        6,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        6,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        7,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        7,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        8,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        8,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        9,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        9,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        10,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        10,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        11,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        11,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        12,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        12,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        13,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        13,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        14,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        14,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        15,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        15,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        16,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        16,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        17,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        17,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        18,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        18,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        19,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        19,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        20,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        20,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        21,
+        "selected_observation",
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "2026-12-03T12:22:24Z",
+      "original": "2026-12-03T12:15:29.864538+00:00",
+      "path": [
+        "requirements",
+        21,
+        "observations",
+        0,
+        "observed_at"
+      ]
+    },
+    {
+      "fresh": "1d81596b0279af74730ee9c2719d3f2943e1b489b61134366b9b6166eae6cfb1",
+      "original": "d982a426091643df57fd7a61b9a1a52dd0f79f42819bd3af4b18cd78a16ffe09",
+      "path": [
+        "snapshot_sha256",
+        0
+      ]
+    }
+  ],
+  "new_native_or_application_executions": 0,
+  "only_changed_field_names": [
+    "observed_at",
+    "snapshot_sha256"
+  ],
+  "ordinary_tail_and_full45_scope_unchanged": true,
+  "original_api_repository_source_run_attempt_identity_verified": true,
+  "original_envelope_refusal_retained": true,
+  "peer_replay_sha256": "ba14db01911ab5bd8738d0a2f3dcb775526ff15e4c7f454373cba49531d61118",
+  "peer_structured_diff_intake_note": "An initial supplemental path assertion assumed snapshot_sha256 was a scalar leaf. The actual frozen register stores a one-element array; the corrected independent comparison explicitly permits only its index0 plus the44 observed_at scalars. The original root/frozen reducer and all evidence bytes were unchanged. No output or product qualification failure was created by that assertion.",
+  "root_and_peer_replay_equal_except_reader_identity": true,
+  "runtime_publication_executed": false,
+  "schema": "cybersand.material-closure-003.controller-peer-custody.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed"
+}

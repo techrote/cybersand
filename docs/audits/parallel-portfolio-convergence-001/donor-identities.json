@@ -1,0 +1,446 @@
+{
+  "schema": "cybersand.parallel-portfolio.source-intake.v1",
+  "observed_utc": "2026-12-06T20:32:49.765798+00:00",
+  "repository": "techrote/cybersand",
+  "provisional_base": {
+    "commit": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+    "tree": "ed8032d130a7c902a024cc8951481b1a58e8a364",
+    "parents": [
+      "d00f03f8bfa3d4990d19ee26f94a0b34847c9795"
+    ]
+  },
+  "disposition": "Experimental / Draft / HOLD",
+  "final_join_status": "pending external admitted foundation and five-feature integration",
+  "donors": [
+    {
+      "pull_request": 936,
+      "url": "https://github.com/techrote/cybersand/pull/936",
+      "selected": {
+        "commit": "a62b63d08aedd97477da48cb04311f14c1cc2212",
+        "tree": "4f28d2697b70eb3674844eab5a4f8b6b83759e71",
+        "parents": [
+          "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+          "ef21476c230d19fe900cec103e13ecbc981e5f1a"
+        ]
+      },
+      "observed_head": "a62b63d08aedd97477da48cb04311f14c1cc2212",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "main",
+      "observed_base_commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "selected_merge_base_with_observed_base": {
+        "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+        "parents": [
+          "7b991938a2b66e3d82e062873eac654eada02282",
+          "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d"
+        ]
+      },
+      "merge_base_with_provisional_p5": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "selected_delta_sha256": "3ae5fb2cd7b7436260dd14822f0fc73e31226e70823ec9729f5a320a04bc1a0a",
+      "selected_delta_file_count": 106,
+      "selected_delta_name_status": [
+        "M\t.github/workflows/documentation.yml",
+        "M\t.github/workflows/gdextension.yml",
+        "M\t.github/workflows/native.yml",
+        "M\t.github/workflows/palette-shader-qualification.yml",
+        "A\tdocs/audits/ci-qualification-renaissance-001/INTEGRATION-HANDOVER.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/README.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/accepted-build-original-recovery.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/accepted-main-retry-cost.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/admission-and-rollback.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/artifact-custody.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment-registration.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-original-step-baseline.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/ci-opt002-original-recovery.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-and-reuse.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/descendant-retirement.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/repaired-descendant-retirement.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/replay_descendant_witness.py",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/snapshot-identity.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/critical-path-analysis.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/current-baseline.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/custody-qualification.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/dependency-acquisition.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/dependency-capacity-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/dependency-distribution-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-apparatus-correction.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/historical-experiment-register.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/independent-retrieval-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/linux-compile-cost-attribution.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/linux-hosted-compilation-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/linux-hosted-godot-cpp-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/local-compilation-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/local-original-evidence-archive.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/original-evidence-bundles.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/performance-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/qualification-contracts.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/qualification-register.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/ramfirst-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/ramfirst-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/regression-sharding.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/remaining-native-reuse-inventory.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/remaining-native-reuse.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/retry-and-failure-recovery.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/runner-cost-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/runner-economics.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/runner-scheduling.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/scheduling-candidate-registration.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/scheduling-inventory-check.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/source-custody.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/standard-build-enablement-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/transport-allowance-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-hosted-compilation-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-original-failure-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-original-failure-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-output-reproducibility.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-pe-original-diagnosis.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/workflow-atlas.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/workflow-atlas.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/worldgen-compiler-recovery.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/worldgen-family-separation-recovery.json",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\ttools/build_native_extension.sh",
+        "M\ttools/build_native_extension_windows.sh",
+        "M\ttools/ci/ci_campaign_status.py",
+        "A\ttools/ci/ci_json.py",
+        "A\ttools/ci/ci_retry_metrics.py",
+        "M\ttools/ci/ci_run_metrics.py",
+        "A\ttools/ci/ci_schedule_model.py",
+        "M\ttools/ci/godot_attempt_custody.py",
+        "M\ttools/ci/godot_job_plan.py",
+        "M\ttools/ci/godot_scheduling.py",
+        "A\ttools/ci/native_build_capacity.py",
+        "A\ttools/ci/parallel_native_compile.py",
+        "M\ttools/ci/performance_history.py",
+        "M\ttools/ci/run_godot_regressions.py",
+        "A\ttools/ci/test_ci_retry_metrics.py",
+        "M\ttools/ci/test_ci_run_metrics.py",
+        "A\ttools/ci/test_ci_schedule_model.py",
+        "M\ttools/ci/test_godot_attempt_custody.py",
+        "M\ttools/ci/test_godot_job_plan.py",
+        "A\ttools/ci/test_native_build_capacity.py",
+        "A\ttools/ci/test_parallel_native_compile.py",
+        "M\ttools/ci/test_performance_history.py",
+        "M\ttools/ci/test_verify_linux_godot_shards.py",
+        "M\ttools/ci/test_verify_windows_godot_shards.py",
+        "M\ttools/ci/verify_linux_godot_shards.py",
+        "M\ttools/ci/verify_windows_godot_shards.py"
+      ],
+      "observed_draft": true,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    },
+    {
+      "pull_request": 918,
+      "url": "https://github.com/techrote/cybersand/pull/918",
+      "selected": {
+        "commit": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+        "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+        "parents": [
+          "7b991938a2b66e3d82e062873eac654eada02282"
+        ]
+      },
+      "observed_head": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "main",
+      "observed_base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "selected_merge_base_with_observed_base": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+        "parents": [
+          "164d58671994f3ef797cf9920a4490521cf1bf8f",
+          "2f8380cba228b0d5d131d605c25483ec49787a16"
+        ]
+      },
+      "merge_base_with_provisional_p5": "7b991938a2b66e3d82e062873eac654eada02282",
+      "selected_delta_sha256": "084ef781aee94c70585f01b4745e45b84ed6722ad32037a80d4ec80b3cbacfac",
+      "selected_delta_file_count": 1,
+      "selected_delta_name_status": [
+        "M\tgodot/tests/test_play_ui005_session_selection.gd"
+      ],
+      "observed_draft": true,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    },
+    {
+      "pull_request": 919,
+      "url": "https://github.com/techrote/cybersand/pull/919",
+      "selected": {
+        "commit": "4c328d68c70376a3922236802ee685eb747ead95",
+        "tree": "71d8292d957c621428105fec091d9b39903602af",
+        "parents": [
+          "7b991938a2b66e3d82e062873eac654eada02282"
+        ]
+      },
+      "observed_head": "4c328d68c70376a3922236802ee685eb747ead95",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "main",
+      "observed_base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "selected_merge_base_with_observed_base": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+        "parents": [
+          "164d58671994f3ef797cf9920a4490521cf1bf8f",
+          "2f8380cba228b0d5d131d605c25483ec49787a16"
+        ]
+      },
+      "merge_base_with_provisional_p5": "7b991938a2b66e3d82e062873eac654eada02282",
+      "selected_delta_sha256": "079d87d535b6f615d3c7096417e04a47ca7308e0395e043ea369a4e2ae917adc",
+      "selected_delta_file_count": 5,
+      "selected_delta_name_status": [
+        "M\tdocs/reference/configuration-reference.md",
+        "M\tgodot/.godot/global_script_class_cache.cfg",
+        "M\tgodot/scripts/feature_launcher.gd",
+        "A\tgodot/scripts/window_placement.gd",
+        "A\tgodot/tests/test_window_placement.gd"
+      ],
+      "observed_draft": true,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    },
+    {
+      "pull_request": 802,
+      "url": "https://github.com/techrote/cybersand/pull/802",
+      "selected": {
+        "commit": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+        "tree": "aa6192e29564495e881004be00e3058a883a64bd",
+        "parents": [
+          "94d7c0b2fc1b4b85209b50e25b7ac7ee5da0672d",
+          "7b991938a2b66e3d82e062873eac654eada02282"
+        ]
+      },
+      "observed_head": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "main",
+      "observed_base_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "selected_merge_base_with_observed_base": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+        "parents": [
+          "164d58671994f3ef797cf9920a4490521cf1bf8f",
+          "2f8380cba228b0d5d131d605c25483ec49787a16"
+        ]
+      },
+      "merge_base_with_provisional_p5": "7b991938a2b66e3d82e062873eac654eada02282",
+      "selected_delta_sha256": "64ce6d1194e386eee30f584679e8c09ec2bd46c3600352725bda674ff8869c59",
+      "selected_delta_file_count": 1,
+      "selected_delta_name_status": [
+        "M\tREADME.md"
+      ],
+      "observed_draft": false,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    },
+    {
+      "pull_request": 955,
+      "url": "https://github.com/techrote/cybersand/pull/955",
+      "selected": {
+        "commit": "578c2b6be778401929044af570628dfe2ce8bbb5",
+        "tree": "0392019d07ac8d50038f02617f08c91de4ef6595",
+        "parents": [
+          "ac93c7f196bc8ecad7df2615644c93bd563aaf40"
+        ]
+      },
+      "observed_head": "578c2b6be778401929044af570628dfe2ce8bbb5",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "main",
+      "observed_base_commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "selected_merge_base_with_observed_base": {
+        "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+        "parents": [
+          "7b991938a2b66e3d82e062873eac654eada02282",
+          "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d"
+        ]
+      },
+      "merge_base_with_provisional_p5": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "selected_delta_sha256": "b390b4928959629f13312b371c4d291ade3c1c110503695bfb2a7e167ad6fb2f",
+      "selected_delta_file_count": 13,
+      "selected_delta_name_status": [
+        "A\tdocs/audits/2026-12-05-native-wet-sand/README.md",
+        "A\tdocs/audits/2026-12-05-native-wet-sand/water-silly-sandex.json",
+        "A\tdocs/audits/2026-12-05-native-wet-sand/wet-on-off-tick500.jpg",
+        "M\tgodot/native_extension/cyber_native_cell_world.cpp",
+        "M\tgodot/native_extension/cyber_native_cell_world.hpp",
+        "M\tgodot/scripts/shared_workbench.gd",
+        "M\tgodot/scripts/simulation_worker.gd",
+        "M\tgodot/shaders/material_palette.gdshader",
+        "A\tnative/include/cybersand/absorption.hpp",
+        "M\tnative/include/cybersand/material_appearance.hpp",
+        "M\tnative/include/cybersand/world.hpp",
+        "M\tnative/src/world.cpp",
+        "M\tnative/tests/test_world.cpp"
+      ],
+      "observed_draft": true,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    },
+    {
+      "pull_request": 963,
+      "url": "https://github.com/techrote/cybersand/pull/963",
+      "selected": {
+        "commit": "cb6ef77641047e1944640000e04bc852699eb775",
+        "tree": "563ff8c00b71f3f7da7ac36f0a84da7b510c9f30",
+        "parents": [
+          "3b76094d931056b8f7ab8ecbc740139d4a0d8935"
+        ]
+      },
+      "observed_head": "cb6ef77641047e1944640000e04bc852699eb775",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "main",
+      "observed_base_commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "selected_merge_base_with_observed_base": {
+        "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+        "parents": [
+          "7b991938a2b66e3d82e062873eac654eada02282",
+          "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d"
+        ]
+      },
+      "merge_base_with_provisional_p5": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "selected_delta_sha256": "2dbbd28b15531a65411da5bdadf0c7acf5d5502ddc564a514f26d66d8c35018b",
+      "selected_delta_file_count": 11,
+      "selected_delta_name_status": [
+        "A\tdocs/audits/2026-12-06-behaviour-primitives/README.md",
+        "M\tgodot/native_extension/cyber_native_cell_world.cpp",
+        "M\tgodot/native_extension/cyber_native_cell_world.hpp",
+        "M\tgodot/scripts/simulation_worker.gd",
+        "A\tnative/include/cybersand/active_materials.hpp",
+        "A\tnative/include/cybersand/behaviours.hpp",
+        "M\tnative/include/cybersand/material.hpp",
+        "M\tnative/include/cybersand/world.hpp",
+        "M\tnative/src/world.cpp",
+        "A\tnative/src/world_behaviours.inc",
+        "M\tnative/tests/test_world.cpp"
+      ],
+      "observed_draft": true,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    },
+    {
+      "pull_request": 944,
+      "url": "https://github.com/techrote/cybersand/pull/944",
+      "selected": {
+        "commit": "933871a1381bc0c5283886bacde718dfd77cbed9",
+        "tree": "0c283bd2c3ffaa8391ac7896b23523f0960c2660",
+        "parents": [
+          "de4b7b15710564cf4475ef1786d198364ac5cde9"
+        ]
+      },
+      "observed_head": "933871a1381bc0c5283886bacde718dfd77cbed9",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "integration/workbench-maintenance-creative-001",
+      "observed_base_commit": "9ff27f77ec79b737e53892b65569188dea961137",
+      "selected_merge_base_with_observed_base": {
+        "commit": "9ff27f77ec79b737e53892b65569188dea961137",
+        "tree": "d829c4b321a8d9e6969043f877b95324e580b576",
+        "parents": [
+          "7b991938a2b66e3d82e062873eac654eada02282"
+        ]
+      },
+      "merge_base_with_provisional_p5": "9ff27f77ec79b737e53892b65569188dea961137",
+      "selected_delta_sha256": "50a734a75fb75df0dfcf6af77e33f7e8a1dddcf745513f8e4e32d07e54c3d6d5",
+      "selected_delta_file_count": 7,
+      "selected_delta_name_status": [
+        "M\t.github/workflows/art-workflow-003.yml",
+        "M\tgodot/scripts/art_batch_executor.gd",
+        "M\tgodot/scripts/art_collaboration_session.gd",
+        "M\tgodot/tests/test_art_workflow_extension.gd",
+        "M\ttools/ci/test_creative_workflow_003.py",
+        "M\ttools/package_art_workbench_final.py",
+        "M\ttools/package_creative_workflow_003.py"
+      ],
+      "observed_draft": true,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    },
+    {
+      "pull_request": 939,
+      "url": "https://github.com/techrote/cybersand/pull/939",
+      "selected": {
+        "commit": "80e6576109731fc978b80e33600b897226ab7a3a",
+        "tree": "bfa7c5cdd66383fbd9aa0733366770a90b8c6167",
+        "parents": [
+          "09161575d7bf8ba66190fbdb89890cf9da0d950d"
+        ]
+      },
+      "observed_head": "80e6576109731fc978b80e33600b897226ab7a3a",
+      "observed_head_matches_selected": true,
+      "observed_base_branch": "research/windows-application-reliability-003",
+      "observed_base_commit": "44f87dbc6f6e23126842429fd7f2d188ffde4a32",
+      "selected_merge_base_with_observed_base": {
+        "commit": "44f87dbc6f6e23126842429fd7f2d188ffde4a32",
+        "tree": "b3a39de17f6e2395079dfa6077593dc51f68a10b",
+        "parents": [
+          "856f66c7f1544c63dd0894271e769a1f8108e2b7"
+        ]
+      },
+      "merge_base_with_provisional_p5": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "selected_delta_sha256": "26e0088df2e6308909dacb28f55e968c075f60fa9ffb86af1f368648a5ddaa04",
+      "selected_delta_file_count": 6,
+      "selected_delta_name_status": [
+        "M\t.github/workflows/workbench-request-readiness-focus.yml",
+        "A\tdocs/audits/workbench-application-reliability-004/README.md",
+        "M\tgodot/scripts/main.gd",
+        "M\tgodot/scripts/simulation_worker.gd",
+        "M\tgodot/tests/test_microscenario_workbench_lifecycle.gd",
+        "M\ttools/ci/run_workbench_readiness_focus.py"
+      ],
+      "observed_draft": true,
+      "observed_state": "open",
+      "disposition": "selected donor only; lane comparison and new union execution are separate"
+    }
+  ],
+  "external_observations": {
+    "main": {
+      "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+      "parents": [
+        "7b991938a2b66e3d82e062873eac654eada02282",
+        "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d"
+      ]
+    },
+    "foundation": {
+      "commit": "f6aa3cbca976832e1a60b5774a14644837f3698d",
+      "tree": "d315a3dc0e612dd6e8f753cdb89ea6ef42919436",
+      "parents": [
+        "b42b07552cf3d82757261b8e256069ced7202d87"
+      ]
+    },
+    "five_feature": {
+      "commit": "55727c4148b01baf674bfc55f0286c5a4d906c5c",
+      "tree": "8acc94f3526c0fc960657136960f9fe51fe6cc29",
+      "parents": [
+        "f9c7f2eab9aa10b58e05e7e548f1e23dff3155b5",
+        "e544fad25ef17589906bda378befecaa489bb701"
+      ]
+    }
+  },
+  "frozen_external_feature_pins": {
+    "949": "7fe1c1c20c7dab08f81397cd5e6d6b8ba43091f9",
+    "946": "3af38ea9635445c4e415fef8acd688859fd26649",
+    "947": "54f5c6262127045820db8b59e403685b62487d77",
+    "914": "764aae74282f1cf4dc6bdd7d322f5b816b36950d",
+    "915": "e544fad25ef17589906bda378befecaa489bb701"
+  }
+}

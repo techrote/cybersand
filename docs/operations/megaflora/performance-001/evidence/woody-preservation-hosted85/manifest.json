@@ -1,0 +1,825 @@
+{
+  "files": {
+    "apparatus.cpp": {
+      "bytes": 13601,
+      "sha256": "7c7266af7fd167f97704a39d1da6bd3ad218d5f306f43f46bde5e09367d3e522"
+    },
+    "apparatus/compare.py": {
+      "bytes": 21854,
+      "sha256": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373"
+    },
+    "apparatus/preservation.py": {
+      "bytes": 7875,
+      "sha256": "59661a3f21b0650d4bb24e173525cbe94b022404691eb551823484c0ea4cb1d5"
+    },
+    "apparatus/woody_preservation.py": {
+      "bytes": 8454,
+      "sha256": "cf59cab4a321298a64df0131f2b05e2e862dfdb0123b296eb406999de83a2010"
+    },
+    "banyan-candidate.stdout.txt": {
+      "bytes": 3966,
+      "sha256": "f8d6062a42a892394b51dd69e278965747ff4841ed6a73d0e6f86fd30af673c8"
+    },
+    "banyan-control.stdout.txt": {
+      "bytes": 3961,
+      "sha256": "26b5245b65092ab332b946e63529a3c1529f24f922b8fdd7705533e8a14d0528"
+    },
+    "build-receipts/candidate/build.json": {
+      "bytes": 16702,
+      "sha256": "bb2c2ea547a6949d7379683ac6c3453db875aa07c410400aa6fcda4320d14dcb"
+    },
+    "build-receipts/candidate/link.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/candidate/material_rules.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/candidate/scheduler_geometry.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/candidate/settled_world_discovery.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/candidate/world.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/control/build.json": {
+      "bytes": 16419,
+      "sha256": "964383533824d32b4a5d26eeb5eef4deb3bce9bf9fde85c10345eff4df92b889"
+    },
+    "build-receipts/control/link.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/control/material_rules.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/control/scheduler_geometry.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/control/settled_world_discovery.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-receipts/control/world.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oak-candidate.stdout.txt": {
+      "bytes": 3294,
+      "sha256": "45353ff0c1918d2a1c752cde65708f3b4906ba2f43dc5f7d34edbaac8c8758b9"
+    },
+    "oak-control.stdout.txt": {
+      "bytes": 3291,
+      "sha256": "b7f80a97c9125521324850f1f0eba42eb1951022945ede6646c2f097cbbfeb30"
+    },
+    "original-woody-fixture.cpp": {
+      "bytes": 12225,
+      "sha256": "fdd815afac1617b70231e438dd330fda9b6a55a5dbad32ec3c4c8e7ece2f7627"
+    },
+    "redwood-candidate.stdout.txt": {
+      "bytes": 3954,
+      "sha256": "e4df76019ac8359dc768d868acf544a80fd30cea9b543f24a942dfaf7998aae5"
+    },
+    "redwood-control.stdout.txt": {
+      "bytes": 3948,
+      "sha256": "a40a146b1ab3612685395b66518d3fef10dcc0b1cc544e221a8008d2ee119d81"
+    },
+    "report.json": {
+      "bytes": 124787,
+      "sha256": "939edb472bd75204909ac611de7ebfd00b8c628caa2fce1d34c1828e48516ac4"
+    },
+    "retention.json": {
+      "bytes": 1971,
+      "sha256": "e12855d3ec93cda99e4db8d80080d71094ab05d75893f1e194c48036663b538b"
+    },
+    "runs/banyan/candidate/187-tick0.cells.gz": {
+      "bytes": 6992,
+      "sha256": "208f6df3342bbd8993d5089c302a154288d35dd8546485b84cc75e62af638ec5"
+    },
+    "runs/banyan/candidate/187-tick0.cyps.gz": {
+      "bytes": 8532,
+      "sha256": "17203be53cae2772c15221d82105914ca14f01beca888141b9a68a912ceaea5f"
+    },
+    "runs/banyan/candidate/187-tick0.ppm.gz": {
+      "bytes": 3666,
+      "sha256": "6b97f991c254eaa9ac1caa149ea63594d958a0d1a50ba4bfeaec3dfb6828869b"
+    },
+    "runs/banyan/candidate/187-tick128.cells.gz": {
+      "bytes": 18108,
+      "sha256": "493a1828c3976b33a56b834e6eca78a0f1509013a3fcdb6e4aac239cb1d0e636"
+    },
+    "runs/banyan/candidate/187-tick128.cyps.gz": {
+      "bytes": 26305,
+      "sha256": "af4bf83781f34498c5afab1f714017e90729452053ec35ddd9d0ae21ca974934"
+    },
+    "runs/banyan/candidate/187-tick128.ppm.gz": {
+      "bytes": 12104,
+      "sha256": "92713065d3f2a9d934950be2aa76c11c3fb0d41b6e208cedec34b841274391b2"
+    },
+    "runs/banyan/candidate/187-tick2048.cells.gz": {
+      "bytes": 45137,
+      "sha256": "18d8f41455f15655462636c3e850af4ad46b05c25542ac9411204f6bd5412afa"
+    },
+    "runs/banyan/candidate/187-tick2048.cyps.gz": {
+      "bytes": 48474,
+      "sha256": "3cd3b128db00895e7e15b74c90844fa884f32b4b47fc35b51aa22fd57adf3702"
+    },
+    "runs/banyan/candidate/187-tick2048.ppm.gz": {
+      "bytes": 35992,
+      "sha256": "c9a1378888e822711dac48a1da94713886d1bdb31f5e768a0108d75daaa6bbb1"
+    },
+    "runs/banyan/candidate/187-tick32768.cells.gz": {
+      "bytes": 63500,
+      "sha256": "d7fd9ee714c74a95348895bec7c48af79814941479f382012d4a095c663f2964"
+    },
+    "runs/banyan/candidate/187-tick32768.cyps.gz": {
+      "bytes": 63630,
+      "sha256": "4838a951e51a38995bd70dd57892f0b4e7111269f34662649329bdf9908bd171"
+    },
+    "runs/banyan/candidate/187-tick32768.ppm.gz": {
+      "bytes": 52586,
+      "sha256": "ab4d1fe46e723368e652888c0a0585aed9e2cebf7e2db569e87dd24e5b066fe1"
+    },
+    "runs/banyan/candidate/187-tick4096.cells.gz": {
+      "bytes": 51610,
+      "sha256": "b2cacb51f0cdcea539a7ebd90b8fb1135f77ea58c0a4ee752a360fe60554e102"
+    },
+    "runs/banyan/candidate/187-tick4096.cyps.gz": {
+      "bytes": 54234,
+      "sha256": "e597f620f7bd3879a53d61758463511f8b1f3892cc72bf72ad5bee10c5f61ac9"
+    },
+    "runs/banyan/candidate/187-tick4096.ppm.gz": {
+      "bytes": 42277,
+      "sha256": "719941848d02e04e36c1d39d168bc6aa141e8df4b294a0693d180b88f666d5f2"
+    },
+    "runs/banyan/candidate/187-tick512.cells.gz": {
+      "bytes": 25025,
+      "sha256": "8316413d513a2ecbc7ed66b98ba87596d2125aec7df7dfacd48d9a67ea4820d4"
+    },
+    "runs/banyan/candidate/187-tick512.cyps.gz": {
+      "bytes": 27475,
+      "sha256": "6d464bfd67f298c234467dd839bc6dc86e6cc03bf8980a55fde29c4766784d70"
+    },
+    "runs/banyan/candidate/187-tick512.ppm.gz": {
+      "bytes": 17999,
+      "sha256": "1adb9602928e63111de81e03344b4673dd9dd26dd8358979e578989fae4b140a"
+    },
+    "runs/banyan/candidate/187-tick8192.cells.gz": {
+      "bytes": 62229,
+      "sha256": "71f96aef92215737f1caea627f50876bc7808b9775c16424cae4ba839421b6ac"
+    },
+    "runs/banyan/candidate/187-tick8192.cyps.gz": {
+      "bytes": 63406,
+      "sha256": "5824d96511487efc30c4a3545aab0fc0a4af258b7914b43f90384626c8e07b1d"
+    },
+    "runs/banyan/candidate/187-tick8192.ppm.gz": {
+      "bytes": 51383,
+      "sha256": "2957f9a3f4c48eddf4b0516b6579cf051ddbb098e5306db6730d958c231bf3f6"
+    },
+    "runs/banyan/candidate/snapshot-inventory.json": {
+      "bytes": 5586,
+      "sha256": "fe52915f53af9c5df214571f07d46efa31fa9c4d0d373b001ca4144671ecfdef"
+    },
+    "runs/banyan/control/187-tick0.cells.gz": {
+      "bytes": 6992,
+      "sha256": "208f6df3342bbd8993d5089c302a154288d35dd8546485b84cc75e62af638ec5"
+    },
+    "runs/banyan/control/187-tick0.cyps.gz": {
+      "bytes": 8532,
+      "sha256": "17203be53cae2772c15221d82105914ca14f01beca888141b9a68a912ceaea5f"
+    },
+    "runs/banyan/control/187-tick0.ppm.gz": {
+      "bytes": 3666,
+      "sha256": "6b97f991c254eaa9ac1caa149ea63594d958a0d1a50ba4bfeaec3dfb6828869b"
+    },
+    "runs/banyan/control/187-tick128.cells.gz": {
+      "bytes": 18108,
+      "sha256": "493a1828c3976b33a56b834e6eca78a0f1509013a3fcdb6e4aac239cb1d0e636"
+    },
+    "runs/banyan/control/187-tick128.cyps.gz": {
+      "bytes": 26305,
+      "sha256": "af4bf83781f34498c5afab1f714017e90729452053ec35ddd9d0ae21ca974934"
+    },
+    "runs/banyan/control/187-tick128.ppm.gz": {
+      "bytes": 12104,
+      "sha256": "92713065d3f2a9d934950be2aa76c11c3fb0d41b6e208cedec34b841274391b2"
+    },
+    "runs/banyan/control/187-tick2048.cells.gz": {
+      "bytes": 45137,
+      "sha256": "18d8f41455f15655462636c3e850af4ad46b05c25542ac9411204f6bd5412afa"
+    },
+    "runs/banyan/control/187-tick2048.cyps.gz": {
+      "bytes": 48474,
+      "sha256": "3cd3b128db00895e7e15b74c90844fa884f32b4b47fc35b51aa22fd57adf3702"
+    },
+    "runs/banyan/control/187-tick2048.ppm.gz": {
+      "bytes": 35992,
+      "sha256": "c9a1378888e822711dac48a1da94713886d1bdb31f5e768a0108d75daaa6bbb1"
+    },
+    "runs/banyan/control/187-tick32768.cells.gz": {
+      "bytes": 63500,
+      "sha256": "d7fd9ee714c74a95348895bec7c48af79814941479f382012d4a095c663f2964"
+    },
+    "runs/banyan/control/187-tick32768.cyps.gz": {
+      "bytes": 63630,
+      "sha256": "4838a951e51a38995bd70dd57892f0b4e7111269f34662649329bdf9908bd171"
+    },
+    "runs/banyan/control/187-tick32768.ppm.gz": {
+      "bytes": 52586,
+      "sha256": "ab4d1fe46e723368e652888c0a0585aed9e2cebf7e2db569e87dd24e5b066fe1"
+    },
+    "runs/banyan/control/187-tick4096.cells.gz": {
+      "bytes": 51610,
+      "sha256": "b2cacb51f0cdcea539a7ebd90b8fb1135f77ea58c0a4ee752a360fe60554e102"
+    },
+    "runs/banyan/control/187-tick4096.cyps.gz": {
+      "bytes": 54234,
+      "sha256": "e597f620f7bd3879a53d61758463511f8b1f3892cc72bf72ad5bee10c5f61ac9"
+    },
+    "runs/banyan/control/187-tick4096.ppm.gz": {
+      "bytes": 42277,
+      "sha256": "719941848d02e04e36c1d39d168bc6aa141e8df4b294a0693d180b88f666d5f2"
+    },
+    "runs/banyan/control/187-tick512.cells.gz": {
+      "bytes": 25025,
+      "sha256": "8316413d513a2ecbc7ed66b98ba87596d2125aec7df7dfacd48d9a67ea4820d4"
+    },
+    "runs/banyan/control/187-tick512.cyps.gz": {
+      "bytes": 27475,
+      "sha256": "6d464bfd67f298c234467dd839bc6dc86e6cc03bf8980a55fde29c4766784d70"
+    },
+    "runs/banyan/control/187-tick512.ppm.gz": {
+      "bytes": 17999,
+      "sha256": "1adb9602928e63111de81e03344b4673dd9dd26dd8358979e578989fae4b140a"
+    },
+    "runs/banyan/control/187-tick8192.cells.gz": {
+      "bytes": 62229,
+      "sha256": "71f96aef92215737f1caea627f50876bc7808b9775c16424cae4ba839421b6ac"
+    },
+    "runs/banyan/control/187-tick8192.cyps.gz": {
+      "bytes": 63406,
+      "sha256": "5824d96511487efc30c4a3545aab0fc0a4af258b7914b43f90384626c8e07b1d"
+    },
+    "runs/banyan/control/187-tick8192.ppm.gz": {
+      "bytes": 51383,
+      "sha256": "2957f9a3f4c48eddf4b0516b6579cf051ddbb098e5306db6730d958c231bf3f6"
+    },
+    "runs/banyan/control/snapshot-inventory.json": {
+      "bytes": 5586,
+      "sha256": "fe52915f53af9c5df214571f07d46efa31fa9c4d0d373b001ca4144671ecfdef"
+    },
+    "runs/oak/candidate/167-tick0.cells.gz": {
+      "bytes": 3489,
+      "sha256": "f2c7abcedf6dd45f27a3973fb3188621fff542c9ffe99aae6ddba82e1bfdb8fc"
+    },
+    "runs/oak/candidate/167-tick0.cyps.gz": {
+      "bytes": 4973,
+      "sha256": "98753675314afa6eeaa8920046ae308cd17b34adfd7c5cc00d8d41fe0b46d47e"
+    },
+    "runs/oak/candidate/167-tick0.ppm.gz": {
+      "bytes": 2097,
+      "sha256": "78117efda43136167140e4436b89f7c95166149ca229638e816f644a07fbbd8c"
+    },
+    "runs/oak/candidate/167-tick128.cells.gz": {
+      "bytes": 7022,
+      "sha256": "4fccfdd85198e98d4b1e3e055dacee776cac2178d9988ababb0542c3ee8eb396"
+    },
+    "runs/oak/candidate/167-tick128.cyps.gz": {
+      "bytes": 11655,
+      "sha256": "9939b6952a683af8c3c5c00b4ec878863ff3593d8ac0cabb0a48e13cd51663dc"
+    },
+    "runs/oak/candidate/167-tick128.ppm.gz": {
+      "bytes": 5575,
+      "sha256": "36980ce64cacb4df8d7acf67a93c8531459de50c6ceaea3a1695e0f1b9901681"
+    },
+    "runs/oak/candidate/167-tick2048.cells.gz": {
+      "bytes": 15161,
+      "sha256": "6918c2d0ab7fca378b7d91232d417af228ef61171cbb58a972213f3fd745a71c"
+    },
+    "runs/oak/candidate/167-tick2048.cyps.gz": {
+      "bytes": 17216,
+      "sha256": "f032c3b204cdf94928c1b1e94341811f446e82e023de61d5e6e450c6a3d3077a"
+    },
+    "runs/oak/candidate/167-tick2048.ppm.gz": {
+      "bytes": 14133,
+      "sha256": "465fcec7fc83fcc4375559fc085ba6dd90a980e1ae16bf0a4a88fdf49a1d8a2d"
+    },
+    "runs/oak/candidate/167-tick32768.cells.gz": {
+      "bytes": 29808,
+      "sha256": "820ea06a1de40e351775301754e9f6b9d800a563157d9dcbe1b09e0585d9700a"
+    },
+    "runs/oak/candidate/167-tick32768.cyps.gz": {
+      "bytes": 30904,
+      "sha256": "ed42160e8f3629d01ae83b0018b9f22a0227e4da5dcb61436adffdd1584ce941"
+    },
+    "runs/oak/candidate/167-tick32768.ppm.gz": {
+      "bytes": 26920,
+      "sha256": "2f8b0ae44ba7b53777a2b93f0bcf82bb31076db82d218e26fcf2e822e7e02a54"
+    },
+    "runs/oak/candidate/167-tick4096.cells.gz": {
+      "bytes": 20036,
+      "sha256": "c79579b761aadf5ba7568504cfc2b6ac1b759b5f2dd8e0fb2b6668ead8b251c5"
+    },
+    "runs/oak/candidate/167-tick4096.cyps.gz": {
+      "bytes": 22697,
+      "sha256": "faed68fd0516371761047699f87df1d069e6d5e94f32d26169b6260816409d93"
+    },
+    "runs/oak/candidate/167-tick4096.ppm.gz": {
+      "bytes": 18812,
+      "sha256": "ef907731add6b294550436179f35e224020d1f3ebb6b99d10404eacccae4df88"
+    },
+    "runs/oak/candidate/167-tick512.cells.gz": {
+      "bytes": 8146,
+      "sha256": "c228e5dc25bbad305e61d349d5123996e9a4f88d65cb9faaf3e7c24676156ca7"
+    },
+    "runs/oak/candidate/167-tick512.cyps.gz": {
+      "bytes": 9838,
+      "sha256": "63cde023469593574608d30d78e7c2e786ad2cf7cfdcd285eb052de7ddb62d3b"
+    },
+    "runs/oak/candidate/167-tick512.ppm.gz": {
+      "bytes": 7425,
+      "sha256": "c1ab2e02b66c1194a7ffcff4fb9e91d37037608412b3187e6c75357f2b15476f"
+    },
+    "runs/oak/candidate/167-tick8192.cells.gz": {
+      "bytes": 29774,
+      "sha256": "b2c61bee9b75c1ca9c037925909a74b5c7d3dcd2e426af64c2a479f38d20683e"
+    },
+    "runs/oak/candidate/167-tick8192.cyps.gz": {
+      "bytes": 31731,
+      "sha256": "445db50ee197d22cf9665d4120d2c21c5dea5d6d143c51346b54451790c66ab3"
+    },
+    "runs/oak/candidate/167-tick8192.ppm.gz": {
+      "bytes": 26790,
+      "sha256": "b887bd507acce450b9bd2e95c7c53c00e7bcca104b5e88a05dc65e743d40b7b9"
+    },
+    "runs/oak/candidate/snapshot-inventory.json": {
+      "bytes": 5579,
+      "sha256": "745f600b89be6eb7c5d3d8525ec2a4bd03c9324347918ddea2cfe46ed469dcaf"
+    },
+    "runs/oak/control/167-tick0.cells.gz": {
+      "bytes": 3489,
+      "sha256": "f2c7abcedf6dd45f27a3973fb3188621fff542c9ffe99aae6ddba82e1bfdb8fc"
+    },
+    "runs/oak/control/167-tick0.cyps.gz": {
+      "bytes": 4973,
+      "sha256": "98753675314afa6eeaa8920046ae308cd17b34adfd7c5cc00d8d41fe0b46d47e"
+    },
+    "runs/oak/control/167-tick0.ppm.gz": {
+      "bytes": 2097,
+      "sha256": "78117efda43136167140e4436b89f7c95166149ca229638e816f644a07fbbd8c"
+    },
+    "runs/oak/control/167-tick128.cells.gz": {
+      "bytes": 7022,
+      "sha256": "4fccfdd85198e98d4b1e3e055dacee776cac2178d9988ababb0542c3ee8eb396"
+    },
+    "runs/oak/control/167-tick128.cyps.gz": {
+      "bytes": 11655,
+      "sha256": "9939b6952a683af8c3c5c00b4ec878863ff3593d8ac0cabb0a48e13cd51663dc"
+    },
+    "runs/oak/control/167-tick128.ppm.gz": {
+      "bytes": 5575,
+      "sha256": "36980ce64cacb4df8d7acf67a93c8531459de50c6ceaea3a1695e0f1b9901681"
+    },
+    "runs/oak/control/167-tick2048.cells.gz": {
+      "bytes": 15161,
+      "sha256": "6918c2d0ab7fca378b7d91232d417af228ef61171cbb58a972213f3fd745a71c"
+    },
+    "runs/oak/control/167-tick2048.cyps.gz": {
+      "bytes": 17216,
+      "sha256": "f032c3b204cdf94928c1b1e94341811f446e82e023de61d5e6e450c6a3d3077a"
+    },
+    "runs/oak/control/167-tick2048.ppm.gz": {
+      "bytes": 14133,
+      "sha256": "465fcec7fc83fcc4375559fc085ba6dd90a980e1ae16bf0a4a88fdf49a1d8a2d"
+    },
+    "runs/oak/control/167-tick32768.cells.gz": {
+      "bytes": 29808,
+      "sha256": "820ea06a1de40e351775301754e9f6b9d800a563157d9dcbe1b09e0585d9700a"
+    },
+    "runs/oak/control/167-tick32768.cyps.gz": {
+      "bytes": 30904,
+      "sha256": "ed42160e8f3629d01ae83b0018b9f22a0227e4da5dcb61436adffdd1584ce941"
+    },
+    "runs/oak/control/167-tick32768.ppm.gz": {
+      "bytes": 26920,
+      "sha256": "2f8b0ae44ba7b53777a2b93f0bcf82bb31076db82d218e26fcf2e822e7e02a54"
+    },
+    "runs/oak/control/167-tick4096.cells.gz": {
+      "bytes": 20036,
+      "sha256": "c79579b761aadf5ba7568504cfc2b6ac1b759b5f2dd8e0fb2b6668ead8b251c5"
+    },
+    "runs/oak/control/167-tick4096.cyps.gz": {
+      "bytes": 22697,
+      "sha256": "faed68fd0516371761047699f87df1d069e6d5e94f32d26169b6260816409d93"
+    },
+    "runs/oak/control/167-tick4096.ppm.gz": {
+      "bytes": 18812,
+      "sha256": "ef907731add6b294550436179f35e224020d1f3ebb6b99d10404eacccae4df88"
+    },
+    "runs/oak/control/167-tick512.cells.gz": {
+      "bytes": 8146,
+      "sha256": "c228e5dc25bbad305e61d349d5123996e9a4f88d65cb9faaf3e7c24676156ca7"
+    },
+    "runs/oak/control/167-tick512.cyps.gz": {
+      "bytes": 9838,
+      "sha256": "63cde023469593574608d30d78e7c2e786ad2cf7cfdcd285eb052de7ddb62d3b"
+    },
+    "runs/oak/control/167-tick512.ppm.gz": {
+      "bytes": 7425,
+      "sha256": "c1ab2e02b66c1194a7ffcff4fb9e91d37037608412b3187e6c75357f2b15476f"
+    },
+    "runs/oak/control/167-tick8192.cells.gz": {
+      "bytes": 29774,
+      "sha256": "b2c61bee9b75c1ca9c037925909a74b5c7d3dcd2e426af64c2a479f38d20683e"
+    },
+    "runs/oak/control/167-tick8192.cyps.gz": {
+      "bytes": 31731,
+      "sha256": "445db50ee197d22cf9665d4120d2c21c5dea5d6d143c51346b54451790c66ab3"
+    },
+    "runs/oak/control/167-tick8192.ppm.gz": {
+      "bytes": 26790,
+      "sha256": "b887bd507acce450b9bd2e95c7c53c00e7bcca104b5e88a05dc65e743d40b7b9"
+    },
+    "runs/oak/control/snapshot-inventory.json": {
+      "bytes": 5579,
+      "sha256": "745f600b89be6eb7c5d3d8525ec2a4bd03c9324347918ddea2cfe46ed469dcaf"
+    },
+    "runs/redwood/candidate/186-tick0.cells.gz": {
+      "bytes": 6992,
+      "sha256": "62c87539addebb01c158c0f178aa3ebce97912885b8a55652ce285cc50addf8b"
+    },
+    "runs/redwood/candidate/186-tick0.cyps.gz": {
+      "bytes": 8536,
+      "sha256": "6d5ec15b41ec9d487eec4b6a5c613bad01eb4e2aefadcdb09e3563476508c8ed"
+    },
+    "runs/redwood/candidate/186-tick0.ppm.gz": {
+      "bytes": 3666,
+      "sha256": "89f6fccc73a348d73383f0a5abdd09c88ea213002eb9037854c368248dbc56bc"
+    },
+    "runs/redwood/candidate/186-tick128.cells.gz": {
+      "bytes": 13111,
+      "sha256": "f867849dbbca7911eb8368cef73e78b2f11c7962fa03f07f60dd53c14f07120e"
+    },
+    "runs/redwood/candidate/186-tick128.cyps.gz": {
+      "bytes": 19458,
+      "sha256": "4394f19e173e3160f55f12bdc5cea14b499b17ada54fb681272c556fd60a829e"
+    },
+    "runs/redwood/candidate/186-tick128.ppm.gz": {
+      "bytes": 8826,
+      "sha256": "1726e9a5a07faac86ffa7c3d03d8accf164483ac838d6a2e65659ccf37248fb5"
+    },
+    "runs/redwood/candidate/186-tick2048.cells.gz": {
+      "bytes": 17861,
+      "sha256": "5c96004cee38486209543a77cb43972117f745167ca1937fd56c5088ead8d5b0"
+    },
+    "runs/redwood/candidate/186-tick2048.cyps.gz": {
+      "bytes": 20979,
+      "sha256": "489891ca90f2d49770bf1fff0933aeb9b6dd0a081c9b7ba548ec60352e2f75cf"
+    },
+    "runs/redwood/candidate/186-tick2048.ppm.gz": {
+      "bytes": 19570,
+      "sha256": "3279cac8f5f1f4734233075e4154cbd94c421bce354ab7e01d6a3d30c99eaa49"
+    },
+    "runs/redwood/candidate/186-tick32768.cells.gz": {
+      "bytes": 91176,
+      "sha256": "b7b9c95446cb219dcb38bc1f2059d0b311a9628648062aa71743f661279b9008"
+    },
+    "runs/redwood/candidate/186-tick32768.cyps.gz": {
+      "bytes": 86624,
+      "sha256": "410de0982929124bfcfb3704fe93cd331e610189ee306fe0ea867174b596eef0"
+    },
+    "runs/redwood/candidate/186-tick32768.ppm.gz": {
+      "bytes": 84234,
+      "sha256": "77248345e33597a8786889780eafec14bc737a7b152d04c337d9a290a885f8eb"
+    },
+    "runs/redwood/candidate/186-tick4096.cells.gz": {
+      "bytes": 27047,
+      "sha256": "3335ebc7c1e330f44ce4bd614a19497f179452cb3b0df2b88e17bd974da3ee44"
+    },
+    "runs/redwood/candidate/186-tick4096.cyps.gz": {
+      "bytes": 31275,
+      "sha256": "5aa1a3b9bc2259189888efcd7e60c6153eae3219b08880b36921479203e5efc9"
+    },
+    "runs/redwood/candidate/186-tick4096.ppm.gz": {
+      "bytes": 28851,
+      "sha256": "6d485ab1508785555845d584b937083c1a04a69d12c9f7237daae6444e1f28cb"
+    },
+    "runs/redwood/candidate/186-tick512.cells.gz": {
+      "bytes": 13487,
+      "sha256": "9fb79c07b2c801ad01d624104a6f3bc1267770b453215abbc84ca6f339bce08e"
+    },
+    "runs/redwood/candidate/186-tick512.cyps.gz": {
+      "bytes": 15697,
+      "sha256": "7fc78c288aa684618ad3002d006924f901fe5a86a8ac2f4500972ca630614e74"
+    },
+    "runs/redwood/candidate/186-tick512.ppm.gz": {
+      "bytes": 10967,
+      "sha256": "b551007907a944fdad5edfe8ce98b62096a8c3002d485b8692fa220f2f33b6fe"
+    },
+    "runs/redwood/candidate/186-tick8192.cells.gz": {
+      "bytes": 40660,
+      "sha256": "f09273b959eac7e7cc82c51c0ad5bb0515c3df9c96224c6de8d5858d02ca1639"
+    },
+    "runs/redwood/candidate/186-tick8192.cyps.gz": {
+      "bytes": 44189,
+      "sha256": "d0ce84497f584d5363f84e2405c3bef14a410882e567d5df91fe284139618a46"
+    },
+    "runs/redwood/candidate/186-tick8192.ppm.gz": {
+      "bytes": 40537,
+      "sha256": "6e7961750db011f2e2ba64e2cf7deadf2b1461b09767673a41efc292cf30d720"
+    },
+    "runs/redwood/candidate/snapshot-inventory.json": {
+      "bytes": 5586,
+      "sha256": "469bfd844d21a2eb2de61a4390b6305f9e67c06971b8c9045c5d815f17bd27c1"
+    },
+    "runs/redwood/control/186-tick0.cells.gz": {
+      "bytes": 6992,
+      "sha256": "62c87539addebb01c158c0f178aa3ebce97912885b8a55652ce285cc50addf8b"
+    },
+    "runs/redwood/control/186-tick0.cyps.gz": {
+      "bytes": 8536,
+      "sha256": "6d5ec15b41ec9d487eec4b6a5c613bad01eb4e2aefadcdb09e3563476508c8ed"
+    },
+    "runs/redwood/control/186-tick0.ppm.gz": {
+      "bytes": 3666,
+      "sha256": "89f6fccc73a348d73383f0a5abdd09c88ea213002eb9037854c368248dbc56bc"
+    },
+    "runs/redwood/control/186-tick128.cells.gz": {
+      "bytes": 13111,
+      "sha256": "f867849dbbca7911eb8368cef73e78b2f11c7962fa03f07f60dd53c14f07120e"
+    },
+    "runs/redwood/control/186-tick128.cyps.gz": {
+      "bytes": 19458,
+      "sha256": "4394f19e173e3160f55f12bdc5cea14b499b17ada54fb681272c556fd60a829e"
+    },
+    "runs/redwood/control/186-tick128.ppm.gz": {
+      "bytes": 8826,
+      "sha256": "1726e9a5a07faac86ffa7c3d03d8accf164483ac838d6a2e65659ccf37248fb5"
+    },
+    "runs/redwood/control/186-tick2048.cells.gz": {
+      "bytes": 17861,
+      "sha256": "5c96004cee38486209543a77cb43972117f745167ca1937fd56c5088ead8d5b0"
+    },
+    "runs/redwood/control/186-tick2048.cyps.gz": {
+      "bytes": 20979,
+      "sha256": "489891ca90f2d49770bf1fff0933aeb9b6dd0a081c9b7ba548ec60352e2f75cf"
+    },
+    "runs/redwood/control/186-tick2048.ppm.gz": {
+      "bytes": 19570,
+      "sha256": "3279cac8f5f1f4734233075e4154cbd94c421bce354ab7e01d6a3d30c99eaa49"
+    },
+    "runs/redwood/control/186-tick32768.cells.gz": {
+      "bytes": 91176,
+      "sha256": "b7b9c95446cb219dcb38bc1f2059d0b311a9628648062aa71743f661279b9008"
+    },
+    "runs/redwood/control/186-tick32768.cyps.gz": {
+      "bytes": 86624,
+      "sha256": "410de0982929124bfcfb3704fe93cd331e610189ee306fe0ea867174b596eef0"
+    },
+    "runs/redwood/control/186-tick32768.ppm.gz": {
+      "bytes": 84234,
+      "sha256": "77248345e33597a8786889780eafec14bc737a7b152d04c337d9a290a885f8eb"
+    },
+    "runs/redwood/control/186-tick4096.cells.gz": {
+      "bytes": 27047,
+      "sha256": "3335ebc7c1e330f44ce4bd614a19497f179452cb3b0df2b88e17bd974da3ee44"
+    },
+    "runs/redwood/control/186-tick4096.cyps.gz": {
+      "bytes": 31275,
+      "sha256": "5aa1a3b9bc2259189888efcd7e60c6153eae3219b08880b36921479203e5efc9"
+    },
+    "runs/redwood/control/186-tick4096.ppm.gz": {
+      "bytes": 28851,
+      "sha256": "6d485ab1508785555845d584b937083c1a04a69d12c9f7237daae6444e1f28cb"
+    },
+    "runs/redwood/control/186-tick512.cells.gz": {
+      "bytes": 13487,
+      "sha256": "9fb79c07b2c801ad01d624104a6f3bc1267770b453215abbc84ca6f339bce08e"
+    },
+    "runs/redwood/control/186-tick512.cyps.gz": {
+      "bytes": 15697,
+      "sha256": "7fc78c288aa684618ad3002d006924f901fe5a86a8ac2f4500972ca630614e74"
+    },
+    "runs/redwood/control/186-tick512.ppm.gz": {
+      "bytes": 10967,
+      "sha256": "b551007907a944fdad5edfe8ce98b62096a8c3002d485b8692fa220f2f33b6fe"
+    },
+    "runs/redwood/control/186-tick8192.cells.gz": {
+      "bytes": 40660,
+      "sha256": "f09273b959eac7e7cc82c51c0ad5bb0515c3df9c96224c6de8d5858d02ca1639"
+    },
+    "runs/redwood/control/186-tick8192.cyps.gz": {
+      "bytes": 44189,
+      "sha256": "d0ce84497f584d5363f84e2405c3bef14a410882e567d5df91fe284139618a46"
+    },
+    "runs/redwood/control/186-tick8192.ppm.gz": {
+      "bytes": 40537,
+      "sha256": "6e7961750db011f2e2ba64e2cf7deadf2b1461b09767673a41efc292cf30d720"
+    },
+    "runs/redwood/control/snapshot-inventory.json": {
+      "bytes": 5586,
+      "sha256": "469bfd844d21a2eb2de61a4390b6305f9e67c06971b8c9045c5d815f17bd27c1"
+    },
+    "runs/willow/candidate/188-tick0.cells.gz": {
+      "bytes": 6992,
+      "sha256": "721f72c86abff734b498152c67e2ce4dd974aaf63fbe8ea8ac01213d812d2281"
+    },
+    "runs/willow/candidate/188-tick0.cyps.gz": {
+      "bytes": 8533,
+      "sha256": "79176c7a7a41c54f01b4b9757c77c4e80aa7e2045d0898566724aa36ac6c8f9f"
+    },
+    "runs/willow/candidate/188-tick0.ppm.gz": {
+      "bytes": 3664,
+      "sha256": "a128f772115364e29567adc0710db4eda8aea195d5b9efc29802b4e8c9d16788"
+    },
+    "runs/willow/candidate/188-tick128.cells.gz": {
+      "bytes": 13448,
+      "sha256": "08f4e69d1c34f6fb6b577bbce49df35e3893e477df1b7b6c1e538d3d03c39650"
+    },
+    "runs/willow/candidate/188-tick128.cyps.gz": {
+      "bytes": 19395,
+      "sha256": "a9b7c42f476bc56b251aa9fdab096a504bc1800ecb03241c6392df94b3407c60"
+    },
+    "runs/willow/candidate/188-tick128.ppm.gz": {
+      "bytes": 8715,
+      "sha256": "09d769ca194ad2926155bef05c5ab9e734df33bf3f458917830838e68a3676e7"
+    },
+    "runs/willow/candidate/188-tick2048.cells.gz": {
+      "bytes": 24013,
+      "sha256": "632def529e9e9b5610d80fcee1a49da1b42d74cd5b4b6583c90065761a56923a"
+    },
+    "runs/willow/candidate/188-tick2048.cyps.gz": {
+      "bytes": 27316,
+      "sha256": "ac5b1db741944cddcd30e433c7b843c7f9c9d3e3a01bcd6f62b16b8c598e70f9"
+    },
+    "runs/willow/candidate/188-tick2048.ppm.gz": {
+      "bytes": 19764,
+      "sha256": "f5b1d2d7c7aebb20d9b61ba894d9bc6ff9b2df41ceb84059810973cb9588ab51"
+    },
+    "runs/willow/candidate/188-tick32768.cells.gz": {
+      "bytes": 35159,
+      "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+    },
+    "runs/willow/candidate/188-tick32768.cyps.gz": {
+      "bytes": 36743,
+      "sha256": "d49ac957675a7e15494ef506ca78e296517087a91aee6b06b15da7463496e714"
+    },
+    "runs/willow/candidate/188-tick32768.ppm.gz": {
+      "bytes": 31561,
+      "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+    },
+    "runs/willow/candidate/188-tick4096.cells.gz": {
+      "bytes": 28426,
+      "sha256": "ff46f88442a269c5207658632e3250753d4489033d75f01833ff1728ab1fddb6"
+    },
+    "runs/willow/candidate/188-tick4096.cyps.gz": {
+      "bytes": 31263,
+      "sha256": "c6b829fbd4763e5d6fe1096be624a17b65d306ede5000edd147d93b91f5e58dc"
+    },
+    "runs/willow/candidate/188-tick4096.ppm.gz": {
+      "bytes": 25477,
+      "sha256": "ef734813b19fee746a851bc8784a6fb8f29faa27ef1a06470d3c9c4325d093c6"
+    },
+    "runs/willow/candidate/188-tick512.cells.gz": {
+      "bytes": 15678,
+      "sha256": "14e8a13324fc7e92d04cacb071aa2a4e5e2171ff173a508a0556d1cc732ff887"
+    },
+    "runs/willow/candidate/188-tick512.cyps.gz": {
+      "bytes": 17882,
+      "sha256": "a15d68e6cff9254050d8de8ded36fb13a8a985d3fd8c7fcc8e7283df3f6feeed"
+    },
+    "runs/willow/candidate/188-tick512.ppm.gz": {
+      "bytes": 10840,
+      "sha256": "ee52160cd4fd3df2c7b5ae605ea9b379a86c51283c8571beca6b0f2c24be7288"
+    },
+    "runs/willow/candidate/188-tick8192.cells.gz": {
+      "bytes": 35159,
+      "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+    },
+    "runs/willow/candidate/188-tick8192.cyps.gz": {
+      "bytes": 36744,
+      "sha256": "af2f7d6b41a05e10e9254e145385f1e71e0ba5dff7dedabe783c905d57dc60d4"
+    },
+    "runs/willow/candidate/188-tick8192.ppm.gz": {
+      "bytes": 31561,
+      "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+    },
+    "runs/willow/candidate/snapshot-inventory.json": {
+      "bytes": 5586,
+      "sha256": "8a7f4b37d98688fb9540fc25a18251f6b835420951669c742897239bfd2ae4c0"
+    },
+    "runs/willow/control/188-tick0.cells.gz": {
+      "bytes": 6992,
+      "sha256": "721f72c86abff734b498152c67e2ce4dd974aaf63fbe8ea8ac01213d812d2281"
+    },
+    "runs/willow/control/188-tick0.cyps.gz": {
+      "bytes": 8533,
+      "sha256": "79176c7a7a41c54f01b4b9757c77c4e80aa7e2045d0898566724aa36ac6c8f9f"
+    },
+    "runs/willow/control/188-tick0.ppm.gz": {
+      "bytes": 3664,
+      "sha256": "a128f772115364e29567adc0710db4eda8aea195d5b9efc29802b4e8c9d16788"
+    },
+    "runs/willow/control/188-tick128.cells.gz": {
+      "bytes": 13448,
+      "sha256": "08f4e69d1c34f6fb6b577bbce49df35e3893e477df1b7b6c1e538d3d03c39650"
+    },
+    "runs/willow/control/188-tick128.cyps.gz": {
+      "bytes": 19395,
+      "sha256": "a9b7c42f476bc56b251aa9fdab096a504bc1800ecb03241c6392df94b3407c60"
+    },
+    "runs/willow/control/188-tick128.ppm.gz": {
+      "bytes": 8715,
+      "sha256": "09d769ca194ad2926155bef05c5ab9e734df33bf3f458917830838e68a3676e7"
+    },
+    "runs/willow/control/188-tick2048.cells.gz": {
+      "bytes": 24013,
+      "sha256": "632def529e9e9b5610d80fcee1a49da1b42d74cd5b4b6583c90065761a56923a"
+    },
+    "runs/willow/control/188-tick2048.cyps.gz": {
+      "bytes": 27316,
+      "sha256": "ac5b1db741944cddcd30e433c7b843c7f9c9d3e3a01bcd6f62b16b8c598e70f9"
+    },
+    "runs/willow/control/188-tick2048.ppm.gz": {
+      "bytes": 19764,
+      "sha256": "f5b1d2d7c7aebb20d9b61ba894d9bc6ff9b2df41ceb84059810973cb9588ab51"
+    },
+    "runs/willow/control/188-tick32768.cells.gz": {
+      "bytes": 35159,
+      "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+    },
+    "runs/willow/control/188-tick32768.cyps.gz": {
+      "bytes": 36743,
+      "sha256": "d49ac957675a7e15494ef506ca78e296517087a91aee6b06b15da7463496e714"
+    },
+    "runs/willow/control/188-tick32768.ppm.gz": {
+      "bytes": 31561,
+      "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+    },
+    "runs/willow/control/188-tick4096.cells.gz": {
+      "bytes": 28426,
+      "sha256": "ff46f88442a269c5207658632e3250753d4489033d75f01833ff1728ab1fddb6"
+    },
+    "runs/willow/control/188-tick4096.cyps.gz": {
+      "bytes": 31263,
+      "sha256": "c6b829fbd4763e5d6fe1096be624a17b65d306ede5000edd147d93b91f5e58dc"
+    },
+    "runs/willow/control/188-tick4096.ppm.gz": {
+      "bytes": 25477,
+      "sha256": "ef734813b19fee746a851bc8784a6fb8f29faa27ef1a06470d3c9c4325d093c6"
+    },
+    "runs/willow/control/188-tick512.cells.gz": {
+      "bytes": 15678,
+      "sha256": "14e8a13324fc7e92d04cacb071aa2a4e5e2171ff173a508a0556d1cc732ff887"
+    },
+    "runs/willow/control/188-tick512.cyps.gz": {
+      "bytes": 17882,
+      "sha256": "a15d68e6cff9254050d8de8ded36fb13a8a985d3fd8c7fcc8e7283df3f6feeed"
+    },
+    "runs/willow/control/188-tick512.ppm.gz": {
+      "bytes": 10840,
+      "sha256": "ee52160cd4fd3df2c7b5ae605ea9b379a86c51283c8571beca6b0f2c24be7288"
+    },
+    "runs/willow/control/188-tick8192.cells.gz": {
+      "bytes": 35159,
+      "sha256": "97abd20f5a53dc335a83028f2f7ae1237019e65636e4a5fb3d1b2dd88f2b1b92"
+    },
+    "runs/willow/control/188-tick8192.cyps.gz": {
+      "bytes": 36744,
+      "sha256": "af2f7d6b41a05e10e9254e145385f1e71e0ba5dff7dedabe783c905d57dc60d4"
+    },
+    "runs/willow/control/188-tick8192.ppm.gz": {
+      "bytes": 31561,
+      "sha256": "775540b8ed5573270ef63de1d26bfee48f20f9bcc409818e67b4d1fd31901a72"
+    },
+    "runs/willow/control/snapshot-inventory.json": {
+      "bytes": 5586,
+      "sha256": "8a7f4b37d98688fb9540fc25a18251f6b835420951669c742897239bfd2ae4c0"
+    },
+    "source-inputs.json": {
+      "bytes": 23948,
+      "sha256": "ec1717d6b0056f8536da1ca6f3ef5782630635a3cca672b99d44c974ae309665"
+    },
+    "verify.py": {
+      "bytes": 3552,
+      "sha256": "a40a9fcccb12cfe091c75eed87399748c53106fbf057667187dd49c4239bec4b"
+    },
+    "willow-candidate.stdout.txt": {
+      "bytes": 3327,
+      "sha256": "32c58662522747cf53c3fb0c2e4db1575965f57567b270f1451b35d77e382a39"
+    },
+    "willow-control.stdout.txt": {
+      "bytes": 3320,
+      "sha256": "e36e1912fb8f6289245693e71002679ef795a3d2847cf772d50cc4a6d3b51de8"
+    }
+  },
+  "schema": "cybersand.megaflora-performance.woody-preservation-manifest.v1"
+}

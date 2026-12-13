@@ -1,0 +1,148 @@
+{
+  "schema": "workbench-package-recovery-evidence-v1",
+  "reconstruction": {
+    "exact_lost_file_recovery": false,
+    "basis": "Reconstructed from already executed and retained specialist handover after executor loss; original Actions artifact metadata was reread.",
+    "prior_local_commit": "1f833d2ee",
+    "original_artifacts_are_authority": true,
+    "fresh_local_replay_after_reconstruction": false
+  },
+  "source": {
+    "commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+    "tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
+    "run_id": 47002546392,
+    "attempt": 1
+  },
+  "source_evidence": [
+    {
+      "artifact_id": 15674061507,
+      "name": "workbench-production-002-Windows-3f32af2215d275d7f2eaf871eefe35f6f0540d43-47002546392-1",
+      "bytes": 35868164,
+      "sha256": "0e9e6f54b8e6cceae04895176e1b5181781055e08ffa3e5c4c6c05fda9d2de84",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47002546392/artifacts/15674061507"
+    },
+    {
+      "artifact_id": 15671797401,
+      "name": "workbench-production-002-Linux-3f32af2215d275d7f2eaf871eefe35f6f0540d43-47002546392-1",
+      "bytes": 28396105,
+      "sha256": "097b2f7a21a03962d32e77f834ac22a3d57208be5752b81b66b4a231fad4abe6",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47002546392/artifacts/15671797401"
+    }
+  ],
+  "hosted_disposition": {
+    "linux_source_passed": true,
+    "windows_source_passed": true,
+    "windows_job": 143898809087,
+    "build_step": "Build portable workflow evaluator",
+    "build_step_passed": false,
+    "archive_produced": false,
+    "extracted_job": 143924821884,
+    "extracted_job_conclusion": "skipped"
+  },
+  "failure": {
+    "requirement": "The packaging source must be clean against its selected committed source.",
+    "gate": "package_art_workbench_final.py::check_source_inputs",
+    "cause": "The workflow copied the three exact retained Windows runtime payloads directly over LFS pointers. Their bytes matched the committed pointers, but Git still reported these files modified. The original source-clean gate correctly refused packaging.",
+    "paths": [
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "godot/tools/gentek_reciprocal.exe"
+    ],
+    "native_application_defect_demonstrated": false,
+    "source_clean_gate_unchanged": true
+  },
+  "source_proofs": {
+    "windows_creative": {
+      "headless_cases": 32,
+      "headless_checks": 4490,
+      "displayed_cases": 11,
+      "displayed_checks": 1834,
+      "headless_summary_sha256": "cc29de1f89c7c0e3826bae4da2566ce6c4591b2cabdc1121b597c973957f7c15",
+      "displayed_summary_sha256": "de20324ceabc36b4945f3fb8bdcef7a704671032e27a6cb4dd89243395a8e4c0",
+      "exact_original_reader_replay": true
+    },
+    "windows_persistence": {
+      "authored_cases": 10,
+      "helper_checks": 153,
+      "profile_cases": 12,
+      "natural_regressions": 9,
+      "independently_replayed_by_specialist_a": true
+    },
+    "windows_ergonomics": {
+      "displayed_processes": 21,
+      "bound_hashes": 80,
+      "command_checks": 141,
+      "independently_replayed_by_specialist_a": true
+    },
+    "linux_creative": {
+      "headless_cases": 32,
+      "headless_checks": 4490,
+      "displayed_cases": 11,
+      "displayed_checks": 1834,
+      "headless_summary_sha256": "c29e298c61a69f24106c0147fe228c988d730fc7eb9c3ba2c848ec4967ced9f8",
+      "displayed_summary_sha256": "22a614f0f7af26f37d216cd37b8889debee812b6696a76363d97c15bbba5afeb",
+      "exact_original_reader_replay": true
+    }
+  },
+  "predecessor_helper": {
+    "sha256": "68753f60ebd46f14f62918deffb204bcdd9232fedb057a00f84673045cf43586",
+    "local_commits": [
+      "b463e0f3",
+      "f79d9730f"
+    ],
+    "real_git_lfs_tests": 3,
+    "tests_passed": true,
+    "actual_three_retained_windows_objects_reused": true,
+    "source_staged_entries_unchanged": true,
+    "source_final_clean": true,
+    "network_fetch": false,
+    "original_exact_text_unavailable_after_executor_loss": true
+  },
+  "cross_assembly_rehearsal": {
+    "label": "UNQUALIFIED-LINUX-ASSEMBLY-Q2",
+    "completed": true,
+    "host": "Linux",
+    "windows_application_executed": false,
+    "source_exact_clean_before_and_after": true,
+    "original_q2_packager_unchanged": true,
+    "actual_q2_windows_source_proofs_used": true,
+    "actual_authenticated_windows_payloads_used": true,
+    "elapsed_seconds": 31.09,
+    "adapters": [
+      "Only the retained packager module's Windows-host guard was supplied through a module-local namespace; the host and pathlib remained POSIX.",
+      "Only the pinned Windows console --version response was supplied from the actual Q2 original Windows proof after both engine hashes were matched; no Windows process ran."
+    ],
+    "immutable_inventory_files": 2048,
+    "bound_source_files": 438,
+    "zip_bytes": 99286152,
+    "zip_sha256": "b48de61123d46e192def152307fee3fa6a56f74dc232ea7770eeeb8f8c5668ad",
+    "manifest_sha256": "ca5c813d794b5b9376bfe2ca1db42ba4f90a27ff7a49fa01f4c4e82d1a57f3f8",
+    "independent_fresh_zip_extraction_in_spaces": true,
+    "all_payload_hashes_checked": true,
+    "shipped_python_verifier_unrelated_cwd_no_git": true,
+    "shipped_verifier_adapters": false,
+    "shipped_verifier_exit_code": 0,
+    "archive_published": false,
+    "final_owner_evaluator": false,
+    "known_q2_root_readme_link_unchanged": true,
+    "source_packager_sha256": "435e1da4c8a243eabee12ceb7212ed958423a2bf7a7884f2aa06e9156618549b",
+    "retained_packager_sha256": "9369084cc8600f0a3a0cf48ff48fa34abd3f1e2a6691082d073c133eeac16b82",
+    "vc_provenance_sha256": "6fa4b390d1d3a9dd4c69074d6814c39be2dd9bd5da920c22b6204119019335fa",
+    "persistence_summary_sha256": "cc34988a919fb13a3b8bfc2cf88157cfd8d911e96f0b8f5264a239b1c6e5a909",
+    "ergonomics_summary_sha256": "f5a91a9f23f35f05cbb45ce304c05b030cddbc6ca04dad057e0ccb0b17b9ed99"
+  },
+  "reconstructed_helper": {
+    "path": "tools/ci/reuse_verified_lfs.py",
+    "blob": "37459fb893f576a869ece8039e70cccb6c76a962",
+    "sha256": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f",
+    "bytes": 6693,
+    "exact_predecessor_bytes": false,
+    "qualification_required": true,
+    "tests_path": "tools/ci/test_reuse_verified_lfs.py",
+    "tests_blob": "160d1ad52e746ac80a787d07fe6eb35994618889",
+    "tests_sha256": "66ff2fd08a056c066ef0f6833d7cc6d3ffc2cfe01de1426890cbf4e3b793b987",
+    "tests_bytes": 4685,
+    "tests_recovered_from_retained_text": true,
+    "workflow_source_gate_unchanged": true
+  }
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "image": "megatransect/tick-000000.png",
+    "tick": 0,
+    "original_ppm_sha256": "b9dbc23bdb2b93a2db8999f6d82526db465fb566d540d37eb37d651e207386f2",
+    "png_sha256": "71e389065b87700d116fb08884a295487d9bb1e908aabcbb828e2bdd9b54f77f",
+    "rgb_sha256": "fa049d1d047248561ea6f15b5c35c33ad1b8b0b7684a205493a7bd5fee1744e0"
+  },
+  {
+    "image": "megatransect/tick-64.png",
+    "tick": 64,
+    "original_ppm_sha256": "31111bfa0f6d6a1e42ad7db142af61f53dd45726856ec760f101ca3f80c41b28",
+    "png_sha256": "4e6dc655d41823b32869033616a54aeba28fbf814a9a970a55c500c28493fc25",
+    "rgb_sha256": "67ca62aa84562e7a19e40a6350da33341448d61d3d68b3ca6a5d9a0daddd095e"
+  },
+  {
+    "image": "megatransect/tick-256.png",
+    "tick": 256,
+    "original_ppm_sha256": "5bb5442043785cc7594b0db1a3d8e8241c5b13b74cfd9223fafdecd78e271955",
+    "png_sha256": "9c90e0be597061d8decac8a493772d0e8c12d1972c1ebe5cd401cbe1602c6b87",
+    "rgb_sha256": "9511e09da9804b016e00804addb7bb6215c01cce7cc65585fea9b3c4e9e25b84"
+  },
+  {
+    "image": "megatransect/tick-1024.png",
+    "tick": 1024,
+    "original_ppm_sha256": "b2863a626e592a9948586fcbad1c30f4c5a130ba7429e8cdab8f76e4b3647793",
+    "png_sha256": "7d6a282bda9f6c551a25787fc4f3b0f2fb0cbe660cd50e6a1efa6e32b1ea6681",
+    "rgb_sha256": "480e849c87823efe18988df938160ff4b409c093c92603259b72a945976a9e09"
+  },
+  {
+    "image": "megatransect/tick-4096.png",
+    "tick": 4096,
+    "original_ppm_sha256": "4c705b90ded5e4108b34522f6ed07f951d5a5d9d4985fda11d03c1e914b5b5cf",
+    "png_sha256": "50f1eb99556504900ecbdb9343b765ed3d4d50acc6e4ffa46482eafb6fa4c0d5",
+    "rgb_sha256": "9d0cb79a31c020e38c0cbc1601db354c335cedc3a74bc681c249455ab5875ed8"
+  },
+  {
+    "image": "megatransect/tick-8192.png",
+    "tick": 8192,
+    "original_ppm_sha256": "fa7c7ecf98e4a2ffad6e8a4540edae4284a65d5fbd1bc59e0768b28d1e64be67",
+    "png_sha256": "1435be4fec8457c6676606d5b354ebe69318bb64463bef404748a6f611f4f036",
+    "rgb_sha256": "5b996236a548a8ad12deea3bc34500b7aeb1f9af895b4eab2f7ca7144a5f138d"
+  },
+  {
+    "image": "megatransect/tick-16384.png",
+    "tick": 16384,
+    "original_ppm_sha256": "402f0138d6e8a09218fa58097156132d03c174f73ebf583d5ad73921a9ca50fb",
+    "png_sha256": "93bb31ae2713d064162bfa78faa1eab8fb804d2f395756e6a04b34c1b208e517",
+    "rgb_sha256": "b62804bc595a3d2c5ae3902bfb7a298d285ca5335a9e5c3512a35a72ac6a3c92"
+  }
+]

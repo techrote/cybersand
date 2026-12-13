@@ -1,0 +1,145 @@
+{
+  "schema": "cybersand.cumulative-admission.cold-noise-independent-readback.v1",
+  "source": "1119164b0d32359881d77755fe4e327288c19267",
+  "run_id": 47316687975,
+  "attempt": 1,
+  "job_id": 144985437010,
+  "artifact_id": 15832037089,
+  "artifact_bytes": 2664445,
+  "artifact_sha256": "9e1fa0115523d3553d9623d09e4322a05ce7fb11c3b0c870e8bbf66c749b6358",
+  "original_process_watchdog_seconds": 600,
+  "original_main_deadline_seconds": 60,
+  "rows": [
+    {
+      "arm": "control",
+      "shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+      "headless_status": "pass",
+      "graphical_status": "pass",
+      "graphical_exit_code": 0,
+      "graphical_process_seconds": 104.90599999999995,
+      "first_rendering_server_msec": 45415,
+      "sampled_tree_cpu_delta_seconds": 46.859375,
+      "phase_sampling_resolution_seconds": 0.5,
+      "sampled_peak_tree_rss_bytes": 859766784,
+      "sampler_observer_wall_seconds": 0.6589999999998781,
+      "sampler_joined": true,
+      "compiler_observer_joined": true,
+      "compiler_identity_matches": true,
+      "compiler_module": {
+        "base_address": 140711737556992,
+        "bytes": 4575232,
+        "file_identity": {
+          "bytes": 4575232,
+          "file_index": 281474976759957,
+          "last_write_100ns": 134373957975305349,
+          "volume_serial": 2695480082
+        },
+        "file_version": "10.0.20348.5773",
+        "path": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll",
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "phase_observations": [
+        {
+          "engine_elapsed_msec": 9970,
+          "observed_launch_seconds": 23.28099999999995,
+          "observed_tree_cpu_seconds": 24.375,
+          "phase": "first_render_submission"
+        },
+        {
+          "engine_elapsed_msec": 55385,
+          "observed_launch_seconds": 68.60899999999992,
+          "observed_tree_cpu_seconds": 71.234375,
+          "phase": "first_render_return"
+        }
+      ],
+      "graphical_log_sha256": "f5d90f49eb64e862eeaa1613ee534b24bfbdc3d14f084dfa3105b3bba328f023",
+      "resources_sha256": "d9c878692519a4fc9831518dd3014295a97e17147f1b08a0327771e21ef74463",
+      "palette_probe_status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "shader_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "headless_status": "pass",
+      "graphical_status": "fail",
+      "graphical_exit_code": 1,
+      "graphical_process_seconds": 244.125,
+      "first_rendering_server_msec": 212538,
+      "sampled_tree_cpu_delta_seconds": 228.453125,
+      "phase_sampling_resolution_seconds": 0.5,
+      "sampled_peak_tree_rss_bytes": 859062272,
+      "sampler_observer_wall_seconds": 1.7499999999998863,
+      "sampler_joined": true,
+      "compiler_observer_joined": true,
+      "compiler_identity_matches": true,
+      "compiler_module": {
+        "base_address": 140711737556992,
+        "bytes": 4575232,
+        "file_identity": {
+          "bytes": 4575232,
+          "file_index": 281474976759957,
+          "last_write_100ns": 134373957975305349,
+          "volume_serial": 2695480082
+        },
+        "file_version": "10.0.20348.5773",
+        "path": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll",
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "phase_observations": [
+        {
+          "engine_elapsed_msec": 9815,
+          "observed_launch_seconds": 23.25,
+          "observed_tree_cpu_seconds": 24.546875,
+          "phase": "first_render_submission"
+        },
+        {
+          "engine_elapsed_msec": 222353,
+          "observed_launch_seconds": 235.875,
+          "observed_tree_cpu_seconds": 253.0,
+          "phase": "first_render_return"
+        }
+      ],
+      "graphical_log_sha256": "1cb2ad41c66f372d0d444b489307393407d05fc207e4ab9ee10450368fcfa422",
+      "resources_sha256": "9d1aca2fd6e896c11154b47415fbae68b82ff27f0f2c7f466a06549c9f02b260",
+      "palette_probe_status": "pass"
+    }
+  ],
+  "windows_raw_frames_equal": true,
+  "verified_windows_raw_frames": [
+    {
+      "name": "bounded-bars-0.raw",
+      "bytes": 819200,
+      "sha256": "34936946295f57caaaa20781e03ff8788aa89807f694a8525b46988501920d9d"
+    },
+    {
+      "name": "bounded-bars-128.raw",
+      "bytes": 819200,
+      "sha256": "030cc35dbbbcf95ffb8c2425434cd4ed21c3edeaf964dbfd8292575c176de01d"
+    },
+    {
+      "name": "bounded-bars-255.raw",
+      "bytes": 819200,
+      "sha256": "f33529eacce4adfe18c14d5077a15161b0c0d8e208e74a7fb253ee97646731c2"
+    },
+    {
+      "name": "bounded-blocks-0.raw",
+      "bytes": 819200,
+      "sha256": "99187742ed3948b6b16c06615b94a5916cccbc9e537e379843e0d748b37f88d3"
+    },
+    {
+      "name": "bounded-blocks-128.raw",
+      "bytes": 819200,
+      "sha256": "41a2258b466e11f627aee541ba6a93908aa22cfbba57204495fa23e24de5ff63"
+    },
+    {
+      "name": "bounded-blocks-255.raw",
+      "bytes": 819200,
+      "sha256": "68358093568a4e74df32e89615e35936bb7bb7eace5a0954406dcce9622645fc"
+    }
+  ],
+  "local_linux_raw_frames_equal": false,
+  "local_linux_difference": "Retained independent local experiment: six of38 frames differed, max RGBA32F0.0009765625; no exact-byte gate changed. Windows equality does not erase this observation.",
+  "classification": "Control graphical PASS; candidate graphical FAIL. Candidate remains unselected. Both headless and external bounded-palette probes PASS naturally.",
+  "measurement_scope": "CPU/RSS sampled process tree, creation-fenced live compiler-file identity, unchanged process/semantic gates. Loaded module identity alone does not establish compiler causality. No GPU completion or physical-owner measurement.",
+  "source_scope": "Explicitly authenticated shader overlays on original2a76 evaluator, not a complete current source-matched application or owner evaluator.",
+  "disposition": "Draft/HOLD"
+}

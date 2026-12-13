@@ -1,0 +1,853 @@
+{
+  "schema": "workbench-q5-package-source-runtime-review-projection-v1",
+  "status": "passed",
+  "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+  "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+  "projection_notice": "Complete bounded custody object printed by the authenticated hosted audit, plus the two compact original-reader summaries. This is not the 550100-byte full supplemental report. Full per-file inventories, runtime inputs, original launcher records and raw objdump output remain in the bound audit artifact.",
+  "audit_execution": {
+    "run_id": 47035840630,
+    "run_attempt": 1,
+    "job_id": 144011673152,
+    "source_commit": "f6f4de840f37fb971fd9ab13e0c915ba324aeb02",
+    "source_tree": "700c7f5b941f93e0fc9b2e50694911e6c29bd2fa",
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/47035840630/job/144011673152",
+    "artifact_id": 15686305597,
+    "artifact_bytes": 6682248,
+    "artifact_sha256": "42e7217494fcb34e85a9d7eac43a50bff63837980483407ae7083f1550697cae",
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47035840630/artifacts/15686305597"
+  },
+  "original_custody_projection": {
+    "archive": {
+      "all_member_hashes_and_crc_verified": true,
+      "bytes": 99362347,
+      "checksum_sidecar_sha256": "9e948591390ad763a0be9b4c44a7cc12eed002f77b03dcc8e0a5ba685f970b2a",
+      "declared_members": 2055,
+      "producer": {
+        "archive_bytes": 99362347,
+        "archive_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+        "producer": {
+          "job": "windows-source",
+          "repository": "techrote/cybersand",
+          "run_attempt": "1",
+          "run_id": "47023753750"
+        },
+        "schema": "workbench-production-002-producer-v1",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+      },
+      "producer_sha256": "f7a14d2a3147f107c8e16ea3da8abadaf2934f0c4280ebaba31bd61cac4ac079",
+      "sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e"
+    },
+    "committed_source": {
+      "count": 443,
+      "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+    },
+    "engine_processes_started": 0,
+    "evidence_bindings": {
+      "installed": {
+        "cumulative_sha256": "1cc9f30f7b0698e17de95bb3fdec83e49d5d811bb1d0456e746937a47a3e3c4e",
+        "lanes": [
+          {
+            "exact_bundled_source_proof": false,
+            "installed_manifest_bound": false,
+            "name": "persistence",
+            "summary_sha256": "2c23be3b2639038b148cc5ebee3529894b7d4a5abe0e05cbe046cd160bed3221"
+          },
+          {
+            "exact_bundled_source_proof": false,
+            "installed_manifest_bound": false,
+            "name": "ergonomics",
+            "summary_sha256": "d1125f310f68c1c4291c2248bcd6d3dfca286c8df97fe824c6eeb3d3472e321f"
+          },
+          {
+            "exact_bundled_source_proof": false,
+            "installed_manifest_bound": true,
+            "name": "creative-headless",
+            "summary_sha256": "03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa"
+          },
+          {
+            "exact_bundled_source_proof": false,
+            "installed_manifest_bound": true,
+            "name": "creative-displayed",
+            "summary_sha256": "f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116"
+          }
+        ],
+        "scope": "independent-extracted"
+      },
+      "source": {
+        "cumulative_sha256": "646150cac16113f1afa5c6513f51a3761ad2e9ad4d959867314b9922414c3bc2",
+        "lanes": [
+          {
+            "exact_bundled_source_proof": true,
+            "installed_manifest_bound": false,
+            "name": "persistence",
+            "summary_sha256": "0e325984e0801db102041ea651f2f1602c00f56e00e2bea7f825b1402e359180"
+          },
+          {
+            "exact_bundled_source_proof": true,
+            "installed_manifest_bound": false,
+            "name": "ergonomics",
+            "summary_sha256": "3d3380fdb578a897647e6990ecdf73d45821785f526f3b4c3937ea178829688b"
+          },
+          {
+            "exact_bundled_source_proof": true,
+            "installed_manifest_bound": false,
+            "name": "creative-headless",
+            "summary_sha256": "de20ec0423eb6e6a4ecb647cde303c92a9c517142a16c75a3471bd50189d97a0"
+          },
+          {
+            "exact_bundled_source_proof": true,
+            "installed_manifest_bound": false,
+            "name": "creative-displayed",
+            "summary_sha256": "052881a53e19e2c5ffa51b6212076e0aa0138fd08842947140307fd1bda42cdf"
+          }
+        ],
+        "scope": "source"
+      }
+    },
+    "full_report": {
+      "bytes": 550100,
+      "path": "package-original-custody.json",
+      "sha256": "b6d236ee2f9599f18e82ce68dcbfbce12e3ee3430eee086a4a7b975e4b86cb2b"
+    },
+    "installed_launcher": {
+      "execution": {
+        "exit_code": 0,
+        "launcher_working_directory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand external launcher d9tnm7y3",
+        "launcher_working_directory_outside_package": true,
+        "package_directory": "D:\\a\\_temp\\Independent Workflow Installation\\CyberSand-Workbench-Production-002-Windows",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "timed_out": false,
+        "watchdog_seconds": 240
+      },
+      "originals": [
+        {
+          "bytes": 183,
+          "name": "installed-result.json",
+          "sha256": "e6ca4e7462852ab3e44d7b0ef9f4d6afe6c2e1d9d4196cdfe11170c536c2b7f6"
+        },
+        {
+          "bytes": 432,
+          "name": "installed-execution.json",
+          "sha256": "51ab8f3263e9faa203b6b9b5bff29f3238c023966e5ba1b4cb370a6ddf69ca86"
+        },
+        {
+          "bytes": 2418,
+          "name": "art-responsiveness.json",
+          "sha256": "817ac2555632a98b27eab56baec882014af813c37f3f5f2330b68e592d96c89f"
+        },
+        {
+          "bytes": 10536,
+          "name": "installed-import-descriptors.json",
+          "sha256": "4a331477b0ede8b713814a724102157a012b91ad0808ec67c07f6be559fb00b6"
+        },
+        {
+          "bytes": 73816,
+          "name": "import.log",
+          "sha256": "7a1b566d30022e9b4d811c801c575d19ba9d5dfc0455d84c69cee435c10d323e"
+        },
+        {
+          "bytes": 45,
+          "name": "installed-launcher.log",
+          "sha256": "d4b0b0a8710850ac2278edb47f88f5531210a1d49871e7449d1465b4438d8f47"
+        },
+        {
+          "bytes": 1425,
+          "name": "workbench.log",
+          "sha256": "6d7f94673dbbfc407bb2b6bbe4e677970cbe993e3678295bca5362d8937ab10f"
+        },
+        {
+          "bytes": 836,
+          "name": "archive-transfer.json",
+          "sha256": "91ca651f5f3a296a46a0d9bfc390ada5bb24fcba562d90248272a2e20e6ca6fb"
+        }
+      ],
+      "preserved_directory": "package-original-custody-launcher-originals",
+      "result": {
+        "actual_launcher": true,
+        "automatic_model_requests": false,
+        "display": "Windows",
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "status": "passed"
+      },
+      "scope": "Decode the actual original Windows shipped-CMD execution. No new launcher execution; the ordinary Workbench intentionally starts with Art closed.",
+      "source_smoke_reader": {
+        "entrypoint": "smoke",
+        "git_blob": "2a11205a1687540c0b3d6fff23c6285ddd88f5c5",
+        "path": "tools/package_art_workbench_final.py",
+        "sha256": "9369084cc8600f0a3a0cf48ff48fa34abd3f1e2a6691082d073c133eeac16b82"
+      },
+      "timing": {
+        "automatic_requests": false,
+        "component_max_usec": {
+          "last_list_slice_usec": 0,
+          "last_native_poll_usec": 14,
+          "last_request_epoch_usec": 0,
+          "last_visible_ui_usec": 0,
+          "max_list_slice_usec": 0
+        },
+        "contains_provider_config": false,
+        "display": "Windows",
+        "duration_usec": 40736842,
+        "events": [
+          {
+            "audit": {},
+            "elapsed_usec": 35572136,
+            "event": "workbench_ready",
+            "last_close_timing": {},
+            "last_finished_timing": {},
+            "last_native_poll_usec": 0,
+            "last_request_epoch_usec": 0,
+            "last_send_epoch_usec": 0,
+            "last_send_timing": {},
+            "last_stop_timing": {},
+            "last_visible_ui_usec": 0,
+            "manual_edit_active": false,
+            "native_edit_active": false,
+            "provider": {},
+            "provider_active": false,
+            "simulation_running": false,
+            "visible": false
+          },
+          {
+            "audit": {},
+            "elapsed_usec": 40482742,
+            "event": "before_teardown",
+            "last_close_timing": {},
+            "last_finished_timing": {},
+            "last_native_poll_usec": 10,
+            "last_request_epoch_usec": 0,
+            "last_send_epoch_usec": 0,
+            "last_send_timing": {},
+            "last_stop_timing": {},
+            "last_visible_ui_usec": 0,
+            "manual_edit_active": false,
+            "native_edit_active": false,
+            "provider": {},
+            "provider_active": false,
+            "simulation_running": false,
+            "visible": false
+          },
+          {
+            "elapsed_usec": 40736797,
+            "event": "teardown_completed"
+          }
+        ],
+        "events_dropped": 0,
+        "frame_groups": {
+          "hidden_idle": {
+            "count": 67,
+            "histogram": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              64,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "max_usec": 130800,
+            "total_usec": 5020138
+          },
+          "startup": {
+            "count": 3,
+            "histogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2
+            ],
+            "max_usec": 30599036,
+            "total_usec": 35462524
+          }
+        },
+        "frame_histogram_upper_bounds_usec": [
+          1000,
+          2000,
+          4000,
+          8000,
+          16667,
+          33334,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000,
+          2500000
+        ],
+        "godot": "4.7-stable (official)",
+        "interpretation": "Adjacent main-loop gaps include Workbench rendering and native activity. This is diagnostic evidence, not proof of physical playability or a fixed no-server freeze.",
+        "platform": "Windows",
+        "schema": "art-owner-responsiveness-v1",
+        "screen_dpi": 96,
+        "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "teardown_completed": true,
+        "teardown_usec": 253077,
+        "window_size": [
+          1028,
+          720
+        ]
+      },
+      "transfer": {
+        "actual_archive_bytes": 99362347,
+        "actual_archive_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+        "artifact_id": "15682949186",
+        "consumer": {
+          "job": "extracted-windows",
+          "run_attempt": "1",
+          "run_id": "47023753750"
+        },
+        "producer": {
+          "archive_bytes": 99362347,
+          "archive_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+          "producer": {
+            "job": "windows-source",
+            "repository": "techrote/cybersand",
+            "run_attempt": "1",
+            "run_id": "47023753750"
+          },
+          "schema": "workbench-production-002-producer-v1",
+          "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+          "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+        },
+        "schema": "workbench-production-002-independent-transfer-v1"
+      },
+      "windows_caller_independently_compared": true
+    },
+    "inventory": {
+      "immutable_file_count": 2054,
+      "manifest_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8"
+    },
+    "original_attempt": 1,
+    "original_run_id": "47023753750",
+    "pe_imports": {
+      "files": [
+        {
+          "application_local_imports": {},
+          "bytes": 178485256,
+          "host_imports_not_loader_executed": [
+            "ADVAPI32.dll",
+            "api-ms-win-core-processthreads-l1-1-0.dll",
+            "api-ms-win-core-registry-l1-1-0.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "api-ms-win-core-winrt-error-l1-1-1.dll",
+            "api-ms-win-core-winrt-l1-1-0.dll",
+            "api-ms-win-security-base-l1-1-0.dll",
+            "api-ms-win-security-lsalookup-l2-1-0.dll",
+            "AVRT.dll",
+            "bcrypt.dll",
+            "CRYPT32.dll",
+            "dbghelp.dll",
+            "dwmapi.dll",
+            "DWrite.dll",
+            "dxgi.dll",
+            "GDI32.dll",
+            "HID.DLL",
+            "IMM32.dll",
+            "IPHLPAPI.DLL",
+            "KERNEL32.dll",
+            "kernel32.dll",
+            "msvcrt.dll",
+            "ntdll.dll",
+            "ole32.dll",
+            "oleaut32.dll",
+            "OLEAUT32.dll",
+            "SHCORE.dll",
+            "SHELL32.dll",
+            "SHLWAPI.dll",
+            "uiautomationcore.dll",
+            "user32.dll",
+            "USER32.dll",
+            "WINMM.dll",
+            "WS2_32.dll",
+            "WSOCK32.dll"
+          ],
+          "imports": [
+            "ADVAPI32.dll",
+            "api-ms-win-core-processthreads-l1-1-0.dll",
+            "api-ms-win-core-registry-l1-1-0.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "api-ms-win-core-winrt-error-l1-1-1.dll",
+            "api-ms-win-core-winrt-l1-1-0.dll",
+            "api-ms-win-security-base-l1-1-0.dll",
+            "api-ms-win-security-lsalookup-l2-1-0.dll",
+            "AVRT.dll",
+            "bcrypt.dll",
+            "CRYPT32.dll",
+            "dbghelp.dll",
+            "dwmapi.dll",
+            "DWrite.dll",
+            "dxgi.dll",
+            "GDI32.dll",
+            "HID.DLL",
+            "IMM32.dll",
+            "IPHLPAPI.DLL",
+            "KERNEL32.dll",
+            "kernel32.dll",
+            "msvcrt.dll",
+            "ntdll.dll",
+            "ole32.dll",
+            "oleaut32.dll",
+            "OLEAUT32.dll",
+            "SHCORE.dll",
+            "SHELL32.dll",
+            "SHLWAPI.dll",
+            "uiautomationcore.dll",
+            "user32.dll",
+            "USER32.dll",
+            "WINMM.dll",
+            "WS2_32.dll",
+            "WSOCK32.dll"
+          ],
+          "log": "0-Godot_v4.7-stable_win64.exe.txt",
+          "log_sha256": "6e4fb1660d90b7b5c0152b44e434c9cf5f511430c09f6c005689d809a74d59d4",
+          "objdump_exit_code": 0,
+          "path": "Godot_v4.7-stable_win64.exe",
+          "pe_machine": "AMD64 (0x8664)",
+          "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+        },
+        {
+          "application_local_imports": {},
+          "bytes": 198152,
+          "host_imports_not_loader_executed": [
+            "api-ms-win-core-version-l1-1-0.dll",
+            "api-ms-win-core-version-l1-1-1.dll",
+            "KERNEL32.dll",
+            "msvcrt.dll",
+            "SHELL32.dll",
+            "SHLWAPI.dll"
+          ],
+          "imports": [
+            "api-ms-win-core-version-l1-1-0.dll",
+            "api-ms-win-core-version-l1-1-1.dll",
+            "KERNEL32.dll",
+            "msvcrt.dll",
+            "SHELL32.dll",
+            "SHLWAPI.dll"
+          ],
+          "log": "1-Godot_v4.7-stable_win64_console.exe.txt",
+          "log_sha256": "0fa3c03c9a89f3ac2506e858abf72ff71a3cb7cc4224fddf6611746d998a55d8",
+          "objdump_exit_code": 0,
+          "path": "Godot_v4.7-stable_win64_console.exe",
+          "pe_machine": "AMD64 (0x8664)",
+          "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+        },
+        {
+          "application_local_imports": {},
+          "bytes": 6901760,
+          "host_imports_not_loader_executed": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-multibyte-l1-1-0.dll",
+            "api-ms-win-crt-private-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "KERNEL32.dll"
+          ],
+          "imports": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-multibyte-l1-1-0.dll",
+            "api-ms-win-crt-private-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "KERNEL32.dll"
+          ],
+          "log": "2-cybersand_native.windows.x86_64.dll.txt",
+          "log_sha256": "da8eea39e516d71370d955c32e30d89aff813e0e5e1e28923a5ff7c37a77537d",
+          "objdump_exit_code": 0,
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "pe_machine": "AMD64 (0x8664)",
+          "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+        },
+        {
+          "application_local_imports": {
+            "VCRUNTIME140.dll": "vcruntime140.dll"
+          },
+          "bytes": 9987072,
+          "host_imports_not_loader_executed": [
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "bcryptprimitives.dll",
+            "KERNEL32.dll",
+            "ntdll.dll"
+          ],
+          "imports": [
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "bcryptprimitives.dll",
+            "KERNEL32.dll",
+            "ntdll.dll",
+            "VCRUNTIME140.dll"
+          ],
+          "log": "3-libgodot_rapier.windows.x86_64-pc-windows-msvc.dll.txt",
+          "log_sha256": "d385de9b2de35c7a681a66dcbadff737ebc491b8c6b87dfb5879eeefa471facf",
+          "objdump_exit_code": 0,
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "pe_machine": "AMD64 (0x8664)",
+          "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        {
+          "application_local_imports": {},
+          "bytes": 3283968,
+          "host_imports_not_loader_executed": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-multibyte-l1-1-0.dll",
+            "api-ms-win-crt-private-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "KERNEL32.dll"
+          ],
+          "imports": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-multibyte-l1-1-0.dll",
+            "api-ms-win-crt-private-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "KERNEL32.dll"
+          ],
+          "log": "4-gentek_reciprocal.exe.txt",
+          "log_sha256": "c73cda1eea526e2bcc1732d3788431d7808cd0551ec81e6a91031242f1b6dcab",
+          "objdump_exit_code": 0,
+          "path": "godot/tools/gentek_reciprocal.exe",
+          "pe_machine": "AMD64 (0x8664)",
+          "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+        },
+        {
+          "application_local_imports": {},
+          "bytes": 124544,
+          "host_imports_not_loader_executed": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "KERNEL32.dll"
+          ],
+          "imports": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "KERNEL32.dll"
+          ],
+          "log": "5-vcruntime140.dll.txt",
+          "log_sha256": "ca368098a3dce2ea5f111482ac186b1cc1f9ca447c8d8c5946c9f52ee954f60a",
+          "objdump_exit_code": 0,
+          "path": "vcruntime140.dll",
+          "pe_machine": "AMD64 (0x8664)",
+          "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+        }
+      ],
+      "scope": "Static direct import tables and files present beside the importing image or at the application root only; no Windows loader search execution, transitive host validation or physical owner observation.",
+      "tool": "/usr/bin/objdump",
+      "tool_version": "GNU objdump (GNU Binutils for Ubuntu) 2.42"
+    },
+    "physical_owner_acceptance": false,
+    "projection_scope": "Bounded projection of the unchanged full supplemental report",
+    "reader_git_blob": "b1325a4d9b669c4d47e850f69088f5486f0da6c9",
+    "reader_sha256": "0b965f6ca2fa6d2d1cda1f9b8c8102b9e0ee438d39727cf34e9af026f7e0389e",
+    "runtime": {
+      "pointer_count": 2,
+      "records": [
+        {
+          "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+          "bytes": 6901760,
+          "input_count": 115,
+          "manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+          "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+          "pointer_git_blob": "e376af0d92d0b726d349b94775c0dcc9f7d2f153",
+          "pointer_sha256": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+          "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+        },
+        {
+          "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "bytes": 9987072,
+          "input_count": 4,
+          "manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+          "pointer_git_blob": "279b5f3cc33e2ca981cc21a9e95c2476bddfdb93",
+          "pointer_sha256": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d",
+          "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        }
+      ],
+      "total_input_comparisons": 119
+    },
+    "schema": "workbench-q5-independent-package-audit-v1",
+    "scope": "Actual package byte/source/runtime/provenance custody and static PE inspection; original A/B/C acceptance is replayed separately by the unchanged Q5 readers.",
+    "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "status": "passed",
+    "visual_c_runtime": {
+      "files": [
+        {
+          "bytes": 39644,
+          "path": "Microsoft-Visual-C-Runtime-LICENSE.docx",
+          "sha256": "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1"
+        },
+        {
+          "bytes": 63513,
+          "path": "Microsoft-Visual-Studio-2022-LICENSE.docx",
+          "sha256": "9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3"
+        },
+        {
+          "bytes": 124544,
+          "path": "vcruntime140.dll",
+          "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+        }
+      ],
+      "provenance_sha256": "b69c6a8d3c79e525e2920d9e7b675601dbcabc72fdc29e29a8cf27b3fb6f0a90",
+      "scope": "Rehashed actual package bytes and authenticated producer-recorded Windows staging observations. This Linux reader does not re-execute Authenticode verification or decide licence rights."
+    }
+  },
+  "original_reader_replay_projections": [
+    {
+      "components": [
+        {
+          "authored_cases": 10,
+          "case_count": 9,
+          "helper_checks": 153,
+          "name": "persistence",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "a4e392b442e791818f9d9b63ff67b30bc27363e6614bd68e28ece287904b35a3",
+          "profile_cases": 12,
+          "receipt_sha256": "0e325984e0801db102041ea651f2f1602c00f56e00e2bea7f825b1402e359180"
+        },
+        {
+          "case_count": 21,
+          "checks": 4059,
+          "commands_checks": 141,
+          "name": "ergonomics",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "4c23d129f4f5aae1979f810e66dc63df56e535106dd34a6ecc3bbd3c137521e2",
+          "payload_count": 80,
+          "receipt_sha256": "3d3380fdb578a897647e6990ecdf73d45821785f526f3b4c3937ea178829688b"
+        },
+        {
+          "case_count": 32,
+          "checks": 4505,
+          "decoded_case_count": 32,
+          "name": "creative-headless",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "5ed5887838bbba7897712bd6d05590e13d3112d0fd69b0ed377a65fc9a8f48bd",
+          "receipt_sha256": "de20ec0423eb6e6a4ecb647cde303c92a9c517142a16c75a3471bd50189d97a0"
+        },
+        {
+          "case_count": 11,
+          "checks": 1834,
+          "decoded_case_count": 11,
+          "name": "creative-displayed",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "40ddb933ef2fb76e7dd426786e4c911b69ee64185b7d9e9bf0d759440c39a402",
+          "receipt_sha256": "052881a53e19e2c5ffa51b6212076e0aa0138fd08842947140307fd1bda42cdf"
+        }
+      ],
+      "engine_processes_started": 0,
+      "passed": true,
+      "projection_scope": "Compact summary of the unchanged full original-reader replay receipt",
+      "replay_receipt_bytes": 3283,
+      "replay_receipt_sha256": "cf420a909febf0031465fca5116d33b16904c04bff191d41d5d7dcc365e442f5",
+      "retirement": {
+        "checks": 117,
+        "failures": [],
+        "log_sha256": "e43aeaa2d854e1a682fec008d6a9f7cba7f948222f8d404082a155dcc8bc33df",
+        "normal_cleanup": true,
+        "qualification_sha256": "2ce05da12ad5e97d3c43b05f2b4cad3433e3022d778270a898d4f021b1d85910"
+      },
+      "scope": "source",
+      "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+    },
+    {
+      "components": [
+        {
+          "authored_cases": 10,
+          "case_count": 9,
+          "helper_checks": 153,
+          "name": "persistence",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "7068e66f1a5e9035d865694c9232c46f7a5a959cee77583691f375c8a3b23550",
+          "profile_cases": 12,
+          "receipt_sha256": "2c23be3b2639038b148cc5ebee3529894b7d4a5abe0e05cbe046cd160bed3221"
+        },
+        {
+          "case_count": 21,
+          "checks": 4059,
+          "commands_checks": 141,
+          "name": "ergonomics",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "4c23d129f4f5aae1979f810e66dc63df56e535106dd34a6ecc3bbd3c137521e2",
+          "payload_count": 80,
+          "receipt_sha256": "d1125f310f68c1c4291c2248bcd6d3dfca286c8df97fe824c6eeb3d3472e321f"
+        },
+        {
+          "case_count": 32,
+          "checks": 4505,
+          "decoded_case_count": 32,
+          "name": "creative-headless",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "3ab9edd622b0ff1c24d25e48d19f390a470482616082360b4e3526faffda748a",
+          "receipt_sha256": "03ac632f6fd4bae9041b34aac26afd8a092ee3fbdf26604f7cc60843139ad7aa"
+        },
+        {
+          "case_count": 11,
+          "checks": 1834,
+          "decoded_case_count": 11,
+          "name": "creative-displayed",
+          "original_verifier_replay": "passed",
+          "outer_process_log_sha256": "020b6598bb2bfb6f728d42fb815c4c9fa50afb0adfa13a0dce52146024210b47",
+          "receipt_sha256": "f5d2dda6d44900fc649cfdd73591f779d6a564ef26b6f06d3f676c307a2bb116"
+        }
+      ],
+      "engine_processes_started": 0,
+      "passed": true,
+      "projection_scope": "Compact summary of the unchanged full original-reader replay receipt",
+      "replay_receipt_bytes": 3298,
+      "replay_receipt_sha256": "011d3ff3e06f1e286bea8870e888bbe3697240b105660ed51859b16c963ce4c6",
+      "retirement": {
+        "checks": 117,
+        "failures": [],
+        "log_sha256": "9c6edaa0e237716b48ef06d2ef278d66b79b1383383d2eb7d6c75edb08a68945",
+        "normal_cleanup": true,
+        "qualification_sha256": "c0a025e2e1c7f738fa3a68c916b342eb2d3c28d6b71e44b8a6b87d79ed75ffa2"
+      },
+      "scope": "independent-extracted",
+      "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+    }
+  ],
+  "independent_review": {
+    "scope": "Specialist B independently fetched the actual hosted log and fresh Actions artifact/job metadata, compared the logged receipts with the reviewed reader and committed runtime provenance, and reviewed all six static PE tables. No new local archive extraction or application execution is claimed after the executor outage.",
+    "checks": {
+      "exact_executed_reader": true,
+      "source_tree": true,
+      "complete_inventory_source_runtime_perimeters": true,
+      "actual_archive_manifest": true,
+      "retained_runtime_0": true,
+      "retained_runtime_1": true,
+      "six_actual_amd64_images": true,
+      "reciprocal_included": true,
+      "rapier_vc_dependency_present": true,
+      "original_launcher_natural_ready_teardown": true,
+      "external_spaced_windows_caller": true,
+      "actual_producer_consumer_attempts": true,
+      "source_and_installed_manifest_bindings": true,
+      "actual_audit_metadata": true,
+      "original_four_lane_and117_replays": true,
+      "full_original_report_bound": true
+    },
+    "differences": 0,
+    "pe_conclusion": "All six actual images are AMD64. Rapier directly imports VCRUNTIME140.dll, mapped to the authenticated root-level DLL. No other required MSVC-family direct import was missing. Remaining imports retain the explicit host-loader-not-executed scope.",
+    "cold_launcher_observations": {
+      "workbench_ready_usec": 35572136,
+      "total_recorded_duration_usec": 40736842,
+      "teardown_usec": 253077,
+      "actual_window_size": [
+        1028,
+        720
+      ],
+      "scope": "Original hosted cold startup and software-display observation; neither matched performance nor physical owner acceptance."
+    }
+  },
+  "earlier_audit_dispatch_preparation": [
+    {
+      "run_id": 47035030215,
+      "head_sha": "99ed1d4a3e70dffe4606abfd71fab09502b6568f",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:24:36Z",
+      "job_count": 0,
+      "application_execution": false
+    },
+    {
+      "run_id": 47034113048,
+      "head_sha": "f58dd8d1b925d0b7c612e49716c6b9aae04e22de",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:17:20Z",
+      "job_count": 0,
+      "application_execution": false
+    },
+    {
+      "run_id": 47033177158,
+      "head_sha": "56db21384e08c64e860819adc8e1a7894da1c238",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:10:01Z",
+      "job_count": 0,
+      "application_execution": false
+    },
+    {
+      "run_id": 47032948549,
+      "head_sha": "fc9ceac2c975e265d802cf20db26c747d7dd8235",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:08:10Z",
+      "job_count": 0,
+      "application_execution": false
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "optional_netgraph_disposition": "HOLD — PERFORMANCE QUALIFICATION; excluded from this ordinary evaluator.",
+  "limitations": [
+    "This supplemental job started no Godot or packaged PE process. Windows application execution is the separate successful original Q5 campaign47023753750.",
+    "Valid Microsoft Authenticode and release/installation provenance are original Windows producer observations bound to rehashed package bytes. The Linux audit did not re-execute Windows signature trust validation.",
+    "Static direct imports and app-local presence do not establish transitive Windows loader behavior or physical owner acceptance.",
+    "The local executor was unavailable for this final additional replay. The identified hosted original readers and package audit provide the executed evidence."
+  ]
+}

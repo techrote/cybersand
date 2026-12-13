@@ -1,0 +1,1371 @@
+{
+  "as_of_utc": "2026-12-02T21:34:00Z",
+  "candidate_source_under_qualification": "85cefdd76458ec95c3ed47016fd93e1e74dcc8eb",
+  "claim_rules": [
+    "A historical source pass does not automatically qualify a corrective successor.",
+    "Workflow success and complete evidence are distinct from physical admission.",
+    "Historical FAIL, DEGRADED and CONTROL_INVALID verdicts remain immutable.",
+    "Skipped, timed-out, incomplete and failed jobs are never counted as passes.",
+    "Headless semantic ticks per second are not graphical FPS.",
+    "Current Job retirement is distinct from exhaustive historical process-handle observation."
+  ],
+  "disposition": "Draft/HOLD",
+  "evidence": {
+    "archive-readiness-original-failure": {
+      "artifact_id": 15654708162,
+      "artifact_sha256": "9f1e87526b2169444e9712bbee2c8c5b71b227d395a0154133cd4aec215ef597",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46965942733/artifacts/15654708162",
+      "cause": "Workbench produced an installed native World and correct source/engine/project/scene/route readiness, but its pre-existing readiness schema did not contain ok:true. The unchanged strict terminal parser correctly refused it; no WM_CLOSE witness ran and forced cleanup is not natural exit.",
+      "corrective_scope": "Add explicit ok:true only after the existing readiness checks and two-frame condition; exercise this real receipt in both ordinary-route fixtures. Do not relax strict terminal parsing or reinterpret the original failed job. Fresh actual Windows execution remains required.",
+      "custody": "Original artifact downloaded and diagnosed by principal; this register independently reviewed retained exact receipt/source. C did not claim a second original archive download.",
+      "original_run": 46965942733,
+      "original_source": "0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8",
+      "original_verdict": "FAIL",
+      "receipt_summary": {
+        "error": "ValueError: Terminal report did not affirm success: WORKBENCH_LAUNCH_READY",
+        "forced_cleanup": true,
+        "joined": true,
+        "log_sha256": "1b2061d5114cea933cb7d403e4902022dd2cc1168915ee5ff046c6a1336eb70e",
+        "ok": false,
+        "returncode": 1,
+        "wm_close": []
+      }
+    },
+    "clean-batch-observation": {
+      "apparatus_source": "85cefdd76458ec95c3ed47016fd93e1e74dcc8eb",
+      "build_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+      "candidate_source": "aef3d52754a73673a754662e26eda14c81bce71a",
+      "local_reconnaissance": {
+        "completed_processes": 186,
+        "performance_selection_claim": false,
+        "requested_processes": 192,
+        "status": "incomplete"
+      },
+      "observer_cost_inclusive": true,
+      "reference_source": "0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8",
+      "required_processes_per_os": 768,
+      "required_profiles_per_os": 96,
+      "run_id": 46973099372,
+      "status": "in_progress"
+    },
+    "contact-world-backend-linux": {
+      "archive": "15653768496.zip",
+      "archive_bytes": 24354003,
+      "archive_sha256": "973cc71c7d5b045b8b6072d41c28fae5939c962fb2ecec2e727505f0acc56f83",
+      "artifact_id": 15653768496,
+      "auditor_sha256": "29daf14db80b4ccabc799f3dfbee51b8b4672da456a442cd496b4fc9f232bc89",
+      "auditor_source": "ea27fb5a669335acc29e6c58bda4e6f64bfa0e04",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "contact_space_isolation": {
+        "cases": 6,
+        "detached_and_reattached_controls": 12,
+        "evidence_sha256": "5802bbeaa0d0c1e548ccfa15eb709b6691c6e6b4eb9e2ca2119f14d70015131f",
+        "executed_engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "foreign_pair_impulses": 24,
+        "local_analytical_impulses": 24,
+        "log_sha256": "57ebe1da8e798ed7829f417b6fe06c6d123bc3bffd96b8e1792eb5604e32a881",
+        "passed": true,
+        "raw_sha256": "d25f2697d76b676251d71075043ed72b170253ba838e0ff95400401a975b1be3",
+        "required": true,
+        "runtime_sha256": "c3ea8bf4f399d99996bdf1cfc2df8b00a4fb3e72abe91d95fc7d0379d13ca0e3"
+      },
+      "core_lifetime_counts": {
+        "held_owner_controls": 6,
+        "world_lifetimes": 12
+      },
+      "core_lifetime_executable_archived": true,
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "expected_source": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+      "independent_readback_sha256": "c22f98c17860e21497ccba33ee7c7b5f0032f4c46fa14358493c5b4313298e5c",
+      "manifest_sha256": "d3365c448bb273ffdfd6e7bd3a31d5e59c16e0e56750ed1a36605881c27b38f1",
+      "members": 616,
+      "ok": true,
+      "original-162": {
+        "campaign_sha256": "9f7908e75abd751ae88f3da5cc3aa972fc8b75c7a1cead0a89b27d160efa7f9f",
+        "exploratory_fail": 0,
+        "exploratory_pass": 0,
+        "required_pass": 162,
+        "rows": 162
+      },
+      "platform": "linux",
+      "production-supplement": {
+        "campaign_sha256": "cfbf552b2a9a8c1ac5f32e8fd4a139f3da9259eff97b16223540f4afca36aaa3",
+        "exploratory_fail": 4,
+        "exploratory_pass": 16,
+        "required_pass": 108,
+        "rows": 128
+      },
+      "run_id": 46967366206,
+      "runtime_sha256": "c3ea8bf4f399d99996bdf1cfc2df8b00a4fb3e72abe91d95fc7d0379d13ca0e3",
+      "schema": "rapier-hosted-archive-audit/v1",
+      "tree": "eec6d2fc70da5cc022fced47e0a493c5068ba25d"
+    },
+    "contact-world-backend-windows": {
+      "archive": "15654532401.zip",
+      "archive_bytes": 12795267,
+      "archive_sha256": "66edb798ff9c95e671be5ea1d55d3213695cc189bff4349eb1a92653e728294f",
+      "artifact_id": 15654532401,
+      "auditor_sha256": "29daf14db80b4ccabc799f3dfbee51b8b4672da456a442cd496b4fc9f232bc89",
+      "auditor_source": "ea27fb5a669335acc29e6c58bda4e6f64bfa0e04",
+      "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "contact_space_isolation": {
+        "cases": 6,
+        "detached_and_reattached_controls": 12,
+        "evidence_sha256": "d6bb9253a66a1f64c00077e3fd5ebd5b6a1c5bd4643fead489277cce2ed505ea",
+        "executed_engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "foreign_pair_impulses": 24,
+        "local_analytical_impulses": 24,
+        "log_sha256": "9347a008b1102668ac4616164ec5c568fb5389ae6906ede90b63765d0655df7f",
+        "passed": true,
+        "raw_sha256": "49429c1b1689b3734e67a1388be7f585c87c3104f3b7af24913a10f9737d49de",
+        "required": true,
+        "runtime_sha256": "72882f67208e23e3caac810da283ca15ff5c1cb6bab475a6ba096a24f95cc1b8"
+      },
+      "core_lifetime_counts": {
+        "held_owner_controls": 6,
+        "world_lifetimes": 12
+      },
+      "core_lifetime_executable_archived": true,
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "expected_source": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+      "independent_readback_sha256": "79bfc3a322adf8ba7b4bef123129c2410edac53258313ec9dd336f016655ad31",
+      "manifest_sha256": "63652d95fc75dda400a4fa2dfaac96ab3a0ab44f64445288a3cc46fe82764d81",
+      "members": 617,
+      "ok": true,
+      "original-162": {
+        "campaign_sha256": "58d6d9b4c5b9864cd78494ed377266270b4a998eeb6b7d013bfcf79b914e81d5",
+        "exploratory_fail": 0,
+        "exploratory_pass": 0,
+        "required_pass": 162,
+        "rows": 162
+      },
+      "platform": "windows",
+      "production-supplement": {
+        "campaign_sha256": "67034ccee05c9062258a6c2067ecb59cff90b5458d426134c74197868f4e4aa7",
+        "exploratory_fail": 4,
+        "exploratory_pass": 16,
+        "required_pass": 108,
+        "rows": 128
+      },
+      "run_id": 46967366206,
+      "runtime_sha256": "72882f67208e23e3caac810da283ca15ff5c1cb6bab475a6ba096a24f95cc1b8",
+      "schema": "rapier-hosted-archive-audit/v1",
+      "tree": "eec6d2fc70da5cc022fced47e0a493c5068ba25d"
+    },
+    "current-cumulative-application": {
+      "final_source_claim": false,
+      "principal_owner": "principal",
+      "run_id": 46973099689,
+      "source": "85cefdd76458ec95c3ed47016fd93e1e74dcc8eb",
+      "status": "in_progress"
+    },
+    "current-five-way": {
+      "historical_thresholds_changed": false,
+      "required_processes_per_os": 760,
+      "required_sampled_profiles_per_os": 38,
+      "run_id": 46973099518,
+      "source": "85cefdd76458ec95c3ed47016fd93e1e74dcc8eb",
+      "status": "in_progress"
+    },
+    "d95-application": {
+      "independent_readback_sha256": "d297e27bc300e1a3273710a5df464105575daacf6b7d3a59280842c1995e3743",
+      "ok": true,
+      "owner_physical_acceptance": false,
+      "rows": [
+        {
+          "all_processes_joined": true,
+          "application_manifest_sha256": "8800f599ef5b81091cff40e9d0073eeaa7dbbdf33f55dca8df1439109f6c14d5",
+          "archive_sha256": "f87f7457af7197e9c7b764ef28ee5aa868f35e1d1d9d1068644d5f15bf2014e7",
+          "artifact_id": 15596796797,
+          "cases": 38,
+          "platform": "linux",
+          "processes": 39,
+          "runtimes": {
+            "backend": {
+              "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+              "build_manifest_sha256": "207b33a602350683d7fafc8771074476a266a08af58525711fb70b91a30d50f3",
+              "build_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+              "build_tree": "f8eacf2d23da53dbe12a66c1996602acea505a00",
+              "sha256": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+              "size": 117217976
+            },
+            "native": {
+              "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+              "build_manifest_sha256": "e03ce07dd0c00cd44a865a07fca0d6ed6b6eeac0d84ba40d020f536c22b050ce",
+              "build_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+              "build_tree": "f8eacf2d23da53dbe12a66c1996602acea505a00",
+              "sha256": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c",
+              "size": 5633856
+            }
+          },
+          "source": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+          "tree": "98f34cd217da8a254d5a8233e450a65eb8ce58e6"
+        },
+        {
+          "all_processes_joined": true,
+          "application_manifest_sha256": "d0f5da8191059a205c684e11959442af70402e9d6852962b2cf474157bbcddab",
+          "archive_sha256": "dfe7b4ec98d462f0c466ec6082f14bdced1cef5aa0956113435d7e530d1d0f01",
+          "artifact_id": 15596448125,
+          "cases": 38,
+          "platform": "windows",
+          "processes": 39,
+          "runtimes": {
+            "backend": {
+              "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+              "build_manifest_sha256": "60ceba11f3166aa6a6a797bd720575064681937f1e7f557cfdd02037b154229f",
+              "build_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+              "build_tree": "f8eacf2d23da53dbe12a66c1996602acea505a00",
+              "sha256": "8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf",
+              "size": 9985536
+            },
+            "native": {
+              "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+              "build_manifest_sha256": "d0b1cd4f42bdc7e5372889012d30d9546b6ad2690dd98b76ac03daebd6c45108",
+              "build_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+              "build_tree": "f8eacf2d23da53dbe12a66c1996602acea505a00",
+              "sha256": "c8d97999ef811e5f589d50e065f986502e7db1bf12cf9914c3a6cc41b69af99d",
+              "size": 6904832
+            }
+          },
+          "source": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+          "tree": "98f34cd217da8a254d5a8233e450a65eb8ce58e6"
+        }
+      ],
+      "run_id": 46866968856,
+      "schema": "cybersand.rapier-completion.d95-application-readback.v1",
+      "source": "d95db7c36ece51126450d808ea800e7fa751ff2f"
+    },
+    "five-way-linux": {
+      "artifact_id": 15595221712,
+      "artifact_sha256": "1b37e6afe8a273348c46842955ffb827f88bbe4e72b8023f03bfb4497871229d",
+      "exact_sampled_physical_traces": true,
+      "independent_readback_sha256": "38627245a82e8b34d6e1b42f92f0f1af9950e9f595c1b98657616f6978ed59e1",
+      "measured_semantic_ticks": 136800,
+      "processes": 760,
+      "profiles": 38,
+      "ratios": {
+        "backend_on_legacy": {
+          "profile_ratio_median": 0.9983315561433832,
+          "profiles_below_0_95": 5
+        },
+        "backend_on_owned": {
+          "profile_ratio_median": 1.0044980525104121,
+          "profiles_below_0_95": 0
+        },
+        "cumulative_on_owned": {
+          "profile_ratio_median": 1.0133020018317989,
+          "profiles_below_0_95": 1
+        },
+        "native_on_owned_repaired": {
+          "profile_ratio_median": 1.0028471251886715,
+          "profiles_below_0_95": 1
+        },
+        "owned_on_repaired": {
+          "profile_ratio_median": 0.9589119082110209,
+          "profiles_below_0_95": 14
+        },
+        "owned_on_selected": {
+          "profile_ratio_median": 0.9501105347455563,
+          "profiles_below_0_95": 19
+        },
+        "ownership_and_backend": {
+          "profile_ratio_median": 0.953770737472823,
+          "profiles_below_0_95": 15
+        },
+        "production_cumulative": {
+          "profile_ratio_median": 0.9564887913128087,
+          "profiles_below_0_95": 15
+        }
+      },
+      "raw_latency_scope": "Per-profile p50/p95/p99/worst phase costs retained in original samples; cross-profile ratio medians are not latency percentiles.",
+      "run_id": 46861192486,
+      "source": "48f476d0adb7baa91cbc65baed684f116df9f436",
+      "worst_cumulative_profile": "w4-articulated",
+      "worst_cumulative_ratio": 0.9162635204984094
+    },
+    "five-way-windows": {
+      "artifact_id": 15595555723,
+      "artifact_sha256": "eb739ad3d9e0241f29cfd931a5b4592063534ec7f8d0b8459f5550001c9c6856",
+      "exact_sampled_physical_traces": true,
+      "independent_readback_sha256": "b135527e713c49242a92f79dec572ed513dae26fb4572b049f850fc295e53721",
+      "measured_semantic_ticks": 136800,
+      "processes": 760,
+      "profiles": 38,
+      "ratios": {
+        "backend_on_legacy": {
+          "profile_ratio_median": 0.9955327248332595,
+          "profiles_below_0_95": 0
+        },
+        "backend_on_owned": {
+          "profile_ratio_median": 0.9987449304859618,
+          "profiles_below_0_95": 0
+        },
+        "cumulative_on_owned": {
+          "profile_ratio_median": 0.9964485159261973,
+          "profiles_below_0_95": 0
+        },
+        "native_on_owned_repaired": {
+          "profile_ratio_median": 0.9959027567155753,
+          "profiles_below_0_95": 0
+        },
+        "owned_on_repaired": {
+          "profile_ratio_median": 0.9455301185197679,
+          "profiles_below_0_95": 21
+        },
+        "owned_on_selected": {
+          "profile_ratio_median": 0.945094780671091,
+          "profiles_below_0_95": 24
+        },
+        "ownership_and_backend": {
+          "profile_ratio_median": 0.9495766763843096,
+          "profiles_below_0_95": 21
+        },
+        "production_cumulative": {
+          "profile_ratio_median": 0.9366334578036215,
+          "profiles_below_0_95": 22
+        }
+      },
+      "raw_latency_scope": "Per-profile p50/p95/p99/worst phase costs retained in original samples; cross-profile ratio medians are not latency percentiles.",
+      "run_id": 46861192486,
+      "source": "48f476d0adb7baa91cbc65baed684f116df9f436",
+      "worst_cumulative_profile": "w1-fragments_cold",
+      "worst_cumulative_ratio": 0.9000010172008149
+    },
+    "fresh-native-runtime-builds": {
+      "artifact_pins": "tools/rapier_production/runtime-selection.json",
+      "independent_readback_sha256": "7674852b47d63ee4b9622e886f191981d71d1070ac450480171a156dcd10fba4",
+      "ok": true,
+      "results": [
+        {
+          "artifact_id": 15652740239,
+          "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "manifest_sha256": "467e63e0ab6c7b0cbd549762f109767a54f8dabc0ae621db55e8536688736738",
+          "platform": "linux",
+          "runtime_sha256": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c",
+          "runtime_size": 5633856,
+          "source": "86499bdab5bb281b8eae8b338675f9d3fcb87b26",
+          "source_inputs_match": true,
+          "tree": "addabd20237401dba4802dd509dbb89e65f9ec54"
+        },
+        {
+          "artifact_id": 15650381284,
+          "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n",
+          "manifest_sha256": "0f709df908bdc530c9e36f5728663b22bac9f94bc2bfab519ad4e3b4742404e0",
+          "platform": "windows",
+          "runtime_sha256": "040bab8a767121c47dcfc48fb2cb135ff13d767ce59e95f45135220df9df7d03",
+          "runtime_size": 6904832,
+          "source": "86499bdab5bb281b8eae8b338675f9d3fcb87b26",
+          "source_inputs_match": true,
+          "tree": "addabd20237401dba4802dd509dbb89e65f9ec54"
+        }
+      ],
+      "run_id": 46963575232,
+      "scope": "Actual build source86499; all native compilation inputs match the selected cumulative tree. Windows native extension uses pinned LLVM-MinGW; Windows native-core tests separately use MSVC."
+    },
+    "inclusive-observation-apparatus": {
+      "actual_consumer_cost_inside_inclusive_timer": true,
+      "build_source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+      "candidate_source": "d40027c191358c13080caf7b11c3943c4d307a88",
+      "hosted_execution_status": "completed_and_independently_verified",
+      "hosted_run_id": 46965942922,
+      "independent_report": "tools/rapier_production/completion-observation-cost-46965942922.json",
+      "local_controls_detected": 8,
+      "local_performance_claim": false,
+      "local_readback_sha256": "f021cacdf63eb8c489459589491c1547b085f50a897bfee20bb47e760dc32f86",
+      "local_smoke_processes": 12,
+      "physical_exactness_scope": "Sampled completed states and final completed states, not every internal solver state.",
+      "platforms": {
+        "linux": {
+          "artifact_bytes": 64343672,
+          "artifact_id": 15653697172,
+          "artifact_sha256": "9871b4409d2f03e1b99117eef6f9556d951ef653942ad356ef0e22825ac46efc",
+          "controls_detected": 8,
+          "final_completed_states_exact": true,
+          "independent_readback_sha256": "842a37eb3fe2a613bab5a74dc858527e9adf6b9c7e1b1d42e19f4a420ed79594",
+          "measured_ticks": 138240,
+          "processes": 768,
+          "profiles": 96,
+          "summary_by_observer_demand": {
+            "every_step": {
+              "below_0_95": [],
+              "inclusive_profile_ratio_median": 0.9965676766671916,
+              "maximum": 1.0962086382447873,
+              "minimum": 0.9530727656970469,
+              "original_clock_profile_ratio_median": 1.0137147991280266,
+              "profiles": 32
+            },
+            "none": {
+              "below_0_95": [],
+              "inclusive_profile_ratio_median": 1.0105385633654151,
+              "maximum": 1.0537591618161317,
+              "minimum": 0.9600858355581979,
+              "original_clock_profile_ratio_median": 1.010537928550548,
+              "profiles": 32
+            },
+            "sampled": {
+              "below_0_95": [
+                "w1-sleeping_16_observe_sampled",
+                "w1-sleeping_64_observe_sampled",
+                "w2-sleeping_16_observe_sampled"
+              ],
+              "inclusive_profile_ratio_median": 1.014377116523749,
+              "maximum": 1.125913094013041,
+              "minimum": 0.8853631463862882,
+              "original_clock_profile_ratio_median": 1.0151155371957392,
+              "profiles": 32
+            }
+          }
+        },
+        "windows": {
+          "artifact_bytes": 42216774,
+          "artifact_id": 15654057686,
+          "artifact_sha256": "120b5e8d7a7fc4d29d1b4b0ba08dcf0742a8430a663a7f0aab91a19369b51a1b",
+          "controls_detected": 8,
+          "final_completed_states_exact": true,
+          "independent_readback_sha256": "cb2d6a076d43e85e9c260f4717521ed4b3c86e4277022cf75ccddb8789d9fea5",
+          "measured_ticks": 138240,
+          "processes": 768,
+          "profiles": 96,
+          "summary_by_observer_demand": {
+            "every_step": {
+              "below_0_95": [
+                "w2-active_64_observe_every_step",
+                "w2-sleeping_16_observe_every_step",
+                "w4-sleeping_16_observe_every_step"
+              ],
+              "inclusive_profile_ratio_median": 0.9940012892512566,
+              "maximum": 1.0351744539514574,
+              "minimum": 0.9424542627152003,
+              "original_clock_profile_ratio_median": 1.018569357254885,
+              "profiles": 32
+            },
+            "none": {
+              "below_0_95": [
+                "w2-sleeping_128_observe_none",
+                "w2-sleeping_16_observe_none"
+              ],
+              "inclusive_profile_ratio_median": 1.0182596026648372,
+              "maximum": 1.0992071787127113,
+              "minimum": 0.9004182665059522,
+              "original_clock_profile_ratio_median": 1.0183084341426216,
+              "profiles": 32
+            },
+            "sampled": {
+              "below_0_95": [],
+              "inclusive_profile_ratio_median": 1.0189249801992615,
+              "maximum": 1.131277624871247,
+              "minimum": 0.9522331400668524,
+              "original_clock_profile_ratio_median": 1.0196515748045245,
+              "profiles": 32
+            }
+          }
+        }
+      },
+      "reference_source": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+      "report_sha256": "b97090f368de74df0540138b28ddb81db08e0565983f072e571ec5c9cc45efb0"
+    },
+    "msvc-current-job": {
+      "actual_windows_controls_passed": 16,
+      "archive_bytes": 2267903,
+      "archive_members": 52,
+      "archive_sha256": "3f009f0a39f9dee16377287ee6425bdeccd34d6bda922dacbea6ea5c3e53ff33",
+      "artifact_id": 15650671404,
+      "build_recipe_git_sha256": "e491e571d07c89aa1a1e473165ed7c85db62cc02e3434531e488cafb044bf939",
+      "build_recipe_windows_checkout_sha256": "b59f1ea5a8c2dacbcd490b33af1b83035290d443ba9d223b89e3a5a618dcc89b",
+      "compiler_stages": [
+        {
+          "compiler_sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+          "current_job_retirement": {
+            "active_after": 0,
+            "active_before": 0,
+            "assigned_before_resume": true,
+            "assigned_processes": 0,
+            "complete": true,
+            "direct_child_status": 0,
+            "lifetime_after": 3,
+            "lifetime_before": 3,
+            "limit_flags": 8192,
+            "listed_processes": 0,
+            "retained_handle_waits": {
+              "2880": 0,
+              "5520": 0
+            },
+            "schema": "cybersand.rapier-production.current-job-retirement.v1",
+            "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+            "termination_requested": true
+          },
+          "forced_compiler_service_retirement": true,
+          "historical_handle_census_complete": false,
+          "stage": "benchmark"
+        },
+        {
+          "compiler_sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+          "current_job_retirement": {
+            "active_after": 0,
+            "active_before": 0,
+            "assigned_before_resume": true,
+            "assigned_processes": 0,
+            "complete": true,
+            "direct_child_status": 0,
+            "lifetime_after": 1,
+            "lifetime_before": 1,
+            "limit_flags": 8192,
+            "listed_processes": 0,
+            "retained_handle_waits": {
+              "3988": 0
+            },
+            "schema": "cybersand.rapier-production.current-job-retirement.v1",
+            "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+            "termination_requested": true
+          },
+          "forced_compiler_service_retirement": false,
+          "historical_handle_census_complete": true,
+          "stage": "identity"
+        },
+        {
+          "compiler_sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+          "current_job_retirement": {
+            "active_after": 0,
+            "active_before": 0,
+            "assigned_before_resume": true,
+            "assigned_processes": 0,
+            "complete": true,
+            "direct_child_status": 0,
+            "lifetime_after": 3,
+            "lifetime_before": 3,
+            "limit_flags": 8192,
+            "listed_processes": 0,
+            "retained_handle_waits": {
+              "5460": 0,
+              "8004": 0
+            },
+            "schema": "cybersand.rapier-production.current-job-retirement.v1",
+            "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+            "termination_requested": true
+          },
+          "forced_compiler_service_retirement": true,
+          "historical_handle_census_complete": false,
+          "stage": "shared"
+        },
+        {
+          "compiler_sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+          "current_job_retirement": {
+            "active_after": 0,
+            "active_before": 0,
+            "assigned_before_resume": true,
+            "assigned_processes": 0,
+            "complete": true,
+            "direct_child_status": 0,
+            "lifetime_after": 3,
+            "lifetime_before": 3,
+            "limit_flags": 8192,
+            "listed_processes": 0,
+            "retained_handle_waits": {
+              "6168": 0,
+              "7196": 0
+            },
+            "schema": "cybersand.rapier-production.current-job-retirement.v1",
+            "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+            "termination_requested": true
+          },
+          "forced_compiler_service_retirement": true,
+          "historical_handle_census_complete": false,
+          "stage": "tests"
+        }
+      ],
+      "fresh_execution": false,
+      "hashed_original_files": 20,
+      "independent_readback_sha256": "d4eae4c58f82662df94d0ad09daead26cd0c027dd4e782638915f1dd64f6e97b",
+      "job_id": 143758106047,
+      "native_current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 57,
+        "lifetime_before": 57,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "4536": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "native_historical_handle_census_complete": false,
+      "native_tests_passed": 192,
+      "ok": true,
+      "original_historical_retired": false,
+      "owner_physical_acceptance": false,
+      "run_id": 46963575232,
+      "schema": "cybersand.rapier-production.msvc-archive-audit.v1",
+      "scope": "Authenticated hosted execution readback; current exact Job retirement passes; historical handle coverage remains separate",
+      "source": "86499bdab5bb281b8eae8b338675f9d3fcb87b26",
+      "stack_commit_bytes": 4096,
+      "stack_reserve_bytes": 1048576,
+      "tree": "addabd20237401dba4802dd509dbb89e65f9ec54"
+    },
+    "msvc-original-failure": {
+      "actual_failure": "Compiler service vctip.exe remained live after 30-second natural drain; strict descendant owner refused completion.",
+      "artifact_id": 15587514645,
+      "artifact_sha256": "6353188c1d8262502b61568538812316cc507ba7f1d30445e66327753abdbe38",
+      "job_id": 143349119017,
+      "native_tests_completed": 192,
+      "run_id": 46849176820,
+      "source": "42d238f01da84b87838061343f34aecb57c8c981"
+    },
+    "msvc-predecessor-successor": {
+      "actual_process_controls": 14,
+      "artifact_id": 15590693564,
+      "artifact_sha256": "eb4b8bb3482b536e4e60594bb119a248927ba9db226de07645dfe0334492a7b5",
+      "job_id": 143370892397,
+      "native_tests_passed": 192,
+      "run_id": 46855503663,
+      "scope": "Compiler calls gained exact nested non-breakaway Jobs. Current members drained; historical handle coverage remained unproven.",
+      "source": "332664fc604a8b47956141ed5e2d0fcc883772b0"
+    },
+    "native-normal-and-sanitized": {
+      "artifacts": [
+        {
+          "id": 15653740027,
+          "sha256": "90eff51194f4ad0b480026cf0f674a6258d8fee379a975d3cfa2e39edf309654"
+        },
+        {
+          "id": 15650366437,
+          "sha256": "840408838801b8048ae8ffd796d80d5c1cf4b84b0b014b46429d35daf9582f3a"
+        }
+      ],
+      "commands": [
+        {
+          "artifact_id": 15653740027,
+          "command": [
+            "make",
+            "build/tests_sanitized"
+          ],
+          "elapsed_seconds": 253.17317844200002,
+          "log_sha256": "1b3ef5ad4ff7e31936021c066e8c79522fb656bced21fcd1241321d743364087",
+          "relative": "asan-ubsan/commands/build-tests-sanitized/receipt.json",
+          "test_terminal": []
+        },
+        {
+          "artifact_id": 15653740027,
+          "command": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1",
+            "./build/tests_sanitized"
+          ],
+          "elapsed_seconds": 428.131676879,
+          "log_sha256": "9f2ff78bf5c734bccd8277fa1be1639f3c630897dc1014d9f546c0d5365882cc",
+          "relative": "asan-ubsan/commands/tests-sanitized/receipt.json",
+          "test_terminal": [
+            "192"
+          ]
+        },
+        {
+          "artifact_id": 15650366437,
+          "command": [
+            "./build/benchmark"
+          ],
+          "elapsed_seconds": 1.132373644000154,
+          "log_sha256": "0cedec225e28d97746844a3d66ae0317ee5720af501f98e5272de6efa48fe007",
+          "relative": "native-normal/commands/benchmark/receipt.json",
+          "test_terminal": []
+        },
+        {
+          "artifact_id": 15650366437,
+          "command": [
+            "make",
+            "build/benchmark"
+          ],
+          "elapsed_seconds": 18.906796531000055,
+          "log_sha256": "97c89afec227c5a7ff6361116651443e955948b1713037f7994e62ecfdec4a79",
+          "relative": "native-normal/commands/build-benchmark/receipt.json",
+          "test_terminal": []
+        },
+        {
+          "artifact_id": 15650366437,
+          "command": [
+            "make",
+            "build/tests"
+          ],
+          "elapsed_seconds": 48.801766283000006,
+          "log_sha256": "7d2e0f2c88cff2921dca37b9cfff0fbc9f33283ef914e712ffc472b3b42f1397",
+          "relative": "native-normal/commands/build-tests/receipt.json",
+          "test_terminal": []
+        },
+        {
+          "artifact_id": 15650366437,
+          "command": [
+            "make",
+            "c-header-check"
+          ],
+          "elapsed_seconds": 1.7355941329999496,
+          "log_sha256": "c6321bf0221f964befbdae8814780c35af0cb9c7d103f0af8cce470cfc632d5a",
+          "relative": "native-normal/commands/c-header-check/receipt.json",
+          "test_terminal": []
+        },
+        {
+          "artifact_id": 15650366437,
+          "command": [
+            "make",
+            "shared"
+          ],
+          "elapsed_seconds": 23.935805912999967,
+          "log_sha256": "387e3599df76b0b2386d2ff89d4099fbe5a65c629ff127d10a5937259d7d9667",
+          "relative": "native-normal/commands/shared/receipt.json",
+          "test_terminal": []
+        },
+        {
+          "artifact_id": 15650366437,
+          "command": [
+            "./build/tests"
+          ],
+          "elapsed_seconds": 301.44941584699995,
+          "log_sha256": "bd8c89a7241bdde1055c3b297532fe46039dc764dff0155c8c6d051c57db23f0",
+          "relative": "native-normal/commands/tests/receipt.json",
+          "test_terminal": [
+            "192"
+          ]
+        }
+      ],
+      "independent_readback_sha256": "6c2f07bc2e33b23841fc510cd6027c3ac245e6d9e910f7f374c4fd6264947451",
+      "normal_tests": 192,
+      "ok": true,
+      "run_id": 46963575232,
+      "sanitized_tests": 192,
+      "sanitizer_scope": "Existing ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 and UBSAN_OPTIONS=halt_on_error=1 retained; LeakSanitizer is not claimed.",
+      "schema": "cybersand.rapier-completion.native-original-readback.v1",
+      "source": "86499bdab5bb281b8eae8b338675f9d3fcb87b26"
+    },
+    "original-history": {
+      "anchor_file": "tools/rapier_production/historical_campaign_anchors.json",
+      "anchor_sha256": "bc2a217ccb83c375da96159d266827ab3c8d2951b12ff01959de878d4f636fdf",
+      "datasets": [
+        {
+          "archives": [
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15452158570,
+              "bytes": 14154484,
+              "counts": {
+                "CONTROL_DETECTED": 38,
+                "CONTROL_INVALID": 9,
+                "DEGRADED": 1,
+                "FAIL": 6,
+                "PASS": 97
+              },
+              "members": 2178,
+              "original_verdicts_changed": false,
+              "sha256": "4f33b840c17a78f4f8ebae2abbbf9db6e4d7fac1ce1e29706041d212393b11db"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15452094654,
+              "bytes": 15322639,
+              "counts": {
+                "CONTROL_DETECTED": 43,
+                "CONTROL_INVALID": 12,
+                "DEGRADED": 3,
+                "FAIL": 7,
+                "PASS": 94
+              },
+              "members": 1478,
+              "original_verdicts_changed": false,
+              "sha256": "db64664e75deb557ef2e7a1d4ece874c496b18ee0c531b11a142100b3b21831c"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15451727726,
+              "bytes": 14900161,
+              "counts": {
+                "CONTROL_DETECTED": 43,
+                "CONTROL_INVALID": 12,
+                "DEGRADED": 1,
+                "FAIL": 7,
+                "PASS": 96
+              },
+              "members": 1478,
+              "original_verdicts_changed": false,
+              "sha256": "0743056cb962a2f0720aeac0ec746ea23c90327cda996b83a81457931bb051b2"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15451343419,
+              "bytes": 14350073,
+              "counts": {
+                "CONTROL_DETECTED": 38,
+                "CONTROL_INVALID": 9,
+                "DEGRADED": 2,
+                "FAIL": 6,
+                "PASS": 96
+              },
+              "members": 2167,
+              "original_verdicts_changed": false,
+              "sha256": "567d8ced8083c97ab61192b16caebb5e8069deb450168cb602a150521e557e5c"
+            }
+          ],
+          "counts": {
+            "CONTROL_DETECTED": 162,
+            "CONTROL_INVALID": 42,
+            "DEGRADED": 7,
+            "FAIL": 26,
+            "PASS": 383
+          },
+          "executions": 620,
+          "name": "original-835",
+          "nonpassing_rows": 75,
+          "run_id": 46575011283,
+          "source": "2527391887398b44346f02ca399ce6850a69c232",
+          "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+        },
+        {
+          "archives": [
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15557807223,
+              "bytes": 17421736,
+              "counts": {
+                "CONTROL_DETECTED": 38,
+                "CONTROL_INVALID": 9,
+                "DEGRADED": 5,
+                "FAIL": 10,
+                "PASS": 121
+              },
+              "members": 2483,
+              "original_verdicts_changed": false,
+              "sha256": "dfce091a57b55e3103dbb5d047237c61eabd26991517036839fd1450b38a1e94"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15557582288,
+              "bytes": 22969307,
+              "counts": {
+                "CONTROL_DETECTED": 64,
+                "CONTROL_INVALID": 12,
+                "DEGRADED": 10,
+                "FAIL": 11,
+                "PASS": 115
+              },
+              "members": 1983,
+              "original_verdicts_changed": false,
+              "sha256": "f83a157e7ef29858878fce17523de9bba19d32b2939ee3fa95f3410becdf65d7"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15557047186,
+              "bytes": 17365528,
+              "counts": {
+                "CONTROL_DETECTED": 38,
+                "CONTROL_INVALID": 9,
+                "DEGRADED": 5,
+                "FAIL": 10,
+                "PASS": 121
+              },
+              "members": 2494,
+              "original_verdicts_changed": false,
+              "sha256": "9492ac1e330c598c6c53f87419cda89dec80d0783b489f0d3dbbce2a73eca39b"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15556703934,
+              "bytes": 22602572,
+              "counts": {
+                "CONTROL_DETECTED": 64,
+                "CONTROL_INVALID": 12,
+                "DEGRADED": 5,
+                "FAIL": 11,
+                "PASS": 120
+              },
+              "members": 1983,
+              "original_verdicts_changed": false,
+              "sha256": "d774b01dcc2a005918020f498cadb5daf517510937352e14e48c32032bfc5e45"
+            }
+          ],
+          "counts": {
+            "CONTROL_DETECTED": 204,
+            "CONTROL_INVALID": 42,
+            "DEGRADED": 25,
+            "FAIL": 42,
+            "PASS": 477
+          },
+          "executions": 790,
+          "name": "closure-854-full",
+          "nonpassing_rows": 109,
+          "run_id": 46780619623,
+          "source": "d1b2bda31d282c2ce10a4fbeadf8ed86d3981830",
+          "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+        },
+        {
+          "archives": [
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15558566264,
+              "bytes": 1385056,
+              "counts": {
+                "CONTROL_DETECTED": 22,
+                "FAIL": 2,
+                "PASS": 18
+              },
+              "members": 399,
+              "original_verdicts_changed": false,
+              "sha256": "511fe3278118f75296b27761dedd1d72c1d26e99310d2232faf2b65d0977cef1"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15558561234,
+              "bytes": 1335349,
+              "counts": {
+                "CONTROL_DETECTED": 22,
+                "FAIL": 2,
+                "PASS": 18
+              },
+              "members": 399,
+              "original_verdicts_changed": false,
+              "sha256": "e3e379197eee87cbb586152f08198ebe059952e623cf4a5556867ef1c48bcd55"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15558486415,
+              "bytes": 648999,
+              "counts": {
+                "FAIL": 6,
+                "PASS": 18
+              },
+              "members": 238,
+              "original_verdicts_changed": false,
+              "sha256": "22ca24061563d46e43f954692105084d4599b8d403b9c10d9d307aec4ef6fb78"
+            },
+            {
+              "all_crc_valid": true,
+              "artifact_id": 15558393181,
+              "bytes": 635547,
+              "counts": {
+                "FAIL": 6,
+                "PASS": 18
+              },
+              "members": 249,
+              "original_verdicts_changed": false,
+              "sha256": "812816a347cc5ea4ad16736a9a1283fc6d973b83f56f56038745c2801f4b93b9"
+            }
+          ],
+          "counts": {
+            "CONTROL_DETECTED": 44,
+            "FAIL": 16,
+            "PASS": 72
+          },
+          "executions": 132,
+          "name": "closure-854-cold",
+          "nonpassing_rows": 16,
+          "run_id": 46784262807,
+          "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+          "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+        }
+      ],
+      "executions": 1542,
+      "independent_readback_sha256": "15d882cb3326de8d32a739a01ba10ef01ffc46fdf1fca7a45350393af831d179",
+      "nonpassing_rows": 200,
+      "run_ids": [
+        46575011283,
+        46780619623,
+        46784262807
+      ],
+      "scope": "All 12 exact ZIP digests/CRCs, API identities, original configuration/seed/receipt/evaluation bindings; original verdicts retained."
+    },
+    "predecessor-evaluator": {
+      "archive_verified": true,
+      "artifact_id": 15596847580,
+      "artifact_sha256": "25ebea39d804d5cc2744e58b6547377ef0892dcaada3c97baf60d5a49b0a0fe4",
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/46866968856/artifacts/15596847580",
+      "files": 2367,
+      "hosted_review": "Fresh extraction into a path containing spaces; unrelated working directory; actual graphical launch and natural exit. Not physical Windows 11 owner acceptance.",
+      "independent_review_artifact_id": 15597966992,
+      "independent_review_artifact_sha256": "e976fe1a2486e3a54205ded82b8edd06755042543a9948d5915ab13233b24a0f",
+      "inner_bytes": 101382959,
+      "inner_sha256": "0c944b891870494a838c3e8b22d4b099a31cdadc7aea879e2ef668d835939812",
+      "owner_physical_acceptance": false,
+      "run_id": 46866968856,
+      "source": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+      "tree": "98f34cd217da8a254d5a8233e450a65eb8ce58e6"
+    },
+    "selected-backend-linux": {
+      "artifact_id": 15587745069,
+      "artifact_sha256": "f9ce5f0fdd9b24e632eccb955ae6c132519916e5c6fa3ec71d855d219aedd86a",
+      "core_lifetimes": 12,
+      "independent_readback_sha256": "b798333e5156bdb06628a175945901372faf93340cd1a3a3429a4f3369564f8a",
+      "original_required_passes": 162,
+      "retained_owner_controls": 6,
+      "run_id": 46845567488,
+      "runtime_engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "runtime_sha256": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+      "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+      "supplement_exploratory_failures": 4,
+      "supplement_required_passes": 108,
+      "tree": "f8eacf2d23da53dbe12a66c1996602acea505a00"
+    },
+    "selected-backend-windows": {
+      "artifact_id": 15587047656,
+      "artifact_sha256": "1891c2bd08d0a03aff6aeb7cb55f45f2e0be02be73b322a5843b5015bfdbc002",
+      "core_lifetimes": 12,
+      "independent_readback_sha256": "d97845c50aa1052f62095c52b8d5fa85802d140b200f3a848783b5232488eccf",
+      "original_required_passes": 162,
+      "retained_owner_controls": 6,
+      "run_id": 46845567488,
+      "runtime_engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "runtime_sha256": "8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf",
+      "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+      "supplement_exploratory_failures": 4,
+      "supplement_required_passes": 108,
+      "tree": "f8eacf2d23da53dbe12a66c1996602acea505a00"
+    }
+  },
+  "final_source": null,
+  "intake_source": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+  "merge_authorized": false,
+  "mission": "RAPIER-PRODUCTION-COMPLETION-003",
+  "owner_physical_acceptance": false,
+  "record_kind": "Authenticated intake and corrective progress; final source not yet frozen",
+  "requirements": [
+    {
+      "evidence": [
+        "original-history"
+      ],
+      "finding": "All 620 executions recovered; 26 FAIL, seven DEGRADED and 42 CONTROL_INVALID observations retained.",
+      "id": "history-835-recovery",
+      "mandatory_for_final_admission": true,
+      "scope": "historical evidence custody",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "original-history"
+      ],
+      "finding": "790 full successor and 132 cold-scope executions recovered without changing original verdicts.",
+      "id": "history-854-recovery",
+      "mandatory_for_final_admission": true,
+      "scope": "historical evidence custody",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "selected-backend-linux"
+      ],
+      "finding": "162 original and 108 required supplemental observations plus 12 lifetimes and six held-owner controls pass. Four exploratory transverse failures remain separate.",
+      "id": "selected-backend-required-linux",
+      "mandatory_for_final_admission": false,
+      "scope": "selected predecessor backend source8ff on hosted Linux",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "selected-backend-windows"
+      ],
+      "finding": "Independent raw readback verifies original required gates and exact runtime. This does not qualify the new contact-World correction.",
+      "id": "selected-backend-required-windows",
+      "mandatory_for_final_admission": false,
+      "scope": "selected predecessor backend source8ff on hosted Windows",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "msvc-original-failure"
+      ],
+      "finding": "Tests completed but live compiler service caused a genuine retirement failure.",
+      "id": "original-msvc-descendant-failure",
+      "mandatory_for_final_admission": false,
+      "scope": "immutable historical run46849176820",
+      "status": "failed",
+      "superseded_for_current_requirement_by": "msvc-current-descendant-retirement"
+    },
+    {
+      "evidence": [
+        "msvc-current-job"
+      ],
+      "finding": "16 controls and 192 tests pass; current exact non-breakaway Jobs are empty, all retained handles signaled; unrelated-process and native-survivor refusal controls retained. Default1MiB stack reserve verified.",
+      "id": "msvc-current-descendant-retirement",
+      "mandatory_for_final_admission": true,
+      "scope": "source86499 actual hosted Windows process controls and unchanged native suite",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "msvc-current-job",
+        "msvc-predecessor-successor"
+      ],
+      "finding": "Outer lifetime57 versus one retained handle; compilation lifetime3 versus two. Original retired:false and complete:false remain unchanged.",
+      "id": "historical-process-handle-census",
+      "mandatory_for_final_admission": false,
+      "scope": "complete historical per-process handle observation",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [
+        "native-normal-and-sanitized"
+      ],
+      "finding": "192 normal and 192 ASan/UBSan tests pass with source/log/exit receipts; inherited sanitizer scope retained.",
+      "id": "linux-native-normal-and-sanitized",
+      "mandatory_for_final_admission": true,
+      "scope": "source86499 original hosted Linux native commands",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "five-way-linux"
+      ],
+      "finding": "760 passing processes,136800 semantic ticks,38 exact sampled profiles; original raw phases and independent distributions authenticated.",
+      "id": "predecessor-five-way-linux",
+      "mandatory_for_final_admission": true,
+      "scope": "source48f matched performance evidence custody",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "five-way-windows"
+      ],
+      "finding": "760 passing processes,136800 semantic ticks,38 exact sampled profiles; original raw phases and independent distributions authenticated.",
+      "id": "predecessor-five-way-windows",
+      "mandatory_for_final_admission": true,
+      "scope": "source48f matched performance evidence custody",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "five-way-linux",
+        "five-way-windows"
+      ],
+      "finding": "Cumulative/main median ratios0.95649Linux and0.93663Windows; worst0.91626Linux/0.90000Windows. Median parity and95% adverse-profile target not demonstrated.",
+      "id": "predecessor-performance-engineering-target",
+      "mandatory_for_final_admission": false,
+      "scope": "engineering target; thresholds unchanged",
+      "status": "failed"
+    },
+    {
+      "evidence": [
+        "predecessor-evaluator"
+      ],
+      "finding": "2367 inner payload files authenticated; actual hosted fresh package review passed. It is not the final completion-source evaluator.",
+      "id": "d95-portable-evaluator",
+      "mandatory_for_final_admission": false,
+      "scope": "predecessor source/package and hosted fresh extraction",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "inclusive-observation-apparatus"
+      ],
+      "finding": "Each OS completed 768 measured processes, 138240 ticks, 96 profiles and eight detected controls; original sampled traces and final completed body arrays are exact. Inclusive timing retains actual observer packing/copy cost. Per-profile performance gains and losses are retained, not reclassified as semantic failures.",
+      "id": "inclusive-observation-hosted-campaign",
+      "mandatory_for_final_admission": true,
+      "scope": "isolated source causal measurement",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "contact-world-backend-linux",
+        "contact-world-backend-windows"
+      ],
+      "finding": "Actual exact-source hosted Linux and Windows engines each passed six cross-World lifetimes, 24 analytical local-contact checks, 24 foreign-pair zero checks and 12 detach/reattach controls. Required 162 original plus 108 supplemental backend gates and core lifetime controls also pass; four original exploratory CCD failures remain.",
+      "id": "contact-world-identity-correction",
+      "mandatory_for_final_admission": true,
+      "scope": "Selected source42bcd backend build and original hosted run46967366206, independently reopened",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [],
+      "finding": "Foreign-space membership and authoritative mass/inertia/COM/mode fences implemented, including frozen inertia bypass; final cumulative hosted qualification pending.",
+      "id": "mechanical-membership-and-property-fences",
+      "mandatory_for_final_admission": true,
+      "scope": "cumulative selected application on both desktops",
+      "status": "corrective_successor_requires_qualification"
+    },
+    {
+      "evidence": [
+        "inclusive-observation-apparatus"
+      ],
+      "finding": "Detached packed-array snapshots and deferred flattening implemented; supported-source local regressions pass, final cumulative qualification and cost comparison pending.",
+      "id": "completed-observation-demand-correction",
+      "mandatory_for_final_admission": true,
+      "scope": "cumulative source correctness and inclusive consumer cost",
+      "status": "corrective_successor_requires_qualification"
+    },
+    {
+      "evidence": [
+        "selected-backend-linux",
+        "selected-backend-windows"
+      ],
+      "finding": "Selected predecessor retains four explicitly exploratory transverse failures. The mission requires an explicit supported production domain and corrective or unsupported disposition; this row does not relabel the old exploratory cases as historical mandatory failures.",
+      "id": "ccd-production-domain-disposition",
+      "mandatory_for_final_admission": true,
+      "scope": "supported production collision domain",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [
+        "contact-world-backend-linux",
+        "contact-world-backend-windows",
+        "fresh-native-runtime-builds"
+      ],
+      "finding": "Four selected runtime artifacts are authenticated and pinned with actual build source identities. Final source/runtime selection, committed LFS bytes and source-specific provenance still require publication and final checkout qualification.",
+      "id": "final-desktop-source-builds",
+      "mandatory_for_final_admission": true,
+      "scope": "definitive selected source and compiled inputs",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [],
+      "finding": "Original38-row corpus plus additive mechanical/observation controls must execute on the final cumulative source.",
+      "id": "final-cumulative-application-corpus",
+      "mandatory_for_final_admission": true,
+      "scope": "definitive selected Linux and Windows application",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [
+        "current-five-way",
+        "five-way-linux",
+        "five-way-windows"
+      ],
+      "finding": "Selected cumulative five-way successor is executing with mechanical mass-authority and contact-World changes. Final source has not yet frozen; no current or final result claimed until raw independent readback.",
+      "id": "final-cumulative-performance",
+      "mandatory_for_final_admission": true,
+      "scope": "definitive selected source on matched hosted Linux and Windows",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [],
+      "finding": "Materialize all applicable desktop LFS objects and strictly validate repository identity, then rerun actual applications.",
+      "id": "final-post-publication-checkout",
+      "mandatory_for_final_admission": true,
+      "scope": "fresh checkout of actual committed final runtime bytes",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [],
+      "finding": "Fresh portable final-source Windows package, full manifests, spaces/unrelatedcwd launches, graphical interaction and natural exit remain to be qualified.",
+      "id": "final-portable-evaluator",
+      "mandatory_for_final_admission": true,
+      "scope": "actual hosted final ZIP and independently extracted commands",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [],
+      "finding": "Latest main comparison, material/save/renderer/worker/bound contracts and explicit downstream handover await principal closure.",
+      "id": "accepted-main-and-downstream-handover",
+      "mandatory_for_final_admission": true,
+      "scope": "principal final compatibility and admission preparation",
+      "status": "incomplete"
+    },
+    {
+      "evidence": [],
+      "finding": "No general reciprocal energy conservation claim follows from demonstrated bounded momentum/native coupling.",
+      "id": "general-reciprocal-energy-conservation",
+      "mandatory_for_final_admission": false,
+      "scope": "general native/coherent-matter energy conservation",
+      "status": "unsupported"
+    },
+    {
+      "evidence": [],
+      "finding": "Semantic reconstruction is supported only within its qualified contract; internal solver state is not a public save schema.",
+      "id": "bitwise-solver-serialization",
+      "mandatory_for_final_admission": false,
+      "scope": "internal solver warm starts and bitwise continuation",
+      "status": "unsupported"
+    },
+    {
+      "evidence": [],
+      "finding": "Hosted Windows and graphical smoke cannot replace explicit owner physical evaluation. Keep PR863 Draft/HOLD; do not merge or markReady.",
+      "id": "physical-owner-windows-acceptance",
+      "mandatory_for_final_admission": true,
+      "scope": "Windows11 Ryzen5600X TITANRTX1920x1080 physical owner",
+      "status": "owner_acceptance_required"
+    },
+    {
+      "evidence": [
+        "selected-backend-linux",
+        "selected-backend-windows"
+      ],
+      "finding": "Four transverse exploratory results fail per platform. Preserve these physical failures even though all established required supplemental gates pass.",
+      "id": "historical-exploratory-transverse-ccd",
+      "mandatory_for_final_admission": false,
+      "scope": "unchanged historical exploratory cases",
+      "status": "failed"
+    },
+    {
+      "evidence": [
+        "d95-application"
+      ],
+      "finding": "38 application cases plus import per OS independently reopened; exact project/source/runtime, terminal reports and joined process receipts verified. This does not substitute for a new final-source campaign.",
+      "id": "d95-application-38-row-recovery",
+      "mandatory_for_final_admission": true,
+      "scope": "Historical cumulative source d95 on hosted Linux and Windows",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "fresh-native-runtime-builds"
+      ],
+      "finding": "Linux ELF and Windows PE runtime bytes, compiler manifests, source inputs, archive digests and dimensions independently authenticated. Neither build is relabeled as a later source commit.",
+      "id": "fresh-native-extension-builds",
+      "mandatory_for_final_admission": true,
+      "scope": "Source86499 compiled native inputs identical to current selected cumulative native inputs",
+      "status": "passed_verified"
+    },
+    {
+      "evidence": [
+        "archive-readiness-original-failure"
+      ],
+      "finding": "Strict reader correctly refused readiness missing ok:true; forced cleanup and no WM_CLOSE cannot establish natural exit. Corrective producer source awaits fresh hosted execution.",
+      "id": "archive-readiness-original-failure",
+      "mandatory_for_final_admission": false,
+      "scope": "Immutable original archive review run46965942733",
+      "status": "failed",
+      "superseded_for_current_requirement_by": "archive-readiness-corrective-successor"
+    },
+    {
+      "evidence": [
+        "archive-readiness-original-failure",
+        "current-cumulative-application"
+      ],
+      "finding": "Producer now affirms success only after actual readiness checks; strict parser, timeout and source/engine identity checks remain unchanged. Fresh actual Windows execution is required.",
+      "id": "archive-readiness-corrective-successor",
+      "mandatory_for_final_admission": true,
+      "scope": "Actual independently extracted Windows owner commands at selected cumulative source",
+      "status": "corrective_successor_requires_qualification"
+    },
+    {
+      "evidence": [
+        "clean-batch-observation"
+      ],
+      "finding": "Clean hosted ABBA pair executing; local unsealed186/192 reconnaissance remains incomplete and is not used to select the optimization.",
+      "id": "batch-transform-experiment",
+      "mandatory_for_final_admission": false,
+      "scope": "Isolated auxiliary source experiment; not yet selected",
+      "status": "incomplete"
+    }
+  ],
+  "rollup": {
+    "all_final_mandatory_requirements_passed": false,
+    "ready_for_mainline_admission": false,
+    "reason": "Final source not frozen; cumulative candidate qualification, publication/checkout, final evaluator and explicit physical owner acceptance remain pending.",
+    "status_counts": {
+      "corrective_successor_requires_qualification": 3,
+      "failed": 4,
+      "incomplete": 9,
+      "owner_acceptance_required": 1,
+      "passed_verified": 13,
+      "unsupported": 2
+    }
+  },
+  "schema": "cybersand.rapier-production.completion-admission-register.v1",
+  "status_vocabulary": {
+    "corrective_successor_requires_qualification": "Implementation exists; cumulative source/platform evidence remains necessary.",
+    "failed": "Actual requirement or target failed. A successful successor does not rewrite the historical result.",
+    "incomplete": "Execution, source closure, or independent evidence readback is not yet complete.",
+    "owner_acceptance_required": "Physical owner-machine assessment is required and cannot be replaced by hosted execution.",
+    "passed_verified": "Actual execution and retained originals independently checked within the specified scope.",
+    "unsupported": "Capability is outside the demonstrated contract; it cannot be inferred from nearby passes."
+  }
+}

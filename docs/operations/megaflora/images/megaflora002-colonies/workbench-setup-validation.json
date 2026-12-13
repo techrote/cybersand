@@ -1,0 +1,43 @@
+{
+  "scope": "actual CyberDemoBridge default policy and Setup.validate; no rectangle or native changes",
+  "checks": 2292,
+  "source_files": {
+    "godot/scripts/megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "godot/tests/test_megaflora002_colony_starts.gd": "cf8b9f5af986fe53fd5e718138d342494ed60530a604afc7ad078912ba17160f"
+  },
+  "native_library_sha256": "7bdb6d518a8243271c20661fce1be08d595f6d4650e8741226c71c7d7f249c8c",
+  "scenes": [
+    {
+      "scene": "megaflora002-overgrown-cloister",
+      "rectangle_sha256": "8bcc22c8ff9fc6ec8115962f8df5fc58682aa17408d82aa4336a0cc945f249d4",
+      "rectangles_unchanged": true,
+      "setup_brush": 2,
+      "setup_material": 2,
+      "native_policy_words": 70
+    },
+    {
+      "scene": "megaflora002-prehistoric-understory",
+      "rectangle_sha256": "2ccc448cc51080c7e3cbee8e39cb8ba702feddae82f190ebcfdd601e7cd97c6c",
+      "rectangles_unchanged": true,
+      "setup_brush": 2,
+      "setup_material": 2,
+      "native_policy_words": 70
+    },
+    {
+      "scene": "megaflora002-shoreline-kelp",
+      "rectangle_sha256": "ec0bd3b7415d9e3c6f3f9fee92ff4402d161ddb02ba6d3d176238740c678c843",
+      "rectangles_unchanged": true,
+      "setup_brush": 2,
+      "setup_material": 2,
+      "native_policy_words": 70
+    },
+    {
+      "scene": "megaflora002-wetland-mosaic",
+      "rectangle_sha256": "47aaf36ed301caaf1d676ca0e5dad150be8a7981cea1ea5f386ebb2187d6a28a",
+      "rectangles_unchanged": true,
+      "setup_brush": 2,
+      "setup_material": 2,
+      "native_policy_words": 70
+    }
+  ]
+}

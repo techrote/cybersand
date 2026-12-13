@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\a\\cybersand\\cybersand\\build\\renaissance-windows\\native\\test_material_renaissance_exotic.exe"
+  ],
+  "elapsed_seconds": 4.092999999999989,
+  "exit_code": 0,
+  "log_sha256": "8f391e2b03091deaff18c2a198fd1802a74a0e621cedcce7ef4d7f2b6031fa59",
+  "process_id": 7832,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

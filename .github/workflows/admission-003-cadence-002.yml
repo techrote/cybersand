@@ -1,0 +1,346 @@
+name: Admission 003 isolated Windows worker-poll observation
+
+on:
+  push:
+    branches: [codex/admission-003-cadence-002]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: admission-003-cadence-002-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+# All results are diagnostic; this workflow cannot qualify production Mature.
+jobs:
+  controls:
+    name: Observer ownership and bounds controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact diagnostic source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Install pinned workflow-audit dependencies
+        timeout-minutes: 5
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/python" -m pip install --require-hashes -r tools/requirements-ci-audit.txt
+      - name: Execute actual recorder and process-ownership controls
+        timeout-minutes: 10
+        run: |
+          python3 -B tools/ci/check_ci_provider_policy.py
+          python3 -B -m unittest discover -s tools/admission_003/completion_002/cadence -p test_diagnostic.py -v
+          "$RUNNER_TEMP/audit/bin/python" -B tools/admission_003/completion_002/cadence/test_diagnostic_workflow.py
+
+  windows-build:
+    needs: [controls]
+    name: Pinned production and separate diagnostic Windows runtimes
+    outputs:
+      native_id: ${{ steps.native_artifact.outputs.artifact-id }}
+      rapier_id: ${{ steps.rapier_artifact.outputs.artifact-id }}
+      producer_attempt: ${{ steps.native_stage.outputs.attempt }}
+      diagnostic_id: ${{ steps.diagnostic_artifact.outputs.artifact-id }}
+    # Routine Windows cross-build validation runs on the standard GitHub-hosted
+    # Ubuntu runner using the pinned LLVM-MinGW toolchain below.
+    runs-on: ubuntu-24.04
+    # Complete original build allowances plus separately bounded diagnostic
+    # compilation; every step is explicitly funded below the hosted ceiling.
+    timeout-minutes: 360
+    steps:
+      - name: Check out exact source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+
+      - name: Check focused selector against real registry before expensive compilation
+        timeout-minutes: 5
+        run: python3 tools/ci/test_windows_godot_regressions.py ArchitectureFocusTests
+
+      - name: Acquire exact committed Windows Rapier once for this attempt
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ci/lfs_runtime_artifact.py stage --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/windows-lfs-runtime --allowance-seconds 600
+
+      - name: Verify required host tools
+        timeout-minutes: 2
+        run: |
+          python3 --version
+          git --version
+          curl --version
+          tar --version
+          xz --version
+          file --version
+
+      - name: Install pinned SCons
+        timeout-minutes: 5
+        run: |
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+
+      - name: Check out exact godot-cpp source
+        timeout-minutes: 25
+        run: |
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Prepare exact LLVM-MinGW
+        timeout-minutes: 25
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" curl --fail --location --retry 3 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -x "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+
+      - name: Record bounded Windows dependency compilation capacity
+        timeout-minutes: 2
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target windows --maximum 2 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-windows.json
+
+      - name: Build Windows godot-cpp and CyberSand extension
+        timeout-minutes: 140
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
+          # Bounded extension compilation only; matrix and SCons caps are separate.
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-windows/compilation
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label godot-cpp-windows --output-dir build/build-timing/godot-cpp-windows -- tools/build_pinned_godot_cpp.sh windows
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label extension-windows --output-dir build/build-timing/extension-windows -- tools/build_native_extension_windows.sh
+          file "$CYBERSAND_NATIVE_OUTPUT" | tee "$RUNNER_TEMP/windows-file.txt"
+          grep -q 'PE32+ executable (DLL).*x86-64' "$RUNNER_TEMP/windows-file.txt"
+          "$LLVM_MINGW_ROOT/bin/llvm-objdump" -p "$CYBERSAND_NATIVE_OUTPUT" > "$RUNNER_TEMP/windows-imports.txt"
+          sha256sum "$CYBERSAND_NATIVE_OUTPUT"
+
+      - name: Stage exact-source Windows GDExtension candidate
+        timeout-minutes: 10
+        id: native_stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          test "$source_sha" = "$GITHUB_SHA"
+          mkdir -p build/windows-candidate
+          cp "$RUNNER_TEMP/cybersand_native.windows.x86_64.dll" build/windows-candidate/
+          echo "$source_sha" > build/windows-candidate/source-sha.txt
+          {
+            echo "godot_cpp_commit=$GODOT_CPP_COMMIT"
+            echo "llvm_mingw_sha256=$LLVM_MINGW_SHA256"
+          } > build/windows-candidate/toolchain.txt
+          ( cd build/windows-candidate
+            sha256sum cybersand_native.windows.x86_64.dll > runtime.sha256
+            sha256sum --check --strict runtime.sha256
+          )
+          python3 tools/ci/native_candidate_identity.py build/windows-candidate --create
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      # This candidate is NOT a replacement for the committed LFS DLL or its
+      # source/identity manifest. No production provenance gate is bypassed.
+      - name: Retain source-matched Windows GDExtension candidate
+        timeout-minutes: 5
+        id: native_artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-candidate-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/windows-candidate/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Retain original Windows Rapier acquisition and exact payload
+        id: rapier_artifact
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/windows-lfs-runtime/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Retain compiler process timing and original logs
+        timeout-minutes: 5
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: godot-build-timing-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/build-timing/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Build separately identified diagnostic DLL and benchmark
+        timeout-minutes: 110
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_BUILD_JOBS: '2'
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/poll-diagnostic/compilation
+        run: |
+          python3 -B tools/admission_003/completion_002/cadence/instrument.py \
+            --expected-source "$GITHUB_SHA" --output build/poll-diagnostic
+      - name: Retain diagnostic binary identity and all build failures separately
+        id: diagnostic_artifact
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: poll-diagnostic-runtime-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/poll-diagnostic/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-observation:
+    name: Actual Windows polling and original Mature diagnostic
+    needs: [windows-build]
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve source text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact candidate and immutable controls
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download official pinned Windows Godot
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Download exact same-run Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+      - name: Download exact same-run Rapier payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+      - name: Authenticate source-built native and retained production Rapier
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/completion-002-acquisition/install.json
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+      - name: Fetch distinct same-run diagnostic runtime
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.diagnostic_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/poll-diagnostic
+      - name: Observe waits and unchanged Mature with literal 1200-second case clock
+        timeout-minutes: 110
+        run: |
+          python -B tools/admission_003/completion_002/cadence/run_diagnostic.py \
+            --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --native-candidate build/windows-candidate --diagnostic build/poll-diagnostic \
+            --material-domain default --output build/poll-diagnostic-execution
+      - name: Retain raw observations and every partial original failure
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: poll-diagnostic-observations-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/poll-diagnostic-execution/
+            !build/poll-diagnostic-execution/profiles/
+            build/completion-002-acquisition/
+            build/windows-candidate/candidate-provenance.json
+            build/windows-candidate/source-sha.txt
+            build/windows-candidate/runtime.sha256
+            build/poll-diagnostic/diagnostic-provenance.json
+          if-no-files-found: error
+          retention-days: 90
+
+  diagnostic-aggregate:
+    name: Real diagnostic completion only
+    needs: [controls, windows-build, windows-observation]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Preserve original child failure statuses
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PYCODE'
+          import json,os
+          outcomes=json.loads(os.environ['NEEDS_JSON'])
+          print(json.dumps({'diagnostic_only':True,'admission':False,'outcomes':outcomes},indent=2))
+          assert outcomes and all(row['result']=='success' for row in outcomes.values()), 'A required diagnostic job did not succeed'
+          PYCODE

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-06",
+  "purpose": "Additive portfolio authority/state questions; existing frozen sets unchanged.",
+  "questions": [
+    {
+      "id": "PORTFOLIO-001",
+      "query": "What remains before the provisional eight-donor portfolio can be admitted or published?",
+      "canonical": [
+        "operations/parallel-portfolio-convergence-001.md"
+      ],
+      "facts": [
+        "Draft/HOLD; frozen P5 is provisional.",
+        "Consume admitted foundation and completed relevant five-feature result, preserve selected Water pin, rebuild exact source and rerun original complete and extracted Windows consumers.",
+        "No merge, Ready, publication, retirement or physical acceptance authorized."
+      ],
+      "sources": [
+        "operations/parallel-portfolio-convergence-001.md"
+      ]
+    },
+    {
+      "id": "PORTFOLIO-002",
+      "query": "Can wet Sand, signals, lattice support, cargo and life profiles share compact state and be saved?",
+      "canonical": [
+        "systems/material-behaviour-primitives.md"
+      ],
+      "facts": [
+        "Default off with existing material IDs.",
+        "Declared state_a/state_b lanes; incompatible combinations and occupied profile changes refuse atomically.",
+        "CYSD1/CYPS refuse unsupported experimental ownership without changing prior valid state."
+      ],
+      "sources": [
+        "systems/material-behaviour-primitives.md"
+      ]
+    },
+    {
+      "id": "PORTFOLIO-003",
+      "query": "Do deterministic session input and desktop placement tests cover graphical assertions and physical monitors?",
+      "canonical": [
+        "operations/parallel-portfolio-ci-001.md"
+      ],
+      "facts": [
+        "All 40 original assertion expressions retained; 95 checks including five graphical required.",
+        "Pure geometry or hosted displays do not prove physical DPI or multi-monitor behavior.",
+        "Explicit geometry preserved; client and logical viewport dimensions recorded separately."
+      ],
+      "sources": [
+        "operations/parallel-portfolio-ci-001.md"
+      ]
+    },
+    {
+      "id": "PORTFOLIO-004",
+      "query": "Can a paused or stopped material request overtake a queued brush or lose its receipt?",
+      "canonical": [
+        "operations/parallel-portfolio-convergence-001.md"
+      ],
+      "facts": [
+        "Exclusive owner services paused requests; admitted authoring custody fences changes.",
+        "One pending and 16 terminal receipts, exact sequence acknowledgment, no eviction.",
+        "Actual observed generation; Stop never undoes a completed commit."
+      ],
+      "sources": [
+        "operations/parallel-portfolio-convergence-001.md"
+      ]
+    }
+  ]
+}

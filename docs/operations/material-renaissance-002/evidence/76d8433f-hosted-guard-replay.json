@@ -1,0 +1,2503 @@
+{
+  "artifacts": {
+    "linux": {
+      "bytes": 14578980,
+      "candidate_manifest_sha256": "f92d6c9447e665dfb78258e063603d43ba18060a24a46ef2f41042bd2c6e37b3",
+      "id": 15443153742,
+      "members": {
+        "build/renaissance-linux/material-audition-candidate.json": {
+          "bytes": 348860,
+          "sha256": "f92d6c9447e665dfb78258e063603d43ba18060a24a46ef2f41042bd2c6e37b3"
+        },
+        "evidence/graphical/renaissance/laboratory/execution.json": {
+          "bytes": 27716,
+          "sha256": "55b35b35e5e7ac4b4eb9768e066fdb6d27231291032abd668a72ac37762cd351"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-boundary-atelier-before.png": {
+          "bytes": 102659,
+          "sha256": "156e0344cdc419ee85d64be67ba36abf130bc2dfcb000ecf3304db6760c81723"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-boundary-atelier.png": {
+          "bytes": 103856,
+          "sha256": "f0336d124424b815a32f41bc6836655f2e830503e34c2f833cf4889b46bcfa0b"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-capillary-orchard-before.png": {
+          "bytes": 189219,
+          "sha256": "eea4fd719ba9689e7d155ba24fbf39d55f3c4b317b3dbef901ca564768700fd8"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-capillary-orchard.png": {
+          "bytes": 189773,
+          "sha256": "67572dbe5c5f50c6d64cfb953489c50315331916eab0347fe1c34c16940d450e"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-crystal-garden-before.png": {
+          "bytes": 334507,
+          "sha256": "bff01c25696e8a62820442efd1ff30699ead79f5e778af163ae08c9490a53ba9"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-crystal-garden.png": {
+          "bytes": 390527,
+          "sha256": "bf97d40f917f07adf6f3c04c09d13c97e12f6fbca49053535c0be41168aab850"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-foam-foundry-before.png": {
+          "bytes": 193995,
+          "sha256": "3c2887eb6297c32aab8f2fc15f5e212a9cdf04f00c0a17e704bd21f971d5e118"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-foam-foundry.png": {
+          "bytes": 207147,
+          "sha256": "b52728d66b8823a3c6c7c7bb4a9df669ea262f1cd6f08da39b650eb7802a9c05"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-nutrient-conservatory-before.png": {
+          "bytes": 83559,
+          "sha256": "f81d678c6d3e359fd4c05636a2ef4855916ae316359c74306463979bf2269452"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-nutrient-conservatory.png": {
+          "bytes": 89469,
+          "sha256": "92b739210e31da60c2ac9af943a33904867e7496a524a838555a2566c17612ae"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-remembering-arbor-before.png": {
+          "bytes": 83177,
+          "sha256": "cb411883d0050f3fb8733cd611803baaca7a2636ef5cef2b41657960e61a973c"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/mr002-remembering-arbor.png": {
+          "bytes": 81487,
+          "sha256": "f3c391ceb810a082ceaddb24db0c2602f812920eaeecd6e84a36ba12dccccc5a"
+        },
+        "evidence/graphical/renaissance/laboratory/frames/readback.json": {
+          "bytes": 17098,
+          "sha256": "8785c37bde573f03a56962525483ab7df0cc943303f2276b7176559d7e9f43ec"
+        },
+        "evidence/graphical/renaissance/laboratory/gallery.log": {
+          "bytes": 30610,
+          "sha256": "16524d586e397fe02d6b8a5f181a6b6f91ac1ac6b319b1bcd967c89ce2bbc1be"
+        },
+        "evidence/graphical/renaissance/laboratory/gallery.receipt.json": {
+          "bytes": 22178,
+          "sha256": "c7e0435fa7fe3a59bef1d3f76923c06a04965e87e5e6d84f143a54a77dfa0164"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/execution.json": {
+          "bytes": 18863,
+          "sha256": "57eea62483e3b9cee6b9f3885dbc6816bc6334ef82772dacc3e01b2a82150e47"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-a-1ee86fa266ec3036006e8491be890fb9.cypa": {
+          "bytes": 4897802,
+          "sha256": "b1929971eb2dc96caab863488635e72d9988c0db94552d52d9f8ea99180bebcc"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-a-dda0cf5e5ded66f335ced31c154e3f12.cypa": {
+          "bytes": 4897834,
+          "sha256": "4706366e039f02868c2d34e8d8ac11921f516dea2aec8fe661b2b08484863e10"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-b-af10ee44e16e3f4e3460666acf962a9a.cypa": {
+          "bytes": 4897802,
+          "sha256": "65db9fcba7902bdcfffc3b735690a1c6ca6bf6b3f4a4157dba0abc821de988cb"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-c-7183e770d230df7ac81aec18f32cb702.cypa": {
+          "bytes": 4897802,
+          "sha256": "a34e89cecd58457560db0f8558119ef3f807c663f5be652ae3e515e6453678e4"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/current.cypm": {
+          "bytes": 2990,
+          "sha256": "70dd02c2e1dfadeab0f06fd34e167139a7c8ef6d8973965a131c39cc989ae7ab"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/previous.cypm": {
+          "bytes": 2985,
+          "sha256": "e9a7cb2340d0ac9d38325ef7dba5826fd793b9d61986bd43ef143accc7a581a2"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/profile.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/ramcache.log": {
+          "bytes": 9874,
+          "sha256": "ab892383fe8484f62bbdf281272fe131d5bbe0cd79ca74100d2433c44e49c992"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/ramcache.receipt.json": {
+          "bytes": 15886,
+          "sha256": "8052ff9a96566dd5cb1c3a9efd7bcee86fb4a94475c8d1d4293aed37a3e73098"
+        },
+        "evidence/graphical/renaissance/laboratory/ramcache/readback.json": {
+          "bytes": 12447,
+          "sha256": "f498ca891137fb182dea0770cc556ef1820496d74303705f1d953030cd122dd5"
+        },
+        "evidence/headless/renaissance/laboratory/execution.json": {
+          "bytes": 19996,
+          "sha256": "552ca6a0d1e9043913cb632c7167a44b4687903b76faf51fd05341a7cd9511ee"
+        },
+        "evidence/headless/renaissance/laboratory/frames/readback.json": {
+          "bytes": 12113,
+          "sha256": "6a59ade97a1c292410818dbff12c47fddd20be4ecf6b7e02723d3087acd29a59"
+        },
+        "evidence/headless/renaissance/laboratory/gallery.log": {
+          "bytes": 22211,
+          "sha256": "1741bd088dadb543eb76d1d9365c313b48cd5572bc2f2f99402649111a17f8f7"
+        },
+        "evidence/headless/renaissance/laboratory/gallery.receipt.json": {
+          "bytes": 16179,
+          "sha256": "a0017d1f2f5eb2ee978a04b086ca839f57506ad069ffb646bba0fc7e35925404"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/execution.json": {
+          "bytes": 18860,
+          "sha256": "969c295b4b66f232fb943ec7bf6e38aaf52d13e5d627c8e353ae89fbfe9da9f6"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-a-22d2eb70f447f5cba09947f79f5ea31e.cypa": {
+          "bytes": 4897834,
+          "sha256": "562982e86493fb03f69e1d5929ae09b49a357168dd3f3ad072b076abcff63c84"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-a-c8995f85d2209edc3453bdbf77f0a1db.cypa": {
+          "bytes": 4897802,
+          "sha256": "bbe0b5a5d800c21115ed5df80402aa36db0d99db8f4d77a9beba11bc7f4a5229"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-b-d61a5434e6ba172853fd5c9312296418.cypa": {
+          "bytes": 4897802,
+          "sha256": "3dc90250bb316e9a499f2263faf332b6c01dfca7c87cef982e7bc04da2ba4092"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-c-f53ab2d1a6caf1a2ff5e8f8e6cdb792e.cypa": {
+          "bytes": 4897802,
+          "sha256": "76a634959bc1791f3ae77daa31819dda93628b522f890107480383aa24b8dd99"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/current.cypm": {
+          "bytes": 2990,
+          "sha256": "8953a903324f9baa8da014b55acb16a80a1625b8dc91600a0ba4da17681b7471"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/previous.cypm": {
+          "bytes": 2985,
+          "sha256": "d4d1fcf1387b7a37c7f1e1219eab5c9b690ad522aefdd5fe7278fa7d32819c0c"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/profile.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/ramcache.log": {
+          "bytes": 9873,
+          "sha256": "0033dc8c2cd9201a893ef4e1c4188aab57f6987742355292c557b12742ea68eb"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/ramcache.receipt.json": {
+          "bytes": 15883,
+          "sha256": "0705155d60dd43049faace4abfd7b56b07bc86f4e4143b7605b57fa92bbf447c"
+        },
+        "evidence/headless/renaissance/laboratory/ramcache/readback.json": {
+          "bytes": 12446,
+          "sha256": "961d1367151c88e15d49ed4730a7c1c9365efc9ab2e5268071f3c1205c3ba24c"
+        }
+      },
+      "name": "material-renaissance-002-linux-76d8433f4cb49c8ea0702c97638c51df51d185d1-46552888724-1",
+      "sha256": "3fdf2c688c217ee12dafc6aa371bd417a4a169398ca285de2114b5b8e74b93db",
+      "workflow_run": {
+        "head_branch": "integration/material-renaissance-002",
+        "head_repository_id": 1350077435,
+        "head_sha": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+        "id": 46552888724,
+        "repository_id": 1350077435
+      }
+    },
+    "windows_candidate": {
+      "bytes": 11008890,
+      "candidate_manifest_sha256": "164ea430d2949a5d791bd0602ffb5ad042eb13d92c95067e0d04fb1836cb9dcf",
+      "id": 15442486563,
+      "members": {
+        "material-audition-candidate.json": {
+          "bytes": 348862,
+          "sha256": "164ea430d2949a5d791bd0602ffb5ad042eb13d92c95067e0d04fb1836cb9dcf"
+        }
+      },
+      "name": "material-renaissance-002-windows-build-76d8433f4cb49c8ea0702c97638c51df51d185d1-46552888724-1",
+      "sha256": "027d97859fbaa697f839fcee707ad51629538f4855440a239062f7a692f49924",
+      "workflow_run": {
+        "head_branch": "integration/material-renaissance-002",
+        "head_repository_id": 1350077435,
+        "head_sha": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+        "id": 46552888724,
+        "repository_id": 1350077435
+      }
+    },
+    "windows_evidence": {
+      "bytes": 25517786,
+      "id": 15446412173,
+      "members": {
+        "relocated-package/renaissance/laboratory/execution.json": {
+          "bytes": 27957,
+          "sha256": "14e5a6f2a9566f9dadb923168e3c8a577fee76dfad85e46c89661edf6cfb19f8"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-boundary-atelier-before.png": {
+          "bytes": 101468,
+          "sha256": "4ff61c9f2904662687a9068afefab734a66e069a977b89faf01197eb3c14246a"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-boundary-atelier.png": {
+          "bytes": 103154,
+          "sha256": "976c548607706fbfa21537e5b8c69d6110ba02b77f4f8d03da700271f1dac873"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-capillary-orchard-before.png": {
+          "bytes": 187474,
+          "sha256": "02d9cdd01e5367abd5ee374f6a8bb351a2dc3feaa8d699fda4abbc114157a925"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-capillary-orchard.png": {
+          "bytes": 187148,
+          "sha256": "29d6a211728c2fe9af4009d84000262747a4efb38743b30eb89c76a15d41ec0b"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-crystal-garden-before.png": {
+          "bytes": 333895,
+          "sha256": "f109d68582544bda701a70876275204d26cca1904217059c825fadab25300184"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-crystal-garden.png": {
+          "bytes": 389109,
+          "sha256": "65a5661ef0f73e3b46253a72cccb3ede24a36beb917bcebad98ec7057dc9061d"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-foam-foundry-before.png": {
+          "bytes": 191144,
+          "sha256": "8045ae050a699bdb875ed8aa0dd7c97217fea3f9333fe27bd29ec52712bb950b"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-foam-foundry.png": {
+          "bytes": 205272,
+          "sha256": "39da42c1a33444ab752e74d58eb73e933cba9bc543d74c6c89a28a15a53f1944"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-nutrient-conservatory-before.png": {
+          "bytes": 82785,
+          "sha256": "fbb1acb4773546799a07507dff8a3487ace0dfd093e92fa95f4ebb35f437d4c3"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-nutrient-conservatory.png": {
+          "bytes": 87405,
+          "sha256": "174967c03aac45fb4a4d0c5173448bbed451070f20bf12648b247d2be59dab04"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-remembering-arbor-before.png": {
+          "bytes": 82683,
+          "sha256": "496b3d700e32f8f5d6f2d36af03c81aec408d7237621f6072a6dfaa9018dd115"
+        },
+        "relocated-package/renaissance/laboratory/frames/mr002-remembering-arbor.png": {
+          "bytes": 81047,
+          "sha256": "055d36afec7bd3ab4ed6a70d8d4e1d82f90a8b32cd2bfd92e40f4d20617bdf4f"
+        },
+        "relocated-package/renaissance/laboratory/frames/readback.json": {
+          "bytes": 17138,
+          "sha256": "c89e1fcbe4bc60ea644d2151710fdee9b08f8a4386c79c2a6f01e7b50ca6eaea"
+        },
+        "relocated-package/renaissance/laboratory/gallery.log": {
+          "bytes": 30817,
+          "sha256": "88f628f66708b31d5bc385ad0a2f7db143dccb0d3af8d07869129effd59132c0"
+        },
+        "relocated-package/renaissance/laboratory/gallery.receipt.json": {
+          "bytes": 22424,
+          "sha256": "b7116dbac4762486874d91fe4ff33e1f19ba12f7d5e3ce90489b97a6ce81857f"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/execution.json": {
+          "bytes": 19018,
+          "sha256": "2fd8d5782993a3cf1013f14211288044b394d9e3b686d80c808f216eb048e930"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/profile-eb9c1719fe5295a76fd7c7fbad621b2a/area-a-23b8a8210e2a61968f0a77c60af82627.cypa": {
+          "bytes": 4897834,
+          "sha256": "25808bc2e819e48bda868ffcc57fcc508180f52ceb9007ec5385c216f156f3c2"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/profile-eb9c1719fe5295a76fd7c7fbad621b2a/area-a-dfcd1b88f0c547d52902228cca10a5d6.cypa": {
+          "bytes": 4897802,
+          "sha256": "d45bf2136046fe10a4184164d71e045ae3d4aed4a0e4c5358a666cee43ffe34e"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/profile-eb9c1719fe5295a76fd7c7fbad621b2a/area-b-6de27a5615bc0dc2dcb7c5af1a54912f.cypa": {
+          "bytes": 4897802,
+          "sha256": "1146599ad2300db41f992807a9833597c4831f9447b190fffc208a89475793a4"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/profile-eb9c1719fe5295a76fd7c7fbad621b2a/area-c-26a82bbf26d354902c7c0bb6994ff847.cypa": {
+          "bytes": 4897802,
+          "sha256": "2dd4ba97f39b06aa3be2a0ab4a937deac26ea1d914197c0d7d7e835ced52244b"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/profile-eb9c1719fe5295a76fd7c7fbad621b2a/current.cypm": {
+          "bytes": 2990,
+          "sha256": "4bc538cd3f3f9550deb3d623b0729391b76356cbd041c191b312f0378157e499"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/profile-eb9c1719fe5295a76fd7c7fbad621b2a/previous.cypm": {
+          "bytes": 2985,
+          "sha256": "31f9462973d76ecb1db7fd654e634fbe7bba0e264450753157d5655f769a5ce9"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/profile-eb9c1719fe5295a76fd7c7fbad621b2a/profile.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/ramcache.log": {
+          "bytes": 9883,
+          "sha256": "491d5314de5b5a25e0a2e9fcc5ff7bb682ebfe3a85fdeda6d753d61192dc8d72"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/ramcache.receipt.json": {
+          "bytes": 16050,
+          "sha256": "c941dca9ca98d543b97c1ca6e26c4a893555d1dcef9924ddc33d2ebbfcfab3de"
+        },
+        "relocated-package/renaissance/laboratory/ramcache/readback.json": {
+          "bytes": 12452,
+          "sha256": "ceb3f26044cfb5e83cf4acc70fe0ee4896843c42dc10fb947cdced5de1165bd0"
+        },
+        "windows/renaissance/laboratory/execution.json": {
+          "bytes": 27784,
+          "sha256": "d2fd3f01357ac19b8f2e8ac7348b74220ee5d5ce7071d823c446eaacb1c21df5"
+        },
+        "windows/renaissance/laboratory/frames/mr002-boundary-atelier-before.png": {
+          "bytes": 101440,
+          "sha256": "54ef45411a4e9aa0bd7c27adac01d735211094c1cb0d6e60d663d39dc1a80024"
+        },
+        "windows/renaissance/laboratory/frames/mr002-boundary-atelier.png": {
+          "bytes": 103146,
+          "sha256": "2ac73a535dcddd5ccbe27ddfaf359f718d6216aeda13fea7e49d168e7284aad0"
+        },
+        "windows/renaissance/laboratory/frames/mr002-capillary-orchard-before.png": {
+          "bytes": 186885,
+          "sha256": "033dc992629a7bdd206e3b31fce4c6a1f488bcece6cdd9526ec98e60fb020dfb"
+        },
+        "windows/renaissance/laboratory/frames/mr002-capillary-orchard.png": {
+          "bytes": 187399,
+          "sha256": "e7040e1f9e61f6364966d637ffdf958a14b876f08d8cc3a437ac17ee71ed3994"
+        },
+        "windows/renaissance/laboratory/frames/mr002-crystal-garden-before.png": {
+          "bytes": 333728,
+          "sha256": "792fdd1518592f08fa70e9d7e190e462ced0d32583b564136ab2c557567ad725"
+        },
+        "windows/renaissance/laboratory/frames/mr002-crystal-garden.png": {
+          "bytes": 388749,
+          "sha256": "a85e324d01fd92b56543c3ebf58fa2b9f1bbc9d603216f2674714364d2792f82"
+        },
+        "windows/renaissance/laboratory/frames/mr002-foam-foundry-before.png": {
+          "bytes": 190976,
+          "sha256": "b673a614833020e21128fb17c411301f0093833b25b8e216fbc2e0ec43a21687"
+        },
+        "windows/renaissance/laboratory/frames/mr002-foam-foundry.png": {
+          "bytes": 205024,
+          "sha256": "7fc51f0d5d314ad04b0acd23878abc01aed27f24f014036f5d9d356baf7dd64b"
+        },
+        "windows/renaissance/laboratory/frames/mr002-nutrient-conservatory-before.png": {
+          "bytes": 82783,
+          "sha256": "c8b374a144eeded5801879f6a19e8039e8faeec99125799be9018e6ab7203b9d"
+        },
+        "windows/renaissance/laboratory/frames/mr002-nutrient-conservatory.png": {
+          "bytes": 87407,
+          "sha256": "a9524dd8ac2207de2f394a75b916af5f5a7cbabfef2f3dc7141f93fdca015c6d"
+        },
+        "windows/renaissance/laboratory/frames/mr002-remembering-arbor-before.png": {
+          "bytes": 82639,
+          "sha256": "8955359acb5a1c266be9df7cdd2994940d867a1770994abdcf76358c87c97088"
+        },
+        "windows/renaissance/laboratory/frames/mr002-remembering-arbor.png": {
+          "bytes": 81182,
+          "sha256": "ad6f6bc2c0ffdb34d5014a9a35ca83f274e72e2f4dd17843d0a243a8b6f71d92"
+        },
+        "windows/renaissance/laboratory/frames/readback.json": {
+          "bytes": 17138,
+          "sha256": "19d37999d61f92466ed756ae3751e4ad2f229a4c4f81d51534e53aa39eeadbfb"
+        },
+        "windows/renaissance/laboratory/gallery.log": {
+          "bytes": 30817,
+          "sha256": "13e1b94e28e5aafbcf2fd8a015e1630756fd82dc79881b1a96de7b8716e004b7"
+        },
+        "windows/renaissance/laboratory/gallery.receipt.json": {
+          "bytes": 22251,
+          "sha256": "471892177f6a7608c8dcfdc1aafcc4ada9166e4e37efb493223ae673bb9edccf"
+        },
+        "windows/renaissance/laboratory/ramcache/execution.json": {
+          "bytes": 18834,
+          "sha256": "37d3b8c59672b7981c88c43aae418902ba8e216d2c5fab534994235b28a3abd3"
+        },
+        "windows/renaissance/laboratory/ramcache/profile-8d8e05dac5be9c650f6575fbc4a3b150/area-a-6084d385cd782bad5a7910abae5502b5.cypa": {
+          "bytes": 4897802,
+          "sha256": "9029bea509ce177b4b00f19dc6898a3471532748324fd4fd03f6f1ce7bfba77d"
+        },
+        "windows/renaissance/laboratory/ramcache/profile-8d8e05dac5be9c650f6575fbc4a3b150/area-a-d67f46c3baa33404d8defc9449572aae.cypa": {
+          "bytes": 4897834,
+          "sha256": "a05c4ea0af21d50b355a7e669b2829083878079aece85e51abcee744aeade0b2"
+        },
+        "windows/renaissance/laboratory/ramcache/profile-8d8e05dac5be9c650f6575fbc4a3b150/area-b-ed316f00d69fc03090169f4ac0127bca.cypa": {
+          "bytes": 4897802,
+          "sha256": "19d3f3b23a2ffa255202d71674cdf91962d671dfed296e095558581476b3bd90"
+        },
+        "windows/renaissance/laboratory/ramcache/profile-8d8e05dac5be9c650f6575fbc4a3b150/area-c-71e6c74ee84aac5e44d343048917d72b.cypa": {
+          "bytes": 4897802,
+          "sha256": "986dd67b0a44c5bd153155a39cb21c57fcb50280b24eb1be952da153a8455af3"
+        },
+        "windows/renaissance/laboratory/ramcache/profile-8d8e05dac5be9c650f6575fbc4a3b150/current.cypm": {
+          "bytes": 2990,
+          "sha256": "b4d6546982baa40317ab53c8d78f5138864519d8957dae0887192de7d37134d2"
+        },
+        "windows/renaissance/laboratory/ramcache/profile-8d8e05dac5be9c650f6575fbc4a3b150/previous.cypm": {
+          "bytes": 2985,
+          "sha256": "43bf6f7aac9105652b37fd8ff214f2fc1509d8d6552fa0ce347ae411dc2aa6d6"
+        },
+        "windows/renaissance/laboratory/ramcache/profile-8d8e05dac5be9c650f6575fbc4a3b150/profile.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "windows/renaissance/laboratory/ramcache/ramcache.log": {
+          "bytes": 9873,
+          "sha256": "8dd8576eeccba88b6f7723b127b7ff688c762a9c95260f7834cb7ea82d2cf0de"
+        },
+        "windows/renaissance/laboratory/ramcache/ramcache.receipt.json": {
+          "bytes": 15866,
+          "sha256": "37527807c6ce62d0615b2bd323180446e0932298caea1d31aa287a53aa142890"
+        },
+        "windows/renaissance/laboratory/ramcache/readback.json": {
+          "bytes": 12442,
+          "sha256": "0af73f5bedf01a4bc5ebe8cbd621c31afc8313351b8e58ca3851223443b0242b"
+        }
+      },
+      "name": "material-renaissance-002-windows-evidence-76d8433f4cb49c8ea0702c97638c51df51d185d1-46552888724-1",
+      "sha256": "f75c4fe10d14d7860bc729553ba81f03aea38e509a33b5726389ae00c7e9efff",
+      "workflow_run": {
+        "head_branch": "integration/material-renaissance-002",
+        "head_repository_id": 1350077435,
+        "head_sha": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+        "id": 46552888724,
+        "repository_id": 1350077435
+      }
+    }
+  },
+  "executed_runtime_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "executed_runtime_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "frame_witnesses": [
+    {
+      "artifact_id": 15446412173,
+      "bytes": 82639,
+      "member": "windows/renaissance/laboratory/frames/mr002-remembering-arbor-before.png",
+      "parts": 3,
+      "sha256": "8955359acb5a1c266be9df7cdd2994940d867a1770994abdcf76358c87c97088",
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "status": "EMITTED_ORIGINAL_PNG"
+    },
+    {
+      "artifact_id": 15446412173,
+      "bytes": 81182,
+      "member": "windows/renaissance/laboratory/frames/mr002-remembering-arbor.png",
+      "parts": 3,
+      "sha256": "ad6f6bc2c0ffdb34d5014a9a35ca83f274e72e2f4dd17843d0a243a8b6f71d92",
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "status": "EMITTED_ORIGINAL_PNG"
+    }
+  ],
+  "guard_blobs": {
+    "tools/material_renaissance_002/qualification.py": "cf62c920cfdaac76418f3da60028bc3f691ccb9c",
+    "tools/material_renaissance_002/test_delivery.py": "fc418ae2766bd06b9358a4fcc5242912d9db6e5f"
+  },
+  "guard_source_commit": "3e7452deba46e208ecc38a71e8c17599716918ee",
+  "guard_tests": {
+    "exit_code": 0,
+    "log_sha256": "9eefc62e7a34d23ee0ad4cf020455d79b7002d15b8a8cf091175abebdd1eafa3",
+    "methods": 39
+  },
+  "original_run": 46552888724,
+  "owner_acceptance": "PENDING",
+  "production_promotion": false,
+  "replays": [
+    {
+      "artifact_role": "linux",
+      "authored_transitions": [
+        {
+          "applied_request_serial": 3,
+          "native_tick": 0,
+          "previous_generation": 3,
+          "request_applied": true,
+          "request_serial": 3,
+          "scene": "laboratory-authored-reopen",
+          "world_generation": 4
+        },
+        {
+          "applied_request_serial": 4,
+          "native_tick": 0,
+          "previous_generation": 4,
+          "request_applied": true,
+          "request_serial": 4,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "applied_request_serial": 5,
+          "native_tick": 0,
+          "previous_generation": 5,
+          "request_applied": true,
+          "request_serial": 5,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "applied_request_serial": 6,
+          "native_tick": 0,
+          "previous_generation": 6,
+          "request_applied": true,
+          "request_serial": 6,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "applied_request_serial": 7,
+          "native_tick": 0,
+          "previous_generation": 7,
+          "request_applied": true,
+          "request_serial": 7,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "applied_request_serial": 8,
+          "native_tick": 0,
+          "previous_generation": 8,
+          "request_applied": true,
+          "request_serial": 8,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "applied_request_serial": 9,
+          "native_tick": 0,
+          "previous_generation": 9,
+          "request_applied": true,
+          "request_serial": 9,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "checks": 186,
+      "command": [
+        "/home/runner/work/_temp/godot47/Godot_v4.7-stable_linux.x86_64",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--headless",
+        "--script",
+        "res://tests/material_renaissance_002_test.gd"
+      ],
+      "comparison_frames": [],
+      "display": "headless",
+      "frames": [],
+      "godot": "4.7-stable (official)",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "graphical": false,
+      "inherited_test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "member_prefix": "evidence/headless/renaissance/laboratory/",
+      "native_material_witnesses": [
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1025,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1025,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 486,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1025,
+          "material_id_counts": {
+            "after": {
+              "seeded": {
+                "counts": {
+                  "122": 13380,
+                  "161": 15660
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            },
+            "before": {
+              "seeded": {
+                "counts": {
+                  "122": 1,
+                  "161": 29039
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            }
+          },
+          "native_ticks": 1025,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 83,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1024,
+          "material_id_counts": {
+            "after": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 1455,
+                  "137": 0,
+                  "16": 7449,
+                  "163": 0
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            },
+            "before": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 0,
+                  "137": 0,
+                  "16": 8904,
+                  "163": 60
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            }
+          },
+          "native_ticks": 1024,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 77,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1024,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1024,
+          "ordinary_workbench": true,
+          "recipe_readback": {
+            "139,404": 140,
+            "160,419": 145,
+            "192,419": 164,
+            "193,419": 0,
+            "210,299": 164,
+            "366,299": 164
+          },
+          "rectangles": 40,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1024,
+          "material_id_counts": {
+            "after": {
+              "fed": {
+                "counts": {
+                  "139": 0,
+                  "140": 3,
+                  "150": 129,
+                  "154": 104,
+                  "155": 80,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 97,
+                  "154": 101,
+                  "155": 63,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            },
+            "before": {
+              "fed": {
+                "counts": {
+                  "139": 3,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            }
+          },
+          "native_ticks": 1024,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 46,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1024,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1024,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 38,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "os": "Linux",
+      "process": {
+        "exit_code": 0,
+        "log_sha256": "1741bd088dadb543eb76d1d9365c313b48cd5572bc2f2f99402649111a17f8f7",
+        "status": "passed"
+      },
+      "ramcache_checks": 605,
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+      "status": "passed",
+      "test_sha256": "5b1c16ea10dc1c3117d8dade561dd2c50fda9fad02626ab26a722b144fcc615f"
+    },
+    {
+      "artifact_role": "linux",
+      "authored_transitions": [
+        {
+          "applied_request_serial": 3,
+          "native_tick": 0,
+          "previous_generation": 3,
+          "request_applied": true,
+          "request_serial": 3,
+          "scene": "laboratory-authored-reopen",
+          "world_generation": 4
+        },
+        {
+          "applied_request_serial": 4,
+          "native_tick": 0,
+          "previous_generation": 4,
+          "request_applied": true,
+          "request_serial": 4,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "applied_request_serial": 5,
+          "native_tick": 0,
+          "previous_generation": 5,
+          "request_applied": true,
+          "request_serial": 5,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "applied_request_serial": 6,
+          "native_tick": 0,
+          "previous_generation": 6,
+          "request_applied": true,
+          "request_serial": 6,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "applied_request_serial": 7,
+          "native_tick": 0,
+          "previous_generation": 7,
+          "request_applied": true,
+          "request_serial": 7,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "applied_request_serial": 8,
+          "native_tick": 0,
+          "previous_generation": 8,
+          "request_applied": true,
+          "request_serial": 8,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "applied_request_serial": 9,
+          "native_tick": 0,
+          "previous_generation": 9,
+          "request_applied": true,
+          "request_serial": 9,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "checks": 234,
+      "command": [
+        "/home/runner/work/_temp/godot47/Godot_v4.7-stable_linux.x86_64",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--rendering-method",
+        "gl_compatibility",
+        "--max-fps",
+        "30",
+        "--script",
+        "res://tests/material_renaissance_002_test.gd"
+      ],
+      "comparison_frames": [
+        {
+          "file": "mr002-capillary-orchard-before.png",
+          "height": 900,
+          "name": "mr002-capillary-orchard-before",
+          "publication_witness": {
+            "native_revision": 23,
+            "native_tick": 0,
+            "render_serial": 8,
+            "uploaded_revision": 23,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          },
+          "sha256": "eea4fd719ba9689e7d155ba24fbf39d55f3c4b317b3dbef901ca564768700fd8",
+          "width": 1600
+        },
+        {
+          "file": "mr002-crystal-garden-before.png",
+          "height": 900,
+          "name": "mr002-crystal-garden-before",
+          "publication_witness": {
+            "native_revision": 1063,
+            "native_tick": 0,
+            "render_serial": 757,
+            "uploaded_revision": 1063,
+            "uploaded_world_generation": 6,
+            "world_generation": 6
+          },
+          "sha256": "bff01c25696e8a62820442efd1ff30699ead79f5e778af163ae08c9490a53ba9",
+          "width": 1600
+        },
+        {
+          "file": "mr002-foam-foundry-before.png",
+          "height": 900,
+          "name": "mr002-foam-foundry-before",
+          "publication_witness": {
+            "native_revision": 2099,
+            "native_tick": 0,
+            "render_serial": 1756,
+            "uploaded_revision": 2099,
+            "uploaded_world_generation": 7,
+            "world_generation": 7
+          },
+          "sha256": "3c2887eb6297c32aab8f2fc15f5e212a9cdf04f00c0a17e704bd21f971d5e118",
+          "width": 1600
+        },
+        {
+          "file": "mr002-boundary-atelier-before.png",
+          "height": 900,
+          "name": "mr002-boundary-atelier-before",
+          "publication_witness": {
+            "native_revision": 3134,
+            "native_tick": 0,
+            "render_serial": 2454,
+            "uploaded_revision": 3134,
+            "uploaded_world_generation": 8,
+            "world_generation": 8
+          },
+          "sha256": "156e0344cdc419ee85d64be67ba36abf130bc2dfcb000ecf3304db6760c81723",
+          "width": 1600
+        },
+        {
+          "file": "mr002-nutrient-conservatory-before.png",
+          "height": 900,
+          "name": "mr002-nutrient-conservatory-before",
+          "publication_witness": {
+            "native_revision": 4171,
+            "native_tick": 0,
+            "render_serial": 3027,
+            "uploaded_revision": 4171,
+            "uploaded_world_generation": 9,
+            "world_generation": 9
+          },
+          "sha256": "f81d678c6d3e359fd4c05636a2ef4855916ae316359c74306463979bf2269452",
+          "width": 1600
+        },
+        {
+          "file": "mr002-remembering-arbor-before.png",
+          "height": 900,
+          "name": "mr002-remembering-arbor-before",
+          "publication_witness": {
+            "native_revision": 4362,
+            "native_tick": 0,
+            "render_serial": 3165,
+            "uploaded_revision": 4362,
+            "uploaded_world_generation": 10,
+            "world_generation": 10
+          },
+          "sha256": "cb411883d0050f3fb8733cd611803baaca7a2636ef5cef2b41657960e61a973c",
+          "width": 1600
+        }
+      ],
+      "display": "X11",
+      "frames": [
+        {
+          "file": "mr002-capillary-orchard.png",
+          "height": 900,
+          "name": "mr002-capillary-orchard",
+          "publication_witness": {
+            "native_revision": 1062,
+            "native_tick": 1039,
+            "render_serial": 756,
+            "uploaded_revision": 1062,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          },
+          "sha256": "67572dbe5c5f50c6d64cfb953489c50315331916eab0347fe1c34c16940d450e",
+          "width": 1600
+        },
+        {
+          "file": "mr002-crystal-garden.png",
+          "height": 900,
+          "name": "mr002-crystal-garden",
+          "publication_witness": {
+            "native_revision": 2098,
+            "native_tick": 1035,
+            "render_serial": 1755,
+            "uploaded_revision": 2098,
+            "uploaded_world_generation": 6,
+            "world_generation": 6
+          },
+          "sha256": "bf97d40f917f07adf6f3c04c09d13c97e12f6fbca49053535c0be41168aab850",
+          "width": 1600
+        },
+        {
+          "file": "mr002-foam-foundry.png",
+          "height": 900,
+          "name": "mr002-foam-foundry",
+          "publication_witness": {
+            "native_revision": 3133,
+            "native_tick": 1034,
+            "render_serial": 2453,
+            "uploaded_revision": 3133,
+            "uploaded_world_generation": 7,
+            "world_generation": 7
+          },
+          "sha256": "b52728d66b8823a3c6c7c7bb4a9df669ea262f1cd6f08da39b650eb7802a9c05",
+          "width": 1600
+        },
+        {
+          "file": "mr002-boundary-atelier.png",
+          "height": 900,
+          "name": "mr002-boundary-atelier",
+          "publication_witness": {
+            "native_revision": 4170,
+            "native_tick": 1036,
+            "render_serial": 3026,
+            "uploaded_revision": 4170,
+            "uploaded_world_generation": 8,
+            "world_generation": 8
+          },
+          "sha256": "f0336d124424b815a32f41bc6836655f2e830503e34c2f833cf4889b46bcfa0b",
+          "width": 1600
+        },
+        {
+          "file": "mr002-nutrient-conservatory.png",
+          "height": 900,
+          "name": "mr002-nutrient-conservatory",
+          "publication_witness": {
+            "native_revision": 4361,
+            "native_tick": 1033,
+            "render_serial": 3164,
+            "uploaded_revision": 4361,
+            "uploaded_world_generation": 9,
+            "world_generation": 9
+          },
+          "sha256": "92b739210e31da60c2ac9af943a33904867e7496a524a838555a2566c17612ae",
+          "width": 1600
+        },
+        {
+          "file": "mr002-remembering-arbor.png",
+          "height": 900,
+          "name": "mr002-remembering-arbor",
+          "publication_witness": {
+            "native_revision": 5399,
+            "native_tick": 1037,
+            "render_serial": 3736,
+            "uploaded_revision": 5399,
+            "uploaded_world_generation": 10,
+            "world_generation": 10
+          },
+          "sha256": "f3c391ceb810a082ceaddb24db0c2602f812920eaeecd6e84a36ba12dccccc5a",
+          "width": 1600
+        }
+      ],
+      "godot": "4.7-stable (official)",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "graphical": true,
+      "inherited_test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "member_prefix": "evidence/graphical/renaissance/laboratory/",
+      "native_material_witnesses": [
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1039,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1039,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 486,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1035,
+          "material_id_counts": {
+            "after": {
+              "seeded": {
+                "counts": {
+                  "122": 13575,
+                  "161": 15465
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            },
+            "before": {
+              "seeded": {
+                "counts": {
+                  "122": 1,
+                  "161": 29039
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            }
+          },
+          "native_ticks": 1035,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 83,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1034,
+          "material_id_counts": {
+            "after": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 1455,
+                  "137": 0,
+                  "16": 7449,
+                  "163": 0
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            },
+            "before": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 0,
+                  "137": 0,
+                  "16": 8904,
+                  "163": 60
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            }
+          },
+          "native_ticks": 1034,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 77,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1036,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1036,
+          "ordinary_workbench": true,
+          "recipe_readback": {
+            "139,404": 140,
+            "160,419": 145,
+            "192,419": 164,
+            "193,419": 0,
+            "210,299": 164,
+            "366,299": 164
+          },
+          "rectangles": 40,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1033,
+          "material_id_counts": {
+            "after": {
+              "fed": {
+                "counts": {
+                  "139": 0,
+                  "140": 3,
+                  "150": 129,
+                  "154": 104,
+                  "155": 80,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 97,
+                  "154": 101,
+                  "155": 63,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            },
+            "before": {
+              "fed": {
+                "counts": {
+                  "139": 3,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            }
+          },
+          "native_ticks": 1033,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 46,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1037,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1037,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 38,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "os": "Linux",
+      "process": {
+        "exit_code": 0,
+        "log_sha256": "16524d586e397fe02d6b8a5f181a6b6f91ac1ac6b319b1bcd967c89ce2bbc1be",
+        "status": "passed"
+      },
+      "ramcache_checks": 605,
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+      "status": "passed",
+      "test_sha256": "5b1c16ea10dc1c3117d8dade561dd2c50fda9fad02626ab26a722b144fcc615f"
+    },
+    {
+      "artifact_role": "windows_evidence",
+      "authored_transitions": [
+        {
+          "applied_request_serial": 3,
+          "native_tick": 0,
+          "previous_generation": 3,
+          "request_applied": true,
+          "request_serial": 3,
+          "scene": "laboratory-authored-reopen",
+          "world_generation": 4
+        },
+        {
+          "applied_request_serial": 4,
+          "native_tick": 0,
+          "previous_generation": 4,
+          "request_applied": true,
+          "request_serial": 4,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "applied_request_serial": 5,
+          "native_tick": 0,
+          "previous_generation": 5,
+          "request_applied": true,
+          "request_serial": 5,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "applied_request_serial": 6,
+          "native_tick": 0,
+          "previous_generation": 6,
+          "request_applied": true,
+          "request_serial": 6,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "applied_request_serial": 7,
+          "native_tick": 0,
+          "previous_generation": 7,
+          "request_applied": true,
+          "request_serial": 7,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "applied_request_serial": 8,
+          "native_tick": 0,
+          "previous_generation": 8,
+          "request_applied": true,
+          "request_serial": 8,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "applied_request_serial": 9,
+          "native_tick": 0,
+          "previous_generation": 9,
+          "request_applied": true,
+          "request_serial": 9,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "checks": 234,
+      "command": [
+        "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--rendering-method",
+        "gl_compatibility",
+        "--max-fps",
+        "30",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--script",
+        "res://tests/material_renaissance_002_test.gd"
+      ],
+      "comparison_frames": [
+        {
+          "file": "mr002-capillary-orchard-before.png",
+          "height": 900,
+          "name": "mr002-capillary-orchard-before",
+          "publication_witness": {
+            "native_revision": 23,
+            "native_tick": 0,
+            "render_serial": 8,
+            "uploaded_revision": 23,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          },
+          "sha256": "033dc992629a7bdd206e3b31fce4c6a1f488bcece6cdd9526ec98e60fb020dfb",
+          "width": 1600
+        },
+        {
+          "file": "mr002-crystal-garden-before.png",
+          "height": 900,
+          "name": "mr002-crystal-garden-before",
+          "publication_witness": {
+            "native_revision": 1064,
+            "native_tick": 0,
+            "render_serial": 785,
+            "uploaded_revision": 1064,
+            "uploaded_world_generation": 6,
+            "world_generation": 6
+          },
+          "sha256": "792fdd1518592f08fa70e9d7e190e462ced0d32583b564136ab2c557567ad725",
+          "width": 1600
+        },
+        {
+          "file": "mr002-foam-foundry-before.png",
+          "height": 900,
+          "name": "mr002-foam-foundry-before",
+          "publication_witness": {
+            "native_revision": 2100,
+            "native_tick": 0,
+            "render_serial": 1816,
+            "uploaded_revision": 2100,
+            "uploaded_world_generation": 7,
+            "world_generation": 7
+          },
+          "sha256": "b673a614833020e21128fb17c411301f0093833b25b8e216fbc2e0ec43a21687",
+          "width": 1600
+        },
+        {
+          "file": "mr002-boundary-atelier-before.png",
+          "height": 900,
+          "name": "mr002-boundary-atelier-before",
+          "publication_witness": {
+            "native_revision": 3139,
+            "native_tick": 0,
+            "render_serial": 2472,
+            "uploaded_revision": 3139,
+            "uploaded_world_generation": 8,
+            "world_generation": 8
+          },
+          "sha256": "54ef45411a4e9aa0bd7c27adac01d735211094c1cb0d6e60d663d39dc1a80024",
+          "width": 1600
+        },
+        {
+          "file": "mr002-nutrient-conservatory-before.png",
+          "height": 900,
+          "name": "mr002-nutrient-conservatory-before",
+          "publication_witness": {
+            "native_revision": 4183,
+            "native_tick": 0,
+            "render_serial": 3098,
+            "uploaded_revision": 4183,
+            "uploaded_world_generation": 9,
+            "world_generation": 9
+          },
+          "sha256": "c8b374a144eeded5801879f6a19e8039e8faeec99125799be9018e6ab7203b9d",
+          "width": 1600
+        },
+        {
+          "file": "mr002-remembering-arbor-before.png",
+          "height": 900,
+          "name": "mr002-remembering-arbor-before",
+          "publication_witness": {
+            "native_revision": 4374,
+            "native_tick": 0,
+            "render_serial": 3236,
+            "uploaded_revision": 4374,
+            "uploaded_world_generation": 10,
+            "world_generation": 10
+          },
+          "sha256": "8955359acb5a1c266be9df7cdd2994940d867a1770994abdcf76358c87c97088",
+          "width": 1600
+        }
+      ],
+      "display": "Windows",
+      "frames": [
+        {
+          "file": "mr002-capillary-orchard.png",
+          "height": 900,
+          "name": "mr002-capillary-orchard",
+          "publication_witness": {
+            "native_revision": 1063,
+            "native_tick": 1040,
+            "render_serial": 784,
+            "uploaded_revision": 1063,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          },
+          "sha256": "e7040e1f9e61f6364966d637ffdf958a14b876f08d8cc3a437ac17ee71ed3994",
+          "width": 1600
+        },
+        {
+          "file": "mr002-crystal-garden.png",
+          "height": 900,
+          "name": "mr002-crystal-garden",
+          "publication_witness": {
+            "native_revision": 2099,
+            "native_tick": 1035,
+            "render_serial": 1815,
+            "uploaded_revision": 2099,
+            "uploaded_world_generation": 6,
+            "world_generation": 6
+          },
+          "sha256": "a85e324d01fd92b56543c3ebf58fa2b9f1bbc9d603216f2674714364d2792f82",
+          "width": 1600
+        },
+        {
+          "file": "mr002-foam-foundry.png",
+          "height": 900,
+          "name": "mr002-foam-foundry",
+          "publication_witness": {
+            "native_revision": 3138,
+            "native_tick": 1038,
+            "render_serial": 2471,
+            "uploaded_revision": 3138,
+            "uploaded_world_generation": 7,
+            "world_generation": 7
+          },
+          "sha256": "7fc51f0d5d314ad04b0acd23878abc01aed27f24f014036f5d9d356baf7dd64b",
+          "width": 1600
+        },
+        {
+          "file": "mr002-boundary-atelier.png",
+          "height": 900,
+          "name": "mr002-boundary-atelier",
+          "publication_witness": {
+            "native_revision": 4182,
+            "native_tick": 1043,
+            "render_serial": 3097,
+            "uploaded_revision": 4182,
+            "uploaded_world_generation": 8,
+            "world_generation": 8
+          },
+          "sha256": "2ac73a535dcddd5ccbe27ddfaf359f718d6216aeda13fea7e49d168e7284aad0",
+          "width": 1600
+        },
+        {
+          "file": "mr002-nutrient-conservatory.png",
+          "height": 900,
+          "name": "mr002-nutrient-conservatory",
+          "publication_witness": {
+            "native_revision": 4373,
+            "native_tick": 1039,
+            "render_serial": 3235,
+            "uploaded_revision": 4373,
+            "uploaded_world_generation": 9,
+            "world_generation": 9
+          },
+          "sha256": "a9524dd8ac2207de2f394a75b916af5f5a7cbabfef2f3dc7141f93fdca015c6d",
+          "width": 1600
+        },
+        {
+          "file": "mr002-remembering-arbor.png",
+          "height": 900,
+          "name": "mr002-remembering-arbor",
+          "publication_witness": {
+            "native_revision": 5410,
+            "native_tick": 1036,
+            "render_serial": 3869,
+            "uploaded_revision": 5410,
+            "uploaded_world_generation": 10,
+            "world_generation": 10
+          },
+          "sha256": "ad6f6bc2c0ffdb34d5014a9a35ca83f274e72e2f4dd17843d0a243a8b6f71d92",
+          "width": 1600
+        }
+      ],
+      "godot": "4.7-stable (official)",
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "graphical": true,
+      "inherited_test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "member_prefix": "windows/renaissance/laboratory/",
+      "native_material_witnesses": [
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1040,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1040,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 486,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1035,
+          "material_id_counts": {
+            "after": {
+              "seeded": {
+                "counts": {
+                  "122": 13575,
+                  "161": 15465
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            },
+            "before": {
+              "seeded": {
+                "counts": {
+                  "122": 1,
+                  "161": 29039
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            }
+          },
+          "native_ticks": 1035,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 83,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1038,
+          "material_id_counts": {
+            "after": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 1455,
+                  "137": 0,
+                  "16": 7449,
+                  "163": 0
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            },
+            "before": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 0,
+                  "137": 0,
+                  "16": 8904,
+                  "163": 60
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            }
+          },
+          "native_ticks": 1038,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 77,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1043,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1043,
+          "ordinary_workbench": true,
+          "recipe_readback": {
+            "139,404": 140,
+            "160,419": 145,
+            "192,419": 164,
+            "193,419": 0,
+            "210,299": 164,
+            "366,299": 164
+          },
+          "rectangles": 40,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1039,
+          "material_id_counts": {
+            "after": {
+              "fed": {
+                "counts": {
+                  "139": 0,
+                  "140": 3,
+                  "150": 129,
+                  "154": 104,
+                  "155": 80,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 97,
+                  "154": 101,
+                  "155": 63,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            },
+            "before": {
+              "fed": {
+                "counts": {
+                  "139": 3,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            }
+          },
+          "native_ticks": 1039,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 46,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1036,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1036,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 38,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+      "os": "Windows",
+      "process": {
+        "exit_code": 0,
+        "log_sha256": "13e1b94e28e5aafbcf2fd8a015e1630756fd82dc79881b1a96de7b8716e004b7",
+        "status": "passed"
+      },
+      "ramcache_checks": 605,
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+      "status": "passed",
+      "test_sha256": "5b1c16ea10dc1c3117d8dade561dd2c50fda9fad02626ab26a722b144fcc615f"
+    },
+    {
+      "artifact_role": "windows_evidence",
+      "authored_transitions": [
+        {
+          "applied_request_serial": 3,
+          "native_tick": 0,
+          "previous_generation": 3,
+          "request_applied": true,
+          "request_serial": 3,
+          "scene": "laboratory-authored-reopen",
+          "world_generation": 4
+        },
+        {
+          "applied_request_serial": 4,
+          "native_tick": 0,
+          "previous_generation": 4,
+          "request_applied": true,
+          "request_serial": 4,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "applied_request_serial": 5,
+          "native_tick": 0,
+          "previous_generation": 5,
+          "request_applied": true,
+          "request_serial": 5,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "applied_request_serial": 6,
+          "native_tick": 0,
+          "previous_generation": 6,
+          "request_applied": true,
+          "request_serial": 6,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "applied_request_serial": 7,
+          "native_tick": 0,
+          "previous_generation": 7,
+          "request_applied": true,
+          "request_serial": 7,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "applied_request_serial": 8,
+          "native_tick": 0,
+          "previous_generation": 8,
+          "request_applied": true,
+          "request_serial": 8,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "applied_request_serial": 9,
+          "native_tick": 0,
+          "previous_generation": 9,
+          "request_applied": true,
+          "request_serial": 9,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "checks": 234,
+      "command": [
+        "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Renaissance Relocated fvuv3irx\\writable evaluation\\Godot_v4.7-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand Renaissance Relocated fvuv3irx\\writable evaluation\\source\\godot",
+        "--rendering-method",
+        "gl_compatibility",
+        "--max-fps",
+        "30",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--script",
+        "res://tests/material_renaissance_002_test.gd"
+      ],
+      "comparison_frames": [
+        {
+          "file": "mr002-capillary-orchard-before.png",
+          "height": 900,
+          "name": "mr002-capillary-orchard-before",
+          "publication_witness": {
+            "native_revision": 23,
+            "native_tick": 0,
+            "render_serial": 8,
+            "uploaded_revision": 23,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          },
+          "sha256": "02d9cdd01e5367abd5ee374f6a8bb351a2dc3feaa8d699fda4abbc114157a925",
+          "width": 1600
+        },
+        {
+          "file": "mr002-crystal-garden-before.png",
+          "height": 900,
+          "name": "mr002-crystal-garden-before",
+          "publication_witness": {
+            "native_revision": 1066,
+            "native_tick": 0,
+            "render_serial": 738,
+            "uploaded_revision": 1066,
+            "uploaded_world_generation": 6,
+            "world_generation": 6
+          },
+          "sha256": "f109d68582544bda701a70876275204d26cca1904217059c825fadab25300184",
+          "width": 1600
+        },
+        {
+          "file": "mr002-foam-foundry-before.png",
+          "height": 900,
+          "name": "mr002-foam-foundry-before",
+          "publication_witness": {
+            "native_revision": 2100,
+            "native_tick": 0,
+            "render_serial": 1761,
+            "uploaded_revision": 2100,
+            "uploaded_world_generation": 7,
+            "world_generation": 7
+          },
+          "sha256": "8045ae050a699bdb875ed8aa0dd7c97217fea3f9333fe27bd29ec52712bb950b",
+          "width": 1600
+        },
+        {
+          "file": "mr002-boundary-atelier-before.png",
+          "height": 900,
+          "name": "mr002-boundary-atelier-before",
+          "publication_witness": {
+            "native_revision": 3144,
+            "native_tick": 0,
+            "render_serial": 2430,
+            "uploaded_revision": 3144,
+            "uploaded_world_generation": 8,
+            "world_generation": 8
+          },
+          "sha256": "4ff61c9f2904662687a9068afefab734a66e069a977b89faf01197eb3c14246a",
+          "width": 1600
+        },
+        {
+          "file": "mr002-nutrient-conservatory-before.png",
+          "height": 900,
+          "name": "mr002-nutrient-conservatory-before",
+          "publication_witness": {
+            "native_revision": 4180,
+            "native_tick": 0,
+            "render_serial": 3051,
+            "uploaded_revision": 4180,
+            "uploaded_world_generation": 9,
+            "world_generation": 9
+          },
+          "sha256": "fbb1acb4773546799a07507dff8a3487ace0dfd093e92fa95f4ebb35f437d4c3",
+          "width": 1600
+        },
+        {
+          "file": "mr002-remembering-arbor-before.png",
+          "height": 900,
+          "name": "mr002-remembering-arbor-before",
+          "publication_witness": {
+            "native_revision": 4371,
+            "native_tick": 0,
+            "render_serial": 3185,
+            "uploaded_revision": 4371,
+            "uploaded_world_generation": 10,
+            "world_generation": 10
+          },
+          "sha256": "496b3d700e32f8f5d6f2d36af03c81aec408d7237621f6072a6dfaa9018dd115",
+          "width": 1600
+        }
+      ],
+      "display": "Windows",
+      "frames": [
+        {
+          "file": "mr002-capillary-orchard.png",
+          "height": 900,
+          "name": "mr002-capillary-orchard",
+          "publication_witness": {
+            "native_revision": 1065,
+            "native_tick": 1042,
+            "render_serial": 737,
+            "uploaded_revision": 1065,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          },
+          "sha256": "29d6a211728c2fe9af4009d84000262747a4efb38743b30eb89c76a15d41ec0b",
+          "width": 1600
+        },
+        {
+          "file": "mr002-crystal-garden.png",
+          "height": 900,
+          "name": "mr002-crystal-garden",
+          "publication_witness": {
+            "native_revision": 2099,
+            "native_tick": 1033,
+            "render_serial": 1760,
+            "uploaded_revision": 2099,
+            "uploaded_world_generation": 6,
+            "world_generation": 6
+          },
+          "sha256": "65a5661ef0f73e3b46253a72cccb3ede24a36beb917bcebad98ec7057dc9061d",
+          "width": 1600
+        },
+        {
+          "file": "mr002-foam-foundry.png",
+          "height": 900,
+          "name": "mr002-foam-foundry",
+          "publication_witness": {
+            "native_revision": 3143,
+            "native_tick": 1043,
+            "render_serial": 2429,
+            "uploaded_revision": 3143,
+            "uploaded_world_generation": 7,
+            "world_generation": 7
+          },
+          "sha256": "39da42c1a33444ab752e74d58eb73e933cba9bc543d74c6c89a28a15a53f1944",
+          "width": 1600
+        },
+        {
+          "file": "mr002-boundary-atelier.png",
+          "height": 900,
+          "name": "mr002-boundary-atelier",
+          "publication_witness": {
+            "native_revision": 4179,
+            "native_tick": 1035,
+            "render_serial": 3050,
+            "uploaded_revision": 4179,
+            "uploaded_world_generation": 8,
+            "world_generation": 8
+          },
+          "sha256": "976c548607706fbfa21537e5b8c69d6110ba02b77f4f8d03da700271f1dac873",
+          "width": 1600
+        },
+        {
+          "file": "mr002-nutrient-conservatory.png",
+          "height": 900,
+          "name": "mr002-nutrient-conservatory",
+          "publication_witness": {
+            "native_revision": 4370,
+            "native_tick": 1037,
+            "render_serial": 3184,
+            "uploaded_revision": 4370,
+            "uploaded_world_generation": 9,
+            "world_generation": 9
+          },
+          "sha256": "174967c03aac45fb4a4d0c5173448bbed451070f20bf12648b247d2be59dab04",
+          "width": 1600
+        },
+        {
+          "file": "mr002-remembering-arbor.png",
+          "height": 900,
+          "name": "mr002-remembering-arbor",
+          "publication_witness": {
+            "native_revision": 5406,
+            "native_tick": 1035,
+            "render_serial": 3825,
+            "uploaded_revision": 5406,
+            "uploaded_world_generation": 10,
+            "world_generation": 10
+          },
+          "sha256": "055d36afec7bd3ab4ed6a70d8d4e1d82f90a8b32cd2bfd92e40f4d20617bdf4f",
+          "width": 1600
+        }
+      ],
+      "godot": "4.7-stable (official)",
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "graphical": true,
+      "inherited_test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "member_prefix": "relocated-package/renaissance/laboratory/",
+      "native_material_witnesses": [
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1042,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1042,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 486,
+          "scene": "mr002-capillary-orchard",
+          "world_generation": 5
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1033,
+          "material_id_counts": {
+            "after": {
+              "seeded": {
+                "counts": {
+                  "122": 13535,
+                  "161": 15505
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            },
+            "before": {
+              "seeded": {
+                "counts": {
+                  "122": 1,
+                  "161": 29039
+                },
+                "region": [
+                  26,
+                  46,
+                  132,
+                  220
+                ]
+              },
+              "unseeded": {
+                "counts": {
+                  "122": 0,
+                  "161": 29040
+                },
+                "region": [
+                  354,
+                  46,
+                  132,
+                  220
+                ]
+              }
+            }
+          },
+          "native_ticks": 1033,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 83,
+          "scene": "mr002-crystal-garden",
+          "world_generation": 6
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1043,
+          "material_id_counts": {
+            "after": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 1455,
+                  "137": 0,
+                  "16": 7449,
+                  "163": 0
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            },
+            "before": {
+              "oil_bowl": {
+                "counts": {
+                  "135": 0,
+                  "136": 0,
+                  "137": 0,
+                  "16": 8904,
+                  "163": 60
+                },
+                "region": [
+                  26,
+                  278,
+                  216,
+                  204
+                ]
+              }
+            }
+          },
+          "native_ticks": 1043,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 77,
+          "scene": "mr002-foam-foundry",
+          "world_generation": 7
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1035,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1035,
+          "ordinary_workbench": true,
+          "recipe_readback": {
+            "139,404": 140,
+            "160,419": 145,
+            "192,419": 164,
+            "193,419": 0,
+            "210,299": 164,
+            "366,299": 164
+          },
+          "rectangles": 40,
+          "scene": "mr002-boundary-atelier",
+          "world_generation": 8
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1037,
+          "material_id_counts": {
+            "after": {
+              "fed": {
+                "counts": {
+                  "139": 0,
+                  "140": 3,
+                  "150": 129,
+                  "154": 104,
+                  "155": 80,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 97,
+                  "154": 101,
+                  "155": 63,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            },
+            "before": {
+              "fed": {
+                "counts": {
+                  "139": 3,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  10,
+                  492,
+                  277
+                ]
+              },
+              "unfed": {
+                "counts": {
+                  "139": 0,
+                  "140": 0,
+                  "150": 1,
+                  "154": 1,
+                  "155": 1,
+                  "166": 156
+                },
+                "region": [
+                  10,
+                  289,
+                  492,
+                  213
+                ]
+              }
+            }
+          },
+          "native_ticks": 1037,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 46,
+          "scene": "mr002-nutrient-conservatory",
+          "world_generation": 9
+        },
+        {
+          "extent": [
+            512,
+            512
+          ],
+          "first_tick": 0,
+          "last_tick": 1035,
+          "material_id_counts": {
+            "after": {},
+            "before": {}
+          },
+          "native_ticks": 1035,
+          "ordinary_workbench": true,
+          "recipe_readback": {},
+          "rectangles": 38,
+          "scene": "mr002-remembering-arbor",
+          "world_generation": 10
+        }
+      ],
+      "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+      "os": "Windows",
+      "process": {
+        "exit_code": 0,
+        "log_sha256": "88f628f66708b31d5bc385ad0a2f7db143dccb0d3af8d07869129effd59132c0",
+        "status": "passed"
+      },
+      "ramcache_checks": 605,
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+      "status": "passed",
+      "test_sha256": "5b1c16ea10dc1c3117d8dade561dd2c50fda9fad02626ab26a722b144fcc615f"
+    }
+  ],
+  "runtime_publication": false,
+  "schema": "cybersand.material-renaissance-002.hosted-guard-replay",
+  "scope": "Pure Python guard tests and read-only replay of original receipts, PNGs and state capsule inventories. The original candidate/source identities remain 76d. A separate audit worktree overlays only two verifier files. No compiler, native binary, Godot, simulation or benchmark is executed.",
+  "status": "PASS_ORIGINAL_RECEIPTS_WITH_HARDENED_GUARDS"
+}

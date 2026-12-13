@@ -1,0 +1,22 @@
+{
+  "source_commit": "b561ab15724d260becf46cb91cc21abf8a8040a7",
+  "native_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+  "case": "effects",
+  "pass": true,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_reaction_effects.NativeReactionEffectsTests"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 458.9502960459995,
+      "log_sha256": "ab5d9d655063f4f53a10c57a2a2007d6b6bb643c6b01067d3f59824c854b0f30"
+    }
+  ],
+  "scope": "Original test predicates and compiler settings remain unchanged. This targeted run does not replace the complete hosted documentation gate."
+}

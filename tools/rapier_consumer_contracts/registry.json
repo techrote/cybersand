@@ -1,0 +1,119 @@
+{
+  "schema": "cybersand.rapier-consumer-contracts.registry.v1",
+  "production_base": "8f1ffb77d05aeddfd006a948cf1e08eeafdc1e2d",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "scope": "Complete bounded research registry. Apparatus passes preserve explicit unsupported boundaries and do not admit full ObjectShard or vehicle consumers.",
+  "cases": [
+    {
+      "id": "segmented-owner-ledger",
+      "script": "qualification/consumer_contracts/test_segmented_owned_session.gd",
+      "marker": "RAPIER_SEGMENT_CONSUMER_EXPERIMENT",
+      "arguments": [],
+      "timeout_seconds": 300,
+      "expected": {"checks": 6483, "actual_native_operations": 0, "native_ack_scope": "synthetic host attestations only", "consumer_admission": "HOLD"},
+      "array_lengths": {},
+      "classification": "BOUNDED_MECHANICAL_SEGMENTS; NATIVE_ACKNOWLEDGEMENTS_SYNTHETIC; HOLD"
+    },
+    {
+      "id": "objectshard-roster-boundary",
+      "script": "tests/test_rapier_consumer_boundary.gd",
+      "marker": "OBJECTSHARD_RAPIER_SCOUT_PROBE",
+      "arguments": [],
+      "timeout_seconds": 120,
+      "expected": {"assertions": 10, "classification": "EXPECTED_GAP_REPRODUCED"},
+      "array_lengths": {},
+      "classification": "EXPECTED_GAP_REPRODUCED; DYNAMIC_NATIVE_COHORT_ADMISSION_UNSUPPORTED"
+    },
+    {
+      "id": "mass-query-frontier",
+      "script": "qualification/consumer_contracts/test_supported_consumer_frontiers.gd",
+      "marker": "RAPIER_SUPPORTED_CONSUMER_FRONTIERS",
+      "arguments": [],
+      "timeout_seconds": 120,
+      "expected": {"checks": 42, "actual_native_operations": 0},
+      "array_lengths": {},
+      "classification": "EXISTING_WHOLE_ASSEMBLY_REPLACEMENT_AND_BACKEND_QUERY_BOUNDARY"
+    },
+    {
+      "id": "native-command-order",
+      "script": "qualification/consumer_contracts/test_native_command_ordering.gd",
+      "marker": "RAPIER_NATIVE_COMMAND_ORDERING",
+      "arguments": [],
+      "timeout_seconds": 180,
+      "expected": {"checks": 28, "consumer_admission": "HOLD"},
+      "array_lengths": {},
+      "classification": "ACTUAL_EXISTING_NATIVE_EFFECT_THEN_COMMAND_THEN_NATIVE_TICK_ORDER"
+    },
+    {
+      "id": "bounded-rotary-actuation",
+      "script": "qualification/consumer_contracts/test_rotary_actuator_plan.gd",
+      "marker": "RAPIER_ROTARY_ACTUATOR_PLAN",
+      "arguments": [],
+      "timeout_seconds": 300,
+      "expected": {"checks": 17030, "actual_native_operations": 0, "consumer_admission": "HOLD"},
+      "array_lengths": {},
+      "classification": "BOUNDED_FREE_PAIR_OR_STATIC_REACTION; CONSTRAINED_ACTUATION_UNSUPPORTED"
+    },
+    {
+      "id": "native-material-replacement-owned",
+      "script": "tests/test_rapier_native_replacement.gd",
+      "marker": "RAPIER_NATIVE_REPLACEMENT",
+      "arguments": ["--rapier-production-owned"],
+      "timeout_seconds": 180,
+      "expected": {"checks": 698, "owned": true},
+      "array_lengths": {},
+      "classification": "EXISTING_NATIVE_WORLD_AND_WHOLE_ASSEMBLY_REPLACEMENT"
+    },
+    {
+      "id": "native-property-frontier",
+      "script": "tests/test_rapier_native_property_frontier.gd",
+      "marker": "RAPIER_NATIVE_PROPERTY_FRONTIER",
+      "arguments": [],
+      "timeout_seconds": 180,
+      "expected": {"checks": 581},
+      "array_lengths": {"records": 36},
+      "classification": "ACTUAL_NATIVE_PACKET_PROPERTY_FRONTIER_REFUSALS"
+    },
+    {
+      "id": "existing-joint-reconstruction",
+      "script": "tests/test_rapier_semantic_reconstruction.gd",
+      "marker": "RAPIER_SEMANTIC_RECONSTRUCTION_TEST",
+      "arguments": [],
+      "timeout_seconds": 300,
+      "expected": {"assertions": 2356},
+      "array_lengths": {},
+      "classification": "EXISTING_PASSIVE_ASSEMBLY_RECONSTRUCTION"
+    },
+    {
+      "id": "structural-replacement",
+      "script": "tests/test_rapier_structural_transactions.gd",
+      "marker": "RAPIER_STRUCTURAL_TRANSACTIONS",
+      "arguments": [],
+      "timeout_seconds": 180,
+      "expected": {"assertions": 93},
+      "array_lengths": {},
+      "classification": "EXISTING_TRANSACTIONAL_WHOLE_ASSEMBLY_REPLACEMENT"
+    },
+    {
+      "id": "vehicle-wrench-planner",
+      "script": "tests/test_rapier_vehicle_command_plan.gd",
+      "marker": "VEHICLE_PHYSICS_SCOUT",
+      "arguments": [],
+      "timeout_seconds": 120,
+      "expected": {"checks": 55},
+      "array_lengths": {},
+      "classification": "REPRESENTATIVE_ACTUAL_APPLICATION_POINT_WRENCHES; FULL_VEHICLES_UNQUALIFIED"
+    },
+    {
+      "id": "rotary-cap-differential",
+      "script": "qualification/consumer_contracts/probe_rotary_impulse_precision.gd",
+      "marker": "RAPIER_ROTARY_IMPULSE_PRECISION",
+      "arguments": [],
+      "timeout_seconds": 180,
+      "expected": {"scope": "differential observed values only; not numerical acceptance"},
+      "array_lengths": {"rows": 40},
+      "classification": "ACTUAL_RAW_OWNED_MEASUREMENT_CONTROL; NOT_INDEPENDENT_NUMERICAL_ACCEPTANCE"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+name: Cumulative native-material seam qualification
+on:
+  push:
+    branches: [preflight/cumulative-production-convergence-completion-002]
+    paths:
+      - 'native/**'
+      - 'Makefile'
+      - '.github/workflows/cumulative-native-material-003.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cumulative-native-material-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  literal-native-material:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Compile combined engine and independent literal witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/cumulative-native-material/{obj,bin,evidence}
+          root=build/cumulative-native-material
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} > "$root/evidence/source.txt"
+          g++-13 --version > "$root/evidence/compiler.txt"
+          flags=(-std=c++20 -O2 -g -pthread -Inative/include
+            -DCYBERSAND_EPOCH_CLEAR_VERIFY -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE
+            -DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES -DCYBERSAND_VERIFY_RESIDENT_ORDER
+            -DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE
+            -DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE -DCYBERSAND_BOTANICAL_NOOP_CENSUS
+            -DCYBERSAND_NATIVE_WORK_PROFILE -DCYBERSAND_PHYSICAL_HASH_ORACLE)
+          printf '%s\n' "${flags[@]}" > "$root/evidence/compile-flags.txt"
+          for src in world material_rules scheduler_geometry settled_world_discovery; do
+            g++-13 "${flags[@]}" -c "native/src/$src.cpp" -o "$root/obj/$src.o" 2>&1 | tee "$root/evidence/build-$src.log"
+          done
+          for name in test_cumulative_native_material test_epoch_clear_certificate test_epoch_wrap test_botanical_cache_mutations test_botanical_cache_residency test_native_work_profile; do
+            g++-13 "${flags[@]}" "native/tests/$name.cpp" "$root"/obj/*.o -o "$root/bin/$name" 2>&1 | tee "$root/evidence/build-$name.log"
+          done
+      - name: Execute mixed World, donor certificates and epoch parity controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=build/cumulative-native-material
+          failed=0
+          run_case() {
+            local label="$1"; shift
+            local code=0
+            printf '%q ' "$@" > "$root/evidence/$label.command"
+            printf '\n' >> "$root/evidence/$label.command"
+            timeout 1200 "$@" > "$root/evidence/$label.log" 2>&1 || code=$?
+            printf '%s\t%s\n' "$label" "$code" >> "$root/evidence/results.tsv"
+            if [ "$code" -ne 0 ]; then failed=1; fi
+            tail -n 3 "$root/evidence/$label.log"
+          }
+          for name in test_cumulative_native_material test_epoch_clear_certificate test_botanical_cache_mutations test_botanical_cache_residency test_native_work_profile; do
+            run_case "$name" "$root/bin/$name"
+          done
+          for mode in dense sparse small none; do
+            for workers in 1 4 12; do
+              run_case "epoch-$mode-$workers" "$root/bin/test_epoch_wrap" 800 "$workers" "$mode"
+            done
+            for workers in 4 12; do
+              code=0
+              cmp "$root/evidence/epoch-$mode-1.log" "$root/evidence/epoch-$mode-$workers.log" || code=$?
+              printf 'epoch-parity-%s-%s\t%s\n' "$mode" "$workers" "$code" >> "$root/evidence/results.tsv"
+              if [ "$code" -ne 0 ]; then failed=1; fi
+            done
+          done
+          cat "$root/evidence/results.tsv"
+          test "$failed" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-native-material-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-native-material/evidence/
+          if-no-files-found: error
+          retention-days: 90

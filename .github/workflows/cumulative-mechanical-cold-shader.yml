@@ -1,0 +1,46 @@
+name: Cumulative matched Windows cold shader diagnosis
+on:
+  push:
+    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
+    paths:
+      - '.github/workflows/cumulative-mechanical-cold-shader.yml'
+      - 'tools/cumulative_mechanical/diagnose_shader_startup.py'
+      - 'godot/shaders/material_palette.gdshader'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  cold-primary-route:
+    runs-on: windows-2022
+    # Six independent unchanged 600-second children: four launches and two
+    # complete-finish frame probes (60 minutes), plus 15 for setup/readback/artifacts.
+    # The application 60-second graphical predicate remains unchanged.
+    timeout-minutes: 75
+    steps:
+      - name: Admit existing repository path lengths
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cumulative-mechanical-windows-evaluator-47257961362-1
+          run-id: 47257961362
+          github-token: ${{ github.token }}
+          path: build/original-archive
+      - name: Compare actual cold primary launches with one declared shader change
+        run: python tools/cumulative_mechanical/diagnose_shader_startup.py --download build/original-archive --output build/cold-shader-diagnosis
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-cold-shader-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cold-shader-diagnosis/evidence/
+          if-no-files-found: error
+          retention-days: 90

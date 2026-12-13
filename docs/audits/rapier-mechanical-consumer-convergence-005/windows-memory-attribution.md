@@ -1,0 +1,27 @@
+# Windows interval process-memory attribution correction
+
+The first hosted candidate (`5ae644a9396bd2d9f9ed754429fde3cd56db4996`, run `47216745428`) sampled the PID returned by launching the official Godot console executable. That executable is a launcher for the actual GUI engine process, including during headless work. Its small PSAPI counters are **launcher-only observations**. They do not qualify actual engine resident memory or private commit. Original records remain unchanged; actual engine memory for that first campaign is unavailable.
+
+The original six sampler tests correctly checked Windows counter width and handle closure, but did not establish that an interval campaign was sampling the engine. This is a measurement attribution defect, separate from the retained physical results and adverse owned/legacy throughput comparisons.
+
+## Corrected boundary
+
+The Windows fixture now writes its actual `OS.get_process_id()` and `OS.get_executable_path()` before fixture setup and before measured physics intervals. The external sampler refuses to use the launcher PID as an engine identity. It verifies the reported PID's direct parent against the launched console process, reads the actual executable path from the OS, and matches that path to the independently pinned official GUI executable. Both console and GUI hashes come from the existing official reference in `third_party/workbench-godot.lock.json`. It also verifies that the child creation time does not predate the launcher.
+
+A successfully authenticated child handle remains open during the bounded process turn. It is used for subsequent memory queries and closed in a `finally` path. This prevents PID reuse from changing the sampled process. Process enumeration occurs only during initial attribution; file hashing occurs before the campaign. Neither occurs in the engine's physics loop. Linux sampling is unchanged.
+
+Missing, incomplete, stale, unrelated or wrong-executable identity records yield explicitly unavailable memory, never substituted launcher counters. The row records the launcher PID, engine PID, observed parent, actual path, pinned hash and creation time. API failure and process completion can still prevent a sample, particularly in a short diagnostic process; those cases remain explicit.
+
+## Counter meanings and qualification
+
+`peak_working_set_bytes` and `peak_private_commit_bytes` are OS peak counters for the authenticated engine. `working_set_sample_max_bytes` and `private_commit_sample_max_bytes` are maxima of successful samples. Private commit is not private resident memory. No aggregate total is inferred from separate process peaks.
+
+Existing wide-counter, failed-query and handle-retirement controls remain. New controls reject the wrapper itself, unrelated processes, wrong actual image paths, earlier process lifetimes, duplicate/bad identity records and changed pinned executables. Actual Windows tests exercise a real child, repeated process/snapshot-handle closure, and the official console launcher with a required authenticated GUI child. Local Linux execution passes 13 tests and explicitly skips three Windows execution tests; it is not Windows qualification. The corrective candidate must run all 16 tests and its actual interval campaign on Windows before engine-memory results are admitted. Numerical thresholds, workload populations and physical oracles are unchanged.
+
+## First Windows execution and retained corrective obligation
+
+Source `321bb67ccd34d50890b34f2302e6aeb1f5d244e3`, run `47223886001`, Windows job `144672951295` executed all 16 tests: 15 passed and the miniature official-wrapper fixture failed after 10.588 seconds because its engine identity receipt was never observed. The 100-cycle actual Python-child ancestry/handle test passed. The failed fixture asserted before exposing its collected child output; those diagnostics were consequently lost. This evidence does not establish whether the missing receipt was caused by startup timing or by that fixture's environment-based configuration. The original failure is retained.
+
+Separately, every one of the 275 original Windows population, numerical and control processes retained an authenticated GUI-child proof and actual memory samples. All used the pinned official GUI SHA-256, an engine PID distinct from the launcher, an observed direct parent equal to that launcher, and the source-bound receipt emitted through the production command-line configuration. The maximum actual engine working-set peak was 173,887,488 bytes and maximum private-commit peak was 127,729,664 bytes. These are original candidate002 process maxima, not aggregate resident memory or an acceptance of the failed complete gate.
+
+The miniature fixture now uses the same command-line configuration transport. It explicitly diagnoses missing configuration or receipt-write failure, keeps its project/configuration, stdout, stderr, PID receipt and process outcome in the existing uploaded campaign evidence, and finishes diagnostic collection before its assertions. A separately bounded 30-second cold-start handshake and 45-second fixture lifetime do not enter any physics measurement. The live-wrapper refusal, exact GUI identity, positive memory sample, natural completion and existing handle-lifetime checks remain mandatory. No production sampler, physics oracle, population or throughput threshold changes. The successor still requires all 16 actual Windows tests to pass; this Linux edit and its diagnostic checks do not establish that outcome.

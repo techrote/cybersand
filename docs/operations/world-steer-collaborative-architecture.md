@@ -2,9 +2,9 @@
 title: Collaborative architectural construction owner walkthrough
 status: Current
 document-kind: guide
-scope: WORLD-STEER-COLLABORATIVE-ARCHITECTURE-M6-M7-001 native controls and physical owner review
+scope: Collaborative Architecture native controls, WORKFLOW-003 progressive disclosure and physical owner review
 canonical-for: [collaborative-architecture-owner-workflow]
-last-reviewed: 2026-11-25
+last-reviewed: 2026-12-01
 related-documents: [world-steer-architecture.md, ../systems/native-curated-parts.md, ../systems/native-detail-jobs.md]
 ---
 
@@ -26,23 +26,38 @@ and recorded actor trials also remain separate from physical owner acceptance.
 
 Launch the complete evaluator through **Open Workbench.cmd**. Keep its Godot,
 native extension, Rapier and project files together. In Shared Workbench, pause
-the World and open **Architecture…**.
+the World and open **Architecture…**. The routine opening is empty: it does not
+admit an unrelated example plan. Choose a part in Modules, describe an intent,
+or explicitly enable Advanced tools and Load example. This presentation choice
+keeps the proposal status tied to work you actually selected.
 
-### Open an already constructed flagship
+### Optional flagship starts from a separate Architecture bundle
 
-The supplied starts are ordinary authored documents. **Load start** reads named
+The focused WORKFLOW-003 evaluator does **not** include the historical flagship
+start files below or an `architecture-evidence` directory. This optional
+reference applies only when you separately have a full Architecture evidence
+bundle with those files and its own qualified source/decision packet. It is not
+part of the first-use route for this focused evaluator.
+
+Those recorded starts are ordinary authored documents. **Load start** reads named
 documents from the Workbench user folder; it is not a file browser and does not
 search the evaluator's evidence directory automatically.
 
-After the first launch, close the application. On Windows, open this folder in
-Explorer (create its final `workbench` directory if necessary):
+After the first launch, close the application. The WORKFLOW-003 launcher uses a
+package-local profile. When deliberately loading a separately obtained start
+into this focused evaluator, open the following folder under the extracted
+evaluator directory (create its final `workbench` directory if necessary):
 
 ```text
-%APPDATA%\Godot\app_userdata\Cyber Sand Reference Sandbox\workbench
+profile\Godot\app_userdata\Cyber Sand Reference Sandbox\workbench
 ```
 
-Copy one source file from the evaluator's
-`architecture-evidence\collaborative\flagships` folder into that user folder,
+A normal Godot launch without this package's profile override instead uses
+`%APPDATA%\Godot\app_userdata\Cyber Sand Reference Sandbox\workbench`.
+For another evaluator, follow that bundle's documented profile location.
+
+Copy one source file from the **separate full Architecture bundle's**
+`architecture-evidence\collaborative\flagships` folder into the chosen user folder,
 using the destination name below. Keep the source file unchanged. If a
 destination already contains your own work, use another valid name instead of
 overwriting it.
@@ -61,6 +76,33 @@ These flagship starts contain no actor. Add an accepted actor through ordinary
 Workbench controls when you want to try movement, or edit the structure first.
 The separate recorded gameplay starts retain an external-policy controller and
 need an explicit owner control choice before manual play.
+
+## Choose how much guidance to show
+
+The Workflow selector changes presentation while retaining the same native
+construction checks and a separate approval for every stage:
+
+| Mode | Default presentation |
+| --- | --- |
+| Rapid prototype | Persistent next action and concise current-stage summary; open stage details to inspect the full list |
+| Guided | Complete ordered stage list, proposal parts and preview, with optional detailed stage editing |
+| Structured collaborative | Stage intent, exact region and revision controls open alongside the ordered stage list |
+| Advanced | Detailed stage controls plus session/library tools, examples, References and Detail jobs |
+
+The persistent strip states what has happened and offers the next useful action.
+**Inspect + zero-write preview** reads native materials and predicts a result.
+**Approve this native stage** separately authorizes construction. When its exact
+readback is verified, the strip offers **Inspect next stage**. A completed recipe
+offers **Inspect installed parts for continuation**; ordinary one-part proposals
+retain **Choose next part**. A partial result directs you to its retained native prefix and recovery.
+The **Undo native edit**, **Redo native edit** and **Stop / cancel** controls stay
+at the top in every mode. Changing modes grants no additional region, material,
+model or construction authority; none runs an automatic paid model loop.
+
+**Advanced tools** reveals session/library import and save, large examples,
+References and Detail jobs. The Modules page separately expands **Module details,
+palette, repetition and harvesting**. Common placement and connector controls
+remain available without these specialist sections.
 
 The Construction tab separates three kinds of evidence:
 
@@ -104,21 +146,26 @@ actual native edits. Architecture Stop cancels its proposal; ordinary Art Hide
 continues to hide the panel without cancelling an active request. Physical,
 creative and complete Windows evaluation remain outstanding for this candidate.
 
-## Obtain the forty-part kit
+## Obtain the original kit and connected additions
 
-In Modules choose **Add curated templates**. This adds forty distinct part
-templates, preserving existing modules with the same identifiers. The inspector
+In Modules choose **Add curated templates**. This adds the forty original source
+parts plus **Pier-bearing cable gallery** and **Twin-bearing lattice span**,
+preserving existing modules with the same identifiers. The original forty
+recipes and the original asymmetric gallery remain unchanged. The inspector
 labels these **UNEXECUTED TEMPLATE** because their material geometry comes from
 the bounded code-authored recipes. This action performs no native World writes
 and does not pretend to harvest a completed construction.
 
-For native evidence from the packaged qualification, use **Import library…** and
-choose `architecture-evidence\collaborative\catalogue\curated-library-v2.json`
-inside the extracted evaluator. Imported content retains its
-exact module hashes and historical provenance. Its current-session observation
-flags start false. An exact identity placement and complete native readback can
-establish new observation for that content. A palette, mirror, overlap or changed
-empty space must not be mistaken for an exact replay of the original manifest.
+An optional import is available only when you separately obtained a full
+Architecture evidence bundle. Use **Import library…** with that bundle's
+`architecture-evidence\collaborative\catalogue\curated-library-v2.json` and consult
+its own qualified source and decision packet. This file is **not included** in
+the focused WORKFLOW-003 evaluator; **Add curated templates** is the included
+first-use route. Imported content retains its exact module hashes and historical
+provenance. Its current-session observation flags start false. An exact identity
+placement and complete native readback can establish new observation for that
+content. A palette, mirror, overlap or changed empty space must not be mistaken
+for an exact replay of the original manifest.
 
 **Build 8 starter parts** remains available and really constructs the original
 eight parts in private native Batch Worlds before harvesting their readbacks.
@@ -135,7 +182,8 @@ templates. **Save modules**, **Import module…**, **Export module…** and
 
 ## Declare meaningful local semantics
 
-Select a module and choose **Edit module semantics…**. The form exposes anchor,
+Select a module, expand **Module details, palette, repetition and harvesting**,
+then choose **Edit module semantics…**. The form exposes anchor,
 allowed grid transforms, material roles, connectors, clearances, protected
 regions, fixed geometry and variable geometry. Geometry, provenance and original
 recipe remain immutable through this editor.
@@ -163,17 +211,35 @@ regions and attachment faces remain protected.
 A compact native connection exercise uses **Stepped bearing foundation** and
 **Tapered monumental pier** on an Empty 512 × 512 World:
 
-The Modules tab scrolls vertically. Native target and snap-candidate controls
-are below the placement and palette controls; scroll down to reach them in a
-small window.
+In Modules, **Add curated templates** sits beside the library browser. Search
+for the part, set **Allowed World region** and **Destination (World cells)**,
+then use the adjacent **Propose placement** button. The visible footprint states
+whether the whole repeated bounding extent fits. A disabled placement button
+explains the out-of-region condition in that summary.
+
+**Choose destination on an inspected canvas** is optional. Select **Inspect
+placement region**, then click the displayed native snapshot to set the
+World-cell destination. This changes coordinates only. A stale inspection or
+changed region refuses picking until reinspected. It does not enlarge the allowed
+region or write native cells. **Use selected stage region** copies the selected
+stage's existing bounds into the placement fields without granting approval.
+
+Expand **Connect to an installed part** for connector inspection and bounded
+pose search. The selected source and native target, matching declared tags,
+contact length, candidate footprint and declared clearances are stated beside
+the controls. A tag match is guidance; only the existing native stage compiler
+admits the complete connection and actual readback verifies its installation.
 
 1. In Modules set the authorized region to X128, Y128, W256, H256. Select the
    foundation, choose identity transform, one column and one row, and destination
    X200, Y250. Choose **Propose placement**.
-2. In Construction choose **Inspect + zero-write preview**. Inspect the source,
-   projection, native checks and refusal conditions. Choose **Approve stage**
-   and wait for actual **completed** status and its retained native result.
-3. Return to Modules and select the pier's `foot` connector. Set the preferred
+2. Proposing opens Construction and the persistent strip offers **Inspect +
+   zero-write preview**. Inspect the source, projection, native checks and refusal
+   conditions. Choose **Approve this native stage** and wait for **Native result
+   verified** and the retained native result. **Approve stage** remains available
+   in the Construction action row with the same one-stage meaning.
+3. Choose **Choose next part**, select the pier, expand **Connect to an installed
+   part**, and choose its `foot` connector. Set the preferred
    destination to X212, Y186. Choose **Inspect native target connectors**, then
    select the completed foundation's `bearing` contact.
 4. Choose **Find bounded snap poses**. The identity proposal at X212, Y186 joins
@@ -181,6 +247,21 @@ small window.
    Searching poses has performed no writes.
 5. Choose **Propose selected snapped placement**, inspect its fresh native
    zero-write preview and explicitly approve. Inspect the final native result.
+
+The retained 29-November WORKFLOW-003 specimen places **Asymmetric cable gallery**
+at X176/Y154 above the pier. Its lower deck and the pier head share 24 pairs of
+face-adjacent native Hard wall cells. That original gallery still has no
+`bearing-24` connector: a `deck-4` to `bearing-24` snap is correctly refused. The
+ordinary adjacent placement is explicitly a material connection, not an invented
+connector binding or a structural-support certificate. Preview and approval are
+still separate. Undo restores the foundation/pier plane; Redo restores the exact
+three-part result.
+
+Status updates preserve the selected stage and deliberately inspected result
+view. The Native result pane labels retained actual readback; after Undo it
+remains historical evidence, and later construction requires fresh inspection.
+Do not refresh a completed stage merely to continue: choose a new part or the
+next stage from the persistent strip.
 
 Only contacts retained from completed placements in the current session become
 native targets. Importing a connector declaration does not create a target.
@@ -195,9 +276,118 @@ rows/columns and compatible palettes. Empty module cells are transparent during
 placement; a clearance is a separate constraint. An unsupported overwrite or
 out-of-region operation refuses before approval.
 
+## Build a connected multipart recipe
+
+**Multipart recipes**, beside the library actions, opens an optional section in
+the existing Modules workspace. It is not a separate wizard or a construction
+engine. Start with a paused **New blank** 512 × 512 World and **Add curated
+templates**. For recipes, Destination is the western foundation's top-left
+anchor; the normal single-part transform, palette and repetition controls do not
+alter the reviewed recipe.
+
+For a first trial with the default X16/Y16/W128/H128 region, open **Multipart
+recipes** and choose **Fit anchor inside selected region**. This moves only the
+foundation anchor, keeping the selected bounds unchanged. It places the complete
+three-stage recipe inside that region. The shortcut opens the recipe controls
+in view at ordinary window sizes. If the library is empty, the same section
+offers **Add curated templates**.
+
+The five-stage crossing needs at least 144 × 120 cells. When the selected region
+is too small, the section explains the required dimensions and offers a separate,
+explicit **Set region to W… × H…** action. That button changes the displayed
+region controls and fits the anchor; it is not construction authorization.
+You can instead edit the allowed region yourself or choose the smaller recipe.
+Opening, selecting or fitting a recipe never enlarges its allowed region
+automatically.
+
+Choose **Pier and bearing gallery · 3 stages**. The declared arrangement shows
+the complete composition and its finite stage/cell bounds. It combines the
+original foundation and tapered pier with the new gallery's visible underside
+bearing pad. This image checks the parts' declared contacts and internal
+clearances on an empty drawing plane. It is **not** an inspection of your World,
+a native execution preview, or a construction grant.
+
+Choose **Propose assembly stages**. In Construction, inspect and approve the
+foundation, then follow **Inspect next stage** and separately preview/approve the
+pier and gallery. On an unchanged blank region, the source geometry contains
+624, 928 and 934 occupied cells respectively. Native receipts determine the actual
+changed counts. The pier's foot and the gallery's underside each require a
+complete 24-cell native bearing contact; this route needs no ordinary adjacent
+placement fallback. It still establishes static material/contact geometry, not
+physical stability or actor access.
+
+For a separate **Twin-pier crossing · 5 stages** trial, save the first
+construction and choose another clear region or a new paused blank World.
+Select the five-stage recipe, then fit its anchor; explicitly resize the selected
+region if its displayed dimensions are too small. Proposing a different recipe
+never removes the earlier assembly. This recipe places two foundations 96 cells
+apart, then two tapered piers, and finally the lattice span. Both separate underside bearings are required. A single pier
+cannot satisfy the second bearing. The ordered stages pin each module's exact
+content hash, explicit instance/connector bindings and the earlier stage
+dependencies. Their source occupancies are 624, 624, 928, 928 and 1,877 cells.
+The complete declared footprint is 144 × 120 cells.
+
+For the **exact regression specimen coordinates**, use a separate empty World,
+set **Allowed World region** to X128/Y128/W256/H256 and **Destination** to
+X200/Y250, and propose the chosen recipe without moving that anchor afterward.
+Both recipes fit those bounds. The optional gallery-continuation coordinates
+below refer specifically to the five-stage specimen at that anchor; the quick
+default-fit route produces different positions.
+
+Every stage still reads the actual source, verifies completed dependencies,
+presents its own zero-write preview, and requires explicit native approval.
+Changed or undone predecessor material refuses continuation. **Stop / cancel**
+retains any already completed stages and acknowledged native prefix; it never
+promises whole-assembly rollback. **Undo native edit** undoes the latest ordinary
+native edit. **Redo native edit** restores that edit. Earlier stage results remain labelled
+as retained evidence after history changes. Use **Inspect installed parts for
+continuation** to recheck actual contacts; history does not restore old stage
+approvals or mark dependencies complete again. Save the authored World
+through ordinary **Save start**, separately from recipe/session history.
+
+## Find a compatible next part
+
+After native construction, **Continue from native part** inspects the selected
+allowed region and opens the connector section. It proposes a recent available
+upward-facing contact when one exists, otherwise another available contact.
+Choose a different inspected native target when you want to extend another face.
+Fresh reinspection preserves that target when it remains available; a consumed
+face is not repeatedly suggested as the next free connection.
+
+**Find compatible library parts** runs the existing finite snap solver against
+that copied native material. The list shows the source part and connector,
+target, pose and exact proposed contact length. These are **unapproved fitting
+suggestions**. A maximum of 64 modules, 32 connector searches, eight matches and
+262,144 decoded scan cells bounds each search. A reported limit is not evidence
+that no other solution exists. If no part fits, **Review allowed region** brings
+the unchanged X/Y/W/H controls into view. A tightly fitted complete recipe may
+need a deliberately larger region for an additional part; any new bounds need
+fresh native inspection. Actual native permissions and protected regions remain
+checked by the subsequent native stage preview and approval.
+
+**Review selected library match** recaptures the actual native region and checks
+the suggestion’s pinned material identity, then fills the ordinary source/target/pose controls;
+it neither admits a new construction plan nor writes cells. Review those
+details, choose **Propose selected snapped placement**, then inspect the native
+zero-write preview and explicitly approve it. A changed World, inspection
+region, module manifest or target requires fresh inspection/search. The earlier
+construction proposal remains available if a stale suggestion is refused.
+Fresh search restores the previously selected match when the same part, face and
+pose still fit. This preserves navigation only; it retains no construction grant.
+
+For an additional connected gallery after the **exact-coordinate five-stage
+specimen** above, explicitly select region X64/Y64/W384/H384, use preferred
+Destination X332/Y150, and inspect
+the span's eastern `deck-4` face. The original **Asymmetric cable gallery** can
+join through its western deck connector at that position. This is a separate
+four-cell deck binding, not a claim that its original underside gained a
+`bearing-24` connector. For an assembly placed through default fitting, inspect
+its actual coordinates and use the fresh target/pose list instead of copying
+these specimen coordinates. The allowed region is never enlarged automatically.
+
 ## Shape bounded detail deliberately
 
-Open **Detail jobs**. The eight executors are mounted ribs, surface trim, anchored
+Enable **Advanced tools**, then open **Detail jobs**. The eight executors are mounted ribs, surface trim, anchored
 service clutter, framed service panels, mechanical infill, short service routes,
 door/window frames and noncritical edge wear. Every executor has code-owned typed
 parameters. There is no arbitrary code or model response execution field.
@@ -257,8 +447,9 @@ actual partial prefix and receipts. It never relabels queued operations as built
 
 **Save decision history…** and **Open decision history…** retain and reopen the
 discussion and task decisions. Reopened history is explicitly historical and
-cannot resume queued writes automatically. The separate Art successor remains
-an integration gate; offline proposals establish no language-model quality.
+cannot resume queued writes automatically. The integrated Art proposal route
+above still requires reviewed context and explicit one-shot external disclosure;
+these offline planning decisions establish no language-model quality.
 The task overview also shows the number of retained prior campaign histories.
 Starting an explicit recovery plan preserves bounded prior decisions and exact
 partial receipts; it does not promote those historical decisions into current
@@ -325,14 +516,21 @@ Use an Empty World of at least 512 × 512 and add the curated templates or impor
 
 The first access-gallery proposal deliberately intersects a protected passage and should refuse. Select that leaf and choose **Propose clear access gallery** to review the finite repair. The optional screen may be explicitly skipped. To exercise Stop, start the cladding trial and stop it while it is running. Wait for its acknowledged native terminal. **Propose recovery from stopped trial** is available only for that partial stage and requires the stopped region to remain unchanged; the host re-inspects it. The new recovery campaign retains prior history, has separate preview and approval for every stage, and does not erase on selection. If the trial already completed before Stop, this convenience recovery is unavailable; no partial result is invented.
 
-The extracted Windows qualification starts the unchanged **Open Workbench.cmd** in a pristine extraction before any runner import. It records the actual child process, visible window and accepted Workbench route, then closes only that observed process. The source/runtime/payload manifest is checked before launch; later Godot-generated `.import` sidecar rewrites are recorded separately while executable and source bytes remain strict. Subsequent native, UI and full-World actor cases are separate gates. Hosted launcher execution does not establish physical owner acceptance.
+The installed-copy qualification protocol starts the unchanged **Open Workbench.cmd** in a pristine extraction before any runner import. It records the actual child process, visible window and accepted Workbench route, then closes only that observed process. The source/runtime/payload manifest is checked before launch; later Godot-generated `.import` sidecar rewrites are recorded separately while executable and source bytes remain strict. Subsequent native, UI and full-World actor cases are separate gates. The focused WORKFLOW-003 package establishes only the source and installed-copy cases recorded in its own decision packet; it does not inherit the wider Architecture bundle’s actor or flagship qualification. Hosted launcher execution does not establish physical owner acceptance.
 
 ## Optional first local-model trial
 
-The current Intent controls remain offline. The [first local-model trial guide](world-steer-first-model-trial.md)
-provides five runnable offline preflight commands and a registered three-request
-trial for a future qualified owner proposal route. It identifies the exact
-missing integration and the evidence a genuine request must retain. This
-protocol permits no paid or cloud calls; those require separate owner authority
-and an explicit budget. Opening Architecture, importing parts or running the
-offline preflight makes no inference request.
+The default **Inspect region + propose options** action remains offline. The
+separate **Prepare Art proposal** route above now integrates reviewed context
+with the existing provider and explicit one-shot disclosure authorization.
+Genuine-model acceptance is still pending; deterministic and mocked-provider
+qualification does not establish it.
+
+The [first local-model trial guide](world-steer-first-model-trial.md) records the
+earlier offline preflight and bounded three-request trial protocol. Its historical
+missing-integration observations describe that earlier milestone, not the current
+combined controls. Use its source-specific evidence requirements together with
+the current evaluator's decision packet before any owner-authorized local trial.
+That protocol grants no paid or cloud calls; those require separate owner
+authority and an explicit budget. Opening Architecture, importing parts or
+running the offline preflight makes no inference request.

@@ -2962,38 +2962,60 @@
     {
       "id": "EXPLORE-001-PERSIST",
       "query": "How do I turn GEN-007 terrain into an ordinary playable workbench map, save painted erasures and reopen it in a new process?",
-      "canonical": ["systems/explore001-generated-playable-maps.md"],
+      "canonical": [
+        "systems/explore001-generated-playable-maps.md"
+      ],
       "facts": [
         "The Draft candidate previews the native final play plane and installs a copied bounded material array through the existing prepared World owner; global source coordinates map to local finite canvas coordinates.",
         "Generated-start v1 nests unchanged Setup-v2 and records exact recipe, region, fingerprints, material SHA and ordered edits; a fresh process regenerates and refuses mismatches before replacement.",
         "The save reconstructs authored starting terrain and actor spawns, not evolved mid-tick simulation state; the candidate is not accepted main."
       ],
-      "sources": ["systems/explore001-generated-playable-maps.md"]
+      "sources": [
+        "systems/explore001-generated-playable-maps.md"
+      ]
     },
     {
       "id": "EXPLORE-001-DESKTOP",
       "query": "How do I launch the EXPLORE Windows desktop candidate and which flyer camera painting Water save and reopen checks still require a human?",
-      "canonical": ["operations/explore001-desktop-playtest.md"],
+      "canonical": [
+        "operations/explore001-desktop-playtest.md"
+      ],
       "facts": [
         "Extract the entire source-built desktop artifact and run Open Workbench.cmd; the bundle contains pinned Godot, native DLL, Rapier, profiles and SHA-256 manifest.",
         "Manual acceptance covers terrain preview/install, flyer movement and collisions, camera pan/zoom/follow, paint/erase, Water, named authored-start save, complete exit, fresh-process reopen and further authoring.",
         "Hosted headless tests and automated graphics do not constitute the owner's human Windows traversal/camera verdict; the bundle is not a production release."
       ],
-      "sources": ["operations/explore001-desktop-playtest.md"]
+      "sources": [
+        "operations/explore001-desktop-playtest.md"
+      ]
     },
     {
       "id": "EXPLORE-001-CAPACITY",
       "query": "Why does a small chunk-size GEN-007 workbench preview refuse before generating terrain, including at negative or unaligned origins?",
-      "canonical": ["systems/explore001-generated-playable-maps.md"],
-      "facts": ["The Draft editor counts the exact global chunk-grid footprint before preview allocation and generation and preserves the installed World on refusal.", "Saved provenance retains its 1024-receipt bound; 512 square at chunk 8 needs 4096 receipts, while aligned 2048 square at chunk 64 fits 1024."],
-      "sources": ["systems/explore001-generated-playable-maps.md"]
+      "canonical": [
+        "systems/explore001-generated-playable-maps.md"
+      ],
+      "facts": [
+        "The Draft editor counts the exact global chunk-grid footprint before preview allocation and generation and preserves the installed World on refusal.",
+        "Saved provenance retains its 1024-receipt bound; 512 square at chunk 8 needs 4096 receipts, while aligned 2048 square at chunk 64 fits 1024."
+      ],
+      "sources": [
+        "systems/explore001-generated-playable-maps.md"
+      ]
     },
     {
       "id": "EXPLORE-001-LAYOUT",
       "query": "How does the first-open generated map dialog keep Install and Keep current map buttons visible on a small window?",
-      "canonical": ["systems/explore001-generated-playable-maps.md"],
-      "facts": ["New and saved-load popups are bounded to the embedded viewport or native screen usable area.", "Oversized content scrolls while the action buttons remain outside the scroll container; graphical first-open tests are separate from human camera or traversal acceptance."],
-      "sources": ["systems/explore001-generated-playable-maps.md"]
+      "canonical": [
+        "systems/explore001-generated-playable-maps.md"
+      ],
+      "facts": [
+        "New and saved-load popups are bounded to the embedded viewport or native screen usable area.",
+        "Oversized content scrolls while the action buttons remain outside the scroll container; graphical first-open tests are separate from human camera or traversal acceptance."
+      ],
+      "sources": [
+        "systems/explore001-generated-playable-maps.md"
+      ]
     },
     {
       "id": "WB-AUTHORING-CONVERGENCE",
@@ -3028,6 +3050,91 @@
         "../godot/scripts/depth/workbench_strata_controller.gd",
         "../godot/scripts/depth/workbench_layer_owner.gd",
         "../godot/scripts/depth/workbench_layer_document.gd"
+      ]
+    },
+    {
+      "id": "MEGAFLORA-01",
+      "query": "How do I paint and grow large Megaflora trees, roots, kelp and fungal colonies, and what supports or kills them?",
+      "canonical": [
+        "operations/megaflora/mission.md"
+      ],
+      "facts": [
+        "Nineteen candidate species 167–185 share existing native cell storage with bounded local structural roles and finite packets.",
+        "Paint a seed, suitable terrain and finite resources, then Play; authored Save and ongoing native simulation continuation are separately tested.",
+        "Parent/support loss, existing Fire/Acid and finite recovery apply locally; sealed Water refuses birth and there is no global ecology manager."
+      ],
+      "sources": [
+        "../native/src/world_megaflora.inc",
+        "../godot/scripts/megaflora_starts.gd",
+        "../godot/scripts/megaflora_help.gd"
+      ]
+    },
+    {
+      "id": "MEGAFLORA-02",
+      "query": "Does Megaflora cloud qualification prove physical owner acceptance or close the original Material Renaissance sparse-rest performance gate?",
+      "canonical": [
+        "operations/megaflora/mission.md"
+      ],
+      "facts": [
+        "The mission is Draft/HOLD with no automatic mainline merge and no physical Windows evaluation.",
+        "The positive qualitative #813 owner experience does not waive its 94.3084% result against the unchanged 95% gate.",
+        "Hosted native throughput, software-rendered frame timings, local experiments, budget truncations and source-pinned passes are separate evidence."
+      ],
+      "sources": [
+        "../tools/megaflora/qualify.py",
+        "../native/bench/megaflora_scale.cpp",
+        "../godot/tests/test_megaflora_app.gd"
+      ]
+    },
+    {
+      "id": "MEGAFLORA002-STATE",
+      "query": "How does Botanical Renaissance grow monumental trees without enlarging each cell or turning developmental age into free nutrient?",
+      "canonical": [
+        "operations/megaflora/botanical-renaissance-mission.md",
+        "operations/megaflora/botanical-renaissance-woody.md"
+      ],
+      "facts": [
+        "The existing 16-bit state_a separates low-byte finite nutrient credit from high-byte bounded development; each Cell remains 8 bytes.",
+        "Growth remains local, uses at most four proposed neighbors, preserves exact support parents and spends finite resources.",
+        "Catalogue schema 5 appends IDs 186–197 and preserves all 186 earlier material descriptors; every protected source input is tied to an explicit reviewed checkpoint."
+      ],
+      "sources": [
+        "../native/include/cybersand/megaflora.hpp",
+        "../native/src/world_megaflora.inc",
+        "../tools/material_catalogue/botanical_successor.py"
+      ]
+    },
+    {
+      "id": "MEGAFLORA002-OWNER",
+      "query": "Where do I load the thirteen Botanical Renaissance environments, and does saving preserve live growth with Wave Flow?",
+      "canonical": [
+        "operations/megaflora/botanical-renaissance-owner.md"
+      ],
+      "facts": [
+        "Open Workbench, then Materials Lab, Current scene, Demonstration scene and a Botanical Renaissance entry.",
+        "The environments author one-cell seeds, finite soil, terrain and Water; native processes construct the organisms.",
+        "Save Setup preserves the authored start; exact live-state continuation with Wave Flow remains unqualified and physical Windows acceptance remains with the owner."
+      ],
+      "sources": [
+        "../godot/scripts/megaflora002_starts.gd",
+        "../godot/tests/test_megaflora002_app.gd"
+      ]
+    },
+    {
+      "id": "MEGAFLORA002-ECOLOGY",
+      "query": "Can hanging epiphytes live on trees for free, and can Giant Kelp replace Water inside a completely full sealed pool?",
+      "canonical": [
+        "operations/megaflora/botanical-renaissance-colonies.md",
+        "operations/megaflora/botanical-renaissance-owner.md"
+      ],
+      "facts": [
+        "A woody host provides structural support, while hanging vegetation needs finite reachable feed and keeps local parent dependence.",
+        "Aquatic development preserves exact Water quantity and requires legal local displacement capacity; a full sealed pool can refuse growth.",
+        "Fluid-active shoreline environments are not botanical mature-rest evidence."
+      ],
+      "sources": [
+        "../native/include/cybersand/megaflora_colonies.hpp",
+        "../native/src/world_megaflora.inc"
       ]
     }
   ],

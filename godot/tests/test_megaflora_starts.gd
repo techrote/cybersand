@@ -1,0 +1,55 @@
+extends SceneTree
+
+# Recipe-domain test. This does not claim native material acceptance or evolved
+# graphics; those require the source-matched extension and graphical evaluator.
+const Starts = preload("res://scripts/megaflora_starts.gd")
+var checks := 0
+var failures: Array[String] = []
+
+func check(value: bool,message: String) -> void:
+	checks += 1
+	if not value: failures.append(message)
+
+func _initialize() -> void:
+	var seen := {}
+	var descriptions: Array = Starts.descriptions()
+	check(descriptions.size() == 10,"ten curated starts")
+	var output := OS.get_environment("MEGAFLORA_STARTS_OUTPUT")
+	if not output.is_empty(): DirAccess.make_dir_recursive_absolute(output)
+	for description: Dictionary in descriptions:
+		var id := str(description.id)
+		check(not seen.has(id),"unique scene identity: "+id)
+		seen[id] = true
+		check(Starts.has_scene(id),"provider resolves its descriptor: "+id)
+		var start: Dictionary = Starts.create(id,PackedInt32Array([1]))
+		check(not start.is_empty(),"authored start exists: "+id)
+		check(start.extent == [int(description.width),int(description.height)],"declared canvas: "+id)
+		check(start.actors.is_empty() and start.source.is_empty(),"no entity plants or free emitters: "+id)
+		check(start.edits.size() > 0 and start.edits.size() <= 32768,"bounded authored rectangles: "+id)
+		var living_seeds := 0
+		for edit: Array in start.edits:
+			check(edit.size() == 5,"native rectangle shape: "+id)
+			if edit.size() != 5: continue
+			check(edit[0] >= 0 and edit[1] >= 0 and edit[2] > 0 and edit[3] > 0 \
+				and edit[0]+edit[2] <= start.extent[0] and edit[1]+edit[3] <= start.extent[1],
+				"rectangle inside canvas: "+id)
+			check(edit[4] >= 0 and edit[4] <= 185 and edit[4] != 10,"valid allocated material: "+id)
+			if edit[4] >= 167:
+				living_seeds += 1
+				check(edit[2] == 1 and edit[3] == 1,"all megaflora starts are seeds, not drawn mature shapes: "+id)
+		check(living_seeds > 0,"actual native megaflora seed present: "+id)
+		check(start == Starts.create(id,PackedInt32Array([1])),"deterministic authoring: "+id)
+		print("MEGAFLORA_START ",id," extent=",start.extent," rectangles=",start.edits.size()," seeds=",living_seeds)
+		if not output.is_empty():
+			var file := FileAccess.open(output.path_join(id+".json"),FileAccess.WRITE)
+			check(file != null,"normalized authored export: "+id)
+			if file != null: file.store_string(JSON.stringify(start,"\t"))
+			var rectangles := FileAccess.open(output.path_join(id+".rects"),FileAccess.WRITE)
+			check(rectangles != null,"native rectangle replay export: "+id)
+			if rectangles != null:
+				rectangles.store_line("%d %d %d" % [start.extent[0],start.extent[1],start.edits.size()])
+				for row: Array in start.edits:
+					rectangles.store_line("%d %d %d %d %d" % row)
+	check(Starts.create("missing",PackedInt32Array([1])).is_empty(),"unknown scene refuses")
+	print("MEGAFLORA_STARTS_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures}))
+	quit(0 if failures.is_empty() else 1)

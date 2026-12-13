@@ -1,0 +1,25 @@
+{
+  "source_commit": "1438a988b95c70ef645fd61dfc17993afc16655b",
+  "source_tree": "46d4a576d5d18a7beee308e4a8224f421e70e2e5",
+  "schema": "cybersand-parent-graphical-adverse-v1",
+  "status": "failed",
+  "reason": "ENOSPC during ninth process and evidence write",
+  "process_exit_code": 120,
+  "required_processes": 10,
+  "completed_population": false,
+  "completed_before_failure": [
+    "authoring-scalar-author",
+    "authoring-scalar-reopen",
+    "authoring-native-single-author",
+    "authoring-native-single-reopen",
+    "authoring-native-burst-author",
+    "authoring-native-burst-reopen",
+    "water-scalar-interaction",
+    "water-native-single-interaction"
+  ],
+  "not_started": [
+    "strata-scalar-interaction"
+  ],
+  "original_register_sha256": "1561d229a7ec287c0eb35903f52f41f19ff963936b874fabb64073b2914e1c99",
+  "recovery": "Preserve failure; release only reproducible task-owned checkout after archiving unique evidence; rerun complete population."
+}

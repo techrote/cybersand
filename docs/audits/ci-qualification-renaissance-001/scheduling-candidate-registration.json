@@ -1,0 +1,48 @@
+{
+  "concurrency_unchanged": {
+    "linux": 8,
+    "native": 6,
+    "windows": 8
+  },
+  "current_source_shard_count_required": {
+    "linux": 36,
+    "windows": 34
+  },
+  "derivation_run": 46763740858,
+  "derivation_source": {
+    "commit": "27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a",
+    "job": "execution-plan",
+    "run_attempt": "1",
+    "run_id": "46763740858",
+    "runner_name_sha256": "156644776aa35e1bfc3d2b934fa63597c3b53bbd161e2df5373df789a5fb5af3",
+    "tracked_delta_sha256": null,
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+  },
+  "derivation_telemetry_sha256": "11c0a3befa505f8bd3649920d6130b27a4a8f2975f75627a35778ab513bb735b",
+  "disposition": "DRAFT/HOLD",
+  "failed_observation_policy": "Do not use a failed/non-natural case as a successful duration. Retain original main attempt failure. Any supplementary successful retry timing keeps producer attempt identity and does not erase its original failure.",
+  "hint_rule": "For previously unknown 15-second cases with successful maximum platform process wall time >=100 seconds in clean #845, round that maximum up to the next 5 seconds; retain the existing 1.5 estimate margin.",
+  "planning_rule": "Target is max(existing 300-second target, maximum summed weight of source-derived indivisible scheduling units). Keep all original weights, watchdog admission, 16-case cap, source-derived dependency units and 256-job ceiling.",
+  "provisional_base_hints_seconds": {
+    "test_architecture_gameplay": 340,
+    "test_material_lab_ui": 270,
+    "test_material_lab_world": 140,
+    "test_persistent_area_advance_recovery": 145,
+    "test_persistent_area_hot_recovery": 110,
+    "test_workbench_water_composition_native": 750
+  },
+  "registration_date": "2026-12-02",
+  "rejection_conditions": [
+    "changed case command/environment/watchdog or mandatory count",
+    "broken Architecture co-location or order",
+    "case capacity above16",
+    "changed production caps",
+    "invalid source/run/attempt input",
+    "incomplete negative evidence",
+    "unjustified runtime/performance qualification claim"
+  ],
+  "required_prospective_validation": "First complete exact-candidate hosted Linux/Windows regression and both independent source-derived coverage reducers; Native/Documentation and required apparatus gates remain mandatory.",
+  "schema": "ci-renaissance-scheduling-candidate-registration-v1",
+  "validation_disclosure": "Main slow-case values were inspected before this rule was frozen. Main is previously inspected validation evidence, not a blind holdout. Do not claim an independent holdout or causal hosted speedup.",
+  "validation_run": 46772438207
+}

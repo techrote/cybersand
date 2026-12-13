@@ -1,0 +1,624 @@
+{
+  "artifact_id": 15700529049,
+  "artifact_sha256": "d9f0234a6e59bb0a45df88b9b99b359a7104f4fdcb7b1dd9e7cb790b76b75db5",
+  "mature_dormancy_claimed_for_megatransect": false,
+  "megatransect_census_pairs": 7,
+  "megatransect_final": {
+    "active_blocks": 178,
+    "active_chunks": 24,
+    "content_hash": "5a7d77aa9e708132",
+    "funded_tissue": 271037,
+    "last_tick_visits": 68207,
+    "owned_storage_estimate_bytes": 112075184,
+    "resident_cell_bytes": 67239936,
+    "roles": [
+      71,
+      34547,
+      12423,
+      84657,
+      58583,
+      153520,
+      0,
+      10644
+    ],
+    "species": [
+      2122,
+      30522,
+      18259,
+      2517,
+      22047,
+      16616,
+      5354,
+      753,
+      6567,
+      13409,
+      3606,
+      0,
+      599,
+      3061,
+      11549,
+      6810,
+      5323,
+      3658,
+      5702,
+      78509,
+      30152,
+      19262,
+      11403,
+      21461,
+      14363,
+      612,
+      1348,
+      716,
+      4807,
+      4122,
+      9216
+    ],
+    "species_aerial_bounds": [
+      {
+        "height": 33,
+        "width": 21,
+        "x": 2190,
+        "y": 803
+      },
+      {
+        "height": 523,
+        "width": 178,
+        "x": 768,
+        "y": 301
+      },
+      {
+        "height": 227,
+        "width": 148,
+        "x": 2438,
+        "y": 609
+      },
+      {
+        "height": 122,
+        "width": 83,
+        "x": 2807,
+        "y": 714
+      },
+      {
+        "height": 164,
+        "width": 632,
+        "x": 4093,
+        "y": 678
+      },
+      {
+        "height": 240,
+        "width": 151,
+        "x": 6921,
+        "y": 600
+      },
+      {
+        "height": 85,
+        "width": 3247,
+        "x": 853,
+        "y": 769
+      },
+      {
+        "height": 84,
+        "width": 649,
+        "x": 4311,
+        "y": 758
+      },
+      {
+        "height": 69,
+        "width": 1282,
+        "x": 1868,
+        "y": 785
+      },
+      {
+        "height": 380,
+        "width": 794,
+        "x": 7153,
+        "y": 520
+      },
+      {
+        "height": 81,
+        "width": 8147,
+        "x": 23,
+        "y": 819
+      },
+      null,
+      {
+        "height": 4,
+        "width": 705,
+        "x": 4325,
+        "y": 838
+      },
+      {
+        "height": 1,
+        "width": 721,
+        "x": 5160,
+        "y": 817
+      },
+      {
+        "height": 164,
+        "width": 863,
+        "x": 5079,
+        "y": 654
+      },
+      {
+        "height": 169,
+        "width": 153,
+        "x": 6515,
+        "y": 671
+      },
+      {
+        "height": 226,
+        "width": 69,
+        "x": 6157,
+        "y": 614
+      },
+      {
+        "height": 179,
+        "width": 53,
+        "x": 6306,
+        "y": 661
+      },
+      {
+        "height": 177,
+        "width": 95,
+        "x": 6424,
+        "y": 663
+      },
+      {
+        "height": 648,
+        "width": 530,
+        "x": 92,
+        "y": 176
+      },
+      {
+        "height": 229,
+        "width": 220,
+        "x": 1096,
+        "y": 607
+      },
+      {
+        "height": 169,
+        "width": 175,
+        "x": 1448,
+        "y": 667
+      },
+      {
+        "height": 153,
+        "width": 172,
+        "x": 1770,
+        "y": 683
+      },
+      {
+        "height": 145,
+        "width": 6997,
+        "x": 1037,
+        "y": 755
+      },
+      {
+        "height": 213,
+        "width": 693,
+        "x": 3138,
+        "y": 641
+      },
+      {
+        "height": 6,
+        "width": 728,
+        "x": 4165,
+        "y": 836
+      },
+      {
+        "height": 56,
+        "width": 755,
+        "x": 7269,
+        "y": 540
+      },
+      {
+        "height": 10,
+        "width": 764,
+        "x": 5088,
+        "y": 549
+      },
+      {
+        "height": 49,
+        "width": 755,
+        "x": 5223,
+        "y": 771
+      },
+      {
+        "height": 111,
+        "width": 71,
+        "x": 6698,
+        "y": 729
+      },
+      {
+        "height": 229,
+        "width": 109,
+        "x": 6806,
+        "y": 611
+      }
+    ],
+    "species_bounds": [
+      {
+        "height": 104,
+        "width": 71,
+        "x": 2162,
+        "y": 803
+      },
+      {
+        "height": 570,
+        "width": 178,
+        "x": 768,
+        "y": 301
+      },
+      {
+        "height": 283,
+        "width": 148,
+        "x": 2438,
+        "y": 609
+      },
+      {
+        "height": 164,
+        "width": 83,
+        "x": 2807,
+        "y": 714
+      },
+      {
+        "height": 207,
+        "width": 632,
+        "x": 4093,
+        "y": 678
+      },
+      {
+        "height": 292,
+        "width": 151,
+        "x": 6921,
+        "y": 600
+      },
+      {
+        "height": 89,
+        "width": 3248,
+        "x": 852,
+        "y": 769
+      },
+      {
+        "height": 88,
+        "width": 659,
+        "x": 4309,
+        "y": 758
+      },
+      {
+        "height": 73,
+        "width": 1288,
+        "x": 1862,
+        "y": 785
+      },
+      {
+        "height": 384,
+        "width": 2834,
+        "x": 5113,
+        "y": 520
+      },
+      {
+        "height": 85,
+        "width": 8147,
+        "x": 23,
+        "y": 819
+      },
+      null,
+      {
+        "height": 5,
+        "width": 705,
+        "x": 4325,
+        "y": 838
+      },
+      {
+        "height": 292,
+        "width": 907,
+        "x": 5125,
+        "y": 554
+      },
+      {
+        "height": 164,
+        "width": 863,
+        "x": 5079,
+        "y": 654
+      },
+      {
+        "height": 195,
+        "width": 153,
+        "x": 6515,
+        "y": 671
+      },
+      {
+        "height": 252,
+        "width": 165,
+        "x": 6116,
+        "y": 614
+      },
+      {
+        "height": 204,
+        "width": 103,
+        "x": 6281,
+        "y": 661
+      },
+      {
+        "height": 201,
+        "width": 113,
+        "x": 6408,
+        "y": 663
+      },
+      {
+        "height": 721,
+        "width": 530,
+        "x": 92,
+        "y": 176
+      },
+      {
+        "height": 344,
+        "width": 237,
+        "x": 1079,
+        "y": 607
+      },
+      {
+        "height": 223,
+        "width": 175,
+        "x": 1448,
+        "y": 667
+      },
+      {
+        "height": 223,
+        "width": 172,
+        "x": 1770,
+        "y": 683
+      },
+      {
+        "height": 149,
+        "width": 7179,
+        "x": 857,
+        "y": 755
+      },
+      {
+        "height": 217,
+        "width": 698,
+        "x": 3138,
+        "y": 641
+      },
+      {
+        "height": 7,
+        "width": 728,
+        "x": 4165,
+        "y": 836
+      },
+      {
+        "height": 56,
+        "width": 755,
+        "x": 7269,
+        "y": 540
+      },
+      {
+        "height": 10,
+        "width": 764,
+        "x": 5088,
+        "y": 549
+      },
+      {
+        "height": 49,
+        "width": 755,
+        "x": 5223,
+        "y": 771
+      },
+      {
+        "height": 137,
+        "width": 132,
+        "x": 6663,
+        "y": 729
+      },
+      {
+        "height": 255,
+        "width": 178,
+        "x": 6795,
+        "y": 611
+      }
+    ],
+    "stored_resource": 1885688,
+    "tick": 16384,
+    "water_quantity": 19702320,
+    "zero_energy_tissue": 83408
+  },
+  "megatransect_literal_pairs": 21,
+  "native_processes": 10,
+  "observer_commit": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+  "observer_tree": "87e07d77c40b2ac2539e12b7a77b7b36a6dbe85b",
+  "physical_owner_acceptance": false,
+  "raw_inventory_members": 695,
+  "run_attempt": 1,
+  "run_id": 47068777381,
+  "schema": "cybersand.material-closure-003.independent-monumental-review.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed",
+  "timing_admission_claimed": false,
+  "woody": [
+    {
+      "census_pairs": 6,
+      "final": {
+        "active_blocks": 0,
+        "aerial_height": 249,
+        "bole_width_at_12": 21,
+        "cells": 18799,
+        "content_hash": "e9911f598cd384af",
+        "energy": 66337,
+        "energy_by_role": [
+          96,
+          44707,
+          2737,
+          6746,
+          2589,
+          9462,
+          0,
+          0
+        ],
+        "extent_width": 214,
+        "ground": 640,
+        "height": 768,
+        "id": 167,
+        "leaf_fronts": 0,
+        "name": "broad-oak",
+        "roles": [
+          1,
+          1305,
+          190,
+          5881,
+          1649,
+          9773,
+          0,
+          0
+        ],
+        "seed_x": 128,
+        "sleeve_energy": 2536,
+        "tick": 32768,
+        "unfunded_leaf_fronts": 0,
+        "visited_last": 0,
+        "width": 256
+      },
+      "literal_pairs": 21,
+      "specimen": "oak"
+    },
+    {
+      "census_pairs": 6,
+      "final": {
+        "active_blocks": 0,
+        "aerial_height": 744,
+        "bole_width_at_12": 31,
+        "cells": 58323,
+        "content_hash": "31c6ad9487aefc4e",
+        "energy": 79354,
+        "energy_by_role": [
+          0,
+          17280,
+          5354,
+          21394,
+          6892,
+          28434,
+          0,
+          0
+        ],
+        "extent_width": 190,
+        "ground": 880,
+        "height": 1024,
+        "id": 186,
+        "leaf_fronts": 23,
+        "name": "giant-redwood",
+        "roles": [
+          1,
+          2160,
+          694,
+          19203,
+          4573,
+          31692,
+          0,
+          0
+        ],
+        "seed_x": 256,
+        "sleeve_energy": 9956,
+        "tick": 32768,
+        "unfunded_leaf_fronts": 21,
+        "visited_last": 0,
+        "width": 512
+      },
+      "literal_pairs": 21,
+      "specimen": "redwood"
+    },
+    {
+      "census_pairs": 6,
+      "final": {
+        "active_blocks": 0,
+        "aerial_height": 210,
+        "bole_width_at_12": 9,
+        "cells": 36214,
+        "content_hash": "331536624df89839",
+        "energy": 523633,
+        "energy_by_role": [
+          96,
+          485524,
+          3155,
+          15875,
+          3512,
+          15471,
+          0,
+          0
+        ],
+        "extent_width": 244,
+        "ground": 880,
+        "height": 1024,
+        "id": 187,
+        "leaf_fronts": 17,
+        "name": "banyan-tree",
+        "roles": [
+          1,
+          8459,
+          254,
+          9645,
+          2184,
+          15671,
+          0,
+          0
+        ],
+        "seed_x": 256,
+        "sleeve_energy": 3338,
+        "tick": 32768,
+        "unfunded_leaf_fronts": 17,
+        "visited_last": 0,
+        "width": 512
+      },
+      "literal_pairs": 21,
+      "specimen": "banyan"
+    },
+    {
+      "census_pairs": 6,
+      "final": {
+        "active_blocks": 0,
+        "aerial_height": 146,
+        "bole_width_at_12": 9,
+        "cells": 17950,
+        "content_hash": "f18b9d15624793d4",
+        "energy": 122299,
+        "energy_by_role": [
+          96,
+          103336,
+          1984,
+          4871,
+          3112,
+          8900,
+          0,
+          0
+        ],
+        "extent_width": 169,
+        "ground": 880,
+        "height": 1024,
+        "id": 188,
+        "leaf_fronts": 0,
+        "name": "weeping-willow",
+        "roles": [
+          1,
+          2160,
+          124,
+          4168,
+          2219,
+          9278,
+          0,
+          0
+        ],
+        "seed_x": 256,
+        "sleeve_energy": 1247,
+        "tick": 32768,
+        "unfunded_leaf_fronts": 0,
+        "visited_last": 0,
+        "width": 512
+      },
+      "literal_pairs": 21,
+      "specimen": "willow"
+    }
+  ],
+  "woody_census_pairs": 24,
+  "woody_literal_pairs": 84
+}

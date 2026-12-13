@@ -1,0 +1,34 @@
+{
+  "schema": "cybersand.material-renaissance-002.closing-doc-registration-failure",
+  "source_commit": "4ea6ecd703c1f90339f3d8824f6e8e8239872bfc",
+  "run_id": 46565304830,
+  "job_id": 142362621289,
+  "step": "Validate current documentation",
+  "checker": "tools/ci/check_docs.py",
+  "checker_git_blob": "10d4793e6a0db8b1ac153c78a6acf5b2cc3effd2",
+  "observed_at_utc": "2026-12-01T03:01:52Z",
+  "original_result": {
+    "status": "failed",
+    "documents": 211,
+    "navigation_link_documents": 8,
+    "canonical_claims": 372,
+    "local_links": 4810,
+    "heading_anchors": 834,
+    "questions": 33,
+    "errors": [
+      "Focused document has no corpus or explicit excluded entry: operations/material-renaissance-002/experimental-ledger.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-renaissance-002/crystal-valve-experiment.md",
+      "Focused document has no corpus or explicit excluded entry: operations/material-renaissance-002/qualification-closure.md"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "correction": "Add the current experimental ledger to the current-answer corpus; register the dated crystal-valve and qualification records as direct evidence routes under the existing excluded-entry policy. Preserve all existing routes, questions, checker source and acceptance conditions.",
+  "runtime_changed": false,
+  "evaluator_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1"
+}

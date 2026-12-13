@@ -1,0 +1,34 @@
+{
+  "schema": "cybersand.material-convergence.early-cut-contract-review.v1",
+  "status": "verified-original-negative",
+  "sources": [
+    {
+      "source_commit": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "apparatus_sha256": "aeca8c71e59227813eff24c206ceb0406d6c1a755a09d20865c8a584d29bb6e8",
+      "original_case": "out.push_back({\"rested-cut-recovery-2048x1024\",\"rested-cut-recovery\",2048,1024,0,16384,8192,Material::BroadOak,true});",
+      "maturity_guard": "if(c.kind==\"rested-cut-recovery\")require(latest.active_blocks_after==0,\"rested cut fixture has not reached sleep\");",
+      "separate_long_case": []
+    },
+    {
+      "source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "apparatus_sha256": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+      "original_case": "out.push_back({\"rested-cut-recovery-2048x1024\",\"rested-cut-recovery\",2048,1024,0,16384,8192,Material::BroadOak,true});",
+      "maturity_guard": "if(c.kind==\"rested-cut-recovery\")require(latest.active_blocks_after==0,\"rested cut fixture has not reached sleep\");",
+      "separate_long_case": [
+        "out.push_back({\"botanical-rested-cut-recovery-2048x1024\",\"rested-cut-recovery\",2048,1024,0,49152,32768,Material::BroadOak,true});"
+      ]
+    },
+    {
+      "source_commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "apparatus_sha256": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+      "original_case": "out.push_back({\"rested-cut-recovery-2048x1024\",\"rested-cut-recovery\",2048,1024,0,16384,8192,Material::BroadOak,true});",
+      "maturity_guard": "if(c.kind==\"rested-cut-recovery\")require(latest.active_blocks_after==0,\"rested cut fixture has not reached sleep\");",
+      "separate_long_case": [
+        "out.push_back({\"botanical-rested-cut-recovery-2048x1024\",\"rested-cut-recovery\",2048,1024,0,49152,32768,Material::BroadOak,true});"
+      ]
+    }
+  ],
+  "conclusion": "The original 8192-tick pre-cut rest guard is already present in the Megaflora I closing source. No new routing defect was found; preserve the failure and original extent, cut time and workers.",
+  "execution_repeated": false,
+  "runtime_semantics_changed": false
+}

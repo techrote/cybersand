@@ -1,0 +1,400 @@
+[
+  {
+    "schema": "strata-worldgen-campaign-v1",
+    "source_commit": "3af38ea9635445c4e415fef8acd688859fd26649",
+    "source_tree": "99d78829d6c91adba35be065eab51c9be93482dc",
+    "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "status": null,
+    "failures": null,
+    "artifact_id": 15943504899,
+    "archive_sha256": "90e21eb31ed675678c94b08a6f9e1a87931922a1856ca53beb585ed54771c82f",
+    "scenes": [
+      {
+        "id": "industrial-valley",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "d2b270d1855402eafe52638a45573b12ecd2f2cf3067396f4c5ced9b666ecdde",
+          "effects": "849294fd08dfd8a4300aa29d9d7251476f418b0afacbedcc6382e143c2dfa133",
+          "play": "30c57d963871370b5b65165a932f2bd0093257ef2e91d24a3ad15f20b9d6c0b5",
+          "scripted": "20ee65cf5b4f9f687cdf80638d99e72a54da4d028294661bfb5bcb9fb74cf466"
+        },
+        "request_to_admission_us": 40819894,
+        "save_us": 8527,
+        "callback_p50_usec_by_mode": {
+          "disabled": 334927,
+          "flat": 336295,
+          "stack": 343892
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "ancient-mountain-citadel",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "70418c05456d1d58ba433f02c95c28665ad668ad69b7e58a25f61863e254443b",
+          "effects": "d36b188b0e09d2d9d25123855bb0dc8b576534e0aaa249c0654653bf1551f604",
+          "play": "2abfe85bf1e518174ab4e9cbee7e7459429b9f38b4f5ccc6ea5f7160a7c2d085",
+          "scripted": "297645cb3468dd911b0da2422a8a830e9b67b30a0897844c2e606f75031f740d"
+        },
+        "request_to_admission_us": 44580863,
+        "save_us": 7657,
+        "callback_p50_usec_by_mode": {
+          "disabled": 354098,
+          "flat": 356831,
+          "stack": 352123
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "flooded-underground-metropolis",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "fe4f4e053e3a5a261b30e8c2e7b6e8fab6779fa96dd967de843a3b25221290e3",
+          "effects": "f3f0449432f9918e2b4db14779011a180d9fd627037613dc21f05b83d15831d7",
+          "play": "db267d06880757b685dcf33e09c5dd8a088ed0879eb98957546faa59d7a9476d",
+          "scripted": "dd98ef5d79298eb12d9f4a424d4dc173ec73672cea778996351685a548d0df59"
+        },
+        "request_to_admission_us": 43520803,
+        "save_us": 8814,
+        "callback_p50_usec_by_mode": {
+          "disabled": 343701,
+          "flat": 355303,
+          "stack": 355399
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "coastal-megastructure",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "7633681732dbf13bcbf12ad3c635b8ba16814a3fbcf299fc89e9adb1fbe821df",
+          "effects": "607467fa98613e347dc04eecd0446472bb2441dd90c6155d56c479424da75f3e",
+          "play": "549139176c9be1659041b645985e8b145f66650c137556f1b7a0dcc8945af356",
+          "scripted": "be45ceaf56293c76452334e22605d7d45485e6fa536f02ce147515672eaec6b8"
+        },
+        "request_to_admission_us": 38790337,
+        "save_us": 7527,
+        "callback_p50_usec_by_mode": {
+          "disabled": 339263,
+          "flat": 346235,
+          "stack": 345182
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "volcanic-foundry",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "fa6ad7219bf3cb3e125ce34c98d9f986e3f3bc74d6ad13f809f41c084184ddec",
+          "effects": "2bed51805c860522e2ce7cf4a0c1d605367941f4058b2f70487e3f9f099a15e6",
+          "play": "0acf031bd24c4c0ab2605288ccb546815b3c495b819a64029027e05ff625c5c5",
+          "scripted": "3ced49d226dbb874c73481c960919a889c56ec8fb4589148b42b5be5590da40e"
+        },
+        "request_to_admission_us": 41013241,
+        "save_us": 6569,
+        "callback_p50_usec_by_mode": {
+          "disabled": 335447,
+          "flat": 337407,
+          "stack": 349177
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "alpine-viaduct",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "1fc1c044372e87bc720ff7cbe067cb6dbd36c144303b2a7232abd585c6e94b39",
+          "effects": "ee0d7263bff4efc01016ac035f5bc8e765b18aea4a1ea06977a3146809947872",
+          "play": "8f3dd3ad73a1ba6230ea1065fbf5b8446d51a3b78d516e8a5aad16c217faf282",
+          "scripted": "c7520575d1e65b5f2c644efa61f7ad148a3edaa22bb53ea438c6dc003cd313a1"
+        },
+        "request_to_admission_us": 43086823,
+        "save_us": 9020,
+        "callback_p50_usec_by_mode": {
+          "disabled": 347153,
+          "flat": 352552,
+          "stack": 354477
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "overgrown-botanical-temple",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "3a1e1ce0843c28a195cee4fb632afa451d186f05e04953786d9f9342c5550867",
+          "effects": "8496808b02845c47e559ccf24602434dfb8c95ebea1d79bbadfd1e6783b3d025",
+          "play": "1517848d4316ce26aa4b6a8f9d623a66543591ba4b9cac126f9dadaed8adc012",
+          "scripted": "f5f95408fefa4d4c13ab6aaaf7641300f95c5acda951e05da4308643ab05456f"
+        },
+        "request_to_admission_us": 38603646,
+        "save_us": 6929,
+        "callback_p50_usec_by_mode": {
+          "disabled": 294969,
+          "flat": 296415,
+          "stack": 299666
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "deep-geological-cavern",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "7a22d0bae5c0e274dc5767582a6a85d846a7af7bafad0897e2918d794c734594",
+          "effects": "4a2033c1cc0d861fcbbc0f68905f2b00e01aa10248de5f40608109fe2caf9b8b",
+          "play": "baf8fdd01bf52889c2b622baa22b9560b4e32d957a26366f5169e6346f264d43",
+          "scripted": "0fd86b1e31d13e0cd7442a6a917e68aa3f1bbfb6e8949d19c1afee2f2753cc6c"
+        },
+        "request_to_admission_us": 42049824,
+        "save_us": 7601,
+        "callback_p50_usec_by_mode": {
+          "disabled": 298622,
+          "flat": 297947,
+          "stack": 302775
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "abandoned-research-city",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "fe8de22fe4175a0b78a40bbbe0074c363e8382f31b57fe82332f989bc1f7f468",
+          "effects": "805ea7692a8a47ad002ec36cf10790a7d4b6b8ce77e0e0fdc02e63eabfbe89b7",
+          "play": "bebcf1c7587d5e26feaec2bc0381a39f1a4999cbb1ceb310b326dc1f6d417c1e",
+          "scripted": "6f5f1b92c0756b55d54b15b17c7e1023949e9ae0d350782f05eb6804c38f7b15"
+        },
+        "request_to_admission_us": 45539466,
+        "save_us": 8686,
+        "callback_p50_usec_by_mode": {
+          "disabled": 329879,
+          "flat": 329720,
+          "stack": 341229
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "grand-reservoir-aqueduct",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "44d80e5beec6113972544924a98e8a8fc6e594b875e86cfb86bf0d29d328339e",
+          "effects": "1c19377e0aca900b32478673dcd8f1f92970249408f330186d096c5bc8f499ae",
+          "play": "2dd99c0b5d63b7a573d26e71c928a20b04ac745bc26570b3d70bc57eb5336fab",
+          "scripted": "071632998b705b05b128b2626140d7794a05a8024169cefed9094bca451fc68b"
+        },
+        "request_to_admission_us": 38317321,
+        "save_us": 8708,
+        "callback_p50_usec_by_mode": {
+          "disabled": 342986,
+          "flat": 342521,
+          "stack": 348471
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "native-architecture-quarter",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "cbc972a69a0637d83a668f4df6c892cc478c7ea5dc86a29d300ef6272aef54c9",
+          "effects": "f3f0449432f9918e2b4db14779011a180d9fd627037613dc21f05b83d15831d7",
+          "play": "a05dc4aca9052b1b64678f3d8c9e6e27a9f799713cb65a59cf81b2d3b966c6cf",
+          "scripted": "d35d2684fc38ab87698b4cf8637d5e0c5bd991dc07ba4bd62d3cce48566a28f8"
+        },
+        "request_to_admission_us": 39387210,
+        "save_us": 8616,
+        "callback_p50_usec_by_mode": {
+          "disabled": 336594,
+          "flat": 337140,
+          "stack": 343738
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      }
+    ]
+  },
+  {
+    "schema": "strata-worldgen-campaign-v1",
+    "source_commit": "3af38ea9635445c4e415fef8acd688859fd26649",
+    "source_tree": "99d78829d6c91adba35be065eab51c9be93482dc",
+    "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "status": null,
+    "failures": null,
+    "artifact_id": 15943785220,
+    "archive_sha256": "b1e920d0a0e35644d4277eebeb97bb07e8407496fc45cbf6676a14bfcea46f7f",
+    "scenes": [
+      {
+        "id": "industrial-canyon-metropolis",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "fdecc29232200ee6f27b1b447af8306aafa8e3dcf3c83e6a8b0fc0552ebc6681",
+          "effects": "e17a40c3826219c725edbe511e37b0710bf794688ebe2c790a2550234cc6d4df",
+          "play": "46ca31ac9401533625655dffc118f103a9d9b6028bb713e89e46ea8741e41652",
+          "scripted": "a9525a7a7477f16d55f26db3c563bfdfcf593ce2f737e15010c50e88d4d0da70"
+        },
+        "request_to_admission_us": 115235946,
+        "save_us": 41565,
+        "callback_p50_usec_by_mode": {
+          "disabled": 354437,
+          "flat": 354709,
+          "stack": 355852
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "subterranean-megastructure",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "54c9b299d010e3ddbae41e5c01c3ddce62136d635fc561440e2f096e47987140",
+          "effects": "93b8266ebf93daa7a3f23a889755c8eca681d0110fb9ca4dcc453453bf385255",
+          "play": "71f25a10c3a7dfc8f3d9ac22d0bcdc1ef1e4bde73bd091ffb18f916b30a7f121",
+          "scripted": "7ca131735610bddf44350ca74dec5ce23c4fe73b28c856e05472312d87b00714"
+        },
+        "request_to_admission_us": 59194803,
+        "save_us": 45802,
+        "callback_p50_usec_by_mode": {
+          "disabled": 353462,
+          "flat": 353352,
+          "stack": 358177
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "mountainside-transit-arcology",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "d34ec602f3a431c47312ae80bb429b2f0dd9c7cb2a8233ecab52db08d8eff403",
+          "effects": "cd81f86b3ef67876d92ba4c4ba68f7ffed81a4299a3b7d0262615b8b9e477e50",
+          "play": "8eed55ef6e086690221fc2fbff946e68db4727fbce262a3775fd7aa0266c32b5",
+          "scripted": "5baf5a4bb248add46e1140e9c511e372134142b3f965d83f5244260a5d2c9252"
+        },
+        "request_to_admission_us": 63795043,
+        "save_us": 29479,
+        "callback_p50_usec_by_mode": {
+          "disabled": 349377,
+          "flat": 353570,
+          "stack": 356418
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "flooded-industrial-underworks",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "ce987c552636b8d035c790fb4f4b395ef3852c52579cc3fc9313a96f58d5c472",
+          "effects": "6b6d074a7479dc781fe48f3bc0e5acef705d4e6aa75c6e3cac1fe80f71d35506",
+          "play": "2a46b46a2522ff4533f12cd8c0d33f4e72084d96b7b5f444ad67fb518bec3dba",
+          "scripted": "3a7416229e5cf578040d207f98fd44d3087a79cba66009b2c9653dcb28d96cba"
+        },
+        "request_to_admission_us": 69996644,
+        "save_us": 35391,
+        "callback_p50_usec_by_mode": {
+          "disabled": 355107,
+          "flat": 355105,
+          "stack": 364648
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "terraced-coastal-settlement",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "37f460d05335ea879127e643ca1608b954be438482b11bc9054266ef52c37292",
+          "effects": "874ddbe870ab298c2ee1c8fef49621ce17583055c12f339f488a920e25d65010",
+          "play": "1cd4d75962c9265f2452cca9d782bb2cfba07d77d7d5714466f2cac14fc3d77a",
+          "scripted": "b344bd9313195deec9fe80c95fa1611e46ffcf58c6c8bef58adcfbe085c2632e"
+        },
+        "request_to_admission_us": 72894494,
+        "save_us": 23958,
+        "callback_p50_usec_by_mode": {
+          "disabled": 356113,
+          "flat": 352901,
+          "stack": 355675
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      {
+        "id": "suspension-bridge-complex",
+        "install_completed": true,
+        "reopen_completed": true,
+        "install_failures": [],
+        "reopen_failures": [],
+        "plane_hashes_equal": true,
+        "plane_native_hashes": {
+          "background": "7c5a976df0008ea36268962ab38c618a8df832944cb4005bb7a40898eb11a986",
+          "effects": "6096c478e06afdc4c9d4b7af564dd43f2ef5d66f3961ea2737ea205b9b078366",
+          "play": "c2b34b17402982d881a6d6a83a94c6e677b8322ff3d2faf64bfe90216775f162",
+          "scripted": "36dfcd030b1481220822acacecc1db5cd4d24129007c53bddae552ff4faf4873"
+        },
+        "request_to_admission_us": 69630004,
+        "save_us": 59318,
+        "callback_p50_usec_by_mode": {
+          "disabled": 347502,
+          "flat": 350810,
+          "stack": 356876
+        },
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      }
+    ]
+  }
+]

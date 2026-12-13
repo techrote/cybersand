@@ -1,0 +1,60 @@
+{
+  "all_tests_completed": false,
+  "archive_members": 7,
+  "artifact_bytes": 1488342,
+  "artifact_id": 15585862854,
+  "artifact_sha256": "64178f43d29b0788ff3455887e7625a157222591c5504fc601803c0af644a93b",
+  "file_sha256": {
+    "command.log": "fa37d481d69ad5c4faa4733da62005ed09a3b5304f0df76446ee8c4e2888fb07",
+    "compiler.txt": "3714c6e54bc9e1f60d8c892da432dcbcde58dcc322178c6e67226f8715382e11",
+    "environment-setup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execute-msvc.cmd": "3dd3108219520124b77fc8af8fa44301723055d9e64454e6590ec67450be18f3",
+    "process-owner.json": "4e9dad8158b6e39b5f12fcaf7be6b480e812839964a6cdfc577e85b18b1db170",
+    "retained-process-images.json": "fb418dd2621f12637aee6e985da87f6790bd8ba97fab647408435d6ccff2ca49",
+    "tests.exe": "266b0ff7d2a9c544f9138cfcbf3ea069cf4707a815203d3507b81561191124d7"
+  },
+  "ntstatus_hex": "0xc00000fd",
+  "observed_pass_lines_before_failure": 152,
+  "observed_test_exit": -1073741571,
+  "original_process_owner": {
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\a\\cybersand\\cybersand\\build\\rapier-production-msvc\\original\\execute-msvc.cmd"
+    ],
+    "elapsed_seconds": 227.844,
+    "method": "suspended-windows-process-job",
+    "original_error": "",
+    "parent_left_descendants": true,
+    "pid": 8160,
+    "process_created": true,
+    "retired": false,
+    "retirement_error": "",
+    "retirement_proof": {
+      "complete": false,
+      "job_lifetime_processes": 47,
+      "retained_job_pids": [
+        7328,
+        8160
+      ],
+      "scope": "exact retained Windows process handles",
+      "stable_lifetime_count": true,
+      "termination_requested": true,
+      "unassigned_direct_child": null
+    },
+    "returncode": 3221225725,
+    "schema": "gen006-campaign-process-owner-v1",
+    "status": "retirement-unproven",
+    "timed_out": false,
+    "timeout_seconds": 7200.0
+  },
+  "original_verdict": "FAIL",
+  "pe_stack_commit": 4096,
+  "pe_stack_reserve": 1048576,
+  "qualification_scope": "Original MSVC executable and log independently recovered. Stack exhaustion and incomplete descendant observation remain immutable. Fresh source86499 MSVC192-test completion separately preserves the same default stack limits.",
+  "run_id": 46845567622,
+  "schema": "cybersand.rapier-completion.original-msvc-stack-readback.v1",
+  "source": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
+  "stack_limit_enlarged": false
+}

@@ -20,6 +20,7 @@ class ExecutionBudgetControls(unittest.TestCase):
         with mock.patch.dict(os.environ, {"CYBERSAND_CI_WATCHDOG_SCALE": "1"}):
             budget = packet.budgets()
         self.assertEqual((budget["sequential_minutes"], budget["job_minutes"]), (166, 180))
+        self.assertEqual((budget["longpaths_minutes"], budget["windows_sequential_minutes"]), (2, 168))
         workflow = (packet.ROOT / ".github/workflows/play-desktop-packet.yml").read_text()
         for platform in ("linux", "windows"):
             section = workflow.split("\n  " + platform + ":\n", 1)[1]
@@ -28,12 +29,21 @@ class ExecutionBudgetControls(unittest.TestCase):
                           section.split("\n    steps:\n", 1)[0])
             total = 0
             steps = re.split(r"(?m)^      - name: ", section)[1:]
-            self.assertEqual(len(steps), 11)
+            self.assertEqual(len(steps), 12 if platform == "windows" else 11)
+            if platform == "windows":
+                preparation = steps[0]
+                self.assertEqual(preparation.splitlines()[0], "Allow the original retained evidence paths before either checkout")
+                self.assertIn("timeout-minutes: ${{ fromJSON(needs.plan.outputs.longpaths_minutes) }}", preparation)
+                self.assertIn("working-directory: ${{ github.workspace }}", preparation)
+                self.assertIn("shell: pwsh", preparation)
+                self.assertIn("run: git config --global core.longpaths true", preparation)
+                self.assertEqual(steps[1].splitlines()[0], "Check out pinned companion documentation")
             for step in steps:
                 field = re.search(r"timeout-minutes: \$\{\{ fromJSON\(needs.plan.outputs.([a-z_]+)\) \}\}", step)
                 self.assertIsNotNone(field, "Unbudgeted packet step: " + step.splitlines()[0])
                 total += budget[field[1]]
-            self.assertEqual(total, budget["sequential_minutes"])
+            expected_total = budget["windows_sequential_minutes" if platform == "windows" else "sequential_minutes"]
+            self.assertEqual(total, expected_total)
             self.assertGreaterEqual(budget["job_minutes"], total + budget["headroom_minutes"])
         self.assertNotIn("--max-time 240", workflow)
         self.assertIn('watchdog_seconds("dependency_prepare_seconds")', workflow)

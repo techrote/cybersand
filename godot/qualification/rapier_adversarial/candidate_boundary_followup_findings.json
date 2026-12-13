@@ -1,0 +1,173 @@
+{
+  "schema": "cybersand.rapier-adversarial.lifecycle-followup-findings.v1",
+  "disposition": "Research/Draft-HOLD",
+  "production_acceptance": false,
+  "candidate_commit": "2266f547aa4e299e34c94ff17c723428b4b3c691",
+  "scope": "Destruction/lifetime specialist follow-up; source-bound workload evidence, no production architecture changes.",
+  "frozen_sources_sha256": {
+    "owned_sleep_diagnostics.gd": "d7495d44880d43f38182052fcceaae87ebf638bd29702af1d03856ecf2674b01",
+    "owned_sleep_diagnostics.md": "4294e459af8aa2e32837e9d72d42aae2947bad02aa3101efd80558720271d7dc",
+    "candidate_boundary_coverage.json": "07fb8b013bcc102b61b5b3daa74ea58389b97180e326cbf7586696628846102e",
+    "candidate_boundary_coverage.md": "b2343868e2c9bb7701533ca6e9f32e57d409743c1b36b35baf7acd1ac9591ce8",
+    "command_diagnostics.gd": "14daf27276eb4a7cefe92c95e672fb54f7638343fb3ce4753a18b5e7893a4c8a",
+    "command_diagnostics.md": "d79095124a3ba02bbb68f0a71f828ee4f2aeaf752cff84bb05cac70447e05f7d",
+    "lifecycle_diagnostics.gd": "37cdf1fe8b1d03ed2b37a48749cc0aef423e72c0b3b0a7fa6da2c8b8f7c9e27e",
+    "lifecycle_diagnostics.md": "5cf292d9a0eb715278986e0b21c5f5b66a4838c20abc2a752107c89721709d2e",
+    "lifecycle_memory_compare.py": "875062e660c4a1d9e3a6946d17b6d5341a3e17611f717fe71cff16c71c67c28f",
+    "test_lifecycle_memory_compare.py": "130e3ce8549f3e4460a8a868dfc3678b2eaf55e827302f3998b0c054d24b134a"
+  },
+  "public_sleep": {
+    "bodies": 4,
+    "semantic_steps_per_case": 90,
+    "positive_disposition": "PASS",
+    "control_disposition": "CONTROL_DETECTED",
+    "control_exact_failed_codes": [
+      "sleep_command_consumed",
+      "sleep_publication_phase",
+      "sleep_wake_awake",
+      "sleep_wake_motion",
+      "sleep_wake_velocity"
+    ],
+    "positive_receipt_sha256": "4e9f6b2402b736b6dfd296ba8d98435eabac34a484b5800c0e2804a0b9f50811",
+    "control_receipt_sha256": "a33a4ee510c467a52af790ff3661201d314800d5a98ad20590ad474350c5cec2",
+    "per_case_publication_rows": 360,
+    "per_case_body_observations_per_phase": 120,
+    "coverage": "Public sleep:true and public velocity wake after fixed awake warmup; sleep:false and initial sleeping-state preservation remain outside this pair.",
+    "evidence_root": "public-sleep-v1/",
+    "custody": "Original flat-reader overlay-path failures remain in evaluation.json. Identical raw runtime evidence/reader/policy/overlay were re-evaluated in proper package layout; corrected evaluation-with-frozen-overlay.json files and reevaluation-provenance.json are retained. No second physics execution."
+  },
+  "preserved_initial_sleep_failure": {
+    "owned_and_bridge_failed_code": "lifecycle_replacement_starts_asleep",
+    "failed_body_observations_per_adapter": 12,
+    "total_initial_sleep_observations_per_adapter": 12,
+    "owned_receipt": "owned-v2/cases/lifecycle_sleeping_world_replacement/receipt.json",
+    "owned_receipt_sha256": "eba04d1bf14ca585d9ad98f7e45a8d2330b7872b8a3d3e259da61095cd6b18a6",
+    "bridge_receipt": "sleep-bridge-v1/cases/lifecycle_sleeping_world_replacement/receipt.json",
+    "direct_receipt": "sleep-direct-v1/cases/lifecycle_sleeping_world_replacement/receipt.json",
+    "direct_physics_outcome": "PASS",
+    "probe_root": "sleep-initialization-step-probe/",
+    "interpretation": "Reapplying unchanged friction or bounce was sufficient to produce delayed first-step waking in the retained direct probe. The public-command sleep result does not resolve that initial-state observation."
+  },
+  "command_corrections": {
+    "evidence_root": "command-corrected-even2/",
+    "bodies": 2,
+    "semantic_steps_per_case": 90,
+    "fixed_required_capacity": 4096,
+    "fixed_batch_sizes": [
+      1,
+      10,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1000,
+      4096
+    ],
+    "batches_per_size": 10,
+    "positive_disposition": "PASS",
+    "control_dispositions": [
+      "CONTROL_DETECTED",
+      "CONTROL_DETECTED"
+    ],
+    "improvements": [
+      "Candidate cannot shrink registered command pressure by advertising smaller capacity.",
+      "Velocity then impulse targets the same body even for an even population, so grouped reordering changes physical results.",
+      "Every publication row is compared with independent server state and declared bounds."
+    ],
+    "scope_limit": "Zero torque/angular command values and fixed mass/collider dimensions."
+  },
+  "memory_retention_pair": {
+    "semantic_steps_each": 36000,
+    "physical_trace_identical": true,
+    "trace_digest": "25cae0da6d6a9cd885ad6548bb230b3284f05694afe7928fa27885a3c2bd5c1e",
+    "bounded_retained_samples": 0,
+    "unbounded_retained_samples": 36000,
+    "successful_checks_retained_each": 64,
+    "bounded_slope_bytes_per_1000_steps": 105901.46167939619,
+    "retained_slope_bytes_per_1000_steps": 2947773.8655285644,
+    "differential_bytes_per_1000_steps": 2841872.403849168,
+    "retained_arm_disposition": "DEGRADED",
+    "retained_arm_degradation": "Reconstruction maximum 284800 us exceeded the unchanged 250000 us PASS envelope. No causal latency claim from this uncontrolled host comparison.",
+    "leak_verdict": "NOT_ESTABLISHED",
+    "comparison": "memory-long-comparison-v2.json",
+    "comparison_sha256": "3f6ac859c0708725baf4b753f21577af8c3186c18ae824e4f27957fca599e76f"
+  },
+  "memory_frame_drain_pair": {
+    "semantic_steps_each": 3600,
+    "physical_trace_identical": true,
+    "trace_digest": "1aeffb45b4cabc24a66a3d781c80b8c8b0f3bdffd9cc7e9dc9b17dcdb13dd445",
+    "no_drain_slope_bytes_per_1000_steps": 107116.5084810362,
+    "frame_drain_slope_bytes_per_1000_steps": 73.27107553674585,
+    "process_frame_drains": 60,
+    "physics_frame_opportunities": 143,
+    "post_warmup_frame_drain_allocator_delta_bytes": 280,
+    "leak_verdict": "NOT_ESTABLISHED",
+    "interpretation": "Residual bounded-observer growth in a tight nonyielding loop is sensitive to SceneTree frame/cleanup opportunities; physical state and trace stayed identical. This is not a native-leak or complete RID-reclamation verdict.",
+    "comparison": "memory-drain-comparison-v2.json",
+    "comparison_sha256": "02a4c3f62392099760d10b959831854cc20998a552c6a5c80d88b4d1cb6f58ce"
+  },
+  "oracle_overlay_audit": {
+    "scope": "OVERLAY_COVERAGE_ONLY",
+    "full_requalification": false,
+    "receipt_count": 35,
+    "unique_case_ids": 28,
+    "receipts_meeting_current_count_requirements": 33,
+    "gaps": [
+      {
+        "label": "memory-long-bounded/lifecycle_memory_soak",
+        "errors": [
+          "missing_required_oracle:lifecycle_frame_drain_requests_complete"
+        ],
+        "classification": "HISTORICAL_SOURCE_PREDATES_DRAIN_HOOK"
+      },
+      {
+        "label": "memory-long-retained/lifecycle_memory_soak",
+        "errors": [
+          "missing_required_oracle:lifecycle_frame_drain_requests_complete"
+        ],
+        "classification": "HISTORICAL_SOURCE_PREDATES_DRAIN_HOOK"
+      }
+    ],
+    "reader_sha256": "0f9967b5da9987ad30477b14ca40697415c256f6bb0ef80956338786b85e54b9",
+    "oracle_contract_sha256": "f58fbec105505a230a2b32228f419407fbf1becc592935d7bbe2ca020e1c0174",
+    "artifact": "boundary-audit/oracle-coverage-audit.json",
+    "artifact_sha256": "1e90ea0aac1dd5fe5d53b7b86df49fd6b96173a0f32ffaf0875f2894d0953737",
+    "custody": "Original requests, receipts and evaluations are untouched. For historical requests lacking the current registration, only oracle_contract and oracle_contract_sha256 were added to an in-memory audit copy to ask the current reader whether actual recorded check counts cover current requirements. This is not a new runtime or a full acceptance verdict."
+  },
+  "resource_inventory_limit": "Receipt body/shape/joint counters cover registered fixture resources. Bridge-owned raw static/terrain bodies and shape RIDs are outside that registry; WeakRef retirement and balanced counters do not prove every backend allocation reclaimed.",
+  "publication_limit": "Mutable mass/shape freshness remains NOT_MEASURED; source caches mass and declared bounds during initialization. Direct out-of-contract mutation is not classified as a candidate defect.",
+  "production_boundary_not_measured": [
+    "force",
+    "mass",
+    "inertia",
+    "center_of_mass",
+    "body_mode",
+    "shape_update",
+    "body_create_destroy",
+    "joint_create_update_destroy"
+  ],
+  "evidence_packets": [
+    {
+      "name": "memory-long-pair-36000.tar.gz",
+      "sha256": "f6e1068e98d92b28d45f0bfa424d35ffcf41d535b2a98eeb0c37cc71f60d6daf",
+      "bytes": 8429111
+    },
+    {
+      "name": "lifecycle-controls-and-drain.tar.gz",
+      "sha256": "5fa2d141a0e3ec01bf38c92768a6b93c156741b62521a34e5690788385c1288c",
+      "bytes": 2749092
+    },
+    {
+      "name": "public-command-and-boundary-followup.tar.gz",
+      "manifest": "boundary-followup-input-manifest.json",
+      "contains": "Corrected command run, public sleep run, current overlay audit, frozen final notes/map/source and exact candidate script bytes."
+    }
+  ],
+  "comparator_regressions": {
+    "passed": 24,
+    "log": "comparator-regression-final.log",
+    "log_sha256": "e488ca2336ea6fc2218505e75ca5efb2a8884405759ba44cb14fd54d6502cb06",
+    "new_execution_for_this_summary": false
+  }
+}

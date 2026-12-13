@@ -1,0 +1,431 @@
+{
+  "schema": "rapier-production-resource-retained-evidence/v1",
+  "scope": "Exact local matched resource observations; not a universal leak/no-leak or useful solver-thread participation verdict. Original raw process/thread samples remain retained. The selected addon ignores GODOT_RAPIER_NUM_THREADS; labels never establish controlled solver pool sizes.",
+  "campaigns": [
+    {
+      "schema": "rapier-production-resource/v1",
+      "ok": true,
+      "started_utc": "2026-12-02T07:13:53.398721+00:00",
+      "finished_utc": "2026-12-02T07:16:13.903698+00:00",
+      "apparatus_source": "1836cc38caaa31b0c38254d580bb039c167d319d",
+      "build_source": "98a07013f5d90cfe115669290ad273c1511df9b6",
+      "build_tree": "ac4fa30f90aafacf23ea1df708590383d5535402",
+      "build_manifest_sha256": "4d6aad58439eeaa63b583663467906fb8eda39f58f24ddfdfcc1db5137b84d0f",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "workers": 4,
+      "counts": [
+        256,
+        1024
+      ],
+      "cycles": 24,
+      "order": [
+        "boundary-repair",
+        "production-repair",
+        "production-repair",
+        "boundary-repair"
+      ],
+      "directory": "production-resource",
+      "summary_sha256": "91a8aecfd2f8f416f0ef173f958b32a7ab6e0abe592dc5616cd0021077d2d2c7",
+      "sample_seconds": 0.05,
+      "error": null,
+      "world_lifetimes": 192,
+      "body_lifetimes": 122880,
+      "rows": [
+        {
+          "variant": "boundary-repair",
+          "block": 0,
+          "count": 256,
+          "cycles": 24,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "resource_receipt_sha256": "851dd90d0c2b7b823c8ca337554eebcd4625fc168ece27ce13b04d4156d7294e",
+          "result_sha256": "f66c6472a4e9b38eacdd5cec7aa98a3f0c083b6cdbe9623bfd50cab084aecc8c",
+          "retired_first_four_median_bytes": 111132672.0,
+          "retired_last_four_median_bytes": 111933440.0,
+          "retired_change_bytes": 800768.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 24576.0,
+          "retired_thread_medians": [
+            13.0
+          ],
+          "retired_rss_16cycle_medians": [
+            111585280.0,
+            111931392.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 1,
+          "count": 256,
+          "cycles": 24,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "d062335110049d5bc5bd1abba066fa7568e755d25f8c7e44e34b89147667e5c4",
+          "result_sha256": "21a10449ebab6118289d025ab172b90a7f1babbefca7d6c6ca73102941b992d3",
+          "retired_first_four_median_bytes": 111257600.0,
+          "retired_last_four_median_bytes": 111861760.0,
+          "retired_change_bytes": 604160.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 14734.222222222223,
+          "retired_thread_medians": [
+            13.0,
+            17.5
+          ],
+          "retired_rss_16cycle_medians": [
+            111650816.0,
+            111861760.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 2,
+          "count": 256,
+          "cycles": 24,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "49554acf0cd15bd68cdb3aebe4469cfea00e0046424ae31a6a0e74aaee034739",
+          "result_sha256": "9869e4acdb2ac50ee6bb2123b7867702085f6bb0a6c624c30114fa2cdd43361a",
+          "retired_first_four_median_bytes": 111300608.0,
+          "retired_last_four_median_bytes": 112095232.0,
+          "retired_change_bytes": 794624.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 24576.0,
+          "retired_thread_medians": [
+            13.0
+          ],
+          "retired_rss_16cycle_medians": [
+            111763456.0,
+            112087040.0
+          ]
+        },
+        {
+          "variant": "boundary-repair",
+          "block": 3,
+          "count": 256,
+          "cycles": 24,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "resource_receipt_sha256": "b0c2ba7eb6f3ea2e854d8b674887e4a99cc9702baa4df55d1c541be79bc5383b",
+          "result_sha256": "c9cd650598868dea76a171968ffd0b10fe2b13a5622e16376e80cb5750ea0502",
+          "retired_first_four_median_bytes": 111128576.0,
+          "retired_last_four_median_bytes": 112017408.0,
+          "retired_change_bytes": 888832.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 34816.0,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            111542272.0,
+            111947776.0
+          ]
+        },
+        {
+          "variant": "boundary-repair",
+          "block": 0,
+          "count": 1024,
+          "cycles": 24,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "resource_receipt_sha256": "19f0e4b5d826c26aaa2447a7187d8ddd61ce21b1cb4e8cd0f856331587369c7d",
+          "result_sha256": "e8902cb8202912f82e23788963b63d7600a67908aa87b302c71edc0924b0e8a5",
+          "retired_first_four_median_bytes": 113188864.0,
+          "retired_last_four_median_bytes": 115142656.0,
+          "retired_change_bytes": 1953792.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 58982.4,
+          "retired_thread_medians": [
+            13.0
+          ],
+          "retired_rss_16cycle_medians": [
+            114536448.0,
+            115128320.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 1,
+          "count": 1024,
+          "cycles": 24,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "b1e83ee8aa239d9be9541e258f0472487b9baf31e7862277efc88973df911d4c",
+          "result_sha256": "ea776d7cd02a94b8b4e0040b5890b3960567e6d04b7685350c6695334cc7bd74",
+          "retired_first_four_median_bytes": 113577984.0,
+          "retired_last_four_median_bytes": 115726336.0,
+          "retired_change_bytes": 2148352.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 62595.28205128205,
+          "retired_thread_medians": [
+            13.0
+          ],
+          "retired_rss_16cycle_medians": [
+            114982912.0,
+            115705856.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 2,
+          "count": 1024,
+          "cycles": 24,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "85e824f5f75b2bc9535b2459c27c66ee4028d4730f19da03a438bdc719744ceb",
+          "result_sha256": "7943d3135b94c2b164cfc62a34ffa51d36a045bcdef98ecb2d59b2ae486fc86e",
+          "retired_first_four_median_bytes": 113483776.0,
+          "retired_last_four_median_bytes": 116279296.0,
+          "retired_change_bytes": 2795520.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 105806.76923076923,
+          "retired_thread_medians": [
+            12.5,
+            13.0
+          ],
+          "retired_rss_16cycle_medians": [
+            114950144.0,
+            116137984.0
+          ]
+        },
+        {
+          "variant": "boundary-repair",
+          "block": 3,
+          "count": 1024,
+          "cycles": 24,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "resource_receipt_sha256": "d8f8c7591bc57879292941006a5cfa56b2d88851cd200e286570f33b8ffc8c0c",
+          "result_sha256": "c18e13667449e8cdc9af4b198abac6da1203281d2f6d96526f477693c4a839b0",
+          "retired_first_four_median_bytes": 113438720.0,
+          "retired_last_four_median_bytes": 116215808.0,
+          "retired_change_bytes": 2777088.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 83675.42857142857,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            115046400.0,
+            115927040.0
+          ]
+        }
+      ]
+    },
+    {
+      "schema": "rapier-production-resource/v1",
+      "ok": false,
+      "started_utc": "2026-12-02T07:44:33.691501+00:00",
+      "finished_utc": "2026-12-02T07:49:08.204610+00:00",
+      "apparatus_source": "e5646fd5883b374889f3fc578c4c3f431c2b194b",
+      "build_source": "98a07013f5d90cfe115669290ad273c1511df9b6",
+      "build_tree": "ac4fa30f90aafacf23ea1df708590383d5535402",
+      "build_manifest_sha256": "4d6aad58439eeaa63b583663467906fb8eda39f58f24ddfdfcc1db5137b84d0f",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "workers": 4,
+      "counts": [
+        1024
+      ],
+      "cycles": 96,
+      "order": [
+        "boundary-repair",
+        "production-repair",
+        "production-repair",
+        "boundary-repair"
+      ],
+      "directory": "production-resource-96",
+      "summary_sha256": "eff867a49c8851d1156dd6a71076cede1c23bb86883293a1f32f23c94cd65e38",
+      "sample_seconds": 0.05,
+      "error": "ValueError: Incomplete sampled phase census",
+      "world_lifetimes": null,
+      "body_lifetimes": null,
+      "rows": [
+        {
+          "variant": "boundary-repair",
+          "block": 0,
+          "count": 1024,
+          "cycles": 96,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "resource_receipt_sha256": "e5e159b1ca75607a2ba2d47a54e01d033b0a1212a8cdaae04a888fec39160092",
+          "result_sha256": "88059eb1b89a6138b0d46cb2fd7a5df8b700ef7961a1feed76fa4c96e237b525",
+          "retired_first_four_median_bytes": 113481728.0,
+          "retired_last_four_median_bytes": 118466560.0,
+          "retired_change_bytes": 4984832.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 32256.0,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            114915328.0,
+            116486144.0,
+            117487616.0,
+            117835776.0,
+            118413312.0,
+            118427648.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 1,
+          "count": 1024,
+          "cycles": 96,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "a17d973505b8ca846ac7c8eb2e7526c7d41fbb00d8b8e458eec72fc4591d72ff",
+          "result_sha256": "b76439dbebf62266390416e01520890351e3a539c655fbc9f6a9750b3a0ca70a",
+          "retired_first_four_median_bytes": 113256448.0,
+          "retired_last_four_median_bytes": 120688640.0,
+          "retired_change_bytes": 7432192.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 71569.216374269,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            114530304.0,
+            116359168.0,
+            119439360.0,
+            120164352.0,
+            120686592.0,
+            120686592.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 2,
+          "count": 1024,
+          "cycles": 96,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "24843766b46c41bb88548fa10c70840831e9fcb44db88a0ded76f58c045c004f",
+          "result_sha256": "6e8d18ac255ca0c818470466ee443487dfaa51cc97c1d63786625fb88a1a6b5f",
+          "retired_first_four_median_bytes": 113434624.0,
+          "retired_last_four_median_bytes": 121032704.0,
+          "retired_change_bytes": 7598080.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 77762.56,
+          "retired_thread_medians": [
+            13.0
+          ],
+          "retired_rss_16cycle_medians": [
+            114708480.0,
+            116213760.0,
+            119443456.0,
+            120524800.0,
+            120772608.0,
+            121026560.0
+          ]
+        }
+      ],
+      "failed_gate_disposition": "All four Godot processes completed 96 World lifetimes and physical oracles, but final control live phase 50 had one sampled observation where the frozen reader requires at least two. Entire ABBA resource gate remains FAIL; raw receipts preserved. A separate full ABBA repeat increased external sampling cadence without changing World work or weakening census."
+    },
+    {
+      "schema": "rapier-production-resource/v1",
+      "ok": true,
+      "started_utc": "2026-12-02T07:51:05.135190+00:00",
+      "finished_utc": "2026-12-02T07:55:36.921225+00:00",
+      "apparatus_source": "001a0de23823191935e61304e92da3717d46ded0",
+      "build_source": "98a07013f5d90cfe115669290ad273c1511df9b6",
+      "build_tree": "ac4fa30f90aafacf23ea1df708590383d5535402",
+      "build_manifest_sha256": "4d6aad58439eeaa63b583663467906fb8eda39f58f24ddfdfcc1db5137b84d0f",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "workers": 4,
+      "counts": [
+        1024
+      ],
+      "cycles": 96,
+      "order": [
+        "boundary-repair",
+        "production-repair",
+        "production-repair",
+        "boundary-repair"
+      ],
+      "directory": "production-resource-96-dense",
+      "summary_sha256": "8e59f31c067dd109d89bf0356f1ce70f8fdd339b3c90327ad107b2ac7703eb63",
+      "sample_seconds": 0.025,
+      "error": null,
+      "world_lifetimes": 384,
+      "body_lifetimes": 393216,
+      "rows": [
+        {
+          "variant": "boundary-repair",
+          "block": 0,
+          "count": 1024,
+          "cycles": 96,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "resource_receipt_sha256": "40fd1f0e292477013028a2fb12a6eaa66444dc4f6bd65379ac34c9f1e24ef3ca",
+          "result_sha256": "75dfe4dcafa27651fd7b2970ed85920448af2e82080d661c78d797f4b1e03e71",
+          "retired_first_four_median_bytes": 113383424.0,
+          "retired_last_four_median_bytes": 117420032.0,
+          "retired_change_bytes": 4036608.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 29932.30769230769,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            114157568.0,
+            115447808.0,
+            116514816.0,
+            116895744.0,
+            117145600.0,
+            117151744.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 1,
+          "count": 1024,
+          "cycles": 96,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "f179107ba22e4bd84bc08e2f2f069297e541c454f2bf5a26a5088f26d8100027",
+          "result_sha256": "989eb1c6fb9aa32352b8c76c2942078102f47dffe9e1a825443d55e4e52cd18a",
+          "retired_first_four_median_bytes": 113092608.0,
+          "retired_last_four_median_bytes": 120451072.0,
+          "retired_change_bytes": 7358464.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 64683.569664903,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            114763776.0,
+            116367360.0,
+            117078016.0,
+            119629824.0,
+            119662592.0,
+            120201216.0
+          ]
+        },
+        {
+          "variant": "production-repair",
+          "block": 2,
+          "count": 1024,
+          "cycles": 96,
+          "runtime_sha256": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf",
+          "resource_receipt_sha256": "dbbd2cb15156042b09f8bdc2f3282d214119bbd94be33b68884a2bafe9fd39c4",
+          "result_sha256": "cec57ab4b5b143188af9f4199320481fc2af8ae4de1eb1a8dfeb2981b00f7d8c",
+          "retired_first_four_median_bytes": 113610752.0,
+          "retired_last_four_median_bytes": 117604352.0,
+          "retired_change_bytes": 3993600.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 25282.206896551725,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            114784256.0,
+            115949568.0,
+            116670464.0,
+            117084160.0,
+            117362688.0,
+            117600256.0
+          ]
+        },
+        {
+          "variant": "boundary-repair",
+          "block": 3,
+          "count": 1024,
+          "cycles": 96,
+          "runtime_sha256": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+          "resource_receipt_sha256": "84232b5724c137195fa0c7752b3b7203372296b81c1c9f154aaa31f3aedf1864",
+          "result_sha256": "4c2423eb7ffcb34ec1a3b66c6b2f4ab42e04247483f05e8b2c5d863f430da2cd",
+          "retired_first_four_median_bytes": 113379328.0,
+          "retired_last_four_median_bytes": 118456320.0,
+          "retired_change_bytes": 5076992.0,
+          "post_warmup_retired_theil_sen_bytes_per_cycle": 41212.63498483316,
+          "retired_thread_medians": [
+            13
+          ],
+          "retired_rss_16cycle_medians": [
+            114761728.0,
+            116031488.0,
+            117233664.0,
+            118046720.0,
+            118185984.0,
+            118454272.0
+          ]
+        }
+      ]
+    }
+  ]
+}

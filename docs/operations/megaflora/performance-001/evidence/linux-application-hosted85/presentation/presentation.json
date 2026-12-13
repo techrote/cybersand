@@ -1,0 +1,44 @@
+{
+  "atlas": {
+    "file": "frames/material-id-slots-000-197.png",
+    "height": 408,
+    "sha256": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12",
+    "width": 576
+  },
+  "candidate_sha256": "25f929e1a2b6445e44b14ec49c480f606aaac290973d3def39c283367f5bb0b1",
+  "files_sha256": {
+    "frames/material-id-slots-000-197.png": "ac3d829a29f256d0c06f46e9d4b14d9c323eef106df0c8395f1d2c44e56d3c12",
+    "material-presentation.log": "baeae33480bfec74d4d43f5ee5e6f1c7a2932ac9f8a0c603738ef20c85c16c80",
+    "material-presentation.receipt.json": "81b122e1632612d9840955dd32b05f72d967c13320a99be5c91066751b1d0825"
+  },
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "graphical": true,
+  "native_sha256": "c1027f1ab73189fa44cfd1b9df0db157f512a87550c0ce700fe6cdce2fbc8c28",
+  "platform": "linux",
+  "process": {
+    "command": [
+      "/home/runner/work/_temp/godot47/Godot_v4.7-stable_linux.x86_64",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/home/runner/work/cybersand/cybersand/godot",
+      "--rendering-method",
+      "gl_compatibility",
+      "--max-fps",
+      "30",
+      "--script",
+      "res://tests/test_material_presentation_render.gd"
+    ],
+    "elapsed_seconds": 47.957399406999684,
+    "exit_code": 0,
+    "log_sha256": "baeae33480bfec74d4d43f5ee5e6f1c7a2932ac9f8a0c603738ef20c85c16c80",
+    "process_id": 38403,
+    "status": "passed",
+    "timeout_seconds": 1200
+  },
+  "schema": "cybersand.material-renaissance.presentation",
+  "source_commit": "85fcad8363c90688d9049eb90000575bf8e6ecbc",
+  "source_tree": "dfb3068f5a3f4effea93cb1f720ab6bc0e3a6627",
+  "status": "passed"
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "CYBERSAND-007-PUBLICATION-DIAGNOSTIC-REVIEW-V1",
+  "source_commit": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35",
+  "base_commit": "3649d99369f5c86b4abbdc6e4db855a0f8cb343d",
+  "branch": "mission007/publication-diagnostic",
+  "production_files": [
+    "godot/scripts/palette_material_domain_certificate.gd",
+    "godot/scripts/vapour_source_certificate.gd"
+  ],
+  "native_inputs_changed": false,
+  "main_script_changed": false,
+  "step_status_production_included": false,
+  "consumer_off_policy_production_included": false,
+  "environment": {
+    "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "1"
+  },
+  "status_path": "material_publication_status().palette_material_domain.publication_boundaries",
+  "default_status_has_diagnostic_field": false,
+  "tests": [
+    {
+      "name": "reviewed-direct-abba",
+      "raw_path": "publication-boundaries-controls/reviewed-direct-abba.json",
+      "raw_sha256": "62aba1165333becc96300fab1930d260e3b481fab9f0a5eb3ed4f424a127e5bf",
+      "checks": 2089,
+      "failures": 0,
+      "observation_count": 128,
+      "groups": [
+        {
+          "side": 64,
+          "samples_per_arm": 32,
+          "off_mean_usec": 29.90625,
+          "on_mean_usec": 34.53125,
+          "on_minus_off_mean_usec": 4.625,
+          "off_p50_usec": 28.0,
+          "on_p50_usec": 34.0
+        },
+        {
+          "side": 1024,
+          "samples_per_arm": 32,
+          "off_mean_usec": 1340.09375,
+          "on_mean_usec": 1212.0625,
+          "on_minus_off_mean_usec": -128.03125,
+          "off_p50_usec": 1216.0,
+          "on_p50_usec": 1200.0
+        }
+      ],
+      "call_kinds": [
+        "update"
+      ]
+    },
+    {
+      "name": "reviewed-exact-upload-abba",
+      "raw_path": "publication-boundaries-controls/reviewed-exact-upload-abba.json",
+      "raw_sha256": "b1aec38de37aa5110b6aa42fde2bcef8b53dfa4aa8e85dd2f57031a9b444f529",
+      "checks": 2089,
+      "failures": 0,
+      "observation_count": 128,
+      "groups": [
+        {
+          "side": 64,
+          "samples_per_arm": 32,
+          "off_mean_usec": 38.0625,
+          "on_mean_usec": 55.1875,
+          "on_minus_off_mean_usec": 17.125,
+          "off_p50_usec": 35.0,
+          "on_p50_usec": 44.0
+        },
+        {
+          "side": 1024,
+          "samples_per_arm": 32,
+          "off_mean_usec": 729.28125,
+          "on_mean_usec": 758.34375,
+          "on_minus_off_mean_usec": 29.0625,
+          "off_p50_usec": 701.5,
+          "on_p50_usec": 702.5
+        }
+      ],
+      "call_kinds": [
+        "exact_notify"
+      ]
+    }
+  ],
+  "source_restoration_receipt": {
+    "path": "publication-boundaries-controls/combined-rebase.json",
+    "sha256": "a0c80ea346425172782c8f8a841937e507e77dd633fae11efa7ec702eea59307"
+  },
+  "engine_source_receipt": {
+    "path": "godot-publication-source/source-manifest.json",
+    "sha256": "895d4233cc1815d58aeea8a6c6708d2741be25fa62a2b3328afe34fa973549b5"
+  },
+  "physical_windows_timing": "pending",
+  "linux_main_domain_admission": "refused_by_original_real_ANGLE_driver_requirement",
+  "limits": [
+    "All counters are CPU elapsed wall calls, not GPU execution or scanout",
+    "Known callback durations are inclusive sums that can overlap during reentry; they must not be subtracted to infer engine/GPU work",
+    "Timing overhead measured only on headless direct transactions; physical overhead still needs matched OFF/ON control",
+    "Diagnostic source is separate; ordinary selected candidate need not carry dormant diagnostic branches",
+    "Native simulation, generation fencing, original image identity, guards and submission order unchanged",
+    "Short headless ON/OFF means include run variation; a negative ON-minus-OFF sample is not a diagnostic acceleration and does not establish a universal overhead"
+  ],
+  "initial_diagnostic_source_commit": "1c4c667a7399deaffedd8f7e5429baaa0756b9b1",
+  "initial_tests": [
+    {
+      "name": "combined-direct-v2-abba",
+      "raw_path": "publication-boundaries-controls/combined-direct-v2-abba.json",
+      "raw_sha256": "93d1cd7ebf4dcdfc49633405c55a5c5c99a1ee531b3961248137a1fecd4e1498",
+      "checks": 2089,
+      "failures": 0,
+      "observation_count": 128,
+      "groups": [
+        {
+          "side": 64,
+          "samples_per_arm": 32,
+          "off_mean_usec": 28.75,
+          "on_mean_usec": 37.09375,
+          "on_minus_off_mean_usec": 8.34375,
+          "off_p50_usec": 28.5,
+          "on_p50_usec": 34.0
+        },
+        {
+          "side": 1024,
+          "samples_per_arm": 32,
+          "off_mean_usec": 1221,
+          "on_mean_usec": 1283.875,
+          "on_minus_off_mean_usec": 62.875,
+          "off_p50_usec": 1203.0,
+          "on_p50_usec": 1261.5
+        }
+      ],
+      "call_kinds": [
+        "update"
+      ]
+    },
+    {
+      "name": "combined-direct-exact-upload-abba",
+      "raw_path": "publication-boundaries-controls/combined-direct-exact-upload-abba.json",
+      "raw_sha256": "f7c9ed543035b2fd7011b109dab84cdcb15ea4950bd0f8d68242b830e1081f7a",
+      "checks": 2089,
+      "failures": 0,
+      "observation_count": 128,
+      "groups": [
+        {
+          "side": 64,
+          "samples_per_arm": 32,
+          "off_mean_usec": 34.3125,
+          "on_mean_usec": 45.34375,
+          "on_minus_off_mean_usec": 11.03125,
+          "off_p50_usec": 33.0,
+          "on_p50_usec": 41.0
+        },
+        {
+          "side": 1024,
+          "samples_per_arm": 32,
+          "off_mean_usec": 703.96875,
+          "on_mean_usec": 723.40625,
+          "on_minus_off_mean_usec": 19.4375,
+          "off_p50_usec": 682.0,
+          "on_p50_usec": 690.0
+        }
+      ],
+      "call_kinds": [
+        "exact_notify"
+      ]
+    }
+  ],
+  "review_corrections": [
+    "OFF adds no per-publication diagnostic dictionary allocation",
+    "Known callback inclusive sums can overlap on reentry; subtraction cannot infer GPU time"
+  ],
+  "independent_review": {
+    "reviewer": "/root/render_simplification",
+    "source": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35",
+    "exact_original_domain_restoration": true,
+    "environment": {
+      "CYBERSAND_SOURCE_REVISION": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35",
+      "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "1",
+      "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+      "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1"
+    },
+    "raw_directory": "render-evidence/diagnostic-640-original-controls",
+    "files": [
+      {
+        "name": "RESULTS.json",
+        "bytes": 3151,
+        "sha256": "abfd3450d835d4819fe3bc839f795ff96560a53de60b8a953c8d456dc82bcc35"
+      },
+      {
+        "name": "test_exact_material_upload_006c.gd.log",
+        "bytes": 646,
+        "sha256": "bfa4b5e0d4d75c4f3fd4feb898e6969f48e0e41b9cf0f56adecb88b9c5d07f16"
+      },
+      {
+        "name": "test_palette_material_domain.gd.log",
+        "bytes": 2331,
+        "sha256": "aaa39b90318c74b9d5e5aa16056f0c28845852f445a116dc88ad2e486d461218"
+      }
+    ],
+    "original_controls": [
+      {
+        "name": "test_palette_material_domain.gd",
+        "checks": 686,
+        "failures": 0
+      },
+      {
+        "name": "test_exact_material_upload_006c.gd",
+        "checks": 96,
+        "failures": 0
+      }
+    ],
+    "scope": "Original adversarial ownership, reentrant callback, poisoning and retirement controls; not physical GPU or gameplay performance"
+  }
+}

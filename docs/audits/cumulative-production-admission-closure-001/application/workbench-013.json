@@ -1,0 +1,150 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "checkpoint": "013",
+  "observed_utc": "2026-12-04T12:42:35.253181+00:00",
+  "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "runtime_publication_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "runtime_publication_tree": "60054427e7f9d228dc77caedeb188ba4bd48a420",
+  "observer_source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+  "observer_sha256": "d6bad84f2282dcc910e3264f38f7f09a67d40930e7851fa42a920f653480c2ab",
+  "run_id": 47335119954,
+  "attempt": 1,
+  "job_id": 145048401540,
+  "artifact_id": 15842136118,
+  "artifact_bytes": 378819,
+  "artifact_sha256": "384b055f5d9777f22b1f0d49ac531f9bc0e1e219263b18b9c2e16d4b8d8466a6",
+  "independent_readback": {
+    "path": "workbench-evidence/D3-windows-pause/independent-readback.json",
+    "sha256": "3174c7a209a4d84fa83691c8d1e49de340d2e58377b93485ef790b657168c3eb",
+    "bytes": 74448,
+    "result": "PASS"
+  },
+  "authenticated_git_source_files": 2716,
+  "authenticated_native_inputs": 150,
+  "permitted_windows_text_conversions": 129,
+  "committed_lfs_objects": [
+    {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "object_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "object_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+    },
+    {
+      "path": "godot/tools/gentek_reciprocal.exe",
+      "object_sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+    }
+  ],
+  "immutable_project_unchanged": true,
+  "source_custody_equal": true,
+  "engine": {
+    "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "runtime": {
+    "candidate_rapier": {
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "size": 9985536
+    },
+    "native": {
+      "sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+      "size": 7747584
+    },
+    "retained_native": {
+      "sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+      "size": 7747584
+    },
+    "retained_rapier": {
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "size": 9985536
+    }
+  },
+  "original_running_observation_msec": 14000,
+  "actual_original_processes": [
+    {
+      "label": "import",
+      "seconds": 22.639999999999986,
+      "returncode": 0,
+      "joined": true,
+      "log_sha256": "bc3ea263f74124197ee853efdb02474aba00bb0073646a173a8da819fe82bc06",
+      "watchdog_seconds": 1200,
+      "checks": null,
+      "failures": null
+    },
+    {
+      "label": "original",
+      "seconds": 26.78200000000004,
+      "returncode": 0,
+      "joined": true,
+      "log_sha256": "1d5ffa215b349e78d05bde18320c3e26f5de160ee6e6b2ad435abe532bef2556",
+      "watchdog_seconds": 3940,
+      "checks": 18,
+      "failures": []
+    },
+    {
+      "label": "pause-telemetry",
+      "seconds": 26.312000000000012,
+      "returncode": 0,
+      "joined": true,
+      "log_sha256": "c6c258e35bcd50f9b6db801fa38640be59d4c9ba31e0d2107b41c04c5086f34c",
+      "watchdog_seconds": 3940,
+      "checks": 18,
+      "failures": []
+    }
+  ],
+  "actual_pause_transition": {
+    "admitted": true,
+    "after": {
+      "busy": false,
+      "cached_native_tick": 817,
+      "diagnostic_fixture_sha256": "c7396e346f19af7f9dcb2057462e45446d5052223a9b587be72c416e37067f9c",
+      "flatten_pending": false,
+      "frame_error": "",
+      "mechanical_retired": false,
+      "message": "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available.",
+      "native_failed": false,
+      "paint_busy": false,
+      "paused": true,
+      "pending_install": false,
+      "pending_physical": false,
+      "physical_error": "",
+      "physical_tick": 841,
+      "reciprocal_busy": false,
+      "step_pending": false,
+      "terrain_ready": true
+    },
+    "before": {
+      "busy": false,
+      "cached_native_tick": 817,
+      "diagnostic_fixture_sha256": "c7396e346f19af7f9dcb2057462e45446d5052223a9b587be72c416e37067f9c",
+      "flatten_pending": false,
+      "frame_error": "",
+      "mechanical_retired": false,
+      "message": "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available.",
+      "native_failed": false,
+      "paint_busy": false,
+      "paused": false,
+      "pending_install": false,
+      "pending_physical": false,
+      "physical_error": "",
+      "physical_tick": 841,
+      "reciprocal_busy": false,
+      "step_pending": false,
+      "terrain_ready": true
+    }
+  },
+  "original_T2_failure_preserved": {
+    "run_id": 47327522963,
+    "shard": 2,
+    "case": "test_workbench_running_workshop",
+    "status": "failed",
+    "log_sha256": "cff556c1f8718422798b48cd1765f69ba5c36e7de675d90ec00b67cb94f6748b"
+  },
+  "closure_classification": "NOT REPRODUCED in unchanged exact-R Windows replay or telemetry-only replay. The historical T2 Pause failure remains unresolved because its original guard state was not recorded. No production source change or acceptance relaxation.",
+  "scope": "This exact published-R Windows replay does not amend the complete frozen-T2 full-regression outcome. Both the original fixture and telemetry-only fixture retain the original 14-second observation, 18 control predicates and 3,940-second watchdog. No application source or production default changed.",
+  "disposition": "Draft/HOLD",
+  "production_admitted": false,
+  "physical_owner_acceptance": false
+}

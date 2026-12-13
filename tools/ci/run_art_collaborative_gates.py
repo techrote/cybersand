@@ -19,6 +19,7 @@ import sys
 import time
 
 from strata_generated_imports import is_generated_strata_import
+from check_art_runtime import PROVENANCE, check as check_runtime
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = "art-collaborative-gates-v1"
@@ -199,10 +200,12 @@ def main() -> int:
     project = args.project.resolve()
     if project != (ROOT / "godot").resolve():
         raise ValueError("This campaign must execute its own source tree")
+    runtime_admission = check_runtime(ROOT, platform_name)
     runtime = {"godot_sha256": digest(godot),
                "godot_version": subprocess.check_output([str(godot), "--version"], text=True, timeout=30).strip(),
                "payloads": {path: digest(ROOT / path) for path in RUNTIME_PATHS[platform_name]},
-               "provenance_sha256": digest(ROOT / "godot/addons/cybersand_native/runtime-provenance.json")}
+               "provenance_sha256": digest(ROOT / PROVENANCE[platform_name]),
+               "source_admission": runtime_admission}
     receipt = {"schema": SCHEMA, "source": source, "platform": platform_name,
                "graphical": args.graphical, "runtime": runtime, "model_calls": 0,
                "evidence_kind": "deterministic loopback and native fixtures; not genuine model creativity",

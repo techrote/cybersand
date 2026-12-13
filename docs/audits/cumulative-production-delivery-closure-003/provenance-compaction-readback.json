@@ -1,0 +1,50 @@
+{
+  "schema": "cybersand.cumulative-delivery-003.provenance-compaction.v1",
+  "original_source": "c35778c484d75c5224dd771217566db80700b88b",
+  "original_tree": "e10f27961ea16409dcabe4eeb67381d84aa9c58b",
+  "method": "Remove only RFC 8259 JSON whitespace outside quoted strings; preserve raw escapes and numeric spellings; append one LF. Compare parsed values independently. ASCII source verified.",
+  "observer_bound_bytes": 2097152,
+  "scope": "Connector-side exact-source transformation; actual Godot and Python publication controls not yet executed. This is historical provenance, not a refreshed application qualification.",
+  "manifests": [
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.json",
+      "original_blob": "68b659b227b2c0429be770cc0fd4666ef260c296",
+      "compacted_blob": "7cbfb74b50deceead040e4d0bd3d950f4135dc72",
+      "original_bytes": 2394096,
+      "compacted_bytes": 957491,
+      "parsed_equal": true,
+      "lexical_whitespace_only": true,
+      "declared_runtime_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+    },
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "original_blob": "52b9c884f0cffe911aeab6b7f31ef05f876b24ab",
+      "compacted_blob": "8c0de2afd401b055da8d6413a12c99b9523141ba",
+      "original_bytes": 2391081,
+      "compacted_bytes": 954476,
+      "parsed_equal": true,
+      "lexical_whitespace_only": true,
+      "declared_runtime_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "original_blob": "4cf3f560611a46fc023a8bc43a7547edbb03114f",
+      "compacted_blob": "e4e7c77b9cd47eb77125d37493313e38b1ecf517",
+      "original_bytes": 2431247,
+      "compacted_bytes": 990970,
+      "parsed_equal": true,
+      "lexical_whitespace_only": true,
+      "declared_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "original_blob": "ecadd338571decf840c907bdb1aa6d57e2436672",
+      "compacted_blob": "9c6a7bed19121a554144a7d347f83a68efeb5c83",
+      "original_bytes": 2434563,
+      "compacted_bytes": 994270,
+      "parsed_equal": true,
+      "lexical_whitespace_only": true,
+      "declared_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+    }
+  ]
+}

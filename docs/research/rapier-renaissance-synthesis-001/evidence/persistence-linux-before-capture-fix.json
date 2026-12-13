@@ -1,0 +1,1170 @@
+{
+  "schema": "rapier-synthesis-reconstruction-campaign-v1",
+  "provenance": {
+    "source_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "tracked_diff_sha256": "73a8c7e1a34ded91cce0920cdb5790e88f6eb6d87e1ab5eb20b58c4d79446898",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "godot": "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "file_sha256": {
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d",
+      "godot/tests/test_rapier_synthesis_reconstruction.gd": "d8a27dedcd39709c2e34370a5940d17fb8bf832e203705a5c8e2d60f062309c5",
+      "godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "godot/scripts/web_demo_controller.gd": "e0774ce38a97eafff57723ece13f27d2abd8e551e5d22181058df9ff574f8ac6",
+      "godot/scripts/demo_save_codec.gd": "0f47752549ba84447e4168fcb6ae4ec4d7ba852a3c603cbc9d4bb92f92703047",
+      "tools/rapier_synthesis/run_reconstruction.py": "4c8e4b6e600cee54bc5e756799c7efc17b8e35e2852b5630527a153a9b0e8709"
+    }
+  },
+  "runs": [
+    {
+      "name": "moving-w1-control",
+      "case": "moving",
+      "mode": "control",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.033145287001389,
+      "ok": true,
+      "report": "moving-w1-control.json",
+      "report_sha256": "0309cf22f04b26c0b115d3b07001968849e2ba702be6a5d005dedf75a7652c2f",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 5,
+      "timings_usec": {
+        "teardown_usec": 26089
+      }
+    },
+    {
+      "name": "moving-w1-capture",
+      "case": "moving",
+      "mode": "capture",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 3.7253231439972296,
+      "ok": true,
+      "report": "moving-w1-capture.json",
+      "report_sha256": "a4046cff1b9dcac115e506ce369496a0c5192956a568d8a781edecc2b7050296",
+      "save": "moving-w1-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 9,
+      "timings_usec": {
+        "capture_usec": 58965,
+        "teardown_usec": 35088
+      }
+    },
+    {
+      "name": "moving-w1-restore",
+      "case": "moving",
+      "mode": "restore",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 3.9358557520026807,
+      "ok": true,
+      "report": "moving-w1-restore.json",
+      "report_sha256": "8c64d97bdceacf0167dbb81f8056f6804bfc60a3c98222f8ac1a66c41c3f0aa2",
+      "save": "moving-w1-restore.cys",
+      "runtime_script_errors": [],
+      "checks": 16,
+      "timings_usec": {
+        "capture_usec": 58856,
+        "last_restore_usec": 74721,
+        "teardown_usec": 41596
+      }
+    },
+    {
+      "name": "moving-w1-repeat",
+      "case": "moving",
+      "mode": "repeat",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.132546150998678,
+      "ok": true,
+      "report": "moving-w1-repeat.json",
+      "report_sha256": "2f77ae7e68176120ec907e74a63ad0e0275184bfd0c69d7bb105f1022c2e2740",
+      "save": "moving-w1-repeat.cys",
+      "runtime_script_errors": [],
+      "checks": 22,
+      "timings_usec": {
+        "capture_usec": 59058,
+        "last_restore_usec": 86710,
+        "teardown_usec": 22053
+      }
+    },
+    {
+      "name": "moving-w1-fresh",
+      "case": "moving",
+      "mode": "fresh",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 3.8261487960116938,
+      "ok": true,
+      "report": "moving-w1-fresh.json",
+      "report_sha256": "96d3e66927f8a5d7a1da01ee3a18e31e65aa12752552642fc60662f0bd3a391e",
+      "save": "moving-w1-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 13,
+      "timings_usec": {
+        "last_restore_usec": 78929,
+        "teardown_usec": 24761
+      }
+    },
+    {
+      "name": "rest-w1-control",
+      "case": "rest",
+      "mode": "control",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 5.134246368004824,
+      "ok": true,
+      "report": "rest-w1-control.json",
+      "report_sha256": "78499cd86d5baacacba098ec8dae161e20f1c0df4a105a6fb6ec72b181cc6ea7",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 5,
+      "timings_usec": {
+        "teardown_usec": 31543
+      }
+    },
+    {
+      "name": "rest-w1-capture",
+      "case": "rest",
+      "mode": "capture",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.93212297098944,
+      "ok": true,
+      "report": "rest-w1-capture.json",
+      "report_sha256": "36b40adce747e8273726006c82eacb1965e1b928564ac0eca18dd2f86bffc91c",
+      "save": "rest-w1-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 9,
+      "timings_usec": {
+        "capture_usec": 69106,
+        "teardown_usec": 29523
+      }
+    },
+    {
+      "name": "rest-w1-restore",
+      "case": "rest",
+      "mode": "restore",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 5.344404799005133,
+      "ok": true,
+      "report": "rest-w1-restore.json",
+      "report_sha256": "910d5d147e5aa216a37f38a0fe89f6dcb68c1d79a7ec59579e6a0d1db4c71e8b",
+      "save": "rest-w1-restore.cys",
+      "runtime_script_errors": [],
+      "checks": 16,
+      "timings_usec": {
+        "capture_usec": 58426,
+        "last_restore_usec": 73909,
+        "teardown_usec": 47811
+      }
+    },
+    {
+      "name": "rest-w1-repeat",
+      "case": "rest",
+      "mode": "repeat",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 5.235105838990421,
+      "ok": true,
+      "report": "rest-w1-repeat.json",
+      "report_sha256": "6c4eda6639368b87cbd3541eb7374198e551b049edb006e7e57d6efcc8a8c16a",
+      "save": "rest-w1-repeat.cys",
+      "runtime_script_errors": [],
+      "checks": 22,
+      "timings_usec": {
+        "capture_usec": 68274,
+        "last_restore_usec": 78475,
+        "teardown_usec": 25620
+      }
+    },
+    {
+      "name": "rest-w1-fresh",
+      "case": "rest",
+      "mode": "fresh",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.029118021993781,
+      "ok": true,
+      "report": "rest-w1-fresh.json",
+      "report_sha256": "18d3e5e76bdb5d23123938861faf0790bf384e79a5ae0ffdb1eec2268d014c27",
+      "save": "rest-w1-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 13,
+      "timings_usec": {
+        "last_restore_usec": 75224,
+        "teardown_usec": 20775
+      }
+    },
+    {
+      "name": "geometry-w1-control",
+      "case": "geometry",
+      "mode": "control",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.030249729999923,
+      "ok": true,
+      "report": "geometry-w1-control.json",
+      "report_sha256": "78075ac92e0af91f1a6b1ef6d5319aeb1c5b3553ad549ee1088e91a3668e7bb7",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 5,
+      "timings_usec": {
+        "teardown_usec": 29867
+      }
+    },
+    {
+      "name": "geometry-w1-capture",
+      "case": "geometry",
+      "mode": "capture",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 3.828861745001632,
+      "ok": true,
+      "report": "geometry-w1-capture.json",
+      "report_sha256": "dedbbf8d59fae5d044d8dc0699717edd9cf89d94d4f8fb9714dfe9816fe01704",
+      "save": "geometry-w1-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 9,
+      "timings_usec": {
+        "capture_usec": 61959,
+        "teardown_usec": 24287
+      }
+    },
+    {
+      "name": "geometry-w1-restore",
+      "case": "geometry",
+      "mode": "restore",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.027598432992818,
+      "ok": true,
+      "report": "geometry-w1-restore.json",
+      "report_sha256": "62ef354e8a1522ed8a432f2c630419f4f20edf96a3732219c590f0104c340007",
+      "save": "geometry-w1-restore.cys",
+      "runtime_script_errors": [],
+      "checks": 16,
+      "timings_usec": {
+        "capture_usec": 61494,
+        "last_restore_usec": 76257,
+        "teardown_usec": 27536
+      }
+    },
+    {
+      "name": "geometry-w1-repeat",
+      "case": "geometry",
+      "mode": "repeat",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.130678325003828,
+      "ok": true,
+      "report": "geometry-w1-repeat.json",
+      "report_sha256": "cec307c427c069155d832c080dfe287cbaf1e199561326e0251ddf46cf2c9583",
+      "save": "geometry-w1-repeat.cys",
+      "runtime_script_errors": [],
+      "checks": 22,
+      "timings_usec": {
+        "capture_usec": 59883,
+        "last_restore_usec": 75105,
+        "teardown_usec": 30339
+      }
+    },
+    {
+      "name": "geometry-w1-fresh",
+      "case": "geometry",
+      "mode": "fresh",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.238235434007947,
+      "ok": true,
+      "report": "geometry-w1-fresh.json",
+      "report_sha256": "a6812256136f87ce9aa2970457620a8757a3e7854722e7802cc5d4cfd2bee7a3",
+      "save": "geometry-w1-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 13,
+      "timings_usec": {
+        "last_restore_usec": 89095,
+        "teardown_usec": 29514
+      }
+    },
+    {
+      "name": "moving-w1-adversarial",
+      "case": "moving",
+      "mode": "adversarial",
+      "workers": 1,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 3.6291759370069485,
+      "ok": true,
+      "report": "moving-w1-adversarial.json",
+      "report_sha256": "862bd29b515194dd57d693dffb8d4cbd12dfddfed7671e1eba5ec826762aafa1",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 31,
+      "timings_usec": {
+        "capture_usec": 60489,
+        "teardown_usec": 23690
+      }
+    },
+    {
+      "name": "moving-w4-control",
+      "case": "moving",
+      "mode": "control",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.032679003998055,
+      "ok": true,
+      "report": "moving-w4-control.json",
+      "report_sha256": "5c9b98fea011b0d1f8f4c80dadd86c55eb8ad2d583ed35a1d7419735515992d0",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 5,
+      "timings_usec": {
+        "teardown_usec": 25829
+      }
+    },
+    {
+      "name": "moving-w4-capture",
+      "case": "moving",
+      "mode": "capture",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 3.9280200939974748,
+      "ok": true,
+      "report": "moving-w4-capture.json",
+      "report_sha256": "e6b60737a932d97e4ce49dede7dd3a8e9709bf8d3e315c88eeb01632a84532e5",
+      "save": "moving-w4-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 9,
+      "timings_usec": {
+        "capture_usec": 59066,
+        "teardown_usec": 21453
+      }
+    },
+    {
+      "name": "moving-w4-restore",
+      "case": "moving",
+      "mode": "restore",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.399937288995716,
+      "ok": true,
+      "report": "moving-w4-restore.json",
+      "report_sha256": "50a3b1732075ee0cf50d6179c865a578ea47385a52aae194e93298ccb3af9959",
+      "save": "moving-w4-restore.cys",
+      "runtime_script_errors": [],
+      "checks": 16,
+      "timings_usec": {
+        "capture_usec": 58685,
+        "last_restore_usec": 88847,
+        "teardown_usec": 28910
+      }
+    },
+    {
+      "name": "moving-w4-repeat",
+      "case": "moving",
+      "mode": "repeat",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.68362103200343,
+      "ok": true,
+      "report": "moving-w4-repeat.json",
+      "report_sha256": "73751c30fc272672bba5351f01f5bd2ae7af75405fd89468300bd77b15b2fa36",
+      "save": "moving-w4-repeat.cys",
+      "runtime_script_errors": [],
+      "checks": 22,
+      "timings_usec": {
+        "capture_usec": 60428,
+        "last_restore_usec": 95511,
+        "teardown_usec": 21647
+      }
+    },
+    {
+      "name": "moving-w4-fresh",
+      "case": "moving",
+      "mode": "fresh",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.235711703993729,
+      "ok": true,
+      "report": "moving-w4-fresh.json",
+      "report_sha256": "eb5ec37d121d0f704a21694a3df5d6200af920cb962d97bf8d7a0021028e20fb",
+      "save": "moving-w4-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 13,
+      "timings_usec": {
+        "last_restore_usec": 76237,
+        "teardown_usec": 22398
+      }
+    },
+    {
+      "name": "rest-w4-control",
+      "case": "rest",
+      "mode": "control",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 5.186293785998714,
+      "ok": true,
+      "report": "rest-w4-control.json",
+      "report_sha256": "933fab1ae580c6364d484ce720c75cb21416fd35470089752cc05cb027505921",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 5,
+      "timings_usec": {
+        "teardown_usec": 77729
+      }
+    },
+    {
+      "name": "rest-w4-capture",
+      "case": "rest",
+      "mode": "capture",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.880746666996856,
+      "ok": true,
+      "report": "rest-w4-capture.json",
+      "report_sha256": "2573a5228741ea087d20140339f361d118abd97ea44f0bf8ea47f5df1365fe60",
+      "save": "rest-w4-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 9,
+      "timings_usec": {
+        "capture_usec": 71356,
+        "teardown_usec": 27507
+      }
+    },
+    {
+      "name": "rest-w4-restore",
+      "case": "rest",
+      "mode": "restore",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 5.497361075002118,
+      "ok": true,
+      "report": "rest-w4-restore.json",
+      "report_sha256": "c6ad9a12e69a2fa58c6b32a38f51097c6d7c4a5babaa26fc98e8296c5f4a9081",
+      "save": "rest-w4-restore.cys",
+      "runtime_script_errors": [],
+      "checks": 16,
+      "timings_usec": {
+        "capture_usec": 59985,
+        "last_restore_usec": 76339,
+        "teardown_usec": 35958
+      }
+    },
+    {
+      "name": "rest-w4-repeat",
+      "case": "rest",
+      "mode": "repeat",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 5.336790417990414,
+      "ok": true,
+      "report": "rest-w4-repeat.json",
+      "report_sha256": "d928dcad4ad303d8b374d166df916740883ce7b72e26ee20021e8d15ea9d61da",
+      "save": "rest-w4-repeat.cys",
+      "runtime_script_errors": [],
+      "checks": 22,
+      "timings_usec": {
+        "capture_usec": 66830,
+        "last_restore_usec": 87790,
+        "teardown_usec": 24425
+      }
+    },
+    {
+      "name": "rest-w4-fresh",
+      "case": "rest",
+      "mode": "fresh",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.0339591189986095,
+      "ok": true,
+      "report": "rest-w4-fresh.json",
+      "report_sha256": "3bc56bd08bfbec51aa7b638e4f17f8a658b7b154e59b70d3968ad82fa7d854f7",
+      "save": "rest-w4-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 13,
+      "timings_usec": {
+        "last_restore_usec": 76933,
+        "teardown_usec": 21505
+      }
+    },
+    {
+      "name": "geometry-w4-control",
+      "case": "geometry",
+      "mode": "control",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.133157603995642,
+      "ok": true,
+      "report": "geometry-w4-control.json",
+      "report_sha256": "7a46361f709766442acf1ae742ab2b3eb74319636aa4918b1dde012aa47d8bce",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 5,
+      "timings_usec": {
+        "teardown_usec": 25349
+      }
+    },
+    {
+      "name": "geometry-w4-capture",
+      "case": "geometry",
+      "mode": "capture",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.032049168992671,
+      "ok": true,
+      "report": "geometry-w4-capture.json",
+      "report_sha256": "aa61c79f8392a8b70a4bf80cf500a5589653543ccbe2352484301a268bd3c373",
+      "save": "geometry-w4-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 9,
+      "timings_usec": {
+        "capture_usec": 59288,
+        "teardown_usec": 24517
+      }
+    },
+    {
+      "name": "geometry-w4-restore",
+      "case": "geometry",
+      "mode": "restore",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.132850523994421,
+      "ok": true,
+      "report": "geometry-w4-restore.json",
+      "report_sha256": "447babd39b8041459bf7ea713032dfc00e720527e73465460f9c99cbf950542c",
+      "save": "geometry-w4-restore.cys",
+      "runtime_script_errors": [],
+      "checks": 16,
+      "timings_usec": {
+        "capture_usec": 59095,
+        "last_restore_usec": 77042,
+        "teardown_usec": 24215
+      }
+    },
+    {
+      "name": "geometry-w4-repeat",
+      "case": "geometry",
+      "mode": "repeat",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.383282583003165,
+      "ok": true,
+      "report": "geometry-w4-repeat.json",
+      "report_sha256": "671ca9e8f01cada597f53df03e1af514da36e06ca5701e2cc29b328ca5b85834",
+      "save": "geometry-w4-repeat.cys",
+      "runtime_script_errors": [],
+      "checks": 22,
+      "timings_usec": {
+        "capture_usec": 58704,
+        "last_restore_usec": 78272,
+        "teardown_usec": 27887
+      }
+    },
+    {
+      "name": "geometry-w4-fresh",
+      "case": "geometry",
+      "mode": "fresh",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 4.133638997998787,
+      "ok": true,
+      "report": "geometry-w4-fresh.json",
+      "report_sha256": "bd790055501117fee1d54cdf9f808fbd54b3ff39717a01edb6ca4f1c0d54dbc6",
+      "save": "geometry-w4-capture.cys",
+      "runtime_script_errors": [],
+      "checks": 13,
+      "timings_usec": {
+        "last_restore_usec": 77478,
+        "teardown_usec": 23812
+      }
+    },
+    {
+      "name": "moving-w4-adversarial",
+      "case": "moving",
+      "mode": "adversarial",
+      "workers": 4,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 3.475706700992305,
+      "ok": true,
+      "report": "moving-w4-adversarial.json",
+      "report_sha256": "213ada4c3a9f9cd0dd649da3f9df62184209858fd178e5a5f92fd7b5d58d14a5",
+      "save": null,
+      "runtime_script_errors": [],
+      "checks": 31,
+      "timings_usec": {
+        "capture_usec": 59318,
+        "teardown_usec": 22824
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "moving",
+      "workers": 1,
+      "left": "control",
+      "right": "capture",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "moving",
+      "workers": 1,
+      "left": "control",
+      "right": "restore",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 5.173683166503906e-05,
+        "basis_xy": 0.0037008607760071754,
+        "basis_yx": 0.0037008607760071754,
+        "basis_yy": 5.173683166503906e-05,
+        "x": 0.0549163818359375,
+        "y": 1.317230224609375,
+        "vx": 1.1586742401123047,
+        "vy": 102.0633316165246,
+        "omega": 0.14297524094581604
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "moving",
+      "workers": 1,
+      "left": "restore",
+      "right": "repeat",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.062242090702056885,
+        "basis_xy": 0.3472423186431115,
+        "basis_yx": 0.3472423186431115,
+        "basis_yy": 0.062242090702056885,
+        "x": 2.7280197143554688,
+        "y": 0.9539337158203125,
+        "vx": 11.72209741277045,
+        "vy": 5.804574480550788,
+        "omega": 1.6009619257735213
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "moving",
+      "workers": 1,
+      "left": "restore",
+      "right": "fresh",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": true,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 1,
+      "left": "control",
+      "right": "capture",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": true,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 1.3113021850585938e-06,
+        "basis_xy": 0.0030460546258836985,
+        "basis_yx": 0.0030460546258836985,
+        "basis_yy": 1.3113021850585938e-06,
+        "x": 0.024139404296875,
+        "y": 0.0064697265625,
+        "vx": 1.1892056465148926,
+        "vy": 0.45352190757688504,
+        "omega": 0.1465105041861534
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 1,
+      "left": "control",
+      "right": "restore",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 1.3113021850585938e-06,
+        "basis_xy": 0.0030122235184535384,
+        "basis_yx": 0.0030122235184535384,
+        "basis_yy": 1.3113021850585938e-06,
+        "x": 0.020477294921875,
+        "y": 0.006500244140625,
+        "vx": 1.0643193125724792,
+        "vy": 0.4451546184254873,
+        "omega": 0.13918344676494598
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 1,
+      "left": "restore",
+      "right": "repeat",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": true,
+      "native_physical_hash_equal": true,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 8.060219158778636e-13,
+        "basis_yx": 8.060219158778636e-13,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 2.5646595958050966e-11,
+        "vy": 5.479114339440522e-13,
+        "omega": 3.515604474202405e-12
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 1,
+      "left": "restore",
+      "right": "fresh",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 1.8952324598586756e-08,
+        "basis_yx": 1.8952324598586756e-08,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 5.0431365966796875,
+        "vx": 1.3711252295767196e-06,
+        "vy": 29.40329742431695,
+        "omega": 3.0089873032101977e-07
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 1,
+      "left": "control",
+      "right": "capture",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 1,
+      "left": "control",
+      "right": "restore",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.003666996955871582,
+        "basis_xy": 0.08238143101334572,
+        "basis_yx": 0.08238143101334572,
+        "basis_yy": 0.003666996955871582,
+        "x": 0.752685546875,
+        "y": 0.744842529296875,
+        "vx": 6.525166153907776,
+        "vy": 2.338926315307617,
+        "omega": 0.6482034921646118
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 1,
+      "left": "restore",
+      "right": "repeat",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.003666996955871582,
+        "basis_xy": 0.08238143101334572,
+        "basis_yx": 0.08238143101334572,
+        "basis_yy": 0.003666996955871582,
+        "x": 0.752685546875,
+        "y": 0.200714111328125,
+        "vx": 6.525166153907776,
+        "vy": 2.338926315307617,
+        "omega": 0.6482034921646118
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 1,
+      "left": "restore",
+      "right": "fresh",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": true,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "moving",
+      "workers": 4,
+      "left": "control",
+      "right": "capture",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "moving",
+      "workers": 4,
+      "left": "control",
+      "right": "restore",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 5.173683166503906e-05,
+        "basis_xy": 0.0037008607760071754,
+        "basis_yx": 0.0037008607760071754,
+        "basis_yy": 5.173683166503906e-05,
+        "x": 0.0549163818359375,
+        "y": 1.317230224609375,
+        "vx": 1.1586742401123047,
+        "vy": 102.0633316165246,
+        "omega": 0.14297524094581604
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "moving",
+      "workers": 4,
+      "left": "restore",
+      "right": "repeat",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.062242090702056885,
+        "basis_xy": 0.3472423186431115,
+        "basis_yx": 0.3472423186431115,
+        "basis_yy": 0.062242090702056885,
+        "x": 2.7280197143554688,
+        "y": 0.9539337158203125,
+        "vx": 11.72209741277045,
+        "vy": 5.804574480550788,
+        "omega": 1.6009619257735213
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "moving",
+      "workers": 4,
+      "left": "restore",
+      "right": "fresh",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": true,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 4,
+      "left": "control",
+      "right": "capture",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": true,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 1.3113021850585938e-06,
+        "basis_xy": 0.0030460546258836985,
+        "basis_yx": 0.0030460546258836985,
+        "basis_yy": 1.3113021850585938e-06,
+        "x": 0.024139404296875,
+        "y": 0.0064697265625,
+        "vx": 1.1892056465148926,
+        "vy": 0.45352190757688504,
+        "omega": 0.1465105041861534
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 4,
+      "left": "control",
+      "right": "restore",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 1.3113021850585938e-06,
+        "basis_xy": 0.0030122235184535384,
+        "basis_yx": 0.0030122235184535384,
+        "basis_yy": 1.3113021850585938e-06,
+        "x": 0.020477294921875,
+        "y": 0.006500244140625,
+        "vx": 1.0643193125724792,
+        "vy": 0.4451546184254873,
+        "omega": 0.13918344676494598
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 4,
+      "left": "restore",
+      "right": "repeat",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": true,
+      "native_physical_hash_equal": true,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 8.060219158778636e-13,
+        "basis_yx": 8.060219158778636e-13,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 2.5646595958050966e-11,
+        "vy": 5.479114339440522e-13,
+        "omega": 3.515604474202405e-12
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "rest",
+      "workers": 4,
+      "left": "restore",
+      "right": "fresh",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 1.8952324598586756e-08,
+        "basis_yx": 1.8952324598586756e-08,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 5.0431365966796875,
+        "vx": 1.3711252295767196e-06,
+        "vy": 29.40329742431695,
+        "omega": 3.0089873032101977e-07
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 4,
+      "left": "control",
+      "right": "capture",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 4,
+      "left": "control",
+      "right": "restore",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.003666996955871582,
+        "basis_xy": 0.08238143101334572,
+        "basis_yx": 0.08238143101334572,
+        "basis_yy": 0.003666996955871582,
+        "x": 0.752685546875,
+        "y": 0.744842529296875,
+        "vx": 6.525166153907776,
+        "vy": 2.338926315307617,
+        "omega": 0.6482034921646118
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 4,
+      "left": "restore",
+      "right": "repeat",
+      "available": true,
+      "body_bits_equal": false,
+      "sleep_equal": false,
+      "native_physical_hash_equal": false,
+      "max_body_component_delta": {
+        "basis_xx": 0.003666996955871582,
+        "basis_xy": 0.08238143101334572,
+        "basis_yx": 0.08238143101334572,
+        "basis_yy": 0.003666996955871582,
+        "x": 0.752685546875,
+        "y": 0.200714111328125,
+        "vx": 6.525166153907776,
+        "vy": 2.338926315307617,
+        "omega": 0.6482034921646118
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    },
+    {
+      "case": "geometry",
+      "workers": 4,
+      "left": "restore",
+      "right": "fresh",
+      "available": true,
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "native_physical_hash_equal": true,
+      "max_body_component_delta": {
+        "basis_xx": 0.0,
+        "basis_xy": 0.0,
+        "basis_yx": 0.0,
+        "basis_yy": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "omega": 0.0
+      },
+      "interpretation": "CYSD1 does not promise identical post-restore trajectory or native clock"
+    }
+  ],
+  "contract": "Mechanical reconstruction; no new durable format or exact solver continuation",
+  "ok": true,
+  "scope": "Pre-fix real-host reconstruction; capture-only rest/contact negative retained. PASS means stored-state/refusal contract only."
+}

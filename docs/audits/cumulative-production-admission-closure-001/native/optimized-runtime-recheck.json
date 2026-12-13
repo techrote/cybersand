@@ -1,0 +1,202 @@
+{
+  "schema": "cybersand.cumulative-admission.optimized-native-recheck.v1",
+  "disposition": "Draft/HOLD",
+  "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+  "tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+  "native_producer_run": 47307671197,
+  "native": {
+    "runtime_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+    "runtime_size": 6557000,
+    "manifest_sha256": "da0d42b02c6bbd0b581d0fc979836db775e709f8aef718414f9920098528a193",
+    "source_inputs_match": true
+  },
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "backend_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "biology": {
+    "report": "pinned-b79e4bb-biology/biology-capacity.json",
+    "report_sha256": "957d0ec3873a0c5ff5df7f4d0a403d7c229b175053c86746693d4b1e22c1aebf",
+    "status": "PASS",
+    "complete": true,
+    "checks": 24389,
+    "failures": [],
+    "fixture_sha256": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+    "immutable_project_unchanged": true,
+    "processes": [
+      {
+        "label": "import",
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 20.350208458999987,
+        "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "mature-biology-capacity",
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 131.89576872700036,
+        "log_sha256": "b05b5fe345f33adf5c93de814cfbcdec55e7d51d5effbeece55df7c601188e01",
+        "timeout_seconds": 1200
+      }
+    ],
+    "observations_identical_to_first_corrected_runtime": true,
+    "comparison_excluded_field_names": [
+      "p50_ms",
+      "p95_ms",
+      "p99_ms",
+      "seconds",
+      "worst_ms"
+    ],
+    "comparison_scope": "All remaining terminal fields, nested observations, native counts, mechanical poses, material ledgers, scientific predicates and controls compare exactly to the first corrected efc882ce execution."
+  },
+  "selected_engine_seams": {
+    "report": "pinned-b79e4bb-seams/application-qualification.json",
+    "report_sha256": "69b515791b31ea96abd655a738b705b583d5376f251a2c16e6848fa1e99132d4",
+    "complete": true,
+    "ok": true,
+    "immutable_project_unchanged": true,
+    "explicit_subset": true,
+    "package_qualification": false,
+    "processes": [
+      {
+        "label": "import",
+        "returncode": 0,
+        "seconds": 23.905732435000118,
+        "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "native-mechanical-interval",
+        "returncode": 0,
+        "seconds": 1.5887469040003452,
+        "log_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "objectshard-owned-continuity",
+        "returncode": 0,
+        "seconds": 7.30191024800024,
+        "log_sha256": "c2c978bcc5f971f7a947bd4c99836a700386d12faccdb00c3dffb64962031f98",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "objectshard-owned-chemistry",
+        "returncode": 0,
+        "seconds": 13.63121812899999,
+        "log_sha256": "47851961b27c37f8bc62d9ee63e0e3d6f94accbdbd5b23263389e7e6a51e45b3",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "mechanical-interval-lifecycle",
+        "returncode": 0,
+        "seconds": 3.360614641999746,
+        "log_sha256": "316839da6699d30b03a8afc1512b931b7284ebdb2915f543fe8d9839899ca20f",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "mechanical-consumer-segments",
+        "returncode": 0,
+        "seconds": 2.042671591999806,
+        "log_sha256": "0f83dfdfaa94a70d7397f9ef496d23c58a785a04007776d2e9c973047e413e7f",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "cumulative-worker-lease",
+        "returncode": 0,
+        "seconds": 12.917466628000057,
+        "log_sha256": "f4bfd27ffac5b5c389a2c5a6977faf5eb7af46ed0edd96a6f13e1810dbf14e52",
+        "timeout_seconds": 600
+      }
+    ],
+    "coverage": "Same unchanged six-case registry subset recorded in native-closure.json; includes native workers1/4 by all1\u201316 mechanical segments and original same-World731-interval Acid/Wood sequence."
+  },
+  "timing_scope": "Execution overlapped other shared-host campaigns; elapsed times are receipts and not matched throughput comparisons.",
+  "original_failures_preserved": true,
+  "physical_owner_acceptance": false,
+  "windows_selected_engine_execution": "Separate gate; not inferred from this Linux result.",
+  "ordinary_material_capacity": {
+    "report": "pinned-b79e4bb-material-populations/application-qualification.json",
+    "report_sha256": "ad1b7834a6feb2528648475f6bf7036cf9ced40cc2e7b22ca154e6ac62d522c1",
+    "checks": 448,
+    "failures": [],
+    "cumulative_materials": true,
+    "immutable_project_unchanged": true,
+    "processes": [
+      {
+        "label": "import",
+        "returncode": 0,
+        "seconds": 25.386391026999718,
+        "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+        "timeout_seconds": 600
+      },
+      {
+        "label": "cumulative-material-continuity",
+        "returncode": 0,
+        "seconds": 3.129067646000294,
+        "log_sha256": "cea793d1e7e269521f90fbb2f8594a49547fad81bf5f6ae8e98c5133985cd261",
+        "timeout_seconds": 600
+      }
+    ],
+    "populations_exercised": [
+      0,
+      1,
+      4,
+      8,
+      12,
+      16
+    ],
+    "excess_component_remains_native": true,
+    "presentation_capacity": 32768,
+    "actual_rectangle_refusal_specimen": 33280,
+    "records": [
+      {
+        "authored_destroyed": 1,
+        "body_count": 2,
+        "case": "ordinary_material_component",
+        "native_tick": 8,
+        "wood": 4
+      },
+      {
+        "all_wood": 51,
+        "body_count": 16,
+        "case": "capacity_material_continuity",
+        "native_wood": 3
+      },
+      {
+        "capacity": 32768,
+        "case": "terrain_capacity",
+        "preserved_hash": true,
+        "reason": "material_terrain_global_capacity",
+        "rectangles": 33280
+      },
+      {
+        "body_count": 0,
+        "case": "component_acid_return_same_world",
+        "destroyed_wood": 2,
+        "native_instance": -9223372001991719434,
+        "native_tick": 19,
+        "world_wood": 3
+      },
+      {
+        "case": "component_lava_ignition",
+        "ignited": true,
+        "lava": 1,
+        "native_tick": 10
+      },
+      {
+        "body_count": 0,
+        "case": "botanical_native_only",
+        "materials": [
+          11,
+          167,
+          186,
+          197
+        ]
+      }
+    ],
+    "scope": "Unchanged registered cumulative-material-continuity fixture; explicit focused subset, not full application registry."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "cybersand007.focused-original-controls-request.v1",
+  "request": "checkpoint007-original-controls-001",
+  "source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+  "godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "cases": [
+    "main",
+    "mature",
+    "render"
+  ],
+  "retained_native_build": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "retained_rapier_build": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+  "original_mature_growth_ticks": 32768,
+  "original_mature_rest_steps": 257,
+  "original_mature_seconds": 1200,
+  "original_main_seconds": 600,
+  "original_import_seconds": 1200,
+  "render_total_admission_seconds_including_import": 5400,
+  "original_render_case_seconds": 1200,
+  "complete_campaign": false,
+  "physical_gpu_acceptance": false,
+  "merge_authorized": false,
+  "reason": "Reuse authenticated dependencies; execute original applicable controls after selected product and packaging repairs, without changing original predicates."
+}

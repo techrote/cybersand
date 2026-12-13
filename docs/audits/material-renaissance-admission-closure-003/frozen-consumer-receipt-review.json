@@ -1,0 +1,86 @@
+{
+  "schema": "cybersand.material-closure.frozen-consumer-receipt-review.v1",
+  "observed_utc": "2026-12-03T07:37:06.752515+00:00",
+  "scope": "Fresh downloaded receipt-byte replay for frozen 6571 only. Actual full owner archive unavailable locally; no new native/Godot execution or current-source qualification.",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "native_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+  "native_bytes": 7030272,
+  "candidate_manifest_sha256": "6648a8db6959ba6ba0113d7e8398dc415d1df0a4f1507ece8cef1847f99aaa7f",
+  "owner_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "independent_artifact": {
+    "id": 15687761134,
+    "bytes": 33029320,
+    "sha256": "73b4630e3bd139cd4fed326f00247618baf68eb932bc01781dfbeeef5f6f5991"
+  },
+  "windows_build_artifact": {
+    "id": 15671616836,
+    "bytes": 11430645,
+    "sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5"
+  },
+  "checks": [
+    {
+      "name": "all13_botanical_receipt",
+      "status": "passed"
+    },
+    {
+      "name": "all10_legacy_receipt",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary_mature_cut_reopen_receipt",
+      "status": "passed"
+    },
+    {
+      "name": "shipped_commands",
+      "status": "passed"
+    },
+    {
+      "name": "nonce_bound_launcher_readback_and_frame",
+      "status": "passed"
+    },
+    {
+      "name": "process_verify",
+      "status": "passed"
+    },
+    {
+      "name": "process_diagnostics",
+      "status": "passed"
+    },
+    {
+      "name": "process_botanical",
+      "status": "passed"
+    },
+    {
+      "name": "process_legacy_botanical",
+      "status": "passed"
+    },
+    {
+      "name": "process_native_comparison",
+      "status": "passed"
+    },
+    {
+      "name": "process_mature_application",
+      "status": "passed"
+    },
+    {
+      "name": "process_shipped_launcher",
+      "status": "passed"
+    },
+    {
+      "name": "native_complete_work_ledgers",
+      "status": "passed"
+    }
+  ],
+  "complete_archive_review_executed": false,
+  "new_target_execution": false,
+  "runtime_publication_performed": false,
+  "native_comparison": {
+    "groups": 3,
+    "processes": 12,
+    "all_qualified": true,
+    "all_work_equal": true,
+    "source_custody": true,
+    "raw_and_work_ledgers": true
+  }
+}

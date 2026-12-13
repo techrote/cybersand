@@ -1,0 +1,3 @@
+Requested new/delete bytes exclude allocator retention and OS working set; no throughput claim.
+requested baseline=0 remaining=608
+FAIL: World destruction retained requested allocations

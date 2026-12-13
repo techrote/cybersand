@@ -1,0 +1,227 @@
+{
+  "schema_id": "cybersand.material-renaissance-002.canonical-recovery-independent-review.v1",
+  "run_id": 46544176019,
+  "job_id": 142290408309,
+  "base_commit": "043910f802664bf977429c22d43b2880acf3c210",
+  "status": "PASS_INDEPENDENT_GENERATED_REVIEW",
+  "generated_file_count": 15,
+  "all_old_git_blob_shas_verified": true,
+  "all_new_git_blob_shas_verified": true,
+  "all_lf_sha256_verified": true,
+  "all_utf8_byte_lengths_verified": true,
+  "guarded_input_count": 36,
+  "guarded_changes_from_initial_checkpoint": [
+    "godot/scripts/cell_world.gd",
+    "godot/scripts/interaction_policy.gd",
+    "materials/catalogue/catalogue.json",
+    "native/include/cybersand/material_capabilities.hpp"
+  ],
+  "capability_masks_match_authored": true,
+  "manifest_artifacts_match": true,
+  "normalized_catalogue_sha256": "aa2aa55e2e7a57846d1c362c4c2e1e7559d051ec2822cb77824d75cfc28009ee",
+  "fixture_changes": [
+    {
+      "path": "materials/catalogue/fixtures/renaissance-002/lab-low-density-sand-world-v1.json",
+      "changed_fields": [
+        "/candidate/source_catalogue_sha256",
+        "/digest"
+      ]
+    },
+    {
+      "path": "materials/catalogue/fixtures/renaissance-002/lab-metal-charge-world-v2.json",
+      "changed_fields": [
+        "/candidate/source_catalogue_sha256",
+        "/digest"
+      ]
+    },
+    {
+      "path": "materials/catalogue/fixtures/renaissance-002/lab-salt-retain-world-v2.json",
+      "changed_fields": [
+        "/candidate/source_catalogue_sha256",
+        "/digest"
+      ]
+    },
+    {
+      "path": "materials/catalogue/fixtures/renaissance-002/lab-salt-stone-world-v1.json",
+      "changed_fields": [
+        "/candidate/source_catalogue_sha256",
+        "/digest"
+      ]
+    },
+    {
+      "path": "materials/catalogue/fixtures/renaissance-002/lab-synthetic-powder-v1.json",
+      "changed_fields": [
+        "/candidate/source_catalogue_sha256",
+        "/digest"
+      ]
+    },
+    {
+      "path": "materials/catalogue/fixtures/renaissance-002/lab-zero-threshold-quench-v1.json",
+      "changed_fields": [
+        "/candidate/source_catalogue_sha256",
+        "/digest"
+      ]
+    }
+  ],
+  "registry_changes": [
+    {
+      "path": "/sources/capability_matrix",
+      "before": "3d7a471391ffa551d8580fd83625bdf3b40954adfa8f683045dd1e168abdcddb",
+      "after": "ebd4657b54f42f56b8a25da6c6da6b53644ebb161583a53dc1100057b5ca8e58"
+    }
+  ],
+  "inspection_changes": [
+    {
+      "path": "/native/capabilities/162/granular_support",
+      "before": true,
+      "after": false
+    },
+    {
+      "path": "/native/capabilities/165/granular_support",
+      "before": true,
+      "after": false
+    },
+    {
+      "path": "/native/capabilities/166/granular_support",
+      "before": true,
+      "after": false
+    },
+    {
+      "path": "/normalized_source_sha256",
+      "before": "ec1c0f6103cc613b76e7b14b9a36aa057f539558c8f3d66826c47c97e27373c0",
+      "after": "aa2aa55e2e7a57846d1c362c4c2e1e7559d051ec2822cb77824d75cfc28009ee"
+    }
+  ],
+  "protected_files": {
+    "byte_identical": true,
+    "count": 49,
+    "violations": []
+  },
+  "canonical_commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/material_catalogue/compiler.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/material_catalogue/native_capabilities.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/derive_capability_matrix.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/policy_contract.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/native_policy_artifacts.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/inertial_parameter_contract.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/lcb_registry.py",
+        "build"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/material_catalogue/compiler.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/material_catalogue/native_capabilities.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/derive_capability_matrix.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/policy_contract.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/native_policy_artifacts.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/inertial_parameter_contract.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/lcb_registry.py",
+        "build",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/water_normalization_contract.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/lcb/liquid_run_receipt_contract.py",
+        "--check"
+      ],
+      "returncode": 0
+    }
+  ],
+  "qualification": "source/metadata custody only; fresh native, recipe and performance qualification remain separate",
+  "native_executed": false
+}

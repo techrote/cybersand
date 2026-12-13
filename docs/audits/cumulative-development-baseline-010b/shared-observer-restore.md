@@ -1,0 +1,9 @@
+# Legacy observer reconstruction on private physical restore
+
+Authenticated tank donor: `8928d12b9f106515f797bdd6bb443a140a67756b`. The shared consumer union `456640482352aa3ea91c30535c5262aa0a8d95d6` calls the donor's optional third `World::restore_physical_state` argument when restoring a mechanical-terrain Workbench. The initial union diagnostic compile correctly failed because the cumulative World exposed only the two-argument form.
+
+This increment adds the original default-false `transient_granular_arrivals` argument and reconstructs cold legacy arrival observation on the private tick-zero candidate before adopting saved native time. Existing callers retain the default. It changes neither physical trajectories nor serialized legacy bytes. Wave6 already saves arrival provenance, so its serialized flags and stamps remain authoritative; the host reconstruction request applies only to legacy non-Wave streams. The Wave sidecar-presence assertion is consequently scoped to format6.
+
+The unchanged union `test_mechanical_terrain.cpp` passes **4,373 checks**, including saved tick30,24 paired continuation ticks, exact authoritative hashes and unchanged CYPS bytes with observation enabled/disabled. It also retains catalogue custody, drainage and3,600-step mechanical terrain controls. Original CP13 `test_wave_checkpoint.cpp` passes its original first-contact and four128-tick continuation predicates; the independent cumulative material checkpoint fixture passes **234 checks** across ordinary format2 and Wave6, all31 botanical tuples and resumed simulation. Exact commands, stdout and source/binary hashes are in the JSON record.
+
+These are local GCC14.2 diagnostics with assertions enabled. Full GDExtension linkage, pinned hosted builds, Windows runtime and complete product qualification remain separate. The native increment does not adopt the tank donor's old World or Water law.

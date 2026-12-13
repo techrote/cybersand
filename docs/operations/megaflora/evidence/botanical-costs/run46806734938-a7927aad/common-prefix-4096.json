@@ -1,0 +1,106 @@
+{
+  "case": "botanical-forest-8192x1024",
+  "common_prefix_complete": true,
+  "content_equal_at_prefix_boundary": true,
+  "equal_recipe": true,
+  "full_window_w1_w2_w4_parity_qualified": false,
+  "original_campaign_status": "failed",
+  "registered_95_percent_gate_evaluated": false,
+  "scope": "Separately derived common first 4096 native ticks only; does not replace any requested 32768-tick window, establish full-window parity, or turn a failed campaign into a pass.",
+  "source_commit": "a7927aad8b0906006a44f928c56a4657d7662f69",
+  "variants": [
+    {
+      "active_tps_speedup_vs_w1": 1.0,
+      "active_window": {
+        "max_active_blocks": 2224,
+        "max_ms": 133.799773,
+        "p50_ms": 99.564081,
+        "p95_ms": 127.114699,
+        "p99_ms": 128.502738,
+        "seconds": 380.809573979,
+        "ticks": 4096,
+        "ticks_per_second": 10.756032095521519,
+        "visits": 1376881397
+      },
+      "content_hash_at_4096": "d9f3ad4d83979487",
+      "flora_at_4096": 536001,
+      "observed_workers": 1,
+      "recipe_sha256": "fe7593d53fb7baf0cdf8812a5fd71419fdf7ee4e72460a3450819c34c026ddf3",
+      "rest_window": {
+        "max_active_blocks": 0,
+        "max_ms": null,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "ticks": 0,
+        "ticks_per_second": null,
+        "visits": 0
+      },
+      "ticks": 4096,
+      "workers": 1
+    },
+    {
+      "active_tps_speedup_vs_w1": 1.9531018829003166,
+      "active_window": {
+        "max_active_blocks": 2224,
+        "max_ms": 74.493385,
+        "p50_ms": 50.866512,
+        "p95_ms": 64.557916,
+        "p99_ms": 65.282892,
+        "seconds": 194.976809614,
+        "ticks": 4096,
+        "ticks_per_second": 21.007626538299316,
+        "visits": 1376881397
+      },
+      "content_hash_at_4096": "d9f3ad4d83979487",
+      "flora_at_4096": 536001,
+      "observed_workers": 2,
+      "recipe_sha256": "fe7593d53fb7baf0cdf8812a5fd71419fdf7ee4e72460a3450819c34c026ddf3",
+      "rest_window": {
+        "max_active_blocks": 0,
+        "max_ms": null,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "ticks": 0,
+        "ticks_per_second": null,
+        "visits": 0
+      },
+      "ticks": 4096,
+      "workers": 2
+    },
+    {
+      "active_tps_speedup_vs_w1": 2.3531075717289123,
+      "active_window": {
+        "max_active_blocks": 2224,
+        "max_ms": 61.21136,
+        "p50_ms": 42.283065,
+        "p95_ms": 53.754657,
+        "p99_ms": 54.357678,
+        "seconds": 161.832624464,
+        "ticks": 4096,
+        "ticks_per_second": 25.310100565730885,
+        "visits": 1376881397
+      },
+      "content_hash_at_4096": "d9f3ad4d83979487",
+      "flora_at_4096": 536001,
+      "observed_workers": 4,
+      "recipe_sha256": "fe7593d53fb7baf0cdf8812a5fd71419fdf7ee4e72460a3450819c34c026ddf3",
+      "rest_window": {
+        "max_active_blocks": 0,
+        "max_ms": null,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "ticks": 0,
+        "ticks_per_second": null,
+        "visits": 0
+      },
+      "ticks": 4096,
+      "workers": 4
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "archive_bytes": 5818745,
+  "archive_sha256": "44ddd0819e684090c868ce2f0ecdbc9126b7234d58e1ec5579d4f7c3603a62a6",
+  "artifact_id": 15702551448,
+  "botanical_native": {
+    "all_processes": 47,
+    "built_only": [
+      "megaflora_gallery",
+      "megaflora_scale"
+    ],
+    "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "executed_test_processes": 20,
+    "native_and_test_inputs": 293,
+    "native_pngs": 235
+  },
+  "catalogue": {
+    "capability_digest": "c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92",
+    "catalogue_control_cases": 384,
+    "catalogue_digest": "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d",
+    "core_test_cases": 192,
+    "persistent_cell_bytes": 8,
+    "reserved_id": 10,
+    "schema": 5,
+    "slots": 198,
+    "valid_identities": 197
+  },
+  "documentation": {
+    "checked_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "checked_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "checks": [
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/ci/check_docs.py"
+        ],
+        "exit_code": 0,
+        "log": "documentation.log",
+        "log_sha256": "7cb008ef29115d2e26cff0644b432be71421e4dccf98740d0d7968d669a364a4",
+        "name": "documentation",
+        "status": "passed",
+        "timed_out": false
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/ci/check_m11_consistency.py"
+        ],
+        "exit_code": 0,
+        "log": "historical-integrity.log",
+        "log_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+        "name": "historical-integrity",
+        "status": "passed",
+        "timed_out": false
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/docs/retrieval_eval.py",
+          "--output",
+          "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-frozen.json"
+        ],
+        "exit_code": 0,
+        "log": "retrieval-frozen.log",
+        "log_sha256": "7c997cf2d50d77dcebf431f52b716b6f2a96003111267d1fa392f83ce6e04eec",
+        "name": "retrieval-frozen",
+        "status": "passed",
+        "timed_out": false
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "tools/docs/retrieval_eval.py",
+          "--queries",
+          "docs/reference/retrieval-challenges.json",
+          "--output",
+          "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-challenges.json"
+        ],
+        "exit_code": 0,
+        "log": "retrieval-challenges.log",
+        "log_sha256": "e1ae8dcc8a18776fcf08029dbd15988d4037b1f5a198a9bcdc26fedd26f22970",
+        "name": "retrieval-challenges",
+        "status": "passed",
+        "timed_out": false
+      }
+    ],
+    "companion": {
+      "files_sha256": {
+        "SOURCE-PROVENANCE.json": "49b86e67fa7b753f7e0904923a66192aed0348c280a46ef6750c0392e193f30d",
+        "docs/LOCAL_DEVELOPMENT.md": "fafc00052588507c63380fbe312b875345699a5a145a4135ea81de461d0ab95d",
+        "docs/WEB_THREADING.md": "85b13f5d943ad6017fa4fa264bf8f9a54c9d49f80e40697a770d0524a3b9cd34",
+        "tools/dev.py": "e9aaee35d135012f24b030acccb25d76f0e38893c58ff019138880f73f50f8ea",
+        "validation/browser-results.json": "de154dd896b78384069be360c0f9424efa2ade182e6729eca6a242fcf9839839"
+      },
+      "source_commit": "6a58311982941b75f46e22109a0829e5acb83c7e"
+    },
+    "disposition": "Draft/HOLD",
+    "limitations": [
+      "Committed identity does not replace native or application execution.",
+      "This check neither publishes nor materializes unrelated retained runtimes."
+    ],
+    "physical_owner_acceptance": "incomplete",
+    "qualified_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "schema": "cybersand.material-convergence.documentation.v1",
+    "scope": "exact-source-documentation",
+    "status": "passed"
+  },
+  "job_id": 144114772539,
+  "new_native_execution": false,
+  "observed_utc": "2026-12-03T09:17:31.501127+00:00",
+  "original_member_bytes": 131103933,
+  "original_members": 624,
+  "original_raw_member_inventory_sha256": "4a96ae09b92719a084cd0d88f1d582b97ddfe32b91e81a76ca877b0c46716f69",
+  "publication_performed": false,
+  "renaissance_native_suites": {
+    "native": {
+      "actual_archived_binary_bytes": false,
+      "binaries": {
+        "material_renaissance002_artistic_tests": "257a7c255b94d918c7b7448f5c4cbccbb9e3d96cfeed9ed73da46b6cac828b69",
+        "material_renaissance002_living_tests": "9a615dc2d23c523b5ebbb8b2ad79548d335b9ae6ede36b30b868eb351b123db4",
+        "test_material_renaissance_exotic": "1c2adec7d58dc75771e16fa0e3f13e9d32d92ea52afc54163c9dfde6cda6206d",
+        "test_material_renaissance_living": "351970103de7651d52af1a2ebfa8037aa85c7031869b3abef578ca1707bada05",
+        "test_material_renaissance_persistence": "937999710873f592ae183f1736621a6fa36a0bcd0f17c7b0944bdf7505c10981",
+        "test_material_renaissance_quality": "78ba77412c4d176c6efb431518829b477767cb22e0174ad4dd8ded194027bc24"
+      },
+      "build_report_sha256": "d1e19041a0e49da12d2edec5a6b9c10f8877a36f298483e8fda1118a8ccf1109",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executed_tests": 6,
+      "execution_report_sha256": "93c10456b27eb412583195966033f14187de06eb267e582913496f5a14d006e7",
+      "native_inputs": 128
+    },
+    "sanitized": {
+      "actual_archived_binary_bytes": false,
+      "binaries": {
+        "material_renaissance002_artistic_tests": "2d46158177d444e4f4127f3dc20ca51f465c957426862e7e55a5d96e028d8df6",
+        "material_renaissance002_living_tests": "54d0a8bfcae3f213c7039756fa427ec1f7b043187fa7b1c3fa19de99c528dd24",
+        "test_material_renaissance_exotic": "8a77fdb2f659c0f86c00b6f43aabba490448073801adb2d5992e98471cad49dd",
+        "test_material_renaissance_living": "33ff2aa9f9250dde8f45efd77b776d3c9753eb06d558cb8450486ae95460ffe0",
+        "test_material_renaissance_persistence": "2b71527f2696a16dcbbe6856a7eb2e440a44210cc9759b3a449e43d1a887f6f2",
+        "test_material_renaissance_quality": "42d5dd4a9dad07151d52c3259a4251ef07f82699bab96d7cdb69af4754e30426"
+      },
+      "build_report_sha256": "896b2d6cc10cf56c35fab354dc4d282f1aef03a8ed3577dff93d382df27a901e",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executed_tests": 6,
+      "execution_report_sha256": "fda9ecb36b8b0aa85ca9813f21045ae00361e49034984fbceb977e2e3186a486",
+      "native_inputs": 128
+    }
+  },
+  "residency_mechanisms": {
+    "normal_checks": 7652,
+    "normal_observations": [
+      {
+        "kind": "immutable-policy-bootstrap",
+        "requested_bytes": 608
+      },
+      {
+        "after_clear_estimate": 88166472,
+        "after_clear_requested_allocation": 88184744,
+        "allocation_counter_enabled": true,
+        "botanical_chunks": 0,
+        "initial_estimate": 88157400,
+        "kind": "botanical-residency",
+        "maximum_chunk_count": 2048,
+        "ordinary_estimate": 155533384,
+        "ordinary_requested_allocation": 155547560,
+        "populated_estimate": 155533384,
+        "populated_requested_allocation": 155547560,
+        "requested_bytes_after_destruction": 0,
+        "requested_chunks": 512,
+        "reservation_estimate": 698576088,
+        "resident_cell_and_activity_bytes": 67239936,
+        "resident_entries": 8388608,
+        "workers": 1
+      },
+      {
+        "after_clear_estimate": 88166472,
+        "after_clear_requested_allocation": 88184744,
+        "allocation_counter_enabled": true,
+        "botanical_chunks": 16,
+        "initial_estimate": 88157400,
+        "kind": "botanical-residency",
+        "maximum_chunk_count": 2048,
+        "ordinary_estimate": 155533384,
+        "ordinary_requested_allocation": 155547560,
+        "populated_estimate": 155566152,
+        "populated_requested_allocation": 155580328,
+        "requested_bytes_after_destruction": 0,
+        "requested_chunks": 512,
+        "reservation_estimate": 698576088,
+        "resident_cell_and_activity_bytes": 67239936,
+        "resident_entries": 8388608,
+        "workers": 1
+      },
+      {
+        "after_clear_estimate": 88158560,
+        "after_clear_requested_allocation": 88177024,
+        "allocation_counter_enabled": true,
+        "botanical_chunks": 16,
+        "initial_estimate": 88157760,
+        "kind": "botanical-residency",
+        "maximum_chunk_count": 2048,
+        "ordinary_estimate": 96579424,
+        "ordinary_requested_allocation": 96597376,
+        "populated_estimate": 96612192,
+        "populated_requested_allocation": 96630144,
+        "requested_bytes_after_destruction": 0,
+        "requested_chunks": 64,
+        "reservation_estimate": 698576448,
+        "resident_cell_and_activity_bytes": 8404992,
+        "resident_entries": 1048576,
+        "workers": 4
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "refused_requests": 16,
+        "serial": true,
+        "state_and_save_bytes_equal": true,
+        "workers": 1
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "refused_requests": 16,
+        "serial": false,
+        "state_and_save_bytes_equal": true,
+        "workers": 1
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "refused_requests": 16,
+        "serial": false,
+        "state_and_save_bytes_equal": true,
+        "workers": 4
+      },
+      {
+        "generations": 32,
+        "kind": "repeated-world-retirement",
+        "requested_bytes_retained": 0
+      },
+      {
+        "cache_bytes_per_chunk": 41,
+        "cache_estimate_delta": 656,
+        "chunk_size": 18,
+        "combined_requested_bytes": 13676896,
+        "core_size": 6,
+        "declared_per_world": 8082040,
+        "kind": "fallback-geometry-allocation",
+        "observed_workers": 1,
+        "packed": true,
+        "populated_chunks": 16,
+        "refused_requests": 16,
+        "retained_requested_bytes": 0,
+        "state_work_and_save_equal": true,
+        "workers": 1
+      },
+      {
+        "cache_bytes_per_chunk": 324,
+        "cache_estimate_delta": 5184,
+        "chunk_size": 18,
+        "combined_requested_bytes": 13682272,
+        "core_size": 6,
+        "declared_per_world": 8100480,
+        "kind": "fallback-geometry-allocation",
+        "observed_workers": 2,
+        "packed": false,
+        "populated_chunks": 16,
+        "refused_requests": 16,
+        "retained_requested_bytes": 0,
+        "state_work_and_save_equal": true,
+        "workers": 2
+      },
+      {
+        "cache_bytes_per_chunk": 324,
+        "cache_estimate_delta": 5184,
+        "chunk_size": 18,
+        "combined_requested_bytes": 13682528,
+        "core_size": 6,
+        "declared_per_world": 8100512,
+        "kind": "fallback-geometry-allocation",
+        "observed_workers": 4,
+        "packed": false,
+        "populated_chunks": 16,
+        "refused_requests": 16,
+        "retained_requested_bytes": 0,
+        "state_work_and_save_equal": true,
+        "workers": 4
+      },
+      {
+        "cache_bytes_per_chunk": 324,
+        "cache_estimate_delta": 5184,
+        "chunk_size": 18,
+        "combined_requested_bytes": 13682784,
+        "core_size": 6,
+        "declared_per_world": 8100544,
+        "kind": "fallback-geometry-allocation",
+        "observed_workers": 4,
+        "packed": false,
+        "populated_chunks": 16,
+        "refused_requests": 16,
+        "retained_requested_bytes": 0,
+        "state_work_and_save_equal": true,
+        "workers": 6
+      },
+      {
+        "cache_bytes_per_chunk": 576,
+        "cache_estimate_delta": 9216,
+        "chunk_size": 24,
+        "combined_requested_bytes": 23486112,
+        "core_size": 6,
+        "declared_per_world": 13177696,
+        "kind": "fallback-geometry-allocation",
+        "observed_workers": 4,
+        "packed": false,
+        "populated_chunks": 16,
+        "refused_requests": 16,
+        "retained_requested_bytes": 0,
+        "state_work_and_save_equal": true,
+        "workers": 4
+      },
+      {
+        "cache_bytes_per_chunk": 900,
+        "cache_estimate_delta": 14400,
+        "chunk_size": 30,
+        "combined_requested_bytes": 14281568,
+        "core_size": 10,
+        "declared_per_world": 8800928,
+        "kind": "fallback-geometry-allocation",
+        "observed_workers": 4,
+        "packed": false,
+        "populated_chunks": 16,
+        "refused_requests": 16,
+        "retained_requested_bytes": 0,
+        "state_work_and_save_equal": true,
+        "workers": 4
+      }
+    ],
+    "sanitizer_checks": 972,
+    "sanitizer_observations": [
+      {
+        "allocation_counter_enabled": false,
+        "kind": "immutable-policy-bootstrap"
+      },
+      {
+        "after_clear_estimate": 88166472,
+        "allocation_counter_enabled": false,
+        "botanical_chunks": 0,
+        "initial_estimate": 88157400,
+        "kind": "botanical-residency",
+        "maximum_chunk_count": 2048,
+        "ordinary_estimate": 155533384,
+        "populated_estimate": 155533384,
+        "requested_chunks": 512,
+        "reservation_estimate": 698576088,
+        "resident_cell_and_activity_bytes": 67239936,
+        "resident_entries": 8388608,
+        "workers": 1
+      },
+      {
+        "after_clear_estimate": 88166472,
+        "allocation_counter_enabled": false,
+        "botanical_chunks": 16,
+        "initial_estimate": 88157400,
+        "kind": "botanical-residency",
+        "maximum_chunk_count": 2048,
+        "ordinary_estimate": 155533384,
+        "populated_estimate": 155566152,
+        "requested_chunks": 512,
+        "reservation_estimate": 698576088,
+        "resident_cell_and_activity_bytes": 67239936,
+        "resident_entries": 8388608,
+        "workers": 1
+      },
+      {
+        "after_clear_estimate": 88158560,
+        "allocation_counter_enabled": false,
+        "botanical_chunks": 16,
+        "initial_estimate": 88157760,
+        "kind": "botanical-residency",
+        "maximum_chunk_count": 2048,
+        "ordinary_estimate": 96579424,
+        "populated_estimate": 96612192,
+        "requested_chunks": 64,
+        "reservation_estimate": 698576448,
+        "resident_cell_and_activity_bytes": 8404992,
+        "resident_entries": 1048576,
+        "workers": 4
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "allocation_counter_enabled": false,
+        "generations": 32,
+        "kind": "repeated-world-retirement"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      }
+    ],
+    "sanitizer_unsupported": [
+      {
+        "kind": "optional-allocation-refusal",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "optional-allocation-refusal",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      },
+      {
+        "kind": "fallback-geometry-allocation",
+        "status": "unsupported-under-asan-interception"
+      }
+    ],
+    "scope": "Allocation refusal/fallback claims use the actual normal allocation-counter lane. ASan interceptor-specific unsupported rows remain unsupported."
+  },
+  "reviewer_sha256": "bc534c471381b0c7d5008f825e18daecec2d96dd2aab87fa98d404898da49b40",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure.final-source-artifact-review.v1",
+  "scope": "Independent read-only replay of original hosted source/build/execution receipts, every raw ZIP member, current Git inputs, complete populations and native capture identities. This review starts no engine or native test and does not rehash omitted executable files; their build/run receipt identities are checked.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

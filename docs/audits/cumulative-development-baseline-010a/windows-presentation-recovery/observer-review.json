@@ -1,0 +1,17 @@
+{
+  "scope": "Observer routing only; no test predicate/deadline/gesture or production frame-callback guard change.",
+  "identical_original_functions": {
+    "until": "1c543532b7d18d4d6a862f2bad788255e11ae3b804d27777c0bca9f889994d71",
+    "ready": "45911c147f8ef3019db3450d220edf7938070214cac79283794d4a27b032d53b",
+    "check": "1ef60c6cea6218623e860f8592ee295282a53715ea5f27c5bd5f59ee95d4b5e1",
+    "author": "d91981441bdcffb4f6294be3ffc0d521c9587ac49944ada34bd0b019e748434b",
+    "reopen": "1771dd57c740a8ff9cbffe936ff4711c4ba9fda852ab81a3c99ac096afb151c6",
+    "gesture": "8415d89267c5db10d50fa850a603aec97a3c0b9a7f36b1de6dd34def11b10958",
+    "settled": "f3152c72f33a5503a2c37ce47afb3b86d74858823f52fe7da05c1177e5cb7a29"
+  },
+  "original_deadline_msec": 60000,
+  "late_ready_observation_cannot_pass": true,
+  "production_frame_callback_guard_unchanged": true,
+  "new_draw_scope": "existing Main-owned first requested-world submission/return callbacks",
+  "full_graphical_execution": "pending"
+}

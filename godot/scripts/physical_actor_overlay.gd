@@ -183,6 +183,22 @@ func _draw_markings(part: Dictionary) -> void:
 	var pose: Transform2D = part.transform
 	var half: Vector2 = Vector2(part.size)*0.5
 	match part.markings:
+		"pixelboat":
+			# Readable pixel livery follows each actual admitted hull rectangle.
+			# These paint bands add no physical geometry, water or independent pose.
+			var gunwale := PackedVector2Array()
+			for local: Vector2 in [Vector2(-half.x,-half.y),Vector2(half.x,-half.y),
+					Vector2(half.x,-half.y+minf(2.0,half.y)),Vector2(-half.x,-half.y+minf(2.0,half.y))]:
+				gunwale.append(_point(pose*local))
+			draw_colored_polygon(gunwale,Color("f3e8d1"))
+			draw_line(_point(pose*Vector2(-half.x,half.y-1.0)),_point(pose*Vector2(half.x,half.y-1.0)),Color("243946"),maxf(1.0,size.x/_view_size.x),false)
+			if str(part.part_id) == "hull_shape_2":
+				var deck := PackedVector2Array()
+				for local: Vector2 in [Vector2(-half.x+2,-half.y+2),Vector2(half.x-2,-half.y+2),
+						Vector2(half.x-2,-half.y+4),Vector2(-half.x+2,-half.y+4)]: deck.append(_point(pose*local))
+				draw_colored_polygon(deck,Color("284a5a"))
+				for x: float in [-4.0,2.0]:
+					draw_line(_point(pose*Vector2(x,-half.y+2)),_point(pose*Vector2(x,-half.y+4)),Color("bba477"),maxf(1.0,size.x/_view_size.x),false)
 		"scoop":
 			if str(part.part_id) == "chassis":
 				draw_line(_point(pose*Vector2(-half.x*.8,0)),_point(pose*Vector2(half.x*.8,0)),Color("6ffff0"),1.0)

@@ -1,0 +1,46 @@
+{
+  "schema": "cybersand-rapier-synthesis-durable-owner-evidence-v1",
+  "source_commit": "2266f547aa4e299e34c94ff17c723428b4b3c691",
+  "workflow_run": 46546589211,
+  "scope": "Complete original Linux and Windows owner qualification artifacts; independent of Actions expiry.",
+  "file_name": "CyberSand-Rapier-Synthesis-2266-Raw-Owner-Evidence.zip",
+  "bytes": 100127040,
+  "sha256": "c1dfd2f6c103c9feb4f644070de85a217029510b0d9f6a7a0dd76037558d6877",
+  "library_file_id": "libfile_910012d29d648191a47d157d2189d9ec",
+  "file_id": "file_0000000053b8822fb181efcdd85977cc",
+  "library_version": 0,
+  "download_url": "https://chatgpt.com/library?file_id=libfile_910012d29d648191a47d157d2189d9ec&account_id=personal",
+  "save_status": "succeeded",
+  "full_raw_artifact_members": 814,
+  "original_artifact_archives": [
+    {
+      "platform": "linux",
+      "artifact_id": 15439585398,
+      "bytes": 1757143,
+      "sha256": "aaba2f920239f45d0654380f0168b4923aa5b207315537adaa5598c2249919af"
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 15439690742,
+      "bytes": 98311180,
+      "sha256": "c03f750cdf7993e15bb1a06bf29571d5d55cdd67ee4285f608fff69ee0516dd1"
+    }
+  ],
+  "validation": {
+    "github_artifact_digests_verified": true,
+    "archive_crc_verified": true,
+    "bundle_member_sha256_verified": true,
+    "prepared_save_receipt_succeeded": true
+  },
+  "verification_scope": "Original artifact and bundle byte hashes were checked before saving; the prepared upload returned a successful file-specific receipt.",
+  "includes": [
+    "Complete raw workload and reconstruction reports",
+    "Every case configuration and process receipt",
+    "All stdout/stderr and original logs",
+    "CYSD1 level bytes",
+    "Source/runtime custody and acquisition records",
+    "Original nested Windows evaluation package",
+    "Artifact metadata and file inventory",
+    "Comparison/metric review, README and bundle checksum manifest"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "cmr001-gdextension-native-pin-apparatus-v1",
+  "date": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "source_base": "9006bf1eeb05bb24cc2eb7bef00a6340c3a093ec",
+  "scope": "Qualification runner correction and executable tamper/child-environment controls; not full Godot or actual Windows execution.",
+  "retained_original_failure": {
+    "run_url": "https://github.com/techrote/cybersand/actions/runs/47248456804",
+    "case": "test_megaflora002_app",
+    "observation": "Original Linux full runner did not supply the externally authenticated MEGAFLORA_EXPECTED_NATIVE_SHA256 expected by the unchanged fixture. Historical failing receipt is not rewritten."
+  },
+  "change": "Linux runner validates source-sha.txt and runtime.sha256 from the separate same-run immutable build artifact against both original artifact and installed ELF bytes, then forwards that expected native digest. Windows forwards only the digest already authenticated by its existing provenance/source-input gate.",
+  "unchanged_contracts": [
+    "Original test assertions",
+    "All default landscape selections and native tick targets",
+    "Per-case and aggregate watchdogs",
+    "Native runtime provenance and publication",
+    "Material scientific and timing thresholds"
+  ],
+  "inputs": {
+    "tools/ci/run_godot_regressions.py": {
+      "sha256": "4d9d91a6fc435871c42060d6c60f26c53ecdf2c395cf114434edaddd7f5d8064",
+      "bytes": 66015
+    },
+    "tools/ci/run_windows_godot_regressions.py": {
+      "sha256": "90fa33d112e91b29bef3422b44e60df2f16c8ca9f00cea9d7fb52415c1f9c985",
+      "bytes": 19123
+    },
+    "tools/ci/test_godot_regression_sharding.py": {
+      "sha256": "e6150e08c81e3f854db9fe38fb4900ca89d1a66c0c93c463af41073cc2b1880c",
+      "bytes": 91669
+    },
+    ".github/workflows/gdextension.yml": {
+      "sha256": "be7200c23ccb76d32c19de7566a96c347903dc8a32e0859c91b1289506f6e429",
+      "bytes": 47036
+    }
+  },
+  "executions": [
+    {
+      "command": "python3 tools/ci/test_godot_regression_sharding.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "tests": 113,
+      "passed": 112,
+      "skipped": 1,
+      "skip_reason": "Original actual Windows process/thread observation requires win32",
+      "log_sha256": "8d2c2a89017604e4fb70e33861c24f862ebffa1e8fc8386ad17c01e7b98d6fbb",
+      "log_bytes": 225
+    },
+    {
+      "command": "python3 tools/ci/test_windows_godot_regressions.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "tests": 22,
+      "passed": 22,
+      "skipped": 0,
+      "skip_reason": null,
+      "log_sha256": "db3f037d30b44cce897e8058cffcf3f448c0e64865c28d334acda6f51c3d825d",
+      "log_bytes": 121
+    }
+  ],
+  "additional_controls": [
+    "Wrong build source",
+    "Artifact and installed library substitutions independently",
+    "Missing, duplicate, malformed, path-qualified and unexpected manifest entries",
+    "Self-consistent LFS-pointer impostor",
+    "Actual subprocess receives authenticated pin without any scene-population selector",
+    "Invalid digest or source refusal"
+  ],
+  "full_regular_gdextension_execution": "NOT-RUN in this local apparatus checkpoint; parent will dispatch source-matched complete campaign."
+}

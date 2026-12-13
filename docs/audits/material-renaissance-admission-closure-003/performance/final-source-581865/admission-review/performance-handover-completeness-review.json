@@ -1,0 +1,90 @@
+{
+  "all_six_target_repeat_rows_match_complete_original_review": true,
+  "document_navigation_gap": {
+    "finding": "README links memory-and-residency.md for the fresh112-lifetime/7.35\u20138.33MB result, but that target still describes predecessor measurements and generic fresh scope without linking the completed final-source renewal. The exact final data are already present in science/final-source/README.md#actual-native-process-residency and residency-15701101501-independent-review.json.",
+    "severity": "evidence-navigation-only; no missing native execution or false timing claim",
+    "suggested_correction": "Add a precise final-source renewal link or short fresh-observation section in memory-and-residency.md; retain predecessor measurements and all RSS/reservation/allocator distinctions."
+  },
+  "fresh_residency_rss_reductions_bytes": {
+    "full": {
+      "botanical-resident": 7354368.0,
+      "ordinary-resident": 8294400.0
+    },
+    "sparse": {
+      "botanical-resident": 8331264.0,
+      "ordinary-resident": 8323072.0
+    }
+  },
+  "historical_and_final_ratios_preserved": true,
+  "input_files": {
+    "INTEGRATION-HANDOVER.md": {
+      "bytes": 15812,
+      "sha256": "3b3568f9b6e2f747c06091bf89319e6b5a7c03d93f3e6a6f06a01895ff7f3814"
+    },
+    "README.md": {
+      "bytes": 7849,
+      "sha256": "fb4953428cea018271b7b19c8ecf7ceacbaf044c4b555276fcfa161b8269379b"
+    },
+    "memory-and-residency.md": {
+      "bytes": 1928,
+      "sha256": "7f8871d0f0543e330bd217302f054196d480ee1494cace5393e9e0e6d8ec3578"
+    },
+    "ordinary-material-performance.json": {
+      "bytes": 36823,
+      "sha256": "a5f89e92761711460fc95de16f218116edc452a8b97b2700c0559666ca47a002"
+    },
+    "ordinary-material-tail-investigation.md": {
+      "bytes": 22775,
+      "sha256": "a994fba7605be21373be39a94b5c4de64cad5ce73450cbf1f2ac557bc874c305"
+    },
+    "performance/final-source-581865/ordinary/independent-ordinary-review.json": {
+      "bytes": 96839,
+      "sha256": "b895b6465ddf837ef3f13db86125e609966bf21ed534093f6f62db20f47d8f86"
+    },
+    "science/final-source/README.md": {
+      "bytes": 18911,
+      "sha256": "90e84766a4768a41e0fceb43cf2470b3ad22e8dc2f3d9d07551f238aa1250661"
+    },
+    "science/final-source/residency-15701101501-independent-review.json": {
+      "bytes": 4485,
+      "sha256": "cb6bf2cb4e3489d040050b1b3e61df96daa286eef0f6fb136cf6e388bb451f76"
+    }
+  },
+  "markdown_target_table_matches_typed_repeat_rows": true,
+  "memory_scope_distinctions_present": true,
+  "new_native_execution": false,
+  "new_timing_or_optional_test": false,
+  "no_native_correction_adopted": true,
+  "original_full_matrix_scope": {
+    "groups": 24,
+    "intervals": 156672,
+    "processes": 108,
+    "requested_workers": [
+      1,
+      4
+    ]
+  },
+  "per_repeat_required_fields": [
+    "ticks_per_second",
+    "median_tick_ms",
+    "p95_tick_ms",
+    "p99_tick_ms",
+    "maximum_tick_ms",
+    "visited_cells",
+    "moved_cells",
+    "scheduled_cores",
+    "water_quantity",
+    "observed_workers",
+    "hardware_threads",
+    "peak_process_rss_bytes"
+  ],
+  "read_worktree_head": "f9171a9ed7c58a0c6cece7a8b7e9208728664ff3",
+  "requested_aggregate_source": "4d4490f9cc1b6ad43e774de6d7010c99f963fba6",
+  "schema": "cybersand.material-closure-003.performance-handover-completeness.v1",
+  "selection_and_refusal_prerequisites_complete": true,
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed-with-document-navigation-gap",
+  "target_actual_workers": 4,
+  "target_logical_processors": 4,
+  "target_measured_epoch_wraps": []
+}

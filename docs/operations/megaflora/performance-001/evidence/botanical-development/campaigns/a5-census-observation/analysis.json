@@ -1,0 +1,56 @@
+{
+  "scope": "Observer-bearing A5 census; no production speed claim",
+  "nontiming_tick_columns_identical": true,
+  "snapshot_jsonl_bytes_identical": true,
+  "fungal_ABBA_native_seconds": {
+    "normal": 1.8086074375,
+    "census": 1.789838607
+  },
+  "observed_census_to_normal_duration_ratio": 0.9896224962306117,
+  "counts": {
+    "botanical-fungal-512x512": {
+      "scope": "all kernel calls in this process, including replay Worlds",
+      "overflow": false,
+      "fixed_counter_bytes": 128,
+      "counts": {
+        "visits": 8595461,
+        "zero_credit_no_donor": 501515,
+        "planner_calls": 6805119,
+        "proposed_buds": 7703978,
+        "growth_attempts": 7702612,
+        "growth_writes": 8425,
+        "blocked_growth": 7694187,
+        "nutrient_uptakes": 0,
+        "uptake_credits": 0,
+        "relay_writes": 236026,
+        "relay_credits": 2950909,
+        "dependency_checks": 8593580,
+        "unsupported_retirements": 0,
+        "planned_no_op_calls": 6571280,
+        "terminal_no_plan": 1288827
+      }
+    },
+    "botanical-forest-512x512": {
+      "scope": "all kernel calls in this process, including replay Worlds",
+      "overflow": false,
+      "fixed_counter_bytes": 128,
+      "counts": {
+        "visits": 224316601,
+        "zero_credit_no_donor": 24572116,
+        "planner_calls": 170229875,
+        "proposed_buds": 386993608,
+        "growth_attempts": 386932549,
+        "growth_writes": 50520,
+        "blocked_growth": 386882029,
+        "nutrient_uptakes": 0,
+        "uptake_credits": 0,
+        "relay_writes": 4045320,
+        "relay_credits": 15364790,
+        "dependency_checks": 224291536,
+        "unsupported_retirements": 399,
+        "planned_no_op_calls": 166195390,
+        "terminal_no_plan": 29514610
+      }
+    }
+  }
+}

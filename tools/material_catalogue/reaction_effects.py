@@ -7,9 +7,52 @@ an external World copy; there is no runtime metadata parsing or allocation.
 """
 from __future__ import annotations
 
+import hashlib
+
 HEADER_NAME = "lab-reaction-effects.hpp"
 STATE_B_KERNELS = {6: "Combustible burn countdown", 22: "Metal charge countdown"}
 EFFECT_KINDS = ("replace_with_defaults", "keep_existing", "set_state")
+
+WORLD_SOURCE = "native/src/world.cpp"
+SHARED_PRELUDE = "native/src/world_rule_prelude.inc"
+SHARED_PAIR = "native/src/world_pair_reaction.inc"
+# Reviewed ordinary/general dispatcher extraction. These complete LF-normalized
+# fragments, including the chemistry guard and its prelude, must be reviewed
+# again if they change; locating a familiar replacement block alone is unsafe.
+SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478",
+    SHARED_PAIR: "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5",
+}
+# Preserve the original extraction pair above. The complete 009 ENDAMPEN
+# fragments were reviewed in cumulative-feature-reconciliation-009/
+# material-source-admission.md; their quench predicate precedes the same single
+# quantity-accounted replacement block. Accept one complete reviewed pair,
+# never independent per-file choices or a partially mixed source layout.
+ABSORPTION_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5",
+    SHARED_PAIR: "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce",
+}
+REVIEWED_SHARED_FRAGMENT_PAIRS = (
+    SHARED_FRAGMENT_SHA256,
+    ABSORPTION_SHARED_FRAGMENT_SHA256,
+)
+_SHARED_CALLERS = (
+    '''bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
+                                    std::int64_t x, std::int64_t y,
+                                    JobEffects* effects, const KernelReadCursor& cursor) {
+#include "world_rule_prelude.inc"
+    switch (kernel) {''',
+    '''bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
+                               std::int64_t x, std::int64_t y,
+                               JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                               , BotanicalEvaluation* botanical_evaluation
+#endif
+                               ) {
+#include "world_rule_prelude.inc"
+
+    switch (kernel) {''',
+)
 
 
 def validate_rule(rule: dict, native: dict, pointer: str) -> None:
@@ -33,7 +76,8 @@ def validate_rule(rule: dict, native: dict, pointer: str) -> None:
             lab.fail(path + "/kind", "keep_existing and set_state require explicit endpoint-effects version 2; version 1 retains legacy replacement")
         if rule["match"] == 2:
             lab.fail(pointer + "/match", "non-replacement effects require Ordered or Unordered role-preserving matching; positional Symmetric effects are not admitted")
-        participant = lab.integer(rule[endpoint], 1, 131, pointer + "/" + endpoint)
+        participant = lab.integer(rule[endpoint], 1, lab.compiler.CURRENT_MATERIAL_COUNT - 1,
+                                  pointer + "/" + endpoint)
         if participant == 3:
             lab.fail(path, "Water retention/state effects require a separate quantity and family-state contract; keep the Water endpoint replace_with_defaults")
         if not native["materials"][participant]["valid"]:
@@ -202,3 +246,63 @@ def stage_world(source_text: str) -> str:
         lab.fail("/stage/native/src/world.cpp", "native pair application changed; endpoint-effects staging requires source review")
     return source_text.replace(include, include + newline + '#include "' + HEADER_NAME + '"', 1).replace(
         legacy, extended + legacy, 1)
+
+
+def stage_world_sources(sources: dict[str, bytes]) -> dict[str, bytes]:
+    """Transform only the reviewed inline or shared-pair external source layout.
+
+    Return the changed files together, after validating every anchor. A partial
+    or altered shared layout cannot fall back to the historical inline adapter.
+    All input bytes remain in the caller's source and staged-input inventories.
+    """
+    import lab
+
+    def fail(name: str) -> None:
+        lab.fail("/stage/" + name,
+                 "native pair application changed; endpoint-effects staging requires source review")
+
+    def decode(name: str) -> tuple[str, str]:
+        if name not in sources:
+            fail(name)
+        try:
+            text = sources[name].decode("utf-8")
+        except UnicodeDecodeError:
+            fail(name)
+        normalized = text.replace("\r\n", "\n")
+        if "\r" in normalized or ("\r\n" in text and "\n" in text.replace("\r\n", "")):
+            fail(name)
+        return normalized, "\r\n" if "\r\n" in text else "\n"
+
+    world, world_newline = decode(WORLD_SOURCE)
+    if HEADER_NAME in world:
+        fail(WORLD_SOURCE)
+    shared = (any(name in sources for name in SHARED_FRAGMENT_SHA256) or
+              "world_rule_prelude.inc" in world or "world_pair_reaction.inc" in world)
+    if not shared:
+        # Preserve the original exact one-block adapter for historical sources.
+        return {WORLD_SOURCE: stage_world(sources[WORLD_SOURCE].decode("utf-8")).encode("utf-8")}
+
+    fragments = {}
+    observed = {}
+    for name in SHARED_FRAGMENT_SHA256:
+        normalized, newline = decode(name)
+        observed[name] = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+        fragments[name] = (normalized, newline)
+    if not any(observed == reviewed for reviewed in REVIEWED_SHARED_FRAGMENT_PAIRS):
+        fail(SHARED_PRELUDE)
+    include = '#include "cybersand/world.hpp"'
+    if (world.count(include) != 1 or world.count("world_rule_prelude.inc") != 2 or
+            "world_pair_reaction.inc" in world or LEGACY_APPLICATION in world or
+            any(world.count(caller) != 1 for caller in _SHARED_CALLERS)):
+        fail(WORLD_SOURCE)
+    prelude, _ = fragments[SHARED_PRELUDE]
+    pair, pair_newline = fragments[SHARED_PAIR]
+    if (prelude.count('#include "world_pair_reaction.inc"') != 1 or
+            pair.count(LEGACY_APPLICATION) != 1):
+        fail(SHARED_PAIR)
+    world = world.replace(include, include + '\n#include "' + HEADER_NAME + '"', 1)
+    pair = pair.replace(LEGACY_APPLICATION, EXTENDED_APPLICATION + LEGACY_APPLICATION, 1)
+    return {
+        WORLD_SOURCE: world.replace("\n", world_newline).encode("utf-8"),
+        SHARED_PAIR: pair.replace("\n", pair_newline).encode("utf-8"),
+    }

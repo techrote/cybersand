@@ -1,0 +1,51 @@
+{
+  "artifact_sha256": {
+    "display.json": "209e825c8e682a601441cc494a2453dfcd94459f961b600271c14cee8e54bb75",
+    "domain-headless.log": "01ac7db0c31354d703b3effa43b41229404aa414dc151440e9ba634aad283cf7",
+    "receipt.json": "bba6b94e998caadc8c416387663426a8d7250a0a1b53aea8b9b55615db40804d",
+    "region-headless.log": "04c05e73ea1249f8a4e554b0974c4ceb4e22a68fe9d88c8e956c7b2d7d0b545c",
+    "render.log": "75552ec21a1fcc9ea71d8034b213f6a002505fcdf234dd4aa17b07da1b1f7073",
+    "result.json": "63f6a49f57148d101791e3902a7ccfd6b78345cbd7d2f4b423e5dd3a2fad5187"
+  },
+  "controls": [
+    {
+      "engine_errors": false,
+      "exit_code": 0,
+      "name": "render",
+      "timed_out": false
+    },
+    {
+      "engine_errors": false,
+      "exit_code": 0,
+      "name": "region-headless",
+      "timed_out": false
+    },
+    {
+      "engine_errors": false,
+      "exit_code": 0,
+      "name": "domain-headless",
+      "timed_out": false
+    }
+  ],
+  "exact_rows": 30,
+  "failures": 0,
+  "guarded_return_counts": {
+    "fills": 18,
+    "reuse": 4
+  },
+  "input_sha256": {
+    "godot/scripts/main.gd": "9a7a5ce96e2cd3fdec5476edcaf8eec802055b3dc09f0e35f58f335ef3c07dc6",
+    "godot/scripts/palette_material_domain_certificate.gd": "405e6fa6702a7e62c3a72fe0f2339fd74543dd35586fff26ee29d50a55dbba16",
+    "godot/scripts/palette_static_region_cache.gd": "e987e2e5d59c5c2ab9f8fc3a03da0223655a5276c855170fa409d4171a23055a",
+    "godot/shaders/material_palette.gdshader": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+    "godot/tests/probe_palette_static_region.gd": "077f835f9703ac4bd744143b6fda4a9ef3930c7ed9b0cba2909728efec45f1e9",
+    "godot/tests/test_palette_static_region_cache.gd": "18ba9ece52719c48e16d6c753cabd9e6462bd1b252c4e1e783a6b2939d08299a"
+  },
+  "lifetime_checks": 101,
+  "maximum_alpha": 0.0,
+  "maximum_relative_rgb": 0.00146484375,
+  "maximum_rgba8_code_delta": 1,
+  "native_build_scope": "Supplemental GCC14.2/binutils2.44; pinned hosted producer still required",
+  "rows": 34,
+  "scope": "production bounded regional lifetime/first-draw HDR controls; no Main/performance/cold/admission credit"
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand.megaflora002.hosted-msvc.v1",
+  "source": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46812216516",
+  "job_id": 143225010566,
+  "artifact_id": 15571453791,
+  "artifact_zip_sha256": "915362d387a03d7441085cd6b3a66cc0a8b1d51b8a1f893726748a86e8bb6ccf",
+  "status": "passed",
+  "native_test_processes": 15,
+  "all_build_and_run_logs_match_receipt": true,
+  "subset_note": "Original textual receipts, logs and authored rectangle stream retained; PNG/PPM captures remain in the complete hosted artifact.",
+  "processes": [
+    {
+      "name": "run-test_megaflora_woody_planner",
+      "returncode": 0,
+      "seconds": 0.046999999999997044
+    },
+    {
+      "name": "run-test_megaflora_colony_plans",
+      "returncode": 0,
+      "seconds": 0.015999999999991132
+    },
+    {
+      "name": "run-test_megaflora_fungal_planner",
+      "returncode": 0,
+      "seconds": 0.046999999999997044
+    },
+    {
+      "name": "run-test_megaflora",
+      "returncode": 0,
+      "seconds": 30.811999999999983
+    },
+    {
+      "name": "run-test_megaflora_woody",
+      "returncode": 0,
+      "seconds": 146.922
+    },
+    {
+      "name": "run-test_megaflora_colonies",
+      "returncode": 0,
+      "seconds": 81.42199999999997
+    },
+    {
+      "name": "run-test_megaflora_fungal",
+      "returncode": 0,
+      "seconds": 86.14100000000002
+    },
+    {
+      "name": "run-test_material_renaissance_living",
+      "returncode": 0,
+      "seconds": 3.2970000000000255
+    },
+    {
+      "name": "run-material_renaissance002_living_tests",
+      "returncode": 0,
+      "seconds": 2.562000000000012
+    },
+    {
+      "name": "run-test_megaflora002_state",
+      "returncode": 0,
+      "seconds": 27.718000000000075
+    },
+    {
+      "name": "run-test_workbench_extent",
+      "returncode": 0,
+      "seconds": 0.016000000000076398
+    },
+    {
+      "name": "run-test_material_renaissance_quality",
+      "returncode": 0,
+      "seconds": 1.2810000000000628
+    },
+    {
+      "name": "run-test_material_renaissance_exotic",
+      "returncode": 0,
+      "seconds": 3.2819999999999254
+    },
+    {
+      "name": "run-test_material_renaissance_persistence",
+      "returncode": 0,
+      "seconds": 2.8590000000000373
+    },
+    {
+      "name": "run-material_renaissance002_artistic_tests",
+      "returncode": 0,
+      "seconds": 3.6090000000000373
+    }
+  ],
+  "files": {
+    "link-test_material_renaissance_quality.log": "16b1203eab41d5029870fa6b1eeaa5f552211d637a7f8a9a08762e4b562a4b7b",
+    "build-world.log": "526b6cbc6a9d57af9e72db23734fdac5379082176b55fade13a4621f82194306",
+    "run-test_material_renaissance_exotic.log": "8f391e2b03091deaff18c2a198fd1802a74a0e621cedcce7ef4d7f2b6031fa59",
+    "run-material_renaissance002_living_tests.log": "8645e687b4e05028ce9d86a65c20ec1b4e36ae621fe563df3a2416296dc9e828",
+    "run-test_megaflora002_state.log": "57810df1da4f72dfeca220a385954fda51b57ed735d5bdfa57ee1767d46a11be",
+    "run-test_megaflora_colony_plans.log": "ce85bd442316c36737863e3935d086dfaefabb5e3f502b88de14a74a21f31739",
+    "run-test_material_renaissance_quality.log": "fb387a3a2a3baeb362387d5b25a6c0a98828dfb94e9d65779c6ab62e2dca9e89",
+    "build-settled_world_discovery.log": "386796ef47218cdc0fae52c710684dc7fc9eb318bcc8eb6872b75325124109cc",
+    "run-test_megaflora_fungal_planner.log": "126ea8bd74ec48c7cec24930621e6541eae7502028394e5c0a11951a6c739f53",
+    "link-test_workbench_extent.log": "0a84b9462e4c26195be6a2b5d9a682a1b9521104fca3f80e0d97b90262424ad1",
+    "link-megaflora_gallery.log": "8d0273427a0b2900bc63dfeea8b6a17c2ff2f9b0ac6dae5fb6366a2e896e6699",
+    "run-test_megaflora_woody_planner.log": "9365f9e56166bfd5fcd14bbadd56a09adda6edb62733c30b49b836e5ac39f224",
+    "link-test_material_renaissance_persistence.log": "1238fcd139bba69b8b758727046a62ee6a83d50d0d1a709faf31d9eded6deaf9",
+    "link-test_megaflora_fungal_planner.log": "ee123ff74f9d941308dfc1b10583be3bc74794f8eeb33b52b26a6e67ea7a855c",
+    "link-megaflora_scale.log": "80323423d754480d80b6ecbb64b5fd082955258b30542f01f35d2c6f33c29635",
+    "link-material_renaissance002_artistic_tests.log": "c413865046d5303179c4f94df8ae293776000e808d1b2b0c93e59261a0b1b5f5",
+    "run-test_material_renaissance_living.log": "c303ac2966a549f3826f7839a23a2e420c53d460f24fe0b88191db47bba727b4",
+    "run-test_workbench_extent.log": "1fe26d2d737a27d7358f11dd9a3e4df6ebc3f3c0f231cfc2f94fc0d63c9fac9a",
+    "link-test_material_renaissance_living.log": "7dd5e7d645b62749108c751467650e28df6875a6d172364884c97342b5374dfe",
+    "run-material_renaissance002_artistic_tests.log": "46e0d8dc826f10532c4cdd714597b16e2d4c4c175551ea7db8762766f3f7745d",
+    "link-material_renaissance002_living_tests.log": "43c3e844df264aa136339788ca329bc90371fa3cfd16af61ae9ec117bac78bf8",
+    "run-test_megaflora_woody.log": "a4935d61e7d10eb30946312d8c59e496c791e42e687b703ba94ffe01d9e2605c",
+    "link-test_megaflora_fungal.log": "e4857b361e9fbcab86d53042143fc4ba54ff9ac3a157efa2e54b29df866e11fc",
+    "link-test_material_renaissance_exotic.log": "90b6d8be28cb0c8fda0ca291b8605a4f3dd468a5a9a3a07ad9b522d4f76358ae",
+    "run-test_megaflora.log": "e5f8bd334fdd519e2a4d2fbe4082ed2ffce501c1867ba1c39af1160229281f95",
+    "link-test_megaflora_woody.log": "747da320876656af867596aa574665afeb46a48b4a6253f9f8854a113245556a",
+    "run-test_megaflora_fungal.log": "47e9b9a649a7428b022e412e660ea1c0f5a8853304e982e02449578c5947a9ea",
+    "link-test_megaflora_woody_planner.log": "7eb26c4278e7e7ac408be2be23bcd57e4618dd35da5f706cc33511e780e74646",
+    "build-scheduler_geometry.log": "3b296d6662b53793d86adee23a9a0f46fa85163f5c72d775caa990aadf8a16ff",
+    "test_material_renaissance_persistence.json": "4009bc8d99033bdaa04f421f7e92004c41a69b65b169d54f016f7d493bf1680a",
+    "link-test_megaflora_colony_plans.log": "a9441fe68eb92035c991efa837f7811b2c8ec8a2ac06ae5c7c252522e9972497",
+    "link-test_megaflora_colonies.log": "bceef071fa44f9fdaaa2a36fd970adfc1206ca62a70d829412cd3e9011db7afb",
+    "link-test_megaflora.log": "84276e37d463f69c202af32567388d358a172643b11acfb2077d3b4eed1c8e75",
+    "receipt.json": "ce612255653b93877bbf9c75a748f8aa9aa13152cbeb8d5df7c4cb130dacc943",
+    "link-test_megaflora002_state.log": "ab59460849d39280554e027aedda1014e819d5333a9be8e4ff64167f4715f646",
+    "run-test_megaflora_colonies.log": "4e70607236793f83d7f59004e7422bc70470a0858414dd4d663b585c8b07fb1e",
+    "build-material_rules.log": "6a76e72516243c53b45eab71507fcbbad46ca22ed1a9dee32c234441b172b0f2",
+    "run-test_material_renaissance_persistence.log": "a5116b575fada37d4db51178cb960d8455fe1782d451e37fc2cccd964c4ded3c",
+    "test_megaflora_colonies/finite-waterfall.rects": "53c765c35ee47cfb9068341abcbb6c021d0ab423ebaaa3179a78631d383b48e9"
+  },
+  "physical_owner_acceptance": false,
+  "runtime_publication_eligible": false
+}

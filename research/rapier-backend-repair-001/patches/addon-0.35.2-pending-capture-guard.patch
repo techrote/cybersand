@@ -1,0 +1,33 @@
+diff --git a/src/spaces/rapier_space.rs b/src/spaces/rapier_space.rs
+--- a/src/spaces/rapier_space.rs
++++ b/src/spaces/rapier_space.rs
+@@ -104,6 +104,13 @@
+     world: &'a PhysicsObjects,
+ }
+ #[cfg(feature = "serde-serialize")]
++impl SpaceExport<'_> {
++    pub(crate) fn has_pending_island_events(&self) -> bool {
++        self.world.impulse_joint_set.has_pending_island_events()
++            || self.world.multibody_joint_set.has_pending_island_events()
++    }
++}
++#[cfg(feature = "serde-serialize")]
+ impl<'a> ExportToImport for SpaceExport<'a> {
+     type Import = Box<SpaceImport>;
+ 
+diff --git a/src/nodes/state_manager.rs b/src/nodes/state_manager.rs
+--- a/src/nodes/state_manager.rs
++++ b/src/nodes/state_manager.rs
+@@ -719,6 +719,12 @@
+         raw_state: RawExportState<'_>,
+         format: &SerializationFormat,
+     ) -> Variant {
++        // The selected wire format omits the island-connectivity queues. Refuse
++        // serialization rather than discard live edits or silently change the schema.
++        if raw_state.rapier_space.has_pending_island_events() {
++            godot_warn!("Rapier snapshot deferred: pending island connectivity; capture after an ordinary completed step");
++            return Variant::nil();
++        }
+         match format {
+             SerializationFormat::Json | SerializationFormat::GodotBase64 => {
+                 let serialized_state = match serde_json::to_string(&raw_state) {

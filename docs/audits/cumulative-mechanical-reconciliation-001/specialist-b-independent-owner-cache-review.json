@@ -1,0 +1,378 @@
+{
+  "schema": "cybersand.cumulative-mechanical.specialist-b-independent-cache-review.v1",
+  "date_utc": "2026-12-04",
+  "reviewer": "Specialist B, independent of Specialist A implementation and principal review",
+  "decision": "PASS for private seven-scalar cache and observed custody regression only",
+  "candidate_commit": "4e49adacdacb72dd79264c6e3d33bb668baf0d2b",
+  "candidate_file": "godot/scripts/object_shard_owned_session.gd",
+  "candidate_file_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+  "fixture_sha256": "77d94b12600c922e1841e8ed54a5e4c47686155955884f169367d7eae427fe71",
+  "component_sha256": "50c25696ef8d1e6c52ba3b96dbf86e5d54764c55c2c4877aa18bfa25e34da5f8",
+  "native_source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+  "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "source_review": [
+    {
+      "consumer": "ObjectShard._native_segment_payload",
+      "required": [
+        "generation",
+        "body_generation"
+      ],
+      "retained_guards": [
+        "completed observation generation",
+        "roster revision",
+        "stride and population sizes",
+        "current body lookup",
+        "separate geometry revision and pose serial"
+      ]
+    },
+    {
+      "consumer": "ObjectShard._reconcile_material_members",
+      "required": [
+        "width",
+        "height"
+      ],
+      "retained_guards": [
+        "active physical roster",
+        "logical ID",
+        "separate geometry revision"
+      ]
+    },
+    {
+      "consumer": "MechanicalMaterialConsumerOwner",
+      "required": [
+        "id",
+        "session",
+        "generation",
+        "body_generation"
+      ],
+      "retained_guards": [
+        "full native frame current session and incarnation",
+        "geometry pending and revision acknowledgement",
+        "native and actual PhysicsServer mass/shapes",
+        "live node and physics space"
+      ]
+    },
+    {
+      "consumer": "original benchmark_object_shard_owned",
+      "required": [
+        "mass"
+      ],
+      "retained_guards": [
+        "unchanged original mass-proportional impulse"
+      ]
+    },
+    {
+      "consumer": "retirement and deferred query custody",
+      "required": [],
+      "retained_guards": [
+        "native owner reference",
+        "World2D strong reference",
+        "body and terrain nodes until consumed-step retirement",
+        "no callback-time node release",
+        "no viewport release before query completes",
+        "queued sibling viewport retains native custody until actually freed"
+      ]
+    },
+    {
+      "consumer": "Workbench frame, inspection, rendering and material actions",
+      "required": [],
+      "retained_guards": [
+        "all consume the independent full native frame, not private cache",
+        "public detached full observation unchanged",
+        "native shape/material arrays and quantity ledger remain complete"
+      ]
+    }
+  ],
+  "executed": {
+    "command": "Godot_v4.7-stable_linux.x86_64 --headless --path /tmp/cmr001-specialist-b/godot --script res://tests/test_workbench_mechanical_retirement.gd",
+    "source_setup": "Temporarily installed exact A owner bytes in B private project, ran fixture, restored original B owner in finally block; no other working tree mutated.",
+    "exit_code": 0,
+    "status": "PASS",
+    "checks": 45,
+    "result": {
+      "callback": {
+        "body_survived_caller_free": true,
+        "custody_during_query": {
+          "complete": false,
+          "material_bodies": 1,
+          "owner_id": -9223372005682706959,
+          "private_viewports": 1,
+          "receipt": {},
+          "retained_worlds": 1,
+          "scope": "native material owner and isolated physical-space retirement"
+        },
+        "inside_selected_backend_step": true,
+        "native_world_survived_caller_free": true,
+        "private_viewport_survived_caller_free": true,
+        "retry_during_query": {
+          "complete": false,
+          "material_bodies": 1,
+          "owner_id": -9223372005682706959,
+          "private_viewports": 1,
+          "receipt": {
+            "accepted": false,
+            "deferred": true,
+            "reason": "material_retirement_pending",
+            "requires_world_replacement": true
+          },
+          "retained_worlds": 1,
+          "scope": "native material owner and isolated physical-space retirement"
+        },
+        "stop": {
+          "accepted": false,
+          "deferred": true,
+          "reason": "material_retirement_pending",
+          "requires_world_replacement": true
+        }
+      },
+      "checks": 45,
+      "failures": [],
+      "final_custody": {
+        "complete": true,
+        "material_bodies": 0,
+        "owner_id": -9223372005682706959,
+        "private_viewports": 0,
+        "receipt": {
+          "accepted": true,
+          "message": "Restart or replace this session before native-only continuation.",
+          "reason": "material_component_retired",
+          "requires_world_replacement": true
+        },
+        "retained_worlds": 0,
+        "scope": "native material owner and isolated physical-space retirement"
+      },
+      "interval": {
+        "accepted": false,
+        "detail": {
+          "accepted": false,
+          "partial": true,
+          "reason": "retired_after_consumed_segment",
+          "status": {
+            "cancelled_sustained_loads": 0,
+            "completed_segments": 4,
+            "consumed_delta": 0.0166666666666667,
+            "fault": "retired_after_consumed_segment",
+            "generation": 1,
+            "interval_delta": 0.0166666666666667,
+            "interval_id": 10,
+            "last_native_receipt": {
+              "accepted": true,
+              "committed_native_operations": 3,
+              "completed_segments": 3,
+              "consumed_delta": 0.0125,
+              "fault": "",
+              "identity": {
+                "generation": 1,
+                "interval_delta": 0.0166666666666667,
+                "interval_id": 10,
+                "native_generation": 2,
+                "native_instance_id": -9223372005716261394,
+                "native_lease": 10,
+                "physics_step": 40,
+                "segment_count": 4,
+                "segment_delta": 0.00416666666666667,
+                "segment_index": 3,
+                "shard_session": 1,
+                "world_incarnation": 1
+              },
+              "interval_delta": 0.0166666666666667,
+              "material_effects_committed": false,
+              "material_frontier_recorded": true,
+              "native_material_revision_before": 16390,
+              "native_revision_before": 7,
+              "native_tick": 10,
+              "native_tick_before": 10,
+              "native_tick_completed": false,
+              "occupancy_committed": true,
+              "ok": true,
+              "owned_material_domains_before": 1,
+              "owner_bound": true,
+              "phase": "prepared",
+              "physics_step": 39,
+              "prepared_native_operations": 0,
+              "readback": {
+                "active_bodies": 1,
+                "cohort": [
+                  {
+                    "angular_velocity": 0.0,
+                    "body_generation": 1,
+                    "generation": 1,
+                    "geometry_revision": 1,
+                    "id": 1,
+                    "pose_serial": 39,
+                    "rotation": 0.0,
+                    "session": 1,
+                    "sleeping": false,
+                    "vx": 0.0,
+                    "vy": 25.140007019043,
+                    "x": 59.0,
+                    "y": 105.061805725098
+                  }
+                ],
+                "geometry_pending": false,
+                "immutable_proxies": 0,
+                "material_revision": 16390,
+                "native_generation": 2,
+                "native_instance_id": -9223372005716261394,
+                "native_tick": 10,
+                "object_shard_attached": true,
+                "promotion_pending": false,
+                "revision": 7,
+                "shard_session": 1,
+                "world_healthy": true,
+                "world_incarnation": 1
+              },
+              "reason": "native_segment_prepared",
+              "schema": "cybersand-native-mechanical-interval-v1",
+              "segment_count": 4,
+              "segment_delta": 0.00416666666666667
+            },
+            "native_completed_segments": 3,
+            "native_consumed_delta": 0.0125,
+            "native_effects_committed": true,
+            "native_generation": 2,
+            "native_instance_id": -9223372005716261394,
+            "native_lease": 10,
+            "native_reference_held": false,
+            "native_retirement": {
+              "accepted": true,
+              "committed_native_operations": 3,
+              "completed_segments": 3,
+              "consumed_delta": 0.0125,
+              "fault": "native_owner_retired_requires_world_replacement",
+              "identity": {
+                "generation": 1,
+                "interval_delta": 0.0166666666666667,
+                "interval_id": 10,
+                "native_generation": 2,
+                "native_instance_id": -9223372005716261394,
+                "native_lease": 10,
+                "physics_step": 39,
+                "segment_count": 4,
+                "segment_delta": 0.0,
+                "segment_index": 3,
+                "shard_session": 1,
+                "world_incarnation": 1
+              },
+              "interval_delta": 0.0166666666666667,
+              "material_effects_committed": false,
+              "material_frontier_recorded": true,
+              "native_material_revision_before": 16390,
+              "native_revision_before": 7,
+              "native_tick": 10,
+              "native_tick_before": 10,
+              "native_tick_completed": false,
+              "occupancy_committed": true,
+              "ok": true,
+              "owned_material_domains_before": 1,
+              "owner_bound": true,
+              "phase": "held",
+              "physics_step": 39,
+              "prepared_native_operations": 0,
+              "readback": {
+                "active_bodies": 1,
+                "cohort": [
+                  {
+                    "angular_velocity": 0.0,
+                    "body_generation": 1,
+                    "generation": 1,
+                    "geometry_revision": 1,
+                    "id": 1,
+                    "pose_serial": 39,
+                    "rotation": 0.0,
+                    "session": 1,
+                    "sleeping": false,
+                    "vx": 0.0,
+                    "vy": 25.140007019043,
+                    "x": 59.0,
+                    "y": 105.061805725098
+                  }
+                ],
+                "geometry_pending": false,
+                "immutable_proxies": 0,
+                "material_revision": 16390,
+                "native_generation": 2,
+                "native_instance_id": -9223372005716261394,
+                "native_tick": 10,
+                "object_shard_attached": true,
+                "promotion_pending": false,
+                "revision": 7,
+                "shard_session": 1,
+                "world_healthy": true,
+                "world_incarnation": 1
+              },
+              "reason": "native_owner_retired",
+              "schema": "cybersand-native-mechanical-interval-v1",
+              "segment_count": 4,
+              "segment_delta": 0.00416666666666667
+            },
+            "native_tick_before": 10,
+            "phase": "fault",
+            "remaining_delta": 0.0,
+            "roster_revision": 2,
+            "segment_count": 4
+          }
+        },
+        "reason": "material_interval_readback",
+        "requires_world_replacement": true
+      },
+      "ok": true,
+      "queued_caller_exit": {
+        "finished": {
+          "complete": true,
+          "material_bodies": 0,
+          "owner_id": -9223372005078727179,
+          "private_viewports": 0,
+          "receipt": {
+            "accepted": true,
+            "message": "Restart or replace this session before native-only continuation.",
+            "reason": "material_component_retired",
+            "requires_world_replacement": true
+          },
+          "retained_worlds": 0,
+          "scope": "native material owner and isolated physical-space retirement"
+        },
+        "observed": {
+          "component_alive_after_retry": true,
+          "early_retry": {
+            "complete": false,
+            "material_bodies": 0,
+            "owner_id": -9223372005078727179,
+            "private_viewports": 1,
+            "receipt": {
+              "accepted": false,
+              "deferred": true,
+              "reason": "material_viewport_retirement_pending",
+              "requires_world_replacement": true
+            },
+            "retained_worlds": 1,
+            "scope": "native material owner and isolated physical-space retirement"
+          },
+          "native_alive_after_retry": false,
+          "native_retained": true,
+          "stop": {
+            "accepted": false,
+            "deferred": true,
+            "reason": "material_viewport_retirement_pending",
+            "requires_world_replacement": true
+          },
+          "viewport_queued": true
+        }
+      }
+    },
+    "log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nWORKBENCH_MECHANICAL_RETIREMENT {\"callback\":{\"body_survived_caller_free\":true,\"custody_during_query\":{\"complete\":false,\"material_bodies\":1,\"owner_id\":-9223372005682706959,\"private_viewports\":1,\"receipt\":{},\"retained_worlds\":1,\"scope\":\"native material owner and isolated physical-space retirement\"},\"inside_selected_backend_step\":true,\"native_world_survived_caller_free\":true,\"private_viewport_survived_caller_free\":true,\"retry_during_query\":{\"complete\":false,\"material_bodies\":1,\"owner_id\":-9223372005682706959,\"private_viewports\":1,\"receipt\":{\"accepted\":false,\"deferred\":true,\"reason\":\"material_retirement_pending\",\"requires_world_replacement\":true},\"retained_worlds\":1,\"scope\":\"native material owner and isolated physical-space retirement\"},\"stop\":{\"accepted\":false,\"deferred\":true,\"reason\":\"material_retirement_pending\",\"requires_world_replacement\":true}},\"checks\":45,\"failures\":[],\"final_custody\":{\"complete\":true,\"material_bodies\":0,\"owner_id\":-9223372005682706959,\"private_viewports\":0,\"receipt\":{\"accepted\":true,\"message\":\"Restart or replace this session before native-only continuation.\",\"reason\":\"material_component_retired\",\"requires_world_replacement\":true},\"retained_worlds\":0,\"scope\":\"native material owner and isolated physical-space retirement\"},\"interval\":{\"accepted\":false,\"detail\":{\"accepted\":false,\"partial\":true,\"reason\":\"retired_after_consumed_segment\",\"status\":{\"cancelled_sustained_loads\":0,\"completed_segments\":4,\"consumed_delta\":0.0166666666666667,\"fault\":\"retired_after_consumed_segment\",\"generation\":1,\"interval_delta\":0.0166666666666667,\"interval_id\":10,\"last_native_receipt\":{\"accepted\":true,\"committed_native_operations\":3,\"completed_segments\":3,\"consumed_delta\":0.0125,\"fault\":\"\",\"identity\":{\"generation\":1,\"interval_delta\":0.0166666666666667,\"interval_id\":10,\"native_generation\":2,\"native_instance_id\":-9223372005716261394,\"native_lease\":10,\"physics_step\":40,\"segment_count\":4,\"segment_delta\":0.00416666666666667,\"segment_index\":3,\"shard_session\":1,\"world_incarnation\":1},\"interval_delta\":0.0166666666666667,\"material_effects_committed\":false,\"material_frontier_recorded\":true,\"native_material_revision_before\":16390,\"native_revision_before\":7,\"native_tick\":10,\"native_tick_before\":10,\"native_tick_completed\":false,\"occupancy_committed\":true,\"ok\":true,\"owned_material_domains_before\":1,\"owner_bound\":true,\"phase\":\"prepared\",\"physics_step\":39,\"prepared_native_operations\":0,\"readback\":{\"active_bodies\":1,\"cohort\":[{\"angular_velocity\":0.0,\"body_generation\":1,\"generation\":1,\"geometry_revision\":1,\"id\":1,\"pose_serial\":39,\"rotation\":0.0,\"session\":1,\"sleeping\":false,\"vx\":0.0,\"vy\":25.140007019043,\"x\":59.0,\"y\":105.061805725098}],\"geometry_pending\":false,\"immutable_proxies\":0,\"material_revision\":16390,\"native_generation\":2,\"native_instance_id\":-9223372005716261394,\"native_tick\":10,\"object_shard_attached\":true,\"promotion_pending\":false,\"revision\":7,\"shard_session\":1,\"world_healthy\":true,\"world_incarnation\":1},\"reason\":\"native_segment_prepared\",\"schema\":\"cybersand-native-mechanical-interval-v1\",\"segment_count\":4,\"segment_delta\":0.00416666666666667},\"native_completed_segments\":3,\"native_consumed_delta\":0.0125,\"native_effects_committed\":true,\"native_generation\":2,\"native_instance_id\":-9223372005716261394,\"native_lease\":10,\"native_reference_held\":false,\"native_retirement\":{\"accepted\":true,\"committed_native_operations\":3,\"completed_segments\":3,\"consumed_delta\":0.0125,\"fault\":\"native_owner_retired_requires_world_replacement\",\"identity\":{\"generation\":1,\"interval_delta\":0.0166666666666667,\"interval_id\":10,\"native_generation\":2,\"native_instance_id\":-9223372005716261394,\"native_lease\":10,\"physics_step\":39,\"segment_count\":4,\"segment_delta\":0.0,\"segment_index\":3,\"shard_session\":1,\"world_incarnation\":1},\"interval_delta\":0.0166666666666667,\"material_effects_committed\":false,\"material_frontier_recorded\":true,\"native_material_revision_before\":16390,\"native_revision_before\":7,\"native_tick\":10,\"native_tick_before\":10,\"native_tick_completed\":false,\"occupancy_committed\":true,\"ok\":true,\"owned_material_domains_before\":1,\"owner_bound\":true,\"phase\":\"held\",\"physics_step\":39,\"prepared_native_operations\":0,\"readback\":{\"active_bodies\":1,\"cohort\":[{\"angular_velocity\":0.0,\"body_generation\":1,\"generation\":1,\"geometry_revision\":1,\"id\":1,\"pose_serial\":39,\"rotation\":0.0,\"session\":1,\"sleeping\":false,\"vx\":0.0,\"vy\":25.140007019043,\"x\":59.0,\"y\":105.061805725098}],\"geometry_pending\":false,\"immutable_proxies\":0,\"material_revision\":16390,\"native_generation\":2,\"native_instance_id\":-9223372005716261394,\"native_tick\":10,\"object_shard_attached\":true,\"promotion_pending\":false,\"revision\":7,\"shard_session\":1,\"world_healthy\":true,\"world_incarnation\":1},\"reason\":\"native_owner_retired\",\"schema\":\"cybersand-native-mechanical-interval-v1\",\"segment_count\":4,\"segment_delta\":0.00416666666666667},\"native_tick_before\":10,\"phase\":\"fault\",\"remaining_delta\":0.0,\"roster_revision\":2,\"segment_count\":4}},\"reason\":\"material_interval_readback\",\"requires_world_replacement\":true},\"ok\":true,\"queued_caller_exit\":{\"finished\":{\"complete\":true,\"material_bodies\":0,\"owner_id\":-9223372005078727179,\"private_viewports\":0,\"receipt\":{\"accepted\":true,\"message\":\"Restart or replace this session before native-only continuation.\",\"reason\":\"material_component_retired\",\"requires_world_replacement\":true},\"retained_worlds\":0,\"scope\":\"native material owner and isolated physical-space retirement\"},\"observed\":{\"component_alive_after_retry\":true,\"early_retry\":{\"complete\":false,\"material_bodies\":0,\"owner_id\":-9223372005078727179,\"private_viewports\":1,\"receipt\":{\"accepted\":false,\"deferred\":true,\"reason\":\"material_viewport_retirement_pending\",\"requires_world_replacement\":true},\"retained_worlds\":1,\"scope\":\"native material owner and isolated physical-space retirement\"},\"native_alive_after_retry\":false,\"native_retained\":true,\"stop\":{\"accepted\":false,\"deferred\":true,\"reason\":\"material_viewport_retirement_pending\",\"requires_world_replacement\":true},\"viewport_queued\":true}}}\n"
+  },
+  "retained_nonexecution": {
+    "status": "NOT-RUN fixture; command failed",
+    "exit_code": 1,
+    "reason": "Mistyped script filename test_workbench_mechanical_material_retirement.gd does not exist. No test assertion executed.",
+    "log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: Attempt to open script 'res://tests/test_workbench_mechanical_material_retirement.gd' resulted in error 'File not found'.\n   at: load_source_code (modules/gdscript/gdscript.cpp:1139)\nERROR: Failed loading resource: res://tests/test_workbench_mechanical_material_retirement.gd.\n   at: _load (core/io/resource_loader.cpp:317)\nERROR: Can't load script: res://tests/test_workbench_mechanical_material_retirement.gd\n   at: start (main/main.cpp:4366)\n"
+  },
+  "limits": [
+    "This review does not reclassify the retained owned/legacy throughput failures.",
+    "No graphical renderer or physical Windows owner acceptance was performed by this fixture.",
+    "Source and Linux runtime identities are explicit; a different final native runtime needs its own applicable execution."
+  ]
+}

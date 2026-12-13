@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-02",
+  "purpose": "Additive production-completion retrieval controls; the existing frozen33-question set remains unchanged.",
+  "questions": [
+    {
+      "id": "RAPIER003-01",
+      "query": "How does Rapier production completion distinguish candidate runtime selection from publication and physical Windows acceptance?",
+      "canonical": [
+        "operations/rapier-production-convergence.md"
+      ],
+      "facts": [
+        "Selection authenticates build source and inputs without changing committed runtime bytes.",
+        "The unchanged strict published-runtime gate must pass after final publication.",
+        "The candidate remains Draft/HOLD pending explicit physical owner acceptance."
+      ],
+      "sources": [
+        "../tools/rapier_production/runtime-selection.json",
+        "../tools/rapier_production/qualify_published.py",
+        "../tools/rapier_production/completion-admission-register.json"
+      ]
+    },
+    {
+      "id": "RAPIER003-02",
+      "query": "Does deferred Rapier observation reduce total work when completed state is read every step?",
+      "canonical": [
+        "architecture/rapier-owned-physics-sessions.md",
+        "operations/rapier-production-convergence.md"
+      ],
+      "facts": [
+        "Completed value snapshots remain immutable even when flattened observation construction is deferred.",
+        "Actual observe flattening and detached copying belong inside the measured clock.",
+        "The completed isolated desktop campaign shows modest sparse-read gains and slightly adverse every-step medians; it is not cumulative mainline parity."
+      ],
+      "sources": [
+        "../godot/scripts/rapier_owned_session.gd",
+        "../tools/rapier_production/COMPLETION-OBSERVATION-COST-46965942922.md"
+      ]
+    },
+    {
+      "id": "RAPIER003-03",
+      "query": "Why can a valid native response affect zero bodies, and what must the physics evaluator do with a stale or repeated packet?",
+      "canonical": [
+        "architecture/rapier-owned-physics-sessions.md"
+      ],
+      "facts": [
+        "Affected bodies counts nonzero corrections or impulses, not admitted rows.",
+        "The evaluator checks the completed frontier, exact private roster, finiteness and sample identity, and refuses repeated consumed ticks.",
+        "Refusal or stale application stops progression with explicit outcome and retained diagnostic work."
+      ],
+      "sources": [
+        "../godot/scripts/rapier_synthesis_workshop.gd",
+        "../godot/tests/test_rapier_workshop_response_refusal.gd"
+      ]
+    },
+    {
+      "id": "RAPIER003-04",
+      "query": "Which Windows MSVC process-retirement claim passed, and does it prove complete historical process-handle coverage?",
+      "canonical": [
+        "operations/rapier-production-convergence.md"
+      ],
+      "facts": [
+        "Fresh hosted execution passed192 native tests and16 actual Windows process controls at the default stack limit.",
+        "Current non-breakaway Job membership is empty and compiler-service cleanup is scoped to owned Jobs.",
+        "Historical retained-handle census remains incomplete and original failed runs remain failed."
+      ],
+      "sources": [
+        "../tools/rapier_production/run_msvc.py",
+        "../tools/rapier_production/audit_msvc.py",
+        "../tools/rapier_production/MSVC-CURRENT-JOB-RETIREMENT.md"
+      ]
+    },
+    {
+      "id": "RAPIER003-05",
+      "query": "Do the visible collision bench and Body in Water specimen certify universal CCD or exact reciprocal energy conservation?",
+      "canonical": [
+        "operations/rapier-production-convergence.md",
+        "architecture/rapier-owned-physics-sessions.md"
+      ],
+      "facts": [
+        "Collision scene operation is distinct from each physical collision predicate.",
+        "The Water specimen records exact quantity, native contact and unresolved displacement while preserving native cell authority.",
+        "Neither specimen certifies universal CCD, floating equilibrium, reciprocal energy conservation or physical owner acceptance."
+      ],
+      "sources": [
+        "../godot/scripts/rapier_collision_bench.gd",
+        "../godot/scripts/rapier_synthesis_workshop.gd"
+      ]
+    }
+  ]
+}

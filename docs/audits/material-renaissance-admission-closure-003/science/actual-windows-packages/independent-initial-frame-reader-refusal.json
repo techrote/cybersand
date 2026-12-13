@@ -1,0 +1,11 @@
+{
+  "schema": "cybersand.material-closure-003.independent-science-reader-development-refusal.v1",
+  "status": "refused-before-report",
+  "reader_sha256": "7d7b38662bcad8ff8f63af279902c97747cf274878381155f903ebc5ac2f1cfc",
+  "original_archive_sha256": "527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b",
+  "scope": "All three unchanged frozen validators completed; subsequent new summary incorrectly assumed current and before frame rows occupy one frames list. Original readback retains separate frames and comparison_frames arrays.",
+  "failing_expression": "len(value[frames]) == 2 * count",
+  "change_allowed": "Join the two original separate frame lists when reporting their complete exact registry; preserve all archive bytes and unchanged validators.",
+  "product_or_qualification_failure": false,
+  "successful_report_emitted": false
+}

@@ -1,0 +1,923 @@
+{
+  "schema": "cybersand.megaflora002.morphology-atlas.v1",
+  "date": "2026-12-02",
+  "disposition": "Draft/HOLD",
+  "scope": "Observed finite native specimens; unequal lane windows are explicit; not universal dimensions or physical acceptance",
+  "predecessor_commit": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+  "native_core_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+  "protected_source_checkpoint": "3c5e95ca71f5b4276e2607979ae6d11378b51a32",
+  "later_admission_checkpoint": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+  "biological_source_binding": {
+    "native/include/cybersand/megaflora.hpp": {
+      "captured_sha256": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d",
+      "checkpoint_sha256": {
+        "3c5e95ca71f5b4276e2607979ae6d11378b51a32": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d",
+        "f15bf6dd008192678fbba2e34576e7acba4f19ab": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d"
+      }
+    },
+    "native/include/cybersand/megaflora_woody.hpp": {
+      "captured_sha256": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085",
+      "checkpoint_sha256": {
+        "3c5e95ca71f5b4276e2607979ae6d11378b51a32": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085",
+        "f15bf6dd008192678fbba2e34576e7acba4f19ab": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085"
+      }
+    },
+    "native/include/cybersand/megaflora_colonies.hpp": {
+      "captured_sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+      "checkpoint_sha256": {
+        "3c5e95ca71f5b4276e2607979ae6d11378b51a32": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+        "f15bf6dd008192678fbba2e34576e7acba4f19ab": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+      }
+    },
+    "native/include/cybersand/megaflora_fungal.hpp": {
+      "captured_sha256": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5",
+      "checkpoint_sha256": {
+        "3c5e95ca71f5b4276e2607979ae6d11378b51a32": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5",
+        "f15bf6dd008192678fbba2e34576e7acba4f19ab": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5"
+      }
+    },
+    "native/src/world_megaflora.inc": {
+      "captured_sha256": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb",
+      "checkpoint_sha256": {
+        "3c5e95ca71f5b4276e2607979ae6d11378b51a32": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb",
+        "f15bf6dd008192678fbba2e34576e7acba4f19ab": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb"
+      }
+    }
+  },
+  "evidence_sources": {
+    "images/megaflora002-woody/woody-image-provenance.json": "2a0c16d6a033ac5d1579e2ec107b1850af1b9cfca661490b15fb6191bd7ea2c8",
+    "images/megaflora002-colonies/provenance.json": "06fefc27cebd1c8023379231fbdeb582af4247c674dd92fa58e8e1beb919dbdc",
+    "images/megaflora002-fungal/fungal-image-provenance.json": "a328946181287c65ec2c92f25ca8b9e1d377617ff1fe2922100a669c2fb46569",
+    "images/megaflora002-fungal/native-fungal-suite.txt": "a228fd28032f81ece28701d9b2774a0aada4ead4f536551a0a7af8f2e6d2bec6",
+    "images/megaflora002-colonies/native-qualification.txt": "44810382acdcbcc1479c01bf41403770668ef98d0ebd7de5001dca35da4b402b",
+    "images/megaflora002-woody/woody-qualification.txt": "3f2e8809e459eaf00779c9d854aa41772aef21c6da942b5e1315bd55f4959bfd"
+  },
+  "native_checks": {
+    "woody": 271,
+    "colony": 158,
+    "fungal": 7901
+  },
+  "species": [
+    {
+      "id": 167,
+      "name": "Broad Oak",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        256,
+        768
+      ],
+      "living_cells": 18799,
+      "width": 214,
+      "width_scope": "All living tissue, including roots",
+      "height": 249,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 21,
+      "root_cells": 1305,
+      "foliage_cells": 9773,
+      "stored_credit": 66337,
+      "unfunded_leaf_fronts": 0,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/broad-oak-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-established.txt",
+      "capture_sha256": "8d11c8baa31190e73d8aea12fff4fd3cae711069b0121f609c501e27c9e68742"
+    },
+    {
+      "id": 168,
+      "name": "Spire Tree",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        256,
+        768
+      ],
+      "living_cells": 38161,
+      "width": 184,
+      "width_scope": "All living tissue, including roots",
+      "height": 553,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 15,
+      "root_cells": 1305,
+      "foliage_cells": 22218,
+      "stored_credit": 45749,
+      "unfunded_leaf_fronts": 167,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/spire-tree-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-established.txt",
+      "capture_sha256": "ff71d40906ef9c48fbb04040f45ac244fb7ea2af139d89b4c5aa0bdb35d744c7"
+    },
+    {
+      "id": 169,
+      "name": "Blue Conifer",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        256,
+        768
+      ],
+      "living_cells": 12963,
+      "width": 119,
+      "width_scope": "All living tissue, including roots",
+      "height": 197,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 19,
+      "root_cells": 1305,
+      "foliage_cells": 7104,
+      "stored_credit": 72460,
+      "unfunded_leaf_fronts": 6,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/blue-conifer-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-established.txt",
+      "capture_sha256": "694050b0a3f809f8333fe5322c975aaf26e50c24d961c0f59518736219d04616"
+    },
+    {
+      "id": 170,
+      "name": "Drywood Tree",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        256,
+        768
+      ],
+      "living_cells": 4324,
+      "width": 118,
+      "width_scope": "All living tissue, including roots",
+      "height": 132,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 15,
+      "root_cells": 1305,
+      "foliage_cells": 502,
+      "stored_credit": 81758,
+      "unfunded_leaf_fronts": 0,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/drywood-tree-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-established.txt",
+      "capture_sha256": "e612a8283b024703a37080c49a4de093b877c13fec6d0f5d8472391b72e7aef2"
+    },
+    {
+      "id": 171,
+      "name": "Mangrove Tree",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        256,
+        768
+      ],
+      "living_cells": 24003,
+      "width": 192,
+      "width_scope": "All living tissue, including roots",
+      "height": 187,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 25,
+      "root_cells": 6010,
+      "foliage_cells": 10082,
+      "stored_credit": 377220,
+      "unfunded_leaf_fronts": 8,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/mangrove-tree-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-established.txt",
+      "capture_sha256": "ae393d7a261e2a535649ae3ec2a927bdf70e7f87eaac515d9253e4350d556b9d"
+    },
+    {
+      "id": 172,
+      "name": "Lattice Tree",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        256,
+        768
+      ],
+      "living_cells": 14988,
+      "width": 154,
+      "width_scope": "All living tissue, including roots",
+      "height": 215,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 7,
+      "root_cells": 1305,
+      "foliage_cells": 8046,
+      "stored_credit": 70218,
+      "unfunded_leaf_fronts": 0,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/lattice-tree-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-established.txt",
+      "capture_sha256": "17b87f4178b43a52fda61de921ecb85ba3fc88be591b2e10aae93fc7664eab16"
+    },
+    {
+      "id": 173,
+      "name": "Meadow Grass",
+      "lane": "colony",
+      "ticks": 1280,
+      "canvas": [
+        256,
+        256
+      ],
+      "living_cells": 3545,
+      "width": 254,
+      "height": 61,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 356,
+      "foliage_cells": 1108,
+      "stored_credit": 19400,
+      "water_quantity": 0,
+      "maturity": {
+        "evidence": "Zero visits during a measured 256-tick rest window",
+        "rest_window_ticks": 256,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-colonies/successor-grass.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "98869766df85e4fe16977a71cf35c10e99c8f529dbe57b8e1dad4e5b869a62ad"
+    },
+    {
+      "id": 174,
+      "name": "Marsh Reed",
+      "lane": "colony",
+      "ticks": 1024,
+      "canvas": [
+        256,
+        256
+      ],
+      "living_cells": 688,
+      "width": 9,
+      "height": 88,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 356,
+      "foliage_cells": 70,
+      "stored_credit": 22321,
+      "water_quantity": 255,
+      "maturity": {
+        "evidence": "Water accounting qualified; no separate rest-window claim"
+      },
+      "capture": "images/megaflora002-colonies/successor-reed.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "e75ef5bc68aa456831a5be198143cbd8a36baffc6cdc108f002d27661179d1cb"
+    },
+    {
+      "id": 175,
+      "name": "Bramble Shrub",
+      "lane": "colony",
+      "ticks": 1280,
+      "canvas": [
+        256,
+        256
+      ],
+      "living_cells": 5607,
+      "width": 251,
+      "height": 51,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 356,
+      "foliage_cells": 3101,
+      "stored_credit": 17311,
+      "water_quantity": 0,
+      "maturity": {
+        "evidence": "Zero visits during a measured 256-tick rest window",
+        "rest_window_ticks": 256,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-colonies/successor-bramble.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "af0a045bdf4c3da7990b862fac0a91af6f58a02e1d2a54ac9fe30ba78c4a8a2f"
+    },
+    {
+      "id": 176,
+      "name": "Climbing Vine",
+      "lane": "colony",
+      "ticks": 8192,
+      "canvas": [
+        256,
+        256
+      ],
+      "living_cells": 2853,
+      "width": 252,
+      "height": 198,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 347,
+      "foliage_cells": 1902,
+      "stored_credit": 19405,
+      "water_quantity": 0,
+      "maturity": {
+        "evidence": "Zero visits during a measured 256-tick rest window",
+        "rest_window_ticks": 256,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-colonies/successor-vine-mature.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "alternate_windows": [
+        {
+          "ticks": 1024,
+          "living_cells": 2111,
+          "width": 252,
+          "height": 191,
+          "scope": "Equal-window predecessor comparison; still developing",
+          "capture": "images/megaflora002-colonies/successor-vine.png"
+        }
+      ],
+      "capture_sha256": "58f5bd276fec68fa713772559c1764c67b7f996693a5c1468c1610e8d01c8b3b"
+    },
+    {
+      "id": 177,
+      "name": "Carpet Moss",
+      "lane": "colony",
+      "ticks": 1280,
+      "canvas": [
+        256,
+        256
+      ],
+      "living_cells": 1209,
+      "width": 254,
+      "height": 5,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 356,
+      "foliage_cells": 844,
+      "stored_credit": 21800,
+      "water_quantity": 0,
+      "maturity": {
+        "evidence": "Zero visits during a measured 256-tick rest window",
+        "rest_window_ticks": 256,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-colonies/successor-moss.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "eb1b2471e91b20f915b8520641036be4bb0cb1d6801cf6e139adb5fdfe92df16"
+    },
+    {
+      "id": 178,
+      "name": "Giant Kelp",
+      "lane": "colony",
+      "ticks": 2048,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 8826,
+      "width": 342,
+      "height": 350,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 711,
+      "foliage_cells": 4962,
+      "stored_credit": 37347,
+      "water_quantity": 8675100,
+      "maturity": {
+        "evidence": "Active finite-fluid habitat; no quiet-world maturity claim"
+      },
+      "capture": "images/megaflora002-colonies/successor-kelp.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "habitat": "Finite streams; not a fully submerged kelp forest",
+      "capture_sha256": "bd62ae558a73727a94d3c6c23f924c497111fc8d5c491c0236f3a79b1a35af2a"
+    },
+    {
+      "id": 179,
+      "name": "Floating Fern",
+      "lane": "colony",
+      "ticks": 512,
+      "canvas": [
+        256,
+        256
+      ],
+      "living_cells": 122,
+      "width": 35,
+      "height": 4,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 3,
+      "foliage_cells": 84,
+      "stored_credit": 103,
+      "water_quantity": 64770,
+      "maturity": {
+        "evidence": "Water accounting qualified; no separate rest-window claim"
+      },
+      "capture": "images/megaflora002-colonies/successor-floating-fern.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "97db6208623a6bc4c12e0f3a84500f46f973bc787db10d9beba6d008cd406091"
+    },
+    {
+      "id": 180,
+      "name": "Myco Network",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 21846,
+      "width": 498,
+      "height": 174,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 1600,
+      "foliage_cells": 3122,
+      "stored_credit": 80415,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-180-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "ac86fd25d136a3c6abd79cbd643a783e568c9f9a2ed8f368db3a6aece91c6a14"
+    },
+    {
+      "id": 181,
+      "name": "Tower Fungus",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 6236,
+      "width": 163,
+      "height": 340,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 698,
+      "foliage_cells": 805,
+      "stored_credit": 38633,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-181-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "8169591a42d0f170e6d9796e7156e5fd02ba25ea8836d506f56bb8b248db041f"
+    },
+    {
+      "id": 182,
+      "name": "Fan Coral",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 6618,
+      "width": 155,
+      "height": 187,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 549,
+      "foliage_cells": 1442,
+      "stored_credit": 28592,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-182-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "d682919b06ddf5567d65eab790e9743f35f826afd1bdb16e6c80c4bb20041799"
+    },
+    {
+      "id": 183,
+      "name": "Prism Flora",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 5856,
+      "width": 84,
+      "height": 226,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 333,
+      "foliage_cells": 543,
+      "stored_credit": 15651,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-183-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "895d07babed7c936c9112015f70be70027f55941a94c4f964052d5164d0f553c"
+    },
+    {
+      "id": 184,
+      "name": "Weave Flora",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 3635,
+      "width": 53,
+      "height": 179,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 331,
+      "foliage_cells": 1083,
+      "stored_credit": 17724,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-184-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "96dde77b6daaf22af3974abc96f975996367e237686fcaa6554955dbea4bba52"
+    },
+    {
+      "id": 185,
+      "name": "Lantern Bloom",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 6088,
+      "width": 94,
+      "height": 181,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 438,
+      "foliage_cells": 770,
+      "stored_credit": 22163,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-185-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "8d0de5232cea9aac23521bd8f7e5bd16e15a4c0acf2b4547c56c24738355a9a6"
+    },
+    {
+      "id": 186,
+      "name": "Giant Redwood",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        512,
+        1024
+      ],
+      "living_cells": 58323,
+      "width": 190,
+      "width_scope": "All living tissue, including roots",
+      "height": 744,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 31,
+      "root_cells": 2160,
+      "foliage_cells": 31692,
+      "stored_credit": 79354,
+      "unfunded_leaf_fronts": 21,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/giant-redwood-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-new-families.txt",
+      "capture_sha256": "1750f2c584d74d6caf5b3baa8565a56190bcbfb50cd6e944d72ce0ce9b78e2a8"
+    },
+    {
+      "id": 187,
+      "name": "Banyan Tree",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        512,
+        1024
+      ],
+      "living_cells": 36214,
+      "width": 244,
+      "width_scope": "All living tissue, including roots",
+      "height": 210,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 9,
+      "root_cells": 8459,
+      "foliage_cells": 15671,
+      "stored_credit": 523633,
+      "unfunded_leaf_fronts": 17,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/banyan-tree-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-new-families.txt",
+      "capture_sha256": "9ef4b387aff1edd080018ba538744c14000ea3fca28efa1aca582204393efa35"
+    },
+    {
+      "id": 188,
+      "name": "Weeping Willow",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        512,
+        1024
+      ],
+      "living_cells": 17950,
+      "width": 169,
+      "width_scope": "All living tissue, including roots",
+      "height": 146,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 9,
+      "root_cells": 2160,
+      "foliage_cells": 9278,
+      "stored_credit": 122299,
+      "unfunded_leaf_fronts": 0,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/weeping-willow-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-new-families.txt",
+      "capture_sha256": "10815990c2c62be25d9270f2a6fc7df9387fa17299de6c888e827d69aaf9ca44"
+    },
+    {
+      "id": 189,
+      "name": "Umbrella Acacia",
+      "lane": "woody",
+      "ticks": 32768,
+      "canvas": [
+        512,
+        1024
+      ],
+      "living_cells": 10659,
+      "width": 165,
+      "width_scope": "All living tissue, including roots",
+      "height": 141,
+      "height_scope": "Aerial extent above the seed ground",
+      "bole_width_at_12": 15,
+      "root_cells": 2160,
+      "foliage_cells": 3409,
+      "stored_credit": 130005,
+      "unfunded_leaf_fronts": 15,
+      "maturity": {
+        "evidence": "Final tick has zero active blocks and zero visits",
+        "active_blocks": 0,
+        "visited_last": 0,
+        "development_complete_claim": false
+      },
+      "capture": "images/megaflora002-woody/umbrella-acacia-native-32768.png",
+      "source_log": "images/megaflora002-woody/woody-new-families.txt",
+      "capture_sha256": "047b02d8769ea292f8987b20682a7183c0ba85928f90a78d9428b52833c67d19"
+    },
+    {
+      "id": 190,
+      "name": "Fern Bracken",
+      "lane": "colony",
+      "ticks": 3072,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 11001,
+      "width": 509,
+      "height": 73,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 693,
+      "foliage_cells": 4823,
+      "stored_credit": 33449,
+      "water_quantity": 0,
+      "maturity": {
+        "evidence": "Zero visits during a measured 256-tick rest window",
+        "rest_window_ticks": 256,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-colonies/successor-bracken.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "44be7383563f82b1d670d450f207449d6948fd79530ab61abe5c48a3aa62060e"
+    },
+    {
+      "id": 191,
+      "name": "Bamboo Reed",
+      "lane": "colony",
+      "ticks": 3072,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 18616,
+      "width": 506,
+      "height": 221,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 693,
+      "foliage_cells": 4315,
+      "stored_credit": 26142,
+      "water_quantity": 0,
+      "maturity": {
+        "evidence": "Zero visits during a measured 256-tick rest window",
+        "rest_window_ticks": 256,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-colonies/successor-bamboo.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "c58fcd45c30e15dfdbee61ee50a966967c78df0ab1ea9829f13c12a1aaadb144"
+    },
+    {
+      "id": 192,
+      "name": "Water Lily",
+      "lane": "colony",
+      "ticks": 2048,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 244,
+      "width": 84,
+      "height": 6,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 8,
+      "foliage_cells": 136,
+      "stored_credit": 173,
+      "water_quantity": 650250,
+      "maturity": {
+        "evidence": "Water accounting qualified; no separate rest-window claim"
+      },
+      "capture": "images/megaflora002-colonies/successor-lily.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "capture_sha256": "5d01bd9a3ff9ee300b91f57ab04566ce0f99d82685e2bab3cf225b836f1b0e8b"
+    },
+    {
+      "id": 193,
+      "name": "Hanging Epiphyte",
+      "lane": "colony",
+      "ticks": 3072,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 2774,
+      "width": 50,
+      "height": 262,
+      "width_scope": "Aerial colony span, including daughter shoots; not a single leaf or cane width",
+      "height_scope": "Aerial or hanging extent, excluding root role",
+      "root_cells": 98,
+      "foliage_cells": 2184,
+      "stored_credit": 3720,
+      "water_quantity": 0,
+      "maturity": {
+        "evidence": "Zero visits during a measured 256-tick rest window",
+        "rest_window_ticks": 256,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-colonies/successor-epiphyte.png",
+      "source_log": "images/megaflora002-colonies/native-qualification.txt",
+      "habitat": "Finite humus attached below real support; bare Wood with two food cells is a separate smaller 2048-tick fixture",
+      "capture_sha256": "bc291c16575fc7fe1e1e5bc323463d0ac5b48ffcad97cc708b44e57df643a4f9"
+    },
+    {
+      "id": 194,
+      "name": "Shelf Fungus",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 720,
+      "width": 47,
+      "height": 5,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 576,
+      "foliage_cells": 4,
+      "stored_credit": 36365,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-194-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "habitat": "Soil-only ground bracket; separate deadwood controls produce six shelves and 113-cell surface runners",
+      "capture_sha256": "b912fbc83faba5037f7a6ce5675a6970adb19c9ee12535f9112c27ff200655a2"
+    },
+    {
+      "id": 195,
+      "name": "Puffball Colony",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 1356,
+      "width": 51,
+      "height": 39,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 333,
+      "foliage_cells": 69,
+      "stored_credit": 20132,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-195-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "9a589f67acb5363fb158d2b6b48bc8b75fe20969f9d47a08524a01ce9f3e83aa"
+    },
+    {
+      "id": 196,
+      "name": "Spiral Coral",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 5109,
+      "width": 82,
+      "height": 123,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 520,
+      "foliage_cells": 821,
+      "stored_credit": 28313,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-196-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "8f93ada3c0c47ef89065d5d60639302b20146719d7d4decc13116033d6431594"
+    },
+    {
+      "id": 197,
+      "name": "Living Lattice",
+      "lane": "fungal",
+      "ticks": 4096,
+      "canvas": [
+        512,
+        512
+      ],
+      "living_cells": 9215,
+      "width": 109,
+      "height": 232,
+      "width_scope": "Aerial tissue excluding roots",
+      "height_scope": "Aerial tissue excluding roots",
+      "root_cells": 446,
+      "foliage_cells": 1303,
+      "stored_credit": 19161,
+      "maturity": {
+        "evidence": "Zero visits during the final 64 native ticks",
+        "rest_window_ticks": 64,
+        "rest_window_visits": 0
+      },
+      "capture": "images/megaflora002-fungal/fungal-197-native-tick4096.png",
+      "source_log": "images/megaflora002-fungal/native-fungal-suite.txt",
+      "capture_sha256": "65e7999e60cbc9cc868a367790a8be3161ba88e2a224bc77d51ed99aed71bad8"
+    }
+  ],
+  "limitations": [
+    "Repeated woody branch geometry and forked Willow crowns remain",
+    "Crowding and four-port transport can leave unfunded upper crowns",
+    "Filled aquatic neighborhoods can refuse growth; no dense submerged kelp qualification",
+    "No physical felling, branch rigidbodies, or physical Windows acceptance",
+    "Wave Flow exact live-state continuation remains unqualified",
+    "Inherited 94.31% sparse-rest result remains below the unchanged 95% gate",
+    "Concurrent capture timings are not comparative performance acceptance"
+  ]
+}

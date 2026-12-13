@@ -1,0 +1,130 @@
+{
+  "schema": "cybersand.material-closure-004.intake.v1",
+  "observed_at": "2026-12-03T20:15:00Z",
+  "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+  "implementation": {
+    "commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "branch": "integration/material-renaissance-convergence-002",
+    "pr": 876,
+    "draft": true
+  },
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "evidence": {
+    "commit": "b0a3dc0bf041b6fa5aeeda167fcbf8a46e24b4cd",
+    "tree": "e856ef51e86f10a15f76a7b66964b60ae4f910ed"
+  },
+  "selected_native_architecture": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+  "successor_branch": "integration/material-renaissance-performance-closure-004",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": "incomplete",
+  "automatic_merge_authorized": false,
+  "contract_replacement_authorized": false,
+  "reference_prs": [
+    {
+      "number": 864,
+      "head": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "branch": "research/megaflora-performance-001",
+      "draft": true,
+      "state": "open",
+      "scope": "material-lineage"
+    },
+    {
+      "number": 862,
+      "head": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "branch": "renaissance/megaflora-002",
+      "draft": true,
+      "state": "open",
+      "scope": "material-lineage"
+    },
+    {
+      "number": 868,
+      "head": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "branch": "scouting/material-megaflora-convergence-002",
+      "draft": true,
+      "state": "open",
+      "scope": "material-lineage"
+    },
+    {
+      "number": 827,
+      "head": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "branch": "research/megaflora-001",
+      "draft": true,
+      "state": "open",
+      "scope": "material-lineage"
+    },
+    {
+      "number": 843,
+      "head": "16a333b2544a03347e428602854a86bd004f97c3",
+      "branch": "integration/material-convergence-preflight-001",
+      "draft": true,
+      "state": "open",
+      "scope": "material-lineage"
+    },
+    {
+      "number": 823,
+      "head": "6df788283e98d18387032015e60dbcfba8e381a3",
+      "branch": "integration/material-renaissance-002",
+      "draft": true,
+      "state": "open",
+      "scope": "material-lineage"
+    },
+    {
+      "number": 813,
+      "head": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+      "branch": "integration/material-renaissance-001",
+      "draft": true,
+      "state": "open",
+      "scope": "material-lineage"
+    },
+    {
+      "number": 878,
+      "head": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "branch": "integration/mainline-convergence-002",
+      "draft": true,
+      "state": "open",
+      "scope": "compatibility-only"
+    },
+    {
+      "number": 863,
+      "head": "44a31859e10d270505d17a78d099d6088328581c",
+      "branch": "integration/rapier-production-convergence-002",
+      "draft": true,
+      "state": "open",
+      "scope": "compatibility-only"
+    },
+    {
+      "number": 851,
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "branch": "integration/objectshard-m4-admission-001",
+      "draft": true,
+      "state": "open",
+      "scope": "compatibility-only"
+    },
+    {
+      "number": 877,
+      "head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "branch": "integration/ci-qualification-renaissance-001",
+      "draft": true,
+      "state": "open",
+      "scope": "compatibility-only"
+    },
+    {
+      "number": 879,
+      "head": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "branch": "maintenance/workbench-session-reliability-001",
+      "draft": true,
+      "state": "open",
+      "scope": "compatibility-only"
+    },
+    {
+      "number": 880,
+      "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "branch": "integration/workbench-production-completion-002",
+      "draft": true,
+      "state": "open",
+      "scope": "compatibility-only"
+    }
+  ],
+  "latest_principal_observation": "principal-final-observation.json"
+}

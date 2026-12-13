@@ -1,0 +1,675 @@
+{
+  "acceptance_contract_changed": false,
+  "historical_register": "../../historical-admission-register.json",
+  "historical_requirements_removed": [],
+  "independent_remaining_constraints": [
+    "The reproduced AMD ordinary-liquid p99 requirement remains a separate HOLD",
+    "No scientific owner decision changes exact material or native source authority",
+    "Guarded runtime publication and actual package execution retain their own admission requirements",
+    "Physical owner Windows acceptance remains unperformed"
+  ],
+  "owner_decision": null,
+  "physical_owner_acceptance": false,
+  "publication_authorized": false,
+  "requirements": [
+    {
+      "artifact_bytes": 14638771,
+      "artifact_id": 15702412719,
+      "artifact_sha256": "9f7f93e340fe694dfa7752dfbe2506d3b0826feca3d319c53a0eca16abff3965",
+      "automatic_pass": false,
+      "facts": {
+        "all_raw_members_verified": 431,
+        "candidate_largest_forest_native_seconds_by_requested_workers": {
+          "1": 549.07661747,
+          "2": 290.629187023,
+          "4": 249.411052086
+        },
+        "compiler": "GCC 13.3.0",
+        "complete_original_result_reductions": 40,
+        "failed_processes": [
+          {
+            "case": "rested-cut-recovery-2048x1024",
+            "cause": "original rest precondition refused before tick 8192",
+            "workers": 1
+          },
+          {
+            "case": "rested-cut-recovery-2048x1024",
+            "cause": "original rest precondition refused before tick 8192",
+            "workers": 4
+          }
+        ],
+        "failed_processes_are_performance_timeouts": false,
+        "native_budget_seconds": 600,
+        "original_extent_family_results_completed_within_native_budget": 18,
+        "process_logs_verified": 47,
+        "processor": "AMD EPYC 7763"
+      },
+      "final_executed_disposition": "failed",
+      "historical_disposition": "failed",
+      "identity": "botanical-original-costs",
+      "independent_review": "costs-15702412719-independent-review.json",
+      "job_id": 144114772506,
+      "owner_decision": null,
+      "owner_decision_requested": "Adjudicate the expanded M2 biology against the legacy M1-valid cut premise, preserving the failed original record and every completed cost component",
+      "proposed_successor_constraints": [
+        "Retain all eighteen original extent/family workloads, authored recipes and tick horizons",
+        "Retain the original 600-native-second performance bounds",
+        "Change only an explicitly approved, separately registered rest-and-cut component",
+        "Execute the approved successor against its exact selected source before asserting a pass"
+      ],
+      "run_attempt": 1,
+      "run_id": 47066389080
+    },
+    {
+      "artifact_bytes": 30118482,
+      "artifact_id": 15700394171,
+      "artifact_sha256": "393da3e4251ee66fea3d5f087dbbc8554e143a1c158ff1ec8eac86ff54565519",
+      "automatic_pass": false,
+      "bounded_damage_findings": {
+        "active_response_ticks": 692,
+        "erased_sites_occupied_by_flora_after_first_post_cut_tick": 471,
+        "erased_sites_occupied_by_flora_at_endpoint": 2010,
+        "final_cut_flora": 58255,
+        "final_uncut_flora": 130711,
+        "first_resumed_zero_work_tick": 9242,
+        "historical_zero_regrowth_statement_scope": "Original documentary claims remain preserved; the timed native archive has no positional counter. The separately registered final-source native observer measures 2005 endpoint occupied erased sites. The original zero raw receipt remains unattributed.",
+        "independent_dense_interpretation": "erased-site-interpretation-6571.json",
+        "interpretation_source_scope": "Dense interpretation executed on retained 6571 witness; final 581865 witness independently matches its native source and scientific outcomes",
+        "later_rested_cut_zero_raw_attribution_authenticated": false,
+        "later_rested_cut_zero_regrowth_superseded": false,
+        "local_paid_placement_supported_by_unchanged_native_rules": true,
+        "original_organism_lineage_established": false,
+        "reconciled_birth_event_ledger_available": false,
+        "removed_botanical_cells": 2670,
+        "whole_forest_regeneration_established": false
+      },
+      "final_executed_disposition": "failed",
+      "fresh_observer_population": {
+        "complete_supplementary_observer_processes": 8,
+        "complete_work_equal": true,
+        "complete_work_rows_per_observer": 16384,
+        "literal_source_and_worker_pairs": 112,
+        "unchanged_original_refusals": 4
+      },
+      "historical_disposition": "failed",
+      "identity": "original-early-cut-rest-precondition",
+      "independent_review": "maturity-15700394171-independent-review.json",
+      "lineage_finding": {
+        "active_blocks_after_tick_8191": 16,
+        "m1_first_inactive_tick": 2773,
+        "m1_first_zero_work_tick": 2774,
+        "m1_original_cut_passed_workers": [
+          1,
+          4
+        ],
+        "m1_premise_valid_at_inception": true,
+        "m2_control_and_candidate_first_inactive_tick": 8293,
+        "m2_control_and_candidate_first_zero_work_tick": 8294,
+        "moved_cells_at_tick_8191": 61,
+        "optimisation_induced_maturity_delay_demonstrated": false
+      },
+      "original_contract": {
+        "case": "rested-cut-recovery-2048x1024",
+        "cut_before_tick": 8192,
+        "cut_rectangle": [
+          256,
+          789,
+          1536,
+          3
+        ],
+        "height": 1024,
+        "recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa",
+        "rest_predicate": "latest.active_blocks_after == 0",
+        "total_ticks": 16384,
+        "width": 2048,
+        "workers": [
+          1,
+          4
+        ]
+      },
+      "owner_decision": null,
+      "owner_decision_requested": "Approve or decline the explicit sustained-rest successor premise; preserve the original failed identity and attach the decision rather than retroactively changing its cut tick",
+      "proposed_separately_registered_successor": {
+        "approved_successor_performance_gate_executed": false,
+        "biological_laws_changed": false,
+        "canonical_successor_registration_executed": false,
+        "observed_cut_before_tick": 8550,
+        "observed_qualifying_ticks": [
+          8294,
+          8549
+        ],
+        "original_cut_label_to_final_tick_span": 8192,
+        "original_post_cut_tick_count": 8193,
+        "physiological_maturity_established": false,
+        "post_cut_tick_count_convention": "Actual native update rows with tick >= cut_before_tick, because cutting occurs before the labelled update and the loop includes the final tick",
+        "proposed_cut_label_to_final_tick_span": 7834,
+        "proposed_post_cut_tick_count": 7835,
+        "recovery_horizon_change_requires_owner_review": true,
+        "recovery_observation_ticks_removed": 358,
+        "rest_predicate": "256 consecutive completed ticks with visited_cells == 0 and active_blocks_after == 0",
+        "retain": [
+          "geometry",
+          "material identities",
+          "finite resources",
+          "native cut operation",
+          "workers 1 and 4",
+          "16384 total ticks"
+        ],
+        "scheduler_rest_claim_only": true,
+        "status": "unapproved proposal supported by a supplementary scientific witness"
+      },
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "separate_final_source_late_cut_positional_review": "../late-cut-functional/independent-review.json",
+      "separate_final_source_late_cut_review": "amd-late-cut-scientific-review.json"
+    },
+    {
+      "automatic_pass": false,
+      "final_executed_disposition": "failed",
+      "final_original_timed_evidence": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "artifact_bytes": 34208062,
+        "artifact_id": 15707154768,
+        "artifact_sha256": "4e54b2fa9ff3861387051a6c56f4b4bb1af99e494aef0f6c464f7d318dc41254",
+        "complete_candidates": 8,
+        "complete_controls": 4,
+        "complete_worker_groups": [
+          4,
+          6
+        ],
+        "control_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+        "exact_censored_prefix_pairs": 8,
+        "groups": [
+          {
+            "conditional_full_window_lower_bound_range": [
+              1.6557745713691707,
+              1.658678744376567
+            ],
+            "exact_prefix_ratio_range": [
+              2.8290134397176505,
+              2.855372686569356
+            ],
+            "lower_bound_condition": "If this exact interrupted control process were continued without resetting its accumulated native timer",
+            "original_complete_group_qualification": false,
+            "qualified_full_window_throughput_ratios": null,
+            "requested_workers": 1,
+            "runs": [
+              {
+                "completed_ticks": 5849,
+                "native_seconds_from_integer_rows": 600.034537259,
+                "observed_workers": [
+                  1
+                ],
+                "role": "control",
+                "sequence": 0
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 362.381628223,
+                "observed_workers": [
+                  0,
+                  1
+                ],
+                "role": "candidate",
+                "sequence": 1
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 361.754522564,
+                "observed_workers": [
+                  0,
+                  1
+                ],
+                "role": "candidate",
+                "sequence": 2
+              },
+              {
+                "completed_ticks": 5815,
+                "native_seconds_from_integer_rows": 600.022285143,
+                "observed_workers": [
+                  1
+                ],
+                "role": "control",
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "conditional_full_window_lower_bound_range": [
+              3.039156285369583,
+              3.0409154624388357
+            ],
+            "exact_prefix_ratio_range": [
+              3.186783753915481,
+              3.190821604003852
+            ],
+            "lower_bound_condition": "If this exact interrupted control process were continued without resetting its accumulated native timer",
+            "original_complete_group_qualification": false,
+            "qualified_full_window_throughput_ratios": null,
+            "requested_workers": 2,
+            "runs": [
+              {
+                "completed_ticks": 16520,
+                "native_seconds_from_integer_rows": 600.000540597,
+                "observed_workers": [
+                  2
+                ],
+                "role": "control",
+                "sequence": 0
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 197.311803846,
+                "observed_workers": [
+                  0,
+                  1,
+                  2
+                ],
+                "role": "candidate",
+                "sequence": 1
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 197.423391316,
+                "observed_workers": [
+                  0,
+                  1,
+                  2
+                ],
+                "role": "candidate",
+                "sequence": 2
+              },
+              {
+                "completed_ticks": 16513,
+                "native_seconds_from_integer_rows": 600.008515237,
+                "observed_workers": [
+                  2
+                ],
+                "role": "control",
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "original_complete_group_qualification": true,
+            "qualified_full_window_throughput_ratios": {
+              "active": 3.2752591060260166,
+              "all": 3.276485479044894,
+              "rest": 5.561664086209493,
+              "rest_epoch_wraps": 486.34352033822233,
+              "rest_nonwrap": 2.8906375184886
+            },
+            "requested_workers": 4,
+            "runs": [
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 555.089307028,
+                "observed_workers": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "role": "control",
+                "sequence": 0
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 169.116551405,
+                "observed_workers": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "role": "candidate",
+                "sequence": 1
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 169.157717895,
+                "observed_workers": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "role": "candidate",
+                "sequence": 2
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 553.264412526,
+                "observed_workers": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "role": "control",
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "original_complete_group_qualification": true,
+            "qualified_full_window_throughput_ratios": {
+              "active": 3.298753051913068,
+              "all": 3.3000761308782742,
+              "rest": 5.771412489545254,
+              "rest_epoch_wraps": 490.8912030850205,
+              "rest_nonwrap": 3.132312033504702
+            },
+            "requested_workers": 6,
+            "runs": [
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 549.914018571,
+                "observed_workers": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "role": "control",
+                "sequence": 0
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 167.269304951,
+                "observed_workers": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "role": "candidate",
+                "sequence": 1
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 166.494136572,
+                "observed_workers": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "role": "candidate",
+                "sequence": 2
+              },
+              {
+                "completed_ticks": 32768,
+                "native_seconds_from_integer_rows": 551.527169508,
+                "observed_workers": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "role": "control",
+                "sequence": 3
+              }
+            ]
+          }
+        ],
+        "incomplete_worker_groups": [
+          1,
+          2
+        ],
+        "independent_review": "largest-15707154768-mixed-independent-review.json",
+        "job_id": 144114772613,
+        "logical_cpus": 4,
+        "native_budget_censored_controls": 4,
+        "processor": "Intel(R) Xeon(R) 6975P-C",
+        "qualified_full_population_speedup": null,
+        "run_attempt": 1,
+        "run_id": 47066389080,
+        "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "strict_all_censored_v1_reader_changed": false,
+        "strict_v1_refusal_preserved": "largest-15707154768-original-censored-v1-refusal.log"
+      },
+      "final_review_status": "complete original mixed population independently reviewed",
+      "historical_disposition": "failed",
+      "historical_original_timed_evidence": {
+        "artifact_id": 15680532843,
+        "artifact_sha256": "5a614b33a08fafb3d94be750bff7cab9281680c44a241e5d45df588032ba0ee5",
+        "candidate_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "complete_candidates": 8,
+        "completed_controls": 0,
+        "exact_common_prefix_pairs": 16,
+        "independent_supplement": "../historical-largest-censored-supplement.json",
+        "job_id": 143906277638,
+        "native_budget_censored_controls": 8,
+        "processor": "AMD EPYC 7763",
+        "qualified_full_window_speedup": null,
+        "run_id": 47004333542
+      },
+      "identity": "matched-botanical-forest-8192x1024",
+      "job_id": 144114772613,
+      "original_contract": {
+        "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+        "height": 1024,
+        "native_budget_seconds": 600,
+        "order_per_worker": [
+          "control",
+          "candidate",
+          "candidate",
+          "control"
+        ],
+        "ticks": 32768,
+        "width": 8192,
+        "workers": [
+          1,
+          2,
+          4,
+          6
+        ]
+      },
+      "owner_decision": null,
+      "owner_decision_requested": "Retain the final failed full-population requirement and completed four/six-worker comparisons; consider a separately registered acceptance contract preserving original candidate 600-second feasibility and full functional equality while allowing explicit longer-budget controls for the incomplete one/two-worker conditions",
+      "proposed_successor_constraints": [
+        "Do not edit the historical control algorithm or original timed observations",
+        "Retain original candidate absolute 600-native-second feasibility and registered worker population",
+        "Require independently executed exact full-window functional equality",
+        "Register longer-budget control comparisons separately with exact source, host, compiler, workers and budget",
+        "Do not present exact-prefix ratios or conditional censored bounds as complete control speedups",
+        "Do not generalize the completed one-worker shared-Intel supplement to unexecuted processors or worker settings",
+        "Preserve the freshly complete original four/six-worker comparisons; no replacement of those successful groups is needed"
+      ],
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "separate_complete_long_budget_timing": {
+        "all_work_and_censuses_equal": true,
+        "compiler": "GCC 14.2.0",
+        "complete_abba_native_seconds": [
+          1637.675978622,
+          421.157484137,
+          419.644656256,
+          1535.137842507
+        ],
+        "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+        "executed_candidate_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "execution_relabelled_as_final_source": false,
+        "final_native_inputs_identical": true,
+        "independent_review": "extended-comparison-independent-review.json",
+        "median_semantic_throughput_ratios": {
+          "active": 3.7696315465233874,
+          "all": 3.7696268004795956,
+          "rest": 3.808243762711893,
+          "rest_epoch_wraps": 316.7749410713589,
+          "rest_nonwrap": 2.384135858737532
+        },
+        "native_budget_seconds": 3600,
+        "original_native_budget_changed": false,
+        "processor": "Intel Xeon Platinum 8573C",
+        "qualifies_original_amd_or_complete_worker_population": false,
+        "shared_host": true,
+        "ticks_per_complete_run": 32768,
+        "wall_watchdog_seconds": 4200,
+        "workers": 1
+      },
+      "separate_final_source_functional_evidence": {
+        "artifact_bytes": 43576549,
+        "artifact_id": 15704111536,
+        "artifact_sha256": "3dfefc193b5fed7308c4fcb4d851d90045b871cc8ae4c1e9a6223e1f91e688ed",
+        "both_sources_completed_ticks": 32768,
+        "complete_work_rows_equal": 32768,
+        "dense_checkpoint_count": 13,
+        "independent_review": "largest-15704111536-independent-review.json",
+        "literal_cells_and_cyps_pairs": 26,
+        "native_timing_measured": false,
+        "original_timed_requirement_satisfied_by_this_evidence": false,
+        "processor": "AMD EPYC 9V74",
+        "run_attempt": 1,
+        "run_id": 47068777381,
+        "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+        "supported_restore_and_64_following_ticks_physical_hashes_equal": true,
+        "wall_watchdog_seconds": 3600,
+        "workers": 1
+      }
+    }
+  ],
+  "schema": "cybersand.material-closure-003.owner-adjudication-proposal.v1",
+  "scope": "Three scientific acceptance-contract findings; this is not a replacement for the complete 45-requirement register",
+  "separate_final_source_late_cut_positional_observation": {
+    "actual_original_amd_comparator_archive_sha256": "ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8",
+    "admission_changed": false,
+    "candidate_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "complete_internal_birth_or_debit_ledger_established": false,
+    "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "cut_before_tick": 32768,
+    "final_flora_cells": 58227,
+    "final_funded_geometric_frontier_cells": 0,
+    "final_stored_resource": 1215245,
+    "functional_wall_watchdog_seconds": 900,
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2
+      ],
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 9,
+      "machine": "x86_64",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "historical_documentary_claims_preserved": true,
+    "historical_zero_raw_attribution_authenticated": false,
+    "independent_review": "../late-cut-functional/independent-review.json",
+    "independent_review_sha256": "eb2fa95fbd3a0283c40c1d8f74121d25dd9c703dc17f53207037906fce1ad8e0",
+    "literal_pairs": 72,
+    "native_processes": 4,
+    "native_tick_timing_measured": false,
+    "observed_arrivals": 2064,
+    "observer_source": "38289a6dd5bddd971526e8b1118c642f97b0b4ee",
+    "observer_tree": "09d1664f6770bef54ba05f8cd254d89d6985da4a",
+    "original_early_cut_requirement_satisfied": false,
+    "original_native_performance_budget_seconds": 600,
+    "original_non_time_work_rows_equal": 196608,
+    "original_recipe_and_guard_unchanged": true,
+    "performance_gate_replaced": false,
+    "physical_owner_acceptance": false,
+    "post_cut_site_rows_reconstructed": 65540,
+    "published_observer_source": "edab20ee2be63fd824251c189bdde858443fc2b2",
+    "raw_custody": "../late-cut-functional/raw-evidence-custody.json",
+    "relocated_extraction_reread": "../late-cut-functional/relocated-reread.json",
+    "separate_specialist_reread": "../late-cut-functional/late-cut-peer-reread-receipt.json",
+    "site_observation": {
+      "checkpoint_observations": [
+        {
+          "different_original_species": 9,
+          "occupied_flora": 471,
+          "stored_credit": 3113,
+          "tick": 32768
+        },
+        {
+          "different_original_species": 18,
+          "occupied_flora": 861,
+          "stored_credit": 2710,
+          "tick": 32769
+        },
+        {
+          "different_original_species": 55,
+          "occupied_flora": 2005,
+          "stored_credit": 9536,
+          "tick": 33458
+        },
+        {
+          "different_original_species": 55,
+          "occupied_flora": 2005,
+          "stored_credit": 9536,
+          "tick": 33459
+        },
+        {
+          "different_original_species": 55,
+          "occupied_flora": 2005,
+          "stored_credit": 9536,
+          "tick": 49152
+        }
+      ],
+      "empty_to_flora_boundary_transitions": 2057,
+      "endpoint_sha256": "ae2e50f1f413546b39993d850d6fdad8e107aba404924b7eae22a6aaa1be6400",
+      "erased_flora_sites": 2670,
+      "erased_sites_sha256": "fb2a90c9c377fcd33c0e3c6cb7c0bedec5865d0a968c2a93ac3246d7c920289d",
+      "erased_stored_credit": 10900,
+      "final_different_original_species": 55,
+      "final_occupied_sites": 2005,
+      "final_site_stored_credit": 9536,
+      "first_post_cut_occupied_sites": 471,
+      "flora_species_replacement_boundary_transitions": 0,
+      "flora_to_empty_boundary_transitions": 0,
+      "material_transitions_sha256": "8c1c81cbe4b5661ee45e3f9106b4b17ba4fdbc974c0f69e4fcff24d65aa92274",
+      "occupancy_sha256": "c8bd9dda8ae67f86f5de0d29809eed8526681057ecadde7632d87f6b97e0ce3b",
+      "other_material_boundary_transitions": 1980,
+      "peak_occupied_sites": 2005,
+      "post_mutation_update_rows": 16385,
+      "tick_label_span_after_cut": 16384,
+      "total_material_transition_rows": 4037,
+      "unique_sites_observed_occupied": 2064
+    },
+    "status": "supplementary-functional-population-independently-verified",
+    "subsequent_observed_tissue_retirements": 59,
+    "total_ticks": 49152,
+    "whole_forest_regeneration_established": false,
+    "workers": [
+      1,
+      4
+    ]
+  },
+  "separate_fresh_amd_late_cut_science": {
+    "artifact_id": 15705426562,
+    "erased_site_regrowth_count_in_original_native_apparatus": null,
+    "historical_zero_regrowth_record_replaced": false,
+    "near_rest_2010_site_result_transferred": false,
+    "original_native_population_passed": true,
+    "review": "amd-late-cut-scientific-review.json",
+    "run_id": 47075696474,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+  },
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_roles": {
+    "final_candidate": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "frozen_selected_implementation": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+    "local_extended_observer": "935850ef18ad2220a23abb7fd7dad9bea5faa0f1",
+    "mandatory_functional_observer": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+    "original_m1_cost_predecessor": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+    "original_m2_computational_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+  },
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "proposal-awaiting-explicit-owner-decision"
+}

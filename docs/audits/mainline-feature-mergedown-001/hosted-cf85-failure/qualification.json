@@ -1,0 +1,36 @@
+{
+  "assembly_sha256": "d0fa58be12324f859437a545b98b96d678288c4ae303306ced0ff837a1b2c6d0",
+  "completed": false,
+  "disposition": "Experimental / Draft / HOLD",
+  "errors": [
+    "Process failed, timed out or retained children: D:\\a\\cybersand\\cybersand\\build\\mainline\\extracted\\short\\launcher-process"
+  ],
+  "expected_graphical_interaction_processes": 10,
+  "expected_ordinary_launcher_processes": 1,
+  "extractions": [
+    {
+      "label": "short",
+      "path": "C:\\cs-mf",
+      "status": "running"
+    }
+  ],
+  "inner_archive_sha256": "0fef7fa862ed9e1ecb52c0bba5c457f5c43ab9503e1d72eb7f82b694681d519b",
+  "manifest_sha256": "3d1f65ea131132ffbf1cf75a6dc3e4bce654acccb391eaa484129a02b05ce0eb",
+  "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+  "outer_archive_sha256": "815d751759da93477eb7c325c3cfa79ad71293237c7f88986a50b76e18a5e574",
+  "path_mode": "short",
+  "physical_owner_acceptance": false,
+  "portable_qualification_complete": false,
+  "published_artifact_members_sha256": {
+    "CyberSand-Mainline-Feature-DRAFT.assembly.json": "d0fa58be12324f859437a545b98b96d678288c4ae303306ced0ff837a1b2c6d0",
+    "CyberSand-Mainline-Feature-DRAFT.zip": "0fef7fa862ed9e1ecb52c0bba5c457f5c43ab9503e1d72eb7f82b694681d519b",
+    "CyberSand-Mainline-Feature-DRAFT.zip.sha256": "1286d40686e55be1519384f9ff68bbca9bb2cf550bc30e5d061e93b096107d18"
+  },
+  "requested_paths": [
+    "short"
+  ],
+  "schema": "mainline-feature-portable-qualification-v1",
+  "source_commit": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+  "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+  "status": "failed"
+}

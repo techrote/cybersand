@@ -1,7 +1,7 @@
 {
   "version": 1,
   "frozen_date": "2026-11-15",
-  "purpose": "PR 631 current Wave contract and Workbench evaluation routes; WAVE02 expected launcher facts corrected on 2026-11-16 while preserving its original query; additive Workbench questions are separate from the frozen baseline. Lexical retrieval is not runtime qualification.",
+  "purpose": "PR 631 current Wave contract and Workbench evaluation routes; WAVE02 expected launcher facts corrected on 2026-11-16 while preserving its original query; additive Workbench questions are separate from the frozen baseline. Lexical retrieval is not runtime qualification. WAVE03/WAVE05 expected persistence facts updated on 2026-12-12 for the cumulative 010B/010C candidate while preserving all original queries.",
   "questions": [
     {
       "id": "WAVE01",
@@ -40,15 +40,19 @@
       "query": "Can Wave Flow save or restore complete physical state, and does mass readback wrap above 255?",
       "canonical": [
         "architecture/wave-flow-v1.md",
-        "operations/wave-flow-evaluation.md"
+        "operations/wave-flow-evaluation.md",
+        "reference/level-saves-and-replay.md"
       ],
       "facts": [
-        "Physical save and restore explicitly refuse; complete hash6 includes retained flux.",
-        "The compatible uint8 accessor saturates while versioned uint16 mass preserves overfill."
+        "The cumulative candidate admits native Wave CYPS6 and paired boat schema1 only for the actual Wave law; earlier Wave sources refused persistence. Hash6 retains flux, and unsupported domains still report format0.",
+        "The compatible uint8 accessor saturates while versioned uint16 mass preserves overfill.",
+        "Capture refuses active mechanical/coherent/M5 custody; nonzero reservoir restore requires a paired native checkpoint. Pressure schema2 cannot be relabeled schema1, including an empty reserved mask domain.",
+        "Boat adapter qualification requires the 010C consumer union plus the 010B native dependencies and companion guards; the standalone native donor retains its older GDExtension."
       ],
       "sources": [
         "../native/src/world_pressure.inc",
-        "../native/src/c_api.cpp"
+        "../native/src/c_api.cpp",
+        "../native/include/cybersand/world.hpp"
       ]
     },
     {
@@ -77,7 +81,7 @@
       "facts": [
         "Bounded controls expose supported Wave parameters; Apply and reset are explicit, and each law retains its own settings.",
         "Built-in Water comparison scenes remain editable ordinary Workbench canvases.",
-        "Rebuilding a Wave World resets retained flux. Physical save continuation, pressure gas behavior, rigid-body flotation and lateral momentum in grid Water during free fall remain unsupported."
+        "Ordinary Apply reconstructs the Wave World and resets retained flux. The separate cumulative CYPS6 and paired boat checkpoint route has explicit ownership boundaries; it does not add pressure gas behavior to the Wave law or general application replay."
       ],
       "sources": [
         "../godot/scripts/workbench_water_spray_panel.gd",

@@ -1,0 +1,21 @@
+{
+  "scope": "development observation; concurrently shared cloud host; no acceptance claim",
+  "binaries": {
+    "a3a": {
+      "path": "/workspace/scratch/f77d6abb986b/botanical/build/botanical-a3/megaflora_scale",
+      "sha256": "ca1d583b4e0a7fb53c7be02041fb5ff87d47dc34a82fc6bd5803ffd720ca5803"
+    },
+    "a3b": {
+      "path": "/workspace/scratch/f77d6abb986b/botanical/build/botanical-a3b/megaflora_scale",
+      "sha256": "d024c03783df6aac8dc4c4add81c39984ce20aada217e7fdb553703428a9adc7"
+    }
+  },
+  "workers": "1",
+  "seconds": "300",
+  "order": [
+    "a3a",
+    "a3b",
+    "a3b",
+    "a3a"
+  ]
+}

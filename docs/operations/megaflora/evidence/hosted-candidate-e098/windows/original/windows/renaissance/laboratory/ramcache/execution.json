@@ -1,0 +1,519 @@
+{
+  "candidate_sha256": "a8412ea798231b787e797f631eccd1c587be580d5b8ffe34ac1158551523b95d",
+  "files_sha256": {
+    "profile-675b54a553621e33b65bcf1ec6a1f9e3/area-a-ab9042d883f46f377880cd3f97ef2263.cypa": "50f3fcf6b55ae308cd10263dc19a26d8171fb1fdb2e439f116829af3505fa150",
+    "profile-675b54a553621e33b65bcf1ec6a1f9e3/area-a-ae7f0a18df894e26e97e712946e8fa47.cypa": "b418bd7d34072eb72e3863bd917a477e420a47e847ab343478ec2f2889073319",
+    "profile-675b54a553621e33b65bcf1ec6a1f9e3/area-b-dbcf150290ee2572e119a94d307af459.cypa": "f41c89baf87423fd1e7040feb83a458918166602b202307811c497bf35e7319e",
+    "profile-675b54a553621e33b65bcf1ec6a1f9e3/area-c-fcb38be0c460945b21bddebde9b38617.cypa": "3d494e60c0ffb311550edba4f35fdc39e0d8645ea194b858e3e2d699806aa5d2",
+    "profile-675b54a553621e33b65bcf1ec6a1f9e3/current.cypm": "319fe86857ca62a37b23bda54bd7d6db31f76ad1030d40bb530550660901d280",
+    "profile-675b54a553621e33b65bcf1ec6a1f9e3/previous.cypm": "6acbad0da0e962ac552e68c3b54e68ad491b9654ecbed280a6668221744d148a",
+    "profile-675b54a553621e33b65bcf1ec6a1f9e3/profile.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ramcache.log": "551126906f15e5be74289a5a4f1585ca079887cbb18d5fdb18762f72d5773fd3",
+    "ramcache.receipt.json": "395431f99a8b13eaf89d4c444f4833bad9d529074cc7ed917489f1796e5d498c",
+    "readback.json": "df30b34102295dbd6c7bd909ecbace763c8489232545422225675679ee5a1a5e"
+  },
+  "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "graphical": false,
+  "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+  "platform": "windows",
+  "platform_detail": "Windows-2022Server-10.0.20348-SP0",
+  "process": {
+    "command": [
+      "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "D:\\a\\cybersand\\cybersand\\godot",
+      "--script",
+      "res://tests/material_renaissance_002_ramcache_test.gd"
+    ],
+    "completion": {
+      "checks": 605,
+      "configured_workers": 1,
+      "display": "headless",
+      "events": [
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 0,
+            "failed": false,
+            "handle": 2,
+            "identity": {
+              "area_id": "b",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "1f4d82d071e30ae1a9da4a55c8c29d58",
+              "runtime_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+              "session_id": "61959958db9e376ed2fec7f2571bf2ad"
+            },
+            "mutation_generation": 21,
+            "native_bytes": 35802584,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033112,
+            "physics_profile_sha256": "fb9f330198ec565740982f2c0c69cf4a37b44d8bba701af3d5618b7a97458782",
+            "resident_generation": 2,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 1,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "b",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 0,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "6db88ed2261e4611b7a4cc2b41e8ec8c4ca9d043c5a1bbf08239d350c847749e",
+          "stage": "HOT"
+        },
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 17,
+            "failed": false,
+            "handle": 1,
+            "identity": {
+              "area_id": "a",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "0492f154f117e72420acb4cff2f4af3a",
+              "runtime_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+              "session_id": "61959958db9e376ed2fec7f2571bf2ad"
+            },
+            "mutation_generation": 22,
+            "native_bytes": 35802584,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033112,
+            "physics_profile_sha256": "fb9f330198ec565740982f2c0c69cf4a37b44d8bba701af3d5618b7a97458782",
+            "resident_generation": 3,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 2,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "a",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 1,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "c215e92967526a71bb961e810e000afeb3de7f1dd66cdf0880a1ccbd73ea6676",
+          "stage": "HOT"
+        },
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 0,
+            "failed": false,
+            "handle": 2,
+            "identity": {
+              "area_id": "b",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "1f4d82d071e30ae1a9da4a55c8c29d58",
+              "runtime_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+              "session_id": "61959958db9e376ed2fec7f2571bf2ad"
+            },
+            "mutation_generation": 23,
+            "native_bytes": 35802584,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033112,
+            "physics_profile_sha256": "fb9f330198ec565740982f2c0c69cf4a37b44d8bba701af3d5618b7a97458782",
+            "resident_generation": 4,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 3,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "b",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 2,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "6db88ed2261e4611b7a4cc2b41e8ec8c4ca9d043c5a1bbf08239d350c847749e",
+          "stage": "HOT"
+        },
+        {
+          "cache": {
+            "areas": {
+              "a": {
+                "active": true,
+                "completed_tick": 17,
+                "debt_ticks": -1,
+                "dirty": true,
+                "durability": "Changes not yet saved",
+                "durable_mutation_generation": 20,
+                "durable_tick": 17,
+                "failure": "",
+                "mutation_generation": 22,
+                "native_bytes": 31082832,
+                "native_headroom_bytes": 32949984,
+                "pins": 0,
+                "residency": "HOT",
+                "warm_bytes": 4892900
+              },
+              "b": {
+                "active": false,
+                "completed_tick": 0,
+                "debt_ticks": -1,
+                "dirty": true,
+                "durability": "Changes not yet saved",
+                "durable_mutation_generation": 3,
+                "durable_tick": 0,
+                "failure": "",
+                "mutation_generation": 23,
+                "native_bytes": 35802584,
+                "native_headroom_bytes": 28230528,
+                "pins": 0,
+                "residency": "HOT",
+                "warm_bytes": 0
+              },
+              "c": {
+                "active": false,
+                "completed_tick": 0,
+                "debt_ticks": -1,
+                "dirty": false,
+                "durability": "Durably saved",
+                "durable_mutation_generation": 3,
+                "durable_tick": 0,
+                "failure": "",
+                "mutation_generation": 3,
+                "native_bytes": 0,
+                "native_headroom_bytes": 0,
+                "pins": 0,
+                "residency": "COLD",
+                "warm_bytes": 0
+              }
+            },
+            "authoring_bytes": 9152,
+            "budget_bytes": 536870912,
+            "cold_count": 1,
+            "counters": {
+              "authoring_admission_encodes": 4,
+              "cold_misses": 0,
+              "evictions": 1,
+              "hot_admissions": 3,
+              "hot_hits": 0,
+              "hot_refresh_encodes": 0,
+              "reservation_refusals": 0,
+              "stale_acks": 0,
+              "warm_admissions": 1,
+              "warm_hits": 0
+            },
+            "dirty_count": 2,
+            "durable_revision": 2,
+            "enabled": true,
+            "essential_publication_cap_bytes": 377487360,
+            "essential_publication_reserved_bytes": 0,
+            "eviction_low_watermark_bytes": 483183820,
+            "hot_count": 2,
+            "memory_contract": "Retained cache budget: native allocation estimate + growth headroom + warm/authoring + speculative reservations. Essential capture/encoding/readback has separate bounded temporary headroom. Process RSS/allocator/renderer overhead measured separately",
+            "native_bytes": 66885416,
+            "native_headroom_bytes": 61180512,
+            "over_budget": false,
+            "pending_reservations": 0,
+            "publication_reservation": {},
+            "reserved_bytes": 0,
+            "total_accounted_and_reserved_bytes": 132967980,
+            "used_bytes": 132967980,
+            "warm_bytes": 4892900,
+            "warm_count": 0
+          },
+          "capsule_sha256": "c215e92967526a71bb961e810e000afeb3de7f1dd66cdf0880a1ccbd73ea6676",
+          "completed_tick": 17,
+          "fresh_handle": 3,
+          "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+          "old_handle": 1,
+          "physical_hash": "5cf4872b783bd52b",
+          "profile": "D:\\a\\cybersand\\cybersand\\evidence\\windows\\renaissance\\laboratory\\ramcache/profile-675b54a553621e33b65bcf1ec6a1f9e3",
+          "samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 17,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 88,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 88,
+              "x": 168,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 17,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 92,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 92,
+              "x": 364,
+              "y": 80
+            }
+          ],
+          "source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+          "stage": "WARM"
+        },
+        {
+          "byte_exact": true,
+          "capsule_sha256": "ad617becf2fbbcd0dbe2f9bccb9b5bf532afc1a00efd3c2b0568b17e081827ec",
+          "completed_tick": 49,
+          "control": "uninterrupted authored-start native owner",
+          "control_sha256": "ad617becf2fbbcd0dbe2f9bccb9b5bf532afc1a00efd3c2b0568b17e081827ec",
+          "evolved_samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 17,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 88,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 88,
+              "x": 168,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 17,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 92,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 92,
+              "x": 364,
+              "y": 80
+            }
+          ],
+          "physical_hash": "458cd8fec52384b4",
+          "samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 49,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 76,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 76,
+              "x": 180,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 79,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 79,
+              "x": 377,
+              "y": 80
+            }
+          ],
+          "stage": "CONTINUATION",
+          "ticks": 32
+        }
+      ],
+      "excluded": [
+        "Simulation-worker/Main handoff-ticket matrix; predecessor probe retains that scope",
+        "Graphical rendering or physical-owner acceptance",
+        "Showcase-sized or actorful persistence",
+        "Cross-process HOT residency",
+        "Godot worker4 parity; separate native proof owns that scope"
+      ],
+      "expected_native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+      "extent": [
+        512,
+        512
+      ],
+      "failures": [],
+      "godot": "4.7-stable (official)",
+      "material_ids": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        166
+      ],
+      "native_backend": true,
+      "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+      "os": "Windows",
+      "schema": "cybersand.material-renaissance-002.ramcache",
+      "schema_version": 1,
+      "scope": "Actual native evolution, Godot RAMCACHE ledger, HOT registry, filesystem Store reopen, private WARM restoration and 32 further exact continuation ticks for six experimental identities.",
+      "sources": {
+        "res://scripts/microscenario_contract.gd": "20344aeb51826ba9e100395c209981277da996cda3782b7fe10d1b1cf08cbc47",
+        "res://scripts/persistent_area_cache.gd": "bb327f955e82aaea6ad7c26c32f59ce76fb5a64b97b96a56243b164e11bdbe13",
+        "res://scripts/persistent_area_clock.gd": "09b25a55d61d506f83c14565f4948d14b7ae4a8b8a683d2b89ba49f3020c0b22",
+        "res://scripts/persistent_area_store.gd": "31714527c771eb81188a3e3a462b9df68cc6c6c81513552e8d689daea031c3f0",
+        "res://tests/fixtures/persistent_area_native_fixture.gd": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+        "res://tests/material_renaissance_002_ramcache_test.gd": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945",
+        "res://tests/material_renaissance_ramcache_test.gd": "a19d5e01ece1a3836f69d6e0dba371ec3cfd5c3965df4d6d115bfe4ffc257a74"
+      },
+      "status": "passed",
+      "test_sha256": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945"
+    },
+    "elapsed_seconds": 5.4220000000000255,
+    "exit_code": 0,
+    "log_sha256": "551126906f15e5be74289a5a4f1585ca079887cbb18d5fdb18762f72d5773fd3",
+    "process_id": 1944,
+    "status": "passed",
+    "timeout_seconds": 300
+  },
+  "schema": "cybersand.material-renaissance-002.ramcache-execution",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "status": "passed"
+}

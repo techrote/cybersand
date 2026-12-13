@@ -1,0 +1,14 @@
+[
+  {
+    "role": "control",
+    "file": "control-native-source.tar.gz",
+    "sha256": "2818dd8157437b75c55714da66f4bfa45a5bdf55fb6a08369e3aca1e59a93013",
+    "bytes": 483134
+  },
+  {
+    "role": "candidate",
+    "file": "candidate-native-source.tar.gz",
+    "sha256": "66016d26f7dd6db004c4fb733be31bad83892c9362587875e17c53a44dd4071d",
+    "bytes": 490673
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "actual_v2_invocations": 1,
+  "actual_v2_result": "passed",
+  "change": "Actual immutable consumer receipts use RUNNER~1 in the launcher and runneradmin after the frozen owner_tools Path.resolve. v2 preserves both spellings, restricts the only differing component to that observed profile pair, requires one exact resolved root for all12 child invocations and retains fixed binary/source hashes. It also binds actual source-matched hardware diagnostics and every imported helper to the raw package manifest.",
+  "executed_reader_sha256": "1e5415c32553ee0015d1063744ffa0bb964c050fc8af2044f06b16143d72c638",
+  "native_or_publication_gate_changed": false,
+  "new_native_processes": 0,
+  "original_prepared_reader_executed_against_final_artifacts": false,
+  "prepared_reader_sha256": "d5e03a73e7fdbc997da2686d4400cfc58a973d7232b299a06634a9ed40efa8da",
+  "raw_source_or_binary_normalization_performed": false,
+  "reviewed_original_native_processes": 12,
+  "reviewed_original_tick_rows": 294912,
+  "schema": "cybersand.material-closure-003.shipped-native-reader-evolution.v1"
+}

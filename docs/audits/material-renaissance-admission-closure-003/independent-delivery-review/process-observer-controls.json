@@ -1,0 +1,40 @@
+{
+  "archive_id": 15701360473,
+  "archive_sha256": "0a272ea93e780095617044d0ebed46c4fe712615c56dc14636d889b75d9e4ec1",
+  "controls": [
+    {
+      "name": "actual_final_linux_legacy_process_pair",
+      "observed": [
+        {
+          "elapsed_seconds": 8.733360944000012,
+          "exit_code": 0,
+          "log_sha256": "71ee3e9d75cae0040807d4e6a968932ed2d2174159c9008bfacf704abf07ed53",
+          "name": "import",
+          "timeout_seconds": 900
+        },
+        {
+          "elapsed_seconds": 344.280243673,
+          "exit_code": 0,
+          "log_sha256": "245a53e818a3e8546b32282abfb2e3e2e71add8edddfa9ee2fe9f848af949fca",
+          "name": "app",
+          "timeout_seconds": 1800
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "changed_registered_watchdog_refused",
+      "status": "passed"
+    },
+    {
+      "name": "changed_original_process_log_refused",
+      "status": "passed"
+    }
+  ],
+  "new_native_or_application_execution": false,
+  "observer_sha256": "67d8285f2115b646bf967e3fe649e2af4324db12a43851185450c3614702b07f",
+  "schema": "material-closure-003-observer-process-controls/v1",
+  "scope": "Independent receipt-only refinement. Frozen qualification validators and original application watchdogs are unchanged.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed"
+}

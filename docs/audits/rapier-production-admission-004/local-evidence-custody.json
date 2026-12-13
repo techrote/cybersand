@@ -1,0 +1,20 @@
+{
+  "schema": "cybersand.rapier-admission-004.local-evidence-archive.v1",
+  "archive": "local-mechanical-raw.tar.xz",
+  "sha256": "dff32e403d9f6c1b61066ef1b31feb530f30b405afcbbe2364f2594a5aed91fc",
+  "bytes": 1245820,
+  "members": 1527,
+  "source_bundle_sha256": "ff471a67b962462f4b94a2b9ed50b435ad9e73ef7b34ac33fb4358a6fb33d472",
+  "scope": "Original local owner comparison receipts, controls, full timing samples, regression and independent review logs; exact candidate/apparatus source bundle. No engine, runtime or project payloads. Historical hosted archives remain at original run/artifact identities.",
+  "independent_readback_after_extraction": {
+    "execution_valid": true,
+    "processes": 288,
+    "measured_ticks": 51840,
+    "controls_detected": 8,
+    "profiles": 36,
+    "receipt_sha256": "0428befc00e55b66da9bdb1949b292027b279abd96ee7a5df109e17e7e69e21b"
+  },
+  "storage": "Separately preserved diagnostic archive; not committed to Git",
+  "durable_download_url": null,
+  "durable_link_status": "pending final handover"
+}

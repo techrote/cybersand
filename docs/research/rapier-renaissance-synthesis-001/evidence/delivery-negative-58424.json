@@ -1,0 +1,40 @@
+{
+  "architecture_changed": false,
+  "artifact": {
+    "bytes": 1518683,
+    "id": 15439949011,
+    "sha256": "2c5e046416cfc653e08a920a5770c0bed8ac5b9ac97cd3d2050663a62719edbf",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46547619695/artifacts/15439949011"
+  },
+  "correction": "Generated launcher uses streaming System.Security.Cryptography.SHA256 with disposed file/hash resources; no dependency on Get-FileHash module discovery.",
+  "diagnostic": "Get-FileHash : The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program.",
+  "launcher_process": {
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\a\\_temp\\rapier-owner-package\\Open Physics Workshop.cmd",
+      "-Smoke"
+    ],
+    "diagnostics": [],
+    "joined": true,
+    "label": "owner-launcher",
+    "log_sha256": "b63241f72f25fd7485a3bf45c53ac76379eb87278b9e6060f55a3770e814f4af",
+    "marker_present": false,
+    "pid": 1408,
+    "returncode": 1,
+    "seconds": 5.406999999999925,
+    "status": "fail",
+    "terminal_error": "Expected exactly one terminal JSON record for RAPIER_SYNTHESIS_WORKSHOP_SMOKE",
+    "timeout_seconds": 240
+  },
+  "owner_physical_acceptance": false,
+  "owner_windows_job": 142302419732,
+  "package_qualification": "failed at actual generated CMD/PowerShell launcher",
+  "physics_qualification": "passed; owner, reconstruction and all workload comparisons",
+  "qualification_requirement": "Rerun actual freshly extracted generated artifact, positive/default launch, refusal controls and exit status on the corrected exact source. No comparison gate relaxed.",
+  "schema": "cybersand-rapier-synthesis-delivery-negative/v1",
+  "source_commit": "58424f003a6dafe03332914237cdbe8320539eee",
+  "source_note": "This record preserves the failed source. A later passing source does not erase this result.",
+  "workflow_run": 46547619695
+}

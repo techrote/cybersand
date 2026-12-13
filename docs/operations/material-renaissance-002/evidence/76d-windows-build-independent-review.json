@@ -1,0 +1,75 @@
+{
+  "schema": "cybersand.material-renaissance-002.independent-windows-build-review",
+  "schema_version": 1,
+  "run_id": 46552888724,
+  "run_attempt": 1,
+  "job_id": 142320531242,
+  "artifact_id": 15442486563,
+  "archive_sha256": "027d97859fbaa697f839fcee707ad51629538f4855440a239062f7a692f49924",
+  "archive_bytes": 11008890,
+  "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "candidate_status": "built-not-executed",
+  "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+  "native_bytes": 6945280,
+  "candidate_manifest_sha256": "164ea430d2949a5d791bd0602ffb5ad042eb13d92c95067e0d04fb1836cb9dcf",
+  "native_build_manifest_sha256": "c68423b712403bad5ebfcc784b1f64fcec962fe6154b6bfe4e96e5b4fb9ba11c",
+  "toolchain_sha256": "6ea11234878c4e80e040f548fb4a3bde1a95279c854a6bd9756e3845b65353bc",
+  "execution_inputs_count": 2775,
+  "native_inputs_count": 119,
+  "checked_source_sha256": {
+    "tools/material_renaissance_002/qualification.py": "c6ab754c6fe8ffc7eaa7600548c4ce395ef64219a4fadb1a77070d345fa1fe6e",
+    "godot/tests/material_renaissance_002_ramcache_test.gd": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945",
+    "godot/tests/material_renaissance_ramcache_test.gd": "a19d5e01ece1a3836f69d6e0dba371ec3cfd5c3965df4d6d115bfe4ffc257a74",
+    "godot/tests/fixtures/persistent_area_native_fixture.gd": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+    "native/src/material_renaissance002_living.inc": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+    "native/tests/material_renaissance002_living_tests.cpp": "6a405e3e9f620728276a751105f9ad2cac5c68dbb465a78acd496b8dcfecd43a",
+    "godot/data/material_renaissance002/artistic/mr002-capillary-orchard.json": "3755656160a1abc152635b41ea1fe73099d8825e346e999393949dae92dc8d4d"
+  },
+  "native_tests": [
+    {
+      "name": "test_material_renaissance_quality",
+      "binary_sha256": "14b7432c29a057cdec54346d272fe40c0580e1cd59026d69834d91190872fb53",
+      "source_sha256": "8e440bb5bfba497ae819e041f9dd401698e339e8d1c6595f9e3e1539ab0bc916",
+      "build_seconds": 11.497183101000019
+    },
+    {
+      "name": "test_material_renaissance_exotic",
+      "binary_sha256": "ec9ee413eb77d9915a728b5ff896cfc81a782a2b3c6a30a0d71af973ae58b479",
+      "source_sha256": "e010a4e09dfd117bbe63c126595b6c5c63caeff8efa57f1873d7ab5a8374c7fd",
+      "build_seconds": 13.150091189000022
+    },
+    {
+      "name": "test_material_renaissance_living",
+      "binary_sha256": "351f8e4eda2748f64b07d83d79a78f7ce8e3f558f98a5fa0eb5e40404b399934",
+      "source_sha256": "fc2b52488f77bb3e7e45478493264b715a5e15574d3108ce05d8ea20e5fe91d9",
+      "build_seconds": 13.152016838999998
+    },
+    {
+      "name": "test_material_renaissance_persistence",
+      "binary_sha256": "ef13c8bbd2d9aa0c76581fcece88b0a92617fdaaa4813a1857f4a7f626583d20",
+      "source_sha256": "7c857e6e44b553de726a64d68e4671b620ce75781ad55cdac1444484c80988d6",
+      "build_seconds": 13.301070304000007
+    },
+    {
+      "name": "material_renaissance002_artistic_tests",
+      "binary_sha256": "0f3a340688e3b2690890c946e23d95755adb6fb5bf530c40758c750c3224880e",
+      "source_sha256": "a57cde4bec9742ac0a45e7d4d3ea7fe7b40353bbb3d5262e2baa9086db1e840c",
+      "build_seconds": 13.250755581000021
+    },
+    {
+      "name": "material_renaissance002_living_tests",
+      "binary_sha256": "7cfef1f5b2a69bb98831f55ce51f3ae6c801c4ff79df5cb90aba8c7886c9a078",
+      "source_sha256": "6a405e3e9f620728276a751105f9ad2cac5c68dbb465a78acd496b8dcfecd43a",
+      "build_seconds": 13.55068326899999
+    }
+  ],
+  "verification": [
+    "Downloaded archive digest matches GitHub upload digest",
+    "Native DLL bytes and toolchain bytes rehashed",
+    "All six standalone executable bytes rehashed",
+    "Each build receipt and compiler log digest matches the native build manifest",
+    "Exact corrected Orchard recipe and frozen RAMCACHE/helper/living inputs are fingerprinted"
+  ],
+  "limitation": "These are cross-build artifacts only. No actual Windows execution, graphical result, continuation or extracted-package pass is claimed."
+}

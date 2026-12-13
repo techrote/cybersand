@@ -1,0 +1,46 @@
+{
+  "paired_performance_experiment": false,
+  "scope": "Original timings come from the first reference run; current timings are from a later rebuild/execution phase. All earlier slower observations remain retained. No causal performance or speedup claim.",
+  "observations": {
+    "gameplay-flat_surge": {
+      "original_median_us": 2279,
+      "current_median_us": 2222
+    },
+    "gameplay-uphill_surge": {
+      "original_median_us": 2029,
+      "current_median_us": 1580
+    },
+    "gameplay-reservoir": {
+      "original_median_us": 4317,
+      "current_median_us": 4107
+    },
+    "gameplay-falls": {
+      "original_median_us": 5343,
+      "current_median_us": 4967
+    },
+    "gameplay-tank": {
+      "original_median_us": 1490,
+      "current_median_us": 1012
+    },
+    "fast-lip-flat_surge": {
+      "original_median_us": 3675,
+      "current_median_us": 3489
+    },
+    "fast-lip-uphill_surge": {
+      "original_median_us": 3328,
+      "current_median_us": 2914
+    },
+    "fast-lip-reservoir": {
+      "original_median_us": 8005,
+      "current_median_us": 5749
+    },
+    "fast-lip-falls": {
+      "original_median_us": 7011,
+      "current_median_us": 6522
+    },
+    "fast-lip-tank": {
+      "original_median_us": 2012,
+      "current_median_us": 1555
+    }
+  }
+}

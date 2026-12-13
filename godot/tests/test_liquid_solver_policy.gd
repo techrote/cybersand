@@ -10,7 +10,9 @@ const Host = preload("res://scripts/microscenario_host.gd")
 const Runner = preload("res://tests/lcb_scenario_runner.gd")
 const BASE_PATH: String = "res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json"
 const ASSIGNMENTS_AT: int = 20 # magic, versions, two 8-word digests, count
-const LIQUIDS: Array[int] = [3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36]
+const ORIGINAL_LIQUIDS: Array[int] = [3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36]
+const RENAISSANCE_LIQUIDS: Array[int] = [135, 142, 144, 149, 161]
+const LIQUIDS: Array[int] = [3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36, 135, 142, 144, 149, 161]
 const PARITY_TICKS: int = 40
 # Shared exact quantity-ledger continuation state requires CYPS/hash v2.
 const PHYSICAL_STATE_VERSION: int = 2
@@ -53,6 +55,7 @@ func _initialize() -> void:
 	_transactional_refusals(bridge, definition, request, receipt)
 	_default_parity(definition, request)
 	_cysd1_import_defaults(bridge, definition, request, receipt)
+	_renaissance_refusals(bridge, definition, request)
 	_finish()
 
 func _finish() -> void:
@@ -79,11 +82,17 @@ func _validation(bridge: Variant, request: PackedInt32Array) -> Dictionary:
 	var receipt: Dictionary = result.receipt
 	expect(str(receipt.policy_hash).length() == 64 and receipt.envelope == request,
 		"validation receipt does not re-encode the request")
-	expect(receipt.assignments.size() == LIQUIDS.size(), "receipt must assign all eleven liquids")
+	expect(receipt.assignments.size() == LIQUIDS.size(), "receipt assigns original eleven and exact five Renaissance liquids")
+	var materials: Array[int] = []
 	for entry: Dictionary in receipt.assignments:
+		materials.append(int(entry.material))
 		var expected: String = "freemass_v1" if int(entry.material) == 3 else "cellular_yield_v1"
 		expect(entry.applied_family == expected and entry.applied_variant == "reference"
 			and entry.requested_family == expected, "default assignment differs: " + str(entry))
+	expect(materials.slice(0, ORIGINAL_LIQUIDS.size()) == ORIGINAL_LIQUIDS,
+		"all original eleven default assignments retain their ordered identities")
+	expect(materials.slice(ORIGINAL_LIQUIDS.size()) == RENAISSANCE_LIQUIDS,
+		"expanded assignments contain exactly Resin, Morph Gel, Repair Gel, Grey Goo and Crystal Solution")
 	expect(receipt.admission == "current_defaults_only" and receipt.normalization == null
 		and receipt.refusal == null, "receipt admission/normalization/refusal fields")
 	# Request-only code 0 normalizes to the same applied identity.
@@ -95,6 +104,32 @@ func _validation(bridge: Variant, request: PackedInt32Array) -> Dictionary:
 		and normalized.receipt.assignments[0].requested_family == "material_default",
 		"material-default request did not normalize to the explicit default")
 	return receipt
+
+func _renaissance_refusals(bridge: Variant, definition: Dictionary, request: PackedInt32Array) -> void:
+	# Supplement the original eleven-refusal receipt without changing its
+	# population. New liquids have only their registered cellular-yield default;
+	# expanding the catalogue does not admit another mechanical/fluid solver.
+	var run: Dictionary = _install(1, definition, request)
+	expect(run.host.advance(), "expanded-liquid refusal control advances its actual native World")
+	var before: Dictionary = _snapshot(run)
+	var checked: int = 0
+	for material: int in RENAISSANCE_LIQUIDS:
+		for choice: Array in [[1,0,"combination_rejected"], [3,0,"combination_rejected"],
+			[4,0,"combination_rejected"], [2,1,"variant_unsupported"]]:
+			var candidate: PackedInt32Array = _with(request, material, int(choice[0]), int(choice[1]))
+			var validation: Dictionary = bridge.validate_liquid_policy(candidate)
+			expect(not validation.accepted and validation.refusal.code == choice[2]
+				and validation.refusal.material == material, "Renaissance exact unsupported assignment %d/%d/%d" % [material,choice[0],choice[1]])
+			expect(not run.host.install(run.world, definition, "Benchmark", true, candidate)
+				and run.host.last_liquid_policy_refusal.get("code", "") == choice[2]
+				and run.host.last_liquid_policy_refusal.get("material") == material,
+				"Renaissance native host refuses the same unsupported assignment %d" % material)
+			expect(_snapshot(run) == before, "Renaissance refusal preserves the complete accepted session %d" % material)
+			checked += 1
+	expect(checked == 20 and run.host.active() and run.host.advance()
+		and int(run.world.get_tick_index()) == before.tick + 1, "all twenty expanded-liquid refusals preserve native continuation")
+	print("CUMULATIVE_LIQUID_POLICY: " + JSON.stringify({"materials":RENAISSANCE_LIQUIDS,
+		"original_materials":ORIGINAL_LIQUIDS,"unsupported_assignments":checked}))
 
 func _install(workers: int, definition: Dictionary, policy: Variant) -> Dictionary:
 	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")

@@ -1,0 +1,27 @@
+{
+  "build_receipt_sha256": "b4aa8cb7831183bdf7d6df357496b364b4a7fd55a7dabf40380205ff936046cc",
+  "completion": {
+    "assertions": 34081851,
+    "status": "PASS",
+    "suite": "material-audition-native"
+  },
+  "native_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+  "platform": "windows",
+  "platform_detail": "Windows-2022Server-10.0.20348-SP0",
+  "probe_sha256": "5a4da6e9fafa2adaa631584e226e7f9029b959a484a06d14e71cc80e4681d436",
+  "process": {
+    "command": [
+      "D:\\a\\cybersand\\cybersand\\build\\renaissance-windows\\test_material_audition.exe"
+    ],
+    "elapsed_seconds": 5.3910000000000196,
+    "exit_code": 0,
+    "log_sha256": "a015ac7b3c79693898ad2847ffc3890beedc87c89b520389eb31b19473ebd72e",
+    "process_id": 3952,
+    "status": "passed",
+    "timeout_seconds": 1200
+  },
+  "schema": "cybersand.material-audition.windows-native-execution",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a",
+  "status": "passed"
+}

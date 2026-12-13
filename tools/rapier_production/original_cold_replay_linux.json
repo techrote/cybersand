@@ -1,0 +1,4337 @@
+{
+  "campaigns": [
+    {
+      "adapter": "direct",
+      "campaign_sha256": "b9cc9d8e8357ce41a6ec44b89cd9df07a549f7c8457c1e73f7db5c1c3f3aeb4c",
+      "counts": {
+        "PASS": 6
+      },
+      "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+      "input_delivery_audits": 6,
+      "path": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+      "platform": "linux",
+      "recomputed_motion_checks": 416,
+      "role": "original-request-replay",
+      "same_build_repeat_digests": [
+        {
+          "case": "input_cold_direct_custom_central",
+          "digests": [
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151",
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151"
+          ],
+          "labels": [
+            "0000-input_cold_direct_custom_central-000-r0",
+            "0003-input_cold_direct_custom_central-000-r1"
+          ],
+          "match": true
+        },
+        {
+          "case": "input_cold_direct_custom_offset",
+          "digests": [
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151",
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151"
+          ],
+          "labels": [
+            "0001-input_cold_direct_custom_offset-001-r0",
+            "0004-input_cold_direct_custom_offset-001-r1"
+          ],
+          "match": true
+        },
+        {
+          "case": "input_cold_direct_custom_force",
+          "digests": [
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151",
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151"
+          ],
+          "labels": [
+            "0002-input_cold_direct_custom_force-002-r0",
+            "0005-input_cold_direct_custom_force-002-r1"
+          ],
+          "match": true
+        }
+      ],
+      "suite": "original-cold-replay-linux-direct-v1"
+    },
+    {
+      "adapter": "owned",
+      "campaign_sha256": "84f81e81e93a08a70251dedd72a661f4a5b032807122c7a531d4bb9434ca77be",
+      "counts": {
+        "PASS": 2
+      },
+      "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+      "input_delivery_audits": 2,
+      "path": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-owned-v1",
+      "platform": "linux",
+      "recomputed_motion_checks": 128,
+      "role": "original-request-replay",
+      "same_build_repeat_digests": [
+        {
+          "case": "input_cold_owned_custom_central",
+          "digests": [
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151",
+            "18b1554dd06d27a60612f7233e04c181d6ae6cc8ece22563233e2b3e02427151"
+          ],
+          "labels": [
+            "0000-input_cold_owned_custom_central-000-r0",
+            "0001-input_cold_owned_custom_central-000-r1"
+          ],
+          "match": true
+        }
+      ],
+      "suite": "original-cold-replay-linux-owned-v1"
+    }
+  ],
+  "custody_valid": true,
+  "disposition": "Draft/HOLD",
+  "execution_valid": true,
+  "fresh_execution_counts": {
+    "PASS": 8
+  },
+  "independently_recomputed_motion_checks": 544,
+  "matched_original_rows": 8,
+  "original_archives": [
+    {
+      "all_crc_valid": true,
+      "artifact_id": 15558561234,
+      "bytes": 1335349,
+      "counts": {
+        "CONTROL_DETECTED": 22,
+        "FAIL": 2,
+        "PASS": 18
+      },
+      "members": 399,
+      "original_verdicts_changed": false,
+      "sha256": "e3e379197eee87cbb586152f08198ebe059952e623cf4a5556867ef1c48bcd55"
+    },
+    {
+      "all_crc_valid": true,
+      "artifact_id": 15558393181,
+      "bytes": 635547,
+      "counts": {
+        "FAIL": 6,
+        "PASS": 18
+      },
+      "members": 249,
+      "original_verdicts_changed": false,
+      "sha256": "812816a347cc5ea4ad16736a9a1283fc6d973b83f56f56038745c2801f4b93b9"
+    }
+  ],
+  "original_nonpassing_rows": 200,
+  "original_verdicts_changed": false,
+  "owner_physical_acceptance": false,
+  "previous_ledger": "/workspace/scratch/7d42f6da2f97/qualification/tools/rapier_production/original_dispositions_42d.json",
+  "previous_ledger_sha256": "ef8617f185c207aac2327ba11fbad8af6f03994c9f58d68e9fa629f2b43eabdf",
+  "rows": [
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-owned-v1",
+          "configuration": {
+            "adapter": "owned",
+            "adapters": [
+              "owned"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_owned_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_owned_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_owned_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_owner_ready",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_initial_generation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_two_batches",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_before_step",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_empty_queue_before",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_consumption_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_queue_drained",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_body",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_publication_physics",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_admission_identity",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_original",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_treatment",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_admission_deferred",
+                  "count": 2.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0000-input_cold_owned_custom_central-000-r0",
+          "receipt_sha256": "98e4b1e0827e4c34c2880aa330205ffdea7cc44c309c80a36779980bfc8d3cf8",
+          "request_sha256": "54df144267897035b4f647e30f4641e967c36ee23f72ee889a184a5cee2501fc",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-owned-v1",
+          "configuration": {
+            "adapter": "owned",
+            "adapters": [
+              "owned"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_owned_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_owned_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_owned_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_owner_ready",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_initial_generation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_two_batches",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_before_step",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_empty_queue_before",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_consumption_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_queue_drained",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_body",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_publication_physics",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_admission_identity",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_original",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_treatment",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_admission_deferred",
+                  "count": 2.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0001-input_cold_owned_custom_central-000-r1",
+          "receipt_sha256": "8769e1b7e3c2c53f311da5e8662fde25a2648eda044e5aec2038d118f991e010",
+          "request_sha256": "ed5fee4ef609d37aad6356a2d61d95c1ce8a8c8dac9f693bc6087ef32525460c",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "owned",
+        "artifact_id": 15558561234,
+        "case": "input_cold_owned_custom_central",
+        "case_member": "smoke/cases/0010-input_cold_owned_custom_central-010-r0/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 0,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "00f6df152f8a43aa2755dad8cb7f2fcbfc6d6f27263d30b8fc5324ec154272b4",
+      "matched_original_request": true,
+      "original_receipt_sha256": "801083fbbc35958b7b0df7312f2c994faad69cfbcee556cd798df9ef10f08db3",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    },
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-owned-v1",
+          "configuration": {
+            "adapter": "owned",
+            "adapters": [
+              "owned"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_owned_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_owned_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_owned_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_owner_ready",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_initial_generation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_two_batches",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_before_step",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_empty_queue_before",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_consumption_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_queue_drained",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_body",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_publication_physics",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_admission_identity",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_original",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_treatment",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_admission_deferred",
+                  "count": 2.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0000-input_cold_owned_custom_central-000-r0",
+          "receipt_sha256": "98e4b1e0827e4c34c2880aa330205ffdea7cc44c309c80a36779980bfc8d3cf8",
+          "request_sha256": "54df144267897035b4f647e30f4641e967c36ee23f72ee889a184a5cee2501fc",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-owned-v1",
+          "configuration": {
+            "adapter": "owned",
+            "adapters": [
+              "owned"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_owned_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_owned_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_owned_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_owner_ready",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_initial_generation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_two_batches",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_owner_before_step",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_empty_queue_before",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_consumption_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_queue_drained",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_identity",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_publication_body",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_publication_physics",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ]
+                  }
+                },
+                {
+                  "code": "input_admission_identity",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_original",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_queue_treatment",
+                  "count": 2.0
+                },
+                {
+                  "code": "input_admission_deferred",
+                  "count": 2.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0001-input_cold_owned_custom_central-000-r1",
+          "receipt_sha256": "8769e1b7e3c2c53f311da5e8662fde25a2648eda044e5aec2038d118f991e010",
+          "request_sha256": "ed5fee4ef609d37aad6356a2d61d95c1ce8a8c8dac9f693bc6087ef32525460c",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "owned",
+        "artifact_id": 15558561234,
+        "case": "input_cold_owned_custom_central",
+        "case_member": "smoke/cases/0031-input_cold_owned_custom_central-010-r1/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 1,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "e735e0b877640cd4ee8794b1d6cfc7f1192056927388d3ad043cfe58f4a267ae",
+      "matched_original_request": true,
+      "original_receipt_sha256": "adbfcb1b6d89c73b0304905a120c7b58fae0f4855eb794a433f3dbad09eeac8b",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    },
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0000-input_cold_direct_custom_central-000-r0",
+          "receipt_sha256": "61137a5d1f0a081dd5d96193cf62b5fd289bea61c0cf8effb47c3a6f67482008",
+          "request_sha256": "faa54f9310568d9fd03678b02e39e783825ed5e7b181e5d9be21c5b3d571e212",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0003-input_cold_direct_custom_central-000-r1",
+          "receipt_sha256": "59d794e2dad7466c3c59292cddaba4bef62daae5477a161c44430e8aaa8336b9",
+          "request_sha256": "1f5a7dd985fe06ccf55735e089ef399abab8f3d5ad5bae2624a538d640c3d229",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "direct",
+        "artifact_id": 15558393181,
+        "case": "input_cold_direct_custom_central",
+        "case_member": "smoke/cases/0003-input_cold_direct_custom_central-003-r0/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 0,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "ffdf7cde55afe2ecfc57bf454047a3af870ca54df2a582e19cdbb020161a8c25",
+      "matched_original_request": true,
+      "original_receipt_sha256": "2ece0379beb948ba3388815ce0bfe7179409eaa30fe7e443864e5ee97ebd6d92",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    },
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_offset",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_offset",
+            "input_kind": "offset",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_offset-001",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 1,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0001-input_cold_direct_custom_offset-001-r0",
+          "receipt_sha256": "908e61a79c0565a70a04cb9121174aaf121181c1e30575cbf4bf40d746fb6958",
+          "request_sha256": "02f702ff3d66d078544efb724e108a4db789890e8677aed4b9bbcf8928a72fa3",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_offset",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_offset",
+            "input_kind": "offset",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_offset-001",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 1,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0004-input_cold_direct_custom_offset-001-r1",
+          "receipt_sha256": "16938edf7a98a4848abce9f2acbf98df66fd92e2f095c9dba7f1ed9fd1a05801",
+          "request_sha256": "f7e6f9564c3d9ddccd61d78f4fe4b54f09e7117e0fe0fa3c82d4b234db8854ba",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "direct",
+        "artifact_id": 15558393181,
+        "case": "input_cold_direct_custom_offset",
+        "case_member": "smoke/cases/0005-input_cold_direct_custom_offset-005-r0/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 0,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "dc305fb88b3d40b96896824e8b89a233af278924ac483c1754b148bd3421b2dd",
+      "matched_original_request": true,
+      "original_receipt_sha256": "90109e25fc5e1ef593d3af1c37b1653dc1bc304daeee4a8e714f11cb4e6859cd",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    },
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_force",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_force",
+            "input_kind": "force",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_force-002",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 2,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0002-input_cold_direct_custom_force-002-r0",
+          "receipt_sha256": "bf306b61fa12f8a8fd1bff39f06feb1373130ec006d1c524a589dc1cdcebd7ae",
+          "request_sha256": "c974fe8dad698aa0751f3fd4ce529e5621b92ec2f22cede43fc3dec87139d94d",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_force",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_force",
+            "input_kind": "force",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_force-002",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 2,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0005-input_cold_direct_custom_force-002-r1",
+          "receipt_sha256": "e0c6638438a1596032dc24bbd1117be8a71cec69547816a19b3f3306becf8928",
+          "request_sha256": "8685aa76adb95c788ee4608b5cbbc05d25ac7f8719f8fa62093079eace909ac6",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "direct",
+        "artifact_id": 15558393181,
+        "case": "input_cold_direct_custom_force",
+        "case_member": "smoke/cases/0007-input_cold_direct_custom_force-007-r0/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 0,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "4ef9ac8b8a977759fb1fa1f0ab50f96ef016b7e43145c63af9df05e9a3a8e6e1",
+      "matched_original_request": true,
+      "original_receipt_sha256": "4164b7784eb65e9cf13a33c823c99e4d973c7dcb2bd6beb22148048fbece36e3",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    },
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0000-input_cold_direct_custom_central-000-r0",
+          "receipt_sha256": "61137a5d1f0a081dd5d96193cf62b5fd289bea61c0cf8effb47c3a6f67482008",
+          "request_sha256": "faa54f9310568d9fd03678b02e39e783825ed5e7b181e5d9be21c5b3d571e212",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_central",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_central",
+            "input_kind": "central",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_central-000",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 0,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0003-input_cold_direct_custom_central-000-r1",
+          "receipt_sha256": "59d794e2dad7466c3c59292cddaba4bef62daae5477a161c44430e8aaa8336b9",
+          "request_sha256": "1f5a7dd985fe06ccf55735e089ef399abab8f3d5ad5bae2624a538d640c3d229",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "direct",
+        "artifact_id": 15558393181,
+        "case": "input_cold_direct_custom_central",
+        "case_member": "smoke/cases/0015-input_cold_direct_custom_central-003-r1/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 1,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "c0aa111607b52354fb25ab750f2fbd3f344d234c49576c6c9dccbc0b5adf97a6",
+      "matched_original_request": true,
+      "original_receipt_sha256": "4e489cab47a7c14e1783c329fc40525b53b7597ea18230514b62ef1e9b0d47d1",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    },
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_offset",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_offset",
+            "input_kind": "offset",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_offset-001",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 1,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0001-input_cold_direct_custom_offset-001-r0",
+          "receipt_sha256": "908e61a79c0565a70a04cb9121174aaf121181c1e30575cbf4bf40d746fb6958",
+          "request_sha256": "02f702ff3d66d078544efb724e108a4db789890e8677aed4b9bbcf8928a72fa3",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_offset",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_offset",
+            "input_kind": "offset",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_offset-001",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                },
+                {
+                  "code": "input_immediate_first_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_first_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_immediate_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 1,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0004-input_cold_direct_custom_offset-001-r1",
+          "receipt_sha256": "16938edf7a98a4848abce9f2acbf98df66fd92e2f095c9dba7f1ed9fd1a05801",
+          "request_sha256": "f7e6f9564c3d9ddccd61d78f4fe4b54f09e7117e0fe0fa3c82d4b234db8854ba",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "direct",
+        "artifact_id": 15558393181,
+        "case": "input_cold_direct_custom_offset",
+        "case_member": "smoke/cases/0017-input_cold_direct_custom_offset-005-r1/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 1,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "d07ddad4e2f7d94a2a4375df0a31cd6e34499a0076f2c8c512a47043a582dd42",
+      "matched_original_request": true,
+      "original_receipt_sha256": "d7d490f1ecc5de6569e1a9898b67d2ad3141c16991dbaeb69942fb5886231cd4",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    },
+    {
+      "current_disposition": {
+        "original_scope_closed": true,
+        "reason": "Current execution passes the same case fixture/oracle/settings; original FAIL remains immutable",
+        "status": "CORRECTED_AND_FRESHLY_QUALIFIED"
+      },
+      "dataset": "closure-854-cold",
+      "fresh_counterparts": [
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_force",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_force",
+            "input_kind": "force",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_force-002",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 2,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 0,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0002-input_cold_direct_custom_force-002-r0",
+          "receipt_sha256": "bf306b61fa12f8a8fd1bff39f06feb1373130ec006d1c524a589dc1cdcebd7ae",
+          "request_sha256": "c974fe8dad698aa0751f3fd4ce529e5621b92ec2f22cede43fc3dec87139d94d",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": false,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": false,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        },
+        {
+          "campaign": "/workspace/scratch/7d42f6da2f97/qualification-evidence/original-cold-replay-linux-direct-v1",
+          "configuration": {
+            "adapter": "direct",
+            "adapters": [
+              "direct"
+            ],
+            "angle_epsilon": 0.002,
+            "bodies": 2,
+            "capacity": 4096,
+            "case": "input_cold_direct_custom_force",
+            "description": "Cold first input or isolated two-body delivery audit; no hidden integration",
+            "expected": "pass",
+            "id": "input_cold_direct_custom_force",
+            "input_kind": "force",
+            "input_mode": "cold",
+            "input_properties": "custom_both",
+            "input_treatment": "reference",
+            "label": "input_cold_direct_custom_force-002",
+            "lane": "flight_water",
+            "linear_epsilon": 0.001,
+            "minimum_bodies": 2,
+            "minimum_steps": 8,
+            "module": "res://qualification/rapier_adversarial/input_delivery_closure.gd",
+            "oracle_contract": {
+              "required_checks": [
+                {
+                  "code": "input_body_created",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_initial_no_steps",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_initial_rest",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_before_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_after_turn",
+                  "count": {
+                    "field": "steps"
+                  }
+                },
+                {
+                  "code": "input_duration",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_delivery_linear",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_linear",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_linear",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_linear",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_angular",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_angular",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_angular",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_angular",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_translation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_translation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_translation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_translation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_delivery_rotation",
+                  "count": 1.0
+                },
+                {
+                  "code": "input_sentinel_rotation",
+                  "count": {
+                    "field": "bodies",
+                    "offset": -1.0
+                  }
+                },
+                {
+                  "code": "input_recovery_rotation",
+                  "count": {
+                    "field": "bodies"
+                  }
+                },
+                {
+                  "code": "input_coast_rotation",
+                  "count": {
+                    "product": [
+                      "bodies",
+                      "steps"
+                    ],
+                    "product_offsets": {
+                      "steps": -2.0
+                    }
+                  }
+                },
+                {
+                  "code": "input_lever_arm",
+                  "count": 4.0
+                }
+              ]
+            },
+            "oracle_contract_sha256": "dc35481a7cadfb6ec3d556c3af9b54459df603260d71d065e0a6ad61984e5f97",
+            "ordinal": 2,
+            "position_epsilon": 0.02,
+            "publication_epsilon": 0.0001,
+            "repetition": 1,
+            "seed": 1701,
+            "steps": 8,
+            "tags": [
+              "first_input",
+              "delivery",
+              "wrench",
+              "physics"
+            ],
+            "warmup": 0
+          },
+          "disposition": "PASS",
+          "failed_check_codes": [],
+          "identity_sha256": "2b9f22a249f1a1710e0f7b31c1c763073edf00a3bd3d3fcaf1e693b220eeb328",
+          "label": "0005-input_cold_direct_custom_force-002-r1",
+          "receipt_sha256": "e0c6638438a1596032dc24bbd1117be8a71cec69547816a19b3f3306becf8928",
+          "request_sha256": "8685aa76adb95c788ee4608b5cbbc05d25ac7f8719f8fa62093079eace909ac6",
+          "scope_comparison": {
+            "configuration_differences": [],
+            "configuration_equal_except_output_and_labels": true,
+            "current_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "matched_original_execution_scope": true,
+            "original_fixture_sha256": "5fdfd563535e3b3a8648d3a6ace8d5e24d51ae5acefed3705b3e955a2d6f3809",
+            "same_case_fixture_bytes": true,
+            "same_case_oracle": true,
+            "same_engine_bytes": true,
+            "same_repetition": true,
+            "scope": "Application/backend corrections intentionally differ; original case fixture, engine, oracle and execution settings must match for scope closure"
+          },
+          "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577"
+        }
+      ],
+      "key": {
+        "adapter": "direct",
+        "artifact_id": 15558393181,
+        "case": "input_cold_direct_custom_force",
+        "case_member": "smoke/cases/0019-input_cold_direct_custom_force-007-r1/evaluation.json",
+        "platform": "linux",
+        "population": 2,
+        "repetition": 1,
+        "run": 46784262807,
+        "seed": 1701,
+        "source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+        "steps": 8,
+        "suite": "smoke",
+        "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "key_sha256": "398f43ceb248ff4565c1b015e56deb362e851908e5afad344a8e721978e5d812",
+      "matched_original_request": true,
+      "original_receipt_sha256": "d89b1163515ab8641edbf677fc2c372035708b0e3d6ddc0ebbb2a8c8fc8a9b11",
+      "original_verdict": "FAIL",
+      "original_verdict_preserved": true,
+      "previous_disposition": {
+        "original_scope_closed": false,
+        "reason": "Related fresh cases differ in configuration, fixture, engine or oracle; a narrower positive cannot close the original execution",
+        "status": "ORIGINAL_SCOPE_NOT_REEXECUTED"
+      }
+    }
+  ],
+  "schema": "cybersand.rapier-production.original-request-replay.v1",
+  "scope": "Additive exact original-request evidence; original per-row verdicts and the complete prior ledger are immutable. No platform or population extrapolation.",
+  "source": "19fa9fea7d3d6ad30c380157bdc0a0e5d49ce577",
+  "updated_scope_dispositions": {
+    "APPARATUS_LIMITATION_RETAINED": 48,
+    "CONTROL_CORRECTED_AND_FRESHLY_QUALIFIED": 36,
+    "CORRECTED_AND_FRESHLY_QUALIFIED": 52,
+    "ORIGINAL_SCOPE_NOT_REEXECUTED": 48,
+    "REPRODUCED_ON_PRODUCTION_CANDIDATE": 8,
+    "UNRESOLVED_DEGRADATION": 8
+  }
+}

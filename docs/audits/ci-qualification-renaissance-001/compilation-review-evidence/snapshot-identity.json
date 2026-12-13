@@ -1,0 +1,55 @@
+{
+  "source": "bc35c19ca50ac645f99f2e28f89aa82d0cf4e977",
+  "files": [
+    {
+      "path": "tools/ci/parallel_native_compile.py",
+      "bytes": 14579,
+      "sha256": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c"
+    },
+    {
+      "path": "tools/ci/test_parallel_native_compile.py",
+      "bytes": 20594,
+      "sha256": "856ecec98472aedca7ce116e4a28a3f6b9357f4d2d1158e62d9bfe13566788e9"
+    },
+    {
+      "path": "tools/build_native_extension.sh",
+      "bytes": 6825,
+      "sha256": "5677527c55e24a52820488a5906b1f3e0b4b6eee8c533ce7f7080a36369c9075"
+    },
+    {
+      "path": "tools/build_native_extension_windows.sh",
+      "bytes": 6832,
+      "sha256": "2090976549b3e1f39adce062ba1efc51b4adbf4fb67c20ce4b3552c17dd3362b"
+    },
+    {
+      "path": "tools/verify_pinned_source_tree.py",
+      "bytes": 3368,
+      "sha256": "a0524839c9a2857906013c9cef6327dfd3fd1878372da05ca16c34a497eaea97"
+    },
+    {
+      "path": "tools/ci/run_timed_command.py",
+      "bytes": 11505,
+      "sha256": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da"
+    },
+    {
+      "path": "tools/ci/execution_policy.py",
+      "bytes": 5833,
+      "sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6"
+    },
+    {
+      "path": "tools/ci/execution_telemetry.py",
+      "bytes": 10712,
+      "sha256": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137"
+    },
+    {
+      "path": "tools/ci/godot_timeout_diagnostics.py",
+      "bytes": 10404,
+      "sha256": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd"
+    },
+    {
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "bytes": 1023,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-sanitizers/test_material_renaissance_quality"
+  ],
+  "elapsed_seconds": 5.79111313499925,
+  "error": "Process failed: /workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-required-sanitizer-run/test_material_renaissance_quality.log",
+  "exit_code": 1,
+  "log_sha256": "17344cb1a3930e155100299418a42057daf114ff8a15abe8e0b1eaf9504f5a30",
+  "process_id": 29,
+  "status": "failed",
+  "timeout_seconds": 1200
+}

@@ -26,8 +26,12 @@ class HostedBudgetTests(unittest.TestCase):
                 # The matrix grows with the discovered suite; 24 was a historical
                 # observation, not a safety boundary. Preserve the planner's
                 # expected-cost target, per-shard case cap and hosted matrix limit.
+                largest_unit = max(sum(case.weight for case in unit)
+                                   for unit in runner.architecture_context.scheduling_units(cases))
+                self.assertEqual(result["planning_target_seconds"], max(300, largest_unit))
+                self.assertEqual(result["largest_unit_estimate_seconds"], largest_unit)
                 minimum = max(math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD),
-                              math.ceil(sum(case.weight for case in cases) / scheduling.TARGET_CASE_SECONDS))
+                              math.ceil(sum(case.weight for case in cases) / result["planning_target_seconds"]))
                 self.assertGreaterEqual(result["shard_count"], min(len(cases), minimum))
                 self.assertLessEqual(result["shard_count"], min(len(cases), 256))
                 self.assertEqual(result["matrix"]["shard"], list(range(result["shard_count"])))
@@ -86,6 +90,65 @@ class HostedBudgetTests(unittest.TestCase):
         estimates = [shard["estimated_seconds"] for shard in result["shards"]]
         self.assertLessEqual(max(estimates) - min(estimates), 15)
         self.assertEqual(result["shard_count"], 15)
+
+    def test_indivisible_component_sets_target_not_largest_single_case(self):
+        cases = [runner.Case("test_batch_lab_provider", ("provider",), 3940, 200),
+                 runner.Case("test_batch_lab_workbench", ("consumer",), 3940, 200)]
+        cases += [runner.Case("ordinary_" + str(i), (str(i),), 1200, 100) for i in range(8)]
+        result = subject.plan(cases, platform="linux")
+        self.assertEqual(result["largest_unit_estimate_seconds"], 400)
+        self.assertEqual(result["planning_target_seconds"], 400)
+        self.assertEqual(result["shard_count"], 3)
+        self.assertEqual(result["expected_case_seconds"], 1200)
+        containing = [s for s in result["shards"] if any(c["name"] == "test_batch_lab_provider" for c in s["cases"])]
+        self.assertEqual(len(containing), 1)
+        group = [c for c in containing[0]["cases"] if c["name"].startswith("test_batch_lab_")]
+        self.assertEqual([c["name"] for c in group], ["test_batch_lab_provider", "test_batch_lab_workbench"])
+        self.assertEqual([c["flags"] for c in group], [["provider"], ["consumer"]])
+        self.assertEqual([c["timeout_seconds"] for c in group], [3940, 3940])
+
+    def test_long_atomic_case_does_not_count_as_several_parallel_jobs(self):
+        cases = [runner.Case("long", (), 3940, 1200)]
+        cases += [runner.Case("short_" + str(i), (), 1200, 15) for i in range(31)]
+        result = subject.plan(cases, platform="linux")
+        self.assertEqual(result["shard_count"], 2)
+        self.assertEqual(result["expected_case_seconds"], 1665)
+        self.assertTrue(all(len(shard["cases"]) == 16 for shard in result["shards"]))
+        self.assertEqual(sum(c["timeout_seconds"] for s in result["shards"] for c in s["cases"]), 3940 + 31 * 1200)
+        # New ordinary cases still force another complete shard at capacity.
+        cases.append(runner.Case("new_unknown", (), 1200, scheduling.UNKNOWN_SECONDS))
+        extended = subject.plan(cases, platform="linux")
+        self.assertEqual(extended["shard_count"], 3)
+        self.assertEqual(sum(len(s["cases"]) for s in extended["shards"]), 33)
+        self.assertTrue(all(len(s["cases"]) <= 16 for s in extended["shards"]))
+
+    def test_indivisible_estimate_cannot_overrun_execution_boundary(self):
+        cases = [runner.Case("test_batch_lab_provider", (), 3940, 8000),
+                 runner.Case("test_batch_lab_workbench", (), 3940, 8000)]
+        with self.assertRaisesRegex(ValueError, "indivisible unit"):
+            subject.plan(cases, platform="linux")
+        with self.assertRaisesRegex(RuntimeError, "Incomplete Architecture context"):
+            subject.plan(cases[:1], platform="linux")
+
+    def test_provisional_hints_preserve_actual_commands_watchdogs_and_dependency_units(self):
+        names = {"test_workbench_water_composition_native", "test_architecture_gameplay",
+                 "test_material_lab_ui", "test_material_lab_world", "test_persistent_area_advance_recovery",
+                 "test_persistent_area_hot_recovery"}
+        prior = {name: value for name, value in runner.CASE_WEIGHTS_SECONDS.items() if name not in names}
+        with mock.patch.dict(runner.CASE_WEIGHTS_SECONDS, prior, clear=True):
+            before = runner.discover_cases()
+        after = runner.discover_cases()
+        def obligations(cases):
+            return [(c.name, c.flags, c.timeout, c.requires_display) for c in cases]
+        self.assertEqual(obligations(before), obligations(after))
+        for platform in ("linux", "win32"):
+            self.assertEqual([runner.case_command("godot", c, platform) for c in before],
+                             [runner.case_command("godot", c, platform) for c in after])
+        def units(cases):
+            return [[c.name for c in unit] for unit in runner.architecture_context.scheduling_units(cases)]
+        self.assertEqual(units(before), units(after))
+        changed = {a.name for a, b in zip(after, before) if a.weight != b.weight}
+        self.assertEqual(changed, names)
 
     def test_many_cheap_cases_cannot_all_collect_behind_expensive_bins(self):
         cases = [runner.Case("heavy" + str(i), (), 3940, 300) for i in range(16)]

@@ -1,0 +1,976 @@
+{
+  "artifact": {
+    "id": 15583796532,
+    "name": "megaflora-performance-001-matched-botanical-monument-512x512-85fcad8363c90688d9049eb90000575bf8e6ecbc-46837479025-1",
+    "size_in_bytes": 3231860,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15583796532",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15583796532/zip",
+    "expired": false,
+    "created_at": "2026-12-02T08:12:53Z",
+    "expires_at": "2027-03-02T08:00:58Z",
+    "updated_at": "2026-12-02T08:12:53Z",
+    "digest": "sha256:0f31ce451825f07a1b23417ee72887ee7451ff82144841fb25ae836b4b8314c4",
+    "workflow_run": {
+      "id": 46837479025,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "research/megaflora-performance-001",
+      "head_sha": "85fcad8363c90688d9049eb90000575bf8e6ecbc"
+    }
+  },
+  "archive_sha256": "0f31ce451825f07a1b23417ee72887ee7451ff82144841fb25ae836b4b8314c4",
+  "status": "downloaded-and-byte-verified",
+  "members": [
+    {
+      "path": "botanical-monument-512x512-w1-0-control.log",
+      "bytes": 2141,
+      "sha256": "9d5855ff8316b5e55e9293c06e68556ce2d721fba428550c14a13f417cb4ec15"
+    },
+    {
+      "path": "botanical-monument-512x512-w1-1-candidate.log",
+      "bytes": 2141,
+      "sha256": "c62b21aa17004fd5b82cc1c05365b0e5e3e72f8aedc0d10ee568e9eadbb3883a"
+    },
+    {
+      "path": "botanical-monument-512x512-w1-2-candidate.log",
+      "bytes": 2138,
+      "sha256": "75c4907ebacaca372b7cad7891df925dfcd0dbc09d1d080aefcb27300edd47e4"
+    },
+    {
+      "path": "botanical-monument-512x512-w1-3-control.log",
+      "bytes": 2140,
+      "sha256": "848d61ea130637669f943ad40d1e0b8409059828f15e7a4f3d678fcb30067535"
+    },
+    {
+      "path": "botanical-monument-512x512-w2-0-control.log",
+      "bytes": 2140,
+      "sha256": "4db1812de1137bac9a18d93963a9a222ad13cf8811abc8a0dfbbecdca24075b5"
+    },
+    {
+      "path": "botanical-monument-512x512-w2-1-candidate.log",
+      "bytes": 2140,
+      "sha256": "8f034c8ddd0988caf29e449a5cdcf3bc21003406ef8ce51a6e4a2b5a0f27e487"
+    },
+    {
+      "path": "botanical-monument-512x512-w2-2-candidate.log",
+      "bytes": 2140,
+      "sha256": "155e0334bf9098437d51be87e6e5159e7c9de4d45e31d85096c22bbe63c2e2a1"
+    },
+    {
+      "path": "botanical-monument-512x512-w2-3-control.log",
+      "bytes": 2139,
+      "sha256": "c17f097447863ca843e0e450d3c0b070ce500ba9a4fcfadc0e0e5b2ee991c1e0"
+    },
+    {
+      "path": "botanical-monument-512x512-w4-0-control.log",
+      "bytes": 2141,
+      "sha256": "7f1facbf7cf1f85b2510bd1990b6740a7b85dc48b650742f26d94f559a96904a"
+    },
+    {
+      "path": "botanical-monument-512x512-w4-1-candidate.log",
+      "bytes": 2138,
+      "sha256": "a304188c290640652f860662f53d97221e2f4d13297e2027edbf1d15551f12b3"
+    },
+    {
+      "path": "botanical-monument-512x512-w4-2-candidate.log",
+      "bytes": 2140,
+      "sha256": "e164b54ba7dd1c6997bb5eac103aa67cf07cd03e2deb700f70d2c3822c062754"
+    },
+    {
+      "path": "botanical-monument-512x512-w4-3-control.log",
+      "bytes": 2135,
+      "sha256": "fc4e074c97972b367b610e7df480285f1925a18fa203dbc7b5efadf401ac1dae"
+    },
+    {
+      "path": "botanical-monument-512x512-w6-0-control.log",
+      "bytes": 2140,
+      "sha256": "b58f083ab4a6fe0f65ee1f5a6e4c1e0c6f03daa0c4b83835b056d9f0b7cf3b47"
+    },
+    {
+      "path": "botanical-monument-512x512-w6-1-candidate.log",
+      "bytes": 2140,
+      "sha256": "d64ce8a512c38832af8cdd3b45d59a70b8068f08542253a28259d7fb29cf5f33"
+    },
+    {
+      "path": "botanical-monument-512x512-w6-2-candidate.log",
+      "bytes": 2140,
+      "sha256": "bc4e629012e0cf4ce21c6d3e0635a77d8645ca081a1a6df5c853f37c716973a6"
+    },
+    {
+      "path": "botanical-monument-512x512-w6-3-control.log",
+      "bytes": 2142,
+      "sha256": "56b19c0e95c7c4de7d0c0c8445d20d640235bef2674440db8a798416837d02c4"
+    },
+    {
+      "path": "build/candidate/build.json",
+      "bytes": 16413,
+      "sha256": "86c25124f02f856ebc3e827a1d1403e9701e855c59489fd9059395dedeec1c41"
+    },
+    {
+      "path": "build/candidate/link.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate/material_rules.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate/scheduler_geometry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate/settled_world_discovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate/world.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/control/build.json",
+      "bytes": 16127,
+      "sha256": "99cf4bcfbc75308f7e72372d99c6b7b774557af9dff4a20e51ac483bbfbfdcd6"
+    },
+    {
+      "path": "build/control/link.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/control/material_rules.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/control/scheduler_geometry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/control/settled_world_discovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/control/world.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "report.json",
+      "bytes": 803512,
+      "sha256": "27d877b4e15935e71afbb3881094d69cee6ec87024a7ee99bbb49ab74f8b9eee"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "b31658216425a9177fce10d653582738577613df187bc6d70eb6efb2cb6687a1"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1229,
+      "sha256": "0f745db205ef58f3fc4cc2187ac9949d378e4b9d9aabb6f347370339d2c2b7f2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/summary.json",
+      "bytes": 2044,
+      "sha256": "43511fd9a65816f1d2006e26131b6a3acbef7c67921b55e57d1ac4335d553a09"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176158,
+      "sha256": "d8517da19c593b1f43836538b857f62177f773b02fb026ddf497a969c275296a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/0-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "57f9b8b42bc342e87c5a945d0c943891ffd05fd5b0d7aea78b8db81d1e3a1dc4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1229,
+      "sha256": "0f745db205ef58f3fc4cc2187ac9949d378e4b9d9aabb6f347370339d2c2b7f2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "113c4863f135fa2eff6cadedd8d5850354bb76d8420bb717ee488c39e3fcbc7f"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 174955,
+      "sha256": "06175968b260a159cb8a34fbbf72a81f7b66fcfc7a5a137f013946bf1057b5de"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/1-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "b9116e9cc823b67e45a761184120d9592a028c0fa8944b2d5f63d8b9d3e48802"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1229,
+      "sha256": "0f745db205ef58f3fc4cc2187ac9949d378e4b9d9aabb6f347370339d2c2b7f2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2041,
+      "sha256": "bd5381044e4a12ba818385577f95f721f5453525034d99ceb7f038fe08975fb4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 175503,
+      "sha256": "62f0ad691095a84b6b416f5f6a08b13dff1c268a7cee092b26cd936ced673cc7"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/2-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "33f60e553ed23cbbeaf165e6a871551109bd51f8e8231af84124f2f126fe312f"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1229,
+      "sha256": "0f745db205ef58f3fc4cc2187ac9949d378e4b9d9aabb6f347370339d2c2b7f2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "ea270d2f2dab86690054de37d250d3587ef6969605e1d2b31fd4c589eedb465d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176360,
+      "sha256": "e2d718ab6ea817e638824665ee7f1c0ccf2cb2547f6f8cbadbe15be0cd271fbf"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w1/3-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "2f795a881131df3e33d68d7fd640017592d92d5e56565bf01d7910fea89cf210"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "432755dfe0efbaeb00216d06e715aa7a01150b61e030822f68c81401214538ab"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "0941c40303a70b83263bac6f2ba9642053424dea89718c0ebbef0dd3603228e4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176341,
+      "sha256": "cb430cb6347bab7c547cbfc7cf9edcce5e7c1a8f4f36c97efe4979dc4b47b7b0"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/0-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "d58ea6cb883726b5f9d97ded31a1e972fdda40437cce15295d36620768a5a74c"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "432755dfe0efbaeb00216d06e715aa7a01150b61e030822f68c81401214538ab"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "7ed77fa5267dc6a4f7b4bb74545925fcfb580abdf0d609fe45798848aac06d31"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 175174,
+      "sha256": "7af14276ec6dc6e5609041c4a69af606edbbb946b02bda90e23a6e1c4cd1a793"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/1-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "f36750604394238d869daed57ace43a4629f3e87d05b0e1e6151c960ea147a14"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "432755dfe0efbaeb00216d06e715aa7a01150b61e030822f68c81401214538ab"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "18dacab1027b184e1629b37f82ff7288dc06f7f2f2570bde54c3c9bc9c740f77"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 174975,
+      "sha256": "add6835e1cd596388279af323d3b7597783be2a3ee3b5505059a44b33a66d00b"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/2-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "d24582bc9385f86cbd351d65565a25f30a9d728a5d1fd636941bb4499f11a652"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "432755dfe0efbaeb00216d06e715aa7a01150b61e030822f68c81401214538ab"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "fe7ea575f3c6360c0f991be514c7c41a288d6d587b08d782d55095f780f7e104"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176522,
+      "sha256": "1186605300c757d20999594ddeb00448dd32a59b5964a06811119cb539086e8a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w2/3-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "ed9cdb61068e0bbf926f0cf9c9b31a88a7ab0a4c7ab7e0b59371bf04012f3ef9"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1230,
+      "sha256": "17cf6497f8db83713799c4c52cd8edfd4993d31317b2fc0add2379cc85d0e956"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/summary.json",
+      "bytes": 2044,
+      "sha256": "176d8ff1957e3f1558dc453916d6b22e952b21e0d8d20da523d205af428b5eb6"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176426,
+      "sha256": "4eaafa02d05e5df23ab49ebfecbda4f66b9c47aad658dfd57166167b30cb0586"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/0-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "11056aa218ef8e563ea461e830d337b2724c05fb0d21d2d7dd61a46b0b9fbed8"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1230,
+      "sha256": "17cf6497f8db83713799c4c52cd8edfd4993d31317b2fc0add2379cc85d0e956"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2041,
+      "sha256": "f1bf79c391a75281c9e61ea108300d8cc6ea08ce55d673d76760596f183998cb"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 175844,
+      "sha256": "4cbcabdf35a468456b7bb977e2903f60c62f410daa357011a0f6c124cfa23108"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/1-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "6c345fc3478d6f49fea3b45008bfabcb3743978754b23ef16bfd35e5421f08f7"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1230,
+      "sha256": "17cf6497f8db83713799c4c52cd8edfd4993d31317b2fc0add2379cc85d0e956"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "3cbe2cf0db64b6d35e74235d9b63ea85f061e63edaebbbead6f3458f3f43b484"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 175607,
+      "sha256": "650c6ebe50c7c21b821c765a75bd94822b00f08aca690c7f9c6203af22cfcaa4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/2-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "e7af676da68019a6bcf2a8844b34e2f4e4960f709b43c5146855b0fe21705623"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1230,
+      "sha256": "17cf6497f8db83713799c4c52cd8edfd4993d31317b2fc0add2379cc85d0e956"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/summary.json",
+      "bytes": 2038,
+      "sha256": "102754966e489f07c2f083940894336fecfc26982fd15abbf5a1da484020f807"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176956,
+      "sha256": "2b47ae8bc0692a9967c692f75009fb09094f2ee9ea35a2eda383f2062ddf3a22"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w4/3-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "d53d9b05b35b70341bb0a3c809436b7dc5acc1b72681d1149155dc47710fea2c"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "34c74ac21a3b0f3c31398f57a33dce3325be38a22e6493793dc7e3673b2f71aa"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "5cad58f96ae47cf5ff24335c3233ffd69dc252f2f019b1c0fcfbf99dfe4f4e4e"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176660,
+      "sha256": "6d564cd7bf3fae354ca4f97b9455a2da60686e8b34bf66f3cc85b419a06a84dc"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/0-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "0d7a6c72be35e8ea0cf327b1418897721891168c39af72741d5de1a0fc1b58dd"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "34c74ac21a3b0f3c31398f57a33dce3325be38a22e6493793dc7e3673b2f71aa"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "2908d2ea2ae8107b3f238ea4871c128a0843ea2044170982d4107cf03423b97a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 175642,
+      "sha256": "5c708d45684587be1f3e903db929702e64efec1ed3352e62d4256c3577c9abfa"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/1-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "c3ce283da5804a0ab7b79a627e7f201c8d39c9528f36ef13c6688c752d2d38b1"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "34c74ac21a3b0f3c31398f57a33dce3325be38a22e6493793dc7e3673b2f71aa"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/summary.json",
+      "bytes": 2043,
+      "sha256": "12289c28b80462456f95d9ec0af8714b56fbd1c5b1ffe784a9029972a0ffc7e6"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 175605,
+      "sha256": "7ec3bf1302305f4a685f3dfb9746182a6541c3412fa1441089a73d65401975cf"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/2-candidate/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "74af56f7bae2d6cc9bab0e6eef9c7b9a9f6fba4ffe6904a5ec4fa0cc2b31509d"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/events.jsonl.gz",
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/raw-inventory.json",
+      "bytes": 1606,
+      "sha256": "ffcd5c339c7ca447fb0b170ffab087b970318e8c7276382a4f1b764051dbd9a3"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/seed-recipe.rects",
+      "bytes": 599,
+      "sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/snapshots.jsonl.gz",
+      "bytes": 1228,
+      "sha256": "34c74ac21a3b0f3c31398f57a33dce3325be38a22e6493793dc7e3673b2f71aa"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/summary.json",
+      "bytes": 2044,
+      "sha256": "99cb855bb0fe6474adbb0a9813b5934a7f86e51f3cd1ed240493c50c9c8f480c"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/tick-0.ppm.gz",
+      "bytes": 1897,
+      "sha256": "826c1cbd9eb1a67aad63bb4f090b216fb86a16bab9b0e43fdd2a8331b054260a"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/tick-256.ppm.gz",
+      "bytes": 6071,
+      "sha256": "3eb5d541b2fbbd25c74e604438b0ef5f644b933b616ace0705291beb7e1e2944"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/tick-32768.ppm.gz",
+      "bytes": 35070,
+      "sha256": "76d12a699d1bf978d20d9dbfd40afbf848e46be1293399a96565b1199ae20475"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/botanical-monument-512x512/ticks.csv.gz",
+      "bytes": 176497,
+      "sha256": "43ad47947d3f28c56a6066f596feffb4096feb6523548375243c879fe47edd00"
+    },
+    {
+      "path": "runs/botanical-monument-512x512-w6/3-control/measurement-contract.txt",
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 23935,
+      "sha256": "ef6a1d36f0aec7990df30648ac606ae490dd178098e55ffbb142c9ce235196e2"
+    }
+  ],
+  "executed": false
+}

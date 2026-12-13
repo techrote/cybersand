@@ -1,0 +1,23 @@
+diff --git a/src/bodies/rapier_body.rs b/src/bodies/rapier_body.rs
+index 379758b..13ad75e 100644
+--- a/src/bodies/rapier_body.rs
++++ b/src/bodies/rapier_body.rs
+@@ -267,7 +267,17 @@ impl RapierBody {
+                 self.state.mass_properties_update_pending = true;
+             }
+         } else {
+-            self.apply_mass_properties(false, physics_engine);
++            // Fully authored properties have no deferred auto-computation pass.
++            // Publish their effective mass/inertia before an immediate wrench,
++            // including the first input after attaching a previously authored body.
++            if self.state.mass_properties_update_pending {
++                if let Some(space) = physics_spaces.get_mut(&self.base.get_space(physics_ids)) {
++                    space
++                        .get_mut_state()
++                        .body_remove_from_mass_properties_update_list(self.base.get_id());
++                }
++            }
++            self.update_mass_properties(true, physics_engine);
+         }
+     }
+ 

@@ -1,0 +1,29 @@
+{
+  "archive": "cybersand-010a-q3-generated-control-logs.zip",
+  "archive_bytes": 31536,
+  "archive_sha256": "22b378dd278837d30ca03d5ff5b648c920a08e6e748b724ca582dc5221e14d91",
+  "backing_file_id": "file_00000000be9081f4a3cb463644230cd9",
+  "library_file_id": "libfile_77fadf4b97508191abb3f0b5b3b0208a",
+  "library_version": 0,
+  "members": [
+    {
+      "bytes": 1106,
+      "git_blob": "7942d371fe59f17a51c68766056ec16080e0d761",
+      "path": "docs/audits/cumulative-feature-reconciliation-009/water-http415-010a/after-header-correction.log",
+      "sha256": "1886ec7da0cc9a29c3758b761cc63dd12bd25243748313e0f1b404236664ae50"
+    },
+    {
+      "bytes": 2086,
+      "git_blob": "dd930a5519fc0164ed4448e885715ce804be4edf",
+      "path": "docs/audits/cumulative-feature-reconciliation-009/water-http415-010a/before-header-correction.log",
+      "sha256": "004b126368f7dcff5e346d3656e1587ceec5c9388d56bae3df9ed826823a5662"
+    }
+  ],
+  "original_base": "0622eada8ac16ab5d67857ccc27a6a5e482a74b0",
+  "raw_log_archive_population": 25,
+  "readback_verified": true,
+  "schema": "cybersand.archived-generated-logs.v1",
+  "scope": "Exact generated raw log bytes moved out of the source checkout after durable archive and independent complete member-hash verification. Original result JSON and test predicates are unchanged. The files remain available at their original immutable Git source commit as well.",
+  "source_commit": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+  "source_tree": "8968d9dc027db2986dc9f19c0989bffea101bfb8"
+}

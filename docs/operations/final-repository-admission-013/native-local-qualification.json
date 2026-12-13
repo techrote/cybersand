@@ -1,0 +1,491 @@
+{
+  "b2_contract": {
+    "plain_diagnostic": {
+      "format": 2,
+      "hash": 2
+    },
+    "prepared_ballistic_voyage": {
+      "format": 4,
+      "hash": 4
+    },
+    "primitive_hash8": "reserved for actual material primitives; format0 unsupported",
+    "source": [
+      "native/include/cybersand/world.hpp",
+      "godot/native_extension/pixelboats_checkpoint.inc"
+    ]
+  },
+  "baseline": "144405449fbf9c6d500a44c4413e7097238f512d",
+  "commits": {
+    "corner_tree": "b35568a49ffe52d44388a16ed271ac76ff2317c1",
+    "native_corner_local": "233c9866833fdd8c8284d975fc701918664eb63e",
+    "native_corner_remote": "567b0f7924fdae5a5600a0c1de0509304aeab65c",
+    "original_m5_context": "c4f3ddce6c768fcc2c3325aabe1ece6a378d8022",
+    "prepared_native": "2a20689367b686054a93f213b583784aab8e32ad",
+    "water_apparatus": "7ee29245b7153198b0708765711c5c137aedd6e2"
+  },
+  "dormant_optional_donor_failure": {
+    "classification": "Unregistered native test, parent explicitly assigned subsequent owner backlog; no source fix and no admission test omission",
+    "command": "g++ -std=c++20 -O2 -pthread -Inative/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/src/render_snapshot.cpp native/tests/test_marine_pressure_bulk.cpp -o build/admission013-native/test_marine_pressure_bulk && build/admission013-native/test_marine_pressure_bulk",
+    "predicate": "B2 carrier did not follow authoritative relocation, after4075 checks; pressure fall velocity sidecar is not moved by World::move_cell",
+    "result": {
+      "bytes": 91,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/native-marine-pressure-bulk.log",
+      "sha256": "1add46b6f96f30b56c721c8f3c781b872352020331d9ab8d618e4a497cf650b1"
+    },
+    "source": "144405449fbf9c6d500a44c4413e7097238f512d native production inputs",
+    "temporary_test_diff": {
+      "bytes": 2673,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/dormant-b2-version-correction.patch",
+      "sha256": "33003e9beea8188048dfcb2956d0177e8340f2ea73f037b5c4dfafe29e2296d4"
+    },
+    "temporary_test_diff_reverted": true,
+    "test": "native/tests/test_marine_pressure_bulk.cpp"
+  },
+  "independent_review": {
+    "commit": "233c9866833fdd8c8284d975fc701918664eb63e",
+    "findings": "Nonzero same-mask proof is permanently invalidated by any static/distinct tied boundary; all existing physical uniqueness, penetration, identity, scalar, energy, receipt and storage checks remain in force.",
+    "result": "APPROVED",
+    "specialist": "C, Godot regression"
+  },
+  "local_qualification": {
+    "actual_world_contact_protocol": {
+      "bytes": 21922,
+      "checks": 2472106,
+      "failures": 0,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-protocol.log",
+      "sha256": "466ba662e1e3e0a68f9c83e037910acd812ee6a0ed16eff585f6967af00a724c"
+    },
+    "native_contact": {
+      "bytes": 135,
+      "checks": 1460,
+      "failures": 0,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-native-contact.log",
+      "sha256": "e0bcb5080e88a6a6356128950532d004017aa9964fdc699fbecb236dcc2db088"
+    },
+    "reciprocal": {
+      "bytes": 2466991,
+      "checks": 8557,
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "failures": [],
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-reciprocal-full.log",
+      "sha256": "0a93552b6d79b54526135d99475b5bdfcbf0e32ba60db2ff90f8a81fdddc9bee",
+      "trajectories": [
+        {
+          "case_id": "M5-native-reciprocal-v1-full-s1-w1",
+          "completed_intervals": 80,
+          "contact_count": 2,
+          "target_velocity_change": 5.945723533630371
+        },
+        {
+          "case_id": "M5-native-reciprocal-v1-full-s1-w2",
+          "completed_intervals": 80,
+          "contact_count": 2,
+          "target_velocity_change": 5.945723533630371
+        },
+        {
+          "case_id": "M5-native-reciprocal-v1-full-s4-w1",
+          "completed_intervals": 80,
+          "contact_count": 2,
+          "target_velocity_change": 5.945723533630371
+        },
+        {
+          "case_id": "M5-native-reciprocal-v1-full-s4-w2",
+          "completed_intervals": 80,
+          "contact_count": 2,
+          "target_velocity_change": 5.945723533630371
+        },
+        {
+          "case_id": "M5-native-reciprocal-v1-full-s16-w1",
+          "completed_intervals": 80,
+          "contact_count": 2,
+          "target_velocity_change": 5.945723533630371
+        },
+        {
+          "case_id": "M5-native-reciprocal-v1-full-s16-w2",
+          "completed_intervals": 80,
+          "contact_count": 2,
+          "target_velocity_change": 5.945723533630371
+        },
+        {
+          "case_id": "M5-native-reciprocal-v2-vertical-compact-s1-w1",
+          "completed_intervals": 80,
+          "contact_count": 6,
+          "target_velocity_change": 7.475952811539173
+        },
+        {
+          "case_id": "M5-native-reciprocal-v2-vertical-compact-s1-w2",
+          "completed_intervals": 80,
+          "contact_count": 6,
+          "target_velocity_change": 7.475952811539173
+        },
+        {
+          "case_id": "M5-native-reciprocal-v2-vertical-compact-s4-w1",
+          "completed_intervals": 80,
+          "contact_count": 6,
+          "target_velocity_change": 7.479370854794979
+        },
+        {
+          "case_id": "M5-native-reciprocal-v2-vertical-compact-s4-w2",
+          "completed_intervals": 80,
+          "contact_count": 6,
+          "target_velocity_change": 7.479370854794979
+        },
+        {
+          "case_id": "M5-native-reciprocal-v2-vertical-compact-s16-w1",
+          "completed_intervals": 80,
+          "contact_count": 6,
+          "target_velocity_change": 7.48017443716526
+        },
+        {
+          "case_id": "M5-native-reciprocal-v2-vertical-compact-s16-w2",
+          "completed_intervals": 80,
+          "contact_count": 6,
+          "target_velocity_change": 7.48017443716526
+        },
+        {
+          "case_id": "M5-native-reciprocal-v4-retained-refusal-s1-w1",
+          "completed_intervals": 80,
+          "contact_count": 5,
+          "target_velocity_change": 98.90625095367432
+        },
+        {
+          "case_id": "M5-native-reciprocal-v4-retained-refusal-s1-w2",
+          "completed_intervals": 80,
+          "contact_count": 5,
+          "target_velocity_change": 98.90625095367432
+        },
+        {
+          "case_id": "M5-native-reciprocal-v4-retained-refusal-s4-w1",
+          "completed_intervals": 80,
+          "contact_count": 5,
+          "target_velocity_change": 98.21689224243164
+        },
+        {
+          "case_id": "M5-native-reciprocal-v4-retained-refusal-s4-w2",
+          "completed_intervals": 80,
+          "contact_count": 5,
+          "target_velocity_change": 98.21689224243164
+        },
+        {
+          "case_id": "M5-native-reciprocal-v4-retained-refusal-s16-w1",
+          "completed_intervals": 80,
+          "contact_count": 5,
+          "target_velocity_change": 98.21061325073242
+        },
+        {
+          "case_id": "M5-native-reciprocal-v4-retained-refusal-s16-w2",
+          "completed_intervals": 80,
+          "contact_count": 5,
+          "target_velocity_change": 98.21061325073242
+        }
+      ]
+    },
+    "related_contact_and_cut_populations": [
+      {
+        "bytes": 915516,
+        "case": "test_object_shard_m5_dynamic_native_boundary",
+        "checks": 363,
+        "failures": [],
+        "ok": true,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-test_object_shard_m5_dynamic_native_boundary.log",
+        "records": 1,
+        "sha256": "7a351bbd78633ce9fa55272f1d18cdf212317c5cf80cc8dcc8f51d7c053821e1"
+      },
+      {
+        "bytes": 10956310,
+        "case": "test_object_shard_m5_native_contact_support",
+        "checks": 20542,
+        "failures": [],
+        "ok": true,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-test_object_shard_m5_native_contact_support.log",
+        "records": 6,
+        "sha256": "6ee2a25e81c2cfd4d0a1c752886213e725ed8f98b941672840c20b72a609dc43"
+      },
+      {
+        "bytes": 22381437,
+        "case": "test_object_shard_m5_reciprocal_impact",
+        "checks": 6660,
+        "failures": [],
+        "ok": true,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-test_object_shard_m5_reciprocal_impact.log",
+        "records": 22,
+        "sha256": "e15c7d6ed42ae0676279132c901e27d9969c9186c5488a46bd1f9e5b150c3ffc"
+      },
+      {
+        "bytes": 222931,
+        "case": "test_object_shard_m5_contact_erasure",
+        "checks": 1449,
+        "failures": [],
+        "ok": true,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-test_object_shard_m5_contact_erasure.log",
+        "records": 0,
+        "sha256": "c14c5f9e2ad7227d95995774eeb012860e0756df3a1788c835fe8e0dd5f71eb3"
+      },
+      {
+        "bytes": 1260255,
+        "case": "test_object_shard_m5_compact_forward_contact",
+        "checks": 8292,
+        "failures": [],
+        "ok": true,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-test_object_shard_m5_compact_forward_contact.log",
+        "records": 6,
+        "sha256": "6f37c94a8d3fa639f5ff84d33c4b5121e8d5301f69ca9ca1b8281e4cd025e3de"
+      }
+    ]
+  },
+  "local_runtime": {
+    "accepted_sha256": "2b729000685702aae5069cebf19250769bfd777a85ba67daf06793988c12bc18",
+    "build": "tools/build_native_extension.sh; GCC14.2 local diagnostic build, exact current source inputs; official pinned CI binaries and evaluator publication remain parent-owned",
+    "build_log": {
+      "bytes": 29570,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/corner-native-build.log",
+      "sha256": "8dc422466de9383f28509f45d0c38f9d7e0d1baf62202a0a31647ff4b3d721f2"
+    },
+    "candidate_path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/libcybersand_native.corner-candidate.so",
+    "candidate_sha256": "bfe22e0bfcbb7609b072b3b1aa68fde9a7b7e3574d14446ddf7332d4ce35e9ff"
+  },
+  "material_product_correction": {
+    "acceptance_effect": "Expanded admission for physically unique contacts within existing experimental M5; no broader M5 scientific or production acceptance is claimed",
+    "behavior": "Only same nonzero mask across all tied earliest raster candidates may enter authenticated all-owner narrowphase; that narrowphase must still prove one unique physical contact",
+    "cause": "same-owner conservative raster corner tied two mask cells before existing all-owner physical narrowphase; exact observed physical sweep has one contact and two misses",
+    "files": {
+      "godot/native_extension/object_shard_m5_native_boundary.inc": "e11d75fdb375d477b73f3c46ec1a53a57e9ce14c1bd05015873570a81e4e388a",
+      "tools/objectshard_m5/native_debris/owner_contact.hpp": "b70e10c7841715c0a8c9e39303d36247f5cbdf4a6d2c639abceb4cfc0c6883e2",
+      "tools/objectshard_m5/native_debris/world_lane.hpp": "33012d389d27f6ae334de532a89f7e9e9809f82b522c42316ab6a9d5855ce9a0"
+    },
+    "preserved": [
+      "static and mixed-owner raster tie refusals",
+      "actual simultaneous physical-owner refusal",
+      "all current identity and penetration refusals",
+      "protected material storage",
+      "physical impulse and energy predicates",
+      "motion law and all capacity limits"
+    ]
+  },
+  "native_ci": {
+    "aggregate_job": 150838649648,
+    "aggregate_status": "QUEUED",
+    "families": {
+      "asan-ubsan": {
+        "job_id": 150830614562,
+        "registered_tests": 215
+      },
+      "native-normal": {
+        "job_id": 150830614665,
+        "registered_tests": 215
+      },
+      "presentation-domain": {
+        "asan_ubsan_checks": 66354,
+        "job_id": 150830614551,
+        "normal_checks": 66354
+      },
+      "soliding-asan": {
+        "job_id": 150830614520
+      },
+      "soliding-normal": {
+        "job_id": 150830614474
+      },
+      "tsan": {
+        "job_id": 150830614539,
+        "registered_tests": 215
+      },
+      "worldgen": {
+        "job_id": 150830614511
+      }
+    },
+    "family_status": "ALL_SEVEN_SUCCESS",
+    "raw_evidence": {
+      "bytes": 711374,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/ci-prepared-native-jobs.json",
+      "sha256": "4adb3be789b74f7622d5909f9ffb6fe576391c16229ff2a791fc91c139af18f3"
+    },
+    "run_id": 49035796542,
+    "source": "2a20689367b686054a93f213b583784aab8e32ad"
+  },
+  "original_failure_evidence": {
+    "bytes": 214146,
+    "native_run": 49026069578,
+    "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/ci-original-failures.json",
+    "sha256": "a69d50382a3ee7f57ef4091292c03ee2a45f559b652ea8da86831594af6a2d20",
+    "wave_run": 49026069612
+  },
+  "original_m5_routing": {
+    "apparatus_unit_controls": {
+      "bytes": 948,
+      "failures": 0,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-context-tests.log",
+      "sha256": "c398a83adb756b76b2217b9193964370b4e835596e800721af28d1760dfe16ed",
+      "tests": 4
+    },
+    "discovery_controls": {
+      "bytes": 1357,
+      "failures": 0,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/mainline-context-tests.log",
+      "sha256": "b024fa7935ef0a267a1ebcddea29915295b6d21ea066b0a357c97db1c06784e2",
+      "tests": 7
+    },
+    "fixture_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+    "full_population_planner_controls": {
+      "bytes": 2755,
+      "failures": 0,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-job-plan-tests.log",
+      "sha256": "d9f798c22b4a292dd2bdb6b0176e19d826f96efe4df6df4f1c022550e53f0a3e",
+      "tests": 16
+    },
+    "lanes": [
+      "full",
+      "compact",
+      "debris"
+    ],
+    "local_routing_examples_only": [
+      {
+        "bytes": 9976,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-full/process.json",
+        "sha256": "8313c05fb1ceaac89a67d37dec6cdb252e80c54c53efeae88c79361631e8dd2b"
+      },
+      {
+        "bytes": 10225,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-full-0400/process.json",
+        "sha256": "08af6455a13fe5a60e904d454164aada1aad67ff7d131da31cebc910d126b3b4"
+      },
+      {
+        "bytes": 14993,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-compact/process.json",
+        "sha256": "6020ac68ef2aaa9f54ca68baec36f178ece0e423f36224582bda71ed3c36b850"
+      },
+      {
+        "bytes": 3986,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-compact-0400/process.json",
+        "sha256": "7135e6609ada6bcc5847b3066b6a6c5512ef681f9723f2d2e97a360c7d1d52a6"
+      },
+      {
+        "bytes": 4643,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-debris/process.json",
+        "sha256": "67207ad963f5863d236388a2dad97a2d1c6ebfffe84013f1f098e2f9cdff5632"
+      },
+      {
+        "bytes": 3958,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-debris-0400/process.json",
+        "sha256": "8db2b383a87ff045992faaf660da84abc7f18754625d7b4b4148fa804b80ba7f"
+      }
+    ],
+    "native_intervals": 120,
+    "per_lane_immutable_identities": 405,
+    "scientific_scope": "Original reducers and all scientific/refusal outputs retained; per-lane apparatus completion never confers representation equivalence or M5 production admission",
+    "segments": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "total_processes": 1215,
+    "workers": [
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  "schema": "cybersand.admission013.specialist-a-qualification.v1",
+  "scope": "Native/Wave, exact water fixtures, immutable original M5 input routing, and narrowly bounded single-owner raster-corner correction",
+  "source_diagnosis": {
+    "original_held_record": {
+      "bytes": 160589,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-reciprocal-debug.json",
+      "sha256": "0c6b6a5448630eb17cd982fd11dfcbe5aab89d4a97f9b3daa23d3e4d4c2bad90"
+    },
+    "probe": {
+      "bytes": 3786,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-reciprocal-mask-probe.cpp",
+      "sha256": "ac7c42944dfd3c32f985a727e94c49be996927618f598f2003f1373909996e49"
+    },
+    "probe_result": {
+      "bytes": 482,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/m5-reciprocal-mask-probe.log",
+      "sha256": "1efbaf0e9d5124b1264d8c98dca9c2063d285b3ead0be6ee20902e2cde55977d"
+    }
+  },
+  "water_apparatus_local_qualification": {
+    "cases": [
+      {
+        "bytes": 6037,
+        "case": "native_wave",
+        "checks": 34,
+        "failures": 0,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/wave-normal.log",
+        "sha256": "3ef1c150857069852756dd438b3e146c8965924a2af62a36b8b2a9c5ce2fe9b5"
+      },
+      {
+        "bytes": 25304,
+        "case": "test_wave_flow",
+        "checks": 5023,
+        "failures": 0,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/godot-wave.log",
+        "sha256": "b0e86f641db18c389d4a147bf4eec5247bd2647837c8f33b40c541c6da4ab002"
+      },
+      {
+        "bytes": 12911,
+        "case": "test_pixelboats_breach_aperture",
+        "checks": 18057,
+        "failures": 0,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/godot-breach-aperture-corrected.log",
+        "sha256": "48659ab43cc0ddb4feeda7e9ce011d0a67ce7e8c5f6fba84aaac3298f8134443"
+      },
+      {
+        "bytes": 46578,
+        "case": "test_pixelboats_breach_head",
+        "checks": 23054,
+        "failures": 0,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/godot-breach-head-corrected.log",
+        "sha256": "0ac09e07bd325daf6d467c43496467ec9417e109a554bbf2c96bb8348ae7800b"
+      },
+      {
+        "bytes": 4493,
+        "case": "test_pixelboats_pressure_bulk_flooding",
+        "checks": 12452,
+        "failures": 0,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/godot-bulk-flooding-corrected.log",
+        "sha256": "192789b987ee34d3fb33662500c6eaa6182cd7e837fb56ec0188646988ef5a1f"
+      },
+      {
+        "bytes": 8632,
+        "case": "test_pixelboats_marine_flooding",
+        "checks": 24898,
+        "failures": 0,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/godot-marine-flooding-corrected.log",
+        "sha256": "a75931772b89d563f12d1dfced202e4b2537e7cbd47efa0394708fc4fca24715"
+      },
+      {
+        "bytes": 646840,
+        "case": "test_mechanical_boat_boundaries",
+        "checks": 190,
+        "failures": 0,
+        "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/godot-mechanical-boat-boundaries.log",
+        "sha256": "d28e6d832799b13dd9b939c36cb78d1d195c1286c868462349cfc3e2845b1c45"
+      }
+    ],
+    "native_runtime_sha256": "2b729000685702aae5069cebf19250769bfd777a85ba67daf06793988c12bc18",
+    "source": "7ee29245b7153198b0708765711c5c137aedd6e2 exact tree equivalent local59ca2c9509a62262a00a9f62e0e6076a3e0881c9"
+  },
+  "wave_native_ci": {
+    "apparatus_all_four_families": "SUCCESS",
+    "apparatus_run": 49036246174,
+    "apparatus_source": "7ee29245b7153198b0708765711c5c137aedd6e2",
+    "each_failures": 0,
+    "each_registered_tests": 34,
+    "families": {
+      "asan_ubsan": 150830217115,
+      "normal": 150830216928,
+      "tsan": 150830216883,
+      "windows": 150830216722
+    },
+    "prepared_run": 49035796578,
+    "raw_evidence": {
+      "bytes": 126219,
+      "path": "/workspace/scratch/698cb9f42565/native-wave/build/admission013-native/ci-prepared-wave-jobs.json",
+      "sha256": "d8133da2399b31bea10cd97cdfa886a7d3d32f2619e8176ad69ac0d1db5bb24d"
+    },
+    "source": "2a20689367b686054a93f213b583784aab8e32ad"
+  }
+}

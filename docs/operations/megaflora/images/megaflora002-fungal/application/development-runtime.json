@@ -1,0 +1,11 @@
+{
+  "scope": "local development graphical observation; not pinned hosted qualification",
+  "source": "a7927aad8b0906006a44f928c56a4657d7662f69",
+  "native_core_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+  "runtime_sha256": "9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "toolchain_drift": true,
+  "physical_windows_acceptance": false,
+  "extent_change": "bounded8192side and8388608cells; biology unchanged"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "cybersand-cumulative-mechanical-worker-lease-evidence-v1",
+  "date": "2026-12-04",
+  "scope": "local development compiler cumulative native runtime; selected backend and Godot4.7; not hosted Windows or physical owner acceptance",
+  "native_source": "45f1ce8de6",
+  "implementation_source": "45f1ce8de6 plus listed local script delta",
+  "inputs": {
+    "godot/scripts/simulation_worker.gd": "b7580e83ba80be485e468f270507336f60cd98189c34955ea578998e67426722",
+    "godot/tests/test_cumulative_mechanical_worker_lease.gd": "b798efc488607475aaa680a47355cd0d4db09f034cbb8614c6de1cd40056bf40"
+  },
+  "runtime": {
+    "native_sha256": "a58cd16ec1e2ab2f8f2a2f69a48f6cf3c28df107906c98f36f346cb17190d60e",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "compiler": "development GCC14.2; pinned godot-cpp101ae; hosted pinned qualification remains separate"
+  },
+  "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/test_cumulative_mechanical_worker_lease.gd",
+  "exit_code": 0,
+  "original_log_sha256": "4f530ec3cca8babcbc3d52614f028a1443d848d0bab1e96660313f53b0d5b645",
+  "result": {
+    "checks": 380,
+    "failures": [],
+    "ok": true,
+    "records": [
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371966675679652,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371965450942824,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371964259760453,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371963068578081,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371961810286844,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371960619104473,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      }
+    ],
+    "scope": "actual worker Thread, cumulative native World and selected Rapier owner; ordinary UI qualification is separate"
+  },
+  "retained_adverse": [
+    {
+      "attempt": "candidate001",
+      "classification": "FAIL_APPARATUS",
+      "reason": "Test used nonexistent CyberSimulationSnapshot.world_generation property, emitted script errors and leaked unjoined fixture Threads; printed ok flag was invalid. Corrected copied generation readback and required all six cases to reach cleanup.",
+      "original_log_sha256": "18052a1ef517669045405410dbb6ecb2a572092c606474aa650fdc4169cdb717"
+    }
+  ]
+}

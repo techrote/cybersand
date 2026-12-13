@@ -3,7 +3,9 @@
 #include "cyber_prepared_level_payload.hpp"
 
 #include <string_view>
+#include <chrono>
 #include <cmath>
+#include "workbench_extent.hpp"
 #include "workbench_retained_setup.hpp"
 #include "cybersand/default_demo_recipe.hpp"
 
@@ -11,6 +13,48 @@
 // pointer crosses the Godot boundary; only a token and copied value receipts do.
 namespace godot {
 namespace prepared_liquid_detail {
+// Diagnostic-only lap clock; written to a Dictionary on every exit path.
+// Laps are sequential and disjoint: each phase runs from the end of the
+// previous lap's bookkeeping to this lap's first clock read, so Dictionary
+// writes are never charged to a phase. That bookkeeping is measured and
+// reported as instrumentation_overhead_duration_nsec. total_duration_usec runs
+// from `started` (after constructor bookkeeping) to the destructor's first
+// clock read, so it includes lap/put bookkeeping but not the constructor's or
+// the destructor's final writes. Values written with
+// put() describe nested sub-phases or counts and are named so.
+struct PhaseClock {
+    using Clock = std::chrono::steady_clock;
+    Dictionary& out;
+    Clock::time_point started, last;
+    Clock::duration overhead{};
+    explicit PhaseClock(Dictionary& target, bool report_sha256 = true) : out(target) {
+        const auto entered = Clock::now();
+        out.clear();
+        if (report_sha256) out["sha256_x86_extensions_flag"] = cybersand::Sha256::hardware_accelerated() ? 1 : 0;
+        started = last = Clock::now();
+        overhead += last - entered;
+    }
+    void lap(const char* name) {
+        const auto now = Clock::now();
+        out[name] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(now - last).count());
+        last = Clock::now();
+        overhead += last - now;
+    }
+    void put(const char* name, std::int64_t value) {
+        const auto before = Clock::now();
+        out[name] = value;
+        const auto after = Clock::now();
+        overhead += after - before;
+        last += after - before; // keep put() bookkeeping out of the running phase
+    }
+    ~PhaseClock() {
+        const auto ended = Clock::now();
+        out["instrumentation_overhead_duration_nsec"] = static_cast<std::int64_t>(
+            std::chrono::duration_cast<std::chrono::nanoseconds>(overhead).count());
+        out["total_duration_usec"] = static_cast<std::int64_t>(
+            std::chrono::duration_cast<std::chrono::microseconds>(ended - started).count());
+    }
+};
 inline Dictionary encoding(const cybersand::receipt::ReceiptEncoding& value, const char* kind) {
     Dictionary out;
     PackedByteArray bytes;
@@ -60,6 +104,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_world(
     const PackedInt32Array& profile, const PackedInt32Array& policy,
     const PackedInt32Array& water_fills, const PackedInt32Array& liquid_policy,
     const Dictionary& options) {
+    if (options.has("workbench_checkpoint") &&
+        (options.has("workbench_continuation") || options.has("workbench_continuation_identity"))) {
+        error_ = "Pixelboats and persistent-area continuations require separate transactions";
+        return 0;
+    }
     if (options.has("workbench_continuation") || options.has("workbench_continuation_identity"))
         return prepare_workbench_continuation(adapter, rectangles, profile, policy, water_fills, liquid_policy, options);
     return prepare_liquid_candidate(adapter, rectangles, profile, policy, water_fills, liquid_policy, options, nullptr);
@@ -95,10 +144,18 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
     // the new request refuses. There is exactly one construction candidate.
     adapter->pending_liquid_world_.reset();
     adapter->liquid_construction_attempt_.clear();
+    prepared_liquid_detail::PhaseClock clock(last_liquid_preparation_timing_);
     try {
-        const auto retained_before = adapter->liquid_policy_session_generation_ != 0
-            ? std::make_unique<cybersand::receipt::NativeFacts>(cybersand::receipt::capture_native_facts(
-                *adapter->world_, adapter->applied_liquid_setup_)) : nullptr;
+        // The retained World is only read until commit, so its facts are
+        // identical at every refusal point. Capture them only when a refusal
+        // receipt needs them (one whole-World pass saved per accepted
+        // preparation), but keep the capture's admission preconditions here.
+        if (adapter->liquid_policy_session_generation_ != 0) {
+            cybersand::setup::validate_setup_descriptor(adapter->applied_liquid_setup_);
+            if (adapter->world_->tick_index() != adapter->world_->completed_tick_index())
+                throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
+        }
+        clock.lap("retained_preconditions_duration_usec");
         const auto request = std::span<const std::int32_t>(liquid_policy.ptr(),
             static_cast<std::size_t>(liquid_policy.size()));
         const auto record_refusal = [&](const cybersand::ConstructionRefusal& refusal) {
@@ -107,6 +164,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Initial legacy Worlds have no committed construction generation.
             // Never fabricate a native attempt receipt for that state.
             if (adapter->liquid_policy_session_generation_ != 0) {
+                const auto retained_before = std::make_unique<cybersand::receipt::NativeFacts>(
+                    cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
                 const auto after = std::make_unique<cybersand::receipt::NativeFacts>(
                     cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
                 const auto attempt = cybersand::receipt::build_construction_attempt_receipt(*retained_before, *after,
@@ -133,8 +192,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             if (response != "RFT" && response != "LA" && response != "LA-SELECTIVE" && response != "LA-EVENT-OFF")
                 throw std::invalid_argument("Unknown workbench response");
             extent = options["workbench_extent"];
-            if (extent.x < 256 || extent.y < 256 || extent.x > 2048 || extent.y > 2048 || extent.x % 64 || extent.y % 64)
-                throw std::invalid_argument("Workbench extent must be a multiple of 64 in 256..2048");
+            if (!cybersand::workbench::valid_extent(extent.x, extent.y))
+                throw std::invalid_argument("Workbench extent must use 256..8192 sides in multiples of 64 and at most 8388608 cells");
         } else if (options.has("workbench_extent") || options.has("workbench_sample") || options.has("workbench_retain_cells") ||
                    options.has("workbench_convert_liquid_inventory")) {
             throw std::invalid_argument("Incomplete workbench configuration");
@@ -144,7 +203,21 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             throw std::invalid_argument("Workbench inventory conversion intent must be boolean");
         const bool convert = options.get("workbench_convert_liquid_inventory",false);
         const bool retain = options.get("workbench_retain_cells",false);
+        if (retain && adapter->shard_retains_inventory())
+            throw std::invalid_argument("Retaining live cells requires all physical material inventory to be settled into the same World first");
+        // Main-thread telemetry can lag an ingress step. Check actual native
+        // reservoir ownership at this serialized construction boundary.
+        if (retain && adapter->workbench_) {
+            for (const auto& flood : adapter->workbench_->floods)
+                if (flood.water.quantity() != 0)
+                    throw std::invalid_argument("Bilge all vessel compartments before preserving World through a configuration replacement");
+        }
         const bool authoring_patch = options.has("workbench_authoring_patch");
+        const bool checkpoint = options.has("workbench_checkpoint");
+        if (checkpoint && (!workbench || retain || convert || authoring_patch || default_demo || level_payload ||
+            options["workbench_checkpoint"].get_type() != Variant::DICTIONARY ||
+            options.has("workbench_generated") || options.has("workbench_material_baseline")))
+            throw std::invalid_argument("Pixelboats checkpoint requires its own fresh Workbench transaction");
         Dictionary authoring_patch_receipt;
         if (authoring_patch && (!workbench || !retain || convert || !adapter->workbench_ ||
             options["workbench_authoring_patch"].get_type() != Variant::DICTIONARY ||
@@ -356,8 +429,20 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         // PF renaissance B2: experimental bulk transport on PressureFlow heads.
         if (options.has("pressure_bulk_transport") && options["pressure_bulk_transport"].get_type() != Variant::BOOL)
             throw std::invalid_argument("pressure_bulk_transport must be boolean");
-        config->pressure_bulk_transport = destination_pressure &&
-            static_cast<bool>(options.get("pressure_bulk_transport", false));
+        // 010C: the historical marine spelling aliases the cumulative B2
+        // construction setting. Never silently let two UI fields choose
+        // different actual native laws, or overwrite the retained PF options.
+        if (options.has("workbench_pressure_bulk") &&
+            (!workbench || options["workbench_pressure_bulk"].get_type() != Variant::BOOL))
+            throw std::invalid_argument("workbench_pressure_bulk requires Workbench and a boolean value");
+        if (options.has("pressure_bulk_transport") && options.has("workbench_pressure_bulk") &&
+            static_cast<bool>(options["pressure_bulk_transport"]) != static_cast<bool>(options["workbench_pressure_bulk"]))
+            throw std::invalid_argument("Conflicting cumulative and marine pressure bulk settings");
+        const bool pressure_bulk = options.get("pressure_bulk_transport",
+            options.get("workbench_pressure_bulk", false));
+        if (options.has("workbench_pressure_bulk") && pressure_bulk && !destination_pressure)
+            throw std::invalid_argument("Pressure bulk transport requires PressureFlow Water");
+        config->pressure_bulk_transport = destination_pressure && pressure_bulk;
         if (options.has("pressure_bulk_ballistic_pour") && options["pressure_bulk_ballistic_pour"].get_type() != Variant::INT)
             throw std::invalid_argument("pressure_bulk_ballistic_pour must be an integer");
         const auto pour = static_cast<std::int64_t>(options.get("pressure_bulk_ballistic_pour", 0));
@@ -368,6 +453,23 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         config->pressure_bulk_inertia = config->pressure_bulk_transport &&
             static_cast<bool>(options.get("pressure_bulk_inertia", false));
         config->workbench_parallel_pressure_heads = workbench;
+        if (options.has("workbench_pressure_large_repair") &&
+            (!workbench || options["workbench_pressure_large_repair"].get_type() != Variant::BOOL))
+            throw std::invalid_argument("Large pressure repair requires the workbench and a boolean value");
+        const bool large_pressure_repair = options.get("workbench_pressure_large_repair", false);
+        if (large_pressure_repair && !destination_pressure)
+            throw std::invalid_argument("Large pressure repair requires PressureFlow Water");
+        if (options.has("workbench_pressure_voyages") &&
+            (!workbench || options["workbench_pressure_voyages"].get_type()!=Variant::BOOL))
+            throw std::invalid_argument("Pressure voyages require Workbench and a boolean admission");
+        const bool pressure_voyages=options.get("workbench_pressure_voyages",false);
+        if (pressure_voyages && (!destination_pressure || gas_capacity!=1024))
+            throw std::invalid_argument("Pressure voyages require the explicit C1024 PressureFlow Water law");
+        // Explicit maritime execution admission, not a new global solver default.
+        // The derived cache identity records the budget; physical state is unchanged.
+        config->pressure_optimization.head_repair_cell_budget = large_pressure_repair
+            ? std::uint64_t{1} << 28U
+            : cybersand::PressureOptimizationConfig{}.head_repair_cell_budget;
         // Bound the finite reservation, halo, eligible chunks and active task list.
         // Ordinary controlled/demo replacements keep their established limits.
         if (options.has("workbench_fine_cores") && (!workbench || options["workbench_fine_cores"].get_type() != Variant::BOOL))
@@ -387,13 +489,19 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     config->maximum_rule_radius > kFineCore / 2)
                     throw std::invalid_argument("Fine scheduling cores do not fit this chunk geometry");
                 config->scheduling_core_size = kFineCore;
-                const auto per_chunk = static_cast<std::size_t>(config->chunk_size / kFineCore);
-                config->active_core_capacity = std::max(config->active_core_capacity,
-                    static_cast<std::size_t>(halo_columns) * per_chunk * static_cast<std::size_t>(halo_rows) * per_chunk);
             } else {
                 // Never inherit a previous build's fine geometry.
                 config->scheduling_core_size = cybersand::WorldConfig{}.scheduling_core_size;
             }
+            // Every admitted scheduling core may be physically active. The
+            // principal finite canvas exceeds the historical 1024-job pool.
+            const auto per_chunk=static_cast<std::size_t>(config->chunk_size/config->scheduling_core_size);
+            // The constructor's explicit sub-default diagnostic capacity
+            // must survive preparation so genuine native failure/recovery
+            // witnesses remain meaningful. Only ordinary capacity grows.
+            if (config->active_core_capacity >= 1024)
+                config->active_core_capacity=std::max(config->active_core_capacity,
+                    static_cast<std::size_t>(halo_columns)*halo_rows*per_chunk*per_chunk);
         } else if (adapter->workbench_) {
             config->maximum_chunk_count = 128;
             config->active_chunk_capacity = 128;
@@ -419,7 +527,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         config->inertial_signed_vertical = false;
         config->wave_flow = {};
         for (const char* key : {"workbench_ballistic", "workbench_inertial_signed", "workbench_face_release",
-                                "workbench_wave_flow"}) {
+                                "workbench_wave_flow", "workbench_pressure_bulk"}) {
             if (!options.has(key)) continue;
             if (!workbench || options[key].get_type() != Variant::BOOL)
                 throw std::invalid_argument("Experimental Water options require the workbench and a boolean value");
@@ -435,6 +543,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         if (config->pressure_bulk_inertia && config->ballistic_water.enabled)
             config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
         config->wave_flow.enabled = options.get("workbench_wave_flow", false);
+        if (pressure_voyages && (config->wave_flow.enabled || !config->ballistic_water.enabled))
+            throw std::invalid_argument("Pressure voyages require their own PF law and ballistic custody format");
         if (config->wave_flow.enabled && config->transport_policy.configured) {
             if (!prepared_liquid_detail::is_workbench_baseline_transport(config->transport_policy))
                 throw std::invalid_argument("Workbench Wave Flow requires the exact Baseline transport profile; custom transport is not supported");
@@ -536,6 +646,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             config->wave_flow.spill.*(knob.member) = static_cast<std::int32_t>(value);
         }
         if (config->wave_flow.spill.enabled && !spill_parcels) config->wave_flow.spill.launch_budget = 0;
+        // Explicit high-rate spill only: independently reproduce the #922 bounded pool rule.
+        if (config->wave_flow.spill.enabled && spill_parcels && config->wave_flow.spill.launch_budget > 256)
+            config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
         // WCX-FR workbench tuning: explicit integers inside the native admission
         // bounds; absent keys keep the ballistic_water_v1 defaults.
         struct FaceKnob { const char* key; std::int64_t low, high; };
@@ -568,8 +681,21 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
              static_cast<bool>(options.get("liquid_surface_adhesion_enabled", true)) != adapter->liquid_surface_adhesion_enabled_))
             throw std::invalid_argument("Authoring patch may not change the retained physical configuration");
 
+        clock.lap("validation_duration_usec");
         cybersand::normalization::FinalSetupInput input;
-        if (default_demo) {
+        if (checkpoint) {
+            // A bounded empty bootstrap supplies the established setup/receipt
+            // contract. Authoritative cells are decoded privately from CYPS;
+            // avoid building and scanning a discarded dense authored map.
+            input.mass_bits = config->water_experiment_policy.mass_bits();
+            input.ambient_temperature = config->ambient_temperature;
+            input.setup.kind = cybersand::setup::SetupKind::NativeCellFixture;
+            input.setup.definition_schema = 1;
+            input.setup.coverage = cybersand::setup::SetupCoverage::NativePayloadOnly;
+            input.setup.gaps = cybersand::setup::kKnownSetupGaps;
+            input.setup.seed = static_cast<std::uint64_t>(seed);
+            input.setup.domain = {0,0,static_cast<std::uint32_t>(extent.x),static_cast<std::uint32_t>(extent.y)};
+        } else if (default_demo) {
             // Resolve the same ordered native recipe before normalization. The
             // finite dense material map is construction-only; no tick allocates it.
             std::vector<cybersand::Material> materials(
@@ -760,9 +886,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Binding a host digest does not establish a native definition compiler.
             input.setup.coverage = cybersand::setup::SetupCoverage::RegisteredDefinitionAndPayload;
             input.setup.gaps = cybersand::setup::kKnownSetupGaps;
-            if (material_baseline) {
-                // Exact reserve prevents geometric reallocation of a dense
-                // 2048-square baseline's temporary prepared tuples.
+            if (workbench) {
+                // One construction-time count avoids geometric reallocation
+                // of the large finite canvas's temporary prepared tuples.
                 input.cells.reserve(static_cast<std::size_t>(std::count_if(map.begin(),map.end(),
                     [](const Tuple& cell) { return cell.material != cybersand::Material::Empty; })));
             }
@@ -772,6 +898,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     input.cells.push_back({x, y, cell.material, cell.a, cell.b, config->ambient_temperature});
             }
         }
+        clock.lap("input_duration_usec");
         cybersand::normalization::PreparationLimits limits;
         if (workbench) {
             limits.maximum_side = static_cast<std::uint32_t>(std::max(extent.x,extent.y));
@@ -793,9 +920,16 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     throw std::invalid_argument(
                         "Retained Wave Water overfill exceeds the target law's cell capacity; load a comparison scene with the requested solver");
         }
+        cybersand::PreparationTiming builder_timing;
         auto result = std::make_unique<cybersand::PreparedWorldBuilder::Result>(cybersand::PreparedWorldBuilder::prepare(
             *config, input, normalize_water ? cybersand::normalization::NormalizationOptIn::WaterNormalizeV1 :
-                cybersand::normalization::NormalizationOptIn::None, limits));
+                cybersand::normalization::NormalizationOptIn::None, limits, &builder_timing));
+        clock.lap("builder_duration_usec");
+        clock.put("builder_setup_duration_usec", builder_timing.setup_us);
+        clock.put("builder_install_duration_usec", builder_timing.install_us);
+        clock.put("builder_capture_duration_usec", builder_timing.capture_us);
+        clock.put("builder_ledger_duration_usec", builder_timing.ledger_us);
+        clock.put("input_cell_count", static_cast<std::int64_t>(input.cells.size()));
         if (const auto* refused = std::get_if<cybersand::ConstructionRefusal>(result.get())) {
             record_refusal(*refused);
             return 0;
@@ -804,10 +938,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         if (adapter->liquid_policy_session_generation_ == static_cast<std::uint64_t>(INT64_MAX))
             throw std::length_error("Construction generation space exhausted");
         auto pending = std::make_unique<CyberNativeCellWorld::PendingLiquidWorld>();
+        pending->retains_cells = retain;
         pending->world = prepared.take_world();
         pending->reset_demo_coupling = default_demo;
         pending->extent = extent;
-        pending->world->configure_transient_obstacles({0, 0, extent.x, extent.y}, workbench);
+        if (!checkpoint) pending->world->configure_transient_obstacles({0, 0, extent.x, extent.y}, workbench);
         if (generated || material_baseline) {
             // Authoritative material-ID equality is not render-copy equality:
             // copy_material_cells() intentionally dithers fractional Water and
@@ -843,6 +978,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 throw std::invalid_argument("Workbench sample requires complete typed values");
             pending->workbench = std::make_unique<CyberNativeCellWorld::Workbench>();
             pending->workbench->response = response;
+            pending->workbench->pressure_voyages = pressure_voyages;
             auto& initial = pending->workbench->pending;
             if (!CyberNativeCellWorld::parse_workbench_sample(initial, *pending->workbench,
                     packet.get("states",PackedFloat64Array()), packet.get("geometry",PackedFloat64Array()),
@@ -851,7 +987,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Bind the actual tick-zero geometry, per-body context and routing,
             // independently of the legacy 11-field physical pose receipt.
             cybersand::setup::encoding::Writer identity;
-            identity.text("cybersand-workbench-physical-input-v1");
+            identity.text("cybersand-workbench-physical-input-v2");
             identity.integer(initial.session); identity.integer(initial.epoch);
             const PackedFloat64Array wire = packet["states"], geometry = packet["geometry"];
             for (const auto& array : {wire,geometry}) {
@@ -868,6 +1004,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 identity.integer(std::bit_cast<std::uint64_t>(owner.budget));
                 identity.integer(std::bit_cast<std::uint64_t>(owner.gravity));
                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.x)));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.y)));
             }
             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
             pending->workbench->sample = initial;
@@ -894,22 +1032,43 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 if (physical.valid!=present)
                     throw std::invalid_argument("Workbench physical input and hull roster differ");
                 if (!present) continue;
-                const auto& b=sample.proxies[sample.owners[slot].first];
-                // The legacy physical bridge samples float32. Its centre is the
-                // actual rigid origin, also COM for all admitted workbench rigs.
+                const auto& owner=sample.owners[slot];
+                const auto& b=sample.proxies[owner.first];
+                // The legacy physical bridge samples the actual rigid origin,
+                // which differs from a custom COM. Keep the origin agreement
+                // check, using the explicitly admitted body-local COM offset.
+                const auto origin=b.com-owner.local_com.rotated(static_cast<real_t>(b.rotation));
                 const auto near=[](double left,double right) {
                     const auto scale=std::max({1.,std::abs(left),std::abs(right)});
                     return std::abs(left-right)<=4.*std::numeric_limits<float>::epsilon()*scale;
                 };
-                if (!near(physical.center.x,b.com.x) || !near(physical.center.y,b.com.y) ||
+                // A large authored offset can cancel back to a small origin.
+                // Bound the float32 representation error by the sampled
+                // operands, not just the small result of that subtraction.
+                const double origin_scale=std::max({1.,std::abs(static_cast<double>(physical.center.x)),
+                    std::abs(static_cast<double>(physical.center.y)),std::abs(static_cast<double>(b.com.x)),
+                    std::abs(static_cast<double>(b.com.y)),std::abs(static_cast<double>(owner.local_com.x)),
+                    std::abs(static_cast<double>(owner.local_com.y))});
+                const double origin_tolerance=4.*std::numeric_limits<float>::epsilon()*origin_scale;
+                if (std::abs(physical.center.x-origin.x)>origin_tolerance || std::abs(physical.center.y-origin.y)>origin_tolerance ||
                     !near(physical.rotation,b.rotation) || !near(physical.mass,b.mass) ||
                     !near(physical.angular_velocity,b.angular_velocity) ||
                     !near(physical.velocity.x,b.velocity.x) || !near(physical.velocity.y,b.velocity.y))
                     throw std::invalid_argument("Workbench physical pose and hull sample disagree");
             }
         }
+        std::unique_ptr<cybersand::receipt::NativeFacts> checkpoint_bootstrap_facts;
+        if (checkpoint) {
+            // Retain the real private tick-zero construction facts before its
+            // disposable bootstrap is replaced. The ordinary receipt contract
+            // remains tick-zero; restored live facts are recorded separately.
+            checkpoint_bootstrap_facts=std::make_unique<cybersand::receipt::NativeFacts>(
+                cybersand::receipt::capture_native_facts(*pending->world,prepared.setup().setup_descriptor()));
+            CyberNativeCellWorld::stage_pixelboats_checkpoint(*pending,options["workbench_checkpoint"]);
+            // CYPS6 restored witness sidecars before adopting its saved clock.
+        }
         const auto& initial_proxies = workbench ? pending->workbench->sample.proxies : pending->initial_bodies;
-        for (const auto& body : initial_proxies) if (body.valid)
+        for (const auto& body : initial_proxies) if (body.valid && !checkpoint)
             CyberNativeCellWorld::rasterize_transform_in(*pending->world, extent, nullptr,
                 body.id, body.center, body.rotation, body.half_size);
 
@@ -981,9 +1140,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             conversion_receipt["normalization_produced"] = produced;
             conversion_receipt["normalization_consumed"] = consumed;
         }
-        // Census the actual staged topology, including inherited halo cells
-        // and gas labels, before any token or authority replacement escapes.
-        if (default_demo || workbench) {
+        clock.lap("candidate_owner_duration_usec");
+        // Census a fresh authored topology before replacement. A versioned
+        // checkpoint instead restores its bounded, validated gas table and
+        // exact masks; running the tick-zero census would reject any evolved
+        // PF World (and would reconstruct the wrong gas history).
+        if (default_demo || (workbench && !checkpoint)) {
             if (const auto refused = cybersand::PreparedWorldBuilder::validate_initial_pressure_capacity(
                     *pending->world, prepared.setup().domain(), limits.maximum_side, retain)) {
                 record_refusal(*refused);
@@ -994,17 +1156,35 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->window = window;
         pending->cadence = options.get("cadence_lod_enabled", false);
         pending->adhesion = options.get("liquid_surface_adhesion_enabled", true);
-        pending->world->set_simulation_region(cybersand::RectI64{region[0], region[1], region[2], region[3]});
-        pending->world->set_liquid_surface_adhesion_enabled(pending->adhesion);
-        pending->exchange = std::make_unique<cybersand::RenderSnapshotExchange>(3, 64,
+        if (checkpoint) {
+            const Dictionary capsule = options["workbench_checkpoint"];
+            if (pending->cadence || region[0] != 0 || region[1] != 0 || region[2] != extent.x || region[3] != extent.y ||
+                capsule["simulation_window_enabled"] != Variant(pending->window) ||
+                capsule["liquid_surface_adhesion_enabled"] != Variant(pending->adhesion))
+                throw std::invalid_argument("Pixelboats checkpoint execution settings differ from its saved setup");
+        } else {
+            pending->world->set_simulation_region(cybersand::RectI64{region[0], region[1], region[2], region[3]});
+            pending->world->set_liquid_surface_adhesion_enabled(pending->adhesion);
+        }
+        // Every reserved chunk may publish a dirty rectangle. Sixty-four slots
+        // force whole-world fallback once a long coast has many active strips.
+        // This bounded metadata capacity covers the finite canvas plus its halo.
+        const auto chunk_side = static_cast<std::size_t>(pending->world->config().chunk_size);
+        const auto patch_capacity = workbench ? std::max<std::size_t>(64,
+            (static_cast<std::size_t>(extent.x)/chunk_side+2) *
+            (static_cast<std::size_t>(extent.y)/chunk_side+2)) : std::size_t{64};
+        pending->exchange = std::make_unique<cybersand::RenderSnapshotExchange>(3, patch_capacity,
             static_cast<std::size_t>(extent.x) * extent.y * 2);
         pending->setup = prepared.setup().setup_descriptor();
+        clock.lap("pressure_capacity_and_exchange_duration_usec");
         const auto facts = std::make_unique<cybersand::receipt::NativeFacts>(
             cybersand::receipt::capture_native_facts(*pending->world, pending->setup));
+        clock.lap("candidate_capture_duration_usec");
         cybersand::receipt::HostExecution execution;
         execution.simulation_window_enabled = pending->window; execution.cadence_lod_enabled = pending->cadence;
         execution.pacing = pacing == "host_paced" ? cybersand::receipt::Pacing::HostPaced : cybersand::receipt::Pacing::FixedSteps;
-        const auto receipt = cybersand::receipt::build_applied_run_receipt(*facts, pending->setup, request,
+        const auto& construction_facts=checkpoint_bootstrap_facts ? *checkpoint_bootstrap_facts : *facts;
+        const auto receipt = cybersand::receipt::build_applied_run_receipt(construction_facts, pending->setup, request,
             intent == "exploratory" ? cybersand::receipt::RunIntent::Exploratory : cybersand::receipt::RunIntent::Controlled,
             cybersand::receipt::PlaneActivity::Active, execution, {},
             adapter->liquid_policy_session_generation_+1, prepared.setup().normalization_receipt());
@@ -1040,15 +1220,24 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->receipt["prepared_payload_hash"] = prepared_liquid_detail::digest(prepared.setup().native_payload_hash());
         if (level_payload != nullptr) {
             pending->receipt["setup_kind"] = "native_cell_fixture";
-            pending->receipt["source_payload_sha256"] = prepared_liquid_detail::digest(*input.setup.definition_digest);
+            pending->receipt["source_payload_sha256"] = prepared_liquid_detail::digest(*prepared.setup().setup_descriptor().definition_digest);
         }
         if (default_demo) {
             pending->receipt["setup_kind"] = "native_cell_fixture";
             pending->receipt["native_recipe_id"] = String(cybersand::demo::kDefaultRecipeIdentity.data());
-            pending->receipt["native_recipe_identity_sha256"] = prepared_liquid_detail::digest(*input.setup.definition_digest);
+            pending->receipt["native_recipe_identity_sha256"] = prepared_liquid_detail::digest(*prepared.setup().setup_descriptor().definition_digest);
+        }
+        if (checkpoint) {
+            pending->receipt["setup_kind"] = "pixelboats_runtime_checkpoint";
+            pending->receipt["checkpoint_restored"] = true;
+            pending->receipt["checkpoint_sha256"] = pending->source_checkpoint_sha256;
+            pending->receipt["source_completed_tick"] = static_cast<std::int64_t>(pending->source_checkpoint_tick);
+            pending->receipt["checkpoint_scope"] = "native_cells_wave_occupancy_compartments_and_driver_phase";
+            pending->receipt["checkpoint_bootstrap_only"] = true;
         }
         pending->receipt["policy_hash"] = String(pending->world->liquid_solver_policy().policy_hash_hex().c_str());
         pending->receipt["physical_state_hash"] = String::num_uint64(facts->values().physical_hash, 16).lpad(16,"0");
+        pending->candidate_physical_hash = facts->values().physical_hash;
         pending->receipt["physical_state_hash_version"] = static_cast<std::int64_t>(facts->values().physical_hash_version);
         Array extensions;
         for (const auto& extension : facts->values().solver_state_extensions) {
@@ -1119,7 +1308,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->token = ++adapter->next_liquid_preparation_token_;
         pending->retained_generation = adapter->liquid_policy_session_generation_;
         pending->retained_revision = adapter->revision_;
+        clock.lap("receipt_duration_usec");
         pending->retained_hash = adapter->world_->physical_state_hash();
+        clock.lap("retained_hash_duration_usec");
         pending->retained_cadence = adapter->cadence_lod_enabled_;
         pending->retained_window = adapter->simulation_window_enabled_;
         const auto token = pending->token;
@@ -1147,10 +1338,30 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
 
 inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>& adapter, std::int64_t token) {
     error_ = String();
+    // Diagnostic-only: times the unchanged commit guards, staging and swap.
+    prepared_liquid_detail::PhaseClock clock(last_liquid_commit_timing_, false);
     if (adapter.is_null() || !adapter->pending_liquid_world_ || token <= 0 ||
         adapter->pending_liquid_world_->token != static_cast<std::uint64_t>(token)) {
         error_ = "Preparation token is absent or retired";
         return false;
+    }
+    // Refuse before consuming the prepared token or retiring the current
+    // Registry. Non-retaining candidates must also preserve completed compact
+    // resources and ordinary coherent bodies until their owner acknowledges
+    // retirement. A later explicit retry may consume this same private token.
+    if (const auto* refusal = adapter->mechanical_world_replacement_refusal()) {
+        error_ = refusal;
+        return false;
+    }
+    // Native reservoir adjuncts are not part of the World physical hash.
+    // Recheck them at commit: a direct caller may restore compartments after
+    // preparing a retained-cell candidate. Preserve both ownership and token.
+    if (adapter->pending_liquid_world_->retains_cells && adapter->workbench_) {
+        for (const auto& flood : adapter->workbench_->floods) {
+            if (flood.water.quantity() == 0) continue;
+            error_ = "Bilge all vessel compartments before preserving World through a configuration replacement";
+            return false;
+        }
     }
     if (adapter->pending_liquid_world_->continuation) {
         // Body masks are intentionally absent from physical_state_hash(). A
@@ -1172,6 +1383,11 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         }
     }
     auto pending = std::move(adapter->pending_liquid_world_); // One use, also on refusal.
+    if (pending->retains_cells && adapter->shard_retains_inventory()) {
+        error_ = "Physical material inventory changed after retained-cell preparation";
+        return false;
+    }
+    clock.lap("preconditions_duration_usec");
     if (pending->receipt.has("workbench_authoring_patch")) {
         // The physical hash binds scheduling-core coverage, which can remain
         // unchanged when the exact simulation rectangle moves within a core.
@@ -1189,6 +1405,8 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         error_ = "Retained World changed after preparation";
         return false;
     }
+    // Dominated by the retained-World physical_state_hash() comparison above.
+    clock.lap("retained_guard_duration_usec");
     std::unique_ptr<CyberNativeCellWorld::PendingLiquidWorld> resident_departure;
     try {
         if (adapter->active_resident_handle_!=0) {
@@ -1201,9 +1419,14 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         resident_departure=resident_stage_departure(*adapter.ptr());
     }
     catch (const std::exception& error) { error_=String(error.what()); return false; }
+    clock.lap("resident_staging_duration_usec");
     // No allocations, capture, configuration changes or host callbacks after
     // this fence. All final native facts and copied receipts were prepared.
+    // Retire the exclusive attached material owner while its source World is
+    // still alive. Refused preparation/commit above leaves it untouched.
+    adapter->retire_shard_for_world_replacement();
     resident_take_active(*adapter.ptr(),std::move(resident_departure));
+    adapter->terramechanics_.reset(); // Retire the borrowed terrain World before replacement.
     adapter->world_.swap(pending->world);
     adapter->worker_threads_ = adapter->world_->config().worker_threads;
     adapter->workbench_.swap(pending->workbench);
@@ -1215,6 +1438,10 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     std::swap(adapter->applied_liquid_construction_receipt_, pending->receipt);
     adapter->liquid_construction_attempt_.clear();
     ++adapter->liquid_policy_session_generation_;
+    adapter->water_driver_ = pending->pixelboats_checkpoint
+        ? pending->checkpoint_driver : CyberNativeCellWorld::WaterDriverState{};
+    if (pending->pixelboats_checkpoint)
+        adapter->water_driver_.generation = adapter->liquid_policy_session_generation_;
     // WCX/BW-001: counters describe one World; requested settings persist and are
     // ignored by a World without ballistic Water.
     adapter->spray_tick_ = {};
@@ -1226,13 +1453,44 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     adapter->last_horizontal_buffer_ = adapter->last_vertical_buffer_ = 0;
     adapter->cadence_lod_enabled_ = pending->cadence;
     adapter->liquid_surface_adhesion_enabled_ = pending->adhesion;
-    adapter->current_bodies_ = adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies;
-    adapter->previous_bodies_ = adapter->current_bodies_; adapter->clear_observations();
+    adapter->replace_body_states(adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies);
+    adapter->retain_previous_body_states(); adapter->clear_observations();
     adapter->raster_indices_.clear(); adapter->last_stats_ = {};
     adapter->simulation_time_ms_ = 0; adapter->tick_failure_count_ = 0; adapter->last_tick_error_ = String();
     adapter->render_cells_revision_ = adapter->hard_surface_rectangles_revision_ = adapter->hard_surface_chunk_rectangles_revision_ = UINT64_MAX;
     adapter->render_snapshot_full_refresh_required_ = true;
     ++adapter->revision_; ++adapter->hard_surface_revision_;
+    clock.lap("swap_duration_usec");
+    // The retired World is released here, exactly where scope exit released it,
+    // synchronously on this thread and in the member order the implicit
+    // destructor used (reverse declaration): candidate storage (receipt,
+    // setup, continuation values, bodies), then render exchange, World (with
+    // its worker pool), Workbench sample. The three owners are moved to locals
+    // only so each release can be timed; diagnostic sub-laps are nested inside
+    // retired_release_duration_usec.
+    {
+        using ReleaseClock = std::chrono::steady_clock;
+        const auto micros = [](ReleaseClock::time_point a, ReleaseClock::time_point b) {
+            return static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(b - a).count());
+        };
+        auto retired_exchange = std::move(pending->exchange);
+        auto retired_world = std::move(pending->world);
+        auto retired_workbench = std::move(pending->workbench);
+        const auto t0 = ReleaseClock::now();
+        pending.reset();
+        const auto t1 = ReleaseClock::now();
+        retired_exchange.reset();
+        const auto t2 = ReleaseClock::now();
+        retired_world.reset();
+        const auto t3 = ReleaseClock::now();
+        retired_workbench.reset();
+        const auto t4 = ReleaseClock::now();
+        clock.put("retired_release_candidate_storage_duration_usec", micros(t0, t1));
+        clock.put("retired_release_render_exchange_duration_usec", micros(t1, t2));
+        clock.put("retired_release_world_duration_usec", micros(t2, t3));
+        clock.put("retired_release_workbench_duration_usec", micros(t3, t4));
+    }
+    clock.lap("retired_release_duration_usec");
     return true;
 }
 } // namespace godot

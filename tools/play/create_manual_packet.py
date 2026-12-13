@@ -69,13 +69,18 @@ def budgets() -> dict:
               "dependency_minutes": math.ceil(dependency / 60),
               "engine_minutes": math.ceil((dependency + operation + watchdog_seconds("terminate_grace_seconds")) / 60),
               "packet_minutes": math.ceil(2 * operation / 60),
-              "setup_minutes": 5, "artifact_minutes": 10,
+              "setup_minutes": 5, "longpaths_minutes": 2, "artifact_minutes": 10,
               "headroom_minutes": math.ceil(watchdog_seconds("aggregate_headroom_seconds") / 60)}
     result["sequential_minutes"] = (2 * result["setup_minutes"] + result["source_checkout_minutes"]
         + 2 * result["metadata_minutes"] + result["controls_minutes"] + result["dependency_minutes"]
         + result["engine_minutes"] + 2 * result["packet_minutes"] + result["artifact_minutes"])
+    # The Windows-only Git preparation uses the existing job's spare capacity;
+    # all eleven original stage allowances and aggregate headroom are retained.
+    result["windows_sequential_minutes"] = result["sequential_minutes"] + result["longpaths_minutes"]
     result["job_minutes"] = max(math.ceil(execution_policy_identity()["watchdogs"]["hosted_job_minutes"]),
         math.ceil((result["sequential_minutes"] + result["headroom_minutes"]) / 10) * 10)
+    require(result["job_minutes"] >= result["windows_sequential_minutes"] + result["headroom_minutes"],
+            "Windows checkout preparation exceeds the unchanged manual packet job allowance")
     require(result["job_minutes"] <= 360, "Manual packet stages exceed hosted job capacity; split stages without reducing allowances")
     return result
 

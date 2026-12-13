@@ -1,0 +1,131 @@
+{
+  "schema": "cybersand.wave-fresh-dry-gather-qualification.v1",
+  "base_source": "3eaefc2ce57816832a5d9854bb4e7adf1126b1f3",
+  "production_path": "native/src/world_wave.inc",
+  "production_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
+  "local_compiler": "g++14.2.0/binutils2.44 diagnostic drift",
+  "static_proof": {
+    "schema": "cybersand.wave-dry-gather-source-proof.v1",
+    "base": "3eaefc2ce57816832a5d9854bb4e7adf1126b1f3",
+    "world_wave_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
+    "original_wet_oil_body_token_equal": true,
+    "original_scatter_and_following_source_byte_equal": true,
+    "original_wet_body_token_sha256": "93770c432109635682a9488771bcfbea5aa70ca111606a25f80512222496273f",
+    "new_state_fields": 0,
+    "new_persistent_certificate": false,
+    "new_runtime_setting": false,
+    "nowet_verifier_uses_literal_law": true,
+    "empty_derived_verifier_still_checks_actual_storage": true,
+    "scope": "Static body and ownership proof; original complete-state differential and performance execution are independent requirements",
+    "admission": false
+  },
+  "checks": {
+    "native_wave": {
+      "tests": 34,
+      "failures": 0
+    },
+    "native_spill": {
+      "tests": 47,
+      "failures": 2,
+      "exact_baseline_same_failures": true,
+      "failed_names": [
+        "disabled spill reproduces the base law",
+        "stream draw zero is the earlier spill World"
+      ],
+      "golden_values_changed": false,
+      "qualification_waiver": false
+    },
+    "body_boundary": {
+      "runs": 50,
+      "ticks": 6000,
+      "failures": 0
+    },
+    "physical_comparisons": [
+      {
+        "kind": "complete-lifecycle",
+        "workers": 1,
+        "checkpoint_fields": [
+          "physical",
+          "state",
+          "content",
+          "water",
+          "ballistic",
+          "contacts",
+          "impulse_x",
+          "impulse_y"
+        ],
+        "checkpoint_values": 1520,
+        "sha256": "8136baa763be188bad6f2c8b4816067888079a51f17e4cece2639f69c24dc30c",
+        "all_three_equal": true
+      },
+      {
+        "kind": "signed-mask-extremes",
+        "workers": 1,
+        "rows": 120,
+        "sha256": "6ba3c5397202ec47e6c793e56fe4ebab52657cf975b82af9c8f445751e90a5fa",
+        "all_three_equal": true
+      },
+      {
+        "kind": "complete-lifecycle",
+        "workers": 4,
+        "checkpoint_fields": [
+          "physical",
+          "state",
+          "content",
+          "water",
+          "ballistic",
+          "contacts",
+          "impulse_x",
+          "impulse_y"
+        ],
+        "checkpoint_values": 1520,
+        "sha256": "0e44c6ad3ed224b819966f2b8272f5de69af05e684edc9e859cb4e1c3da8d5ba",
+        "all_three_equal": true
+      },
+      {
+        "kind": "signed-mask-extremes",
+        "workers": 4,
+        "rows": 120,
+        "sha256": "6ba3c5397202ec47e6c793e56fe4ebab52657cf975b82af9c8f445751e90a5fa",
+        "all_three_equal": true
+      },
+      {
+        "kind": "complete-lifecycle",
+        "workers": 12,
+        "checkpoint_fields": [
+          "physical",
+          "state",
+          "content",
+          "water",
+          "ballistic",
+          "contacts",
+          "impulse_x",
+          "impulse_y"
+        ],
+        "checkpoint_values": 1520,
+        "sha256": "2de4ebe5b3c6cbfafea8d976233ede51e4374404aeaa8d0dab36968109053008",
+        "all_three_equal": true
+      },
+      {
+        "kind": "signed-mask-extremes",
+        "workers": 12,
+        "rows": 120,
+        "sha256": "6ba3c5397202ec47e6c793e56fe4ebab52657cf975b82af9c8f445751e90a5fa",
+        "all_three_equal": true
+      }
+    ]
+  },
+  "evidence_files": {
+    "wave-dry-gather/build.json": "c484b01163278bf610314d9f77e2dff2ddec35a87bee7c3f128cfa50d45b9a5b",
+    "wave-dry-gather/functional-1/receipt.json": "b338f5db53846b01d9ffe7cbcd516cb7ed5ca17660684c9c90148fe69cb8178f",
+    "wave-dry-gather/physical-1/receipt.json": "e71686d72dbd955f801e50aa9149962651e3f59eacc2624de8e2f4740f9a0dd1",
+    "wave-dry-gather/baseline-pinned-spill-check.json": "a77940d280790ef5a1b239d94776ad11faf20d47cec5fa4e82f45025a943d76b",
+    "wave-dry-gather/object-flags-review.json": "4e7736af798ca76eb0eb8019e7b5889800301db6860bab901bb25bf695403f29",
+    "wave-dry-gather-source-proof.json": "6ae926ec3e6a9019edda408b4ef64837d8dab66e231c8cd547fb86046646de9b"
+  },
+  "status": "source and complete paired physical traces support isolated combined qualification; two baseline-reproduced fixed-pin failures remain unresolved",
+  "performance_qualified": false,
+  "original_app_qualified": false,
+  "published_runtime_qualified": false,
+  "admitted": false
+}

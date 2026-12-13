@@ -19,7 +19,7 @@ import performance_history
 
 ROOT = execution_policy.ROOT
 PROFILE = ROOT / "tools/ci/godot_scheduling_profile.json"
-ALGORITHM = "expected-cost-lpt-v2"
+ALGORITHM = "expected-cost-lpt-v3-unit-bound"
 TARGET_CASE_SECONDS = 300
 MAX_CASES_PER_SHARD = 16
 UNKNOWN_SECONDS = 15.0

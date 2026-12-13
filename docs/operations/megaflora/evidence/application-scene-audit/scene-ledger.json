@@ -1,0 +1,1851 @@
+{
+  "schema": "cybersand.megaflora002.local-application-scene-audit.v1",
+  "path_base": "repository_root",
+  "evidence_date": "2026-12-02",
+  "disposition": "Draft/HOLD",
+  "scope": "Local Linux / Godot 4.7.2 / GCC 14.2 / Mesa llvmpipe; four retained batches; no new simulation executed by this audit",
+  "claims": {
+    "completed_unique_scene_coverage": 13,
+    "expected_unique_scene_coverage": 13,
+    "completed_original_frames": 26,
+    "retained_original_timeout_frames": 2,
+    "distinct_native_extension_hashes": 2,
+    "single_source_thirteen_scene_acceptance": false,
+    "pinned_hosted_qualification": false,
+    "performance_acceptance": false,
+    "physical_windows_acceptance": false,
+    "exact_live_wave_flow_continuation": false
+  },
+  "scope_note": "Raw fixture labels say hosted observation; these runs were local development. Their labels and timeout failures remain unchanged in the originals.",
+  "batch_check_count_note": "Counters repeat shared authoring/native smoke assertions and are not summed as unique scene checks.",
+  "capture_provider_sha256": {
+    "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+    "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3"
+  },
+  "batches": {
+    "woody": {
+      "readback": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/application-readback.json",
+        "sha256": "6ba1e9fb174d531ea4897744cff6c1bad8416826a0cfb5df7d2eddf4246d2eec"
+      },
+      "provenance": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/provenance.json",
+        "sha256": "728298d0b8af6cf2a1045ad28bfb92da09699f4a755ae4ffd6026e6332ae827b"
+      },
+      "runtime_receipt": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/development-runtime.json",
+        "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca"
+      },
+      "application_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/application.log",
+        "sha256": "7b788ddbb7fb56a6d6334f67e6dea4730205231faedec5c3620467c450fc46ff"
+      },
+      "checks": 647,
+      "scene_count": 3,
+      "runtime_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+      "readback_source_label": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+      "native_build_source": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+      "native_input_hash_count": 125,
+      "native_core_key_if_recorded": null,
+      "capture_fixture_checkpoint_if_recorded": null,
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "recorded_runtime_scope": "Development GCC14 Godot4.7.2 Linux software display; not pinned hosted qualification or physical Windows acceptance",
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "X11",
+        "expected_native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "godot": "4.7.2-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+        "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "os": "Linux",
+        "selected_scenes": "megaflora002-redwood-forest,megaflora002-temperate-woodland,megaflora002-tropical-megaforest",
+        "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+        "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+        "source_sha": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+        "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+      }
+    },
+    "colonies": {
+      "readback": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora-app-readback.json",
+        "sha256": "1d3a9c654d887c4646ed86c9beb5b7f450cc569aa226da5b2217449025e7762f"
+      },
+      "provenance": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/execution.json",
+        "sha256": "7ac107de556ec36f976a4ae26e393e376ddbd1fc466d83407489e604afd6bce6"
+      },
+      "runtime_receipt": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/development-runtime.json",
+        "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca"
+      },
+      "application_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/app.log",
+        "sha256": "119ccd7a23ba735aab02bf44501ed028832ec06d85af9386c78b03dea9032749"
+      },
+      "checks": 789,
+      "scene_count": 3,
+      "runtime_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+      "readback_source_label": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+      "native_build_source": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+      "native_input_hash_count": 125,
+      "native_core_key_if_recorded": null,
+      "capture_fixture_checkpoint_if_recorded": null,
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "recorded_runtime_scope": "Development GCC14 Godot4.7.2 Linux software display; not pinned hosted qualification or physical Windows acceptance",
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "X11",
+        "expected_native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "godot": "4.7.2-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "ba40ae20010f3a494ac0d8a0728d587ce991ea3fed607729f8b86ed6cd298a22",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "e5f31b97706bad616c85ac9f852c35a4c1605525903fdc72978c018350199795",
+        "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "os": "Linux",
+        "selected_scenes": "megaflora002-prehistoric-understory,megaflora002-wetland-mosaic,megaflora002-shoreline-kelp",
+        "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+        "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+        "source_sha": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+        "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+      }
+    },
+    "fungal": {
+      "readback": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora-app-readback.json",
+        "sha256": "a9c54f57f012a04c56e777bfaf6bd2249d3b24127e6fb42ec631e667503f9297"
+      },
+      "provenance": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/application-provenance.json",
+        "sha256": "b909c4456701c566184a10ff9a92cbff39926f01ba43887e909084ad58638497"
+      },
+      "runtime_receipt": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/development-runtime.json",
+        "sha256": "8caf560174ac41b04459289d0b19026032277f0ba3899fb9d2a3f282e439b00f"
+      },
+      "application_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/application-log.txt",
+        "sha256": "49899ca923c2f3babda1604724fac99c0533a86503dcedaa37e7b5ef2313452e"
+      },
+      "checks": 773,
+      "scene_count": 3,
+      "runtime_sha256": "9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0",
+      "readback_source_label": "a7927aad8b0906006a44f928c56a4657d7662f69",
+      "native_build_source": "a7927aad8b0906006a44f928c56a4657d7662f69",
+      "native_input_hash_count": 0,
+      "native_core_key_if_recorded": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "capture_fixture_checkpoint_if_recorded": null,
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "recorded_runtime_scope": "local development graphical observation; not pinned hosted qualification",
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "X11",
+        "expected_native_sha256": "9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0",
+        "godot": "4.7.2-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "ba40ae20010f3a494ac0d8a0728d587ce991ea3fed607729f8b86ed6cd298a22",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "76f125215b39de43605c3aa6ddf7f751fcf41c24b2d16387ab5936b46e2dcb1a",
+        "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0",
+        "os": "Linux",
+        "selected_scenes": "megaflora002-fungal-undercity,megaflora002-alien-biosphere,megaflora002-lantern-grotto",
+        "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+        "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+        "source_sha": "a7927aad8b0906006a44f928c56a4657d7662f69",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+        "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+      }
+    },
+    "principal": {
+      "readback": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora-app-readback.json",
+        "sha256": "08db5a8ed19385cf41384c28316a5101dd3977136c6eb8a22a4ae59756b8f246"
+      },
+      "provenance": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/provenance.json",
+        "sha256": "00764bfe298b2955c8975327062d20f68ae3ac7737d38839ccbde7a6a03e83eb"
+      },
+      "runtime_receipt": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/development-runtime.json",
+        "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca"
+      },
+      "application_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/application.log",
+        "sha256": "efcc55a2b57b6a17707deb8dbb5361b07f0e070d221117899fcb7d5505924095"
+      },
+      "checks": 896,
+      "scene_count": 4,
+      "runtime_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+      "readback_source_label": "edb56fd871d10da4a0917e08d587c856fd567101",
+      "native_build_source": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+      "native_input_hash_count": 125,
+      "native_core_key_if_recorded": null,
+      "capture_fixture_checkpoint_if_recorded": "e098bbf679189432328120f0b064029af3fe7bc0",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "recorded_runtime_scope": "Development GCC14 Godot4.7.2 Linux software display; not pinned hosted qualification or physical Windows acceptance",
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "X11",
+        "expected_native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "godot": "4.7.2-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+        "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "os": "Linux",
+        "selected_scenes": "megaflora002-megatransect,megaflora002-tree-sanctuary,megaflora002-overgrown-cloister,megaflora002-recovery-nursery",
+        "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+        "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+        "source_sha": "edb56fd871d10da4a0917e08d587c856fd567101",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+        "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "megaflora002-redwood-forest",
+      "batch": "woody",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 4096,
+      "observed_play_ticks": 4096,
+      "captured_native_tick": 4097,
+      "seed_edits": 28,
+      "botanical_cells_before": 28,
+      "botanical_cells_after": 134752,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-redwood-forest-before.png",
+        "sha256": "0693ec83ddf2a0cbacc88b8e9175be769474cb6ebdd000809bccf22f424bc07f",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 100,
+          "native_tick": 0,
+          "render_serial": 10,
+          "uploaded_revision": 100,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-redwood-forest.png",
+        "sha256": "33c9fe3547b010e2476aa905ab2b4b0d29973c4ac973dc9acb40ef532e3d72bc",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 4197,
+          "native_tick": 4097,
+          "render_serial": 4107,
+          "uploaded_revision": 4197,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 431.885178,
+        "frame_ms_max": 1372.744,
+        "frame_ms_p50": 456.433,
+        "frame_ms_p95": 659.421,
+        "frames": 923,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 4096,
+        "semantic_ticks_per_second": 9.48400225024625,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-temperate-woodland",
+      "batch": "woody",
+      "native_extent": [
+        1024,
+        1024
+      ],
+      "target_ticks": 4096,
+      "observed_play_ticks": 4102,
+      "captured_native_tick": 4102,
+      "seed_edits": 15,
+      "botanical_cells_before": 15,
+      "botanical_cells_after": 70553,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-temperate-woodland-before.png",
+        "sha256": "f158a83426781e49d92544ae5cf34b021d24726e2f158971ac58b52d3fe06337",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 4198,
+          "native_tick": 0,
+          "render_serial": 4108,
+          "uploaded_revision": 4198,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-temperate-woodland.png",
+        "sha256": "9d67dda81af0256b2182b870094419bf4e608d56cfa4f939ad36b53b3dff172b",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 8300,
+          "native_tick": 4102,
+          "render_serial": 8208,
+          "uploaded_revision": 8300,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 249.318044,
+        "frame_ms_max": 786.841,
+        "frame_ms_p50": 295.817,
+        "frame_ms_p95": 440.606,
+        "frames": 814,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 4102,
+        "semantic_ticks_per_second": 16.4528805624674,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-tropical-megaforest",
+      "batch": "woody",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 4096,
+      "observed_play_ticks": 4096,
+      "captured_native_tick": 4097,
+      "seed_edits": 36,
+      "botanical_cells_before": 36,
+      "botanical_cells_after": 171623,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-tropical-megaforest-before.png",
+        "sha256": "88424a18d9fca40ffb8ec9d369ecd0d06879c554871853794df4e23643517656",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 8301,
+          "native_tick": 0,
+          "render_serial": 8209,
+          "uploaded_revision": 8301,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-tropical-megaforest.png",
+        "sha256": "d5a64fc7380281784c7c854447b84306639fa4d3ec3542b4419d8dc9b885d6b5",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 12398,
+          "native_tick": 4097,
+          "render_serial": 12306,
+          "uploaded_revision": 12398,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 461.473849,
+        "frame_ms_max": 676.002,
+        "frame_ms_p50": 283.045,
+        "frame_ms_p95": 503.62,
+        "frames": 1489,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 4096,
+        "semantic_ticks_per_second": 8.87590923922538,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-prehistoric-understory",
+      "batch": "colonies",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2049,
+      "captured_native_tick": 2050,
+      "seed_edits": 61,
+      "botanical_cells_before": 61,
+      "botanical_cells_after": 61144,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-prehistoric-understory-before.png",
+        "sha256": "507341dff5a171f3175ca3ad343c9a490a1071a36dc41f2a885bc020886c3d60",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 100,
+          "native_tick": 0,
+          "render_serial": 10,
+          "uploaded_revision": 100,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-prehistoric-understory.png",
+        "sha256": "4fd421f9697656a2d5bb6b1bf7229495cc0d0a8574b4cee395c4d09d23b3cf29",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 2150,
+          "native_tick": 2050,
+          "render_serial": 2060,
+          "uploaded_revision": 2150,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 117.566095,
+        "frame_ms_max": 421.258,
+        "frame_ms_p50": 246.469,
+        "frame_ms_p95": 336.782,
+        "frames": 472,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2049,
+        "semantic_ticks_per_second": 17.4284941589665,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 240
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-wetland-mosaic",
+      "batch": "colonies",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2048,
+      "captured_native_tick": 2049,
+      "seed_edits": 108,
+      "botanical_cells_before": 108,
+      "botanical_cells_after": 62510,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-wetland-mosaic-before.png",
+        "sha256": "c7cfa6ec8f28bd91293de5e4890e4297dfca1d5ce184d39b585c77b4e41b29dd",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 2151,
+          "native_tick": 0,
+          "render_serial": 2061,
+          "uploaded_revision": 2151,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-wetland-mosaic.png",
+        "sha256": "c2788bd744cc2c31792a6182b41c6f1ba465c8ded852e91c53cc865024292951",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 4200,
+          "native_tick": 2049,
+          "render_serial": 4110,
+          "uploaded_revision": 4200,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 185.329822,
+        "frame_ms_max": 484.879,
+        "frame_ms_p50": 144.27,
+        "frame_ms_p95": 298.973,
+        "frames": 1060,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 11.0505690767889,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 240
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-shoreline-kelp",
+      "batch": "colonies",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2048,
+      "captured_native_tick": 2049,
+      "seed_edits": 28,
+      "botanical_cells_before": 28,
+      "botanical_cells_after": 14187,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-shoreline-kelp-before.png",
+        "sha256": "7281fee1c9c89446f5f9d44ee1e0df4f8f683e89df4a5f8a06600ddd14f09fd3",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 4201,
+          "native_tick": 0,
+          "render_serial": 4111,
+          "uploaded_revision": 4201,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-shoreline-kelp.png",
+        "sha256": "bd39074d00ba205fec4098e9240d0820f74ef2998e5c7285bf76f4bfc9b423c3",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 6250,
+          "native_tick": 2049,
+          "render_serial": 6160,
+          "uploaded_revision": 6250,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 217.056613,
+        "frame_ms_max": 379.479,
+        "frame_ms_p50": 145.601,
+        "frame_ms_p95": 236.422,
+        "frames": 1408,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 9.43532644177029,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 240
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-fungal-undercity",
+      "batch": "fungal",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2048,
+      "captured_native_tick": 2049,
+      "seed_edits": 84,
+      "botanical_cells_before": 84,
+      "botanical_cells_after": 160134,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-fungal-undercity-before.png",
+        "sha256": "e41af14e466dcf9717e084c5d76e081bd0b89cf1460765264aa3dd1e998767e3",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 100,
+          "native_tick": 0,
+          "render_serial": 10,
+          "uploaded_revision": 100,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-fungal-undercity.png",
+        "sha256": "739b4fdd4f044cdca9865863792d83becb7ebac0eaef8d8c7ebd6df9521d1e7c",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 2149,
+          "native_tick": 2049,
+          "render_serial": 2059,
+          "uploaded_revision": 2149,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 201.100104,
+        "frame_ms_max": 337.185,
+        "frame_ms_p50": 85.634,
+        "frame_ms_p95": 143.533,
+        "frames": 2150,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 10.1839827989348,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 240
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-alien-biosphere",
+      "batch": "fungal",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2048,
+      "captured_native_tick": 2049,
+      "seed_edits": 48,
+      "botanical_cells_before": 48,
+      "botanical_cells_after": 105556,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-alien-biosphere-before.png",
+        "sha256": "81b63727470346a546c85f282ce13fb5ec7ed78a32b75c827d87ef09fca7c334",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 2150,
+          "native_tick": 0,
+          "render_serial": 2060,
+          "uploaded_revision": 2150,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-alien-biosphere.png",
+        "sha256": "f6db8356aa14b0be5922c174f028cfb01c6e3c31cb99615f949b287821b94566",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 4199,
+          "native_tick": 2049,
+          "render_serial": 4109,
+          "uploaded_revision": 4199,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 192.677349,
+        "frame_ms_max": 323.379,
+        "frame_ms_p50": 117.23,
+        "frame_ms_p95": 162.053,
+        "frames": 1584,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 10.6291684550839,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 240
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-lantern-grotto",
+      "batch": "fungal",
+      "native_extent": [
+        1024,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2048,
+      "captured_native_tick": 2049,
+      "seed_edits": 76,
+      "botanical_cells_before": 76,
+      "botanical_cells_after": 126623,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-lantern-grotto-before.png",
+        "sha256": "621ae4f1a05469fe037c22f7b17f312f7e6735a7c19971af6773c14f6f3f1e39",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 4200,
+          "native_tick": 0,
+          "render_serial": 4110,
+          "uploaded_revision": 4200,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-lantern-grotto.png",
+        "sha256": "cf26b52626d0aa7fa5bc39ceb3b6405b37ae19a4b6db2b2a7419a16f1277bedc",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 6249,
+          "native_tick": 2049,
+          "render_serial": 6159,
+          "uploaded_revision": 6249,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 139.821047,
+        "frame_ms_max": 385.437,
+        "frame_ms_p50": 59.377,
+        "frame_ms_p95": 92.647,
+        "frames": 2150,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2048,
+        "semantic_ticks_per_second": 14.6472941230371,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 240
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-megatransect",
+      "batch": "principal",
+      "native_extent": [
+        8192,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2050,
+      "captured_native_tick": 2050,
+      "seed_edits": 71,
+      "botanical_cells_before": 71,
+      "botanical_cells_after": 216817,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-megatransect-before.png",
+        "sha256": "79a9d9ccce2abc1a7b5b5d83a773ce282e42f00d08dff0ced1c877fe635ddbf9",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 100,
+          "native_tick": 0,
+          "render_serial": 10,
+          "uploaded_revision": 100,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-megatransect.png",
+        "sha256": "db9709180b578a182fb7f9ea1be00f427357f212f7eb096767e72bf500336c85",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 2150,
+          "native_tick": 2050,
+          "render_serial": 2060,
+          "uploaded_revision": 2150,
+          "uploaded_world_generation": 5,
+          "world_generation": 5
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 536.311914,
+        "frame_ms_max": 641.567,
+        "frame_ms_p50": 306.14,
+        "frame_ms_p95": 409.223,
+        "frames": 1727,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2050,
+        "semantic_ticks_per_second": 3.82240249840879,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 1200
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-tree-sanctuary",
+      "batch": "principal",
+      "native_extent": [
+        1024,
+        1024
+      ],
+      "target_ticks": 4096,
+      "observed_play_ticks": 4096,
+      "captured_native_tick": 4097,
+      "seed_edits": 7,
+      "botanical_cells_before": 7,
+      "botanical_cells_after": 42976,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-tree-sanctuary-before.png",
+        "sha256": "f9bcb9c465c737bb01a37cfce304211698e993cdd417f9da3c29bc0a76868a99",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 2151,
+          "native_tick": 0,
+          "render_serial": 2061,
+          "uploaded_revision": 2151,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-tree-sanctuary.png",
+        "sha256": "d4e8866d8580676421cd869d851aa777e0b12ea3f079354674debedbd3c28221",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 6248,
+          "native_tick": 4097,
+          "render_serial": 5968,
+          "uploaded_revision": 6248,
+          "uploaded_world_generation": 6,
+          "world_generation": 6
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 143.449915,
+        "frame_ms_max": 444.321,
+        "frame_ms_p50": 130.536,
+        "frame_ms_p95": 202.906,
+        "frames": 1040,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 4096,
+        "semantic_ticks_per_second": 28.5535198818347,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 600
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-overgrown-cloister",
+      "batch": "principal",
+      "native_extent": [
+        2048,
+        1024
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2051,
+      "captured_native_tick": 2052,
+      "seed_edits": 60,
+      "botanical_cells_before": 60,
+      "botanical_cells_after": 113656,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-overgrown-cloister-before.png",
+        "sha256": "3175df6ff9933ae56fc107c88705b789109fbc6a7bf70c9977db595ebcdddc41",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 6249,
+          "native_tick": 0,
+          "render_serial": 5969,
+          "uploaded_revision": 6249,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-overgrown-cloister.png",
+        "sha256": "acb0957ff8965e015b61d399006fb60dce94f5f41b10f92ac656ad953dff854e",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 8246,
+          "native_tick": 2052,
+          "render_serial": 7934,
+          "uploaded_revision": 8246,
+          "uploaded_world_generation": 7,
+          "world_generation": 7
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 170.844473,
+        "frame_ms_max": 526.221,
+        "frame_ms_p50": 150.992,
+        "frame_ms_p95": 239.988,
+        "frames": 1055,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2051,
+        "semantic_ticks_per_second": 12.0050708342201,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    },
+    {
+      "id": "megaflora002-recovery-nursery",
+      "batch": "principal",
+      "native_extent": [
+        1024,
+        512
+      ],
+      "target_ticks": 2048,
+      "observed_play_ticks": 2049,
+      "captured_native_tick": 2050,
+      "seed_edits": 9,
+      "botanical_cells_before": 9,
+      "botanical_cells_after": 25915,
+      "before_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-recovery-nursery-before.png",
+        "sha256": "b93a3914082d95a5fa1882f42b85dc9cedab9dceb9aa724f1f9300a181e4c455",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 8247,
+          "native_tick": 0,
+          "render_serial": 7935,
+          "uploaded_revision": 8247,
+          "uploaded_world_generation": 8,
+          "world_generation": 8
+        }
+      },
+      "after_frame": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-recovery-nursery.png",
+        "sha256": "1eb994ea23337bb632bc1cae308d31f31fe9f8e4a49615a1dc85f69f475845c6",
+        "pixels": [
+          1600,
+          900
+        ],
+        "publication_witness": {
+          "native_revision": 10297,
+          "native_tick": 2050,
+          "render_serial": 9698,
+          "uploaded_revision": 10297,
+          "uploaded_world_generation": 8,
+          "world_generation": 8
+        }
+      },
+      "play_observation": {
+        "completed_window": true,
+        "elapsed_seconds": 46.534867,
+        "frame_ms_max": 353.609,
+        "frame_ms_p50": 94.005,
+        "frame_ms_p95": 143.773,
+        "frames": 462,
+        "physical_owner_acceptance": false,
+        "semantic_ticks": 2049,
+        "semantic_ticks_per_second": 44.0315000792846,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 480
+      },
+      "raw_fixture_scope_label": "ordinary Workbench Play; hosted observation"
+    }
+  ],
+  "retained_timeout_attempts": [
+    {
+      "scene": "megaflora002-redwood-forest",
+      "readback": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/application-readback.json",
+        "sha256": "a5d511dbdc53729653b7475fa02dc356d1e07f2a0a1d2dfb84dc433dbf79152d"
+      },
+      "application_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/application.log",
+        "sha256": "ae9817bbfa433602abaa522ab2cefaa49005bac56df39cf90131ccae46c79a3e"
+      },
+      "checks_before_failure": 444,
+      "failures": [
+        "ordinary Play evolves 4096 native ticks: megaflora002-redwood-forest",
+        "all selected landscapes exercised through actual native Workbench",
+        "real before/after graphical frames retained for each selected landscape"
+      ],
+      "play_observation": {
+        "completed_window": false,
+        "elapsed_seconds": 240.288768,
+        "frame_ms_max": 1039.381,
+        "frame_ms_p50": 363.502,
+        "frame_ms_p95": 691.446,
+        "frames": 605,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-redwood-forest",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 2758,
+        "semantic_ticks_per_second": 11.4778565097142,
+        "target_semantic_ticks": 4096,
+        "timeout_seconds": 240
+      },
+      "retained_before_frames": [
+        {
+          "path": "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/megaflora002-redwood-forest-before.png",
+          "sha256": "0693ec83ddf2a0cbacc88b8e9175be769474cb6ebdd000809bccf22f424bc07f",
+          "pixels": [
+            1600,
+            900
+          ],
+          "publication_witness": {
+            "native_revision": 100,
+            "native_tick": 0,
+            "render_serial": 10,
+            "uploaded_revision": 100,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          }
+        }
+      ],
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "X11",
+        "expected_native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "godot": "4.7.2-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "ba40ae20010f3a494ac0d8a0728d587ce991ea3fed607729f8b86ed6cd298a22",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "e5f31b97706bad616c85ac9f852c35a4c1605525903fdc72978c018350199795",
+        "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "os": "Linux",
+        "selected_scenes": "megaflora002-redwood-forest,megaflora002-temperate-woodland,megaflora002-tropical-megaforest",
+        "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+        "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+        "source_sha": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+        "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+      },
+      "successor_timeout_seconds": 600,
+      "tick_target_unchanged": true,
+      "runtime_unchanged": true,
+      "provider_inputs_unchanged": true
+    },
+    {
+      "scene": "megaflora002-megatransect",
+      "readback": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/failed-short-window/megaflora-app-readback.json",
+        "sha256": "989269999704d6c77b3b0c70a9ba66a16527f8eaebca0f4ff15cd02fdeaa8776"
+      },
+      "application_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/failed-short-window/application.log",
+        "sha256": "5c034bcb578d50ac2f82b242cbb6e15fb61346c9c4a0fc061e91a922f519b6a5"
+      },
+      "checks_before_failure": 560,
+      "failures": [
+        "ordinary Play evolves 2048 native ticks: megaflora002-megatransect",
+        "all selected landscapes exercised through actual native Workbench",
+        "real before/after graphical frames retained for each selected landscape"
+      ],
+      "play_observation": {
+        "completed_window": false,
+        "elapsed_seconds": 240.386586,
+        "frame_ms_max": 583.802,
+        "frame_ms_p50": 353.991,
+        "frame_ms_p95": 470.75,
+        "frames": 670,
+        "physical_owner_acceptance": false,
+        "scene": "megaflora002-megatransect",
+        "scope": "ordinary Workbench Play; hosted observation",
+        "semantic_ticks": 836,
+        "semantic_ticks_per_second": 3.4777314903919,
+        "target_semantic_ticks": 2048,
+        "timeout_seconds": 240
+      },
+      "retained_before_frames": [
+        {
+          "path": "docs/operations/megaflora/images/megaflora002-principal/workbench/failed-short-window/megaflora002-megatransect-before.png",
+          "sha256": "eba5c441045ed67a508ab81217764901960d9537b13f8be7f7c10392b7de059e",
+          "pixels": [
+            1600,
+            900
+          ],
+          "publication_witness": {
+            "native_revision": 100,
+            "native_tick": 0,
+            "render_serial": 10,
+            "uploaded_revision": 100,
+            "uploaded_world_generation": 5,
+            "world_generation": 5
+          }
+        }
+      ],
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "X11",
+        "expected_native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "godot": "4.7.2-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "ba40ae20010f3a494ac0d8a0728d587ce991ea3fed607729f8b86ed6cd298a22",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "e5f31b97706bad616c85ac9f852c35a4c1605525903fdc72978c018350199795",
+        "megaflora_help.gd": "118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+        "os": "Linux",
+        "selected_scenes": "megaflora002-megatransect,megaflora002-tree-sanctuary,megaflora002-overgrown-cloister,megaflora002-recovery-nursery",
+        "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+        "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+        "source_sha": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+        "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+      },
+      "successor_timeout_seconds": 1200,
+      "tick_target_unchanged": true,
+      "runtime_unchanged": true,
+      "provider_inputs_unchanged": true
+    }
+  ],
+  "native_context_scope": "Separately authored native replays at later tick windows, not continuation of the application frames. Concurrent timings do not establish performance acceptance.",
+  "native_activity_summary": {
+    "active_at_final_tick": 4,
+    "quiet_entire_final_quarter": 6,
+    "quiet_final_tick_only": 3
+  },
+  "native_context": [
+    {
+      "id": "megaflora002-redwood-forest",
+      "ticks": 32768,
+      "botanical_cells": 356869,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 767926,
+      "observed_activity": "quiet_final_tick_only",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/native-census.txt",
+        "sha256": "87f82d378cacd7ff464f94e01d55690cf18da81c0de572dde51fa9d7c56f0459"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/landscape-provenance.json",
+        "sha256": "839f7c37d6c8968a266f6a1636f30e8e585b74bfb85db6f00089d5f830e5e63a"
+      }
+    },
+    {
+      "id": "megaflora002-tree-sanctuary",
+      "ticks": 32768,
+      "botanical_cells": 121750,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 21117227,
+      "observed_activity": "quiet_final_tick_only",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/native-census.txt",
+        "sha256": "ba0c9aab88140b7df18a774dc8e7663c656df625a3a0cbf0a79e33e613bf4086"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/landscape-provenance.json",
+        "sha256": "839f7c37d6c8968a266f6a1636f30e8e585b74bfb85db6f00089d5f830e5e63a"
+      }
+    },
+    {
+      "id": "megaflora002-temperate-woodland",
+      "ticks": 16384,
+      "botanical_cells": 105624,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 0,
+      "observed_activity": "quiet_entire_final_quarter",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/native-census.txt",
+        "sha256": "b99993c6f6f31f1abab0f8c00ece9e5fa34d2d636817855a60fba6385abca7cf"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/landscape-provenance.json",
+        "sha256": "839f7c37d6c8968a266f6a1636f30e8e585b74bfb85db6f00089d5f830e5e63a"
+      }
+    },
+    {
+      "id": "megaflora002-tropical-megaforest",
+      "ticks": 16384,
+      "botanical_cells": 238129,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 104511136,
+      "observed_activity": "quiet_final_tick_only",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/native-census.txt",
+        "sha256": "fd73fe64bb7d595522d46f51606e86d9005714ab1d2d7515c368ad9a576820f3"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-woody/landscapes/landscape-provenance.json",
+        "sha256": "839f7c37d6c8968a266f6a1636f30e8e585b74bfb85db6f00089d5f830e5e63a"
+      }
+    },
+    {
+      "id": "megaflora002-fungal-undercity",
+      "ticks": 8192,
+      "botanical_cells": 166479,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 0,
+      "observed_activity": "quiet_entire_final_quarter",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 1,
+      "observed_workers": 1,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native.txt",
+        "sha256": "3af3dce04ec59be73f257672273c7baa54d877d6899df2a730d8bbf401a51164"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/landscapes/landscape-provenance.json",
+        "sha256": "817c26d8711dc110df6ee2c479ea52cb1450c18444c352e99d35fbbc9cd480d6"
+      }
+    },
+    {
+      "id": "megaflora002-alien-biosphere",
+      "ticks": 8192,
+      "botanical_cells": 111013,
+      "water_quantity_at_every_capture": 1976250,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 0,
+      "observed_activity": "quiet_entire_final_quarter",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 1,
+      "observed_workers": 1,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native.txt",
+        "sha256": "06dfea64bffbe9acad2bb50ed2d378c7dfcc74923702eb78b2c0e5c8df5ca72b"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/landscapes/landscape-provenance.json",
+        "sha256": "817c26d8711dc110df6ee2c479ea52cb1450c18444c352e99d35fbbc9cd480d6"
+      }
+    },
+    {
+      "id": "megaflora002-lantern-grotto",
+      "ticks": 8192,
+      "botanical_cells": 128285,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 0,
+      "observed_activity": "quiet_entire_final_quarter",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 1,
+      "observed_workers": 1,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native.txt",
+        "sha256": "2f40b466ed0d5363a63da5c82ba0fedbd423e051701864d19bbbcdaa90d2ce3d"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-fungal/landscapes/landscape-provenance.json",
+        "sha256": "817c26d8711dc110df6ee2c479ea52cb1450c18444c352e99d35fbbc9cd480d6"
+      }
+    },
+    {
+      "id": "megaflora002-prehistoric-understory",
+      "ticks": 16384,
+      "botanical_cells": 119403,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 37002,
+      "last_active_blocks": 86,
+      "final_quarter_visited_cells": 150335541,
+      "observed_activity": "active_at_final_tick",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/understory/native-capture.txt",
+        "sha256": "54fb144c28a7d7ab3b8321a275ef7f39b97b33e32a1066bbfad3b647ade6ef84"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/ledger.json",
+        "sha256": "3959b8a9b429c35dc55ad0fc353bdf06e83d9500a175bd7a84e5382eef0137a2"
+      }
+    },
+    {
+      "id": "megaflora002-overgrown-cloister",
+      "ticks": 8192,
+      "botanical_cells": 113656,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 0,
+      "observed_activity": "quiet_entire_final_quarter",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/cloister/native-capture.txt",
+        "sha256": "caef22c11a450d506055bea6735b951efae2a13e721fb2db2a1bf9cabc98ab06"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/ledger.json",
+        "sha256": "3959b8a9b429c35dc55ad0fc353bdf06e83d9500a175bd7a84e5382eef0137a2"
+      }
+    },
+    {
+      "id": "megaflora002-wetland-mosaic",
+      "ticks": 8192,
+      "botanical_cells": 67370,
+      "water_quantity_at_every_capture": 10745190,
+      "last_visited_cells": 0,
+      "last_active_blocks": 0,
+      "final_quarter_visited_cells": 0,
+      "observed_activity": "quiet_entire_final_quarter",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/wetland/native-capture.txt",
+        "sha256": "3a4e4c0bd8dabc33f2a5315464ff7c9f4e0f3713ec68af8e18a29b1c30793e8a"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/ledger.json",
+        "sha256": "3959b8a9b429c35dc55ad0fc353bdf06e83d9500a175bd7a84e5382eef0137a2"
+      }
+    },
+    {
+      "id": "megaflora002-shoreline-kelp",
+      "ticks": 8192,
+      "botanical_cells": 26480,
+      "water_quantity_at_every_capture": 45424680,
+      "last_visited_cells": 52341,
+      "last_active_blocks": 63,
+      "final_quarter_visited_cells": 113409722,
+      "observed_activity": "active_at_final_tick",
+      "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/shoreline/native-capture.txt",
+        "sha256": "f7de018d1ea6fbad103afe2e1f3c069aca1a4e6b35bd6d2a39fcb81f7fec2579"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-colonies/habitats/ledger.json",
+        "sha256": "3959b8a9b429c35dc55ad0fc353bdf06e83d9500a175bd7a84e5382eef0137a2"
+      }
+    },
+    {
+      "id": "megaflora002-megatransect",
+      "ticks": 16384,
+      "botanical_cells": 354445,
+      "water_quantity_at_every_capture": 19702320,
+      "last_visited_cells": 68207,
+      "last_active_blocks": 178,
+      "final_quarter_visited_cells": 275697653,
+      "observed_activity": "active_at_final_tick",
+      "source_input_key": "3ca366b121201a5f06244436c5ed3f6c116b40f6b1dac9e87041b28d0476c1df",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/megatransect/native-capture.txt",
+        "sha256": "0cae6c7b1d5c703cb62d89d74a104713c8fd7b649c1bff096902449eed7b5d1c"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/ledger.json",
+        "sha256": "e09254954406b1d252503e711712e7c1be0b1242ae0ca84e43cc35e80fe69c4b"
+      }
+    },
+    {
+      "id": "megaflora002-recovery-nursery",
+      "ticks": 8192,
+      "botanical_cells": 50250,
+      "water_quantity_at_every_capture": 0,
+      "last_visited_cells": 34292,
+      "last_active_blocks": 55,
+      "final_quarter_visited_cells": 76073282,
+      "observed_activity": "active_at_final_tick",
+      "source_input_key": "3ca366b121201a5f06244436c5ed3f6c116b40f6b1dac9e87041b28d0476c1df",
+      "configured_workers": 4,
+      "observed_workers": 4,
+      "native_log": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/recovery/native-capture.txt",
+        "sha256": "e4efad5ea04418afe12e113d3df027cdbea7461f47ae2673bd6cf7264cef62b8"
+      },
+      "authority": {
+        "path": "docs/operations/megaflora/images/megaflora002-principal/ledger.json",
+        "sha256": "e09254954406b1d252503e711712e7c1be0b1242ae0ca84e43cc35e80fe69c4b"
+      }
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "checks_by_category": {
+      "batch_completion": 4,
+      "census": 52,
+      "environment": 10,
+      "file_exists": 180,
+      "log_readback": 6,
+      "native_context": 55,
+      "original_frame": 28,
+      "provider_identity": 4,
+      "publication": 95,
+      "receipt_hash": 90,
+      "runtime_identity": 6,
+      "scene_coverage": 9,
+      "scene_extent": 13,
+      "scene_route": 13,
+      "scene_ticks": 52,
+      "scope": 4,
+      "timeout_history": 12
+    },
+    "unique_referenced_files": 82,
+    "all_original_frame_hashes_and_sizes_verified": true,
+    "all_completed_and_failed_readbacks_match_application_logs": true
+  },
+  "referenced_files": {
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/cloister/native-capture.txt": {
+      "sha256": "caef22c11a450d506055bea6735b951efae2a13e721fb2db2a1bf9cabc98ab06",
+      "bytes": 6405
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/ledger.json": {
+      "sha256": "3959b8a9b429c35dc55ad0fc353bdf06e83d9500a175bd7a84e5382eef0137a2",
+      "bytes": 84489
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/shoreline/native-capture.txt": {
+      "sha256": "f7de018d1ea6fbad103afe2e1f3c069aca1a4e6b35bd6d2a39fcb81f7fec2579",
+      "bytes": 5211
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/source-inputs.json": {
+      "sha256": "590e3c6dead26358c89c5134b878ef6068171ce4283000ebb6934d7396bd0853",
+      "bytes": 12120
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/understory/native-capture.txt": {
+      "sha256": "54fb144c28a7d7ab3b8321a275ef7f39b97b33e32a1066bbfad3b647ade6ef84",
+      "bytes": 6863
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/habitats/wetland/native-capture.txt": {
+      "sha256": "3a4e4c0bd8dabc33f2a5315464ff7c9f4e0f3713ec68af8e18a29b1c30793e8a",
+      "bytes": 7289
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/app.log": {
+      "sha256": "119ccd7a23ba735aab02bf44501ed028832ec06d85af9386c78b03dea9032749",
+      "bytes": 59644
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/development-runtime.json": {
+      "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca",
+      "bytes": 15734
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/display/display.txt": {
+      "sha256": "65e8b0beeffdc57c1deffbae02b1e5ba03266972da63d2b3837d2e396432c6eb",
+      "bytes": 26140
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/display/xorg-server.log": {
+      "sha256": "17b7ce0110ddf93db71de89f149c91160a462c5327d79d6415f8cc9d72ce486a",
+      "bytes": 63410
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/display/xorg.log": {
+      "sha256": "2412c9294ea31f66601d16083fdf777d02df219f1067fe2edaa38556b322e288",
+      "bytes": 2072
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/execution.json": {
+      "sha256": "7ac107de556ec36f976a4ae26e393e376ddbd1fc466d83407489e604afd6bce6",
+      "bytes": 110671
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora-app-readback.json": {
+      "sha256": "1d3a9c654d887c4646ed86c9beb5b7f450cc569aa226da5b2217449025e7762f",
+      "bytes": 21533
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-prehistoric-understory-before.png": {
+      "sha256": "507341dff5a171f3175ca3ad343c9a490a1071a36dc41f2a885bc020886c3d60",
+      "bytes": 436490
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-prehistoric-understory.png": {
+      "sha256": "4fd421f9697656a2d5bb6b1bf7229495cc0d0a8574b4cee395c4d09d23b3cf29",
+      "bytes": 515192
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-shoreline-kelp-before.png": {
+      "sha256": "7281fee1c9c89446f5f9d44ee1e0df4f8f683e89df4a5f8a06600ddd14f09fd3",
+      "bytes": 455460
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-shoreline-kelp.png": {
+      "sha256": "bd39074d00ba205fec4098e9240d0820f74ef2998e5c7285bf76f4bfc9b423c3",
+      "bytes": 487170
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-wetland-mosaic-before.png": {
+      "sha256": "c7cfa6ec8f28bd91293de5e4890e4297dfca1d5ce184d39b585c77b4e41b29dd",
+      "bytes": 588866
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/frames/megaflora002-wetland-mosaic.png": {
+      "sha256": "c2788bd744cc2c31792a6182b41c6f1ba465c8ded852e91c53cc865024292951",
+      "bytes": 667888
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/overview.png": {
+      "sha256": "1c5f57ea224a2e32b3f30f1530657f5f87679be974559378e0a90d20d95f621b",
+      "bytes": 598227
+    },
+    "docs/operations/megaflora/images/megaflora002-colonies/workbench/retention.json": {
+      "sha256": "b92ad24fbba6a5f44e4cf03d63feb1ee494ea9e755e4bc8429f0bb466e306198",
+      "bytes": 4569
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/application-log.txt": {
+      "sha256": "49899ca923c2f3babda1604724fac99c0533a86503dcedaa37e7b5ef2313452e",
+      "bytes": 58379
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/application-provenance.json": {
+      "sha256": "b909c4456701c566184a10ff9a92cbff39926f01ba43887e909084ad58638497",
+      "bytes": 4183
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/development-runtime.json": {
+      "sha256": "8caf560174ac41b04459289d0b19026032277f0ba3899fb9d2a3f282e439b00f",
+      "bytes": 557
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/fungal-workbench-comparison.png": {
+      "sha256": "2292c594e3d04320ec1d91a3b250184e09bb0dbe004ed820076db5774d62a017",
+      "bytes": 2254920
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora-app-readback.json": {
+      "sha256": "a9c54f57f012a04c56e777bfaf6bd2249d3b24127e6fb42ec631e667503f9297",
+      "bytes": 21535
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-alien-biosphere-before.png": {
+      "sha256": "81b63727470346a546c85f282ce13fb5ec7ed78a32b75c827d87ef09fca7c334",
+      "bytes": 505701
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-alien-biosphere.png": {
+      "sha256": "f6db8356aa14b0be5922c174f028cfb01c6e3c31cb99615f949b287821b94566",
+      "bytes": 668347
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-fungal-undercity-before.png": {
+      "sha256": "e41af14e466dcf9717e084c5d76e081bd0b89cf1460765264aa3dd1e998767e3",
+      "bytes": 629206
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-fungal-undercity.png": {
+      "sha256": "739b4fdd4f044cdca9865863792d83becb7ebac0eaef8d8c7ebd6df9521d1e7c",
+      "bytes": 790705
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-lantern-grotto-before.png": {
+      "sha256": "621ae4f1a05469fe037c22f7b17f312f7e6735a7c19971af6773c14f6f3f1e39",
+      "bytes": 325602
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/application/megaflora002-lantern-grotto.png": {
+      "sha256": "cf26b52626d0aa7fa5bc39ceb3b6405b37ae19a4b6db2b2a7419a16f1277bedc",
+      "bytes": 504242
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/alien-biosphere/native.txt": {
+      "sha256": "06dfea64bffbe9acad2bb50ed2d378c7dfcc74923702eb78b2c0e5c8df5ca72b",
+      "bytes": 8187
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/fungal-undercity/native.txt": {
+      "sha256": "3af3dce04ec59be73f257672273c7baa54d877d6899df2a730d8bbf401a51164",
+      "bytes": 6085
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/landscape-provenance.json": {
+      "sha256": "817c26d8711dc110df6ee2c479ea52cb1450c18444c352e99d35fbbc9cd480d6",
+      "bytes": 82378
+    },
+    "docs/operations/megaflora/images/megaflora002-fungal/landscapes/lantern-grotto/native.txt": {
+      "sha256": "2f40b466ed0d5363a63da5c82ba0fedbd423e051701864d19bbbcdaa90d2ce3d",
+      "bytes": 6676
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/ledger.json": {
+      "sha256": "e09254954406b1d252503e711712e7c1be0b1242ae0ca84e43cc35e80fe69c4b",
+      "bytes": 94523
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/megatransect/native-capture.txt": {
+      "sha256": "0cae6c7b1d5c703cb62d89d74a104713c8fd7b649c1bff096902449eed7b5d1c",
+      "bytes": 22123
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/recovery/native-capture.txt": {
+      "sha256": "e4efad5ea04418afe12e113d3df027cdbea7461f47ae2673bd6cf7264cef62b8",
+      "bytes": 7864
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/source-inputs.json": {
+      "sha256": "b9e95647233cf002dd1825f1af9cd0e9fa75231ad1ca3fd814b491d17e802288",
+      "bytes": 12120
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/application.log": {
+      "sha256": "efcc55a2b57b6a17707deb8dbb5361b07f0e070d221117899fcb7d5505924095",
+      "bytes": 69542
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/development-runtime.json": {
+      "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca",
+      "bytes": 15734
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/failed-short-window/application.log": {
+      "sha256": "5c034bcb578d50ac2f82b242cbb6e15fb61346c9c4a0fc061e91a922f519b6a5",
+      "bytes": 39511
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/failed-short-window/megaflora-app-readback.json": {
+      "sha256": "989269999704d6c77b3b0c70a9ba66a16527f8eaebca0f4ff15cd02fdeaa8776",
+      "bytes": 6965
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/failed-short-window/megaflora002-megatransect-before.png": {
+      "sha256": "eba5c441045ed67a508ab81217764901960d9537b13f8be7f7c10392b7de059e",
+      "bytes": 201591
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora-app-readback.json": {
+      "sha256": "08db5a8ed19385cf41384c28316a5101dd3977136c6eb8a22a4ae59756b8f246",
+      "bytes": 26878
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-megatransect-before.png": {
+      "sha256": "79a9d9ccce2abc1a7b5b5d83a773ce282e42f00d08dff0ced1c877fe635ddbf9",
+      "bytes": 201576
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-megatransect.png": {
+      "sha256": "db9709180b578a182fb7f9ea1be00f427357f212f7eb096767e72bf500336c85",
+      "bytes": 232059
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-overgrown-cloister-before.png": {
+      "sha256": "3175df6ff9933ae56fc107c88705b789109fbc6a7bf70c9977db595ebcdddc41",
+      "bytes": 433553
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-overgrown-cloister.png": {
+      "sha256": "acb0957ff8965e015b61d399006fb60dce94f5f41b10f92ac656ad953dff854e",
+      "bytes": 579179
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-recovery-nursery-before.png": {
+      "sha256": "b93a3914082d95a5fa1882f42b85dc9cedab9dceb9aa724f1f9300a181e4c455",
+      "bytes": 444947
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-recovery-nursery.png": {
+      "sha256": "1eb994ea23337bb632bc1cae308d31f31fe9f8e4a49615a1dc85f69f475845c6",
+      "bytes": 503043
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-tree-sanctuary-before.png": {
+      "sha256": "f9bcb9c465c737bb01a37cfce304211698e993cdd417f9da3c29bc0a76868a99",
+      "bytes": 234196
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/megaflora002-tree-sanctuary.png": {
+      "sha256": "d4e8866d8580676421cd869d851aa777e0b12ea3f079354674debedbd3c28221",
+      "bytes": 286747
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/principal-workbench-contact.png": {
+      "sha256": "f2e57a4d81b4051da677b33018a72d2fd249cf9d5d3f31e671153394a4fb2ebf",
+      "bytes": 523258
+    },
+    "docs/operations/megaflora/images/megaflora002-principal/workbench/provenance.json": {
+      "sha256": "00764bfe298b2955c8975327062d20f68ae3ac7737d38839ccbde7a6a03e83eb",
+      "bytes": 10696
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/application-readback.json": {
+      "sha256": "6ba1e9fb174d531ea4897744cff6c1bad8416826a0cfb5df7d2eddf4246d2eec",
+      "bytes": 21517
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/application.log": {
+      "sha256": "7b788ddbb7fb56a6d6334f67e6dea4730205231faedec5c3620467c450fc46ff",
+      "bytes": 51296
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/development-runtime.json": {
+      "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca",
+      "bytes": 15734
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/invocation.json": {
+      "sha256": "b306d5169f7fef6409987b628e099d96b3a8bc8b9624093fdf051ce74e39b4c6",
+      "bytes": 1733
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-redwood-forest-before.png": {
+      "sha256": "0693ec83ddf2a0cbacc88b8e9175be769474cb6ebdd000809bccf22f424bc07f",
+      "bytes": 345871
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-redwood-forest.png": {
+      "sha256": "33c9fe3547b010e2476aa905ab2b4b0d29973c4ac973dc9acb40ef532e3d72bc",
+      "bytes": 476127
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-temperate-woodland-before.png": {
+      "sha256": "f158a83426781e49d92544ae5cf34b021d24726e2f158971ac58b52d3fe06337",
+      "bytes": 318529
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-temperate-woodland.png": {
+      "sha256": "9d67dda81af0256b2182b870094419bf4e608d56cfa4f939ad36b53b3dff172b",
+      "bytes": 388649
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-tropical-megaforest-before.png": {
+      "sha256": "88424a18d9fca40ffb8ec9d369ecd0d06879c554871853794df4e23643517656",
+      "bytes": 532100
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/megaflora002-tropical-megaforest.png": {
+      "sha256": "d5a64fc7380281784c7c854447b84306639fa4d3ec3542b4419d8dc9b885d6b5",
+      "bytes": 722442
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/provenance.json": {
+      "sha256": "728298d0b8af6cf2a1045ad28bfb92da09699f4a755ae4ffd6026e6332ae827b",
+      "bytes": 22900
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/application-readback.json": {
+      "sha256": "a5d511dbdc53729653b7475fa02dc356d1e07f2a0a1d2dfb84dc433dbf79152d",
+      "bytes": 6956
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/application.log": {
+      "sha256": "ae9817bbfa433602abaa522ab2cefaa49005bac56df39cf90131ccae46c79a3e",
+      "bytes": 32447
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/development-runtime.json": {
+      "sha256": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca",
+      "bytes": 15734
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/invocation.json": {
+      "sha256": "fad4419670cab11a4d89ce6ead02cb9d4689ae7c4fc5df50982679b089563f70",
+      "bytes": 1640
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/retained-240s-timeout/megaflora002-redwood-forest-before.png": {
+      "sha256": "0693ec83ddf2a0cbacc88b8e9175be769474cb6ebdd000809bccf22f424bc07f",
+      "bytes": 345871
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/application/woody-workbench-contact.png": {
+      "sha256": "13ce7a0a4b477249bd103ac89affa978f9e93fb180218f16fcbf17bf4b630682",
+      "bytes": 561081
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/landscape-provenance.json": {
+      "sha256": "839f7c37d6c8968a266f6a1636f30e8e585b74bfb85db6f00089d5f830e5e63a",
+      "bytes": 142793
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/native-census.txt": {
+      "sha256": "87f82d378cacd7ff464f94e01d55690cf18da81c0de572dde51fa9d7c56f0459",
+      "bytes": 8974
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/redwood-forest/source-inputs.json": {
+      "sha256": "7efde4b08380f0c7bfd74d67447ef617468e1306ff744db53e55fe7b94afbb33",
+      "bytes": 12222
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/native-census.txt": {
+      "sha256": "b99993c6f6f31f1abab0f8c00ece9e5fa34d2d636817855a60fba6385abca7cf",
+      "bytes": 8832
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/temperate-woodland/source-inputs.json": {
+      "sha256": "7efde4b08380f0c7bfd74d67447ef617468e1306ff744db53e55fe7b94afbb33",
+      "bytes": 12222
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/native-census.txt": {
+      "sha256": "ba0c9aab88140b7df18a774dc8e7663c656df625a3a0cbf0a79e33e613bf4086",
+      "bytes": 8838
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/source-inputs.json": {
+      "sha256": "7efde4b08380f0c7bfd74d67447ef617468e1306ff744db53e55fe7b94afbb33",
+      "bytes": 12222
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/native-census.txt": {
+      "sha256": "fd73fe64bb7d595522d46f51606e86d9005714ab1d2d7515c368ad9a576820f3",
+      "bytes": 10109
+    },
+    "docs/operations/megaflora/images/megaflora002-woody/landscapes/tropical-megaforest/source-inputs.json": {
+      "sha256": "7efde4b08380f0c7bfd74d67447ef617468e1306ff744db53e55fe7b94afbb33",
+      "bytes": 12222
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "archive_format_correction": {
+    "actual_format_preflight": {
+      "actual_producer_preflight_before_expensive_arms": true,
+      "duplicate_basename_objects": 2,
+      "local_actual_producer": "GNU compiler and archiver",
+      "objects": 3,
+      "original_timed_commands": 5,
+      "pinned_windows_llvm_actual_preflight": "NOT RUN by this independent source review",
+      "substituted_duplicate_content_rejected": true
+    },
+    "archive_preservation_review": {
+      "failed_or_incomplete_experiment_remains_unqualified": true,
+      "inventory_refusal_keeps_original_payload_and_command_result": true,
+      "original_completed_arm_written_before_inventory": true,
+      "retained_archive_hash_checked_before_parsing": true,
+      "unverified_preservation_receipt_written_before_parsing": true
+    },
+    "corrected_witness_output_sha256": "676c41730bd8d3ee207da590e9feefe10202110c591cc600ffaeab351a0dc822",
+    "disposition": "SAFETY GO for centrally coordinated fresh Windows experiment; Windows performance remains unestablished",
+    "exact_original_synthetic_witness_replay": {
+      "all_expected_member_bytes_and_multiplicity_match": true,
+      "fixture_scope": "synthetic ordinary ar members with COFF NUL-terminated long-name table; not an actual compiler-produced archive",
+      "members": [
+        {
+          "bytes": 20,
+          "name": "duplicate_long_object_filename.windows.template_debug.x86_64.o",
+          "sha256": "de598012a087ffc1df7c8284b721e5dbac5272ab6a52a838712c6e165a2e4a61"
+        },
+        {
+          "bytes": 31,
+          "name": "duplicate_long_object_filename.windows.template_debug.x86_64.o",
+          "sha256": "3dc4879b5d1ae837ef94e57cd39aaca547eefc5faa666145f066827a53b95662"
+        }
+      ],
+      "original_fixture_sha256": "72bf7cbbb6aff4de68936a411e3717c6fd06f3e1bedd31f8c88ffd58c9735a88",
+      "source": "f988af4e6a8d0b06a71caeb1eb4e084e65ce9826"
+    },
+    "limitations": [
+      "The original Windows library was missing and cannot be reconstructed by a parser repair.",
+      "The independently replayed COFF-table fixture is synthetic.",
+      "Local real-producer controls used GNU; actual pinned Windows LLVM preflight remains a hosted obligation.",
+      "The original Linux hosted population is re-adjudicated with its original eec544ddd reducer because corrected records additionally require retained_archive_size."
+    ],
+    "original_witness_output_sha256": "06a10e0a4e0f97bc1c1d795571df3894534d5f4c6bdec0db7aa62bb570552c05",
+    "qualification": {
+      "errors": 0,
+      "failures": 0,
+      "output_sha256": "6ade162bc31a085e3d83b6f9d655b6cc81805856fea3a41bd4e43852d0fbc190",
+      "seconds": 0.306,
+      "tests_run": 27
+    },
+    "review_date": "2026-12-03",
+    "snapshot": {
+      "commit": "f988af4e6a8d0b06a71caeb1eb4e084e65ce9826",
+      "files": {
+        ".github/workflows/ci-renaissance-godot-cpp-proof.yml": "6144bcb3858d0eb89511e3754d01d30e39bad4ea4352d4d12469bbc880e9ab71",
+        ".github/workflows/ci-renaissance-windows-godot-cpp-proof.yml": "183e697ab0477de4ba09d021a9eb1762a187ec19223579bead1a16241184652f",
+        "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "tools/build_pinned_godot_cpp.sh": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+        "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+        "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+        "tools/ci/godot_cpp_compile_pair.py": "42c46f8c122b8a5ea3af36713446fda8a797b8b56d1094699b9fb0eeb0e55f1e",
+        "tools/ci/godot_timeout_diagnostics.py": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+        "tools/ci/native_compile_pair.py": "f1c5ea86442ec4b7fc6f839859d636870e18635cff1453c8856bec96541f6891",
+        "tools/ci/run_timed_command.py": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+        "tools/ci/test_godot_cpp_compile_pair.py": "dd839ff067a861d66827f90176a2caa1f7fef368edad0b2859a6029cf4baaa8f",
+        "tools/ci/test_native_compile_pair.py": "183f2f60d0f533588897ebadd9823459f0a2aee2c6806251e5ad9a2bfd426182",
+        "tools/requirements-build.txt": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+        "tools/toolchains/g++": "6f0fe037fbff10470be5f6861f5a1e06b9e37ea4638839ed9bc326c440ef4bd2"
+      }
+    },
+    "source": "f988af4e6a8d0b06a71caeb1eb4e084e65ce9826",
+    "tree": "a04b70b1d0fe2b021ff8f56ea51e9e59d1e98508",
+    "workflow_review": {
+      "evidence_retention_days": 90,
+      "fail_fast": false,
+      "file": ".github/workflows/ci-renaissance-windows-godot-cpp-proof.yml",
+      "jobs_order": [
+        2,
+        4,
+        4,
+        2
+      ],
+      "literal_workers": 1,
+      "max_parallel": 1,
+      "ordinary_scons_setting_changed": false,
+      "read_only_contents": true,
+      "source_checkout_override": false,
+      "unrelated_cancellation": false
+    }
+  },
+  "archive_name_controls": {
+    "bsd_extended_name_payload_verified": true,
+    "real_gnu_long_member_verified": true,
+    "source": "eec544dddc808c8ce23287637fa9839ae69023e7"
+  },
+  "disposition": "SAFETY GO for coordinated experimental execution; PERFORMANCE HOLD until actual hosted results",
+  "hosted_builds_executed_by_reviewer": 0,
+  "initial_source": "3fb418da86d93071495a7bdf42e85bf3a86fa243",
+  "original_controls": [
+    {
+      "mutation": "missing registered source commit/tree in matching baseline and all arm receipt envelopes",
+      "result": {
+        "complete": true,
+        "failures": [],
+        "status": "passed"
+      }
+    },
+    {
+      "archive_members": [
+        "unit.o",
+        "unit.o"
+      ],
+      "archive_sha256": "b9efdbc42628d82cfb3b08dfc4588ad3ac1cf8b36bcc6049389096fba714b5d3",
+      "declared_objects": {
+        "0/unit.o": "89010130afc9f46ad16d0b53c04d51ae21092582128a508fc3c6f3952da69f1d",
+        "1/unit.o": "e98b5c4c3a9c23afca5c53db0c907a899806248df3c8ea16b18acea70dd2828d"
+      },
+      "inventory_refused": false,
+      "mutation": "archive contains the first object twice, omitting distinct second object with the same basename"
+    }
+  ],
+  "performance_claim": null,
+  "qualification": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "output_sha256": "137e6113f212b8401b027a0e07cb666d45515a88a85cddccafb9b0f3fe02339b",
+      "seconds": 0.098,
+      "source": "3fb418da86d93071495a7bdf42e85bf3a86fa243",
+      "tests_run": 19
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "output_sha256": "e6d2e3a83a6e1f8118090351abf52174ce171832f9e114aa6786f6c60b6a8b54",
+      "seconds": 0.098,
+      "source": "eec544dddc808c8ce23287637fa9839ae69023e7",
+      "tests_run": 23
+    }
+  ],
+  "repaired_source": "eec544dddc808c8ce23287637fa9839ae69023e7",
+  "repaired_witnesses": {
+    "duplicate_member_content_witness": {
+      "reason": "Archive membership does not exactly cover compiled object multiplicity",
+      "refused": true
+    },
+    "missing_source_witness": {
+      "complete": false,
+      "failures": [
+        "Invalid registered source/run/attempt envelope"
+      ],
+      "status": "failed"
+    },
+    "source_commit": "eec544dddc808c8ce23287637fa9839ae69023e7"
+  },
+  "review_date": "2026-12-02",
+  "schema": "ci-renaissance-godot-cpp-independent-review-v1",
+  "snapshot": {
+    "commit": "eec544dddc808c8ce23287637fa9839ae69023e7",
+    "files": {
+      ".github/workflows/ci-renaissance-godot-cpp-proof.yml": "6144bcb3858d0eb89511e3754d01d30e39bad4ea4352d4d12469bbc880e9ab71",
+      "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "tools/build_pinned_godot_cpp.sh": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+      "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+      "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+      "tools/ci/godot_cpp_compile_pair.py": "58fa7442b72ccdd6076c383b8a651b341434ce220683dcd234f9abee6990ffde",
+      "tools/ci/godot_timeout_diagnostics.py": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+      "tools/ci/native_compile_pair.py": "f1c5ea86442ec4b7fc6f839859d636870e18635cff1453c8856bec96541f6891",
+      "tools/ci/run_timed_command.py": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+      "tools/ci/test_godot_cpp_compile_pair.py": "9d9718991819154278a0a19188b2fbe60c13477848330bc3466fc6c4d5ec1333",
+      "tools/ci/test_native_compile_pair.py": "183f2f60d0f533588897ebadd9823459f0a2aee2c6806251e5ad9a2bfd426182",
+      "tools/requirements-build.txt": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+      "tools/toolchains/g++": "6f0fe037fbff10470be5f6861f5a1e06b9e37ea4638839ed9bc326c440ef4bd2"
+    }
+  }
+}

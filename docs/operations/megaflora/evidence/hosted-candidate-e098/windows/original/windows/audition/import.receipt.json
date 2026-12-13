@@ -1,0 +1,18 @@
+{
+  "command": [
+    "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "D:\\a\\cybersand\\cybersand\\godot",
+    "--headless",
+    "--editor",
+    "--quit"
+  ],
+  "elapsed_seconds": 13.937999999999988,
+  "exit_code": 0,
+  "log_sha256": "3dadab692f15e6997e0915c2478016d56b9222f27251415adc7a327f1a73e6d5",
+  "process_id": 2984,
+  "status": "passed",
+  "timeout_seconds": 900
+}

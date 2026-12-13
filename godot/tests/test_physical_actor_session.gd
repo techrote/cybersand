@@ -175,6 +175,8 @@ func run() -> void:
 	session._effects.append({"actor_slot": 0})
 	session._effects.append({"actor_slot": 1})
 	var cancellation_count: int = cancellations.size()
+	var fault_tick: int = session.tick
+	var fault_physics_step: int = session.bridge.manual_step_count()
 	session.complete_step()
 	expect(session._commands[0].is_empty() and session._button_edges[0].is_empty(),
 		"quarantine retires previously accepted input")
@@ -183,6 +185,11 @@ func run() -> void:
 	var surviving_effects: Array = session.drain_effects()
 	expect(surviving_effects.size() == 1 and int(surviving_effects[0].actor_slot) == 1,
 		"fault retirement preserves another actor's pending effect")
+	expect(session.tick == fault_tick and session.bridge.manual_step_count() == fault_physics_step,
+		"quarantine without a new physical step never advances either clock")
+	session.complete_step()
+	expect(cancellations.size() == cancellation_count + 1 and session.tick == fault_tick,
+		"repeated completion refusal does not repeat quarantine or fabricate time")
 	expect(not session.observation(1).suspended and session.submit_local(1, {"move": Vector2.RIGHT}, &"policy"),
 		"another actor retains command authority after peer quarantine")
 	var old: Dictionary = Session.make_command(session.observation(0), 5, {"primary": true})

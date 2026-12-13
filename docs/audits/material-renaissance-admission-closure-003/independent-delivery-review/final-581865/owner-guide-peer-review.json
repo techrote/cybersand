@@ -1,0 +1,20 @@
+{
+  "schema": "material-closure-003-owner-guide-peer-review/v1",
+  "reviewer": "Specialist A \u2014 Native Computational Architecture and Ordinary-Material Performance",
+  "method": "Independent source-scope/document review, not execution",
+  "guide_path": "docs/audits/material-renaissance-admission-closure-003/owner-evaluator.md",
+  "guide_sha256": "76fa84410b8654f97c6860b173ed2e9cc40b75bfc48aa104dbe2cf607846341b",
+  "guide_local_commit": "e7e1a179ec954f9aa9c27a16e74ec6284bb81cb0",
+  "guide_hosted_commit": "87cb85459c5963c510f20ef739269cdbc39baa59",
+  "status": "passed",
+  "findings": [],
+  "confirmed_scope": [
+    "Worker preferences apply at next launch; requested and supported workers are distinguished.",
+    "Deterministic authored starts and matched tick windows govern comparisons.",
+    "Mature rest is distinguished from screenshots, wake from actual regrowth.",
+    "Save Setup/Reopen reconstructs authored starting geometry and supported recorded edits, not exact live World/Wave continuation.",
+    "The failed original 8,192-tick maturity precondition remains explicit.",
+    "Archive projection and predecessor observations are not final-source actual-package qualification.",
+    "Physical owner acceptance remains separate."
+  ]
+}

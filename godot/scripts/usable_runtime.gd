@@ -830,6 +830,12 @@ func snapshot() -> Dictionary:
 	var actors: Array = []
 	for actor: Dictionary in _actors:
 		actors.append(actor.duplicate(true))
+	return _snapshot_with_actors(actors)
+
+
+func _snapshot_with_actors(actors: Array) -> Dictionary:
+	# Internal callers supply their newly detached actor array. Copy all other
+	# owner state here once; no owner arrays escape through the snapshot.
 	var projectiles: Array = []
 	for p: Dictionary in _projectiles:
 		projectiles.append(p.duplicate(true))

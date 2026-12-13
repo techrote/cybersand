@@ -1,0 +1,95 @@
+{
+  "source": "95e372bf88be57a17198c6a4f264599dc06e448f",
+  "case": "SIGTERM compiler driver with descendant ignoring SIGTERM",
+  "helper_exit": 143,
+  "owned_descendants_after_helper_exit": {
+    "10": {
+      "same_creation_identity": true,
+      "state": "S",
+      "alive": true
+    },
+    "11": {
+      "same_creation_identity": true,
+      "state": "S",
+      "alive": true
+    }
+  },
+  "stdout": "Native compile 1/2: exit -15\nCHILD_READY=10\nNative compile 2/2: exit -15\nCHILD_READY=11\n",
+  "stderr": "",
+  "receipt": {
+    "schema": "cybersand-native-compile-v1",
+    "status": "failed",
+    "returncode": 143,
+    "signal": 15,
+    "jobs": 2,
+    "peak_compiler_processes": 2,
+    "elapsed_seconds": 0.0730931750003947,
+    "original_command": [
+      "/tmp/compiler-retirement-review-3_oxk6zs/driver",
+      "-std=c++20",
+      "-O3",
+      "-fPIC",
+      "-shared",
+      "/tmp/compiler-retirement-review-3_oxk6zs/a.cpp",
+      "/tmp/compiler-retirement-review-3_oxk6zs/b.cpp",
+      "/tmp/compiler-retirement-review-3_oxk6zs/dependency.a",
+      "-o",
+      "/tmp/compiler-retirement-review-3_oxk6zs/runtime.so"
+    ],
+    "source_sha256": {
+      "/tmp/compiler-retirement-review-3_oxk6zs/a.cpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/tmp/compiler-retirement-review-3_oxk6zs/b.cpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "archives_sha256": {
+      "/tmp/compiler-retirement-review-3_oxk6zs/dependency.a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "records": [
+      {
+        "phase": "compile",
+        "index": 0,
+        "command": [
+          "/tmp/compiler-retirement-review-3_oxk6zs/driver",
+          "-std=c++20",
+          "-O3",
+          "-fPIC",
+          "-shared",
+          "-c",
+          "/tmp/compiler-retirement-review-3_oxk6zs/a.cpp",
+          "-o",
+          "/tmp/cybersand-native-compile-5wnms15t/000-a.o"
+        ],
+        "returncode": -15,
+        "elapsed_seconds": 0.0729144479992101,
+        "cancelled_after_peer_failure": true,
+        "log": "compile-000.log",
+        "log_sha256": "6ea2654978e9ab25fe7de2c80930d872342b03eba771dd1f7bb6092ca1135491"
+      },
+      {
+        "phase": "compile",
+        "index": 1,
+        "command": [
+          "/tmp/compiler-retirement-review-3_oxk6zs/driver",
+          "-std=c++20",
+          "-O3",
+          "-fPIC",
+          "-shared",
+          "-c",
+          "/tmp/compiler-retirement-review-3_oxk6zs/b.cpp",
+          "-o",
+          "/tmp/cybersand-native-compile-5wnms15t/001-b.o"
+        ],
+        "returncode": -15,
+        "elapsed_seconds": 0.072447132999514,
+        "cancelled_after_peer_failure": true,
+        "log": "compile-001.log",
+        "log_sha256": "cc732d7cb9ea612e2f8b71a02fb185775f036af0da9182cbf3adfc1e77a70f32"
+      }
+    ],
+    "complete": false,
+    "output_sha256": null,
+    "run_id": null,
+    "run_attempt": null,
+    "source_commit": null,
+    "scope": "Fresh compilation only; no cached objects or test outcomes; caller verifies and publishes runtime"
+  }
+}

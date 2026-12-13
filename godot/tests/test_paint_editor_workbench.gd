@@ -2,13 +2,28 @@ extends SceneTree
 
 # Mounted ordinary Workbench gestures, native ACK and a fresh-process save.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const AdmissionShapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
+const ObservationSelector = preload("res://scripts/palette_shader_selector.gd")
 class FocusHost extends "res://scripts/main.gd":
 	var startup_observer: Callable
+	var operation_observer: Callable
 	func _actor_window_has_focus() -> bool: return true
 	func _process(delta: float) -> void:
+		if operation_observer.is_valid(): operation_observer.call("main_enter")
 		if startup_observer.is_valid(): startup_observer.call("main_enter")
 		super._process(delta)
 		if startup_observer.is_valid(): startup_observer.call("main_exit")
+		if operation_observer.is_valid(): operation_observer.call("main_exit")
+	func _guard_palette_material_domain() -> void:
+		if operation_observer.is_valid(): operation_observer.call("guard_enter")
+		super._guard_palette_material_domain()
+		if operation_observer.is_valid(): operation_observer.call("guard_exit")
+	func _initial_workbench_frame_submitted() -> void:
+		super._initial_workbench_frame_submitted()
+		if startup_observer.is_valid(): startup_observer.call("frame_pre_draw")
+	func _initial_workbench_frame_returned() -> void:
+		if startup_observer.is_valid(): startup_observer.call("frame_post_draw")
+		super._initial_workbench_frame_returned()
 var host: Control
 var bench: Control
 var editor: Control
@@ -30,6 +45,68 @@ var startup_event_count := 0
 var startup_await_begin: Dictionary = {}
 var startup_main_begin: Dictionary = {}
 var startup_draw_begin: Dictionary = {}
+# Optional, bounded read-only observations of the SAME ordinary gesture run.
+# The existing Main-owned callback is observed rather than adding a foreign
+# frame_pre_draw subscriber. No call below waits, draws, publishes or certifies.
+const OPERATION_EVENT_LIMIT := 256
+var operation_output := OS.get_environment("PAINT_OPERATION_OUTPUT")
+var operation_name := ""
+var operation_events: Array[Dictionary] = []
+var operation_count := 0
+var operation_last: Dictionary = {}
+var operation_begin: Dictionary = {}
+var operation_main_begin: Dictionary = {}
+var operation_guard_begin: Dictionary = {}
+var operation_spans: Dictionary = {}
+var operation_completed: Array[Dictionary] = []
+
+func _operation_mark(stage: String, extra: Dictionary = {}) -> void:
+	if operation_output.is_empty() or operation_name.is_empty(): return
+	var row := {"event":stage,"operation":operation_name,"sequence":operation_count,
+		"time_usec":Time.get_ticks_usec(),"process_frame":Engine.get_process_frames(),
+		"physics_frame":Engine.get_physics_frames(),"state":_startup_main_state(),
+		"material_publication":_startup_material_state()}
+	if is_instance_valid(host) and host.world_shader != null and host.world_shader.shader != null:
+		row["selected_program"] = ObservationSelector.provenance(host.world_shader.shader)
+	row.merge(extra)
+	row["observation_finished_usec"] = Time.get_ticks_usec()
+	operation_count += 1
+	if operation_events.size() < OPERATION_EVENT_LIMIT: operation_events.append(row)
+	else: operation_events[64+(operation_count-1-OPERATION_EVENT_LIMIT) % (OPERATION_EVENT_LIMIT-64)] = row
+	if not operation_last.is_empty(): _operation_span("largest_observation_gap",operation_last,row)
+	operation_last = row
+	if stage == "main_enter": operation_main_begin = row
+	elif stage == "main_exit" and not operation_main_begin.is_empty():
+		_operation_span("largest_main_callback",operation_main_begin,row)
+	elif stage == "guard_enter": operation_guard_begin = row
+	elif stage == "guard_exit" and not operation_guard_begin.is_empty():
+		_operation_span("largest_pre_draw_guard",operation_guard_begin,row)
+	if stage == "gesture_begin": operation_begin = row
+	elif stage == "gesture_end":
+		operation_completed.append({"operation":operation_name,"begin":operation_begin,"end":row,
+			"spans":operation_spans.duplicate(true)})
+		print("PAINT_OPERATION_CHECKPOINT ",JSON.stringify(operation_completed.back()))
+
+func _operation_span(key: String, begin: Dictionary, end: Dictionary) -> void:
+	var duration: int = int(end.time_usec)-int(begin.time_usec)
+	if duration > int(operation_spans.get(key,{}).get("duration_usec",-1)):
+		operation_spans[key] = {"duration_usec":duration,"begin":begin,"end":end}
+
+func _finish_operations() -> void:
+	if operation_output.is_empty(): return
+	if is_instance_valid(host): host.operation_observer = Callable()
+	operation_events.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return int(a.sequence)<int(b.sequence))
+	var result := {"schema":"paint-operation-observation-v1","source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"source_tree":OS.get_environment("CYBERSAND_SOURCE_TREE"),"test_sha256":FileAccess.get_sha256(get_script().resource_path),
+		"reopen":OS.get_environment("PAINT_REOPEN"),"events":operation_events,"event_count":operation_count,
+		"retained_event_count":operation_events.size(),"discarded_event_count":operation_count-operation_events.size(),
+		"gestures":operation_completed,"checks":checks,"failures":failures,
+		"scope":"read-only Main callback/guard and gesture wall boundaries; not GPU attribution; original predicates and deadlines unchanged"}
+	var file := FileAccess.open(operation_output,FileAccess.WRITE)
+	if file != null: file.store_string(JSON.stringify(result)+"\n"); file.close()
+	else: push_error("PAINT operation receipt could not be written: "+operation_output)
+	print("PAINT_OPERATION_OBSERVATION ",JSON.stringify({"file":operation_output,"events":operation_count,
+		"gestures":operation_completed.size(),"checks":checks,"failures":failures}))
 
 func _startup_main_state() -> Dictionary:
 	var state := {"host_valid":is_instance_valid(host),"fresh_worker_state":"not additionally queried"}
@@ -131,8 +208,6 @@ func _startup_span(key: String, begin: Dictionary, end: Dictionary) -> void:
 				else ("pre/post-draw signal-delivery span; not GPU-exclusive" if key=="largest_draw_span" else "await wall span") }
 
 func _startup_process_frame() -> void: _startup_mark("process_frame")
-func _startup_pre_draw() -> void: _startup_mark("frame_pre_draw")
-func _startup_post_draw() -> void: _startup_mark("frame_post_draw")
 
 func _startup_ready_result(value: bool, observation: Dictionary) -> bool:
 	observation["ready"] = value
@@ -146,8 +221,6 @@ func _finish_startup(passed: bool) -> void:
 	startup_active = false
 	if is_instance_valid(host): host.startup_observer = Callable()
 	process_frame.disconnect(_startup_process_frame)
-	RenderingServer.frame_pre_draw.disconnect(_startup_pre_draw)
-	RenderingServer.frame_post_draw.disconnect(_startup_post_draw)
 	startup_events.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return int(a.sequence)<int(b.sequence))
 	startup.merge({"passed":passed,"finished_usec":Time.get_ticks_usec(),"events":startup_events,
 		"event_count":startup_event_count,"retained_event_count":startup_events.size(),
@@ -225,6 +298,9 @@ func local(cell: Vector2i) -> Vector2:
 	var area: Rect2=host.view_content_rect()
 	return area.position+(Vector2(cell)+Vector2(0.5,0.5)-Vector2(host.presentation_camera_origin()))*area.size/Vector2(host.current_view_size)
 func gesture(tool: String,from: Vector2i,to: Vector2i,id: int=58,button: int=MOUSE_BUTTON_LEFT) -> void:
+	operation_name = tool
+	operation_spans = {}; operation_last = {}; operation_main_begin = {}; operation_guard_begin = {}
+	_operation_mark("gesture_begin",{"material":id,"button":button,"from":str(from),"to":str(to)})
 	editor.tools.select(editor.TOOLS.find(tool))
 	bench._tool.select(0)
 	editor.select_material(id)
@@ -234,10 +310,19 @@ func gesture(tool: String,from: Vector2i,to: Vector2i,id: int=58,button: int=MOU
 	var move := InputEventMouseMotion.new()
 	move.position=local(to); move.relative=move.position-press.position
 	bench._world_input(move)
+	if tool == "Taper Line" and button == MOUSE_BUTTON_LEFT and DisplayServer.get_name() != "headless":
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var plan: Dictionary = AdmissionShapes.line(from,to,editor.radius(),editor.extent(),16384,true)
+		check(editor._overlay._line_key==[from,to,editor.radius(),editor.extent(),true],"displayed Taper Line preview uses directed cache key")
+		check(plan.accepted and not editor._overlay._line_bounds_only and editor._overlay._line_spans==editor._overlay._cell_spans(plan.cells),"displayed Taper Line preview matches canonical cell spans")
 	var release := InputEventMouseButton.new()
 	release.button_index=button; release.pressed=false; release.position=local(to)
 	bench._world_input(release)
+	_operation_mark("gesture_released")
 	await until(settled,tool+" completes")
+	_operation_mark("gesture_end")
+	operation_name = ""
 func capture(region: Rect2i) -> PackedInt32Array:
 	var worker: RefCounted=host.simulation_worker
 	var state: Dictionary=worker.paint_state()
@@ -256,14 +341,43 @@ func frame(label: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(folder.path_join(label+".png"))==OK,"graphical framebuffer "+label)
 
+# Independent native capture of the directed shape, including untouched Empty cells.
+func taper_expected() -> PackedInt32Array:
+	var region := Rect2i(131,51,29,9)
+	var plan: Dictionary = AdmissionShapes.line(Vector2i(135,55),Vector2i(155,55),4,Vector2i(512,512),4096,true)
+	var ids := PackedInt32Array()
+	ids.resize(region.get_area())
+	for i: int in range(0,plan.cells.size(),2):
+		var p := Vector2i(plan.cells[i],plan.cells[i+1])-region.position
+		ids[p.y*region.size.x+p.x]=58
+	return ids
+
 func author() -> void:
 	var fresh: Dictionary=Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(512,512))
 	check(bench.apply(fresh),"512 blank request")
 	if not await until(ready,"512 blank installed"): return
 	bench._set_view(Vector2.ZERO,Vector2i(480,270))
 	await process_frame
-	check(editor.get_parent()==bench and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
-	check(bench._material.item_count==131,"complete native palette without reserved10")
+	check(bench.is_ancestor_of(editor) and editor.is_inside_tree()
+		and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
+	bench._refresh_performance(host.tower_context)
+	check(bench.is_ancestor_of(bench._performance) and bench._performance.visible,"ordinary Workbench performance strip mounted")
+	check(bench._performance.text.contains("FPS ") and bench._performance.text.contains("frame ") and bench._performance.text.contains("Water ") and bench._performance.text.contains("workers "),"live snapshot performance fields present")
+	check(bench._performance_tick_hz==0.0,"paused tick rate does not imply simulation progress")
+	# The production workspace reparents this toolbar into its shelf, and the
+	# cumulative catalogue appends material IDs. Verify the exact native
+	# population instead of the predecessor's item count (which includes UI
+	# separators and predates Megaflora).
+	var palette_ids := PackedInt32Array()
+	var palette_names_match := true
+	for index: int in bench._material.item_count:
+		if bench._material.get_popup().is_item_separator(index): continue
+		var material_id: int = bench._material.get_item_id(index)
+		palette_ids.append(material_id)
+		palette_names_match = palette_names_match and bench._material.get_item_text(index) == \
+			"%s · %d" % [host.material_name(material_id).capitalize(),material_id]
+	check(palette_ids == host.simulation_worker.paint_materials() and not palette_ids.has(10)
+		and palette_names_match,"complete native palette without reserved10")
 	bench._brush.value=0
 	await gesture("Rectangle",Vector2i(40,40),Vector2i(47,47),58)
 	check(editor.last_receipt.get("status")=="completed","native completion")
@@ -271,6 +385,19 @@ func author() -> void:
 	await gesture("Rectangle",Vector2i(44,40),Vector2i(47,43),3)
 	await gesture("Brush",Vector2i(40,40),Vector2i(40,40),58,MOUSE_BUTTON_RIGHT)
 	await gesture("Line",Vector2i(50,55),Vector2i(70,63),77)
+	var taper_region := Rect2i(131,51,29,9)
+	var taper_before: PackedInt32Array = await capture(taper_region)
+	bench._brush.value=4
+	await gesture("Taper Line",Vector2i(135,55),Vector2i(155,55),58)
+	check(editor.last_receipt.get("status")=="completed","Taper Line native completion")
+	check(await capture(taper_region)==taper_expected(),"Taper Line directed native mask")
+	check(editor.undo(),"Taper Line Undo admitted")
+	await until(settled,"Taper Line Undo complete")
+	check(await capture(taper_region)==taper_before,"Taper Line Undo restores exact native IDs")
+	check(editor.redo(),"Taper Line Redo admitted")
+	await until(settled,"Taper Line Redo complete")
+	check(await capture(taper_region)==taper_expected(),"Taper Line Redo restores directed mask")
+	bench._brush.value=0
 	await gesture("Outline",Vector2i(80,40),Vector2i(90,50),81)
 	var outline: PackedInt32Array=await capture(Rect2i(80,40,11,11))
 	check(outline.size()==121 and outline[0]==81 and outline[60]==0,"outline preserves interior")
@@ -367,7 +494,9 @@ func author() -> void:
 	check(bench.applied.edits.size()<Setup.MAX_STAMPS,"construction capacity explicit")
 	check(bench.toggle_pause(),"play after edits")
 	await until(func()->bool:return int(host.simulation_worker.paint_state().tick)>0,"native tick advanced")
+	await until(func()->bool:return bench._performance_tick_hz>0.0,"completed native tickrate visible while playing",15000)
 	check(bench.toggle_pause(),"pause again")
+	await until(func()->bool:return bench._performance_tick_hz==0.0,"paused tickrate resets without mixing running sample",15000)
 	await process_frame
 	check(not editor.undo(),"simulation invalidates undo")
 	# A partial, unsavable suffix must not become saveable by changing settings
@@ -392,6 +521,7 @@ func reopen() -> void:
 	bench._name.text=SAVE_NAME
 	check(bench.load_setup(),"fresh-process named load")
 	if not await until(ready,"saved start installed"): return
+	check(await capture(Rect2i(131,51,29,9))==taper_expected(),"Taper Line persists across fresh-process reopen")
 	var mapped: PackedInt32Array=await capture(Rect2i(160,90,3,3))
 	check(mapped.size()==9 and mapped.count(131)==9,"fresh-process extended material persists")
 	var pasted: PackedInt32Array=await capture(Rect2i(44,44,8,8))
@@ -406,11 +536,13 @@ func reopen() -> void:
 func run() -> void:
 	startup = {"schema":"paint-startup-lifecycle-v1","source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"reopen":OS.get_environment("PAINT_REOPEN"),"started_usec":Time.get_ticks_usec(),
-		"default_limit_ms":30000,"timed_out":false,"terminal_ready":null,"first":{}}
+		"default_limit_ms":30000,"timed_out":false,"terminal_ready":null,"first":{},
+		"draw_observation":"existing Main-owned first requested-world submission/return callbacks"}
 	startup_active = true
 	process_frame.connect(_startup_process_frame)
-	RenderingServer.frame_pre_draw.connect(_startup_pre_draw)
-	RenderingServer.frame_post_draw.connect(_startup_post_draw)
+	# A separate frame_pre_draw subscriber correctly revokes Main's material
+	# domain certificate. Observe the existing owned requested-world callbacks
+	# instead; the production callback guard and readiness deadline stay intact.
 	_startup_mark("run_enter")
 	set_meta("cybersand_feature","shared_workbench")
 	_startup_mark("host_instantiate_begin")
@@ -427,10 +559,12 @@ func run() -> void:
 	editor=bench.paint_editor
 	var initial_ready: bool = await until(ready,"ordinary Workbench installed",60000)
 	_finish_startup(initial_ready)
+	if not operation_output.is_empty(): host.operation_observer = _operation_mark
 	if check(initial_ready,"ordinary Workbench ready"):
 		last_frame_usec=Time.get_ticks_usec(); maximum_frame_gap_usec=0; frame_gaps_usec.clear()
 		if OS.get_environment("PAINT_REOPEN")=="1": await reopen()
 		else: await author()
+	_finish_operations()
 	host.queue_free()
 	await process_frame
 	await process_frame

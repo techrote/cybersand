@@ -1,0 +1,54 @@
+{
+  "schema": "rapier-synthesis-boundary-regressions-linux-v1",
+  "base_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "platform": "Linux x86_64",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+  "terrain_barrier_negative": {
+    "receipt": {
+      "assertions": 74,
+      "engine": "4.7-stable (official)",
+      "failures": [
+        "uninstalled terrain prevents physics step",
+        "terrain refusal preserves command batch and physical publication"
+      ],
+      "ok": false,
+      "platform": "Linux",
+      "source_sha256": "1dcf98380fe7696db0cdc1a2a3c98ee4210cb233ba9b1979c747a410bb7e5637",
+      "test_sha256": "c82acb6e03fe76e8c9a42a1b31c2fbce637ed43b71a87f725b951b3455d52b19"
+    },
+    "log_sha256": "69fd16d69cdc83113ecdd2a4068f5ee62a7da3408bd18f6b8c6f78aefe214b77"
+  },
+  "terrain_barrier_fixed": {
+    "receipt": {
+      "assertions": 78,
+      "engine": "4.7-stable (official)",
+      "failures": [],
+      "ok": true,
+      "platform": "Linux",
+      "source_sha256": "574a4a5d640deabef6a48131ff939ba5e08e18f916ee2843d931da50a3ca2eb5",
+      "test_sha256": "c82acb6e03fe76e8c9a42a1b31c2fbce637ed43b71a87f725b951b3455d52b19"
+    },
+    "log_sha256": "02eafb2baaff93d0debd59126aedc3dd9d9e20c083fb76f34b34044db339c8c8"
+  },
+  "native_cyps_regression": {
+    "fixture": "godot/tests/test_persistent_area_native_bridge.gd",
+    "fixture_sha256": "cefa896dcbd7e3421893699655267d5e5417645c3ab3a5eb4752795e070744e5",
+    "ok": true,
+    "assertions": 136,
+    "failures": 0,
+    "native_catchup_ticks": 65,
+    "checkpoint_bytes": 4891390,
+    "final_physical": "35d29d0f7f85d568",
+    "log_sha256": "62e89a125c52fecf51f7914962afdfd41461c852a9dc37503010a588ccd6e862"
+  },
+  "retained_environment_failure": {
+    "attempt": "reconstruction-quick-01",
+    "godot": "4.7.2",
+    "result": "SIGKILL before real host initialization; no application runtime pass",
+    "max_child_rss_kib": 131952,
+    "raw_log_status": "temporary files lost when executor reset; tool output retained"
+  }
+}

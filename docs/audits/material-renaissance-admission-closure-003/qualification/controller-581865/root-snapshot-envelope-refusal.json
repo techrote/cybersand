@@ -1,0 +1,14 @@
+{
+  "schema": "cybersand.material-closure.snapshot-envelope-intake.v1",
+  "original_snapshot_sha256": "bb7fa12662ec28b46b26670f4ee9daea0f10368bd9d0b4d92c3b4b50c1086366",
+  "initial_refusal": [
+    "Jobs were not collected from the declared exact-attempt endpoint"
+  ],
+  "failed_action": "Read-only final-review snapshot validation; the archived hosted controller register had already reproduced exactly.",
+  "correction": "Use the frozen reader's required canonical endpoint path while retaining the actual fully qualified queried request URL in jobs_fetch_url. All original API response bodies remain byte-equivalent JSON values.",
+  "changed_api_response_bodies": false,
+  "canonical_endpoint": "/repos/techrote/cybersand/actions/runs/47066389080/attempts/1/jobs",
+  "actual_request_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47066389080/attempts/1/jobs?per_page=100&page=1",
+  "corrected_snapshot_sha256": "7bb96d5ab8385913d8db9363df43c46d8f690eef65f3ea592f6ab40aad9b74b1",
+  "frozen_reader_changed": false
+}

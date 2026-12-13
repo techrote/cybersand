@@ -1,0 +1,14 @@
+{
+  "tools/material_catalogue/test_reaction_effects.py": {
+    "sha256": "cd97a1845a5ee37d39490144801298682b55cd158728e1bfc6ffc716f8fb7ffc",
+    "unchanged_from_q2": true
+  },
+  "tools/material_catalogue/test_world_candidate.py": {
+    "sha256": "6309b8fd2f0234752bb26b86cc6ec9f17e643989446ce4a28f3fe95a272b126f",
+    "unchanged_from_q2": true
+  },
+  "tools/material_catalogue/test_lab.py": {
+    "sha256": "d8ca8e1c8c96a6bfa04685c53ac75b15d79bbea7ac00ab4d4edc6a8cf6e01932",
+    "unchanged_from_q2": true
+  }
+}

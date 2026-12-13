@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "Lossless binary archival only after all six no-leak ASan/UBSan runs and the inherited required leak-enabled failure completed. Restore original bytes and modes before invoking native-run again.",
+  "files": [
+    {
+      "original": "test_material_renaissance_quality",
+      "original_sha256": "cc897f8d182dcbd10900e6a8b3954056a64b408c2927806c913cdf3208d8c165",
+      "original_bytes": 54620080,
+      "original_mode": "0o755",
+      "gzip": "test_material_renaissance_quality.gz",
+      "gzip_sha256": "b1fc6e6a59db60d1cf33d89960da0cc07186803c46ccc018726f960487e42133",
+      "gzip_bytes": 11314081,
+      "decompressed_sha256_verified": true
+    },
+    {
+      "original": "test_material_renaissance_exotic",
+      "original_sha256": "aeb51b151134c1f4d1bfc42f006209a7745e41cab827080f7c8630f8efefe010",
+      "original_bytes": 56620320,
+      "original_mode": "0o755",
+      "gzip": "test_material_renaissance_exotic.gz",
+      "gzip_sha256": "673d81b0d2597071df9397f1ac24b5d899b2bf3af3cb822fb592ef43edb9290a",
+      "gzip_bytes": 11764411,
+      "decompressed_sha256_verified": true
+    },
+    {
+      "original": "test_material_renaissance_living",
+      "original_sha256": "0b5636277f3f6af77c9c455489c2b14fa56afbb4430aaa53505e17807002badb",
+      "original_bytes": 56366304,
+      "original_mode": "0o755",
+      "gzip": "test_material_renaissance_living.gz",
+      "gzip_sha256": "75d8d7645a6a6189e801fbec83ff4d9fc32a285b5b8c4069fb197cf764c9bbbb",
+      "gzip_bytes": 11697232,
+      "decompressed_sha256_verified": true
+    },
+    {
+      "original": "test_material_renaissance_persistence",
+      "original_sha256": "237f6fa5685680b3e09a60d4137421cea99499d03a5d0d29dd2152a137a11853",
+      "original_bytes": 57021368,
+      "original_mode": "0o755",
+      "gzip": "test_material_renaissance_persistence.gz",
+      "gzip_sha256": "259153cdf09071c1232cb9f3fc0a96f0315d36baa8f6e95ddf7a853338db764d",
+      "gzip_bytes": 11824301,
+      "decompressed_sha256_verified": true
+    },
+    {
+      "original": "material_renaissance002_artistic_tests",
+      "original_sha256": "af813e6fdad02b8de20402bf14dfc3024f9c3a3896f2b0aae1a0a23ad641da04",
+      "original_bytes": 56441848,
+      "original_mode": "0o755",
+      "gzip": "material_renaissance002_artistic_tests.gz",
+      "gzip_sha256": "97d05e6dc88f2c082e0fa6078b9e0f0ac73a77193068fe3c6972f2d84dedec65",
+      "gzip_bytes": 11730014,
+      "decompressed_sha256_verified": true
+    },
+    {
+      "original": "material_renaissance002_living_tests",
+      "original_sha256": "e2138aa462d276d8075daaddecf3fe2c34331439f33e8cf088fe18ff305399d3",
+      "original_bytes": 56594592,
+      "original_mode": "0o755",
+      "gzip": "material_renaissance002_living_tests.gz",
+      "gzip_sha256": "0c3841053f7a9bd21b1b4d777cd3ccd0e4ba5a17875c2dbe3fadeaf3c8fa371b",
+      "gzip_bytes": 11751268,
+      "decompressed_sha256_verified": true
+    }
+  ]
+}

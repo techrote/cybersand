@@ -1,0 +1,228 @@
+{
+  "schema": "cybersand.material-renaissance-002.cancelled-art-review",
+  "schema_version": 1,
+  "source_commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+  "source_tree": "c9651c24c541942431129cf18e4ebf832dcd7656",
+  "run_id": 46547511716,
+  "run_attempt": 1,
+  "job_id": 142304465960,
+  "job_conclusion": "cancelled",
+  "job_url": "https://github.com/techrote/cybersand/actions/runs/46547511716/job/142304465960",
+  "artifact": {
+    "id": 15441882398,
+    "name": "art-workbench-windows-evidence-f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+    "bytes": 8142090,
+    "sha256": "6035a9f571f8528ef5e40ecabbf8299773829f0caae9419c7273c56943962551",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46547511716/artifacts/15441882398",
+    "independently_downloaded_digest_verified": true
+  },
+  "headless": {
+    "sha256": "cc94e21f5580faa07afb356947e06372c287a97f2c88600a848d9cd80e1a515f",
+    "metadata": {
+      "evidence_kind": "deterministic loopback and native fixtures; not genuine model creativity",
+      "graphical": false,
+      "host": {
+        "logical_cpus": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel"
+      },
+      "model_calls": 0,
+      "platform": "windows",
+      "runtime": {
+        "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575"
+      },
+      "schema": "art-collaborative-gates-v1",
+      "source": {
+        "commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+        "tracked_source_clean": true,
+        "tree": "c9651c24c541942431129cf18e4ebf832dcd7656"
+      },
+      "status": "passed"
+    },
+    "cases": [
+      {
+        "name": "test_art_owned_transport",
+        "status": "passed",
+        "checks": 155,
+        "failures": [],
+        "elapsed_seconds": 6.594,
+        "log_sha256": "4623bf11523acb5f9354e6e6f8ed0edf85c8cfaecfa5141a5348c93b226d0f70"
+      },
+      {
+        "name": "test_art_conversation_preparation",
+        "status": "passed",
+        "checks": 66,
+        "failures": [],
+        "elapsed_seconds": 1.781,
+        "log_sha256": "dee3a7263456b640771ccc5a5b664c5da9f021de5ce84b98090ddf9dc82a9120"
+      },
+      {
+        "name": "test_art_conversation_apply_preparation",
+        "status": "passed",
+        "checks": 154,
+        "failures": [],
+        "elapsed_seconds": 11.562,
+        "log_sha256": "fb033ce3013191da7c3a2ce00dd8f452bc027c77fabd0f6652e9146dc1297c42"
+      },
+      {
+        "name": "test_art_authoring_proposal",
+        "status": "passed",
+        "checks": 107,
+        "failures": 0,
+        "elapsed_seconds": 1.063,
+        "log_sha256": "62bf5f79bec647e6ef65bc49c08e1a273f198ef78e3d8e4107fd2eff3c7247de"
+      },
+      {
+        "name": "test_art_creative_cohort",
+        "status": "passed",
+        "checks": 251,
+        "failures": 0,
+        "elapsed_seconds": 3.641,
+        "log_sha256": "34fbb31283ba954469263aa9ca3b60041e38a4bcdf1e1d0fcc7fbda3986a5728"
+      },
+      {
+        "name": "test_art_collaborative_native",
+        "status": "passed",
+        "checks": 739,
+        "failures": 0,
+        "elapsed_seconds": 40.125,
+        "log_sha256": "5dd1a102f31e4f388e330a05552e0a089491c20adb96a4e6028227fe6ae4ce65"
+      },
+      {
+        "name": "test_art_collaboration_authority",
+        "status": "passed",
+        "checks": 39,
+        "failures": [],
+        "elapsed_seconds": 7.844,
+        "log_sha256": "c8d031ad507bfba5629fa4d60730ef226077d389a40408a61da94b4c8889441a"
+      },
+      {
+        "name": "test_art_collaboration_session",
+        "status": "passed",
+        "checks": 182,
+        "failures": [],
+        "elapsed_seconds": 14.437,
+        "log_sha256": "189a4b47e62e6f33931d02b26d12bc398a51595218efc12af63826af0f715f88"
+      },
+      {
+        "name": "test_art_collaboration_workspace",
+        "status": "passed",
+        "checks": 93,
+        "failures": [],
+        "elapsed_seconds": 0.766,
+        "log_sha256": "7f8cc849c8e0698319eccef70596bbb5ecf357e58f2946191891bd484741b0cc"
+      }
+    ]
+  },
+  "displayed": {
+    "sha256": "8f28a14c4e7b46327320531a42c37ff11819e866b4654671782fcf08572ed9f4",
+    "metadata": {
+      "evidence_kind": "deterministic loopback and native fixtures; not genuine model creativity",
+      "graphical": true,
+      "host": {
+        "logical_cpus": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel"
+      },
+      "model_calls": 0,
+      "platform": "windows",
+      "runtime": {
+        "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575"
+      },
+      "schema": "art-collaborative-gates-v1",
+      "source": {
+        "commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+        "tracked_source_clean": true,
+        "tree": "c9651c24c541942431129cf18e4ebf832dcd7656"
+      },
+      "status": "running"
+    },
+    "cases": [
+      {
+        "name": "test_art_owned_transport",
+        "status": "passed",
+        "checks": 155,
+        "failures": [],
+        "elapsed_seconds": 11.015,
+        "log_sha256": "3af80f3dcfb9dce949b84f8972b9ab6fdeb2b1c3e47de73ba77673b0e84c0cc3"
+      },
+      {
+        "name": "test_art_conversation_preparation",
+        "status": "passed",
+        "checks": 66,
+        "failures": [],
+        "elapsed_seconds": 5.125,
+        "log_sha256": "d0ec656377cb1bf0caef5553904141133935c5f54754731a70103147b274b12c"
+      },
+      {
+        "name": "test_art_conversation_apply_preparation",
+        "status": "passed",
+        "checks": 154,
+        "failures": [],
+        "elapsed_seconds": 96.453,
+        "log_sha256": "cec4e3e34859ab10c05826b31ef27e845a381c51fbc9f46120188f9330cd44d8"
+      },
+      {
+        "name": "test_art_authoring_proposal",
+        "status": "passed",
+        "checks": 107,
+        "failures": 0,
+        "elapsed_seconds": 4.203,
+        "log_sha256": "30a7a77059fc1297cd210c3c74257d5f4690e867c0bcfbd6d564446d6e173eab"
+      },
+      {
+        "name": "test_art_creative_cohort",
+        "status": "passed",
+        "checks": 251,
+        "failures": 0,
+        "elapsed_seconds": 12.047,
+        "log_sha256": "3c182037d581c1dbe953715622db71c99a44af0d1bbd569c916b8710f240656a"
+      }
+    ]
+  },
+  "headless_authority_log": {
+    "sha256": "c8d031ad507bfba5629fa4d60730ef226077d389a40408a61da94b4c8889441a",
+    "bytes": 4036,
+    "tail": "to existing Art executor true\r\nART_COLLABORATION_AUTHORITY_CHECK guarded native execution retires true\r\nART_COLLABORATION_AUTHORITY_CHECK stale approval refuses before native write true\r\nART_COLLABORATION_AUTHORITY_CHECK guarded recipe admitted to existing Art executor true\r\nART_COLLABORATION_AUTHORITY_CHECK guarded native execution retires true\r\nART_COLLABORATION_AUTHORITY_CHECK actual native protected-region enforcement remains in force true\r\nART_COLLABORATION_AUTHORITY_CHECK guarded recipe admitted to existing Art executor true\r\nART_COLLABORATION_AUTHORITY_CHECK guarded native execution retires true\r\nART_COLLABORATION_AUTHORITY_CHECK ordinary native manual command interleaves after acknowledged chunk true\r\nART_COLLABORATION_AUTHORITY_CHECK manual edit invalidates later approved chunks and preserves real prefix true\r\nART_COLLABORATION_AUTHORITY_CHECK partial receipt explains stale source true\r\nART_COLLABORATION_AUTHORITY_CHECK native observation admitted through PAINT owner true\r\nART_COLLABORATION_AUTHORITY_CHECK native observation completes true\r\nART_COLLABORATION_AUTHORITY_CHECK manual edit remains native-authoritative true\r\nART_COLLABORATION_AUTHORITY_CHECK native suite never sends a model request true\r\nART_COLLABORATION_AUTHORITY_RESULT {\"checks\":39,\"evidence_kind\":\"ordinary Workbench and real native operations\",\"failures\":[],\"model_requests\":0,\"observations\":[{\"changed\":128,\"checked\":128,\"excluded\":0,\"human_admitted\":0,\"human_pending\":0,\"human_refused\":0,\"reason\":\"\",\"refused\":0,\"status\":\"completed\",\"unchanged\":0},{\"changed\":4096,\"checked\":4096,\"excluded\":0,\"human_admitted\":0,\"human_pending\":0,\"human_refused\":0,\"reason\":\"Approved native source changed; inspect and approve a fresh preview.\",\"refused\":4096,\"status\":\"partial\",\"unchanged\":0}],\"readiness_timeout\":{}}\r\n",
+    "readiness_timeout_marker": false
+  },
+  "displayed_native_incomplete_log": {
+    "sha256": "b3d170eb91c82ffad78adb89d95461d5106a015a5539dd6b5b6b1e2ec11310f8",
+    "bytes": 6402,
+    "tail": "on completion true\r\nART_COLLAB_NATIVE_CHECK native stored-material capture authority true\r\nART_COLLAB_NATIVE_CHECK matched direct and staged native material planes are identical industrial_repair true\r\nART_COLLAB_NATIVE_CHECK matched direct uses the real native backend true\r\nART_COLLAB_NATIVE_CHECK matched direct uses the real native backend true\r\nART_COLLAB_NATIVE_CHECK matched direct uses the real native backend true\r\nART_COLLAB_NATIVE_CHECK evidence open 00-industrial_repair-direct-original-native-receipts.json true\r\nART_COLLAB_NATIVE_CHECK zero-write preview configured true\r\nART_COLLAB_NATIVE_CHECK finite exact geometry preview true\r\nART_COLLAB_NATIVE_CHECK identical proposal knowledge ablation yields identical predicted geometry true\r\nART_COLLAB_NATIVE_CHECK knowledge-disabled context sends no knowledge cards true\r\nART_COLLAB_NATIVE_CHECK ordinary native authored-start Save industrial_repair / Saved starting setup · art-collaborative-industrial_repair true\r\nART_COLLAB_NATIVE_CHECK editable ordinary Setup artifact available true\r\nART_COLLAB_NATIVE_CHECK evidence open 00-industrial_repair-result.json true\r\nART_COLLAB_NATIVE_CHECK evidence open 00-industrial_repair-original-native-receipts.json true\r\nART_COLLAB_NATIVE_CHECK fixture structural_facade fits admitted native scope true\r\nART_COLLAB_NATIVE_CHECK ordinary direct baseline admitted true\r\nART_COLLAB_NATIVE_CHECK ordinary direct baseline native completion true\r\nART_COLLAB_NATIVE_CHECK baseline native result completed true\r\nERROR: BUG: Unreferenced static string to 0: servers\r\n   at: unref (core/string/string_name.cpp:117)\r\nERROR: BUG: Unreferenced static string to 0: ..\r\n   at: unref (core/string/string_name.cpp:117)\r\nERROR: BUG: Unreferenced static string to 0: .\r\n   at: unref (core/string/string_name.cpp:117)\r\n",
+    "readiness_timeout_marker": false
+  },
+  "displayed_authority_artifact_members": [],
+  "workflow_interruption": {
+    "utc": "2026-12-01T01:23:06.1899177Z",
+    "exception": "KeyboardInterrupt",
+    "next_workflow_line": "##[error]The operation was canceled."
+  },
+  "verification": [
+    "Archive bytes matched the GitHub upload digest.",
+    "Every completed headless and displayed case log matched its retained summary digest.",
+    "Headless authority completed 39 checks with no failures and an empty readiness_timeout dictionary.",
+    "Displayed summary retained five completed cases and status running; displayed collaborative-native was interrupted.",
+    "There are no displayed authority artifacts in the archive."
+  ],
+  "limitations": [
+    "This cancelled attempt neither resolves nor reproduces the predecessor displayed authority readiness timeout.",
+    "The native displayed log ends with three Godot static-string unref errors during the interrupted run; they are retained without assigning a causal mechanism.",
+    "No installed evaluator was qualified by this cancelled attempt.",
+    "All Art evidence is deterministic loopback and native fixtures; no model creativity or physical owner acceptance is claimed."
+  ]
+}

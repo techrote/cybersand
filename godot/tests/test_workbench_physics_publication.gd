@@ -9,6 +9,7 @@ const Bridge = preload("res://scripts/workbench_physics_bridge.gd")
 const WAIT_MS: int = 30000
 const HOLD_WINDOW_USEC: int = 150000
 const CALLBACK_PROBE_CAPACITY: int = 512
+const ADMISSION_PROBE_CAPACITY: int = 512
 # Initial ordinary Workbench installation has the same bounded setup allowance
 # as the pacing fixture. This is not a physical-progress or render-hold budget.
 const STARTUP_WAIT_MS: int = 90000
@@ -99,6 +100,7 @@ class StalledRenderWorker extends "res://scripts/simulation_worker.gd":
 
 class ObservingHost extends "res://scripts/main.gd":
 	var admissions: Array[Dictionary] = []
+	var admission_probe_dropped: int = 0
 	var callbacks: int = 0
 	var record_callbacks: bool = false
 	var callback_probe_dropped: int = 0
@@ -138,12 +140,21 @@ class ObservingHost extends "res://scripts/main.gd":
 	func _cadence_rapier_completed(started_usec: int, completed_usec: int,
 			snapshot: CyberSimulationSnapshot) -> void:
 		super._cadence_rapier_completed(started_usec,completed_usec,snapshot)
+		if admissions.size() >= ADMISSION_PROBE_CAPACITY:
+			admission_probe_dropped += 1
+			return
 		admissions.append({"serial":snapshot.serial,"step":physical_actor_session.tick,
+			"manual_step":rapier_bridge.manual_step_count(),
 			"time_usec":completed_usec,"native_tick":snapshot.tick_index,
+			"world_generation":snapshot.physics_world_generation,"epoch":snapshot.rigid_body_epoch,
+			"world_revision":snapshot.simulation_world_revision,
+			"native_completed_usec":snapshot.last_native_tick_completed_usec,
+			"physics_handoff_usec":snapshot.physics_handoff_usec,
 			"completed_sample":snapshot.lab_context.get("workbench_completed_sample",-1),
 			"pending_chunks":rapier_bridge.pending_hard_surface_chunks(),
 			"required_revision":snapshot.lab_context.get("workbench_hard_surface_revision",-1),
 			"installed_revision":last_hard_surface_revision,
+			"packet":snapshot.lab_context.get("workbench_gcr",{}).duplicate(true),
 			"response":physical_actor_session.bridge.last_application.duplicate(true)})
 
 var host: Control
@@ -193,6 +204,22 @@ func install() -> bool:
 		return host.pending_microscenario_apply.is_empty() and host._physical_epoch > prior_epoch \
 			and host.physical_actor_session != null and host._physical_terrain_ready \
 			and worker.take_latest_physics_snapshot() != null),"new owner, required terrain and physics mailbox installed")
+
+
+func matching_completion(snapshot: CyberSimulationSnapshot) -> Array:
+	# A status/render refresh can publish the same completed response again.
+	# Join exact response values to their source; snapshot serial alone identifies
+	# a mailbox publication, not another native tick or physical application.
+	if snapshot == null or int(snapshot.lab_context.get("workbench_completed_sample", -1)) < 0:
+		return []
+	return host.admissions.filter(func(row: Dictionary) -> bool:
+		return row.world_generation == snapshot.physics_world_generation \
+			and row.world_revision == snapshot.simulation_world_revision \
+			and row.epoch == snapshot.rigid_body_epoch and row.native_tick == snapshot.tick_index \
+			and row.native_completed_usec == snapshot.last_native_tick_completed_usec \
+			and row.completed_sample == snapshot.lab_context.workbench_completed_sample \
+			and row.required_revision == snapshot.lab_context.workbench_hard_surface_revision \
+			and row.packet == snapshot.lab_context.workbench_gcr)
 
 func stalled_completion(combined: bool) -> void:
 	if not await install(): return
@@ -245,23 +272,33 @@ func stalled_completion(combined: bool) -> void:
 		return int(row.start_usec) >= held_started_usec and int(row.completed_usec) <= hold_deadline_usec)
 	var callbacks_during_hold: int = host.callbacks - callbacks_before if legacy_timer else held_callbacks.size()
 	check(host.callback_probe_dropped == 0,label + " bounded probe retains every engine callback")
+	check(host.admission_probe_dropped == 0,label + " bounded probe retains every completed admission")
 	var still_held: Dictionary = worker.status()
 	check(still_held.held and not still_held.released and not still_held.timed_out,
 		label + " callback observation ends while native material packing remains held")
 	check(callbacks_during_hold >= 3,label + " three real physics callbacks complete within the hold window")
 	check(worker.take_latest_snapshot(0).serial < captured.serial,label + " graphical publication remains withheld")
-	var matching: Array = host.admissions.filter(func(row: Dictionary) -> bool: return row.serial == captured.serial)
+	var serial_matching: Array = host.admissions.filter(func(row: Dictionary) -> bool: return row.serial == captured.serial)
+	var matching: Array = serial_matching if combined else matching_completion(completed)
 	check(matching.size() == (0 if combined else 1),label + " admits exactly the completed sample according to selected publication mode")
 	if not combined and not matching.is_empty():
 		var admission: Dictionary = matching[0]
 		check(admission.pending_chunks == 0 and admission.required_revision == admission.installed_revision,
 			"early physical admission retains complete required native terrain")
-		check(admission.response.accepted and admission.response.bodies.all(func(row: Dictionary) -> bool:
+		check(admission.manual_step == admission.step and admission.response.accepted \
+			and admission.response.bodies.size() == completed.lab_context.workbench_gcr.rows.size() \
+			and not admission.response.bodies.is_empty() and admission.response.bodies.all(func(row: Dictionary) -> bool:
 			return not row.has("refusal") and row.age >= 0 and row.age <= Bridge.MAX_AGE),
 			"early physical admission applies real response with unchanged one-step age limit")
 		check(host._workbench_wait_sample != completed.lab_context.workbench_completed_sample,
 			"subsequent callback waits for the newly published physical sample")
 	observations.append({"mode":label,"serial":captured.serial,"native_tick":completed.tick_index if not combined else -1,
+		"serial_only_admissions":serial_matching.size(),
+		"completed_sample":completed.lab_context.get("workbench_completed_sample",-1) if completed != null else -1,
+		"world_generation":completed.physics_world_generation if completed != null else -1,
+		"epoch":completed.rigid_body_epoch if completed != null else -1,
+		"packet":completed.lab_context.get("workbench_gcr",{}).duplicate(true) if completed != null else {},
+		"all_admissions":host.admissions.duplicate(true),
 		"physics_handoff_usec":completed.physics_handoff_usec if not combined else 0,"callbacks_during_hold":callbacks_during_hold,
 		"hold_clock":"scene_tree_process_timer" if legacy_timer else "monotonic_wall",
 		"hold_started_usec":held_started_usec,"hold_observed_usec":hold_observed_usec,
@@ -277,6 +314,11 @@ func stalled_completion(combined: bool) -> void:
 	observations.back()["hold_released_usec"] = worker.status().released_usec
 	check(await until(func() -> bool: return worker.status().full != null),label + " delayed graphical publication completes")
 	var full: CyberSimulationSnapshot = worker.status().full
+	if full != null:
+		# Retain this exact held turn before the repeated-response control below
+		# deliberately starts another publication and replaces worker.status().
+		observations.back()["full_handoff_usec"] = full.worker_handoff_usec
+		observations.back()["full_completed_sample"] = full.lab_context.workbench_completed_sample
 	if full != null and not combined:
 		check(full.serial == completed.serial and full.tick_index == completed.tick_index \
 			and full.physics_world_generation == completed.physics_world_generation,
@@ -287,6 +329,66 @@ func stalled_completion(combined: bool) -> void:
 			and full.hard_surface_chunk_rectangles == completed.hard_surface_chunk_rectangles,
 			label + " delayed graphics preserve exact feedback and collider values")
 	check(not worker.status().timed_out,label + " render hold released without watchdog escape")
+	await pause()
+	if not combined:
+		await repeated_completed_response(completed)
+
+
+func repeated_completed_response(previous: CyberSimulationSnapshot) -> void:
+	# A real paused material refresh deterministically republishes the already
+	# applied response. Preserve the one-effect oracle while exposing the old
+	# serial-only false negative; no production or native state is invented.
+	var before_step: int = host.physical_actor_session.tick
+	check(matching_completion(previous).size() == 1, "repeat control starts with exactly one actual physical completion")
+	worker.arm(previous.tick_index, false)
+	worker.request_render_full_refresh()
+	if not check(await until(func() -> bool: return worker.status().held), "repeat control holds a real paused material refresh"):
+		worker.release_render()
+		return
+	var repeated: CyberSimulationSnapshot = worker.status().completion
+	if not check(repeated != null, "repeat control retains an actual native completion"):
+		worker.release_render()
+		return
+	var matches: Array = matching_completion(repeated)
+	var serial_matches: Array = host.admissions.filter(func(row: Dictionary) -> bool: return row.serial == repeated.serial)
+	check(repeated.serial > previous.serial and repeated.lab_context.workbench_gcr == previous.lab_context.workbench_gcr \
+		and repeated.tick_index == previous.tick_index and repeated.physics_world_generation == previous.physics_world_generation,
+		"paused material refresh publishes unchanged native response under a newer serial")
+	check(matches.size() == 1 and serial_matches.is_empty(), "exact source join identifies prior application missed by serial-only oracle")
+	check(host.physical_actor_session.tick == before_step, "repeat publication does not grant another physical step")
+	if not matches.is_empty():
+		check(matches[0].response.accepted and matches[0].response.bodies.all(func(row: Dictionary) -> bool:
+			return not row.has("refusal") and row.age >= 0 and row.age <= Bridge.MAX_AGE),
+			"repeat control retains the actual accepted one-step response")
+		# Challenge source components using detached records. A matching serial
+		# or sample cannot hide a changed owner, payload or duplicate application.
+		var original: Dictionary = matches[0]
+		var index: int = host.admissions.find(original)
+		for key: String in ["world_generation", "world_revision", "epoch", "native_tick", "native_completed_usec", "completed_sample", "required_revision"]:
+			var changed: Dictionary = original.duplicate(true)
+			changed[key] += 1
+			host.admissions[index] = changed
+			check(matching_completion(repeated).is_empty(), "completion join detects altered " + key)
+		var wrong_packet: Dictionary = original.duplicate(true)
+		wrong_packet.packet.session += 1
+		host.admissions[index] = wrong_packet
+		check(matching_completion(repeated).is_empty(), "completion join detects altered immutable response")
+		host.admissions[index] = original
+		host.admissions.remove_at(index)
+		check(matching_completion(repeated).is_empty(), "completion join detects omitted physical admission")
+		host.admissions.insert(index, original)
+		host.admissions.append(original.duplicate(true))
+		check(matching_completion(repeated).size() == 2, "completion join exposes duplicate physical admission")
+		host.admissions.pop_back()
+	observations.append({"mode":"repeated-completion", "serial":repeated.serial, "previous_serial":previous.serial,
+		"native_tick":repeated.tick_index,"completed_sample":repeated.lab_context.workbench_completed_sample,
+		"world_generation":repeated.physics_world_generation,"epoch":repeated.rigid_body_epoch,
+		"physical_step":before_step,"source_admissions":matches.size(),"serial_only_admissions":serial_matches.size(),
+		"all_admissions":host.admissions.duplicate(true)})
+	worker.release_render()
+	check(await until(func() -> bool: return worker.status().full != null), "repeat control releases the actual material copy")
+	check(host.physical_actor_session.tick == before_step and matching_completion(repeated).size() == 1,
+		"released repeated publication retains exactly one physical application")
 	await pause()
 
 func paused_terrain_and_reset() -> void:

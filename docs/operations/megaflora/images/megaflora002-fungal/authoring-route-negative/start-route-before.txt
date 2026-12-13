@@ -1,0 +1,17 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-redwood-forest","material":186}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[1024,1024],"id":"megaflora002-tree-sanctuary","material":186}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[1024,1024],"id":"megaflora002-temperate-woodland","material":167}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-tropical-megaforest","material":187}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-prehistoric-understory","material":190}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-overgrown-cloister","material":193}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-wetland-mosaic","material":192}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-shoreline-kelp","material":178}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-fungal-undercity","material":180}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[2048,1024],"id":"megaflora002-alien-biosphere","material":197}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[1024,1024],"id":"megaflora002-lantern-grotto","material":185}
+START_ROUTE {"brush":0,"error":"Each canvas side must be 512–2048 cells in multiples of 64.","extent":[8192,1024],"id":"megaflora002-megatransect","material":186}
+START_ROUTE {"brush":0,"error":"Invalid brush, material or execution radius.","extent":[1024,512],"id":"megaflora002-recovery-nursery","material":167}

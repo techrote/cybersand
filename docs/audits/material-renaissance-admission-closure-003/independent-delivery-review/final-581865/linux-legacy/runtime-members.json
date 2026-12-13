@@ -1,0 +1,30 @@
+{
+  "build/renaissance-linux/libcybersand_native.linux.x86_64.so": {
+    "bytes": 5770104,
+    "sha256": "2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56"
+  },
+  "build/renaissance-linux/material-audition-candidate.json": {
+    "bytes": 368948,
+    "sha256": "9c72e43d817bcc0d74d87132c5ae5a2e5633b9840e08879666ae370a243e2a7e"
+  },
+  "build/renaissance-linux/toolchain.txt": {
+    "bytes": 677,
+    "sha256": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331"
+  },
+  "evidence/extension-linux.log": {
+    "bytes": 22448,
+    "sha256": "584348d2d0e2c0bf172595ab18451f32de0e6c3e55ec0a84c463650f47b50ef3"
+  },
+  "evidence/godot-cpp-linux.log": {
+    "bytes": 59960,
+    "sha256": "1a1153cac9f95794b9b6103cda204e2e63675ac2991c273b0f7af5b2a072d715"
+  },
+  "evidence/linux-runtime-floor.log": {
+    "bytes": 120,
+    "sha256": "4ffe4701650ea55c729c88d89ed92ef01dfb620c95d2c70bec295b457c2d2d3e"
+  },
+  "evidence/linux-toolchain.txt": {
+    "bytes": 677,
+    "sha256": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331"
+  }
+}

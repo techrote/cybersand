@@ -1,0 +1,51 @@
+{
+  "schema": "cybersand.cumulative-admission.principal-windows-readback.v1",
+  "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+  "run": 47319071240,
+  "attempt": 1,
+  "disposition": "Draft/HOLD",
+  "observations": [
+    {
+      "kind": "application",
+      "receipt_sha256": "524e6a9b7e35bab3cca71578d802838f6b20d473b453aa59dd14050f50d3e0cc",
+      "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+      "ok": false,
+      "complete": true,
+      "rows": 100,
+      "status_counts": {
+        "pass": 99,
+        "fail": 1
+      },
+      "natural_process_completion": true,
+      "immutable_project_unchanged": true,
+      "custody_before_equals_after": true,
+      "failed_rows": [
+        {
+          "label": "objectshard-owned-lifecycle",
+          "status": "fail",
+          "returncode": 1,
+          "joined": true,
+          "seconds": 1.4850000000000136,
+          "log_sha256": "745c01b197c72065a55fb3c885a8d9d3b433f9acc6de93c191acf5eed8f2e9b3"
+        }
+      ],
+      "all_raw_log_sha256_verified": true
+    },
+    {
+      "kind": "graphical",
+      "receipt_sha256": "63577513da685354df8073e8f8978dfc72850051c86465b7b27112daf25bced1",
+      "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+      "ok": true,
+      "complete": true,
+      "rows": 12,
+      "status_counts": {
+        "pass": 12
+      },
+      "natural_process_completion": true,
+      "immutable_project_unchanged": true,
+      "custody_before_equals_after": true,
+      "failed_rows": [],
+      "all_raw_log_sha256_verified": true
+    }
+  ]
+}

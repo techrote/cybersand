@@ -1,0 +1,12 @@
+{
+  "source_checkpoint": "c402baed7b7dabb1f0d249ac7105fac22932b623",
+  "audit_head": "74dc0795a3c5f3f4b7dc52527d64c01b85602959",
+  "native_parity_exit_code": 1,
+  "original_stderr": "native parity: fallback/source-palette#/: expected 167 rows, got 132\n",
+  "subsequent_findings": [
+    "New native hard-surface IDs162/165/166 were absent from the fallback hard predicate.",
+    "Three new hard solids had unrequested granular_support=true; corrected false to retain established solid semantics.",
+    "Inherited #813 native granular IDs134/138/139/140 were absent from the fallback support predicate."
+  ],
+  "disposition": "RETAINED_INITIAL_FAILURE; corrected-source qualification is separate."
+}

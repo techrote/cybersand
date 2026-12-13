@@ -1,0 +1,78 @@
+{
+  "changed_flora_cells": 2670,
+  "consecutive_pre_cut_rest_ticks": 24474,
+  "cut_rect": [
+    256,
+    789,
+    1536,
+    3
+  ],
+  "cut_tick": 32768,
+  "direct_edit_block_wakes": null,
+  "phases": {
+    "active_response": {
+      "maximum_ms": 17.999253,
+      "native_seconds": 3.802368019,
+      "observed_workers_maximum": 1,
+      "p50_ms": 5.884467,
+      "p95_ms": 10.152299,
+      "p99_ms": 14.319939,
+      "scheduled_cores": 35426,
+      "ticks": 691,
+      "ticks_per_second": 181.72885858158696,
+      "visited_cells": 29794123
+    },
+    "final_post_cut_rest": {
+      "maximum_ms": 0.401976,
+      "native_seconds": 0.063712188,
+      "observed_workers_maximum": 0,
+      "p50_ms": 0.002915,
+      "p95_ms": 0.002995,
+      "p99_ms": 0.003025,
+      "scheduled_cores": 0,
+      "ticks": 15694,
+      "ticks_per_second": 246326.4956463275,
+      "visited_cells": 0
+    },
+    "post_cut": {
+      "maximum_ms": 17.999253,
+      "native_seconds": 3.866080207,
+      "observed_workers_maximum": 1,
+      "p50_ms": 0.002924,
+      "p95_ms": 0.003044,
+      "p99_ms": 7.587744,
+      "scheduled_cores": 35426,
+      "ticks": 16385,
+      "ticks_per_second": 4238.14280167623,
+      "visited_cells": 29794123
+    },
+    "pre_cut": {
+      "maximum_ms": 35.747366,
+      "native_seconds": 88.256584812,
+      "observed_workers_maximum": 1,
+      "p50_ms": 0.002935,
+      "p95_ms": 16.307367,
+      "p99_ms": 18.04051,
+      "scheduled_cores": 504894,
+      "ticks": 32767,
+      "ticks_per_second": 371.26974797176564,
+      "visited_cells": 381742398
+    },
+    "response_until_final_rest": {
+      "maximum_ms": 17.999253,
+      "native_seconds": 3.802368019,
+      "observed_workers_maximum": 1,
+      "p50_ms": 5.884467,
+      "p95_ms": 10.152299,
+      "p99_ms": 14.319939,
+      "scheduled_cores": 35426,
+      "ticks": 691,
+      "ticks_per_second": 181.72885858158696,
+      "visited_cells": 29794123
+    }
+  },
+  "post_cut_peak_active_blocks": 398,
+  "post_cut_peak_active_chunks": 37,
+  "return_to_final_rest_tick": 33459,
+  "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+}

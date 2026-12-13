@@ -4,11 +4,154 @@ status: Current
 document-kind: reference
 scope: Dated source and runtime evidence with platform, artifact identity, coverage and missing gates
 canonical-for: [validation-results, platform-evidence, historical-evidence-boundaries]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-08
 related-documents: [../operations/testing-validation-and-replay.md, level-saves-and-replay.md, ../audits/m11/README.md, ../operations/development-claims-remediation-programme.md, ../audits/2026-10-25-lcb002-pressure-variants.md]
 ---
 
 # Validation evidence ledger
+
+## Admission003 completion002 evidence boundary — 2026-12-08
+
+[PR966](https://github.com/techrote/cybersand/pull/966) remains Experimental,
+Draft and HOLD. Original P5 at `8a1c235842dc52fdd2929f631d81820d4d37348d`
+ended with 97 successful, four failed and three legitimately skipped jobs;
+its liquid crash, Mature timeouts and rejected aggregates remain historical
+failures. Original 1,328 descriptors are preserved coverage identities, not a
+ceiling for later registrations.
+
+At `346fa1efd497fa75455ee7eeb9c7d78f80724fb2` / tree
+`2be73a2e774f842a3d2ff8b2dc550a451ed32fff`, [preflight47975017184](https://github.com/techrote/cybersand/actions/runs/47975017184)
+completed all nine original jobs successfully. Independent raw readback joined
+the extracted registry, all 2,886 payload hashes and the inner evaluator archive
+`d121685f9edf852cba5e6fc9357967c881884a7a0aad293f6adc25a5f0b8a8b6`
+(110,379,452 bytes). Supplied short/spaced Workbench launchers naturally exited
+at 51.031/44.735 seconds under the original 90-second limit; requested generation2
+returned at 32.376/31.923 seconds. These were hosted ANGLE/WARP observations with
+the production owner enabled, not physical GPU or driver-cache coldness credit.
+
+The same source's [scoped47974867258](https://github.com/techrote/cybersand/actions/runs/47974867258)
+retains strict 106 rows/212 comparisons and three natural 86-assertion liquid
+exits per platform. Linux Mature completed in 862.384 seconds; separate-host
+Windows ON/OFF arms completed in 1,123.466/1,161.157 seconds. Default Windows
+Mature timed out at 1,200.123 seconds, and the original complete Windows run
+also timed out at 1,200.010 seconds. These host differences do not establish
+causation. Original sampling on an isolated job and the former monolithic
+26-mask case also failed on that source; earlier successes do not erase them.
+
+Later source `7576cf6b485b7390299411f6addf0335f212a2e2` / tree
+`3b72aa0a8d02fcb7c243e430d74721ff5b164b0f` received fresh original and scoped
+execution. Its isolated sampling passed all 4/24 cases. Full Linux execution
+was blocked by an obsolete registration assertion that still named the old
+single mask case; that failure and its rejecting aggregate remain retained.
+The corrected assertion requires every new batch and the unchanged platform,
+ANGLE and watchdog predicates. Every successor needs its own renewed coverage.
+
+At `8421bbde23be25f6e742d3d73d4a2153a39b3aef` / tree
+`3d63efe047f020fad87fe75f09f696d7b8f92d5f`,
+[scoped47984164829](https://github.com/techrote/cybersand/actions/runs/47984164829)
+returned the original Mature population naturally on all four observed arms.
+Windows default/ON/OFF elapsed 977.034/1,142.726/1,185.412 seconds, leaving
+222.966/57.274/14.588 seconds before the literal outer deadline. Linux elapsed
+722.245 seconds, leaving 477.755 seconds. Independent artifact and raw-terminal
+readback retained 1,935/1,937/1,934/1,935 checks, natural zero exits, original
+fixture hashes and source/runtime identities. Default artifact16135297946 has
+SHA256 `cc52c29dd05aa83ba6355c3f9fc0842f22d585378ad43f7daece78339212392c`.
+Different hosted machines prevent a causal ON/OFF speed claim. Earlier timeouts,
+unresolved complete aggregates and every later source's freshness remain
+separate obligations.
+
+The default-off [bounded regional candidate](../../tools/admission_003/completion_002/presentation/STATIC-REGION.md)
+adds 34 first-draw HDR rows, 101 lifetime assertions and 54 ownership controls.
+The complete local Linux run at specialist commit
+`aa2997448b0f37558896fdc3422a411238cdf5a5` completed naturally; 30 comparisons
+were byte exact and four fractional-alpha/HDR comparisons met the unchanged
+original tolerance. This is native OpenGL/llvmpipe correctness evidence, not
+ANGLE, cold startup, Mature or physical performance credit. All original
+descriptors remain unchanged; the two added cases on each platform bring the
+that source's registry to 700 Linux and 666 Windows descriptors. Their source-derived
+registration is coverage, not execution acceptance.
+
+At source `1829b110b649e54169fe10c781e7e6254b8afbac` / tree
+`535bd16c875cc80da04a6b59bd47b26c97eeee59`,
+[fresh preflight47989893419](https://github.com/techrote/cybersand/actions/runs/47989893419)
+completed all nine original jobs successfully. Its inner evaluator is
+`2162c6a7d88f65cdb4bf98a372762588b2bfa44cf7c9a71fa55cb6b6feed3e60`
+(110,399,734 bytes). Independent original validation checked every2,889 payload
+entry and2,259 packaged source files. Short/spaced Workbench routes completed
+naturally at74.484/57.250 seconds, with15.516/32.750 seconds of outer90 margin;
+actual requested generation2 returned at53.047/42.868 seconds. The separate
+original no-argument ordinary Workbench route completed naturally at58.422
+seconds. These hosted routes use the original two profile roots; the additional
+seven-root owner batch and actual driver-cache/physical predicates remain
+separate. The extracted registry retained its original99 cases.
+
+The same source's [full-history47990306673](https://github.com/techrote/cybersand/actions/runs/47990306673)
+passed all106 visual rows/212 comparisons and1,536 full natural-frame samples
+under the unchanged original readers. Its isolated cold shader experiment
+completed in88.836 seconds, only1.164 seconds before its90-second outer limit;
+this component result is not installed-world or portable acceptance. The
+original complete campaign's Mature case completed naturally in1041.101
+seconds, while the default scoped Mature failed at137.355 seconds at the
+replacement boundary. The opt-in regional Mature timed out at1200.002 seconds:
+it observed246 reused frames, then correctly fell back when dependencies could
+no longer be proved. None of those outcomes erases the reproduced original
+Wave failure or the failed real aggregate/diagnostic receipts.
+
+Source `bfb380e5df3074ace1d3c9d8c5ee74c0a00b221b`, tree
+`5d90a2cce7e60532276e120096ce8de3b2873f8c`, repairs the demonstrated paused-Step material fence,
+selects only the observed exact masks31/7 by default, and adds one Step regression
+and a separate12-row/74-check joint domain/regional fixture per platform. Every
+source6 descriptor remains unchanged, bringing the registry to702 Linux and668
+Windows cases (1,370 total). The unchanged original Wave1274 assertions and
+existing157/302/268 paused-Step controls passed in actual pinned Linux runs;
+the same new33-check fixture reproduced two old-source failures and passed the
+repair. These source-bound local controls do not supply Windows or whole-source
+acceptance. [The Step proof](../../tools/admission_003/completion_002/qualification/WORKBENCH-STEP-MATERIAL.md)
+and [original qualification routes](../../tools/admission_003/completion_002/qualification/README.md)
+retain exact interfaces, populations, watchdogs and independent gate boundaries.
+
+Its [hosted scoped run47996574109](https://github.com/techrote/cybersand/actions/runs/47996574109)
+subsequently completed the original Windows Wave1274 assertions naturally in
+18.810 seconds and the new33 assertions in6.607 seconds. Independent raw
+readback verified1,999 tested source hashes,153 native inputs and same-run
+producer/consumer DLL/Rapier custody. The Step acknowledged native, render and
+upload revision4 together. This is scoped functional acceptance, not a complete
+original Windows aggregate. The same source's Documentation run failed on a
+missing explicit concurrency cap for its two-mode ABBA matrix; the next source
+adds that cap and must execute the complete scheduling audit again.
+
+Its source-bound regional ON/OFF/OFF/ON diagnostic also completed naturally in
+220.625 seconds, retaining12 actual Steps and192 matched returned intervals.
+The same AMD7763/WARP host observed pooled ON/OFF medians232.818/237.3655ms,
+a descriptive1.916% difference. The actual1024-by332 target filled once and
+returned62 reuses in each ON arm. Artifact16139782201 has SHA256
+`57d647fa7ca3dddb13b884d33a0ebd10564e668000a7c579292d0c58482f6879`.
+This original-seed comparison retains mask31-only startup policy in both arms;
+it establishes neither Mature-rest nor default-mask7 or physical benefit.
+
+The next candidate permits a shorter regional prefix only when the actual
+private current/previous bytes prove it, preserving fixed capture/storage caps,
+complete eight-cell halos and direct fallback. Specialist source
+`43727dff108adc3b0c641738c6fd88b9b74438bb` passed the added86 headless controls
+and16 graphical rows/121 lifecycle assertions on pinned Linux Godot4.7.
+Eleven HDR comparisons were byte exact; five retained the original numerical
+bounds. The original34/101 and joint12/74 populations passed on identical
+production bytes, including active target regrowth and same-frame pending-fill
+invalidation. Independent parent readback SHA256 is
+`7c3787dfa49c420f8a32fe3d2c0517281de4e70168fb0cb079a9db2a0229ac2c`.
+Both added descriptors per platform preserve all prior1,370 descriptors and
+bring the candidate registry to704 Linux /670 Windows (1,374 total). These
+local correctness and coverage results do not qualify actual Windows, Main,
+Mature performance, portable or physical acceptance for the combined source.
+
+Use the [source-derived coverage inventory](../../tools/admission_003/completion_002/qualification/coverage_inventory.py)
+for original/current descriptors and literal run/job/attempt/artifact states.
+[Original workflow relay](../../tools/admission_003/completion_002/qualification/workflow_relay.py)
+separates fresh production, committed-selection input qualification and the
+original eight-path publication frontier. Selected-input custody does not
+qualify a fresh final source. Required downstream failures override producer
+success; physical Windows/TITAN, 1080p frame tails, cache comparisons and final
+source acceptance remain independent prerequisites.
 
 ## Mixed Actor Workshop on the target machine — 2026-11-28
 

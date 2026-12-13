@@ -1,0 +1,819 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T23:34:32.367367+00:00",
+  "source_base": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+  "native_sha256": "55b4387e1f62c46f68a0ef0b27fa9509e9c92ca2cb9e4bdaa1d4c824f43f594d",
+  "scope": "Fresh headless process ABBA; unchanged 600-turn physics and damage. Full native material/accounting plus completed mechanical trace outside timed public call; all nested durations overlap. Shared executor; no FPS or host-controlled timing claim.",
+  "decision": "selected narrow allocation reduction after unchanged original suite and detached-view controls; no tail-latency or graphical parity claim",
+  "preserved_adverse_findings": [
+    "Original pair candidate p50 improves3.3% but aggregate and p95/p99 regress; retained, not discarded.",
+    "ABBA mean run p99 candidate/baseline ratio exceeds1; original adverse public-call baseline remains valid.",
+    "All measurements use a shared Linux executor; no owner Ryzen machine, FPS, legacy-equivalence or universal capacity claim."
+  ],
+  "original_pair": [
+    {
+      "file": "glider-nested-latency-001.json",
+      "sha256": "12b7764569f149425ea5658f18c0e5f94e64b33de9a8dac8f30e9ad87a07466f",
+      "receipt": {
+        "application_source": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+        "completed_utc": "2026-12-03T23:21:46.376786+00:00",
+        "log_sha256": "ab572a5aa4a3d6daf73dc4a2b48f1ada3f286941dd636ac624f039535190b16f",
+        "profiling_only_delegation": true,
+        "returncode": 0,
+        "seconds": 14.87422196099942,
+        "started_utc": "2026-12-03T23:21:31.502601+00:00"
+      },
+      "summaries": [
+        {
+          "phase": "all",
+          "public_turn_call_usec": {
+            "count": 600,
+            "p50": 18664,
+            "p95": 22943,
+            "p99": 32454,
+            "sum": 11410571,
+            "worst": 74055
+          },
+          "reported_turn_usec": {
+            "count": 600,
+            "p50": 18516,
+            "p95": 22789,
+            "p99": 32318,
+            "sum": 11322974,
+            "worst": 73800
+          }
+        },
+        {
+          "phase": "intact",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 15575,
+            "p95": 20398,
+            "p99": 43591,
+            "sum": 988462,
+            "worst": 43591
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 15489,
+            "p95": 20331,
+            "p99": 43503,
+            "sum": 981541,
+            "worst": 43503
+          }
+        },
+        {
+          "phase": "eroded",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 15825,
+            "p95": 20787,
+            "p99": 27235,
+            "sum": 993401,
+            "worst": 27235
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 15734,
+            "p95": 20691,
+            "p99": 27140,
+            "sum": 986204,
+            "worst": 27140
+          }
+        },
+        {
+          "phase": "fragments_airborne",
+          "public_turn_call_usec": {
+            "count": 241,
+            "p50": 19123,
+            "p95": 23000,
+            "p99": 32454,
+            "sum": 4740495,
+            "worst": 68002
+          },
+          "reported_turn_usec": {
+            "count": 241,
+            "p50": 18962,
+            "p95": 22839,
+            "p99": 32318,
+            "sum": 4703877,
+            "worst": 67610
+          }
+        },
+        {
+          "phase": "landing_and_settling",
+          "public_turn_call_usec": {
+            "count": 239,
+            "p50": 18969,
+            "p95": 23627,
+            "p99": 27458,
+            "sum": 4688213,
+            "worst": 74055
+          },
+          "reported_turn_usec": {
+            "count": 239,
+            "p50": 18819,
+            "p95": 23497,
+            "p99": 27327,
+            "sum": 4651352,
+            "worst": 73800
+          }
+        }
+      ],
+      "trace_sha256": "3ee5cd302386466cd26837f7e4e652604cb46f301b1b28646119ae2e4cdf40c9"
+    },
+    {
+      "file": "glider-nested-allocation-candidate.json",
+      "sha256": "199a8bddacdc4283e677dcbc4fc3d9d211a59d5880c8e851280fe43e59690694",
+      "receipt": {
+        "application_base": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+        "completed_utc": "2026-12-03T23:24:24.971612+00:00",
+        "log_sha256": "3d7bec90ccde432946e81ffb7794258b87b92880c39a3ff86e85ebb3117f4de9",
+        "returncode": 0,
+        "seconds": 15.252894137000112,
+        "uncommitted_allocation_candidate": true
+      },
+      "summaries": [
+        {
+          "phase": "all",
+          "public_turn_call_usec": {
+            "count": 600,
+            "p50": 18050,
+            "p95": 63211,
+            "p99": 97820,
+            "sum": 13850289,
+            "worst": 112853
+          },
+          "reported_turn_usec": {
+            "count": 600,
+            "p50": 17906,
+            "p95": 62704,
+            "p99": 97064,
+            "sum": 13724581,
+            "worst": 108767
+          }
+        },
+        {
+          "phase": "intact",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 19589,
+            "p95": 99306,
+            "p99": 107241,
+            "sum": 2400820,
+            "worst": 107241
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 19286,
+            "p95": 98321,
+            "p99": 107148,
+            "sum": 2381847,
+            "worst": 107148
+          }
+        },
+        {
+          "phase": "eroded",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 15030,
+            "p95": 22342,
+            "p99": 27190,
+            "sum": 948765,
+            "worst": 27190
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 14941,
+            "p95": 22256,
+            "p99": 27099,
+            "sum": 942257,
+            "worst": 27099
+          }
+        },
+        {
+          "phase": "fragments_airborne",
+          "public_turn_call_usec": {
+            "count": 241,
+            "p50": 18408,
+            "p95": 62847,
+            "p99": 93775,
+            "sum": 5654018,
+            "worst": 112853
+          },
+          "reported_turn_usec": {
+            "count": 241,
+            "p50": 18271,
+            "p95": 62489,
+            "p99": 85930,
+            "sum": 5596311,
+            "worst": 108767
+          }
+        },
+        {
+          "phase": "landing_and_settling",
+          "public_turn_call_usec": {
+            "count": 239,
+            "p50": 18208,
+            "p95": 29781,
+            "p99": 46460,
+            "sum": 4846686,
+            "worst": 71125
+          },
+          "reported_turn_usec": {
+            "count": 239,
+            "p50": 18076,
+            "p95": 29651,
+            "p99": 46307,
+            "sum": 4804166,
+            "worst": 70840
+          }
+        }
+      ],
+      "trace_sha256": "3ee5cd302386466cd26837f7e4e652604cb46f301b1b28646119ae2e4cdf40c9"
+    }
+  ],
+  "abba": [
+    {
+      "name": "a1",
+      "candidate": false,
+      "start_utc": "2026-12-03T23:31:20.049927+00:00",
+      "finish_utc": "2026-12-03T23:31:34.677006+00:00",
+      "duration_seconds": 14.627107457999955,
+      "exit_code": 0,
+      "load_before": [
+        1.28955078125,
+        1.50732421875,
+        1.89697265625
+      ],
+      "load_after": [
+        1.521484375,
+        1.54833984375,
+        1.9052734375
+      ],
+      "owner_sha256": "4b947f255028020b5e3f1cdd113e6fd74ffd7d6c8978d405cbfa325b7947de5e",
+      "specimen_sha256": "294b1010e898d2f6828abea0faf4057d84fcf85436733d6bd9895ee836ff477c",
+      "driver_sha256": "0b4a8c78123b6beac290501266c0a8f2b90c8942629edbb19c079e54beccd905",
+      "log_sha256": "21879ec6f316a3f825d056b17a7faabb3135c33dbd4742ef40957ac662ce9494",
+      "trace_sha256": "89b932ce07924f713b8f77b297d16c6864defe7acc14521b2e5d486fdf1fd744",
+      "passed": true,
+      "distribution": [
+        {
+          "phase": "all",
+          "public_turn_call_usec": {
+            "count": 600,
+            "p50": 19154,
+            "p95": 24283,
+            "p99": 29691,
+            "sum": 11639072,
+            "worst": 84901
+          },
+          "reported_turn_usec": {
+            "count": 600,
+            "p50": 18993,
+            "p95": 24145,
+            "p99": 29549,
+            "sum": 11547000,
+            "worst": 84719
+          }
+        },
+        {
+          "phase": "intact",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 15481,
+            "p95": 18871,
+            "p99": 19866,
+            "sum": 940833,
+            "worst": 19866
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 15381,
+            "p95": 18732,
+            "p99": 19776,
+            "sum": 932869,
+            "worst": 19776
+          }
+        },
+        {
+          "phase": "eroded",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 14814,
+            "p95": 20002,
+            "p99": 24692,
+            "sum": 928649,
+            "worst": 24692
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 14696,
+            "p95": 19888,
+            "p99": 24596,
+            "sum": 921894,
+            "worst": 24596
+          }
+        },
+        {
+          "phase": "fragments_airborne",
+          "public_turn_call_usec": {
+            "count": 241,
+            "p50": 19634,
+            "p95": 24314,
+            "p99": 26808,
+            "sum": 4838653,
+            "worst": 36005
+          },
+          "reported_turn_usec": {
+            "count": 241,
+            "p50": 19472,
+            "p95": 24181,
+            "p99": 26677,
+            "sum": 4800115,
+            "worst": 35838
+          }
+        },
+        {
+          "phase": "landing_and_settling",
+          "public_turn_call_usec": {
+            "count": 239,
+            "p50": 19654,
+            "p95": 24739,
+            "p99": 31330,
+            "sum": 4930937,
+            "worst": 84901
+          },
+          "reported_turn_usec": {
+            "count": 239,
+            "p50": 19512,
+            "p95": 24560,
+            "p99": 31145,
+            "sum": 4892122,
+            "worst": 84719
+          }
+        }
+      ],
+      "nested_inclusive_usec": {
+        "_install_material_terrain": 123162,
+        "_read_material_frame": 730941,
+        "advance_segment": 2070514,
+        "begin_interval": 77430,
+        "capture_for_commands": 3537194,
+        "complete_interval": 140401,
+        "material_snapshot": 1349039,
+        "prepare_segment": 216139,
+        "synchronize_population": 962265
+      }
+    },
+    {
+      "name": "b1",
+      "candidate": true,
+      "start_utc": "2026-12-03T23:31:34.763575+00:00",
+      "finish_utc": "2026-12-03T23:31:47.342628+00:00",
+      "duration_seconds": 12.57907339799931,
+      "exit_code": 0,
+      "load_before": [
+        1.521484375,
+        1.54833984375,
+        1.9052734375
+      ],
+      "load_after": [
+        1.67578125,
+        1.58056640625,
+        1.91259765625
+      ],
+      "owner_sha256": "de5b7488d195727e810ccc0e25203ee49f60e5b58b78bc2ff9d2ee0ddb2b171c",
+      "specimen_sha256": "fec2e49118e4ecb600af449a9df394c72eff596c50e9177a956fe107c97f78c7",
+      "driver_sha256": "0b4a8c78123b6beac290501266c0a8f2b90c8942629edbb19c079e54beccd905",
+      "log_sha256": "0e969c8a357372c2545541bb7c781f90b14807d38d5bbadaa03fd732c7596101",
+      "trace_sha256": "89b932ce07924f713b8f77b297d16c6864defe7acc14521b2e5d486fdf1fd744",
+      "passed": true,
+      "distribution": [
+        {
+          "phase": "all",
+          "public_turn_call_usec": {
+            "count": 600,
+            "p50": 16949,
+            "p95": 21110,
+            "p99": 25972,
+            "sum": 10219385,
+            "worst": 55534
+          },
+          "reported_turn_usec": {
+            "count": 600,
+            "p50": 16812,
+            "p95": 20969,
+            "p99": 25784,
+            "sum": 10134212,
+            "worst": 55374
+          }
+        },
+        {
+          "phase": "intact",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 13079,
+            "p95": 15359,
+            "p99": 51374,
+            "sum": 824347,
+            "worst": 51374
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 12989,
+            "p95": 15268,
+            "p99": 51288,
+            "sum": 818693,
+            "worst": 51288
+          }
+        },
+        {
+          "phase": "eroded",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 12755,
+            "p95": 15569,
+            "p99": 16611,
+            "sum": 785412,
+            "worst": 16611
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 12666,
+            "p95": 15415,
+            "p99": 16474,
+            "sum": 779620,
+            "worst": 16474
+          }
+        },
+        {
+          "phase": "fragments_airborne",
+          "public_turn_call_usec": {
+            "count": 241,
+            "p50": 17031,
+            "p95": 20782,
+            "p99": 23021,
+            "sum": 4213515,
+            "worst": 23533
+          },
+          "reported_turn_usec": {
+            "count": 241,
+            "p50": 16897,
+            "p95": 20651,
+            "p99": 22888,
+            "sum": 4177994,
+            "worst": 23394
+          }
+        },
+        {
+          "phase": "landing_and_settling",
+          "public_turn_call_usec": {
+            "count": 239,
+            "p50": 17583,
+            "p95": 23333,
+            "p99": 28805,
+            "sum": 4396111,
+            "worst": 55534
+          },
+          "reported_turn_usec": {
+            "count": 239,
+            "p50": 17429,
+            "p95": 23091,
+            "p99": 28664,
+            "sum": 4357905,
+            "worst": 55374
+          }
+        }
+      ],
+      "nested_inclusive_usec": {
+        "_install_material_terrain": 116774,
+        "_read_material_frame": 670191,
+        "advance_segment": 1835052,
+        "begin_interval": 71437,
+        "capture_for_commands": 2923905,
+        "complete_interval": 129230,
+        "material_snapshot": 1268688,
+        "prepare_segment": 200156,
+        "synchronize_population": 888212
+      }
+    },
+    {
+      "name": "b2",
+      "candidate": true,
+      "start_utc": "2026-12-03T23:31:47.403299+00:00",
+      "finish_utc": "2026-12-03T23:32:01.360517+00:00",
+      "duration_seconds": 13.957218035999176,
+      "exit_code": 0,
+      "load_before": [
+        1.67578125,
+        1.58056640625,
+        1.91259765625
+      ],
+      "load_after": [
+        1.748046875,
+        1.60205078125,
+        1.9140625
+      ],
+      "owner_sha256": "de5b7488d195727e810ccc0e25203ee49f60e5b58b78bc2ff9d2ee0ddb2b171c",
+      "specimen_sha256": "fec2e49118e4ecb600af449a9df394c72eff596c50e9177a956fe107c97f78c7",
+      "driver_sha256": "0b4a8c78123b6beac290501266c0a8f2b90c8942629edbb19c079e54beccd905",
+      "log_sha256": "d347f9cdb783fff96d7cda1e8aa7799fb3f2e5785e01eacc8edcdab5fa18e76f",
+      "trace_sha256": "89b932ce07924f713b8f77b297d16c6864defe7acc14521b2e5d486fdf1fd744",
+      "passed": true,
+      "distribution": [
+        {
+          "phase": "all",
+          "public_turn_call_usec": {
+            "count": 600,
+            "p50": 18268,
+            "p95": 24674,
+            "p99": 45111,
+            "sum": 11375785,
+            "worst": 98308
+          },
+          "reported_turn_usec": {
+            "count": 600,
+            "p50": 18090,
+            "p95": 24489,
+            "p99": 44778,
+            "sum": 11281070,
+            "worst": 98165
+          }
+        },
+        {
+          "phase": "intact",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 12700,
+            "p95": 15031,
+            "p99": 16493,
+            "sum": 766864,
+            "worst": 16493
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 12577,
+            "p95": 14934,
+            "p99": 16404,
+            "sum": 760843,
+            "worst": 16404
+          }
+        },
+        {
+          "phase": "eroded",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 13539,
+            "p95": 26474,
+            "p99": 81214,
+            "sum": 971936,
+            "worst": 81214
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 13449,
+            "p95": 26353,
+            "p99": 81056,
+            "sum": 965084,
+            "worst": 81056
+          }
+        },
+        {
+          "phase": "fragments_airborne",
+          "public_turn_call_usec": {
+            "count": 241,
+            "p50": 18268,
+            "p95": 23334,
+            "p99": 50994,
+            "sum": 4776999,
+            "worst": 98308
+          },
+          "reported_turn_usec": {
+            "count": 241,
+            "p50": 18116,
+            "p95": 23198,
+            "p99": 50860,
+            "sum": 4737874,
+            "worst": 98165
+          }
+        },
+        {
+          "phase": "landing_and_settling",
+          "public_turn_call_usec": {
+            "count": 239,
+            "p50": 19454,
+            "p95": 26898,
+            "p99": 37759,
+            "sum": 4859986,
+            "worst": 49085
+          },
+          "reported_turn_usec": {
+            "count": 239,
+            "p50": 19203,
+            "p95": 26758,
+            "p99": 36983,
+            "sum": 4817269,
+            "worst": 48532
+          }
+        }
+      ],
+      "nested_inclusive_usec": {
+        "_install_material_terrain": 122590,
+        "_read_material_frame": 728417,
+        "advance_segment": 2259616,
+        "begin_interval": 76961,
+        "capture_for_commands": 3128348,
+        "complete_interval": 138728,
+        "material_snapshot": 1364474,
+        "prepare_segment": 223672,
+        "synchronize_population": 962053
+      }
+    },
+    {
+      "name": "a2",
+      "candidate": false,
+      "start_utc": "2026-12-03T23:32:01.415369+00:00",
+      "finish_utc": "2026-12-03T23:32:16.486188+00:00",
+      "duration_seconds": 15.070840487000169,
+      "exit_code": 0,
+      "load_before": [
+        1.748046875,
+        1.60205078125,
+        1.9140625
+      ],
+      "load_after": [
+        2.09375,
+        1.6875,
+        1.93701171875
+      ],
+      "owner_sha256": "4b947f255028020b5e3f1cdd113e6fd74ffd7d6c8978d405cbfa325b7947de5e",
+      "specimen_sha256": "294b1010e898d2f6828abea0faf4057d84fcf85436733d6bd9895ee836ff477c",
+      "driver_sha256": "0b4a8c78123b6beac290501266c0a8f2b90c8942629edbb19c079e54beccd905",
+      "log_sha256": "1021fbe18fa148cf7574e01926b8d84d506094c8f2b2284fe12a27e9b1cd81ac",
+      "trace_sha256": "89b932ce07924f713b8f77b297d16c6864defe7acc14521b2e5d486fdf1fd744",
+      "passed": true,
+      "distribution": [
+        {
+          "phase": "all",
+          "public_turn_call_usec": {
+            "count": 600,
+            "p50": 19703,
+            "p95": 25909,
+            "p99": 34195,
+            "sum": 12082099,
+            "worst": 80719
+          },
+          "reported_turn_usec": {
+            "count": 600,
+            "p50": 19525,
+            "p95": 25728,
+            "p99": 34051,
+            "sum": 11985163,
+            "worst": 80461
+          }
+        },
+        {
+          "phase": "intact",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 14257,
+            "p95": 16610,
+            "p99": 21006,
+            "sum": 876353,
+            "worst": 21006
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 14167,
+            "p95": 16517,
+            "p99": 20918,
+            "sum": 870611,
+            "worst": 20918
+          }
+        },
+        {
+          "phase": "eroded",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 14746,
+            "p95": 19806,
+            "p99": 25446,
+            "sum": 922548,
+            "worst": 25446
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 14604,
+            "p95": 19713,
+            "p99": 25350,
+            "sum": 915238,
+            "worst": 25350
+          }
+        },
+        {
+          "phase": "fragments_airborne",
+          "public_turn_call_usec": {
+            "count": 241,
+            "p50": 19224,
+            "p95": 25112,
+            "p99": 34105,
+            "sum": 4846056,
+            "worst": 52113
+          },
+          "reported_turn_usec": {
+            "count": 241,
+            "p50": 19079,
+            "p95": 24947,
+            "p99": 33794,
+            "sum": 4806425,
+            "worst": 51878
+          }
+        },
+        {
+          "phase": "landing_and_settling",
+          "public_turn_call_usec": {
+            "count": 239,
+            "p50": 21811,
+            "p95": 27640,
+            "p99": 59341,
+            "sum": 5437142,
+            "worst": 80719
+          },
+          "reported_turn_usec": {
+            "count": 239,
+            "p50": 21609,
+            "p95": 27463,
+            "p99": 59134,
+            "sum": 5392889,
+            "worst": 80461
+          }
+        }
+      ],
+      "nested_inclusive_usec": {
+        "_install_material_terrain": 198131,
+        "_read_material_frame": 768702,
+        "advance_segment": 2049030,
+        "begin_interval": 80783,
+        "capture_for_commands": 3667827,
+        "complete_interval": 144610,
+        "material_snapshot": 1398203,
+        "prepare_segment": 219666,
+        "synchronize_population": 1083925
+      }
+    }
+  ],
+  "candidate_to_baseline_mean_run_ratios": {
+    "p50": 0.9063231850117096,
+    "p95": 0.9121772394007013,
+    "p99": 1.1126537895626585,
+    "worst": 0.9288854003139717,
+    "sum": 0.9103753773369788
+  },
+  "all_full_trace_sha256": "89b932ce07924f713b8f77b297d16c6864defe7acc14521b2e5d486fdf1fd744",
+  "mutations": {
+    "new_focused_test_checks": 11,
+    "exit_code": 0,
+    "log_sha256": "a1a9f2c65dac59cbca7a4597e811d5dcb5df572f94d0e3d9ad9c00f3cd00008b",
+    "script_sha256": "091dba72df57a8ef04b0555c3ffafd915044832ac6f07c9d54042579fc33b972"
+  },
+  "original_regression": {
+    "checks": 40420,
+    "exit_code": 0,
+    "log_sha256": "9039efdc8ece53229902878bedb426f370047606e49fd84bb82bacbbf4980f24",
+    "script_sha256": "8ca4ed3d3ede0c89a262178969a5385656ce3b3a0a4626c57c867ec94899b35e",
+    "actual_steps": 10564,
+    "native_ticks": 2041,
+    "failures": []
+  },
+  "source_candidate": [
+    {
+      "path": "godot/scripts/mechanical_material_consumer_owner.gd",
+      "sha256": "1ca0cdd07ccebd30b4c9dadfc2731b23acf413d45178def89d27527ab22a51ca"
+    },
+    {
+      "path": "godot/scripts/mechanical_material_flight_specimen.gd",
+      "sha256": "d0e633a2207cff390279a79db8f09574ecd58cdce486dc175c28567ea246bf9c"
+    },
+    {
+      "path": "godot/tests/test_mechanical_material_view_isolation.gd",
+      "sha256": "091dba72df57a8ef04b0555c3ffafd915044832ac6f07c9d54042579fc33b972"
+    }
+  ],
+  "capsule": {
+    "file": "vehicle-glider-allocation-evidence-001.zip",
+    "size": 3630660,
+    "sha256": "fd7133532b031f22239548305f8a2c4f40630b534b710a5e8b5716d4bdfa12c7",
+    "members": 372
+  },
+  "runtime": {
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier": "Godot Rapier0.35.2, selected Rapier2D0.35.1 repaired backend",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "native_source": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+    "native_workers": 1,
+    "segments": 4,
+    "host": "Shared Linux6.18.64 executor, Intel Xeon Platinum8573C,9logical CPUs; other host load uncontrolled; team reports no overlapping engine/compile campaign"
+  }
+}

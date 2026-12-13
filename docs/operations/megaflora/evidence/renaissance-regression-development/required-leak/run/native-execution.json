@@ -1,0 +1,15 @@
+{
+  "build_sha256": "a42ca2b11132399eb67caaabb2602519557382d773f885375d8153628bcd1990",
+  "error": "Process failed: /workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-required-sanitizer-run/test_material_renaissance_quality.log",
+  "files_sha256": {
+    "test_material_renaissance_quality.log": "17344cb1a3930e155100299418a42057daf114ff8a15abe8e0b1eaf9504f5a30",
+    "test_material_renaissance_quality.receipt.json": "23956de42a6abd51ccd4b27ad67793b383dd126f095bb1cd01b463942d07d3ed"
+  },
+  "platform": "linux",
+  "platform_detail": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "schema": "cybersand.material-renaissance.native-execution",
+  "source_commit": "240d56ff07b2a0a57d237ce60183d6eb2123a212",
+  "source_tree": "193004bf3d52f4fab8237d6fb718a2ef54b825ea",
+  "status": "failed",
+  "tests": []
+}

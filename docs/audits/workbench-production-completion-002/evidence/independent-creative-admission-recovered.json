@@ -1,0 +1,237 @@
+{
+  "schema": "workbench-creative-admission-recovery-v1",
+  "reconstruction": {
+    "exact_lost_file_recovery": false,
+    "basis": "Reconstructed from the specialist's retained executed-evidence handover and the already published PR #881 qualification report; original Actions metadata was reread after executor loss.",
+    "prior_local_commit": "21d2b5947b70664138c23762b3af1aacbb5ad457",
+    "prior_status_note_commit": "ee6886f18",
+    "original_artifacts_are_authority": true,
+    "fresh_local_replay_after_reconstruction": false
+  },
+  "pull_request": {
+    "url": "https://github.com/techrote/cybersand/pull/881",
+    "draft": true,
+    "merged": false,
+    "base": "integration/workbench-maintenance-creative-001"
+  },
+  "source": {
+    "commit": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+    "tree": "8eb78d52a7a563307c87d870b0deb87d0af6367b",
+    "local_prepublication_commit": "2fac2d348b6d711a1154ddfa6688ce2c9defebe1",
+    "local_tree_equal": true,
+    "original_source": "9ff27f77ec79b737e53892b65569188dea961137",
+    "changed_paths": [
+      "godot/tests/test_art_workflow_extension.gd",
+      "docs/systems/creative-workflow-modes.md"
+    ],
+    "production_behavior_changed": false
+  },
+  "dispatcher": {
+    "commit": "358edd08e6458d4d2d471147433069a851257b56",
+    "tree": "dbc7a9bd0dcc7e2fa42ea3c4cf80122945c79eff",
+    "branch": "qualification/workbench-creative-production-002",
+    "run_id": 47002580544,
+    "attempt": 1,
+    "conclusion": "success"
+  },
+  "exact_original_reader": {
+    "report_reader_sha256": "294a12c7ba26ecb3e85018e1a1e19d4c5dfb3aae9c74474db7d1b9e0c738ba47",
+    "runner_sha256": "31e8400bae5aa05c3552ab3e1e0371e608edb25c91921e4a37baa1dc07dc27ca",
+    "all_case_logs_reparsed": true,
+    "all_declared_artifacts_rehashed": true,
+    "displayed_headless_cross_proof_passed": true
+  },
+  "scopes": [
+    {
+      "scope": "Linux source",
+      "job_id": 143898935577,
+      "passed": true,
+      "headless_cases": 32,
+      "headless_checks": 4490,
+      "displayed_cases": 11,
+      "displayed_checks": 1834,
+      "headless_summary_sha256": "399e96bc87a1af340ad506984c9d12320d474cb0df427bc73c5641a7ebd804e2",
+      "displayed_summary_sha256": "acb10465986105e5cf91074194ce73ccc492dbd84a39371f36d5d5e0729e997e"
+    },
+    {
+      "scope": "Windows source",
+      "job_id": 143898935982,
+      "passed": true,
+      "headless_cases": 32,
+      "headless_checks": 4490,
+      "displayed_cases": 11,
+      "displayed_checks": 1834,
+      "headless_summary_sha256": "d6e0d8e2c1419b4b3303e7cdedc89c4fe22e8af034f96c8bd9bc3b84052ce00f",
+      "displayed_summary_sha256": "7a6c109f4bb641c85b8fec893f5e00f9b78e4359714b3cadac36ffb5be4f108a"
+    },
+    {
+      "scope": "Independent extracted Windows",
+      "job_id": 143910961462,
+      "passed": true,
+      "headless_cases": 32,
+      "headless_checks": 4490,
+      "displayed_cases": 11,
+      "displayed_checks": 1834,
+      "headless_summary_sha256": "dc177896ab5f741988c94273861f1ab010eab9a1cea015b64c65d59ab8e0e341",
+      "displayed_summary_sha256": "b6f654cae548eae17bb2fd5ba142689111002d3b89f5a558a3b6ab5ec561effb"
+    }
+  ],
+  "drift_correction": {
+    "original_failed_run": 46972219577,
+    "original_failed_job": 143802227141,
+    "passing_cumulative_run": 46975307140,
+    "causal_product_fix_in_cumulative_not_established": true,
+    "wait_requirement": "Both native publication completion and existing Art session stale state",
+    "bound_seconds": 90,
+    "headless_checks": 274,
+    "displayed_checks": 283,
+    "original_assertions_retained": true
+  },
+  "runtime": {
+    "manifests_checked": 4,
+    "unique_build_inputs_checked": 119,
+    "committed_lfs_pointers_checked": true,
+    "materialized_runtime_hashes_checked": true,
+    "build_identities_changed": false
+  },
+  "artifacts": [
+    {
+      "artifact_id": 15672371057,
+      "name": "workbench-creative-production-002-windows-7e9581411b35542f5e124fb74fb3cd19b7544cae-47002580544-1",
+      "bytes": 97329068,
+      "sha256": "490c9714aa8ca71eb52e18b994fdc098c4cb15fa33676cf67a73a01dc9f28e79",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47002580544/artifacts/15672371057",
+      "producer_run_id": 47002580544,
+      "producer_dispatcher_commit": "358edd08e6458d4d2d471147433069a851257b56"
+    },
+    {
+      "artifact_id": 15671521997,
+      "name": "workbench-creative-production-002-Windows-7e9581411b35542f5e124fb74fb3cd19b7544cae-47002580544-1",
+      "bytes": 12029714,
+      "sha256": "a369f06a39a2ad8184b17507c81f3e723c38c30d6f7f7cc221b5f040d0dbe6fd",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47002580544/artifacts/15671521997",
+      "producer_run_id": 47002580544,
+      "producer_dispatcher_commit": "358edd08e6458d4d2d471147433069a851257b56"
+    },
+    {
+      "artifact_id": 15671369557,
+      "name": "workbench-creative-production-002-extracted-7e9581411b35542f5e124fb74fb3cd19b7544cae-47002580544-1",
+      "bytes": 12025460,
+      "sha256": "d9749a7ae2bacacdcc0de344b0dcca5e955630d74b6155960a06877ad937f26b",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47002580544/artifacts/15671369557",
+      "producer_run_id": 47002580544,
+      "producer_dispatcher_commit": "358edd08e6458d4d2d471147433069a851257b56"
+    },
+    {
+      "artifact_id": 15671295399,
+      "name": "workbench-creative-production-002-Linux-7e9581411b35542f5e124fb74fb3cd19b7544cae-47002580544-1",
+      "bytes": 11681475,
+      "sha256": "0f00ecb1cdd60e31b36278554d6598ff4319e9992d4e9fe0808ccfe3fb7f9db2",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47002580544/artifacts/15671295399",
+      "producer_run_id": 47002580544,
+      "producer_dispatcher_commit": "358edd08e6458d4d2d471147433069a851257b56"
+    }
+  ],
+  "evaluator": {
+    "url": "https://github.com/techrote/cybersand/actions/runs/47002580544/artifacts/15672371057",
+    "inner_zip_bytes": 97327654,
+    "inner_zip_sha256": "7f608b11440ab290688cbebd4ced3f5cd3a9e6b80b1a9db81e0a55966f9afe34",
+    "manifest_sha256": "5fc3ca6e3c4ef54afdd87a25eda12316149bb1a3c75b671ab7789ce78c312abd",
+    "immutable_files": 1634,
+    "actual_uploaded_archive_independently_downloaded": true,
+    "fresh_extraction_path_contains_spaces": true,
+    "complete_inventory_checked": true,
+    "local_python_verifier_unrelated_cwd_no_git": true,
+    "hosted_shipped_cmd_exit_code": 0,
+    "hosted_shipped_cmd_timeout": false,
+    "hosted_shipped_cmd_cwd": "package directory",
+    "post_execution_immutable_integrity": true,
+    "local_windows_application_execution": false,
+    "actual_unrelated_cwd_native_launcher_gate": false,
+    "scope_note": "The cumulative ordinary Workbench evaluator adds the actual unrelated-working-directory CMD gate. Do not substitute the local Python verifier for that native application requirement."
+  },
+  "specimens": {
+    "relay_nine": {
+      "modes": [
+        "Rapid",
+        "Guided",
+        "Structured"
+      ],
+      "changed_cells_each": 3840,
+      "checked_cells_each": 3840,
+      "verified_stages_each": 3,
+      "native_undo_each": 3,
+      "native_redo_each": 3,
+      "result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7"
+    },
+    "terraced_arcology": {
+      "changed_cells_by_stage": [
+        2184,
+        1247,
+        640
+      ],
+      "total_changed": 4071,
+      "region": [
+        512,
+        0,
+        192,
+        160
+      ],
+      "protected_passages": 1,
+      "result_sha256": "896a66d1bca2c4216504358d01aa80fe88734858ec0bb137a59dfda13021f91e"
+    },
+    "pier_gallery": {
+      "changed_cells_by_stage": [
+        624,
+        928,
+        934
+      ],
+      "individual_approvals": 3,
+      "result_sha256": "6a375dd0f77a7e5ee32d89c9312004b9e6851f6b8503927ffd7ed68a69161b1e"
+    },
+    "twin_pier": {
+      "changed_cells_by_stage": [
+        624,
+        624,
+        928,
+        928,
+        1877
+      ],
+      "individual_approvals": 5,
+      "result_sha256": "137c393cc329b7369218051944ea3a91598cd8582a886e516fc48a7e508312bc"
+    },
+    "installed_part_continuation": {
+      "changed_cells": 838,
+      "individual_approvals": 1,
+      "result_sha256": "8220405679f527c6bdb1100b176d539470e474a0d8b7d6baa6563c9deb29791e"
+    }
+  },
+  "known_display_limitation": {
+    "scope": "Frozen independent C evaluator",
+    "description": "Main Paint can retain art_context queued / Capturing native materials text after the Art panel reports the completed verified native result.",
+    "evidence_artifact": 15671369557,
+    "image": "displayed/test_art_workflow_extension/06-art-menu-arcology-verified.png",
+    "image_sha256": "21cc7cae95945d28f19dfce7f4a9590d02c010b04869c8acadac95444d1c1221",
+    "image_bytes": 132453,
+    "controller_blob": "55086410780b80605ecfe35bbe9001222c40e410",
+    "separate_cumulative_feedback_fix": "f85bca9d21a7a640ce0067d3aca517d9d3acea00",
+    "fix_in_this_independent_source": false
+  },
+  "disposition": {
+    "source": "READY FOR OWNER REVIEW",
+    "evaluator": "ACCEPTABLE FOR PHYSICAL OWNER EVALUATION",
+    "explicit_limitations": [
+      "Known main Paint capture-status display issue",
+      "Physical Windows input/display and owner aesthetic acceptance outstanding",
+      "Genuine-model quality not evaluated",
+      "Construction does not prove structural strength or actor traversability"
+    ],
+    "physical_owner_accepted": false,
+    "live_external_model_requests": false,
+    "paid_inference": false,
+    "local_mock_responses_used": true,
+    "main_merged": false,
+    "ready_promoted": false,
+    "shared_runtime_published": false
+  }
+}

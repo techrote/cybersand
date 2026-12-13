@@ -1,0 +1,217 @@
+{
+  "artifacts": [
+    {
+      "admission": "build experiment only; fresh behavioural gates still required",
+      "arms": [
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 72.86028849500002,
+          "index": 1,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15395225600,
+            "peak_observed_processes_by_program": {
+              "bash": 1,
+              "clang": 1,
+              "clang-23": 1,
+              "x86_64-w64-ming": 1
+            },
+            "peak_sampled_tree_rss_bytes": 506224640,
+            "raw_samples_sha256": "a3f62e7bb8dfc1ad3c3f10193579f8bfed41a275e04830bc65e7c68bac7ad327",
+            "sample_interval_seconds": 0.25,
+            "samples": 269,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 269,
+          "natural_success": true,
+          "pe_export_name": "cybersand_native.windows.x86_64.dll",
+          "receipt_sha256": "3559bf530e496e0723a3ecd63b2360aec1e958ac373dc9dbaa8470b73912c539",
+          "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 2.579882,
+          "user_cpu_seconds": 70.202836
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 43.664065788000016,
+          "index": 2,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15032598528,
+            "peak_observed_processes_by_program": {
+              "bash": 1,
+              "clang": 2,
+              "python3": 1,
+              "x86_64-w64-ming": 2
+            },
+            "peak_sampled_tree_rss_bytes": 907456512,
+            "raw_samples_sha256": "7a3e03e9c8a4babc12bd35ce22594ac411c1c7ce29f03ce22114ee9340d12ea0",
+            "sample_interval_seconds": 0.25,
+            "samples": 154,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 154,
+          "natural_success": true,
+          "pe_export_name": "cybersand_native.windows.x86_64.dll",
+          "receipt_sha256": "f043a2f45c8a0c3e8efc582386a043d5a675e6af9df5788d981f963322c0fdbd",
+          "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 8.931979,
+          "user_cpu_seconds": 90.72583399999999
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 43.78337802500005,
+          "index": 3,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15030546432,
+            "peak_observed_processes_by_program": {
+              "bash": 1,
+              "clang": 2,
+              "python3": 1,
+              "x86_64-w64-ming": 2
+            },
+            "peak_sampled_tree_rss_bytes": 910241792,
+            "raw_samples_sha256": "ace6c7f2a297fb1190543b8af84a2720bddec1a87d20702fc1ed2aba05217f88",
+            "sample_interval_seconds": 0.25,
+            "samples": 154,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 154,
+          "natural_success": true,
+          "pe_export_name": "cybersand_native.windows.x86_64.dll",
+          "receipt_sha256": "b33d8bc33f01b2b737771c34a9807ae5944faea7c2930601d9ea3c8a8d973556",
+          "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 9.062380000000001,
+          "user_cpu_seconds": 91.014544
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 72.82794987,
+          "index": 4,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15388049408,
+            "peak_observed_processes_by_program": {
+              "bash": 1,
+              "clang": 1,
+              "clang-23": 1,
+              "x86_64-w64-ming": 1
+            },
+            "peak_sampled_tree_rss_bytes": 506163200,
+            "raw_samples_sha256": "59a3ef5de1effc8cbf7b07c089a388ef5dbfd185587dc54ff271e21e07cd041f",
+            "sample_interval_seconds": 0.25,
+            "samples": 269,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 269,
+          "natural_success": true,
+          "pe_export_name": "cybersand_native.windows.x86_64.dll",
+          "receipt_sha256": "387991058a69aeb1c104b00e2537969a0301e9e9b897935f27cdc9aef75e2bc0",
+          "runtime_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 2.5174129999999977,
+          "user_cpu_seconds": 70.22982399999998
+        }
+      ],
+      "artifact_id": 15667748251,
+      "artifact_metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15667748251/zip",
+        "created_at": "2026-12-02T23:57:39Z",
+        "digest": "sha256:f360487121e0e6ed206ed54fdbcbdab3b021cd99a7d7d3438cd14a00c9106910",
+        "expired": false,
+        "expires_at": "2027-03-02T23:47:45Z",
+        "id": 15667748251,
+        "name": "native-compile-proof-windows-46997812612-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNTY2Nzc0ODI1MQ==",
+        "size_in_bytes": 10683769,
+        "updated_at": "2026-12-02T23:57:39Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15667748251",
+        "workflow_run": {
+          "head_branch": "qualification/ci-renaissance-windows-build-proof-001",
+          "head_repository_id": 1350077435,
+          "head_sha": "83a1a61086c1371ad1133ddfdc469b64e7325f9b",
+          "id": 46997812612,
+          "repository_id": 1350077435
+        }
+      },
+      "binary_difference_observations": [
+        {
+          "against_arm": 1,
+          "arm": 2,
+          "changed_sections": [],
+          "different_byte_count": 0,
+          "embedded_output_name": "cybersand_native.windows.x86_64.dll",
+          "offsets": []
+        },
+        {
+          "against_arm": 1,
+          "arm": 3,
+          "changed_sections": [],
+          "different_byte_count": 0,
+          "embedded_output_name": "cybersand_native.windows.x86_64.dll",
+          "offsets": []
+        },
+        {
+          "against_arm": 1,
+          "arm": 4,
+          "changed_sections": [],
+          "different_byte_count": 0,
+          "embedded_output_name": "cybersand_native.windows.x86_64.dll",
+          "offsets": []
+        }
+      ],
+      "committed_build_and_native_input_hashes_verified": 384,
+      "comparison_sha256": "d766a5fb5ccb14a01b3af44cd446e0eba4cdf2f567f146a9f99602a8e5cce313",
+      "original_archive_verified": true,
+      "original_process_logs_verified": 39,
+      "original_zip_members_verified": 61,
+      "registered_reduction": {
+        "complete": true,
+        "failures": [],
+        "status": "passed"
+      },
+      "target": "windows",
+      "verified_observed_metrics": {
+        "cpu_time_increase_percent": 37.246477537906216,
+        "extension_runner_minutes_saved_per_build": 0.4853399545999996,
+        "extension_wall_reduction_percent": 39.97631875133693,
+        "parallel_mean_cpu_seconds": 99.8673685,
+        "parallel_mean_wall_seconds": 43.72372190650003,
+        "scope": "same-worker extension build arms only; not whole workflow or account-wide savings",
+        "serial_mean_cpu_seconds": 72.76497749999999,
+        "serial_mean_wall_seconds": 72.84411918250001
+      }
+    }
+  ],
+  "attempt": "1",
+  "disposition": "PERFORMANCE GO \u2014 CORRECTNESS AND BENEFIT ESTABLISHED within registered Windows-target extension-build scope",
+  "limitations": [
+    "Original registered equality gates remain authoritative; no normalized binary comparison can replace them.",
+    "No fresh behavioural, cumulative integration, shipped-command or physical owner execution occurred in this review.",
+    "Timing observations from a failed experiment do not establish a performance admission."
+  ],
+  "limits_not_a_windows_runtime_test": true,
+  "original_failed_scope_preserved": {
+    "artifact_id": 15666258475,
+    "attempt": "1",
+    "registered_failure": "Paired runtime bytes differ",
+    "review": "hosted-extension-independent-review.json",
+    "run_id": "46994186488"
+  },
+  "reviewed_utc": "2026-12-03T00:01:55.986774+00:00",
+  "run_id": "46997812612",
+  "schema": "ci-renaissance-hosted-extension-independent-review-v1",
+  "source": "83a1a61086c1371ad1133ddfdc469b64e7325f9b",
+  "tree": "988b2d465f00e907ee6033df9f0a521ba2d67d34"
+}

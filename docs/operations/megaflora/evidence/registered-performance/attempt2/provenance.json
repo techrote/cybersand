@@ -1,0 +1,32 @@
+{
+  "scope": "Unchanged registered Material Renaissance benchmark; separate from botanical morphology cost campaign",
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46809919736",
+  "artifact_id": 15571018447,
+  "artifact_zip_sha256": "a7633989ac49be64f69385865a5fb30c19748990f707ff15ed0b7517d2dc353e",
+  "candidate_source": "edb56fd871d10da4a0917e08d587c856fd567101",
+  "baseline_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "registered_coverage_complete": true,
+  "mandatory_numeric_and_identity_gates_pass": false,
+  "disposition": "GATE_FAILURE_OR_INCOMPLETE_COVERAGE",
+  "unchanged_groups": 12,
+  "advisory_changed_workload_groups": 12,
+  "minimum_unchanged_throughput_retention": 0.9335236404506587,
+  "minimum_sparse_rest_retention": 1.0214161702677638,
+  "tail_reviews": [
+    {
+      "scene": "active_liquids",
+      "side": 512,
+      "workers": 4,
+      "p95_ratio": 1.2515370921466626,
+      "p99_ratio": 1.3022006358847233
+    }
+  ],
+  "raw_intervals_original_sha256": "77c5df7196dabfa0b14d60d6ddccb13ee165155f994137c93c53c12566206fe3",
+  "files": {
+    "accepted-source.txt": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51",
+    "candidate-source.txt": "0f0d4f5f4f8a335d59cd87470f5ac52393cd62c8aedbac46eeaa1453e8e2f713",
+    "performance.runs.jsonl.gz": "359695738c64ea1af582f34882cf3949b63049c109d2026833a2498777367b3b",
+    "probe-binaries.sha256": "c2b057570ab6805fe31c62500db20fd53da10577a831e8ea3b8511d5af5cadf6",
+    "performance.json": "8f4ea9638a3f8d3382fd1f89d83649fdbffb0d4d2da5dff2001b743aea6ceb5e"
+  }
+}

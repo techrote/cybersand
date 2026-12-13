@@ -18,10 +18,13 @@ from execution_policy import watchdog_seconds
 from native_execution_policy import PHYSICS_DISPATCH_WORKERS, PHYSICS_INVOCATIONS
 
 
-MATERIAL_COUNT = 132
-BUILDING_IDS = range(81, MATERIAL_COUNT)
+MATERIAL_COUNT = 198
+# Retain every original building/control fixture. New catalogue boundaries are
+# additional controls; they do not redefine the historical building population.
+BUILDING_IDS = range(81, 132)
+EXPANDED_CONTROLS = (132, MATERIAL_COUNT - 1)
 INVALID_IDS = (
-    "-1", "-125", "-175", "-255", "-256", "10", "132", "255", "256",
+    "-1", "-125", "-175", "-255", "-256", "10", str(MATERIAL_COUNT), "255", "256",
     "257", "337", "387", "65536", "65617", "2147483647", "2147483648",
     "-2147483648", "9223372036854775807", "9223372036854775808",
     "-9223372036854775809", "81bad", "81.0", "0x51", "",
@@ -29,10 +32,15 @@ INVALID_IDS = (
 
 
 def invocation_plan() -> list[dict]:
-    # unittest sorts the three existing method names. Preserve that observation
+    # unittest sorts the method names. Preserve that observation
     # order even when independent native processes finish in a different order.
     plan = []
     for material in BUILDING_IDS:
+        for role in ("upper", "lower"):
+            plan.append({"name": f"material-{material}-{role}",
+                         "top": material if role == "upper" else 1,
+                         "bottom": 1 if role == "upper" else material})
+    for material in EXPANDED_CONTROLS:
         for role in ("upper", "lower"):
             plan.append({"name": f"material-{material}-{role}",
                          "top": material if role == "upper" else 1,
@@ -176,6 +184,12 @@ class CharacterisationCliTests(unittest.TestCase):
                 with self.subTest(material=material, role=role):
                     self.check_material(material, role)
 
+    def test_expanded_material_controls(self) -> None:
+        for material in EXPANDED_CONTROLS:
+            for role in ("upper", "lower"):
+                with self.subTest(material=material, role=role):
+                    self.check_material(material, role)
+
     def test_invalid_materials_are_rejected_before_fixture_output(self) -> None:
         for index, material in enumerate(INVALID_IDS):
             for role in ("upper", "lower"):
@@ -212,6 +226,7 @@ def main() -> int:
               "executable_sha256": hashlib.sha256(CharacterisationCliTests.executable.read_bytes()).hexdigest(),
               "test_groups": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
               "building_ids": list(BUILDING_IDS), "invalid_ids": list(INVALID_IDS),
+              "material_count": MATERIAL_COUNT, "expanded_controls": list(EXPANDED_CONTROLS),
               "dispatch_workers": PHYSICS_DISPATCH_WORKERS, "planned_invocations": expected_order,
               "checked_invocations": CharacterisationCliTests.checked_invocations,
               "complete_invocation_inventory": complete,

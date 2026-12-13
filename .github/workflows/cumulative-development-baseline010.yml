@@ -1,0 +1,805 @@
+name: CyberSand 010A cumulative development baseline
+
+on:
+  push:
+    branches: [integration/cumulative-feature-reconciliation-009]
+    paths:
+      - .github/workflows/cumulative-development-baseline010.yml
+      - .github/development-baseline010-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: baseline010-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  TARGET_SOURCE: ${{ github.sha }}
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+jobs:
+  request:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      mode: ${{ steps.request.outputs.mode }}
+      deliver: ${{ steps.request.outputs.deliver }}
+      canonical_registry: ${{ steps.request.outputs.canonical_registry }}
+      publish_runtime: ${{ steps.request.outputs.publish_runtime }}
+      runtime_run: ${{ steps.request.outputs.runtime_run }}
+      runtime_attempt: ${{ steps.request.outputs.runtime_attempt }}
+      paint_trace: ${{ steps.request.outputs.paint_trace }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preserve the provider and source-custody controls
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/development_baseline010 -p 'test_*.py' -v
+          python3 -m unittest discover -s tools/ci -p test_retained_windows_licenses.py -v
+      - name: Validate the explicit current-source request
+        id: request
+        run: python3 tools/development_baseline010/request.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-request-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-request.json
+          if-no-files-found: warn
+          retention-days: 90
+
+  runtime:
+    needs: request
+    if: needs.request.outputs.mode != 'disabled' && needs.request.outputs.paint_trace != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        platform: [linux, windows]
+    steps:
+      - name: Preserve exact source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned compiler and dependency source
+        if: needs.request.outputs.mode == 'build'
+        run: bash tools/swarm45/prepare_build.sh ${{ matrix.platform }}
+      - name: Build the pinned Godot C++ dependency once
+        if: needs.request.outputs.mode == 'build'
+        run: |
+          set -euo pipefail
+          mkdir -p build/baseline010-build-evidence
+          bash tools/build_pinned_godot_cpp.sh ${{ matrix.platform }} > build/baseline010-build-evidence/godot-cpp.log 2>&1
+          echo "PUBPRES_GODOT_CPP_BUILD_LOG=$GITHUB_WORKSPACE/build/baseline010-build-evidence/godot-cpp.log" >> "$GITHUB_ENV"
+      - name: Build genuine native and SWARM payloads with original custody
+        if: needs.request.outputs.mode == 'build'
+        env:
+          CYBERSAND_NATIVE_BUILD_JOBS: '2'
+        run: >-
+          python3 tools/development_baseline010/build_runtime.py
+          --platform ${{ matrix.platform }} --output build/baseline010-runtime
+          --evidence build/baseline010-build-evidence
+      - name: Retrieve the explicitly pinned original runtime archive
+        if: needs.request.outputs.mode == 'reuse'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.request.outputs.runtime_run }}
+          name: baseline010-runtime-${{ matrix.platform }}-${{ needs.request.outputs.runtime_run }}-${{ needs.request.outputs.runtime_attempt }}
+          path: build/baseline010-runtime
+      - name: Verify complete inputs and retain the original producer identity
+        run: |
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/development_baseline010')
+          import common as c
+          receipt = c.verify_runtime(Path('build/baseline010-runtime'))
+          c.write(Path('build/baseline010-build-evidence/consumer-source-join.json'), {
+              'application_source': c.git('rev-parse', 'HEAD'), 'application_tree': c.git('rev-parse', 'HEAD^{tree}'),
+              'producer_source': receipt['source_commit'], 'producer_context': receipt['build_context'],
+              'manifest_sha256': c.sha(Path('build/baseline010-runtime') / c.NAME),
+              'complete_compiled_inputs_equal': True, 'runtime_relabelled': False})
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: baseline010-runtime-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime/
+          if-no-files-found: error
+          compression-level: 3
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-build-evidence-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-build-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  paint_trace:
+    name: Diagnostic only - cold compact PAINT and mechanical startup
+    needs: request
+    if: needs.request.outputs.paint_trace == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - name: Preserve exact source bytes before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Retrieve the genuine frozen Windows producer without rebuilding
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.request.outputs.runtime_run }}
+          name: baseline010-runtime-windows-${{ needs.request.outputs.runtime_run }}-${{ needs.request.outputs.runtime_attempt }}
+          path: build/baseline010-runtime
+      - name: Authenticate the pinned engine and retained Windows backend
+        shell: pwsh
+        run: |
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Committed payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Required committed assets were not materialized' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine archive download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-paint-trace-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+      - name: Stage the complete cumulative source with original producer custody
+        id: trace_stage
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-paint-trace-source
+          if ($LASTEXITCODE -ne 0) { throw 'Exact source/runtime staging failed' }
+      - name: Observe original PAINT with unchanged assertions and deadlines
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/trace_paint.py --godot "$env:GODOT_BIN" --package build/baseline010-paint-trace-source --runtime build/baseline010-runtime --output build/baseline010-paint-trace --policy baseline010-compact
+          if ($LASTEXITCODE -ne 0) { throw 'Original PAINT diagnostic failed; preserve the actual failure and trace' }
+      - name: Retain immediate diagnostic evidence without delivery or publication credit
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-paint-trace-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-paint-trace-engine.json
+            build/baseline010-paint-trace/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Execute unchanged mechanical Workbench in a separate fresh project
+        if: always() && steps.trace_stage.outcome == 'success'
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-mechanical-trace-source
+          if ($LASTEXITCODE -ne 0) { throw 'Independent mechanical source staging failed' }
+          python tools/development_baseline010/trace_mechanical.py --godot "$env:GODOT_BIN" --package build/baseline010-mechanical-trace-source --runtime build/baseline010-runtime --output build/baseline010-mechanical-trace --policy baseline010-compact
+          if ($LASTEXITCODE -ne 0) { throw 'Original mechanical diagnostic failed; preserve its independent outcome' }
+      - name: Retain immediate independent mechanical startup evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-mechanical-trace-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-mechanical-trace/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Execute separate cold compact resource and exact36 rendered controls
+        if: always() && steps.trace_stage.outcome == 'success'
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-compact-source
+          if ($LASTEXITCODE -ne 0) { throw 'Independent compact source staging failed' }
+          python tools/development_baseline010/qualify_compact_palette.py --godot "$env:GODOT_BIN" --package build/baseline010-compact-source --runtime build/baseline010-runtime --output build/baseline010-compact-palette
+          if ($LASTEXITCODE -ne 0) { throw 'Compact rendering proof failed; preserve independent PAINT, mechanical and rendering outcomes' }
+      - name: Retain immediate independent compact render evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-compact-render-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-compact-palette/
+          if-no-files-found: warn
+          retention-days: 90
+
+  linux_application:
+    needs: [request, runtime]
+    if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        id: runtime
+        with:
+          name: baseline010-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Restore exact engine, backend and transport dependency
+        id: dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca'
+          git lfs install --local
+          includes="$(python tools/development_baseline010/package.py required-lfs --platform linux)"
+          git lfs pull --include="$includes" --exclude=''
+          curl -fL --retry 3 --max-time 300 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/baseline010-engine.json
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Execute original native and CLI controls on Linux
+        id: native
+        run: python tools/development_baseline010/qualify_runtime.py --runtime build/baseline010-runtime --output build/baseline010-native-controls
+      - name: Stage complete cumulative source with exact candidate runtimes
+        id: stage
+        if: ${{ always() && steps.dependencies.outcome == 'success' && steps.runtime.outcome == 'success' }}
+        run: python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-source
+      - name: Execute original graphical Workbench authoring and reopen controls
+        if: ${{ always() && steps.stage.outcome == 'success' }}
+        run: >-
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_application.py
+          --godot "$GODOT_BIN" --package build/baseline010-source --runtime build/baseline010-runtime
+          --output build/baseline010-application-controls
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-linux-execution-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-engine.json
+            build/baseline010-native-controls/
+            build/baseline010-application-controls/
+          if-no-files-found: warn
+          retention-days: 90
+
+  windows_delivery:
+    needs: [request, runtime]
+    if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
+    runs-on: windows-2022
+    timeout-minutes: 110
+    steps:
+      - name: Preserve canonical source bytes and long paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        id: runtime
+        with:
+          name: baseline010-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Authenticate engine, backend and licensed Windows dependencies
+        id: dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl#sha256=ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b'
+          if ($LASTEXITCODE -ne 0) { throw 'Transport dependency installation failed' }
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Committed payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Required committed assets were not materialized' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine archive download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/baseline010-dependencies"
+      - name: Execute original native and CLI controls on actual Windows
+        id: native
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_runtime.py --runtime build/baseline010-runtime --output build/baseline010-native-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Original native controls failed; retain evidence and continue independent product checks' }
+      - name: Construct and independently extract the source-matched qualification evaluator
+        id: package
+        if: ${{ always() && steps.dependencies.outcome == 'success' && steps.runtime.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $Gui = Join-Path (Split-Path -Parent $env:GODOT_BIN) 'Godot_v4.7-stable_win64.exe'
+          python tools/development_baseline010/package.py build --runtime build/baseline010-runtime --engine $Gui --engine-notices "$env:RUNNER_TEMP/baseline010-dependencies/notices" --vc-runtime "$env:RUNNER_TEMP/baseline010-dependencies/vc" --output build/baseline010-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Source-matched portable construction failed' }
+      - name: Capture retained strict Water identity FAIL and actual execution
+        id: strict_water
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $Package = Resolve-Path 'build/baseline010-delivery/Independent Windows extraction'
+          python tools/water_dynamics/stage_original_reference.py . build/baseline010-runtime build/baseline010-water-reference --package $Package
+          if ($LASTEXITCODE -ne 0) { throw 'Original Claude source/runtime staging failed; retain exact identity evidence' }
+          python tools/water_dynamics/run_cumulative_fidelity.py . build/baseline010-water-reference/original-922 $env:GODOT_BIN build/baseline010-water-comparison --timeout 900 2>&1 | Tee-Object -FilePath 'build/baseline010-water-strict.stdout.log'
+          $StrictExit = $LASTEXITCODE
+          $StrictReport = Get-Content -Raw 'build/baseline010-water-comparison/parity.json' | ConvertFrom-Json
+          Copy-Item 'build/baseline010-water-strict.stdout.log' 'build/baseline010-water-comparison/strict.stdout.log'
+          [ordered]@{
+            schema = 'cybersand-development-baseline010-strict-water-execution-v1'
+            source_commit = $env:GITHUB_SHA
+            source_tree = (git rev-parse 'HEAD^{tree}').Trim()
+            actual_exit_code = $StrictExit
+            comparator_sha256 = (Get-FileHash -Algorithm SHA256 'tools/water_dynamics/run_cumulative_fidelity.py').Hash.ToLowerInvariant()
+            probe_sha256 = (Get-FileHash -Algorithm SHA256 'tools/water_dynamics/claude_fidelity_probe.gd').Hash.ToLowerInvariant()
+            parity_sha256 = (Get-FileHash -Algorithm SHA256 'build/baseline010-water-comparison/parity.json').Hash.ToLowerInvariant()
+            stdout_sha256 = (Get-FileHash -Algorithm SHA256 'build/baseline010-water-comparison/strict.stdout.log').Hash.ToLowerInvariant()
+            strict_whole_record_pass = $StrictReport.pass
+          } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM 'build/baseline010-water-comparison/strict-execution.json'
+          if ($StrictExit -ne 1) { throw 'Unexpected original strict comparator exit; the retained whole-record diagnostic must remain FAIL with actual exit1' }
+          Write-Output '::warning title=Retained strict Water identity FAIL::The unchanged comparator returned exit1. Its raw FAIL and full output are retained; the separate exhaustive development assessment is mandatory.'
+      - name: Require the separate exhaustive development Water fidelity assessment
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python tools/water_dynamics/assess_cumulative_fidelity.py . build/baseline010-water-reference/original-922 build/baseline010-water-comparison build/baseline010-water-reference/reference-staging.json build/baseline010-water-comparison/development-fidelity.json --runtime-manifest build/baseline010-runtime/DEVELOPMENT-RUNTIME.json
+          if ($LASTEXITCODE -ne 0) { throw 'Development fidelity assessment refused missing, unexpected or physically differing evidence; strict diagnostic is retained unchanged' }
+          python tools/development_baseline010/water_evidence.py --comparison build/baseline010-water-comparison
+          if ($LASTEXITCODE -ne 0) { throw 'The original strict failure, actual exit and source identity were not preserved' }
+      - name: Retain bounded early original Water evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        with:
+          name: baseline010-water-early-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-water-reference/reference-staging.json
+            build/baseline010-water-reference/original-run.json
+            build/baseline010-water-reference/original-artifact.json
+            build/baseline010-water-reference/reference-runtime/**/*.json
+            build/baseline010-water-reference/*.log
+            build/baseline010-water-comparison/
+            build/baseline010-water-strict.stdout.log
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Execute delivered batch launcher, configuration and actual module paths
+        id: launcher
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_windows.py --construction build/baseline010-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Actual extracted launcher qualification failed' }
+      - name: Execute original graphical authoring and reopen on extracted bytes
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $Package = Resolve-Path 'build/baseline010-delivery/Independent Windows extraction'
+          python tools/development_baseline010/qualify_application.py --godot (Join-Path $Package 'Godot_v4.7-stable_win64_console.exe') --package $Package --runtime build/baseline010-runtime --output build/baseline010-application-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted original application controls failed' }
+      - name: Retain early original Windows application evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        with:
+          name: baseline010-application-early-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-application-controls/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Execute the retained ordinary and adverse benchmark campaigns
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_benchmarks.py --construction build/baseline010-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Original benchmark evidence qualification failed; preserve every independent result' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-windows-execution-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-engine.json
+            build/baseline010-native-controls/
+            build/baseline010-application-controls/
+            build/baseline010-delivery/receipts/
+            build/baseline010-delivery/launcher-qualification/
+            build/baseline010-delivery/benchmark-qualification/
+            build/baseline010-delivery/Independent Windows extraction/results/
+            build/baseline010-delivery/Independent Windows extraction/logs/
+            build/baseline010-water-reference/reference-staging.json
+            build/baseline010-water-reference/original-run.json
+            build/baseline010-water-reference/original-artifact.json
+            build/baseline010-water-reference/reference-runtime/
+            build/baseline010-water-reference/*.log
+            build/baseline010-water-comparison/
+            build/baseline010-water-strict.stdout.log
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        with:
+          name: ${{ needs.request.outputs.publish_runtime == 'true' && 'baseline010-prepublication-Windows' || 'CyberSand-010A-Windows' }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-delivery/product/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+
+  palette_linux:
+    needs: [request, runtime]
+    if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Preserve exact palette source bytes
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline010-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Prepare authenticated Linux engine and backend
+        run: |
+          set -euo pipefail
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca'
+          git lfs install --local
+          includes="$(python tools/development_baseline010/package.py required-lfs --platform linux)"
+          git lfs pull --include="$includes" --exclude=''
+          curl -fL --retry 3 --max-time 300 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/baseline010-palette-engine.json
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Stage unchanged cumulative application and genuine runtime inputs
+        id: palette_stage
+        run: python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-palette-source
+      - name: Execute original source guard, default59 and mask batch2 on Linux
+        run: >-
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_palette.py
+          --godot "$GODOT_BIN" --package build/baseline010-palette-source --runtime build/baseline010-runtime
+          --output build/baseline010-palette-controls
+      - name: Execute independent conservative resource and exact18 rendered controls on Linux
+        if: always() && steps.palette_stage.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-conservative-source
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_conservative_palette.py --godot "$GODOT_BIN" --package build/baseline010-conservative-source --runtime build/baseline010-runtime --output build/baseline010-conservative-palette
+      - name: Execute independent compact resource and exact36 rendered controls on Linux
+        if: always() && steps.palette_stage.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-compact-source
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_compact_palette.py --godot "$GODOT_BIN" --package build/baseline010-compact-source --runtime build/baseline010-runtime --output build/baseline010-compact-palette
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-palette-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-palette-engine.json
+            build/baseline010-palette-controls/
+            build/baseline010-conservative-palette/
+            build/baseline010-compact-palette/
+          if-no-files-found: warn
+          retention-days: 90
+
+
+  palette_windows:
+    needs: [request, runtime]
+    if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
+    runs-on: windows-2022
+    timeout-minutes: 150
+    steps:
+      - name: Preserve exact palette source bytes
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline010-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Prepare authenticated Windows engine and backend
+        shell: pwsh
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl#sha256=ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b'
+          if ($LASTEXITCODE -ne 0) { throw 'Original reader dependency installation failed' }
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Exact source inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Source materialization failed' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-palette-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+      - name: Stage unchanged cumulative application and genuine runtime inputs
+        id: palette_stage
+        run: python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-palette-source
+      - name: Execute original source guard, default59 and mask batch2 on Windows
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_palette.py --godot $env:GODOT_BIN --package build/baseline010-palette-source --runtime build/baseline010-runtime --output build/baseline010-palette-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Original bounded palette controls failed' }
+      - name: Execute independent conservative resource and exact18 rendered controls on Windows
+        if: always() && steps.palette_stage.outcome == 'success'
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-conservative-source
+          if ($LASTEXITCODE -ne 0) { throw 'Independent conservative source staging failed' }
+          python tools/development_baseline010/qualify_conservative_palette.py --godot "$env:GODOT_BIN" --package build/baseline010-conservative-source --runtime build/baseline010-runtime --output build/baseline010-conservative-palette
+          if ($LASTEXITCODE -ne 0) { throw 'Conservative exact-domain/program rendering proof failed' }
+      - name: Execute independent compact resource and exact36 rendered controls on Windows
+        if: always() && steps.palette_stage.outcome == 'success'
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-compact-source
+          if ($LASTEXITCODE -ne 0) { throw 'Independent compact source staging failed' }
+          python tools/development_baseline010/qualify_compact_palette.py --godot "$env:GODOT_BIN" --package build/baseline010-compact-source --runtime build/baseline010-runtime --output build/baseline010-compact-palette
+          if ($LASTEXITCODE -ne 0) { throw 'Compact exact-domain/program rendering proof failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-palette-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-palette-engine.json
+            build/baseline010-palette-controls/
+            build/baseline010-conservative-palette/
+            build/baseline010-compact-palette/
+          if-no-files-found: warn
+          retention-days: 90
+
+
+  canonical_linux:
+    needs: request
+    if: needs.request.outputs.canonical_registry == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Preserve exact source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate original engine and materialize retained source references
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --max-time 300 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/baseline010-canonical-engine.json
+          git lfs install --local
+          git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/tools/gentek_reciprocal' --exclude=''
+          chmod +x godot/tools/gentek_reciprocal
+          python tools/ci/prepare_documentation_companions.py --output build/baseline010-documentation-companions.json
+      - name: Execute the complete unchanged original registry and source custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/development_baseline010/qualify_canonical.py --godot "$GODOT_BIN" --output build/baseline010-canonical
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-canonical-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-canonical/
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
+
+  canonical_windows:
+    needs: request
+    if: needs.request.outputs.canonical_registry == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 100
+    steps:
+      - name: Preserve exact source bytes and long paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol crlf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate original engine and materialize retained source references
+        shell: pwsh
+        run: |
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Engine download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-canonical-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Engine authentication failed' }
+          git lfs install --local
+          git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained source materialization failed' }
+          python tools/ci/prepare_documentation_companions.py --output build/baseline010-documentation-companions.json
+          if ($LASTEXITCODE -ne 0) { throw 'Documentation companion preparation failed' }
+      - name: Execute the complete unchanged original registry and source custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_canonical.py --godot $env:GODOT_BIN --output build/baseline010-canonical
+          if ($LASTEXITCODE -ne 0) { throw 'Original canonical registry failed; retain every original result' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-canonical-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-canonical/
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
+
+  publish_candidate_runtime:
+    needs: [request, canonical_linux, canonical_windows, linux_application, windows_delivery, palette_linux, palette_windows]
+    if: needs.request.outputs.publish_runtime == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      publication_commit: ${{ steps.publication.outputs.publication_commit }}
+      publication_tree: ${{ steps.publication.outputs.publication_tree }}
+    steps:
+      - name: Preserve exact qualified source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate both original registries and publish only the leased candidate
+        id: publication
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          python -m unittest discover -s tools/rapier_production -p test_runtime_publication.py
+          python -m unittest discover -s tools/development_baseline010 -p 'test_*.py'
+          python tools/development_baseline010/publish_runtime.py --output build/baseline010-publication --publish
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-candidate-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-publication/
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
+
+  final_published_windows:
+    needs: [request, publish_candidate_runtime]
+    if: needs.request.outputs.publish_runtime == 'true' && needs.publish_candidate_runtime.outputs.publication_commit != ''
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Preserve canonical source bytes and long paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.publish_candidate_runtime.outputs.publication_commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline010-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Authenticate retained engine, backend and licensed Windows dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl#sha256=ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b'
+          if ($LASTEXITCODE -ne 0) { throw 'Transport dependency installation failed' }
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Published payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Published assets were not materialized' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine archive download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-final-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/baseline010-dependencies"
+      - name: Authenticate the exact publication frontier and original qualification receipts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          git fetch --no-tags origin 27d41d8b8512bab6220be3e6ae707499a44ba84c
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned original Claude Git source is required for independent final evidence validation' }
+          python tools/development_baseline010/authenticate_published.py --qualified '${{ github.sha }}' --published '${{ needs.publish_candidate_runtime.outputs.publication_commit }}' --tree '${{ needs.publish_candidate_runtime.outputs.publication_tree }}' --runtime build/baseline010-runtime --output build/baseline010-final-qualification
+          if ($LASTEXITCODE -ne 0) { throw 'Published source and original qualification are not equivalent' }
+      - name: Construct and independently extract the one principal published evaluator
+        id: package
+        shell: pwsh
+        run: |
+          $Gui = Join-Path (Split-Path -Parent $env:GODOT_BIN) 'Godot_v4.7-stable_win64.exe'
+          python tools/development_baseline010/package.py build --runtime build/baseline010-runtime --engine $Gui --engine-notices "$env:RUNNER_TEMP/baseline010-dependencies/notices" --vc-runtime "$env:RUNNER_TEMP/baseline010-dependencies/vc" --qualification-evidence build/baseline010-final-qualification/payload --output build/baseline010-final-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Final published portable construction failed' }
+      - name: Execute the final extracted ordinary, Water, native-paint, tank and boat batches
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_windows.py --construction build/baseline010-final-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Final published extracted launcher qualification failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-final-execution-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-final-engine.json
+            build/baseline010-final-qualification/AUTHENTICATION.json
+            build/baseline010-final-qualification/payload/
+            build/baseline010-final-delivery/receipts/
+            build/baseline010-final-delivery/launcher-qualification/
+            build/baseline010-final-delivery/Independent Windows extraction/results/
+            build/baseline010-final-delivery/Independent Windows extraction/logs/
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        with:
+          name: CyberSand-010A-Windows-${{ needs.publish_candidate_runtime.outputs.publication_commit }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-final-delivery/product/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90

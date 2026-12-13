@@ -1,0 +1,118 @@
+{
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "fixture_sha256": "2e8f73e43e6c67616a3f6c02cbc35c7a97b55722a78f05cea6e09ddd22d0c22a",
+  "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+  "native_input_artifact": 16168928977,
+  "native_input_sha256": "fcd25bffc35b4dc3eb8980dac253a7b6154539b37eb3497bfea4e0d725b959bb",
+  "schema": "cybersand.cache-retirement.local-controls.v1",
+  "scope": "Local functional controls at candidate A production inputs plus the cache retirement diff. Official candidate A native artifact is retained as an independent input. This does not qualify the eventual final source, Windows ANGLE startup/performance, global cold GPU caches or owner hardware.",
+  "source": "2d017008a96ad3878d8544fde251c521aed63e1a",
+  "status": "passed",
+  "source_base_tree": "b18b1d20e250942b9fbf17be81cdc370dc6b9db2",
+  "render_driver": "opengl3",
+  "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "independent_review": "Specialist2 reviewed all three combined-cache retirement exits, actual side ABI retirement, reactivation, both published histories, strict callback trust and unchanged active regional freeze; no blocker found.",
+  "controls": [
+    {
+      "name": "test_palette_full_history_variant",
+      "watchdog_seconds": 1200.0,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 1.145,
+      "log_sha256": "811e1157a49b98a8968135d692538ae731a6a8a755f3599283c8490fc0fb277f"
+    },
+    {
+      "name": "test_palette_static_region_cache",
+      "watchdog_seconds": 1200.0,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 1.379,
+      "log_sha256": "fa93f0214e997c1ccb033036cee89192b73bdfd77088dc75c9019ad8739519bc"
+    },
+    {
+      "name": "test_palette_static_region_prefix",
+      "watchdog_seconds": 1200.0,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 1.636,
+      "log_sha256": "b63926753db2b934241e0a0a970e46dbb76d276046ff653d5eaa596f15ca080e"
+    },
+    {
+      "name": "foundation_palette_prepass",
+      "watchdog_seconds": 1200,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 94.207,
+      "log_sha256": "bb9be77885e3f0b0d8859e1bda85c37cd92edfc524a90b3da0efec604411ad65"
+    },
+    {
+      "name": "foundation_palette_full_history",
+      "watchdog_seconds": 1200,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 169.851,
+      "log_sha256": "3119bbfce0bc8adf52032a58e26d28644b97317cee54f70afec1bf709b057f9b"
+    },
+    {
+      "name": "test_palette_static_region_cache_render",
+      "watchdog_seconds": 1200.0,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 82.53,
+      "log_sha256": "1cb3f064c1716902b05d786141c24595e03fb928e05fd5e4d3fd3ac66594cad8"
+    },
+    {
+      "name": "test_palette_static_region_cache_domain_render",
+      "watchdog_seconds": 1200.0,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 46.52,
+      "log_sha256": "2b86d86f642aaf260be17940f01f84bc2d0a4fed51c439d73eec93cd7d98d4dd"
+    },
+    {
+      "name": "test_palette_static_region_prefix_render",
+      "watchdog_seconds": 1200.0,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 60.349,
+      "log_sha256": "ee29b00e5bf5c91003320590e9da30f8f11dbac2be1bb1cc716e425c628601f6"
+    }
+  ],
+  "lifecycle": [
+    {
+      "scope": "current-helper",
+      "checks": 686,
+      "failures": 0,
+      "returncode": 0,
+      "log_sha256": "f9fa8c0f41a01b322641d78a12c116901f847450e87e497fa2fc042c43f73abb"
+    },
+    {
+      "scope": "unchanged-candidate-A-helper-adverse-control",
+      "checks": 686,
+      "failures": 18,
+      "returncode": 1,
+      "log_sha256": "8028360bb65a30718bb2e63bd71a31e6c7cc78334766e8cd07b368bce9485072"
+    }
+  ],
+  "original_populations": {
+    "lifecycle_existing_checks": 650,
+    "lifecycle_added_checks": 36,
+    "full_history_variant_checks": 139,
+    "region_ownership_checks": 54,
+    "region_prefix_checks": 86,
+    "prepass_full_rows": 18,
+    "full_history_rows": 48,
+    "full_history_adverse_rows": 48,
+    "region_fixed_render_rows": 34,
+    "region_domain_render_rows": 12,
+    "region_prefix_render_rows": 16
+  }
+}

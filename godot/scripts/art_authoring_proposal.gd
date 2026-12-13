@@ -202,19 +202,23 @@ static func compile(raw: Variant, context: Dictionary, policy: Dictionary, previ
 			return failure("Each stage needs a bounded nonempty operation list.")
 		var operations: Array = []
 		var expanded_native_count := operation_count
+		var operation_index := 0
 		for raw_op: Variant in raw_operations:
+			operation_index += 1
 			var expanded := _expand(raw_op)
-			if not expanded.ok: return expanded
+			if not expanded.ok: return failure("Stage "+str(raw_stage.id)+", operation "+str(operation_index)+": "+str(expanded.error))
 			for expanded_op: Dictionary in expanded.operations:
+				if int(expanded_op.material) not in policy.allowed:
+					return failure("Stage "+str(raw_stage.id)+", operation "+str(operation_index)+": material "+str(expanded_op.material)+" is outside the owner palette "+str(policy.allowed)+". Correct the operation or explicitly apply a revised owner palette.")
 				expanded_native_count += maxi(0,expanded_op.points.size()-1) if expanded_op.shape == "polyline" else 1
 				if expanded_native_count > MAX_OPERATIONS:
-					return failure("Expanded proposal exceeds 64 native primitive operations before raster preparation.")
+					return failure("Stage "+str(raw_stage.id)+", operation "+str(operation_index)+": expanded proposal exceeds 64 native primitive operations before raster preparation. Reduce this repeat/outline/polyline or divide the proposal.")
 			operations.append_array(expanded.operations)
 			if operations.size()+operation_count > MAX_OPERATIONS:
 				return failure("Expanded proposal exceeds 64 primitive operations.")
 		var plan := Plan.new()
 		if not plan.configure(operations,Rect2i(Vector2i.ZERO,policy.extent)):
-			return failure("Native geometry validation: "+plan.error)
+			return failure("Stage "+str(raw_stage.id)+" native geometry validation: "+plan.error)
 		operation_count += plan.operations.size()
 		if operation_count > MAX_OPERATIONS: return failure("Expanded proposal exceeds 64 native primitive operations.")
 		var stage_count := 0
@@ -222,12 +226,14 @@ static func compile(raw: Variant, context: Dictionary, policy: Dictionary, previ
 		var materials: Array = []
 		var may_erase := false
 		var possible_conflicts: Array = []
+		var native_index := 0
 		for op: Dictionary in plan.operations:
-			if int(op.material) not in policy.allowed: return failure("Proposal requests material "+str(op.material)+" outside the owner palette.")
+			native_index += 1
+			if int(op.material) not in policy.allowed: return failure("Stage "+str(raw_stage.id)+", expanded operation "+str(native_index)+": material "+str(op.material)+" is outside the owner palette "+str(policy.allowed)+". Correct the operation or explicitly apply a revised owner palette.")
 			if int(op.material) == 0 and not bool(policy.get("allow_destructive",false)):
 				return failure("Erase requires the owner's explicit destructive permission.")
 			var bounds := _bounds(op)
-			if not region.encloses(bounds): return failure("A primitive crosses the admitted proposal region.")
+			if not region.encloses(bounds): return failure("Stage "+str(raw_stage.id)+", expanded operation "+str(native_index)+": primitive bounds "+str(Context.rect_values(bounds))+" cross admitted region "+str(Context.rect_values(region))+".")
 			stage_bounds = bounds if not stage_bounds.has_area() else stage_bounds.merge(bounds)
 			stage_count += _candidates(op)
 			if stage_count > MAX_STAGE_CANDIDATES: return failure("Stage exceeds 262144 conservative raster candidates; split the geometry.")

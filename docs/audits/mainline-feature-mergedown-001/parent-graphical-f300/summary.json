@@ -1,0 +1,106 @@
+{
+  "schema": "mainline-feature-parent-graphical-development-v1",
+  "source_commit": "f300866c83f5cb6dbc3ab7fd9c8d8be0aae83967",
+  "source_tree": "16d26986bec3de2a144774b9c66f74ecdc6ed9fe",
+  "status": "passed",
+  "scope": "complete existing ten-process graphical interaction population, provisional development only",
+  "assertions": 4142,
+  "natural_exits": 10,
+  "cases": [
+    {
+      "label": "authoring-scalar-author",
+      "assertions": 552,
+      "seconds": 80.049,
+      "natural_exit": true,
+      "receipt_sha256": "c32c1f70b3ba68c0e7370ef7b3adf3ffa38cdad0f2f5cdec7201b7fe996c64ef",
+      "log_sha256": "b3e921492310db409e06e698b267751f38d312b92836d10d41fba48d1ea9de6a"
+    },
+    {
+      "label": "authoring-scalar-reopen",
+      "assertions": 453,
+      "seconds": 47.109,
+      "natural_exit": true,
+      "receipt_sha256": "772c3391c3fdbf539fe1af0361ff7eb19d3ac18a6c941df07f391ea4fcad59b6",
+      "log_sha256": "41752493f8bd5ecbdd426b2c72d788b6af9caaef70adb9a7b250982593f818f3"
+    },
+    {
+      "label": "authoring-native-single-author",
+      "assertions": 552,
+      "seconds": 84.709,
+      "natural_exit": true,
+      "receipt_sha256": "a99280784f84ff89f34fc537ff803788067fc30f40d01b6f1c8f469d5f70e8c9",
+      "log_sha256": "27979cd643447661bef8b098553d7e031cc7383fc41693dbc7303b8209762965"
+    },
+    {
+      "label": "authoring-native-single-reopen",
+      "assertions": 453,
+      "seconds": 36.964,
+      "natural_exit": true,
+      "receipt_sha256": "0da2e8592e1a3c96286771c7aa39395243b679ac09b4a52a00c9d5001957ca2f",
+      "log_sha256": "3244bee1ec8a0782cc8e262dc320f1c4a69f20af27a2cdffceac445bedf6a486"
+    },
+    {
+      "label": "authoring-native-burst-author",
+      "assertions": 552,
+      "seconds": 75.763,
+      "natural_exit": true,
+      "receipt_sha256": "dfffe930a522fcbd8bd9b8fe3db2747e9f4040ef4a34d2b62f77adb1f72317ca",
+      "log_sha256": "56bd4e51fbe8cc312ada15848a035640a7ae3a6a2ebaba27009dfc384b68f5d7"
+    },
+    {
+      "label": "authoring-native-burst-reopen",
+      "assertions": 453,
+      "seconds": 34.142,
+      "natural_exit": true,
+      "receipt_sha256": "928a0cb20d60be8faae29d932d89747242e326117e9032cc4a7aa3d41fe7999f",
+      "log_sha256": "49fe8946bd2249f33fd0629245d93e8b50dd75f0f6dcadba9ea1e0115f7135d8"
+    },
+    {
+      "label": "water-scalar-interaction",
+      "assertions": 213,
+      "seconds": 72.163,
+      "natural_exit": true,
+      "receipt_sha256": "d2f3d9dfee34cbdd5fdd375117fc02efba62ac897b4aafacf7f83ddb448c24e8",
+      "log_sha256": "b5a68bc5cc3a1c0f74842ca2e33d5e997177dfa80a754911b76419cf2142e931"
+    },
+    {
+      "label": "water-native-single-interaction",
+      "assertions": 216,
+      "seconds": 75.818,
+      "natural_exit": true,
+      "receipt_sha256": "613e1d924c7cb14e3ddd79eabda441227c52adc86390890ad1858239c845813c",
+      "log_sha256": "e64290e01fe82402c9364a44dfd8d57a2a87357a22c43d0a7d0b69da8e22fdac"
+    },
+    {
+      "label": "water-native-burst-interaction",
+      "assertions": 216,
+      "seconds": 75.102,
+      "natural_exit": true,
+      "receipt_sha256": "70ec424e1cd7aef643f795a3e88bd68c7b150e9a459d64754a96e3f7858411fc",
+      "log_sha256": "e64290e01fe82402c9364a44dfd8d57a2a87357a22c43d0a7d0b69da8e22fdac"
+    },
+    {
+      "label": "strata-scalar-interaction",
+      "assertions": 482,
+      "seconds": 100.85,
+      "natural_exit": true,
+      "receipt_sha256": "7617b8d30b9ae0cc15e7bfa3a04dfb6a093bc04ab478e2d0419b8a6c8c8d6469",
+      "log_sha256": "f6c91b6f5748f179562bf1ed961a8fb73d582c8a96af540830e7365abffef028"
+    }
+  ],
+  "original_register_sha256": "edaf38a9ed68aa53e8774b57e5b18ecc74ea4b1b664bb04d8c24ce34213e82ce",
+  "observed_display": "X11/Mesa llvmpipe 1920x1080, pinned Godot4.7 official",
+  "toolchain_limit": "LocalGCC14.2 development extension; not pinned production compiler qualification",
+  "parent_visual_review": [
+    "Taper visible in native authored region; exact readback/Undo/Redo verified by interaction receipts",
+    "All five WaterLab tabs visible and readable, native/requested worker labels distinguished, refusal/staging feedback remains below active tab, lower Wave fields reached by scrolling",
+    "Native district installed; very dark empty upper region and repeated lower structures remain visible inherited appearance limitations"
+  ],
+  "scope_gaps_found_after_execution": [
+    "No-flag script launch is distinct from the actual primary --workbench launcher and its accepted PressureFlow defaults; additional assertions are being implemented",
+    "Authored four-plane persistence is exact but this population did not first stage/apply and independently verify a custom persisted liquid-policy envelope; affected F renewal is required",
+    "Session construction tuning and live evolved physical state are outside the existing authored codec; new explicit scope notices are being implemented"
+  ],
+  "physical_owner_acceptance": false,
+  "final_qualification": false
+}

@@ -1,0 +1,66 @@
+{
+  "archive_bytes": 5818745,
+  "archive_sha256": "44ddd0819e684090c868ce2f0ecdbc9126b7234d58e1ec5579d4f7c3603a62a6",
+  "broader_raw_custody": "docs/audits/material-renaissance-admission-closure-003/qualification/final-source-integrated/README.md",
+  "original_artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15702551448/zip",
+    "created_at": "2026-12-03T09:08:41Z",
+    "digest": "sha256:44ddd0819e684090c868ce2f0ecdbc9126b7234d58e1ec5579d4f7c3603a62a6",
+    "expired": false,
+    "expires_at": "2027-03-03T08:25:30Z",
+    "id": 15702551448,
+    "name": "megaflora-performance-001-source-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "size_in_bytes": 5818745,
+    "updated_at": "2026-12-03T09:08:41Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15702551448",
+    "workflow_run": {
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_repository_id": 1350077435,
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "id": 47066389080,
+      "repository_id": 1350077435
+    }
+  },
+  "original_check_logs": {
+    "documentation": {
+      "bytes": 470,
+      "sha256": "7cb008ef29115d2e26cff0644b432be71421e4dccf98740d0d7968d669a364a4"
+    },
+    "historical-integrity": {
+      "bytes": 308,
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    "retrieval-challenges": {
+      "bytes": 26338,
+      "sha256": "e1ae8dcc8a18776fcf08029dbd15988d4037b1f5a198a9bcdc26fedd26f22970"
+    },
+    "retrieval-frozen": {
+      "bytes": 4582,
+      "sha256": "7c997cf2d50d77dcebf431f52b716b6f2a96003111267d1fa392f83ce6e04eec"
+    }
+  },
+  "original_preflight_sha256": "1b539452b10630b8ab8ce057513e2d359ba289143964ae141901d6324f8e0c36",
+  "retrieval": {
+    "retrieval-challenges": {
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+      "canonical_hit_at_1": 128,
+      "canonical_hit_at_k": 166,
+      "mrr_at_k": 0.8498,
+      "questions": 170
+    },
+    "retrieval-frozen": {
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7348,
+      "questions": 33
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "material-closure-003-independent-documentation-reread/v1",
+  "scope": "Separate delivery-specialist reread of the actual final hosted documentation receipt and all four original hashed logs. Complete 624-member/native source review and original archive custody are retained separately by the principal. No new qualification execution or runtime publication.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

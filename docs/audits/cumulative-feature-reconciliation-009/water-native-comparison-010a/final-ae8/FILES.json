@@ -1,0 +1,34 @@
+{
+  "README.md": {
+    "bytes": 3560,
+    "sha256": "6bfd96abf7da03f2f635ef1226e5ecb4c71d020dc2ec881b6dbf860e13dd875b"
+  },
+  "archive.json": {
+    "bytes": 490,
+    "sha256": "6cf5056f995eb8e1c5fe808ee9dd90cda7e694afa5072abc9377534cd2b78bb5"
+  },
+  "build-receipt.json": {
+    "bytes": 901,
+    "sha256": "c450f433298ad88c66808d53ed8b1303961e01c5cdef7bb8152d1b217b29dd5f"
+  },
+  "comparison.json": {
+    "bytes": 165224,
+    "sha256": "64e7dde52625d6746fcf261284dbc21049e17500bc92d177ab3b9fb63a691afe"
+  },
+  "compilation-inputs.json": {
+    "bytes": 64328,
+    "sha256": "fd0f4d990b4d64b58f89cda7e7c4ec31766fa1690ef4e7d041add8d14073b597"
+  },
+  "published-input-reconciliation.json": {
+    "bytes": 17339,
+    "sha256": "3717910aa3740173bf42664de5c128537a31fbca59b4d936113df827ced5715c"
+  },
+  "source-manifest.json": {
+    "bytes": 29471,
+    "sha256": "9da2a40ffacc54d01b05cba550a88e3e69b9dcda22f48113836c8dbb6ece2a59"
+  },
+  "timing-observations.json": {
+    "bytes": 1282,
+    "sha256": "ea428a7f8744199920842233f7afeec477fe6ca9a87e97137307275b1c0871a6"
+  }
+}

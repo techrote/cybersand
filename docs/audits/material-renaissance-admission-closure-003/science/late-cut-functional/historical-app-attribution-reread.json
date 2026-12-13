@@ -1,0 +1,50 @@
+{
+  "admission_changed": false,
+  "all_cut_coordinates_recomputed": 4608,
+  "archive_download_and_421_member_validation_owner": "Specialist C; this B reread independently checks six retained actual members",
+  "cut_tick": 33026,
+  "execution_member_sha256": "65331f4d1e1fdcabd43a25656c2d818c117b824b9ccf4c3346282e4c4ea60155",
+  "final_rest_steps": 32,
+  "historical_documentary_claims_preserved": true,
+  "historical_zero_raw_receipt_authenticated": false,
+  "new_native_late_cut_result_transferred_to_this_application": false,
+  "original_archive_bytes": 41797990,
+  "original_archive_sha256": "f84a6acae7b73ab8ecd412180b88934479de98a1320c6cf52aaaa30ff8df14fe",
+  "original_artifact_id": 15596079869,
+  "original_run_id": 46850251237,
+  "original_source_commit": "359ef65a8f754528cda3207ade903454ec6f436c",
+  "original_source_tree": "ce2d0c33753865ac3b504d6fab95b7e3fe51e065",
+  "physical_owner_acceptance": false,
+  "recolonized_erased_flora_sites": 1968,
+  "removed_flora": 2670,
+  "response_steps": 677,
+  "retained_actual_members_independently_decompressed_and_hashed": {
+    "app.log": {
+      "bytes": 826487,
+      "sha256": "a0fe5c8d5dc41ee4f6679ff2d51a235073b5d256e2fe1533cd36875372a4e64c"
+    },
+    "app.receipt.json": {
+      "bytes": 1271524,
+      "sha256": "6385761136cafacb2283183020c1fd4751c9ff3c29787d65924b44b7e53bd89b"
+    },
+    "execution.json": {
+      "bytes": 2780990,
+      "sha256": "65331f4d1e1fdcabd43a25656c2d818c117b824b9ccf4c3346282e4c4ea60155"
+    },
+    "frames/megaflora-performance-app.json": {
+      "bytes": 1152769,
+      "sha256": "f2c57c2cfdb8f8bea152454d4fa4600560121384040e27ba1541843efb622dc2"
+    },
+    "import.log": {
+      "bytes": 1182,
+      "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+    },
+    "import.receipt.json": {
+      "bytes": 456,
+      "sha256": "6223aec1dd006f54bd01627c36a5d7dcdc55b00b065fd582afd7e1b7b3330f24"
+    }
+  },
+  "reviewed_retention_commit": "947e1596c84d85301d88c361dce75a237d6b4ee8",
+  "reviewed_retention_commit_scope": "Local C evidence commit; actual hosted application source and original raw member hashes are separately bound",
+  "schema": "cybersand.material-closure-003.scientific-historical-app-reread.v1"
+}

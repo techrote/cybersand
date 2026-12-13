@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand.cumulative-recovery.art-request.v1",
+  "scope": "Original complete nine-case collaborative Art gates on both platforms plus original preview and capture workflows",
+  "preserve_original_workloads_and_deadlines": true,
+  "disposition": "Draft/HOLD",
+  "reason": "Current-source Reciprocal helpers independently verified and published",
+  "helper_publication": "8533389b30e1be8d79eacbe79998ca380c979e9f",
+  "helper_qualification_run": 47361202591,
+  "helper_publication_run": 47367379872
+}

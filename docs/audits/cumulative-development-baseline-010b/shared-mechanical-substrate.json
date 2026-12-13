@@ -1,0 +1,384 @@
+{
+  "schema": "cybersand.mechanical010b.contact_frontier.v1",
+  "date": "2026-12-12",
+  "base_commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+  "source_delta_sha256": {
+    "godot/scripts/mechanical_environmental_forces.gd": "098cdc2a975951507b9ac0ecf264aff66fc7fbd946b76c87028ebc0ce49d669b",
+    "godot/tests/test_mechanical_contact_roster_frontier.gd": "2a3ba4d15b68a40b44785db3de09462f6d57ad7808a59d21d40c73165cc8adec",
+    "godot/tests/test_environmental_vehicle_mixed_segmented.gd": "0f3878c1670d5e6d2d274ff14fb42f39b5f9608d9bd99223d1ef37cedf4faa52"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runtime": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "native_runtime_loaded": false
+  },
+  "fixture_sha256": "2a3ba4d15b68a40b44785db3de09462f6d57ad7808a59d21d40c73165cc8adec",
+  "original": {
+    "exit_code": 1,
+    "log_sha256": "0d878226fd09374aea3eec19229985d872c1d2eed0d19491319baebfce2c8144",
+    "result": {
+      "checks": 38,
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "failures": [
+        "dynamic support refuses unstamped predecessor contact",
+        "same-step geometry or reused-ID contact refuses original roster revision",
+        "refused stale support leaves actual bodies and solver time unchanged",
+        "new dynamic support contact is usable",
+        "dynamic support refuses unstamped predecessor contact",
+        "same-step geometry or reused-ID contact refuses original roster revision",
+        "refused stale support leaves actual bodies and solver time unchanged",
+        "new dynamic support contact is usable"
+      ],
+      "ok": false,
+      "physics_server": "RapierPhysicsServer2D",
+      "rows": [
+        {
+          "after": [
+            100.001342773438,
+            99.9972229003906,
+            -0.00071333342930302,
+            0.0800000056624413,
+            -0.16666667163372,
+            -0.0428000018000603,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            99.9993286132812,
+            120.001403808594,
+            0.000223333336180076,
+            -0.0400000028312206,
+            0.0833333358168602,
+            0.013399999588728,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "before": [
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            100.0,
+            120.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "operation": "geometry_change",
+          "original_roster_revision": 1,
+          "original_step": 0,
+          "stamped_refusal": "contact_schema",
+          "successor_roster_revision": 2,
+          "unstamped_accepted": true
+        },
+        {
+          "after": [
+            100.001342773438,
+            99.9972229003906,
+            -0.00071333342930302,
+            0.0800000056624413,
+            -0.16666667163372,
+            -0.0428000018000603,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            99.9993286132812,
+            120.001403808594,
+            0.000223333336180076,
+            -0.0400000028312206,
+            0.0833333358168602,
+            0.013399999588728,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "before": [
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            100.0,
+            120.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "operation": "retire_reuse",
+          "original_roster_revision": 1,
+          "original_step": 0,
+          "stamped_refusal": "contact_schema",
+          "successor_roster_revision": 3,
+          "unstamped_accepted": true
+        }
+      ],
+      "scope": "same-step dynamic geometry and retired support ID reuse; selected real Rapier owner, no native terrain or full vehicle application admission"
+    }
+  },
+  "candidate": {
+    "exit_code": 0,
+    "log_sha256": "bd0d3b07f55442d113ae9631e810f2603765495ba240a6839aa9ba5f62854094",
+    "result": {
+      "checks": 40,
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "failures": [],
+      "ok": true,
+      "physics_server": "RapierPhysicsServer2D",
+      "rows": [
+        {
+          "after": [
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            100.0,
+            120.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "before": [
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            100.0,
+            120.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "operation": "geometry_change",
+          "original_roster_revision": 1,
+          "original_step": 0,
+          "stamped_refusal": "stale_contact_roster",
+          "successor_roster_revision": 2,
+          "unstamped_accepted": false
+        },
+        {
+          "after": [
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            100.0,
+            120.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "before": [
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            48.0,
+            8.0,
+            0.0,
+            100.0,
+            120.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            2.0,
+            8.0,
+            0.0
+          ],
+          "operation": "retire_reuse",
+          "original_roster_revision": 1,
+          "original_step": 0,
+          "stamped_refusal": "stale_contact_roster",
+          "successor_roster_revision": 3,
+          "unstamped_accepted": false
+        }
+      ],
+      "scope": "same-step dynamic geometry and retired support ID reuse; selected real Rapier owner, no native terrain or full vehicle application admission"
+    }
+  },
+  "preserved_controls": [
+    {
+      "test": "test_mechanical_member_roster.gd",
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/contact-project",
+        "--script",
+        "res://tests/test_mechanical_member_roster.gd"
+      ],
+      "timeout_seconds": 180,
+      "seconds": 0.7293953240000519,
+      "returncode": 0,
+      "log_sha256": "e0c62be1fb53985dd21d957b57831c675a5bd1b82b64ac64c572112a4d0598a1",
+      "fixture_sha256": "f75d1e04504680d9190edf17af3bf6293ba022f3c968ad8f9de0072304ad2afa",
+      "result": {
+        "ok": true,
+        "checks": 592,
+        "failures": []
+      }
+    },
+    {
+      "test": "test_mechanical_consumer_binding.gd",
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/contact-project",
+        "--script",
+        "res://tests/test_mechanical_consumer_binding.gd"
+      ],
+      "timeout_seconds": 180,
+      "seconds": 0.6898652529999936,
+      "returncode": 0,
+      "log_sha256": "4b2c3d73963c576360c4dd7523c28656599d2a7c3da21a513d5cfd26a2ff4aca",
+      "fixture_sha256": "b46caf0aa381e91f9109a94bbb4d245eb601351b04b436d472c265554aa90451",
+      "result": {
+        "ok": true,
+        "checks": 210,
+        "failures": []
+      }
+    },
+    {
+      "test": "test_mechanical_vehicle_consumers.gd",
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/contact-project",
+        "--script",
+        "res://tests/test_mechanical_vehicle_consumers.gd"
+      ],
+      "timeout_seconds": 180,
+      "seconds": 3.142233014999988,
+      "returncode": 0,
+      "log_sha256": "08676fb77d391aa09f392c69911ae68b77a0ced43858266b5cce319946c923ce",
+      "fixture_sha256": "e9ae67812eb4271c9c2bca47c9cb07537b47f2e00360d1765b6459d5c8c32c5f",
+      "result": {
+        "ok": true,
+        "checks": 3915,
+        "failures": [],
+        "actual_steps": 842
+      }
+    },
+    {
+      "test": "test_mechanical_consumer_delivery.gd",
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/contact-project",
+        "--script",
+        "res://tests/test_mechanical_consumer_delivery.gd"
+      ],
+      "timeout_seconds": 180,
+      "seconds": 28.854555773000016,
+      "returncode": 0,
+      "log_sha256": "e27e7fa04432c24adcbbb09cd64278697c6c12580669fa4fd46e1ebb30980771",
+      "fixture_sha256": "3276690d1d94114e461d3333809e9fbdce5704d53e4465253bf37089511aa34b",
+      "result": {
+        "ok": true,
+        "checks": 6792,
+        "failures": []
+      }
+    }
+  ],
+  "limits": [
+    "Focused actual Linux engine correction, not full M5 qualification.",
+    "Mixed native segmented fixture producer receives current roster_revision but resulting native execution remains donor-integration qualification.",
+    "No backend/runtime publication, full vehicle migration, Windows or physical owner acceptance.",
+    "First isolated editor import returned134 after completing class scan; direct fixture executions exited naturally. Original diagnostic fixture-development failures remain in scratch evidence."
+  ]
+}

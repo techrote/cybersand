@@ -1,0 +1,217 @@
+{
+  "artifact_bytes": 14578980,
+  "artifact_id": 15443153742,
+  "artifact_sha256": "3fdf2c688c217ee12dafc6aa371bd417a4a169398ca285de2114b5b8e74b93db",
+  "candidate_manifest_sha256": "f92d6c9447e665dfb78258e063603d43ba18060a24a46ef2f41042bd2c6e37b3",
+  "executed_runtime_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "executed_runtime_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "guard_blobs": {
+    "tools/material_renaissance_002/qualification.py": "cf62c920cfdaac76418f3da60028bc3f691ccb9c",
+    "tools/material_renaissance_002/test_delivery.py": "fc418ae2766bd06b9358a4fcc5242912d9db6e5f"
+  },
+  "members": {
+    "build/renaissance-linux/material-audition-candidate.json": {
+      "bytes": 348860,
+      "sha256": "f92d6c9447e665dfb78258e063603d43ba18060a24a46ef2f41042bd2c6e37b3"
+    },
+    "evidence/graphical/renaissance/laboratory/execution.json": {
+      "bytes": 27716,
+      "sha256": "55b35b35e5e7ac4b4eb9768e066fdb6d27231291032abd668a72ac37762cd351"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-boundary-atelier-before.png": {
+      "bytes": 102659,
+      "sha256": "156e0344cdc419ee85d64be67ba36abf130bc2dfcb000ecf3304db6760c81723"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-boundary-atelier.png": {
+      "bytes": 103856,
+      "sha256": "f0336d124424b815a32f41bc6836655f2e830503e34c2f833cf4889b46bcfa0b"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-capillary-orchard-before.png": {
+      "bytes": 189219,
+      "sha256": "eea4fd719ba9689e7d155ba24fbf39d55f3c4b317b3dbef901ca564768700fd8"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-capillary-orchard.png": {
+      "bytes": 189773,
+      "sha256": "67572dbe5c5f50c6d64cfb953489c50315331916eab0347fe1c34c16940d450e"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-crystal-garden-before.png": {
+      "bytes": 334507,
+      "sha256": "bff01c25696e8a62820442efd1ff30699ead79f5e778af163ae08c9490a53ba9"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-crystal-garden.png": {
+      "bytes": 390527,
+      "sha256": "bf97d40f917f07adf6f3c04c09d13c97e12f6fbca49053535c0be41168aab850"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-foam-foundry-before.png": {
+      "bytes": 193995,
+      "sha256": "3c2887eb6297c32aab8f2fc15f5e212a9cdf04f00c0a17e704bd21f971d5e118"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-foam-foundry.png": {
+      "bytes": 207147,
+      "sha256": "b52728d66b8823a3c6c7c7bb4a9df669ea262f1cd6f08da39b650eb7802a9c05"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-nutrient-conservatory-before.png": {
+      "bytes": 83559,
+      "sha256": "f81d678c6d3e359fd4c05636a2ef4855916ae316359c74306463979bf2269452"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-nutrient-conservatory.png": {
+      "bytes": 89469,
+      "sha256": "92b739210e31da60c2ac9af943a33904867e7496a524a838555a2566c17612ae"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-remembering-arbor-before.png": {
+      "bytes": 83177,
+      "sha256": "cb411883d0050f3fb8733cd611803baaca7a2636ef5cef2b41657960e61a973c"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/mr002-remembering-arbor.png": {
+      "bytes": 81487,
+      "sha256": "f3c391ceb810a082ceaddb24db0c2602f812920eaeecd6e84a36ba12dccccc5a"
+    },
+    "evidence/graphical/renaissance/laboratory/frames/readback.json": {
+      "bytes": 17098,
+      "sha256": "8785c37bde573f03a56962525483ab7df0cc943303f2276b7176559d7e9f43ec"
+    },
+    "evidence/graphical/renaissance/laboratory/gallery.log": {
+      "bytes": 30610,
+      "sha256": "16524d586e397fe02d6b8a5f181a6b6f91ac1ac6b319b1bcd967c89ce2bbc1be"
+    },
+    "evidence/graphical/renaissance/laboratory/gallery.receipt.json": {
+      "bytes": 22178,
+      "sha256": "c7e0435fa7fe3a59bef1d3f76923c06a04965e87e5e6d84f143a54a77dfa0164"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/execution.json": {
+      "bytes": 18863,
+      "sha256": "57eea62483e3b9cee6b9f3885dbc6816bc6334ef82772dacc3e01b2a82150e47"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-a-1ee86fa266ec3036006e8491be890fb9.cypa": {
+      "bytes": 4897802,
+      "sha256": "b1929971eb2dc96caab863488635e72d9988c0db94552d52d9f8ea99180bebcc"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-a-dda0cf5e5ded66f335ced31c154e3f12.cypa": {
+      "bytes": 4897834,
+      "sha256": "4706366e039f02868c2d34e8d8ac11921f516dea2aec8fe661b2b08484863e10"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-b-af10ee44e16e3f4e3460666acf962a9a.cypa": {
+      "bytes": 4897802,
+      "sha256": "65db9fcba7902bdcfffc3b735690a1c6ca6bf6b3f4a4157dba0abc821de988cb"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/area-c-7183e770d230df7ac81aec18f32cb702.cypa": {
+      "bytes": 4897802,
+      "sha256": "a34e89cecd58457560db0f8558119ef3f807c663f5be652ae3e515e6453678e4"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/current.cypm": {
+      "bytes": 2990,
+      "sha256": "70dd02c2e1dfadeab0f06fd34e167139a7c8ef6d8973965a131c39cc989ae7ab"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/previous.cypm": {
+      "bytes": 2985,
+      "sha256": "e9a7cb2340d0ac9d38325ef7dba5826fd793b9d61986bd43ef143accc7a581a2"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896/profile.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/ramcache.log": {
+      "bytes": 9874,
+      "sha256": "ab892383fe8484f62bbdf281272fe131d5bbe0cd79ca74100d2433c44e49c992"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/ramcache.receipt.json": {
+      "bytes": 15886,
+      "sha256": "8052ff9a96566dd5cb1c3a9efd7bcee86fb4a94475c8d1d4293aed37a3e73098"
+    },
+    "evidence/graphical/renaissance/laboratory/ramcache/readback.json": {
+      "bytes": 12447,
+      "sha256": "f498ca891137fb182dea0770cc556ef1820496d74303705f1d953030cd122dd5"
+    },
+    "evidence/headless/renaissance/laboratory/execution.json": {
+      "bytes": 19996,
+      "sha256": "552ca6a0d1e9043913cb632c7167a44b4687903b76faf51fd05341a7cd9511ee"
+    },
+    "evidence/headless/renaissance/laboratory/frames/readback.json": {
+      "bytes": 12113,
+      "sha256": "6a59ade97a1c292410818dbff12c47fddd20be4ecf6b7e02723d3087acd29a59"
+    },
+    "evidence/headless/renaissance/laboratory/gallery.log": {
+      "bytes": 22211,
+      "sha256": "1741bd088dadb543eb76d1d9365c313b48cd5572bc2f2f99402649111a17f8f7"
+    },
+    "evidence/headless/renaissance/laboratory/gallery.receipt.json": {
+      "bytes": 16179,
+      "sha256": "a0017d1f2f5eb2ee978a04b086ca839f57506ad069ffb646bba0fc7e35925404"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/execution.json": {
+      "bytes": 18860,
+      "sha256": "969c295b4b66f232fb943ec7bf6e38aaf52d13e5d627c8e353ae89fbfe9da9f6"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-a-22d2eb70f447f5cba09947f79f5ea31e.cypa": {
+      "bytes": 4897834,
+      "sha256": "562982e86493fb03f69e1d5929ae09b49a357168dd3f3ad072b076abcff63c84"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-a-c8995f85d2209edc3453bdbf77f0a1db.cypa": {
+      "bytes": 4897802,
+      "sha256": "bbe0b5a5d800c21115ed5df80402aa36db0d99db8f4d77a9beba11bc7f4a5229"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-b-d61a5434e6ba172853fd5c9312296418.cypa": {
+      "bytes": 4897802,
+      "sha256": "3dc90250bb316e9a499f2263faf332b6c01dfca7c87cef982e7bc04da2ba4092"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/area-c-f53ab2d1a6caf1a2ff5e8f8e6cdb792e.cypa": {
+      "bytes": 4897802,
+      "sha256": "76a634959bc1791f3ae77daa31819dda93628b522f890107480383aa24b8dd99"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/current.cypm": {
+      "bytes": 2990,
+      "sha256": "8953a903324f9baa8da014b55acb16a80a1625b8dc91600a0ba4da17681b7471"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/previous.cypm": {
+      "bytes": 2985,
+      "sha256": "d4d1fcf1387b7a37c7f1e1219eab5c9b690ad522aefdd5fe7278fa7d32819c0c"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b/profile.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/ramcache.log": {
+      "bytes": 9873,
+      "sha256": "0033dc8c2cd9201a893ef4e1c4188aab57f6987742355292c557b12742ea68eb"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/ramcache.receipt.json": {
+      "bytes": 15883,
+      "sha256": "0705155d60dd43049faace4abfd7b56b07bc86f4e4143b7605b57fa92bbf447c"
+    },
+    "evidence/headless/renaissance/laboratory/ramcache/readback.json": {
+      "bytes": 12446,
+      "sha256": "961d1367151c88e15d49ed4730a7c1c9365efc9ab2e5268071f3c1205c3ba24c"
+    }
+  },
+  "results": [
+    {
+      "checks": 186,
+      "display": "headless",
+      "godot": "4.7-stable (official)",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "inherited_test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "mode": "headless",
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "os": "Linux",
+      "ramcache_checks": 605,
+      "status": "passed",
+      "test_sha256": "5b1c16ea10dc1c3117d8dade561dd2c50fda9fad02626ab26a722b144fcc615f"
+    },
+    {
+      "checks": 234,
+      "display": "X11",
+      "godot": "4.7-stable (official)",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "inherited_test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "mode": "graphical",
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "os": "Linux",
+      "ramcache_checks": 605,
+      "status": "passed",
+      "test_sha256": "5b1c16ea10dc1c3117d8dade561dd2c50fda9fad02626ab26a722b144fcc615f"
+    }
+  ],
+  "schema": "cybersand.material-renaissance-002.guard-replay",
+  "scope": "Read-only replay of original receipts, PNG frames and RAMCACHE capsule inventories with hardened guard. No runtime binary read or executed; no simulation, benchmark or physical owner evaluation.",
+  "status": "PASS_ORIGINAL_LINUX_RECEIPTS"
+}

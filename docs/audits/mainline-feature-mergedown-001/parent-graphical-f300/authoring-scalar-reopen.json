@@ -1,0 +1,120 @@
+{
+	"adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"arm": "scalar",
+	"checks": 453,
+	"claim": "provisional combined-source development evidence until corrected foundation is accepted on main",
+	"completed": true,
+	"controls": [
+		{
+			"label": "Authored start name",
+			"path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Paint & save/@HFlowContainer@2273/@LineEdit@1835",
+			"rect": "[P: (118.0, 132.0), S: (150.0, 26.0)]",
+			"window": "Cyber Sand Reference Sandbox"
+		},
+		{
+			"label": "Load complete layered authored start",
+			"path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Paint & save/@HFlowContainer@2273/@Button@1837",
+			"rect": "[P: (398.0, 132.0), S: (72.0, 26.0)]",
+			"window": "Cyber Sand Reference Sandbox"
+		},
+		{
+			"label": "reopened-taper tool",
+			"path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Paint & save/@HFlowContainer@2122/@OptionButton@2123",
+			"rect": "[P: (20.0, 102.0), S: (137.0, 26.0)]",
+			"window": "Cyber Sand Reference Sandbox"
+		},
+		{
+			"label": "Reopened taper Undo",
+			"path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Paint & save/@HFlowContainer@2122/@Button@2191",
+			"rect": "[P: (331.0, 102.0), S: (42.0, 26.0)]",
+			"window": "Cyber Sand Reference Sandbox"
+		},
+		{
+			"label": "Reopened taper Redo",
+			"path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Paint & save/@HFlowContainer@2122/@Button@2192",
+			"rect": "[P: (378.0, 102.0), S: (40.0, 26.0)]",
+			"window": "Cyber Sand Reference Sandbox"
+		},
+		{
+			"label": "Resume reopened native World",
+			"path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchQuickActions/@Button@1235",
+			"rect": "[P: (96.0, 16.0), S: (104.0, 26.0)]",
+			"window": "Cyber Sand Reference Sandbox"
+		},
+		{
+			"label": "Pause reopened native World",
+			"path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchQuickActions/@Button@1235",
+			"rect": "[P: (96.0, 16.0), S: (104.0, 26.0)]",
+			"window": "Cyber Sand Reference Sandbox"
+		}
+	],
+	"display": "X11",
+	"edits": [
+		{
+			"after_sha256": "a1b1339a5ce7774ea155663777eb3a45b498e428f74dea3c30f007e6c7b7c9af",
+			"applied": 382,
+			"arm": "scalar",
+			"before_sha256": "abe4f2e1c64f63533d44efc8edfb28a33358cc6dd460179fa29f2cc71f43163f",
+			"changed_cells": 382,
+			"input_to_observed_visible_usec": 934063,
+			"input_to_receipt_usec": 323021,
+			"label": "reopened-taper",
+			"measurement_scope": "instrumented functionality witness, not a throughput benchmark",
+			"native_slice_calls": 0,
+			"tool": "Taper Line",
+			"visible_samples": 740
+		}
+	],
+	"failures": [],
+	"godot": "4.7-stable (official)",
+	"native_path": "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+	"native_sha256": "e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329",
+	"natural_teardown_observed": true,
+	"option_routes": [
+		{
+			"after": 8,
+			"before": 0,
+			"focused_down": 8,
+			"focused_initial": -1,
+			"label": "reopened-taper tool",
+			"popup_visible": false,
+			"wanted": 8
+		}
+	],
+	"phase": "reopen",
+	"process_id": 447,
+	"renderer": "opengl3",
+	"schema": "mainline-feature-authoring-v1",
+	"source_revision": "f300866c83f5cb6dbc3ab7fd9c8d8be0aae83967",
+	"source_tree": "16d26986bec3de2a144774b9c66f74ecdc6ed9fe",
+	"teardown": {
+		"cache_hits": 0,
+		"construction_usec": 135719,
+		"generation": 2,
+		"last_edit_usec": 28764,
+		"layers": {},
+		"native_snapshot_calls": 3,
+		"native_world_count": 0,
+		"owns_play_world": false,
+		"pending_native_world_count": 0,
+		"pending_token": -1,
+		"retired_worlds": 3,
+		"session_id": "7eaeb2b5f28312fe2e90727aa877c550"
+	},
+	"window": [
+		1920,
+		1080
+	],
+	"witness_F": {
+		"continued_edit": true,
+		"continued_native_tick": 4,
+		"exact_four_plane_hashes": {
+			"background": "d2b270d1855402eafe52638a45573b12ecd2f2cf3067396f4c5ced9b666ecdde",
+			"effects": "849294fd08dfd8a4300aa29d9d7251476f418b0afacbedcc6382e143c2dfa133",
+			"play": "ceac679f16788b700483de18027b7876fe05ef83d2eeb3c081bddc3457e0ea43",
+			"scripted": "13e6214d2025365173aa1f4f92ee352fe0da9bdd9761faa471e5ad4389acf39c"
+		},
+		"fresh_process": true,
+		"persistence_scope": "supported authored start; runtime physical continuation and Undo stack are not serialized"
+	}
+}

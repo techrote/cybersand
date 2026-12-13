@@ -1,0 +1,2 @@
+# Preserve the actual archived Windows JSON member, including its raw CRLFs.
+original-output/native-comparison/manifest.json -text whitespace=cr-at-eol

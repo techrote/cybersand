@@ -9,13 +9,14 @@ from pathlib import Path
 
 from execution_policy import identity
 
-PHYSICS_INVOCATIONS = 154
+PHYSICS_INVOCATIONS = 158
 PHYSICS_DISPATCH_WORKERS = 8
 MAX_HOSTED_JOB_MINUTES = 360
 
 ASAN = ["env", "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1", "UBSAN_OPTIONS=halt_on_error=1"]
-# The twenty accepted invocations, in source order. This independent inventory
-# prevents a changed shell wrapper from silently reducing qualification work.
+# The original twenty accepted invocations remain unchanged and in source
+# order. The additive presentation-domain family runs the complete byte oracle
+# normally and under ASan/UBSan; it cannot replace any original family.
 COMMANDS = {
     "tsan": [
         ("build-tests-tsan", "native_compile_seconds", ["make", "build/tests_tsan"]),
@@ -54,6 +55,10 @@ COMMANDS = {
                 "settled_world_discovery", "stage3b_runtime_storage", "stage3b_bounded_spatial_index",
                 "stage3b_sparse_mutation_witness", "stage3b_sparse_activity_deadline")]]),
         ("soliding-sanitize", "native_case_seconds", [*ASAN, "make", "soliding-sanitize"]),
+    ],
+    "presentation-domain": [
+        ("presentation-domain-test", "native_case_seconds", ["make", "presentation-domain-test"]),
+        ("presentation-domain-sanitize", "native_case_seconds", [*ASAN, "make", "presentation-domain-sanitize"]),
     ],
 }
 

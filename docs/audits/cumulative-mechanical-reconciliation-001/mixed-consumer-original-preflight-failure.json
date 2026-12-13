@@ -1,0 +1,111 @@
+{
+  "schema": "cybersand.cmr001.mixed-consumer-preflight-original.v1",
+  "source_donor": "acccbdfc9294c61c40e3f0721081fd17bb3ee3d8",
+  "cumulative_runtime_source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+  "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+  "returncode": 1,
+  "natural_completion": true,
+  "status": "FAIL",
+  "original_inputs": {
+    "godot/scripts/environmental_vehicle_batch.gd": "398d09414a8b6db99144db07d573f31146efde4bdb47411bf17db3a7fed45d49",
+    "godot/tests/test_environmental_vehicle_mixed_segmented.gd": "3df82e783cadc870446687d48abc3e18eb4a136c40ea62d1459777a339b8ad4f"
+  },
+  "terminal": {
+    "checks": 922,
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [
+      "16 segments/wet=true combined translation: flight_model",
+      "16 segments/wet=true complete case and one impulse",
+      "16 segments/wet=true terrestrial and aerial response"
+    ],
+    "measurements": [
+      {
+        "angular_error_max": 3.15904617187446e-08,
+        "elapsed_wall_usec": 67397,
+        "flight_turns": 6,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 6,
+        "native_ticks": 6,
+        "ray_hits": 36,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 1,
+        "thrust_turns": 6,
+        "wet": true,
+        "wet_turns": 6
+      },
+      {
+        "angular_error_max": 2.05636024319666e-08,
+        "elapsed_wall_usec": 93617,
+        "flight_turns": 12,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 12,
+        "native_ticks": 6,
+        "ray_hits": 72,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 2,
+        "thrust_turns": 12,
+        "wet": true,
+        "wet_turns": 12
+      },
+      {
+        "angular_error_max": 2.64495611246307e-08,
+        "elapsed_wall_usec": 101623,
+        "flight_turns": 24,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 24,
+        "native_ticks": 6,
+        "ray_hits": 144,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 4,
+        "thrust_turns": 24,
+        "wet": true,
+        "wet_turns": 24
+      },
+      {
+        "angular_error_max": 0.0,
+        "elapsed_wall_usec": 1951,
+        "flight_turns": 0,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 0,
+        "native_ticks": 0,
+        "ray_hits": 6,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 16,
+        "thrust_turns": 1,
+        "wet": true,
+        "wet_turns": 1
+      },
+      {
+        "angular_error_max": 2.64495611246307e-08,
+        "elapsed_wall_usec": 82727,
+        "flight_turns": 24,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 24,
+        "native_ticks": 6,
+        "ray_hits": 144,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 4,
+        "thrust_turns": 0,
+        "wet": false,
+        "wet_turns": 0
+      }
+    ],
+    "ok": false,
+    "physics_server": "RapierPhysicsServer2D",
+    "scope": "mixed representative consumer force/clock proof only"
+  },
+  "log_sha256": "5eafa94fdde935078c91050ea61374c3fcb5bba30e9fcb1c53b10f0959210c1a",
+  "original_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 16 segments/wet=true combined translation: flight_model\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_environmental_vehicle_mixed_segmented.gd:38)\n       [1] _case (res://tests/test_environmental_vehicle_mixed_segmented.gd:209)\n       [2] _run (res://tests/test_environmental_vehicle_mixed_segmented.gd:262)\n       [3] _case (res://tests/test_environmental_vehicle_mixed_segmented.gd:258)\n       [4] _retire (res://tests/test_environmental_vehicle_mixed_segmented.gd:49)\nERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 16 segments/wet=true complete case and one impulse\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_environmental_vehicle_mixed_segmented.gd:38)\n       [1] _case (res://tests/test_environmental_vehicle_mixed_segmented.gd:250)\n       [2] _run (res://tests/test_environmental_vehicle_mixed_segmented.gd:262)\n       [3] _case (res://tests/test_environmental_vehicle_mixed_segmented.gd:258)\n       [4] _retire (res://tests/test_environmental_vehicle_mixed_segmented.gd:49)\nERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 16 segments/wet=true terrestrial and aerial response\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_environmental_vehicle_mixed_segmented.gd:38)\n       [1] _case (res://tests/test_environmental_vehicle_mixed_segmented.gd:251)\n       [2] _run (res://tests/test_environmental_vehicle_mixed_segmented.gd:262)\n       [3] _case (res://tests/test_environmental_vehicle_mixed_segmented.gd:258)\n       [4] _retire (res://tests/test_environmental_vehicle_mixed_segmented.gd:49)\nENVIRONMENTAL_VEHICLE_PREFLIGHT {\"checks\":922,\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":[\"16 segments/wet=true combined translation: flight_model\",\"16 segments/wet=true complete case and one impulse\",\"16 segments/wet=true terrestrial and aerial response\"],\"measurements\":[{\"angular_error_max\":0.0000000315904617187446,\"elapsed_wall_usec\":67397,\"flight_turns\":6,\"linear_error_max\":0.0,\"mechanical_steps\":6,\"native_ticks\":6,\"ray_hits\":36,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":1,\"thrust_turns\":6,\"wet\":true,\"wet_turns\":6},{\"angular_error_max\":0.0000000205636024319666,\"elapsed_wall_usec\":93617,\"flight_turns\":12,\"linear_error_max\":0.0,\"mechanical_steps\":12,\"native_ticks\":6,\"ray_hits\":72,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":2,\"thrust_turns\":12,\"wet\":true,\"wet_turns\":12},{\"angular_error_max\":0.0000000264495611246307,\"elapsed_wall_usec\":101623,\"flight_turns\":24,\"linear_error_max\":0.0,\"mechanical_steps\":24,\"native_ticks\":6,\"ray_hits\":144,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":4,\"thrust_turns\":24,\"wet\":true,\"wet_turns\":24},{\"angular_error_max\":0.0,\"elapsed_wall_usec\":1951,\"flight_turns\":0,\"linear_error_max\":0.0,\"mechanical_steps\":0,\"native_ticks\":0,\"ray_hits\":6,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":16,\"thrust_turns\":1,\"wet\":true,\"wet_turns\":1},{\"angular_error_max\":0.0000000264495611246307,\"elapsed_wall_usec\":82727,\"flight_turns\":24,\"linear_error_max\":0.0,\"mechanical_steps\":24,\"native_ticks\":6,\"ray_hits\":144,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":4,\"thrust_turns\":0,\"wet\":false,\"wet_turns\":0}],\"ok\":false,\"physics_server\":\"RapierPhysicsServer2D\",\"scope\":\"mixed representative consumer force/clock proof only\"}\n",
+  "cause": "The unexecuted #891 sixteen-segment positive case calls the unchanged flight model at1/960 second, below its unchanged1/600-second minimum. Native/Rapier segment support does not imply every consumer law supports all16 counts.",
+  "scope": "Actual three-body shared force and native-clock interface. Empty native occupancy, fixed authored ray support and analytic wind; no full vehicle migration or native fluid momentum claim."
+}

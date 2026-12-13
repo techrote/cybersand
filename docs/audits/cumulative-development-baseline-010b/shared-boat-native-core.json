@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010B",
+  "scope": "shared native PixelBoats prerequisite, no GDExt or runtime admission",
+  "predecessor": "ebfcd94b10e35f7300e9dd22b0157e835385a5e5",
+  "authenticated_donor": "519482693611b1d5602218f5b77219cc10b12a69",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "flags": [
+    "-std=c++20",
+    "-pthread",
+    "-O1",
+    "-g0"
+  ],
+  "assertions_enabled": true,
+  "source_sha256": {
+    "native/include/cybersand/world.hpp": "0c48da4c06d7c35b67ef61318f3f71172b489e3caf44e8db86be246af317f396",
+    "native/include/cybersand/wave_flow.hpp": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+    "native/include/cybersand/marine_water.hpp": "90421d7f2aa7783faf233c4f322bc73bd63c046f202a68f42e2321255da8fb5d",
+    "native/include/cybersand/hydromechanics.hpp": "b0f05ff73ba4b31042af5cb66a9c8f06413839224335809919c7472a29ebf797",
+    "native/include/cybersand/hydromechanics_geometry.hpp": "31f09233461ff4a7b45ea780c9f6d5f0a29a32df131a99739d774bd890bb9773",
+    "native/include/cybersand/pixelboat_compartments.hpp": "f86108e4b39c66a929da028fa7c3daba75a08404a7dfece1b92b3d6ac4487553",
+    "native/src/world.cpp": "0fc7f7d50468eb50f4c9142118897eea3ee6b9a5cf5f1c764304445f04d70572",
+    "native/src/world_wave.inc": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
+    "native/src/world_pressure.inc": "a97810f4d9e12a7180d1247446e9ddfc03c1eae3e0cb0902b5e6f1aa947980f2",
+    "native/src/world_pressure_bulk.inc": "04c828b20269960a0f1d9900e54d46fa045d0c4c490c53e32020ca69fe46adb5"
+  },
+  "unchanged_original_fixtures": {
+    "native/tests/test_marine_water.cpp": {
+      "sha256": "e5555d7c8abb24785982e9e44d522a7edbeb8aae131eb8b84f19308ce8a205ad",
+      "cp13_byte_identical": true
+    },
+    "native/tests/test_hydromechanics.cpp": {
+      "sha256": "5e771530c76cdac656bafc1decc597454e34f00cd250333b6050a4c2de67fc74",
+      "cp13_byte_identical": true
+    },
+    "native/tests/test_pixelboat_compartments.cpp": {
+      "sha256": "a121ed0bf602b8528df6454aaae744656564dbcec756c1c872aeb2b0128cdf9f",
+      "cp13_byte_identical": true
+    },
+    "native/tests/test_wave_checkpoint.cpp": {
+      "sha256": "f22c977fe00e3f9c5cd24200c7a8a5b11fb5626dd16264a47317da461160efc7",
+      "cp13_byte_identical": true
+    },
+    "native/tests/test_wave_flow_cp13.cpp": {
+      "sha256": "35794d21353e8ad1312fc4b9d61796ee8aa9a57dfef103738875d056c7818e09",
+      "cp13_byte_identical": true,
+      "donor_path": "native/tests/test_wave_flow.cpp"
+    }
+  },
+  "tests": [
+    {
+      "name": "mechanical_water_substrate",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_mechanical_water_substrate.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_test_mechanical_water_substrate"
+      ],
+      "compile_exit": 0,
+      "compile_seconds": 4.872643506000259,
+      "source_sha256": "14fc74d41616e991265c8ea6ffb78875a6fd09e51818309e6bf82700eddeaf2b",
+      "exit": 0,
+      "seconds": 4.705790857000011,
+      "stdout_sha256": "3e2789f1ed8d23a029d96f4fd6609d575ead711ea880548870007deb697ca9b6",
+      "binary_sha256": "35886b44e569801cedebcb5e41c51fe11cd23b79e6012fa48e1320b2833aedda",
+      "stdout_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_mechanical_water_substrate.log",
+      "terminal_lines": [
+        "MECHANICAL_WATER_SUBSTRATE: 36096 checks, 0 failures"
+      ]
+    },
+    {
+      "name": "wave_checkpoint",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_wave_checkpoint.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_test_wave_checkpoint"
+      ],
+      "compile_exit": 0,
+      "compile_seconds": 3.093813828999828,
+      "source_sha256": "f22c977fe00e3f9c5cd24200c7a8a5b11fb5626dd16264a47317da461160efc7",
+      "exit": 0,
+      "seconds": 10.436413372000061,
+      "stdout_sha256": "19e8723268a9641bfe612d1deaf3274bab06b80d3c0988f286df1ee84e437a43",
+      "binary_sha256": "736ca6fb7923f280320d88aec2ec3a982c51a40207e2d3552aff932ae890aa9a",
+      "stdout_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_wave_checkpoint.log",
+      "terminal_lines": [
+        "WAVE_CHECKPOINT continuation spill=0 masked=0 captured_tick=180 resumed_ticks=128 bytes=1122108 exact_hash=true exact_water=true worker_transition=4_to_1",
+        "WAVE_CHECKPOINT continuation spill=1 masked=0 captured_tick=180 resumed_ticks=128 bytes=1122558 exact_hash=true exact_water=true worker_transition=4_to_1",
+        "WAVE_CHECKPOINT continuation spill=0 masked=1 captured_tick=180 resumed_ticks=128 bytes=1123388 exact_hash=true exact_water=true worker_transition=4_to_1",
+        "WAVE_CHECKPOINT continuation spill=1 masked=1 captured_tick=180 resumed_ticks=128 bytes=1124171 exact_hash=true exact_water=true worker_transition=4_to_1",
+        "WAVE_CHECKPOINT PASS"
+      ]
+    },
+    {
+      "name": "marine_water",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_marine_water.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_test_marine_water"
+      ],
+      "compile_exit": 0,
+      "compile_seconds": 6.627271691999795,
+      "source_sha256": "e5555d7c8abb24785982e9e44d522a7edbeb8aae131eb8b84f19308ce8a205ad",
+      "exit": 1,
+      "seconds": 4.335643174999859,
+      "stdout_sha256": "dad64b58b303ac110b84f42b447eb627e4d95a98dbacb70d42a1b16f04f72106",
+      "binary_sha256": "bad892f41ed79835704a7d9504e967a5697dca397738b92b531f8e27eea98d1e",
+      "stdout_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_marine_water.log",
+      "terminal_lines": [
+        "MARINE_WATER FAILED after 3014: global PF repair budget changed"
+      ]
+    },
+    {
+      "name": "wave_cumulative_material_checkpoint",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_wave_cumulative_material_checkpoint.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_test_wave_cumulative_material_checkpoint"
+      ],
+      "compile_exit": 0,
+      "compile_seconds": 3.445328491000055,
+      "source_sha256": "734ca3627814a34815c2e25156bcfe2e6fdee735c6619b95f2afd5ffc83e0588",
+      "exit": 0,
+      "seconds": 0.255427924000287,
+      "stdout_sha256": "34c305a77f713bde3331abe0f7227ec8e0cc86445dda1f63be9023a2269d2909",
+      "binary_sha256": "54bc3ce6dc8a15d96ca4cf8bcbd95cb51eb6d19092eb32625e4b884edf951411",
+      "stdout_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_wave_cumulative_material_checkpoint.log",
+      "terminal_lines": [
+        "CUMULATIVE_CHECKPOINT wave=0 species=31 resumed_ticks=8 exact_payload=true exact_hash=true bytes=137637",
+        "CUMULATIVE_CHECKPOINT wave=1 species=31 resumed_ticks=8 exact_payload=true exact_hash=true bytes=285472",
+        "{\"test\":\"wave_cumulative_material_checkpoint\",\"checks\":234,\"failures\":0}"
+      ]
+    },
+    {
+      "name": "marine_inlet_boundary",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_marine_inlet_boundary.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_test_marine_inlet_boundary"
+      ],
+      "compile_exit": 0,
+      "compile_seconds": 4.502617454999836,
+      "source_sha256": "bc17ecebc49bcfb6b593e90cd311b471f7e800f4b99ba52cf958041f11552f58",
+      "exit": 0,
+      "seconds": 0.13428105000002688,
+      "stdout_sha256": "43b2030a09570d1df8d7650d53f14a9cef63be657f093090456a4135d7a4f6e9",
+      "binary_sha256": "4fbd1de4326b517f789e3ae19946743031f15ae5ea2ca1771c7f5a62b29994b3",
+      "stdout_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_marine_inlet_boundary.log",
+      "terminal_lines": [
+        "INLET_OBSERVATION bulk=1 requested=6145 admitted=0 stored_flow=0",
+        "INLET_OBSERVATION bulk=1 requested=-6145 admitted=0 stored_flow=0",
+        "INLET_OBSERVATION bulk=1 requested=32767 admitted=0 stored_flow=0",
+        "INLET_OBSERVATION bulk=1 requested=-32768 admitted=0 stored_flow=0",
+        "{\"test\":\"marine_inlet_boundary\",\"checks\":30,\"failures\":0}"
+      ]
+    },
+    {
+      "name": "hydromechanics",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_hydromechanics.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_test_hydromechanics"
+      ],
+      "compile_exit": 0,
+      "compile_seconds": 2.463367633999951,
+      "source_sha256": "5e771530c76cdac656bafc1decc597454e34f00cd250333b6050a4c2de67fc74",
+      "exit": 0,
+      "seconds": 0.013211435999892274,
+      "stdout_sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d",
+      "binary_sha256": "ee7bce5e18afa542ba5816773a3c3e7534b34d835f8023b0013fb4071e2e9eb6",
+      "stdout_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_hydromechanics.log",
+      "terminal_lines": [
+        "MARITIME_V2_CURVE: speed=40 froude=0.458926 drag=219.22 dynamic_lift=17.0418 entry=5.42424 wave_drag=75.5553",
+        "MARITIME_V2_CURVE: speed=60 froude=0.688389 drag=394.75 dynamic_lift=140.101 entry=12.2045 wave_drag=74.255",
+        "MARITIME_V2_CURVE: speed=90 froude=1.03258 drag=757.882 dynamic_lift=361.184 entry=27.4602 wave_drag=53.7554",
+        "MARITIME_V2_CURVE: speed=120 froude=1.37678 drag=1268.81 dynamic_lift=642.105 entry=48.8182 wave_drag=37.0571",
+        "HYDROMECHANICS: 2903 checks, 0 failures"
+      ]
+    },
+    {
+      "name": "pixelboat_compartments",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_pixelboat_compartments.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_test_pixelboat_compartments"
+      ],
+      "compile_exit": 0,
+      "compile_seconds": 1.8670579729996462,
+      "source_sha256": "a121ed0bf602b8528df6454aaae744656564dbcec756c1c872aeb2b0128cdf9f",
+      "exit": 0,
+      "seconds": 1.1096403639999153,
+      "stdout_sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a",
+      "binary_sha256": "f58d8d7db3794fca13d74a2b3f02ae444c5242341a8f56161800312646c56412",
+      "stdout_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/post_guard_pixelboat_compartments.log",
+      "terminal_lines": [
+        "{\"suite\":\"pixelboat_compartments\",\"checks\":188819,\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":0}"
+      ]
+    }
+  ],
+  "limitations": [
+    "Local Linux GCC14 diagnostic evidence only; hosted pinned-runtime gate and Windows native campaign not run for this increment.",
+    "No complete CP13 or M5 qualification.",
+    "Original full marine fixture fails at its older default repair-budget expectation; same1<<28 default is present in exact predecessor pressure_optimization.hpp. No PF execution configuration or kernel transplanted.",
+    "No GDExt adapter or application change in this core increment."
+  ],
+  "water_actuator": {
+    "source_sha256": "35794d21353e8ad1312fc4b9d61796ee8aa9a57dfef103738875d056c7818e09",
+    "compile_command": [
+      "g++",
+      "-std=c++20",
+      "-pthread",
+      "-O1",
+      "-g0",
+      "-I",
+      "native/include",
+      "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/tests/test_wave_flow_cp13.cpp",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/c_api.o",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/render_snapshot.o",
+      "-o",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/test_wave_flow_cp13"
+    ],
+    "compile_exit": 0,
+    "command": [
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/test_wave_flow_cp13",
+      "--filter",
+      "external Water"
+    ],
+    "exit": 0,
+    "seconds": 1.8881509169996207,
+    "binary_sha256": "3d4bbdd767ad6a9c41e699e6d921965caecefd61c5db104ba2d2a7738a9bae3d",
+    "stdout_sha256": "94ddc5eac9b55e458e48623a9fe59e95d7ab73522dd3963765a25557e92ab523",
+    "terminal_lines": [
+      "PASS external Water impulse bounds and quantity",
+      "PASS external Water impulse masks pause and sparse seams",
+      "WATER_DRIVER workers=4 distant_excursion_cells=2.862745 changed_faces=91335 ticks=360",
+      "WATER_DRIVER workers=1 distant_excursion_cells=2.862745 changed_faces=91335 ticks=360",
+      "PASS external Water driver propagation and worker parity",
+      "PASS external Water driver integer waveform",
+      "WAVE_FLOW: 4 tests; 0 failures (38 registered)"
+    ]
+  },
+  "build_notes": [
+    "The original Wave fixture requires the Makefile CORE_SOURCES bridge objects c_api and render_snapshot; initial incomplete-link attempts are not test failures and were corrected without changing the fixture.",
+    "The transient mask API comment was corrected after compilation to name retained cumulative CYPS4 rather than donor CYPS4/CYPS8; no compiled expression changed."
+  ],
+  "publication_scope": {
+    "compiled_input_equivalent_predecessor": "2e38637cb005e56d1dbc762d3cf42cb7aeece89e",
+    "original_specialist_commit": "9794cf990c4e4555ca53056abf683dc68463e5b1",
+    "raw_logs_committed": false,
+    "raw_log_location": "Original source-bound local evidence paths in each process record; fresh hosted campaigns retain complete raw artifacts",
+    "whitespace_review": "Three unchanged CP13 files retain an original blank line at EOF; no fixture bytes normalized"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Independent actual download, complete inventory and installed verifier; no local Windows application execution",
+  "artifact_id": 15682949186,
+  "artifact_name": "workbench-production-002-windows-d22128df5ee785d6b08e5515467a26228d8b7da1-47023753750-1",
+  "artifact_outer_sha256": "d5a0aaa678add4be3a6b6c46a9391fa3db2f5171445ae7110ef61dfd84a1eec9",
+  "artifact_outer_bytes": 99363484,
+  "archive_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+  "archive_bytes": 99362347,
+  "manifest_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8",
+  "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+  "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+  "programme": "WORKBENCH-PRODUCTION-COMPLETION-002",
+  "immutable_file_count": 2054,
+  "producer": {
+    "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "archive_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+    "schema": "workbench-production-002-producer-v1",
+    "archive_bytes": 99362347,
+    "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "producer": {
+      "repository": "techrote/cybersand",
+      "run_attempt": "1",
+      "run_id": "47023753750",
+      "job": "windows-source"
+    }
+  },
+  "package_directory": "/home/agent/wpc002-c-final-evidence/q5-package-verified/Fresh evaluator extraction with spaces/CyberSand-Workbench-Production-002-Windows",
+  "caller_directory": "/home/agent/wpc002-c-final-evidence/q5-package-verified/Unrelated caller with spaces",
+  "installed_verifier_exit_code": 0,
+  "git_available_to_verifier": false,
+  "root_readme_local_links": [
+    {
+      "target": "docs/operations/art-architecture-workflow-003-evaluation.md",
+      "exists_from_package_root": true
+    }
+  ],
+  "physical_owner_acceptance": false
+}

@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "pid": 2,
+  "checkout_commit": "3d2f15c0378fe0f5349e0cf805c496a3e5d74f77",
+  "native_source_commit": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+  "native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-Inative/include",
+    "-Wall",
+    "-Wextra",
+    "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+    "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+    "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE"
+  ],
+  "test_source_sha256": "bd130351702e42aeae13a87f939ea0da00e0833d9c3b4d18cc98e341c77b443d",
+  "original_build_receipt_sha256": "45a0472e422ee16cb9656b419cecb85107460fc06351574acf3eb5bd13663347",
+  "historical_authored_policy": {
+    "path": "docs/operations/material-renaissance-002/evidence/76d-native-saved-policy-reference.json",
+    "sha256": "f3f20ac715c991325b558e853cb3ff315e2d34a539cd444f7860a422e12ca427",
+    "schema": 2,
+    "policy_words": 70,
+    "all_words_equal_retained_native_refusal_vector": true,
+    "native_refusal_vector_test": "test_liquid_run_receipt_native_identity: 97 assertions passed",
+    "disposition": "Expected stale_capability_matrix refusal; no migration implemented or implied; native execution only, not Godot schema-2 import."
+  },
+  "processes": [
+    {
+      "name": "link-prepared",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "native/tests/test_material_convergence_prepared.cpp",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/world.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/material_rules.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/scheduler_geometry.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/settled_world_discovery.o",
+        "-o",
+        "/tmp/cybersand-mrc002/material-prepared-independent/prepared"
+      ],
+      "returncode": 0,
+      "seconds": 4.11654317600005,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prepared",
+      "command": [
+        "/tmp/cybersand-mrc002/material-prepared-independent/prepared"
+      ],
+      "returncode": 0,
+      "seconds": 9.221351873000458,
+      "log_sha256": "8e5c6a512596b6fb84ec4d147a89dc0426b76c1b71bafdc764bfbbfc88c5689b"
+    },
+    {
+      "name": "link-receipt",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "native/tests/test_liquid_run_receipt.cpp",
+        "/tmp/cybersand-mrc002/material-prepared-independent/receipt-driver.cpp",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/world.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/material_rules.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/scheduler_geometry.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/settled_world_discovery.o",
+        "-o",
+        "/tmp/cybersand-mrc002/material-prepared-independent/receipt"
+      ],
+      "returncode": 0,
+      "seconds": 5.918700100000933,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "receipt",
+      "command": [
+        "/tmp/cybersand-mrc002/material-prepared-independent/receipt"
+      ],
+      "returncode": 0,
+      "seconds": 1.2094720559998677,
+      "log_sha256": "635085a09f46ce8ac1f6e2eda197051f78df7aee4c8d54e762ed3a1211255872"
+    }
+  ],
+  "natural_exit": {
+    "pid": 2,
+    "status": "PASS",
+    "natural_completion": true
+  },
+  "raw_report_sha256": "1719368c0ec7a3e89409a16b6d0720ff040f36f2f472c90ccda261c14ae0dae7",
+  "binary_sha256": {
+    "prepared": "f706c9b0ffa012b55af6ef6f111f3e3869e0aa7f90f15c8c3631127a82e13850",
+    "receipt": "346a62b1efe419d8899736118ec566689a70ea0cae70e7299e42269b28375caa"
+  },
+  "actual_worker_qualification": {
+    "status": "PASS",
+    "outer_command": [
+      "taskset",
+      "-c",
+      "1-6",
+      "python3",
+      "/tmp/cybersand-mrc002/material-prepared-independent/run.py"
+    ],
+    "checks": 33779,
+    "workers": [
+      {
+        "configured": 1,
+        "observed": 1,
+        "state": 5704195173093726012,
+        "physical": 16941750320004665855
+      },
+      {
+        "configured": 2,
+        "observed": 2,
+        "state": 5704195173093726012,
+        "physical": 16941750320004665855
+      },
+      {
+        "configured": 4,
+        "observed": 4,
+        "state": 5704195173093726012,
+        "physical": 16941750320004665855
+      },
+      {
+        "configured": 6,
+        "observed": 6,
+        "state": 5704195173093726012,
+        "physical": 16941750320004665855
+      }
+    ]
+  },
+  "initial_scope": [
+    "all supplied material/state_a/state_b/temperature tuples",
+    "complete physical_state_hash",
+    "quantity_ledger",
+    "all CYPS2 bytes"
+  ],
+  "after_each_tick_scope": [
+    "complete physical_state_hash",
+    "quantity_ledger",
+    "all CYPS2 bytes",
+    "complete legacy state_hash",
+    "tick index",
+    "visited/moved cells",
+    "active blocks"
+  ],
+  "development_attempts": [
+    {
+      "attempt": "attempt-1-unmatched-empty-residency",
+      "status": "INVALID",
+      "report_sha256": "c04effc2712daa833f63ccd84182d7e2b55a8879a84add1bd72cc88e11e9bf1f",
+      "log_sha256": "1f14ea047af49d98c8e05c83119f66196d5cb3eb9ff41bfef33204738dc3550b",
+      "reason": "Fresh inactive chunk quiet summary differs from its canonical restored value in legacy state_hash before any tick. Exact physical/save contract is unchanged; successor requires legacy equality after every executed tick."
+    },
+    {
+      "attempt": "attempt-2-halo-hypothesis",
+      "status": "INVALID",
+      "report_sha256": "d2189d2586d4e4ad531982b04fa78687dfbc9e699ce5fc04a0634fe1f421696e",
+      "log_sha256": "da266003fafe4599984f0655c336b4d817d4da4a4867e3f848c6a40053113d46",
+      "reason": "Fresh inactive chunk quiet summary differs from its canonical restored value in legacy state_hash before any tick. Exact physical/save contract is unchanged; successor requires legacy equality after every executed tick."
+    }
+  ],
+  "prior_successful_apparatus": {
+    "directory": "passed-before-refusal-taxonomy-guard",
+    "report_sha256": "ecc26576ec36274010db17c1fd14516c56a2dca9642f02f17b22b1eab2c2d480",
+    "qualified_only_for_its_recorded_test_hash": true,
+    "change": "Successor additionally requires malformed-tuple refusal classification rather than accepting a native failure as a valid refusal."
+  },
+  "scope": "Final d504 production native implementation; independent cumulative prepared tuples, exact CYPS2 continuation across rollover, actual1/2/4/6workers, and retained historical authored-policy refusal."
+}

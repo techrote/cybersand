@@ -20,9 +20,9 @@ static func _refuse(reason: String) -> Dictionary:
 static func stamps(cells: PackedInt32Array, extent: Vector2i) -> Dictionary:
 	if cells.is_empty() or cells.size() % 3 != 0 or cells.size() / 3 > MAX_CELLS:
 		return _refuse("Paint needs 1–262144 complete cell/material triplets.")
-	if extent.x < 512 or extent.y < 512 or extent.x > 2048 or extent.y > 2048 \
-			or extent.x % 64 != 0 or extent.y % 64 != 0:
-		return _refuse("Paint needs an admitted 512–2048 canvas extent.")
+	if extent.x < 512 or extent.y < 512 or extent.x > Setup.MAX_CANVAS_SIDE or extent.y > Setup.MAX_CANVAS_SIDE \
+			or extent.x % 64 != 0 or extent.y % 64 != 0 or extent.x * extent.y > Setup.MAX_CANVAS_CELLS:
+		return _refuse("Paint needs an admitted canvas within the 8,388,608-cell budget.")
 	var previous := -1
 	var admitted := {}
 	for index: int in range(0,cells.size(),3):

@@ -1,0 +1,16 @@
+WOODY_EXCAVATION roots=0 aerial=0 active_blocks=0
+WOODY_FORM id=167 name=broad-oak ticks=16384 cells=27883 width=254 height=270 aerial=221 roots=1305 stems=127 branches=8742 twigs=3198 foliage=14510 zero_energy=5394 stored_energy=53816 visited_last=0 active_blocks_last=0 seconds=85.0872
+WOODY_ENV scenario=control tick=16 hazard_parcels=0 live=27883 roots=1305 foliage=14510 stored_energy=53816 active_blocks=0 visited=0
+WOODY_ENV scenario=control tick=64 hazard_parcels=0 live=27883 roots=1305 foliage=14510 stored_energy=53816 active_blocks=0 visited=0
+WOODY_ENV scenario=control tick=256 hazard_parcels=0 live=27883 roots=1305 foliage=14510 stored_energy=53816 active_blocks=0 visited=0
+WOODY_ENV scenario=control tick=1024 hazard_parcels=0 live=27883 roots=1305 foliage=14510 stored_energy=53816 active_blocks=0 visited=0
+WOODY_ENV scenario=crown-fire tick=16 hazard_parcels=4 live=27168 roots=1305 foliage=13881 stored_energy=53232 active_blocks=24 visited=12035
+WOODY_ENV scenario=crown-fire tick=64 hazard_parcels=4 live=24304 roots=1305 foliage=11682 stored_energy=50607 active_blocks=48 visited=23720
+WOODY_ENV scenario=crown-fire tick=256 hazard_parcels=4 live=4262 roots=1305 foliage=671 stored_energy=29230 active_blocks=132 visited=24647
+WOODY_ENV scenario=crown-fire tick=1024 hazard_parcels=4 live=0 roots=0 foliage=0 stored_energy=0 active_blocks=174 visited=32210
+WOODY_UNPROTECTED_FIRE root_survivors=0 anchor_survives=0 predecessor_root_survival_expectation=FAILED_RETAINED_OBSERVATION
+WOODY_ENV scenario=acid-spill tick=16 hazard_parcels=48 live=27883 roots=1305 foliage=14510 stored_energy=53816 active_blocks=12 visited=4992
+WOODY_ENV scenario=acid-spill tick=64 hazard_parcels=48 live=27868 roots=1305 foliage=14495 stored_energy=53811 active_blocks=16 visited=4992
+WOODY_ENV scenario=acid-spill tick=256 hazard_parcels=48 live=18069 roots=1305 foliage=8072 stored_energy=45081 active_blocks=18 visited=3873
+WOODY_ENV scenario=acid-spill tick=1024 hazard_parcels=48 live=18069 roots=1305 foliage=8072 stored_energy=45081 active_blocks=0 visited=0
+MEGAFLORA_WOODY FAIL: native environmental hazard failed to damage a grown canopy

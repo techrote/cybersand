@@ -1,0 +1,74 @@
+{
+  "schema": "rapier-synthesis-capture-repair-focused-v1",
+  "provenance": "Tool-visible execution receipts retained after executor reset; raw temporary campaign files did not survive.",
+  "base_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+  "focused_rest_campaign": {
+    "host_git_blob": "81b63c8d50cbc4b494d16afd4adac709d0f9eb37",
+    "fixture_git_blob": "b2297e097b28c14f6b979d06b781a69abc9b820d",
+    "runner_git_blob": "b2da9ae3ec7bc859af6ca87d6667dec369592f60",
+    "name": "reconstruction-capture-fixed-rest",
+    "completed_processes": 6,
+    "passed_processes": 6,
+    "native_workers": 1,
+    "rest_checkpoint": 600,
+    "horizon": 120,
+    "modes": [
+      "control",
+      "capture",
+      "restore",
+      "repeat",
+      "fresh",
+      "moving/adversarial"
+    ],
+    "control_vs_capture": {
+      "body_bits_equal": true,
+      "sleep_equal": true,
+      "max_body_component_delta": 0,
+      "native_hash_all_offsets_equal": false,
+      "native_hash_after_mask_rebuild": "not separately retained in tool output"
+    }
+  },
+  "final_guard_adversarial": {
+    "host_sha256": "2e244b711e3efb735184a797fa0e035a8671f72549db7d955d25a8ba4b216776",
+    "fixture_sha256": "c6f66ed042c0f63fb4d8f9ec5e00f6c236785dd3cfedf71295f658a52c099a59",
+    "host_git_blob": "cd450431343e74335e0837cb2369d84c1d0290cf",
+    "fixture_git_blob": "8d163aea58163681bed4141cfa3af4e4fff4b6d6",
+    "checks": 51,
+    "failures": [],
+    "ok": true,
+    "includes": [
+      "first retained response across repeated capture",
+      "no early impulse application",
+      "native object identity",
+      "native generation",
+      "physics bridge identity",
+      "completed native tick",
+      "completed Rapier step",
+      "single consumption",
+      "no replay",
+      "rejected import retains response",
+      "scene replacement retires response",
+      "Wave refusal"
+    ]
+  },
+  "full_final_guard_matrix": {
+    "status": "pending hosted execution after environment reset",
+    "registered_processes": 34,
+    "original_32_arms_retained": true,
+    "additional_arms": "two rest capture_twice cases at native workers 1 and 4",
+    "new_capture_gates": [
+      "body bit identity",
+      "sleep identity",
+      "native hash identity after next mask rebuild"
+    ]
+  },
+  "platforms_not_qualified": [
+    "Windows",
+    "actual Web browser",
+    "owner physical hardware"
+  ]
+}

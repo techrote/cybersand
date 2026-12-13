@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand.material-closure-004.kernel-extraction-review.v1",
+  "control": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "candidate": "2773e5f39ced48c7bf7e553c3c0f6d7e6ce7b5ba",
+  "reviewer": "principal",
+  "general_dispatcher_expanded_tokens_equal": true,
+  "expanded_token_count": 22537,
+  "token_sequence_sha256": "8c8bf8147ff7f979ee9340334c7506b57a5bb3520a0ae6c368a9f638b43a508d",
+  "scope": "Recursive repository-local .inc expansion and C++ token comparison ignoring whitespace/comments. Establishes literal general-rule preservation; native behavioural tests and target performance remain separate."
+}

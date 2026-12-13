@@ -1,0 +1,57 @@
+{
+  "canonical_proposal_sha256": "a2066f06cdf4fa776a2d82acc391d62c53dfd559b9efd77d61356003fa4b816a",
+  "findings": [
+    "The original M1 fixture passed the early maturity premise; expanded M2 control867 and final581 refuse the unchanged original8192 guard.",
+    "Proposed cut before8550 changes the maturity predicate and shortens the actual inclusive recovery population from8193 to7835 updates,358 fewer. Owner approval remains absent.",
+    "All original largest candidate windows complete; only original4/6-worker Intel controls complete.1/2-worker controls remain censored; older-source long-budget timing is separately identified.",
+    "Late-cut2005 occupied erased sites,72literal pairs and196608original work rows are scoped to the separate functional observer; original-organism lineage, whole-forest regeneration and reconciled birth ledger remain unproved.",
+    "Historical zero statements are preserved with unresolved raw attribution; historical359 positive graphical receipt is not silently substituted.",
+    "Original scientific failures remain failed, and ordinary AMD p99 still requires correction."
+  ],
+  "historical_initial_draft_sha256": "b364fe0940f9b856768b1f15d72ba13b63ab82696d8fc12536a5c1a8231ff86b",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "new_application_processes": 0,
+  "new_native_processes": 0,
+  "owner_approval_received": false,
+  "reviewed_files": {
+    "INTEGRATION-HANDOVER.md": {
+      "bytes": 15784,
+      "sha256": "d0cfe11c992750fcafad75558e6b9ec5bfa7b6aee9b6e3ea15a63807415cc2da"
+    },
+    "README.md": {
+      "bytes": 7849,
+      "sha256": "fb4953428cea018271b7b19c8ecf7ceacbaf044c4b555276fcfa161b8269379b"
+    },
+    "owner-adjudication-proposal.json": {
+      "bytes": 1208,
+      "sha256": "c2624d0858b11bab068e3a9cd144c0a82772087935c42f3a6d7905337335104c"
+    }
+  },
+  "root_evidence_commit": "390927d020b83001df44817e487103944b7a0c25",
+  "runtime_execution_trees": {
+    ".github": {
+      "frozen": "ce88a6f7fbf3fdb6162293f218ec53fa6845f1ad",
+      "reviewed_root": "ce88a6f7fbf3fdb6162293f218ec53fa6845f1ad"
+    },
+    "godot": {
+      "frozen": "9a470f9b50150b0899388279c7b7c7a9dba39e37",
+      "reviewed_root": "9a470f9b50150b0899388279c7b7c7a9dba39e37"
+    },
+    "native": {
+      "frozen": "e35aa36b3421527cd80a9e5c56e74cae5d5e73cc",
+      "reviewed_root": "e35aa36b3421527cd80a9e5c56e74cae5d5e73cc"
+    },
+    "tools": {
+      "frozen": "51aac15b4c8287117f36b30ef1a4b59607966a5e",
+      "reviewed_root": "51aac15b4c8287117f36b30ef1a4b59607966a5e"
+    }
+  },
+  "schema": "cybersand.material-closure.scientific-handover-review.v1",
+  "status": "reviewed-with-no-scientific-blocker",
+  "wording_clarification_requested": {
+    "path": "INTEGRATION-HANDOVER.md",
+    "phrase": "before the unchanged cut",
+    "reason": "The actual cut tick changes to8550; the immediately following tick and358-update explanation is already correct.",
+    "suggestion": "before applying the unchanged cutting operation and geometry"
+  }
+}

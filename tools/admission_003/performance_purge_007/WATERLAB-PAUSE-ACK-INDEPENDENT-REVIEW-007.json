@@ -1,0 +1,121 @@
+{
+  "schema": "cybersand007.pause-ack-source-review.v1",
+  "reviewed_source": "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db",
+  "reviewed_tree": "bd4946489c2aee02138039933bf5079969dfc74b",
+  "base_source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "base_worker_blob": "4622872c203d67e1370edea9654f9ab7bcf1a874",
+  "selected_worker_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+  "supplemental_fixture_blob": "473fea0eaa02d4e65972199330b1e8a234bf54d9",
+  "worker_reversal_exact": true,
+  "ack_writer_statements_unchanged": [
+    "var _workbench_pause_ack_serial: int = 0 # Worker-exclusive, monotonic.",
+    "\t\t_workbench_pause_ack_serial = _workbench_pause_request_serial",
+    "\t\t\t_workbench_pause_ack_serial = pause_request_serial_at_entry"
+  ],
+  "control_and_step_authority_unchanged": true,
+  "native_inputs_changed": false,
+  "native_rebuild_required": false,
+  "original_waterlab_pause_predicate_changed": false,
+  "original_watchdogs_changed": false,
+  "new_runtime_execution_by_reviewer": false,
+  "source_verdict": "No blocking source/authority issue found; actual scoped follow-up remains required.",
+  "raw_confirmation": {
+    "run": 48710351019,
+    "job": 149731793812,
+    "artifact": 16485845204,
+    "bytes": 362632,
+    "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+    "parent_report": "All4 successful Water installations; later paused Water snapshots omit ACK; original request value was not separately recorded.",
+    "original_application_run": 48706916918,
+    "original_artifact": {
+      "id": 16485171874,
+      "bytes": 10600402,
+      "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9"
+    },
+    "confirmed_cells": 4,
+    "every_cell": {
+      "installed_generation": 4,
+      "installed_tick": 0,
+      "expected_mode_and_policy_hash": true,
+      "completed_image_uploaded": true,
+      "worker_workbench_extent": [
+        0,
+        0
+      ],
+      "later_snapshot_paused": true,
+      "later_water_active": true,
+      "pause_ack_field_present": false,
+      "bootstrap_pause_ack_serial": 1
+    },
+    "observed_later_ticks": [
+      660,
+      553,
+      520,
+      713
+    ],
+    "original_request_operand_separately_recorded": false,
+    "private_ack_operand_observed": false
+  },
+  "required_followup": [
+    "unchanged original Step admission",
+    "corrected additive owner-transition fixture with fresh public pause request and ACK census",
+    "four actual Water Lab cells with unchanged common Pause predicate and clocks"
+  ],
+  "limits": [
+    "Source-only review, not an execution pass.",
+    "Moving the export does not manufacture the private ACK; the same owner writers must advance it.",
+    "Eleven unticketed Step observations remain unresolved.",
+    "No native solver or physical state interpretation changes."
+  ],
+  "public_pause_submission": {
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "path": "godot/scripts/shared_workbench.gd",
+    "blob": "e5881848c62ac5b8c4ac434e3533842ca41108e6",
+    "function": "toggle_pause",
+    "lines": "1916-1928",
+    "sequence": [
+      "toggle host.paused",
+      "mirror physical actor suspended state",
+      "synchronously call host.update_worker_frame_state",
+      "on Play publish current physical body state",
+      "return true"
+    ],
+    "observer_order": "The unchanged common observer calls toggle_pause before reading worker.workbench_pause_request_serial; it therefore samples the submitted ticket rather than an earlier request.",
+    "original_observer": {
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "blob": "b2c360b02d4ef61cb7527a6aee0d5926200d28d5",
+      "path": "tools/admission_003/performance_purge_007/gameplay_probe.gd",
+      "function": "pause_ack",
+      "lines": "117-123"
+    }
+  },
+  "native_input_rationale": "Exact8eed→5f comparison changes only simulation_worker.gd and the supplemental GDScript fixture; all163 compiled native/build inputs remain outside that diff. The genuine7e/275 runtime remains applicable subject to the unchanged complete input verifier.",
+  "historical_provenance": {
+    "accepted_main_source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "path": "godot/scripts/simulation_worker.gd",
+    "blob": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+    "exact_field_line": 4694,
+    "reviewed_range": "4660-4710",
+    "conditional_scope": "if _workbench_extent != Vector2i.ZERO",
+    "independently_fetched": true,
+    "conclusion": "The conditional ACK projection exists in accepted main; the C3 successful Workbench retirement exposes it after entering Water. This bounded comparison does not establish its first introduction."
+  },
+  "frozen_followup_source": {
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+    "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+    "worker_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+    "supplemental_fixture_blob": "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b",
+    "compared_to_reviewed_source": true,
+    "only_changed_path": "godot/tests/test_waterlab_owner_transition_007.gd",
+    "change": "Adds five final-record observation fields; existing assertions, worker, native inputs and production code are unchanged.",
+    "added_record_fields": [
+      "reference_body_count",
+      "native_body_result_values",
+      "native_tick_before_play",
+      "pause_request_before",
+      "pause_request_submitted"
+    ],
+    "execution_status": "Pending; no execution success inferred."
+  }
+}

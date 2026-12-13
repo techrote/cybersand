@@ -1,0 +1,128 @@
+{
+  "additive_witness": {
+    "original_checks": 102,
+    "original_failures": [
+      "paused_host_preserves_pose_and_queued_work",
+      "suspended_session_preserves_pose_and_queued_work",
+      "no_outstanding_wait_preserves_pose_and_queued_work",
+      "pending_actor_reset_preserves_pose_and_queued_work",
+      "pending_world_replacement_preserves_pose_and_queued_work",
+      "frame_refusal_preserves_pose_and_queued_work",
+      "worker_paused_preserves_pose_and_queued_work",
+      "worker_persistent_lease_preserves_pose_and_queued_work",
+      "worker_reset_requested_preserves_pose_and_queued_work",
+      "worker_world_change_inflight_preserves_pose_and_queued_work",
+      "worker_simulation_failed_preserves_pose_and_queued_work",
+      "stopped_worker_preserves_pose_and_queued_work",
+      "prepared_owner_hold_preserves_pose_and_queued_work",
+      "pending_lab_operation_preserves_pose_and_queued_work",
+      "wrong_current_world_preserves_pose_and_queued_work",
+      "refresh_adds_no_step_pose_change_or_force_application",
+      "resume_observation_has_no_hidden_mechanical_step",
+      "step_retirement_real_interstitial_response_is_eligible"
+    ],
+    "process": {
+      "argv": [
+        "D:\\a\\_temp\\workbench-engine\\engine\\Godot_v4.7-stable_win64_console.exe",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\candidate\\godot",
+        "--render-thread",
+        "safe",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_workbench_response_retirement.gd"
+      ],
+      "cleanup_confirmed": true,
+      "exit_code": 1,
+      "log_sha256": "972847da37f06819b06e8aab4bec6676a2316ec2dcedb04c8e52d6361ac94373",
+      "pid": 3820,
+      "seconds": 4.735,
+      "timed_out": false
+    },
+    "qualification_sha256": "4f46f0ef59bd8da3a5c7d83984fa82c0322b754c69d17933e2acce60038d4b8b",
+    "reported_cleanup_flag_does_not_override_resource_diagnostics": true,
+    "resource_leak_diagnostics": [
+      "ERROR: 31 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+      "ERROR: 34 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+      "ERROR: 254 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+      "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.",
+      "WARNING: 31 RIDs of type \"Canvas\" were leaked.",
+      "WARNING: 449 RIDs of type \"CanvasItem\" were leaked.",
+      "WARNING: 1319 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+    ],
+    "resource_leak_diagnostics_present": true,
+    "scope": "Original fixture failed physical-state comparisons, later controlled lifecycle setup and cleanup. This failed gate is retained; no package was produced and independent extraction was skipped.",
+    "status": "failed"
+  },
+  "all_declared_artifacts_rehashed": true,
+  "all_original_logs_reparsed": true,
+  "artifact": {
+    "archive_bytes": 35931953,
+    "archive_sha256": "cdd4d901faa3425d009414fc4b0f078ef2e8ab033948118be3819172822707e3",
+    "artifact_id": 15682890256,
+    "artifact_source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+    "attempt": 1,
+    "declared_archive_paths_checked": true,
+    "extracted_to": "/home/agent/wpc002-c-final-evidence/q4-windows",
+    "job_id": 143963390057,
+    "run_id": 47021301269,
+    "schema": "workbench-c-original-artifact-download-v1",
+    "scope": "Original Q4 Windows source evidence; later additive fixture failed, no evaluator was produced.",
+    "zip_crc_checked": true
+  },
+  "attempt": 1,
+  "campaign": 47021301269,
+  "creative_status": "passed",
+  "cross_proof": {
+    "case": "test_native_module_catalogue_native",
+    "library_sha256": "2956a83f987651f40ce056b8b61b0ee7804eda1417eddbc1f91e73c2874f0729",
+    "platform": "windows",
+    "report_sha256": "f423b1af24bbbe83388a06f8d1ff323014e726db8320e6c4ec3c2142e5fd8d7e",
+    "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority",
+    "source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+    "source_tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e",
+    "summary_sha256": "a1b41883454ba2561a2ab1b885373bf4b57b974bcb659deb0f6477658733857b"
+  },
+  "displayed": {
+    "artifact_count": 57,
+    "case_count": 11,
+    "checks": 1834,
+    "runtime": {
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "3ef60d05d669093b268e9eac719393a763d9c51c9a30aa1e84028e665ceecb84"
+  },
+  "headless": {
+    "artifact_count": 319,
+    "case_count": 32,
+    "checks": 4505,
+    "runtime": {
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "a1b41883454ba2561a2ab1b885373bf4b57b974bcb659deb0f6477658733857b"
+  },
+  "job_id": 143963390057,
+  "original_readers_sha256": {
+    "tools/ci/report_creative_workflow_003.py": "294a12c7ba26ecb3e85018e1a1e19d4c5dfb3aae9c74474db7d1b9e0c738ba47",
+    "tools/ci/run_creative_workflow_003.py": "898e93a17ec4a966119452a5be04dabd45c36a36a7888f3c2c136526d21bfd4e"
+  },
+  "physical_acceptance": false,
+  "schema": "workbench-creative-original-replay-v1",
+  "scope": "Original complete creative source evidence replay; overall Q4 Windows failed its subsequent additive fixture. Final Q5 qualification is separate.",
+  "source_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+  "source_tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e",
+  "windows_process_executed_locally": false
+}

@@ -8,7 +8,7 @@ from pathlib import Path
 root = Path(sys.argv[1])
 head = sys.argv[2]
 expected_native = (root/"native-binary.sha256").read_text().split()[0]
-expected_rapier = "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+expected_rapier = "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
 def check(ok, message):
     if not ok:
         raise AssertionError(message)

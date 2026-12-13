@@ -1,0 +1,97 @@
+name: Cumulative recovery leased Reciprocal helper publication
+
+on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths: ['.github/cumulative-recovery-reciprocal-publication-request.json']
+
+permissions:
+  contents: read
+concurrency:
+  group: cumulative-recovery-reciprocal-publication-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Verify original consumers and publish four leased helper paths
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/cumulative-production-admission-recovery-002' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - name: Verify publication and recovery custody counterexamples
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          mkdir -p build/reciprocal-publication
+          python3 -m unittest discover -s tools/cumulative_recovery -p 'test_*.py' -v > build/reciprocal-publication/guards.log 2>&1
+          python3 tools/ci/check_ci_provider_policy.py > build/reciprocal-publication/provider.json
+      - name: Admit the explicit request lease and immutable successful original attempt
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/cumulative_recovery/publish_reciprocal.py gate --output build/reciprocal-publication/gate.json
+      - name: Download and rehash all three complete original artifacts
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/cumulative_recovery/publish_reciprocal.py download \
+            --gate build/reciprocal-publication/gate.json --directory build/reciprocal-publication/original
+      - name: Independently re-read both native and original graphical consumers before staging
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          python3 tools/cumulative_recovery/publish_reciprocal.py stage \
+            --gate build/reciprocal-publication/gate.json --directory build/reciprocal-publication/original \
+            --payload build/reciprocal-publication/payload
+          git add -- godot/tools/gentek_reciprocal godot/tools/gentek_reciprocal.exe \
+            godot/tools/swarm004-runtime.linux.json godot/tools/swarm004-runtime.windows.json
+          python3 tools/cumulative_recovery/publish_reciprocal.py check-index \
+            --payload build/reciprocal-publication/payload > build/reciprocal-publication/index.json
+      - name: Commit exactly four verified paths and push with the current request-head lease
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin refs/heads/integration/cumulative-production-admission-recovery-002)" = "$GITHUB_SHA"$'\trefs/heads/integration/cumulative-production-admission-recovery-002'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build(recovery): publish current-source qualified reciprocal helpers'
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          git push --force-with-lease="refs/heads/integration/cumulative-production-admission-recovery-002:$GITHUB_SHA" origin HEAD:refs/heads/integration/cumulative-production-admission-recovery-002
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          value = {'status': 'published', 'published_commit': subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                   'published_tree': subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+                   'parent_request': os.environ['GITHUB_SHA'], 'draft_hold': True, 'physical_owner_acceptance': False,
+                   'native_libraries_changed': False, 'predecessor_branch_changed': False, 'ready_or_merge': False}
+          Path('build/reciprocal-publication/published.json').write_text(json.dumps(value, indent=2) + '\n')
+          PY
+      - name: Retain exact request, source, consumer readback and publication outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-recovery-reciprocal-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/reciprocal-publication/guards.log
+            build/reciprocal-publication/provider.json
+            build/reciprocal-publication/gate.json
+            build/reciprocal-publication/payload/publication-plan.json
+            build/reciprocal-publication/index.json
+            build/reciprocal-publication/published.json
+          if-no-files-found: error
+          retention-days: 90

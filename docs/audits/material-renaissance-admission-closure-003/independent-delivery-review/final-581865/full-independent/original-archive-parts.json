@@ -1,0 +1,96 @@
+{
+  "archives": {
+    "consumer": {
+      "archive_bytes": 32931763,
+      "archive_sha256": "527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b",
+      "artifact_id": 15716342504,
+      "artifact_name": "megaflora-performance-001-independent-windows-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "parts": [
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part001",
+          "sha256": "807588821c3338d1edca54917e97b79365cb47db3d919bc0babca6f9ace939eb"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part002",
+          "sha256": "8e9735900f8b7c9ef2087aa54226d207b670022a8b4d34c603cef28fa31d0a0f"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part003",
+          "sha256": "be449a7c810259e20df89ed4c28f1f752f26f9c50e4d16bc5e92ae9302f99e8a"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part004",
+          "sha256": "7a4eedfd68e44470eae5739a07cc914ad22c363261570f20f1c7a0fdb4e56b6b"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part005",
+          "sha256": "54d61aad5538c6ad5228070edac35a0afcc34d955406056fe3043aa90af05d4b"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part006",
+          "sha256": "39675928102179af19c09de6da121ad1cd5983eb17e858412f33d9dafdd79492"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part007",
+          "sha256": "08bea7bc33f89fa6ced5517f45bdf15463ed14fe5942c65bfe89a05ee7e7daf8"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part008",
+          "sha256": "1ad1bdd185725bb2cb70ef98ca7adc4af05a9dbe1cd1e4a1ed4e737cfaf9876e"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part009",
+          "sha256": "cb5280e5b3b81e2139d431563e68e55d46eac62954d6862830cadc7e50d038eb"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part010",
+          "sha256": "ef52373f841dd8a14ed70789ca7c50fbda0e01e054517bb483e3e63292700e78"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part011",
+          "sha256": "50ef161ba101df08ff059471239fab5ccc03dcb8aea8b59a23c480b2a2d57674"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part012",
+          "sha256": "df412722936ca852832d4cf54e497caed2c0391d1c3cf5e59739b423bb7e1776"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part013",
+          "sha256": "9c651c202dc29bfe954ccb56e6151f1285cff150b53bef43ddf7ca138a00a3d8"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part014",
+          "sha256": "aa6710d365da52ea85bda9167ca5286018a16e500f50e9ca250f5cbecf4af0c4"
+        },
+        {
+          "bytes": 2097152,
+          "path": "original-consumer-artifact.zip.part015",
+          "sha256": "cf5a22fa0af817295cebf909d71fcb7b34066a612bdb73d077667654ecf1ff62"
+        },
+        {
+          "bytes": 1474483,
+          "path": "original-consumer-artifact.zip.part016",
+          "sha256": "44f8d6932e46132459c96ff822833d6466e4a0e754093ca5f0f30921b81b21d1"
+        }
+      ]
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "material-closure-003-original-consumer-zip-parts/v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

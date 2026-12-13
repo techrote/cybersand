@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberSand ObjectShard M5 comparative evidence v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "case_id",
+    "source_commit",
+    "source_tree",
+    "implementation",
+    "version",
+    "representation",
+    "scope",
+    "status",
+    "fixture_revision",
+    "initial_owners",
+    "initial",
+    "events",
+    "final_owners",
+    "final",
+    "physical",
+    "cost",
+    "platform",
+    "refusals",
+    "transformations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cybersand.m5.evidence.v1"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_tree": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "implementation": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "representation": {
+      "enum": [
+        "rigid",
+        "micro",
+        "debris",
+        "lattice",
+        "mixed"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "reference",
+        "native_registry",
+        "actual_world",
+        "physical"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "DEGRADED",
+        "INCONCLUSIVE",
+        "NOT_RUN"
+      ]
+    },
+    "fixture_revision": {
+      "const": 1
+    },
+    "initial_owners": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/owner"
+      }
+    },
+    "final_owners": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/owner"
+      }
+    },
+    "initial": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "final": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "seq",
+          "kind"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "enum": [
+              "owner_open",
+              "owner_close",
+              "transfer",
+              "source",
+              "sink",
+              "transform"
+            ]
+          },
+          "owner": {
+            "$ref": "#/$defs/owner"
+          },
+          "transaction": {
+            "type": "string"
+          },
+          "before": {
+            "$ref": "#/$defs/entry"
+          },
+          "after": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "physical": {
+      "type": "object",
+      "required": [
+        "mass_policy",
+        "native_intervals",
+        "segments",
+        "duration_s",
+        "initial_pose",
+        "final_pose",
+        "initial_momentum",
+        "final_momentum",
+        "angular_residual",
+        "linear_residual",
+        "energy_residual",
+        "penetration",
+        "collision",
+        "deposition",
+        "admitted_population",
+        "active_population",
+        "acknowledgement_scope"
+      ],
+      "description": "Unknown measurements must be null, not zero."
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "clock",
+        "preparation",
+        "reservation",
+        "commitment",
+        "physical_mutation",
+        "acknowledgement",
+        "queue_wait",
+        "native_readback",
+        "retirement",
+        "publication",
+        "memory_bytes"
+      ],
+      "description": "Timing fields use nanoseconds and p50/p95/p99/worst or null."
+    },
+    "platform": {
+      "type": "object",
+      "required": [
+        "os",
+        "architecture",
+        "compiler",
+        "runtime",
+        "worker_count"
+      ]
+    },
+    "refusals": {
+      "type": "array"
+    },
+    "transformations": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session",
+        "id",
+        "generation",
+        "representation"
+      ],
+      "properties": {
+        "session": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "representation": {
+          "enum": [
+            "rigid",
+            "micro",
+            "debris",
+            "lattice",
+            "in_flight"
+          ]
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "payload",
+        "owner"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "material",
+            "state_a",
+            "state_b",
+            "temperature",
+            "role",
+            "incarnation",
+            "birth",
+            "due",
+            "lineage_x",
+            "lineage_y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "material": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "state_a": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "state_b": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "temperature": {
+              "type": "integer",
+              "minimum": -32768,
+              "maximum": 32767
+            },
+            "role": {
+              "enum": [
+                "structural",
+                "product",
+                "cargo",
+                "native"
+              ]
+            },
+            "incarnation": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "birth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "due": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lineage_x": {
+              "type": "integer"
+            },
+            "lineage_y": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

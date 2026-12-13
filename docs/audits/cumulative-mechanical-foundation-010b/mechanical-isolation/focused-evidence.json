@@ -1,0 +1,401 @@
+{
+  "baseline": {
+    "cases": [
+      {
+        "accepted_captures": 6,
+        "case": "full-capture",
+        "changed_authority": true,
+        "occupancy_mutations": [
+          "export_level-0"
+        ]
+      },
+      {
+        "accepted": true,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": false,
+        "attached_before": true,
+        "case": "full-physical_import",
+        "changed_authority": true,
+        "error": ""
+      },
+      {
+        "accepted": true,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": false,
+        "attached_before": true,
+        "case": "full-prepared_commit",
+        "changed_authority": true,
+        "error": ""
+      },
+      {
+        "accepted": true,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": false,
+        "attached_before": true,
+        "case": "full-diagnostic_reset",
+        "changed_authority": true,
+        "error": ""
+      },
+      {
+        "accepted": true,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": false,
+        "attached_before": true,
+        "case": "full-demo_reset",
+        "changed_authority": true,
+        "error": ""
+      },
+      {
+        "accepted_captures": 6,
+        "case": "compact-capture",
+        "changed_authority": true,
+        "occupancy_mutations": [
+          "export_level-0"
+        ]
+      },
+      {
+        "accepted": true,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": false,
+        "attached_before": true,
+        "case": "compact-physical_import",
+        "changed_authority": true,
+        "error": ""
+      },
+      {
+        "accepted": true,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": false,
+        "attached_before": true,
+        "case": "compact-prepared_commit",
+        "changed_authority": true,
+        "error": ""
+      },
+      {
+        "accepted": false,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": true,
+        "attached_before": true,
+        "case": "compact-diagnostic_reset",
+        "changed_authority": false,
+        "error": "M5 active microfragment requires acknowledged owner disposal before World replacement"
+      },
+      {
+        "accepted": false,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": true,
+        "attached_before": true,
+        "case": "compact-demo_reset",
+        "changed_authority": false,
+        "error": "M5 active microfragment requires acknowledged owner disposal before World replacement"
+      },
+      {
+        "accepted_captures": 6,
+        "case": "pending-capture",
+        "changed_authority": true,
+        "occupancy_mutations": [
+          "export_level-0"
+        ]
+      },
+      {
+        "accepted": false,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": true,
+        "attached_before": true,
+        "case": "pending-physical_import",
+        "changed_authority": false,
+        "error": "Physical state import refused; running world preserved: M5 pending transfer requires forward completion before World replacement"
+      },
+      {
+        "accepted": false,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": true,
+        "attached_before": true,
+        "case": "pending-prepared_commit",
+        "changed_authority": false,
+        "error": "M5 pending transfer requires forward completion before World replacement"
+      },
+      {
+        "accepted": false,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": true,
+        "attached_before": true,
+        "case": "pending-diagnostic_reset",
+        "changed_authority": false,
+        "error": "M5 pending transfer requires forward completion before World replacement"
+      },
+      {
+        "accepted": false,
+        "actual_full_resources_after": 1,
+        "actual_full_resources_before": 1,
+        "attached_after": true,
+        "attached_before": true,
+        "case": "pending-demo_reset",
+        "changed_authority": false,
+        "error": "M5 pending transfer requires forward completion before World replacement"
+      }
+    ],
+    "cumulative_product": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+    "engine_checks": 512,
+    "engine_ok": false,
+    "failure_count": 34,
+    "failures": [
+      "full native-only export_level explicitly refuses incomplete ownership",
+      "full capture refusal preserves exact custody, resources, occupancy and clocks",
+      "full native-only export_level explicitly refuses incomplete ownership",
+      "full native-only export_physical_state explicitly refuses incomplete ownership",
+      "full native-only export_physical_state explicitly refuses incomplete ownership",
+      "full native-only capture_material_baseline explicitly refuses incomplete ownership",
+      "full native-only capture_material_baseline explicitly refuses incomplete ownership",
+      "live full physical_import refuses before owner disposal",
+      "replacement refusal preserves exact authority, resources, occupancy and clocks",
+      "live full prepared_commit refuses before owner disposal",
+      "replacement refusal preserves exact authority, resources, occupancy and clocks",
+      "live full diagnostic_reset refuses before owner disposal",
+      "replacement refusal preserves exact authority, resources, occupancy and clocks",
+      "live full demo_reset refuses before owner disposal",
+      "replacement refusal preserves exact authority, resources, occupancy and clocks",
+      "compact native-only export_level explicitly refuses incomplete ownership",
+      "compact capture refusal preserves exact custody, resources, occupancy and clocks",
+      "compact native-only export_level explicitly refuses incomplete ownership",
+      "compact native-only export_physical_state explicitly refuses incomplete ownership",
+      "compact native-only export_physical_state explicitly refuses incomplete ownership",
+      "compact native-only capture_material_baseline explicitly refuses incomplete ownership",
+      "compact native-only capture_material_baseline explicitly refuses incomplete ownership",
+      "live compact physical_import refuses before owner disposal",
+      "replacement refusal preserves exact authority, resources, occupancy and clocks",
+      "live compact prepared_commit refuses before owner disposal",
+      "replacement refusal preserves exact authority, resources, occupancy and clocks",
+      "pending native-only export_level explicitly refuses incomplete ownership",
+      "pending capture refusal preserves exact custody, resources, occupancy and clocks",
+      "pending native-only export_level explicitly refuses incomplete ownership",
+      "pending native-only export_physical_state explicitly refuses incomplete ownership",
+      "pending native-only export_physical_state explicitly refuses incomplete ownership",
+      "pending native-only capture_material_baseline explicitly refuses incomplete ownership",
+      "pending native-only capture_material_baseline explicitly refuses incomplete ownership",
+      "all accepted fixture cleanup releases its physical-space leases"
+    ],
+    "forced_success_summary_reduction": "REJECTED: Capture refusal changed custody, occupancy, resources or clocks",
+    "hosted_campaign": 48909697992,
+    "independent_reduction": "REJECTED",
+    "native_inputs_matched": 193,
+    "native_only_control": {
+      "baseline_bytes": 524288,
+      "baseline_ok": true,
+      "before_hash": "06dd5dc7e795bf02",
+      "capture_after_hash": "06dd5dc7e795bf02",
+      "continuation": [
+        {
+          "advanced": true,
+          "restored_hash": "16c2734a368fe067",
+          "source_hash": "16c2734a368fe067",
+          "tick": 2
+        },
+        {
+          "advanced": true,
+          "restored_hash": "c08e23cfa935061a",
+          "source_hash": "c08e23cfa935061a",
+          "tick": 3
+        },
+        {
+          "advanced": true,
+          "restored_hash": "968ab304ee122bc5",
+          "source_hash": "968ab304ee122bc5",
+          "tick": 4
+        },
+        {
+          "advanced": true,
+          "restored_hash": "01298f64e933e2f0",
+          "source_hash": "01298f64e933e2f0",
+          "tick": 5
+        }
+      ],
+      "imported": true,
+      "level_bytes": 5242880,
+      "level_error": "",
+      "physical_bytes": 1582864,
+      "physical_error": ""
+    },
+    "native_runtime_sha256": "eddbcdaf7d3ab323aa4eddbeab08ed8a1cfc078245e4404efc5996f5674b505f",
+    "raw_log_sha256": "39dc62e502afa396fb6265c69393e789a445039ad053bd88d8a843830f435dfa",
+    "remaining_physical_space_leases": 6,
+    "support_wake_native_source": "ab15e91bd65842052a395344793d02b358a8b433",
+    "terminal_sha256": "2e540d43c1c2c46724f2b729a59a0b5286e4cd09c32150073d00eb5b773cdc17"
+  },
+  "candidate": {
+    "engine_checks": 530,
+    "engine_ok": true,
+    "failures": [],
+    "independent_reduction": {
+      "acknowledged_retirements": 15,
+      "adverse_controls_rejected": 14,
+      "capture_refusals": 18,
+      "cases": 15,
+      "engine_checks": 530,
+      "ok": true,
+      "ordinary_native_continuation_ticks": 4,
+      "replacement_refusals": 12,
+      "schema": "cybersand.mechanical-persistence.reduction.v1",
+      "scope": "native-only persistence, live coherent/compact custody refusal, acknowledged retirement and fresh ordinary continuation; not full M5 qualification"
+    },
+    "native_only_control": {
+      "baseline_bytes": 524288,
+      "baseline_ok": true,
+      "before_hash": "06dd5dc7e795bf02",
+      "capture_after_hash": "06dd5dc7e795bf02",
+      "continuation": [
+        {
+          "advanced": true,
+          "restored_hash": "16c2734a368fe067",
+          "source_hash": "16c2734a368fe067",
+          "tick": 2
+        },
+        {
+          "advanced": true,
+          "restored_hash": "c08e23cfa935061a",
+          "source_hash": "c08e23cfa935061a",
+          "tick": 3
+        },
+        {
+          "advanced": true,
+          "restored_hash": "968ab304ee122bc5",
+          "source_hash": "968ab304ee122bc5",
+          "tick": 4
+        },
+        {
+          "advanced": true,
+          "restored_hash": "01298f64e933e2f0",
+          "source_hash": "01298f64e933e2f0",
+          "tick": 5
+        }
+      ],
+      "imported": true,
+      "level_bytes": 5242880,
+      "level_error": "",
+      "physical_bytes": 1582864,
+      "physical_error": ""
+    },
+    "raw_log_sha256": "d2a476e9ac345c925aefe6e9d950bbe798715a2389de26910d4d6ee08f53a743",
+    "remaining_physical_space_leases": 0,
+    "retired_and_reopened_cases": [
+      "full-capture",
+      "full-physical_import",
+      "full-prepared_commit",
+      "full-diagnostic_reset",
+      "full-demo_reset",
+      "compact-capture",
+      "compact-physical_import",
+      "compact-prepared_commit",
+      "compact-diagnostic_reset",
+      "compact-demo_reset",
+      "pending-capture",
+      "pending-physical_import",
+      "pending-prepared_commit",
+      "pending-diagnostic_reset",
+      "pending-demo_reset"
+    ],
+    "terminal_sha256": "6714eef1efff00607564e3e30834b17ac244cdcae5c4c84b953db7e8a450e6cf"
+  },
+  "compiler": "GCC 14.2.0, binutils 2.44; existing diagnostic godot-cpp archive recorded by root build receipt",
+  "date": "2026-12-12",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "implementation_commit": "2bbab13478ba807e3ef1ac2d35012068ac8b8bf7",
+  "limits": [
+    "Local native compiler and godot-cpp archive differ from pinned release toolchain.",
+    "Pinned Linux/Windows hosted qualification is separate and was not completed by this local receipt.",
+    "Headless Workshop button-handler observations are not rendered screenshots or physical display evidence.",
+    "Original broad M5 scientific and representation obligations remain unqualified by this focused campaign.",
+    "All original fixtures and reducers were unchanged.",
+    "Full local raw logs/terminals remain in evidence-c at execution time; this commit stores concise summaries and integrity hashes, not the complete raw traces or runtime."
+  ],
+  "native_runtime_sha256": "85f83996b0c875455f648a279eb17e424a6e76d8bfc251e5930ec9d4f2a95787",
+  "native_source_inputs_matched": 207,
+  "new_fixture_sha256": "0eb805eb916b8aff695ec302e082b7fdeb420ae4380149decdc02710d1f6c5cd",
+  "new_reducer_sha256": "faa071000dfb2c82ebb0871e8ae3ba9811da309bab7758e0b872ce85b2e72533",
+  "preserved_original_controls": [
+    {
+      "engine_checks": 448,
+      "engine_ok": true,
+      "error_lines": [],
+      "exit": 0,
+      "failures": [],
+      "fixture": "godot/tests/test_workbench_mechanical_material.gd",
+      "fixture_sha256": "a937d46f8c74279ee3b8496b05dd4e71fbd778cec0837961cbd0a129286127fb",
+      "raw_log_sha256": "84516027501c98e2af6406f56b729e0da5026e9fc0fb70d6ec9b2166fee4477e",
+      "script_error": false,
+      "terminal_sha256": "de11af985602a725e54f955dd78f4a987ea83ce1929d902a24096470530da677"
+    },
+    {
+      "engine_checks": 45,
+      "engine_ok": true,
+      "error_lines": [],
+      "exit": 0,
+      "failures": [],
+      "fixture": "godot/tests/test_workbench_mechanical_retirement.gd",
+      "fixture_sha256": "77d94b12600c922e1841e8ed54a5e4c47686155955884f169367d7eae427fe71",
+      "raw_log_sha256": "acbd2e3ca7abd337ec2f1cd601bdde5cbddefb2362f1c1ad6ecd9499ecb6ff3c",
+      "script_error": false,
+      "terminal_sha256": "ca5e964e67d53946f09134bf3d84724522cef4d2210532528a6f3424a75b4d64"
+    },
+    {
+      "engine_checks": 11,
+      "engine_ok": true,
+      "error_lines": [],
+      "exit": 0,
+      "failures": [],
+      "fixture": "godot/tests/test_mechanical_material_view_isolation.gd",
+      "fixture_sha256": "091dba72df57a8ef04b0555c3ffafd915044832ac6f07c9d54042579fc33b972",
+      "raw_log_sha256": "a1a9f2c65dac59cbca7a4597e811d5dcb5df572f94d0e3d9ad9c00f3cd00008b",
+      "script_error": false,
+      "terminal_sha256": "d8b9399d141d3f639ea74058e89761f9c9131e69d308cab706c1acc550075a05"
+    },
+    {
+      "engine_checks": 448,
+      "engine_ok": true,
+      "error_lines": [],
+      "exit": 0,
+      "failures": [],
+      "fixture": "godot/tests/test_object_shard_m5_disabled.gd",
+      "fixture_sha256": "5863a94234f0e26eef6b40fbbd5bb3ef9ba3195e19795137849be5f8a87a917a",
+      "independent_reduction_ok": true,
+      "independent_reduction_sha256": "9972763bbc16147ceb1e33ce3cdaff0baa4d63893eb211e0e857ed7e0a4ee377",
+      "original_adverse_controls_rejected": "NO_ORIGINAL_ADVERSE_FUNCTION",
+      "raw_log_sha256": "1ff6644eab2d99a4397cb011e2702658c43b16f090825f6e941313b6e485e2a5",
+      "script_error": false,
+      "terminal_sha256": "84ebacabec9b39d8d25743d2be9c3d3a7d6d191d1460407b65a8e0bf9a47711b"
+    },
+    {
+      "engine_checks": 289,
+      "engine_ok": true,
+      "error_lines": [],
+      "exit": 0,
+      "failures": [],
+      "fixture": "godot/tests/test_object_shard_m5_compact_ui_cancel.gd",
+      "fixture_sha256": "e8face23a205fd63f4c4ffb5bbb63ba102a6600a08fff541c3eb87c6f291dfd9",
+      "independent_reduction_ok": true,
+      "independent_reduction_sha256": "05926e837b6e1abf2a034e137e6eb1a80b08f03b20cb4ca587c04f9f66da2f7e",
+      "original_adverse_controls_rejected": 17,
+      "raw_log_sha256": "5f8a4b13075cc23a1edb01377143903dcfe5f52a9fe9ed130784dfbbbf012707",
+      "script_error": false,
+      "terminal_sha256": "c32bef52f8c23d8731ab5e53c1c4254cdb2b317949dd08103524e24172fdc0e4"
+    }
+  ],
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "release_qualified": false,
+  "schema": "cybersand.010b.mechanical-isolation.focused-evidence.v1",
+  "scope": "C focused mechanical persistence/resource containment and preserved ordinary routes; no general M5 qualification or runtime publication",
+  "tested_source": "ebfcd94b10e35f7300e9dd22b0157e835385a5e5",
+  "tested_tree": "7b99ee90a9e1787e12f463503966f50f6adfadf5",
+  "toolchain_drift": true
+}

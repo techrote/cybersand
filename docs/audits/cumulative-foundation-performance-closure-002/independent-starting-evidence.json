@@ -1,0 +1,982 @@
+{
+  "schema": "cybersand.foundation-performance-002.independent-starting-evidence.v1",
+  "observed_utc": "2026-12-06T06:48:22Z",
+  "disposition": "Experimental / Draft / HOLD",
+  "scope": "Independent recovery of original evidence. Does not qualify any successor implementation.",
+  "historical_campaign": {
+    "run_id": 47475732988,
+    "source_commit": "9f5ff7bcc191220c945971708c1643c95df15a2d",
+    "source_tree": "38f1adb2c80023e985863dbd0a6fa44721c101e4",
+    "api_pages": [
+      1,
+      2
+    ],
+    "unique_job_count": 104,
+    "conclusions": {
+      "success": 95,
+      "failure": 6,
+      "skipped": 3
+    },
+    "execution_plan": {
+      "artifact_id": 15913977128,
+      "archive_sha256": "b21653c3c982a73e887fbe6e05bd54923ca4ca61ef49820eb368da7952241ed5",
+      "crc_verified": true,
+      "member": "execution-plan.json",
+      "member_sha256": "f93121e98e713049965740b809f7977f18bef11acf3eda66730210b4b6f31ff9",
+      "linux": {
+        "cases": 680,
+        "shards": 43
+      },
+      "windows": {
+        "cases": 648,
+        "shards": 41
+      }
+    },
+    "skip_dispositions": [
+      {
+        "id": 145534613575,
+        "name": "full-native / ready validation scope",
+        "status": "skipped",
+        "reason": "Requires pull_request ready_for_review event; original campaign was a push",
+        "source": ".github/workflows/native.yml:ready_scope"
+      },
+      {
+        "id": 145534613644,
+        "name": "full-godot / ready validation scope",
+        "status": "skipped",
+        "reason": "Requires pull_request ready_for_review event; original campaign was a push",
+        "source": ".github/workflows/gdextension.yml:ready_scope"
+      },
+      {
+        "id": 145534613588,
+        "name": "full-godot / physical-actor-stress",
+        "status": "skipped",
+        "reason": "Requires workflow_dispatch and physical_actor_stress=true; not selected by original push",
+        "source": ".github/workflows/gdextension.yml:physical-actor-stress"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 145534611939,
+        "name": "literal-native-material",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534611939",
+        "failed_steps": []
+      },
+      {
+        "id": 145534612196,
+        "name": "native-windows-source",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534612196",
+        "failed_steps": []
+      },
+      {
+        "id": 145534612514,
+        "name": "full-godot / complete execution budgets",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534612514",
+        "failed_steps": []
+      },
+      {
+        "id": 145534612530,
+        "name": "full-godot / windows x86_64",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534612530",
+        "failed_steps": []
+      },
+      {
+        "id": 145534612534,
+        "name": "full-native / Native evidence and provider policy",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534612534",
+        "failed_steps": []
+      },
+      {
+        "id": 145534612540,
+        "name": "full-godot / linux build x86_64",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534612540",
+        "failed_steps": []
+      },
+      {
+        "id": 145534613575,
+        "name": "full-native / ready validation scope",
+        "conclusion": "skipped",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534613575",
+        "failed_steps": []
+      },
+      {
+        "id": 145534613588,
+        "name": "full-godot / physical-actor-stress",
+        "conclusion": "skipped",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534613588",
+        "failed_steps": []
+      },
+      {
+        "id": 145534613644,
+        "name": "full-godot / ready validation scope",
+        "conclusion": "skipped",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145534613644",
+        "failed_steps": []
+      },
+      {
+        "id": 145535031491,
+        "name": "full-native / Native family / asan-ubsan",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535031491",
+        "failed_steps": []
+      },
+      {
+        "id": 145535031511,
+        "name": "full-native / Native family / worldgen",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535031511",
+        "failed_steps": []
+      },
+      {
+        "id": 145535031516,
+        "name": "full-native / Native family / soliding-asan",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535031516",
+        "failed_steps": []
+      },
+      {
+        "id": 145535031522,
+        "name": "full-native / Native family / tsan",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535031522",
+        "failed_steps": []
+      },
+      {
+        "id": 145535031523,
+        "name": "full-native / Native family / native-normal",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535031523",
+        "failed_steps": []
+      },
+      {
+        "id": 145535031532,
+        "name": "full-native / Native family / soliding-normal",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535031532",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977704,
+        "name": "full-godot / windows regression shard 4",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977704",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977707,
+        "name": "full-godot / windows regression shard 1",
+        "conclusion": "failure",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977707",
+        "failed_steps": [
+          "Verify retained runtime and execute every applicable Windows case"
+        ]
+      },
+      {
+        "id": 145535977728,
+        "name": "full-godot / windows regression shard 5",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977728",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977736,
+        "name": "full-godot / windows regression shard 12",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977736",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977745,
+        "name": "full-godot / windows regression shard 11",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977745",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977753,
+        "name": "full-godot / windows regression shard 13",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977753",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977754,
+        "name": "full-godot / windows regression shard 17",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977754",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977756,
+        "name": "full-godot / windows regression shard 6",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977756",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977760,
+        "name": "full-godot / windows regression shard 3",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977760",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977764,
+        "name": "full-godot / windows regression shard 9",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977764",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977771,
+        "name": "full-godot / windows regression shard 8",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977771",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977774,
+        "name": "full-godot / windows regression shard 15",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977774",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977778,
+        "name": "full-godot / windows regression shard 14",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977778",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977789,
+        "name": "full-godot / windows regression shard 2",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977789",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977812,
+        "name": "full-godot / windows regression shard 16",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977812",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977851,
+        "name": "full-godot / windows regression shard 7",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977851",
+        "failed_steps": []
+      },
+      {
+        "id": 145535977864,
+        "name": "full-godot / windows regression shard 0",
+        "conclusion": "failure",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977864",
+        "failed_steps": [
+          "Verify retained runtime and execute every applicable Windows case"
+        ]
+      },
+      {
+        "id": 145535977879,
+        "name": "full-godot / windows regression shard 10",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535977879",
+        "failed_steps": []
+      },
+      {
+        "id": 145535978820,
+        "name": "full-godot / windows regression shard 18",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535978820",
+        "failed_steps": []
+      },
+      {
+        "id": 145535978843,
+        "name": "full-godot / windows regression shard 19",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535978843",
+        "failed_steps": []
+      },
+      {
+        "id": 145535978905,
+        "name": "full-godot / windows regression shard 20",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535978905",
+        "failed_steps": []
+      },
+      {
+        "id": 145535978907,
+        "name": "full-godot / windows regression shard 24",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535978907",
+        "failed_steps": []
+      },
+      {
+        "id": 145535978925,
+        "name": "full-godot / windows regression shard 22",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535978925",
+        "failed_steps": []
+      },
+      {
+        "id": 145535978949,
+        "name": "full-godot / windows regression shard 25",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535978949",
+        "failed_steps": []
+      },
+      {
+        "id": 145535978958,
+        "name": "full-godot / windows regression shard 21",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535978958",
+        "failed_steps": []
+      },
+      {
+        "id": 145535979004,
+        "name": "full-godot / windows regression shard 23",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535979004",
+        "failed_steps": []
+      },
+      {
+        "id": 145535979069,
+        "name": "full-godot / windows regression shard 26",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535979069",
+        "failed_steps": []
+      },
+      {
+        "id": 145535979080,
+        "name": "full-godot / windows regression shard 27",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535979080",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980094,
+        "name": "full-godot / windows regression shard 33",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980094",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980099,
+        "name": "full-godot / windows regression shard 28",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980099",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980121,
+        "name": "full-godot / windows regression shard 35",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980121",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980135,
+        "name": "full-godot / windows regression shard 32",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980135",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980146,
+        "name": "full-godot / windows regression shard 34",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980146",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980147,
+        "name": "full-godot / windows regression shard 31",
+        "conclusion": "failure",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980147",
+        "failed_steps": [
+          "Verify retained runtime and execute every applicable Windows case"
+        ]
+      },
+      {
+        "id": 145535980164,
+        "name": "full-godot / windows regression shard 30",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980164",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980204,
+        "name": "full-godot / windows regression shard 29",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980204",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980248,
+        "name": "full-godot / windows regression shard 36",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980248",
+        "failed_steps": []
+      },
+      {
+        "id": 145535980514,
+        "name": "full-godot / windows regression shard 37",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535980514",
+        "failed_steps": []
+      },
+      {
+        "id": 145535981340,
+        "name": "full-godot / windows regression shard 39",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535981340",
+        "failed_steps": []
+      },
+      {
+        "id": 145535981363,
+        "name": "full-godot / windows regression shard 40",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535981363",
+        "failed_steps": []
+      },
+      {
+        "id": 145535981390,
+        "name": "full-godot / windows regression shard 38",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145535981390",
+        "failed_steps": []
+      },
+      {
+        "id": 145536372786,
+        "name": "full-godot / art workbench graphical smoke",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536372786",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373376,
+        "name": "full-godot / linux regression shard 9",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373376",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373379,
+        "name": "full-godot / linux regression shard 5",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373379",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373391,
+        "name": "full-godot / linux regression shard 10",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373391",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373392,
+        "name": "full-godot / linux regression shard 16",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373392",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373400,
+        "name": "full-godot / linux regression shard 8",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373400",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373404,
+        "name": "full-godot / linux regression shard 7",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373404",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373419,
+        "name": "full-godot / linux regression shard 2",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373419",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373421,
+        "name": "full-godot / linux regression shard 4",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373421",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373425,
+        "name": "full-godot / linux regression shard 13",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373425",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373429,
+        "name": "full-godot / linux regression shard 11",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373429",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373437,
+        "name": "full-godot / linux regression shard 1",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373437",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373439,
+        "name": "full-godot / linux regression shard 0",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373439",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373440,
+        "name": "full-godot / linux regression shard 6",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373440",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373450,
+        "name": "full-godot / linux regression shard 14",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373450",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373482,
+        "name": "full-godot / linux regression shard 17",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373482",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373488,
+        "name": "full-godot / linux regression shard 12",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373488",
+        "failed_steps": []
+      },
+      {
+        "id": 145536373504,
+        "name": "full-godot / linux regression shard 3",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536373504",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374155,
+        "name": "full-godot / linux regression shard 15",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374155",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374542,
+        "name": "full-godot / linux regression shard 19",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374542",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374543,
+        "name": "full-godot / linux regression shard 20",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374543",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374557,
+        "name": "full-godot / linux regression shard 21",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374557",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374568,
+        "name": "full-godot / linux regression shard 22",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374568",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374587,
+        "name": "full-godot / linux regression shard 18",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374587",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374607,
+        "name": "full-godot / linux regression shard 23",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374607",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374694,
+        "name": "full-godot / linux regression shard 24",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374694",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374729,
+        "name": "full-godot / linux regression shard 25",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374729",
+        "failed_steps": []
+      },
+      {
+        "id": 145536374850,
+        "name": "full-godot / linux regression shard 26",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536374850",
+        "failed_steps": []
+      },
+      {
+        "id": 145536375650,
+        "name": "full-godot / linux regression shard 28",
+        "conclusion": "failure",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375650",
+        "failed_steps": [
+          "Run isolated regression shard with actual rendered-pixel tests"
+        ]
+      },
+      {
+        "id": 145536375679,
+        "name": "full-godot / linux regression shard 30",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375679",
+        "failed_steps": []
+      },
+      {
+        "id": 145536375697,
+        "name": "full-godot / linux regression shard 27",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375697",
+        "failed_steps": []
+      },
+      {
+        "id": 145536375698,
+        "name": "full-godot / linux regression shard 32",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375698",
+        "failed_steps": []
+      },
+      {
+        "id": 145536375726,
+        "name": "full-godot / linux regression shard 31",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375726",
+        "failed_steps": []
+      },
+      {
+        "id": 145536375730,
+        "name": "full-godot / linux regression shard 29",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375730",
+        "failed_steps": []
+      },
+      {
+        "id": 145536375867,
+        "name": "full-godot / linux regression shard 33",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375867",
+        "failed_steps": []
+      },
+      {
+        "id": 145536375874,
+        "name": "full-godot / linux regression shard 34",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536375874",
+        "failed_steps": []
+      },
+      {
+        "id": 145536376032,
+        "name": "full-godot / linux regression shard 35",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536376032",
+        "failed_steps": []
+      },
+      {
+        "id": 145536376878,
+        "name": "full-godot / linux regression shard 36",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536376878",
+        "failed_steps": []
+      },
+      {
+        "id": 145536376941,
+        "name": "full-godot / linux regression shard 37",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536376941",
+        "failed_steps": []
+      },
+      {
+        "id": 145536376978,
+        "name": "full-godot / linux regression shard 38",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536376978",
+        "failed_steps": []
+      },
+      {
+        "id": 145536377033,
+        "name": "full-godot / linux regression shard 39",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536377033",
+        "failed_steps": []
+      },
+      {
+        "id": 145536377075,
+        "name": "full-godot / linux regression shard 40",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536377075",
+        "failed_steps": []
+      },
+      {
+        "id": 145536377458,
+        "name": "full-godot / linux regression shard 41",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536377458",
+        "failed_steps": []
+      },
+      {
+        "id": 145536377459,
+        "name": "full-godot / linux regression shard 42",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145536377459",
+        "failed_steps": []
+      },
+      {
+        "id": 145543409551,
+        "name": "full-native / native",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145543409551",
+        "failed_steps": []
+      },
+      {
+        "id": 145547715300,
+        "name": "full-godot / linux x86_64",
+        "conclusion": "failure",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145547715300",
+        "failed_steps": [
+          "Resolve exact producer and complete shard custody",
+          "Independently prove complete source and runtime matched Linux coverage"
+        ]
+      },
+      {
+        "id": 145549894631,
+        "name": "full-godot / retained execution and physical timing history",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145549894631",
+        "failed_steps": []
+      },
+      {
+        "id": 145549894635,
+        "name": "full-godot / windows sharded execution coverage",
+        "conclusion": "failure",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47475732988/job/145549894635",
+        "failed_steps": [
+          "Resolve exact producer and complete shard custody",
+          "Independently verify complete, unique Windows case execution"
+        ]
+      }
+    ]
+  },
+  "f4": {
+    "source_commit": "cd72696cf560958e88d12083ad8349548fe56699",
+    "source_tree": "62d79e18e5bab7fe364ad9f68506b6403e5747ec",
+    "run_id": 47585410409,
+    "jobs": [
+      {
+        "id": 145879165936,
+        "name": "windows x86_64",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47585410409/job/145879165936"
+      },
+      {
+        "id": 145880534683,
+        "name": "F4 same-host palette and displayed/headless diagnostic",
+        "conclusion": "failure",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47585410409/job/145880534683"
+      },
+      {
+        "id": 145880534714,
+        "name": "focused original Windows Architecture",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47585410409/job/145880534714"
+      },
+      {
+        "id": 145883757776,
+        "name": "conditional Windows Architecture observation (separate hosted runner)",
+        "conclusion": "skipped",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47585410409/job/145883757776"
+      }
+    ],
+    "architecture": {
+      "artifact_id": 15961195244,
+      "archive_sha256": "9b9ffb841128403dd829a4027627196b33212a8b57d189e2f388beff32789930",
+      "crc_verified": true,
+      "receipt_sha256": "d431eec3aa0582413eeffd870a46f18a48a98e01e33267c9ad78f0538eb8f0e7",
+      "all_original_log_hashes_match": true,
+      "source_drift": [],
+      "original_cases": 4,
+      "passed_cases": 4,
+      "import_passed": true,
+      "assertions": {
+        "native": 446,
+        "render": 40,
+        "gameplay": 126,
+        "reopen": 66
+      },
+      "all_cases_natural_completion": true,
+      "routes": [
+        {
+          "id": "orbital-fabrication",
+          "actor_ticks": 1115,
+          "native_ticks": 1115,
+          "waypoints": 1,
+          "persistent_contacts": 12
+        },
+        {
+          "id": "terraced-arcology",
+          "actor_ticks": 1041,
+          "native_ticks": 1041,
+          "waypoints": 1,
+          "persistent_contacts": 12
+        },
+        {
+          "id": "monumental-viaduct",
+          "actor_ticks": 1057,
+          "native_ticks": 1058,
+          "waypoints": 1,
+          "persistent_contacts": 12
+        },
+        {
+          "id": "biomechanical-vault",
+          "actor_ticks": 1131,
+          "native_ticks": 1132,
+          "waypoints": 1,
+          "persistent_contacts": 12
+        }
+      ],
+      "qualification_scope": "One hosted Windows execution; not independent repetition robustness"
+    },
+    "diagnostic": {
+      "artifact_id": 15961995078,
+      "archive_sha256": "9353a6804962744d0dac542608f963ded77d341d43f880a2a96f46e38e3eeeb7",
+      "crc_verified": true,
+      "receipt_sha256": "2ec7dd092dfda7a0fba1f0f66b8dfbfa96690aba47e3a302894a2808c3388138",
+      "palette": {
+        "status": "failed",
+        "cause": "Conditional Array literal assigned to Array[String] at run line93",
+        "observed_error": "Trying to assign an array of type \"Array\" to a variable of type \"Array[String]\".",
+        "timeout_seconds": 1200.001
+      },
+      "displayed": {
+        "active_samples": 15,
+        "median_process_ms": 321.775,
+        "max_process_ms": 331.673,
+        "median_main_callback_us": 818,
+        "median_material_consumption_us": 260,
+        "median_shader_parameter_us": 77,
+        "median_native_sample_mean_us": 607.903225806452,
+        "median_physics_callback_ms": 4.194,
+        "actor_ticks": 1108,
+        "native_ticks": 1109,
+        "waypoints": 1,
+        "persistent_contacts": 12
+      },
+      "headless": {
+        "active_samples": 1,
+        "process_ms": 1.916,
+        "actor_ticks": 1092,
+        "native_ticks": 1092,
+        "waypoints": 1,
+        "persistent_contacts": 12
+      },
+      "scope": "Both diagnostic route arms executed sequentially in one hosted Windows job. One headless active sample cannot establish a steady-state distribution. Displayed process duration is not GPU-only time. No owner-machine FPS claim."
+    }
+  },
+  "runtime_donor_957": {
+    "source_commit": "0de918858a2fd60457cdf4683028f04cd83c08df",
+    "source_tree": "71dc082c0600b6a9955f78d28967f1710bd96ea2",
+    "run_id": 47573095020,
+    "jobs": [
+      {
+        "id": 145840189610,
+        "name": "native-build (linux)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145840189939,
+        "name": "native-build (windows)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145842285592,
+        "name": "windows",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145842285675,
+        "name": "linux",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145847697445,
+        "name": "windows-evaluator",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145849504231,
+        "name": "windows-independent-registry",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145849504238,
+        "name": "windows-independent-archive-review",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "scope": "Later API observation confirms all7 source-specific jobs succeeded. Old source results remain old source results. Separate apparatus rehearsal's short90s startup failure is not erased.",
+    "strict_evaluator_artifact": {
+      "id": 15955683618,
+      "api_digest": "sha256:86ce4f91d5e97d8d3ae8cef1c7ec9587aa6ca91f2771526a14cebda805393a89",
+      "independently_downloaded_in_this_mission": false
+    },
+    "independent_registry_artifact": 15956458842,
+    "independent_archive_review_artifact": 15956154582
+  },
+  "new_source_gates": {
+    "graphics": "pending",
+    "original_population": "pending",
+    "portable_delivery": "pending",
+    "owner_physical_acceptance": false,
+    "production_runtime_publication": false
+  }
+}

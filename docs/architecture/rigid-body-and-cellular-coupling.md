@@ -13,8 +13,12 @@ last-reviewed: 2026-10-22
 
 ## When a crate moves through sand, are its pixels erased and restored?
 
-**Current:** native World owns cellular materials; Rapier2D owns independent
-rigid bodies. Bodies are never erased from/restored into the material array.
+**Current ordinary Workbench route:** native World owns cellular materials;
+Rapier2D owns independent rigid bodies. Those bodies are never erased
+from/restored into the material array. The explicit Draft/HOLD
+[ObjectShard consumer route](mechanical-consumers.md) separately transfers
+coherent native inventory through acknowledged admission and reabsorption;
+it does not reinterpret ordinary Workbench bodies as cellular material.
 `CyberNativeCellWorld` projects copied rectangles into a separate transient
 body-ID field. Sand, liquids, Smoke, painting and the sampled character read
 that endpoint field as occupied. The retained three 8×14 reference bodies are drawn through

@@ -1,0 +1,12 @@
+*.zip -text -diff
+*.gz -text -diff
+*.json -text
+
+*.part-* -text -diff
+*.parts.json -text
+
+*.part-* -text -diff
+*.parts.json -text
+
+*.part-* -text -diff
+*.parts.json -text

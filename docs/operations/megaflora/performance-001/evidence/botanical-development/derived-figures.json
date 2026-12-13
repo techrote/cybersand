@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "botanical-work-census.png": {
+      "bytes": 90505,
+      "sha256": "8b89d86086b407f06bb58b97e02ff9f995bee6fcf26f526f8be200c862a598c5"
+    },
+    "botanical-work-census.svg": {
+      "bytes": 67481,
+      "sha256": "c6d33f927e996ecb941fd9bc9792efcca6779cd67b1fb7f63764160d4fcde093"
+    },
+    "final-direct-active.png": {
+      "bytes": 124738,
+      "sha256": "963c5a7ff7a70c9d1dfc08c7ebbc8ec19f3636b19506bbbe276f915cbc077d36"
+    },
+    "final-direct-active.svg": {
+      "bytes": 82084,
+      "sha256": "9c801e649c85ad1aea13b6905c2b84f080f4ac72264b94c5b107d9f3d5bd2133"
+    },
+    "final-direct-rest-tails.png": {
+      "bytes": 191399,
+      "sha256": "c02e90f744d4cc67b2d73fc209b2e2a10ff03eb46964cf0335088da53f03303a"
+    },
+    "final-direct-rest-tails.svg": {
+      "bytes": 153081,
+      "sha256": "af6eb1deb89dfaa214ffb11725ac3423a7f8a0dabf28e8f6ff33c15c3adabc0d"
+    },
+    "incremental-active.png": {
+      "bytes": 105276,
+      "sha256": "0a7a07b21cae5811271af7b0e0079bc7721b582b0f16e4d09c0ad16561d179a0"
+    },
+    "incremental-active.svg": {
+      "bytes": 67055,
+      "sha256": "a83547b5a13e6dadcc8077672dc27ebfb854b4bdab8869da5271c38b14e954ca"
+    },
+    "render_figures.py": {
+      "bytes": 8731,
+      "sha256": "d15e5b2075d4f60d21e2bf0c30fbc53ed6e4ef31b53bfdc8365dee67572dad4e"
+    }
+  },
+  "schema": "cybersand.megaflora-performance.development-figures.v1",
+  "scope": "Derived figures only; raw campaign evidence is separately immutable"
+}

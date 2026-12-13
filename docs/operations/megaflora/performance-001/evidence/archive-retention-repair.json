@@ -1,0 +1,444 @@
+{
+  "schema": "cybersand.megaflora-performance.evidence-retention-repair.v1",
+  "finding": "Root and B found original verified evidence omitted by repository ignore rules for ZIP, TAR.GZ and LOG; local presence alone was not Git retention.",
+  "scope": "Exactly the intentional evidence payloads listed; original bytes unchanged.",
+  "files": [
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/frontier-independent/raw-evidence.zip",
+      "bytes": 7225752,
+      "sha256": "ef9c5e260e158f8d15f5a88997c8f7d82f7565772a7606cbef9f50dbe135b97e",
+      "git_blob_oid": "f88103b854498b8f5d13b7ce896a52c5c09097d5",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589815382.zip",
+      "bytes": 1203205,
+      "sha256": "d9c38e5c47f5fcf8377b1e17807e792f574a29268a578002d17baf5d6c4a5d10",
+      "git_blob_oid": "a95a0d6056da357dd98ecab968938520abd42b2f",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/control-native-source.tar.gz",
+      "bytes": 1519825,
+      "sha256": "e65d646fa28f808f0acc4be2babe5aa25a5ad3fc7b67f2b1d67b71543c76e0bf",
+      "git_blob_oid": "e6cf233e7f0a8ae716fd37cc2f4ea1be19e4a7ee",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/candidate-native-source.tar.gz",
+      "bytes": 1545201,
+      "sha256": "ebb7dd341194bfc617aa5f8b9bbc3b1216cc9617cb9aca619fe182772cad8523",
+      "git_blob_oid": "03320d932317dc7fada626ccfa0dd68082e47b62",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589396940.zip",
+      "bytes": 27310754,
+      "sha256": "13bb768547d368e3bf5111ef741b3948a03b8ff27d52c7884870f20b2409c395",
+      "git_blob_oid": "009587ee71ad4747356a7e2e1ec63bdee61e4301",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15590146492.zip",
+      "bytes": 1069926,
+      "sha256": "01859849ed5892dc40ea2fd8132e9b5d01b27218b3421594f003b75a418a55e2",
+      "git_blob_oid": "32bdf495d18b8bfb7c5af972329e01cc29d9199f",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589401641.zip",
+      "bytes": 3718885,
+      "sha256": "d681fe638a00ef4cff1e02ec6c92a9c6c1d89ce94608cd3cfc3c2d34c9ec09bb",
+      "git_blob_oid": "2b7478030e2ac1a5fdebb59fe10ea0d02c982194",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588829207.zip",
+      "bytes": 9985261,
+      "sha256": "48334c90d2586fb540efb5a8d20ecc81d2b2dcf6749404ced774ea5786209122",
+      "git_blob_oid": "eef4a61b027619eeb4a9792ab3b9fec1283fd49c",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15589747302.zip",
+      "bytes": 4775733,
+      "sha256": "d4140e0f0b6e06b92fe481a5508b585f124b0dca6dfa6792bfa3a596b6efaaa5",
+      "git_blob_oid": "f2f48f45da2187ae65efde72be368b298ca27406",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588942797.zip",
+      "bytes": 7940007,
+      "sha256": "a5c1257e7c0291f1ebc4d445e894226c104ea7fafed314db4bc8217abd37090e",
+      "git_blob_oid": "ebcb925b79ca9843a60f0b53e84b4d5252ad5fd4",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588231840.zip",
+      "bytes": 852,
+      "sha256": "8f281657937e20e56e518094f523f5b0cd6c9cf855f018d16f88aa67661c1ab3",
+      "git_blob_oid": "67e366ddc5a90a6cd2775049ce4168eb0759787a",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-frontier-hosted359/artifact-15588594303.zip",
+      "bytes": 274913,
+      "sha256": "8e634294e88889ffb96ac91eaf80e23fceb01ca2e4c296f7a449497277a68319",
+      "git_blob_oid": "c0be8ba9428fe6a8b5c7cf561b77827b89043a16",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/kelp-candidate.log",
+      "bytes": 393,
+      "sha256": "45ffe9fc483f7850e11891389c2aa104963e6fa00e16137a3a41b21196b0d4bb",
+      "git_blob_oid": "b8dbfe06874a98d2fc041d43e1aa7e77789bb8cf",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/surface-hanging-control.log",
+      "bytes": 471,
+      "sha256": "bc344e8ffe23bec972e032aec6d8d3c112e709ed3a1ea60af54b3743f405d53c",
+      "git_blob_oid": "3025d7c75e1c3f1814c7356dd1d71a2c83475361",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/recovery-control.log",
+      "bytes": 336,
+      "sha256": "b3ab33e13370747ec3f46ae1eaa9c9382bc0a25a28ac39ff296fed335efc50a6",
+      "git_blob_oid": "2744f0292e878d33c5e3123f299ba4f58befa551",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/control-native-source.tar.gz",
+      "bytes": 483134,
+      "sha256": "2818dd8157437b75c55714da66f4bfa45a5bdf55fb6a08369e3aca1e59a93013",
+      "git_blob_oid": "c9c2f511b233f06180f31b113869308955ca2683",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/candidate-native-source.tar.gz",
+      "bytes": 490673,
+      "sha256": "66016d26f7dd6db004c4fb733be31bad83892c9362587875e17c53a44dd4071d",
+      "git_blob_oid": "96762fcb157d8a204ad8ca9f85dbd9f8273f5747",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/wet-candidate.log",
+      "bytes": 567,
+      "sha256": "ad7b592b05a0d7fb31a42a6b2b98685c14faf0d5cf25be5c5259e9d25932ce0f",
+      "git_blob_oid": "4b1b3969e86d22e5350c1faff91863d598487202",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/kelp-control.log",
+      "bytes": 393,
+      "sha256": "45ffe9fc483f7850e11891389c2aa104963e6fa00e16137a3a41b21196b0d4bb",
+      "git_blob_oid": "b8dbfe06874a98d2fc041d43e1aa7e77789bb8cf",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/wet-control.log",
+      "bytes": 567,
+      "sha256": "ad7b592b05a0d7fb31a42a6b2b98685c14faf0d5cf25be5c5259e9d25932ce0f",
+      "git_blob_oid": "4b1b3969e86d22e5350c1faff91863d598487202",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/surface-hanging-candidate.log",
+      "bytes": 471,
+      "sha256": "bc344e8ffe23bec972e032aec6d8d3c112e709ed3a1ea60af54b3743f405d53c",
+      "git_blob_oid": "3025d7c75e1c3f1814c7356dd1d71a2c83475361",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/recovery-candidate.log",
+      "bytes": 336,
+      "sha256": "b3ab33e13370747ec3f46ae1eaa9c9382bc0a25a28ac39ff296fed335efc50a6",
+      "git_blob_oid": "2744f0292e878d33c5e3123f299ba4f58befa551",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/candidate/link.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/candidate/settled_world_discovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/candidate/scheduler_geometry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/candidate/material_rules.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/candidate/world.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/control/link.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/control/settled_world_discovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/control/scheduler_geometry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/control/material_rules.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/build/control/world.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/original-full-costs/original.zip",
+      "bytes": 14647155,
+      "sha256": "b3b0ef3205977d3a7ac58d9a0ce55279cf62a407eaaf23f9c4c3bfc158a51d7d",
+      "git_blob_oid": "e36bdc3c0be6453daeac07519770bf3090882b69",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w1-1-candidate.log",
+      "bytes": 2164,
+      "sha256": "20016e324a08d0cd11bc515fc2d41a686a4f0f3983ef9b6f34bcf3f4a510a505",
+      "git_blob_oid": "1ba9b20d3ffc27432435d3c10ba53e00d894de85",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w4-0-control.log",
+      "bytes": 2162,
+      "sha256": "69332af1107f61ae851fa506ff90aefcf5c04c3beddf58bad9615dcbbc0ad030",
+      "git_blob_oid": "7b7a022c96f1525086d51a1cdde8625d5470e41d",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w6-3-control.log",
+      "bytes": 2164,
+      "sha256": "7c6e8a591505fc3376beec485bf3a23c816824c6b450913333733ca0a7b1cd58",
+      "git_blob_oid": "8ff4f60432d02721ec8bc292d34f9ce41b9801c0",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w4-3-control.log",
+      "bytes": 2161,
+      "sha256": "a86a3fbf97a28d4aa58c23b3d31036c9276ac2b69b333e3b687b2513f645ea93",
+      "git_blob_oid": "aaf1057bede989e847b06fae3db77130773026ec",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w1-0-control.log",
+      "bytes": 2163,
+      "sha256": "1969bfd40bb14061247ecc41d73d63c94bb72e03738d957df514c966cb6c9244",
+      "git_blob_oid": "ad9ac504a3591c75fb412885d2253e708cd1970c",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w1-3-control.log",
+      "bytes": 2166,
+      "sha256": "ceb0760c169a06d03a4b5e3c279d0b86f2f784f134b2dc055a92561ce9d918eb",
+      "git_blob_oid": "3cad2f045933423e4fbcfa2fdb79a16da8235fb9",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w4-2-candidate.log",
+      "bytes": 2162,
+      "sha256": "b71a68c80f79584f9ed76338d7ed8edf91d9aa2cffbebd4556b2ff3531ecc582",
+      "git_blob_oid": "91067f1f2ba3e556b4e6f707ef26fdc6c761bfb1",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w1-2-candidate.log",
+      "bytes": 2164,
+      "sha256": "2f0a0e2393fa1593096e86f2c98fa728bb553a7dc9061f981d8c1280b3a096ad",
+      "git_blob_oid": "bb83e96d7af046a6aae26df528b887e55bbca143",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w2-2-candidate.log",
+      "bytes": 2163,
+      "sha256": "272c5c05b09a3a432152150a9783242b59dc0eb004ebeda658a1b3a10df57354",
+      "git_blob_oid": "1660cd38cfc9b0c986ac70a7a46466f297f04552",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w6-0-control.log",
+      "bytes": 2164,
+      "sha256": "48b185e9db6f7af1a4c01998786125c99ed30f56a5847b5828ca2cc7f9008a69",
+      "git_blob_oid": "f6f779f0dcfc8decb06f9614678d062287ee92b7",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w2-1-candidate.log",
+      "bytes": 2164,
+      "sha256": "d629742cb2e00648b368f7e17af6ac4480c53bbf6f5f77a2e1832e9de0a820ba",
+      "git_blob_oid": "064d9ecdaa9ac3eb6177a6434011119ea3015cd2",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w2-0-control.log",
+      "bytes": 2164,
+      "sha256": "93e7057d3155dc5f550f21943581545bfce06ce24619817006515f0addf08f81",
+      "git_blob_oid": "0b55f6df9528b8f0adbe98eb6f0a591789bf9af8",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w6-2-candidate.log",
+      "bytes": 2157,
+      "sha256": "83fb69ebe8e0eea6375d656c6c216523954070f9c5f2a206c797ad1748c57111",
+      "git_blob_oid": "5ae8627c2d01f1c6d983df0b29b14d224f468cda",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w4-1-candidate.log",
+      "bytes": 2160,
+      "sha256": "b0b5eb6890cf6ffa6210e46783f9437f44c0df3144e49e8472d69a87e89066b7",
+      "git_blob_oid": "ce925be549e9ef5965491fa62842adb0d56b6354",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w2-3-control.log",
+      "bytes": 2164,
+      "sha256": "5130442eddddd709bb78eb77f2e7b1752ec4e7ba22d3779cbc3f3eab79b4f9e8",
+      "git_blob_oid": "6d2516187482f237ed18fd772a817b64a6caa590",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/botanical-forest-2048x1024-w6-1-candidate.log",
+      "bytes": 2159,
+      "sha256": "e0407be98c9120ddd8b7aaf0c1f3d163801e1fcc8cc16215459f1b61b32cee83",
+      "git_blob_oid": "efed1767a63427f009ae3b1b7ee524986d48b941",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/candidate/link.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/candidate/settled_world_discovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/candidate/scheduler_geometry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/candidate/material_rules.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/candidate/world.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/control/link.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/control/settled_world_discovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/control/scheduler_geometry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/control/material_rules.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/independent-second/matched-forest2048/build/control/world.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/linux-application-hosted85/presentation/material-presentation.log",
+      "bytes": 2531,
+      "sha256": "baeae33480bfec74d4d43f5ee5e6f1c7a2932ac9f8a0c603738ef20c85c16c80",
+      "git_blob_oid": "d32313d7aca2efcd04f7d1dabd31689f0e0f41ba",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/linux-application-hosted85/botanical/app.log",
+      "bytes": 161872,
+      "sha256": "24d638e85bfdfad6288e4fb8a69e7ac4454fe610f723cce195ffb24cfc9f026d",
+      "git_blob_oid": "706fdc59f3233cd01fc7ae03c6074c63d786cecd",
+      "indexed_bytes_equal_to_original": true
+    },
+    {
+      "path": "docs/operations/megaflora/performance-001/evidence/linux-application-hosted85/botanical/import.log",
+      "bytes": 1165,
+      "sha256": "d64b8bd889158289d89c05759cea5df8218e69d87797ed7cb0883be2fe4a3b51",
+      "git_blob_oid": "39c4cc755613ddea9ce3bb51a266466971a810a7",
+      "indexed_bytes_equal_to_original": true
+    }
+  ],
+  "bytes": 82394979,
+  "files_checked": 62,
+  "verification": "Every staged Git blob reread with git cat-file and compared byte for byte against the original local evidence before this repair commit."
+}

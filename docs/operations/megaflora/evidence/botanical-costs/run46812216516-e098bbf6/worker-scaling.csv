@@ -1,0 +1,10 @@
+case,workers,present,comparison_complete,window_complete,complete_content_equal,observed_workers,active_tps,active_speedup_over_w1
+botanical-forest-2048x1024,1,True,True,True,True,1,61.26407278414024,1.0
+botanical-forest-2048x1024,2,True,True,True,True,2,114.49516523562033,1.868879426920182
+botanical-forest-2048x1024,4,True,True,True,True,4,128.41126135064803,2.0960288063625203
+botanical-forest-8192x1024,1,True,False,False,False,1,11.216650598683824,
+botanical-forest-8192x1024,2,True,False,True,False,2,39.27080306185344,
+botanical-forest-8192x1024,4,True,False,True,False,4,47.591154836223055,
+botanical-fungal-8192x1024,1,True,True,True,True,1,68.42648816529564,1.0
+botanical-fungal-8192x1024,2,True,True,True,True,2,131.77079672858855,1.9257278907880546
+botanical-fungal-8192x1024,4,True,True,True,True,4,146.8268691853414,2.145760700602616

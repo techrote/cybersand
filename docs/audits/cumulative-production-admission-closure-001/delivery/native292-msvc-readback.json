@@ -1,0 +1,101 @@
+{
+  "source": "efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3",
+  "run": 47303881589,
+  "attempt": 1,
+  "job": 144941896688,
+  "artifact": 15825896154,
+  "status": "PASS",
+  "scope": "Original17 Windows MSVC signed-copy/C ABI fixtures; not complete native/application qualification",
+  "binary_sha256": "ab654e892d7476f86cafd88a28a3823581434221ad130da42cdb7093157754a1",
+  "world_blob": "cdb32518f9d8c45fada79d224a757c159f6fc564",
+  "compiler_lines": [
+    "** Copyright (c) 2025 Microsoft Corporation"
+  ],
+  "cases": [
+    {
+      "case": "cabi-max1",
+      "marker": "COPY_EXTREME_PASS case=cabi-max1",
+      "log_sha256": "6cdd89eaf1639a77a45b35cd4b9210a097142b9f440bd15b0aa77f8a64420f25"
+    },
+    {
+      "case": "cabi-max2",
+      "marker": "COPY_EXTREME_PASS case=cabi-max2",
+      "log_sha256": "78c30ea7c8f28e1db6fc0bf4898bb8a7a2c409149991bb910d2762e274d65919"
+    },
+    {
+      "case": "cabi-ymax1",
+      "marker": "COPY_EXTREME_PASS case=cabi-ymax1",
+      "log_sha256": "5d509ed5bf157e13d5d3dd6fffafa99dbc6c702bbc1bc3a1cbf623bbfde4c42e"
+    },
+    {
+      "case": "cabi-ymax2",
+      "marker": "COPY_EXTREME_PASS case=cabi-ymax2",
+      "log_sha256": "94e6c9fca9f0bb65a598583bd39fb00d2170ade05c6d73e258c663778aba8797"
+    },
+    {
+      "case": "material-max1",
+      "marker": "COPY_EXTREME_PASS case=material-max1",
+      "log_sha256": "1eebd45023a8677d98f5dc2989915eefa241ad5d11c9087443b6ce860d2b2606"
+    },
+    {
+      "case": "material-max2",
+      "marker": "COPY_EXTREME_PASS case=material-max2",
+      "log_sha256": "b7a9b281c7173b5119f3fe7094c41a7542308139c0bc3f0efb8523e22ec06f25"
+    },
+    {
+      "case": "material-ymax1",
+      "marker": "COPY_EXTREME_PASS case=material-ymax1",
+      "log_sha256": "8ba90f9bc64d7d53b23c73fafcc0f25c8e578e4c70e0724b6e02f5730cbb6ef4"
+    },
+    {
+      "case": "material-ymax2",
+      "marker": "COPY_EXTREME_PASS case=material-ymax2",
+      "log_sha256": "6c21c3dda53425de305c4826a5eca08a5d81cd2685a134631876983591fc580b"
+    },
+    {
+      "case": "min2",
+      "marker": "COPY_EXTREME_PASS case=min2",
+      "log_sha256": "ee5b61c4ea00d0bdefcf5b233665202bbee673d62f7417299d16dc919c261c8b"
+    },
+    {
+      "case": "negative-extent",
+      "marker": "COPY_EXTREME_PASS case=negative-extent",
+      "log_sha256": "599f506ab62a855330223464e021865ed6107dd0cd2e33bea1911894aecf6a32"
+    },
+    {
+      "case": "pad-and-projection",
+      "marker": "COPY_EXTREME_PASS case=pad-and-projection",
+      "log_sha256": "6c7a984c2dfb52ea6149a224396226a62adb19d25e06854688cc4ae9d6d2dae9"
+    },
+    {
+      "case": "render-control",
+      "marker": "COPY_EXTREME_PASS case=render-control",
+      "log_sha256": "ff1ce0a2f6c03162e4438496bfd87b5673f51b4a92eb2851105e23b9b8f251bc"
+    },
+    {
+      "case": "rgba-max1",
+      "marker": "COPY_EXTREME_PASS case=rgba-max1",
+      "log_sha256": "f6d5cad0cb822775fd90a8cacda98fa715a21859b0885739a8b74891f352f47e"
+    },
+    {
+      "case": "rgba-max2",
+      "marker": "COPY_EXTREME_PASS case=rgba-max2",
+      "log_sha256": "33164bbcd4c85e2e2f5eab88807de57ca788d7ba951886bd9009b16f6437d434"
+    },
+    {
+      "case": "rgba-ymax1",
+      "marker": "COPY_EXTREME_PASS case=rgba-ymax1",
+      "log_sha256": "4355e7769734d88827b9ec7e3d99a514df6fc5e9d15286a83422087ace9e6c7a"
+    },
+    {
+      "case": "rgba-ymax2",
+      "marker": "COPY_EXTREME_PASS case=rgba-ymax2",
+      "log_sha256": "512c69aec25db35f0ac26d66f67593ed908288eab5c7f06ed9532517cd3aaff9"
+    },
+    {
+      "case": "zero",
+      "marker": "COPY_EXTREME_PASS case=zero",
+      "log_sha256": "2c4d27c9204efb15a4df1c2d8c4a1e53ac482a3c7c78f3257cf4a73709fd87e7"
+    }
+  ]
+}

@@ -219,6 +219,69 @@ WorldConfig make_config(const Args& a, int w, int h) {
     cfg.pressure_gas_compartment_capacity = static_cast<std::uint16_t>(a.num("c2048", 0) != 0 ? 2048 : 1024);
     const auto variant = a.get("variant", "2");
     if (variant == "wave") cfg.wave_flow.enabled = true;  // contextual bulk-law reference
+    // Mirrors accepted gameplay and #922's Fast Lip reference; balanced is exploratory.
+    if (variant == "wavegame" || variant == "wavefast" || variant == "wavebalanced" ||
+        variant == "wavebalanced256") {
+        auto& wave = cfg.wave_flow;
+        wave.enabled = true; wave.substeps = 2; wave.gain = 32; wave.deep_gain = 32; wave.floor_gain = 1024;
+        wave.flux_smoothing = 16; wave.coast = 32; wave.empty_pour_shift = 2; wave.damp_shift = 16;
+        wave.calm_damp_shift = 8; wave.calm = 128; wave.stick = 128; wave.sleep_after = 90; wave.body_push_by_mass = 1;
+        wave.spill.enabled = true; wave.spill.sheet_rate = 64; wave.spill.coyote_ticks = 4; wave.spill.full_face = 1;
+        wave.spill.fall = 3; wave.spill.draw = 127; wave.spill.draw_head = 255; wave.spill.deep_draw = 64;
+        wave.spill.launch_budget = 128;
+        if (variant == "wavefast") {
+            wave.coast = 256; wave.substeps = 3; wave.spill.launch_speed = 512; wave.spill.launch_budget = 1024;
+        } else if (variant == "wavebalanced" || variant == "wavebalanced256") {
+            wave.coast = 128; wave.spill.launch_speed = 384;
+            wave.spill.launch_budget = variant == "wavebalanced256" ? 256 : 512;
+        }
+        cfg.inertial_signed_vertical = false;
+        cfg.ballistic_water.enabled = true;
+        cfg.ballistic_water.face_release = false;
+        cfg.ballistic_water.capacity = static_cast<std::uint32_t>(a.num("bcap", wave.spill.launch_budget > 256 ? 32768 : 4096));
+    }
+    if (cfg.wave_flow.enabled) {
+        // w.FIELD=N / ws.FIELD=N override Wave and Wave spill settings (bench sweeps).
+        auto& wave = cfg.wave_flow;
+        if (a.kv.count("w.active_rows")) wave.active_rows = static_cast<std::int32_t>(a.num("w.active_rows", 0));
+        if (a.kv.count("w.gain")) wave.gain = static_cast<std::int32_t>(a.num("w.gain", 0));
+        if (a.kv.count("w.gain_confined")) wave.gain_confined = static_cast<std::int32_t>(a.num("w.gain_confined", 0));
+        if (a.kv.count("w.stiffness")) wave.stiffness = static_cast<std::int32_t>(a.num("w.stiffness", 0));
+        if (a.kv.count("w.damp_shift")) wave.damp_shift = static_cast<std::int32_t>(a.num("w.damp_shift", 0));
+        if (a.kv.count("w.coast")) wave.coast = static_cast<std::int32_t>(a.num("w.coast", 0));
+        if (a.kv.count("w.level_shift")) wave.level_shift = static_cast<std::int32_t>(a.num("w.level_shift", 0));
+        if (a.kv.count("w.sleep_after")) wave.sleep_after = static_cast<std::int32_t>(a.num("w.sleep_after", 0));
+        if (a.kv.count("w.wake_peak")) wave.wake_peak = static_cast<std::int32_t>(a.num("w.wake_peak", 0));
+        if (a.kv.count("w.rest_head")) wave.rest_head = static_cast<std::int32_t>(a.num("w.rest_head", 0));
+        if (a.kv.count("w.stick")) wave.stick = static_cast<std::int32_t>(a.num("w.stick", 0));
+        if (a.kv.count("w.calm")) wave.calm = static_cast<std::int32_t>(a.num("w.calm", 0));
+        if (a.kv.count("w.calm_damp_shift")) wave.calm_damp_shift = static_cast<std::int32_t>(a.num("w.calm_damp_shift", 0));
+        if (a.kv.count("w.maximum_mass")) wave.maximum_mass = static_cast<std::int32_t>(a.num("w.maximum_mass", 0));
+        if (a.kv.count("w.empty_pour_shift")) wave.empty_pour_shift = static_cast<std::int32_t>(a.num("w.empty_pour_shift", 0));
+        if (a.kv.count("w.flow_share_shift")) wave.flow_share_shift = static_cast<std::int32_t>(a.num("w.flow_share_shift", 0));
+        if (a.kv.count("w.adhesion_shift")) wave.adhesion_shift = static_cast<std::int32_t>(a.num("w.adhesion_shift", 0));
+        if (a.kv.count("w.deep_gain")) wave.deep_gain = static_cast<std::int32_t>(a.num("w.deep_gain", 0));
+        if (a.kv.count("w.flux_smoothing")) wave.flux_smoothing = static_cast<std::int32_t>(a.num("w.flux_smoothing", 0));
+        if (a.kv.count("w.floor_gain")) wave.floor_gain = static_cast<std::int32_t>(a.num("w.floor_gain", 0));
+        if (a.kv.count("w.body_push")) wave.body_push = static_cast<std::int32_t>(a.num("w.body_push", 0));
+        if (a.kv.count("w.body_push_by_mass")) wave.body_push_by_mass = static_cast<std::int32_t>(a.num("w.body_push_by_mass", 0));
+        if (a.kv.count("w.substeps")) wave.substeps = static_cast<std::uint8_t>(a.num("w.substeps", 1));
+        if (a.kv.count("ws.fall")) wave.spill.fall = static_cast<std::int32_t>(a.num("ws.fall", 0));
+        if (a.kv.count("ws.share_shift")) wave.spill.share_shift = static_cast<std::int32_t>(a.num("ws.share_shift", 0));
+        if (a.kv.count("ws.draw")) wave.spill.draw = static_cast<std::int32_t>(a.num("ws.draw", 0));
+        if (a.kv.count("ws.deep_draw")) wave.spill.deep_draw = static_cast<std::int32_t>(a.num("ws.deep_draw", 0));
+        if (a.kv.count("ws.draw_head")) wave.spill.draw_head = static_cast<std::int32_t>(a.num("ws.draw_head", 0));
+        if (a.kv.count("ws.stream")) wave.spill.stream = static_cast<std::int32_t>(a.num("ws.stream", 0));
+        if (a.kv.count("ws.launch_min")) wave.spill.launch_min = static_cast<std::int32_t>(a.num("ws.launch_min", 0));
+        if (a.kv.count("ws.launch_budget")) wave.spill.launch_budget = static_cast<std::int32_t>(a.num("ws.launch_budget", 0));
+        if (a.kv.count("ws.launch_speed")) wave.spill.launch_speed = static_cast<std::int32_t>(a.num("ws.launch_speed", 0));
+        if (a.kv.count("ws.stream_share")) wave.spill.stream_share = static_cast<std::int32_t>(a.num("ws.stream_share", 0));
+        if (a.kv.count("ws.catch_falling")) wave.spill.catch_falling = static_cast<std::int32_t>(a.num("ws.catch_falling", 0));
+        if (a.kv.count("ws.stream_draw")) wave.spill.stream_draw = static_cast<std::int32_t>(a.num("ws.stream_draw", 0));
+        if (a.kv.count("ws.sheet_rate")) wave.spill.sheet_rate = static_cast<std::int32_t>(a.num("ws.sheet_rate", 0));
+        if (a.kv.count("ws.coyote_ticks")) wave.spill.coyote_ticks = static_cast<std::int32_t>(a.num("ws.coyote_ticks", 0));
+        if (a.kv.count("ws.full_face")) wave.spill.full_face = static_cast<std::int32_t>(a.num("ws.full_face", 0));
+    }
 #ifndef PF_RENAISSANCE_BASELINE
     if (variant == "bulk") { cfg.wave_flow.enabled = true; cfg.bulk_pressure_pockets = true; }
     if (variant == "b2") {
@@ -229,7 +292,7 @@ WorldConfig make_config(const Args& a, int w, int h) {
             cfg.water_experiment_policy = WaterExperimentPolicy(static_cast<std::uint8_t>(a.num("massbits", 8)));
     }
 #endif
-    if (variant != "fm" && variant != "wave") {
+    if (variant != "fm" && variant != "wave" && variant != "wavegame" && variant != "wavefast" && variant != "wavebalanced" && variant != "wavebalanced256") {
         auto request = LiquidSolverPolicy::default_request();
         request[21] = 3;
         request[22] = (variant == "bulk" || variant == "b2") ? 2 : std::stoi(variant);
@@ -242,6 +305,56 @@ WorldConfig make_config(const Args& a, int w, int h) {
         cfg.liquid_solver_policy = *decoded.policy;
     }
     return cfg;
+}
+
+// Untimed diagnostics. Visible grid mass is a spatial proxy, not the full
+// conserved ledger; overfill and ballistic quantity are reported separately.
+void hydro_sample(const World& world, const Scene& scene, long long tick) {
+    std::uint64_t mass = 0, mx = 0, my = 0, mxx = 0, myy = 0, upper = 0, left = 0, probe_mass = 0;
+    std::uint64_t right_of_source = 0, below_source = 0, boundary_mass = 0;
+    const auto& p = scene.probe;
+    int minx = scene.width, maxx = -1, miny = scene.height, maxy = -1;
+    for (int y = 0; y < scene.height; ++y) for (int x = 0; x < scene.width; ++x) {
+        if (world.get(x,y) != kWater) continue;
+        const auto q = static_cast<std::uint64_t>(world.liquid_mass(x,y));
+        if (!q) continue;
+        mass += q; mx += q * static_cast<std::uint64_t>(x); my += q * static_cast<std::uint64_t>(y);
+        mxx += q * static_cast<std::uint64_t>(x) * static_cast<std::uint64_t>(x);
+        myy += q * static_cast<std::uint64_t>(y) * static_cast<std::uint64_t>(y);
+        if (x >= p[0] + p[2]) right_of_source += q;
+        if (y >= p[1] + p[3]) below_source += q;
+        if (x == 0 || y == 0 || x == scene.width-1 || y == scene.height-1) boundary_mass += q;
+        if (y < scene.height / 2) upper += q;
+        if (x < scene.width / 2) left += q;
+        if (x >= p[0] && x < p[0] + p[2] && y >= p[1] && y < p[1] + p[3]) probe_mass += q;
+        minx = std::min(minx,x); maxx = std::max(maxx,x);
+        miny = std::min(miny,y); maxy = std::max(maxy,y);
+    }
+    const auto q = world.quantity_ledger();
+    std::uint64_t produced = q.baseline_water, consumed = 0;
+    for (const auto& flow : q.kinds) { produced += flow.produced; consumed += flow.consumed; }
+    require(produced >= consumed && q.water_visible + q.water_overfill + q.water_ballistic == produced - consumed,
+            "hydro quantity ledger did not close at tick " + std::to_string(tick));
+    std::vector<BallisticParcel> parcels(world.ballistic_parcel_count());
+    require(world.copy_ballistic_parcels(parcels) == parcels.size(), "parcel snapshot incomplete");
+    double max_abs_vx = 0.0, max_abs_vy = 0.0;
+    for (const auto& parcel : parcels) {
+        max_abs_vx = std::max(max_abs_vx, std::abs(static_cast<double>(parcel.vx)) / BallisticWaterConfig::kQ);
+        max_abs_vy = std::max(max_abs_vy, std::abs(static_cast<double>(parcel.vy)) / BallisticWaterConfig::kQ);
+    }
+    const double cx = mass ? static_cast<double>(mx)/mass : 0.0;
+    const double cy = mass ? static_cast<double>(my)/mass : 0.0;
+    const double spread_x = mass ? std::sqrt(std::max(0.0, static_cast<double>(mxx)/mass - cx*cx)) : 0.0;
+    const double spread_y = mass ? std::sqrt(std::max(0.0, static_cast<double>(myy)/mass - cy*cy)) : 0.0;
+    std::cout << "HYDRO tick=" << tick << " grid_mass=" << mass << " upper_mass=" << upper << " left_mass=" << left
+              << " probe_mass=" << probe_mass << " max_abs_vx=" << max_abs_vx << " max_abs_vy=" << max_abs_vy
+              << " spread_x=" << spread_x << " spread_y=" << spread_y
+              << " right_of_source_mass=" << right_of_source << " below_source_mass=" << below_source
+              << " boundary_grid_mass=" << boundary_mass
+              << " cx=" << (mass ? static_cast<double>(mx)/mass : -1.0) << " cy=" << (mass ? static_cast<double>(my)/mass : -1.0)
+              << " width=" << (mass ? maxx-minx+1 : 0) << " height=" << (mass ? maxy-miny+1 : 0)
+              << " visible=" << q.water_visible << " overfill=" << q.water_overfill << " ballistic=" << q.water_ballistic
+              << " parcels=" << world.ballistic_parcel_count() << " produced=" << produced << " consumed=" << consumed << '\n';
 }
 
 double pct(std::vector<double> v, double p) {
@@ -282,8 +395,38 @@ int main(int argc, char** argv) {
         if (file_scene && name == "stress-canvas") scene.edit = {1600, 900};
         if (file_scene && name == "reservoir-lab") scene.edit = {58, 240};
         if (file_scene && name == "bench-canvas") scene.edit = {512, 470};
+        if (a.kv.count("probe_x") || a.kv.count("probe_y") || a.kv.count("probe_w") || a.kv.count("probe_h")) {
+            const auto x = a.num("probe_x", -1), y = a.num("probe_y", -1);
+            const auto w = a.num("probe_w", -1), h = a.num("probe_h", -1);
+            require(x >= 0 && y >= 0 && x < scene.width && y < scene.height &&
+                    w > 0 && h > 0 && w <= scene.width-x && h <= scene.height-y, "invalid hydro probe rectangle");
+            scene.probe = {static_cast<int>(x),static_cast<int>(y),static_cast<int>(w),static_cast<int>(h)};
+        }
+        // Native-only magnified authored start, preserving material proportions and probe.
+        // Never enlarge the interactive Workbench's admitted extent.
+        const auto scale = a.num("scale", 1);
+        require(scale == 1 || scale == 2, "scale outside 1..2");
+        if (scale == 2) {
+            require(scene.width <= 2048 && scene.height <= 2048, "scale base extent too large");
+            scene.width *= 2; scene.height *= 2;
+            for (auto& r : scene.rects) for (int i = 0; i < 4; ++i) r[static_cast<std::size_t>(i)] *= 2;
+            for (auto& actor : scene.actors) { actor.first *= 2; actor.second *= 2; }
+            if (scene.edit.first >= 0) { scene.edit.first *= 2; scene.edit.second *= 2; }
+            for (auto& value : scene.probe) value *= 2;
+        }
         const auto cfg = make_config(a, scene.width, scene.height);
         World world(cfg);
+        if (a.num("campaign", 0) != 0) {
+            const auto& actual = world.config();
+            const auto& w = actual.wave_flow;
+            std::cout << "CONFIG wave=" << w.enabled << " rounds=" << static_cast<int>(w.substeps)
+                      << " coast=" << w.coast << " spill=" << w.spill.enabled
+                      << " speed=" << w.spill.launch_speed << " budget=" << w.spill.launch_budget
+                      << " pressure=" << world.pressure_flow_enabled() << " bulk=" << actual.pressure_bulk_transport
+                      << " pour=" << static_cast<int>(actual.pressure_bulk_ballistic_pour) << " inertia=" << actual.pressure_bulk_inertia
+                      << " ballistic=" << actual.ballistic_water.enabled << " capacity=" << actual.ballistic_water.capacity
+                      << " face=" << actual.ballistic_water.face_release << '\n';
+        }
         const RectI64 extent{0, 0, scene.width, scene.height};
         world.reserve_region(extent);
         for (const auto& r : scene.rects)
@@ -304,6 +447,9 @@ int main(int argc, char** argv) {
         Fnv stream;
         std::uint64_t lcg = 0x9E3779B97F4A7C15ULL;
         const auto total = warmup + ticks;
+        const auto hydro = a.num("hydro", 0);
+        require(hydro >= 0, "hydro sample interval must be nonnegative");
+        if (hydro > 0) hydro_sample(world, scene, 0);
         const auto wall_start = Clock::now();
         double measured_wall = 0;
         for (long long t = 1; t <= total; ++t) {
@@ -387,6 +533,7 @@ int main(int argc, char** argv) {
                     pp << '\n';
                 }
             }
+            if (hydro > 0 && (t % hydro == 0 || t == total)) hydro_sample(world, scene, t);
             if ((verify > 0 && t % verify == 0) || t == total) {
                 const auto h = world.physical_state_hash();
                 stream.add(h);
