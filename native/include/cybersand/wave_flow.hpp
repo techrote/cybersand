@@ -166,7 +166,7 @@ struct WaveHybridConfig {
     std::int32_t gravity = 4;   // fall acceleration, 1/16 cell per round^2, 1..64
     std::int32_t launch = 16;   // fall speed of Water that just lost support, 1/16 cell per round, 0..255
     std::int32_t vmax = 128;    // maximum fall speed, 1/16 cell per round, 16..255
-    std::int32_t carry = 256;   // n/256 of the brink face velocity handed to poured Water, 0..512
+    std::int32_t carry = 512;   // n/256 of the brink face velocity handed to poured Water, 0..512
     std::int32_t drag = 2;      // falling horizontal velocity lost per round, n/256, 0..256
     std::int32_t receive_shift = 0; // receiving room share for falling/empty receivers, 0..2
     // Net inflow (units/round) a resting cell may take beyond its free room and
@@ -182,9 +182,14 @@ struct WaveHybridConfig {
     // Zero keeps deep Water horizontally still; it then drains only through
     // the top rows and exposed faces. Pure relaxation: no wave inertia is kept.
     std::int32_t deep_flow = 4;
+    // Pour speed follows the brink's depth: the inherited sideways speed is at
+    // most carry_depth/256 cell per round per (sqrt(head units) - 16), so the
+    // first cell of depth throws nothing, 0..64 (0: no cap).
+    // A thin film then drops almost straight down; a deep pour still arcs out.
+    std::int32_t carry_depth = 6;
     [[nodiscard]] bool operator==(const WaveHybridConfig&) const = default;
 };
-#define WAVE_HYBRID_FIELDS(X) X(coast) X(face_shift) X(gravity) X(launch) X(vmax) X(carry) X(drag) X(receive_shift) X(compress) X(compress_deep) X(share_shift) X(deep_flow)
+#define WAVE_HYBRID_FIELDS(X) X(coast) X(face_shift) X(gravity) X(launch) X(vmax) X(carry) X(drag) X(receive_shift) X(compress) X(compress_deep) X(share_shift) X(deep_flow) X(carry_depth)
 
 struct WaveFlowConfig {
     bool enabled = false;

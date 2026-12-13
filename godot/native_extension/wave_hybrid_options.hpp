@@ -40,7 +40,8 @@ void apply_wave_hybrid_options(const godot::Dictionary& options, bool workbench,
             HybridKnob{"workbench_wave_hybrid_compress", &cybersand::WaveHybridConfig::compress},
             HybridKnob{"workbench_wave_hybrid_compress_deep", &cybersand::WaveHybridConfig::compress_deep},
             HybridKnob{"workbench_wave_hybrid_share_shift", &cybersand::WaveHybridConfig::share_shift},
-            HybridKnob{"workbench_wave_hybrid_deep_flow", &cybersand::WaveHybridConfig::deep_flow}}) {
+            HybridKnob{"workbench_wave_hybrid_deep_flow", &cybersand::WaveHybridConfig::deep_flow},
+            HybridKnob{"workbench_wave_hybrid_carry_depth", &cybersand::WaveHybridConfig::carry_depth}}) {
         if (!options.has(knob.key)) continue;
         if (!workbench || config->wave_flow.hybrid.enabled == 0 || options[knob.key].get_type() != Variant::INT)
             throw std::invalid_argument("Wave hybrid tuning requires the enabled hybrid and integer values");

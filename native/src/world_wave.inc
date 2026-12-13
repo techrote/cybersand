@@ -347,7 +347,7 @@ void World::validate_wave_flow_config() const {
             h.launch < 0 || h.launch > 255 || h.vmax < 16 || h.vmax > 255 || h.carry < 0 || h.carry > 512 ||
             h.drag < 0 || h.drag > 256 || h.receive_shift < 0 || h.receive_shift > 2 ||
             h.compress < 1 || h.compress > 65535 || h.compress_deep < 1 || h.compress_deep > 65535 ||
-            h.deep_flow < 0 || h.deep_flow > 64 || h.share_shift < 0 || h.share_shift > 2)
+            h.deep_flow < 0 || h.deep_flow > 64 || h.carry_depth < 0 || h.carry_depth > 64 || h.share_shift < 0 || h.share_shift > 2)
             throw std::invalid_argument("wave_flow hybrid tuning outside native bounds");
     }
     if (config_.backend != SimulationBackend::PhasedInPlace)
@@ -1847,6 +1847,16 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                         const bool donor_falling = ((rightward ? meta_a : meta_b) >> WaveChunk::kDepthShift) == WaveChunk::kFalling;
                         carried = donor_falling ? (rightward ? wave.vx[i] : other->wave->vx[j])
                             : flux * hyb.carry / (static_cast<std::int64_t>(4096) * donor_mass);
+                        if (!donor_falling && hyb.carry_depth != 0) {
+                            // Shallow brink, slow pour: cap by sqrt of the donor's head.
+                            const auto head_units = static_cast<std::int64_t>(std::max(1, rightward ? wave.weight[i] : other->wave->weight[j]));
+                            std::int64_t root = 0;
+                            for (std::int64_t bit = std::int64_t{1} << 14; bit != 0; bit >>= 1)
+                                if ((root + bit) * (root + bit) <= head_units) root += bit;
+                            // The first cell of depth throws nothing: a film just tips over.
+                            const auto cap = std::max<std::int64_t>(0, root - 16) * hyb.carry_depth;
+                            carried = std::clamp<std::int64_t>(carried, -cap, cap);
+                        }
                     }
                     wave.fv[i] = static_cast<std::int16_t>(std::clamp<std::int64_t>(carried, -1024, 1024));
                 }
