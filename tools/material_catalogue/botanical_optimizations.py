@@ -32,6 +32,7 @@ STABILITY_CLOSURE_MISSION = "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008"
 FEATURE_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009"
 OBJECTSHARD_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5"
 DEVELOPMENT_BASELINE_MISSION = "CUMULATIVE-DEVELOPMENT-BASELINE-010A"
+PLANNED_NEIGHBOUR_SALVAGE_MISSION = "POST-MEGAMERGE-TECHNICAL-SALVAGE-001-BOTANICAL-NEIGHBOURS"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -128,6 +129,9 @@ MISSION_PATHS = {
     DEVELOPMENT_BASELINE_MISSION: frozenset((
         "native/include/cybersand/world.hpp", "native/src/world.cpp",
         "native/src/world_wave.inc", "native/src/world_pressure.inc")),
+    # Recover one exact #967 computation fragment on admitted main. No World
+    # scheduling, botanical planner, material, liquid or renderer path is added.
+    PLANNED_NEIGHBOUR_SALVAGE_MISSION: frozenset(("native/src/world_megaflora.inc",)),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -141,7 +145,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  STABILITY_CLOSURE_MISSION: 13,
                  FEATURE_RECONCILIATION_MISSION: 14,
                  OBJECTSHARD_RECONCILIATION_MISSION: 15,
-                 DEVELOPMENT_BASELINE_MISSION: 16}
+                 DEVELOPMENT_BASELINE_MISSION: 16,
+                 PLANNED_NEIGHBOUR_SALVAGE_MISSION: 17}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -511,6 +516,16 @@ TRANSITIONS += (
      "to_lf_sha256": "b8ae8a8c963af75e27fddf23953ac464b5ff45fc49623fdb1ea242940e5c1889",
      "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-strict-loop-source-admission.md",
      "mission": DEVELOPMENT_BASELINE_MISSION},
+)
+
+
+TRANSITIONS += (
+    {"path": "native/src/world_megaflora.inc",
+     "source_commit": "5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
+     "from_lf_sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12",
+     "to_lf_sha256": "925d55b62c488091fb0828e03da6e770b7e3758b813525e8116e065c06b9a5de",
+     "record": "docs/audits/post-megamerge-technical-salvage-001/botanical-neighbour-source.md",
+     "mission": PLANNED_NEIGHBOUR_SALVAGE_MISSION},
 )
 
 

@@ -1,0 +1,77 @@
+name: Salvage botanical planned-neighbour qualification
+
+on:
+  push:
+    branches: [salvage/megaflora-neighbour-reuse-001]
+    paths:
+      - 'native/**'
+      - 'tools/megaflora_performance/**'
+      - '.github/workflows/salvage-botanical-neighbours.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux-sanitizers:
+    name: Linux ASan and UBSan original quick comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            tools/megaflora_performance
+      - name: Compare literal main and exact candidate using original quick population
+        run: >-
+          python3 tools/megaflora_performance/compare.py
+          --control-ref 521cf16d94e16e49811fd4707556b96fcc642c36
+          --candidate-ref "${GITHUB_SHA}" --compiler g++-13 --quick --sanitizers
+          --define CYBERSAND_VERIFY_LOCAL_NEIGHBOUR
+          --output build/salvage-botanical-linux
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: salvage-botanical-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/salvage-botanical-linux/
+          if-no-files-found: error
+          retention-days: 30
+
+  windows-msvc:
+    name: Windows MSVC original quick comparison
+    runs-on: windows-2025
+    timeout-minutes: 55
+    steps:
+      - name: Enable checkout path support
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            tools/megaflora_performance
+      - name: Compile and compare exact candidate under MSVC
+        shell: cmd
+        run: |
+          @echo on
+          for /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "SALVAGE_VS_ROOT=%%I"
+          if not defined SALVAGE_VS_ROOT exit /b 1
+          call "%SALVAGE_VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools\megaflora_performance\compare.py --control-ref 521cf16d94e16e49811fd4707556b96fcc642c36 --candidate-ref "%GITHUB_SHA%" --compiler cl --quick --define CYBERSAND_VERIFY_LOCAL_NEIGHBOUR --output build/salvage-botanical-windows
+          if errorlevel 1 exit /b 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: salvage-botanical-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/salvage-botanical-windows/
+          if-no-files-found: error
+          retention-days: 30
