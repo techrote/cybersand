@@ -553,7 +553,22 @@ soliding-sanitize: $(BUILD_DIR)/test_soliding_lifecycle_sanitized $(BUILD_DIR)/t
 test: c-header-check $(BUILD_DIR)/tests soliding-test worldgen-test material-baseline-test
 	./$(BUILD_DIR)/tests
 
-.PHONY: worldgen-test worldgen-sanitize worldgen-demo
+.PHONY: worldgen-test worldgen-sanitize worldgen-demo strata-district-test strata-district-sanitize
+
+$(BUILD_DIR)/test_strata_district_plan: native/tests/test_strata_district_plan.cpp native/include/cybersand/strata_district_plan.hpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@
+
+$(BUILD_DIR)/test_strata_district_plan_sanitized: native/tests/test_strata_district_plan.cpp native/include/cybersand/strata_district_plan.hpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $< -o $@
+
+strata-district-test: $(BUILD_DIR)/test_strata_district_plan
+	$(BUILD_DIR)/test_strata_district_plan
+
+strata-district-sanitize: $(BUILD_DIR)/test_strata_district_plan_sanitized
+	$(BUILD_DIR)/test_strata_district_plan_sanitized
+
+worldgen-test: strata-district-test
+worldgen-sanitize: strata-district-sanitize
 
 # Reuse generation compilation within each existing flag contract. Threaded,
 # plain and sanitized objects remain distinct; Makefile changes invalidate them.

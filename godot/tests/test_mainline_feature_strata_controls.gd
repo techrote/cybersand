@@ -175,6 +175,24 @@ func run() -> void:
 	for node: Node in panel.get_children():
 		if node.get_script() == load("res://scripts/depth/workbench_strata_district_panel.gd"): district = node
 	if not check(district != null,"native district controls remain mounted"): finish(); return
+	check(not district._native_sampler.button_pressed,"legacy GEN007 is the ordinary sampler default")
+	check(district._native_sampler.text == "Use native hierarchy (experimental)","native hierarchy capability has an explicit ordinary control")
+	if OS.get_environment("STRATA_EXPECT_NATIVE_UNAVAILABLE")=="1":
+		check(district._native_sampler.disabled,"unavailable native module disables hierarchy selection")
+		var unavailable_options := Districts.defaults("industrial-canyon-metropolis")
+		unavailable_options.native_sampler = true
+		before_setup = wb.applied.duplicate(true)
+		before_bytes = await play_bytes()
+		before_identity = play_identity()
+		var unavailable: Dictionary = strata.preview_native_worldgen("industrial-canyon-metropolis",unavailable_options)
+		check(unavailable.has("error") and not unavailable.has("token"),"unsupported native preview returns no install token")
+		check(wb.applied==before_setup and await play_bytes()==before_bytes,"unsupported native preview preserves authored/native Play")
+		stable_identity(before_identity,play_identity(),"unsupported native module")
+	elif OS.get_environment("STRATA_NATIVE_HIERARCHY")=="1":
+		if not check(not district._native_sampler.disabled,"source-built hierarchy is available to ordinary authoring"): finish(); return
+		if not await click_control(district._native_sampler): finish(); return
+		if not check(district._native_sampler.button_pressed,"actual viewport click selects native hierarchy"): finish(); return
+	record.native_hierarchy = district._native_sampler.button_pressed
 	if not await choose(district._extent,0) or not await choose(district._density,0): finish(); return
 	for control: Control in [district._seed,district._extent,district._density,district._spacing,district._palette,district._variation,district._depth]:
 		check(control.is_visible_in_tree(),"district configuration control remains reachable: "+str(control.name))

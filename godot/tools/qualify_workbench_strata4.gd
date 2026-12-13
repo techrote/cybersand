@@ -78,13 +78,16 @@ func run() -> void:
 	record.seed = meta.seed
 	record.memory_before_bytes = Performance.get_monitor(Performance.MEMORY_STATIC)
 	var began := Time.get_ticks_usec()
+	var reviewed_scene: Dictionary = {}
 	if phase == "install":
 		if not check(not FileAccess.file_exists(Setup._path(save_name)),"pristine isolated authored save"): finish(); return
 		if scene_id in NativeDistricts.ids():
 			var before := await play_bytes()
 			var identity := play_identity()
 			var prior: Dictionary = wb.applied.duplicate(true)
-			var review: Dictionary = strata.preview_native_worldgen(scene_id,NativeDistricts.defaults(scene_id))
+			var options := NativeDistricts.defaults(scene_id)
+			options.native_sampler = OS.get_environment("STRATA_NATIVE_HIERARCHY")=="1"
+			var review: Dictionary = strata.preview_native_worldgen(scene_id,options)
 			if not check(not review.has("error"),"bounded native composition preview: "+str(review.get("error",""))): finish(); return
 			check(review.image is Image and not review.image.is_empty(),"material schematic is available")
 			check(wb.applied==prior and await play_bytes()==before,"preview writes no Play state")
@@ -93,6 +96,7 @@ func run() -> void:
 			check(wb.applied==prior,"invalid token changes no authored state")
 			record.composition = review.manifest
 			record.generation_metrics = review.timing
+			reviewed_scene = strata._district_preview.scene.duplicate(true)
 			if not check(strata.commit_native_worldgen(str(review.token)),"reviewed native composition submitted: "+str(wb.message)): finish(); return
 		else:
 			if not check(strata.load_demo(scene_id,int(record.seed)),"ordinary gallery request: "+str(wb.message)): finish(); return
@@ -114,6 +118,16 @@ func run() -> void:
 	check(strata.optics_state().configuration.profile == "classic","Classic remains default")
 	check(Array(strata.document().extent) == meta.extent,"large authored extent matches selected recipe")
 	if phase == "install":
+		if not reviewed_scene.is_empty():
+			var reviewed_extent := Vector2i(int(reviewed_scene.setup.extent[0]),int(reviewed_scene.setup.extent[1]))
+			record.preview_committed_hashes = {}
+			var reviewed_play := reference_bytes(reviewed_scene.setup.edits,reviewed_extent)
+			check(await play_bytes()==reviewed_play,"committed native Play exactly equals reviewed preview geometry")
+			record.preview_committed_hashes.play = digest(reviewed_play)
+			for plane: String in ["scripted","effects","background"]:
+				var reviewed_cells := reference_bytes(Document.plane(reviewed_scene.document,plane).rectangles,reviewed_extent)
+				check(decorative_bytes(plane)==reviewed_cells,"committed native "+plane+" exactly equals reviewed preview geometry")
+				record.preview_committed_hashes[plane] = digest(reviewed_cells)
 		await capture("gallery-classic")
 		var history_started := Time.get_ticks_usec()
 		if not await _history_trial(): finish(); return
