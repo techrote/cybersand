@@ -25,6 +25,11 @@ on:
         description: Require controls only for a source that actually contains them
         options: [auto, required, none]
         default: auto
+      presentation:
+        type: choice
+        description: Explicit ordinary launcher presentation selection
+        options: [reference, desktop-angle-experimental]
+        default: reference
   push:
     branches: [renaissance/web-desktop-post976-001]
     paths:
@@ -65,6 +70,7 @@ jobs:
       PACKAGE_TREE: ${{ inputs.source_tree || '5b83e977a32106ce3b4f1249ab60e389704b3d2d' }}
       PACKAGE_PROFILE: ${{ inputs.profile || 'compat' }}
       EFFECTS: ${{ inputs.effects || 'auto' }}
+      PRESENTATION: ${{ inputs.presentation || 'reference' }}
       DIAGNOSTIC_DRIVER: ${{ matrix.driver }}
       DIAGNOSTIC_HEADED: ${{ matrix.headed }}
       DIAGNOSTIC_LABEL: ${{ matrix.label }}
@@ -102,7 +108,8 @@ jobs:
                      "--expected-commit", os.environ["PACKAGE_COMMIT"],
                      "--expected-tree", os.environ["PACKAGE_TREE"],
                      "--driver", os.environ["DIAGNOSTIC_DRIVER"],
-                     "--effects", os.environ["EFFECTS"], "--timeout-seconds", "480"]
+                     "--effects", os.environ["EFFECTS"], "--presentation", os.environ["PRESENTATION"],
+                     "--timeout-seconds", "480"]
           if os.environ["DIAGNOSTIC_HEADED"] == "true":
               command += ["--headed"]
               command = ["xvfb-run", "-a", "-s", "-screen 0 1920x1200x24"] + command

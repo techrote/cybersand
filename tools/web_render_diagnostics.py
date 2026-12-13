@@ -25,6 +25,7 @@ def main() -> int:
     parser.add_argument("--expected-commit", required=True)
     parser.add_argument("--expected-tree", required=True)
     parser.add_argument("--driver", choices=("swiftshader", "mesa-gl"), required=True)
+    parser.add_argument("--presentation", choices=("reference", "desktop-angle-experimental"), default="reference")
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--effects", choices=("none", "auto", "required"), default="auto")
     parser.add_argument("--timeout-seconds", type=int, default=480)
@@ -41,7 +42,7 @@ def main() -> int:
     (output / "served-build-info.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
     module = ROOT / "tools/web/render_diagnostic.mjs"
     harness = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-               for path in (Path(__file__).resolve(), module, ROOT / "tools/web_browser_smoke.py")}
+               for path in (Path(__file__).resolve(), module, ROOT / "tools/web/presentation_selection.mjs", ROOT / "tools/web_browser_smoke.py")}
     (output / "harness-identity.json").write_text(json.dumps({
         "application_source": {"commit": args.expected_commit, "tree": args.expected_tree},
         "harness_sources": harness,
@@ -56,6 +57,7 @@ def main() -> int:
         with serve_snapshot(served, output, False, False) as (url, transport):
             command = [shutil.which("node") or "node", str(module), "--url", url,
                        "--output", str(output), "--driver", args.driver,
+                       "--presentation", args.presentation,
                        "--headed", str(args.headed).lower(), "--effects", args.effects,
                        "--timeout-ms", str(args.timeout_seconds * 1000)]
             (output / "process.json").write_text(json.dumps({
@@ -91,6 +93,7 @@ def main() -> int:
                        "status": report.get("status", "no-report"),
                        "source_commit": args.expected_commit, "source_tree": args.expected_tree,
                        "driver": args.driver, "headed": args.headed,
+                       "presentation_requested": args.presentation,
                        "report_sha256": hashlib.sha256(report_path.read_bytes()).hexdigest() if report_path.exists() else None,
                        "qualification_pass": False}
             (output / "completion.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

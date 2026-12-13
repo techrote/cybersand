@@ -99,6 +99,7 @@ def main() -> int:
     parser.add_argument('--directory',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--browser',choices=('chromium','firefox'),required=True)
+    parser.add_argument('--presentation',choices=('reference','desktop-angle-experimental'),default='reference',help='Select the next Workbench presentation through the ordinary launcher; reference remains the default')
     parser.add_argument('--executable',type=Path)
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--windows-preview',action='store_true',help='Run the actual bundled PowerShell preview for browser integration on Windows')
@@ -116,6 +117,8 @@ def main() -> int:
     parser.add_argument('--observation-note',help='Record relevant concurrent host activity or measurement limitations')
     parser.add_argument('--timeout-seconds',type=int,default=300)
     args = parser.parse_args()
+    if args.presentation != 'reference' and (args.engine_filesystem_probe or args.scenario == 'goblin'):
+        parser.error('This isolated probe has no ordinary Workbench presentation selector')
     if args.windows_preview and (os.name != 'nt' or args.without_isolation or args.engine_filesystem_probe):
         parser.error('--windows-preview requires Windows and the unmodified isolated application payload')
     if args.timeout_seconds < 30 or args.timeout_seconds > 1800:
@@ -160,6 +163,7 @@ def main() -> int:
             command = [shutil.which('node') or 'node',str(ROOT/'tools/web'/browser_script),
                        '--url',url,'--output',str(output),
                        '--browser',args.browser,'--timeout-ms',str(args.timeout_seconds*1000),'--scenario',args.scenario]
+            if not args.engine_filesystem_probe: command += ['--presentation',args.presentation]
             if args.executable: command += ['--executable',str(args.executable.resolve())]
             if args.headed: command += ['--headed','true']
             if args.observe_only: command += ['--observe-only','true']

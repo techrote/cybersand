@@ -6,12 +6,15 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
+import {PRESENTATIONS,selectPresentation,requireMainPresentation} from './presentation_selection.mjs';
 
 const require=createRequire(import.meta.url),args=new Map();
 for(let index=2;index<process.argv.length;index+=2)args.set(process.argv[index],process.argv[index+1]);
 const output=resolve(args.get('--output')),url=new URL(args.get('--url'));
 const timeout=Number(args.get('--timeout-ms')||480000),started=performance.now();
 const driver=args.get('--driver'),headed=args.get('--headed')==='true',effects=args.get('--effects')||'auto';
+const presentation=args.get('--presentation')||'reference';
+if(!PRESENTATIONS.includes(presentation))throw new Error('Unknown presentation contract');
 if(!['swiftshader','mesa-gl'].includes(driver)||!['none','auto','required'].includes(effects))throw new Error('Unknown diagnostic condition');
 mkdirSync(output,{recursive:true});
 const expected=JSON.parse(readFileSync(join(output,'served-build-info.json'),'utf8'));
@@ -19,7 +22,8 @@ const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={schema:'cybersand-browser-render-diagnostic-v1',status:'running',qualification_pass:false,
   application_scope:'Sealed source-matched application. Presentation-only experiment; original smoke qualification is unchanged.',
   measurement_scope:'Observer and Main/native phase costs are subsamples, not GPU completion. RAF, process callbacks and native ticks have separate clocks. Screenshot waits are excluded from each sampled observation window. Driver comparisons across hosted runners are not matched physical hardware.',
-  driver_requested:driver,headed,effects_requested:effects,harness_sha256:sha256(readFileSync(new URL(import.meta.url))),
+  driver_requested:driver,headed,effects_requested:effects,presentation_requested:presentation,harness_sha256:sha256(readFileSync(new URL(import.meta.url))),
+  presentation_selector_sha256:sha256(readFileSync(new URL('presentation_selection.mjs',import.meta.url))),
   playwright_version:require('playwright/package.json').version,build_info:null,conditions:[],console:[],page_errors:[],request_failures:[],actions:[],screenshots:[]};
 const save=()=>writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n');
 const remaining=()=>Math.max(1,timeout-(performance.now()-started));
@@ -150,12 +154,14 @@ try{
   report.requested_driver_observed=driver==='swiftshader'?/SwiftShader/i.test(report.rendering.renderer||'')
     :/llvmpipe|softpipe/i.test(report.rendering.renderer||'')&&!/SwiftShader/i.test(report.rendering.renderer||'');
   if(!report.requested_driver_observed)throw new Error('Requested software driver was not observed; no replacement driver comparison is allowed');
+  await bounded(selectPresentation({page,requested:presentation,deadline:remaining,clickControl:clickVisible,report,save}),'ordinary presentation selection',60000);
   await capture('00-launcher');
   await clickVisible(/Development workbench|Shared Workbench/i);
   await waitState(()=>window.cybersand?.workbench?.ready&&window.cybersand.native?.backend==='native-phased',null,90000);
   let initial=await state();
   if(!initial.main_paused){await clickVisible(/Play \/ Pause/);await waitState(()=>window.cybersand?.main_paused&&window.cybersand.native?.paused,null,60000);initial=await state();}
   fixture=stamp(initial);originalEffects={glow:initial.glow_enabled,vapour:initial.vapour_trail_enabled};
+  report.presentation_application=requireMainPresentation(initial,presentation);
   if(!sameOwner(initial)||!isDeepStrictEqual(initial.extent,[512,512])||initial.native.tick!==0||initial.workbench.paint_actions!==0||initial.native.active_blocks!==0)
     throw new Error('Ordinary route did not produce the requested paused empty 512-square fixture');
   report.fixture={...fixture,source:'Ordinary Development Workbench blank start, no private native probes or direct native calls',original_effects:originalEffects};save();
@@ -213,6 +219,6 @@ finally{
   try{if(browser)await bounded(browser.close(),'retire diagnostic browser',10000);}catch(error){report.retirement_error=String(error);save();}
 }
 console.log(JSON.stringify({schema:report.schema,status:report.status,qualification_pass:false,
-  application_source:report.build_info?.source_commit,driver:report.rendering,conditions:report.conditions.map(({name,status,wall_ms,process_callbacks_per_second,raf_callbacks_per_second,native_ticks,actual_canvas_pixels,effect_state,error})=>
+  application_source:report.build_info?.source_commit,driver:report.rendering,presentation_requested:presentation,conditions:report.conditions.map(({name,status,wall_ms,process_callbacks_per_second,raf_callbacks_per_second,native_ticks,actual_canvas_pixels,effect_state,error})=>
     ({name,status,wall_ms,process_callbacks_per_second,raf_callbacks_per_second,native_ticks,actual_canvas_pixels,effect_state,error})),failure:report.failure},null,2));
 process.exit(report.status==='completed'?0:1);
