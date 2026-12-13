@@ -81,24 +81,23 @@ jobs:
           git lfs install --local
           git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
           if ($LASTEXITCODE -ne 0) { throw 'Retained dependency materialization failed' }
-          $Notices = Join-Path $env:RUNNER_TEMP 'pixelflyers-notices'
-          [void][IO.Directory]::CreateDirectory($Notices)
           Fetch 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip' (Join-Path $env:RUNNER_TEMP 'pixelflyers-godot.zip')
-          foreach ($File in @('LICENSE.txt','COPYRIGHT.txt')) {
-            Fetch ('https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/' + $File) (Join-Path $Notices $File)
-          }
-          $RuntimeLicense = Join-Path $Notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
-          $DeveloperLicense = Join-Path $Notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
-          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx' $RuntimeLicense
-          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx' $DeveloperLicense
-          ./tools/ci/stage_windows_vc_runtime.ps1 -Output (Join-Path $env:RUNNER_TEMP 'pixelflyers-vc') -License $RuntimeLicense -DeveloperLicense $DeveloperLicense
+          # The original Microsoft document URLs now return 404. Use the admitted
+          # capture decoder and unchanged license, DLL and Authenticode gates.
+          python -B tools/ci/test_retained_windows_licenses.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Retained license capture verification failed' }
+          $Dependencies = Join-Path $env:RUNNER_TEMP 'pixelflyers-dependencies'
+          & ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output $Dependencies
+          if (-not (Test-Path -LiteralPath (Join-Path $Dependencies 'vc/vc-runtime-provenance.json'))) { throw 'Signed runtime staging provenance absent' }
+          Copy-Item -LiteralPath (Join-Path $Dependencies 'LICENSE-RECOVERY.json') -Destination installed-evidence/retained-license-recovery.json
+          Copy-Item -LiteralPath (Join-Path $Dependencies 'vc/vc-runtime-provenance.json') -Destination installed-evidence/vc-runtime-provenance.json
       - name: Package exact source and verify ordinary Windows extraction
         id: package
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $Zip = Join-Path $PWD ('delivery\CyberSand-PixelFlyers-' + '${{ env.PIXELFLYERS_APPLICATION_SHA }}'.Substring(0,12) + '-Windows.zip')
-          python tools/pixelflyers/package_windows.py --source-sha '${{ env.PIXELFLYERS_APPLICATION_SHA }}' --native build/pixelflyers/windows --godot-zip (Join-Path $env:RUNNER_TEMP 'pixelflyers-godot.zip') --notices (Join-Path $env:RUNNER_TEMP 'pixelflyers-notices') --vc (Join-Path $env:RUNNER_TEMP 'pixelflyers-vc') --output (Join-Path $env:RUNNER_TEMP 'pixelflyers-build') --archive $Zip
+          python tools/pixelflyers/package_windows.py --source-sha '${{ env.PIXELFLYERS_APPLICATION_SHA }}' --native build/pixelflyers/windows --godot-zip (Join-Path $env:RUNNER_TEMP 'pixelflyers-godot.zip') --notices (Join-Path $env:RUNNER_TEMP 'pixelflyers-dependencies/notices') --vc (Join-Path $env:RUNNER_TEMP 'pixelflyers-dependencies/vc') --output (Join-Path $env:RUNNER_TEMP 'pixelflyers-build') --archive $Zip
           if ($LASTEXITCODE -ne 0) { throw 'Package failed' }
           $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
           Expand-Archive -LiteralPath $Zip -DestinationPath $Installed
