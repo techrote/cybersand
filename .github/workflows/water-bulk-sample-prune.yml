@@ -1,0 +1,72 @@
+name: Water Dynamics 006 opt-in PF bulk transport sample-prune ABBA
+on:
+  push:
+    branches: [renaissance/water-dynamics-006]
+    paths:
+      - 'native/src/world_pressure_bulk.inc'
+      - 'tools/ci/water_bulk_sample_prune.py'
+      - '.github/workflows/water-bulk-sample-prune.yml'
+permissions:
+  contents: read
+concurrency:
+  group: water-bulk-sample-prune-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scene: lip-006-canvas, workers: 1, ticks: 300, scale: 1, gas: 0, bodies: 0, profiles: 'pf_bulk pf_inertia12'}
+          - {scene: gorge-006-canvas, workers: 4, ticks: 600, scale: 1, gas: 0, bodies: 0, profiles: 'pf_bulk pf_inertia12 pf_high'}
+          - {scene: canal-006-canvas, workers: 4, ticks: 300, scale: 1, gas: 0, bodies: 0, profiles: 'pf_bulk pf_inertia'}
+          - {scene: reservoir-006-canvas, workers: 6, ticks: 300, scale: 2, gas: 0, bodies: 0, profiles: 'pf_inertia pf_high'}
+          - {scene: rooms, workers: 4, ticks: 120, scale: 1, gas: 1, bodies: 1, profiles: 'pf_bulk pf_inertia'}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Freeze source and resources
+        run: |
+          set -euo pipefail
+          mkdir -p build/water-bulk-prune
+          git rev-parse HEAD HEAD^{tree} > build/water-bulk-prune/source.txt
+          { date -u; df -h; df -i; free -h; lscpu; cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max || true; df -h /dev/shm; g++-13 --version; } > build/water-bulk-prune/resources.txt
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m py_compile tools/ci/water_bulk_sample_prune.py
+      - name: Build exact same source with and without the trial define
+        run: |
+          set -euo pipefail
+          sources=(native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/bench/pf_renaissance_bench.cpp)
+          flags=(-std=c++20 -O2 -DNDEBUG -Wall -Wextra -pthread -I native/include)
+          g++-13 "${flags[@]}" "${sources[@]}" -o build/water-bulk-prune/baseline 2>&1 | tee build/water-bulk-prune/baseline-compile.log
+          g++-13 "${flags[@]}" -DCYBERSAND_EXPERIMENT_BULK_PRUNE_TRANSPORT_SAMPLES=1 "${sources[@]}" -o build/water-bulk-prune/trial 2>&1 | tee build/water-bulk-prune/trial-compile.log
+          sha256sum build/water-bulk-prune/{baseline,trial} > build/water-bulk-prune/binaries.txt
+      - name: Actual native ABBA and independently matched behavior traces
+        env:
+          SCENE: ${{ matrix.scene }}
+          WORKERS: ${{ matrix.workers }}
+          TICKS: ${{ matrix.ticks }}
+          SCALE: ${{ matrix.scale }}
+          GAS: ${{ matrix.gas }}
+          BODIES: ${{ matrix.bodies }}
+          PROFILES: ${{ matrix.profiles }}
+        run: |
+          set -euo pipefail
+          read -r -a profiles <<< "$PROFILES"
+          python3 tools/ci/water_bulk_sample_prune.py build/water-bulk-prune/baseline build/water-bulk-prune/trial build/water-bulk-prune/results \
+            --scene "$SCENE" --workers "$WORKERS" --ticks "$TICKS" --scale "$SCALE" --gas "$GAS" --bodies "$BODIES" --profile "${profiles[@]}"
+      - name: Preserve source, original timing and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: water-bulk-prune-${{ matrix.scene }}-s${{ matrix.scale }}-w${{ matrix.workers }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/water-bulk-prune/*.txt
+            build/water-bulk-prune/*.log
+            build/water-bulk-prune/results/
+          if-no-files-found: warn
