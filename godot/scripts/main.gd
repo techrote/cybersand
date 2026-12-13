@@ -10098,6 +10098,7 @@ func install_browser_pacing_control(parent: Container) -> void:
 	label.text = "Browser pacing"
 	row.add_child(label)
 	var pacing := OptionButton.new()
+	pacing.name = "BrowserPhysicsBudget"
 	pacing.add_item("Responsive · 2 catch-up steps",2)
 	pacing.add_item("Input priority · 1 step",1)
 	pacing.add_item("Maximum ticks · 8 steps",8)
