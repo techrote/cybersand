@@ -104,6 +104,12 @@ def require_source_signature(expected, observed_info, path, phase):
                      json.dumps(detail, sort_keys=True, separators=(",", ":")))
 
 
+def require_same_file(path_info, handle_info):
+    require(stat.S_ISREG(path_info.st_mode) and stat.S_ISREG(handle_info.st_mode),
+            "Nonregular upload input")
+    require(os.path.samestat(path_info, handle_info), "Upload path and handle identities differ")
+
+
 def collect(root, includes, until):
     """Select exactly the original upload roots; refuse links and aliases."""
     require(includes and len(includes) <= 64, "Select explicit upload paths")
@@ -131,7 +137,18 @@ def collect(root, includes, until):
             require(name.casefold() not in aliases, "Overlapping or aliased upload inputs")
             require(len(files) < MAX_MEMBERS, "Upload member count exceeds bound")
             aliases.add(name.casefold())
-            files[name] = signature(info)
+            # Keep both complete signatures. CPython 3.12 on Windows exposes birth
+            # time through lstat().st_ctime_ns and change time through fstat().
+            # Compare each API with itself; bind both to the same regular file.
+            with current.open("rb") as source:
+                handle_info = os.fstat(source.fileno())
+                require_same_file(info, handle_info)
+                require_source_signature(signature(handle_info), os.fstat(source.fileno()), current,
+                                         "handle changed during collection")
+            path_info = current.lstat()
+            require_source_signature(signature(info), path_info, current, "path changed during collection")
+            require_same_file(path_info, handle_info)
+            files[name] = {"path": signature(info), "handle": signature(handle_info)}
     require(files, "Upload selection contains no files")
     validate_namespace(list(files), until=until)
     return dict(sorted(files.items()))
@@ -171,11 +188,11 @@ def pack(root, includes, output, *, until):
         selected = root if relative == "." else root.joinpath(*safe_path(relative).parts)
         require(not output.is_relative_to(selected), "Transport output overlaps selected source inputs")
     original = collect(root, includes, until)
-    original_bytes = sum(value[3] for value in original.values())
+    original_bytes = sum(value["handle"][3] for value in original.values())
     require(original_bytes <= MAX_EXPANDED, "Expanded artifact exceeds bound before transport")
     for name, facts in original.items():
-        require(facts[3] <= MAX_ARCHIVE or name.endswith(".log"), "Oversized non-log input cannot be segmented")
-        if facts[3] > MAX_ARCHIVE:
+        require(facts["handle"][3] <= MAX_ARCHIVE or name.endswith(".log"), "Oversized non-log input cannot be segmented")
+        if facts["handle"][3] > MAX_ARCHIVE:
             # The existing uploader excludes hidden files. Visible transport
             # parts must not promote a previously excluded private log.
             require(all(not part.startswith(".") for part in PurePosixPath(name).parts),
@@ -189,9 +206,13 @@ def pack(root, includes, output, *, until):
         for name, facts in original.items():
             path = root.joinpath(*PurePosixPath(name).parts)
             check_deadline(until)
+            path_info = path.lstat()
+            require_source_signature(facts["path"], path_info, path, "path changed before transport")
             with path.open("rb") as source:
-                require_source_signature(facts, os.fstat(source.fileno()), path, "changed before transport")
-                size = facts[3]
+                handle_info = os.fstat(source.fileno())
+                require_same_file(path_info, handle_info)
+                require_source_signature(facts["handle"], handle_info, path, "handle changed before transport")
+                size = facts["handle"][3]
                 if size > MAX_ARCHIVE:
                     whole, chunks = hashlib.sha256(), []
                     for index, offset in enumerate(range(0, size, CHUNK_BYTES)):
@@ -211,8 +232,11 @@ def pack(root, includes, output, *, until):
                         copy_exact(source, stream, size, until)
                     physical_files += 1
                 require(not source.read(1), "Upload input changed during transport")
-                require_source_signature(facts, os.fstat(source.fileno()), path, "changed during transport")
-            require_source_signature(facts, path.lstat(), path, "was replaced during transport")
+                handle_info = os.fstat(source.fileno())
+                require_source_signature(facts["handle"], handle_info, path, "handle changed during transport")
+            path_info = path.lstat()
+            require_source_signature(facts["path"], path_info, path, "path was replaced during transport")
+            require_same_file(path_info, handle_info)
         if logs:
             manifest_raw = (json.dumps({"schema": SCHEMA, "chunk_bytes": CHUNK_BYTES, "logs": logs},
                                        sort_keys=True, separators=(",", ":")) + "\n").encode()

@@ -1,8 +1,8 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 4,
-  "purpose": "Bounded Windows path/handle signature observation and unchanged rejecting transport controls; no application or transport qualification claim",
+  "revision": 5,
+  "purpose": "Qualify exact-source log transport on Linux and Windows with like-for-like path and handle metadata guards, original-byte replay and full case-contract preservation",
   "full_regression_qualification": false,
-  "reason": "Preserve failed Windows control job 150962986182 from run 49076808788. Linux original-size replay passed; Windows must diagnose the observed pre-open identity mismatch before any guard correction.",
-  "experiment": "windows-signature-diagnostic"
+  "reason": "Preserve original Windows failure150962986182 and diagnostic checkout/control failure150965656995. Actual diagnostic shows differing ctime meanings for the same stable file. Retain all path and handle fields with separate snapshots; replay uses the original110-second packaging allowance.",
+  "experiment": "artifact-transport"
 }

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 import zipfile
@@ -128,6 +129,31 @@ class ChunkTests(unittest.TestCase):
         self.download(zipped(inventory(self.transport)))
         self.assertEqual(inventory(self.base / "accepted"), original)
 
+    def test_stable_file_modified_before_collection_is_preserved(self):
+        path = self.put("pre_modified.log", b"created")
+        time.sleep(0.02)
+        with path.open("ab") as stream:
+            stream.write(b" finished before collection")
+        original = inventory(self.source)
+        self.pack()
+        self.download(zipped(inventory(self.transport)))
+        self.assertEqual(inventory(self.base / "accepted"), original)
+
+    def test_distinct_stable_path_and_handle_ctime_views_are_preserved(self):
+        original_fstat = os.fstat
+        def change_time_view(fd):
+            info = original_fstat(fd)
+            values = {name: getattr(info, name) for name in dir(info) if name.startswith("st_")}
+            # Model the observed Windows API difference without discarding
+            # either API's ctime field or requiring a Windows test machine.
+            values["st_ctime_ns"] += 1_000_000
+            return SimpleNamespace(**values)
+        original = inventory(self.source)
+        with mock.patch.object(chunks.os, "fstat", side_effect=change_time_view):
+            self.pack()
+        self.download(zipped(inventory(self.transport)))
+        self.assertEqual(inventory(self.base / "accepted"), original)
+
     def test_missing_extra_reordered_and_aliased_parts_are_rejected(self):
         files = self.packed()
         manifest = json.loads(files[chunks.MANIFEST])
@@ -234,17 +260,63 @@ class ChunkTests(unittest.TestCase):
 
     def test_source_signature_refusal_retains_expected_and_observed_fields(self):
         path = self.source / "nested/case.log"
-        expected = list(chunks.signature(path.lstat()))
-        expected[3] += 1
         with path.open("rb") as source:
+            observed = os.fstat(source.fileno())
+            expected = list(chunks.signature(observed))
+            expected[3] += 1
             with self.assertRaisesRegex(ValueError, "changed before transport") as caught:
-                chunks.require_source_signature(tuple(expected), os.fstat(source.fileno()),
-                                                path, "changed before transport")
+                chunks.require_source_signature(tuple(expected), observed, path, "changed before transport")
         facts = json.loads(str(caught.exception).split("; signature_diagnostic=", 1)[1])
         self.assertEqual(facts["name"], "case.log")
         self.assertEqual(facts["expected"]["st_size"], len(self.log) + 1)
         self.assertEqual(facts["observed"]["st_size"], len(self.log))
         self.assertEqual(facts["current_path"]["st_size"], len(self.log))
+
+    def test_actual_replacement_between_path_stat_and_open_is_rejected(self):
+        path = self.source / "nested/case.log"
+        before = path.stat()
+        replacement = self.base / "replacement.log"
+        replacement.write_bytes(self.log)
+        os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns))
+        original_open = Path.open
+        replaced = False
+        def replace_before_open(current, *args, **kwargs):
+            nonlocal replaced
+            if current == path and not replaced:
+                replaced = True
+                os.replace(replacement, path)
+            return original_open(current, *args, **kwargs)
+        with mock.patch.object(Path, "open", new=replace_before_open):
+            with self.assertRaisesRegex(ValueError, "path and handle identities differ"):
+                self.pack()
+        self.assertTrue(replaced)
+        self.assertFalse(self.transport.exists())
+        self.assertEqual(path.read_bytes(), self.log)
+
+    def test_same_size_content_mutation_with_restored_mtime_is_rejected(self):
+        path = self.source / "nested/case.log"
+        with path.open("rb") as stream:
+            before = os.fstat(stream.fileno())
+        original_copy = chunks.copy_exact
+        changed = False
+        def mutate_after_collection(source, target, size, until, whole=None):
+            nonlocal changed
+            result = original_copy(source, target, size, until, whole)
+            if not changed:
+                changed = True
+                time.sleep(0.02)
+                path.write_bytes(b"x" + self.log[1:])
+                os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+            return result
+        with mock.patch.object(chunks, "copy_exact", side_effect=mutate_after_collection):
+            with self.assertRaisesRegex(ValueError, "changed before transport"):
+                self.pack()
+        self.assertFalse(self.transport.exists())
+        with path.open("rb") as stream:
+            after = os.fstat(stream.fileno())
+        self.assertEqual(after.st_size, before.st_size)
+        self.assertEqual(after.st_mtime_ns, before.st_mtime_ns)
+        self.assertNotEqual(after.st_ctime_ns, before.st_ctime_ns)
 
     def test_source_namespace_collisions_missing_and_oversized_nonlogs_refuse(self):
         with self.assertRaisesRegex(ValueError, "Missing"):

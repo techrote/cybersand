@@ -289,6 +289,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/log-transport-controls
+          python tools/ci/artifact_log_signature_diagnostic.py --output build/log-transport-controls/signature-observations.json
           python tools/ci/test_artifact_log_chunks.py 2>&1 | tee build/log-transport-controls/chunks.log
           python tools/ci/test_artifact_log_transport_probe.py 2>&1 | tee build/log-transport-controls/replay.log
       - name: Replay authenticated original logs through bounded lossless transport
@@ -318,9 +319,11 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Prepare exact source bytes
+      - name: Prepare exact source bytes and Windows paths
         timeout-minutes: 1
-        run: git config --global core.autocrlf false
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - name: Check out exact diagnostic source
         timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
