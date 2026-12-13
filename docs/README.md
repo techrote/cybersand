@@ -10,6 +10,15 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## PixelFlyers post-976 recovery — Draft/HOLD
+
+[Integrated source and qualification](operations/pixelflyers-post976-atmospheric-recovery-001/README.md),
+[owner controls and compact assessment](operations/pixelflyers-post976-owner-guide.md)
+and [exact historical donors and retained failures](research/pixelflyers/post976-recovery-intake.md)
+cover the independent atmospheric/aircraft recovery. Arcadelander, current Water
+controls and existing mechanical ownership remain retained; resulting-source
+execution and owner acceptance are separate from historical evidence.
+
 Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
 
 Current repository admission: [final admission013](operations/final-repository-admission-013.md) preserves the original failed campaign and links the live exact-source qualification and merge register.

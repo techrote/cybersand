@@ -10,6 +10,18 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## PixelFlyers post-976 atmospheric recovery
+
+| Question | Canonical route |
+| --- | --- |
+| Which source was recovered, and do historical greens qualify it now? | [Recovery gates](../operations/pixelflyers-post976-atmospheric-recovery-001/README.md), [donor failures](../research/pixelflyers/post976-recovery-intake.md) |
+| Where are Wind Lab, aircraft selection, weather and Water controls? | [Ordinary operation](../operations/pixelflyers-post976-owner-guide.md) |
+| Is wind a competing gas solver or a bounded aircraft field? | [Atmospheric ownership](../operations/pixelflyers-post976-atmospheric-recovery-001/atmosphere.md) |
+| Does advanced flight replace Arcadelander or raise the canvas cap? | [Design choices](../operations/pixelflyers-post976-atmospheric-recovery-001/README.md#exact-recovery-and-design-choices) |
+
+The [supplemental recovery questions](retrieval-questions-pixelflyers-post976.json)
+are additive; the original frozen population remains unchanged.
+
 ## Cumulative feature reconciliation 009
 
 | Question | Canonical route |

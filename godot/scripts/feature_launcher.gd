@@ -15,6 +15,7 @@ const FEATURE_SCENES := {
 	"depth":"res://depth_lab.tscn", "deepworks":"res://deepworks.tscn",
 	"player_playground":"res://player_playground.tscn",
 	"pixeltanks":"res://pixeltanks.tscn", "pixelboats":"res://main.tscn",
+	"pixelflyers":"res://main.tscn",
 }
 var _launch_pending := false
 var launch_error := ""
@@ -32,6 +33,9 @@ func _ready() -> void:
 		preload("res://scripts/window_placement.gd").apply_at_launch(get_window())
 	if first_launch and "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args():
 		launch.call_deferred("pixeltanks")
+		return
+	if first_launch and "--pixelflyers" in OS.get_cmdline_user_args():
+		launch.call_deferred("pixelflyers")
 		return
 	if first_launch and "--pixelboats" in OS.get_cmdline_user_args():
 		var args: PackedStringArray = OS.get_cmdline_user_args()
@@ -106,6 +110,7 @@ func _build_menu() -> void:
 	column.add_child(_launch_status)
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
 	_button(column, "PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain", "pixeltanks")
+	_button(column, "PixelFlyers — aircraft, weather and Flight & Wind Lab in the Workbench", "pixelflyers")
 	_button(column, "Pixelboats — pilot Inlet Runner through simulated waves in the Workbench", "pixelboats")
 	for route: String in BoatConfig.EXPEDITIONS:
 		_button(column,"Pixelboats expedition — "+str(BoatConfig.item(BoatConfig.SCENES,route).label)+" · 8192 × 1024","pixelboats:"+route)
@@ -176,11 +181,15 @@ func launch(destination: String) -> bool:
 	var scene := scene_for_feature(destination)
 	if scene.is_empty(): return _refuse_launch("Unknown feature; choose one of the available entries.")
 	var previous: Dictionary = {}
-	for key: String in ["cybersand_feature","cybersand_pixelboats_start","cybersand_pixelboats_start_model"]:
+	for key: String in ["cybersand_feature","cybersand_pixelboats_start","cybersand_pixelboats_start_model","pixelflyers_requested"]:
 		if tree.has_meta(key): previous[key] = tree.get_meta(key)
 	var feature: String = destination
 	tree.remove_meta("cybersand_pixelboats_start")
 	tree.remove_meta("cybersand_pixelboats_start_model")
+	tree.remove_meta("pixelflyers_requested")
+	if destination == "pixelflyers":
+		feature = "shared_workbench"
+		tree.set_meta("pixelflyers_requested",true)
 	if destination == "pixelboats" or destination.begins_with("pixelboats:"):
 		feature = "shared_workbench"
 		var route: String = "inlet" if destination == "pixelboats" else destination.trim_prefix("pixelboats:")
@@ -193,7 +202,7 @@ func launch(destination: String) -> bool:
 	var error := _request_scene_change(scene)
 	if error == OK: return true
 	_launch_pending = false
-	for key: String in ["cybersand_feature","cybersand_pixelboats_start","cybersand_pixelboats_start_model"]:
+	for key: String in ["cybersand_feature","cybersand_pixelboats_start","cybersand_pixelboats_start_model","pixelflyers_requested"]:
 		if previous.has(key): tree.set_meta(key,previous[key])
 		else: tree.remove_meta(key)
 	return _refuse_launch("Could not open this feature (%s). The current selection is unchanged; choose an entry to retry." % error_string(error))

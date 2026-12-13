@@ -3648,6 +3648,9 @@ func _workbench_boat_piloted() -> bool:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
+		if shared_workbench.pixelflyers_key(event):
+			get_viewport().set_input_as_handled()
+			return
 		var focused: Control = get_viewport().gui_get_focus_owner()
 		if event is InputEventKey and not event.echo and not (focused is LineEdit or focused is TextEdit) \
 				and not shared_workbench.modal_input_blocked():
@@ -4534,6 +4537,7 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 	if shared_workbench != null:
 		if physical_actor_session != null:
 			physical_actor_session.apply_workbench_results(snapshot.serial,snapshot.lab_context.get("workbench_gcr",{}))
+			physical_actor_session.ingest_pixelflyers_payload(snapshot.lab_context.get("pixelflyers_payload",{}))
 			physical_actor_session.accept_equipment_feedback(snapshot.physical_usables)
 		return
 	rapier_bridge.apply_cellular_results(
@@ -7885,7 +7889,16 @@ func _publish_workbench_keyboard() -> void:
 			return
 	var gesture: bool = shared_workbench.actor_interaction != null \
 		and shared_workbench.actor_interaction.actively_manipulating()
-	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not _actor_window_has_focus() \
+	# A requested experiment may be observed in its own focused Lab Window.
+	# This grants no keyboard authority to unrelated windows or other vehicles.
+	var flight_scripted: bool = shared_workbench.pixel_flight.pilot_controls_active() \
+		and bool(shared_workbench.pixel_flight.experiment.running)
+	var input_has_focus: bool = _actor_window_has_focus() \
+		or (flight_scripted and shared_workbench.pixel_flight.experiment_window_has_focus())
+	if flight_scripted and not input_has_focus:
+		shared_workbench.pixel_flight.experiment_control("","stop")
+		shared_workbench.message = "Flight experiment stopped because both flight and Lab windows lost focus."
+	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not input_has_focus or shared_workbench.modal_input_blocked() \
 		or (shared_workbench.actor_interaction != null and shared_workbench.actor_interaction.blocks_human_input()) \
 		or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:
 		if not _actor_input_rearm:
@@ -7902,6 +7915,20 @@ func _publish_workbench_keyboard() -> void:
 	var slot: int = shared_workbench.pilot_slot
 	var observed: Dictionary = physical_actor_session._view(slot,false)
 	var model: String = str(observed.get("model",""))
+	if preload("res://scripts/pixelflyers/catalogue.gd").has_model(model):
+		var input = preload("res://scripts/pixelflyers/input.gd")
+		if _actor_input_rearm:
+			# Scripted controls do not sample physical keys. Stop still cancels
+			# and rearms the manual pilot until all held keys are released.
+			if not flight_scripted and input.active(): return
+			_actor_input_rearm = false
+		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if flight_scripted else input.sample()
+		# Completion/refusal already cancelled its command. Do not reacquire
+		# authority with an empty or previously active experiment action.
+		if flight_scripted and not bool(shared_workbench.pixel_flight.experiment.running): return
+		if paused: return
+		physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),{"pixelflyers":controls},{"q":false,"e":false,"s":false,"boost":false},false)
+		return
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
 	var is_boat: bool = model in PixelboatsProfile.IDS
 	var action := CyberPlayerPlaygroundInput.sample(true,true)
@@ -7936,7 +7963,7 @@ func _publish_workbench_keyboard() -> void:
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
 	if _actor_input_rearm:
-		if PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
+		if preload("res://scripts/pixelflyers/input.gd").active() or PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
