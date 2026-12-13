@@ -24,14 +24,18 @@ jobs:
       GODOT_SILENCE_ROOT_WARNING: '1'
       LIBGL_ALWAYS_SOFTWARE: '1'
       PXF_EVIDENCE: ${{ github.workspace }}/build/pixelflyers/linux-focus
-      PXF_ARTIFACT: ${{ runner.temp }}/pixelflyers-frozen-linux
-      PXF_ENGINE: ${{ runner.temp }}/pixelflyers-godot/Godot_v4.7-stable_linux.x86_64
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ env.PIXELFLYERS_APPLICATION_SHA }}
           lfs: false
           persist-credentials: false
+      - name: Define temporary paths after runner assignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'PXF_ARTIFACT=%s\n' "$RUNNER_TEMP/pixelflyers-frozen-linux" >> "$GITHUB_ENV"
+          printf 'PXF_ENGINE=%s\n' "$RUNNER_TEMP/pixelflyers-godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
       - name: Record separate application and workflow identities
         shell: bash
         run: |
