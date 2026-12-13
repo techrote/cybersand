@@ -1,3 +1,15 @@
 {
-  "enabled_classes": ["RefCounted", "ProjectSettings", "OS", "FileAccess"]
+  "enabled_classes": [
+    "RefCounted",
+    "ProjectSettings",
+    "OS",
+    "FileAccess",
+    "HashingContext",
+    "PhysicsServer2D",
+    "PhysicsDirectBodyState2D",
+    "RigidBody2D",
+    "StaticBody2D",
+    "Thread",
+    "World2D"
+  ]
 }
