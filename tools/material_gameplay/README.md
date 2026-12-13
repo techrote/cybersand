@@ -36,6 +36,17 @@ again. Normal owner launch performs that same preparation before opening the GUI
 an import failure prevents GUI launch. CI requires a cold-cache receipt and never
 uses a separate preimport command to qualify this owner path.
 
+The first actual Windows attempt (`49071938732`, source `b0a874668af26ce6ce497b5b3219a04146be0485`)
+failed before import because `powershell.exe` could not resolve `Get-FileHash`.
+The log establishes that command-resolution failure; an inherited PowerShell 7
+module path is a plausible host cause, not a demonstrated causal diagnosis.
+The launcher now uses streaming .NET SHA-256 and loads its executing shell's
+own built-in Utility and Management manifests explicitly. It does not rewrite
+`PSModulePath`, skip verification, or replace the cold owner path. A focused
+Windows-only test executes this actual verifier on exact fixture bytes and then
+requires rejection of a changed file. Linux skips that test explicitly; successful
+real Windows preparation and application execution remain separate required gates.
+
 The laboratory gallery cancellation/no-effect guards and the complete Saltworks
 Reservoir application sequence through at least tick 1200 with all three
 ordinary PAINT interventions then run from that same extraction. The unchanged process runner retains errors,

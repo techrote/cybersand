@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 import warnings
@@ -149,6 +152,36 @@ class LaboratoryEvaluatorTests(unittest.TestCase):
             (evidence / "import.stdout.log").write_text("changed", encoding="utf-8")
             with self.assertRaises(ValueError):
                 lab.validate_owner_preparation(record, evidence, package, self.source, "b" * 64, "c" * 64)
+
+    @unittest.skipUnless(os.name == "nt", "requires actual Windows PowerShell")
+    def test_actual_owner_verifier_accepts_exact_files_and_rejects_a_change(self):
+        # Deliberate small unit fixture; no engine or application execution is
+        # claimed. Inherit the real CI shell environment, including module paths.
+        with tempfile.TemporaryDirectory(prefix="laboratory verifier ") as temp:
+            root = Path(temp) / "Extracted owner path with spaces"
+            root.mkdir()
+            script = root / "Verify-And-Open.ps1"
+            shutil.copyfile(lab.ROOT / "tools/material_gameplay/Verify-And-Open.ps1", script)
+            for index in range(100):
+                (root / f"fixture-{index}.txt").write_text(f"exact fixture bytes {index}\n", encoding="utf-8")
+            lab.write(root / "PACKAGE.json", {
+                "schema": "cybersand-material-gameplay-windows-package-v1",
+                "application_source": self.source, "owner_physical_acceptance": False,
+                "runtime_publication": False, "files_sha256": lab.inventory(root),
+            })
+            (root / "PACKAGE.sha256").write_text(lab.sha(root / "PACKAGE.json") + "\n", encoding="ascii")
+            command = ["powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                       "-File", str(script), "-VerifyOnly"]
+            good = subprocess.run(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, errors="replace", timeout=60, check=False)
+            self.assertEqual(good.returncode, 0, good.stdout)
+            self.assertIn("MIG001_PACKAGE_VERIFIED " + self.source, good.stdout)
+            (root / "fixture-42.txt").write_text("changed fixture bytes", encoding="utf-8")
+            bad = subprocess.run(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                 text=True, errors="replace", timeout=60, check=False)
+            self.assertNotEqual(bad.returncode, 0, bad.stdout)
+            self.assertIn("Missing or changed laboratory file: fixture-42.txt", bad.stdout)
+            self.assertNotIn("MIG001_PACKAGE_VERIFIED ", bad.stdout)
 
     def test_terminal_requires_one_actual_success(self):
         good = 'MIG001_GALLERY_GUARDS {"checks": 3, "failures": []}\n'

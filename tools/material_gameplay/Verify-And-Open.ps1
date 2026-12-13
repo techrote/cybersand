@@ -3,10 +3,31 @@ param([switch]$VerifyOnly, [switch]$PrepareOnly, [string]$ResultsDirectory)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
+# A PowerShell 7 parent can pass its module search path to powershell.exe.
+# Resolve only this executing shell's built-in modules; do not rewrite the
+# owner's environment or depend on command discovery in another installation.
+$BuiltInModuleManifests = @()
+foreach ($BuiltInName in @('Microsoft.PowerShell.Management', 'Microsoft.PowerShell.Utility')) {
+    $BuiltInManifest = [IO.Path]::Combine($PSHOME, 'Modules', $BuiltInName, ($BuiltInName + '.psd1'))
+    Import-Module -Name $BuiltInManifest -Force -ErrorAction Stop
+    $BuiltInModuleManifests += $BuiltInManifest
+}
+function Get-LaboratorySha256([string]$Path) {
+    $Stream = [IO.File]::OpenRead($Path)
+    $Algorithm = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString($Algorithm.ComputeHash($Stream)).Replace('-', '').ToLowerInvariant()
+    }
+    finally {
+        $Algorithm.Dispose()
+        $Stream.Dispose()
+    }
+}
+
 $ManifestPath = Join-Path $PSScriptRoot 'PACKAGE.json'
 $ExpectedManifest = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'PACKAGE.sha256') -Raw).Trim()
 if ($ExpectedManifest -notmatch '^[0-9a-f]{64}$' -or
-    (Get-FileHash -LiteralPath $ManifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $ExpectedManifest) {
+    (Get-LaboratorySha256 $ManifestPath) -ne $ExpectedManifest) {
     throw 'Laboratory package manifest hash differs.'
 }
 $Manifest = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
@@ -16,7 +37,7 @@ if ($Manifest.schema -ne 'cybersand-material-gameplay-windows-package-v1' -or
 }
 $Prefix = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\') + '\'
 function Assert-Payload {
-    if ((Get-FileHash -LiteralPath $ManifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $ExpectedManifest -or
+    if ((Get-LaboratorySha256 $ManifestPath) -ne $ExpectedManifest -or
         (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'PACKAGE.sha256') -Raw).Trim() -ne $ExpectedManifest) {
         throw 'Laboratory manifest changed during owner preparation.'
     }
@@ -28,7 +49,7 @@ function Assert-Payload {
         $Target = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot $Entry.Name))
         if (-not $Target.StartsWith($Prefix, [StringComparison]::OrdinalIgnoreCase) -or
             -not (Test-Path -LiteralPath $Target -PathType Leaf) -or
-            (Get-FileHash -LiteralPath $Target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Entry.Value) {
+            (Get-LaboratorySha256 $Target) -ne $Entry.Value) {
             throw ('Missing or changed laboratory file: ' + $Entry.Name)
         }
         $Count += 1
@@ -63,7 +84,10 @@ $Record = [ordered]@{
     status = 'RUNNING'
     application_source = $Manifest.application_source
     package_manifest_sha256 = $ExpectedManifest
-    console_sha256 = (Get-FileHash -LiteralPath $Console -Algorithm SHA256).Hash.ToLowerInvariant()
+    console_sha256 = (Get-LaboratorySha256 $Console)
+    powershell_version = $PSVersionTable.PSVersion.ToString()
+    powershell_home = $PSHOME
+    builtin_module_manifests = $BuiltInModuleManifests
     project = $Project
     arguments = $ImportArguments
     cache_present_before = (Test-Path -LiteralPath (Join-Path $Project '.godot'))
@@ -111,7 +135,7 @@ finally {
     $Record.elapsed_seconds = $Clock.Elapsed.TotalSeconds
     foreach ($Path in @($Stdout, $Stderr)) {
         if (Test-Path -LiteralPath $Path -PathType Leaf) {
-            $Record.logs[(Split-Path -Leaf $Path)] = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $Record.logs[(Split-Path -Leaf $Path)] = (Get-LaboratorySha256 $Path)
         }
     }
     $Record | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $ResultsDirectory 'PREPARATION.json') -Encoding utf8

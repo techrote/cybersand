@@ -8,6 +8,7 @@ var _gallery: Control
 var _preview_only := false
 var _started := 0
 var _startup_extent: Array = []
+var _frame_custody: Dictionary = {"verified":false}
 
 func _initialize() -> void:
 	workers = clampi(int(OS.get_environment("MIG001_WORKERS")),1,16)
@@ -44,9 +45,26 @@ func _save_record() -> void:
 		"preview_only":_preview_only,"elapsed_seconds":float(Time.get_ticks_msec()-_started)/1000.0,
 		"checks":checks,"failures":failures,"frames":frames,"comparison_frames":comparison_frames,
 		"authored_transitions":authored_transitions,"observations":observations,"performance":measurements,
+		"frame_custody":_frame_custody,
 		"owner_physical_acceptance":false}
 	var file := FileAccess.open(evidence.path_join("application-readback.json"),FileAccess.WRITE)
 	if file != null: file.store_string(JSON.stringify(record,"\t")+"\n")
+
+func _verify_retained_frames() -> void:
+	var names: Dictionary = {}
+	var duplicates: Array[String] = []
+	var mismatches: Array[String] = []
+	for frame: Dictionary in frames+comparison_frames:
+		var filename := str(frame.get("file",""))
+		if names.has(filename): duplicates.append(filename)
+		names[filename] = true
+		if filename.is_empty() or FileAccess.get_sha256(evidence.path_join(filename)) != str(frame.get("sha256","")):
+			mismatches.append(filename)
+	_frame_custody = {"verified":duplicates.is_empty() and mismatches.is_empty(),
+		"records":frames.size()+comparison_frames.size(),"unique_files":names.size(),
+		"duplicate_files":duplicates,"hash_mismatches":mismatches}
+	check(duplicates.is_empty(),"every application capture keeps a distinct filename")
+	check(mismatches.is_empty(),"all retained application frame hashes still match")
 
 func _sample(phase: String) -> Dictionary:
 	var snapshot: Variant = host.latest_snapshot
@@ -185,7 +203,10 @@ func _observe(id: String) -> bool:
 		if target <= 0: continue
 		if not await _play_to(id,target): return false
 		row.samples.append(_sample("observed-"+str(target)))
-		if not await laboratory_screenshot(id+"-tick-"+str(int(worker.paint_state().tick)),false): return false
+		# Different requested frontiers can share one acknowledged native tick
+		# after a worker overshoot. Keep the requested frontier in the filename
+		# so the post-intervention observation cannot overwrite its pre-cut image.
+		if not await laboratory_screenshot(id+"-target-"+str(target)+"-tick-"+str(int(worker.paint_state().tick)),false): return false
 		for index: int in range(actions.size()):
 			if int(actions[index].at_tick) != target: continue
 			var result: Dictionary = bench.material_audition.request_material_gameplay_intervention(id,index)
@@ -241,6 +262,7 @@ func run() -> void:
 			for entry: Dictionary in GameplayScenes.descriptions():
 				if not requested.is_empty() and str(entry.id) not in requested.split(","): continue
 				if not await _observe(str(entry.id)): break
+	_verify_retained_frames()
 	if host != null:
 		host.queue_free()
 		await process_frame
