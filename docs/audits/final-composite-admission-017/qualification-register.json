@@ -4,7 +4,7 @@
   "repository": "techrote/cybersand",
   "authoritative_pr": 976,
   "admission": {
-    "disposition": "QUALIFIED_BY_COMPOSITE_EVIDENCE_PENDING_MERGE",
+    "disposition": "MERGED_TO_MAIN_AFTER_COMPOSITE_QUALIFICATION",
     "owner_composite_authority": true,
     "monolithic_green_workflow_required": false,
     "applicable_case_executions": 4170,
@@ -4772,6 +4772,34 @@
     "product_failure_unresolved": false,
     "requires_wholesale_rerun": false,
     "requires_authoritative_head_change": false,
-    "merge_authorized": true
+    "merge_authorized": true,
+    "merge_completed": true,
+    "resulting_main_verified": true,
+    "resulting_tree_equals_qualified_head_tree": true
+  },
+  "merge_result": {
+    "merged": true,
+    "merged_at": "2026-12-13T04:22:28Z",
+    "pull_request": 976,
+    "merge_method": "merge",
+    "merge_commit_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "resulting_main_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "resulting_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+    "parents": [
+      "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "5e974afa9631dfd48d84cf657226230af219c56d"
+    ],
+    "expected_head_guard": "5e974afa9631dfd48d84cf657226230af219c56d",
+    "github_reported_merged": true,
+    "commit_signature_verified": true
+  },
+  "final_evaluator": {
+    "run_id": 49049140728,
+    "artifact_id": 16650609385,
+    "name": "CyberSand-010A-Windows-5e974afa9631dfd48d84cf657226230af219c56d-49049140728-1",
+    "size_in_bytes": 140863104,
+    "artifact_sha256": "b9c36ef1cf52824d3c0e0b2e97edda60a717a17209abedd4381102e0e375f3a5",
+    "expired": false,
+    "expires_at": "2027-03-13T01:04:55Z"
   }
 }
