@@ -126,6 +126,8 @@ GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES
     # headless silently omits those original obligations on both platforms.
     "test_play_ui005_session_selection",
     "test_cumulative_vehicle_navigation",
+    # Original owner-observer lifecycle fixtures exercise displayed Menu/F2.
+    "test_art_owner_evaluator_sessions", "test_art_owner_evaluator_transition_close",
     "test_pixelboats_large_world_display", "test_pixelboats_large_world_display_compact",
     # This additive opt-in material control reads real pixels and must retain
     # Windows ANGLE execution as well as the automatic Linux render routing.

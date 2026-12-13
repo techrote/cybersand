@@ -23,6 +23,9 @@ var ready_usec := 0
 var output_path := ""
 var teardown_usec := -1
 var ordinary_workbench := false
+var initial_launch_pending := false
+var observed_scene_id := 0
+var closing_scenes: Array[WeakRef] = []
 
 func _evaluation_title() -> String:
 	return "CyberSand · Workbench evaluation" if ordinary_workbench else "CyberSand · Art evaluation"
@@ -37,25 +40,61 @@ func _initialize() -> void:
 	root.close_requested.connect(_finish)
 	node_added.connect(_diagnostic_node_added)
 	_diagnostic_node_added(root)
-	set_meta("cybersand_feature", "shared_workbench")
 	_start.call_deferred()
 
 func _start() -> void:
-	host = load("res://main.tscn").instantiate()
-	root.add_child(host)
+	if finishing: return
+	# The ordinary launcher applies the saved worker preference before Main
+	# constructs its worker and admits the same current_scene used by Menu/F2.
+	initial_launch_pending = true
+	var error := change_scene_to_file("res://feature_launcher.tscn")
+	if error != OK:
+		initial_launch_pending = false
+		push_error("Could not open the evaluator launcher: " + error_string(error))
+		_write_report("launch_failed")
+		finishing = true
+		quit(1)
+		return
 	root.title = _evaluation_title()+" · Ctrl+F12 saves timing"
 	print("ART_OWNER_EVALUATOR ", JSON.stringify({"godot":Engine.get_version_info().string,
 		"display":DisplayServer.get_name(), "source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"automatic_requests":false, "report":output_path}))
+
+
+func _follow_current_scene() -> void:
+	var scene: Node = current_scene
+	var scene_id := scene.get_instance_id() if is_instance_valid(scene) else 0
+	if scene_id == observed_scene_id: return
+	observed_scene_id = scene_id
+	host = null
+	panel = null
+	ready_usec = 0
+	observed_request = {}
+	observed_close = {}
+	observed_stop = {}
+	previous_visible = false
+	previous_manual_edit = false
+	previous_phase = "launcher" if scene != null and scene.scene_file_path == "res://feature_launcher.tscn" else "feature"
+	if scene is Control and scene.scene_file_path == "res://main.tscn":
+		host = scene
+		previous_phase = "startup"
+		root.title = _evaluation_title()+" · Ctrl+F12 saves timing"
+	_event("scene_changed")
+
 
 func _process(_delta: float) -> bool:
 	if finishing: return false
 	var now := Time.get_ticks_usec()
 	_record_frame(previous_phase, now - previous_usec)
 	previous_usec = now
-	if not is_instance_valid(host):
-		_finish()
-		return false
+	if initial_launch_pending and is_instance_valid(current_scene):
+		initial_launch_pending = false
+		if current_scene.scene_file_path == "res://feature_launcher.tscn":
+			if not current_scene.launch("shared_workbench"): _event("launch_refused")
+	_follow_current_scene()
+	# Returning to the launcher retires one Workbench, not the evaluator.
+	# The next ordinary admission supplies a fresh host and diagnostic panel.
+	if not is_instance_valid(host): return false
 	if not is_instance_valid(panel):
 		var workbench: Node = host.get("shared_workbench")
 		if is_instance_valid(workbench) and not workbench.applied.is_empty() and not workbench.busy():
@@ -165,8 +204,9 @@ func _timing(value: Variant) -> Dictionary:
 	return result
 
 func _event(kind: String) -> void:
-	var record := {"event":kind, "elapsed_usec":Time.get_ticks_usec() - began_usec}
-	if is_instance_valid(panel):
+	var record := {"event":kind, "elapsed_usec":Time.get_ticks_usec() - began_usec,
+		"scene_instance_id":observed_scene_id}
+	if is_instance_valid(host) and is_instance_valid(panel):
 		record["visible"] = panel.visible
 		record["provider_active"] = panel.provider.active
 		record["native_edit_active"] = panel.executor.active
@@ -185,6 +225,7 @@ func _event(kind: String) -> void:
 	events.append(record)
 
 func _write_report(reason: String) -> void:
+	_follow_current_scene()
 	_event(reason)
 	var report := {"schema":"art-owner-responsiveness-v1", "godot":Engine.get_version_info().string,
 		"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"), "display":DisplayServer.get_name(),
@@ -208,16 +249,47 @@ func _write_report(reason: String) -> void:
 		root.title = _evaluation_title()+" · Timing saved · Ctrl+F12 saves again"
 	print("ART_OWNER_TIMING_SAVED ", path)
 
+func _retire_current_scene_for_close() -> void:
+	var closing: Node = current_scene
+	if not is_instance_valid(closing): return
+	_follow_current_scene()
+	_event("closing_scene")
+	if closing.has_method("cancel_playable_session_recovery"):
+		closing.cancel_playable_session_recovery()
+	current_scene = null
+	closing_scenes.append(weakref(closing))
+	closing.queue_free()
+
+
+func _close_has_retired_scenes() -> bool:
+	if is_instance_valid(current_scene): return false
+	for owner: WeakRef in closing_scenes:
+		if is_instance_valid(owner.get_ref()): return false
+	return true
+
+
 func _finish() -> void:
 	if finishing: return
 	# Preserve a report even if an engine/native teardown stalls. Successful
 	# destruction replaces it with a measured completion receipt.
 	_write_report("before_teardown")
 	finishing = true
+	initial_launch_pending = false
 	var teardown_began := Time.get_ticks_usec()
-	if is_instance_valid(host): host.queue_free()
-	await process_frame
-	await process_frame
-	teardown_usec = Time.get_ticks_usec() - teardown_began
-	_write_report("teardown_completed")
-	quit()
+	# Scene replacement may already be queued while current_scene is null.
+	# Keep observing that boundary until every admitted scene has retired.
+	scene_changed.connect(_retire_current_scene_for_close)
+	_retire_current_scene_for_close()
+	for _boundary: int in 4:
+		await process_frame
+		await process_frame
+		_retire_current_scene_for_close()
+		if _close_has_retired_scenes():
+			teardown_usec = Time.get_ticks_usec() - teardown_began
+			_write_report("teardown_completed")
+			quit()
+			return
+	# Do not label a surviving or repeatedly replaced owner as completed.
+	_write_report("teardown_incomplete")
+	push_error("Evaluator teardown did not retire every admitted scene.")
+	quit(1)
