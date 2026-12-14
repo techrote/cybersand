@@ -199,7 +199,7 @@ func run() -> void:
 		await finish(); return
 	check(not bool(host.tower_context.get("wave_flow",{}).get("enabled",true)) and bench.applied.get("pixelboats",{}).get("solver","") == "current","actual FreeMass selected in the same boat environment")
 	check(not bench.pixelboats.persistence.request_save("user://unsupported-cumulative-water.cyboat"),"unsupported live-voyage law returns a clear ordinary save refusal")
-	check(bench.water_spray._profile_picker.item_count == 12,"all pre-existing reference profiles remain accessible")
+	check(bench.water_spray._profile_picker.item_count == 13,"all pre-existing reference profiles plus Wave Hybrid remain accessible")
 	await mechanical_to_marine_replacement()
 	await finish()
 
