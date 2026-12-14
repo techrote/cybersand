@@ -14,6 +14,8 @@ class Owner extends RefCounted:
 	var completion: Dictionary = {}
 	var requests := 0
 	var request_id := ""
+	# This isolated audition owner has no gameplay World.
+	func material_gameplay_state() -> Dictionary: return {"ok":false}
 	func material_audition_state() -> Dictionary: return state.duplicate(true)
 	func request_material_audition(request: Dictionary) -> Dictionary:
 		requests += 1

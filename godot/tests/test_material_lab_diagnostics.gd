@@ -175,9 +175,10 @@ func check_window_layout(panel: Variant) -> void:
 	var former_tab: int = panel._tabs.current_tab
 	var actions: Array = [["Make editable copy"],["New powder (definition test only)","Save material preset…"],
 		["Check built-in rule","Run edited reaction"],["Prepare experiment","Inspect contact","Swap the two cells"],
-		["Build + run comparison","Save World recipe…"],["Apply draft","Revert configuration"]]
+		["Build + run comparison","Save World recipe…"],["Apply draft","Revert configuration"],
+		["Load environment…","Back to World"]]
 	expect(panel._tabs.get_tab_count() == actions.size() and panel._tabs.get_tab_title(5) == "Current scene",
-		"The retained five-tab layout plus Current scene have explicit visible-action coverage")
+		"All seven tabs including Current scene and Gameplay lab have explicit visible-action coverage")
 	for dimensions: Vector2i in [Vector2i(1000,650),Vector2i(1280,720)]:
 		root.size = dimensions
 		root.content_scale_size = Vector2i(1920,1080)

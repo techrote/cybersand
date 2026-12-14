@@ -317,7 +317,7 @@ func mounted_workbench() -> void:
 	panel = lab.audition_panel
 	lab._tabs.current_tab = 5
 	if not await until(func() -> bool: panel.refresh_scene(); return panel.active_state.get("ok",false),"current-scene native capability readback"): return
-	expect(lab._tabs.get_tab_count() == 6 and lab._tabs.get_tab_title(5) == "Current scene","existing Lab extends Inspect and isolated comparison with a current-scene mode")
+	expect(lab._tabs.get_tab_count() == 7 and lab._tabs.get_tab_title(5) == "Current scene" and lab._tabs.get_tab_title(6) == "Gameplay lab","existing Lab extends Inspect and isolated comparison with a current-scene mode")
 	lab.select_material(2)
 	panel.use_active_as_draft()
 	var token: String = panel.active_state.world_id

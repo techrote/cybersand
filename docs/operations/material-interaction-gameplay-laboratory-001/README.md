@@ -337,3 +337,18 @@ Bind each result to the selected source, runtime and run attempt.
 The broad Ready suite alone cannot establish this coverage. A successful
 donor run remains evidence for its original application. This registration
 does not promote a default or imply physical owner acceptance.
+
+### Integrated Materials Lab tests, 14 December 2026
+
+The broad Godot suite on creative 6b2baecedc (49364830255) and the UI test
+on refinement 3455139368 (49385345403, Linux shard 2) exposed stale test
+assumptions after the gallery was added. The UI check now requires all seven
+titles in order. Current scene stays at index 5 and Gameplay lab follows it.
+The layout fixture explicitly has no active gameplay World. Diagnostics cover
+Load environment and Back to World at both existing sizes.
+
+On Windows with headless Godot 4.7 and the 99419fe7ca evaluator in a disposable
+copy, running the modified scripts with `--headless --path godot --script`
+passed material audition (4183), diagnostics (205), layout (23) and audition
+UI contract (127). The last two use a fake owner. These local checks do not
+qualify graphical interaction or the full source-dependent authoring suite.

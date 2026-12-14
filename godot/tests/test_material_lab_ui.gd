@@ -838,7 +838,11 @@ func run() -> void:
 		return
 	panel._python.text = "python" if OS.get_name() == "Windows" else "python3"
 	canonical_parity()
-	expect(panel._tabs.get_tab_count() == 6,"Existing inspection and isolated tabs plus Current scene are mounted")
+	var mounted_titles: Array[String] = []
+	for index: int in panel._tabs.get_tab_count():
+		mounted_titles.append(panel._tabs.get_tab_title(index))
+	expect(mounted_titles == ["Inspect","Edit copy","Reactions","Try originals","Compare edits","Current scene","Gameplay lab"],
+		"All seven Materials Lab tabs are mounted in order")
 	if not panel.catalogue.native_available:
 		expect(false,"Matching rebuilt native inspector is required: " + str(panel.catalogue.error))
 		finish()
