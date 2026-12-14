@@ -156,7 +156,7 @@ def main() -> int:
     parser.add_argument('--windows-preview',action='store_true',help='Run the actual bundled PowerShell preview for browser integration on Windows')
     parser.add_argument('--windows-preview-script',type=Path,help='Optional absolute path to a committed external PowerShell preview; requires --windows-preview and preserves the sealed application')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','cellular-strata','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','catalogue','workloads','performance','material-corpus','runtime-resilience'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistence-runtime-refusal','persistence-runtime-retirement-diagnostic','persistent-backup','tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','cellular-strata','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','catalogue','workloads','performance','material-corpus','runtime-resilience'),default='workbench')
     parser.add_argument('--engine-filesystem-probe',action='store_true',help='Run the pinned engine IDBFS scratch regression without an application main or renderer')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')

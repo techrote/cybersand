@@ -6,7 +6,7 @@ import {monitorContenderLaunch} from './contender_launch_diagnostics.mjs';
 // state, IndexedDB records, Web Locks or Godot callbacks.
 export async function runPersistenceAdversarialScenarios({
   page, context, url, report, output, deadline, clickControl, setPaused,
-  waitState, snapshot, capture, check, selectLauncherPresentation, setPhase,
+  waitState, snapshot, capture, check, selectLauncherPresentation, setPhase, runtimeRefusalPolicy = false, orderlyRetirementDiagnostic = false,
 }) {
   const begun = performance.now();
   const bound = (maximum = 120000) => Math.min(deadline(), maximum);
@@ -88,12 +88,35 @@ export async function runPersistenceAdversarialScenarios({
     launchMonitor.mark('navigation-attempt');
     await contender.goto(contenderUrl.toString(), {waitUntil: 'load', timeout: bound()});
     launchMonitor.mark('navigation-returned');
-    await launcher(contender);
+    if(runtimeRefusalPolicy) {
+      await contender.waitForFunction(()=>window.CyberSandStartup?.snapshot().terminal===true,
+        null,{timeout:bound(210000),polling:250});
+    } else await launcher(contender);
   } catch (error) {
     await launchMonitor.finish('launcher-failed');
     throw error;
   }
-  await launchMonitor.finish('launcher-ready');
+  await launchMonitor.finish(runtimeRefusalPolicy?'runtime-policy-terminal':'launcher-ready');
+  if(runtimeRefusalPolicy) {
+    const evidence = report.contender_launch_diagnostics;
+    const refused = evidence.snapshot?.startup;
+    check('firefox-threaded-policy-refuses-before-engine',
+      report.browser==='firefox' && report.build_info.profile==='threaded' &&
+      refused?.phase==='busy' && refused.terminal===true &&
+      refused.capabilities.firefox_threaded_origin_admission===true &&
+      !refused.engine_invoked && !refused.admitted && !evidence.snapshot.scene &&
+      evidence.snapshot.worker_attempts===0 &&
+      !evidence.events.some(event=>event.event==='playwright-worker'||(event.event==='request'&&/\.wasm$/.test(event.path))),
+      {startup:refused,diagnostics:evidence});
+    check('runtime-refusal-panel-visible',await contender.locator('#cybersand-startup').isVisible());
+    await capture('03-contender-runtime-refusal',contender);
+    // The pinned shell emits a generic console Error for a rejected startGame.
+    // Permit that exact message only during this independently witnessed busy
+    // state; retain it, and fail every unrelated console or page exception.
+    const known=contenderConsole.filter(item=>item.type==='error'&&item.text==='Error');
+    check('runtime-refusal-console-bounded',known.length<=1,{messages:contenderConsole});
+    for(const item of known)item.expected_refusal=true;
+  } else {
   await selectLauncherPresentation('contender-fresh-vm-launcher',contender);
   await clickControl(/^Persistent areas/, contender);
   await terminal(contender);
@@ -108,6 +131,7 @@ export async function runPersistenceAdversarialScenarios({
     refusal.durable_generation === 0, {manifest: refused.persistent_manifest || {},
       durable_generation: refusal.durable_generation});
   await capture('03-contender-informative-refusal', contender);
+  }
 
   await page.bringToFront();
   await page.waitForFunction(frame => window.cybersand.process_frames > frame,
@@ -136,6 +160,49 @@ export async function runPersistenceAdversarialScenarios({
   await snapshot('exclusive-owner-released-through-menu', page);
 
   setPhase('persistent-contender-retry');
+  if(runtimeRefusalPolicy) {
+    check('runtime-owner-lease-remains-until-document-retirement',
+      await page.evaluate(()=>window.CyberSandStartup?.snapshot().admitted===true));
+    const stillBusy=await contender.evaluate(()=>window.CyberSandStartup?.snapshot());
+    check('refusal-remains-terminal-until-explicit-retry',stillBusy?.phase==='busy'&&stillBusy.terminal);
+    if(orderlyRetirementDiagnostic) {
+      // Diagnostic ONLY, not a shipped user action or original transfer pass.
+      // The native owner has acknowledged Save All and returned to the launcher.
+      // Use the pinned Engine's public quit request, and require its actual
+      // exit cleanup callback (rtenv becomes null), not a sleep or manual worker kill.
+      setPhase('diagnostic-orderly-engine-retirement');
+      const receipt=await page.evaluate(()=>{
+        if(typeof engine==='undefined'||typeof engine.requestQuit!=='function'||!engine.rtenv)
+          return {available:false};
+        const before={available:true,had_runtime:!!engine.rtenv,
+          phase:window.CyberSandStartup?.snapshot().phase};
+        engine.requestQuit();
+        return before;
+      });
+      check('diagnostic-engine-quit-requested',receipt.available&&receipt.had_runtime&&receipt.phase==='ready',{receipt});
+      await page.waitForFunction(()=>typeof engine!=='undefined'&&engine.rtenv===null,null,{timeout:bound(60000),polling:250});
+      check('diagnostic-engine-exit-cleanup-observed',true);
+      check('diagnostic-document-still-holds-runtime-lease',
+        await page.evaluate(()=>window.CyberSandStartup?.snapshot().admitted===true));
+    }
+    await page.close();
+    await contender.bringToFront();
+    setPhase('persistent-runtime-explicit-reload');
+    await Promise.all([contender.waitForNavigation({waitUntil:'domcontentloaded',timeout:bound(90000)}),
+      contender.getByRole('button',{name:'Reload this evaluator'}).click({timeout:bound(10000)})]);
+    await contender.waitForFunction(()=>{
+      const startup=window.CyberSandStartup?.snapshot();
+      return startup?.terminal===true;
+    },null,{timeout:bound(210000),polling:250});
+    const startup=await contender.evaluate(()=>window.CyberSandStartup?.snapshot());
+    check('runtime-retry-ready-after-owner-document-closed',
+      startup?.phase==='ready'&&startup.admitted&&startup.engine_invoked&&startup.engine_start_promise_resolved,
+      {startup});
+    await launcher(contender);
+    await selectLauncherPresentation('runtime-policy-transferred-launcher',contender);
+    await clickControl(/^Persistent areas/,contender);
+    await terminal(contender);
+  } else {
   await contender.bringToFront();
   const beforeRetry = await contender.evaluate(() => window.cybersand.process_frames);
   await clickControl(/^Retry safely$/, contender);
@@ -144,9 +211,11 @@ export async function runPersistenceAdversarialScenarios({
     return state?.process_frames > frame && state.persistent_areas?.ready &&
       !state.persistent_areas.busy;
   }, beforeRetry, {timeout: bound(), polling: 250});
+  }
   await setPaused(true, contender);
   const adopted = await snapshot('contender-retry-restored-native-profile', contender);
   check('released-profile-opens-in-original-contending-tab', !adopted.persistent_areas.quarantined &&
+    adopted.persistent_areas.ready && !adopted.persistent_areas.busy &&
     adopted.persistent_areas.session_id === finalSaved.persistent_areas.session_id &&
     adopted.persistent_areas.durable_generation >= finalSaved.persistent_areas.durable_generation,
   {session_id: adopted.persistent_areas.session_id,
@@ -169,6 +238,7 @@ export async function runPersistenceAdversarialScenarios({
   // Godot sends push_warning through stderr, represented as console.error by
   // the Web template. Admit only the deliberately exercised lock refusal and
   // its immediately paired engine stack line; retain both original messages.
+  if(!runtimeRefusalPolicy) {
   const warning = 'WARNING: PERSISTENT_AREAS_REFUSED: This persistent profile is open in another browser tab.';
   const warningIndices = contenderConsole.flatMap((item, index) => item.text === warning ? [index] : []);
   const warningIndex = warningIndices.length === 1 ? warningIndices[0] : -1;
@@ -178,18 +248,26 @@ export async function runPersistenceAdversarialScenarios({
   {matching_warning_count: warningIndices.length});
   report.expected_refusal_messages = [contenderConsole[warningIndex], warningStack];
   for (const item of report.expected_refusal_messages) item.expected_refusal = true;
+  } else report.expected_refusal_messages=contenderConsole.filter(item=>item.expected_refusal===true);
   const errors = contenderConsole.filter(item => item.type === 'error' &&
     !item.expected_refusal && !/favicon\.ico.*404/.test(item.text));
   check('contender-has-no-runtime-exceptions', contenderErrors.length === 0,
     {errors: contenderErrors});
   check('contender-has-no-engine-errors', errors.length === 0, {errors});
   report.persistence_adversarial = {
-    schema: 'cybersand-browser-exclusive-profile-v1',
+    schema: orderlyRetirementDiagnostic?'cybersand-firefox-orderly-retirement-diagnostic-v1':runtimeRefusalPolicy?'cybersand-firefox-runtime-refusal-transfer-v1':'cybersand-browser-exclusive-profile-v1',
+    orderly_retirement_diagnostic: orderlyRetirementDiagnostic,
+    original_two_vm_predicate_qualified: !runtimeRefusalPolicy,
     elapsed_ms: performance.now() - begun,
-    scope: 'Two ordinary application VMs sharing the same browser origin; real UI refusal, continued native progression, acknowledged save, lease release, safe retry and exact native checkpoint transfer.',
+    scope: orderlyRetirementDiagnostic
+      ?'Diagnostic only: acknowledged native save and launcher, direct public Engine.requestQuit, observed engine cleanup, owner document close, explicit retry and exact native checkpoint transfer; not a shipped user action or original immediate transfer pass.'
+      :runtimeRefusalPolicy
+      ?'One admitted Firefox Threaded runtime; explicit pre-engine refusal, unaffected native owner, acknowledged save, document retirement, explicit reload and exact checkpoint transfer. Not simultaneous two-VM execution.'
+      :'Two ordinary application VMs sharing the same browser origin; real UI refusal, continued native progression, acknowledged save, lease release, safe retry and exact native checkpoint transfer.',
     initial_owner: {session_id: saved.persistent_areas.session_id,
       generation: saved.persistent_areas.durable_generation, records: originalRecords},
     transferred_records: finalRecords,
     restored_records: adoptedRecords,
   };
+  return runtimeRefusalPolicy?contender:page;
 }
