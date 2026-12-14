@@ -228,3 +228,24 @@ invented FPS target. Local and hosted Linux Compatibility captures use software
 rendering; they establish actual UI and physical observations, not TITAN RTX
 performance. The owner's Windows 11, 1920×1080,ANGLE/D3D11 application remains the
 physical and performance acceptance platform.
+
+## Legacy diagnostic export witness — 14 December 2026
+
+On integrated source 37b91a733e, both platforms in
+[GEN006 run 49360182121](https://github.com/techrote/cybersand/actions/runs/49360182121)
+failed the legacy writer after the seven-area route. The test parsed a path
+from a status sentence that owner refinement replaced with a separate
+selectable field. The corrected witness presses the same button, verifies
+success, checks a read-only selectable absolute path to the expected
+diagnostic file in the isolated profile and decodes the file at that path.
+All observed counter, memory-accounting and fresh-process checks remain.
+
+A disposable Windows Godot 4.7 Compatibility ANGLE/D3D11 TITAN RTX run
+with the same scripts plus this test change, native de381ab1 and Rapier
+8643a317, used the graphical legacy command in run_gen006_post976_sentinels.py
+with one worker and four hot and warm samples each. The writer recorded
+680 RAM-cache and 683 Workbench checks. A new process recorded 163 and
+166 respectively. Both returned zero without failures. The retained logs
+are reader-542f7d95c/legacy1/write.log and reopen.log. This local diagnostic
+used the earlier archive's provenance metadata. Hosted resulting-source
+qualification remains independent.
