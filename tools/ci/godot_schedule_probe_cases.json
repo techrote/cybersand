@@ -1,0 +1,327 @@
+{
+  "kind": "proposed matched infrastructure workload, not complete qualification",
+  "cases": [
+    {
+      "name": "test_actor_actuator_session",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_actuator_session.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_presentation_bounds",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_presentation_bounds.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_prototype_integration",
+      "timeout_seconds": 3940.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_prototype_integration.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_prototype_session",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_prototype_session.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_prototypes",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_prototypes.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_rig_actuation",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_rig_actuation.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_rig_integration",
+      "timeout_seconds": 3940.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_rig_integration.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_rig_session",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_rig_session.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_rigs",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_rigs.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_actor_usables_integration",
+      "timeout_seconds": 3940.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_actor_usables_integration.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_cell_world",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_cell_world.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_material_audition",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_material_audition.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_material_audition_profile",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_material_audition_profile.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_material_glow_control",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_material_glow_control.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_material_primitive_configuration",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_material_primitive_configuration.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_material_primitives_worker",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_material_primitives_worker.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_body_roster_bounds",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_body_roster_bounds.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_detail_contracts",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_detail_contracts.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_detail_jobs",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_detail_jobs.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_edge_contact_regression",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_edge_contact_regression.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_fire_presentation_regression",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_fire_presentation_regression.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_mechanical_interval",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_mechanical_interval.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_module",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_module.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_module_examples",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_module_examples.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_module_v2",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_module_v2.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_pixel_camera",
+      "timeout_seconds": 3940.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_pixel_camera.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_native_render_bridge_regression",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_native_render_bridge_regression.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_tick_failure_regression",
+      "timeout_seconds": 3940.0,
+      "estimated_seconds": 3.0,
+      "flags": [
+        "--script",
+        "res://tests/test_tick_failure_regression.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_worldgen_fields",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_worldgen_fields.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_worldgen_grammar",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_worldgen_grammar.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_worldgen_planes",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_worldgen_planes.gd"
+      ],
+      "requires_display": false
+    },
+    {
+      "name": "test_worldgen_typed",
+      "timeout_seconds": 1200.0,
+      "estimated_seconds": 15.0,
+      "flags": [
+        "--script",
+        "res://tests/test_worldgen_typed.gd"
+      ],
+      "requires_display": false
+    }
+  ],
+  "selection_basis": "Original registered applicable independent headless cases across actor/session, cells/materials, native presentation/mechanics/module and worldgen contracts; actual runtime timings not yet measured",
+  "requires_independent_engine_process_and_profile": true
+}

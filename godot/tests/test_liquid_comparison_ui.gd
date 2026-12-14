@@ -115,13 +115,33 @@ func run() -> void:
 	choose(panel,1)
 	panel.normalize_water.button_pressed = false
 	panel.apply_button.pressed.emit()
-	expect(await wait_for(func() -> bool: return desktop.pending_microscenario_apply.is_empty()), "no-opt-in refusal is acknowledged")
+	var refusal_serial: int = int(desktop.pending_microscenario_apply.get("serial",0))
+	# Main can consume the refusal outcome before the next copied snapshot.
+	# Keep one original wait budget, but observe this request's native readback.
+	var refusal_published: bool = await wait_for(func() -> bool:
+		var context: Dictionary = desktop.tower_context
+		var attempt: Variant = context.get("liquid_construction_attempt",{})
+		return refusal_serial > 0 and desktop.pending_microscenario_apply.is_empty() \
+			and int(context.get("scenario_request_serial",-1)) == refusal_serial \
+			and not bool(context.get("scenario_request_applied",true)) \
+			and attempt is Dictionary and attempt.has("kind"))
+	expect(refusal_published, "no-opt-in refusal is acknowledged")
+	if not refusal_published:
+		print("LIQUID_COMPARISON_UI_REFUSAL_DIAGNOSTIC ",JSON.stringify({
+			"request_serial":refusal_serial,"published_serial":desktop.tower_context.get("scenario_request_serial",-1),
+			"pending":not desktop.pending_microscenario_apply.is_empty(),
+			"request_applied":desktop.tower_context.get("scenario_request_applied",null),
+			"policy":desktop.tower_context.get("liquid_solver_policy",{}),
+			"receipt":desktop.tower_context.get("liquid_construction_receipt",{}),
+			"attempt":desktop.tower_context.get("liquid_construction_attempt",{}),"error":desktop.microscenario_error}))
+		finish()
+		return
 	panel.refresh(desktop.tower_context)
 	expect(desktop.tower_context.liquid_solver_policy.session_generation == generation \
 		and desktop.tower_context.liquid_solver_policy.policy_hash == policy_hash \
 		and desktop.tower_context.liquid_construction_receipt.is_empty() \
 		and panel.status.text.contains("normalization_required"), "UI refusal retains native policy/generation and original constructor identity")
-	expect(desktop.tower_context.liquid_construction_attempt.kind == "construction_attempt", "native refusal has distinct attempt readback")
+	expect(desktop.tower_context.liquid_construction_attempt.get("kind","") == "construction_attempt", "native refusal has distinct attempt readback")
 	panel.normalize_water.button_pressed = true
 	panel.apply_button.pressed.emit()
 	expect(await wait_for(func() -> bool: return acknowledged(desktop) \

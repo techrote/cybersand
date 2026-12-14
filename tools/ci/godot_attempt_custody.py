@@ -73,13 +73,17 @@ def inventory(client, repository, run_id, kind):
     require(bool(re.fullmatch(r"[1-9][0-9]*", run_id)), "Invalid run ID")
     require(kind in ("jobs", "artifacts"), "Invalid inventory kind")
     rows = []
-    for page in range(1, 31):
+    # Large job pages can repeatedly return HTTP 502 for a rerun's retained
+    # execution history. Keep every attempt and the original <3000-row bound;
+    # smaller pages share the client's existing absolute deadline and retries.
+    page_size = 30 if kind == "jobs" else 100
+    for page in range(1, 3000 // page_size + 1):
         query = "filter=all&" if kind == "jobs" else ""
-        payload = client.json(f"/repos/{repository}/actions/runs/{run_id}/{kind}?{query}per_page=100&page={page}")
+        payload = client.json(f"/repos/{repository}/actions/runs/{run_id}/{kind}?{query}per_page={page_size}&page={page}")
         batch = payload.get(kind)
         require(isinstance(batch, list), f"Invalid {kind} inventory")
         rows.extend(batch)
-        if len(batch) < 100:
+        if len(batch) < page_size:
             require(len(rows) == payload.get("total_count"), f"Incomplete or changing {kind} inventory")
             require(len({row["id"] for row in rows}) == len(rows), f"Duplicate {kind} IDs")
             return rows

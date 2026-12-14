@@ -1,0 +1,25 @@
+{
+  "schema": "cybersand-ci-final-documentation-targeted-check-v1",
+  "status": "passed",
+  "scope": "Changed deliverable metadata/authority and relative links against current files or authenticated Git tree; not the full repository Docs workflow",
+  "files": [
+    {
+      "file": "docs/operations/ci-performance-infrastructure-001/README.md",
+      "required_metadata_valid": true,
+      "authority_valid": true,
+      "relative_links_checked": 7
+    },
+    {
+      "file": "docs/operations/ci-performance-infrastructure-001/regression-planning.md",
+      "required_metadata_valid": true,
+      "authority_valid": true,
+      "relative_links_checked": 6
+    },
+    {
+      "file": "docs/operations/ci-performance-infrastructure-001/performance-report.md",
+      "required_metadata_valid": true,
+      "authority_valid": true,
+      "relative_links_checked": 14
+    }
+  ]
+}

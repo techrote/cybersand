@@ -46,10 +46,18 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
     # use the unavoidable unit cost as the lower bound on the target makespan.
     # Case capacity and the independent full-watchdog admission still apply.
     target = max(scheduling.TARGET_CASE_SECONDS, largest_unit)
+    # A long indivisible fixture already fixes the earliest possible completion.
+    # Reserve its bin when coalescing cheap cases so the larger case cap cannot
+    # force an avoidable tail behind that fixture. The original child deadlines
+    # remain independent of these scheduling estimates.
+    critical_units = [unit for unit in units if largest_unit > scheduling.TARGET_CASE_SECONDS
+                      and sum(case.weight for case in unit) == largest_unit]
+    critical_capacity = len(critical_units) + math.ceil(
+        (len(cases) - sum(len(unit) for unit in critical_units)) / scheduling.MAX_CASES_PER_SHARD)
     maximum = min(len(cases), 256)
     minimum = min(maximum, max(1,
         math.ceil(sum(case.weight for case in cases) / target),
-        math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD)))
+        math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD), critical_capacity))
     for count in range(minimum, maximum + 1):
         try:
             shards, estimates = runner.build_shard_plan(cases, count)
