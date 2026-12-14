@@ -3,6 +3,7 @@ extends HFlowContainer
 signal deferred_brush_finished(token: int, receipt: Dictionary)
 signal strata_operation_finished(token: int, receipt: Dictionary)
 signal history_action_finished(receipt: Dictionary)
+signal cells_operation_finished(token: int, receipt: Dictionary)
 signal selection_changed(region: Rect2i)
 
 # One human editor over the existing host and exclusive native worker.
@@ -727,8 +728,11 @@ func paste_at(point: Vector2i) -> bool:
 		return false
 	return _begin_plan({"tool":"Paste","cursor":point,"clipboard":clipboard.duplicate(true)},"Paste")
 
-func commit_cells(cells: PackedInt32Array, label: String = "Paint") -> bool:
-	return _begin_plan({"tool":"Cells","cells":cells.duplicate()},label)
+func commit_cells(cells: PackedInt32Array, label: String = "Paint", completion_token: int = 0) -> bool:
+	# An optional value token lets a caller distinguish its own completion,
+	# including cancellation/refusal before native admission. Existing callers
+	# retain the same queue, planning, history and receipt ownership.
+	return _begin_plan({"tool":"Cells","cells":cells.duplicate(),"cells_completion_token":completion_token},label)
 
 
 func strata_capture(region: Rect2i, token: int) -> bool:
@@ -761,6 +765,8 @@ func begin_deferred_brush(point: Vector2i, material: int, brush_radius: int, tok
 		"radius":brush_radius,"material":material,"deferred_art_token":token},"Human brush")
 
 func _finish_deferred(job: Dictionary, receipt: Dictionary) -> void:
+	if int(job.get("cells_completion_token",0)) > 0:
+		cells_operation_finished.emit(int(job.cells_completion_token),receipt.duplicate(true))
 	if job.has("deferred_art_token"):
 		deferred_brush_finished.emit(int(job.deferred_art_token),receipt.duplicate(true))
 	if job.has("strata_token"):

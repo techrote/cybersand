@@ -1,0 +1,1385 @@
+{
+  "schema": "mig001-reactive-native-identity-v1",
+  "recorded_at_utc": "2026-12-13T04:53:35.229262+00:00",
+  "admitted_application_source": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "native_producer_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+  "native_producer_tree": "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d",
+  "runtime_manifest_sha256": "66bcfd8e096c50bd61b04e834e5475569b2f7ec3b559e5aad04ccaf9a2966ffc",
+  "runtime_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+  "runtime_matches_manifest": true,
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "engine_matches_manifest": true,
+  "source_inputs_checked": 228,
+  "source_input_matches": 228,
+  "source_inputs": [
+    {
+      "path": "godot/native_extension/cyber_demo_bridge.hpp",
+      "expected": "46781447d346f8f08d251e067f800c1e762a42752902a5b0dd0fbfa52a168c2e",
+      "actual": "46781447d346f8f08d251e067f800c1e762a42752902a5b0dd0fbfa52a168c2e",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "expected": "5324912aff72ebfdecf358235bb09a00825a1a35f194748e5883a7e0ec81f35c",
+      "actual": "5324912aff72ebfdecf358235bb09a00825a1a35f194748e5883a7e0ec81f35c",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "expected": "dd37d8eff06ce85ed649db1a9c9b1ea4c2ed4c665885d3c8e050bbed9bb66c5c",
+      "actual": "dd37d8eff06ce85ed649db1a9c9b1ea4c2ed4c665885d3c8e050bbed9bb66c5c",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_native_paint_planner.hpp",
+      "expected": "ebd43289791d4638619600b5c5256f86c7625a950f4fda8dc39ca7ce4c364ccd",
+      "actual": "ebd43289791d4638619600b5c5256f86c7625a950f4fda8dc39ca7ce4c364ccd",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_lab.cpp",
+      "expected": "2e2d1296bc324b0c42addb94e18edc2b1400435775220523086f529989035729",
+      "actual": "2e2d1296bc324b0c42addb94e18edc2b1400435775220523086f529989035729",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_lab.hpp",
+      "expected": "e5b986f15d290f07228900879cdb86a50a15bdf4a7c55e04e0d1e15776495ee5",
+      "actual": "e5b986f15d290f07228900879cdb86a50a15bdf4a7c55e04e0d1e15776495ee5",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "expected": "38fa02b548868c58c938e3be5c34dadbcb6776d14b9f35279ab4719b5f5d47d2",
+      "actual": "38fa02b548868c58c938e3be5c34dadbcb6776d14b9f35279ab4719b5f5d47d2",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_observation_values.hpp",
+      "expected": "47af553dafed4129aa689fef0e33214d3612148bbcb6b2c10dd6164dbcc3768f",
+      "actual": "47af553dafed4129aa689fef0e33214d3612148bbcb6b2c10dd6164dbcc3768f",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_persistent_area_continuation.hpp",
+      "expected": "b9af6264cfe3dc7f96e777fa9fa6b58c615da2827ba371286414cc18399d55fa",
+      "actual": "b9af6264cfe3dc7f96e777fa9fa6b58c615da2827ba371286414cc18399d55fa",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_persistent_area_residency.hpp",
+      "expected": "41e36c139571bb4252f08f95152bbebc3c9a2aa5ccba229d0980055970aa6ae3",
+      "actual": "41e36c139571bb4252f08f95152bbebc3c9a2aa5ccba229d0980055970aa6ae3",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_prepared_level_payload.hpp",
+      "expected": "bb414a0f5d2b6272dec3c9f386cee99eb70e1c2f1b5ce74b23fd5953f06c1b5a",
+      "actual": "bb414a0f5d2b6272dec3c9f386cee99eb70e1c2f1b5ce74b23fd5953f06c1b5a",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "expected": "8a27ad8dfcd2c643f794e53dfa1c35fc976d6ea914832f53208625d5c6615b71",
+      "actual": "8a27ad8dfcd2c643f794e53dfa1c35fc976d6ea914832f53208625d5c6615b71",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_world_generator.cpp",
+      "expected": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+      "actual": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_world_generator.hpp",
+      "expected": "8be2561cb5e81dee79b55fbe6431f3f50fca1ba89e4ec693fe12f4bed71e0822",
+      "actual": "8be2561cb5e81dee79b55fbe6431f3f50fca1ba89e4ec693fe12f4bed71e0822",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/generation_grammar_adapter.inc",
+      "expected": "363255bf521f90435b620052ee8be288da5cefc4e7afe18f6871512949716b53",
+      "actual": "363255bf521f90435b620052ee8be288da5cefc4e7afe18f6871512949716b53",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/generation_grammar_inspection.inc",
+      "expected": "5557ce1ef75f72862315ea69a196fd8c8449b7a6c9748e9bf57ee42dbfd3664c",
+      "actual": "5557ce1ef75f72862315ea69a196fd8c8449b7a6c9748e9bf57ee42dbfd3664c",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/generation_planes_adapter.inc",
+      "expected": "f4b2eeba64b57140fb8e9f4f1ca5830cb12fc19b27c2b60367d65d51ff0e4d6b",
+      "actual": "f4b2eeba64b57140fb8e9f4f1ca5830cb12fc19b27c2b60367d65d51ff0e4d6b",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/generation_planes_inspection.inc",
+      "expected": "299e87cf74bac6a4ace81e78e8ee052d4be8487f34be2e4c419680a07f9b0f72",
+      "actual": "299e87cf74bac6a4ace81e78e8ee052d4be8487f34be2e4c419680a07f9b0f72",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/generation_planes_methods.inc",
+      "expected": "fcbffa284c0d2955bfcbf4ec40961f4ac4432400803470fa6f5f2984df6bf051",
+      "actual": "fcbffa284c0d2955bfcbf4ec40961f4ac4432400803470fa6f5f2984df6bf051",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/generation_workbench_inspection.inc",
+      "expected": "13efa68f55fe2273ecf07a041ffcd5b4a274f808c9cb8f18fd260c4302c4e3cf",
+      "actual": "13efa68f55fe2273ecf07a041ffcd5b4a274f808c9cb8f18fd260c4302c4e3cf",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/generation_workbench_methods.inc",
+      "expected": "a7b74a41d6282777bd77220e6480258720dfde698938d3bef75d68a2841ae0d8",
+      "actual": "a7b74a41d6282777bd77220e6480258720dfde698938d3bef75d68a2841ae0d8",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/material_audition_adapter.inc",
+      "expected": "fdc62b64654a32cbaf1770e1d4c24107d60fd7c6011ad7cabcc63c1bd2f00076",
+      "actual": "fdc62b64654a32cbaf1770e1d4c24107d60fd7c6011ad7cabcc63c1bd2f00076",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/material_baseline_file.cpp",
+      "expected": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+      "actual": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/material_baseline_file.hpp",
+      "expected": "414558d0ebbdc73fcc43e216dd497a91d47ba142ef008cf7bbdd3352825a829f",
+      "actual": "414558d0ebbdc73fcc43e216dd497a91d47ba142ef008cf7bbdd3352825a829f",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/material_lab_inspection.inc",
+      "expected": "4cbab3fc8ddd9d7b513eac5c5524272148d15360d80f34d8c308f179ac210d74",
+      "actual": "4cbab3fc8ddd9d7b513eac5c5524272148d15360d80f34d8c308f179ac210d74",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "expected": "b95c55acf3a3202eeb881faaf30dcb527f8f0b708cbfd2d66b8647b3aa5c13a4",
+      "actual": "b95c55acf3a3202eeb881faaf30dcb527f8f0b708cbfd2d66b8647b3aa5c13a4",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "expected": "725e273e5f8e661ea2fb2187f624bb3f5f46478e4e5c81c884c126f90419fe13",
+      "actual": "725e273e5f8e661ea2fb2187f624bb3f5f46478e4e5c81c884c126f90419fe13",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_compact_frontier.inc",
+      "expected": "7ac25ca93ffd377f2ed0a35bfdae5e771f94b6fd80b163b2c577558eb77a941d",
+      "actual": "7ac25ca93ffd377f2ed0a35bfdae5e771f94b6fd80b163b2c577558eb77a941d",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_continuing_edit.inc",
+      "expected": "e784c27b2e09180dbca87c0b1d6c65fa2d9ead66a0d2da71d674dce7da8d1a9d",
+      "actual": "e784c27b2e09180dbca87c0b1d6c65fa2d9ead66a0d2da71d674dce7da8d1a9d",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_full_payload_readback.inc",
+      "expected": "608475d2fc719c16965967d6e784156c7ccf67bb30c75731e60a518afe820444",
+      "actual": "608475d2fc719c16965967d6e784156c7ccf67bb30c75731e60a518afe820444",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_readback.inc",
+      "expected": "9818e2aa01c717adfe40911662cb9f88b520bdaf73fc414743463e512cd74858",
+      "actual": "9818e2aa01c717adfe40911662cb9f88b520bdaf73fc414743463e512cd74858",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_retirement.inc",
+      "expected": "65a9b381f9faed94234814d6885eb0942e45e43bf936676921afa866b52283bf",
+      "actual": "65a9b381f9faed94234814d6885eb0942e45e43bf936676921afa866b52283bf",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_split.inc",
+      "expected": "662d8724768e77c18ba2a9dae65cec62055f7fba07495f7740a614342a6e2cc8",
+      "actual": "662d8724768e77c18ba2a9dae65cec62055f7fba07495f7740a614342a6e2cc8",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_split_commit.inc",
+      "expected": "6ec7f204fbabdc7dfd943e93ca356b5107c35834611892af0f8f64ce1e15b1fa",
+      "actual": "6ec7f204fbabdc7dfd943e93ca356b5107c35834611892af0f8f64ce1e15b1fa",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_split_readback.inc",
+      "expected": "bcbd8b1db76fd564fc4e1cee47b2c06f76d719562733e5a36fa384614d3cf4ee",
+      "actual": "bcbd8b1db76fd564fc4e1cee47b2c06f76d719562733e5a36fa384614d3cf4ee",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_native_boundary.inc",
+      "expected": "e11d75fdb375d477b73f3c46ec1a53a57e9ce14c1bd05015873570a81e4e388a",
+      "actual": "e11d75fdb375d477b73f3c46ec1a53a57e9ce14c1bd05015873570a81e4e388a",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_native_edit.inc",
+      "expected": "f120ff6b1168a8e2f45725a82c4605b9c8a9e40328963a9234fbcfe7925cdb9b",
+      "actual": "f120ff6b1168a8e2f45725a82c4605b9c8a9e40328963a9234fbcfe7925cdb9b",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_native_edit_readback.inc",
+      "expected": "e1a56e268b5099691480a31bf8e8869d255dfe7c256761af86b772af4141b339",
+      "actual": "e1a56e268b5099691480a31bf8e8869d255dfe7c256761af86b772af4141b339",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_native_wake.inc",
+      "expected": "2dc8be5bdf9fe5e1f82ef3e82332c2ed1dda8004d8c133739f9e8bf916f4cf1f",
+      "actual": "2dc8be5bdf9fe5e1f82ef3e82332c2ed1dda8004d8c133739f9e8bf916f4cf1f",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_obstruction_probe.inc",
+      "expected": "fa460e1fc3ed5f7416324f0b4503dffebfe11d326d1acd26676f05df221e5fb5",
+      "actual": "fa460e1fc3ed5f7416324f0b4503dffebfe11d326d1acd26676f05df221e5fb5",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_support_wake.inc",
+      "expected": "2ecae51a0a3799172e3fbd6d089732e9bf2985a0ed4528110c05a54f618a13f9",
+      "actual": "2ecae51a0a3799172e3fbd6d089732e9bf2985a0ed4528110c05a54f618a13f9",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_support_wake_graph.hpp",
+      "expected": "5540ac4e5da02dcf01ae75b56a1a9ef6f5c1d1b9cc2b381e1b7f0d8dca46de4e",
+      "actual": "5540ac4e5da02dcf01ae75b56a1a9ef6f5c1d1b9cc2b381e1b7f0d8dca46de4e",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/persistent_area_storage.cpp",
+      "expected": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+      "actual": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/persistent_area_storage.hpp",
+      "expected": "004bbd028c7a9f298f0f322111830977fbd5f3875e5011bffc1d74d178a9e0a8",
+      "actual": "004bbd028c7a9f298f0f322111830977fbd5f3875e5011bffc1d74d178a9e0a8",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/pixelboat_flooding.inc",
+      "expected": "7d28ab770122170f61a577460e5684fd2c5ebaecbb4d700d96fe778f0fe8d772",
+      "actual": "7d28ab770122170f61a577460e5684fd2c5ebaecbb4d700d96fe778f0fe8d772",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/pixelboats_checkpoint.inc",
+      "expected": "1143945fa86b3be5ce338f13a02eef6078a631aefbbd9e5e87e9904850a81ab5",
+      "actual": "1143945fa86b3be5ce338f13a02eef6078a631aefbbd9e5e87e9904850a81ab5",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/pixeltanks_terrain_adapter.inc",
+      "expected": "f5949f91ff9cf95ebc2e369e00d1f5afab86f783e7d093399a4f3423ef61341f",
+      "actual": "f5949f91ff9cf95ebc2e369e00d1f5afab86f783e7d093399a4f3423ef61341f",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/pixeltanks_terramechanics_adapter.inc",
+      "expected": "74c08b5f102b948643a6f3cec07c2a9a1ac00ef0ded0c1594d4dad3c9d8fc47e",
+      "actual": "74c08b5f102b948643a6f3cec07c2a9a1ac00ef0ded0c1594d4dad3c9d8fc47e",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/pixeltanks_water_configuration.inc",
+      "expected": "b70e66340386d107b40148aa2a7f14b89b73e3b00c6ab0672930efce293c50d5",
+      "actual": "b70e66340386d107b40148aa2a7f14b89b73e3b00c6ab0672930efce293c50d5",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/presentation_material_domain.hpp",
+      "expected": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+      "actual": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/presentation_particle_bounds.hpp",
+      "expected": "662e11fcd932df057d8a81819f41ae5a67c33c35acb3c43a64da653842526743",
+      "actual": "662e11fcd932df057d8a81819f41ae5a67c33c35acb3c43a64da653842526743",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/pressure_optimization_inspection.inc",
+      "expected": "d1d3044c05a50cddcae90fc96f46a3e04656e0ce034f650de50ecd431dc66b67",
+      "actual": "d1d3044c05a50cddcae90fc96f46a3e04656e0ce034f650de50ecd431dc66b67",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/register_types.cpp",
+      "expected": "da84bb0defb433a358e3a9d5c2fbb5ca5975b9451a95da77250e3980584fd40d",
+      "actual": "da84bb0defb433a358e3a9d5c2fbb5ca5975b9451a95da77250e3980584fd40d",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/water_driver_coupling.inc",
+      "expected": "4f8d38d3f9afa31d7df96b07ccc2225e608a3bbfbfa92131fd712b85fa8b8703",
+      "actual": "4f8d38d3f9afa31d7df96b07ccc2225e608a3bbfbfa92131fd712b85fa8b8703",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/water_spray_coupling.inc",
+      "expected": "90cd999cf1b0e4de911b369e7b7d6866e7b9129e1c51d4258311921e7f0a2362",
+      "actual": "90cd999cf1b0e4de911b369e7b7d6866e7b9129e1c51d4258311921e7f0a2362",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/workbench_extent.hpp",
+      "expected": "06ca918ee048c17850d72aaac59970c6c1fabded3688bc817db872847b7d1e56",
+      "actual": "06ca918ee048c17850d72aaac59970c6c1fabded3688bc817db872847b7d1e56",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/workbench_granular_coupling.inc",
+      "expected": "971bb7ad698a884f5f1e34b99e668fdd4c4d4523dfdf5aeb2afa35e55a470f6c",
+      "actual": "971bb7ad698a884f5f1e34b99e668fdd4c4d4523dfdf5aeb2afa35e55a470f6c",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/workbench_hydromechanics.inc",
+      "expected": "11c35d989afef6a6100e97016ed4b5a6fe56903b39a5563fd82dbf7566acb453",
+      "actual": "11c35d989afef6a6100e97016ed4b5a6fe56903b39a5563fd82dbf7566acb453",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/workbench_retained_setup.hpp",
+      "expected": "0b4415cb175ea45a43b3207f99dd921c4657885c2a4c10dbbfe311c79f501d44",
+      "actual": "0b4415cb175ea45a43b3207f99dd921c4657885c2a4c10dbbfe311c79f501d44",
+      "match": true
+    },
+    {
+      "path": "godot/native_extension/worker_poll_wait.hpp",
+      "expected": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b",
+      "actual": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/contact.hpp",
+      "expected": "ee381cb6da11eb51b380f9bb3c6a68cf5bcafea510105c641860818873fe246f",
+      "actual": "ee381cb6da11eb51b380f9bb3c6a68cf5bcafea510105c641860818873fe246f",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/experiment.cpp",
+      "expected": "ab99eb8bfaebb26a170908a76814b9ee331cf3b9156a583acdf0fb979f4c083b",
+      "actual": "ab99eb8bfaebb26a170908a76814b9ee331cf3b9156a583acdf0fb979f4c083b",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/fleet.hpp",
+      "expected": "b0ad6e1e19999962932ed306b57feba74bb724a0878b79bbdd85672624050cbb",
+      "actual": "b0ad6e1e19999962932ed306b57feba74bb724a0878b79bbdd85672624050cbb",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/fleet_performance.cpp",
+      "expected": "17525990b019898cb324543c3227c7dda43a44118fe21ac656cb7f8d519331d4",
+      "actual": "17525990b019898cb324543c3227c7dda43a44118fe21ac656cb7f8d519331d4",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/full_scale.cpp",
+      "expected": "c2feb168cc731283cba105bab30001ae583a92f8df075506f17599e764e7a6d4",
+      "actual": "c2feb168cc731283cba105bab30001ae583a92f8df075506f17599e764e7a6d4",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/lab.cpp",
+      "expected": "51ffee22bd3583034f375aac054c70c28ae0a0c1ed4ee998fd85b536d0d64f25",
+      "actual": "51ffee22bd3583034f375aac054c70c28ae0a0c1ed4ee998fd85b536d0d64f25",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/lab.hpp",
+      "expected": "6baba100696d77e2c5dab0255c98c2d6797f8269ae3ded78eaaf967acbfbff2d",
+      "actual": "6baba100696d77e2c5dab0255c98c2d6797f8269ae3ded78eaaf967acbfbff2d",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/materials.hpp",
+      "expected": "9810ee074484502245b229dd86cccf0ba4a4c0e55d9c6692be72039f28101d06",
+      "actual": "9810ee074484502245b229dd86cccf0ba4a4c0e55d9c6692be72039f28101d06",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/pressure.hpp",
+      "expected": "246b807f34141379eb28464580ce264346f45c421b59a96097c08ce48cd5e969",
+      "actual": "246b807f34141379eb28464580ce264346f45c421b59a96097c08ce48cd5e969",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/shear.hpp",
+      "expected": "0811092a89f7e34868204c37d9113dcf9babe1896435b5db88bb0bb5f5529f4f",
+      "actual": "0811092a89f7e34868204c37d9113dcf9babe1896435b5db88bb0bb5f5529f4f",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/test_lab.cpp",
+      "expected": "51b09081126ff76124ceb409c47dbb2531fecc9d4bc9adcc6d8a6e52c21cc1b1",
+      "actual": "51b09081126ff76124ceb409c47dbb2531fecc9d4bc9adcc6d8a6e52c21cc1b1",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/test_materials.cpp",
+      "expected": "64d61058f5e9669dc140accdcc599a32d97582ed40589dea1e70c62b1a870269",
+      "actual": "64d61058f5e9669dc140accdcc599a32d97582ed40589dea1e70c62b1a870269",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/test_pressure.cpp",
+      "expected": "a6c0232dd60a37976342e04b87386b168a491f9b596a2260eed08dc7c84f8b34",
+      "actual": "a6c0232dd60a37976342e04b87386b168a491f9b596a2260eed08dc7c84f8b34",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/test_shear.cpp",
+      "expected": "6413c9e4e1cf7739e2ca26f12a0ab6c33f2bf2ef5099aa0cee5324524376a0e4",
+      "actual": "6413c9e4e1cf7739e2ca26f12a0ab6c33f2bf2ef5099aa0cee5324524376a0e4",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/test_track_contact_adapter.cpp",
+      "expected": "fc4124b796dacd5a54e8507f9221b2058f31a9aaf7bb27b89df0daa4cfa76529",
+      "actual": "fc4124b796dacd5a54e8507f9221b2058f31a9aaf7bb27b89df0daa4cfa76529",
+      "match": true
+    },
+    {
+      "path": "native/experiments/terramechanics/track_contact_adapter.hpp",
+      "expected": "3464319728d02db75c537c47316428d559c0d5473d919d8bf59ef5c25d9f1f21",
+      "actual": "3464319728d02db75c537c47316428d559c0d5473d919d8bf59ef5c25d9f1f21",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/absorption.hpp",
+      "expected": "69a179d0d000f2c3421746421aee02ac291ae6771ea7b6cda9fe5a25490cd7ad",
+      "actual": "69a179d0d000f2c3421746421aee02ac291ae6771ea7b6cda9fe5a25490cd7ad",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/ballistic_water.hpp",
+      "expected": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+      "actual": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/behaviour_evaluation_profiles.hpp",
+      "expected": "14639a7b5ab236a9489a9cdf2f8005148aba31d60fc2c5cce7738fe5e21d8f78",
+      "actual": "14639a7b5ab236a9489a9cdf2f8005148aba31d60fc2c5cce7738fe5e21d8f78",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/behaviours.hpp",
+      "expected": "96d26e100034795871892eb2091ee649e46bfa0a7bf6048922a15990c1fc941f",
+      "actual": "96d26e100034795871892eb2091ee649e46bfa0a7bf6048922a15990c1fc941f",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/bit_rows.hpp",
+      "expected": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08",
+      "actual": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/botanical_noop_cache.hpp",
+      "expected": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939",
+      "actual": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/bounded_ordered_index.hpp",
+      "expected": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+      "actual": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/c_api.h",
+      "expected": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+      "actual": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/default_demo_recipe.hpp",
+      "expected": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+      "actual": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/demo_snapshot.hpp",
+      "expected": "357a4bfa5f7a738192d70897c67d949e7763cdc87af59c654b316049eb276fc8",
+      "actual": "357a4bfa5f7a738192d70897c67d949e7763cdc87af59c654b316049eb276fc8",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/fnv_zero_run.hpp",
+      "expected": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d",
+      "actual": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/generation_fields.hpp",
+      "expected": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+      "actual": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/generation_grammar.hpp",
+      "expected": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+      "actual": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/generation_numeric.hpp",
+      "expected": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+      "actual": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/generation_planes.hpp",
+      "expected": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+      "actual": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/generation_spatial.hpp",
+      "expected": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+      "actual": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/generation_typed_fields.hpp",
+      "expected": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+      "actual": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/granular_contact_response.hpp",
+      "expected": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+      "actual": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/hard_surface_rectangles.hpp",
+      "expected": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123",
+      "actual": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/hydromechanics.hpp",
+      "expected": "b0f05ff73ba4b31042af5cb66a9c8f06413839224335809919c7472a29ebf797",
+      "actual": "b0f05ff73ba4b31042af5cb66a9c8f06413839224335809919c7472a29ebf797",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/hydromechanics_geometry.hpp",
+      "expected": "5de3e83c752de87786d04a1ac959a9392c5ee40dcd869b2afe766801c4575b54",
+      "actual": "5de3e83c752de87786d04a1ac959a9392c5ee40dcd869b2afe766801c4575b54",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/inertial_cellular.hpp",
+      "expected": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+      "actual": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/interaction_policy.hpp",
+      "expected": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+      "actual": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/interaction_rules.hpp",
+      "expected": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "actual": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_comparison.hpp",
+      "expected": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+      "actual": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_construction_refusal.hpp",
+      "expected": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+      "actual": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+      "expected": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+      "actual": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_run_receipt.hpp",
+      "expected": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+      "actual": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+      "expected": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde",
+      "actual": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "expected": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "actual": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/marine_water.hpp",
+      "expected": "8bd563fa2131c178df25b31e95c54d2e37599d2418f992fc7f99bf69112ba334",
+      "actual": "8bd563fa2131c178df25b31e95c54d2e37599d2418f992fc7f99bf69112ba334",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material.hpp",
+      "expected": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "actual": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material_appearance.hpp",
+      "expected": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e",
+      "actual": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material_audition.hpp",
+      "expected": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+      "actual": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material_baseline.hpp",
+      "expected": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+      "actual": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material_capabilities.hpp",
+      "expected": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+      "actual": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material_lifecycle.hpp",
+      "expected": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75",
+      "actual": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material_mechanical_compat.hpp",
+      "expected": "e5a7bb9a1ca273e44c5b0afa5f2584438f0c3245131f36c9bd9e0e8e3296f0ff",
+      "actual": "e5a7bb9a1ca273e44c5b0afa5f2584438f0c3245131f36c9bd9e0e8e3296f0ff",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/material_rules.hpp",
+      "expected": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+      "actual": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/mechanical_terrain.hpp",
+      "expected": "9a72f81656a05dc70c41e0be34f4f3adfe736b6eace051944a3b23d164ad7bf6",
+      "actual": "9a72f81656a05dc70c41e0be34f4f3adfe736b6eace051944a3b23d164ad7bf6",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/megaflora.hpp",
+      "expected": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+      "actual": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/megaflora_colonies.hpp",
+      "expected": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+      "actual": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/megaflora_fungal.hpp",
+      "expected": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604",
+      "actual": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/megaflora_woody.hpp",
+      "expected": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469",
+      "actual": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/megaflora_work_census.hpp",
+      "expected": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558",
+      "actual": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/native_work_profile.hpp",
+      "expected": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441",
+      "actual": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "expected": "e9214d1450bb46302e5d4ea6d915204240057d8bf10c5c63045ab5051bceeff1",
+      "actual": "e9214d1450bb46302e5d4ea6d915204240057d8bf10c5c63045ab5051bceeff1",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_contact.hpp",
+      "expected": "846961031e51dfc70a3cdde9f5bd229312b8caf76c143fedc3153993eb904e15",
+      "actual": "846961031e51dfc70a3cdde9f5bd229312b8caf76c143fedc3153993eb904e15",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "expected": "07bd476e2debe6a21588dd0040ebd7c5ab09c7df3c2db27aac2e19da18edc469",
+      "actual": "07bd476e2debe6a21588dd0040ebd7c5ab09c7df3c2db27aac2e19da18edc469",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_discovery.hpp",
+      "expected": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd",
+      "actual": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_m4_mutable_adapter.hpp",
+      "expected": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3",
+      "actual": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_microfragment.hpp",
+      "expected": "e2e340b92307d05200995eabf5aa68a158460f2629724ecfe2db7d32f9b863b9",
+      "actual": "e2e340b92307d05200995eabf5aa68a158460f2629724ecfe2db7d32f9b863b9",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_mutation.hpp",
+      "expected": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266",
+      "actual": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_native_contact.hpp",
+      "expected": "4ff85e0f06e9ebc82e7b17f1e118925760d1d3ae7f477aa73eaa33ecc62e569f",
+      "actual": "4ff85e0f06e9ebc82e7b17f1e118925760d1d3ae7f477aa73eaa33ecc62e569f",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/paint_fill_planner.hpp",
+      "expected": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e",
+      "actual": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/persistent_area_continuation.hpp",
+      "expected": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+      "actual": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/physics_diagnostics.hpp",
+      "expected": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+      "actual": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/pixelboat_compartments.hpp",
+      "expected": "f86108e4b39c66a929da028fa7c3daba75a08404a7dfece1b92b3d6ac4487553",
+      "actual": "f86108e4b39c66a929da028fa7c3daba75a08404a7dfece1b92b3d6ac4487553",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/precision_storage.hpp",
+      "expected": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "actual": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/prepared_setup_identity.hpp",
+      "expected": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e",
+      "actual": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/prepared_world.hpp",
+      "expected": "6a1cfbcb113f693baccdd4032b73ecc758c13042f62210d7591dcf2d3ae3f5dd",
+      "actual": "6a1cfbcb113f693baccdd4032b73ecc758c13042f62210d7591dcf2d3ae3f5dd",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/pressure_flow.hpp",
+      "expected": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d",
+      "actual": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/pressure_optimization.hpp",
+      "expected": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd",
+      "actual": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/pressure_setup_capacity.hpp",
+      "expected": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461",
+      "actual": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/quantity_ledger.hpp",
+      "expected": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+      "actual": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/render_snapshot.hpp",
+      "expected": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+      "actual": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/scheduler_geometry.hpp",
+      "expected": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+      "actual": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/settled_discovery.hpp",
+      "expected": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+      "actual": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/settled_regions.hpp",
+      "expected": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+      "actual": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/settled_world_discovery.hpp",
+      "expected": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+      "actual": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/sha256.hpp",
+      "expected": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1",
+      "actual": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/soliding_lifecycle.hpp",
+      "expected": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+      "actual": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/transport_policy.hpp",
+      "expected": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+      "actual": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/water_cellular_yield.hpp",
+      "expected": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+      "actual": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/water_experiment_policy.hpp",
+      "expected": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+      "actual": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/water_normalization.hpp",
+      "expected": "cf223bef38071f86c73b6fd787b95c00572f8c110db10a5445b351b78123c68e",
+      "actual": "cf223bef38071f86c73b6fd787b95c00572f8c110db10a5445b351b78123c68e",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/wave_flow.hpp",
+      "expected": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+      "actual": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/workbench_authoring_patch.hpp",
+      "expected": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+      "actual": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/world.hpp",
+      "expected": "0601dd4969181e73124f68f08631fc44aab54b57c3a665d574d668d30e694703",
+      "actual": "0601dd4969181e73124f68f08631fc44aab54b57c3a665d574d668d30e694703",
+      "match": true
+    },
+    {
+      "path": "native/include/cybersand/world_generation.hpp",
+      "expected": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+      "actual": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+      "match": true
+    },
+    {
+      "path": "native/src/c_api.cpp",
+      "expected": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+      "actual": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_architecture_classic.inc",
+      "expected": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+      "actual": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_architecture_megablock.inc",
+      "expected": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+      "actual": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_architecture_metabolist.inc",
+      "expected": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+      "actual": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_architecture_modules.inc",
+      "expected": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+      "actual": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_architecture_rosework.inc",
+      "expected": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+      "actual": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_fields.cpp",
+      "expected": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+      "actual": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_grammar.cpp",
+      "expected": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+      "actual": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_interlaced_viaduct.inc",
+      "expected": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+      "actual": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_interlock_brutalism.inc",
+      "expected": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+      "actual": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_megablock_programme.hpp",
+      "expected": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+      "actual": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_planes.cpp",
+      "expected": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+      "actual": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_spatial.cpp",
+      "expected": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+      "actual": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_suspended_arcology.inc",
+      "expected": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+      "actual": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+      "match": true
+    },
+    {
+      "path": "native/src/generation_typed_fields.cpp",
+      "expected": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+      "actual": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+      "match": true
+    },
+    {
+      "path": "native/src/material_renaissance002_artistic.inc",
+      "expected": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+      "actual": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+      "match": true
+    },
+    {
+      "path": "native/src/material_renaissance002_living.inc",
+      "expected": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+      "actual": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+      "match": true
+    },
+    {
+      "path": "native/src/material_renaissance_exotic.inc",
+      "expected": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+      "actual": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+      "match": true
+    },
+    {
+      "path": "native/src/material_rules.cpp",
+      "expected": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "actual": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard.cpp",
+      "expected": "c76c07d85fd05298d954e0fb0bbb4e0899f29bd2497a4964c88aa8e5490656d5",
+      "actual": "c76c07d85fd05298d954e0fb0bbb4e0899f29bd2497a4964c88aa8e5490656d5",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "expected": "ac02c3a382effaed0f34cc263aa5c20f089adf8a04d31ced576e7711146bb44e",
+      "actual": "ac02c3a382effaed0f34cc263aa5c20f089adf8a04d31ced576e7711146bb44e",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard_fire.inc",
+      "expected": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20",
+      "actual": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard_lava.inc",
+      "expected": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa",
+      "actual": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard_microfragment.inc",
+      "expected": "e8ff3ff2f5e52b6b050ae2c4eb2c856678e02e392718d795dbba6f71fd675e81",
+      "actual": "e8ff3ff2f5e52b6b050ae2c4eb2c856678e02e392718d795dbba6f71fd675e81",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard_microfragment_retirement.inc",
+      "expected": "ce5a706b43fdf144ae9bdf5b3201bcc7f1d4ad2fce6e72824bc0cd62b9be18e5",
+      "actual": "ce5a706b43fdf144ae9bdf5b3201bcc7f1d4ad2fce6e72824bc0cd62b9be18e5",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard_microfragment_split.inc",
+      "expected": "0df9e88af29224412b110fe24004c63431a5f43bd161ed9df09fb09f9a583030",
+      "actual": "0df9e88af29224412b110fe24004c63431a5f43bd161ed9df09fb09f9a583030",
+      "match": true
+    },
+    {
+      "path": "native/src/object_shard_native_edit_with_micro.inc",
+      "expected": "1a64cd67180035c2fd40fb8ce841ac9a94f74659f0fedd97859ff7d000067739",
+      "actual": "1a64cd67180035c2fd40fb8ce841ac9a94f74659f0fedd97859ff7d000067739",
+      "match": true
+    },
+    {
+      "path": "native/src/persistent_worker_pool.hpp",
+      "expected": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+      "actual": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+      "match": true
+    },
+    {
+      "path": "native/src/render_snapshot.cpp",
+      "expected": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+      "actual": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+      "match": true
+    },
+    {
+      "path": "native/src/render_snapshot_internal.hpp",
+      "expected": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+      "actual": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+      "match": true
+    },
+    {
+      "path": "native/src/scheduler_geometry.cpp",
+      "expected": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+      "actual": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+      "match": true
+    },
+    {
+      "path": "native/src/settled_world_discovery.cpp",
+      "expected": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+      "actual": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+      "match": true
+    },
+    {
+      "path": "native/src/world.cpp",
+      "expected": "b8ae8a8c963af75e27fddf23953ac464b5ff45fc49623fdb1ea242940e5c1889",
+      "actual": "b8ae8a8c963af75e27fddf23953ac464b5ff45fc49623fdb1ea242940e5c1889",
+      "match": true
+    },
+    {
+      "path": "native/src/world_ballistic.inc",
+      "expected": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11",
+      "actual": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11",
+      "match": true
+    },
+    {
+      "path": "native/src/world_base_kernels.inc",
+      "expected": "3fe49a01d592148eccebb45f7bd3d67195c19e4484f258ee09387804631c9cbe",
+      "actual": "3fe49a01d592148eccebb45f7bd3d67195c19e4484f258ee09387804631c9cbe",
+      "match": true
+    },
+    {
+      "path": "native/src/world_behaviours.inc",
+      "expected": "05923597a65ab15f9a82937a15df5f3ae1d48a8f521497889ee6ac4cca02032a",
+      "actual": "05923597a65ab15f9a82937a15df5f3ae1d48a8f521497889ee6ac4cca02032a",
+      "match": true
+    },
+    {
+      "path": "native/src/world_generation.cpp",
+      "expected": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+      "actual": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+      "match": true
+    },
+    {
+      "path": "native/src/world_inertial.inc",
+      "expected": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+      "actual": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+      "match": true
+    },
+    {
+      "path": "native/src/world_living_kernels.inc",
+      "expected": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+      "actual": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+      "match": true
+    },
+    {
+      "path": "native/src/world_material_audition.inc",
+      "expected": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+      "actual": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+      "match": true
+    },
+    {
+      "path": "native/src/world_megaflora.inc",
+      "expected": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12",
+      "actual": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pair_reaction.inc",
+      "expected": "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce",
+      "actual": "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pressure.inc",
+      "expected": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5",
+      "actual": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pressure_bulk.inc",
+      "expected": "04c828b20269960a0f1d9900e54d46fa045d0c4c490c53e32020ca69fe46adb5",
+      "actual": "04c828b20269960a0f1d9900e54d46fa045d0c4c490c53e32020ca69fe46adb5",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pressure_cache.inc",
+      "expected": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5",
+      "actual": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pressure_cache_state.inc",
+      "expected": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230",
+      "actual": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pressure_column_failure.inc",
+      "expected": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+      "actual": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pressure_gas_cache.inc",
+      "expected": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7",
+      "actual": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7",
+      "match": true
+    },
+    {
+      "path": "native/src/world_pressure_state.inc",
+      "expected": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324",
+      "actual": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324",
+      "match": true
+    },
+    {
+      "path": "native/src/world_quantity.inc",
+      "expected": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1",
+      "actual": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1",
+      "match": true
+    },
+    {
+      "path": "native/src/world_rule_prelude.inc",
+      "expected": "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5",
+      "actual": "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5",
+      "match": true
+    },
+    {
+      "path": "native/src/world_water_rule.inc",
+      "expected": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70",
+      "actual": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70",
+      "match": true
+    },
+    {
+      "path": "native/src/world_wave.inc",
+      "expected": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
+      "actual": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/frontier005_science.inc",
+      "expected": "610ef001fe9a9ef8d7a2410f9dce5d473414b15710872e7363dc11359af173ac",
+      "actual": "610ef001fe9a9ef8d7a2410f9dce5d473414b15710872e7363dc11359af173ac",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/lab.hpp",
+      "expected": "5de626ecca14ca578b63142a442ec1fe648012060aa1ab6e146de3f2beaef874",
+      "actual": "5de626ecca14ca578b63142a442ec1fe648012060aa1ab6e146de3f2beaef874",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/native_chain_axes_science.cpp",
+      "expected": "02ae1ed0ded63d5886ddb11fe89ecd2c2d028f6112e57adbe26f5c17ab9c0258",
+      "actual": "02ae1ed0ded63d5886ddb11fe89ecd2c2d028f6112e57adbe26f5c17ab9c0258",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/native_contact_science.cpp",
+      "expected": "bf1a12150f5ed82e2404db447956d6ae022916ade167049bd9d304aa7de8e690",
+      "actual": "bf1a12150f5ed82e2404db447956d6ae022916ade167049bd9d304aa7de8e690",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/owner_contact.hpp",
+      "expected": "b70e10c7841715c0a8c9e39303d36247f5cbdf4a6d2c639abceb4cfc0c6883e2",
+      "actual": "b70e10c7841715c0a8c9e39303d36247f5cbdf4a6d2c639abceb4cfc0c6883e2",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/owner_contact_qualification.inc",
+      "expected": "1cfca1d2fdf8cc531e8d6aa1cd681306781042a1ac67d96c7f982fb65b9387b8",
+      "actual": "1cfca1d2fdf8cc531e8d6aa1cd681306781042a1ac67d96c7f982fb65b9387b8",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/peer_contact.hpp",
+      "expected": "3f04eaf25acdce461e3ae0256e1ac9a1ed27ea9df83903de78af833f3d8e99d8",
+      "actual": "3f04eaf25acdce461e3ae0256e1ac9a1ed27ea9df83903de78af833f3d8e99d8",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/peer_integer_science.cpp",
+      "expected": "c6b9f876cc42af0e1d4a232b81d27b024fe5df08a21f4654891c87b3d6b4e8b9",
+      "actual": "c6b9f876cc42af0e1d4a232b81d27b024fe5df08a21f4654891c87b3d6b4e8b9",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/peer_sweep_chain.inc",
+      "expected": "e2a175806f7bf83b491d86e73c5683f3880dfa6a0528972a14f2ac16da6a09e9",
+      "actual": "e2a175806f7bf83b491d86e73c5683f3880dfa6a0528972a14f2ac16da6a09e9",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/rational_motion.hpp",
+      "expected": "f50cf4c1932226c2f1feb3ac357cb3aab7ea8a4a2533a278872313f72fae49b1",
+      "actual": "f50cf4c1932226c2f1feb3ac357cb3aab7ea8a4a2533a278872313f72fae49b1",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/sweep_prefix_science.inc",
+      "expected": "50f1f444f8c4d4e5b20d4853cd5eea35f2e04513d03a902745389263683a0c24",
+      "actual": "50f1f444f8c4d4e5b20d4853cd5eea35f2e04513d03a902745389263683a0c24",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_ballistic_performance.cpp",
+      "expected": "f02a2f9db238ab58e42bbe68930f44ec553ed30a8a45ae1888a1a6272c19e83e",
+      "actual": "f02a2f9db238ab58e42bbe68930f44ec553ed30a8a45ae1888a1a6272c19e83e",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_ballistic_qualification.inc",
+      "expected": "ede88b33bbe33d837c3cc40de9ac37d741b21aa99814a808531bc5d0f043355d",
+      "actual": "ede88b33bbe33d837c3cc40de9ac37d741b21aa99814a808531bc5d0f043355d",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "expected": "33012d389d27f6ae334de532a89f7e9e9809f82b522c42316ab6a9d5855ce9a0",
+      "actual": "33012d389d27f6ae334de532a89f7e9e9809f82b522c42316ab6a9d5855ce9a0",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "expected": "131040875249ded9bf00e566fe6cc94decdb07161677e2d1d042838c463c3e54",
+      "actual": "131040875249ded9bf00e566fe6cc94decdb07161677e2d1d042838c463c3e54",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_peer_qualification.cpp",
+      "expected": "1e2fd0f546b22a1eebcc5430f1b9a3356dfb1fc390eb6e44ec65f450f5ae01fd",
+      "actual": "1e2fd0f546b22a1eebcc5430f1b9a3356dfb1fc390eb6e44ec65f450f5ae01fd",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_prepared_support_qualification.cpp",
+      "expected": "ab6ff556b2f14abeb3078c3229d8ca74bafdb9d6e4ce3e663876ea186348bdec",
+      "actual": "ab6ff556b2f14abeb3078c3229d8ca74bafdb9d6e4ce3e663876ea186348bdec",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",
+      "expected": "2b16c043e837d22effea613b269c833913cf84453d2d59b372df1f376193200d",
+      "actual": "2b16c043e837d22effea613b269c833913cf84453d2d59b372df1f376193200d",
+      "match": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+      "expected": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd",
+      "actual": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd",
+      "match": true
+    }
+  ],
+  "scope": "Independent correspondence of committed native producer input map to admitted mainline source and the actual runtime used for reactive experiments. New GDScript scenario inputs are identified separately in observation receipts."
+}

@@ -9,6 +9,7 @@ const Service = preload("res://scripts/material_lab_service.gd")
 const WorldPanel = preload("res://scripts/material_lab_world_panel.gd")
 const FileTransaction = preload("res://scripts/workbench_file_transaction.gd")
 const AuditionPanel = preload("res://scripts/material_lab_audition_panel.gd")
+const GameplayPanel = preload("res://scripts/material_gameplay_lab_panel.gd")
 const MaterialHelp = preload("res://scripts/material_renaissance_help.gd")
 const EFFECT_KINDS: Array[String] = ["replace_with_defaults","keep_existing","set_state"]
 var catalogue := Catalogue.new()
@@ -16,6 +17,7 @@ var experiment := Experiment.new()
 var service := Service.new()
 var world_panel := WorldPanel.new()
 var audition_panel := AuditionPanel.new()
+var gameplay_panel := GameplayPanel.new()
 var selected_id: int = 3
 var candidate: Dictionary = {}
 var candidate_state: String = "No candidate"
@@ -199,6 +201,8 @@ func _build() -> void:
 	_button(case_actions,"Import World recipe…",func() -> void: _open_file("import_world_case",false))
 	audition_panel.name = "Current scene"
 	_mount_tab("Current scene",audition_panel)
+	_mount_tab("Gameplay lab",gameplay_panel)
+	gameplay_panel.close_requested.connect(func() -> void: close_requested.emit())
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.text = "Opening native catalogue…"
 	add_child(_status)
@@ -509,6 +513,7 @@ func set_policy_readback(receipt: Dictionary, context: String) -> void:
 
 func bind_current_scene(owner: Object) -> void:
 	audition_panel.bind_current_scene(owner)
+	gameplay_panel.bind_current_scene(owner)
 
 func select_material(id: int) -> void:
 	if not audition_panel.select_material(id):

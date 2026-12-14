@@ -1,0 +1,1213 @@
+{
+  "scope": "Fresh Godot process import of each ZIP-extracted native CYPS6 asset, followed by 256 ticks checked against the previously uninterrupted original.",
+  "reopenings": [
+    {
+      "id": "mig001_fungal_hollow_intervention_tick8192",
+      "exit_code": 1,
+      "command": [
+        "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/288592b42f74/cybersand/godot",
+        "--script",
+        "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd"
+      ],
+      "environment": {
+        "MIG001_LIVING_RESTORE_FILE": "/tmp/mig001-living-state-zip-roundtrip/mig001_fungal_hollow_intervention_tick8192/state.cyps",
+        "MIG001_LIVING_STATE_OUTPUT": "/tmp/mig001-living-state-zip-reopened/mig001_fungal_hollow_intervention_tick8192",
+        "MIG001_LIVING_PROVIDER": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "MIG001_SOURCE_REVISION": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      },
+      "stdout_sha256": "ab363d6ff3c4f0ee97fce94bb573ad32de1ad59f656a9f893858452455c4283b",
+      "result": {
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "native_library_path": "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+        "platform": "Linux",
+        "preserver_path": "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd",
+        "preserver_sha256": "e4030214118e396e50cf0b56fe9a838239c8d78e473c3a618cf7f72b84052f9c",
+        "provider_path": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "provider_sha256": "91db5db4e035d04f52494c7f04850d5bf52030167e2eab006e59874fda9c6f8a",
+        "runs": [
+          {
+            "continuation": [
+              {
+                "actual": {
+                  "attempted_tick": 8256,
+                  "completed_tick": 8256,
+                  "counts": {
+                    "0": 339615,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7662,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "63f3998a638abbc63420134888b9eb55db3af08fd9be57ee1ac4b1fca623bd74",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "7111a27d8c631486",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "d7033a47e7f92703",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8256.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8320,
+                  "completed_tick": 8320,
+                  "counts": {
+                    "0": 339615,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7662,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "63f3998a638abbc63420134888b9eb55db3af08fd9be57ee1ac4b1fca623bd74",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "72aa64103207fd46",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "346bac1c38c4b743",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8320.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8384,
+                  "completed_tick": 8384,
+                  "counts": {
+                    "0": 339615,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7662,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "63f3998a638abbc63420134888b9eb55db3af08fd9be57ee1ac4b1fca623bd74",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "a7642202584d1706",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "646950fc370a8a83",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8384.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8448,
+                  "completed_tick": 8448,
+                  "counts": {
+                    "0": 339615,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7662,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "63f3998a638abbc63420134888b9eb55db3af08fd9be57ee1ac4b1fca623bd74",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "68a86bf8bd1f1c57",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "19d8bcb9c2c8e34e",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8448.0
+              }
+            ],
+            "id": "mig001_fungal_hollow_intervention_tick8192",
+            "mode": "reopen_extracted_native_asset",
+            "native_payload_sha256": "d58dd0c440ac9bcab610798cd9e60d42e802f5cc00d974dabbd826a6662d355b",
+            "restore_comparison": {
+              "differing_fields": [
+                "counts"
+              ],
+              "equal": false
+            },
+            "restored_at_save": {
+              "attempted_tick": 8192,
+              "completed_tick": 8192,
+              "counts": {
+                "0": 339615,
+                "100": 120247,
+                "101": 56,
+                "103": 4068,
+                "134": 117,
+                "14": 1059,
+                "140": 497,
+                "150": 97,
+                "151": 1,
+                "155": 194,
+                "166": 36,
+                "173": 254,
+                "177": 248,
+                "180": 1172,
+                "181": 10040,
+                "185": 3184,
+                "193": 803,
+                "194": 679,
+                "195": 3251,
+                "3": 2352,
+                "43": 492,
+                "49": 7481,
+                "53": 154,
+                "56": 19749,
+                "7": 7662,
+                "81": 192,
+                "90": 588
+              },
+              "failed": false,
+              "material_planes_sha256": "63f3998a638abbc63420134888b9eb55db3af08fd9be57ee1ac4b1fca623bd74",
+              "megaflora_cells": 19631,
+              "native_state_hash": "bdab09e36e73fac6",
+              "physical_format_version": 6,
+              "physical_hash_version": 6,
+              "physical_state_hash": "f2b33f2b531c4bc3",
+              "water_state_a_sum": 599760
+            },
+            "restored_reserialized_exact": true,
+            "state_path": "/tmp/mig001-living-state-zip-roundtrip/mig001_fungal_hollow_intervention_tick8192/state.cyps",
+            "status": "state_mismatch"
+          }
+        ],
+        "scope": "Actual native CYPS6 continuation assets and original-versus-restored execution; no application framebuffer claim.",
+        "source_revision_label": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      }
+    },
+    {
+      "id": "mig001_fungal_hollow_unassisted_tick8192",
+      "exit_code": 1,
+      "command": [
+        "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/288592b42f74/cybersand/godot",
+        "--script",
+        "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd"
+      ],
+      "environment": {
+        "MIG001_LIVING_RESTORE_FILE": "/tmp/mig001-living-state-zip-roundtrip/mig001_fungal_hollow_unassisted_tick8192/state.cyps",
+        "MIG001_LIVING_STATE_OUTPUT": "/tmp/mig001-living-state-zip-reopened/mig001_fungal_hollow_unassisted_tick8192",
+        "MIG001_LIVING_PROVIDER": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "MIG001_SOURCE_REVISION": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      },
+      "stdout_sha256": "f845ef4f6269edf64e3b2000abb14cf338ae133c8d19bda7f5da8ceb8ba6f1fe",
+      "result": {
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "native_library_path": "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+        "platform": "Linux",
+        "preserver_path": "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd",
+        "preserver_sha256": "e4030214118e396e50cf0b56fe9a838239c8d78e473c3a618cf7f72b84052f9c",
+        "provider_path": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "provider_sha256": "91db5db4e035d04f52494c7f04850d5bf52030167e2eab006e59874fda9c6f8a",
+        "runs": [
+          {
+            "continuation": [
+              {
+                "actual": {
+                  "attempted_tick": 8256,
+                  "completed_tick": 8256,
+                  "counts": {
+                    "0": 339603,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7674,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "6ff7619dc1cc705e3f58721a3b62ac46df3d440ba78b88f2981039aeb0ef6e0a",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "275ed40b9850516a",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "94f868172f0d9034",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8256.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8320,
+                  "completed_tick": 8320,
+                  "counts": {
+                    "0": 339603,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7674,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "6ff7619dc1cc705e3f58721a3b62ac46df3d440ba78b88f2981039aeb0ef6e0a",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "860385859eca19aa",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "35c53e60f076d4f4",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8320.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8384,
+                  "completed_tick": 8384,
+                  "counts": {
+                    "0": 339603,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7674,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "6ff7619dc1cc705e3f58721a3b62ac46df3d440ba78b88f2981039aeb0ef6e0a",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "ff4582fa6f210bea",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "16e13490a5b31bb4",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8384.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8448,
+                  "completed_tick": 8448,
+                  "counts": {
+                    "0": 339603,
+                    "100": 120247,
+                    "101": 56,
+                    "103": 4068,
+                    "134": 117,
+                    "14": 1059,
+                    "140": 497,
+                    "150": 97,
+                    "151": 1,
+                    "155": 194,
+                    "166": 36,
+                    "173": 254,
+                    "177": 248,
+                    "180": 1172,
+                    "181": 10040,
+                    "185": 3184,
+                    "193": 803,
+                    "194": 679,
+                    "195": 3251,
+                    "3": 2352,
+                    "43": 492,
+                    "49": 7481,
+                    "53": 154,
+                    "56": 19749,
+                    "7": 7674,
+                    "81": 192,
+                    "90": 588
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "6ff7619dc1cc705e3f58721a3b62ac46df3d440ba78b88f2981039aeb0ef6e0a",
+                  "megaflora_cells": 19631,
+                  "native_state_hash": "c4e25043367f18ff",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "517a4ce4dd043fad",
+                  "water_state_a_sum": 599760
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8448.0
+              }
+            ],
+            "id": "mig001_fungal_hollow_unassisted_tick8192",
+            "mode": "reopen_extracted_native_asset",
+            "native_payload_sha256": "ecb3fde60d348a3003dd6b7aee64ca925a80efdf6196fd8ca1413d9e68feb7d9",
+            "restore_comparison": {
+              "differing_fields": [
+                "counts"
+              ],
+              "equal": false
+            },
+            "restored_at_save": {
+              "attempted_tick": 8192,
+              "completed_tick": 8192,
+              "counts": {
+                "0": 339603,
+                "100": 120247,
+                "101": 56,
+                "103": 4068,
+                "134": 117,
+                "14": 1059,
+                "140": 497,
+                "150": 97,
+                "151": 1,
+                "155": 194,
+                "166": 36,
+                "173": 254,
+                "177": 248,
+                "180": 1172,
+                "181": 10040,
+                "185": 3184,
+                "193": 803,
+                "194": 679,
+                "195": 3251,
+                "3": 2352,
+                "43": 492,
+                "49": 7481,
+                "53": 154,
+                "56": 19749,
+                "7": 7674,
+                "81": 192,
+                "90": 588
+              },
+              "failed": false,
+              "material_planes_sha256": "6ff7619dc1cc705e3f58721a3b62ac46df3d440ba78b88f2981039aeb0ef6e0a",
+              "megaflora_cells": 19631,
+              "native_state_hash": "5ebbb971568bd92a",
+              "physical_format_version": 6,
+              "physical_hash_version": 6,
+              "physical_state_hash": "d4117dd5f5a76d74",
+              "water_state_a_sum": 599760
+            },
+            "restored_reserialized_exact": true,
+            "state_path": "/tmp/mig001-living-state-zip-roundtrip/mig001_fungal_hollow_unassisted_tick8192/state.cyps",
+            "status": "state_mismatch"
+          }
+        ],
+        "scope": "Actual native CYPS6 continuation assets and original-versus-restored execution; no application framebuffer claim.",
+        "source_revision_label": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      }
+    },
+    {
+      "id": "mig001_living_ruin_intervention_tick8192",
+      "exit_code": 1,
+      "command": [
+        "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/288592b42f74/cybersand/godot",
+        "--script",
+        "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd"
+      ],
+      "environment": {
+        "MIG001_LIVING_RESTORE_FILE": "/tmp/mig001-living-state-zip-roundtrip/mig001_living_ruin_intervention_tick8192/state.cyps",
+        "MIG001_LIVING_STATE_OUTPUT": "/tmp/mig001-living-state-zip-reopened/mig001_living_ruin_intervention_tick8192",
+        "MIG001_LIVING_PROVIDER": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "MIG001_SOURCE_REVISION": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      },
+      "stdout_sha256": "0325d3b665c22755bc25c121e6b43cc84a959c090137b5587b887fb6b53f2fbf",
+      "result": {
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "native_library_path": "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+        "platform": "Linux",
+        "preserver_path": "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd",
+        "preserver_sha256": "e4030214118e396e50cf0b56fe9a838239c8d78e473c3a618cf7f72b84052f9c",
+        "provider_path": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "provider_sha256": "91db5db4e035d04f52494c7f04850d5bf52030167e2eab006e59874fda9c6f8a",
+        "runs": [
+          {
+            "continuation": [
+              {
+                "actual": {
+                  "attempted_tick": 8256,
+                  "completed_tick": 8256,
+                  "counts": {
+                    "0": 365043,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 5019,
+                    "150": 95,
+                    "153": 40,
+                    "167": 1538,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12513,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 4655,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "34ef85d3b69be3dc37e7f5d2116a3af58afa8afe85e01c23a2c4b07754bae633",
+                  "megaflora_cells": 8163,
+                  "native_state_hash": "209cb6ae9517b4bd",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "f7da7465a3d648de",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8256.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8320,
+                  "completed_tick": 8320,
+                  "counts": {
+                    "0": 365042,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 5019,
+                    "150": 95,
+                    "153": 40,
+                    "167": 1538,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12514,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 4655,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "b59aab0e4b8b1994a9759adb143abd885523d31b1525243ef42ed3b8626352ee",
+                  "megaflora_cells": 8163,
+                  "native_state_hash": "b616b416e8f3aea",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "1485cc4189a138c2",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8320.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8384,
+                  "completed_tick": 8384,
+                  "counts": {
+                    "0": 365040,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 5019,
+                    "150": 95,
+                    "153": 40,
+                    "167": 1538,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12516,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 4655,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "6e23868addf682243245c2bb0917abc44f4095ce3e091ace23d4a79fdc01d17a",
+                  "megaflora_cells": 8163,
+                  "native_state_hash": "e64220387391211f",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "ee730aca879d9bbc",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8384.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8448,
+                  "completed_tick": 8448,
+                  "counts": {
+                    "0": 365044,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 5019,
+                    "150": 95,
+                    "153": 40,
+                    "167": 1538,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12512,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 4655,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "c91e14e2d84dee2fb2af15ce8fa4a9a7bb6d59035809c5be8b86b98d1ef7ad24",
+                  "megaflora_cells": 8163,
+                  "native_state_hash": "156d89f75bc957be",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "f5a0ea26ffcfb91a",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8448.0
+              }
+            ],
+            "id": "mig001_living_ruin_intervention_tick8192",
+            "mode": "reopen_extracted_native_asset",
+            "native_payload_sha256": "b3029813e7e7ecc8f67a1b25b9ab81baacdc3ece8c3f7af37913ee14157a4e24",
+            "restore_comparison": {
+              "differing_fields": [
+                "counts"
+              ],
+              "equal": false
+            },
+            "restored_at_save": {
+              "attempted_tick": 8192,
+              "completed_tick": 8192,
+              "counts": {
+                "0": 365043,
+                "100": 68054,
+                "103": 3313,
+                "14": 5019,
+                "150": 95,
+                "153": 40,
+                "167": 1538,
+                "173": 1470,
+                "174": 267,
+                "175": 154,
+                "176": 250,
+                "177": 531,
+                "179": 121,
+                "188": 1018,
+                "190": 1885,
+                "192": 142,
+                "193": 787,
+                "3": 12513,
+                "42": 5193,
+                "43": 6007,
+                "46": 2033,
+                "49": 6026,
+                "56": 37513,
+                "7": 4655,
+                "71": 216,
+                "81": 366,
+                "90": 39
+              },
+              "failed": false,
+              "material_planes_sha256": "6bc6e54b6c5fd0479c46ba3529aa6c577f395dfcdb1cfe86471410290b40cd31",
+              "megaflora_cells": 8163,
+              "native_state_hash": "171c30317f3618f",
+              "physical_format_version": 6,
+              "physical_hash_version": 6,
+              "physical_state_hash": "288c92115d4e1c3c",
+              "water_state_a_sum": 3138795
+            },
+            "restored_reserialized_exact": true,
+            "state_path": "/tmp/mig001-living-state-zip-roundtrip/mig001_living_ruin_intervention_tick8192/state.cyps",
+            "status": "state_mismatch"
+          }
+        ],
+        "scope": "Actual native CYPS6 continuation assets and original-versus-restored execution; no application framebuffer claim.",
+        "source_revision_label": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      }
+    },
+    {
+      "id": "mig001_living_ruin_unassisted_tick8192",
+      "exit_code": 1,
+      "command": [
+        "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/288592b42f74/cybersand/godot",
+        "--script",
+        "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd"
+      ],
+      "environment": {
+        "MIG001_LIVING_RESTORE_FILE": "/tmp/mig001-living-state-zip-roundtrip/mig001_living_ruin_unassisted_tick8192/state.cyps",
+        "MIG001_LIVING_STATE_OUTPUT": "/tmp/mig001-living-state-zip-reopened/mig001_living_ruin_unassisted_tick8192",
+        "MIG001_LIVING_PROVIDER": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "MIG001_SOURCE_REVISION": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      },
+      "stdout_sha256": "1e11395f9c602cf206a28a6def8ded9208da05d8c765a4f445c9d356777702d2",
+      "result": {
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "native_library_path": "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+        "platform": "Linux",
+        "preserver_path": "/workspace/scratch/288592b42f74/lab-living/godot/tests/preserve_material_gameplay_living.gd",
+        "preserver_sha256": "e4030214118e396e50cf0b56fe9a838239c8d78e473c3a618cf7f72b84052f9c",
+        "provider_path": "/workspace/scratch/288592b42f74/lab-living/godot/scripts/material_gameplay_living_scenes.gd",
+        "provider_sha256": "91db5db4e035d04f52494c7f04850d5bf52030167e2eab006e59874fda9c6f8a",
+        "runs": [
+          {
+            "continuation": [
+              {
+                "actual": {
+                  "attempted_tick": 8256,
+                  "completed_tick": 8256,
+                  "counts": {
+                    "0": 363218,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 212,
+                    "150": 95,
+                    "153": 40,
+                    "167": 12086,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12513,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 739,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "aef414a64ad24820b075594cd7675f4ced426f1ac3454b887938c9a99bf13a36",
+                  "megaflora_cells": 18711,
+                  "native_state_hash": "ab303f987cdd3285",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "0bfea46816fe4186",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8256.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8320,
+                  "completed_tick": 8320,
+                  "counts": {
+                    "0": 363217,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 212,
+                    "150": 95,
+                    "153": 40,
+                    "167": 12086,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12514,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 739,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "f8fa27804937f24df37414513c79619ef784c04ea95e2772ef888412d4428799",
+                  "megaflora_cells": 18711,
+                  "native_state_hash": "b8b5f42eb4870902",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "4b73291c82160bc6",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8320.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8384,
+                  "completed_tick": 8384,
+                  "counts": {
+                    "0": 363215,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 212,
+                    "150": 95,
+                    "153": 40,
+                    "167": 12086,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12516,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 739,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "b859af95fa200ae0c893801a5a4179653577f80b2e462fe9119c7c4dedd4cce9",
+                  "megaflora_cells": 18711,
+                  "native_state_hash": "bccc54a65c6a4207",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "4d5ede5a2ccf76c8",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8384.0
+              },
+              {
+                "actual": {
+                  "attempted_tick": 8448,
+                  "completed_tick": 8448,
+                  "counts": {
+                    "0": 363219,
+                    "100": 68054,
+                    "103": 3313,
+                    "14": 212,
+                    "150": 95,
+                    "153": 40,
+                    "167": 12086,
+                    "173": 1470,
+                    "174": 267,
+                    "175": 154,
+                    "176": 250,
+                    "177": 531,
+                    "179": 121,
+                    "188": 1018,
+                    "190": 1885,
+                    "192": 142,
+                    "193": 787,
+                    "3": 12512,
+                    "42": 5193,
+                    "43": 6007,
+                    "46": 2033,
+                    "49": 6026,
+                    "56": 37513,
+                    "7": 739,
+                    "71": 216,
+                    "81": 366,
+                    "90": 39
+                  },
+                  "failed": false,
+                  "material_planes_sha256": "480c913fc6d2e951fb76a6db92df521247d0bd40ebc90b2cc4bc84a31cf3d420",
+                  "megaflora_cells": 18711,
+                  "native_state_hash": "7d8eeca653b81afe",
+                  "physical_format_version": 6,
+                  "physical_hash_version": 6,
+                  "physical_state_hash": "88ab788f25c331d6",
+                  "water_state_a_sum": 3138795
+                },
+                "comparison": {
+                  "differing_fields": [
+                    "counts"
+                  ],
+                  "equal": false
+                },
+                "completed_tick": 8448.0
+              }
+            ],
+            "id": "mig001_living_ruin_unassisted_tick8192",
+            "mode": "reopen_extracted_native_asset",
+            "native_payload_sha256": "84cc17ff43625a4fce84d02bc1a2a3d22c2a95b8a1a75dafeae50f0766537b6d",
+            "restore_comparison": {
+              "differing_fields": [
+                "counts"
+              ],
+              "equal": false
+            },
+            "restored_at_save": {
+              "attempted_tick": 8192,
+              "completed_tick": 8192,
+              "counts": {
+                "0": 363218,
+                "100": 68054,
+                "103": 3313,
+                "14": 212,
+                "150": 95,
+                "153": 40,
+                "167": 12086,
+                "173": 1470,
+                "174": 267,
+                "175": 154,
+                "176": 250,
+                "177": 531,
+                "179": 121,
+                "188": 1018,
+                "190": 1885,
+                "192": 142,
+                "193": 787,
+                "3": 12513,
+                "42": 5193,
+                "43": 6007,
+                "46": 2033,
+                "49": 6026,
+                "56": 37513,
+                "7": 739,
+                "71": 216,
+                "81": 366,
+                "90": 39
+              },
+              "failed": false,
+              "material_planes_sha256": "6efac6e1de32a9a73332b2c237e523814958991b45af53b2fb7dd9e5e9bd31e3",
+              "megaflora_cells": 18711,
+              "native_state_hash": "38898aba276f8bd7",
+              "physical_format_version": 6,
+              "physical_hash_version": 6,
+              "physical_state_hash": "6debe73944f4a694",
+              "water_state_a_sum": 3138795
+            },
+            "restored_reserialized_exact": true,
+            "state_path": "/tmp/mig001-living-state-zip-roundtrip/mig001_living_ruin_unassisted_tick8192/state.cyps",
+            "status": "state_mismatch"
+          }
+        ],
+        "scope": "Actual native CYPS6 continuation assets and original-versus-restored execution; no application framebuffer claim.",
+        "source_revision_label": "59015339050b50aa7256149132cb9ee43c9c9cc9"
+      }
+    }
+  ]
+}
