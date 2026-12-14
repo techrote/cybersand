@@ -6,6 +6,28 @@ The focused delivery is [draft PR #1005](https://github.com/techrote/cybersand/p
 The issue remains open and no mainline merge is authorised. A passing component
 route does not establish acceptance of the whole physical backlog.
 
+## Integration checkpoint · 14 December 2026
+
+The original delivery above predates the integration campaign. Merge
+`4c08a24e451eb20036231531579f95306253206f` combines `b82e7719` with
+`bd060b2c`. Tower Export observation retains the transactional writer and
+clipboard outcome. Its button displays the path beside the observation
+status only after an acknowledged write. Water profile feedback remains separate.
+
+Windows 11, Godot 4.7 stable headless, isolated profile, original #1005
+Windows evaluator native DLL SHA-256
+`dbd3d751886f1f450fa84b33b46702517186b80e9b93457a6ea06815bc5a8ee3`.
+The staged checkout used the evaluator DLLs and the merge Git metadata.
+`python tools/ci/run_tower_observation_qualification.py --godot <console-exe> --project <staged-godot> --evidence <fresh-directory>`
+passed all four ordinary and Water-blind replacement and locked-target cases.
+Local receipt: Consolidation-001/tower-check2/report.json. Linux faults and
+rendered presentation remain outside this check. This is caller evidence only.
+Fresh runtime publication and final qualification remain pending.
+
+[Physical retest](https://github.com/techrote/cybersand/issues/983#issuecomment-7685031080)
+also retains the one-cut Fragmentation Tower stop at 84/336 and the earlier
+two-cut failure at 85/339. A successful observation export does not resolve either.
+
 ## Owner walkthrough
 
 Open **Destruction Workshop (Experimental)** directly in the launcher, or use
