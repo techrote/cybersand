@@ -108,3 +108,4 @@ jobs:
           path: build/water-inventory-007/
           retention-days: 90
           if-no-files-found: warn
+# rerun after pre-checkout long-path guard
