@@ -28,6 +28,48 @@ Fresh runtime publication and final qualification remain pending.
 also retains the one-cut Fragmentation Tower stop at 84/336 and the earlier
 two-cut failure at 85/339. A successful observation export does not resolve either.
 
+## Separate creative and refinement producer · 14 December 2026
+
+Local branch `codex/admit-refinement` starts at history-preserving merge
+`fe2f2e3e2e753803d87693d7e96d98794c7ecec3`: creative candidate
+`1d04b623ce73830d15dfd3fbff2eb05fa08c853e` plus owner-refinement
+`05b8b810a3daf305f20d1dcd36b7327a42cb3270`. It excludes the separate #1013
+aircraft recovery. `codex/admit-mechanics` retains that later experimental join.
+The registration commit and its parent recover this source-only checkpoint.
+
+The existing `owner-playthrough-refinement-001.yml` workflow can authenticate
+`codex/admit-refinement` through its existing `workflow_dispatch` entry. The
+push trigger remains scoped to the original corrective branch. The producer
+records the actual new branch, exact workflow/ref, source, run and attempt;
+it cannot relabel an older branch's runtime. The corrective request still
+requires a fresh pinned build. Both original and integrated corrective branches
+retain the full corrective native population, including both independent
+analytical contact science tests, and the corrective package labels and owner
+instructions. Compiled-input hashes and immutable package inventories remain
+mandatory. No deadline, gameplay predicate or publication condition changes.
+
+**Experimental / Draft / HOLD:** this registration does not build, publish or
+qualify a runtime. Retained creative and owner donor runtime results do not
+qualify the joined native source. Fresh resulting-source publication, the full
+27-process-per-platform corrective population, extracted Windows launchers,
+timing observations and applicable final Native/GDExtension/scoped gates remain
+outstanding. Tower 84/336 and 85/339 above remain adverse results, not passing
+corrected gameplay; full M5, heavy-load/climbing and ordinary Wave-flotation
+acceptance remain outside the demonstrated correction scope.
+
+Local registration tests pass all four corrective qualification tests and seven
+of eight custody tests, including fresh-build enforcement and rejection of a
+runtime bearing the original branch identity. The unchanged ZIP backslash
+fixture fails on Windows because Python normalizes its path before extraction;
+the original `fe2f2e3e2` test reproduces the same failure. It is retained rather
+than skipped or counted as passed. Required runtime libraries remain unhydrated
+LFS pointers. Local checks are source checks, not application execution evidence.
+Documentation, historical M11 and CI-provider policy checks pass. Default
+retrieval finds 20/33 canonical routes at rank 1 and 31/33 within k (MRR 0.7333);
+this does not establish answer sufficiency. `git diff --check` passes for the
+registration delta. Repository identity checking retains the expected Windows
+and Linux compiled-source provenance mismatch until fresh publication.
+
 ## Owner walkthrough
 
 Open **Destruction Workshop (Experimental)** directly in the launcher, or use

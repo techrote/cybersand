@@ -70,6 +70,20 @@ class CustodyRefusals(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "requires rebuild"):
                 c.verify_runtime(runtime, same_run=False)
 
+    def test_corrective_integration_cannot_relabel_original_branch_runtime(self):
+        runtime, source, context, record = self.fixture()
+        producer = dict(context, branch=c.OWNER_BRANCH, workflow=c.OWNER_WORKFLOW)
+        record['build_context'] = producer
+        c.write(runtime / c.NAME, record)
+        consumer = dict(producer, branch='codex/admit-refinement')
+        with patch.object(c, 'source', return_value=source), patch.object(c, 'context', return_value=consumer), \
+                patch.object(c, 'request', return_value={'mode': 'build'}):
+            with self.assertRaisesRegex(ValueError, 'Producer and consumer run/attempt differ'):
+                c.verify_runtime(runtime)
+            record['build_context'] = consumer
+            c.write(runtime / c.NAME, record)
+            self.assertEqual(c.verify_runtime(runtime)['build_context']['branch'], 'codex/admit-refinement')
+
     def test_one_changed_definition_input_forces_rebuild(self):
         runtime, source, _, _ = self.fixture()
         changed = copy.deepcopy(source)

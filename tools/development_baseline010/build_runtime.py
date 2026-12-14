@@ -100,7 +100,7 @@ def build(platform: str, output: Path, evidence: Path) -> dict:
         *(["-static"] if platform == "windows" else []), "tools/objectshard_m5/test_support_wake_graph.cpp",
         "-o", str(output / "tests" / ("test_support_wake_graph" + suffix))])
     tests.append("test_support_wake_graph")
-    if context["branch"] == c.OWNER_BRANCH:
+    if context["branch"] in c.OWNER_BRANCHES:
         run("owner-m5-coordinator", [*flags, "-O2", "-g", "-pthread",
             *(["-static"] if platform == "windows" else []), *simulation,
             "native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp",

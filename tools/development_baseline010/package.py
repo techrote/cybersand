@@ -194,7 +194,7 @@ def build_windows(args) -> dict:
     runtime, output = args.runtime.resolve(), args.output.resolve()
     receipt = c.verify_runtime(runtime)
     c.require(receipt["platform"] == "windows", "Windows runtime required")
-    owner_corrective = receipt["build_context"]["branch"] == c.OWNER_BRANCH
+    owner_corrective = receipt["build_context"]["branch"] in c.OWNER_BRANCHES
     label = "Owner Playthrough 001" if owner_corrective else "010A"
     c.require(not output.exists(), "Preserve previous portable construction")
     output.mkdir(parents=True)

@@ -24,6 +24,7 @@ BRANCH = "integration/cumulative-feature-reconciliation-009"
 WORKFLOW = ".github/workflows/cumulative-development-baseline010.yml"
 REQUEST = ".github/development-baseline010-request.json"
 OWNER_BRANCH = "renaissance/owner-playthrough-refinement-001"
+OWNER_BRANCHES = (OWNER_BRANCH, "codex/admit-refinement")
 OWNER_WORKFLOW = ".github/workflows/owner-playthrough-refinement-001.yml"
 OWNER_REQUEST = ".github/owner-playthrough-refinement-request.json"
 SOURCE_DIRS = ("native/include", "native/src", "godot/native_extension",
@@ -125,7 +126,8 @@ def context() -> dict:
     branch = os.environ.get("GITHUB_REF", "")
     # A separately authorised corrective candidate has its own real producer
     # identity. It cannot masquerade as the earlier cumulative campaign.
-    allowed = {"refs/heads/" + BRANCH: WORKFLOW, "refs/heads/" + OWNER_BRANCH: OWNER_WORKFLOW}
+    allowed = {"refs/heads/" + BRANCH: WORKFLOW,
+               **{"refs/heads/" + name: OWNER_WORKFLOW for name in OWNER_BRANCHES}}
     require(branch in allowed, "Build must use an explicitly registered evaluator branch")
     workflow = allowed[branch]
     require(os.environ.get("GITHUB_WORKFLOW_REF") == "techrote/cybersand/" + workflow + "@" + branch,
@@ -139,7 +141,7 @@ def context() -> dict:
 
 
 def request(root: Path = ROOT) -> dict:
-    owner = os.environ.get("GITHUB_REF") == "refs/heads/" + OWNER_BRANCH
+    owner = os.environ.get("GITHUB_REF") in {"refs/heads/" + name for name in OWNER_BRANCHES}
     record = json.loads((root / (OWNER_REQUEST if owner else REQUEST)).read_text(encoding="utf-8"))
     mission = "OWNER-PLAYTHROUGH-REFINEMENT-001" if owner else "CUMULATIVE-DEVELOPMENT-BASELINE-010A"
     require(record.get("schema") == 1 and record.get("mission") == mission,

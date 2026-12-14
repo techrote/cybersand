@@ -1,6 +1,8 @@
 """Reject misleading terminal and producer identities in corrective delivery."""
 import json
 import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -31,19 +33,43 @@ class QualificationBoundaries(unittest.TestCase):
 
     def test_producer_preserves_corrective_identity(self):
         c = qualify.c
-        branch = 'refs/heads/' + c.OWNER_BRANCH
-        values = {'GITHUB_REPOSITORY': 'techrote/cybersand', 'GITHUB_REF': branch,
-                  'GITHUB_WORKFLOW_REF': 'techrote/cybersand/' + c.OWNER_WORKFLOW + '@' + branch,
-                  'GITHUB_EVENT_NAME': 'push', 'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1'}
-        with patch.dict(os.environ, values, clear=True):
-            result = c.context()
-            self.assertEqual(result['branch'], c.OWNER_BRANCH)
-            self.assertEqual(result['workflow'], c.OWNER_WORKFLOW)
-        for key, wrong in [('GITHUB_REF', 'refs/heads/main'),
-                           ('GITHUB_WORKFLOW_REF', 'techrote/cybersand/' + c.WORKFLOW + '@' + branch),
-                           ('GITHUB_REPOSITORY', 'another/repository'), ('GITHUB_EVENT_NAME', 'pull_request')]:
-            with self.subTest(key=key), patch.dict(os.environ, {**values, key: wrong}, clear=True), self.assertRaises(ValueError):
-                c.context()
+        for name, event in ((name, event) for name in (c.OWNER_BRANCH, 'codex/admit-refinement')
+                            for event in ('push', 'workflow_dispatch')):
+            branch = 'refs/heads/' + name
+            values = {'GITHUB_REPOSITORY': 'techrote/cybersand', 'GITHUB_REF': branch,
+                      'GITHUB_WORKFLOW_REF': 'techrote/cybersand/' + c.OWNER_WORKFLOW + '@' + branch,
+                      'GITHUB_EVENT_NAME': event, 'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1'}
+            with self.subTest(branch=name), patch.dict(os.environ, values, clear=True):
+                result = c.context()
+                self.assertEqual(result['branch'], name)
+                self.assertEqual(result['workflow'], c.OWNER_WORKFLOW)
+            for key, wrong in [('GITHUB_REF', 'refs/heads/main'),
+                               ('GITHUB_REF', 'refs/heads/codex/admit-refinement-other'),
+                               ('GITHUB_WORKFLOW_REF', 'techrote/cybersand/' + c.WORKFLOW + '@' + branch),
+                               ('GITHUB_WORKFLOW_REF', 'techrote/cybersand/' + c.OWNER_WORKFLOW + '@refs/heads/main'),
+                               ('GITHUB_REPOSITORY', 'another/repository'), ('GITHUB_EVENT_NAME', 'pull_request'),
+                               ('GITHUB_RUN_ID', ''), ('GITHUB_RUN_ATTEMPT', '0')]:
+                with self.subTest(branch=name, key=key, wrong=wrong), patch.dict(os.environ, {**values, key: wrong}, clear=True), self.assertRaises(ValueError):
+                    c.context()
+
+    def test_integrated_corrective_request_requires_fresh_build(self):
+        c = qualify.c
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / c.OWNER_REQUEST
+            path.parent.mkdir()
+            values = {'GITHUB_REF': 'refs/heads/codex/admit-refinement'}
+            record = {'schema': 1, 'mission': 'OWNER-PLAYTHROUGH-REFINEMENT-001', 'mode': 'build'}
+            path.write_text(json.dumps(record), encoding='utf-8')
+            with patch.dict(os.environ, values, clear=True):
+                self.assertEqual(c.request(root), record)
+                for mode in ('reuse', 'disabled'):
+                    path.write_text(json.dumps({**record, 'mode': mode}), encoding='utf-8')
+                    with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, 'fresh pinned producer'):
+                        c.request(root)
+                path.write_text(json.dumps({**record, 'mission': 'CUMULATIVE-DEVELOPMENT-BASELINE-010A'}), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'Invalid development-baseline request'):
+                    c.request(root)
 
 
 if __name__ == '__main__':

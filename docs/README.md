@@ -10,6 +10,10 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+The [separate creative and owner-refinement producer](operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
+registers the experimental source join without the aircraft recovery. Fresh
+joined-source runtime publication and qualification remain outstanding.
+
 Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
 
 Current repository admission: [final admission013](operations/final-repository-admission-013.md) preserves the original failed campaign and links the live exact-source qualification and merge register.
