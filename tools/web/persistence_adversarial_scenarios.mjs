@@ -6,7 +6,7 @@ import {monitorContenderLaunch} from './contender_launch_diagnostics.mjs';
 // state, IndexedDB records, Web Locks or Godot callbacks.
 export async function runPersistenceAdversarialScenarios({
   page, context, url, report, output, deadline, clickControl, setPaused,
-  waitState, snapshot, capture, check, selectLauncherPresentation, setPhase, runtimeRefusalPolicy = false,
+  waitState, snapshot, capture, check, selectLauncherPresentation, setPhase, runtimeRefusalPolicy = false, orderlyRetirementDiagnostic = false,
 }) {
   const begun = performance.now();
   const bound = (maximum = 120000) => Math.min(deadline(), maximum);
@@ -165,6 +165,26 @@ export async function runPersistenceAdversarialScenarios({
       await page.evaluate(()=>window.CyberSandStartup?.snapshot().admitted===true));
     const stillBusy=await contender.evaluate(()=>window.CyberSandStartup?.snapshot());
     check('refusal-remains-terminal-until-explicit-retry',stillBusy?.phase==='busy'&&stillBusy.terminal);
+    if(orderlyRetirementDiagnostic) {
+      // Diagnostic ONLY, not a shipped user action or original transfer pass.
+      // The native owner has acknowledged Save All and returned to the launcher.
+      // Use the pinned Engine's public quit request, and require its actual
+      // exit cleanup callback (rtenv becomes null), not a sleep or manual worker kill.
+      setPhase('diagnostic-orderly-engine-retirement');
+      const receipt=await page.evaluate(()=>{
+        if(typeof engine==='undefined'||typeof engine.requestQuit!=='function'||!engine.rtenv)
+          return {available:false};
+        const before={available:true,had_runtime:!!engine.rtenv,
+          phase:window.CyberSandStartup?.snapshot().phase};
+        engine.requestQuit();
+        return before;
+      });
+      check('diagnostic-engine-quit-requested',receipt.available&&receipt.had_runtime&&receipt.phase==='ready',{receipt});
+      await page.waitForFunction(()=>typeof engine!=='undefined'&&engine.rtenv===null,null,{timeout:bound(60000),polling:250});
+      check('diagnostic-engine-exit-cleanup-observed',true);
+      check('diagnostic-document-still-holds-runtime-lease',
+        await page.evaluate(()=>window.CyberSandStartup?.snapshot().admitted===true));
+    }
     await page.close();
     await contender.bringToFront();
     setPhase('persistent-runtime-explicit-reload');
@@ -235,10 +255,13 @@ export async function runPersistenceAdversarialScenarios({
     {errors: contenderErrors});
   check('contender-has-no-engine-errors', errors.length === 0, {errors});
   report.persistence_adversarial = {
-    schema: runtimeRefusalPolicy?'cybersand-firefox-runtime-refusal-transfer-v1':'cybersand-browser-exclusive-profile-v1',
+    schema: orderlyRetirementDiagnostic?'cybersand-firefox-orderly-retirement-diagnostic-v1':runtimeRefusalPolicy?'cybersand-firefox-runtime-refusal-transfer-v1':'cybersand-browser-exclusive-profile-v1',
+    orderly_retirement_diagnostic: orderlyRetirementDiagnostic,
     original_two_vm_predicate_qualified: !runtimeRefusalPolicy,
     elapsed_ms: performance.now() - begun,
-    scope: runtimeRefusalPolicy
+    scope: orderlyRetirementDiagnostic
+      ?'Diagnostic only: acknowledged native save and launcher, direct public Engine.requestQuit, observed engine cleanup, owner document close, explicit retry and exact native checkpoint transfer; not a shipped user action or original immediate transfer pass.'
+      :runtimeRefusalPolicy
       ?'One admitted Firefox Threaded runtime; explicit pre-engine refusal, unaffected native owner, acknowledged save, document retirement, explicit reload and exact checkpoint transfer. Not simultaneous two-VM execution.'
       :'Two ordinary application VMs sharing the same browser origin; real UI refusal, continued native progression, acknowledged save, lease release, safe retry and exact native checkpoint transfer.',
     initial_owner: {session_id: saved.persistent_areas.session_id,

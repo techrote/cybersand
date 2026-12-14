@@ -24,7 +24,7 @@ env:
 
 jobs:
   firefox:
-    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[reader-only]')
+    if: github.event_name == 'workflow_dispatch' || (!contains(github.event.head_commit.message, '[reader-only]') && !contains(github.event.head_commit.message, '[retirement-only]'))
     name: Firefox ${{ matrix.profile }} / ${{ matrix.case }}
     runs-on: windows-2022
     timeout-minutes: 28
@@ -126,7 +126,106 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  retirement-diagnostic:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[retirement-only]')
+    name: Firefox Threaded orderly engine retirement (diagnostic only)
+    runs-on: windows-2022
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: threaded
+            case: persistence-runtime-retirement-diagnostic
+            artifact: '16698932152'
+    env:
+      PACKAGE_PROFILE: ${{ matrix.profile }}
+      CASE_NAME: ${{ matrix.case }}
+      ARTIFACT_ID: ${{ matrix.artifact }}
+    steps:
+      - name: Preserve checkout byte identity
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install pinned Firefox and verify harness syntax
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($path in @('runtime_resilience_probe.mjs','browser_smoke.mjs','persistence_adversarial_scenarios.mjs','contender_launch_diagnostics.mjs')) {
+            node --check "tools/web/$path"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          node --test tools/web/test_contender_launch_diagnostics.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Authenticate the exact terminal producer and artifact identity
+        shell: python {0}
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, pathlib, urllib.request
+          base = 'https://api.github.com/repos/techrote/cybersand/actions/'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_READ_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          def read(path):
+              with urllib.request.urlopen(urllib.request.Request(base+path, headers=headers), timeout=30) as r:
+                  return json.load(r)
+          run = read('runs/'+os.environ['PACKAGE_RUN'])
+          artifact = read('artifacts/'+os.environ['ARTIFACT_ID'])
+          expected_name = 'cybersand-web-runtime-resilience-'+os.environ['PACKAGE_PROFILE']+'-'+os.environ['PACKAGE_COMMIT']
+          expected_digest = {'compat':'sha256:8e43b2d71a698950abdaa3e1538be95e9ee820963c3aeada7d6442213536b96f',
+                             'threaded':'sha256:38ee7ad922462ef3423cb1efbf232cdb0a7fa6e3654f03ed0f687006c901030d'}[os.environ['PACKAGE_PROFILE']]
+          assert run['head_sha']==os.environ['PACKAGE_COMMIT'] and run['status']=='completed'
+          assert run['repository']['full_name']=='techrote/cybersand'
+          assert run['path'].split('@',1)[0]=='.github/workflows/web-runtime-resilience-closure-002.yml'
+          assert artifact['id']==int(os.environ['ARTIFACT_ID']) and artifact['name']==expected_name
+          assert not artifact['expired'] and artifact['digest']==expected_digest
+          assert artifact['workflow_run']['id']==int(os.environ['PACKAGE_RUN'])
+          assert artifact['workflow_run']['head_sha']==os.environ['PACKAGE_COMMIT']
+          out=pathlib.Path('evidence')
+          out.mkdir()
+          (out/'producer-artifact.json').write_text(json.dumps(artifact,indent=2)+'\n')
+          (out/'producer-run.json').write_text(json.dumps({k:run[k] for k in ('id','head_sha','head_branch','path','status','conclusion','run_attempt')},indent=2)+'\n')
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PACKAGE_RUN }}
+          name: cybersand-web-runtime-resilience-${{ env.PACKAGE_PROFILE }}-${{ env.PACKAGE_COMMIT }}
+          path: downloaded
+      - name: Exercise unmodified sealed application using independent corrective harness
+        shell: python {0}
+        run: |
+          import os, pathlib, subprocess, sys, zipfile
+          profile=os.environ['PACKAGE_PROFILE']
+          with zipfile.ZipFile('downloaded/CyberSand-Web-'+profile+'.zip') as z:
+              z.extractall('extracted')
+          raise SystemExit(subprocess.call([sys.executable,'tools/web/run_retained_package_case.py',
+              '--directory','extracted/CyberSand-Web-'+profile,'--output','evidence/case',
+              '--expected-commit',os.environ['PACKAGE_COMMIT'],'--expected-tree',os.environ['PACKAGE_TREE'],
+              '--expected-profile',profile,'--browser','firefox','--headed','--windows-preview',
+              '--presentation','desktop-angle-experimental','--scenario',os.environ['CASE_NAME'],
+              '--timeout-seconds','1200']))
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-corrective-003-${{ matrix.profile }}-${{ matrix.case }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 90
+          if-no-files-found: warn
+
+
   readers:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[retirement-only]')
     name: 'Exact #1012 desktop authored reader witness'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
