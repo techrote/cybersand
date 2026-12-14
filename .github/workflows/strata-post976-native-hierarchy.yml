@@ -1,6 +1,7 @@
 name: STRATA post-976 source-built hierarchy and evaluator
 
 # Candidate-only execution; no mainline, native publication or merge action.
+# Admission branches use explicit manual qualification; donor push behavior is retained.
 on:
   push:
     branches: [reconcile/post976-strata-native-hierarchy-001]
@@ -31,7 +32,11 @@ env:
 
 jobs:
   application-evidence:
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement')))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -108,7 +113,11 @@ jobs:
           retention-days: 90
 
   documentation:
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement')))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -129,7 +138,12 @@ jobs:
 
   linux:
     needs: application-evidence
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' && needs.application-evidence.outputs.reusable != 'true'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement'))) &&
+      needs.application-evidence.outputs.reusable != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 260
     env:
@@ -228,7 +242,11 @@ jobs:
           retention-days: 90
 
   windows-build:
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement')))
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -287,7 +305,12 @@ jobs:
           retention-days: 90
   windows:
     needs: [windows-build, application-evidence]
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' && needs.application-evidence.outputs.reusable != 'true'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement'))) &&
+      needs.application-evidence.outputs.reusable != 'true'
     runs-on: windows-2022
     timeout-minutes: 260
     defaults:
@@ -370,7 +393,14 @@ jobs:
 
   portable:
     needs: [application-evidence, linux, windows-build, windows, documentation]
-    if: always() && github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' && needs.application-evidence.result == 'success' && needs.windows-build.result == 'success' && needs.documentation.result == 'success' && (needs.application-evidence.outputs.reusable == 'true' || (needs.linux.result == 'success' && needs.windows.result == 'success'))
+    if: >-
+      always() && github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-strata-native-hierarchy-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement'))) &&
+      needs.application-evidence.result == 'success' && needs.windows-build.result == 'success' &&
+      needs.documentation.result == 'success' &&
+      (needs.application-evidence.outputs.reusable == 'true' || (needs.linux.result == 'success' && needs.windows.result == 'success'))
     runs-on: windows-2022
     timeout-minutes: 160
     defaults:

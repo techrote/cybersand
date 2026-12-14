@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 import warnings
 import zipfile
 
@@ -42,6 +44,79 @@ class LaboratoryEvaluatorTests(unittest.TestCase):
                 lab.validate_request({**self.record, key: True}, self.environment, self.source, self.source)
         with self.assertRaises(ValueError):
             lab.validate_request(self.record, self.environment, self.source, "c" * 40)
+
+    def test_manual_admission_routes_keep_actual_source_labels_and_donor_request(self):
+        original = copy.deepcopy(self.record)
+        for branch in (lab.BRANCH, *lab.MANUAL_BRANCHES):
+            with self.subTest(branch=branch):
+                ref = "refs/heads/" + branch
+                environment = {**self.environment, "GITHUB_REF": ref,
+                               "GITHUB_EVENT_NAME": "workflow_dispatch",
+                               "GITHUB_WORKFLOW_REF": "techrote/cybersand/" + lab.WORKFLOW + "@" + ref}
+                context = lab.validate_request(self.record, environment, self.source, self.source)
+                self.assertEqual(context, {"repository": "techrote/cybersand", "ref": ref,
+                    "branch": branch, "event": "workflow_dispatch", "source": self.source,
+                    "workflow_ref": environment["GITHUB_WORKFLOW_REF"], "run_id": "123", "run_attempt": "1"})
+                self.assertEqual(self.record, original, "The registered donor request must not be rewritten")
+
+    def test_manual_routes_refuse_push_spoofed_workflow_source_and_request_branch(self):
+        for branch in lab.MANUAL_BRANCHES:
+            ref = "refs/heads/" + branch
+            environment = {**self.environment, "GITHUB_REF": ref,
+                           "GITHUB_EVENT_NAME": "workflow_dispatch",
+                           "GITHUB_WORKFLOW_REF": "techrote/cybersand/" + lab.WORKFLOW + "@" + ref}
+            for key, value in (("GITHUB_EVENT_NAME", "push"), ("GITHUB_EVENT_NAME", "pull_request"),
+                               ("GITHUB_REPOSITORY", "foreign/repository"),
+                               ("GITHUB_SHA", "b" * 40),
+                               ("GITHUB_WORKFLOW_REF", self.environment["GITHUB_WORKFLOW_REF"]),
+                               ("GITHUB_WORKFLOW_REF", "techrote/cybersand/.github/workflows/other.yml@" + ref),
+                               ("GITHUB_RUN_ID", ""), ("GITHUB_RUN_ATTEMPT", "0")):
+                with self.subTest(branch=branch, key=key, value=value), self.assertRaises(ValueError):
+                    lab.validate_request(self.record, {**environment, key: value}, self.source, self.source)
+            with self.subTest(branch=branch, request="substituted"), self.assertRaises(ValueError):
+                lab.validate_request({**self.record, "branch": branch}, environment, self.source, self.source)
+            with self.subTest(branch=branch, checkout="wrong"), self.assertRaises(ValueError):
+                lab.validate_request(self.record, environment, self.source, "c" * 40)
+
+    def test_actual_workflow_guards_admit_only_registered_manual_aliases(self):
+        for platform in ("linux", "windows"):
+            workflow = lab.ROOT / f".github/workflows/material-gameplay-laboratory-{platform}.yml"
+            text = workflow.read_text(encoding="utf-8")
+            self.assertIn("branches: [" + lab.BRANCH + "]", text)
+            condition = " ".join(text.split("    if: >-\n", 1)[1].split("    runs-on:", 1)[0].split())
+            for repository in ("techrote/cybersand", "foreign/repository"):
+                for branch in (lab.BRANCH, *lab.MANUAL_BRANCHES, "main", "codex/admit-other"):
+                    for event in ("push", "workflow_dispatch", "pull_request"):
+                        with self.subTest(platform=platform, repository=repository, branch=branch, event=event):
+                            expression = condition
+                            for key, value in {"github.repository": repository, "github.ref": "refs/heads/" + branch,
+                                               "github.event_name": event}.items():
+                                expression = expression.replace(key, repr(value))
+                            # Evaluate only this repository's literal comparison guard;
+                            # there are no supplied variables, functions or builtins.
+                            admitted = eval(expression.replace("&&", " and ").replace("||", " or "),
+                                            {"__builtins__": {}})
+                            self.assertEqual(admitted, repository == "techrote/cybersand" and
+                                (branch == lab.BRANCH or (event == "workflow_dispatch" and branch in lab.MANUAL_BRANCHES)))
+
+    def test_check_request_receipt_labels_actual_manual_delivery(self):
+        for branch in lab.MANUAL_BRANCHES:
+            ref = "refs/heads/" + branch
+            environment = {**self.environment, "GITHUB_REF": ref, "GITHUB_EVENT_NAME": "workflow_dispatch",
+                           "GITHUB_WORKFLOW_REF": "techrote/cybersand/" + lab.WORKFLOW + "@" + ref}
+            output = io.StringIO()
+            with self.subTest(branch=branch), mock.patch.object(lab.os, "environ", environment), \
+                    mock.patch.object(lab, "git", return_value=self.source), \
+                    mock.patch.object(lab.sys, "argv", ["windows_evaluator.py", "check-request",
+                                                       "--expected-source", self.source]), \
+                    mock.patch.object(lab.sys, "stdout", output):
+                self.assertEqual(lab.main(), 0)
+            receipt = json.loads(output.getvalue())
+            self.assertEqual(receipt["request"], self.record)
+            self.assertEqual(receipt["source_context"]["branch"], branch)
+            self.assertEqual(receipt["source_context"]["ref"], ref)
+            self.assertEqual(receipt["source_context"]["source"], self.source)
+            self.assertEqual(receipt["source_context"]["workflow_ref"], environment["GITHUB_WORKFLOW_REF"])
 
     def test_immutable_files_reject_change_even_with_generated_files(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -185,3 +185,13 @@ New measurements must separate native generation, row assembly, rectangle
 planning, composition, installation and first rendered presentation. Shared-host
 contention, failed attempts and compiler deviations remain explicit. No hosted
 measurement is an owner TITAN RTX performance or physical acceptance claim.
+
+## Integration qualification on 14 December 2026
+
+Manual dispatch in techrote/cybersand also accepts the exact integration
+branches `codex/admit-creative` and `codex/admit-refinement`. The original
+push filters remain in effect. Run strata-post976-native-hierarchy.yml. Require source-matched hierarchy evidence for all six families, including installation and fresh reopening. The default sampler stays unchanged.
+Bind each result to the selected source, runtime and run attempt.
+The broad Ready suite alone cannot establish this coverage. A successful
+donor run remains evidence for its original application. This registration
+does not promote a default or imply physical owner acceptance.

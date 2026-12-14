@@ -26,7 +26,11 @@ env:
 
 jobs:
   laboratory-lifecycle:
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/research/material-interaction-gameplay-laboratory-001'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/research/material-interaction-gameplay-laboratory-001' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement')))
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     steps:
