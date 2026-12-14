@@ -119,7 +119,9 @@ Three alternating base/candidate pairs and two observer runs all passed with zer
 | Instrumented candidate | C1, C2, C3 | 626.5 (614.8–626.8) |
 | Base + observers | D1, D2 | 626.7, 611.3 |
 
-The paired differences (+1.6, +3.9, +3.5 s) lie inside the 13.9 s baseline spread. No
+The paired differences (+1.6, +3.9, +3.5 s) lie inside the 13.9 s baseline spread.
+Pair 2 overlapped an unrelated local Pixelboats functional run (about 22:10–22:14 UTC) and
+is flagged as contended; pairs 1 and 3 alone give +1.6 and +3.5 s. No
 instrumentation cost is claimed or excluded at this sample size. Growth always took
 32,768–32,771 ticks in about 547 application-clock seconds.
 

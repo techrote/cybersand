@@ -78,6 +78,13 @@ Order: B1, D1, C1, B2, C2, B3, C3, D2. Pairs are (B1,C1), (B2,C2), (B3,C3).
 | C3 | instrumented candidate | 614.8 | passed, 1,934 | 546.3 s, 32,768 | 9,562, 55.3/70.1 | 722 | 2,005 |
 | D1 | base + `frames+trace` observer | 626.7 | passed, 1,889 | 547.0 s, 32,769 | 9,619, 54.2/71.2 | 677 | 1,968 |
 
+**Contention flag (recorded after publication).** A separate local Pixelboats functional
+campaign (`test_pixelboats_lab_campaign.gd`, 244.8 s) ran on the same host from about
+22:10:00 to 22:14:05 UTC. It overlapped B2 (22:03:12–22:13:35) for about 3.5 minutes, and possibly
+the first seconds of C2 (from 22:14:12). Pair 2 is therefore contended. Without it, pairs 1
+and 3 differ by +1.6 and +3.5 s, and the conclusion is unchanged. B1, C1, B3, C3, D1 and D2
+did not overlap that window.
+
 Base median 622.6 s (range 611.3–625.2); candidate median 626.5 s (614.8–626.8). Paired
 differences (candidate − base): +1.6, +3.9 and +3.5 s. They are all positive but inside the 13.9 s
 spread among baselines. Small instrumentation overhead cannot be excluded at this sample
