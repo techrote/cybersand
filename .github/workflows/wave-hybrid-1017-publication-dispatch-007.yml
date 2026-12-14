@@ -25,3 +25,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --ref "claude/cybersand-water-physics-237c7c" \
             -f use_committed_selection=true
+
+# ref-update trigger
