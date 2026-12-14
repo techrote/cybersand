@@ -298,3 +298,15 @@ not relabelled as a measured local draft. These are read-only observations.
 
 The extended readback/CSV contract passes 23 actual native/Rapier checks, including
 comparison against the hull-only native dimensions and wet area.
+
+### Integrated schedule coverage, 14 December 2026
+
+Windows job 152050819045 reached the appended Neutral Flotation preset with
+only eleven expected durations. The fixture now checks the inventory before
+mounting, requires all twelve schedules and checks 1200 neutral observations
+with zero throttle and ordinary weight. With the fixture delta over a5ac570532
+and the staged 99419fe7ca Windows runtime, Godot 4.7 headless running
+`res://tests/test_pixelboats_lab_campaign.gd` passed 24632 checks in 245 s.
+The neutral motor hull ranged from y 287.345 to 302.638 including settling.
+The combined Water quantity stayed 18500760. This functional observation
+does not establish late heave, frame cost or owner acceptance.

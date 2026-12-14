@@ -4,7 +4,7 @@ extends "res://tests/test_pixelboats_maritime_workbench.gd"
 # ordinary Lab and shared Workbench. Completing a schedule alone does not assert
 # that a sunk hull has completely refloated; its measured outcome is retained.
 const Laboratory = preload("res://scripts/pixelboats_lab.gd")
-const DURATIONS := [900,1200,720,720,480,1020,600,900,1800,1560,1080]
+const DURATIONS := [900,1200,720,720,480,1020,600,900,1800,1560,1080,1200]
 var experiments: Array[Dictionary] = []
 
 func quantity(snapshot: CyberSimulationSnapshot) -> int:
@@ -14,6 +14,10 @@ func quantity(snapshot: CyberSimulationSnapshot) -> int:
 	return result
 
 func run() -> void:
+	if not check(Laboratory.PRESETS.size()==DURATIONS.size() and str(Laboratory.PRESETS.back().id)=="neutral_flotation",
+		"every Lab schedule has an independent expected duration and Neutral Flotation is last"):
+		quit(1)
+		return
 	if await make_host():
 		for index: int in Laboratory.PRESETS.size():
 			if not await experiment(index): break
@@ -91,6 +95,9 @@ func experiment(index: int) -> bool:
 		retained_ledger=retained_ledger and int(row.get("external_water_quantity",-1))+int(row.get("owned_water_quantity",-1))==conserved
 	for row: int in range(1,record.history.size()):
 		consecutive=consecutive and int(record.history[row].physics_tick)==int(record.history[row-1].physics_tick)+1
+	if preset.id=="neutral_flotation":
+		check(evidence.peak_throttle==0.0 and is_equal_approx(evidence.minimum_weight,1.0)
+			and is_equal_approx(evidence.maximum_weight,1.0),"neutral schedule maintains ordinary weight and zero throttle")
 	check(consecutive,"scientific history retains each consecutive completed physical step")
 	check(retained_ledger,"each retained completed-step record closes the full Water ledger")
 	evidence.consecutive_history=consecutive
@@ -117,7 +124,7 @@ func experiment(index: int) -> bool:
 
 func finish() -> void:
 	release_keys()
-	check(experiments.size()==11,"all eleven original Lab schedules completed")
+	check(experiments.size()==12,"all eleven original Lab schedules and Neutral Flotation completed")
 	var worker: Variant = host.simulation_worker if host!=null else null
 	var session: Variant = host.physical_actor_session if host!=null else null
 	await release_host()
