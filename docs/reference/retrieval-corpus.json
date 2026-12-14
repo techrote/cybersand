@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-12",
+  "reviewed": "2026-12-13",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "operations/final-repository-admission-013.md",
@@ -233,6 +233,8 @@
     "architecture/pressure-optimization.md",
     "operations/atlas-agent-runner.md",
     "operations/ci-execution-and-performance.md",
+    "operations/ci-performance-infrastructure-001/README.md",
+    "operations/ci-performance-infrastructure-001/C-workflow-inventory.md",
     "operations/ci-engineering-closure-001/FINAL-DECISION-PACKET.md",
     "operations/ci-campaign-coordination.md",
     "operations/publication-custody.md",
@@ -292,6 +294,14 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "operations/ci-performance-infrastructure-001/performance-report.md",
+      "reason": "Source-bound measured CI baseline, bounded hosted qualification and original adverse evidence for qualified source 82bfc9d6. Retrieve explicitly through the mission runbook; scoped timing observations and projected full-plan savings do not establish later-source or comprehensive runtime admission."
+    },
+    {
+      "path": "operations/ci-performance-infrastructure-001/regression-planning.md",
+      "reason": "Source-bound Draft/HOLD regression planning, preservation and local infrastructure evidence for CI consolidation 001. Retrieve explicitly through the mission guide and canonical CI execution contract; planned shard reductions and historical platform receipts do not establish current-source runtime admission or accepted policy."
+    },
     {
       "path": "operations/megaflora/performance-002/additional-observations.md",
       "reason": "Source-bound d504/a569 computational observations, original failures and rejected alternatives. Retrieve explicitly through the performance-002 guide; these records do not qualify the later selected source."

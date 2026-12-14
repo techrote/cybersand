@@ -44,12 +44,14 @@ class FocusHost extends "res://scripts/main.gd":
 		admission["waiting_sample"] = _workbench_wait_sample
 		sample_refusals.append(admission)
 		print("WB_ACTOR_COMPOSE_SAMPLE_REFUSAL ",JSON.stringify(admission))
-	func consume_worker_snapshot() -> void:
+	func _refuse_pending_microscenario(reason: String) -> void:
 		var watched_serial: int = pending_microscenario_apply.get("serial",0) if inspect_refused_actor>0 else 0
-		super.consume_worker_snapshot()
+		# A refusal outcome can restore the owner before a later snapshot.
+		# Observe the synchronous restoration itself, before another frame can
+		# advance its pose, momentum, resources or producer authority.
+		super._refuse_pending_microscenario(reason)
 		if watched_serial==0 or not pending_microscenario_apply.is_empty() \
-			or int(tower_context.get("scenario_request_serial",0))!=watched_serial \
-			or bool(tower_context.get("scenario_request_applied",true)) or physical_actor_session==null: return
+			or physical_actor_session==null: return
 		var body: Dictionary = physical_actor_session.workbench_actor_state(inspect_refused_actor)
 		var view: Dictionary = physical_actor_session.workbench_control(inspect_refused_actor)
 		refused_live_states.append({"serial":watched_serial,"session":physical_actor_session.get_instance_id(),
@@ -419,12 +421,16 @@ func first_slot_equipment_guard() -> void:
 	host.inspect_refused_actor = 2
 	host.reject_next_preparation = true
 	check(ui.apply(retained_setup,true),"prepare retained actors while their controllers are running")
-	if not await until(installed,"running actor preparation refusal settles"): return
+	var refused_serial: int = int(host.pending_microscenario_apply.get("serial",0))
+	if not await until(func() -> bool:
+		return installed() and refused_serial>0 and int(host.tower_context.get("scenario_request_serial",0))==refused_serial \
+			and not bool(host.tower_context.get("scenario_request_applied",true)),
+		"running actor preparation refusal settles"): return
 	check(host.physical_actor_session==session and body_rids(2)==retained_rids and ui.applied==retained_setup,
 		"refused running preparation preserves the complete authored map and existing physical owner")
 	if check(not host.refused_live_states.is_empty(),"observe rollback at the actual owner-restoration boundary"):
 		var refusal: Dictionary = host.refused_live_states.back()
-		check(refusal.session==session.get_instance_id() and refusal.parts==retained_parts \
+		check(refusal.serial==refused_serial and refusal.session==session.get_instance_id() and refusal.parts==retained_parts \
 			and is_equal_approx(float(refusal.energy),retained_energy),
 			"failed preparation restores the exact retained pose, momentum and resource state")
 		check(not bool(refusal.paused) and int(refusal.generation)>retained_generation,

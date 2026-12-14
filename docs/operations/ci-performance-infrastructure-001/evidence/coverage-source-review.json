@@ -1,0 +1,136 @@
+{
+  "schema": "cybersand-ci-coverage-source-review-v1",
+  "reference": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "qualified_source": "4aafffd8731956f86f09b82b702714821faf2340",
+  "run_id": 49079555275,
+  "status": "preserved",
+  "source_objects": {
+    "godot": {
+      "reference_git_object": "58cba3c5f229252b5ca6a582144b9fa50203a2c1",
+      "qualified_git_object": "58cba3c5f229252b5ca6a582144b9fa50203a2c1",
+      "unchanged": true
+    },
+    "native": {
+      "reference_git_object": "7ea88b75377ebb1c91bc2c2dec438c979252022a",
+      "qualified_git_object": "7ea88b75377ebb1c91bc2c2dec438c979252022a",
+      "unchanged": true
+    },
+    "materials": {
+      "reference_git_object": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "qualified_git_object": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "unchanged": true
+    },
+    "third_party": {
+      "reference_git_object": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "qualified_git_object": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "unchanged": true
+    },
+    "tools/ci/execution_policy.py": {
+      "reference_git_object": "8882451b1447fbe8339fe60037e047b628f5ddb7",
+      "qualified_git_object": "8882451b1447fbe8339fe60037e047b628f5ddb7",
+      "unchanged": true
+    },
+    "tools/ci/play_execution_contract.py": {
+      "reference_git_object": "512e513314ddca92f086c75962ff97e14d8de8c5",
+      "qualified_git_object": "512e513314ddca92f086c75962ff97e14d8de8c5",
+      "unchanged": true
+    },
+    "tools/ci/verify_linux_godot_shards.py": {
+      "reference_git_object": "411bde0c026d09b2c53f059a3a3e1a6fd17fc1ff",
+      "qualified_git_object": "411bde0c026d09b2c53f059a3a3e1a6fd17fc1ff",
+      "unchanged": true
+    },
+    "tools/ci/verify_windows_godot_shards.py": {
+      "reference_git_object": "ba14457c3ea881b42398df7203aa9b67797cda53",
+      "qualified_git_object": "ba14457c3ea881b42398df7203aa9b67797cda53",
+      "unchanged": true
+    },
+    "tools/ci/godot_attempt_custody.py": {
+      "reference_git_object": "673ea5ff46dbe9f9482d74ebc434e14f18a00440",
+      "qualified_git_object": "673ea5ff46dbe9f9482d74ebc434e14f18a00440",
+      "unchanged": true
+    }
+  },
+  "changed_paths": [
+    ".github/ci-infrastructure-request.json",
+    ".github/workflows/ci-infrastructure.yml",
+    ".github/workflows/documentation.yml",
+    ".github/workflows/gdextension.yml",
+    ".github/workflows/native.yml",
+    "docs/README.md",
+    "docs/operations/ci-execution-and-performance.md",
+    "docs/operations/ci-performance-infrastructure-001/C-workflow-inventory.md",
+    "docs/operations/ci-performance-infrastructure-001/README.md",
+    "docs/operations/ci-performance-infrastructure-001/baseline-workflow-tool-inventory.json",
+    "docs/operations/ci-performance-infrastructure-001/regression-coverage-preservation.json",
+    "docs/operations/ci-performance-infrastructure-001/regression-planning.md",
+    "docs/operations/ci-performance-infrastructure-001/workflow-retirement-register.json",
+    "docs/reference/retrieval-corpus.json",
+    "tools/ci/artifact_log_chunks.py",
+    "tools/ci/artifact_log_signature_diagnostic.py",
+    "tools/ci/artifact_log_transport_probe.py",
+    "tools/ci/artifact_log_transport_probe_inputs.json",
+    "tools/ci/artifact_transfer_probe.py",
+    "tools/ci/artifact_transfer_probe_inputs.json",
+    "tools/ci/compare_godot_schedule_probe.py",
+    "tools/ci/download_godot_custody.py",
+    "tools/ci/godot_coverage_contract.py",
+    "tools/ci/godot_job_plan.py",
+    "tools/ci/godot_recovery_plan.py",
+    "tools/ci/godot_schedule_probe.py",
+    "tools/ci/godot_schedule_probe_cases.json",
+    "tools/ci/godot_scheduling.py",
+    "tools/ci/godot_timeout_diagnostics.py",
+    "tools/ci/performance_history.py",
+    "tools/ci/qualification_scope.py",
+    "tools/ci/run_godot_regressions.py",
+    "tools/ci/run_windows_godot_regressions.py",
+    "tools/ci/test_artifact_log_chunks.py",
+    "tools/ci/test_artifact_log_transport_probe.py",
+    "tools/ci/test_checkout_history_metadata.py",
+    "tools/ci/test_compare_godot_schedule_probe.py",
+    "tools/ci/test_download_godot_custody.py",
+    "tools/ci/test_godot_coverage_contract.py",
+    "tools/ci/test_godot_job_plan.py",
+    "tools/ci/test_godot_recovery_plan.py",
+    "tools/ci/test_godot_schedule_probe.py",
+    "tools/ci/test_godot_timeout_diagnostics.py",
+    "tools/ci/test_performance_history.py",
+    "tools/ci/test_qualification_scope.py",
+    "tools/ci/test_verify_checkout_history.py",
+    "tools/ci/test_workflow_inventory.py",
+    "tools/ci/verify_checkout_history.py",
+    "tools/ci/workflow_inventory.py"
+  ],
+  "case_count": 4170,
+  "case_contracts": {
+    "linux": {
+      "candidate_shard_count": 67,
+      "case_count": 2103,
+      "contracts_sha256": "f451e212a3e7e82c7ad143c512966e4a0fcf376b5b0364fc755c05fbee7922bd",
+      "original_shard_count": 132
+    },
+    "windows": {
+      "candidate_shard_count": 66,
+      "case_count": 2067,
+      "contracts_sha256": "ad519203281c33833a2464eb29bf1ca7ccfefc57897a09c363841de3c29fa3f2",
+      "original_shard_count": 130
+    }
+  },
+  "raw_hosted_mapping_sha256": "189ae0fcacf67738890d6c05feeccc343ed6710a339fde1db746a8353d151cb1",
+  "formatted_mapping_sha256": "a4a48271d916c800cd5d37a0e89ab73e0d89cbff7d6ff7c3cddface86cdd8542",
+  "mapping_format_semantically_identical": true,
+  "qualification_scope": "Complete original contract and product-source preservation at final infrastructure source; actual 128 scoped application instances remain bound to source82 and run49071838808. Later transport replay does not renew application cases or full4170qualification.",
+  "application_execution": {
+    "source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+    "run_id": 49071838808,
+    "passed_case_instances": 128,
+    "renewed_at_final_source": false
+  },
+  "hosted_mapping_artifact": {
+    "id": 16660854358,
+    "digest": "sha256:138b1553dd8f6654da1f043e98a97d5f25008fede612fb17e97a80965cacb4f0",
+    "run_id": 49079555275,
+    "job_id": 150971239696
+  }
+}

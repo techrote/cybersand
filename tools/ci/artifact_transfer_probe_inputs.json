@@ -1,0 +1,63 @@
+{
+  "schema": "cybersand-artifact-transfer-probe-inputs-v1",
+  "repository": "techrote/cybersand",
+  "run_id": "49055298608",
+  "plan_artifact_id": 16653606374,
+  "tested_plan_source": "2098e050f3222287516aea546788e7e70efbaed4",
+  "artifacts": [
+    {
+      "artifact_id": 16653606374,
+      "name": "godot-execution-plan-49055298608-1",
+      "artifact_digest": "sha256:c0f63f94a5bbb3aa0e2e72b45dbb3a05a668380158b31abb493f60dd5741f7a8",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653219784,
+      "name": "linux-godot-shard-51-49055298608-1",
+      "artifact_digest": "sha256:f6f42cc92ae0b82be35413f726a88eb2b0151884b032f976865aa1ebc7238cc9",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653239638,
+      "name": "linux-godot-shard-47-49055298608-1",
+      "artifact_digest": "sha256:9dc1227cacb3a066fc8e68d76f17ce07e95b981199547e0ea27dbfeb24d77ff9",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653239809,
+      "name": "linux-godot-shard-54-49055298608-1",
+      "artifact_digest": "sha256:cb84678b2910022da8d0e04ee6e3dc4a05a3100a7a40a8e2b6df49f9aa9857ac",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653259192,
+      "name": "linux-godot-shard-20-49055298608-1",
+      "artifact_digest": "sha256:5c50ea8d49ae500c011ca438e5ebfbf43a3f3fcbe4061de0778010852c80e70f",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653094325,
+      "name": "windows-godot-headless-9-49055298608-1",
+      "artifact_digest": "sha256:4ba99e4c4612cfa5774f6ced2e263edf1ca1baf1bee436e8024d9c13cfb7c42a",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653139642,
+      "name": "windows-godot-headless-20-49055298608-1",
+      "artifact_digest": "sha256:6ab82f0c0f99930a20684f400ab7dd71b89bc6159e67f84db960c4b2859aec7e",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653149813,
+      "name": "windows-godot-headless-37-49055298608-1",
+      "artifact_digest": "sha256:16668a70ef17fbd0fc86513dcafe63b72161c42827406cc2aa605a647316550d",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    },
+    {
+      "artifact_id": 16653229544,
+      "name": "windows-godot-headless-8-49055298608-1",
+      "artifact_digest": "sha256:f2821d8399f1c2700201ccb9c0762cded3db3044e0577f89c95fd3871ba74426",
+      "api_head_sha": "5e974afa9631dfd48d84cf657226230af219c56d"
+    }
+  ]
+}
