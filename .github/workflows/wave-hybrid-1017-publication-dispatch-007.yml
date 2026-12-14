@@ -51,7 +51,7 @@ jobs:
           run=json.load(open("build/publication-007/selected-run.json"))
           assert run["id"] == int(os.environ["SELECTED_RUN"])
           assert run["head_sha"] == os.environ["EXPECTED_SOURCE"]
-          assert run["head_branch"] == "qualification/wave-hybrid-1017-selected-runtime-007"
+          assert run["head_branch"] == os.environ["TARGET_BRANCH"]
           assert run["event"] == "workflow_dispatch"
           assert run["conclusion"] == "success"
           subprocess.run(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run['id']}/jobs?per_page=100"],
