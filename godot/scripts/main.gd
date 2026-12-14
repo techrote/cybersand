@@ -412,9 +412,8 @@ var _palette_cache_requested := not OS.has_feature("web") \
 @onready var test_rigid_body_2: RigidBody2D = $RigidBodies/TestBody2
 @onready var test_rigid_body_3: RigidBody2D = $RigidBodies/TestBody3
 
-# Desktop construction samples the current native capacity before entering the
-# tree. The browser constructs its gameplay World in its synchronous controller.
-var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(not OS.has_feature("web"))
+# Both platforms construct the current native World; only execution ownership differs.
+var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(true)
 var gameplay_recorder = GameplayRecorder.new()
 var recording_button: Button
 var player_environment_panel
@@ -978,6 +977,12 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
 		pixelboat_checkpoint: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
 	if shared_workbench == null: return false
+	if OS.has_feature("web") and (extent.x > 2048 or extent.y > 2048):
+		microscenario_error = "The browser evaluator supports canvas sides up to 2048 cells."
+		return false
+	if _web_cellular_only() and not actors.is_empty():
+		microscenario_error = "This cellular browser evaluator has no source-built Rapier runtime. Actor and vehicle authoring requires a qualified physics evaluator."
+		return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
 		if not refused.is_empty():
@@ -1100,6 +1105,15 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 				return false
 			settings[key] = water_options[key]
 	if water_options.has("workbench_worker_threads"):
+		if OS.has_feature("web"):
+			var requested: Variant = water_options.workbench_worker_threads
+			if not preload("res://scripts/workbench_worker_preferences.gd").valid_request(requested):
+				microscenario_error = "Browser native worker request must be a supported whole count."
+				return false
+			var reason: String = preload("res://scripts/web_execution_policy.gd").worker_request_error(int(requested))
+			if not reason.is_empty():
+				microscenario_error = reason
+				return false
 		settings["workbench_worker_threads"] = water_options.workbench_worker_threads
 	# A fresh authored setup may explicitly assign Water to another family.
 	# Its selected law wins on load. Validate retained/live Apply as requested.
@@ -2068,6 +2082,12 @@ func recording_configuration() -> Dictionary:
 
 
 func toggle_gameplay_recording() -> void:
+	if OS.has_feature("web"):
+		var reason := "Native gameplay recording requires the desktop Workbench. Download start keeps the authored layout."
+		if shared_workbench != null: shared_workbench.refuse(reason)
+		else: microscenario_error = reason
+		_refresh_recording_button()
+		return
 	if gameplay_recorder.is_active():
 		var current_status: Dictionary = gameplay_recorder.status()
 		if bool(current_status.get("accepting", false)):
@@ -2092,6 +2112,11 @@ func toggle_gameplay_recording() -> void:
 
 func _refresh_recording_button() -> void:
 	if recording_button == null or (shared_workbench != null and not recording_button.is_visible_in_tree()):
+		return
+	if OS.has_feature("web"):
+		recording_button.disabled = true
+		recording_button.text = "Recording · desktop"
+		recording_button.tooltip_text = "Download start retains the authored layout; native gameplay recording requires desktop."
 		return
 	var recorder_status: Dictionary = gameplay_recorder.status()
 	recording_button.disabled = bool(recorder_status.get("finalizing", false))
@@ -2179,6 +2204,7 @@ var _palette_domain_certificate := PaletteMaterialDomainCertificate.new()
 var _exact_material_upload := ExactMaterialUpload.new()
 var _palette_domain_policy := CyberPaletteShader.MaterialDomain.selection_policy(OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN"))
 var _palette_domain_requested := _palette_domain_policy != "off"
+var _browser_presentation_route: Dictionary = {}
 # Opt-in, read-only per-callback accounting. No scheduler or render waits.
 var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
 var _foundation_process_usec: int = 0
@@ -2279,6 +2305,13 @@ var render_snapshot_hz: int = RENDER_SNAPSHOT_HZ_PRESETS[render_snapshot_hz_inde
 var status_accumulator: float = 0.0
 var upload_time_ms: float = 0.0
 var last_uploaded_revision: int = -1
+var _browser_previous_catchup_budget: int = -1
+var browser_catchup_budget: int = 0
+var _web_process_callback_count: int = 0
+var _web_process_last_usec: int = 0
+var _web_process_total_usec: int = 0
+var _web_process_max_usec: int = 0
+var _web_material_consumption_usec: int = 0
 var frame_time_ms: float = 0.0
 var maximum_frame_time_ms: float = 0.0
 var maximum_collider_time_ms: float = 0.0
@@ -2406,6 +2439,17 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	if OS.has_feature("web") and not simulation_worker.startup_refusal().is_empty():
+		_show_browser_runtime_refusal(simulation_worker.startup_refusal())
+		return
+	if OS.has_feature("web"):
+		preload("res://scripts/web_platform.gd").ensure(get_tree())
+		get_window().gui_embed_subwindows = true
+		set_browser_catchup_budget(int(ProjectSettings.get_setting("cybersand/web_catchup_budget",2)))
+		_browser_presentation_route = preload("res://scripts/web_presentation_policy.gd").capture()
+		if _browser_presentation_route.experimental:
+			_palette_domain_policy = "measured"
+			_palette_domain_requested = true
 	if _palette_domain_requested or _emission_proof_requested:
 		_palette_domain_certificate.revoked.connect(_palette_domain_revoked)
 		RenderingServer.frame_pre_draw.connect(_guard_palette_material_domain)
@@ -2446,7 +2490,10 @@ func _ready() -> void:
 	# Each Main owns its presentation bindings and optional render target.
 	world_shader = world_shader.duplicate() as ShaderMaterial
 	world_view.material = world_shader
-	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
+	if OS.has_feature("web"):
+		world_shader.shader = CyberPaletteShader.palette_for_driver(world_shader.shader,_palette_presentation_driver())
+	else:
+		world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
 	world_shader.set_shader_parameter("palette_cache_enabled", false)
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
@@ -2541,11 +2588,15 @@ func _ready() -> void:
 	# active-list cache is not yet a completed observation of that choice.
 	for body: RigidBody2D in rigid_bodies:
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, body.sleeping)
-	rapier_start_error = rapier_bridge.initialize(
-		get_viewport().world_2d.space,
-		rigid_bodies,
-		body_sizes
-	)
+	if _web_cellular_only():
+		# Keep the actual missing-backend status visible; no rigid owner is substituted.
+		rapier_start_error = ERR_UNAVAILABLE
+	else:
+		rapier_start_error = rapier_bridge.initialize(
+			get_viewport().world_2d.space,
+			rigid_bodies,
+			body_sizes
+		)
 	if rapier_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
@@ -2688,6 +2739,8 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	if _browser_previous_catchup_budget >= 0:
+		Engine.max_physics_steps_per_frame = _browser_previous_catchup_budget
 	if RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain):
 		RenderingServer.frame_pre_draw.disconnect(_guard_palette_material_domain)
 	if _palette_static_region_trace:
@@ -2770,7 +2823,9 @@ var _launcher_ready_frames: int = 0
 var _launcher_ready_progress_count: int = 0
 var _launcher_ready_progress_next_msec: int = 0
 
+
 func _process(delta: float) -> void:
+	var web_started_usec: int = Time.get_ticks_usec() if OS.has_feature("web") else 0
 	var foundation_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	_retry_physics_retirements()
 	if workbench_mechanics != null: workbench_mechanics.process_owner()
@@ -2797,7 +2852,7 @@ func _process(delta: float) -> void:
 		else:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
 	var foundation_material_start: int = Time.get_ticks_usec() if _foundation_timing else 0
-	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
+	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled or web_started_usec > 0 else 0
 	consume_worker_snapshot()
 	_reconcile_live_scenario_outcome()
 	# A paused World may publish no newer mailbox. An already offered material
@@ -2805,6 +2860,7 @@ func _process(delta: float) -> void:
 	_drain_material_deadline()
 	_drain_material_steps()
 	if _foundation_timing: _foundation_material_usec = Time.get_ticks_usec() - foundation_material_start
+	if web_started_usec > 0: _web_material_consumption_usec = Time.get_ticks_usec() - material_started_usec
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("material_consumption", material_started_usec, latest_snapshot,
 			{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
@@ -2879,12 +2935,17 @@ func _process(delta: float) -> void:
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
 	if _foundation_timing: _foundation_process_usec = Time.get_ticks_usec() - foundation_start
+	if web_started_usec > 0:
+		_web_process_callback_count += 1
+		_web_process_last_usec = Time.get_ticks_usec() - web_started_usec
+		_web_process_total_usec += _web_process_last_usec
+		_web_process_max_usec = maxi(_web_process_max_usec,_web_process_last_usec)
 
 
 func _initial_workbench_world_installed() -> bool:
 	if shared_workbench == null or shared_workbench.applied.is_empty() \
 		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
-		or worker_start_error != OK or rapier_start_error != OK \
+		or worker_start_error != OK or (rapier_start_error != OK and not _web_cellular_only()) \
 		or latest_snapshot == null or latest_snapshot.simulation_failed \
 		or not _workbench_frame_error.is_empty() \
 		or last_uploaded_revision < 0 or last_uploaded_world_generation < 0 \
@@ -2905,7 +2966,7 @@ func _advance_initial_workbench_presentation() -> void:
 	if not _initial_workbench_world_installed():
 		if is_instance_valid(_initial_workbench_label) and (simulation_worker.has_failed() \
 			or not microscenario_error.is_empty() or not _workbench_frame_error.is_empty() \
-			or worker_start_error != OK or rapier_start_error != OK):
+			or worker_start_error != OK or (rapier_start_error != OK and not _web_cellular_only())):
 			_initial_workbench_label.text = "Workbench could not be opened. See the message above."
 		return
 	_initial_workbench_presentation_pending = false
@@ -3062,6 +3123,10 @@ func _write_launcher_ready_receipt() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if simulation_worker.is_synchronous_owner():
+		# Paused and replacement handshakes progress before physical holds.
+		update_worker_frame_state()
+		simulation_worker.advance_synchronous_paced()
 	if workbench_mechanical_active():
 		workbench_mechanics.physics_tick()
 		return
@@ -8881,7 +8946,7 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 
 
 func update_render_texture() -> void:
-	if (_palette_domain_owner_supported() or _emission_certificate_owner_supported()) and texture is ImageTexture:
+	if (_palette_domain_owner_supported(true) or _emission_certificate_owner_supported()) and texture is ImageTexture:
 		var domain_started := Time.get_ticks_usec()
 		if _palette_domain_certificate.publish(texture as ImageTexture, image, _vapour_source_certificate):
 			var exact_reused: bool = _palette_domain_certificate.last_exact_upload_reused
@@ -9003,7 +9068,7 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		# image, including reset/mode-switch followed by another same-frame edit.
 		_vapour_source_certificate.classify_full(current, world_extent, _vapour_certificate_owner_supported())
 		var domain_pair_created := false
-		if _palette_domain_owner_supported() or _emission_certificate_owner_supported():
+		if _palette_domain_owner_supported(true) or _emission_certificate_owner_supported():
 			if _palette_static_region_requested:
 				_palette_domain_certificate.set_region_capture(PaletteStaticRegionCache.capture_for_extent(current.get_size()), true)
 			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate)
@@ -9138,13 +9203,23 @@ func _strata_borrows_play_palette() -> bool:
 	return is_instance_valid(controller) and controller.borrows_play_palette()
 
 
-func _palette_domain_owner_supported() -> bool:
+func _palette_presentation_driver() -> String:
+	if OS.has_feature("web") and not _browser_presentation_route.is_empty():
+		return str(_browser_presentation_route.effective_driver)
+	return RenderingServer.get_current_rendering_driver_name()
+
+
+func browser_presentation_observation() -> Dictionary:
+	return _browser_presentation_route.duplicate(true)
+
+
+func _palette_domain_owner_supported(allow_web_strata: bool = false) -> bool:
 	# Default measured policy selects proved Workbench31 and botanical7 subsets.
 	# Explicit1 diagnoses other masks;0 restores the complete original path.
 	# Full-history and other publication contracts keep their original resources.
-	return _palette_domain_requested and not _workbench_submission_requested and not _strata_borrows_play_palette() \
+	return _palette_domain_requested and not _workbench_submission_requested and (not _strata_borrows_play_palette() or (allow_web_strata and OS.has_feature("web"))) \
 		and DisplayServer.get_name() != "headless" \
-		and RenderingServer.get_current_rendering_driver_name() == CyberPaletteShader.ANGLE_DRIVER_NAME \
+		and _palette_presentation_driver() == CyberPaletteShader.ANGLE_DRIVER_NAME \
 		and _material_publication_mode == "full" and _material_full_ring == null \
 		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3" \
 		and RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain) \
@@ -9178,11 +9253,21 @@ func _update_palette_material_domain() -> void:
 	if not _palette_domain_requested:
 		_palette_domain_certificate.refuse("material_domain_disabled")
 		return
-	if not _palette_domain_owner_supported():
+	if not _palette_domain_owner_supported(true):
 		_palette_domain_certificate.refuse("owner_or_publication_contract_refused")
 		return
+	if _strata_borrows_play_palette():
+		# During pending adoption or flat inspection retain the strict pinned
+		# original resource. Only the live, authenticated opacity wrapper may
+		# borrow the certificate for Main's own current/previous texture pair.
+		if not OS.has_feature("web") or world_shader == null or CyberPaletteShader.strata_opacity_base(world_shader.shader) == null:
+			_palette_domain_certificate.refuse("strata_pending_or_flat")
+			return
+		_palette_domain_certificate.bind(world_shader, world_view, texture, previous_texture,
+			_palette_presentation_driver(), "all", true)
+		return
 	_palette_domain_certificate.bind(world_shader, world_view, texture, previous_texture,
-		RenderingServer.get_current_rendering_driver_name(), _palette_domain_policy)
+		_palette_presentation_driver(), _palette_domain_policy)
 
 
 func _guard_palette_material_domain() -> void:
@@ -9983,3 +10068,96 @@ func material_name(material_id: int) -> String:
 			if material_id >= CyberCellWorld.FIRST_RENAISSANCE_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
 				return CyberCellWorld.RENAISSANCE_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_RENAISSANCE_MATERIAL]
 			return "material-%d" % material_id
+
+
+func web_performance_observation() -> Dictionary:
+	# Existing completed phase costs are copied; no native World is queried and
+	# no diagnostic probe or scheduling mutation is enabled by this observation.
+	return {"schema":"cybersand-web-host-costs-v1", "process_callbacks":_web_process_callback_count,
+		"process_last_ms":_web_process_last_usec/1000.0,
+		"process_total_ms":_web_process_total_usec/1000.0,
+		"process_max_ms":_web_process_max_usec/1000.0,
+		"material_consumption_last_ms":_web_material_consumption_usec/1000.0,
+		"upload_last_ms":upload_time_ms, "upload_serial":last_uploaded_render_snapshot_serial,
+		"upload_revision":last_uploaded_revision,
+		"publication":_material_publication_last.duplicate(),
+		"rapier_step_last_ms":rapier_bridge.last_step_time_ms(),
+		"rapier_flush_last_ms":rapier_bridge.last_flush_time_ms(),
+		"collider_build_last_ms":rapier_bridge.last_hard_surface_build_time_ms(),
+		"scope":"Last completed CPU phases can have different ages and overlap; do not sum them into a frame. Upload submission is not GPU completion. Process excludes physics callbacks and browser rendering."}
+
+
+# Browser callback budget does not change the accepted native time step.
+func set_browser_catchup_budget(steps: int) -> bool:
+	if steps not in [1, 2, 8] or not simulation_worker.is_synchronous_owner(): return false
+	if _browser_previous_catchup_budget < 0:
+		_browser_previous_catchup_budget = Engine.max_physics_steps_per_frame
+	browser_catchup_budget = steps
+	Engine.max_physics_steps_per_frame = steps
+	ProjectSettings.set_setting("cybersand/web_catchup_budget", steps)
+	return true
+
+func _web_cellular_only() -> bool:
+	return OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D")
+
+func install_browser_pacing_control(parent: Container) -> void:
+	if not OS.has_feature("web"): return
+	var row := HBoxContainer.new()
+	parent.add_child(row)
+	var label := Label.new()
+	label.text = "Browser pacing"
+	row.add_child(label)
+	var pacing := OptionButton.new()
+	pacing.name = "BrowserPhysicsBudget"
+	pacing.add_item("Responsive · 2 catch-up steps",2)
+	pacing.add_item("Input priority · 1 step",1)
+	pacing.add_item("Maximum ticks · 8 steps",8)
+	pacing.select(1 if browser_catchup_budget == 1 else (2 if browser_catchup_budget == 8 else 0))
+	pacing.tooltip_text = "Bounds fixed simulation steps between browser display/input frames. Under load, game time may advance slower than wall time; native and physical time steps do not change."
+	pacing.item_selected.connect(func(index: int) -> void: set_browser_catchup_budget(pacing.get_item_id(index)))
+	row.add_child(pacing)
+	var effects := HFlowContainer.new()
+	parent.add_child(effects)
+	var glow := CheckBox.new()
+	glow.name = "BrowserGlow"
+	glow.text = "Glow"
+	glow.set_pressed_no_signal(glow_enabled)
+	glow.tooltip_text = "Presentation only: enable the existing emissive glow passes. Native materials and simulation timing stay unchanged."
+	glow.toggled.connect(set_glow_enabled)
+	effects.add_child(glow)
+	var vapour := CheckBox.new()
+	vapour.name = "BrowserVapourTrails"
+	vapour.text = "Vapour trails"
+	vapour.set_pressed_no_signal(vapour_trail_enabled)
+	vapour.tooltip_text = "Presentation only: remember fading Steam and Smoke afterimages. Turning this off clears visual history without changing native cells."
+	vapour.toggled.connect(set_vapour_trail_enabled)
+	effects.add_child(vapour)
+
+func _show_browser_runtime_refusal(reason: String) -> void:
+	worker_start_error = ERR_INVALID_PARAMETER
+	microscenario_error = reason
+	set_process(false)
+	set_physics_process(false)
+	set_process_input(false)
+	set_process_unhandled_input(false)
+	set_process_unhandled_key_input(false)
+	var panel := PanelContainer.new()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(panel)
+	var margin := MarginContainer.new()
+	for side: String in ["left","top","right","bottom"]: margin.add_theme_constant_override("margin_"+side,32)
+	panel.add_child(margin)
+	var column := VBoxContainer.new()
+	margin.add_child(column)
+	var title := Label.new()
+	title.text = "CyberSand could not initialize this browser runtime"
+	title.add_theme_font_size_override("font_size",24)
+	column.add_child(title)
+	var detail := Label.new()
+	detail.text = reason + "\nReturn to the launcher to choose supported workers. Missing native runtime assets require a complete source-matched package and a browser reload."
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(detail)
+	var back := Button.new()
+	back.text = "Return to launcher"
+	back.pressed.connect(func() -> void: get_node("/root/FeatureNavigation").return_to_launcher())
+	column.add_child(back)

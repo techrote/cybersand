@@ -1,0 +1,307 @@
+name: Web runtime corrective qualification 003
+on:
+  push:
+    branches: [renaissance/web-runtime-corrective-qualification-003]
+    paths:
+      - .github/workflows/web-runtime-corrective-qualification-003.yml
+      - tools/web/**
+      - tools/web_browser_smoke.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: web-runtime-corrective-003-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PACKAGE_RUN: '49168237528'
+  PACKAGE_COMMIT: b0fb894f6191241d6168b9ce240874632bdc7b5e
+  PACKAGE_TREE: 234e24da88e1f8ff8a2ca57e9e1c7957c72d126a
+
+jobs:
+  firefox:
+    if: github.event_name == 'workflow_dispatch' || (!contains(github.event.head_commit.message, '[reader-only]') && !contains(github.event.head_commit.message, '[retirement-only]'))
+    name: Firefox ${{ matrix.profile }} / ${{ matrix.case }}
+    runs-on: windows-2022
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: compat
+            case: runtime-resilience
+            artifact: '16699068293'
+          - profile: threaded
+            case: runtime-resilience
+            artifact: '16698932152'
+          - profile: threaded
+            case: persistence-runtime-refusal
+            artifact: '16698932152'
+    env:
+      PACKAGE_PROFILE: ${{ matrix.profile }}
+      CASE_NAME: ${{ matrix.case }}
+      ARTIFACT_ID: ${{ matrix.artifact }}
+    steps:
+      - name: Preserve checkout byte identity
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install pinned Firefox and verify harness syntax
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($path in @('runtime_resilience_probe.mjs','browser_smoke.mjs','persistence_adversarial_scenarios.mjs','contender_launch_diagnostics.mjs')) {
+            node --check "tools/web/$path"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          node --test tools/web/test_contender_launch_diagnostics.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Authenticate the exact terminal producer and artifact identity
+        shell: python {0}
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, pathlib, urllib.request
+          base = 'https://api.github.com/repos/techrote/cybersand/actions/'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_READ_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          def read(path):
+              with urllib.request.urlopen(urllib.request.Request(base+path, headers=headers), timeout=30) as r:
+                  return json.load(r)
+          run = read('runs/'+os.environ['PACKAGE_RUN'])
+          artifact = read('artifacts/'+os.environ['ARTIFACT_ID'])
+          expected_name = 'cybersand-web-runtime-resilience-'+os.environ['PACKAGE_PROFILE']+'-'+os.environ['PACKAGE_COMMIT']
+          expected_digest = {'compat':'sha256:8e43b2d71a698950abdaa3e1538be95e9ee820963c3aeada7d6442213536b96f',
+                             'threaded':'sha256:38ee7ad922462ef3423cb1efbf232cdb0a7fa6e3654f03ed0f687006c901030d'}[os.environ['PACKAGE_PROFILE']]
+          assert run['head_sha']==os.environ['PACKAGE_COMMIT'] and run['status']=='completed'
+          assert run['repository']['full_name']=='techrote/cybersand'
+          assert run['path'].split('@',1)[0]=='.github/workflows/web-runtime-resilience-closure-002.yml'
+          assert artifact['id']==int(os.environ['ARTIFACT_ID']) and artifact['name']==expected_name
+          assert not artifact['expired'] and artifact['digest']==expected_digest
+          assert artifact['workflow_run']['id']==int(os.environ['PACKAGE_RUN'])
+          assert artifact['workflow_run']['head_sha']==os.environ['PACKAGE_COMMIT']
+          out=pathlib.Path('evidence')
+          out.mkdir()
+          (out/'producer-artifact.json').write_text(json.dumps(artifact,indent=2)+'\n')
+          (out/'producer-run.json').write_text(json.dumps({k:run[k] for k in ('id','head_sha','head_branch','path','status','conclusion','run_attempt')},indent=2)+'\n')
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PACKAGE_RUN }}
+          name: cybersand-web-runtime-resilience-${{ env.PACKAGE_PROFILE }}-${{ env.PACKAGE_COMMIT }}
+          path: downloaded
+      - name: Exercise unmodified sealed application using independent corrective harness
+        shell: python {0}
+        run: |
+          import os, pathlib, subprocess, sys, zipfile
+          profile=os.environ['PACKAGE_PROFILE']
+          with zipfile.ZipFile('downloaded/CyberSand-Web-'+profile+'.zip') as z:
+              z.extractall('extracted')
+          raise SystemExit(subprocess.call([sys.executable,'tools/web/run_retained_package_case.py',
+              '--directory','extracted/CyberSand-Web-'+profile,'--output','evidence/case',
+              '--expected-commit',os.environ['PACKAGE_COMMIT'],'--expected-tree',os.environ['PACKAGE_TREE'],
+              '--expected-profile',profile,'--browser','firefox','--headed','--windows-preview',
+              '--presentation','desktop-angle-experimental','--scenario',os.environ['CASE_NAME'],
+              '--timeout-seconds','1200']))
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-corrective-003-${{ matrix.profile }}-${{ matrix.case }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 90
+          if-no-files-found: warn
+
+  retirement-diagnostic:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[retirement-only]')
+    name: Firefox Threaded orderly engine retirement (diagnostic only)
+    runs-on: windows-2022
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: threaded
+            case: persistence-runtime-retirement-diagnostic
+            artifact: '16698932152'
+    env:
+      PACKAGE_PROFILE: ${{ matrix.profile }}
+      CASE_NAME: ${{ matrix.case }}
+      ARTIFACT_ID: ${{ matrix.artifact }}
+    steps:
+      - name: Preserve checkout byte identity
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install pinned Firefox and verify harness syntax
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($path in @('runtime_resilience_probe.mjs','browser_smoke.mjs','persistence_adversarial_scenarios.mjs','contender_launch_diagnostics.mjs')) {
+            node --check "tools/web/$path"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          node --test tools/web/test_contender_launch_diagnostics.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Authenticate the exact terminal producer and artifact identity
+        shell: python {0}
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, pathlib, urllib.request
+          base = 'https://api.github.com/repos/techrote/cybersand/actions/'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_READ_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          def read(path):
+              with urllib.request.urlopen(urllib.request.Request(base+path, headers=headers), timeout=30) as r:
+                  return json.load(r)
+          run = read('runs/'+os.environ['PACKAGE_RUN'])
+          artifact = read('artifacts/'+os.environ['ARTIFACT_ID'])
+          expected_name = 'cybersand-web-runtime-resilience-'+os.environ['PACKAGE_PROFILE']+'-'+os.environ['PACKAGE_COMMIT']
+          expected_digest = {'compat':'sha256:8e43b2d71a698950abdaa3e1538be95e9ee820963c3aeada7d6442213536b96f',
+                             'threaded':'sha256:38ee7ad922462ef3423cb1efbf232cdb0a7fa6e3654f03ed0f687006c901030d'}[os.environ['PACKAGE_PROFILE']]
+          assert run['head_sha']==os.environ['PACKAGE_COMMIT'] and run['status']=='completed'
+          assert run['repository']['full_name']=='techrote/cybersand'
+          assert run['path'].split('@',1)[0]=='.github/workflows/web-runtime-resilience-closure-002.yml'
+          assert artifact['id']==int(os.environ['ARTIFACT_ID']) and artifact['name']==expected_name
+          assert not artifact['expired'] and artifact['digest']==expected_digest
+          assert artifact['workflow_run']['id']==int(os.environ['PACKAGE_RUN'])
+          assert artifact['workflow_run']['head_sha']==os.environ['PACKAGE_COMMIT']
+          out=pathlib.Path('evidence')
+          out.mkdir()
+          (out/'producer-artifact.json').write_text(json.dumps(artifact,indent=2)+'\n')
+          (out/'producer-run.json').write_text(json.dumps({k:run[k] for k in ('id','head_sha','head_branch','path','status','conclusion','run_attempt')},indent=2)+'\n')
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PACKAGE_RUN }}
+          name: cybersand-web-runtime-resilience-${{ env.PACKAGE_PROFILE }}-${{ env.PACKAGE_COMMIT }}
+          path: downloaded
+      - name: Exercise unmodified sealed application using independent corrective harness
+        shell: python {0}
+        run: |
+          import os, pathlib, subprocess, sys, zipfile
+          profile=os.environ['PACKAGE_PROFILE']
+          with zipfile.ZipFile('downloaded/CyberSand-Web-'+profile+'.zip') as z:
+              z.extractall('extracted')
+          raise SystemExit(subprocess.call([sys.executable,'tools/web/run_retained_package_case.py',
+              '--directory','extracted/CyberSand-Web-'+profile,'--output','evidence/case',
+              '--expected-commit',os.environ['PACKAGE_COMMIT'],'--expected-tree',os.environ['PACKAGE_TREE'],
+              '--expected-profile',profile,'--browser','firefox','--headed','--windows-preview',
+              '--presentation','desktop-angle-experimental','--scenario',os.environ['CASE_NAME'],
+              '--timeout-seconds','1200']))
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-corrective-003-${{ matrix.profile }}-${{ matrix.case }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 90
+          if-no-files-found: warn
+
+
+  readers:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[retirement-only]')
+    name: 'Exact #1012 desktop authored reader witness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      READER_SHA: 48fccfa5875258a7e19b6197c4b7c7745da32c95
+      READER_TREE: 33f92e76f5d75db9dd03cedc346a81dedfeb3fee
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 48fccfa5875258a7e19b6197c4b7c7745da32c95
+          path: reader-source
+          lfs: false
+      - name: Verify exact source and the four identical Web reader blobs
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/reader
+          test "$(git -C reader-source rev-parse HEAD)" = "$READER_SHA"
+          test "$(git -C reader-source rev-parse HEAD^{tree})" = "$READER_TREE"
+          printf 'source=%s\ntree=%s\nharness=%s\n' "$READER_SHA" "$READER_TREE" "$GITHUB_SHA" | tee evidence/reader/identity.txt
+          while read -r expected path; do
+            blob="$(git -C reader-source rev-parse --verify "HEAD:$path")"
+            test "$blob" = "$expected"
+            test "$blob" = "$(git rev-parse --verify "HEAD:$path")"
+            printf '%s %s\n' "$blob" "$path" | tee -a evidence/reader/identity.txt
+          done <<'BLOBS'
+          a5d9f3032502fcee6b0d25029ba9bcce6c4e7318 godot/scripts/workbench_setup.gd
+          4e75d2d1ff698c0ec3d6e85959849d002760257f godot/scripts/workbench_generated_map.gd
+          43e8c847bdc7ad1c6b29f83bf7cd12f16b4df697 godot/scripts/workbench_material_baseline.gd
+          4241f4237f542b634f6c0785d74aae90f6941866 godot/scripts/depth/workbench_layer_document.gd
+          BLOBS
+      - name: Restore exact tracked desktop runtime and pinned Godot
+        run: |
+          set -euo pipefail
+          native=godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          rapier=godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          git -C reader-source lfs install --local
+          git -C reader-source lfs pull --include="$native,$rapier" --exclude=""
+          echo "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885  reader-source/$native" | sha256sum --check --strict
+          echo "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e  reader-source/$rapier" | sha256sum --check --strict
+          sha256sum "reader-source/$native" "reader-source/$rapier" > evidence/reader/runtime.sha256
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          godot="$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$godot"
+          test "$("$godot" --version)" = "4.7.stable.official.5b4e0cb0f"
+          "$godot" --version > evidence/reader/godot-version.txt
+          echo "GODOT_BIN=$godot" >> "$GITHUB_ENV"
+      - name: Run independent original named and selected-path reader matrix
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/reader-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/reader-config"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/reader-cache"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+          timeout 300 "$GODOT_BIN" --headless --path reader-source/godot --editor --import > evidence/reader/import.log 2>&1
+          cp tools/web/qualify_authored_reader_paths.gd reader-source/godot/tests/test_independent_reader_paths_003.gd
+          sha256sum tools/web/qualify_authored_reader_paths.gd > evidence/reader/harness.sha256
+          set +e
+          timeout 240 "$GODOT_BIN" --headless --path reader-source/godot --script res://tests/test_independent_reader_paths_003.gd > evidence/reader/reader.log 2>&1
+          result=$?
+          set -e
+          cat evidence/reader/reader.log
+          printf '%s\n' "$result" > evidence/reader/exit-code.txt
+          git -C reader-source diff --quiet
+          test "$result" = 0
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script' evidence/reader/reader.log; then exit 1; fi
+          grep -Eq '^READER_PATH_WITNESS_PASS [1-9][0-9]*$' evidence/reader/reader.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reader-path-witness-${{ env.READER_SHA }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/reader/
+          retention-days: 90
+          if-no-files-found: warn

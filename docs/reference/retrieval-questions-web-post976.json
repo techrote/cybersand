@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-13",
+  "purpose": "Post976 current-source browser recovery development questions; separate from original frozen retrieval populations.",
+  "questions": [
+    {
+      "id": "WEBPOST001",
+      "query": "What current source and native runtime does the post976 CyberSand browser evaluator actually use?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md"
+      ],
+      "facts": [
+        "The Web branch recovers browser adapters onto admitted main rather than importing historical native World source.",
+        "Both profiles compile all current native inputs and carry source/byte manifests plus a freshly built export editor extension.",
+        "A successful build or matching commit label alone does not prove actual browser execution."
+      ],
+      "sources": [
+        "../tools/build_web.py",
+        "../tools/web/payload_integrity.py"
+      ]
+    },
+    {
+      "id": "WEBPOST002",
+      "query": "Can I use mechanical actors in the first post976 Compatibility or Threaded Web evaluator?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md"
+      ],
+      "facts": [
+        "The first source-built evaluator excludes the Rapier browser plugin; mechanical consumers requiring it are explicitly unavailable.",
+        "It still uses the current native material and Water implementation.",
+        "Desktop asynchronous World ownership is not supplied by Web pthread support."
+      ],
+      "sources": [
+        "../godot/scripts/web_execution_policy.gd",
+        "../godot/scripts/main.gd"
+      ]
+    },
+    {
+      "id": "WEBPOST003",
+      "query": "How do I start the portable CyberSand Web application on Windows and what isolation headers does threaded hosting require?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md",
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "Extract the complete package and run Open CyberSand.cmd to start its localhost PowerShell preview.",
+        "Threaded Web needs secure context and cross-origin isolation; file:// opening is unsupported.",
+        "Public deployment remains a separate owner decision."
+      ],
+      "sources": [
+        "../tools/package_web.py",
+        "../tools/web/Start-WebPreview.ps1",
+        "../tools/web/hosting/HOSTING.md"
+      ]
+    },
+    {
+      "id": "WEBPOST004",
+      "query": "Does fast bounded native probe execution prove interactive gameplay performance or resolved Firefox tab contention?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md"
+      ],
+      "facts": [
+        "Private native-probe counts/hashes and callback waiting are distinct from ordinary browser frame rate and input responsiveness.",
+        "Historical Firefox second-instance executable-memory failures remain negative evidence until current-source execution establishes a correction.",
+        "Ordinary representative workloads remain separate from large PressureFlow/PF-gas stress cases."
+      ],
+      "sources": [
+        "../tools/web/performance_scenarios.mjs",
+        "../tools/web/contender_launch_diagnostics.mjs",
+        "../tools/web/run_post976_campaign.py"
+      ]
+    }
+  ]
+}

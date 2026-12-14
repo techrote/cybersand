@@ -14,6 +14,8 @@ Current cumulative delivery: [development baseline 010A](operations/cumulative-d
 
 Current repository admission: [final admission013](operations/final-repository-admission-013.md) preserves the original failed campaign and links the live exact-source qualification and merge register.
 
+Current browser recovery: [Web/Desktop renaissance after post976](operations/web-desktop-post976-001.md) records the source-built compatibility/threaded evaluators, local preview instructions, supported-feature boundaries and actual Chromium/Firefox evidence. It remains Experimental / Draft / HOLD and has no public deployment.
+
 ## Cumulative feature reconciliation 009
 
 The [single cumulative source route](operations/cumulative-feature-reconciliation-009.md) owns the authenticated #974/#970/#971 join, restored Water controls, feature preservation, early opt-in M5 source admission and successive 010–014 qualification. The [39-programme feature register](operations/cumulative-feature-reconciliation-009/feature-register.md) records the remaining portfolio. Existing stability and donor evidence below retain their original source scope.

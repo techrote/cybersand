@@ -20,8 +20,6 @@ const GLOW_SOURCE_META: StringName = &"strata_play_glow_source"
 const PLAY_OPACITY_UNIFORM: StringName = &"strata_play_opacity"
 # One current private program per kind is shared across staged/replaced
 # compositions. Existing adapters retain their reference until retirement.
-static var _cached_play_source: Shader
-static var _cached_play_variant: Shader
 static var _cached_glow_source: Shader
 static var _cached_glow_variant: Shader
 
@@ -50,13 +48,22 @@ var _original_modulate: Color = Color.WHITE
 var _overlay_modulates: Dictionary = {}
 var _enabled: bool = false
 var _prepared: bool = false
+var _palette_driver_contract: String = ""
 var _content := Rect2()
 var _origin := Vector2.ZERO
 var _view_size := Vector2.ONE
 var _rejected_packets: int = 0
 var _optics = OpticalRenderer.new()
+# CPU submission and global render callback timing only; never a GPU fence.
+var _web_activation_started_us: int = -1
+var _web_activation_process_frame: int = -1
+var _web_activation_binding_us: int = -1
+var _web_activation_post_draw_us: int = -1
+var _web_activation_post_draw_process_frame: int = -1
 
-func prepare(authored_extent: Vector2i) -> bool:
+func prepare(authored_extent: Vector2i, palette_driver: String = "") -> bool:
+	if _prepared and palette_driver != _palette_driver_contract:
+		return _reject("Prepared Strata surfaces cannot change palette contract")
 	if _prepared:
 		return _accept() if extent == authored_extent else _reject("Prepared Strata surfaces cannot change extent")
 	if authored_extent.x < 512 or authored_extent.y < 512 or authored_extent.x > 2048 or authored_extent.y > 2048:
@@ -64,6 +71,7 @@ func prepare(authored_extent: Vector2i) -> bool:
 	if authored_extent.x % 64 != 0 or authored_extent.y % 64 != 0:
 		return _reject("Strata presentation dimensions must be multiples of 64")
 	extent = authored_extent
+	_palette_driver_contract = palette_driver
 	name = "WorkbenchStrataPresentation"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	show_behind_parent = true
@@ -82,7 +90,7 @@ func prepare(authored_extent: Vector2i) -> bool:
 	haze_shader.code = HAZE_SHADER
 	for id: String in REAR_IDS:
 		var surface := Surface.new()
-		if not surface.configure(id, true, extent, extent):
+		if not surface.configure(id, true, extent, extent, _palette_driver_contract, OS.has_feature("web")):
 			surface.free()
 			return _reject("Could not prepare native material presentation for " + id)
 		surface.name = "StrataSurface_" + id
@@ -285,10 +293,17 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 		if typeof(packet.get("serial")) != TYPE_INT or int(packet.serial) <= int(previous.serial):
 			return _packet_reject("Decorative packet serial did not advance")
 	var surface: CyberDepthLayerSurface = _surfaces[id]
-	if not surface.apply_packet(packet): return _packet_reject(surface.last_rejection)
+	var web_exact: bool = OS.has_feature("web")
+	var before_bakes: int = surface.bake_requests
+	if not surface.apply_packet(packet, web_exact): return _packet_reject(surface.last_rejection)
 	_accepted[id] = {"owner_id":packet.owner_id, "reset_generation":packet.reset_generation,
 		"revision":packet.revision, "serial":packet.serial, "extent":[extent.x, extent.y]}
-	surface.render_target_update_mode = SubViewport.UPDATE_ONCE if _enabled and effective_visible(id) else SubViewport.UPDATE_DISABLED
+	if not _enabled or not effective_visible(id):
+		surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	elif not web_exact or surface.bake_requests != before_bakes:
+		surface.render_target_update_mode = SubViewport.UPDATE_ONCE
+	# Identical accepted bytes leave an already pending bake alone. A later
+	# visibility transition still requests its original one-shot bake.
 	return _accept()
 
 func sync_view() -> void:
@@ -346,6 +361,33 @@ func effective_visible(id: String) -> bool:
 	if not solo.is_empty() and solo != id: return false
 	return str(presentation.get("mode", "stack")) != "flat" or str(presentation.get("active", "play")) == id
 
+func palette_contract_observation() -> Dictionary:
+	var planes := {}
+	for id: String in REAR_IDS:
+		if _surfaces.has(id): planes[id] = _surfaces[id].palette_contract_observation()
+	return {"requested_driver":_palette_driver_contract,"planes":planes}
+
+
+func web_render_observation() -> Dictionary:
+	var layers := {}
+	for id: String in REAR_IDS:
+		if _surfaces.has(id):
+			layers[id] = _surfaces[id].web_static_transport_observation()
+	return {"schema":"cybersand-web-strata-render-submission-v1",
+		"activation_process_frame":_web_activation_process_frame,
+		"activation_shader_binding_cpu_us":_web_activation_binding_us,
+		"activation_to_global_post_draw_us":_web_activation_post_draw_us,
+		"global_post_draw_process_frame":_web_activation_post_draw_process_frame,
+		"planes":layers,
+		"scope":"CPU submission, exact static transport and first global RenderingServer post-draw callback; not a per-plane completion fence or GPU/display timing."}
+
+
+func _web_record_first_draw() -> void:
+	if _web_activation_started_us < 0: return
+	_web_activation_post_draw_us = Time.get_ticks_usec() - _web_activation_started_us
+	_web_activation_post_draw_process_frame = Engine.get_process_frames()
+
+
 func diagnostics() -> Dictionary:
 	var layers := {}
 	var uploads: int = 0
@@ -371,7 +413,8 @@ func diagnostics() -> Dictionary:
 		"active_shader_instance_id":_view.material.get_instance_id() if is_instance_valid(_view) and _view.material != null else 0,
 		"play_shader_source_sha256":_prepared_shader.code.sha256_text() if _prepared_shader != null else "",
 		"play_shader_variant_sha256":_private_shader.shader.code.sha256_text() if _private_shader != null else "",
-		"play_shader_variant_bound":_private_shader != null and _private_shader.shader.code == _play_variant_code(_prepared_shader),
+		"play_shader_variant_bound":_private_shader != null and CyberPaletteShader.strata_opacity_base(_private_shader.shader) != null,
+		"play_shader_selected_base":CyberPaletteShader.provenance(CyberPaletteShader.strata_opacity_base(_private_shader.shader)) if _private_shader != null and CyberPaletteShader.strata_opacity_base(_private_shader.shader) != null else {},
 		"play_glow_source_sha256":_prepared_glow_shader.code.sha256_text() if _prepared_glow_shader != null else "",
 		"play_glow_variant_sha256":_private_glow_shader.shader.code.sha256_text() if _private_glow_shader != null else "",
 		"play_glow_variant_bound":_private_glow_shader != null and _private_glow_shader.shader.code == _glow_variant_code(_prepared_glow_shader),
@@ -455,6 +498,17 @@ func _set_enabled(value: bool) -> void:
 	if value == _enabled:
 		visible = value
 		return
+	var observe_web: bool = OS.has_feature("web")
+	if observe_web and value:
+		_web_activation_started_us = Time.get_ticks_usec()
+		_web_activation_process_frame = Engine.get_process_frames()
+		_web_activation_binding_us = -1
+		_web_activation_post_draw_us = -1
+		_web_activation_post_draw_process_frame = -1
+		if not RenderingServer.frame_post_draw.is_connected(_web_record_first_draw):
+			RenderingServer.frame_post_draw.connect(_web_record_first_draw, CONNECT_ONE_SHOT)
+	elif observe_web and RenderingServer.frame_post_draw.is_connected(_web_record_first_draw):
+		RenderingServer.frame_post_draw.disconnect(_web_record_first_draw)
 	if value:
 		# The host continues updating the same alias it already owns. Only the
 		# private LUT makes Empty reveal the rear planes; final fragment opacity
@@ -486,6 +540,8 @@ func _set_enabled(value: bool) -> void:
 		_restore_overlays()
 		for surface: CyberDepthLayerSurface in _surfaces.values():
 			surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if observe_web and value:
+		_web_activation_binding_us = Time.get_ticks_usec() - _web_activation_started_us
 	_enabled = value
 	visible = value
 	if not value:
@@ -534,25 +590,7 @@ static func transparent_empty_lut(source: Texture2D = null) -> ImageTexture:
 	return ImageTexture.create_from_image(image)
 
 static func _play_variant_code(source: Shader) -> String:
-	if source == null: return ""
-	var output := "COLOR = colour;"
-	var replacement := "COLOR = vec4(colour.rgb, colour.a * strata_play_opacity);"
-	var code: String = source.code
-	if not code.contains("#ifdef CYBER_RGBA_CACHE_WRITE"):
-		return _opacity_variant_code(source, output, replacement)
-	# The retained 008 shader also writes raw RGBA to an offscreen cache. That
-	# transport output must stay untouched. Admit its exact known writer and
-	# terminal display branch, rather than treating both outputs as display.
-	var writer := "#ifdef CYBER_RGBA_CACHE_WRITE\n" \
-		+ "\t\t// No framebuffer blend premultiplies RGB: one RGBA16F texel carries\n" \
-		+ "\t\t// the same four half-float components as the literal opaque pair.\n" \
-		+ "\t\tCOLOR = colour;\n#else\n" \
-		+ "\t\tCOLOR = int(cache_storage_pixel.x) % 2 == 0\n" \
-		+ "\t\t\t? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);\n#endif\n"
-	var display := "\t} else {\n\t\tCOLOR = colour;\n\t}\n\t}\n}\n"
-	if code.count(output) != 2 or code.count(writer) != 1 or not code.ends_with(display):
-		return ""
-	return _opacity_variant_code(source, display, display.replace(output, replacement))
+	return CyberPaletteShader.strata_opacity_code(source)
 
 static func _glow_variant_code(source: Shader) -> String:
 	# Additive glow contributes RGB independently of material alpha. Scale its
@@ -574,19 +612,11 @@ static func _opacity_variant_code(source: Shader, output: String, replacement: S
 static func _play_source(palette: Shader) -> Shader:
 	if palette == null: return null
 	if not palette.has_meta(PLAY_SOURCE_META): return palette
-	var source: Variant = palette.get_meta(PLAY_SOURCE_META)
-	if not source is Shader or source == palette or palette.code != _play_variant_code(source): return null
-	return source
+	return CyberPaletteShader.strata_opacity_base(palette)
+
 
 static func _play_variant(source: Shader) -> Shader:
-	var code: String = _play_variant_code(source)
-	if code.is_empty(): return null
-	if _cached_play_source != source or _cached_play_variant == null or _cached_play_variant.code != code:
-		_cached_play_source = source
-		_cached_play_variant = Shader.new()
-		_cached_play_variant.code = code
-		_cached_play_variant.set_meta(PLAY_SOURCE_META, source)
-	return _cached_play_variant
+	return CyberPaletteShader.strata_opacity_for_shader(source)
 
 static func _glow_source(palette: Shader) -> Shader:
 	if palette == null: return null

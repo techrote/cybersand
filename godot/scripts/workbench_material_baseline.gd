@@ -178,6 +178,12 @@ static func _canonical_setup(setup: Dictionary) -> Dictionary:
 static func read_named(label: String) -> Dictionary:
 	var path := Setup._path(label)
 	if path.is_empty(): return _error("Invalid material-baseline name.")
+	return read_path(path)
+
+
+# Decode the same authored format from an explicitly selected transport path.
+# All size, format, integrity and source validation below is shared with Save/Load.
+static func read_path(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path): return {"legacy":true}
 	var file := FileAccess.open(path,FileAccess.READ)
 	if file == null: return _error("Cannot open the saved material baseline.")

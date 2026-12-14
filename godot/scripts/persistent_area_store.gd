@@ -27,6 +27,7 @@ const RECORD_KEYS := ["area_id", "generation", "incarnation", "mutation_generati
 	"physics_profile_sha256", "native_format_version", "physical_hash_version", "extent"]
 
 var _io: Object
+var _web_io: RefCounted
 var _profile_id := ""
 var _compatibility := ""
 var _manifest: Dictionary = {}
@@ -210,6 +211,73 @@ func current_manifest() -> Dictionary:
 	return _detached(_manifest)
 
 
+class ArchiveReader extends RefCounted:
+	var files: Dictionary
+	func _init(value: Dictionary) -> void:
+		files = value
+	func read_file(name: String, maximum: int) -> Dictionary:
+		if not files.has(name): return {"ok":true,"exists":false}
+		var data: PackedByteArray = files[name]
+		if data.size()>maximum: return {"ok":false,"error":"Archive entry exceeds its original format bound"}
+		return {"ok":true,"exists":true,"bytes":data}
+
+
+static func inspect_profile_files(files: Dictionary, profile_id: String, compatibility: String) -> Dictionary:
+	# Reuse the original manifest/area envelope validators without opening a
+	# storage owner or constructing a World. Native activation still uses the
+	# ordinary restore path and its complete runtime/owner checks.
+	if files.is_empty() or files.size()>64 or not files.has(CURRENT):
+		return _fail("Checkpoint archive has no current manifest or exceeds its entry bound")
+	var total := 0
+	for name: Variant in files:
+		if not name is String or not files[name] is PackedByteArray \
+				or not (name in [CURRENT,PREVIOUS] or (name.begins_with("area-") and name.ends_with(".cypa") and _recognized(name))):
+			return _fail("Checkpoint archive contains an unsupported entry")
+		total += files[name].size()
+		if total>64*1024*1024: return _fail("Checkpoint archive exceeds the 64 MiB transport bound")
+	var inspector := new()
+	inspector._profile_id = profile_id
+	inspector._compatibility = compatibility
+	inspector._io = ArchiveReader.new(files)
+	var current := inspector._decode_manifest(files[CURRENT],true)
+	if not current.get("ok",false): return current
+	var referenced := {CURRENT:true}
+	for record: Dictionary in current.manifest.areas.values(): referenced[record.blob] = true
+	if files.has(PREVIOUS):
+		var previous := inspector._decode_manifest(files[PREVIOUS],true)
+		if not previous.get("ok",false): return previous
+		if previous.manifest.session_id!=current.manifest.session_id:
+			return _fail("Checkpoint archive manifests belong to different sessions")
+		referenced[PREVIOUS] = true
+		for record: Dictionary in previous.manifest.areas.values(): referenced[record.blob] = true
+	if referenced.size()!=files.size(): return _fail("Checkpoint archive contains unreferenced entries")
+	return {"ok":true,"manifest":current.manifest,"bytes":total}
+
+
+func export_profile_files() -> Dictionary:
+	if _io==null or _quarantined or not _pending.is_empty() or _manifest.is_empty():
+		return _fail("A healthy, fully acknowledged profile is required for checkpoint download")
+	var names := {CURRENT:true}
+	for record: Dictionary in _manifest.areas.values(): names[record.blob] = true
+	if not _previous.is_empty():
+		names[PREVIOUS] = true
+		for record: Dictionary in _previous.areas.values(): names[record.blob] = true
+	var files := {}
+	var total := 0
+	for name: String in names:
+		var loaded: Dictionary = _io.call("read_file",name,MAX_FILE_BYTES)
+		if not loaded.get("ok",false) or not loaded.get("exists",false):
+			return _fail("Checkpoint download could not read the acknowledged entry: "+name)
+		total += loaded.bytes.size()
+		if total>64*1024*1024: return _fail("Saved profile exceeds the 64 MiB portable checkpoint limit; its browser save is retained")
+		files[name] = loaded.bytes
+	if digest(files[CURRENT])!=_current_sha:
+		return _fail("Checkpoint download detected a changed current manifest")
+	var inspected := inspect_profile_files(files,_profile_id,_compatibility)
+	if not inspected.get("ok",false): return inspected
+	return {"ok":true,"files":files,"manifest":inspected.manifest,"bytes":total}
+
+
 func io_telemetry() -> Dictionary:
 	## Read through the same serialized I/O owner as all other Store methods.
 	if _io == null: return {"available":false,"error":"Persistent storage is closed"}
@@ -223,9 +291,13 @@ func open_profile(absolute_path: String, profile_id: String, compatibility: Stri
 	if _io != null: return _fail("This persistent profile owner is already open")
 	if not _identifier(profile_id) or compatibility.is_empty() or compatibility.length() > 256:
 		return _fail("Persistent profile identity or runtime compatibility is invalid")
-	if not ClassDB.class_exists("CyberPersistentAreaStorage"):
+	if OS.has_feature("web"):
+		if _web_io == null: return _fail("Browser profile requires an exclusively prepared IndexedDB owner")
+		_io = _web_io
+	elif not ClassDB.class_exists("CyberPersistentAreaStorage"):
 		return _fail("This native runtime does not provide persistent-area storage")
-	_io = ClassDB.instantiate("CyberPersistentAreaStorage")
+	else:
+		_io = ClassDB.instantiate("CyberPersistentAreaStorage")
 	var locked: Dictionary = _io.call("acquire", absolute_path)
 	if not locked.get("ok", false):
 		_io = null
@@ -274,7 +346,9 @@ func open_profile(absolute_path: String, profile_id: String, compatibility: Stri
 
 func close_profile() -> void:
 	if _io != null: _io.call("close_profile")
+	elif _web_io != null: _web_io.call("close_profile")
 	_io = null
+	_web_io = null
 	_manifest = {}
 	_previous = {}
 	_current_bytes = PackedByteArray()
@@ -283,6 +357,21 @@ func close_profile() -> void:
 	_pending = {}
 	_last_commit = {}
 	_quarantined = false
+
+
+func prepare_web_profile(absolute_path: String) -> Dictionary:
+	if not OS.has_feature("web"): return _fail("Browser profile preparation requires the Web runtime")
+	if _io != null or _web_io != null: return _fail("A persistent profile owner is already present")
+	_web_io = preload("res://scripts/web_persistent_storage.gd").new()
+	var result: Dictionary = await _web_io.prepare_open(absolute_path)
+	if not result.get("ok",false): _web_io = null
+	return result
+
+
+func flush_web_storage() -> Dictionary:
+	if not OS.has_feature("web"): return {"ok":true,"platform":"desktop"}
+	if _io == null or _web_io == null or _io != _web_io: return _fail("Browser persistence has no exclusive storage owner")
+	return await _web_io.flush()
 
 
 func set_test_fault(phase: String) -> void:
