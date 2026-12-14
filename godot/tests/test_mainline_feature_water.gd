@@ -149,8 +149,8 @@ func paint_rectangle(area: Rect2i, material: int, label: String) -> bool:
 func control_inventory() -> bool:
 	if not await open_lab(0): return false
 	var spray: RefCounted = bench.water_spray
-	expect(spray._scene_picker.item_count == 16,"eleven selected, four legacy and authentic owner Water starts")
-	expect(spray._profile_picker.item_count == 12,"all eleven original profiles plus appended raw Wave control")
+	expect(spray._scene_picker.item_count == 17,"eleven Renaissance, four legacy, authentic owner and Wave Hybrid Water starts")
+	expect(spray._profile_picker.item_count == 13,"all eleven original profiles plus appended raw Wave and Wave Hybrid controls")
 	expect(spray._studio_solver.item_count == 7,"original law selector and advanced route retained")
 	for index: int in 5:
 		if not await choose_tab(index): return false
@@ -192,7 +192,7 @@ func control_inventory() -> bool:
 	root.size = Vector2i(1920,1080)
 	for frame: int in 4: await process_frame
 	if not await open_lab(0): return false
-	witnesses.E_inventory = {"tabs":5,"new_scenes":11,"legacy_scenes":4,"owner_scenes":1,"profiles":12,
+	witnesses.E_inventory = {"tabs":5,"new_scenes":11,"legacy_scenes":4,"owner_scenes":1,"hybrid_scenes":1,"profiles":13,
 		"wave_parameters":spray._wave_fields.size(),"spill_parameters":spray._spill_fields.size(),
 		"requested_workers":spray._worker_threads.value,"native":native().duplicate(true),
 		"persistence_scope":bench.water_lab.persistence_note.text,"compact_persistence_scope":compact_scope}
