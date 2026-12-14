@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Six experimental authored environments, actual material observations and reproducible interventions on the admitted post-976 foundation; Draft and not owner-accepted
 canonical-for: [material-interaction-gameplay-laboratory-001]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-14
 related-documents: [physical.md, reactive.md, living.md, ../../systems/materials-and-rule-kernels.md, ../../systems/material-behaviour-primitives.md]
 ---
 
@@ -327,3 +327,13 @@ Stone and real rigid structures; and design material-handling scenarios around
 observed retention rather than assumed conveyor behavior. A later dedicated
 programmable-material/critters environment would add more coverage value than
 another repetitive static sample grid.
+
+## Integration qualification on 14 December 2026
+
+Manual dispatch in techrote/cybersand also accepts the exact integration
+branches `codex/admit-creative` and `codex/admit-refinement`. The original
+push filters remain in effect. Run both Material gameplay laboratory workflows. Keep the paired named-save writer and independent reopening process on the same isolated profile.
+Bind each result to the selected source, runtime and run attempt.
+The broad Ready suite alone cannot establish this coverage. A successful
+donor run remains evidence for its original application. This registration
+does not promote a default or imply physical owner acceptance.

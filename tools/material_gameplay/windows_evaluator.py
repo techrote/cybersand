@@ -21,6 +21,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "research/material-interaction-gameplay-laboratory-001"
+MANUAL_BRANCHES = ("codex/admit-creative", "codex/admit-refinement")
 WORKFLOW = ".github/workflows/material-gameplay-laboratory-windows.yml"
 REQUEST = ".github/material-gameplay-laboratory-windows-request.json"
 GUIDE = "docs/operations/material-interaction-gameplay-laboratory-001"
@@ -91,7 +92,7 @@ def verify_files(directory: Path, expected: dict[str, str], *, exact: bool = Fal
     return {name: digest for name, digest in current.items() if name not in expected}
 
 
-def validate_request(record: dict, environment: dict, expected_source: str, actual_source: str) -> None:
+def validate_request(record: dict, environment: dict, expected_source: str, actual_source: str) -> dict:
     require(re.fullmatch(r"[0-9a-f]{40}", expected_source) and actual_source == expected_source,
             "Checkout is not the exact requested event source")
     require(record.get("schema") == "cybersand-material-gameplay-windows-request-v1"
@@ -104,9 +105,12 @@ def validate_request(record: dict, environment: dict, expected_source: str, actu
     require(all(record.get(key) is False for key in (
         "native_rebuild", "runtime_publication", "complete_registry_claim", "owner_physical_acceptance")),
         "This request must preserve the bounded Draft/HOLD scope")
-    ref = "refs/heads/" + BRANCH
+    ref = environment.get("GITHUB_REF", "")
+    event = environment.get("GITHUB_EVENT_NAME")
+    allowed = ref == "refs/heads/" + BRANCH or (
+        event == "workflow_dispatch" and ref in {"refs/heads/" + branch for branch in MANUAL_BRANCHES})
     require(environment.get("GITHUB_REPOSITORY") == "techrote/cybersand"
-            and environment.get("GITHUB_REF") == ref
+            and allowed
             and environment.get("GITHUB_SHA") == expected_source
             and environment.get("GITHUB_WORKFLOW_REF") == "techrote/cybersand/" + WORKFLOW + "@" + ref
             and environment.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch")
@@ -114,6 +118,12 @@ def validate_request(record: dict, environment: dict, expected_source: str, actu
             and str(environment.get("GITHUB_RUN_ATTEMPT", "")).isdecimal()
             and int(environment["GITHUB_RUN_ATTEMPT"]) > 0,
             "Actual hosted laboratory workflow context differs; no context substitution is permitted")
+    # The retained request names its donor registration. Delivery evidence must
+    # identify the actual authenticated event branch, without rewriting either.
+    return {"repository": environment["GITHUB_REPOSITORY"], "ref": ref,
+            "branch": ref.removeprefix("refs/heads/"), "event": event,
+            "workflow_ref": environment["GITHUB_WORKFLOW_REF"], "source": expected_source,
+            "run_id": environment["GITHUB_RUN_ID"], "run_attempt": environment["GITHUB_RUN_ATTEMPT"]}
 
 
 def request(expected_source: str) -> dict:
@@ -287,6 +297,7 @@ registry, change Water defaults, merge the PR or grant owner physical acceptance
 def build_and_qualify(args) -> dict:
     require(os.name == "nt", "Construct and execute this evaluator on actual Windows")
     selection = request(args.expected_source)
+    source_context = validate_request(selection, dict(os.environ), args.expected_source, git("rev-parse", "HEAD"))
     require(not args.output.exists(), "Preserve every previous laboratory output")
     output = args.output.resolve()
     evidence, product, staged = output / "evidence", output / "product", output / "staged"
@@ -296,6 +307,7 @@ def build_and_qualify(args) -> dict:
         "schema": "cybersand-material-gameplay-windows-observation-v1", "status": "RUNNING",
         "application_source": args.expected_source, "application_tree": git("rev-parse", "HEAD^{tree}"),
         "request": selection, "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "source_context": source_context,
         "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "scope": "One exact-source Windows laboratory evaluator, gallery guards, representative scene and paired authored persistence processes",
         "native_rebuild": False, "runtime_publication": False, "complete_registry_claim": False,
@@ -359,6 +371,7 @@ def build_and_qualify(args) -> dict:
             "schema": "cybersand-material-gameplay-windows-package-v1",
             "application_source": args.expected_source, "application_tree": report["application_tree"],
             "disposition": "Experimental / Draft / HOLD",
+            "source_context": source_context,
             "native_rebuild": False, "runtime_publication": False, "complete_registry_claim": False,
             "owner_physical_acceptance": False, "merge_authorized": False,
             "engine": engine, "native_producer": declarations["native"]["source_commit"],
@@ -529,7 +542,9 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "check-request":
-            print(json.dumps({"status": "PASS", "request": request(args.expected_source)}))
+            selection = request(args.expected_source)
+            context = validate_request(selection, dict(os.environ), args.expected_source, git("rev-parse", "HEAD"))
+            print(json.dumps({"status": "PASS", "request": selection, "source_context": context}))
         else:
             require(all(value is not None for value in (args.engine_archive, args.dependencies, args.output)),
                     "Engine archive, dependency directory and new output are required")

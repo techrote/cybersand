@@ -437,3 +437,13 @@ historical advanced donor whose useful increment is now recovered in #1004.
 Their original source identities, failures, portable records and endurance
 evidence remain intact. This mission does not close, merge or delete those
 historical branches/PRs; repository housekeeping owns that reconciliation.
+
+## Integration qualification on 14 December 2026
+
+Manual dispatch in techrote/cybersand also accepts the exact integration
+branches `codex/admit-creative` and `codex/admit-refinement`. The original
+push filters remain in effect. Run gen006-post976-continuity.yml with the expedition endurance and post-976 sentinel checks. The legacy profile remains separate.
+Bind each result to the selected source, runtime and run attempt.
+The broad Ready suite alone cannot establish this coverage. A successful
+donor run remains evidence for its original application. This registration
+does not promote a default or imply physical owner acceptance.

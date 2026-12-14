@@ -1,4 +1,5 @@
 name: GEN006 post976 predictive continuity and portable evaluation
+# Admission branches use explicit manual qualification; donor push behavior is retained.
 on:
   push:
     branches: [reconcile/post976-gen006-continuity-001]
@@ -44,7 +45,11 @@ defaults:
 
 jobs:
   linux-expedition:
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-gen006-continuity-001'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-gen006-continuity-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement')))
     name: Linux graphical seven-area write and independent reopen
     runs-on: ubuntu-24.04
     timeout-minutes: 100
@@ -116,7 +121,11 @@ jobs:
           retention-days: 90
 
   windows-expedition:
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/reconcile/post976-gen006-continuity-001'
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/reconcile/post976-gen006-continuity-001' ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement')))
     name: Windows graphical seven-area write and independent reopen
     runs-on: windows-2022
     timeout-minutes: 120
