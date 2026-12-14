@@ -1,4 +1,4 @@
-name: Wave Hybrid 1017 selected-runtime dispatch 007
+name: Wave Hybrid 1017 publication executor 007
 
 on:
   push:
@@ -8,22 +8,244 @@ on:
       - '.github/workflows/wave-hybrid-1017-publication-dispatch-007.yml'
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 jobs:
-  dispatch-selected:
+  publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 110
+    env:
+      EXPECTED_SOURCE: edc47a0879ee7a0e10ad7aafae3c8efa184b4d1d
+      TARGET_BRANCH: claude/cybersand-water-physics-237c7c
+      SELECTED_RUN: '49188544281'
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Dispatch existing committed-selection qualification
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Checkout exact selected application source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: edc47a0879ee7a0e10ad7aafae3c8efa184b4d1d
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: true
+
+      - name: Hold exact branch lease and await bound selected-runtime run
+        shell: bash
         run: |
           set -euo pipefail
-          gh workflow run cumulative-runtime-delivery-001.yml \
-            --repo "$GITHUB_REPOSITORY" \
-            --ref "claude/cybersand-water-physics-237c7c" \
-            -f use_committed_selection=true
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | awk '{print $1}')" = "$EXPECTED_SOURCE"
+          mkdir -p build/publication-007
+          complete=false
+          for i in $(seq 1 240); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SELECTED_RUN" > build/publication-007/selected-run.json
+            status="$(python -c 'import json; print(json.load(open("build/publication-007/selected-run.json"))["status"])')"
+            if test "$status" = completed; then complete=true; break; fi
+            sleep 20
+          done
+          test "$complete" = true
+          python - <<'PY'
+          import json, os, subprocess
+          run=json.load(open("build/publication-007/selected-run.json"))
+          assert run["id"] == int(os.environ["SELECTED_RUN"])
+          assert run["head_sha"] == os.environ["EXPECTED_SOURCE"]
+          assert run["head_branch"] == "qualification/wave-hybrid-1017-selected-runtime-007"
+          assert run["event"] == "workflow_dispatch"
+          assert run["conclusion"] == "success"
+          subprocess.run(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run['id']}/jobs?per_page=100"],
+                         check=True, stdout=open("build/publication-007/selected-jobs.json","w"))
+          jobs=json.load(open("build/publication-007/selected-jobs.json"))["jobs"]
+          observed={j["name"]:(j["status"],j["conclusion"]) for j in jobs}
+          expected={
+            "native-build":("completed","skipped"),
+            "linux":("completed","success"),
+            "windows":("completed","success"),
+            "windows-original-retained-water":("completed","success"),
+            "windows-evaluator":("completed","success"),
+            "windows-independent-archive-review":("completed","success"),
+            "windows-independent-registry":("completed","success"),
+            "windows-cold-portable-readback":("completed","success"),
+            "linux-portfolio":("completed","skipped"),
+            "windows-portfolio":("completed","skipped"),
+          }
+          assert observed == expected, (observed, expected)
+          PY
 
-# ref-update trigger
+      - name: Acquire exact original application archives and API metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SELECTED_RUN/artifacts?per_page=100" > build/publication-007/artifacts.json
+          python - <<'PY'
+          import json, os
+          page=json.load(open("build/publication-007/artifacts.json"))
+          assert page["total_count"] == len(page["artifacts"]) <= 100
+          source=os.environ["EXPECTED_SOURCE"]
+          run=int(os.environ["SELECTED_RUN"])
+          for platform in ("linux","windows"):
+              name=f"rapier-production-application-{platform}-{run}-1"
+              rows=[a for a in page["artifacts"] if a["name"]==name]
+              assert len(rows)==1, (name, [a["name"] for a in page["artifacts"]])
+              row=rows[0]
+              assert row["expired"] is False
+              assert row["workflow_run"]["id"]==run and row["workflow_run"]["head_sha"]==source
+              assert isinstance(row.get("digest"),str) and row["digest"].startswith("sha256:")
+              json.dump(row,open(f"build/publication-007/{platform}-metadata.json","w"),indent=2)
+              open(f"build/publication-007/{platform}-artifact-id.txt","w").write(str(row["id"]))
+          PY
+          for platform in linux windows; do
+            id="$(cat "build/publication-007/$platform-artifact-id.txt")"
+            curl --fail --location --retry 3               -H "Authorization: Bearer $GH_TOKEN"               -H "Accept: application/vnd.github+json"               "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip"               -o "build/publication-007/$platform-original-application.zip"
+          done
+
+      - name: Prepare canonical provenance and stage exact qualified runtime bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, io, json, os, sys
+          from pathlib import Path, PurePosixPath
+          root=Path.cwd()
+          sys.path.insert(0,str(root/"tools/rapier_production"))
+          import runtime_publication as pub
+          source=os.environ["EXPECTED_SOURCE"]
+          assert pub.publication_frontier(root,source)["qualified_source"] == source
+          receipt={"source":source,"selected_run":int(os.environ["SELECTED_RUN"]),"platforms":{}}
+          for platform in ("linux","windows"):
+              archive=root/f"build/publication-007/{platform}-original-application.zip"
+              metadata=json.load(open(root/f"build/publication-007/{platform}-metadata.json"))
+              out=root/f"build/publication-007/{platform}-prepared"
+              prepared=pub.prepare(root,archive,metadata,platform,out,
+                                   selection_path="tools/cumulative_mechanical/runtime-selection.json")
+              outer=pub.OriginalArchive(archive)
+              receipt["platforms"][platform]={"preparation":prepared,"runtime":{}}
+              for kind in ("backend","native"):
+                  raw=(out/f"{kind}-{platform}.json").read_bytes()
+                  manifest=json.loads(raw)
+                  if kind=="backend":
+                      old=json.loads((root/pub.PROVENANCE[kind][platform]).read_text())
+                      assert old["sha256"]==manifest["sha256"] and old["size"]==manifest["size"]
+                  nested=pub.OriginalArchive(io.BytesIO(outer.read(f"candidates/{kind}-original.zip")))
+                  member=manifest["build_custody"]["original_manifest_member"]
+                  relative=pub.RUNTIMES[kind][platform]
+                  payload=nested.read(str(PurePosixPath(member).parent/PurePosixPath(relative).name))
+                  assert len(payload)==manifest["size"]
+                  assert hashlib.sha256(payload).hexdigest()==manifest["sha256"]
+                  (root/relative).write_bytes(payload)
+                  (root/pub.PROVENANCE[kind][platform]).write_bytes(raw)
+                  observed=pub.verify_provenance(root,manifest,platform,kind)
+                  assert observed["application_qualification_matches_current"]
+                  assert observed["materialization"]=="materialized and hash-verified"
+                  receipt["platforms"][platform]["runtime"][kind]={
+                      "sha256":manifest["sha256"],"size":manifest["size"],
+                      "build_source":manifest["build_commit"],
+                      "qualified_application_source":manifest["application_qualification"]["source"],
+                      "artifact_id":manifest["build_custody"]["original_artifact"]["id"],
+                  }
+          assert receipt["platforms"]["linux"]["runtime"]["native"]["sha256"]=="202449f187d7809bef404dc2f72b4ac989875dcfe8fcbdea6817d850db71a64c"
+          assert receipt["platforms"]["linux"]["runtime"]["native"]["size"]==9386544
+          assert receipt["platforms"]["windows"]["runtime"]["native"]["sha256"]=="2285f881b5c68794bde033287403b747d20de314c56971f71282bc4bc68580f9"
+          assert receipt["platforms"]["windows"]["runtime"]["native"]["size"]==10066432
+          json.dump(receipt,open(root/"build/publication-007/staged-runtime.json","w"),indent=2)
+          PY
+          python tools/material_catalogue/compatibility.py --check
+
+      - name: Commit exact LFS publication append under source lease
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | awk '{print $1}')" = "$EXPECTED_SOURCE"
+          git lfs install --local
+          git add --             godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so             godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll             godot/addons/cybersand_native/runtime-provenance.linux.json             godot/addons/cybersand_native/runtime-provenance.json             godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so             godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll             godot/addons/godot-rapier2d/runtime-provenance.linux.json             godot/addons/godot-rapier2d/runtime-provenance.windows.json
+          git diff --cached --name-only > build/publication-007/changed-paths.txt
+          git diff --check --cached
+          python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0,"tools/rapier_production")
+          import runtime_publication as pub
+          changed=set(Path("build/publication-007/changed-paths.txt").read_text().splitlines())
+          allowed=set(pub.PUBLICATION_FILES)
+          required={
+            pub.RUNTIMES["native"]["linux"],pub.RUNTIMES["native"]["windows"],
+            pub.PROVENANCE["native"]["linux"],pub.PROVENANCE["native"]["windows"],
+          }
+          assert required <= changed <= allowed, (changed,required,allowed)
+          assert pub.RUNTIMES["backend"]["linux"] not in changed
+          assert pub.RUNTIMES["backend"]["windows"] not in changed
+          for kind in ("backend","native"):
+              for platform in ("linux","windows"):
+                  manifest=json.loads(Path(pub.PROVENANCE[kind][platform]).read_text())
+                  expected=("version https://git-lfs.github.com/spec/v1\n"
+                            +"oid sha256:"+manifest["sha256"]+"\n"
+                            +"size "+str(manifest["size"])+"\n").encode()
+                  indexed=subprocess.check_output(["git","show",":"+pub.RUNTIMES[kind][platform]])
+                  assert indexed==expected,(kind,platform,indexed[:120],expected)
+          assert not subprocess.check_output(["git","diff","--name-only"]).decode().strip()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "007: publish source-qualified Wave Hybrid runtimes"
+          published="$(git rev-parse HEAD)"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$published $EXPECTED_SOURCE"
+          echo "$published" > build/publication-007/publication-commit.txt
+          git push --force-with-lease="refs/heads/$TARGET_BRANCH:$EXPECTED_SOURCE" origin "HEAD:refs/heads/$TARGET_BRANCH"
+
+      - name: Remote readback, LFS materialization and provenance verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          published="$(cat build/publication-007/publication-commit.txt)"
+          remote="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$TARGET_BRANCH" --jq .object.sha)"
+          test "$remote" = "$published"
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/$published" > build/publication-007/remote-commit.json
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach build/publication-007/readback "$published"
+          (
+            cd build/publication-007/readback
+            python tools/ci/materialize_lfs.py --expected-source "$published" --output ../lfs-readback               --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so               --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll               --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so               --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+            python tools/ci/check_art_runtime.py --platform linux --output ../readback-linux.json
+            python tools/ci/check_art_runtime.py --platform windows --output ../readback-windows.json
+            python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          paths={
+            "linux":Path("godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"),
+            "windows":Path("godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"),
+          }
+          out={}
+          for k,p in paths.items():
+              b=p.read_bytes(); out[k]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+          assert out["linux"]=={"bytes":9386544,"sha256":"202449f187d7809bef404dc2f72b4ac989875dcfe8fcbdea6817d850db71a64c"}
+          assert out["windows"]=={"bytes":10066432,"sha256":"2285f881b5c68794bde033287403b747d20de314c56971f71282bc4bc68580f9"}
+          json.dump(out,open("../native-readback.json","w"),indent=2)
+          PY
+          )
+
+      - name: Dispatch unchanged committed-runtime, Art, docs and Hybrid observers
+        shell: bash
+        run: |
+          set -euo pipefail
+          published="$(cat build/publication-007/publication-commit.txt)"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$TARGET_BRANCH" --jq .object.sha)" = "$published"
+          for workflow in             cumulative-production-published-runtime.yml             art-session-logging.yml             documentation.yml             wave-hybrid-native.yml
+          do
+            printf '{"ref":"%s"}\n' "$TARGET_BRANCH" > build/publication-007/dispatch.json
+            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/dispatches"               --input build/publication-007/dispatch.json
+          done
+          echo "publication_commit=$published" >> "$GITHUB_STEP_SUMMARY"
+          cat build/publication-007/changed-paths.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve publication and readback receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-hybrid-publication-007-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/publication-007/
+            !build/publication-007/readback/
+            !build/publication-007/*-original-application.zip
+          retention-days: 90
+          if-no-files-found: error
