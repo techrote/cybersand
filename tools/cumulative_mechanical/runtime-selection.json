@@ -33,12 +33,12 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
-        "run_id": 49037959067,
-        "artifact_id": 16644259581,
-        "zip_sha256": "95fb3ce11eb1f28c9326d8d7a53c85e29a01233fe984f4f3aabe2e50c5c9a0c4",
-        "artifact_name": "baseline010-runtime-linux-49037959067-1",
-        "manifest_member": "native/native-candidate.json"
+        "artifact_id": 16706122134,
+        "artifact_name": "cumulative-runtime-native-linux-49184629121-1",
+        "manifest_member": "native-candidate.json",
+        "run_id": 49184629121,
+        "source": "8d0b4cc259f8e1cc98bfc3c800f31327e5b2c9ef",
+        "zip_sha256": "97142df467e6cb9dd1c52d80f20f9a3af653b8d8c1499b9b1bae58b6f38c22db"
       }
     },
     "windows": {
@@ -51,12 +51,12 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
-        "run_id": 49037959067,
-        "artifact_id": 16645495940,
-        "zip_sha256": "edd88cfad29dcd5af634808fcb137cbc422a10f2b18340e866046d26309e8d2e",
-        "artifact_name": "baseline010-runtime-windows-49037959067-1",
-        "manifest_member": "native/native-candidate.json"
+        "artifact_id": 16705957521,
+        "artifact_name": "cumulative-runtime-native-windows-49184629121-1",
+        "manifest_member": "native-candidate.json",
+        "run_id": 49184629121,
+        "source": "8d0b4cc259f8e1cc98bfc3c800f31327e5b2c9ef",
+        "zip_sha256": "6a7c4a8b5fac4a5fc7d98dec95645c541119ef54a2627d6fd896d3caa35d8676"
       }
     }
   },
