@@ -3,6 +3,7 @@
   "reviewed": "2026-12-12",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/persistent-expedition-evaluation.md",
     "operations/final-repository-admission-013.md",
     "operations/final-repository-admission-013-rendering.md",
     "operations/final-repository-admission-013-voyage.md",
@@ -292,6 +293,10 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "operations/gen006-post976-continuity-001/README.md",
+      "reason": "Scoped source and executable custody for the independent GEN006 recovery. Current owner operation belongs to operations/persistent-expedition-evaluation.md and policy to systems/persistent-area-residency.md; historical donor evidence retains its original qualification boundaries."
+    },
     {
       "path": "operations/megaflora/performance-002/additional-observations.md",
       "reason": "Source-bound d504/a569 computational observations, original failures and rejected alternatives. Retrieve explicitly through the performance-002 guide; these records do not qualify the later selected source."

@@ -1,6 +1,11 @@
 extends SceneTree
 
 const Clock = preload("res://scripts/persistent_area_clock.gd")
+const Routes = preload("res://scripts/persistent_area_connectivity.gd")
+const Store = preload("res://scripts/persistent_area_store.gd")
+const WorkerProtocol = preload("res://scripts/persistent_area_worker_protocol.gd")
+const Fixtures = preload("res://scripts/persistent_area_fixtures.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
 var checks := 0
 var failures := 0
 
@@ -98,5 +103,63 @@ func _initialize() -> void:
 	var changed_plan: Dictionary = plan.plan.duplicate(true)
 	changed_plan.work_ticks += 1
 	check(not Clock.complete(first.clock, changed_plan, 1).ok, "tampered work plan refuses")
+	var expedition := Clock.fresh(Clock.EXPEDITION_IDS)
+	check(Clock.validate(expedition,Clock.EXPEDITION_IDS).is_empty() and expedition.areas.size()==7,
+		"explicit expedition contains exactly seven independent clocks")
+	check(not Clock.validate(expedition,Clock.AREA_IDS).is_empty() and not Clock.validate(Clock.fresh(),Clock.EXPEDITION_IDS).is_empty(),
+		"legacy and expedition clocks cannot cross profile fences")
+	check(Clock.profile_area_ids("gen006-three-areas-v1")==Clock.AREA_IDS and Clock.profile_area_ids(Clock.EXPEDITION_PROFILE_ID)==Clock.EXPEDITION_IDS,
+		"only explicit expedition identity selects extended area set")
+	var expedition_active := Clock.active(expedition,"d",80)
+	check(expedition_active.ok and Clock.debt(expedition_active.clock,"g")==80 and expedition_active.clock.game_ticks==80,
+		"extended area real native ticks create debt for other areas")
+	var expedition_plan := Clock.plan_background(expedition_active.clock,"g",32,"0123456789abcdef0123456789abcdef")
+	var expedition_done := Clock.complete_background(expedition_active.clock,expedition_plan.plan,11)
+	check(expedition_done.ok and expedition_done.clock.game_ticks==80 and Clock.debt(expedition_done.clock,"g")==69,
+		"partial background completion cannot credit unsimulated time")
+	check(not Clock.complete_background(expedition_done.clock,expedition_plan.plan,11).ok,
+		"stale extended-area completion refuses")
+	check(Clock.canonical(JSON.parse_string(JSON.stringify(expedition_done.clock)))==expedition_done.clock,
+		"seven-area canonical clock survives save representation")
+	var malformed := Clock.fresh(Clock.EXPEDITION_IDS)
+	malformed.areas.erase("g")
+	check(not Clock.validate(malformed).is_empty(),"six-of-seven partial area shape refuses")
+	check(not Clock.active(Clock.fresh(),"g",1).ok,"legacy clock cannot accept expedition area")
+	var seen: Array[String] = ["a"]
+	var cursor := 0
+	while cursor<seen.size():
+		var source := seen[cursor]
+		for target: String in Routes.adjacent(source,true):
+			check(source in Routes.adjacent(target,true),"expedition route is reciprocal: "+source+"-"+target)
+			if not target in seen: seen.append(target)
+		cursor+=1
+	check(seen.size()==7 and Routes.metadata(true).size()==7 and Routes.metadata().size()==3,
+		"seven-area connected graph retains unchanged legacy graph")
+	var ranked := Routes.rank("d",Vector2(400,180),Vector2(96,96),Vector2(350,180),"",[],true)
+	check(not ranked.is_empty() and ranked[0].area_id=="e" and int(ranked[0].priority)==70,
+		"camera direction ranks the quarry-to-forest route")
+	check(Fixtures.areas_for(Clock.EXPEDITION_IDS).size()==7 and Fixtures.areas_for().size()==3,
+		"fixture descriptors keep legacy and expedition views separate")
+	for id: String in Clock.EXPEDITION_IDS:
+		var authored := Fixtures.create(id,PackedInt32Array())
+		check(not authored.is_empty() and authored.extent==[512,512] and authored.edits.size()>5,
+			"bounded authored start: "+id)
+		check(authored.material in Setup.MATERIALS,"selected brush is admitted by legacy Workbench contract: "+id)
+		for rect: Array in authored.edits:
+			check(rect[0]>=0 and rect[1]>=0 and rect[2]>0 and rect[3]>0 and rect[0]+rect[2]<=512 and rect[1]+rect[3]<=512,
+				"authored rectangle remains inside native extent: "+id)
+	check(Store._recognized("area-g-0123456789abcdef0123456789abcdef.cypa",Clock.EXPEDITION_IDS)
+		and not Store._recognized("area-g-0123456789abcdef0123456789abcdef.cypa"),
+		"legacy store refuses expedition checkpoint names")
+	# Pure protocol shape tests; no native receipt authority is implied.
+	for id: String in Clock.EXPEDITION_IDS + ["h",""]:
+		var identity := {"session_id":"1".repeat(32),"area_id":id,"incarnation":"2".repeat(32),
+			"runtime_sha256":"3".repeat(64),"authored_source_sha256":"4".repeat(64)}
+		var request := {"identity":identity,"operation_id":"5".repeat(32),"advance_only":true,
+			"receipt":{"identity":identity.duplicate(true),"active":false},"max_ticks":2,"max_us":5000}
+		check(WorkerProtocol.prefetch_error(request).is_empty()==(id in Clock.EXPEDITION_IDS),
+			"bounded worker transport accepts exactly admitted area identity alphabet: "+id)
+		request.receipt.active = true
+		check(not WorkerProtocol.prefetch_error(request).is_empty(),"active native receipt cannot cross background transport: "+id)
 	print("GEN006_CLOCK checks=", checks, " failures=", failures)
 	quit(0 if failures == 0 else 1)
