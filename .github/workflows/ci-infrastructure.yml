@@ -120,6 +120,7 @@ jobs:
           env -u GITHUB_OUTPUT python tools/ci/godot_job_plan.py --output "$destination/execution-plan.json"
           python tools/ci/godot_coverage_contract.py --before "$destination/before-plan.json" --after "$destination/execution-plan.json" --expected-before-source "$baseline" --expected-after-source "$GITHUB_SHA" --output "$destination/current-main-coverage-preservation.json"
           python tools/ci/test_evaluator_lifecycle_contract.py 2>&1 | tee "$destination/controls/evaluator-lifecycle-contract.log"
+          python tools/ci/test_godot_case_retirement.py 2>&1 | tee "$destination/controls/godot-case-retirement.log"
           python - <<'PY'
           import json
           from pathlib import Path

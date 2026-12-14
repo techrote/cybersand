@@ -49,6 +49,7 @@ INPUT_SCOPES = (
     "tools/ci/pixelboats_historical_context.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
+    "tools/ci/godot_case_process.py", "tools/ci/bounded_campaign_process.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
     "tools/ci/godot_scheduling.py", "tools/ci/godot_scheduling_profile.json",
     "tools/ci/performance_history.py",
@@ -187,9 +188,8 @@ def prepare_godot(archive: Path) -> tuple[Path, dict]:
         if bundle.testzip() is not None:
             raise RuntimeError("Official Windows Godot ZIP integrity failure")
         bundle.extractall(directory)
-    # The pinned official console wrapper owns a non-inherited
-    # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE job. Killing it at the shared runner's
-    # per-case timeout therefore also terminates its engine process tree.
+    # Keep the official console command. The shared runner independently owns
+    # its live process tree in a Job and waits before deleting the case profile.
     binary = directory / "Godot_v4.7-stable_win64_console.exe"
     with tempfile.TemporaryDirectory(prefix="cybersand-windows-version-") as profile:
         version = subprocess.check_output([str(binary), "--version"], text=True,
@@ -294,6 +294,9 @@ def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Cas
         if failed:
             report["status"] = "failed"
         runner.write_json(output / "windows-execution.json", report)
+        retirement = record.get("process_retirement")
+        if retirement is not None and not retirement["retired"]:
+            raise RuntimeError("Owned Windows case processes did not retire; original case receipt retained")
         return failed
 
     runner.write_json(output / "windows-execution.json", report)

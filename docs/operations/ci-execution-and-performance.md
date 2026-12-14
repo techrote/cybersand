@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-14
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -377,6 +377,33 @@ dump evidence. Early capture after prolonged inactivity is diagnostic; the
 complex fixture's generous failure clock is independent. Diagnostic failure or a
 process exiting during capture cannot convert an expired case into a pass.
 Original failed artifacts remain unchanged when a later corrected source runs.
+
+### Windows timeout receipts and live-tree retirement — 14 December 2026
+
+The #1009 candidate retains the official console wrapper, all case commands,
+rendering choices, watchdogs and diagnostics. `godot_case_process.py` reuses the
+existing campaign Job implementation to assign a suspended Windows process
+before resume. At cleanup it retains current live-process handles, terminates
+the non-breakaway Job, and waits for those handles and an empty Job within ten
+seconds. This is live-tree retirement; it does not claim complete historical
+custody for descendants that already exited during the case. A successful root
+with live descendants remains a failed case even when forced cleanup succeeds.
+
+`run_godot_regressions.py` writes `<case>.process.json` with the original timeout,
+command, PID and process outcome before profile deletion. Profile removal is
+separately bounded to ten seconds within the existing engine-cleanup reserve.
+Only the generated profile beneath the resolved system temporary directory is
+eligible: its original directory identity must match and redirected paths refuse.
+Sharing violations and missing-child races are retried within that bound; a
+remaining refusal is recorded in the case result and retains the profile.
+It cannot mask a timeout or change it into success. If process retirement is
+unproven, the recorded case remains failed and both canonical runners stop
+before admitting another case. After proven retirement, a failed case still
+follows the caller's existing keep-going policy and coverage remains strict.
+
+The [dated infrastructure record](ci-performance-infrastructure-001/regression-planning.md#windows-timeout-retirement-correction--14-december-2026)
+retains both original shard48 failures and the scoped local controls. These
+controls do not resolve Megaflora's original 1,200-second application timeout.
 
 The adverse controls include correct fast execution, actual 16-second success
 beyond the former operation limit, an actual assertion after 16 seconds, nonzero

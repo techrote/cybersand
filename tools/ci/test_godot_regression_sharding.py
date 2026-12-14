@@ -663,15 +663,21 @@ for model, expected in [('fixture-valid',200), ('fixture-invalid',404)]:
             case = subject.Case("snapshot_failure", (), 0.05, 1)
             processes = []
             kill_tree = subject._kill_process_tree
+            retire = subject.WindowsCaseProcess.retire
 
             def kill_and_observe(process):
                 processes.append(process)
                 kill_tree(process)
 
+            def retire_and_observe(owner, **kwargs):
+                processes.append(owner.process)
+                return retire(owner, **kwargs)
+
             with (
                 mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", "import time;time.sleep(30)"]),
                 mock.patch.object(subject, "_capture_timeout_snapshot", side_effect=RuntimeError("synthetic observation failure")),
                 mock.patch.object(subject, "_kill_process_tree", side_effect=kill_and_observe),
+                mock.patch.object(subject.WindowsCaseProcess, "retire", autospec=True, side_effect=retire_and_observe),
             ):
                 result, failed = subject.run_case("fixture", case, output, "case")
             self.assertTrue(failed)
@@ -686,6 +692,7 @@ for model, expected in [('fixture-valid',200), ('fixture-invalid',404)]:
         with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
             events = []
             kill_tree = subject._kill_process_tree
+            retire = subject.WindowsCaseProcess.retire
 
             def snapshot(pid, path, _log, _elapsed):
                 events.append(("snapshot", pid))
@@ -696,10 +703,16 @@ for model, expected in [('fixture-valid',200), ('fixture-invalid',404)]:
                 events.append(("kill", process.pid))
                 kill_tree(process)
 
+            def retire_and_observe(owner, **kwargs):
+                self.assertIsNone(owner.process.poll())
+                events.append(("kill", owner.process.pid))
+                return retire(owner, **kwargs)
+
             with (
                 mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", "import time;time.sleep(30)"]),
                 mock.patch.object(subject, "_capture_timeout_snapshot", side_effect=snapshot),
                 mock.patch.object(subject, "_kill_process_tree", side_effect=kill_and_observe),
+                mock.patch.object(subject.WindowsCaseProcess, "retire", autospec=True, side_effect=retire_and_observe),
             ):
                 result, failed = subject.run_case("fixture", subject.Case("ordering", (), 0.05, 1), Path(directory), "case")
             self.assertTrue(failed)

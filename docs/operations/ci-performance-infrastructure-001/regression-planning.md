@@ -4,11 +4,57 @@ status: Current
 document-kind: evidence
 scope: Source-bound case-preservation and local infrastructure controls for the post-976 CI consolidation; no complete candidate runtime admission
 canonical-for: [ci-infrastructure-001-regression-evidence]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-14
 related-documents: [../ci-execution-and-performance.md, ../github-development-and-release.md, README.md, performance-report.md]
 ---
 
 # Regression planning and bounded recovery increment
+
+## Windows timeout retirement correction — 14 December 2026
+
+Run `49194724148`, Windows shard48 attempts1 and2, tested source `5aa04dbb4a7bd264e339e872426dd802ca88afaf`.
+Both original logs record `test_megaflora_performance_app` continuing into its
+unchanged 1,200-second watchdog, followed by WinError32 while deleting isolated
+`logs/godot.log`. Only six of32 assigned cases reached the aggregate receipt;
+cleanup raised before the timeout case was appended. Original artifacts
+[16713342065](https://github.com/techrote/cybersand/actions/runs/49194724148/artifacts/16713342065)
+and [16715380043](https://github.com/techrote/cybersand/actions/runs/49194724148/artifacts/16715380043)
+remain failed evidence. The logs do not prove the locking PID.
+
+The local correction starts at recoverable `72ad103e92ac70b96e24a43b6bdd2447efdc4ff7`
+on `codex/admit-1009`. It changes runner ownership/receipt handling and focused
+controls only; product, native, engine/Rapier pins and all original case inputs
+remain unchanged. The [canonical live-tree contract](../ci-execution-and-performance.md#windows-timeout-receipts-and-live-tree-retirement--14-december-2026)
+owns the new failure and cleanup behavior. Both platform input inventories now
+include the small process adapter and reused campaign Job implementation.
+Request revision8 renews only `current-main-admission` controls against unchanged
+reference `bd060b2c8da15a69c1f00b68fdb26e88c92591c5`; it requests no full campaign.
+
+Local Windows/Python3.13 qualification runs
+`python -X utf8 tools/ci/test_godot_case_retirement.py -v`: eight controls pass,
+including three actual disposable Windows process cases. A real descendant
+holds a file without delete sharing; the original two-second control watchdog
+remains a timeout, current live handles signal before profile removal, an
+unrelated process survives and the following case executes. Successful-parent
+escape, assignment refusal, cleanup exception, missing-child race, replaced
+directory identity, redirected paths and unsafe-retirement stop behavior remain explicit controls.
+No Godot, graphical or native runtime executes in this qualification.
+
+Before/after source inspection preserves every command, flag, watchdog, display
+requirement, shard assignment and estimate: Linux2,107 cases in67 shards,
+SHA-256 `9a0a127018f593398f37acda12a219f3106831f718f02b676cadf8ba88a1ec85`;
+Windows2,071 cases in66 shards,
+SHA-256 `10140d6f322fa825570c594d349418a8e1c418389994ef929df404f83d425d3e`.
+These contract fingerprints establish source preservation, not runtime passes.
+
+The existing122 sharding controls pass with one Linux-only skip; monitor8,
+scheduling10 and custody21 controls pass. The existing36 Windows harness controls
+pass with child-local `GIT_CONFIG_COUNT=0`: earlier attempts failed six Git-init
+fixtures because Windows environment restoration dropped an injected empty
+`GIT_CONFIG_VALUE_0`. Those setup failures were investigated, not changed to
+passes or repaired in product code. Full hosted exact-source validation and the
+separate Megaflora application investigation remain open. No push or dispatch
+accompanies this local preparation.
 
 **13 December 2026; experimental, Draft/HOLD.** This specialist increment starts
 at admitted main `521cf16d94e16e49811fd4707556b96fcc642c36`. The implementation

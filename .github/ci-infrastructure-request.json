@@ -1,9 +1,9 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 7,
-  "purpose": "Reconcile and renew the bounded current-main infrastructure admission controls",
+  "revision": 8,
+  "purpose": "Renew bounded current-main admission controls after Windows case retirement repair",
   "full_regression_qualification": false,
-  "reason": "Preserve every current-main regression contract and the admitted evaluator lifecycle predicates. Prior matched transfer and original-size transport receipts remain bound to their original sources; no full campaign is requested by this experiment.",
+  "reason": "Preserve every current-main command, deadline and predicate while renewing contract and evaluator controls for owned Windows child retirement and timeout receipt preservation. Original Megaflora timeouts and profile-lock failures remain failed evidence; this bounded experiment requests no full regression campaign or acceptance bypass.",
   "experiment": "current-main-admission",
   "reference_source": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5"
 }
