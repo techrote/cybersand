@@ -1,0 +1,42 @@
+name: Wave Hybrid 006 exact-source compatibility focus
+
+on:
+  push:
+    branches: [qualification/wave-hybrid-1017-compatibility-006]
+    paths:
+      - '.github/workflows/wave-hybrid-006-compatibility-focus.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  focused-compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact implementation candidate and full history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8d0b4cc259f8e1cc98bfc3c800f31327e5b2c9ef
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Execute original 010A and existing successor controls without source changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "8d0b4cc259f8e1cc98bfc3c800f31327e5b2c9ef"
+          mkdir -p build/wave-hybrid-006-compatibility
+          git rev-parse HEAD HEAD^{tree} > build/wave-hybrid-006-compatibility/source.txt
+          python3 -m unittest discover -s tools/material_catalogue -p test_native_warning_source_010a.py -v 2>&1 | tee build/wave-hybrid-006-compatibility/010a.log
+          python3 -m unittest discover -s tools/material_catalogue -p test_botanical_optimizations.py -v 2>&1 | tee build/wave-hybrid-006-compatibility/optimizations.log
+          python3 -m unittest discover -s tools/material_catalogue -p test_botanical_successor.py -v 2>&1 | tee build/wave-hybrid-006-compatibility/successor.log
+          git diff --exit-code
+      - name: Retain original test output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-hybrid-006-compatibility-focus-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/wave-hybrid-006-compatibility/
+          if-no-files-found: error
+          retention-days: 90
