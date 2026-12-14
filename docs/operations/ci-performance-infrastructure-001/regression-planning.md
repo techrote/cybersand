@@ -10,6 +10,51 @@ related-documents: [../ci-execution-and-performance.md, ../github-development-an
 
 # Regression planning and bounded recovery increment
 
+## Complete-history job pagination correction — 14 December 2026
+
+Recoverable parent `f0b3a7e45ee79617321823670672bbab05fc0487`, branch
+`codex/admit-1009`, clean before this local increment. Coverage for run
+`49208950901` attempts 2 and 3 failed during custody inventory with HTTP 502;
+[job 151496717926](https://github.com/techrote/cybersand/actions/runs/49208950901/job/151496717926)
+records the attempt 3 refusal before coverage reduction. These original failures
+remain retained. The production selector requests complete-history
+`/actions/runs/49208950901/jobs?filter=all`, rather than an attempt-only subset.
+
+Read-only API inspection on Windows/Python3.13 collects all 436 job records in 15
+30-row pages with exact total and unique IDs; the attempt 3 endpoint separately
+reports 147 records. Smaller pages do not prove producer success. The inventory
+also exposes five queued, unassigned attempt 3 shard 48 records:
+151484323659, 151484324079, 151484324097, 151484324125 and 151484324227. Each retains
+16 steps but lacks a completed clock, conclusion and assigned runner. Actual
+job 151484324140 completed with failure on runner 1000220530. Calling the unchanged
+latest-job selector after the production client collects all 436 unique IDs
+still refuses incomplete_qualification: Missing or ambiguous job. This
+increment grants no alias filtering or custody relaxation.
+
+Only job page size and its derived page-count bound change: 30 jobs per page,
+100 pages, preserving the original fewer-than-3,000-row limit. Artifact pages
+remain 100 rows, 30 pages. The shared HTTP deadline, transient retries, source,
+attempt and artifact identities, complete matrix and all application commands,
+watchdogs and predicates remain unchanged. No native, Godot, Rapier, workflow
+routing, product behavior or user controls change. Canonical acquisition
+semantics live in the [execution contract](../ci-execution-and-performance.md#bounded-complete-history-job-pagination--14-december-2026);
+architecture/ADRs, roadmap and runtime pins require no semantic revision.
+
+Local `python -X utf8 tools/ci/test_godot_attempt_custody.py -v` passes 27 controls.
+Six additions cover complete 436-row job history, exact-page termination,
+unchanged artifact paging and collection bounds, missing/changing/duplicate
+pages, later-page transport refusal and five unassigned same-attempt records
+alongside a real execution. No partial inventory or old success can become
+custody success. Request revision 9 renews only `current-main-admission` controls
+against unchanged reference `bd060b2c8da15a69c1f00b68fdb26e88c92591c5`.
+Adjacent download 24, HTTP/retry 51, coverage-contract 8 and recovery-plan 12 controls
+pass. Documentation, historical M11, pointer-aware repository and provider-policy
+checks pass; 20 required runtime LFS pointers stay unhydrated. Frozen retrieval
+remains 20/33 rank 1 and 31/33 rank 5; additive challenges are 129/172 rank 1 and 166/172
+rank 5, with the new pagination question rank 1. These are local source/API checks.
+Hosted resulting-source coverage and qualification remain required. This local
+checkpoint launches no application, full campaign, push or dispatch.
+
 ## Windows timeout retirement correction — 14 December 2026
 
 Run `49194724148`, Windows shard48 attempts1 and2, tested source `5aa04dbb4a7bd264e339e872426dd802ca88afaf`.

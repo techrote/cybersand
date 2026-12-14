@@ -35,6 +35,71 @@ def workflow_steps():
             yield job[1], step[1], body
 
 
+class InventoryPaginationTests(unittest.TestCase):
+    def client(self, kind, count):
+        rows = [{"id": index + 1} for index in range(count)]
+        client = mock.Mock()
+
+        def read(path):
+            query = "filter=all&" if kind == "jobs" else ""
+            size = 30 if kind == "jobs" else 100
+            match = re.fullmatch(fr"/repos/owner/repo/actions/runs/{RUN_ID}/{kind}"
+                                 fr"\?{query}per_page={size}&page=([1-9][0-9]*)", path)
+            self.assertIsNotNone(match, path)
+            start = (int(match[1]) - 1) * size
+            return {kind: rows[start:start + size], "total_count": count}
+
+        client.json.side_effect = read
+        return client, rows
+
+    def test_job_pages_preserve_complete_history_beyond_first_thirty(self):
+        client, rows = self.client("jobs", 436)
+        self.assertEqual(custody.inventory(client, "owner/repo", RUN_ID, "jobs"), rows)
+        self.assertEqual(client.json.call_count, 15)
+        self.assertTrue(client.json.call_args.args[0].endswith("per_page=30&page=15"))
+
+    def test_exact_full_page_requires_terminal_page_and_artifact_size_stays_original(self):
+        for kind, count in (("jobs", 30), ("artifacts", 100)):
+            with self.subTest(kind=kind):
+                client, rows = self.client(kind, count)
+                self.assertEqual(custody.inventory(client, "owner/repo", RUN_ID, kind), rows)
+                self.assertEqual(client.json.call_count, 2)
+
+    def test_original_collection_bound_is_preserved_for_both_kinds(self):
+        for kind, maximum_pages in (("jobs", 100), ("artifacts", 30)):
+            with self.subTest(kind=kind):
+                client, rows = self.client(kind, 2999)
+                self.assertEqual(custody.inventory(client, "owner/repo", RUN_ID, kind), rows)
+                client, _ = self.client(kind, 3000)
+                with self.assertRaisesRegex(ValueError, "exceeds collection bound"):
+                    custody.inventory(client, "owner/repo", RUN_ID, kind)
+                self.assertEqual(client.json.call_count, maximum_pages)
+
+    def test_later_page_loss_changed_total_and_duplicate_ids_are_refused(self):
+        for mutation in ("missing", "total", "duplicate"):
+            with self.subTest(mutation=mutation):
+                client, rows = self.client("jobs", 31)
+                if mutation == "missing":
+                    client.json.side_effect = [{"jobs": rows[:30], "total_count": 31},
+                                               {"jobs": [], "total_count": 31}]
+                elif mutation == "total":
+                    client.json.side_effect = [{"jobs": rows[:30], "total_count": 31},
+                                               {"jobs": rows[30:], "total_count": 32}]
+                else:
+                    rows[-1] = rows[0].copy()
+                with self.assertRaisesRegex(ValueError, "Incomplete or changing|Duplicate jobs IDs"):
+                    custody.inventory(client, "owner/repo", RUN_ID, "jobs")
+
+    def test_later_page_transport_failure_is_not_partial_success_or_page_fallback(self):
+        client, rows = self.client("jobs", 31)
+        error = urllib.error.HTTPError("https://api.github.com/fixture", 502, "fixture", {}, None)
+        client.json.side_effect = [{"jobs": rows[:30], "total_count": 31}, error]
+        with self.assertRaises(urllib.error.HTTPError):
+            custody.inventory(client, "owner/repo", RUN_ID, "jobs")
+        self.assertEqual(client.json.call_count, 2)
+        self.assertTrue(client.json.call_args.args[0].endswith("per_page=30&page=2"))
+
+
 class ArtifactAttemptTests(unittest.TestCase):
     def setUp(self):
         self.jobs = []
@@ -90,6 +155,16 @@ class ArtifactAttemptTests(unittest.TestCase):
         self.add("linux regression shard 1", "linux-godot-shard-1", 3, 49, conclusion="failure", artifact=False)
         with self.assertRaisesRegex(ValueError, "not successful"):
             self.select(attempt=3)
+
+    def test_unassigned_same_attempt_aliases_do_not_override_real_execution(self):
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        for _ in range(5):
+            alias = self.add("linux regression shard 1", "linux-godot-shard-1", 2, 0, artifact=False)
+            alias.update(status="queued", conclusion=None, runner_name=None, runner_id=None,
+                         started_at="2026-12-02T00:00:00Z", completed_at=None)
+        with self.assertRaisesRegex(custody.CustodyError, "Missing or ambiguous job") as refusal:
+            self.select(attempt=2)
+        self.assertEqual(refusal.exception.failure_class, "incomplete_qualification")
 
     def test_missing_latest_artifact_never_falls_back(self):
         self.retained()

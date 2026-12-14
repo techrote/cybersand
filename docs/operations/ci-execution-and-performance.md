@@ -105,6 +105,25 @@ case, runtime or provenance checks remain investigation blockers. This planner
 is advisory: authenticated custody and the original full platform reducers
 remain required, and previous failed executions retain their original status.
 
+### Bounded complete-history job pagination — 14 December 2026
+
+[`godot_attempt_custody.inventory`](../../tools/ci/godot_attempt_custody.py)
+reads the run's complete job history with `filter=all`, using 30 jobs per API
+page after repeated 100-job requests returned HTTP 502. Artifact inventory keeps
+its existing 100-row pages. Both inventories retain the original fewer-than-3,000
+row bound, exact final total and unique-ID checks. Every page and transient
+retry shares the same HTTP client's absolute deadline; no collection allowance
+or original execution watchdog restarts.
+
+Smaller pages change acquisition only. Queued/unassigned same-attempt records
+are not silently discarded as aliases: multiple records for one required job
+in the same attempt remain an ambiguous custody refusal. A failed newer
+execution cannot be replaced by an older success. Source/run/attempt clocks,
+complete source-derived shard coverage, immutable artifact identity and all
+platform qualification predicates remain required. The
+[dated recovery record](ci-performance-infrastructure-001/regression-planning.md#complete-history-job-pagination-correction--14-december-2026)
+separates successful API collection from final admission.
+
 ### Exact runtime acquisition in large campaigns
 
 Required Godot shard and Art-smoke consumers use
