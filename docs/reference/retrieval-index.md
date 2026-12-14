@@ -384,6 +384,12 @@ fence, failure atomicity and legacy readers, use its
 [Flatten and storage section](../architecture/shared-workbench-authoring-data.md#flatten-and-storage-compatibility).
 The [qualification runbook](../operations/gen008-flatten-qualification.md) covers
 actual platform evidence and the manual Save/exit/reopen workflow.
+For #1014's 8,388,608-cell persistence admission, 16 MiB plane, full-precision
+JSON and standalone-versus-integrated runtime boundary, retrieve the
+[container section](../architecture/shared-workbench-authoring-data.md#standalone-material-baseline-v1-container)
+and its [scoped qualification requirements](../operations/gen008-flatten-qualification.md#material-baseline-capacity-prerequisite-1014).
+The additive capacity question is in the existing
+[Workbench question set](retrieval-questions-workbench-host-claims.json).
 
 For GEN-007 preview/install, global coordinates, material receipts, authored-start
 save/reopen and capacity limits, retrieve the

@@ -33,12 +33,12 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
-        "run_id": 49037959067,
-        "artifact_id": 16644259581,
-        "zip_sha256": "95fb3ce11eb1f28c9326d8d7a53c85e29a01233fe984f4f3aabe2e50c5c9a0c4",
-        "artifact_name": "baseline010-runtime-linux-49037959067-1",
-        "manifest_member": "native/native-candidate.json"
+        "source": "6fd29e6ac246f1cf40a29c061e7c9a2621782014",
+        "run_id": 49195259112,
+        "artifact_id": 16709928452,
+        "zip_sha256": "e1c900ec80337a7c64715194da9299c29bd84baef8478d0c7eb87751dae9164d",
+        "artifact_name": "cumulative-runtime-native-linux-49195259112-1",
+        "manifest_member": "native-candidate.json"
       }
     },
     "windows": {
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
-        "run_id": 49037959067,
-        "artifact_id": 16645495940,
-        "zip_sha256": "edd88cfad29dcd5af634808fcb137cbc422a10f2b18340e866046d26309e8d2e",
-        "artifact_name": "baseline010-runtime-windows-49037959067-1",
-        "manifest_member": "native/native-candidate.json"
+        "source": "6fd29e6ac246f1cf40a29c061e7c9a2621782014",
+        "run_id": 49195259112,
+        "artifact_id": 16710034286,
+        "zip_sha256": "6d5883f8a27c7f6bcd40645a922fa01024a6f9b4fcdfd0de3b4884effad089be",
+        "artifact_name": "cumulative-runtime-native-windows-49195259112-1",
+        "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Admission013 genuine native producer selection: source 5f588bd3814366ba01bdc3ed602711acd4841ceb, original run 49037959067, attempt 1. Read-only hosted inspection 49041874468 authenticated both original provider archives, every runtime member, executable formats, 239 native custody entries, 299 compiled/build inputs and 52 definition inputs against combined source a9edbee99d3619c029d5c2604d055d0e9b1490bb. Prior S3 selection and failed historical outcomes remain retained; backend selections and bytes are unchanged. This selection alone is not application qualification, runtime publication, owner physical re-evaluation or mainline admission. The unchanged complete registries and all resulting-source gates remain mandatory.",
+  "scope": "Runtime-delivery preflight: explicit producer run/attempt; complete native input custody required.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,

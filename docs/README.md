@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-14
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -360,6 +360,9 @@ defines the common desktop/agent/remote foundation and the GEN-008 candidate
 material-only Flatten contract: two bytes per cell, unchanged live World, explicit
 Save. The [qualification and Owner workflow](operations/gen008-flatten-qualification.md)
 keeps implementation evidence and human acceptance separate. Keep #548 Draft/HOLD.
+The isolated [#1014 persistence prerequisite](operations/gen008-flatten-qualification.md#material-baseline-capacity-prerequisite-1014)
+aligns material saves with already admitted 8M-cell canvases and precise metadata;
+integrated evidence and pending standalone admission remain separately identified.
 
 Large original Workbench starts: the Draft/HOLD
 [host-claim projection contract](architecture/shared-workbench-authoring-data.md#large-workbench-starts-and-host-claim-projection)

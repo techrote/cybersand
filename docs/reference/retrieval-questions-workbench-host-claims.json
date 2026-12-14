@@ -1,7 +1,7 @@
 {
   "version": 1,
   "frozen_date": "2026-11-20",
-  "purpose": "One additive Workbench host-claim capacity question; separate from the unchanged frozen32 evaluation and its metrics.",
+  "purpose": "Additive Workbench host-claim and material-baseline capacity questions; separate from the unchanged frozen32 evaluation and its metrics. The persistence question was added on 2026-12-14.",
   "questions": [
     {
       "id": "WORKBENCH-HOST-CLAIMS-001",
@@ -24,6 +24,28 @@
         "../godot/scripts/microscenario_host.gd::host_definition_claim",
         "../godot/scripts/liquid_host_evidence.gd::_claims",
         "../godot/tests/test_workbench_host_claim_capacity.gd"
+      ]
+    },
+    {
+      "id": "WORKBENCH-MATERIAL-CAPACITY-1014",
+      "query": "Can material baseline saves reopen an 8192 by 1024 or 4096 by 2048 Workbench canvas, what are the file and JSON precision limits, and does PixelFlyers integrated evidence qualify standalone PR 1014?",
+      "canonical": [
+        "architecture/shared-workbench-authoring-data.md",
+        "operations/gen008-flatten-qualification.md"
+      ],
+      "facts": [
+        "The #1014 source admits sides 512 to 8192 in multiples of 64 with at most 8,388,608 cells; both listed shapes contain 16,777,216 material bytes. An oversized caller budget cannot admit 8192 by 2048.",
+        "The unchanged v1 LE16 container admits a 16 MiB plane and 1 MiB UTF-8 manifest, at most 17 MiB plus the 52-byte header. Admission and writing both use full-precision JSON.",
+        "The three codec files are byte-identical in frozen #1013 application ae8e0fe99842be0162051645bd6e3809d9cc5853, whose Linux and Windows 277-check Workbench processes reopen both principal planes exactly. This is integrated evidence, not standalone #1014 qualification.",
+        "Standalone source-matched runtime publication, applicable exact-head gates and independent admission remain open; inherited runtime manifests bind the older codec header. Draft/HOLD remains separate from owner Ready and merge actions.",
+        "World capacity, material identities, atomic replacement and authored-start versus physical-checkpoint semantics are unchanged. Aircraft acceptance is not a prerequisite of the persistence fix."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_material_baseline.gd::validate_document",
+        "../godot/scripts/workbench_material_baseline.gd::write_named",
+        "../godot/scripts/workbench_canvas_limits.gd",
+        "../native/include/cybersand/material_baseline.hpp::byte_count",
+        "../native/tests/test_material_baseline.cpp"
       ]
     }
   ]

@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-14
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -600,6 +600,15 @@ state unchanged. Explicit Save/Load uses standalone material-baseline v1 with
 legacy Setup-v2/generated-start-v1 compatibility. The [qualification runbook](../operations/gen008-flatten-qualification.md)
 links source-matched execution and Owner acceptance; no merge is authorized.
 The 11 November revised issue supersedes the former reset/respawn/rollback proposal.
+
+**14 December 2026 persistence prerequisite, #1014 / Draft/HOLD:** the
+[material-baseline codec](../architecture/shared-workbench-authoring-data.md#standalone-material-baseline-v1-container)
+now admits existing 8,388,608-cell Workbench canvases (512–8192 per axis in
+multiples of 64), a 16 MiB material plane and full-precision JSON within the
+unchanged 1 MiB metadata bound. This source correction raises no World capacity
+or container version. Integrated #1013 witnesses cover both principal shapes;
+[standalone qualification](../operations/gen008-flatten-qualification.md#material-baseline-capacity-prerequisite-1014),
+source-matched runtime publication and exact-head admission remain open.
 
 ## Architectural Generator Phase A/B + owner-refined v2 — 2026-11-15
 
