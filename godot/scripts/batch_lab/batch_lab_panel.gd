@@ -1027,14 +1027,17 @@ func _open_file(action: String) -> void:
 
 func _file_selected(path: String) -> void:
 	match _current_file_action:
-		"save": _outcome(controller.save_session(path))
+		"save":
+			if _outcome(controller.save_session(path)):
+				preload("res://scripts/export_path_actions.gd").show_for(preview_text,path)
 		"open":
 			if _outcome(controller.load_session(path)):
 				_grid_replaced()
 				for index: int in controller.tiles.size(): _tile_changed(index)
 		"export":
 			var destination := path.path_join("batch-lab-" + str(Time.get_unix_time_from_system()).replace(".", "-"))
-			_outcome(export_grid(destination))
+			if _outcome(export_grid(destination)):
+				preload("res://scripts/export_path_actions.gd").show_for(preview_text,destination,true)
 
 
 func export_grid(destination: String) -> Dictionary:

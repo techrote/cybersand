@@ -57,8 +57,8 @@ static func _part(value: Dictionary, name: String, material: int, rectangles: Ar
 static func _recut(value: Dictionary) -> void:
 	value.gravity = 24.0
 	value["initial_zoom"] = 4
-	value.instructions = "Slow-fall recutting: Impulse selected once (clockwise 60 preset); Cut selected; Release compact. Resume to clear the support, pause, inspect the middle neck, then Cut compact cell. Let children separate, pause and cut a remaining neck again."
-	value.domain = "Explicit slow-fall scene (gravity 24). Ambient RedBrick only; two free slots and clear two-cell surroundings are required for each compact cut. No automatic cuts or retirement."
+	value.instructions = "Cut selected; Release compact. Resume, then pause while the fragment is falling or resting on the floor. Inspect its middle neck and choose Cut compact cell. Resume, pause and cut a remaining neck again. Optional clockwise impulse makes a rotating moving example."
+	value.domain = "Explicit slow-fall scene (gravity 24). Ambient RedBrick; two free slots per cut. Children keep the exact source frame and occupied subset. Verified World terrain and owned-body contact are allowed; surviving bodies are woken. Foreign contact partners remain refused."
 	var rectangles: Array[Rect2i] = []
 	for block: int in range(8):
 		rectangles.append(Rect2i(80+block*4,40,3,3))
@@ -159,19 +159,20 @@ static func _flooded(value: Dictionary) -> void:
 
 static func _acid(value: Dictionary) -> void:
 	value.environment = "acid"
-	value.hold_sources = true
-	value.instructions = "Add marked Acid charges and resume. Corrosion severs three independently held sources into continuing fragments. Refill a clear inlet to expose the surviving material again."
-	value.domain = "Existing native Acid interaction with Wood, RedBrick and SteelPlate. Stateful or transformed debris is retained when transfer eligibility refuses."
+	value.instructions = "Resume to settle the counterweighted structures on their real left foundations. Add marked Acid charges and resume: corrosion severs the narrow cantilever neck and the unsupported end falls. Refill a clear inlet to expose surviving material again."
+	value.domain = "Native Acid acts on Wood, RedBrick and SteelPlate under ordinary gravity 156. Every structure is physically supported; no source is suspended or held. Stateful or transformed debris stays with its native owner when transfer eligibility refuses."
 	for bay: int in range(3):
 		var x: int = 89 + bay * 144
 		var material: int = [7,43,62][bay]
-		_part(value,["Timber coupon","Masonry coupon","Steel coupon"][bay],material,
-			[Rect2i(x,165,7,7),Rect2i(x+8,165,7,7),Rect2i(x+7,168,1,1)])
-		# A chamber immediately above the one-cell bridge directs actual Acid
-		# contact without synthetic material erasure or a new corrosion law.
-		_terrain(value,Rect2i(x-10,163,19,1))
-		_terrain(value,Rect2i(x-10,164,2,60))
-		value.reagent.append({"position":Vector2i(x+7,167),"material":12,
+		# The 108-cell left counterweight puts the intact COM above the nine-
+		# cell-wide foundation. The 49-cell right arm has no underlying support.
+		# One cell of air admits ordinary discovery before the load settles.
+		_part(value,["Timber cantilever","Masonry cantilever","Steel cantilever"][bay],material,
+			[Rect2i(x,160,9,12),Rect2i(x+12,165,7,7),Rect2i(x+9,168,3,1)])
+		_terrain(value,Rect2i(x,173,9,51))
+		_terrain(value,Rect2i(x-10,158,21,1))
+		_terrain(value,Rect2i(x-10,159,2,65))
+		value.reagent.append({"position":Vector2i(x+10,167),"material":12,
 			"state_a":255,"state_b":0,"temperature":200})
 
 

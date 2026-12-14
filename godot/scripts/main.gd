@@ -2087,6 +2087,7 @@ func toggle_gameplay_recording() -> void:
 	# recorder never reaches back into mutable World storage.
 	simulation_worker.request_render_full_refresh()
 	print("REC-001 recording started: ", gameplay_recorder.session_path())
+	preload("res://scripts/export_path_actions.gd").show_for(recording_button,gameplay_recorder.session_path(),true)
 	_refresh_recording_button()
 
 

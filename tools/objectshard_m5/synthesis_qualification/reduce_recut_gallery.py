@@ -11,7 +11,7 @@ from reduce_compact_ui import census
 from reduce_scene_gallery import SCENES
 
 MARKER = "M5_RENAISSANCE_RECUT_GALLERY_RESULT "
-CAPTURES = ["authored-beam", "released-compact", "clearance-refusal", "first-generation", "second-generation", "capacity-refusal"]
+CAPTURES = ["authored-beam", "released-compact", "identity-refusal", "first-generation", "second-generation", "capacity-refusal"]
 
 
 def state(row, atoms):
@@ -59,7 +59,7 @@ def generation(record, prior, source_atoms, total_before, total_after):
                 "Recut attempt changes unaffected owners or time")
         if index + 1 < len(record["attempts"]):
             require(receipt["accepted"] is False and receipt["reason"] in
-                    {"micro_split_actual_contact_free_source_required", "DestinationUnavailable", "micro_split_contact"}
+                    {"micro_split_foreign_contact_partner", "DestinationUnavailable", "micro_split_contact"}
                     and before == after, "Clearance refusal lost material or was hidden")
         else:
             state(after, total_after)
@@ -116,10 +116,11 @@ def reduce_report(report):
             and r["after_full_cut"]["tick"] == r["after_transfer"]["tick"] == r["after_impulse"]["tick"]
             and [len(row["inventory"]) for row in r["after_transfer"]["compacts"] if row["active"]] == [39],
             "Ordinary initial full cut/compact release changed time or material partition")
-    refusal = r["initial_clearance_refusal"]
+    refusal = r["initial_identity_refusal"]
     require(refusal["before"] == refusal["after"] == r["after_transfer"] and refusal["receipt"]["accepted"] is False
-            and refusal["receipt"]["reason"] in {"DestinationUnavailable", "micro_split_actual_contact_free_source_required", "micro_split_contact"},
-            "Initial protected-source clearance refusal is omitted or mutates custody")
+            and refusal["receipt"]["reason"] == "micro_split_stale_selection"
+            and refusal["fault"] == "stale selected atom incarnation",
+            "Initial exact atom identity refusal is omitted or mutates custody")
     first = generation(r["first_recut"], r["after_transfer"], 39, 78, 77)
     require(sorted(len(row["inventory"]) for row in first["compacts"] if row["active"]) == [19, 19], "First compact generation differs")
     second = generation(r["second_recut"], first, 19, 77, 76)

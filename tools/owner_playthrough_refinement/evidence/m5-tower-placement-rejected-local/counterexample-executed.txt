@@ -1,0 +1,51 @@
+#define main original_coordinator_main
+#include "/workspace/scratch/2a7f4a05103d/m5/native/tests/test_object_shard_coordinator.cpp"
+#undef main
+void placement_search_fixture() {
+    using namespace cybersand;using namespace cybersand::object_shard;
+    using namespace m5_debris::world_v2;
+    World world;const RectI64 region{0,0,128,96};
+    world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+    world.set_simulation_region(region);world.configure_transient_obstacles(region,true);(void)world.tick();
+    Coordinator c(world,small_config());const Payload brick{Material::RedBrick,0,0,200};
+    for(int y=22;y<29;++y)for(int x=34;x<41;++x)CHECK(c.edit(x,y,brick).outcome==Outcome::Accepted);
+    const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+    if(prepared.outcome!=Outcome::Accepted||!activate(c,prepared.shard))return;
+    const auto origin=next_poses(c).front();
+    for(int step=1;step<=3;++step) {
+        auto staged=next_poses(c);const auto part=step/3.;
+        staged[0].x=origin.x+(33.43643188476562-origin.x)*part;
+        staged[0].y=origin.y+(21.2295379638672-origin.y)*part;
+        staged[0].rotation=.4430401623249054*part;
+        staged[0].vx=3.2692062854766846;staged[0].vy=145.7573699951172;
+        staged[0].angular_velocity=.4513121247291565;staged[0].sleeping=false;
+        CHECK(c.accept_motion(staged).outcome==Outcome::Accepted);
+    }
+    CHECK(c.edit(32,33,{Material::Wall,0,0,200}).outcome==Outcome::Accepted);
+    const std::array<m5_debris::Pos,7> cells{{{30,29},{29,29},{32,30},{31,30},{30,30},{32,31},{32,32}}};
+    Lane lane(world,994,128,96,cells.size(),Contact::finite);
+    for(const auto p:cells){CHECK(c.edit(p.x,p.y,brick).outcome==Outcome::Accepted);CHECK(lane.admit(p,{})==m5_debris::Admission::accepted);}
+    std::array<MotionClaim,7> raw{};CHECK(lane.copy_motion_claims(raw)==cells.size());
+    std::vector<ProtectedMotionClaim> claims;
+    for(const auto& p:raw)claims.push_back({p.position.x,p.position.y,brick,p.serial,p.velocity.x,p.velocity.y,p.residual.velocity,p.witness,true});
+    std::sort(claims.begin(),claims.end(),[](const auto& a,const auto& b){return std::pair{a.y,a.x}<std::pair{b.y,b.x};});
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    const auto census=world.quantity_ledger().material_cells;const auto tick=world.completed_tick_index();
+    auto moved=next_poses(c);moved[0].x=33.46131896972656;moved[0].y=21.8345489501953;
+    moved[0].rotation=.4449206292629242;moved[0].vx=3.2678449153900146;
+    moved[0].vy=146.34642028808594;moved[0].angular_velocity=.4494394361972809;
+    const auto result=c.accept_motion(moved);
+    std::printf("SEARCH RESULT %d predicate=%s cell=%lld,%lld plans=%u probes=%u\n",int(result.outcome),c.motion_diagnostic().predicate,(long long)c.motion_diagnostic().source_x,(long long)c.motion_diagnostic().source_y,c.motion_diagnostic().planned_relocations,c.motion_diagnostic().relocation_probes);
+    CHECK(result.outcome==Outcome::Accepted);
+    if(result.outcome==Outcome::Accepted) {
+      for(const auto& move:c.protected_motion_relocations())std::printf("move%llu %lld,%lld -> %lld,%lld fraction%.9g\n",(unsigned long long)move.claim.serial,(long long)move.claim.x,(long long)move.claim.y,(long long)move.to_x,(long long)move.to_y,move.contact_fraction);
+      for(const auto& response:c.protected_motion_responses())CHECK(response.energy_after<=response.energy_before+response.backend_rounding_energy_bound+response.numerical_energy_bound);
+      CHECK(lane.accept_owner_relocations(c.protected_motion_relocations()));
+      CHECK(lane.active()==cells.size());
+      auto acknowledged=next_poses(c);const auto serial=acknowledged[0].pose_serial;
+      acknowledged[0]=c.protected_motion_responses().front().after;acknowledged[0].pose_serial=serial;
+      CHECK(c.acknowledge_protected_motion_response(acknowledged).outcome==Outcome::Accepted);
+    }
+    CHECK(world.quantity_ledger().material_cells==census);CHECK(world.completed_tick_index()==tick);
+}
+int main(){placement_search_fixture();std::printf("Placement search fixture %llu checks, %llu failures\n",(unsigned long long)checks,(unsigned long long)failures);return failures?1:0;}

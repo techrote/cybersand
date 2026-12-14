@@ -308,6 +308,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Reciprocal assembly…",open_reciprocal)
 	_button(row,"Materials Lab…",open_materials_lab)
 	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
+	_button(row,"Destruction Workshop (Experimental)…",func() -> void: workspace_layout.request_launcher_exit("destruction_workshop"))
 	_button(row,"Strata Theatre…",open_strata)
 	_button(row,"Water Lab…",water_lab.open)
 	_button(row,"Boating…",pixelboats.open)
@@ -1932,6 +1933,7 @@ func save_setup() -> bool:
 			GeneratedMaps.write_named(_name.text,applied,_generated_active)
 			if not _generated_active.is_empty() else Setup.write_named(_name.text,applied))
 		if not error.is_empty(): return refuse(error)
+	preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
 	if reciprocal_panel != null:
 		var evidence_error: String = reciprocal_panel.save_evidence(_name.text)
 		if not evidence_error.is_empty():

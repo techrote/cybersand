@@ -28,6 +28,7 @@ var water_density_value: float=0.02
 var last_damage: Dictionary={}
 var neutral_tank_fill: float=0.0
 var depth_integral: float=0.0
+var coupled_delta: float=0.0
 
 func configure(owner: Node2D,tuning: Dictionary,water_density: float=0.02) -> bool:
 	rig=owner
@@ -302,6 +303,7 @@ func _marine_advance(dt: float) -> void:
 	flood_settings.tank_fill=clampf(neutral_tank_fill+depth_integral+0.018*error-0.065*velocity.y,0.0,1.0)
 
 func advance(action: Dictionary,dt: float) -> void:
+	coupled_delta=dt
 	_marine_advance(dt)
 	var buttons:=Controller.normalized_buttons(action.get("boat",{}))
 	if bool(buttons.get("ballast",false)) and not bool(previous_buttons.get("ballast",false)):
@@ -391,7 +393,57 @@ func state() -> Dictionary:
 	result["assembly_inertia"]=assembly_inertia
 	result["gravity_multiplier"]=rig._boat_controller.gravity_multiplier
 	result["effective_weight"]=attached_mass*rig._gravity*rig._boat_controller.gravity_multiplier
+	result["flotation"]=_flotation_readback(attached_mass)
 	result.merge(equipment.observation(),true)
+	return result
+
+
+# Copied native observations of all currently attached parts. This is a
+# diagnostic, never a surface target, stabilizer or command to the World.
+func _flotation_readback(attached_mass: float) -> Dictionary:
+	var result := {"available":false,"reason":"Waiting for current native displacement samples.",
+		"coupled_delta":coupled_delta,"water_density":water_density_value,"fluid_gravity":rig._gravity,
+		"attached_parts":0,"observed_parts":0,"oldest_sample_age":0}
+	var area := 0.0
+	var displaced := 0.0
+	var center := Vector2.ZERO
+	var buoyancy := Vector2.ZERO
+	var resistance := Vector2.ZERO
+	for part: int in rig._parts.size():
+		if rig._detached.has(part): continue
+		result.attached_parts += 1
+		var age: int = rig._tick-int(rig._boat_hydro_steps.get(part,-1000))
+		result.oldest_sample_age = maxi(int(result.oldest_sample_age),age)
+		var reading: Dictionary = rig._boat_hydro_parts.get(part,{})
+		if age < 0 or age > 2 or reading.is_empty(): continue
+		result.observed_parts += 1
+		area += float(reading.get("area",0.0))
+		var wet: float = float(reading.get("wet_area",0.0))
+		displaced += wet
+		center += Vector2(reading.get("center_of_buoyancy",Vector2.ZERO))*wet
+		buoyancy += Vector2(reading.get("buoyancy_impulse",Vector2.ZERO))
+		resistance += Vector2(reading.get("resistance_impulse",Vector2.ZERO))
+	if result.observed_parts != result.attached_parts or coupled_delta <= 0.0 or area <= 0.0: return result
+	var weight: float = attached_mass*rig._gravity*rig._boat_controller.gravity_multiplier
+	var capacity: float = area*water_density_value*rig._gravity
+	var pose: Transform2D = equipment._pose(0)
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(rig._parts[0].get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var relative: Vector2 = velocity-Vector2(rig._hydro_observation.get("mean_flow",Vector2.ZERO))
+	var hull_length: float = float(rig._hydro_observation.get("hull_length",0.0))
+	var hull_depth: float = float(rig._hydro_observation.get("hull_depth",0.0))
+	var hull_wet_area: float = float(rig._hydro_observation.get("wet_area",0.0))
+	result.merge({"available":true,"reason":"","displaced_area":displaced,"full_displacement_area":area,
+		"displaced_mass":displaced*water_density_value,"full_displacement_mass":area*water_density_value,
+		"center_of_buoyancy":center/displaced if displaced>0.0 else pose.origin,
+		"buoyancy_force":buoyancy/coupled_delta,"resistance_force":resistance/coupled_delta,
+		"effective_weight":weight,"full_buoyancy_force":capacity,"full_buoyancy_reserve":capacity-weight,
+		"required_submerged_fraction":weight/capacity if capacity>0.0 else INF,
+		"supported_weight_fraction":-buoyancy.y/(coupled_delta*weight) if weight>0.0 else 0.0,
+		"hull_water_relative_velocity":relative,"overloaded":weight>capacity,
+		"hull_length":hull_length if hull_length>0.0 else null,"hull_depth":hull_depth if hull_depth>0.0 else null,
+		"hull_mean_draft":hull_wet_area/hull_length if hull_length>0.0 else null,
+		"draft_scope":"native hull wet area / full longitudinal span; mean immersed section depth, not maximum keel depth or authored-waterline offset",
+		"scope":"attached native hull and equipment; excludes contact, tether, legacy overlap and parcel forces"},true)
 	return result
 
 func export_state() -> Dictionary:

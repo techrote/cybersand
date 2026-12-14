@@ -215,6 +215,7 @@ func record_observation(note: String, output_directory: String = "user://rapier-
 	if file==null: return {"ok":false,"reason":"Cannot open report"}
 	file.store_string(JSON.stringify(report,"\t")+"\n"); file.flush()
 	var error: Error = file.get_error(); file.close()
+	if error==OK: preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 	return {"ok":error==OK,"path":path,"reason":error_string(error)}
 
 func _physics_process(delta: float) -> void:

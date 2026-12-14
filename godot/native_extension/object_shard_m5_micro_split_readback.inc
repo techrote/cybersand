@@ -28,6 +28,8 @@ Dictionary micro_split_status(const os::Coordinator& c,const ObjectShardM5State&
     result["completed_native_tick"]=number(c.microfragment_split_plan().completed_native_tick);
     result["native_stage"]=int(c.microfragment_split_plan().stage);
     result["scope"]="explicit one-cell compact severance into two exact connected children; existing four slots";
+    result["contact_policy"]="verified native full/compact cohort or unchanged World terrain; foreign partners refused; bounded survivors actually woken";
+    result["geometry_policy"]="exact source transform and local atom coordinates; monotone occupied subset";
     const auto stage=c.microfragment_split_plan().stage;
     result["material_committed"]=stage==os::MicrofragmentSplitStage::Credited || stage==os::MicrofragmentSplitStage::Complete;
     if(full) {
@@ -47,6 +49,8 @@ Dictionary micro_split_status(const os::Coordinator& c,const ObjectShardM5State&
         result["physical_before"]=r.source_before.duplicate(true);result["physical_frozen"]=r.source_frozen.duplicate(true);
         result["full_resources"]=r.full_resources.duplicate(true);result["full_before"]=r.full_before.duplicate(true);
         result["compact_before"]=r.compact_before.duplicate(true);result["prepared_children"]=r.prepared_children.duplicate(true);
+        result["verified_terrain"]=r.terrain_before.duplicate(true);
+        result["peer_wake"]=r.peer_wake.duplicate(true);
         result["installed_children"]=r.installed_children.duplicate(true);result["source_retirement"]=r.source_retirement.duplicate(true);
         result["disposal_acknowledgement"]=r.disposal_acknowledgement.duplicate(true);
     }
@@ -58,6 +62,8 @@ Dictionary micro_split_status(const os::Coordinator& c,const ObjectShardM5State&
 const char* micro_split_other_cohort(const os::Coordinator& c,const ObjectShardM5State& state,
         const Dictionary& request,Array& full_physical,Array& compact_physical) {
     const auto& r=state.micro_split;
+    using SP=ObjectShardM5State::MicroSplit::Phase;
+    const bool wake_permitted=r.phase==SP::Frozen||r.phase==SP::Installed||r.phase==SP::Credited||r.phase==SP::ResourceRetired;
     if(!request.has("full_bodies")||request["full_bodies"].get_type()!=Variant::ARRAY)
         return "micro_split_full_cohort_required";
     const Array nodes=request["full_bodies"];const auto proof=c.m4_owner_readback();
@@ -85,6 +91,9 @@ const char* micro_split_other_cohort(const os::Coordinator& c,const ObjectShardM
         if(!same)return "micro_split_full_resource_changed";
         auto physical=body(node,*shard,current.pose,false,state.space);
         if(!bool(physical.get("verified",false)))return "micro_split_full_actual_readback";
+        const bool sleeping=PhysicsServer2D::get_singleton()->body_get_state(node->get_rid(),PhysicsServer2D::BODY_STATE_SLEEPING);
+        if(sleeping!=current.pose.sleeping&&!(wake_permitted&&current.pose.sleeping&&!sleeping))
+            return "micro_split_full_sleep_frontier_changed";
         physical["id"]=number(current.shard.id);full_physical.push_back(physical);
     }
     const auto slots=c.registry().microfragments();
@@ -100,7 +109,8 @@ const char* micro_split_other_cohort(const os::Coordinator& c,const ObjectShardM
             return "micro_split_compact_actual_readback";
         const auto& a=installed.observation;const auto& b=micro.observation;
         if(!near(a.x,b.x)||!near(a.y,b.y)||!near(std::remainder(a.rotation-b.rotation,6.283185307179586),0.)||!near(a.vx,b.vx)||
-            !near(a.vy,b.vy)||!near(a.angular_velocity,b.angular_velocity)||a.sleeping!=b.sleeping)
+            !near(a.vy,b.vy)||!near(a.angular_velocity,b.angular_velocity)||
+            (a.sleeping!=b.sleeping&&!(wake_permitted&&b.sleeping&&!a.sleeping)))
             return "micro_split_compact_completed_frontier_changed";
         physical["slot"]=int(slot);compact_physical.push_back(physical);
     }

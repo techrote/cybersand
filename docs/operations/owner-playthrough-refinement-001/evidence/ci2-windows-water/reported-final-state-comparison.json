@@ -1,0 +1,170 @@
+{
+  "source": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "scope": "serialized final vehicle position,rotation,linear_velocity,angular_velocity; two worker counts and two order repetitions; not a full World byte-equivalence claim",
+  "matched_groups": {
+    "(0, False)": true,
+    "(1, False)": true,
+    "(4, False)": true,
+    "(4, True)": true,
+    "(5, False)": true,
+    "(6, False)": true
+  },
+  "values": {
+    "(0, False)": [
+      {
+        "position": "(354.9255, 364.7317)",
+        "rotation": -0.0366286039352417,
+        "linear_velocity": "(7.425394, -0.425916)",
+        "angular_velocity": 0.014885910786688328
+      },
+      {
+        "position": "(354.9255, 364.7317)",
+        "rotation": -0.0366286039352417,
+        "linear_velocity": "(7.425394, -0.425916)",
+        "angular_velocity": 0.014885910786688328
+      },
+      {
+        "position": "(354.9255, 364.7317)",
+        "rotation": -0.0366286039352417,
+        "linear_velocity": "(7.425394, -0.425916)",
+        "angular_velocity": 0.014885910786688328
+      },
+      {
+        "position": "(354.9255, 364.7317)",
+        "rotation": -0.0366286039352417,
+        "linear_velocity": "(7.425394, -0.425916)",
+        "angular_velocity": 0.014885910786688328
+      }
+    ],
+    "(1, False)": [
+      {
+        "position": "(357.7594, 366.8551)",
+        "rotation": -0.00019185473502147943,
+        "linear_velocity": "(9.6719, 3.492648)",
+        "angular_velocity": -0.2816728949546814
+      },
+      {
+        "position": "(357.7594, 366.8551)",
+        "rotation": -0.00019185473502147943,
+        "linear_velocity": "(9.6719, 3.492648)",
+        "angular_velocity": -0.2816728949546814
+      },
+      {
+        "position": "(357.7594, 366.8551)",
+        "rotation": -0.00019185473502147943,
+        "linear_velocity": "(9.6719, 3.492648)",
+        "angular_velocity": -0.2816728949546814
+      },
+      {
+        "position": "(357.7594, 366.8551)",
+        "rotation": -0.00019185473502147943,
+        "linear_velocity": "(9.6719, 3.492648)",
+        "angular_velocity": -0.2816728949546814
+      }
+    ],
+    "(4, False)": [
+      {
+        "position": "(366.9857, 355.2557)",
+        "rotation": -0.14255982637405396,
+        "linear_velocity": "(9.130193, 5.889562)",
+        "angular_velocity": -0.6499432325363159
+      },
+      {
+        "position": "(366.9857, 355.2557)",
+        "rotation": -0.14255982637405396,
+        "linear_velocity": "(9.130193, 5.889562)",
+        "angular_velocity": -0.6499432325363159
+      },
+      {
+        "position": "(366.9857, 355.2557)",
+        "rotation": -0.14255982637405396,
+        "linear_velocity": "(9.130193, 5.889562)",
+        "angular_velocity": -0.6499432325363159
+      },
+      {
+        "position": "(366.9857, 355.2557)",
+        "rotation": -0.14255982637405396,
+        "linear_velocity": "(9.130193, 5.889562)",
+        "angular_velocity": -0.6499432325363159
+      }
+    ],
+    "(4, True)": [
+      {
+        "position": "(366.2637, 362.5622)",
+        "rotation": 0.11335097253322601,
+        "linear_velocity": "(6.404358, -38.00299)",
+        "angular_velocity": 0.20059187710285187
+      },
+      {
+        "position": "(366.2637, 362.5622)",
+        "rotation": 0.11335097253322601,
+        "linear_velocity": "(6.404358, -38.00299)",
+        "angular_velocity": 0.20059187710285187
+      },
+      {
+        "position": "(366.2637, 362.5622)",
+        "rotation": 0.11335097253322601,
+        "linear_velocity": "(6.404358, -38.00299)",
+        "angular_velocity": 0.20059187710285187
+      },
+      {
+        "position": "(366.2637, 362.5622)",
+        "rotation": 0.11335097253322601,
+        "linear_velocity": "(6.404358, -38.00299)",
+        "angular_velocity": 0.20059187710285187
+      }
+    ],
+    "(5, False)": [
+      {
+        "position": "(366.6346, 367.1555)",
+        "rotation": 0.13131171464920044,
+        "linear_velocity": "(6.652776, -16.12505)",
+        "angular_velocity": -0.042822930961847305
+      },
+      {
+        "position": "(366.6346, 367.1555)",
+        "rotation": 0.13131171464920044,
+        "linear_velocity": "(6.652776, -16.12505)",
+        "angular_velocity": -0.042822930961847305
+      },
+      {
+        "position": "(366.6346, 367.1555)",
+        "rotation": 0.13131171464920044,
+        "linear_velocity": "(6.652776, -16.12505)",
+        "angular_velocity": -0.042822930961847305
+      },
+      {
+        "position": "(366.6346, 367.1555)",
+        "rotation": 0.13131171464920044,
+        "linear_velocity": "(6.652776, -16.12505)",
+        "angular_velocity": -0.042822930961847305
+      }
+    ],
+    "(6, False)": [
+      {
+        "position": "(384.2447, 363.0419)",
+        "rotation": -0.027824420481920242,
+        "linear_velocity": "(12.12195, -10.94558)",
+        "angular_velocity": -0.8256828784942627
+      },
+      {
+        "position": "(384.2447, 363.0419)",
+        "rotation": -0.027824420481920242,
+        "linear_velocity": "(12.12195, -10.94558)",
+        "angular_velocity": -0.8256828784942627
+      },
+      {
+        "position": "(384.2447, 363.0419)",
+        "rotation": -0.027824420481920242,
+        "linear_velocity": "(12.12195, -10.94558)",
+        "angular_velocity": -0.8256828784942627
+      },
+      {
+        "position": "(384.2447, 363.0419)",
+        "rotation": -0.027824420481920242,
+        "linear_velocity": "(12.12195, -10.94558)",
+        "angular_velocity": -0.8256828784942627
+      }
+    ]
+  }
+}

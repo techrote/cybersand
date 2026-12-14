@@ -453,4 +453,5 @@ func save_project(path: String) -> bool:
 		return false
 	_project = result.project.duplicate(true)
 	_status.text = "Saved complete architectural project: " + path
+	preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 	return true

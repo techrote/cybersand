@@ -50,6 +50,14 @@ SOURCES = (
     "docs/checkpoints/cumulative-development-baseline-010c-pixeltanks.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
+    "docs/operations/owner-playthrough-refinement-001.md",
+    "docs/operations/owner-playthrough-measurements-001.md",
+    "docs/operations/owner-playthrough-refinement-001/evidence",
+    "docs/operations/owner-playthrough-m5.md",
+    "docs/checkpoints/owner-playthrough-refinement-001-pixeltanks.md",
+    "docs/checkpoints/owner-playthrough-refinement-001-pixeltanks-owner-guide.md",
+    "docs/checkpoints/owner-playthrough-refinement-001-pixeltanks-evidence.json",
+    "docs/operations/pixelboats-owner-playthrough-refinement-001.md",
 )
 RETAINED = {
     "godot/addons/cybersand_native/runtime-provenance.json",
@@ -186,6 +194,8 @@ def build_windows(args) -> dict:
     runtime, output = args.runtime.resolve(), args.output.resolve()
     receipt = c.verify_runtime(runtime)
     c.require(receipt["platform"] == "windows", "Windows runtime required")
+    owner_corrective = receipt["build_context"]["branch"] == c.OWNER_BRANCH
+    label = "Owner Playthrough 001" if owner_corrective else "010A"
     c.require(not output.exists(), "Preserve previous portable construction")
     output.mkdir(parents=True)
     target = output / "staged"
@@ -210,14 +220,14 @@ def build_windows(args) -> dict:
     launcher = launcher_source.read_text(encoding="utf-8")
     old = "$ordinaryArguments += @('--','--workbench',('--workbench-pressure-gas-capacity='+$capacity))"
     c.require(launcher.count(old) == 1 and launcher.count("CyberSand 008 | ") == 1, "Retained launcher changed; review before adapting")
-    launcher = launcher.replace("CyberSand 008 | ", "CyberSand 010A | ")
+    launcher = launcher.replace("CyberSand 008 | ", "CyberSand " + label + " | ")
     launcher = launcher.replace(old, "$ordinaryArguments += @('--','--workbench')\n"
         "if (-not [bool]$selected[0].omit_capacity_argument) {\n"
         "    $ordinaryArguments += @('--workbench-pressure-gas-capacity='+$capacity)\n}\n"
         "$ordinaryArguments += @($selected[0].arguments)")
     (target / "Launch.ps1").write_text(launcher, encoding="utf-8", newline="\r\n")
     transformations = [{"source": launcher_source.relative_to(c.ROOT).as_posix(), "source_sha256": c.sha(launcher_source),
-                        "output": "Launch.ps1", "changes": ["010A label", "explicit profile CLI arguments after --workbench", "historical launch omits capacity override"]}]
+                        "output": "Launch.ps1", "changes": [label + " label", "explicit profile CLI arguments after --workbench", "historical launch omits capacity override"]}]
     shutil.copyfile(c.ROOT / "tools/admission_003/performance_purge_007/collect_windows_metrics.ps1", target / "collect_windows_metrics.ps1")
     probe = target / "godot/mission008"
     probe.mkdir()
@@ -240,6 +250,8 @@ def build_windows(args) -> dict:
          "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"},
          "arguments": ["--pixelboats"]},
     ]
+    if owner_corrective:
+        profiles[0]["description"] = "Owner playthrough corrective evaluator; Experimental / Draft / HOLD; original Water and vehicle controls retained"
     profiles = rendering_profile.profiles(profiles, rendering_profile.COMPACT_POLICY)
     c.write(target / "profiles.json", profiles)
     launchers = {
@@ -255,7 +267,7 @@ def build_windows(args) -> dict:
         (target / name).write_bytes(('@echo off\r\nsetlocal\r\nset "PSModulePath="\r\n'
             'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Launch.ps1" ' + switches + ' %*\r\n'
             'set "cybersand_exit=%errorlevel%"\r\nif not "%cybersand_exit%"=="0" pause\r\nexit /b %cybersand_exit%\r\n').encode())
-    guide = c.ROOT / "tools/development_baseline010/README-OWNER.md"
+    guide = c.ROOT / ("tools/owner_playthrough_refinement/README-OWNER.md" if owner_corrective else "tools/development_baseline010/README-OWNER.md")
     c.require(guide.is_file(), "Missing committed owner instructions")
     committed_guide = subprocess.check_output(["git", "-C", str(c.ROOT), "show", "HEAD:" + guide.relative_to(c.ROOT).as_posix()], timeout=60)
     c.require(guide.read_bytes() == committed_guide, "Owner guide differs from committed source")
@@ -283,9 +295,9 @@ def build_windows(args) -> dict:
             "source_tree": join["application_tree"], "native_sha256": receipt["native_sha256"],
             "files_sha256": c.inventory(target), "purpose": "Compatibility input for the unchanged installed-module verifier"})
     manifest = {
-        "schema": "cybersand-development-baseline010-portable-v1", "arm": "cumulative-baseline010",
+        "schema": "cybersand-development-baseline010-portable-v1", "arm": "owner-playthrough-refinement001" if owner_corrective else "cumulative-baseline010",
         "source_commit": join["application_source"], "source_tree": join["application_tree"],
-        "default_profile": "candidate", "disposition": "Draft/HOLD development baseline",
+        "default_profile": "candidate", "disposition": "Experimental / Draft / HOLD owner evaluation" if owner_corrective else "Draft/HOLD development baseline",
         "rendering_profile": rendering_profile.contract(rendering_profile.COMPACT_POLICY),
         "runtime": {
             "native": {"source_commit": receipt["source_commit"], "sha256": receipt["native_sha256"],
@@ -309,7 +321,8 @@ def build_windows(args) -> dict:
     (target / "PACKAGE.sha256").write_text(c.sha(target / "PACKAGE.json") + "\n", encoding="ascii")
     product = output / "product"
     product.mkdir()
-    archive = product / ("CyberSand-010A-" + manifest["source_commit"][:12] + "-Windows.zip")
+    prefix = "CyberSand-Owner-Playthrough-001-" if owner_corrective else "CyberSand-010A-"
+    archive = product / (prefix + manifest["source_commit"][:12] + "-Windows.zip")
     with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED, compresslevel=3) as zipped:
         for path in sorted(target.rglob("*")):
             if path.is_file():

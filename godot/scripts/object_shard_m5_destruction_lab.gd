@@ -53,6 +53,7 @@ var _support_action: Button
 var _reagent_action: Button
 var _gallery_recipe: Dictionary = {}
 var _gallery_support_group: int = 0
+var _cleared_support_groups: Dictionary = {}
 var _gallery_authored_receipt: Dictionary = {}
 var _active_scenario: int = 0
 var _impulse_direction: int = 0
@@ -282,11 +283,14 @@ func _replace_world() -> void:
 		_gallery_recipe["instructions"] = str(_gallery_recipe.instructions).replace("Slow-fall recutting:","Recutting:")
 	_gallery_authored_receipt.clear()
 	_gallery_support_group = 0
+	_cleared_support_groups.clear()
 	_paused = true
 	_pause_button.text = "Resume"
 	_stopped = false
 	_clock = 0.0
 	_intervals = 0
+	_last_interval_observation.clear()
+	_terminal_interval_failure.clear()
 	_selected = 0
 	_replacements += 1
 	_extent = Vector2i(512,256)
@@ -541,7 +545,7 @@ func _present_compact_cut_target() -> void:
 		elif int(compact.slot)==int(_compact_cut_target.slot) and compact.observation==_compact_cut_target.observation:
 			matching = true
 	var selection_state: String = "Source retired by completed cut; select a child cell." if _compact_cut_target.get("retired",false) else ("Completed source observation still matches." if matching else "Observation changed. Reselect a compact cell before cutting.")
-	_detail.text = "Slot %d · generation %s\nSelected local cell (%d, %d) · index %d\n%s\n\nCut compact cell removes exactly this cell and creates two compact children. It requires ambient zero-state RedBrick, two disconnected children, two already-free slots, no contact and clear placement.\n\nFree slots now: %d / 4. Refusals retain existing material and report the actual owner reason." % [
+	_detail.text = "Slot %d · generation %s\nSelected local cell (%d, %d) · index %d\n%s\n\nCut compact cell removes exactly this cell and creates two compact children. It requires ambient zero-state RedBrick, two disconnected children, two already-free slots and unchanged source geometry. Verified World supports and owned-body contact are allowed; foreign contact is refused.\n\nFree slots now: %d / 4. Refusals retain existing material and report the actual owner reason." % [
 		int(_compact_cut_target.slot),str(_compact_cut_target.generation),int(_compact_cut_target.local.x),int(_compact_cut_target.local.y),
 		int(_compact_cut_target.atom.local_index),selection_state,free_slots]
 	if not _last_compact_cut_receipt.is_empty():
@@ -559,7 +563,7 @@ func _draw_selection() -> void:
 		super._draw_selection()
 	if _show_supports and not _gallery_recipe.is_empty():
 		var groups: Array = _gallery_recipe.get("support_groups",[])
-		if _gallery_support_group>=0 and _gallery_support_group<groups.size():
+		if _gallery_support_group>=0 and _gallery_support_group<groups.size() and not _cleared_support_groups.has(_gallery_support_group):
 			for rectangle: Rect2i in groups[_gallery_support_group].rectangles:
 				_overlay.draw_rect(Rect2(_origin+Vector2(rectangle.position)*_scale,Vector2(rectangle.size)*_scale),Color("#f0d77a"),false,1.5)
 		for reagent: Dictionary in _gallery_recipe.get("reagent",[]):
@@ -767,11 +771,10 @@ func _remove_gallery_supports() -> Dictionary:
 			_notice.text = "Marked support changed or is occupied. Inspect it or erase selected native cells explicitly."
 			_record_renaissance_event("gallery-support-refusal",refused)
 			return refused
-	for point: Vector2i in cells:
-		_authoring_queue.append({"position":point,"material":0,"expected_material":1})
+	_authoring_queue.append({"support_removal":cells,"group":_gallery_support_group})
 	var receipt: Dictionary = {"accepted":true,"scene":_gallery_recipe.key,
 		"group":_gallery_support_group,"queued_cells":cells.size(),"committed":false}
-	_notice.text = "Marked supports queued for ordinary native erasure. Resume after acknowledgement to continue the collapse."
+	_notice.text = "Marked World supports queued for witnessed removal, terrain rebuilding and physical wake. Resume after acknowledgement to continue the collapse."
 	_record_renaissance_event("gallery-support-queued",receipt)
 	return receipt
 
@@ -949,15 +952,23 @@ func _layout() -> void:
 	queue_redraw()
 
 
+func _compact_occupied_centre(compact: Dictionary) -> Vector2:
+	var centre := Vector2.ZERO
+	var width: int = int(compact.bounds[2])
+	for atom: Dictionary in compact.inventory:
+		centre += Vector2(int(atom.local_index)%width,int(atom.local_index)/width)+Vector2(0.5,0.5)
+	return centre/maxi(1,compact.inventory.size())
+
+
 func _renaissance_selection_centre() -> Vector2:
 	if not _compact_cut_target.is_empty():
 		for compact: Dictionary in _display_compacts:
 			if compact.get("active",false) and int(compact.slot)==int(_compact_cut_target.slot) and str(compact.observation.destination_generation)==str(_compact_cut_target.generation):
 				var pose: Array = compact.observation.pose
-				return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(compact.bounds[2],compact.bounds[3])*0.5)
+				return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*_compact_occupied_centre(compact)
 		if _compact_cut_target.get("retired",false):
 			var pose: Array = _compact_cut_target.pose
-			return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(_compact_cut_target.bounds[2],_compact_cut_target.bounds[3])*0.5)
+			return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*_compact_occupied_centre(_compact_cut_target)
 	if not _cell_inspection.is_empty() and _cell_inspection.get("representation","")=="native":
 		return Vector2(_cell_inspection.world_cell[0],_cell_inspection.world_cell[1])+Vector2(0.5,0.5)
 	var selected: Dictionary = _selected_shard()
@@ -1164,6 +1175,11 @@ func _export_renaissance_diagnostics() -> void:
 		"engine":Engine.get_version_info(),"platform":OS.get_name(),"display":_display_observation(),
 		"native_tick":_world.get_tick_index(),"complete_material_counts":_renaissance_census(status),
 		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,
+		"last_interval":_last_interval_observation,"terminal_interval_failure":_terminal_interval_failure,
+		"stopped":_stopped,"failure_messages":_failures,"notice":_notice.text,
+		"physical_timing":{"target_native_hz":60,"segments_per_interval":_segments,
+			"observed_native_hz":_observed_rate,"material_gravity":_owner._material_gravity,
+			"motion_contract":_owner.m5_motion_contract()},
 		"cell_inspection":_cell_inspection,"compact_cut_target":_compact_cut_target,"compact_cut_receipt":_last_compact_cut_receipt,
 		"compact_cut_pipeline":{"pumping":_compact_cut_pumping,"operations":_compact_cut_pipeline,
 			"scope":"At most one bounded owner call per process frame; monotonic main-thread wall time includes scheduling and publication separately"},
@@ -1184,7 +1200,8 @@ func _export_renaissance_diagnostics() -> void:
 	file.store_string(JSON.stringify(report,"\t",true,true))
 	_last_diagnostic_export = {"path":path,"bytes":file.get_length(),"schema":report.schema}
 	file.close()
-	_notice.text = "Diagnostics written to "+ProjectSettings.globalize_path(path)
+	_notice.text = "Diagnostics written. The complete path is below."
+	preload("res://scripts/export_path_actions.gd").show_for(_notice,path)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1575,7 +1592,9 @@ func _publish_compact_cut_receipt(receipt: Dictionary, event_kind: String) -> vo
 			"Capacity": guidance = " Two compact slots must already be free; existing fragments keep custody."
 			"Unsupported": guidance = " Select an ambient zero-state RedBrick neck cell whose removal makes exactly two connected children."
 			"micro_split_stale_selection", "Stale": guidance = " Reselect the current compact cell at a completed interval."
-			"DestinationUnavailable", "micro_split_contact", "micro_split_actual_contact_free_source_required": guidance = " Let the fragment clear its support and neighbours, pause, then select the neck again. The owner requires no contact and two clear cells."
+			"micro_split_foreign_contact_partner": guidance = " A contacting body is outside the current verified owner cohort. Let it separate, then pause and reselect the neck."
+			"micro_split_contact_report_capacity": guidance = " Too many contact points are present to verify every partner. Let the contact group separate, then retry."
+			"DestinationUnavailable": guidance = " The retained geometry could not be verified as a subset of the current source. Reselect the fragment at a completed interval."
 		_notice.text = "Compact cut refused: %s.%s" % [_last_compact_cut_receipt.reason,guidance]
 	_present()
 
@@ -1623,6 +1642,26 @@ func _pump_renaissance_authoring() -> void:
 	if _owner == null or _owner._m5_pending:
 		return
 	var start: int = Time.get_ticks_usec()
+	if not _authoring_queue.is_empty() and _authoring_queue[0].has("support_removal"):
+		var request: Dictionary = _authoring_queue.pop_front()
+		var cells: Array[Vector2i] = []
+		cells.assign(request.support_removal)
+		var receipt: Dictionary = _owner.request_world_support_removal(cells)
+		_record_renaissance_event("gallery-support-removal",{"group":request.group,"cells":cells.size(),"receipt":receipt,
+			"elapsed_usec":Time.get_ticks_usec()-start})
+		if not receipt.get("accepted",false):
+			_notice.text = "Support removal refused: "+str(receipt.get("reason",receipt.get("outcome","unknown")))
+			_authoring_queue.clear()
+			return
+		for point: Vector2i in cells:
+			var actual: Dictionary = _world.object_shard_inspect_cell(point)
+			if int(actual.get("material",-1)) != 0 and actual.get("owner","") == "World":
+				_notice.text = "Support removal readback did not confirm every World cell. Diagnostics retained."
+				return
+		_cleared_support_groups[int(request.group)] = true
+		_notice.text = "%d World support cells removed; terrain rebuilt and loaded structures woken. Resume to collapse." % int(receipt.get("removed_cells",0))
+		_overlay.queue_redraw()
+		return
 	for request: Dictionary in _authoring_queue:
 		if not request.has("expected_material"):
 			continue

@@ -1,0 +1,85 @@
+{
+  "schema": "cybersand.owner-m5-contact-order-evidence.v1",
+  "status": "INDEPENDENT_INTERVAL_IMPROVED; COMPLETE_TOWER_UNRESOLVED",
+  "base_source": "1bc74099b",
+  "native_patch_sha256": "49cc89b8201e4ec6ccf6f5c476e8b7c0e2c7ba06ee54cce03241d7b700945ca1",
+  "after_native_sha256": "76f60fe055ff276c5c02eb814b23c9afb77be5b177ee5698891286a5c9f38c37",
+  "before_native_sha256": "e8e6ee3e0ac979f69114c0a5409e6c2ba61afcfb539564f3900e39e419e1a935",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "engine": "Godot4.7-stable5b4e0cb0f",
+  "compiler_scope": "Local GCC14 development evidence; pinned Linux/Windows qualification is separate",
+  "before_failure": {
+    "native_tick": 84,
+    "physical_step": 335,
+    "predicate": "contact_chain_destination_unavailable",
+    "cell": [
+      183,
+      168
+    ]
+  },
+  "after_failure": {
+    "native_tick": 85,
+    "physical_step": 339,
+    "predicate": "contact_chain_destination_unavailable",
+    "cell": [
+      182,
+      170
+    ]
+  },
+  "native_regression": {
+    "checks": 563100,
+    "failures": 0
+  },
+  "old_code_counterexample": {
+    "code": "4626d42c6 object_shard_coordinator.cpp and matching header",
+    "test": "m5_contact_claim_order_follows_the_physical_sweep",
+    "expected_exit_code": 1,
+    "checks_before_early_return": 80,
+    "failures": 1,
+    "physics_receipts": "SYNTHETIC value-world regression derived from the actual Tower pose; does not replace actual replay"
+  },
+  "replay_command": "Godot4.7 --headless --audio-driver Dummy --path godot --script res://tests/test_owner_playthrough_m5.gd -- --case=tower",
+  "files": {
+    "before.json.gz": {
+      "sha256": "35bd8ff442071eadc9cf5463228a6f297fa98d32d37d25bc26def2e9db89db2e",
+      "uncompressed_sha256": "62985b1b2952a86fc87bfef215322fa46df2ef9d74e261348094ed49144c36cc",
+      "bytes": 31206
+    },
+    "after-headless.json.gz": {
+      "sha256": "59665dad23ca626bf57f5abfbb8d1ead2e505167cb9e06e2180591bb80a575bd",
+      "uncompressed_sha256": "b11f7630acaeb42eaa49f24c075ee448168d41e6a270e56d4b7a596f6f184ddd",
+      "bytes": 31885
+    },
+    "old-code-counterexample.txt": {
+      "sha256": "c84465289c91a44dba638906afb072cbc585ddc4b30c4b6b5835506084893209",
+      "bytes": 176
+    },
+    "coordinator-after.txt": {
+      "sha256": "9f4cf4e20bca63cd9dd468711942f8d4bd6d634d4fdc5a5c7e3ca8fc658c4244",
+      "bytes": 17155
+    },
+    "after-graphical.json.gz": {
+      "sha256": "a4bcf1e864b673a03cecc6f3bbdb32182e4de4cfc0c65cccd811a656eaf7bfc8",
+      "uncompressed_sha256": "a20e81d806f59441cc2bfa3bd86649b41a0b561590a624ed6af0a00c7931e981",
+      "bytes": 32045
+    },
+    "after.png": {
+      "sha256": "1867a7aa945b8372158aa16500fc7eb85897df1e620c86d8567ec5736a2677f2",
+      "bytes": 203262
+    },
+    "counterexample-main-executed.txt": {
+      "sha256": "a003a5cd77c5a5339fedc0c1b63154ab7168422a8b7643eff6ef264b30c0e8cc",
+      "bytes": 357
+    },
+    "prototype.patch.gz": {
+      "sha256": "fddd6dff575353e6e286b210c10ee24a73fdd8e4ae49325943c364c2cbc2476d",
+      "uncompressed_sha256": "49cc89b8201e4ec6ccf6f5c476e8b7c0e2c7ba06ee54cce03241d7b700945ca1",
+      "bytes": 5293
+    }
+  },
+  "rendered_after_frontier": {
+    "native_tick": 85,
+    "physical_step": 336,
+    "is_failed_physical_frontier": false
+  }
+}

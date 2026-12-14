@@ -1,0 +1,1683 @@
+{
+  "schema": "cybersand-owner-refinement-observation-summary-v1",
+  "artifact_id": 16659138268,
+  "analysis_tool_sha256": "0674810142ab421d7bdfdca26a7c6bd2d72e5b8802253484566c069ad9eb562c",
+  "artifact_sha256": "80399bd3b67c5b17326aee92f0332cdc3cced8295c9b7e126339b75c6f640431",
+  "run_id": 49072655952,
+  "source": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "source_tree": "ff0edd3eb459af918ff1887fb9114e9a51965ea5",
+  "native_sha256": "321761a23cde9845a5a7c37a8b842902fd509f62b8348e1bf6f04f75fe7beb34",
+  "platform": "windows",
+  "population": "water-timing",
+  "host": {
+    "logical_cpus": 4,
+    "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+    "runner": "GitHub Actions 1000216322",
+    "runner_os": "Windows",
+    "system": "Windows-2022Server-10.0.20348-SP0"
+  },
+  "aggregate_status": "PASS",
+  "qualification_errors": [],
+  "cases": [
+    {
+      "case": "coupled-r1-p0-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 5.578000000000088,
+      "kind": "unthrottled-coupled",
+      "profile": "FreeMass \u00b7 original",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 323.38319183522117,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.018,
+          "mean": 0.0011625000000000008,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 5.55,
+          "mean": 3.059884722222222,
+          "p50": 3.177,
+          "p95": 4.495
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.103,
+          "mean": 0.05205138888888872,
+          "p50": 0.05,
+          "p95": 0.071
+        },
+        "native": {
+          "count": 720,
+          "max": 3.0273,
+          "mean": 1.3777286111111113,
+          "p50": 1.6108,
+          "p95": 2.7975
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.283,
+          "mean": 0.14139027777777768,
+          "p50": 0.131,
+          "p95": 0.194
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.283,
+          "mean": 0.08843333333333364,
+          "p50": 0.086,
+          "p95": 0.109
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p0-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 5.453999999999951,
+      "kind": "unthrottled-coupled",
+      "profile": "FreeMass \u00b7 original",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 333.4570829618992,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.022,
+          "mean": 0.0010986111111111118,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 5.214,
+          "mean": 2.9622875000000017,
+          "p50": 3.13,
+          "p95": 4.254
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.135,
+          "mean": 0.05085833333333311,
+          "p50": 0.049,
+          "p95": 0.065
+        },
+        "native": {
+          "count": 720,
+          "max": 3.3261,
+          "mean": 1.314154166666666,
+          "p50": 1.5568,
+          "p95": 2.6169
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.293,
+          "mean": 0.1382083333333334,
+          "p50": 0.13,
+          "p95": 0.187
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.204,
+          "mean": 0.08459722222222246,
+          "p50": 0.082,
+          "p95": 0.108
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 12,
+        "3": 6,
+        "4": 1
+      }
+    },
+    {
+      "case": "coupled-r1-p1-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 6.389999999999986,
+      "kind": "unthrottled-coupled",
+      "profile": "PF standard \u00b7 calm reservoirs",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 251.37712769790502,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.013,
+          "mean": 0.0012069444444444454,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 7.025,
+          "mean": 4.100461111111112,
+          "p50": 4.215,
+          "p95": 6.533
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.173,
+          "mean": 0.053383333333333186,
+          "p50": 0.052,
+          "p95": 0.069
+        },
+        "native": {
+          "count": 720,
+          "max": 5.2047,
+          "mean": 2.3098488888888866,
+          "p50": 2.4924,
+          "p95": 4.7188
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.244,
+          "mean": 0.14170694444444462,
+          "p50": 0.132,
+          "p95": 0.192
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.307,
+          "mean": 0.09513888888888887,
+          "p50": 0.091,
+          "p95": 0.121
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p1-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 6.312999999999988,
+      "kind": "unthrottled-coupled",
+      "profile": "PF standard \u00b7 calm reservoirs",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 258.3466046941004,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.025,
+          "mean": 0.0011944444444444455,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 8.485,
+          "mean": 3.9713541666666634,
+          "p50": 4.245,
+          "p95": 5.868
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.099,
+          "mean": 0.053259722222222014,
+          "p50": 0.051,
+          "p95": 0.067
+        },
+        "native": {
+          "count": 720,
+          "max": 5.6979,
+          "mean": 2.147472361111111,
+          "p50": 2.4395,
+          "p95": 3.9811
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.292,
+          "mean": 0.14324027777777787,
+          "p50": 0.133,
+          "p95": 0.191
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.198,
+          "mean": 0.08928750000000038,
+          "p50": 0.087,
+          "p95": 0.113
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 6,
+        "4": 13
+      }
+    },
+    {
+      "case": "coupled-r1-p4-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 10.437000000000012,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 570,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 116.23888175096052,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.041,
+          "mean": 0.0014069444444444448,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 18.435,
+          "mean": 9.71244861111111,
+          "p50": 11.341,
+          "p95": 15.207
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.143,
+          "mean": 0.05483055555555544,
+          "p50": 0.053,
+          "p95": 0.068
+        },
+        "native": {
+          "count": 720,
+          "max": 16.4066,
+          "mean": 7.854401250000002,
+          "p50": 9.6021,
+          "p95": 13.2457
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.255,
+          "mean": 0.14791944444444474,
+          "p50": 0.141,
+          "p95": 0.191
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.16,
+          "mean": 0.1005874999999997,
+          "p50": 0.097,
+          "p95": 0.134
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p4-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 8.437999999999988,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 570,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 159.4980560731366,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.023,
+          "mean": 0.0014402777777777762,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 10.377,
+          "mean": 6.78003055555556,
+          "p50": 7.667,
+          "p95": 9.75
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.124,
+          "mean": 0.05382083333333315,
+          "p50": 0.052,
+          "p95": 0.075
+        },
+        "native": {
+          "count": 720,
+          "max": 8.3893,
+          "mean": 4.952628888888885,
+          "p50": 6.0003,
+          "p95": 7.8767
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.232,
+          "mean": 0.14575277777777812,
+          "p50": 0.136,
+          "p95": 0.191
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.172,
+          "mean": 0.08604166666666699,
+          "p50": 0.083,
+          "p95": 0.11
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 2,
+        "3": 1,
+        "4": 16
+      }
+    },
+    {
+      "case": "coupled-r1-p5-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 9.922000000000025,
+      "kind": "unthrottled-coupled",
+      "profile": "Gameplay Wave",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 125.84995916168825,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.029,
+          "mean": 0.0013069444444444454,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 12.706,
+          "mean": 7.710413888888889,
+          "p50": 7.903,
+          "p95": 11.733
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.123,
+          "mean": 0.05401527777777748,
+          "p50": 0.052,
+          "p95": 0.072
+        },
+        "native": {
+          "count": 720,
+          "max": 10.7933,
+          "mean": 5.869270416666666,
+          "p50": 6.1862,
+          "p95": 9.8247
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.227,
+          "mean": 0.14350833333333357,
+          "p50": 0.134,
+          "p95": 0.192
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.318,
+          "mean": 0.0996944444444443,
+          "p50": 0.096,
+          "p95": 0.13
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p5-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 7.687000000000012,
+      "kind": "unthrottled-coupled",
+      "profile": "Gameplay Wave",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 184.01528717221254,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.016,
+          "mean": 0.0012583333333333344,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 8.755,
+          "mean": 5.148415277777777,
+          "p50": 5.083,
+          "p95": 6.956
+        },
+        "machinery": {
+          "count": 720,
+          "max": 1.083,
+          "mean": 0.05160555555555531,
+          "p50": 0.048,
+          "p95": 0.06
+        },
+        "native": {
+          "count": 720,
+          "max": 6.0703,
+          "mean": 3.4308422222222177,
+          "p50": 3.4453,
+          "p95": 5.2224
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.322,
+          "mean": 0.13411666666666675,
+          "p50": 0.122,
+          "p95": 0.179
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.133,
+          "mean": 0.07852638888888913,
+          "p50": 0.076,
+          "p95": 0.095
+        }
+      },
+      "worker_participants": {
+        "4": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p6-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 13.172000000000025,
+      "kind": "unthrottled-coupled",
+      "profile": "Wave Fast Lip \u00b7 reference",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 86.54614250860918,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.005,
+          "mean": 0.0013166666666666676,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 17.437,
+          "mean": 11.568084722222233,
+          "p50": 11.472,
+          "p95": 16.901
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.122,
+          "mean": 0.05437222222222204,
+          "p50": 0.053,
+          "p95": 0.066
+        },
+        "native": {
+          "count": 720,
+          "max": 15.3534,
+          "mean": 9.723170555555557,
+          "p50": 9.6296,
+          "p95": 14.954
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.272,
+          "mean": 0.14524027777777818,
+          "p50": 0.139,
+          "p95": 0.192
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.393,
+          "mean": 0.10455416666666656,
+          "p50": 0.098,
+          "p95": 0.135
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p6-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 9.655999999999949,
+      "kind": "unthrottled-coupled",
+      "profile": "Wave Fast Lip \u00b7 reference",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 130.90511139370454,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.003,
+          "mean": 0.0012722222222222232,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 10.264,
+          "mean": 7.467586111111108,
+          "p50": 7.638,
+          "p95": 9.834
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.157,
+          "mean": 0.05270277777777758,
+          "p50": 0.051,
+          "p95": 0.07
+        },
+        "native": {
+          "count": 720,
+          "max": 8.5177,
+          "mean": 5.694329999999997,
+          "p50": 5.8068,
+          "p95": 8.0246
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.239,
+          "mean": 0.14107083333333342,
+          "p50": 0.132,
+          "p95": 0.19
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.14,
+          "mean": 0.07948472222222248,
+          "p50": 0.077,
+          "p95": 0.099
+        }
+      },
+      "worker_participants": {
+        "4": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p4-w1-gas1",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 14.452999999999975,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 1,
+      "gas": true,
+      "ticks": 900,
+      "wet_ticks": 573,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 76.71905668975683,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.023,
+          "mean": 0.0013430555555555565,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 20.421,
+          "mean": 14.301013888888889,
+          "p50": 15.851,
+          "p95": 19.474
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.164,
+          "mean": 0.05241388888888869,
+          "p50": 0.051,
+          "p95": 0.065
+        },
+        "native": {
+          "count": 720,
+          "max": 18.5778,
+          "mean": 12.466846249999996,
+          "p50": 14.031,
+          "p95": 17.6495
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.233,
+          "mean": 0.14420138888888906,
+          "p50": 0.135,
+          "p95": 0.195
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.373,
+          "mean": 0.10971111111111093,
+          "p50": 0.101,
+          "p95": 0.161
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r1-p4-w6-gas1",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 10.437999999999988,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 6,
+      "gas": true,
+      "ticks": 900,
+      "wet_ticks": 573,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 115.68303311658188,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.027,
+          "mean": 0.0014486111111111097,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 13.187,
+          "mean": 9.30061388888888,
+          "p50": 10.302,
+          "p95": 12.574
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.095,
+          "mean": 0.05238611111111089,
+          "p50": 0.051,
+          "p95": 0.071
+        },
+        "native": {
+          "count": 720,
+          "max": 11.4541,
+          "mean": 7.5318218055555555,
+          "p50": 8.6038,
+          "p95": 10.7731
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.267,
+          "mean": 0.13963888888888906,
+          "p50": 0.132,
+          "p95": 0.188
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.159,
+          "mean": 0.07977222222222259,
+          "p50": 0.078,
+          "p95": 0.097
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 2,
+        "3": 1,
+        "4": 16
+      }
+    },
+    {
+      "case": "coupled-r2-p0-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 5.328000000000088,
+      "kind": "unthrottled-coupled",
+      "profile": "FreeMass \u00b7 original",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 335.6235288501985,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.018,
+          "mean": 0.0010916666666666674,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 5.6,
+          "mean": 2.9528680555555535,
+          "p50": 3.113,
+          "p95": 4.217
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.1,
+          "mean": 0.050762499999999794,
+          "p50": 0.049,
+          "p95": 0.064
+        },
+        "native": {
+          "count": 720,
+          "max": 3.5498,
+          "mean": 1.3186983333333326,
+          "p50": 1.5762,
+          "p95": 2.5852
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.292,
+          "mean": 0.1384652777777777,
+          "p50": 0.129,
+          "p95": 0.19
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.138,
+          "mean": 0.08112638888888912,
+          "p50": 0.079,
+          "p95": 0.099
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 12,
+        "3": 6,
+        "4": 1
+      }
+    },
+    {
+      "case": "coupled-r2-p0-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 5.3279999999999745,
+      "kind": "unthrottled-coupled",
+      "profile": "FreeMass \u00b7 original",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 334.87873668857026,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.002,
+          "mean": 0.0011166666666666675,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 4.706,
+          "mean": 2.955754166666666,
+          "p50": 3.093,
+          "p95": 4.37
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.153,
+          "mean": 0.05028749999999986,
+          "p50": 0.049,
+          "p95": 0.059
+        },
+        "native": {
+          "count": 720,
+          "max": 3.0456,
+          "mean": 1.3399759722222222,
+          "p50": 1.5988,
+          "p95": 2.7455
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.23,
+          "mean": 0.13753055555555546,
+          "p50": 0.13,
+          "p95": 0.188
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.151,
+          "mean": 0.08335555555555589,
+          "p50": 0.083,
+          "p95": 0.104
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r2-p1-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 6.062000000000012,
+      "kind": "unthrottled-coupled",
+      "profile": "PF standard \u00b7 calm reservoirs",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 268.15506632815567,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.02,
+          "mean": 0.001223611111111112,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 6.533,
+          "mean": 3.827434722222229,
+          "p50": 4.011,
+          "p95": 5.647
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.109,
+          "mean": 0.051004166666666455,
+          "p50": 0.05,
+          "p95": 0.061
+        },
+        "native": {
+          "count": 720,
+          "max": 4.7538,
+          "mean": 2.071312777777779,
+          "p50": 2.3149,
+          "p95": 3.8615
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.243,
+          "mean": 0.13749722222222227,
+          "p50": 0.129,
+          "p95": 0.19
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.289,
+          "mean": 0.08510555555555586,
+          "p50": 0.083,
+          "p95": 0.104
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 6,
+        "4": 13
+      }
+    },
+    {
+      "case": "coupled-r2-p1-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 6.1720000000000255,
+      "kind": "unthrottled-coupled",
+      "profile": "PF standard \u00b7 calm reservoirs",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 576,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 257.27362565143824,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.003,
+          "mean": 0.0011652777777777788,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 7.347,
+          "mean": 4.005855555555555,
+          "p50": 4.145,
+          "p95": 6.289
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.104,
+          "mean": 0.05143749999999979,
+          "p50": 0.049,
+          "p95": 0.068
+        },
+        "native": {
+          "count": 720,
+          "max": 5.1234,
+          "mean": 2.2575895833333326,
+          "p50": 2.4615,
+          "p95": 4.5564
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.28,
+          "mean": 0.1373666666666666,
+          "p50": 0.128,
+          "p95": 0.191
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.321,
+          "mean": 0.0940208333333334,
+          "p50": 0.086,
+          "p95": 0.127
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r2-p4-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 8.125,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 570,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 166.03882467388593,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.003,
+          "mean": 0.0012458333333333343,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 9.9,
+          "mean": 6.539390277777776,
+          "p50": 7.473,
+          "p95": 9.419
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.104,
+          "mean": 0.05181944444444426,
+          "p50": 0.05,
+          "p95": 0.069
+        },
+        "native": {
+          "count": 720,
+          "max": 8.2151,
+          "mean": 4.774131805555555,
+          "p50": 5.731,
+          "p95": 7.6988
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.289,
+          "mean": 0.13921388888888883,
+          "p50": 0.131,
+          "p95": 0.187
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.16,
+          "mean": 0.08371805555555584,
+          "p50": 0.082,
+          "p95": 0.104
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 2,
+        "3": 1,
+        "4": 16
+      }
+    },
+    {
+      "case": "coupled-r2-p4-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 10.172000000000025,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 570,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 120.00011200010454,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.039,
+          "mean": 0.0013472222222222232,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 15.909,
+          "mean": 9.39605,
+          "p50": 10.769,
+          "p95": 14.601
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.138,
+          "mean": 0.05210555555555545,
+          "p50": 0.051,
+          "p95": 0.067
+        },
+        "native": {
+          "count": 720,
+          "max": 13.9503,
+          "mean": 7.604984305555556,
+          "p50": 9.1853,
+          "p95": 12.8162
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.268,
+          "mean": 0.1408069444444447,
+          "p50": 0.133,
+          "p95": 0.19
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.457,
+          "mean": 0.1035708333333332,
+          "p50": 0.094,
+          "p95": 0.15
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r2-p5-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 7.5779999999999745,
+      "kind": "unthrottled-coupled",
+      "profile": "Gameplay Wave",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 184.62148185817009,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.012,
+          "mean": 0.00128888888888889,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 8.085,
+          "mean": 5.1713375,
+          "p50": 5.178,
+          "p95": 6.851
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.1,
+          "mean": 0.05157916666666647,
+          "p50": 0.049,
+          "p95": 0.071
+        },
+        "native": {
+          "count": 720,
+          "max": 5.7878,
+          "mean": 3.432740555555554,
+          "p50": 3.4848,
+          "p95": 5.0809
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.245,
+          "mean": 0.13634583333333328,
+          "p50": 0.123,
+          "p95": 0.186
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.132,
+          "mean": 0.07899166666666678,
+          "p50": 0.076,
+          "p95": 0.099
+        }
+      },
+      "worker_participants": {
+        "4": 29,
+        "5": 2
+      }
+    },
+    {
+      "case": "coupled-r2-p5-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 9.702999999999975,
+      "kind": "unthrottled-coupled",
+      "profile": "Gameplay Wave",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 129.10568634519447,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.014,
+          "mean": 0.0013347222222222233,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 13.064,
+          "mean": 7.548020833333334,
+          "p50": 7.709,
+          "p95": 11.612
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.115,
+          "mean": 0.05264722222222199,
+          "p50": 0.051,
+          "p95": 0.065
+        },
+        "native": {
+          "count": 720,
+          "max": 11.2421,
+          "mean": 5.747420277777771,
+          "p50": 6.0088,
+          "p95": 9.7132
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.31,
+          "mean": 0.1398416666666669,
+          "p50": 0.133,
+          "p95": 0.188
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.228,
+          "mean": 0.0966611111111111,
+          "p50": 0.094,
+          "p95": 0.13
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r2-p6-w6-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 9.656000000000063,
+      "kind": "unthrottled-coupled",
+      "profile": "Wave Fast Lip \u00b7 reference",
+      "workers": 6,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 129.91433448783872,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.002,
+          "mean": 0.00130138888888889,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 12.131,
+          "mean": 7.556488888888886,
+          "p50": 7.74,
+          "p95": 9.908
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.1,
+          "mean": 0.053668055555555455,
+          "p50": 0.052,
+          "p95": 0.073
+        },
+        "native": {
+          "count": 720,
+          "max": 10.3771,
+          "mean": 5.761102916666665,
+          "p50": 5.8053,
+          "p95": 8.0922
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.28,
+          "mean": 0.14192361111111135,
+          "p50": 0.133,
+          "p95": 0.19
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.16,
+          "mean": 0.08019722222222246,
+          "p50": 0.078,
+          "p95": 0.099
+        }
+      },
+      "worker_participants": {
+        "4": 29,
+        "5": 2
+      }
+    },
+    {
+      "case": "coupled-r2-p6-w1-gas0",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 13.171999999999912,
+      "kind": "unthrottled-coupled",
+      "profile": "Wave Fast Lip \u00b7 reference",
+      "workers": 1,
+      "gas": false,
+      "ticks": 900,
+      "wet_ticks": 579,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 86.24920327298476,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.01,
+          "mean": 0.001300000000000001,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 26.379,
+          "mean": 11.618002777777779,
+          "p50": 11.459,
+          "p95": 17.077
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.139,
+          "mean": 0.05391666666666656,
+          "p50": 0.052,
+          "p95": 0.067
+        },
+        "native": {
+          "count": 720,
+          "max": 23.8088,
+          "mean": 9.762467916666669,
+          "p50": 9.642,
+          "p95": 15.099
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.306,
+          "mean": 0.1449625000000003,
+          "p50": 0.138,
+          "p95": 0.192
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.416,
+          "mean": 0.11289722222222211,
+          "p50": 0.101,
+          "p95": 0.189
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "coupled-r2-p4-w6-gas1",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 11.547000000000025,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 6,
+      "gas": true,
+      "ticks": 900,
+      "wet_ticks": 573,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 104.86678597399747,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.018,
+          "mean": 0.0014624999999999987,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 14.638,
+          "mean": 10.253041666666665,
+          "p50": 11.555,
+          "p95": 13.694
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.107,
+          "mean": 0.05712916666666645,
+          "p50": 0.055,
+          "p95": 0.078
+        },
+        "native": {
+          "count": 720,
+          "max": 12.4443,
+          "mean": 8.297770694444445,
+          "p50": 9.6403,
+          "p95": 11.7496
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.242,
+          "mean": 0.1557000000000005,
+          "p50": 0.145,
+          "p95": 0.204
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.143,
+          "mean": 0.0864875000000001,
+          "p50": 0.084,
+          "p95": 0.108
+        }
+      },
+      "worker_participants": {
+        "1": 12,
+        "2": 2,
+        "3": 1,
+        "4": 16
+      }
+    },
+    {
+      "case": "coupled-r2-p4-w1-gas1",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 15.7650000000001,
+      "kind": "unthrottled-coupled",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 1,
+      "gas": true,
+      "ticks": 900,
+      "wet_ticks": 573,
+      "actual_fixed_delta": 0.016666666666666666,
+      "coupled_hz": 70.35805684180507,
+      "timing_ms": {
+        "collider": {
+          "count": 720,
+          "max": 0.061,
+          "mean": 0.0016763888888888816,
+          "p50": 0.001,
+          "p95": 0.002
+        },
+        "coupled": {
+          "count": 720,
+          "max": 22.65,
+          "mean": 15.670483333333333,
+          "p50": 17.176,
+          "p95": 21.699
+        },
+        "machinery": {
+          "count": 720,
+          "max": 0.152,
+          "mean": 0.05786944444444435,
+          "p50": 0.056,
+          "p95": 0.076
+        },
+        "native": {
+          "count": 720,
+          "max": 20.4108,
+          "mean": 13.672974722222225,
+          "p50": 15.2457,
+          "p95": 19.5703
+        },
+        "projection": {
+          "count": 720,
+          "max": 0.265,
+          "mean": 0.15719027777777833,
+          "p50": 0.149,
+          "p95": 0.202
+        },
+        "rapier": {
+          "count": 720,
+          "max": 0.441,
+          "mean": 0.11827916666666635,
+          "p50": 0.105,
+          "p95": 0.241
+        }
+      },
+      "worker_participants": {
+        "1": 31
+      }
+    },
+    {
+      "case": "cadence-p4-w1-slow0",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 14.20399999999995,
+      "kind": "ordinary-cadence",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 1,
+      "slow_quarter": false,
+      "coupled_hz": 56.433547852111204,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 5.716666666666667,
+      "drawn_frames_per_second": 11.846109170122467,
+      "ticks": 343,
+      "wall_seconds": 6.077945
+    },
+    {
+      "case": "cadence-p4-w1-slow1",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 14.062000000000012,
+      "kind": "ordinary-cadence",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 1,
+      "slow_quarter": true,
+      "coupled_hz": 15.160746395199341,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 1.5166666666666666,
+      "drawn_frames_per_second": 25.49004613698351,
+      "ticks": 91,
+      "wall_seconds": 6.002343
+    },
+    {
+      "case": "cadence-p4-w6-slow0",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 14.109000000000037,
+      "kind": "ordinary-cadence",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 6,
+      "slow_quarter": false,
+      "coupled_hz": 60.132508985279564,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 6.083333333333333,
+      "drawn_frames_per_second": 15.486180396208983,
+      "ticks": 365,
+      "wall_seconds": 6.069928
+    },
+    {
+      "case": "cadence-p4-w6-slow1",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 13.968999999999937,
+      "kind": "ordinary-cadence",
+      "profile": "PF bulk + inertia \u00b7 owner reference",
+      "workers": 6,
+      "slow_quarter": true,
+      "coupled_hz": 15.088288039729617,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 1.5166666666666666,
+      "drawn_frames_per_second": 23.710166919575112,
+      "ticks": 91,
+      "wall_seconds": 6.031168
+    },
+    {
+      "case": "cadence-p5-w1-slow0",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 15.219000000000051,
+      "kind": "ordinary-cadence",
+      "profile": "Gameplay Wave",
+      "workers": 1,
+      "slow_quarter": false,
+      "coupled_hz": 60.24306333487675,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 6.05,
+      "drawn_frames_per_second": 17.093761772706074,
+      "ticks": 363,
+      "wall_seconds": 6.02559
+    },
+    {
+      "case": "cadence-p5-w1-slow1",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 15.155999999999949,
+      "kind": "ordinary-cadence",
+      "profile": "Gameplay Wave",
+      "workers": 1,
+      "slow_quarter": true,
+      "coupled_hz": 15.191783886966522,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 1.5333333333333332,
+      "drawn_frames_per_second": 25.75998137355193,
+      "ticks": 92,
+      "wall_seconds": 6.055905
+    },
+    {
+      "case": "cadence-p5-w6-slow0",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 14.687999999999988,
+      "kind": "ordinary-cadence",
+      "profile": "Gameplay Wave",
+      "workers": 6,
+      "slow_quarter": false,
+      "coupled_hz": 60.54401276783902,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 6.1,
+      "drawn_frames_per_second": 19.51965438963116,
+      "ticks": 366,
+      "wall_seconds": 6.045189
+    },
+    {
+      "case": "cadence-p5-w6-slow1",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 14.657000000000039,
+      "kind": "ordinary-cadence",
+      "profile": "Gameplay Wave",
+      "workers": 6,
+      "slow_quarter": true,
+      "coupled_hz": 15.13189105903117,
+      "actual_fixed_delta": 0.016666666666666666,
+      "physical_seconds": 1.5166666666666666,
+      "drawn_frames_per_second": 24.776393052699387,
+      "ticks": 91,
+      "wall_seconds": 6.013789
+    }
+  ],
+  "interpretation": [
+    "A successful population means complete actual execution, source correspondence and conserved contracts, not owner physical/performance acceptance.",
+    "Water headless Hz is unthrottled coupled capacity; ordinary cadence Hz and actual draw counts are separate measurements.",
+    "Water stage means exclude the first180 warm-up intervals; achieved Hz measures all900 intervals and need not equal the reciprocal of the later mean.",
+    "Amphibian completion and floating support preserve the owner's traversal comparator; they do not assert the boat neutral-idle acceptance thresholds.",
+    "Long Coast phases measure the authored start harbour plus neutral/forward/coast inputs, not the entire voyage.",
+    "Long Coast native timing uses distinct completion identities when present, otherwise the older observer's coarser native tick. Other stage costs are frame-sampled last-completed readbacks, not exhaustive per-interval CPU totals.",
+    "worker_step_ms can describe a coupling/status publication without a new native tick. frame_ms is main-loop delta, not pure render or GPU duration; upload_ms is CPU upload work.",
+    "Do not add overlapping stages or attribute all costs to Water. Headless/graphical comparison is descriptive; it does not isolate GPU alone.",
+    "One/six and one/four worker requests run on the recorded hosted CPU. Participation is observed task claimants, not CPU utilization or owner-machine scaling.",
+    "Fixed limits and failures are retained. PressureFlow solver redevelopment remains HOLD under issue975."
+  ]
+}

@@ -65,7 +65,8 @@ func _register_core() -> void:
 	_register_button("world.load","Load start","Load the current authored name and replace the World. Save unsaved edits first; the existing loader owns admission.")
 	for item: Array in [["art","Art batches"],["architecture","Architecture…"],["materials","Materials Lab…"],
 			["strata","Strata Theatre…"],["water","Water Lab…"],["engine","Engine Lab…"],
-			["batch","Batch Lab…"],["actors","Configuration…"],["generator","New from generator…"]]:
+			["batch","Batch Lab…"],["actors","Configuration…"],["generator","New from generator…"],
+			["destruction","Destruction Workshop (Experimental)…"]]:
 		_register_button("tools." + item[0],item[1],"Open the existing tool. Its native transaction and approval protections still apply.")
 	register_action("workspace.controls","Hide / restore control shelf","Keep quick actions and canvas accessible.",wb.workspace_layout.toggle_collapsed,Callable(),"Ctrl+F1")
 	register_action("tools.stop","Stop / Cancel","Cancel gestures and ask active tool owners to Stop; admitted native work finishes safely.",wb.workspace_layout.stop_current_tools)

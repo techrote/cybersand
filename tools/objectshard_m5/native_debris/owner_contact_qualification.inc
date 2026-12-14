@@ -3,6 +3,7 @@ struct OwnerContactControl {
     World* world{};
     OwnerContactDisposition disposition{OwnerContactDisposition::hold};
     bool fail_commit_once{},zero_velocity{},valid_request{true},invalid_velocity{};
+    bool earlier_destination{},invalid_destination{};
     unsigned proposals{},commit_calls{},commits{};
     std::uint64_t last_committed{};
     OwnerContactRequest last{};
@@ -16,7 +17,12 @@ struct OwnerContactControl {
         response.velocity=c.zero_velocity?Velocity{}:Velocity{request.velocity.x/2,request.velocity.y};
         response.velocity_residual=c.zero_velocity?0:request.velocity_residual;
         if(c.invalid_velocity)response.velocity.x=std::numeric_limits<int>::min();
-        response.receipt=c.proposals;return response;
+        response.receipt=c.proposals;
+        if(c.earlier_destination||c.invalid_destination) {
+            response.destination_override=true;
+            response.destination={request.source.x+(c.invalid_destination?4:1),request.source.y};
+        }
+        return response;
     }
     static bool acknowledge(void* opaque,const OwnerContactRequest&,const OwnerContactDecision& response)noexcept {
         auto& c=*static_cast<OwnerContactControl*>(opaque);++c.commit_calls;
@@ -68,6 +74,27 @@ void owner_contact_commit_acknowledgement(){
     check(lane.begin_interval()&&c.proposals==1&&c.commit_calls==2&&c.commits==1&&lane.stats().updates==1&&!lane.owner_commit_pending(),
         "receipt retry cannot repeat native movement or proposal");
     (void)world.tick();check(lane.finish_interval(),"receipt acknowledged tick");
+}
+void owner_contact_physical_prefix_withdrawal(){
+    World world;setup(world);world.set(8,8,Material::RedBrick);os::Coordinator coordinator(world,configuration());
+    Lane lane(world,1008,64,64,1,Contact::finite,PeerSupport::provisional,
+        RestSupport::completed_hard_below,GravityLaw::original_60_ballistic);
+    check(lane.admit({8,8},{768,0})==Admission::accepted&&world.set_transient_obstacle(11,8,100),"physical prefix fixture");
+    const auto census=inventory(world);const auto tick=world.completed_tick_index();
+    OwnerContactControl c{&world};c.disposition=OwnerContactDisposition::resolve;c.invalid_destination=true;
+    check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"physical prefix resolver");
+    check(!lane.begin_interval()&&lane.preparation_pending()&&lane.stats().updates==0&&c.commits==0&&
+        world.completed_tick_index()==tick&&inventory(world)==census,"owner cannot move beyond or sideways from the admitted prefix");
+    c.invalid_destination=false;c.earlier_destination=true;c.fail_commit_once=true;
+    check(!lane.begin_interval()&&lane.owner_commit_pending()&&lane.stats().updates==1,"earlier actual native placement awaits reciprocal acknowledgement");
+    std::array<MotionClaim,1> claims{};
+    check(lane.copy_motion_claims(claims)==1&&claims[0].position==Pos{9,8}&&inventory(world)==census,
+        "exact earlier destination retains one complete native carrier");
+    const auto proposals=c.proposals;
+    check(lane.begin_interval()&&c.proposals==proposals&&c.commits==1&&lane.stats().updates==1,
+        "acknowledgement retry cannot repeat clamped placement");
+    (void)world.tick();check(lane.finish_interval()&&world.completed_tick_index()==tick+1,"physical prefix consumes one native interval");
+    validate_claims(world,lane.completed(true));
 }
 void owner_contact_broad_phase_miss(){
     for(bool final_mask:{false,true}){
@@ -165,7 +192,7 @@ void owner_contact_protocol_contract(){
             check(unit_square_intersects(from,to,{x,y})==independent_square_sweep(from,to,{x,y}),
                 "axis-aligned fast contact agrees with independent bounded sweep");
         }
-    owner_contact_forward_continuation();owner_contact_commit_acknowledgement();owner_contact_broad_phase_miss();
+    owner_contact_forward_continuation();owner_contact_commit_acknowledgement();owner_contact_physical_prefix_withdrawal();owner_contact_broad_phase_miss();
     owner_contact_incompatible_tie();owner_contact_same_owner_raster_corner();
     owner_contact_static_owner_tie();owner_contact_moving_support();
     std::cout<<"{\"case\":\"definitive004-native-owner-contact-protocol-v1\",\"status\":\"PASS\","

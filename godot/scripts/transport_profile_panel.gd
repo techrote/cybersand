@@ -142,6 +142,7 @@ func save_copy() -> void:
 	draft=candidate
 	refresh()
 	status.text="User copy saved to "+CyberTransportProfiles.LOCAL_PATH
+	preload("res://scripts/export_path_actions.gd").show_for(status,CyberTransportProfiles.LOCAL_PATH)
 
 func load_copy() -> void:
 	if not FileAccess.file_exists(CyberTransportProfiles.LOCAL_PATH): status.text="No saved user copy";return

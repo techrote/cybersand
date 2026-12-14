@@ -1025,6 +1025,15 @@ public:
                                 std::abs(v.y*15+int(owner_decision.velocity_residual))>speed_cap*15){
                                 ++stats_.owner_contact_holds;return defer();
                             }
+                            if(owner_decision.destination_override) {
+                                const auto candidate=owner_decision.destination;
+                                const auto prefix=clear_owner_prefix(source,result.last,[&](Pos at){return at==candidate;});
+                                const auto checked=prefix ? finite_prefix(source,candidate,[&](Pos at){return blocked(at,source);}) : Hit{};
+                                if(!prefix || !inside(candidate) || masked(candidate) || checked.blocked || checked.last!=candidate) {
+                                    ++stats_.owner_contact_holds;return defer();
+                                }
+                                result.last=candidate;
+                            }
                             owner_resolved=true;break;
                         }
                         if(ignored_count&&masked(result.last)){

@@ -278,6 +278,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
+    ClassDB::bind_method(D_METHOD("object_shard_remove_supports", "request"), &CyberNativeCellWorld::object_shard_remove_supports);
     ClassDB::bind_method(D_METHOD("object_shard_edit_cell", "cell", "material", "state_a", "state_b", "temperature"), &CyberNativeCellWorld::object_shard_edit_cell);
     ClassDB::bind_method(D_METHOD("object_shard_inspect_cell", "cell"), &CyberNativeCellWorld::object_shard_inspect_cell);
     ClassDB::bind_method(D_METHOD("object_shard_prepare_next"), &CyberNativeCellWorld::object_shard_prepare_next);
@@ -891,6 +892,44 @@ Dictionary CyberNativeCellWorld::object_shard_workbench_action(const Dictionary&
     receipt["world_revision"]=static_cast<std::int64_t>(revision_);
     return receipt;
 }
+Dictionary CyberNativeCellWorld::object_shard_remove_supports(const Dictionary& request) {
+    Dictionary refused;refused["ok"]=false;refused["accepted"]=false;
+    refused["reason"]="world_support_owner_frontier";
+    if (mechanical_mutation_fenced() || !shard_owner() || !mechanical_.bound || !world_ || world_->has_failed())
+        return refused;
+    auto& coordinator=*shard_lab_->coordinator_;
+    const auto frontier=coordinator.m4_owner_readback();
+    for (const char* key:{"native_instance_id","shard_session","world_incarnation","generation","world_revision"})
+        if (request.get(key,Variant()).get_type()!=Variant::INT) return refused;
+    if (static_cast<std::int64_t>(request["native_instance_id"])!=static_cast<std::int64_t>(get_instance_id()) ||
+        static_cast<std::int64_t>(request["shard_session"])!=static_cast<std::int64_t>(frontier.session) ||
+        static_cast<std::int64_t>(request["world_incarnation"])!=static_cast<std::int64_t>(frontier.world_incarnation) ||
+        static_cast<std::int64_t>(request["generation"])!=static_cast<std::int64_t>(mechanical_.generation) ||
+        static_cast<std::int64_t>(request["world_revision"])!=static_cast<std::int64_t>(revision_)) return refused;
+    if (request.get("cells",Variant()).get_type()!=Variant::ARRAY) return refused;
+    const Array cells=request["cells"];
+    if (cells.is_empty() || cells.size()>256) {refused["reason"]="world_support_capacity";return refused;}
+    std::array<cybersand::object_shard::WorldEditTarget,256> targets{};
+    for (std::int64_t i=0;i<cells.size();++i) {
+        if (cells[i].get_type()!=Variant::VECTOR2I) return refused;
+        const Vector2i point=cells[i];
+        targets[static_cast<std::size_t>(i)]={point.x,point.y,coordinator.inspect_world(point.x,point.y),
+            coordinator.world_witness(point.x,point.y)};
+    }
+    const auto before=coordinator.world_material_revision();
+    const auto result=coordinator.remove_world_supports(frontier.session,coordinator.next_transaction(),before,
+        std::span(targets).first(static_cast<std::size_t>(cells.size())));
+    auto receipt=shard_lab_->result(result.result);
+    if (coordinator.world_material_revision()!=before) ++revision_;
+    receipt["accepted"]=receipt.get("ok",false);
+    receipt["reason"]=receipt.get("detail",String());
+    receipt["removed_cells"]=result.stats.removed_cells;
+    receipt["changed_cells"]=result.stats.changed_cells;
+    receipt["native_tick"]=static_cast<std::int64_t>(world_->completed_tick_index());
+    receipt["world_revision"]=static_cast<std::int64_t>(revision_);
+    return receipt;
+}
+
 Dictionary CyberNativeCellWorld::object_shard_edit_cell(Vector2i cell,
     std::int64_t material, std::int64_t state_a, std::int64_t state_b, std::int64_t temperature) {
     if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
