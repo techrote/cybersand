@@ -77,11 +77,12 @@ jobs:
           GODOT="$(find "$RUNNER_TEMP/godot" -maxdepth 1 -iname '*console.exe' -print -quit)"
           test -n "$GODOT"
           "$GODOT" --headless --path godot --editor --quit
-          for script in             test_water_dynamics_gallery.gd             test_cumulative_vehicle_navigation.gd             test_cumulative_vehicle_water_controls.gd
+          "$GODOT" --headless --path godot --script res://tests/test_water_dynamics_gallery.gd
+          for script in test_cumulative_vehicle_navigation.gd test_cumulative_vehicle_water_controls.gd test_mainline_feature_water.gd
           do
-            "$GODOT" --headless --path godot --script "res://tests/$script"
+            "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --rendering-driver opengl3_angle \
+              --path godot --script "res://tests/$script"
           done
-          "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --rendering-driver opengl3_angle             --path godot --script res://tests/test_mainline_feature_water.gd
 
       - name: Run one complete 13-profile graphical Water receipt
         run: |
