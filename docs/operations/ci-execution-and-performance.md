@@ -294,8 +294,20 @@ wall time. It changes neither publication ownership nor runtime provenance.
 
 ## Parallel worldgen showcase execution
 
-The complete normal and ASan/UBSan worldgen targets each retain 28 original
-compiler/link commands, 12 objects, 16 executables and 16 test executions. Seven
+The normal and ASan/UBSan worldgen targets each require 29 compiler/link
+commands, 12 objects, 17 executables and 17 test executions. The STRATA
+district plan is an independent prerequisite of the ordered main recipes.
+Its executable must be linked and run exactly once in each graph. The clean
+target removes both district binaries.
+
+On 2026-12-14 the creative integration at 6b2baecedc failed Native run
+49364829905 because the previous inventory rejected the district binary.
+With the inventory and clean rules updated locally, all 24 tests passed under
+Ubuntu 24.04 WSL using `python3 tools/ci/test_worldgen_build_inventory.py` in
+an isolated fixture copy. These tests cover scheduling and command identity.
+Hosted Native execution establishes the scientific results separately.
+
+Seven
 independent showcase executables are individual required Make targets. Hosted
 execution uses the existing two-job Make limit for both compilation and tests;
 it adds no worker pool or extra family. Each ordinary showcase invocation uses

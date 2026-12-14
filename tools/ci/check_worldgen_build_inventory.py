@@ -56,6 +56,9 @@ def expected_commands(sanitized: bool) -> dict[str, list[str]]:
     family = "sanitized" if sanitized else "normal"
     suffix = "_sanitized" if sanitized else ""
     expected: dict[str, list[str]] = {}
+    district = f"build/test_strata_district_plan{suffix}"
+    expected[district] = [COMPILER, *flags(sanitized, False),
+                          "native/tests/test_strata_district_plan.cpp", "-o", district]
     for threaded in (False, True):
         folder = family + ("-threaded" if threaded else "")
         for source in SOURCES:
@@ -103,6 +106,8 @@ def inspect_commands(text: str, sanitized: bool) -> dict:
     required_showcases = [f"build/test_{test}{suffix}" for test in SHOWCASES]
     required_main = [f"./build/test_{test}{suffix}" for test in TESTS]
     showcases: list[str] = []
+    district = f"build/test_strata_district_plan{suffix}"
+    district_ran = False
     main_tests: list[str] = []
     pending_showcase: str | None = None
     label = "Running sanitized" if sanitized else "Running"
@@ -140,6 +145,10 @@ def inspect_commands(text: str, sanitized: bool) -> dict:
                     "Wrong or duplicate showcase execution")
             require(binary in outputs, "Showcase execution precedes its binary link")
             pending_showcase = binary
+        elif command == [district]:
+            require(district in outputs and not district_ran and not main_tests,
+                    "Missing link, duplicate or late district test")
+            district_ran = True
         else:
             require(len(command) == 1 and command[0].startswith("./build/test_"),
                     "Unexpected executable command in dry-run")
@@ -148,13 +157,15 @@ def inspect_commands(text: str, sanitized: bool) -> dict:
             main_tests.append(command[0])
     require(pending_showcase is None and set(showcases) == set(required_showcases),
             "Missing showcase execution")
+    require(district_ran, "Missing district test")
     require(outputs == set(expected), "Missing compilation or link prerequisite")
     require(main_tests == required_main, "Nine-main-test inventory/order changed")
     return {"compile_link_commands":compile_commands,
             "required_showcase_tests":required_showcases, "ordered_main_tests":main_tests,
             "required_showcase_logs":[f"worldgen-showcase-logs/{Path(binary).name}.log"
                                       for binary in required_showcases],
-            "execution_count":len(showcases) + len(main_tests),
+            "district_test":district,
+            "execution_count":1 + len(showcases) + len(main_tests),
             "object_count":sum(output.endswith(".o") for output in outputs),
             "binary_count":sum(not output.endswith(".o") for output in outputs)}
 
