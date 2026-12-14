@@ -85,8 +85,58 @@ func _check_exact_static_transport() -> void:
 	surface.free()
 
 
+func _check_independent_domain() -> void:
+	var a: CyberDepthLayerSurface = Surface.new()
+	var b: CyberDepthLayerSurface = Surface.new()
+	check(a.configure("a",true,Vector2i(8,8),Vector2i(8,8),"opengl3_angle",true)
+		and b.configure("b",true,Vector2i(8,8),Vector2i(8,8),"opengl3_angle",true), "independent Web surfaces configure")
+	var bytes := PackedByteArray()
+	bytes.resize(128)
+	var p := {"layer_id":"a","reset_generation":1,"layer_tick":0,"serial":1,"channels":2,
+		"full_refresh":true,"rectangles":PackedInt32Array([0,0,8,8,0,16]),"cells":bytes}
+	check(a.apply_packet(p,true) and Selector.material_domain_identity(a._material.shader).get("absent_families",0) == 31,
+		"empty native publication independently proves mask31")
+	var other := p.duplicate()
+	other.layer_id = "b"
+	var building := bytes.duplicate()
+	building[0] = 81
+	other.cells = building
+	check(b.apply_packet(other,true) and Selector.material_domain_identity(b._material.shader).get("absent_families",0) == 30,
+		"building owner cannot borrow empty owner's mask")
+	check(Selector.material_domain_identity(a._material.shader).get("absent_families",0) == 31,
+		"other owner publication does not alter first owner")
+	p.serial = 2
+	p.cells = building
+	check(a.apply_packet(p,true) and a._material.shader == b._material.shader,
+		"independently certified compatible owners share exact shader resource")
+	var exotic := bytes.duplicate()
+	exotic[0] = 132
+	p.reset_generation = 2
+	p.serial = 1
+	p.cells = exotic
+	check(a.apply_packet(p,true) and Selector.material_domain_identity(a._material.shader).get("absent_families",0) == 29,
+		"new generation introduces exotic family and selects safe replacement")
+	check(Selector.material_domain_identity(b._material.shader).get("absent_families",0) == 30,
+		"generation change does not invalidate unrelated native owner")
+	var proof: RefCounted = a._web_domain_proof
+	var base := a._material.shader
+	var wrapped := Selector.strata_opacity_for_shader(base)
+	proof.refuse("test_handoff")
+	a._material.shader = wrapped
+	check(proof.bind(a._material,a._material_rect,a.cell_texture,a.cell_texture,"opengl3_angle","all",true)
+		and Selector.strata_opacity_base(a._material.shader) == base,
+		"exact opacity wrapper binds only against own current/previous publication")
+	a.cell_texture.update(Image.create_from_data(8,8,false,Image.FORMAT_RG8,building))
+	var fallback := Selector.strata_opacity_base(a._material.shader)
+	check(fallback != null and Selector.material_domain_identity(fallback).is_empty()
+		and not proof.status().active,"foreign texture change synchronously revokes wrapper subset")
+	a.free()
+	b.free()
+
+
 func run() -> void:
 	_check_exact_static_transport()
+	_check_independent_domain()
 	var source_before: String = Palette.code
 	var default_surface: SubViewport = Surface.new()
 	check(default_surface.configure("default", true, Vector2i(8,8), Vector2i(8,8)),

@@ -8946,7 +8946,7 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 
 
 func update_render_texture() -> void:
-	if (_palette_domain_owner_supported() or _emission_certificate_owner_supported()) and texture is ImageTexture:
+	if (_palette_domain_owner_supported(true) or _emission_certificate_owner_supported()) and texture is ImageTexture:
 		var domain_started := Time.get_ticks_usec()
 		if _palette_domain_certificate.publish(texture as ImageTexture, image, _vapour_source_certificate):
 			var exact_reused: bool = _palette_domain_certificate.last_exact_upload_reused
@@ -9068,7 +9068,7 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		# image, including reset/mode-switch followed by another same-frame edit.
 		_vapour_source_certificate.classify_full(current, world_extent, _vapour_certificate_owner_supported())
 		var domain_pair_created := false
-		if _palette_domain_owner_supported() or _emission_certificate_owner_supported():
+		if _palette_domain_owner_supported(true) or _emission_certificate_owner_supported():
 			if _palette_static_region_requested:
 				_palette_domain_certificate.set_region_capture(PaletteStaticRegionCache.capture_for_extent(current.get_size()), true)
 			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate)
@@ -9213,11 +9213,11 @@ func browser_presentation_observation() -> Dictionary:
 	return _browser_presentation_route.duplicate(true)
 
 
-func _palette_domain_owner_supported() -> bool:
+func _palette_domain_owner_supported(allow_web_strata: bool = false) -> bool:
 	# Default measured policy selects proved Workbench31 and botanical7 subsets.
 	# Explicit1 diagnoses other masks;0 restores the complete original path.
 	# Full-history and other publication contracts keep their original resources.
-	return _palette_domain_requested and not _workbench_submission_requested and not _strata_borrows_play_palette() \
+	return _palette_domain_requested and not _workbench_submission_requested and (not _strata_borrows_play_palette() or (allow_web_strata and OS.has_feature("web"))) \
 		and DisplayServer.get_name() != "headless" \
 		and _palette_presentation_driver() == CyberPaletteShader.ANGLE_DRIVER_NAME \
 		and _material_publication_mode == "full" and _material_full_ring == null \
@@ -9253,8 +9253,18 @@ func _update_palette_material_domain() -> void:
 	if not _palette_domain_requested:
 		_palette_domain_certificate.refuse("material_domain_disabled")
 		return
-	if not _palette_domain_owner_supported():
+	if not _palette_domain_owner_supported(true):
 		_palette_domain_certificate.refuse("owner_or_publication_contract_refused")
+		return
+	if _strata_borrows_play_palette():
+		# During pending adoption or flat inspection retain the strict pinned
+		# original resource. Only the live, authenticated opacity wrapper may
+		# borrow the certificate for Main's own current/previous texture pair.
+		if not OS.has_feature("web") or world_shader == null or CyberPaletteShader.strata_opacity_base(world_shader.shader) == null:
+			_palette_domain_certificate.refuse("strata_pending_or_flat")
+			return
+		_palette_domain_certificate.bind(world_shader, world_view, texture, previous_texture,
+			_palette_presentation_driver(), "all", true)
 		return
 	_palette_domain_certificate.bind(world_shader, world_view, texture, previous_texture,
 		_palette_presentation_driver(), _palette_domain_policy)
