@@ -1,9 +1,9 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 10,
-  "purpose": "Renew bounded current-main admission controls after Liquid Comparison refusal readback synchronization",
+  "revision": 11,
+  "purpose": "Renew current-main controls for owner restoration and retirement observations",
   "full_regression_qualification": false,
-  "reason": "Preserve every current-main command, deadline and assertion while the Liquid Comparison UI fixture waits once for its exact refused request and published native attempt, instead of racing Main's earlier outcome consumption. Retain the shard-40 failed assertion, missing-kind script abort and original watchdog failure. Local isolated before/after controls are not a full regression campaign or acceptance bypass; complete-history custody pagination and all runtime gates remain unchanged.",
+  "reason": "Preserve commands, case populations and deadlines. Observe actor rollback at the synchronous refusal boundary and require its matching published refusal. Distinguish mailbox lock contention from a read of authority. Retain the original failures and require full Ready qualification.",
   "experiment": "current-main-admission",
   "reference_source": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5"
 }

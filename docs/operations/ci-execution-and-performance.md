@@ -524,6 +524,38 @@ qualified runs intentionally report insufficient history.
 
 ## Reproducing the apparatus checks
 
+### Workbench restoration and retirement observations — 14 December 2026
+
+At f889dd5fb6a161ad6bca904b5a8e0a4614ffda9a, Windows
+[shard 10](https://github.com/techrote/cybersand/actions/runs/49274686482/job/151604211305)
+missed the running actor rollback. The observer later recorded a different,
+paused refusal. Main can reconcile a refusal outside snapshot consumption.
+The fixture now captures the live state immediately after the synchronous
+restoration returns. Its original settlement wait also requires a copied
+refusal for the same serial. Pose, momentum, energy, session, body IDs,
+running state and renewed producer authority remain required.
+
+[Shard 3](https://github.com/techrote/cybersand/actions/runs/49274686482/job/151604211285)
+failed the single nonblocking retirement read. The old result omitted the
+returned status, so lock contention is a hypothesis. The worker can return
+a contention marker without reading authority. The fixture records up to
+four observations separated by at most three process frames. Only an empty
+contention response permits another probe. The first observation of authority
+must be exactly retired without a snapshot. Active, transitional, malformed,
+payload-bearing and exhausted probes fail. Six fixture controls exercise
+those distinctions. The immediate blocking null checks remain in force.
+
+Local diagnostic runs use the same isolated Windows Godot 4.7 and runtime
+pair as the liquid comparison above. Run each script with
+`--headless --path <stage>/godot --script res://tests/test_workbench_<name>.gd`
+for `actor_composition` and `native_rendezvous_integration`. Retain
+`Consolidation-001/liquid-check/{before,after}-<name>-{1,2,3}.log`.
+All three runs per version passed. Actor composition recorded 199 checks
+per run. Rendezvous recorded 143 before and 149 after, with immediate
+retirement on all three revised live reads. The local runtime delta from f889dd5fb is confined to those two fixtures. Hosted
+case deadlines remain 3940 and 1200 seconds respectively. No runtime or
+physical acceptance follows from these local controls.
+
 ### Complete attempt-history cost accounting
 
 The accounting readers capture each bounded input once, then parse and hash
