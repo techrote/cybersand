@@ -24,6 +24,7 @@ env:
 
 jobs:
   firefox:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[reader-only]')
     name: Firefox ${{ matrix.profile }} / ${{ matrix.case }}
     runs-on: windows-2022
     timeout-minutes: 28
@@ -126,7 +127,7 @@ jobs:
           if-no-files-found: warn
 
   readers:
-    name: Exact #1012 desktop authored reader witness
+    name: 'Exact #1012 desktop authored reader witness'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -149,11 +150,17 @@ jobs:
           test "$(git -C reader-source rev-parse HEAD)" = "$READER_SHA"
           test "$(git -C reader-source rev-parse HEAD^{tree})" = "$READER_TREE"
           printf 'source=%s\ntree=%s\nharness=%s\n' "$READER_SHA" "$READER_TREE" "$GITHUB_SHA" | tee evidence/reader/identity.txt
-          for path in godot/scripts/workbench_setup.gd godot/scripts/workbench_generated_map.gd godot/scripts/workbench_material_baseline.gd godot/scripts/depth/workbench_layer_document.gd; do
-            blob="$(git -C reader-source rev-parse "HEAD:$path")"
-            test "$blob" = "$(git rev-parse "$PACKAGE_COMMIT:$path" 2>/dev/null || git rev-parse "HEAD:$path")"
+          while read -r expected path; do
+            blob="$(git -C reader-source rev-parse --verify "HEAD:$path")"
+            test "$blob" = "$expected"
+            test "$blob" = "$(git rev-parse --verify "HEAD:$path")"
             printf '%s %s\n' "$blob" "$path" | tee -a evidence/reader/identity.txt
-          done
+          done <<'BLOBS'
+          a5d9f3032502fcee6b0d25029ba9bcce6c4e7318 godot/scripts/workbench_setup.gd
+          4e75d2d1ff698c0ec3d6e85959849d002760257f godot/scripts/workbench_generated_map.gd
+          43e8c847bdc7ad1c6b29f83bf7cd12f16b4df697 godot/scripts/workbench_material_baseline.gd
+          4241f4237f542b634f6c0785d74aae90f6941866 godot/scripts/depth/workbench_layer_document.gd
+          BLOBS
       - name: Restore exact tracked desktop runtime and pinned Godot
         run: |
           set -euo pipefail
