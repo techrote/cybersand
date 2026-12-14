@@ -105,7 +105,8 @@ try{
     await owner.close();
     current=contender;
     await contender.bringToFront();
-    await contender.getByRole('button',{name:'Reload this evaluator'}).click({timeout:remaining(10000)});
+    await Promise.all([contender.waitForNavigation({waitUntil:'domcontentloaded',timeout:remaining(90000)}),
+      contender.getByRole('button',{name:'Reload this evaluator'}).click({timeout:remaining(10000)})]);
     await requireReady(contender,'transfer-after-owner-document-closed');
     owner=contender;
   }
@@ -131,7 +132,8 @@ try{
   await fault.waitForTimeout(1000);
   const late=await snapshot(fault,'post-fault-release');
   check('late-engine-error-cannot-reclassify-terminal',late.startup.phase==='timeout'&&late.startup.terminal);
-  await fault.getByRole('button',{name:'Reload this evaluator'}).click({timeout:remaining(10000)});
+  await Promise.all([fault.waitForNavigation({waitUntil:'domcontentloaded',timeout:remaining(90000)}),
+    fault.getByRole('button',{name:'Reload this evaluator'}).click({timeout:remaining(10000)})]);
   await requireReady(fault,'explicit-recovery-after-watchdog');
   await capture(fault,'04-recovered-ready');
   await ownerContext.close();

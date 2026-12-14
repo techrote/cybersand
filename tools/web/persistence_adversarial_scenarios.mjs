@@ -168,7 +168,8 @@ export async function runPersistenceAdversarialScenarios({
     await page.close();
     await contender.bringToFront();
     setPhase('persistent-runtime-explicit-reload');
-    await contender.getByRole('button',{name:'Reload this evaluator'}).click({timeout:bound(10000)});
+    await Promise.all([contender.waitForNavigation({waitUntil:'domcontentloaded',timeout:bound(90000)}),
+      contender.getByRole('button',{name:'Reload this evaluator'}).click({timeout:bound(10000)})]);
     await contender.waitForFunction(()=>{
       const startup=window.CyberSandStartup?.snapshot();
       return startup?.terminal===true;
@@ -194,6 +195,7 @@ export async function runPersistenceAdversarialScenarios({
   await setPaused(true, contender);
   const adopted = await snapshot('contender-retry-restored-native-profile', contender);
   check('released-profile-opens-in-original-contending-tab', !adopted.persistent_areas.quarantined &&
+    adopted.persistent_areas.ready && !adopted.persistent_areas.busy &&
     adopted.persistent_areas.session_id === finalSaved.persistent_areas.session_id &&
     adopted.persistent_areas.durable_generation >= finalSaved.persistent_areas.durable_generation,
   {session_id: adopted.persistent_areas.session_id,
