@@ -1,0 +1,201 @@
+{
+  "schema": "cybersand-ci-hosted-evidence-index-v1",
+  "qualified_source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+  "run_id": 49071838808,
+  "archive": "hosted-qualification.tar.gz",
+  "archive_sha256": "2719d7355b8bd64306b805f1cd1ee0c07c240d26c2d2022854feae63e368a24b",
+  "files": {
+    "provider-zips/16657559294.zip": {
+      "sha256": "dde7880a9057466201edfd17e14cdc746b8e8027139741ba348444d3dcbc0b7d",
+      "bytes": 402146
+    },
+    "provider-zips/16658038078.zip": {
+      "sha256": "cbf25acad9b5f7dde8c600003383e08fa8b4e1f60d6df853ec5a154a33cfee62",
+      "bytes": 60941
+    },
+    "provider-zips/16658104452.zip": {
+      "sha256": "79315b45f98dd5e6c4a64dc6080343d3e7a2652adcf9b0b0f9c9c29ca8c5c658",
+      "bytes": 67214
+    },
+    "provider-zips/16658463796.zip": {
+      "sha256": "6f264713c8084163cdbe104a1c516b7db6974aebedceba000f072f1d54d83bab",
+      "bytes": 67867
+    },
+    "provider-zips/16658945191.zip": {
+      "sha256": "8cc4f9c6e9862605eb0b14f81f984ac70df04735553516beadfbdad9c2962f54",
+      "bytes": 61628
+    },
+    "provider-api/artifact-pages.json": {
+      "sha256": "61a76c01ecdf75d15219e5e6e62b9fc94cd5ae79e20f852edc70d149693b100e",
+      "bytes": 4779
+    },
+    "provider-api/job-pages.json": {
+      "sha256": "0605982a2fb5ca5ca5336aa546d05d2a918123d3c63383daf600ff79e89045c3",
+      "bytes": 21567
+    },
+    "provider-api/run.json": {
+      "sha256": "4cc7f1ffad2d1e6dfd9e15fd2a5d426553feb94c2c49a17913ef48f66eb023e5",
+      "bytes": 14394
+    },
+    "artifact-page.json": {
+      "sha256": "049da25a21272c40ca2138dddc1655ea8c36b907aa99cfc44888c1dffa4746d9",
+      "bytes": 4565
+    },
+    "verified-archives.json": {
+      "sha256": "afeccef795ba90887a6da140ef667527e1c52cfa0f47ed62a83b0bfdad49746e",
+      "bytes": 2210
+    },
+    "metrics.json": {
+      "sha256": "5ec62032ef144914c502aec2f4c1d040bbed09685df3b5196fe09d1499d2aa43",
+      "bytes": 17616
+    },
+    "independent-reviews/B-linux-comparison.json": {
+      "sha256": "bcfced73db8ddb0665be0265ebfba239934a920a98b4c5b488356d29a05f0fe0",
+      "bytes": 6400
+    },
+    "independent-reviews/B-windows-comparison.json": {
+      "sha256": "2117b2166a1eb15fdc4ee50fd4f63fc05d54e21d08b194131bdbed8c7efc0a0b",
+      "bytes": 12665
+    },
+    "independent-reviews/B-hosted-jobs-49071838808.json": {
+      "sha256": "b0eea0eae6b50794ec0dc8c196a11ca42917bf6886acad42008c34dc60f05098",
+      "bytes": 20409
+    },
+    "independent-reviews/B-hosted-scheduling-review.md": {
+      "sha256": "0b0964c325edb4ea468791c0614709902162ca2fbf4a778a2fe95d2b996f0e01",
+      "bytes": 6495
+    },
+    "independent-reviews/control-history-review.json": {
+      "sha256": "4804ec1431bf64317c2f07f94ac6dc866f69478d878ad2d6fad5611ab8d56420",
+      "bytes": 5041
+    },
+    "independent-reviews/a/hosted-review-49071838808/provider-artifacts.json": {
+      "sha256": "96be8a012979cbd300aac6b3e97bf0de9d28934700f4cb652f5e6af2e0041dce",
+      "bytes": 3738
+    },
+    "independent-reviews/a/hosted-review-49071838808/provider-jobs.json": {
+      "sha256": "82e935c5d83c5f9a26511116ddc2bd4b9212f3c3532131c9ebf3af3662eef43a",
+      "bytes": 14452
+    },
+    "independent-reviews/a/hosted-review-49071838808/provider-run.json": {
+      "sha256": "e148f31a6765623e255a007e6c4de1be8d56e4d4657c43575b6f4c302bdbf47e",
+      "bytes": 12849
+    },
+    "independent-reviews/a/hosted-review-49071838808/review-attempt-1.json": {
+      "sha256": "89eb0be8fbd7a095671b5cb96242d010907333eefc6584978e8a7386d8d545d8",
+      "bytes": 478
+    },
+    "independent-reviews/a/hosted-review-49071838808/review-attempt-2-script.py": {
+      "sha256": "a52db4d17df3f68047c79e724841792a3152b3860b983462be22f9c98ea45880",
+      "bytes": 19120
+    },
+    "independent-reviews/a/hosted-review-49071838808/review-attempt-2.json": {
+      "sha256": "83c1ff4ced6895325956443a0821f866c1412cc9a227ff9f37cfcbd31ba2e710",
+      "bytes": 363
+    },
+    "independent-reviews/a/hosted-review-49071838808/review-attempt-3.log": {
+      "sha256": "9be8203656dfd79a7e43bbd8c356ab01807ad3f86df1c6e100af8bb7afbedc69",
+      "bytes": 263
+    },
+    "independent-reviews/a/hosted-review-49071838808/review-files-sha256.json": {
+      "sha256": "5740c65c36fe8c5cd2f0673d0db0dfa5f93aa1071ab9e2f153464e44c6e0d7a5",
+      "bytes": 918
+    },
+    "independent-reviews/a/hosted-review-49071838808/review.json": {
+      "sha256": "34fa0c5fc6b1ff35afe968caa650cffe523ba00e422e8de24a06192f0b2e7196",
+      "bytes": 51557
+    },
+    "independent-reviews/a/hosted-review-49071838808/review.md": {
+      "sha256": "0c83a5132e0bac9b34a194e74de456a85266df4953fd1993a2fb9d1d856c146c",
+      "bytes": 7148
+    },
+    "independent-reviews/a/hosted-review-49071838808/review.py": {
+      "sha256": "ebddc7b6b1268dbe21863a596febbbc5b6d7cb17ea945ed1f19faf9821ed3ae0",
+      "bytes": 19100
+    },
+    "independent-reviews/a/material-world-build-investigation/build-input-inspection.json": {
+      "sha256": "9eb6b785cc89d136338f473752c46e0327915f944724aee860cf159b52166d67",
+      "bytes": 420905
+    },
+    "independent-reviews/a/material-world-build-investigation/documentation-job-snapshot.json": {
+      "sha256": "1b66482335e0fb09c949531f905f552241847efe1b17bda535dcae93ba18545e",
+      "bytes": 6072
+    },
+    "independent-reviews/a/material-world-build-investigation/files-sha256.json": {
+      "sha256": "487eb986a9385c3a56ecba98fd5a68e22f8b2460a81d5274bdee8cb2f59ddc11",
+      "bytes": 752
+    },
+    "independent-reviews/a/material-world-build-investigation/findings.json": {
+      "sha256": "99c03dd563872db3a5ecafa9e291b192e87690d99e3e4e6eecfe792c5cceac56",
+      "bytes": 1930
+    },
+    "independent-reviews/a/material-world-build-investigation/findings.md": {
+      "sha256": "c3b79ee1ce092a5ca5f1bbd442d222cf726155ff4586a9e91ddd07f7be8ecb74",
+      "bytes": 8270
+    },
+    "independent-reviews/a/material-world-build-investigation/inspect-inputs.log": {
+      "sha256": "ea184fc579b4de4c2d821a60d06bfc2a09ac053f6f212f67e156dce20a0e9b8e",
+      "bytes": 2501
+    },
+    "independent-reviews/a/material-world-build-investigation/inspect_inputs.py": {
+      "sha256": "a5e74f381ea709d953bb290f32c4ccb77fbb2fff37d12fe94e0a855fc20bc24a",
+      "bytes": 5112
+    },
+    "independent-reviews/a/material-world-build-investigation/lab_effects_probe.hpp": {
+      "sha256": "5a9085010ed9630a52036943175e981607a1639ebfdb2aed66f0db14c1d52647",
+      "bytes": 10545
+    },
+    "independent-reviews/a/material-world-build-investigation/lab_world_probe.cpp": {
+      "sha256": "e8b59cdbec2ea52c521a28145b182dc824ebc8b1a16a42451aca68adcbac3676",
+      "bytes": 22273
+    }
+  },
+  "provider_artifacts": [
+    {
+      "artifact_id": 16658945191,
+      "name": "ci-schedule-linux-32-49071838808-1",
+      "sha256": "8cc4f9c6e9862605eb0b14f81f984ac70df04735553516beadfbdad9c2962f54",
+      "bytes": 61628,
+      "files": 41,
+      "source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+      "directory": "/workspace/scratch/d9e2135b36ca/mission-evidence/hosted-49071838808/16658945191"
+    },
+    {
+      "artifact_id": 16658463796,
+      "name": "ci-schedule-linux-16-49071838808-1",
+      "sha256": "6f264713c8084163cdbe104a1c516b7db6974aebedceba000f072f1d54d83bab",
+      "bytes": 67867,
+      "files": 44,
+      "source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+      "directory": "/workspace/scratch/d9e2135b36ca/mission-evidence/hosted-49071838808/16658463796"
+    },
+    {
+      "artifact_id": 16658104452,
+      "name": "ci-schedule-windows-16-49071838808-1",
+      "sha256": "79315b45f98dd5e6c4a64dc6080343d3e7a2652adcf9b0b0f9c9c29ca8c5c658",
+      "bytes": 67214,
+      "files": 44,
+      "source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+      "directory": "/workspace/scratch/d9e2135b36ca/mission-evidence/hosted-49071838808/16658104452"
+    },
+    {
+      "artifact_id": 16658038078,
+      "name": "ci-schedule-windows-32-49071838808-1",
+      "sha256": "cbf25acad9b5f7dde8c600003383e08fa8b4e1f60d6df853ec5a154a33cfee62",
+      "bytes": 60941,
+      "files": 41,
+      "source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+      "directory": "/workspace/scratch/d9e2135b36ca/mission-evidence/hosted-49071838808/16658038078"
+    },
+    {
+      "artifact_id": 16657559294,
+      "name": "ci-infrastructure-controls-49071838808-1",
+      "sha256": "dde7880a9057466201edfd17e14cdc746b8e8027139741ba348444d3dcbc0b7d",
+      "bytes": 402146,
+      "files": 24,
+      "source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+      "directory": "/workspace/scratch/d9e2135b36ca/mission-evidence/hosted-49071838808/16657559294"
+    }
+  ],
+  "scope": "Original provider ZIP bytes, complete terminal metadata, bounded performance observations and independent reviews; no full regression or mapped-module claim."
+}

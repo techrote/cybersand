@@ -1,0 +1,9 @@
+{
+  "schema": "cybersand-ci-infrastructure-request-v1",
+  "revision": 13,
+  "purpose": "Preserve Gallery shader ownership while recording exact settlement",
+  "full_regression_qualification": false,
+  "reason": "Use a post-node idle timer to record exact Gallery settlement without registering a foreign draw callback. Preserve failed evidence, every deadline, the default shader policy, failure status and all custody and gameplay requirements.",
+  "experiment": "current-main-admission",
+  "reference_source": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5"
+}

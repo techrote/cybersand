@@ -363,6 +363,32 @@ class HistoryTransportControls(unittest.TestCase):
 
 
 class ReadAllowanceControls(unittest.TestCase):
+    def test_fork_has_independent_transport_without_restarting_deadline(self):
+        with mock.patch.object(subject.time, "monotonic", return_value=100):
+            original = subject.GitHub("fixture-secret", timeout=20)
+        with mock.patch.object(subject.time, "monotonic", return_value=119), \
+                mock.patch.object(subject.execution_policy, "watchdog_seconds") as policy:
+            child = original.fork()
+        self.assertEqual(child.token, original.token)
+        self.assertEqual(child.until, original.until)
+        self.assertEqual(child.until, 120)
+        self.assertIsNot(child.opener, original.opener)
+        self.assertIs(child.read_retries, original.read_retries)
+        child.read_retries.append({"reason": "HTTP 503", "delay_seconds": 1.0})
+        self.assertEqual(len(original.read_retries), 1)
+        policy.assert_not_called()
+
+    def test_expired_fork_cannot_acquire_fresh_network_allowance(self):
+        with mock.patch.object(subject.time, "monotonic", return_value=100):
+            original = subject.GitHub("fixture-secret", timeout=20)
+        with mock.patch.object(subject.time, "monotonic", return_value=121):
+            child = original.fork()
+            child.opener = mock.Mock()
+            with self.assertRaisesRegex(TimeoutError, "allowance exhausted"):
+                child.request("/repos/owner/repo/actions/artifacts/1/zip")
+        child.opener.open.assert_not_called()
+        self.assertEqual(child.until, original.until)
+
     def test_invalid_allowance_refused_before_client_setup(self):
         invalid = {"nan": float("nan"), "infinity": float("inf"),
                    "negative-infinity": float("-inf"), "zero": 0, "negative": -1,

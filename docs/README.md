@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -439,6 +439,17 @@ Native render copy: [canonical bridge contract](architecture/rendering-and-gamep
 CI engineering closure: [current decision packet](operations/ci-engineering-closure-001/FINAL-DECISION-PACKET.md) separates recovered experiment evidence, generic custody tooling and read-only coordination from the remaining exact-source hosted and owner gates.
 
 CI scheduling and capacity: [canonical execution contract](operations/ci-execution-and-performance.md), [qualification evidence](audits/2026-11-01-ci-scheduling-qualification.md), [all-workflow audit](audits/2026-11-01-ci-workflow-audit.md), and [Linux display setup qualification](audits/2026-11-03-linux-display-mesa-utils-removal.md).
+
+CI performance and infrastructure consolidation 001 — **Draft/HOLD**:
+the [mission guide](operations/ci-performance-infrastructure-001/README.md)
+connects ordinary development, scoped admission, complete qualification and
+bounded recovery. The [workflow inventory and retirement review](operations/ci-performance-infrastructure-001/C-workflow-inventory.md)
+records retained responsibilities and conservative shared scope selection.
+The [source-bound regression planning evidence](operations/ci-performance-infrastructure-001/regression-planning.md)
+preserves the original 4,170 applicable contracts and distinguishes planned
+producer savings from observed runtime measurements. These candidate changes
+require independently reviewed qualification; existing required checks and
+historical failed executions retain their meaning.
 
 ## Current owner policy and accepted baseline — 2026-10-31
 

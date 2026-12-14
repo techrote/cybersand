@@ -49,9 +49,11 @@ INPUT_SCOPES = (
     "tools/ci/pixelboats_historical_context.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
+    "tools/ci/godot_case_process.py", "tools/ci/bounded_campaign_process.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
     "tools/ci/godot_scheduling.py", "tools/ci/godot_scheduling_profile.json",
     "tools/ci/performance_history.py",
+    "tools/ci/verify_checkout_history.py",
     "tools/ci/play_execution_contract.py",
     "tools/ci/verify_play_life010.py", "tools/ci/verify_play_input011.py",
     "tools/ci/verify_play_life011.py", "tools/lcb/policy_contract.py",
@@ -186,9 +188,8 @@ def prepare_godot(archive: Path) -> tuple[Path, dict]:
         if bundle.testzip() is not None:
             raise RuntimeError("Official Windows Godot ZIP integrity failure")
         bundle.extractall(directory)
-    # The pinned official console wrapper owns a non-inherited
-    # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE job. Killing it at the shared runner's
-    # per-case timeout therefore also terminates its engine process tree.
+    # Keep the official console command. The shared runner independently owns
+    # its live process tree in a Job and waits before deleting the case profile.
     binary = directory / "Godot_v4.7-stable_win64_console.exe"
     with tempfile.TemporaryDirectory(prefix="cybersand-windows-version-") as profile:
         version = subprocess.check_output([str(binary), "--version"], text=True,
@@ -293,6 +294,9 @@ def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Cas
         if failed:
             report["status"] = "failed"
         runner.write_json(output / "windows-execution.json", report)
+        retirement = record.get("process_retirement")
+        if retirement is not None and not retirement["retired"]:
+            raise RuntimeError("Owned Windows case processes did not retire; original case receipt retained")
         return failed
 
     runner.write_json(output / "windows-execution.json", report)
@@ -328,6 +332,8 @@ def main() -> int:
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--native-candidate", type=Path,
                         help="same-run source-built candidate directory; retained provenance stays unchanged")
+    parser.add_argument("--verify-checkout-history", action="store_true",
+                        help="Verify exact tested source ancestry within the existing metadata allowance")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
     parser.add_argument("--architecture-arm", choices=("original", "observed"),
@@ -361,6 +367,9 @@ def main() -> int:
             raise RuntimeError("This gate requires actual Windows execution")
         with metadata_budget():
             source = git(ROOT, "rev-parse", "HEAD").decode().strip()
+            if args.verify_checkout_history:
+                runner.verify_checkout_history.verify_to_file(ROOT, args.expected_source_sha,
+                    output / "acquisition/source-history.json", allowance_seconds=min(30, metadata_remaining()))
             if source != args.expected_source_sha:
                 raise RuntimeError("Windows checkout differs from the workflow's tested Git commit")
             report.update({"source_commit": source, "source_tree": git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()})

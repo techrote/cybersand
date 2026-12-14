@@ -1,0 +1,175 @@
+{
+  "archive": "transport-and-final-evidence.tar.gz",
+  "archive_bytes": 1984631,
+  "archive_sha256": "1129edd5b5c95afd2bce50d714635347eee8f6a9ee10d9c0618f2d604028250c",
+  "gzip_uncompressed_bytes": 6307840,
+  "index_sha256": "1e562fe3ff484743cc2ce09bac080f6e7a57627311eef15471e130375e92651c",
+  "local_originals_compared": 83,
+  "member_bytes": 6237833,
+  "member_hashes_and_lengths_exact": true,
+  "nested_members_crc_and_stream_hash_checked": 150,
+  "postmerge_windows_checkout_adverse_retained_in_prior_archive": true,
+  "prior_archives_unchanged": [
+    {
+      "archive": "baseline-and-adverse-evidence.tar.gz",
+      "sha256": "f56c7917d12bb1a213d79951c550ad51bbf5151383cabac7b519d14a30e38aca",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "archive": "hosted-qualification.tar.gz",
+      "sha256": "2719d7355b8bd64306b805f1cd1ee0c07c240d26c2d2022854feae63e368a24b",
+      "unchanged_from_previous_review": true
+    }
+  ],
+  "provider_zip_count": 10,
+  "provider_zips": [
+    {
+      "artifact_id": 16659863772,
+      "bytes": 14905,
+      "expanded_bytes": 57415,
+      "member_index_sha256": "0f5e167a1ce30f41b6b74edf9fab91e248999d22f1db30520818bd9bbf1e0c0d",
+      "members": 10,
+      "run_id": 49076808788,
+      "sha256": "9f22bc3d08f087cfb1d69d19525067a3a2179affac9191a354dbf13b575ac71d",
+      "source": "d44abfe1c41a7c016c521b0f6406869ccfb48357"
+    },
+    {
+      "artifact_id": 16659704403,
+      "bytes": 402987,
+      "expanded_bytes": 6402252,
+      "member_index_sha256": "32543029135a5010805b7f3251deeb6d81a36e2701dfbd2def8beacfbb4eacbf",
+      "members": 26,
+      "run_id": 49076808788,
+      "sha256": "c9319164208d0b7397b37745d60ccb231d75fe1e940f88a553e10cadbfdb5367",
+      "source": "d44abfe1c41a7c016c521b0f6406869ccfb48357"
+    },
+    {
+      "artifact_id": 16660672542,
+      "bytes": 715,
+      "expanded_bytes": 2239,
+      "member_index_sha256": "fa43aa8f9ae7ad7ba01929e9a4a0dcf9550614ab5a4832a9bc9d346ff16d7e86",
+      "members": 1,
+      "run_id": 49077654838,
+      "sha256": "3880ee90db93cf5e1765d95de008027c56f50b6f86e49bd24fb69ae8219668ae",
+      "source": "6906b505bc5672e24186c586e0ea6f2288b4b99c"
+    },
+    {
+      "artifact_id": 16659899399,
+      "bytes": 403037,
+      "expanded_bytes": 6402857,
+      "member_index_sha256": "023b86348912b784eddcd92bf360ba76e037bfac9ca4494f53e84b50bb3c6823",
+      "members": 26,
+      "run_id": 49077654838,
+      "sha256": "2803db15c785709d47d2da66b608e716deb8a6a9280190f0bba8b1b7f259f784",
+      "source": "6906b505bc5672e24186c586e0ea6f2288b4b99c"
+    },
+    {
+      "artifact_id": 16661855698,
+      "bytes": 2414,
+      "expanded_bytes": 31150,
+      "member_index_sha256": "5ed45bc346c94bbb03fb069c44ec473fa078e9ac3f54a1bc03a034be2cd4c068",
+      "members": 2,
+      "run_id": 49078685551,
+      "sha256": "ebefe037bdc1520fb26722d527df038f633b9caab5450acd93394ad6a7da4c9c",
+      "source": "52f40fc960471a261f79fb0b6194429f8006e119"
+    },
+    {
+      "artifact_id": 16661761349,
+      "bytes": 14903,
+      "expanded_bytes": 57417,
+      "member_index_sha256": "8914466c2f428b641cbc312f2582d0a1803f142c18a85c7a7db327f446efa0c7",
+      "members": 10,
+      "run_id": 49078685551,
+      "sha256": "f549d418ebc8307acbe86fcdab96b1b32a76f69f91cfcb299813e28307f20e67",
+      "source": "52f40fc960471a261f79fb0b6194429f8006e119"
+    },
+    {
+      "artifact_id": 16661680869,
+      "bytes": 403043,
+      "expanded_bytes": 6402854,
+      "member_index_sha256": "596faefbcc8d629dc4c86ac7a358360c937f4d1a5ef52684541d74939e61e09a",
+      "members": 26,
+      "run_id": 49078685551,
+      "sha256": "b11d7d88edada7e88a8e81377aba89cc9da799bca10efc88a97e8c2ad048445f",
+      "source": "52f40fc960471a261f79fb0b6194429f8006e119"
+    },
+    {
+      "artifact_id": 16661708396,
+      "bytes": 14903,
+      "expanded_bytes": 57419,
+      "member_index_sha256": "9ea2126ef920ee21fd90d53efaa26e2371162997dac824225d9f99a08113ed14",
+      "members": 10,
+      "run_id": 49079555275,
+      "sha256": "9f741e81ec84702b04345b297e01a8bd1316ff1c39851114d1a0fc30fcd7d4af",
+      "source": "4aafffd8731956f86f09b82b702714821faf2340"
+    },
+    {
+      "artifact_id": 16661617339,
+      "bytes": 18036,
+      "expanded_bytes": 91337,
+      "member_index_sha256": "da4c51fd41d4c28d0e526555d0961d92de50d0c6d25acca8b1b4f303ae0c5a04",
+      "members": 13,
+      "run_id": 49079555275,
+      "sha256": "9ae905fc5899c856c8d51110679fd68aec7a6fe69b7e57b452886b9124175837",
+      "source": "4aafffd8731956f86f09b82b702714821faf2340"
+    },
+    {
+      "artifact_id": 16660854358,
+      "bytes": 403221,
+      "expanded_bytes": 6403610,
+      "member_index_sha256": "56471776b841bf321f93952aa35296a305c93645c7083c77f7f9449d5af5bd81",
+      "members": 26,
+      "run_id": 49079555275,
+      "sha256": "138b1553dd8f6654da1f043e98a97d5f25008fede612fb17e97a80965cacb4f0",
+      "source": "4aafffd8731956f86f09b82b702714821faf2340"
+    }
+  ],
+  "regular_members": 83,
+  "required_adverse_members": [
+    "transport-windows-controls-failure-150962986182.log",
+    "signature-checkout-failure-150965656995.log",
+    "paired-stat-windows-failure-150969046249.log",
+    "postmerge-final-job-150947334746.log",
+    "postmerge-final-job-150947705067.log",
+    "a/windows-stat-evidence/observed-cause.json",
+    "a/windows-replacement-hook/reproduction-before.json",
+    "postmerge-final-raw/run.json",
+    "postmerge-final-raw/job-pages.json",
+    "postmerge-final-raw/artifact-pages.json"
+  ],
+  "reviewed_at": "2026-12-13T07:15:23.858004+00:00",
+  "run_source_bindings": [
+    {
+      "conclusion": "failure",
+      "provider_artifacts": 2,
+      "run_id": 49076808788,
+      "source": "d44abfe1c41a7c016c521b0f6406869ccfb48357",
+      "windows_job_id": 150962986182
+    },
+    {
+      "conclusion": "failure",
+      "provider_artifacts": 2,
+      "run_id": 49077654838,
+      "source": "6906b505bc5672e24186c586e0ea6f2288b4b99c",
+      "windows_job_id": 150965656995
+    },
+    {
+      "conclusion": "failure",
+      "provider_artifacts": 3,
+      "run_id": 49078685551,
+      "source": "52f40fc960471a261f79fb0b6194429f8006e119",
+      "windows_job_id": 150969046249
+    },
+    {
+      "conclusion": "success",
+      "provider_artifacts": 3,
+      "run_id": 49079555275,
+      "source": "4aafffd8731956f86f09b82b702714821faf2340",
+      "windows_job_id": 150971932113
+    }
+  ],
+  "safe_paths_and_no_links_or_special_files": true,
+  "schema": "cybersand-independent-final-archive-review-v1",
+  "scope": "Declared83-member immutable package only. Giant original ZIPs remain under their provider identities with complete retained central directories/file hashes/part hashes/receipt seals; none was extracted. No application or control execution was repeated. Post-seal convenience review.md and folder index are outside the declared package.",
+  "status": "passed"
+}

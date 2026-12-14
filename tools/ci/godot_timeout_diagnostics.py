@@ -10,16 +10,49 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 COMMAND_SECONDS = 12.0
 STDOUT_BYTES = 64000
 STDERR_BYTES = 16000
 
 
+def _linux_group_states(group: int, deadline: float, proc: Path = Path("/proc")) -> dict[int, str]:
+    """Read the owned session/group; unreadable inventories cannot prove retirement."""
+    states = {}
+    for entry in proc.iterdir():
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Owned Linux process-group cleanup deadline expired")
+        if not entry.name.isdecimal():
+            continue
+        try:
+            # comm can contain spaces and parentheses. Fields after its final
+            # ')' begin with state, parent PID, process group and session ID.
+            fields = (entry / "stat").read_text().rsplit(")", 1)[1].split()
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+        if int(fields[2]) == group and int(fields[3]) == group:
+            states[int(entry.name)] = fields[0]
+    return states
+
+
+def _wait_linux_group_retired(group: int, deadline: float) -> None:
+    # waitpid(root) does not wait for its grandchildren. SIGKILL delivery can
+    # still be pending when that root has already been reaped. Observe actual
+    # terminal states, never infer them merely from a successful signal call.
+    while any(state != "Z" for state in _linux_group_states(group, deadline).values()):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Owned Linux process group survived bounded cleanup")
+        time.sleep(min(0.01, remaining))
+
+
 def stop_process_tree(process: subprocess.Popen, *, wait_seconds: float = 2.0) -> None:
     """Bound cleanup of an owned diagnostic command, including pipe inheritors."""
     if process.poll() is not None:
         return
+    linux_group = None
+    linux_deadline = time.monotonic() + wait_seconds if sys.platform.startswith("linux") else None
     if sys.platform == "win32":
         try:
             killer = subprocess.Popen(["taskkill", "/PID", str(process.pid), "/T", "/F"],
@@ -36,15 +69,23 @@ def stop_process_tree(process: subprocess.Popen, *, wait_seconds: float = 2.0) -
             pass
     else:
         try:
-            os.killpg(os.getpgid(process.pid), signal.SIGKILL)
+            group = os.getpgid(process.pid)
+            if linux_deadline is not None:
+                if group != process.pid:
+                    raise RuntimeError("Linux cleanup requires an owned process session")
+                linux_group = group
+            os.killpg(group, signal.SIGKILL)
         except ProcessLookupError:
             pass
     if process.poll() is None:
         process.kill()
     try:
-        process.wait(timeout=wait_seconds)
+        allowance = wait_seconds if linux_deadline is None else max(0.0, linux_deadline - time.monotonic())
+        process.wait(timeout=allowance)
     except subprocess.TimeoutExpired:
         process.kill()
+    if linux_group is not None:
+        _wait_linux_group_retired(linux_group, linux_deadline)
 
 
 def _tail(handle, limit: int) -> tuple[bytes, bool]:
