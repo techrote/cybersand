@@ -269,7 +269,7 @@ class Campaign(donor.Campaign):
                             raise RuntimeError("Crash checkpoint copy differs")
                 shutil.copy2(folder / "expected-expedition-reopen.json", frozen / "expected-expedition-reopen.json")
                 proof["crash"] = {"pid":row["pid"],"forced_termination":True,"boundary":boundary,
-                    "frozen_profile":str(frozen.relative_to(self.output)),
+                    "frozen_profile":frozen.relative_to(self.output).as_posix(),
                     "profile_files":[{"name":p.name,"bytes":p.stat().st_size,"sha256":donor.sha(p)}
                                      for p in sorted(frozen.iterdir())]}
                 continue
@@ -309,7 +309,7 @@ class Campaign(donor.Campaign):
                            "whole_process_cpu_seconds": row["sampled_cpu_seconds"],
                            "profile_disk_bytes": sum(p["bytes"] for p in profile_files),
                            "profile_files": profile_files,
-                           "frozen_profile": str(frozen.relative_to(self.output)),
+                           "frozen_profile": frozen.relative_to(self.output).as_posix(),
                            "arrivals": {tier: statistics([record for record in arrivals if record.get("residency") == tier])
                                         for tier in ("HOT", "WARM", "COLD")},
                            "arrival_count": len(arrivals),
@@ -317,7 +317,7 @@ class Campaign(donor.Campaign):
                            "prediction_records": len(predictions),
                            "prediction_outcomes": {outcome: sum(record.get("status") == outcome for record in predictions)
                                                    for outcome in sorted({str(record.get("status")) for record in predictions})},
-                           "receipt": str((folder / f"workbench-{mode}.json").relative_to(self.output))}
+                           "receipt": (folder / f"workbench-{mode}.json").relative_to(self.output).as_posix()}
         if endurance:
             pairs = json.loads((folder / "expedition-waterworks-pairs.json").read_text(encoding="utf-8"))
             if pairs.get("process_id") != proof["write"]["pid"] or len(pairs.get("pairs", [])) != 4:

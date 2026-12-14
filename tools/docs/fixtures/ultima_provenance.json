@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "authority": "historical-non-authoritative",
+  "principal_donor": "e38e8f3025dd9d37007450af9928af68f092345b",
+  "foundation": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "foundation_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+  "scope": "Reviewed recovery of four tools and two small development fixtures. No archived evidence collection or old corpus/policy replacement.",
+  "donor_paths": [
+    {
+      "path": "tools/docs/evidence_custody.py",
+      "blob": "4e62e9135d918e217cbe034a7750fc018eed111d",
+      "disposition": "Adapted to explicit current immutable commit/file selection and independent expected-source verification. Historical v1 manifests stay unchanged; no 82-original import requirement."
+    },
+    {
+      "path": "tools/docs/knowledge_retrieval.py",
+      "blob": "8259bae17fa11fc8353ade01e9b6f05331d63eb1",
+      "disposition": "Adapted to the admitted historical-isolation-v1 policy and exact current corpus, with local strict metadata intake, scoped authority, clean/dirty source identities and unavailable-route reporting."
+    },
+    {
+      "path": "tools/docs/evaluate_knowledge.py",
+      "blob": "06ac2a97f3ba329d8afc8a087532f30face4be74",
+      "disposition": "Adapted to current suites and separately sealed legacy development populations; old targets are retained as misses when unavailable."
+    },
+    {
+      "path": "tools/docs/evaluate_holdout.py",
+      "blob": "8ec4fc0ef169a1c7a18c30aa4d809e3092390978",
+      "disposition": "Adapted with strict duplicate-key/field checks, independent fixture seal, explicit current/historical routing and distinct semantic-review limits."
+    },
+    {
+      "path": "tools/docs/retrieval_eval.py",
+      "disposition": "Current-main baseline retained unchanged. No historical ranking score is attached to current source."
+    },
+    {
+      "path": "tools/docs/retrieval_policy.py",
+      "disposition": "Current-main policy retained unchanged. Donor historical-isolation-v4 and donor default corpus are not substituted."
+    },
+    {
+      "path": "docs/audits/2026-11-24-docs-renaissance",
+      "disposition": "Immutable donor reference only; no predecessor originals or derived evidence payload imported."
+    }
+  ],
+  "retained_development_fixtures": [
+    {
+      "original_path": "docs/reference/retrieval-questions-frozen32.json",
+      "local_path": "tools/docs/fixtures/ultima_frozen32.json",
+      "git_blob": "b6d04705a34fb5a4b0a4dcbdd87448f650375100",
+      "sha256": "21f22c828f89e422722527cbdff0132d7871815783ed8a25a101f4f8fbfbee3f",
+      "bytes": 27099,
+      "questions": 32,
+      "population": "Original development fixture, not a held-out population"
+    },
+    {
+      "original_path": "docs/reference/retrieval-questions-docs-renaissance-v1.json",
+      "local_path": "tools/docs/fixtures/ultima_development36.json",
+      "git_blob": "ac439078107a9b747486c4e02731ac47bdd33aff",
+      "sha256": "cc3d38409ea132abc1e695830c5a9289badb5cc140fc423a144da53ffaaf084f",
+      "bytes": 28635,
+      "questions": 36,
+      "population": "Original additive development fixture, not a held-out population"
+    }
+  ],
+  "original_holdout": {
+    "questions": 60,
+    "bytes": 38904,
+    "sha256": "845a0978f50f22a279b8d772cd464e3adee86144e1fbde85e64ec14330497a27",
+    "status": "unavailable-original-payload",
+    "record_path": "docs/audits/2026-11-25-docs-renaissance-ultima/retrieval/closure-recovery-custody.json",
+    "record_git_blob": "68628d58992e015480711925b33572dc49f2e224",
+    "record_url": "https://github.com/techrote/cybersand/blob/e38e8f3025dd9d37007450af9928af68f092345b/docs/audits/2026-11-25-docs-renaissance-ultima/retrieval/closure-recovery-custody.json",
+    "reason": "The donor explicitly records loss after the 26 November scratch reset. A seal and chronology do not reconstruct missing questions. No new fixture replaces this population or inherits its score."
+  }
+}

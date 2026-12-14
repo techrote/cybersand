@@ -4,7 +4,7 @@ status: Current
 document-kind: evidence
 scope: Independent predictive residency and seven-area expedition projection, implementation custody and scoped qualification boundaries
 canonical-for: [gen006-post976-continuity-recovery]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-14
 related-documents: [../persistent-expedition-evaluation.md, ../../systems/persistent-area-residency.md, ../../systems/persistent-authored-areas.md]
 ---
 
@@ -17,6 +17,49 @@ verified main `521cf16d94e16e49811fd4707556b96fcc642c36`, tree
 actual application qualification and a scoped portable Windows evaluator;
 mainline merge is not authorized. Exactly three actual specialists cover
 residency, expedition content and independent qualification.
+
+## Local main reconciliation — 2026-12-14
+
+Local branch `codex/admit-1004` preserves candidate
+`740ae24632d4bc293d68ccabb3d0c669397eab46` and merges admitted main
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5` without conflicts. The merge
+retains main's storage replacement, recorder, evaluator lifecycle and paint
+preview corrections. Native sources, native-extension inputs, dependency pins
+and runtime LFS identities equal that main checkpoint. The historical
+qualification and delivered evaluator below retain their original identities;
+they do not qualify the merged application.
+
+A focused source-custody regression initially refused because its reviewed
+relative-path counts predated the expedition and selected Rapier checks.
+The local correction covers those additional expressions and writes the three
+new diagnostic profile/receipt paths with portable slash separators. It changes
+qualification records only. Product behavior, save formats and ownership are
+unchanged. The local merge commit is the recoverable checkpoint; no remote push,
+CI dispatch, Ready transition or mainline merge occurs in this preparation.
+
+Lightweight validation uses Windows PowerShell and Python 3.13.16, with all
+runtime/tool LFS payloads left as pointers and no Godot or native execution:
+
+- `python tools/ci/check_docs.py`: pass.
+- `python tools/ci/check_m11_consistency.py`: pass for historical M11 integrity.
+- `python tools/ci/check_repository.py`: pass in pointer-permitted mode;
+  materialized runtime execution is untested.
+- `python tools/ci/check_ci_provider_policy.py`: pass.
+- `python tools/docs/retrieval_eval.py --output <local-output.json>`:
+  20/33 canonical hits at rank one, 31/33 at the configured cutoff, MRR 0.7333;
+  this lexical result does not establish answer sufficiency.
+- `python -m unittest discover -s tools/ci -p test_gen006_source_custody.py`:
+  12 pass after the recorded harness correction. The RAM-cache and persistent
+  runtime-publication modules pass 24 and 12 tests respectively.
+- `git diff --check`: pass. No explicit child timeout was set for these finite
+  local checks; no campaign deadline or assertion is relaxed.
+
+Resulting-source Linux/Windows graphical expedition, adverse/live/recovery and
+portable execution remain required, alongside ordinary final implementation
+gates. Source reconciliation and lightweight passes grant no runtime or owner
+acceptance. The canonical residency contract and roadmap route this candidate;
+no new ADR, native interface, capacity, default or user control is introduced by
+the reconciliation.
 
 ## Source projection and ownership
 

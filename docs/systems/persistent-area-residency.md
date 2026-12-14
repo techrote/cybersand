@@ -6,7 +6,7 @@ canonical-for: [persistent-area-native-residency, persistent-area-cache-and-pref
 scope: Opt-in GEN-006 RAM cache, exclusive native ownership, bounded resources, asynchronous durability, predictive preparation and the optional seven-area expedition
 keywords: [GEN-006, HOT, WARM, COLD, residency, prefetch, durability, game time]
 related-documents: [persistent-authored-areas.md, ../architecture/data-ownership-and-lifetimes.md, ../decisions/ADR-016-persistent-area-native-residency.md, ../operations/persistent-area-ramcache-evaluation.md, ../operations/persistent-expedition-evaluation.md, ../audits/2026-11-22-gen006-ramcache.md]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-14
 ---
 
 # Persistent area native residency and write-behind
@@ -56,7 +56,8 @@ double activation and stale receipt generations refuse. A changed area never sil
 `persistent_area_cache.gd` owns value metadata, LRU order, pins, dirty/durable fences and reservations;
 it never owns a native pointer. Residency, dirty state, catch-up readiness and eviction eligibility are independent.
 The configured admission budget is bounded to 8 GiB, with at most four reservations and bounded pins.
-The native registry has a defensive 64-entry limit; the current product graph still has only three areas.
+The native registry has a defensive 64-entry limit; the default graph has three areas,
+while the separately selected expedition candidate below has seven.
 
 Cache reuse accepts an authoring envelope only after its native receipt or complete checkpoint matches
 the admitted session, area, incarnation, source and physics identity. It bounds the complete envelope before

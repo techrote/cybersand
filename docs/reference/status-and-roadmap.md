@@ -292,6 +292,13 @@ review have separate counts.
 
 ## GEN-006 persistent authored areas
 
+The optional [seven-area expedition and predictive-residency candidate](../systems/persistent-area-residency.md#recovered-optional-seven-area-expedition--drafthold)
+is locally reconciled with admitted main `bd060b2c` on `codex/admit-1004`.
+Its [integration checkpoint](../operations/gen006-post976-continuity-001/README.md#local-main-reconciliation--2026-12-14)
+separates passing local structural/custody checks from pending merged-source
+application and portable qualification. The three-area default is preserved;
+this is not a broader GEN-006 completion or mainline acceptance.
+
 The [owner-accepted RAMCACHE integration #745](https://github.com/techrote/cybersand/pull/745) preserves #725/#734 and implements [native HOT ownership, bounded WARM/COLD caching, explicit asynchronous durability and real destination prefetch](../systems/persistent-area-residency.md). The [November 22 ledger](../audits/2026-11-22-gen006-ramcache.md) separates implementation, exact-source platform qualification, performance targets and the then-pending physical owner acceptance. The 28 November owner decision above supersedes that pending status for the original evaluator. It changes no ordinary production default and does not complete broader GEN-006.
 
 The opt-in [three-area prototype](../systems/persistent-authored-areas.md) implements the owner-authorised #591 milestone with native CYPS2 continuation, separate durable area identities, bounded completed-game-time catch-up and Simulate Ahead. Actor/controller/Rapier and unsupported solver dependencies refuse travel; ordinary Workbench defaults remain unchanged. The [qualification ledger](../audits/2026-11-21-gen006-persistent-areas.md) retains original evidence; the [combined integration record](../operations/ramcache-strata-integration.md) owns current acceptance and final-source gates. Broader #194 streaming, arbitrary eviction and recipe reconciliation remain Planned.

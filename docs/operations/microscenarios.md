@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: MS-000 schema 1 and compatible MS-001 schema 2 definitions, bounded owner lifecycle, shared modes, inspection and fresh-reset comparisons; not physics architecture or full replay
 canonical-for: [microscenario-contract, microscenario-host, microscenario-capture]
-last-reviewed: 2026-09-25
+last-reviewed: 2026-12-13
 related-documents: [microscenarios-programme.md, experiment-tower.md, ../architecture/data-ownership-and-lifetimes.md, ../reference/level-saves-and-replay.md, ../audits/2026-09-19-issue-27-microscenarios.md]
 ---
 
@@ -214,7 +214,10 @@ into the common UI. `--observers=off` disables optional logs/timings, not physic
 objective semantics. Allowed ticks are 0..3600 and worker count 1..32, subject to
 native platform support. The output directory must exist. Unknown options and
 invalid values fail with exit 2; run failure or a failure objective exits 1.
-Output is written to a temporary file and renamed after a successful write.
+Output is staged in a random sibling file, closed and byte-verified before the
+existing native same-directory replacement. Storage refusal preserves the old
+target and exits 2 with `MICROSCENARIO_ERROR`; it does not print a success marker.
+Relative output paths continue to resolve from the Godot project directory.
 
 The runner refuses player/body-enabled definitions rather than silently omitting
 those owners and claiming interactive parity. It records its native-only scope.
@@ -228,6 +231,15 @@ clipboard where available. Headless output uses the requested path. Captures ret
 canonical definition/hash, seed/version/maturity, original recipe identity, actual
 Water and transport selections, execution flags, worker count, source/runtime
 fingerprints, completed tick, bounded actions/observations and objective state.
+
+The GUI acknowledges its retained comparison result and updates an available
+clipboard only after the same verified file transaction commits. A refusal
+reports `MicroScenario capture:` while retaining the prior capture; a successful
+retry clears only that capture error. The helper preserves the current bounded
+Windows move retries and reports any temporary file that could not be retired.
+The [focused storage qualification guide](../../tools/ci/failure-safe-storage.md)
+separates actual caller/OS faults from deterministic boundary tests and browser
+persistence qualification. Output formats and simulation semantics are unchanged.
 
 `CyberMicroScenarioIdentity` hashes actual available apparatus scripts and the
 platform native artifact. It labels missing source/artifact data unavailable;
