@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "scope": "Lossless ZIP packaging of actual native CYPS6 states, with exact-byte extraction check. Generated states were source-frozen and verified against their own uninterrupted native continuation. No ordinary Workbench raw-CYPS import or application framebuffer claim.",
+  "runtime_project_source": "b3662e5ddce57e1903f938dd2dbae4d65610de41",
+  "runtime_project_working_delta_scope": "At custody inspection: catalogue documentation and new evidence tools plus Godot-generated shader UID files; source-frozen laboratory provider unchanged.",
+  "preserver_commit": "59015339050b50aa7256149132cb9ee43c9c9cc9",
+  "provider_sha256": "91db5db4e035d04f52494c7f04850d5bf52030167e2eab006e59874fda9c6f8a",
+  "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+  "source_results_sha256": "0a7ac5f1e2313fa0734e917addf47518648aee062a7eeccdc9901c85fd30cbd3",
+  "archives": [
+    {
+      "id": "mig001_living_ruin_unassisted_tick8192",
+      "archive": "examples/material_gameplay_lab/living-states/mig001_living_ruin_unassisted_tick8192.zip",
+      "archive_bytes": 88827,
+      "archive_sha256": "ae5f0aa113a69a5988ba4d61ff91aa6b56fe66a9ab5d436a6b870123ca76b880",
+      "native_payload_bytes": 8374816,
+      "native_payload_sha256": "84cc17ff43625a4fce84d02bc1a2a3d22c2a95b8a1a75dafeae50f0766537b6d",
+      "custody_sha256": "606cdf4a7be816a70474848795e31348fb39fbef60012beec887a5515b83b8b1",
+      "native_format_version": 6,
+      "saved_tick": 8192,
+      "physical_state_hash": "6debe73944f4a694",
+      "zip_crc_valid": true,
+      "zip_extracted_native_bytes_exact": true,
+      "capture_file_mtime_utc": "2026-12-13T05:09:41.249326+00:00"
+    },
+    {
+      "id": "mig001_living_ruin_intervention_tick8192",
+      "archive": "examples/material_gameplay_lab/living-states/mig001_living_ruin_intervention_tick8192.zip",
+      "archive_bytes": 75212,
+      "archive_sha256": "2d86167c326921df8226a9130463927c0d080078492b87413f16e206117fe272",
+      "native_payload_bytes": 8374816,
+      "native_payload_sha256": "b3029813e7e7ecc8f67a1b25b9ab81baacdc3ece8c3f7af37913ee14157a4e24",
+      "custody_sha256": "0ba03464dc8300ec30df982cfc406bd8ca5e684f616cc4d2edad1e6298dafee8",
+      "native_format_version": 6,
+      "saved_tick": 8192,
+      "physical_state_hash": "288c92115d4e1c3c",
+      "zip_crc_valid": true,
+      "zip_extracted_native_bytes_exact": true,
+      "capture_file_mtime_utc": "2026-12-13T05:10:04.771098+00:00"
+    },
+    {
+      "id": "mig001_fungal_hollow_unassisted_tick8192",
+      "archive": "examples/material_gameplay_lab/living-states/mig001_fungal_hollow_unassisted_tick8192.zip",
+      "archive_bytes": 52106,
+      "archive_sha256": "f276e06cc3bf975710d33273493b28cac27b138e5092dbf11ebb99c5ee1b2595",
+      "native_payload_bytes": 8128690,
+      "native_payload_sha256": "ecb3fde60d348a3003dd6b7aee64ca925a80efdf6196fd8ca1413d9e68feb7d9",
+      "custody_sha256": "d52214cbdebe3f14a4eca95a6a01fd2e78eef72828cab9d08c474b5744736f21",
+      "native_format_version": 6,
+      "saved_tick": 8192,
+      "physical_state_hash": "d4117dd5f5a76d74",
+      "zip_crc_valid": true,
+      "zip_extracted_native_bytes_exact": true,
+      "capture_file_mtime_utc": "2026-12-13T05:10:12.351150+00:00"
+    },
+    {
+      "id": "mig001_fungal_hollow_intervention_tick8192",
+      "archive": "examples/material_gameplay_lab/living-states/mig001_fungal_hollow_intervention_tick8192.zip",
+      "archive_bytes": 52346,
+      "archive_sha256": "9249b2726bfaf826eb0c6f46facc452e26881ab4874b7137a0b8975be9c3e71a",
+      "native_payload_bytes": 8128690,
+      "native_payload_sha256": "d58dd0c440ac9bcab610798cd9e60d42e802f5cc00d974dabbd826a6662d355b",
+      "custody_sha256": "1c0c1d614936040881f04a857f888f041e3c15fbf2896b31409dc8a9a21e0923",
+      "native_format_version": 6,
+      "saved_tick": 8192,
+      "physical_state_hash": "f2b33f2b531c4bc3",
+      "zip_crc_valid": true,
+      "zip_extracted_native_bytes_exact": true,
+      "capture_file_mtime_utc": "2026-12-13T05:10:20.212554+00:00"
+    }
+  ],
+  "fresh_process_reopening": {
+    "helper_commit": "0103e074f1731f2b348f832c83e14c110ff7c076",
+    "helper_sha256": "74c6a31c5cd1285fbbdfad307590cd2b14655fd7dd652b43ba1e2ec142ba2d9f",
+    "receipt": "living-native-v3-zip-reopen.json",
+    "all_four_verified": true
+  },
+  "matches_earlier_v3_native_endpoints": [
+    {
+      "id": "mig001_living_ruin_unassisted_tick8192",
+      "earlier_receipt": "living-native-v3-control.json",
+      "earlier_receipt_sha256": "d9735b1b8bc1d55f76038d3111a369e8d6409c6ead072a1ec74089abfd76cb57",
+      "matches": {
+        "completed_tick": true,
+        "attempted_tick": true,
+        "counts": true,
+        "megaflora_cells": true,
+        "water_state_a_sum": true,
+        "material_planes_sha256": true,
+        "native_state_hash": true,
+        "physical_state_hash": true
+      }
+    },
+    {
+      "id": "mig001_living_ruin_intervention_tick8192",
+      "earlier_receipt": "living-native-v3-intervention.json",
+      "earlier_receipt_sha256": "b1f4fa279f02efcdcd0829e7dbaf073ceccb2144c6094b01d580c6c88546161a",
+      "matches": {
+        "completed_tick": true,
+        "attempted_tick": true,
+        "counts": true,
+        "megaflora_cells": true,
+        "water_state_a_sum": true,
+        "material_planes_sha256": true,
+        "native_state_hash": true,
+        "physical_state_hash": true
+      }
+    },
+    {
+      "id": "mig001_fungal_hollow_unassisted_tick8192",
+      "earlier_receipt": "living-native-v3-control.json",
+      "earlier_receipt_sha256": "d9735b1b8bc1d55f76038d3111a369e8d6409c6ead072a1ec74089abfd76cb57",
+      "matches": {
+        "completed_tick": true,
+        "attempted_tick": true,
+        "counts": true,
+        "megaflora_cells": true,
+        "water_state_a_sum": true,
+        "material_planes_sha256": true,
+        "native_state_hash": true,
+        "physical_state_hash": true
+      }
+    },
+    {
+      "id": "mig001_fungal_hollow_intervention_tick8192",
+      "earlier_receipt": "living-native-v3-intervention.json",
+      "earlier_receipt_sha256": "b1f4fa279f02efcdcd0829e7dbaf073ceccb2144c6094b01d580c6c88546161a",
+      "matches": {
+        "completed_tick": true,
+        "attempted_tick": true,
+        "counts": true,
+        "megaflora_cells": true,
+        "water_state_a_sum": true,
+        "material_planes_sha256": true,
+        "native_state_hash": true,
+        "physical_state_hash": true
+      }
+    }
+  ]
+}

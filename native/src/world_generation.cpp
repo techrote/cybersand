@@ -1,4 +1,5 @@
 #include "cybersand/world_generation.hpp"
+#include "cybersand/strata_district_plan.hpp"
 #include "generation_megablock_programme.hpp"
 
 #include <algorithm>
@@ -442,6 +443,7 @@ public:
 #include "generation_architecture_rosework.inc"
 #include "generation_interlock_brutalism.inc"
 #include "generation_suspended_arcology.inc"
+#include "generation_strata_district.inc"
 } // namespace
 
 struct Generator::Impl {
@@ -1251,6 +1253,7 @@ ModuleRegistry ModuleRegistry::builtins() {
     r.add({"rosework_gatehouse", 1, 768, [](const auto& i, auto seed) { return std::make_shared<RoseworkGatehouse>(i, seed); }});
     r.add({"interlock_brutalism", 1, 180, [](const auto& i, auto seed) { return std::make_shared<InterlockBrutalism>(i, seed); }});
     r.add({"suspended_arcology", 1, 180, [](const auto& i, auto seed) { return std::make_shared<SuspendedArcology>(i, seed); }});
+    r.add({"strata_district", 1, 128, [](const auto& i, auto seed) { return std::make_shared<StrataDistrictHierarchy>(i, seed); }});
     return r;
 }
 
@@ -1285,7 +1288,7 @@ std::vector<std::string> Generator::builtin_modules() {
         "folded_plate_hall", "space_frame", "crossbeam_stack", "yoke_bridge",
         "lantern_tower", "spine_arcade", "cascade_terrace", "inverted_trestle",
         "cranked_beam", "barrel_arcade", "buttress_crown", "triptych_arcade",
-        "megatruss_station", "cathedral_megaframe", "seeded_typology_megablock", "metabolist_spine", "interlaced_viaduct", "rosework_gatehouse", "interlock_brutalism", "suspended_arcology"};
+        "megatruss_station", "cathedral_megaframe", "seeded_typology_megablock", "metabolist_spine", "interlaced_viaduct", "rosework_gatehouse", "interlock_brutalism", "suspended_arcology", "strata_district"};
 }
 
 std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleRegistry& registry) {
@@ -1545,7 +1548,7 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
             m.module == "interlaced_viaduct" ||
             m.module == "rosework_gatehouse" ||
             m.module == "interlock_brutalism" ||
-            m.module == "suspended_arcology";
+            m.module == "suspended_arcology" || m.module == "strata_district";
         if (schema4_architecture && (m.version == 1 || m.version == 2))
             require(recipe.schema == kArchitecturalSchemaVersion, "new architectural modules require schema 4");
         if ((m.module == "arcology" || m.module == "vault") && m.version == 2) {

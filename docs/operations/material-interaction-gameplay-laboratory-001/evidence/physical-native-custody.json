@@ -1,0 +1,76 @@
+{
+  "schema": "material-gameplay-physical-evidence-custody-v1",
+  "foundation": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "recipe_v1_commit": "921817c0cef25a544bf68be0a32dfcab7e9c496e",
+  "final_provider_sha256": "cd8b32bbe513f8ae77fc325a37222a0f4cb17bb51c3c081f2947f11eddb11ff9",
+  "reports": [
+    {
+      "file": "physical-native-v1.json",
+      "sha256": "5b82a2f5a274e4d3bb70c88a58f22b214627b09dd55cfe18e3951d7231de8f4d",
+      "report_written_utc": "2026-12-13T04:45:55.084986+00:00",
+      "trials": 6,
+      "completed_ticks": [
+        960,
+        960,
+        960,
+        960,
+        960,
+        960
+      ],
+      "recipe_sha256": [
+        "793c85184c11ccf5b19d5dff0e1214ed4acfa74c70faa075ed53a43c07d5a078"
+      ],
+      "scope": "native material-only diagnostic execution of authored gameplay environments; not mounted Workbench, rigid-actor or screenshot evidence"
+    },
+    {
+      "file": "physical-native-v2-intermediate.json",
+      "sha256": "56722904b5d24dff43b466ef21d9b8cd5c174e188c57be267a5ed99dd492cb88",
+      "report_written_utc": "2026-12-13T04:48:09.361907+00:00",
+      "trials": 2,
+      "completed_ticks": [
+        960,
+        960
+      ],
+      "recipe_sha256": [
+        "f92d81e82b70bcd4a917d80e5f717f9c1b019f3db9a5ed42e24e60ebff920233"
+      ],
+      "scope": "native material-only diagnostic execution of authored gameplay environments; not mounted Workbench, rigid-actor or screenshot evidence"
+    },
+    {
+      "file": "physical-native-v2-intermediate-extended.json",
+      "sha256": "7f2b7341a17ca944f3e3e3f77ac43fbe4e6a94d679eb0048bb93315057bbd072",
+      "report_written_utc": "2026-12-13T04:49:36.366608+00:00",
+      "trials": 1,
+      "completed_ticks": [
+        4800
+      ],
+      "recipe_sha256": [
+        "f92d81e82b70bcd4a917d80e5f717f9c1b019f3db9a5ed42e24e60ebff920233"
+      ],
+      "scope": "native material-only diagnostic execution of authored gameplay environments; not mounted Workbench, rigid-actor or screenshot evidence"
+    },
+    {
+      "file": "physical-native-v2.json",
+      "sha256": "f387df846a98bb43dfacaba86df2fd6d3ab3c785096bbabaa4b25fe7b972745d",
+      "report_written_utc": "2026-12-13T04:50:39.095131+00:00",
+      "trials": 2,
+      "completed_ticks": [
+        960,
+        960
+      ],
+      "recipe_sha256": [
+        "cd8b32bbe513f8ae77fc325a37222a0f4cb17bb51c3c081f2947f11eddb11ff9"
+      ],
+      "scope": "native material-only diagnostic execution of authored gameplay environments; not mounted Workbench, rigid-actor or screenshot evidence"
+    }
+  ],
+  "intermediate_source": {
+    "sha256": "f92d81e82b70bcd4a917d80e5f717f9c1b019f3db9a5ed42e24e60ebff920233",
+    "base_commit": "921817c0cef25a544bf68be0a32dfcab7e9c496e",
+    "patch": "diff --git a/godot/scripts/material_gameplay_physical_scenes.gd b/godot/scripts/material_gameplay_physical_scenes.gd\nindex 8ca142610..8861d12b1 100644\n--- a/godot/scripts/material_gameplay_physical_scenes.gd\n+++ b/godot/scripts/material_gameplay_physical_scenes.gd\n@@ -40,6 +40,7 @@ static func metadata(id: String) -> Dictionary:\n \t\t\t\"actors\": []})\n \telse:\n \t\tcommon.merge({\"title\": \"The Sorting Works\",\n+\t\t\t\"recipe_version\": 2,\n \t\t\t\"question\": \"Can a small gate edit redirect finite granular cargo through an industrial chute, and does genuine rigid cargo respond when its terrain support is removed?\",\n \t\t\t\"material_ids\": [0, 1, 2, 13, 14, 27, 29, 31, 40, 43, 46, 49, 57, 58, 62, 63, 64, 65, 66, 68, 76, 79, 81, 87, 109, 138],\n \t\t\t\"focal_points\": [{\"name\": \"timber hopper gate\", \"rect\": [154, 266, 24, 6]},\n@@ -245,10 +246,13 @@ static func _sorting_works(e: Array) -> void:\n \t_poly(e, [90, 212, 115, 190, 159, 182, 203, 196, 239, 219,\n \t\t215, 232, 174, 208, 129, 217], 29)\n \t# Connected gravity chute. Open space above it permits visible material flow.\n-\t_beam(e, 160, 288, 326, 378, 5, 65)\n+\t# The first executed draft left a small vertical gap below the throat and\n+\t# lost all output to the silo's left foot. This continuous >45-degree chute\n+\t# makes its intended physical route explicit without changing powder rules.\n+\t_beam(e, 153, 274, 332, 455, 5, 65)\n \t_r(e, 153, 274, 5, 20, 62)\n \t_r(e, 180, 272, 5, 17, 62)\n-\t_r(e, 250, 337, 5, 112, 62)\n+\t_r(e, 250, 378, 5, 71, 62)\n \t_beam(e, 251, 400, 286, 449, 3, 62)\n \t_r(e, 94, 304, 28, 4, 81)\n \t_r(e, 95, 308, 4, 138, 46)\n@@ -262,7 +266,6 @@ static func _sorting_works(e: Array) -> void:\n \t\t601, 139, 551, 139, 521, 155], 49)\n \t_r(e, 312, 265, 331, 6, 66)\n \t_r(e, 312, 361, 265, 6, 66)\n-\t_r(e, 309, 347, 10, 34, 0)\n \t_r(e, 410, 267, 5, 182, 62)\n \t_r(e, 552, 267, 5, 181, 62)\n \t_beam(e, 414, 315, 453, 267, 3, 62)\n"
+  },
+  "final_source_delta_from_v1": "Continuous steeper chute; support moved below it; two-cell spout gap closed; Sorting metadata recipe_version=2. No native or material-law changes.",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "scope": "Material-only native diagnostic consumer. No rigid actors, mounted Workbench, screenshots, render FPS, Windows execution or owner acceptance are claimed.",
+  "probe_preparation_issue": "The first temporary probe tried a non-exposed worker_threads property; result recording aborted. It was corrected to the existing get_worker_threads() method and all six v1 observations reran. No failed preparation result is labelled passed."
+}

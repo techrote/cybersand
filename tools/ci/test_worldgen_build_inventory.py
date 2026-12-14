@@ -125,15 +125,23 @@ class WorldgenBuildInventoryTests(unittest.TestCase):
         row = self.report["families"][target]
         return row["serial"]["stdout"], row["two_jobs"]["stdout"]
 
-    def test_both_actual_graphs_have_twelve_objects_sixteen_binaries_and_all_tests(self):
+    def test_both_actual_graphs_have_twelve_objects_seventeen_binaries_and_all_tests(self):
         for target, row in self.report["families"].items():
             with self.subTest(target=target):
                 self.assertEqual(row["object_count"], 12)
-                self.assertEqual(row["binary_count"], 16)
-                self.assertEqual(len(row["compile_link_commands"]), 28)
+                self.assertEqual(row["binary_count"], 17)
+                self.assertEqual(len(row["compile_link_commands"]), 29)
                 self.assertEqual(len(row["required_showcase_tests"]), 7)
                 self.assertEqual(len(row["ordered_main_tests"]), 9)
-                self.assertEqual(row["execution_count"], 16)
+                self.assertEqual(row["execution_count"], 17)
+
+    def test_district_execution_required_exactly_once(self):
+        serial, bounded = self.streams()
+        district = "build/test_strata_district_plan_sanitized"
+        for replacement in ("", district + "\n" + district):
+            changed = "\n".join(replacement if line == district else line for line in bounded.splitlines())
+            with self.assertRaisesRegex(ValueError, "district test"):
+                inventory.compare(serial, changed, True)
 
     def test_missing_prerequisite_is_rejected(self):
         serial, bounded = self.streams()
@@ -346,12 +354,12 @@ event("end")
         expected = inventory.expected_commands(sanitized)
         self.assertEqual({row["name"]:[inventory.COMPILER, *row["args"]] for row in compile_rows},
                          {} if warm else expected)
-        self.assertEqual(len(compile_rows), 0 if warm else 28)
+        self.assertEqual(len(compile_rows), 0 if warm else 29)
         starts = [row["name"] for row in rows if row["kind"] == "test" and row["phase"] == "start"]
         suffix = "_sanitized" if sanitized else ""
         showcases = [f"build/test_{name}{suffix}" for name in inventory.SHOWCASES]
         main = [f"build/test_{name}{suffix}" for name in inventory.TESTS]
-        self.assertCountEqual(starts, showcases + main)
+        self.assertCountEqual(starts, showcases + main + [f'build/test_strata_district_plan{suffix}'])
         self.assertEqual(starts[-9:], main)
         self.assertEqual([row["name"] for row in rows if row["phase"] == "end" and row["kind"] == "test"][-9:], main)
         first_main = next(row["time"] for row in rows if row["kind"] == "test" and
@@ -370,7 +378,7 @@ event("end")
                 active_showcases.discard(row["pid"])
         self.assertEqual((active, peak, peak_showcases), (set(), 2, 2))
         output = [line for line in result.stdout.splitlines() if line.startswith("CONTROL-")]
-        self.assertEqual(len(output), 48)
+        self.assertEqual(len(output), 51)
         for index in range(0, len(output), 3):
             name = output[index].split(" ", 1)[1]
             self.assertEqual(output[index:index + 3], [f"CONTROL-{part} {name}" for part in ("BEGIN", "ERR", "END")])

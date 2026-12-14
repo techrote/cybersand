@@ -1,0 +1,21 @@
+{
+  "format": "material-gameplay-physical-wet-shore-custody-v1",
+  "report": "physical-native-wet-shore.json",
+  "original_report_sha256": "c95a043107428c82a8d03db964aed05fa7a080996b12760e418806aca349a68e",
+  "original_report_mtime_utc": "2026-12-13T04:59:23.526661+00:00",
+  "report_started_utc": "2026-12-13T04:59:13",
+  "report_finished_utc": "2026-12-13T04:59:23",
+  "source_commit": "96fa2cf619f1c0f32dae08d7d3a991940798b799",
+  "source_tree": "8559abfd0bdcaca8a7939626b169395f272455af",
+  "native_source_admission": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "source_tree_scope": "The project used commit96fa2cf619f1c0f32dae08d7d3a991940798b799 with an unrelated local edit to material_gameplay_application_observation.gd; this probe does not load that script. Provider and probe SHA256 are separately recorded.",
+  "provider_sha256": "cd8b32bbe513f8ae77fc325a37222a0f4cb17bb51c3c081f2947f11eddb11ff9",
+  "provider_identity": "Sorting recipe2 / Quarry recipe1 at caa41fe1b2cc27194c78204738eedf5e84d96d12; the subsequent seed/configuration wording change does not change geometry",
+  "probe_sha256": "6cadae11974e03211cf34c45bdccd52abf922c2befc3f1f54f2778bf1b980ca1",
+  "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+  "runtime": "Godot4.7.stable.official.5b4e0cb0f, Linux, headless; one native worker, WaveFlow",
+  "state_readback": "Existing inspect_pressure_cell returns stored material and state_a for any in-bounds point. The unavailable PressureFlow flag is not treated as a wetness flag.",
+  "scope": "Actual admitted native material execution; not mounted Workbench, actor, rendering, video or screenshot evidence",
+  "repetition": "Two disabled and two explicitly wetting+cohesion runs;1920 completed ticks each; no extended continuation implied",
+  "experimental_controls": "Wetting=true and absorption_mechanisms=1 only for enabled pair; no behavior profiles or other absorption mechanisms; ordinary product defaults unchanged"
+}

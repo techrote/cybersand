@@ -1,0 +1,84 @@
+name: Material gameplay laboratory Linux lifecycle (Draft HOLD)
+
+on:
+  push:
+    branches: [research/material-interaction-gameplay-laboratory-001]
+    paths:
+      - '.github/workflows/material-gameplay-laboratory-linux.yml'
+      - 'tools/material_gameplay/linux_qualification.py'
+      - 'tools/material_gameplay/test_persistence_evidence.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: material-gameplay-linux-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  LP_NUM_THREADS: '2'
+
+jobs:
+  laboratory-lifecycle:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (github.ref == 'refs/heads/research/material-interaction-gameplay-laboratory-001' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - name: Preserve committed source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate focused receipt controls and provider policy
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          python -m unittest discover -s tools/material_gameplay -p test_persistence_evidence.py -v
+      - name: Materialize retained Linux runtime pair
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/material-gameplay-linux/lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      - name: Prepare real X11 display
+        run: bash tools/ci/prepare_linux_display.sh
+      - name: Obtain pinned official engine
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output build/material-gameplay-linux/godot.zip \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      - name: Exercise gallery and paired fresh-process authored starts
+        run: |
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/material_gameplay/linux_qualification.py \
+            --expected-source "$GITHUB_SHA" --godot-archive build/material-gameplay-linux/godot.zip \
+            --output build/material-gameplay-linux/execution
+      - name: Retain actual pass and adverse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-gameplay-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/material-gameplay-linux/lfs/
+            build/material-gameplay-linux/execution/FINAL.json
+            build/material-gameplay-linux/execution/*.log
+            build/material-gameplay-linux/execution/gallery-guards/
+            build/material-gameplay-linux/execution/persistence-write/
+            build/material-gameplay-linux/execution/persistence-reopen/
+            build/material-gameplay-linux/execution/six-initial-previews/
+          if-no-files-found: warn
+          retention-days: 30

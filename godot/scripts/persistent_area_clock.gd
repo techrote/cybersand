@@ -6,15 +6,30 @@ extends RefCounted
 
 const VERSION := 1
 const AREA_IDS := ["a", "b", "c"]
+const EXPEDITION_IDS := ["a", "b", "c", "d", "e", "f", "g"]
+const EXPEDITION_PROFILE_ID := "gen006-seven-area-expedition-v1"
 const TICKS_PER_SECOND := 60
 const MAX_INTEGER := 9007199254740991
 const MAX_SLICE_TICKS := 600
 const MAX_AHEAD_TICKS := 36000
 
 
-static func fresh() -> Dictionary:
+static func profile_area_ids(profile_id: String) -> Array:
+	# Only this explicit new profile identity admits the seven-area shape.
+	return EXPEDITION_IDS if profile_id == EXPEDITION_PROFILE_ID else AREA_IDS
+
+
+static func ids_from_areas(areas: Variant) -> Array:
+	if not areas is Dictionary: return []
+	if _keys(areas, AREA_IDS): return AREA_IDS
+	if _keys(areas, EXPEDITION_IDS): return EXPEDITION_IDS
+	return []
+
+
+static func fresh(area_ids: Array = AREA_IDS) -> Dictionary:
+	if area_ids != AREA_IDS and area_ids != EXPEDITION_IDS: return {}
 	var areas := {}
-	for id: String in AREA_IDS:
+	for id: String in area_ids:
 		areas[id] = {"accounted_ticks":0, "native_ticks":0, "origin_game_tick":0}
 	return {"version":VERSION, "game_ticks":0, "areas":areas}
 
@@ -31,14 +46,15 @@ static func _keys(value: Dictionary, expected: Array) -> bool:
 	return true
 
 
-static func validate(value: Variant) -> String:
+static func validate(value: Variant, expected_ids: Array = []) -> String:
 	if not value is Dictionary or not _keys(value, ["version", "game_ticks", "areas"]):
 		return "Persistent game clock has an unsupported shape"
 	if not _integer(value.version) or int(value.version) != VERSION or not _integer(value.game_ticks):
 		return "Persistent game clock has an unsupported version or time"
-	if not value.areas is Dictionary or not _keys(value.areas, AREA_IDS):
-		return "Persistent game clock must identify exactly areas A, B and C"
-	for id: String in AREA_IDS:
+	var ids := ids_from_areas(value.areas)
+	if ids.is_empty() or (not expected_ids.is_empty() and ids != expected_ids):
+		return "Persistent game clock must identify the exact admitted profile area set"
+	for id: String in ids:
 		var area: Variant = value.areas[id]
 		if not area is Dictionary or not _keys(area, ["accounted_ticks", "native_ticks", "origin_game_tick"]):
 			return "Persistent area clock has an unsupported shape: " + id
@@ -52,9 +68,10 @@ static func validate(value: Variant) -> String:
 
 static func canonical(clock: Dictionary) -> Dictionary:
 	if not validate(clock).is_empty(): return {}
-	var result := fresh()
+	var ids := ids_from_areas(clock.areas)
+	var result := fresh(ids)
 	result.game_ticks = int(clock.game_ticks)
-	for id: String in AREA_IDS:
+	for id: String in ids:
 		for field: String in ["accounted_ticks", "native_ticks", "origin_game_tick"]:
 			result.areas[id][field] = int(clock.areas[id][field])
 	return result
@@ -68,14 +85,14 @@ static func identity(clock: Dictionary) -> String:
 
 
 static func debt(clock: Dictionary, area_id: String) -> int:
-	if not validate(clock).is_empty() or not area_id in AREA_IDS: return -1
+	if not validate(clock).is_empty() or not area_id in clock.areas: return -1
 	return int(clock.game_ticks) - int(clock.areas[area_id].accounted_ticks)
 
 
 static func active(clock: Dictionary, area_id: String, observed_native_tick: int) -> Dictionary:
 	var error := validate(clock)
 	if not error.is_empty(): return {"ok":false, "error":error}
-	if not area_id in AREA_IDS or not _integer(observed_native_tick):
+	if not area_id in clock.areas or not _integer(observed_native_tick):
 		return {"ok":false, "error":"Active tick observation has an invalid area or tick"}
 	var previous: int = int(clock.areas[area_id].native_ticks)
 	if observed_native_tick < previous:
@@ -93,7 +110,7 @@ static func active(clock: Dictionary, area_id: String, observed_native_tick: int
 static func plan(clock: Dictionary, area_id: String, mode: String, requested_future_ticks: int, max_work_ticks: int) -> Dictionary:
 	var error := validate(clock)
 	if not error.is_empty(): return {"ok":false, "error":error}
-	if not area_id in AREA_IDS or not mode in ["catch_up", "ahead"]:
+	if not area_id in clock.areas or not mode in ["catch_up", "ahead"]:
 		return {"ok":false, "error":"Unknown persistent area or advancement mode"}
 	if requested_future_ticks < 0 or requested_future_ticks > MAX_AHEAD_TICKS \
 		or max_work_ticks < 1 or max_work_ticks > MAX_SLICE_TICKS \
@@ -141,7 +158,7 @@ static func rebase(clock: Dictionary, area_id: String) -> Dictionary:
 	## Only an explicit admitted authored-start replacement may reset native time.
 	## Store requires a new incarnation and forbids mutation/generation rollback.
 	var error := validate(clock)
-	if not error.is_empty() or not area_id in AREA_IDS:
+	if not error.is_empty() or not area_id in clock.areas:
 		return {"ok":false, "error":error if not error.is_empty() else "Unknown persistent area"}
 	var result := canonical(clock)
 	result.areas[area_id] = {"accounted_ticks":int(clock.game_ticks), "native_ticks":0, "origin_game_tick":int(clock.game_ticks)}
@@ -153,7 +170,7 @@ static func plan_background(clock: Dictionary, area_id: String, max_work_ticks: 
 	## may keep advancing G while this interval executes; that is not staleness.
 	var error := validate(clock)
 	if not error.is_empty(): return {"ok":false, "error":error}
-	if not area_id in AREA_IDS or max_work_ticks < 1 or max_work_ticks > MAX_SLICE_TICKS \
+	if not area_id in clock.areas or max_work_ticks < 1 or max_work_ticks > MAX_SLICE_TICKS \
 		or operation_id.length() != 32:
 		return {"ok":false, "error":"Background catch-up has an invalid area, operation or work bound"}
 	for character: String in operation_id:
@@ -169,7 +186,7 @@ static func complete_background(clock: Dictionary, proposal: Dictionary, actual_
 	if not error.is_empty(): return {"ok":false, "error":error}
 	if not _keys(proposal,["version","protocol","area_id","operation_id","source_game_tick","source_area_clock","max_work_ticks","work_ticks"]) \
 		or proposal.get("protocol") != "area-debt-interval-v1" or proposal.get("version") != VERSION \
-		or not proposal.get("area_id") is String or not proposal.area_id in AREA_IDS \
+		or not proposal.get("area_id") is String or not proposal.area_id in clock.areas \
 		or not proposal.get("operation_id") is String or proposal.operation_id.length() != 32 \
 		or not proposal.get("source_area_clock") is Dictionary:
 		return {"ok":false,"error":"Background completion has an unsupported interval identity"}

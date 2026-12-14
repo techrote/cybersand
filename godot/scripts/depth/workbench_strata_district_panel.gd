@@ -1,5 +1,7 @@
 extends Node
 
+const Districts = preload("res://scripts/depth/strata_native_districts.gd")
+
 # Value-only UI. The ordinary Workbench controller owns preview and commit.
 var controller: Node
 var _ids: Array[String] = []
@@ -11,6 +13,8 @@ var _spacing := OptionButton.new()
 var _palette := OptionButton.new()
 var _variation := CheckBox.new()
 var _depth := CheckBox.new()
+var _native_sampler := CheckBox.new()
+var _capability := Label.new()
 var _preview := TextureRect.new()
 var _receipt := Label.new()
 var _commit := Button.new()
@@ -39,10 +43,23 @@ func mount(mediator: Node, tabs: TabContainer) -> void:
 	var label := Label.new()
 	label.text = "Native GEN-007 district composition"
 	rows.add_child(label)
+	var family_label := Label.new()
+	family_label.text = "Environment family"
+	rows.add_child(family_label)
+	_family.name = "StrataDistrictFamily"
 	for entry: Dictionary in controller.native_worldgen_catalogue():
 		_ids.append(str(entry.id))
 		_family.add_item(str(entry.title))
+		_family.set_item_tooltip(_family.item_count-1,str(entry.description))
 	rows.add_child(_family)
+	_native_sampler.name = "StrataNativeHierarchy"
+	_native_sampler.text = "Use native hierarchy (experimental)"
+	_native_sampler.disabled = not Districts.native_sampler_available()
+	_native_sampler.tooltip_text = "Six structural programmes with complementary upper districts. Requires strata_district v1 in the native runtime."
+	rows.add_child(_native_sampler)
+	_capability.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rows.add_child(_capability)
+	_seed.name = "StrataDistrictSeed"
 	_seed.min_value = 0
 	_seed.max_value = 2147483647
 	_seed.step = 1
@@ -87,13 +104,30 @@ func mount(mediator: Node, tabs: TabContainer) -> void:
 	_seed.value_changed.connect(func(_v: float) -> void: _invalidate())
 	_variation.toggled.connect(func(_v: bool) -> void: _invalidate())
 	_depth.toggled.connect(func(_v: bool) -> void: _invalidate())
+	_native_sampler.toggled.connect(func(_v: bool) -> void:
+		_refresh_sampler_controls()
+		_invalidate())
 	request.pressed.connect(_generate)
 	_commit.pressed.connect(_install)
 	_reset()
+	_refresh_sampler_controls()
+
+func _refresh_sampler_controls() -> void:
+	var native := _native_sampler.button_pressed
+	var labels: Array = ["Two lower districts","Three lower + two upper districts","Three lower + three upper districts"] if native else ["Two macro districts","Three macro districts","Extra upper districts where admitted"]
+	for index: int in 3: _density.set_item_text(index,labels[index])
+	if _native_sampler.disabled:
+		_capability.text = "Legacy GEN-007 module pairs active. Native hierarchy is unavailable in this runtime."
+	elif native:
+		_capability.text = "Native hierarchy active: family-specific bay proportions, upper structures and rear connecting galleries."
+	else:
+		_capability.text = "Legacy GEN-007 module pairs active. Enable native hierarchy to explore the additional structural families."
 
 func _invalidate() -> void:
 	if _setting: return
 	_token = ""
+	_install_token = ""
+	if _install_confirmation.visible: _install_confirmation.hide()
 	_preview.texture = null
 	_commit.disabled = true
 	_receipt.text = "Generate a fresh preview of the selected controls."
@@ -110,7 +144,11 @@ func _reset() -> void:
 	_palette.select(0)
 	_variation.set_pressed_no_signal(bool(value.variation))
 	_depth.set_pressed_no_signal(bool(value.depth_detail))
+	# The initial value is legacy. Preserve an explicit native choice while
+	# switching families so comparing their structures does not deselect it.
+	if _native_sampler.disabled: _native_sampler.set_pressed_no_signal(false)
 	_setting = false
+	_refresh_sampler_controls()
 	_invalidate()
 
 func _generate() -> void:
@@ -118,7 +156,8 @@ func _generate() -> void:
 	_invalidate()
 	var options := {"seed":int(_seed.value),"extent":_extent.selected,"density":_density.selected+1,
 		"spacing":_spacing.selected,"variation":_variation.button_pressed,
-		"palette":["family","steel","stone","basalt"][_palette.selected],"depth_detail":_depth.button_pressed}
+		"palette":["family","steel","stone","basalt"][_palette.selected],"depth_detail":_depth.button_pressed,
+		"native_sampler":_native_sampler.button_pressed}
 	var result: Dictionary = controller.preview_native_worldgen(_ids[_family.selected],options)
 	if result.has("error"):
 		_receipt.text = str(result.error)
@@ -126,8 +165,12 @@ func _generate() -> void:
 	_token = str(result.token)
 	_preview.texture = ImageTexture.create_from_image(result.image)
 	var m: Dictionary = result.manifest
-	_receipt.text = "%d native districts · %d native cells · %d chunks · %.1f ms recipe\n%s" % [
-		m.regions.size(),m.native_cells,m.native_chunks,float(result.timing.recipe_us)/1000.0,JSON.stringify(options)]
+	var native_us := 0
+	for timing: Dictionary in result.timing.regions: native_us += int(timing.native_execution_us)
+	_receipt.text = "%s\n%d native districts · %d sampled cells · %d chunks\n%.1f ms native generation · %.1f ms complete recipe\n%s" % [
+		"Native hierarchy" if options.native_sampler else "Legacy module pairs",
+		m.regions.size(),m.native_cells,m.native_chunks,float(native_us)/1000.0,
+		float(result.timing.recipe_us)/1000.0,JSON.stringify(options)]
 	_commit.disabled = false
 
 func _install() -> void:

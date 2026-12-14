@@ -87,8 +87,8 @@ class PortableCustodyPaths(unittest.TestCase):
         "tools/ci/build_gentek80_runtime.py": 1,
         "tools/ci/run_windows_godot_regressions.py": 1,
         "tools/ci/native_candidate_identity.py": 2,
-        "tools/ci/run_persistent_areas_qualification.py": 2,
-        "tools/ci/run_persistent_area_ramcache_qualification.py": 1,
+        "tools/ci/run_persistent_areas_qualification.py": 3,
+        "tools/ci/run_persistent_area_ramcache_qualification.py": 5,
         "tools/ci/run_persistent_area_recovery.py": 1,
         "tools/ci/run_persistent_area_residency_memory.py": 2,
         "tools/ci/run_workbench_qualification.py": 1,
@@ -128,13 +128,21 @@ class PortableCustodyPaths(unittest.TestCase):
                 self.assertIsInstance(attribute, ast.Attribute, (relative, call.lineno))
                 self.assertEqual(attribute.attr, "as_posix", (relative, call.lineno))
                 self.assertIsInstance(expression, ast.Call, (relative, call.lineno))
+                if ast.unparse(call) == "(folder / f'workbench-{mode}.json').relative_to(self.output)":
+                    for root in self.ROOTS:
+                        namespace = dict(folder=root/"Folder With Spaces", mode="fresh",
+                                         self=SimpleNamespace(output=root))
+                        self.assertEqual(self.evaluate(expression, namespace),
+                                         "Folder With Spaces/workbench-fresh.json")
+                    continue
                 for root in self.ROOTS:
                     for expected in ("godot/scripts/persistent_area_store.gd", "godot/tools/gentek_reciprocal.exe",
                                      "Folder With Spaces/MixedCase-é.txt"):
                         path = root / expected
-                        namespace = dict(path=path, p=path, cli=path, ROOT=root, root=root, source_root=root,
+                        namespace = dict(path=path, p=path, cli=path, frozen=path, ROOT=root, root=root, source_root=root,
                             folder=root, output=root, destination=root, project=root/"godot",
-                            args=SimpleNamespace(repo=root, output=root), self=SimpleNamespace(output=root))
+                            args=SimpleNamespace(repo=root, output=root),
+                            self=SimpleNamespace(output=root, rapier=path, project=root/"godot"))
                         with self.subTest(producer=relative, line=call.lineno, root=str(root), path=expected):
                             self.assertEqual(self.evaluate(expression, namespace), expected)
                             if isinstance(root, pathlib.PureWindowsPath):

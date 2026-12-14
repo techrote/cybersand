@@ -3,6 +3,7 @@
   "reviewed": "2026-12-13",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/persistent-expedition-evaluation.md",
     "operations/final-repository-admission-013.md",
     "operations/final-repository-admission-013-rendering.md",
     "operations/final-repository-admission-013-voyage.md",
@@ -240,6 +241,10 @@
     "operations/publication-custody.md",
     "operations/material-catalogue-shadow.md",
     "operations/materials-lab-authoring.md",
+    "operations/material-interaction-gameplay-laboratory-001/README.md",
+    "operations/material-interaction-gameplay-laboratory-001/physical.md",
+    "operations/material-interaction-gameplay-laboratory-001/reactive.md",
+    "operations/material-interaction-gameplay-laboratory-001/living.md",
     "systems/material-audition.md",
     "systems/material-audition-consumers.md",
     "operations/material-liveness-investigation.md",
@@ -267,6 +272,7 @@
     "systems/strata-workbench.md",
     "systems/strata-environments.md",
     "operations/strata-worldgen-renaissance-004.md",
+    "operations/post976-strata-native-hierarchy-001.md",
     "systems/strata-authoring.md",
     "operations/strata-workbench-evaluation.md",
     "systems/strata-optics.md",
@@ -294,6 +300,10 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "operations/gen006-post976-continuity-001/README.md",
+      "reason": "Scoped source and executable custody for the independent GEN006 recovery. Current owner operation belongs to operations/persistent-expedition-evaluation.md and policy to systems/persistent-area-residency.md; historical donor evidence retains its original qualification boundaries."
+    },
     {
       "path": "operations/ci-performance-infrastructure-001/performance-report.md",
       "reason": "Source-bound measured CI baseline, bounded hosted qualification and original adverse evidence for qualified source 82bfc9d6. Retrieve explicitly through the mission runbook; scoped timing observations and projected full-plan savings do not establish later-source or comprehensive runtime admission."

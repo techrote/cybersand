@@ -314,6 +314,8 @@ func native_identity_edges() -> void:
 		expected_schemas[module + ":1"] = 4
 	check(CLASSIC_MODULE_IDS.size() == 72 and SHOWCASE_MODULE_IDS.size() == 8 and expected_schemas.size() == 91,
 		"expected catalogue names seventy-two CLASSIC v1, eight showcase v1 and eleven retained variants")
+	expected_schemas["strata_district:1"] = 4
+	check(expected_schemas.size() == 92,"one explicitly opt-in native Strata hierarchy added")
 	var versions := {}
 	for entry: Dictionary in catalogue.modules:
 		var identity: String = str(entry.id) + ":" + str(entry.version)

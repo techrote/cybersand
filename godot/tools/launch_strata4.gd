@@ -32,6 +32,11 @@ func run() -> void:
 	var id: String = args[1]
 	if id not in Gallery.ids() and id not in Districts.ids():
 		refuse("Unregistered scene "+id); return
+	var native_hierarchy := "--native-hierarchy" in args
+	if native_hierarchy and id not in Districts.ids():
+		refuse("Native hierarchy requires one of the six Native districts families."); return
+	if native_hierarchy and not Districts.native_sampler_available():
+		refuse("Native hierarchy is unavailable in this runtime; source-matched strata_district v1 is required."); return
 	var smoke := "--smoke" in args
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
@@ -42,8 +47,17 @@ func run() -> void:
 	if not await wait_for(idle,180000):
 		refuse("Ordinary Workbench bootstrap failed."); return
 	var strata: Node = wb.ensure_strata()
-	if not strata.load_demo(id):
-		refuse(str(wb.message)); return
+	if native_hierarchy:
+		var options := Districts.defaults(id)
+		options.native_sampler = true
+		var preview: Dictionary = strata.preview_native_worldgen(id,options)
+		if preview.has("error"):
+			refuse(str(preview.error)); return
+		if not strata.commit_native_worldgen(str(preview.token)):
+			refuse(str(wb.message)); return
+	else:
+		if not strata.load_demo(id):
+			refuse(str(wb.message)); return
 	if not await wait_for(func() -> bool: return idle() and strata.has_document() and host.physical_actor_session!=null,180000):
 		refuse("Four-plane scene admission failed: "+str(wb.message)); return
 	var meta := Districts.metadata(id) if id in Districts.ids() else Gallery.metadata(id)
@@ -54,5 +68,5 @@ func run() -> void:
 	var image := root.get_texture().get_image()
 	if image==null or image.is_empty():
 		refuse("Actual framebuffer missing."); return
-	print("STRATA_DIRECT_LAUNCH_READY ",JSON.stringify({"id":id,"extent":meta.extent,"pixels":[image.get_width(),image.get_height()],"source":OS.get_environment("CYBERSAND_SOURCE_REVISION")}))
+	print("STRATA_DIRECT_LAUNCH_READY ",JSON.stringify({"id":id,"extent":meta.extent,"native_hierarchy":native_hierarchy,"pixels":[image.get_width(),image.get_height()],"source":OS.get_environment("CYBERSAND_SOURCE_REVISION")}))
 	if smoke: quit()
