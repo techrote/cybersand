@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from time import monotonic as _cleanup_clock, sleep as _cleanup_sleep
 
 import godot_timeout_diagnostics as diagnostics
 import godot_process_monitor as process_monitor
@@ -32,6 +33,8 @@ import water_dynamics_context
 import creative_gallery_context
 import m5_original_context
 import pixelboats_historical_context
+import verify_checkout_history
+from godot_case_process import WindowsCaseProcess
 from ci_json import loads_json
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,6 +58,8 @@ INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run
                 "tools/ci/pixelboats_historical_context.py",
                 "godot/tests/fixtures/pixelboats_cp05_voyage.json",
                 "tools/ci/strata_generated_imports.py",
+                "tools/ci/verify_checkout_history.py",
+                "tools/ci/godot_case_process.py", "tools/ci/bounded_campaign_process.py",
                 "tools/ci/ci_json.py", *m5_original_context.INPUT_SCOPES)
 
 
@@ -452,7 +457,7 @@ def build_shard_plan(cases: list[Case], shard_count: int) -> tuple[list[list[Cas
     canonical_order = {case.name: index for index, case in enumerate(cases)}
     shards: list[list[Case]] = [[] for _ in range(shard_count)]
     totals = [0.0] * shard_count
-    # Hosted plans select enough bins for <=16 cases. Explicit smaller local
+    # Hosted plans select enough bins for the source-pinned case capacity. Explicit smaller local
     # plans retain complete coverage with a correspondingly larger capacity.
     capacity = max(scheduling.MAX_CASES_PER_SHARD, math.ceil(len(cases) / shard_count))
     if any(not scheduling.finite_positive(case.weight) for case in cases):
@@ -738,6 +743,40 @@ def _kill_process_tree(process: subprocess.Popen, *, wait_seconds: int = 10) -> 
             process.wait(timeout=5)
         except subprocess.TimeoutExpired:
             print(f"Timed-out Godot PID {process.pid} did not exit after SIGKILL", flush=True)
+
+
+def cleanup_case_profile(profile: Path, *, expected_identity: tuple[int, int], wait_seconds: float = 10.0) -> dict:
+    """Bound deletion of only this generated profile; retain a real refusal."""
+    started = _cleanup_clock()
+    target = profile.absolute()
+    record = {"path": str(target), "status": "failed", "error": None}
+    if target.parent != Path(tempfile.gettempdir()).resolve() or not target.name.startswith("cybersand-godot-profile-"):
+        record["error"] = "Refusing cleanup outside the generated Godot profile directory"
+        return record
+    deadline = started + wait_seconds
+    while True:
+        try:
+            if target.is_symlink() or target.is_junction() or target.resolve() != target:
+                record["error"] = "Generated profile became a redirected path; refusing removal"
+                break
+            current = target.stat()
+            if (current.st_dev, current.st_ino) != expected_identity:
+                record["error"] = "Generated profile directory identity changed; refusing removal"
+                break
+            shutil.rmtree(target)
+            record.update(status="removed", error=None)
+            break
+        except OSError as error:
+            if isinstance(error, FileNotFoundError) and not target.exists():
+                record.update(status="removed", error=None)
+                break
+            record["error"] = f"{type(error).__name__}: {error}"
+            remaining = deadline-_cleanup_clock()
+            if remaining <= 0:
+                break
+            _cleanup_sleep(min(0.02, remaining))
+    record["seconds"] = round(_cleanup_clock()-started, 6)
+    return record
 
 
 @dataclass(frozen=True)
@@ -1056,6 +1095,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     timeout_diagnostic_error = None
     capture_error = None
     timeout_kind = None
+    windows_owner = None
+    process = None
+    process_retirement = None
+    profile_cleanup = None
     resources = {"available": False, "scope": "direct_process_only"}
     engine_observer = None
     engine_observer_error = None
@@ -1083,8 +1126,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                     tree_next_sample = math.inf
     # Let graphical fixtures retain their raw captures beside the process log.
     # This is per-process test evidence, never production-frame instrumentation.
-    profile = tempfile.TemporaryDirectory(prefix="cybersand-godot-profile-")
-    process_env = isolated_engine_environment(Path(profile.name), env)
+    profile = Path(tempfile.mkdtemp(prefix="cybersand-godot-profile-")).resolve()
+    profile_stat = profile.stat()
+    profile_identity = (profile_stat.st_dev, profile_stat.st_ino)
+    process_env = isolated_engine_environment(profile, env)
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
@@ -1160,7 +1205,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         process_env.update(STRATA_PHASE="install", STRATA_EVIDENCE=str(evidence),
                            STRATA_REPORT=str(evidence / "result.json"),
                            STRATA3_TEST_ISOLATED_USERDATA="1")
-    with log_path.open("w", encoding="utf-8") as log, profile, ExitStack() as fixtures:
+    with log_path.open("w", encoding="utf-8") as log, ExitStack() as fixtures:
         try:
             # This registered regression requires a real local HTTP service.
             # Keep its original Godot command, watchdog and strict diagnostics;
@@ -1169,13 +1214,13 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                 process_env["WB_ART_CLOSE_ENDPOINT"] = fixtures.enter_context(
                     run_art_local_close.loopback_fixture()
                 )
-            options = (
-                {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
-                if sys.platform == "win32" else {"start_new_session": True}
-            )
-            process = subprocess.Popen(
-                command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=process_env, **options,
-            )
+            if sys.platform == "win32":
+                windows_owner = WindowsCaseProcess()
+                process = windows_owner.launch(command, ROOT, stdout=log,
+                    stderr=subprocess.STDOUT, env=process_env)
+            else:
+                process = subprocess.Popen(command, cwd=ROOT, stdout=log,
+                    stderr=subprocess.STDOUT, env=process_env, start_new_session=True)
             pid = process.pid
             if observe_process_tree:
                 # Explicit diagnostic opt-in. Keep the original command,
@@ -1229,11 +1274,38 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             finally:
                 # Observation failures and debugger refusal cannot bypass tree
                 # cleanup. A timeout always remains a failing result.
-                if timed_out or process.poll() is None:
+                if windows_owner is None and (timed_out or process.poll() is None):
                     _kill_process_tree(process)
         except OSError as error:
             launch_error = str(error)
             log.write(f"\nLAUNCH ERROR: {launch_error}\n")
+        finally:
+            if windows_owner is not None:
+                # Includes failures after creation but before assignment/resume.
+                process = windows_owner.process
+                if process is not None:
+                    pid = process.pid
+                process_retirement = windows_owner.retire()
+            # Persist the original process outcome before fallible profile
+            # removal. Cleanup refusal cannot erase a timed-out case receipt.
+            log.flush()
+            write_json(output_dir / (case.name + ".process.json"), {
+                "name": case.name, "pid": pid, "command": command,
+                "timed_out": timed_out, "timeout_kind": timeout_kind,
+                "timeout_seconds": case.timeout, "timeout_observed": timeout_observed,
+                "returncode": returncode, "launch_error": launch_error,
+                "process_retirement": process_retirement, "profile": str(profile),
+                "profile_identity": profile_identity,
+            })
+            if process_retirement is None or process_retirement["retired"]:
+                try:
+                    profile_cleanup = cleanup_case_profile(profile, expected_identity=profile_identity)
+                except Exception as error:
+                    profile_cleanup = {"path": str(profile), "status": "failed",
+                        "error": f"{type(error).__name__}: {error}"}
+            else:
+                profile_cleanup = {"path": str(profile), "status": "retained",
+                    "error": "Process retirement was not proven; profile remains untouched"}
     elapsed = time.perf_counter() - started
     elapsed_monotonic = time.monotonic() - started_monotonic
     output = log_path.read_text(encoding="utf-8", errors="replace")
@@ -1243,10 +1315,13 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         line for line in output.splitlines()
         if re.search(r"\bskipped\b|^\s*SKIP\b", line, flags=re.IGNORECASE)
     ]
-    failed = timed_out or returncode != 0 or diagnostic_error or bool(skip_messages)
+    cleanup_failed = (profile_cleanup["status"] != "removed"
+                      or (process_retirement is not None and (not process_retirement["retired"]
+                          or process_retirement["parent_left_live_descendants"])))
+    failed = timed_out or returncode != 0 or diagnostic_error or bool(skip_messages) or cleanup_failed
     if timed_out:
         status = "timeout"
-    elif returncode != 0 or diagnostic_error:
+    elif returncode != 0 or diagnostic_error or cleanup_failed:
         status = "failed"
     elif skip_messages:
         status = "skipped"
@@ -1291,6 +1366,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "diagnostic_error": diagnostic_error,
         "launch_error": launch_error,
         "capture_error": capture_error,
+        "process_retirement": process_retirement,
+        "profile_cleanup": profile_cleanup,
         "skip_messages": skip_messages,
         "requires_display": case.requires_display,
         "command": command,
@@ -1384,6 +1461,8 @@ def main() -> int:
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--runtime-artifact", type=Path,
                         help="Separate same-run Linux build artifact with source-sha.txt and runtime.sha256")
+    parser.add_argument("--verify-checkout-history", action="store_true",
+                        help="Verify exact tested source ancestry within the existing metadata allowance")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
     parser.add_argument(
@@ -1444,6 +1523,9 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
         return remaining
 
     source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=metadata_remaining()).strip()
+    if args.verify_checkout_history:
+        verify_checkout_history.verify_to_file(ROOT, os.environ.get("GITHUB_SHA", source_sha),
+            args.output / "acquisition/source-history.json", allowance_seconds=min(30, metadata_remaining()))
     os.environ["CYBERSAND_SOURCE_REVISION"] = source_sha
     runtime_qualification = None
     if args.runtime_artifact is not None:
@@ -1526,6 +1608,11 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
         write_json(args.output / "timings.json", timing)
         if failed:
             suite_failed = True
+            retirement = record.get("process_retirement")
+            if retirement is not None and not retirement["retired"]:
+                mark_incomplete(timing, assigned[index + 1:], reason="case_process_retirement_failed")
+                write_json(args.output / "timings.json", timing)
+                return 1
             if not args.keep_going:
                 mark_incomplete(timing, assigned[index + 1:], reason="stopped_after_case_failure")
                 timing["completed"] = len(results) == len(assigned) + 1

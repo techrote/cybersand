@@ -1,0 +1,707 @@
+{
+  "schema": "cybersand-ci-final-log-transport-qualification-v1",
+  "status": "passed",
+  "source": "4aafffd8731956f86f09b82b702714821faf2340",
+  "tree": "f4d19bdb94673fb6427b7fc2fda15c519c2a7fba",
+  "run_id": 49079555275,
+  "run_attempt": 1,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/49079555275",
+  "created_at": "2026-12-13T07:00:40Z",
+  "completed_at": "2026-12-13T07:04:28Z",
+  "run_conclusion": "success",
+  "executed_jobs": [
+    {
+      "id": 150971239696,
+      "name": "controls",
+      "conclusion": "success",
+      "started_at": "2026-12-13T07:00:44Z",
+      "completed_at": "2026-12-13T07:03:08Z"
+    },
+    {
+      "id": 150971932113,
+      "name": "original log transport (Windows)",
+      "conclusion": "success",
+      "started_at": "2026-12-13T07:03:11Z",
+      "completed_at": "2026-12-13T07:04:27Z"
+    },
+    {
+      "id": 150971932228,
+      "name": "original log transport (Linux)",
+      "conclusion": "success",
+      "started_at": "2026-12-13T07:03:10Z",
+      "completed_at": "2026-12-13T07:04:08Z"
+    }
+  ],
+  "intentional_mode_skips": [
+    {
+      "id": 150971933232,
+      "name": "Windows source-signature diagnosis (not qualification)",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 150971933457,
+      "name": "linux-probe",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 150971933557,
+      "name": "windows-probe",
+      "conclusion": "skipped"
+    }
+  ],
+  "scope": {
+    "application_case_executions": 0,
+    "historical_original_producer_platform": "linux",
+    "platform_transport_replay": [
+      "Linux",
+      "Windows"
+    ],
+    "full_4170_case_qualification": false,
+    "complete_contract_preservation": 4170,
+    "prior_application_execution_source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+    "prior_application_execution_run": 49071838808,
+    "prior_application_instances_passed": 128
+  },
+  "controls": {
+    "suites": 21,
+    "test_methods": 515,
+    "passed": 514,
+    "platform_inapplicable_skip": 1,
+    "windows_chunk_controls_passed": 24,
+    "windows_replay_controls_passed": 9,
+    "replacement_injections": [
+      {
+        "canonical_target": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpar_gekir\\source\\nested\\case.log",
+        "observed": [
+          {
+            "canonical": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpar_gekir\\source\\nested\\case.log",
+            "current": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpar_gekir\\source\\nested\\case.log",
+            "matches_raw_target": false
+          }
+        ],
+        "raw_target": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmpar_gekir\\source\\nested\\case.log",
+        "refusal": "Upload path and handle identities differ",
+        "replaced": true
+      },
+      {
+        "canonical_target": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpar_gekir\\source\\nested\\case.log",
+        "observed": [
+          {
+            "canonical": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpar_gekir\\source\\nested\\case.log",
+            "current": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpar_gekir\\source\\nested\\case.log",
+            "matches_raw_target": false
+          }
+        ],
+        "raw_target": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmpar_gekir\\source\\..\\source\\nested\\case.log",
+        "refusal": "Upload path and handle identities differ",
+        "replaced": true
+      }
+    ]
+  },
+  "provider_archives": [
+    {
+      "id": 16661708396,
+      "name": "ci-log-transport-linux-49079555275-1",
+      "archive_sha256": "9f741e81ec84702b04345b297e01a8bd1316ff1c39851114d1a0fc30fcd7d4af",
+      "archive_bytes": 14903,
+      "members": 10
+    },
+    {
+      "id": 16661617339,
+      "name": "ci-log-transport-windows-49079555275-1",
+      "archive_sha256": "9ae905fc5899c856c8d51110679fd68aec7a6fe69b7e57b452886b9124175837",
+      "archive_bytes": 18036,
+      "members": 13
+    },
+    {
+      "id": 16660854358,
+      "name": "ci-infrastructure-controls-49079555275-1",
+      "archive_sha256": "138b1553dd8f6654da1f043e98a97d5f25008fede612fb17e97a80965cacb4f0",
+      "archive_bytes": 403221,
+      "members": 26
+    }
+  ],
+  "platform_replays": [
+    {
+      "provider": {
+        "id": 16661708396,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY2MTcwODM5Ng==",
+        "name": "ci-log-transport-linux-49079555275-1",
+        "size_in_bytes": 14903,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16661708396",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16661708396/zip",
+        "expired": false,
+        "digest": "sha256:9f741e81ec84702b04345b297e01a8bd1316ff1c39851114d1a0fc30fcd7d4af",
+        "created_at": "2026-12-13T07:04:06Z",
+        "updated_at": "2026-12-13T07:04:06Z",
+        "expires_at": "2027-03-13T07:00:40Z",
+        "workflow_run": {
+          "id": 49079555275,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "maintenance/ci-performance-infrastructure-001",
+          "head_sha": "4aafffd8731956f86f09b82b702714821faf2340"
+        }
+      },
+      "probe_receipt_sha256": "d9ba8612f7fce1636ca7da2edb1f0a125f810b9cab4306c8c2b009786d53c1e4",
+      "probe": {
+        "case_execution_renewal": false,
+        "elapsed_seconds": 27.147459,
+        "errors": [],
+        "full_regression_qualification": false,
+        "host": {
+          "python": "3.12.16",
+          "system": "Linux"
+        },
+        "limitation": "Exact original Linux log bytes replayed on this host; no renewed case execution or full campaign admission",
+        "original_producer_platform": "linux",
+        "results": [
+          {
+            "artifact_id": 16657536108,
+            "elapsed_seconds": 10.585478,
+            "expanded_bytes": 626460800,
+            "legacy_rejection": "Encrypted or oversized artifact member",
+            "logical_files": 56,
+            "original_log_bytes": 619221862,
+            "original_log_sha256": "f80b52ac7b97c1b1aed9c47c96ca4be801bde9672e5995a1bac9c4390bef02ed",
+            "original_receipt": {
+              "identity": {
+                "run_attempt": "1",
+                "run_id": "49066336252",
+                "shard_count": 132,
+                "shard_index": 68,
+                "source_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+                "source_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+              },
+              "original_case": {
+                "command": [
+                  "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+                  "--headless",
+                  "--path",
+                  "/home/runner/work/cybersand/cybersand/godot",
+                  "--script",
+                  "res://tests/test_object_shard_m5_original_motion.gd"
+                ],
+                "log": "test_object_shard_m5_original_motion.log",
+                "log_sha256": "f80b52ac7b97c1b1aed9c47c96ca4be801bde9672e5995a1bac9c4390bef02ed",
+                "name": "test_object_shard_m5_original_motion",
+                "natural_completion": true,
+                "requires_display": false,
+                "returncode": 0,
+                "seconds": 125.27,
+                "status": "passed",
+                "timeout_seconds": 1200.0
+              },
+              "qualification": "historical receipt authenticated; no case renewal",
+              "receipt_sha256": "3609a907b417afa146e231d54f61ec12d06b580ebede6f95a3a02b9be1fc203f"
+            },
+            "originals_unchanged": true,
+            "pack_allowance_seconds": 110.0,
+            "pack_seconds": 1.123947,
+            "production_pack_allowance_seconds": 110.0,
+            "restore_seconds": 1.767971,
+            "restored_inventory_identical": true,
+            "status": "passed",
+            "transport_bytes": 26529495,
+            "transport_sha256": "302b49cc61654bd10abbbc017a93cac55381d7535ea8e5137228934c4c387c50",
+            "zip_seconds": 5.322046
+          },
+          {
+            "artifact_id": 16657298724,
+            "elapsed_seconds": 12.844904,
+            "expanded_bytes": 731347166,
+            "legacy_rejection": "Encrypted or oversized artifact member",
+            "logical_files": 56,
+            "original_log_bytes": 720699647,
+            "original_log_sha256": "b667a2c6ec105320fb1dd06bc005705256a0262ebe558b3a1c47ea06bcb5d6e1",
+            "original_receipt": {
+              "identity": {
+                "run_attempt": "1",
+                "run_id": "49066336252",
+                "shard_count": 132,
+                "shard_index": 69,
+                "source_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+                "source_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+              },
+              "original_case": {
+                "command": [
+                  "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+                  "--headless",
+                  "--path",
+                  "/home/runner/work/cybersand/cybersand/godot",
+                  "--script",
+                  "res://tests/test_object_shard_m5_original_native.gd"
+                ],
+                "log": "test_object_shard_m5_original_native.log",
+                "log_sha256": "b667a2c6ec105320fb1dd06bc005705256a0262ebe558b3a1c47ea06bcb5d6e1",
+                "name": "test_object_shard_m5_original_native",
+                "natural_completion": true,
+                "requires_display": false,
+                "returncode": 0,
+                "seconds": 118.75,
+                "status": "passed",
+                "timeout_seconds": 1200.0
+              },
+              "qualification": "historical receipt authenticated; no case renewal",
+              "receipt_sha256": "1d974816f3394424678c28e17c3410d0934c7bfd13650c11b9e1160ee5290cfc"
+            },
+            "originals_unchanged": true,
+            "pack_allowance_seconds": 110.0,
+            "pack_seconds": 1.293446,
+            "production_pack_allowance_seconds": 110.0,
+            "restore_seconds": 2.047826,
+            "restored_inventory_identical": true,
+            "status": "passed",
+            "transport_bytes": 40824605,
+            "transport_sha256": "61aca5ef4bdabd4c3257556e9909f8b39556f90c8cbe3c344ddd2ec70c00b03d",
+            "zip_seconds": 6.975787
+          }
+        ],
+        "schema": "cybersand-original-log-transport-probe-v1",
+        "selection": {
+          "artifacts": [
+            {
+              "archive_bytes": 25996823,
+              "artifact_digest": "sha256:2e5c6e71ebb293e3efd278c0a319c6ae022b58ad624e1ac8a95fd4c90fdf4608",
+              "artifact_id": 16657536108,
+              "case_name": "test_object_shard_m5_original_motion",
+              "job_id": 150931863937,
+              "job_name": "linux regression shard 68",
+              "log_bytes": 619221862,
+              "log_path": "godot-regressions/shard-68/test_object_shard_m5_original_motion.log",
+              "log_sha256": "f80b52ac7b97c1b1aed9c47c96ca4be801bde9672e5995a1bac9c4390bef02ed",
+              "name": "linux-godot-shard-68-49066336252-1",
+              "receipt_path": "godot-regressions/shard-68/timings.json",
+              "shard_index": 68
+            },
+            {
+              "archive_bytes": 40493664,
+              "artifact_digest": "sha256:e308179b2b57fdd861c802fe251799430d5cb14979356770c3a830b8950e98bf",
+              "artifact_id": 16657298724,
+              "case_name": "test_object_shard_m5_original_native",
+              "job_id": 150931864000,
+              "job_name": "linux regression shard 69",
+              "log_bytes": 720699647,
+              "log_path": "godot-regressions/shard-69/test_object_shard_m5_original_native.log",
+              "log_sha256": "b667a2c6ec105320fb1dd06bc005705256a0262ebe558b3a1c47ea06bcb5d6e1",
+              "name": "linux-godot-shard-69-49066336252-1",
+              "receipt_path": "godot-regressions/shard-69/timings.json",
+              "shard_index": 69
+            }
+          ],
+          "original_run_conclusion": "failure",
+          "repository": "techrote/cybersand",
+          "run_attempt": 1,
+          "run_id": 49066336252,
+          "schema": "cybersand-original-log-transport-inputs-v1",
+          "source_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+          "source_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+        },
+        "selection_sha256": "5074a6c87b8792c78c3e4fd5ab7fd41904dd8409ac9e5e64ee150468f390a350",
+        "source": {
+          "commit": "4aafffd8731956f86f09b82b702714821faf2340",
+          "job": "linux-log-transport",
+          "run_attempt": "1",
+          "run_id": "49079555275",
+          "tracked_delta_sha256": null,
+          "tree": "f4d19bdb94673fb6427b7fc2fda15c519c2a7fba"
+        },
+        "source_after": {
+          "commit": "4aafffd8731956f86f09b82b702714821faf2340",
+          "job": "linux-log-transport",
+          "run_attempt": "1",
+          "run_id": "49079555275",
+          "tracked_delta_sha256": null,
+          "tree": "f4d19bdb94673fb6427b7fc2fda15c519c2a7fba"
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "provider": {
+        "id": 16661617339,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY2MTYxNzMzOQ==",
+        "name": "ci-log-transport-windows-49079555275-1",
+        "size_in_bytes": 18036,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16661617339",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16661617339/zip",
+        "expired": false,
+        "digest": "sha256:9ae905fc5899c856c8d51110679fd68aec7a6fe69b7e57b452886b9124175837",
+        "created_at": "2026-12-13T07:04:23Z",
+        "updated_at": "2026-12-13T07:04:23Z",
+        "expires_at": "2027-03-13T07:00:40Z",
+        "workflow_run": {
+          "id": 49079555275,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "maintenance/ci-performance-infrastructure-001",
+          "head_sha": "4aafffd8731956f86f09b82b702714821faf2340"
+        }
+      },
+      "probe_receipt_sha256": "5a52c6af2644f55a926b1f9ee1d7d6aad5eb411584b8c3876dd7b05221fe4614",
+      "probe": {
+        "case_execution_renewal": false,
+        "elapsed_seconds": 32.234,
+        "errors": [],
+        "full_regression_qualification": false,
+        "host": {
+          "python": "3.12.10",
+          "system": "Windows"
+        },
+        "limitation": "Exact original Linux log bytes replayed on this host; no renewed case execution or full campaign admission",
+        "original_producer_platform": "linux",
+        "results": [
+          {
+            "artifact_id": 16657536108,
+            "elapsed_seconds": 11.719,
+            "expanded_bytes": 626460800,
+            "legacy_rejection": "Encrypted or oversized artifact member",
+            "logical_files": 56,
+            "original_log_bytes": 619221862,
+            "original_log_sha256": "f80b52ac7b97c1b1aed9c47c96ca4be801bde9672e5995a1bac9c4390bef02ed",
+            "original_receipt": {
+              "identity": {
+                "run_attempt": "1",
+                "run_id": "49066336252",
+                "shard_count": 132,
+                "shard_index": 68,
+                "source_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+                "source_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+              },
+              "original_case": {
+                "command": [
+                  "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+                  "--headless",
+                  "--path",
+                  "/home/runner/work/cybersand/cybersand/godot",
+                  "--script",
+                  "res://tests/test_object_shard_m5_original_motion.gd"
+                ],
+                "log": "test_object_shard_m5_original_motion.log",
+                "log_sha256": "f80b52ac7b97c1b1aed9c47c96ca4be801bde9672e5995a1bac9c4390bef02ed",
+                "name": "test_object_shard_m5_original_motion",
+                "natural_completion": true,
+                "requires_display": false,
+                "returncode": 0,
+                "seconds": 125.27,
+                "status": "passed",
+                "timeout_seconds": 1200.0
+              },
+              "qualification": "historical receipt authenticated; no case renewal",
+              "receipt_sha256": "3609a907b417afa146e231d54f61ec12d06b580ebede6f95a3a02b9be1fc203f"
+            },
+            "originals_unchanged": true,
+            "pack_allowance_seconds": 110.0,
+            "pack_seconds": 1.125,
+            "production_pack_allowance_seconds": 110.0,
+            "restore_seconds": 1.64,
+            "restored_inventory_identical": true,
+            "status": "passed",
+            "transport_bytes": 26529495,
+            "transport_sha256": "737b630870499c575fc17e84ac6470df62f1c5c3b3b06758a620ee9365171e89",
+            "zip_seconds": 6.0
+          },
+          {
+            "artifact_id": 16657298724,
+            "elapsed_seconds": 14.14,
+            "expanded_bytes": 731347166,
+            "legacy_rejection": "Encrypted or oversized artifact member",
+            "logical_files": 56,
+            "original_log_bytes": 720699647,
+            "original_log_sha256": "b667a2c6ec105320fb1dd06bc005705256a0262ebe558b3a1c47ea06bcb5d6e1",
+            "original_receipt": {
+              "identity": {
+                "run_attempt": "1",
+                "run_id": "49066336252",
+                "shard_count": 132,
+                "shard_index": 69,
+                "source_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+                "source_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+              },
+              "original_case": {
+                "command": [
+                  "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+                  "--headless",
+                  "--path",
+                  "/home/runner/work/cybersand/cybersand/godot",
+                  "--script",
+                  "res://tests/test_object_shard_m5_original_native.gd"
+                ],
+                "log": "test_object_shard_m5_original_native.log",
+                "log_sha256": "b667a2c6ec105320fb1dd06bc005705256a0262ebe558b3a1c47ea06bcb5d6e1",
+                "name": "test_object_shard_m5_original_native",
+                "natural_completion": true,
+                "requires_display": false,
+                "returncode": 0,
+                "seconds": 118.75,
+                "status": "passed",
+                "timeout_seconds": 1200.0
+              },
+              "qualification": "historical receipt authenticated; no case renewal",
+              "receipt_sha256": "1d974816f3394424678c28e17c3410d0934c7bfd13650c11b9e1160ee5290cfc"
+            },
+            "originals_unchanged": true,
+            "pack_allowance_seconds": 110.0,
+            "pack_seconds": 1.25,
+            "production_pack_allowance_seconds": 110.0,
+            "restore_seconds": 1.969,
+            "restored_inventory_identical": true,
+            "status": "passed",
+            "transport_bytes": 40824605,
+            "transport_sha256": "d5bc817e3b52c018e043218cd42cafa145978b3e20d6531dd391b36e9b3b12b3",
+            "zip_seconds": 7.719
+          }
+        ],
+        "schema": "cybersand-original-log-transport-probe-v1",
+        "selection": {
+          "artifacts": [
+            {
+              "archive_bytes": 25996823,
+              "artifact_digest": "sha256:2e5c6e71ebb293e3efd278c0a319c6ae022b58ad624e1ac8a95fd4c90fdf4608",
+              "artifact_id": 16657536108,
+              "case_name": "test_object_shard_m5_original_motion",
+              "job_id": 150931863937,
+              "job_name": "linux regression shard 68",
+              "log_bytes": 619221862,
+              "log_path": "godot-regressions/shard-68/test_object_shard_m5_original_motion.log",
+              "log_sha256": "f80b52ac7b97c1b1aed9c47c96ca4be801bde9672e5995a1bac9c4390bef02ed",
+              "name": "linux-godot-shard-68-49066336252-1",
+              "receipt_path": "godot-regressions/shard-68/timings.json",
+              "shard_index": 68
+            },
+            {
+              "archive_bytes": 40493664,
+              "artifact_digest": "sha256:e308179b2b57fdd861c802fe251799430d5cb14979356770c3a830b8950e98bf",
+              "artifact_id": 16657298724,
+              "case_name": "test_object_shard_m5_original_native",
+              "job_id": 150931864000,
+              "job_name": "linux regression shard 69",
+              "log_bytes": 720699647,
+              "log_path": "godot-regressions/shard-69/test_object_shard_m5_original_native.log",
+              "log_sha256": "b667a2c6ec105320fb1dd06bc005705256a0262ebe558b3a1c47ea06bcb5d6e1",
+              "name": "linux-godot-shard-69-49066336252-1",
+              "receipt_path": "godot-regressions/shard-69/timings.json",
+              "shard_index": 69
+            }
+          ],
+          "original_run_conclusion": "failure",
+          "repository": "techrote/cybersand",
+          "run_attempt": 1,
+          "run_id": 49066336252,
+          "schema": "cybersand-original-log-transport-inputs-v1",
+          "source_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+          "source_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+        },
+        "selection_sha256": "5074a6c87b8792c78c3e4fd5ab7fd41904dd8409ac9e5e64ee150468f390a350",
+        "source": {
+          "commit": "4aafffd8731956f86f09b82b702714821faf2340",
+          "job": "windows-log-transport",
+          "run_attempt": "1",
+          "run_id": "49079555275",
+          "tracked_delta_sha256": null,
+          "tree": "f4d19bdb94673fb6427b7fc2fda15c519c2a7fba"
+        },
+        "source_after": {
+          "commit": "4aafffd8731956f86f09b82b702714821faf2340",
+          "job": "windows-log-transport",
+          "run_attempt": "1",
+          "run_id": "49079555275",
+          "tracked_delta_sha256": null,
+          "tree": "f4d19bdb94673fb6427b7fc2fda15c519c2a7fba"
+        },
+        "status": "passed"
+      }
+    }
+  ],
+  "transfer_observations": {
+    "schema": "cybersand-ci-transfer-observation-series-v1",
+    "scope": "Every completed matched transfer observation from this mission; parent workflow failures remain separate; no comprehensive latency inference",
+    "observations": [
+      {
+        "run_id": 49071838808,
+        "source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "serial_mean_seconds": 10.3076455,
+        "parallel_mean_seconds": 3.2771865,
+        "elapsed_reduction_percent": 68.20625525004715,
+        "ratio": 3.1452727820037096,
+        "selection_sha256": "d487f3093ae9354f6181ab77f56f2b0e3b6af829152ef3159b7a55d92e934574",
+        "rounds": [
+          {
+            "workers": 1,
+            "seconds": 10.443796
+          },
+          {
+            "workers": 4,
+            "seconds": 3.280875
+          },
+          {
+            "workers": 4,
+            "seconds": 3.273498
+          },
+          {
+            "workers": 1,
+            "seconds": 10.171495
+          }
+        ],
+        "all_round_receipts_equal": true,
+        "status": "passed"
+      },
+      {
+        "run_id": 49076808788,
+        "source": "d44abfe1c41a7c016c521b0f6406869ccfb48357",
+        "serial_mean_seconds": 4.5372885,
+        "parallel_mean_seconds": 1.6043975000000001,
+        "elapsed_reduction_percent": 64.63972921272253,
+        "ratio": 2.828032641536776,
+        "selection_sha256": "d487f3093ae9354f6181ab77f56f2b0e3b6af829152ef3159b7a55d92e934574",
+        "rounds": [
+          {
+            "workers": 1,
+            "seconds": 4.771032
+          },
+          {
+            "workers": 4,
+            "seconds": 1.570416
+          },
+          {
+            "workers": 4,
+            "seconds": 1.638379
+          },
+          {
+            "workers": 1,
+            "seconds": 4.303545
+          }
+        ],
+        "all_round_receipts_equal": true,
+        "status": "passed"
+      },
+      {
+        "run_id": 49077654838,
+        "source": "6906b505bc5672e24186c586e0ea6f2288b4b99c",
+        "serial_mean_seconds": 4.6567240000000005,
+        "parallel_mean_seconds": 1.4925199999999998,
+        "elapsed_reduction_percent": 67.94914192896123,
+        "ratio": 3.1200412724787614,
+        "selection_sha256": "d487f3093ae9354f6181ab77f56f2b0e3b6af829152ef3159b7a55d92e934574",
+        "rounds": [
+          {
+            "workers": 1,
+            "seconds": 4.762568
+          },
+          {
+            "workers": 4,
+            "seconds": 1.480422
+          },
+          {
+            "workers": 4,
+            "seconds": 1.504618
+          },
+          {
+            "workers": 1,
+            "seconds": 4.55088
+          }
+        ],
+        "all_round_receipts_equal": true,
+        "status": "passed"
+      },
+      {
+        "run_id": 49078685551,
+        "source": "52f40fc960471a261f79fb0b6194429f8006e119",
+        "serial_mean_seconds": 13.597833999999999,
+        "parallel_mean_seconds": 5.1691665,
+        "elapsed_reduction_percent": 61.985368404997445,
+        "ratio": 2.6305660690171226,
+        "selection_sha256": "d487f3093ae9354f6181ab77f56f2b0e3b6af829152ef3159b7a55d92e934574",
+        "rounds": [
+          {
+            "workers": 1,
+            "seconds": 13.438488
+          },
+          {
+            "workers": 4,
+            "seconds": 4.428835
+          },
+          {
+            "workers": 4,
+            "seconds": 5.909498
+          },
+          {
+            "workers": 1,
+            "seconds": 13.75718
+          }
+        ],
+        "all_round_receipts_equal": true,
+        "status": "passed"
+      },
+      {
+        "run_id": 49079555275,
+        "source": "4aafffd8731956f86f09b82b702714821faf2340",
+        "serial_mean_seconds": 10.4798775,
+        "parallel_mean_seconds": 3.452083,
+        "elapsed_reduction_percent": 67.05989168289419,
+        "ratio": 3.0358127252444396,
+        "selection_sha256": "d487f3093ae9354f6181ab77f56f2b0e3b6af829152ef3159b7a55d92e934574",
+        "rounds": [
+          {
+            "workers": 1,
+            "seconds": 10.656931
+          },
+          {
+            "workers": 4,
+            "seconds": 3.407404
+          },
+          {
+            "workers": 4,
+            "seconds": 3.496762
+          },
+          {
+            "workers": 1,
+            "seconds": 10.302824
+          }
+        ],
+        "all_round_receipts_equal": true,
+        "status": "passed"
+      }
+    ]
+  },
+  "retained_failed_renewals": [
+    {
+      "source": "d44abfe1c41a7c016c521b0f6406869ccfb48357",
+      "run_id": 49076808788,
+      "conclusion": "failure",
+      "failed_job": 150962986182,
+      "reason": "Windows stable source failed cross-API ctime signature equality; Linux original-size replay passed."
+    },
+    {
+      "source": "6906b505bc5672e24186c586e0ea6f2288b4b99c",
+      "run_id": 49077654838,
+      "conclusion": "failure",
+      "failed_job": 150965656995,
+      "reason": "Diagnostic checkout lacked core.longpaths; always-run control still recorded exact path/handle metadata difference, not qualification."
+    },
+    {
+      "source": "52f40fc960471a261f79fb0b6194429f8006e119",
+      "run_id": 49078685551,
+      "conclusion": "failure",
+      "failed_job": 150969046249,
+      "reason": "Replacement-control lexical hook could miss actual injection after production canonicalization; original failure retained, test-only correction proves injection before expected refusal."
+    }
+  ],
+  "limits": {
+    "archive_and_physical_member_bytes": 268435456,
+    "physical_expanded_and_logical_restored_bytes": 1073741824,
+    "chunk_bytes": 67108864,
+    "pack_seconds": 110,
+    "pack_step_minutes": 2,
+    "original_combined_pack_upload_minutes": {
+      "linux": 10,
+      "windows": 5
+    }
+  },
+  "limitations": [
+    "No new application cases or original mapped-module witness are renewed by transport replay.",
+    "Whole133producer artifact totals and fullcampaign timing are not measured.",
+    "Original failed main and mission workflows remain failed.",
+    "Final documentation-only publication has a separate source identity and live repository checks."
+  ]
+}

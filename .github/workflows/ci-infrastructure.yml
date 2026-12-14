@@ -1,0 +1,401 @@
+name: CI infrastructure qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: Bounded experiment to execute; neither choice is full qualification
+        type: choice
+        options: [schedule-and-transfer, artifact-transport, windows-signature-diagnostic, current-main-admission]
+        default: schedule-and-transfer
+  push:
+    branches: [maintenance/ci-performance-infrastructure-001]
+    # Explicit experiment requests avoid repeated campaigns for report edits.
+    paths: [.github/ci-infrastructure-request.json]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ci-infrastructure-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    outputs:
+      experiment: ${{ steps.experiment.outputs.experiment }}
+    steps:
+      - name: Check out exact infrastructure experiment
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          # Comparison controls authenticate the immutable admitted manifests.
+          fetch-depth: 2147483647
+          fetch-tags: false
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Resolve the explicit bounded experiment request
+        id: experiment
+        timeout-minutes: 1
+        shell: bash
+        env:
+          REQUESTED_EXPERIMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.experiment || '' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          request = json.loads(Path('.github/ci-infrastructure-request.json').read_text())
+          assert request['schema'] == 'cybersand-ci-infrastructure-request-v1'
+          assert request['full_regression_qualification'] is False
+          experiment = os.environ['REQUESTED_EXPERIMENT'] or request.get('experiment', 'schedule-and-transfer')
+          assert experiment in ('schedule-and-transfer', 'artifact-transport', 'windows-signature-diagnostic', 'current-main-admission')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('experiment=' + experiment + '\n')
+          PY
+      - name: Validate controls and original rejecting reducers
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/ci-infrastructure/controls
+          python -m pip install --disable-pip-version-check -r tools/requirements-ci-audit.txt
+          for suite in test_godot_job_plan test_godot_scheduling test_godot_regression_sharding test_godot_coverage_contract test_godot_recovery_plan test_verify_linux_godot_shards test_verify_windows_godot_shards test_windows_godot_regressions test_download_godot_custody test_performance_history test_godot_attempt_custody test_verify_checkout_history test_checkout_history_metadata test_materialize_lfs test_godot_timeout_diagnostics test_qualification_scope test_workflow_inventory test_godot_schedule_probe test_compare_godot_schedule_probe test_artifact_log_chunks test_artifact_log_transport_probe; do
+            python "tools/ci/$suite.py" 2>&1 | tee "build/ci-infrastructure/controls/$suite.log"
+          done
+          python tools/ci/check_ci_provider_policy.py
+          python tools/ci/check_ci_scheduling_policy.py --output build/ci-infrastructure/controls/workflow-policy.json
+      - name: Compare matched authenticated artifact transfers
+        if: steps.experiment.outputs.experiment != 'current-main-admission'
+        timeout-minutes: 21
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/artifact_transfer_probe.py --output build/ci-infrastructure/transfers
+      - name: Prove preservation of the original complete case contracts
+        if: steps.experiment.outputs.experiment != 'current-main-admission'
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/godot_job_plan.py --output build/ci-infrastructure/execution-plan.json
+          python tools/ci/godot_coverage_contract.py --before build/ci-infrastructure/transfers/reference-plan.json --after build/ci-infrastructure/execution-plan.json --expected-before-source 2098e050f3222287516aea546788e7e70efbaed4 --expected-after-source "$GITHUB_SHA" --reference-976 --output build/ci-infrastructure/coverage-preservation.json
+      - name: Prove complete current-main case contracts and evaluator receipt controls
+        if: steps.experiment.outputs.experiment == 'current-main-admission'
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/ci-infrastructure/controls
+          python tools/ci/verify_checkout_history.py --source-sha "$GITHUB_SHA" --output build/ci-infrastructure/current-source-history.json
+          baseline="$(python - <<'PY'
+          import json, re
+          from pathlib import Path
+          request = json.loads(Path('.github/ci-infrastructure-request.json').read_text())
+          assert request['experiment'] == 'current-main-admission'
+          source = request['reference_source']
+          assert re.fullmatch(r'[0-9a-f]{40}', source)
+          print(source)
+          PY
+          )"
+          test "$(git rev-parse "$baseline^{commit}")" = "$baseline"
+          git merge-base --is-ancestor "$baseline" "$GITHUB_SHA"
+          baseline_checkout="$RUNNER_TEMP/ci-infrastructure-admission-baseline"
+          destination="$PWD/build/ci-infrastructure"
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$baseline_checkout" "$baseline"
+          trap 'git worktree remove --force "$baseline_checkout"' EXIT
+          (cd "$baseline_checkout" && env -u GITHUB_OUTPUT python tools/ci/godot_job_plan.py --output "$destination/before-plan.json")
+          env -u GITHUB_OUTPUT python tools/ci/godot_job_plan.py --output "$destination/execution-plan.json"
+          python tools/ci/godot_coverage_contract.py --before "$destination/before-plan.json" --after "$destination/execution-plan.json" --expected-before-source "$baseline" --expected-after-source "$GITHUB_SHA" --output "$destination/current-main-coverage-preservation.json"
+          python tools/ci/test_evaluator_lifecycle_contract.py 2>&1 | tee "$destination/controls/evaluator-lifecycle-contract.log"
+          python tools/ci/test_godot_case_retirement.py 2>&1 | tee "$destination/controls/godot-case-retirement.log"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('build/ci-infrastructure/current-main-coverage-preservation.json').read_text())
+          assert report['status'] == 'preserved'
+          print(json.dumps({platform: {k: v for k, v in result.items() if k != 'mapping'} for platform, result in report['platforms'].items()}, sort_keys=True))
+          PY
+      - name: Retain control failures and matched measurement receipts
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-infrastructure-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/ci-infrastructure/
+          if-no-files-found: error
+          retention-days: 90
+
+  evaluator-renewal:
+    needs: controls
+    if: needs.controls.outputs.experiment == 'current-main-admission'
+    uses: ./.github/workflows/salvage-evaluator-lifecycle.yml
+
+  linux-probe:
+    needs: controls
+    if: needs.controls.outputs.experiment == 'schedule-and-transfer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        capacity: [16, 32]
+    steps:
+      - name: Prepare exact Git source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - name: Check out complete ancestry of exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2147483647
+          fetch-tags: false
+          lfs: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify complete source history and hydrate exact retained runtimes
+        timeout-minutes: 5
+        run: |
+          python tools/ci/verify_checkout_history.py --source-sha "$GITHUB_SHA" --output build/probe-acquisition/source-history.json
+          python tools/ci/materialize_lfs.py --allowance-seconds 240 --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output build/probe-acquisition/runtime
+      - name: Acquire pinned official Linux engine
+        timeout-minutes: 4
+        run: |
+          curl --fail --location --retry 2 --retry-max-time 150 --connect-timeout 15 --max-time 45 --output "$RUNNER_TEMP/godot-linux.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/probe-godot"
+          chmod +x "$RUNNER_TEMP/probe-godot/Godot_v4.7-stable_linux.x86_64"
+      - name: Execute the same original 32 cases with explicit partition capacity
+        timeout-minutes: 150
+        run: python tools/ci/godot_schedule_probe.py --capacity ${{ matrix.capacity }} --godot "$RUNNER_TEMP/probe-godot/Godot_v4.7-stable_linux.x86_64" --godot-archive "$RUNNER_TEMP/godot-linux.zip" --output build/schedule-probe
+      - name: Retain original logs and scoped Linux receipt
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-schedule-linux-${{ matrix.capacity }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/schedule-probe/
+            build/probe-acquisition/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-probe:
+    needs: controls
+    if: needs.controls.outputs.experiment == 'schedule-and-transfer'
+    runs-on: windows-2022
+    timeout-minutes: 190
+    defaults:
+      run:
+        shell: bash
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        capacity: [16, 32]
+    steps:
+      - name: Prepare exact source bytes and Windows long paths
+        timeout-minutes: 1
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - name: Check out complete ancestry of exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2147483647
+          fetch-tags: false
+          lfs: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify complete source history and hydrate exact retained runtimes
+        timeout-minutes: 5
+        run: |
+          python tools/ci/verify_checkout_history.py --source-sha "$GITHUB_SHA" --output build/probe-acquisition/source-history.json
+          python tools/ci/materialize_lfs.py --allowance-seconds 240 --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --output build/probe-acquisition/runtime
+      - name: Acquire pinned official Windows engine
+        timeout-minutes: 4
+        run: curl --fail --location --retry 2 --retry-max-time 150 --connect-timeout 15 --max-time 45 --output "$RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Execute the same original 32 cases with explicit partition capacity
+        timeout-minutes: 150
+        run: python tools/ci/godot_schedule_probe.py --capacity ${{ matrix.capacity }} --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output build/schedule-probe
+      - name: Retain original logs and scoped Windows receipt
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-schedule-windows-${{ matrix.capacity }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/schedule-probe/
+            build/probe-acquisition/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux-log-transport:
+    name: original log transport (Linux)
+    needs: controls
+    if: needs.controls.outputs.experiment == 'artifact-transport'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Prepare exact source bytes and Windows paths
+        timeout-minutes: 1
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact transport implementation
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2147483647
+          fetch-tags: false
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Replay authenticated original logs through bounded lossless transport
+        timeout-minutes: 21
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/artifact_log_transport_probe.py --output build/log-transport
+      - name: Retain exact transport receipts and original failure identity
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-log-transport-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/log-transport/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-log-transport:
+    name: original log transport (Windows)
+    needs: controls
+    if: needs.controls.outputs.experiment == 'artifact-transport'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Prepare exact source bytes and Windows paths
+        timeout-minutes: 1
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact transport implementation
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2147483647
+          fetch-tags: false
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate portable transport rejection controls on Windows
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          mkdir -p build/log-transport-controls
+          python tools/ci/artifact_log_signature_diagnostic.py --output build/log-transport-controls/signature-observations.json
+          python tools/ci/test_artifact_log_chunks.py 2>&1 | tee build/log-transport-controls/chunks.log
+          python tools/ci/test_artifact_log_transport_probe.py 2>&1 | tee build/log-transport-controls/replay.log
+      - name: Replay authenticated original logs through bounded lossless transport
+        timeout-minutes: 21
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/artifact_log_transport_probe.py --output build/log-transport
+      - name: Retain exact transport receipts and original failure identity
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-log-transport-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/log-transport/
+            build/log-transport-controls/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-signature-diagnostic:
+    name: Windows source-signature diagnosis (not qualification)
+    needs: controls
+    if: needs.controls.outputs.experiment == 'windows-signature-diagnostic'
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Prepare exact source bytes and Windows paths
+        timeout-minutes: 1
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact diagnostic source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Observe path and handle signatures without qualifying mismatches
+        timeout-minutes: 3
+        run: python tools/ci/artifact_log_signature_diagnostic.py --output build/signature-diagnostic/observations.json
+      - name: Repeat the original unweakened transport controls with diagnostics
+        if: always()
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          mkdir -p build/signature-diagnostic
+          python tools/ci/test_artifact_log_chunks.py 2>&1 | tee build/signature-diagnostic/original-controls.log
+      - name: Retain all signature observations and failed controls
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-signature-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/signature-diagnostic/
+          if-no-files-found: error
+          retention-days: 90

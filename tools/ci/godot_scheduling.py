@@ -19,9 +19,12 @@ import performance_history
 
 ROOT = execution_policy.ROOT
 PROFILE = ROOT / "tools/ci/godot_scheduling_profile.json"
-ALGORITHM = "expected-cost-lpt-v3-unit-bound"
+ALGORITHM = "expected-cost-lpt-v4-setup-amortized"
 TARGET_CASE_SECONDS = 300
-MAX_CASES_PER_SHARD = 16
+# Each case retains its own process, profile, full watchdog and original
+# terminal/log checks. Amortize checkout, runtime transfer and clean import
+# across up to 32 cases; indivisible producer/reopen units still stay together.
+MAX_CASES_PER_SHARD = 32
 UNKNOWN_SECONDS = 15.0
 ESTIMATE_MARGIN = 1.5
 
