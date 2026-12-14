@@ -1,4 +1,4 @@
-name: Wave Hybrid 1017 supplemental GDExtension dispatch 007
+name: Wave Hybrid 1017 Water inventory apparatus check 007
 
 on:
   push:
@@ -9,32 +9,96 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
-  dispatch-gdextension:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+  windows-focused:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET_SHA: ee7e5cc317d4e57347685c323c47e22d1d5961a1
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
     steps:
-      - name: Dispatch full technical GDExtension campaign at published head
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TARGET_BRANCH: claude/cybersand-water-physics-237c7c
-          TARGET_SHA: 6eadb9ba1f48f0da324a5a6b9e1c063be7956dad
+      - name: Checkout isolated qualification correction
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ee7e5cc317d4e57347685c323c47e22d1d5961a1
+          fetch-depth: 0
+          lfs: false
+
+      - name: Materialize unchanged published Windows runtimes
         run: |
           set -euo pipefail
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$TARGET_BRANCH" --jq .object.sha)" = "$TARGET_SHA"
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gdextension.yml/runs?event=workflow_dispatch&branch=$TARGET_BRANCH&per_page=100" > runs.json
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          git lfs install --local
+          git lfs pull --include="godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
           python - <<'PY'
-          import json, os
-          rows=json.load(open("runs.json"))["workflow_runs"]
-          target=os.environ["TARGET_SHA"]
-          matches=[r for r in rows if r.get("head_sha")==target and r.get("event")=="workflow_dispatch"]
-          if len(matches)>1:
-              raise SystemExit("ambiguous existing GDExtension dispatches")
-          open("already.txt","w").write("1" if matches else "0")
+          import hashlib
+          from pathlib import Path
+          expected={
+            "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll":
+              (10066432,"2285f881b5c68794bde033287403b747d20de314c56971f71282bc4bc68580f9"),
+            "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll":
+              (9985536,"8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"),
+          }
+          for name,(size,digest) in expected.items():
+              b=Path(name).read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest,(name,len(b),hashlib.sha256(b).hexdigest())
           PY
-          if test "$(cat already.txt)" = 0; then
-            printf '%s\n' '{"ref":"claude/cybersand-water-physics-237c7c","inputs":{"physical_actor_stress":"false","rapier_bvh_pair":"false"}}' > request.json
-            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/gdextension.yml/dispatches" --input request.json
-          fi
+
+      - name: Download and authenticate official Godot 4.7
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 -o "$RUNNER_TEMP/godot.zip" "$GODOT_WINDOWS_URL"
+          python - <<'PY'
+          import zipfile,os
+          from pathlib import Path
+          z=Path(os.environ["RUNNER_TEMP"])/"godot.zip"
+          out=Path(os.environ["RUNNER_TEMP"])/"godot"
+          with zipfile.ZipFile(z) as f: f.extractall(out)
+          exes=list(out.glob("*console.exe"))
+          assert len(exes)==1,exes
+          print(exes[0])
+          PY
+
+      - name: Run focused inventory and gallery regressions
+        run: |
+          set -euo pipefail
+          GODOT="$(find "$RUNNER_TEMP/godot" -maxdepth 1 -iname '*console.exe' -print -quit)"
+          test -n "$GODOT"
+          "$GODOT" --headless --path godot --editor --quit
+          for script in             test_water_dynamics_gallery.gd             test_cumulative_vehicle_navigation.gd             test_cumulative_vehicle_water_controls.gd
+          do
+            "$GODOT" --headless --path godot --script "res://tests/$script"
+          done
+          "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --rendering-driver opengl3_angle             --path godot --script res://tests/test_mainline_feature_water.gd
+
+      - name: Run one complete 13-profile graphical Water receipt
+        run: |
+          set -euo pipefail
+          GODOT="$(find "$RUNNER_TEMP/godot" -maxdepth 1 -iname '*console.exe' -print -quit)"
+          mkdir -p build/water-inventory-007/frames
+          export WATER_DYNAMICS_SCENE=cavern-006
+          export WATER_DYNAMICS_OUTPUT="$(pwd -W)/build/water-inventory-007/frames"
+          "$GODOT" --rendering-method gl_compatibility --audio-driver Dummy --rendering-driver opengl3_angle             --path godot --script res://tests/test_water_dynamics_graphical.gd             | tee build/water-inventory-007/cavern.log
+          python - <<'PY'
+          from pathlib import Path
+          from tools.water_dynamics.application_contract import graphical_receipt
+          r=graphical_receipt(Path("build/water-inventory-007/cavern.log").read_text(encoding="utf-8",errors="replace"),
+                              Path("build/water-inventory-007/frames"),"cavern-006")
+          assert r["footer"]["completed"]==13 and r["footer"]["required"]==13
+          print("WATER_INVENTORY_007_PASS",r["footer"])
+          PY
+
+      - name: Retain focused correction evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-hybrid-water-inventory-closure-007-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/water-inventory-007/
+          retention-days: 90
+          if-no-files-found: warn
