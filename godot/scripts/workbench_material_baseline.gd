@@ -6,13 +6,14 @@ extends RefCounted
 # untouched. A temporary file and one rename replace the complete document.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 const FORMAT := "cybersand-material-baseline-v1"
 const ENCODING := "uint16-le-row-major"
 const VERSION := 1
 const MAGIC := [67,89,83,70,76,65,84,0] # CYSFLAT\0
 const HEADER_SIZE := 52 # magic[8], version/u32, manifest/u32, plane/u32, SHA-256[32]
 const MANIFEST_LIMIT := 1024*1024
-const PLANE_LIMIT := 2048*2048*2
+const PLANE_LIMIT := CanvasLimits.MATERIAL_BYTES
 const FILE_LIMIT := HEADER_SIZE+MANIFEST_LIMIT+PLANE_LIMIT
 const BASELINE_KEYS := ["schema","extent","cells","sha256"]
 const MANIFEST_KEYS := ["format","version","encoding","width","height","byte_count","sha256","starting_setup"]
@@ -23,10 +24,7 @@ static func _error(message: String) -> Dictionary:
 
 
 static func _extent_error(extent: Vector2i) -> String:
-	if extent.x < 512 or extent.y < 512 or extent.x > 2048 or extent.y > 2048 \
-			or extent.x%64 != 0 or extent.y%64 != 0:
-		return "Material baseline dimensions must be 512–2048 cells in multiples of 64."
-	return ""
+	return CanvasLimits.error(extent)
 
 
 static func _shape_error(baseline: Variant, expected_extent: Vector2i) -> String:
@@ -102,7 +100,9 @@ static func validate_document(setup: Dictionary, baseline: Dictionary) -> String
 		return "Material-baseline overlays exceed the installed native rectangle budget."
 	error = GeneratedMaps.edit_work_error(setup)
 	if not error.is_empty(): return error
-	if JSON.stringify(_manifest(setup,baseline)).to_utf8_buffer().size() > MANIFEST_LIMIT:
+	# Retained authored floats may carry an exact companion representation.
+	# Use the same full-precision encoding for admission and the actual file.
+	if JSON.stringify(_manifest(setup,baseline),"",true,true).to_utf8_buffer().size() > MANIFEST_LIMIT:
 		return "Material-baseline setup metadata exceeds 1 MiB."
 	return ""
 
@@ -123,7 +123,7 @@ static func write_named(label: String, setup: Dictionary, baseline: Dictionary) 
 	var replacement_bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	if replacement_bridge == null or not replacement_bridge.has_method(&"replace_material_baseline_file"):
 		return "This native runtime cannot atomically save material baselines; rebuild the GDExtension."
-	var manifest := JSON.stringify(_manifest(setup,baseline)).to_utf8_buffer()
+	var manifest := JSON.stringify(_manifest(setup,baseline),"",true,true).to_utf8_buffer()
 	var checksum := _body_digest(manifest,baseline.cells)
 	if checksum.size() != 32: return "Could not checksum the complete material baseline."
 	var header := PackedByteArray(MAGIC)
@@ -214,7 +214,8 @@ static func read_path(path: String) -> Dictionary:
 	if not Setup._keys(metadata,MANIFEST_KEYS) or metadata.format != FORMAT \
 			or not Setup._integer(metadata.version,VERSION,VERSION) or metadata.encoding != ENCODING:
 		return _error("Unsupported material-baseline metadata or encoding.")
-	if not Setup._integer(metadata.width,512,2048) or not Setup._integer(metadata.height,512,2048) \
+	if not Setup._integer(metadata.width,CanvasLimits.MIN_SIDE,CanvasLimits.MAX_SIDE) \
+			or not Setup._integer(metadata.height,CanvasLimits.MIN_SIDE,CanvasLimits.MAX_SIDE) \
 			or not Setup._integer(metadata.byte_count,1,PLANE_LIMIT) or int(metadata.byte_count) != plane_size:
 		return _error("Material-baseline dimensions or byte count are invalid.")
 	var extent := Vector2i(int(metadata.width),int(metadata.height))
