@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-14
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -73,11 +73,56 @@ The [hosted job limit](https://docs.github.com/en/actions/reference/limits) rema
 six hours; an individual case that cannot fit or an oversized matrix is rejected.
 
 The 24-shard observation was not a safety limit. The source-derived matrix may
-grow to the hosted 256-job matrix limit while retaining the 16-case shard
-capacity, expected-cost target, unchanged full watchdogs and eight concurrent
-jobs per platform. A failed execution plan must leave both required coverage
+grow to the hosted 256-job matrix limit. The admitted #976 foundation has 2,103
+Linux and 2,067 applicable Windows cases, originally planned in 132 and 130
+shards with a 16-case capacity. The Draft/HOLD
+[CI infrastructure increment](ci-performance-infrastructure-001/README.md)
+raises capacity to 32 while preserving every original execution contract and
+reserving capacity around the longest indivisible fixtures. Its current plan
+uses 67 Linux and 66 Windows shards. These counts are source-derived observations,
+not hard-coded qualification totals or measured campaign speedups. The two
+canonical matrices retain their already-authorized limit of 20 concurrent jobs
+per platform. A failed execution plan must leave both required coverage
 aggregates failed with an explicit missing-plan diagnostic; it cannot become a
 successful skipped gate.
+
+### Complete tested-source ancestry and bounded recovery
+
+The Draft/HOLD infrastructure increment checks out the exact tested SHA with
+`fetch-depth: 2147483647` and `fetch-tags: false`. The pinned checkout action
+selects the tested commit; Git's infinite-depth request retains its full parent
+graph without fetching unrelated branch/tag histories. The independent
+[`verify_checkout_history.py`](../../tools/ci/verify_checkout_history.py) reader
+rejects shallow/incomplete graphs, a different tested SHA, grafts and replacement
+refs. The canonical runners execute it inside their existing shared metadata
+budget. Original material compatibility ancestry and historical-blob checks
+still run. A PR API head is not interchangeable with its tested merge checkout.
+
+The [recovery guide](ci-performance-infrastructure-001/regression-planning.md)
+identifies the exact original populations needing attention. A witnessed checkout
+failure before any case starts can justify a bounded producer renewal. Failed
+case, runtime or provenance checks remain investigation blockers. This planner
+is advisory: authenticated custody and the original full platform reducers
+remain required, and previous failed executions retain their original status.
+
+### Bounded complete-history job pagination — 14 December 2026
+
+[`godot_attempt_custody.inventory`](../../tools/ci/godot_attempt_custody.py)
+reads the run's complete job history with `filter=all`, using 30 jobs per API
+page after repeated 100-job requests returned HTTP 502. Artifact inventory keeps
+its existing 100-row pages. Both inventories retain the original fewer-than-3,000
+row bound, exact final total and unique-ID checks. Every page and transient
+retry shares the same HTTP client's absolute deadline; no collection allowance
+or original execution watchdog restarts.
+
+Smaller pages change acquisition only. Queued/unassigned same-attempt records
+are not silently discarded as aliases: multiple records for one required job
+in the same attempt remain an ambiguous custody refusal. A failed newer
+execution cannot be replaced by an older success. Source/run/attempt clocks,
+complete source-derived shard coverage, immutable artifact identity and all
+platform qualification predicates remain required. The
+[dated recovery record](ci-performance-infrastructure-001/regression-planning.md#complete-history-job-pagination-correction--14-december-2026)
+separates successful API collection from final admission.
 
 ### Exact runtime acquisition in large campaigns
 
@@ -86,6 +131,11 @@ Required Godot shard and Art-smoke consumers use
 successful prerequisite's immutable artifact ID, upload SHA-256, actual
 producer attempt and checkout source. The reader authenticates the current run,
 artifact name, provider digest and byte count before bounded atomic extraction.
+The Draft/HOLD infrastructure increment overlaps up to four independent artifact
+transfers under the same absolute collection deadline. It retains deterministic
+receipts and publishes the whole extraction set only after every member passes;
+a failed member discards the unpublished set. Singleton runtime and plan reads
+remain serial. The library's serial mode is retained for matched comparison.
 It keeps the API head distinct from a tested PR merge checkout. A retained
 successful producer may belong to an earlier attempt of the same run; its source,
 name and digest must still match. Original native and Rapier installation guards
@@ -347,6 +397,69 @@ complex fixture's generous failure clock is independent. Diagnostic failure or a
 process exiting during capture cannot convert an expired case into a pass.
 Original failed artifacts remain unchanged when a later corrected source runs.
 
+### Windows timeout receipts and live-tree retirement — 14 December 2026
+
+The #1009 candidate retains the official console wrapper, all case commands,
+rendering choices, watchdogs and diagnostics. `godot_case_process.py` reuses the
+existing campaign Job implementation to assign a suspended Windows process
+before resume. At cleanup it retains current live-process handles, terminates
+the non-breakaway Job, and waits for those handles and an empty Job within ten
+seconds. This is live-tree retirement; it does not claim complete historical
+custody for descendants that already exited during the case. A successful root
+with live descendants remains a failed case even when forced cleanup succeeds.
+
+`run_godot_regressions.py` writes `<case>.process.json` with the original timeout,
+command, PID and process outcome before profile deletion. Profile removal is
+separately bounded to ten seconds within the existing engine-cleanup reserve.
+Only the generated profile beneath the resolved system temporary directory is
+eligible: its original directory identity must match and redirected paths refuse.
+Sharing violations and missing-child races are retried within that bound; a
+remaining refusal is recorded in the case result and retains the profile.
+It cannot mask a timeout or change it into success. If process retirement is
+unproven, the recorded case remains failed and both canonical runners stop
+before admitting another case. After proven retirement, a failed case still
+follows the caller's existing keep-going policy and coverage remains strict.
+
+### Liquid comparison refusal publication — 14 December 2026
+
+At source `1406bedb5e8c76bf7046d43fdb878d9b6f6df92c`, the retained Windows
+shard-40 log `Consolidation-001/1009-r9fresh40.log` records the original UI
+refusal assertion, followed by missing `kind` access at fixture line 124 and
+the 3940-second process watchdog. The script abort prevented its normal failed
+terminal receipt; that timeout is not evidence of a native constructor hang.
+
+Main can read the worker's completed refusal outcome and retire its pending
+request before consuming the later immutable snapshot containing the native
+construction-attempt readback. `test_liquid_comparison_ui.gd` now captures that
+request's serial and uses its one existing operation wait for both the closed
+pending request and matching published refusal/attempt fields. The original
+policy hash, generation, empty applied-constructor receipt, normalization refusal
+and exact `construction_attempt` checks remain. Missing readback produces a
+diagnostic and natural failed terminal receipt instead of invalid dictionary
+access. No extra wait, timeout, native construction rule, UI or success predicate
+is introduced. The [MicroScenarios capture and limits](microscenarios.md#capture-provenance-and-limits)
+remain separate from this fixture synchronization.
+
+An isolated Windows source stage at `1406bedb5` was imported with official
+Godot 4.7, then executed using `--headless --path <stage>/godot --script
+res://tests/test_liquid_comparison_ui.gd`. The original fixture passes all 146
+assertions in three local processes; its non-reproduction does not replace the
+hosted failure. The same stage with only the corrected fixture also passes all
+146 assertions in three independent processes. Native DLL SHA-256 remains
+`d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1` and
+Rapier remains `8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22`.
+Corrected fixture SHA-256:
+`637f5edab17efbc835b54323115307cfa4a83f23ba6ad46f6d37db7d46e50f68`.
+Retained local logs are `Consolidation-001/liquid-check/before-{1,2,3}.log` and
+`after-{1,2,3}.log`. Import used `--headless --editor --quit`. These are scoped
+headless caller results, not rendered UI, source-matched platform aggregate or
+owner acceptance. The bounded infrastructure request advances to revision 10;
+its full-regression flag remains false, and no campaign was dispatched here.
+
+The [dated infrastructure record](ci-performance-infrastructure-001/regression-planning.md#windows-timeout-retirement-correction--14-december-2026)
+retains both original shard48 failures and the scoped local controls. These
+controls do not resolve Megaflora's original 1,200-second application timeout.
+
 The adverse controls include correct fast execution, actual 16-second success
 beyond the former operation limit, an actual assertion after 16 seconds, nonzero
 subprocess exits, no-progress hangs, successful parent exit with surviving
@@ -410,6 +523,104 @@ small artifact window may contain fewer than three distinct runs, so the first
 qualified runs intentionally report insufficient history.
 
 ## Reproducing the apparatus checks
+
+### Workbench restoration and retirement observations — 14 December 2026
+
+At f889dd5fb6a161ad6bca904b5a8e0a4614ffda9a, Windows
+[shard 10](https://github.com/techrote/cybersand/actions/runs/49274686482/job/151604211305)
+missed the running actor rollback. The observer later recorded a different,
+paused refusal. Main can reconcile a refusal outside snapshot consumption.
+The fixture now captures the live state immediately after the synchronous
+restoration returns. Its original settlement wait also requires a copied
+refusal for the same serial. Pose, momentum, energy, session, body IDs,
+running state and renewed producer authority remain required.
+
+[Shard 3](https://github.com/techrote/cybersand/actions/runs/49274686482/job/151604211285)
+failed the single nonblocking retirement read. The old result omitted the
+returned status, so lock contention is a hypothesis. The worker can return
+a contention marker without reading authority. The fixture records up to
+four observations separated by at most three process frames. Only an empty
+contention response permits another probe. The first observation of authority
+must be exactly retired without a snapshot. Active, transitional, malformed,
+payload-bearing and exhausted probes fail. Six fixture controls exercise
+those distinctions. The immediate blocking null checks remain in force.
+
+Local diagnostic runs use the same isolated Windows Godot 4.7 and runtime
+pair as the liquid comparison above. Run each script with
+`--headless --path <stage>/godot --script res://tests/test_workbench_<name>.gd`
+for `actor_composition` and `native_rendezvous_integration`. Retain
+`Consolidation-001/liquid-check/{before,after}-<name>-{1,2,3}.log`.
+All three runs per version passed. Actor composition recorded 199 checks
+per run. Rendezvous recorded 143 before and 149 after, with immediate
+retirement on all three revised live reads. The local runtime delta from f889dd5fb is confined to those two fixtures. Hosted
+case deadlines remain 3940 and 1200 seconds respectively. No runtime or
+physical acceptance follows from these local controls.
+
+### Gallery settlement across a long frame — 14 December 2026
+
+At a6dd8c577c894351c886701296921792c0bfdb79,
+[Windows shard 56](https://github.com/techrote/cybersand/actions/runs/49283872534/job/151636376286)
+failed the internal 60-second wait at Gradient terraces, despite a message
+reporting 1,912 cells recorded. This message alone cannot qualify the edit.
+The old observer only checked on process frames. The fixture now records
+the monotonic time of settlement before drawing if the same native receipt
+is complete with the exact cells and both editor and worker are idle.
+A later frame may report that earlier observation only if still settled,
+with a healthy worker. Without timely proof, a late result fails. The
+original receipt, independent material readback, uploaded generation,
+framebuffer, history, save and fresh reopen checks remain required.
+The Windows author and reopen deadlines remain 600 seconds each.
+
+Local diagnostics used the preceding Windows runtime pair with Godot 4.7
+Compatibility, ANGLE D3D11 and TITAN RTX. Run the Gallery author script
+with the ordinary graphical command and isolated profiles. In separate
+instrumented copies, record release-to-settlement wall time, certificate
+state and paint phase timings with CYBERSAND_PAINT_PHASE_PROFILE=1.
+Retained logs in Consolidation-001/liquid-check in observation order:
+
+| Log | Selection | Gradient terraces | Active program mask |
+|---|---|---:|---|
+| measured1.log | default | 33.420 s | 31 to literal |
+| conservative1.log | baseline010-conservative | 0.138 s | 30 to 30 |
+| conservative3.log | baseline010-conservative | 0.102 s | 30 to 30 |
+| measured3.log | default | 34.736 s | 31 to literal |
+
+Exclude the second pair with a changed observer. The first slow sample
+spent 6.103 ms inside native edit steps. The shader transition coincides
+with a long frame. No compiler stack or general speedup is established.
+The changed fixture on default settings passed 238 author and 46 reopen
+checks (settlement0.log and settlement1.log), with timely settlement at
+105 ms for this specimen and a 137 ms return. This fast sample does not
+qualify a late presentation or fix the visible stall. No application,
+shader selection, runtime or renderer default changed.
+
+### Gallery observer correction and compiler exit evidence — 14 December 2026
+
+**Correction to the preceding record.** The first observer at dd1026c52
+connected a foreign pre-draw callback. Main checks all such connections
+before authorizing a specialized palette. This revoked the certificate,
+even though the environment setting was unchanged. The fast measurement
+above does not represent the original shader path.
+[Windows shard 56](https://github.com/techrote/cybersand/actions/runs/49295400965/job/151678095361)
+refused specimen 0 after 62,335 ms, still planning with no early receipt.
+
+The corrected observer uses a one-shot idle timer after node processing.
+It neither connects to RenderingServer nor changes the shader selection.
+The identical graphical commands on the same isolated Windows setup with
+this script delta passed 238 author checks and 46 fresh reopen checks.
+In Consolidation-001/liquid-check/idle10.log, Gradient terraces starts at
+mask 31, falls back to the literal shader with material_domain_policy_refused,
+records exact settlement at 72 ms and returns on the next process frame
+at 32,051 ms. See idle11.log for fresh reopen. The visible delay remains.
+
+In [Docs attempt 1](https://github.com/techrote/cybersand/actions/runs/49295400843/job/151673327593)
+both compiler drivers logged exit 19 but the wrapper returned 1. A driver
+can exit between the initial poll and detection of an adopted descendant.
+This interleaving is consistent with the log. The proposed pre-cleanup
+poll correction changes a native build input and requires its own runtime
+publication. It is excluded from this revision. Either exit fails the
+build. The original exact-code regression and all cleanup controls remain
+mandatory.
 
 ### Complete attempt-history cost accounting
 

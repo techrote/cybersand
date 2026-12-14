@@ -226,6 +226,11 @@ identity; omitted identity is **unavailable**, not inferred from historical M11.
 
 ## Capture, provenance and limits
 
+The [Liquid Comparison refusal fixture](ci-execution-and-performance.md#liquid-comparison-refusal-publication--14-december-2026)
+waits for the matching published native attempt as well as the application's
+closed request. A request outcome and its copied diagnostic snapshot are separate
+observations; fixture synchronization does not change constructor admission.
+
 The GUI writes `user://microscenario-observation.json` and copies JSON to the
 clipboard where available. Headless output uses the requested path. Captures retain
 canonical definition/hash, seed/version/maturity, original recipe identity, actual

@@ -1,0 +1,908 @@
+{
+  "schema": "cybersand-ci-targeted-qualification-v1",
+  "status": "passed_with_explicit_scope_limits",
+  "qualified_source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+  "qualified_tree": "e16e40f075acd3acf88734408bd4481a83b644e9",
+  "run_id": 49071838808,
+  "attempt": 1,
+  "full_regression_qualification": false,
+  "original_reference_cases": 4170,
+  "executed_godot_case_instances": 128,
+  "python_methods": 482,
+  "python_passed": 481,
+  "python_platform_inapplicable": 1,
+  "skipped_method": "SnapshotTests.test_windows_snapshot_has_actual_per_thread_state_without_a_debugger",
+  "control_suites": [
+    {
+      "suite": "test_checkout_history_metadata",
+      "tests": 6,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "28ac24320688cdd1b685720ae2f389ef328c5441ac38e8c41077a11639833467"
+    },
+    {
+      "suite": "test_compare_godot_schedule_probe",
+      "tests": 9,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "f07501eea860c9f5c57cb26068108f8bc85d71106e93e0f66e46ca8be0bfa465"
+    },
+    {
+      "suite": "test_download_godot_custody",
+      "tests": 24,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "26646df0a2fd8f4b9082de909e551b3af5d377230b484436bd9ab354cafebb5d"
+    },
+    {
+      "suite": "test_godot_attempt_custody",
+      "tests": 21,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "fc382e4b6b8a684055831bb255c9ab1f6861ac6a4f4930a37e2611caaaccddb1"
+    },
+    {
+      "suite": "test_godot_coverage_contract",
+      "tests": 8,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "133449d6f429f0588126e0403937f271f33f90517460d5c4b39d69c2eeda0f25"
+    },
+    {
+      "suite": "test_godot_job_plan",
+      "tests": 16,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "a2db70f82a49b999eb26ee8146c2311a92a706eafcc72fcc88d6096b90f148ab"
+    },
+    {
+      "suite": "test_godot_recovery_plan",
+      "tests": 12,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "71c5e2bb4543806e6f7297b37c17e0972bfd156e746f3c7823ff58a33acf9622"
+    },
+    {
+      "suite": "test_godot_regression_sharding",
+      "tests": 122,
+      "skips": 1,
+      "passed": true,
+      "log_sha256": "e5d0b48cc0a6be43cc8cc78227f0c97e1eaf16277420a9f2d9e8623ead22af2b"
+    },
+    {
+      "suite": "test_godot_schedule_probe",
+      "tests": 11,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "7789b5db50210c58f7af7f2b89d2baf8b81024e146536ef251f7ac004634bc6d"
+    },
+    {
+      "suite": "test_godot_scheduling",
+      "tests": 10,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "83865dd057b4399751e2955f8f2d156f0dfd90666e9e1a6af153c04e62926f8b"
+    },
+    {
+      "suite": "test_godot_timeout_diagnostics",
+      "tests": 11,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "d9f6bd7705336f92e52a8a56d41e74b41519824ed74adb9edeeb12ae9138ff49"
+    },
+    {
+      "suite": "test_materialize_lfs",
+      "tests": 17,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "dba256586ea8911ab34052cb81ec0d7a8b063997c034297b1351da59f9b7f76d"
+    },
+    {
+      "suite": "test_performance_history",
+      "tests": 51,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "cf2eba7e6a2993d323994cf672840b563aae0d6f72b0b493082e59c7863e5da6"
+    },
+    {
+      "suite": "test_qualification_scope",
+      "tests": 29,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "b66761b0307f5b3955970568da2de92a3dffb8639b440ccda11110dbad459a06"
+    },
+    {
+      "suite": "test_verify_checkout_history",
+      "tests": 13,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "26820e0a8ffb549e7a32a7baef3b961c0f7a5a1603f9169fe11aac0899fc453a"
+    },
+    {
+      "suite": "test_verify_linux_godot_shards",
+      "tests": 17,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "a0cedd9e664978024646021f3e2a87a13fe607b820d545dbae317dd4fa36b225"
+    },
+    {
+      "suite": "test_verify_windows_godot_shards",
+      "tests": 58,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "36333c03fea03c69ce08009f64da335c40ea4c61e59980831c20fc1cd976a327"
+    },
+    {
+      "suite": "test_windows_godot_regressions",
+      "tests": 36,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "7c6fdd61f96437cb7d7cdbc54a00a363c6777dc23c5f1c3c9d8b969fae067ec7"
+    },
+    {
+      "suite": "test_workflow_inventory",
+      "tests": 11,
+      "skips": 0,
+      "passed": true,
+      "log_sha256": "b046982b725e23fa19cde6fab38193e2a10b6daf021565bce6d57f9ce69981cb"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 150946997307,
+      "name": "controls",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:29:33Z",
+      "completed_at": "2026-12-13T05:32:04Z"
+    },
+    {
+      "id": 150947779968,
+      "name": "linux-probe (16)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:32:07Z",
+      "completed_at": "2026-12-13T05:35:04Z"
+    },
+    {
+      "id": 150947779986,
+      "name": "windows-probe (16)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:32:06Z",
+      "completed_at": "2026-12-13T05:35:53Z"
+    },
+    {
+      "id": 150947779991,
+      "name": "windows-probe (32)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:32:07Z",
+      "completed_at": "2026-12-13T05:35:17Z"
+    },
+    {
+      "id": 150947780059,
+      "name": "linux-probe (32)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:32:07Z",
+      "completed_at": "2026-12-13T05:34:50Z"
+    }
+  ],
+  "total_runner_seconds": 908.0,
+  "peak_active_jobs": 4,
+  "probes": {
+    "linux-16": {
+      "artifact_id": 16658463796,
+      "receipt_sha256": "c38f2b09df6ecb0d2c19c7098eda8c9756f3f5f8c3afd403ba7132567ef7fcf9",
+      "status": "passed",
+      "case_count": 32,
+      "engine_launches": 35,
+      "probe_elapsed_seconds": 112.224,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261129.29.1"
+      },
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "linux-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "4f5f99c6bf02e817f60b4ac3b2fe13e2fed18e99f7975584a65b91b6f7ac7779",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    },
+    "linux-32": {
+      "artifact_id": 16658945191,
+      "receipt_sha256": "2648a378f256512aaaab62afc1d4f101eca14949315278cea07e451cbbb14ebc",
+      "status": "passed",
+      "case_count": 32,
+      "engine_launches": 34,
+      "probe_elapsed_seconds": 126.59,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261129.29.1"
+      },
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "linux-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "fd453144f796c5562d71df0c607ec94f9803d5ef207c7b046aeb484cd2ca0f35",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    },
+    "windows-16": {
+      "artifact_id": 16658104452,
+      "receipt_sha256": "7c9731748681486ad48d7da51158025941be6befcc93f9aab72457fe328ea1ed",
+      "status": "passed",
+      "case_count": 32,
+      "engine_launches": 35,
+      "probe_elapsed_seconds": 179.422,
+      "host": {
+        "architecture": "AMD64",
+        "cpu_model": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Windows 2022Server 10.0.20348",
+        "platform": "Windows",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "win22",
+        "runner_image_version": "20261207.389.1"
+      },
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "windows-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "a3979c092f6eddf77ef3accb85aabb75687103c307f5214d1838f7780899646a",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    },
+    "windows-32": {
+      "artifact_id": 16658038078,
+      "receipt_sha256": "a7bea54fc45386f576bd3304dc429b07d91a2eec7acafaaba403a595dd8a69fd",
+      "status": "passed",
+      "case_count": 32,
+      "engine_launches": 34,
+      "probe_elapsed_seconds": 144.11,
+      "host": {
+        "architecture": "AMD64",
+        "cpu_model": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Windows 2022Server 10.0.20348",
+        "platform": "Windows",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "win22",
+        "runner_image_version": "20261207.389.1"
+      },
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "windows-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "4447e1c47e09ff8a48bc7ae1d3c707a84036eef86b630aecc4ab09c629a1135a",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    }
+  },
+  "transfer": {
+    "order": [
+      1,
+      4,
+      4,
+      1
+    ],
+    "serial_mean_seconds": 10.3076455,
+    "parallel_mean_seconds": 3.2771865,
+    "serial_over_parallel_ratio": 3.1452727820037096,
+    "total_archive_bytes": 18203204
+  },
+  "linux_comparison": {
+    "after": {
+      "case_seconds": {
+        "test_actor_actuator_session": 1.913,
+        "test_actor_presentation_bounds": 0.267,
+        "test_actor_prototype_integration": 4.289,
+        "test_actor_prototype_session": 0.737,
+        "test_actor_prototypes": 0.669,
+        "test_actor_rig_actuation": 0.468,
+        "test_actor_rig_integration": 4.326,
+        "test_actor_rig_session": 1.208,
+        "test_actor_rigs": 1.309,
+        "test_actor_usables_integration": 3.536,
+        "test_cell_world": 27.145,
+        "test_material_audition": 27.115,
+        "test_material_audition_profile": 0.838,
+        "test_material_glow_control": 3.821,
+        "test_material_primitive_configuration": 0.367,
+        "test_material_primitives_worker": 2.045,
+        "test_native_body_roster_bounds": 0.368,
+        "test_native_detail_contracts": 0.738,
+        "test_native_detail_jobs": 1.015,
+        "test_native_edge_contact_regression": 0.669,
+        "test_native_fire_presentation_regression": 0.367,
+        "test_native_mechanical_interval": 0.738,
+        "test_native_module": 3.554,
+        "test_native_module_examples": 4.591,
+        "test_native_module_v2": 0.367,
+        "test_native_pixel_camera": 8.148,
+        "test_native_render_bridge_regression": 0.368,
+        "test_tick_failure_regression": 4.489,
+        "test_worldgen_fields": 1.108,
+        "test_worldgen_grammar": 1.875,
+        "test_worldgen_planes": 3.335,
+        "test_worldgen_typed": 0.737
+      },
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261129.29.1"
+      },
+      "metrics": {
+        "case_and_import_launches": 33,
+        "case_count": 32,
+        "case_process_seconds": 112.52,
+        "elapsed_seconds": 126.59,
+        "engine_launches": 34,
+        "engine_version_launches": 1,
+        "groups": 1,
+        "import_process_seconds": 9.655,
+        "other_seconds": 4.415,
+        "timing_rounding_seconds": 0.0
+      },
+      "receipt_sha256": "2648a378f256512aaaab62afc1d4f101eca14949315278cea07e451cbbb14ebc",
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "linux-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "fd453144f796c5562d71df0c607ec94f9803d5ef207c7b046aeb484cd2ca0f35",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    },
+    "before": {
+      "case_seconds": {
+        "test_actor_actuator_session": 1.508,
+        "test_actor_presentation_bounds": 0.166,
+        "test_actor_prototype_integration": 3.621,
+        "test_actor_prototype_session": 0.636,
+        "test_actor_prototypes": 0.467,
+        "test_actor_rig_actuation": 0.403,
+        "test_actor_rig_integration": 3.533,
+        "test_actor_rig_session": 0.821,
+        "test_actor_rigs": 0.906,
+        "test_actor_usables_integration": 2.98,
+        "test_cell_world": 20.154,
+        "test_material_audition": 22.912,
+        "test_material_audition_profile": 0.636,
+        "test_material_glow_control": 3.08,
+        "test_material_primitive_configuration": 0.367,
+        "test_material_primitives_worker": 1.672,
+        "test_native_body_roster_bounds": 0.367,
+        "test_native_detail_contracts": 0.636,
+        "test_native_detail_jobs": 0.82,
+        "test_native_edge_contact_regression": 0.535,
+        "test_native_fire_presentation_regression": 0.367,
+        "test_native_mechanical_interval": 0.72,
+        "test_native_module": 2.979,
+        "test_native_module_examples": 3.819,
+        "test_native_module_v2": 0.367,
+        "test_native_pixel_camera": 6.734,
+        "test_native_render_bridge_regression": 0.266,
+        "test_tick_failure_regression": 3.619,
+        "test_worldgen_fields": 0.82,
+        "test_worldgen_grammar": 1.472,
+        "test_worldgen_planes": 2.677,
+        "test_worldgen_typed": 0.636
+      },
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261129.29.1"
+      },
+      "metrics": {
+        "case_and_import_launches": 34,
+        "case_count": 32,
+        "case_process_seconds": 90.696,
+        "elapsed_seconds": 112.224,
+        "engine_launches": 35,
+        "engine_version_launches": 1,
+        "groups": 2,
+        "import_process_seconds": 17.25,
+        "other_seconds": 4.278,
+        "timing_rounding_seconds": 0.0
+      },
+      "receipt_sha256": "c38f2b09df6ecb0d2c19c7098eda8c9756f3f5f8c3afd403ba7132567ef7fcf9",
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "linux-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "4f5f99c6bf02e817f60b4ac3b2fe13e2fed18e99f7975584a65b91b6f7ac7779",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    },
+    "case_contracts_sha256": "b0e7fa7414b9b535fdf7247d4046d450ff602564f02bad1c06a4c3cdc6ffd747",
+    "errors": [
+      "Hardware cohorts differ; no matched performance change is reported"
+    ],
+    "expected_source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+    "full_regression_qualification": false,
+    "host_mismatch_fields": [
+      "cpu_model"
+    ],
+    "limitations": [
+      "One receipt per layout is an observation, not a statistically established speedup.",
+      "Both 16-case groups share one hosted job; checkout, acquisition and artifact-transfer savings are not measured here.",
+      "Only the registered 32 original cases are exercised; complete platform reducers remain required for comprehensive qualification.",
+      "Original authenticated Actions artifact custody must accompany these locally verified receipts and logs."
+    ],
+    "platform": "linux",
+    "qualification_status": "not_evaluated",
+    "run_attempt": 1,
+    "run_id": "49071838808",
+    "schema": "cybersand-godot-scheduling-comparison-v1",
+    "status": "blocked"
+  },
+  "windows_comparison": {
+    "after": {
+      "case_seconds": {
+        "test_actor_actuator_session": 2.249,
+        "test_actor_presentation_bounds": 0.299,
+        "test_actor_prototype_integration": 4.564,
+        "test_actor_prototype_session": 0.744,
+        "test_actor_prototypes": 0.562,
+        "test_actor_rig_actuation": 0.467,
+        "test_actor_rig_integration": 4.373,
+        "test_actor_rig_session": 1.118,
+        "test_actor_rigs": 1.119,
+        "test_actor_usables_integration": 3.721,
+        "test_cell_world": 23.512,
+        "test_material_audition": 27.239,
+        "test_material_audition_profile": 0.93,
+        "test_material_glow_control": 3.999,
+        "test_material_primitive_configuration": 0.374,
+        "test_material_primitives_worker": 2.14,
+        "test_native_body_roster_bounds": 0.376,
+        "test_native_detail_contracts": 0.746,
+        "test_native_detail_jobs": 1.025,
+        "test_native_edge_contact_regression": 0.558,
+        "test_native_fire_presentation_regression": 0.373,
+        "test_native_mechanical_interval": 0.558,
+        "test_native_module": 3.712,
+        "test_native_module_examples": 4.914,
+        "test_native_module_v2": 0.466,
+        "test_native_pixel_camera": 8.455,
+        "test_native_render_bridge_regression": 0.373,
+        "test_tick_failure_regression": 4.647,
+        "test_worldgen_fields": 1.122,
+        "test_worldgen_grammar": 1.305,
+        "test_worldgen_planes": 2.139,
+        "test_worldgen_typed": 0.747
+      },
+      "host": {
+        "architecture": "AMD64",
+        "cpu_model": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Windows 2022Server 10.0.20348",
+        "platform": "Windows",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "win22",
+        "runner_image_version": "20261207.389.1"
+      },
+      "metrics": {
+        "case_and_import_launches": 33,
+        "case_count": 32,
+        "case_process_seconds": 108.926,
+        "elapsed_seconds": 144.11,
+        "engine_launches": 34,
+        "engine_version_launches": 1,
+        "groups": 1,
+        "import_process_seconds": 15.563,
+        "other_seconds": 19.621,
+        "timing_rounding_seconds": 0.0
+      },
+      "receipt_sha256": "a7bea54fc45386f576bd3304dc429b07d91a2eec7acafaaba403a595dd8a69fd",
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "windows-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "4447e1c47e09ff8a48bc7ae1d3c707a84036eef86b630aecc4ab09c629a1135a",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    },
+    "before": {
+      "case_seconds": {
+        "test_actor_actuator_session": 2.442,
+        "test_actor_presentation_bounds": 0.305,
+        "test_actor_prototype_integration": 5.315,
+        "test_actor_prototype_session": 0.859,
+        "test_actor_prototypes": 0.762,
+        "test_actor_rig_actuation": 0.578,
+        "test_actor_rig_integration": 5.22,
+        "test_actor_rig_session": 1.318,
+        "test_actor_rigs": 1.414,
+        "test_actor_usables_integration": 4.481,
+        "test_cell_world": 30.396,
+        "test_material_audition": 32.092,
+        "test_material_audition_profile": 1.135,
+        "test_material_glow_control": 4.86,
+        "test_material_primitive_configuration": 0.39,
+        "test_material_primitives_worker": 2.529,
+        "test_native_body_roster_bounds": 0.392,
+        "test_native_detail_contracts": 0.948,
+        "test_native_detail_jobs": 1.32,
+        "test_native_edge_contact_regression": 0.762,
+        "test_native_fire_presentation_regression": 0.483,
+        "test_native_mechanical_interval": 0.671,
+        "test_native_module": 4.476,
+        "test_native_module_examples": 5.675,
+        "test_native_module_v2": 0.575,
+        "test_native_pixel_camera": 10.145,
+        "test_native_render_bridge_regression": 0.39,
+        "test_tick_failure_regression": 5.691,
+        "test_worldgen_fields": 1.321,
+        "test_worldgen_grammar": 1.601,
+        "test_worldgen_planes": 2.713,
+        "test_worldgen_typed": 0.948
+      },
+      "host": {
+        "architecture": "AMD64",
+        "cpu_model": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Windows 2022Server 10.0.20348",
+        "platform": "Windows",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "win22",
+        "runner_image_version": "20261207.389.1"
+      },
+      "metrics": {
+        "case_and_import_launches": 34,
+        "case_count": 32,
+        "case_process_seconds": 132.207,
+        "elapsed_seconds": 179.422,
+        "engine_launches": 35,
+        "engine_version_launches": 1,
+        "groups": 2,
+        "import_process_seconds": 27.469,
+        "other_seconds": 19.746,
+        "timing_rounding_seconds": 0.0
+      },
+      "receipt_sha256": "7c9731748681486ad48d7da51158025941be6befcc93f9aab72457fe328ea1ed",
+      "source": {
+        "commit": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+        "job": "windows-probe",
+        "run_attempt": "1",
+        "run_id": "49071838808",
+        "runner_name_sha256": "a3979c092f6eddf77ef3accb85aabb75687103c307f5214d1838f7780899646a",
+        "tracked_delta_sha256": null,
+        "tree": "e16e40f075acd3acf88734408bd4481a83b644e9"
+      }
+    },
+    "case_contracts_sha256": "b0e7fa7414b9b535fdf7247d4046d450ff602564f02bad1c06a4c3cdc6ffd747",
+    "errors": [],
+    "expected_source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+    "full_regression_qualification": false,
+    "host_mismatch_fields": [],
+    "limitations": [
+      "One receipt per layout is an observation, not a statistically established speedup.",
+      "Both 16-case groups share one hosted job; checkout, acquisition and artifact-transfer savings are not measured here.",
+      "Only the registered 32 original cases are exercised; complete platform reducers remain required for comprehensive qualification.",
+      "Original authenticated Actions artifact custody must accompany these locally verified receipts and logs."
+    ],
+    "observed_change": {
+      "case_and_import_launches": {
+        "after": 33,
+        "after_minus_before": -1,
+        "before": 34,
+        "percent_change": -2.941176
+      },
+      "case_count": {
+        "after": 32,
+        "after_minus_before": 0,
+        "before": 32,
+        "percent_change": 0.0
+      },
+      "case_process_seconds": {
+        "after": 108.926,
+        "after_minus_before": -23.281,
+        "before": 132.207,
+        "percent_change": -17.609506
+      },
+      "elapsed_seconds": {
+        "after": 144.11,
+        "after_minus_before": -35.312,
+        "before": 179.422,
+        "percent_change": -19.680976
+      },
+      "engine_launches": {
+        "after": 34,
+        "after_minus_before": -1,
+        "before": 35,
+        "percent_change": -2.857143
+      },
+      "engine_version_launches": {
+        "after": 1,
+        "after_minus_before": 0,
+        "before": 1,
+        "percent_change": 0.0
+      },
+      "groups": {
+        "after": 1,
+        "after_minus_before": -1,
+        "before": 2,
+        "percent_change": -50.0
+      },
+      "import_process_seconds": {
+        "after": 15.563,
+        "after_minus_before": -11.906,
+        "before": 27.469,
+        "percent_change": -43.343405
+      },
+      "other_seconds": {
+        "after": 19.621,
+        "after_minus_before": -0.125,
+        "before": 19.746,
+        "percent_change": -0.63304
+      }
+    },
+    "per_case_observed_change": {
+      "test_actor_actuator_session": {
+        "after": 2.249,
+        "after_minus_before": -0.193,
+        "before": 2.442,
+        "percent_change": -7.903358
+      },
+      "test_actor_presentation_bounds": {
+        "after": 0.299,
+        "after_minus_before": -0.006,
+        "before": 0.305,
+        "percent_change": -1.967213
+      },
+      "test_actor_prototype_integration": {
+        "after": 4.564,
+        "after_minus_before": -0.751,
+        "before": 5.315,
+        "percent_change": -14.129821
+      },
+      "test_actor_prototype_session": {
+        "after": 0.744,
+        "after_minus_before": -0.115,
+        "before": 0.859,
+        "percent_change": -13.38766
+      },
+      "test_actor_prototypes": {
+        "after": 0.562,
+        "after_minus_before": -0.2,
+        "before": 0.762,
+        "percent_change": -26.246719
+      },
+      "test_actor_rig_actuation": {
+        "after": 0.467,
+        "after_minus_before": -0.111,
+        "before": 0.578,
+        "percent_change": -19.204152
+      },
+      "test_actor_rig_integration": {
+        "after": 4.373,
+        "after_minus_before": -0.847,
+        "before": 5.22,
+        "percent_change": -16.226054
+      },
+      "test_actor_rig_session": {
+        "after": 1.118,
+        "after_minus_before": -0.2,
+        "before": 1.318,
+        "percent_change": -15.174507
+      },
+      "test_actor_rigs": {
+        "after": 1.119,
+        "after_minus_before": -0.295,
+        "before": 1.414,
+        "percent_change": -20.862801
+      },
+      "test_actor_usables_integration": {
+        "after": 3.721,
+        "after_minus_before": -0.76,
+        "before": 4.481,
+        "percent_change": -16.9605
+      },
+      "test_cell_world": {
+        "after": 23.512,
+        "after_minus_before": -6.884,
+        "before": 30.396,
+        "percent_change": -22.647717
+      },
+      "test_material_audition": {
+        "after": 27.239,
+        "after_minus_before": -4.853,
+        "before": 32.092,
+        "percent_change": -15.122149
+      },
+      "test_material_audition_profile": {
+        "after": 0.93,
+        "after_minus_before": -0.205,
+        "before": 1.135,
+        "percent_change": -18.061674
+      },
+      "test_material_glow_control": {
+        "after": 3.999,
+        "after_minus_before": -0.861,
+        "before": 4.86,
+        "percent_change": -17.716049
+      },
+      "test_material_primitive_configuration": {
+        "after": 0.374,
+        "after_minus_before": -0.016,
+        "before": 0.39,
+        "percent_change": -4.102564
+      },
+      "test_material_primitives_worker": {
+        "after": 2.14,
+        "after_minus_before": -0.389,
+        "before": 2.529,
+        "percent_change": -15.381574
+      },
+      "test_native_body_roster_bounds": {
+        "after": 0.376,
+        "after_minus_before": -0.016,
+        "before": 0.392,
+        "percent_change": -4.081633
+      },
+      "test_native_detail_contracts": {
+        "after": 0.746,
+        "after_minus_before": -0.202,
+        "before": 0.948,
+        "percent_change": -21.308017
+      },
+      "test_native_detail_jobs": {
+        "after": 1.025,
+        "after_minus_before": -0.295,
+        "before": 1.32,
+        "percent_change": -22.348485
+      },
+      "test_native_edge_contact_regression": {
+        "after": 0.558,
+        "after_minus_before": -0.204,
+        "before": 0.762,
+        "percent_change": -26.771654
+      },
+      "test_native_fire_presentation_regression": {
+        "after": 0.373,
+        "after_minus_before": -0.11,
+        "before": 0.483,
+        "percent_change": -22.774327
+      },
+      "test_native_mechanical_interval": {
+        "after": 0.558,
+        "after_minus_before": -0.113,
+        "before": 0.671,
+        "percent_change": -16.840537
+      },
+      "test_native_module": {
+        "after": 3.712,
+        "after_minus_before": -0.764,
+        "before": 4.476,
+        "percent_change": -17.068811
+      },
+      "test_native_module_examples": {
+        "after": 4.914,
+        "after_minus_before": -0.761,
+        "before": 5.675,
+        "percent_change": -13.409692
+      },
+      "test_native_module_v2": {
+        "after": 0.466,
+        "after_minus_before": -0.109,
+        "before": 0.575,
+        "percent_change": -18.956522
+      },
+      "test_native_pixel_camera": {
+        "after": 8.455,
+        "after_minus_before": -1.69,
+        "before": 10.145,
+        "percent_change": -16.658452
+      },
+      "test_native_render_bridge_regression": {
+        "after": 0.373,
+        "after_minus_before": -0.017,
+        "before": 0.39,
+        "percent_change": -4.358974
+      },
+      "test_tick_failure_regression": {
+        "after": 4.647,
+        "after_minus_before": -1.044,
+        "before": 5.691,
+        "percent_change": -18.344755
+      },
+      "test_worldgen_fields": {
+        "after": 1.122,
+        "after_minus_before": -0.199,
+        "before": 1.321,
+        "percent_change": -15.064345
+      },
+      "test_worldgen_grammar": {
+        "after": 1.305,
+        "after_minus_before": -0.296,
+        "before": 1.601,
+        "percent_change": -18.488445
+      },
+      "test_worldgen_planes": {
+        "after": 2.139,
+        "after_minus_before": -0.574,
+        "before": 2.713,
+        "percent_change": -21.15739
+      },
+      "test_worldgen_typed": {
+        "after": 0.747,
+        "after_minus_before": -0.201,
+        "before": 0.948,
+        "percent_change": -21.202532
+      }
+    },
+    "platform": "windows",
+    "qualification_status": "not_evaluated",
+    "run_attempt": 1,
+    "run_id": "49071838808",
+    "schema": "cybersand-godot-scheduling-comparison-v1",
+    "status": "comparable"
+  },
+  "original_failures_retained": [
+    "local LFS descendant-retirement control before87ff8275b",
+    "hosted49071436864 before reference-history correction"
+  ],
+  "limitations": [
+    "No new comprehensive4170-case execution",
+    "No full-campaign speedup claim",
+    "Linux cohort mismatch blocks relative performance claim",
+    "Windows one paired observation does not isolate all case-time contributors",
+    "No renewed package mapped-module observation",
+    "Documentation/provenance workflow has its own source-bound status"
+  ]
+}

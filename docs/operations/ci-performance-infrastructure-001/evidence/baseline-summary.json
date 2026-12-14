@@ -1,0 +1,88 @@
+{
+  "schema": "cybersand-ci-baseline-summary-v1",
+  "source_run_metadata_scope": "Complete API job/artifact inventories; timestamps have one-second resolution; stored archive bytes do not represent total transfer volume.",
+  "campaigns": [
+    {
+      "label": "published",
+      "run_id": 49055298608,
+      "api_head": "5e974afa9631dfd48d84cf657226230af219c56d",
+      "outcome": "failure",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49055298608",
+      "metrics_file_sha256": "c29410d37e6fa72849a5146d93a3d088d0d5bf72c32a209ab635611fbf4db840",
+      "jobs": 271,
+      "executed_jobs": 269,
+      "runner_seconds": 61856.0,
+      "successful_runner_seconds": 61106.0,
+      "failed_runner_seconds": 750.0,
+      "created_to_updated_seconds": 6267.0,
+      "first_start_to_last_completion_seconds": 2674.0,
+      "created_to_first_start_seconds": 3592.0,
+      "first_start_to_first_failed_job_completion_seconds": 1956.0,
+      "created_to_first_failed_job_completion_seconds": 5548.0,
+      "platforms": {
+        "linux": {
+          "all_job_runner_seconds": 26268.0,
+          "regression_producers": 132,
+          "checkout_seconds": 5905.0,
+          "checkout_median_seconds": 39.0
+        },
+        "windows": {
+          "all_job_runner_seconds": 35588.0,
+          "regression_producers": 130,
+          "checkout_seconds": 6778.0,
+          "checkout_median_seconds": 47.0
+        }
+      },
+      "artifacts": 271,
+      "artifact_archive_bytes": 702184502,
+      "peak_active_jobs": 39
+    },
+    {
+      "label": "frozen",
+      "run_id": 49049202788,
+      "api_head": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "outcome": "failure",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49049202788",
+      "metrics_file_sha256": "11c772ff8ad82b356a45e7cfe8fb54b19feb200502f002cce5aabea80d085859",
+      "jobs": 271,
+      "executed_jobs": 269,
+      "runner_seconds": 63333.0,
+      "successful_runner_seconds": 61668.0,
+      "failed_runner_seconds": 1665.0,
+      "created_to_updated_seconds": 7740.0,
+      "first_start_to_last_completion_seconds": 7585.0,
+      "created_to_first_start_seconds": 155.0,
+      "first_start_to_first_failed_job_completion_seconds": 4442.0,
+      "created_to_first_failed_job_completion_seconds": 4597.0,
+      "platforms": {
+        "linux": {
+          "all_job_runner_seconds": 27283.0,
+          "regression_producers": 132,
+          "checkout_seconds": 5515.0,
+          "checkout_median_seconds": 39.0
+        },
+        "windows": {
+          "all_job_runner_seconds": 36050.0,
+          "regression_producers": 130,
+          "checkout_seconds": 6690.0,
+          "checkout_median_seconds": 48.0
+        }
+      },
+      "artifacts": 274,
+      "artifact_archive_bytes": 790764424,
+      "peak_active_jobs": 17
+    }
+  ],
+  "projection": {
+    "status": "model_only_not_measured_campaign_speedup",
+    "unchanged_cases": 4170,
+    "removed_linux_producers": 65,
+    "removed_windows_producers": 64,
+    "retained_linux_producers": 67,
+    "retained_windows_producers": 66,
+    "removed_producer_percent": 49.23664122137404,
+    "checkout_runner_seconds_saved_at_published_medians": 5543,
+    "preparation_runner_seconds_saved_at_published_medians": 6574,
+    "assumptions": "Hold per-producer setup at observed platform medians, unchanged case workload/builds and runner availability. New history-proof overhead and changing platform conditions are not measured by this projection."
+  }
+}

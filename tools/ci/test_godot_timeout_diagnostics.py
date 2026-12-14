@@ -8,11 +8,49 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 import godot_timeout_diagnostics as diagnostics
 import run_godot_regressions as runner
 import godot_process_monitor as monitor
+
+
+class LinuxRetirementWaitTests(unittest.TestCase):
+    def test_running_descendant_must_be_observed_terminal_after_root_join(self):
+        now = [0.0]
+        clock = SimpleNamespace(monotonic=lambda: now[0], sleep=lambda seconds: now.__setitem__(0, now[0] + seconds))
+        with mock.patch.object(diagnostics, "time", clock), mock.patch.object(diagnostics, "_linux_group_states",
+                side_effect=[{123: "R"}, {123: "S"}, {123: "Z"}]) as snapshots:
+            diagnostics._wait_linux_group_retired(100, 2.0)
+        self.assertEqual(snapshots.call_count, 3)
+        self.assertGreater(now[0], 0)
+        self.assertLess(now[0], 2.0)
+
+    def test_persistent_running_descendant_fails_inside_same_cleanup_allowance(self):
+        now = [0.0]
+        clock = SimpleNamespace(monotonic=lambda: now[0], sleep=lambda seconds: now.__setitem__(0, now[0] + seconds))
+        with mock.patch.object(diagnostics, "time", clock), mock.patch.object(diagnostics, "_linux_group_states",
+                return_value={123: "R"}), self.assertRaisesRegex(TimeoutError, "survived bounded cleanup"):
+            diagnostics._wait_linux_group_retired(100, 0.02)
+        self.assertEqual(now[0], 0.02)
+
+    def test_group_inventory_keeps_real_states_and_excludes_other_sessions(self):
+        import time
+        with tempfile.TemporaryDirectory() as directory:
+            proc = Path(directory)
+            for pid, state, group, session in ((1, "R", 100, 100), (2, "Z", 100, 100),
+                                                (3, "S", 200, 200), (4, "R", 100, 200)):
+                entry = proc / str(pid); entry.mkdir()
+                (entry / "stat").write_text(f"{pid} (fixture with (parentheses)) {state} 0 {group} {session} 0\n")
+            self.assertEqual(diagnostics._linux_group_states(100, time.monotonic() + 2, proc), {1: "R", 2: "Z"})
+            with self.assertRaises(TimeoutError):
+                diagnostics._linux_group_states(100, time.monotonic() - 1, proc)
+
+    def test_unreadable_inventory_is_not_accepted_as_retirement(self):
+        with mock.patch.object(diagnostics, "_linux_group_states", side_effect=PermissionError("fixture denied")):
+            with self.assertRaises(PermissionError):
+                diagnostics._wait_linux_group_retired(100, 2.0)
 
 
 class DiagnosticsTests(unittest.TestCase):

@@ -283,6 +283,20 @@ class GitHub:
         # belong in diagnostics. The same deadline covers every page and retry.
         self.read_retries = []
 
+    def fork(self):
+        """Give an independent HTTP opener the same absolute read deadline.
+
+        Artifact collection may overlap independent reads, but each worker must
+        not restart the collection allowance or share urllib handler state.
+        Retry observations remain append-only on the original collector.
+        """
+        child = object.__new__(GitHub)
+        child.token = self.token
+        child.until = self.until
+        child.opener = urllib.request.build_opener(NoRedirect())
+        child.read_retries = self.read_retries
+        return child
+
     def request(self, path: str, *, limit: int = MAX_MEMBER_BYTES) -> bytes:
         for retry in range(MAX_READ_RETRIES + 1):
             try:

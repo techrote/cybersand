@@ -445,6 +445,17 @@ CI engineering closure: [current decision packet](operations/ci-engineering-clos
 
 CI scheduling and capacity: [canonical execution contract](operations/ci-execution-and-performance.md), [qualification evidence](audits/2026-11-01-ci-scheduling-qualification.md), [all-workflow audit](audits/2026-11-01-ci-workflow-audit.md), and [Linux display setup qualification](audits/2026-11-03-linux-display-mesa-utils-removal.md).
 
+CI performance and infrastructure consolidation 001 — **Draft/HOLD**:
+the [mission guide](operations/ci-performance-infrastructure-001/README.md)
+connects ordinary development, scoped admission, complete qualification and
+bounded recovery. The [workflow inventory and retirement review](operations/ci-performance-infrastructure-001/C-workflow-inventory.md)
+records retained responsibilities and conservative shared scope selection.
+The [source-bound regression planning evidence](operations/ci-performance-infrastructure-001/regression-planning.md)
+preserves the original 4,170 applicable contracts and distinguishes planned
+producer savings from observed runtime measurements. These candidate changes
+require independently reviewed qualification; existing required checks and
+historical failed executions retain their meaning.
+
 ## Current owner policy and accepted baseline — 2026-10-31
 
 The owner supersedes the earlier shader deferral and short immutable deadline

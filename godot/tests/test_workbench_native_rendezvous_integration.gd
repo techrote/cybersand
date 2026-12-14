@@ -95,10 +95,35 @@ func paused_terrain_and_reset() -> void:
 			"paused terrain install/reset/single-step never starts a rendezvous wait")
 
 
+# A failed try-lock has observed no authority. Never poll past an actual
+# mailbox observation, even a transition, unexpected value or stale payload.
+func retirement_probe(read_mailbox: Callable) -> Dictionary:
+	var statuses: Array[String] = []
+	for index in range(4):
+		var row: Dictionary = read_mailbox.call()
+		var status := str(row.get("status","missing"))
+		statuses.append(status)
+		if row!={"status":"contended"}:
+			return {"retired":row=={"status":"retired"},"statuses":statuses}
+		if index<3: await process_frame
+	return {"retired":false,"statuses":statuses}
+
+
 func owner_retirement_during_render() -> void:
 	await super.owner_retirement_during_render()
-	check(worker.try_read_physics_mailbox().status == "retired",
+	var observed: Dictionary = await retirement_probe(worker.try_read_physics_mailbox)
+	print("RENDEZVOUS_RETIREMENT ", JSON.stringify(observed))
+	check(observed.retired,
 		"public owner retirement also fences the nonblocking rendezvous reader")
+	var sequence := [{"status":"contended"},{"status":"retired"}]
+	var delayed: Dictionary = await retirement_probe(func(): return sequence.pop_front())
+	check(delayed.retired and delayed.statuses.size()==2,"contention alone permits another observation")
+	for invalid in [{"status":"active"},{"status":"transition"},{"status":"retired","snapshot":{}},{}]:
+		sequence.assign([invalid,{"status":"retired"}])
+		var refused: Dictionary = await retirement_probe(func(): return sequence.pop_front())
+		check(not refused.retired and sequence.size()==1,"never skip an invalid authority observation")
+	var exhausted: Dictionary = await retirement_probe(func(): return {"status":"contended"})
+	check(not exhausted.retired and exhausted.statuses.size()==4,"permanent contention fails closed")
 	var total: int = 0
 	for recorder: RecordedRendezvous in rendezvous_recorders:
 		check(recorder.dropped == 0, "bounded integration observer retains every wait")
