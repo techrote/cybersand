@@ -594,6 +594,34 @@ checks (settlement0.log and settlement1.log), with timely settlement at
 qualify a late presentation or fix the visible stall. No application,
 shader selection, runtime or renderer default changed.
 
+### Gallery observer correction and compiler exit evidence — 14 December 2026
+
+**Correction to the preceding record.** The first observer at dd1026c52
+connected a foreign pre-draw callback. Main checks all such connections
+before authorizing a specialized palette. This revoked the certificate,
+even though the environment setting was unchanged. The fast measurement
+above does not represent the original shader path.
+[Windows shard 56](https://github.com/techrote/cybersand/actions/runs/49295400965/job/151678095361)
+refused specimen 0 after 62,335 ms, still planning with no early receipt.
+
+The corrected observer uses a one-shot idle timer after node processing.
+It neither connects to RenderingServer nor changes the shader selection.
+The identical graphical commands on the same isolated Windows setup with
+this script delta passed 238 author checks and 46 fresh reopen checks.
+In Consolidation-001/liquid-check/idle10.log, Gradient terraces starts at
+mask 31, falls back to the literal shader with material_domain_policy_refused,
+records exact settlement at 72 ms and returns on the next process frame
+at 32,051 ms. See idle11.log for fresh reopen. The visible delay remains.
+
+In [Docs attempt 1](https://github.com/techrote/cybersand/actions/runs/49295400843/job/151673327593)
+both compiler drivers logged exit 19 but the wrapper returned 1. A driver
+can exit between the initial poll and detection of an adopted descendant.
+This interleaving is consistent with the log. The proposed pre-cleanup
+poll correction changes a native build input and requires its own runtime
+publication. It is excluded from this revision. Either exit fails the
+build. The original exact-code regression and all cleanup controls remain
+mandatory.
+
 ### Complete attempt-history cost accounting
 
 The accounting readers capture each bounded input once, then parse and hash

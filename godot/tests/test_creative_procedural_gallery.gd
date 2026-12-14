@@ -43,6 +43,7 @@ func settled() -> bool:
 # Observe actual settlement before drawing as well. A late frame alone
 # cannot prove timely completion. Never substitute the UI status message.
 func gesture_settled(label: String, cells: PackedInt32Array) -> bool:
+	var domain_before: Dictionary=host._palette_domain_certificate.status()
 	var started := Time.get_ticks_msec()
 	var deadline := started + 60000
 	var observation := {"at":-1}
@@ -51,17 +52,24 @@ func gesture_settled(label: String, cells: PackedInt32Array) -> bool:
 		if editor.last_receipt.get("status")!="completed" or editor.last_receipt.get("cells")!=cells: return
 		var now := Time.get_ticks_msec()
 		if now < deadline: observation.at=now
-	RenderingServer.frame_pre_draw.connect(observe)
+	# Use an idle timer after node processing. A foreign pre-draw callback
+	# revokes Main's palette certificate and changes the workload.
+	var timer: SceneTreeTimer
 	while Time.get_ticks_msec()<deadline:
 		if settled() or host.simulation_worker.has_failed(): break
+		timer=create_timer(0.0)
+		timer.timeout.connect(observe,CONNECT_ONE_SHOT)
 		await process_frame
-	RenderingServer.frame_pre_draw.disconnect(observe)
+	if timer!=null and timer.timeout.is_connected(observe): timer.timeout.disconnect(observe)
 	var current := settled()
 	var ended := Time.get_ticks_msec()
 	var failed: bool = host.simulation_worker.has_failed()
 	var timely: bool = ended<deadline or observation.at>=0
+	var domain_after: Dictionary=host._palette_domain_certificate.status()
 	print("GALLERY_SETTLEMENT ",JSON.stringify({"gesture":label,"elapsed_ms":ended-started,
-		"pre_draw_ms":observation.at-started if observation.at>=0 else -1,
+		"domain_before":domain_before.absent_families,"domain_after":domain_after.absent_families,
+		"domain_reason":domain_after.reason,
+		"idle_ms":observation.at-started if observation.at>=0 else -1,
 		"settled":current,"worker_failed":failed,"timely":timely}))
 	if current and timely and not failed: return true
 	return check(false,label+" actual native gesture / "+str(bench.message))
