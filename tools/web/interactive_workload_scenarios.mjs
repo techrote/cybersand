@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {summary} from './performance_scenarios.mjs';
 import {parseMaterialHeader} from './material_catalogue_identity.mjs';
 
@@ -62,16 +63,29 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
   clickControl,setPaused,snapshot,capture,check,setPhase}) {
   const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
   const current=()=>page.evaluate(()=>window.cybersand);
+  // The historical sealed package has its own committed application source.
+  // The same-checkout gate remains unchanged for ordinary cases.
+  const matchedSource=process.env.CYBERSAND_WEB_MATCHED_SOURCE;
+  const sourceRoot=new URL('../../',import.meta.url);
+  if(matchedSource){
+    if(!/^[0-9a-f]{40}$/.test(matchedSource)||matchedSource!==report.build_info.source_commit)
+      throw new Error('Explicit matched source must equal the verified application commit');
+    const tree=execFileSync('git',['rev-parse',matchedSource+'^{tree}'],{cwd:sourceRoot,encoding:'utf8'}).trim();
+    if(tree!==report.build_info.source_tree)throw new Error('Matched source tree differs from verified application tree');
+  }
+  const readSource=path=>matchedSource
+    ?execFileSync('git',['show',matchedSource+':'+path],{cwd:sourceRoot,maxBuffer:8*1024*1024})
+    :readFileSync(new URL('../../'+path,import.meta.url));
   const headerPath='native/include/cybersand/material.hpp';
-  const header=readFileSync(new URL('../../'+headerPath,import.meta.url));
+  const header=readSource(headerPath);
   const headerHash=sha256(header),materials=nativeMaterialIds(header.toString('utf8'));
   check('workloads-material-source-matches-native-runtime',
     report.build_info.water_runtime?.native_inputs?.[headerPath]===headerHash,
     {header_sha256:headerHash,slots:materials.slots,named_ids:materials.ids});
   const cameraSourcePath='godot/scripts/shared_workbench.gd';
-  const cameraSourceHash=sha256(readFileSync(new URL('../../'+cameraSourcePath,import.meta.url)));
+  const cameraSourceHash=sha256(readSource(cameraSourcePath));
   const geometrySourcePath='godot/scripts/main.gd';
-  const geometrySourceHash=sha256(readFileSync(new URL('../../'+geometrySourcePath,import.meta.url)));
+  const geometrySourceHash=sha256(readSource(geometrySourcePath));
   // The wrapper copies this manifest only after verifying the immutable export.
   const application=JSON.parse(readFileSync(join(output,'served-application-source.json'),'utf8'));
   check('workloads-camera-source-matches-served-application',
@@ -83,7 +97,7 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
     material_source:{header_sha256:headerHash,slots:materials.slots,named_ids:materials.ids},
     nominal_observation_ms:8000,conditions:[],restored:false,
     sampling_scope:'Native/owner/CPU phase costs are last-completed subsamples at observer cadence, not every tick; overlapping phases must not be summed. RAF has its own sample count/window. WASM bytes are allocated linear capacity, not process RSS.',
-    camera_policy:{mode:'Overview',index:2,source_path:cameraSourcePath,source_sha256:cameraSourceHash,
+    camera_policy:{mode:'Overview',index:2,source_commit:report.build_info.source_commit,source_tree:report.build_info.source_tree,source_binding:matchedSource?'explicit committed application blobs':'same-checkout files',source_path:cameraSourcePath,source_sha256:cameraSourceHash,
       geometry_source_path:geometrySourcePath,geometry_source_sha256:geometrySourceHash,
       scope:'Explicit ordinary camera selection after every import. Earlier default-camera attempts remain separate; their largely offscreen populations do not qualify full-fixture presentation.'},
     scope:'Real rendered Workbench, ordinary authored-file imports, fixed 512-square extent, explicit full-extent Overview camera and inherited Water configuration. Native ticks, browser RAF and process callbacks are separate rates. Hosted software rendering is not owner hardware acceptance; no GPU completion or physical input-to-display latency claim.'};

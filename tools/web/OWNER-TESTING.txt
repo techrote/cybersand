@@ -19,6 +19,23 @@ The supplied previews set the required headers. The application reports missing
 capabilities instead of silently pretending a threaded engine started.
 Compatibility is a separate complete evaluator; it is not a hidden runtime swap.
 
+EXPERIMENTAL STARTUP RESILIENCE
+The startup shell has a 180-second wall-clock deadline from Engine construction,
+checked when the browser can execute JavaScript. Download completion is not
+readiness. A ready launcher requires the engine start promise, native extension
+availability and live application process frames; it is not a save acknowledgement.
+Firefox Threaded conservatively admits only one guarded runtime per origin and
+browser storage partition, before startGame. This is an experimental restriction,
+not proof of the historical OOM root cause or a simultaneous-runtime pass.
+Save and close the working tab before reloading a refused tab. F2 releases
+application profile ownership, not the document-lifetime runtime lease.
+Independent browser profiles/origins and Compatibility are not covered by this
+lease. A failed engine may still hold resources until the document is closed.
+Download startup diagnostics, then explicitly reload the failed tab or open the
+separate Compatibility package. No site data is deleted. Back up profiles before
+changing origin. Browser event-loop hangs, pre-bootstrap script stalls and
+process termination cannot be guaranteed to display an in-page error.
+
 CURRENT APPLICATION
 For current evaluation, begin with the Compatibility profile. Before opening
 Workbench, explicitly select "Experimental · desktop ANGLE contract" under
@@ -71,8 +88,13 @@ OWNER CHECKS
    it; compare material placement and observe continued native progression.
 4. Save a persistent-area edit, wait for synchronization, close/reopen, and verify
    the edit. Download a backup and test restoring it into a separate browser profile.
-5. Try a second tab. Record any busy-owner refusal or startup failure, then retire
-   the first session and retry. Firefox threaded contention is a retained risk.
+5. Try a second tab only after an acknowledged durable save and external backup.
+   Firefox Threaded immediate transfer remains unqualified: the refused tab may
+   exhaust memory even after the original owner closes. Do not infer successful
+   transfer from safe refusal. If transfer fails, close the failed document,
+   preserve the backup and retry from a fresh browser process; do not delete
+   storage or assume the new runtime acquired the old checkpoint. Compatibility
+   is a separate explicit choice, never an automatic downgrade.
 6. Try the supported generation/STRATA/authoring routes within the 2048-side bound.
    Record any refusal with the diagnostics report and exact source above.
 

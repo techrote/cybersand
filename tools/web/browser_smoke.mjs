@@ -472,8 +472,14 @@ try {
     check('no-engine-browser-console-errors',errors.length===0,{errors});
     report.status='passed';
   }
-  else if(scenario==='persistence-adversarial') {
-    await runPersistenceAdversarialScenarios({page,context,url,report,output,deadline,
+  else if(scenario==='persistence-adversarial'||scenario==='persistence-runtime-refusal'||scenario==='persistence-runtime-retirement-diagnostic') {
+    const orderlyRetirementDiagnostic=scenario==='persistence-runtime-retirement-diagnostic';
+    const runtimeRefusalPolicy=scenario!=='persistence-adversarial';
+    if(runtimeRefusalPolicy){
+      report.qualification_scope=orderlyRetirementDiagnostic?'Diagnostic direct Engine.requestQuit after acknowledged save, not an ordinary product action or original immediate transfer pass':'Firefox Threaded single-runtime refusal and durable native owner transfer; not simultaneous two-VM execution';
+      check('runtime-refusal-policy-target',browserName==='firefox'&&report.build_info.profile==='threaded');
+    }
+    page=await runPersistenceAdversarialScenarios({page,context,url,report,output,deadline,runtimeRefusalPolicy,orderlyRetirementDiagnostic,
       clickControl,setPaused,waitState,snapshot,capture,check,selectLauncherPresentation,setPhase:value=>{phase=value;}});
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
     const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true);

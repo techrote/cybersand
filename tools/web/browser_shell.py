@@ -69,7 +69,12 @@ def install_browser_shell(output_dir: Path, identity: dict) -> dict:
     sources["browser_shell.py"] = hashlib.sha256((SHELL_ROOT / "browser_shell.py").read_bytes()).hexdigest()
     for source, target in ASSETS.items():
         (output_dir / target).write_bytes(asset_bytes[source])
-    html = html.replace(ENGINE_MARKER, bootstrap + ENGINE_MARKER)
+    startup = (SHELL_ROOT / "browser_startup.js").read_text(encoding="utf-8")
+    if "</script" in startup.lower() or "CYBERSAND_STARTUP_BEGIN" in startup or "CYBERSAND_STARTUP_END" in startup:
+        raise ValueError("Startup script cannot be embedded safely")
+    sources["browser_startup.js"] = hashlib.sha256(startup.encode("utf-8")).hexdigest()
+    html = html.replace(ENGINE_MARKER, bootstrap + ENGINE_MARKER + "\n/* CYBERSAND_STARTUP_BEGIN */\n"
+                        + startup + "\n/* CYBERSAND_STARTUP_END */\n")
     html = html.replace("</head>", '<link rel="stylesheet" href="cybersand-browser.css?v=' + sources["browser_shell.css"] + '">\n</head>')
     html = html.replace("</body>", '<script type="module" src="cybersand-browser.js?v=' + sources["browser_shell.mjs"] + '"></script>\n</body>')
     path.write_text(html, encoding="utf-8")

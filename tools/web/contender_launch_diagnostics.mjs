@@ -47,7 +47,8 @@ export function monitorContenderLaunch(page, report, {now = () => performance.no
             const first = predicate => samples.find(predicate) ?? null;
             const loader = document.getElementById('status-progress');
             return {ready_state: document.readyState, visibility: document.visibilityState,
-              focused: document.hasFocus(), cross_origin_isolated: window.crossOriginIsolated,
+              focused: document.hasFocus(), startup: window.CyberSandStartup?.snapshot() ?? null,
+              cross_origin_isolated: window.crossOriginIsolated,
               shared_array_buffer: typeof SharedArrayBuffer === 'function', scene: state?.scene ?? null,
               process_frames: state?.process_frames ?? null, native: state?.native?.available ?? null,
               worker_attempts: observer?.worker_constructor_attempts ?? null,
