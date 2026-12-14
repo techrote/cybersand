@@ -61,6 +61,46 @@ acceptance. The canonical residency contract and roadmap route this candidate;
 no new ADR, native interface, capacity, default or user control is introduced by
 the reconciliation.
 
+## Merged-source notice acquisition correction — 2026-12-14
+
+[Run 49195863203](https://github.com/techrote/cybersand/actions/runs/49195863203)
+executed source `3f2595b4a0940b267a8bcfcbeb645721d1c3c351`. Both Linux
+and Windows completed the expedition campaign and scoped legacy/adverse
+sentinels. The Windows job then failed in **Stage licensed portable
+dependencies**: the historical Microsoft runtime notice URL returned HTTP 404.
+Packaging, extracted execution and portable publication were skipped. The
+overall failure remains a failure; application-step success is not delivery.
+
+The continuity workflow now reuses the four notice locations already exercised
+by `gen006-post976-portable-renewal.yml`, including Microsoft's current
+`2026/07` document locations. The shared VC stager, package format, notice
+contents, license size/hash guards and application/native qualification guards
+are unchanged. Its two Microsoft SHA-256 pins remain
+`f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1`
+and `9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3`.
+
+The additive `build/gen006-expedition-resources/notice-acquisition.json`
+receipt records actual requested/final URLs, HTTP status, byte counts and
+digests, with workflow/application identities both bound to the executing
+`GITHUB_SHA`. It is retained with workflow evidence. The unchanged VC stager's
+historical URL fields identify its retained licensing references; they are not
+the actual acquisition URLs. The separate receipt makes that distinction
+inspectable without rewriting existing provenance. Packaging still hashes all
+four notices against its existing pins and requires graphical qualification
+and retained-runtime correspondence for the exact application commit/tree.
+This correction does not substitute the prior application's successful report
+for a later source.
+
+Local Windows/Python 3.13.16 validation extracted and compiled the workflow's
+actual Python acquisition block, compared its complete URL/pin list with the
+renewal block, and executed it in a disposable directory with a 240-second
+parent bound and 180-second per-request bounds. All four HTTP responses were
+200 and every digest matched the existing package pins. Microsoft document
+sizes remained 39,644 and 63,513 bytes. CI-provider, focused GEN006 custody and
+publication regressions, documentation and whitespace checks pass. No local
+runtime staging, packaging, Godot execution or CI dispatch was performed;
+successful hosted portable execution remains required.
+
 ## Source projection and ownership
 
 The principal donor is #942 at

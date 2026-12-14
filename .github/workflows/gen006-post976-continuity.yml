@@ -179,20 +179,40 @@ jobs:
           $engine = Join-Path $env:RUNNER_TEMP 'gen006-engine/Godot_v4.7-stable_win64.exe'
           python tools/ci/run_gen006_post976_sentinels.py --godot $engine --project godot --evidence build/gen006-post976-sentinels-windows --import-custody build/gen006-expedition-windows --require-clean-source
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Acquire unchanged pinned notices from current official locations
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, urllib.request
+          from pathlib import Path
+          folder = Path(os.environ['RUNNER_TEMP']) / 'gen006-engine'
+          notices = [
+              ('Godot-LICENSE.txt', 'https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/LICENSE.txt', None),
+              ('Godot-COPYRIGHT.txt', 'https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/COPYRIGHT.txt', None),
+              ('Microsoft-Visual-C-Runtime-LICENSE.docx', 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-C-Runtime-2015-2022-License-1-2-1.docx', 'f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1'),
+              ('Microsoft-Visual-Studio-2022-LICENSE.docx', 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-Studio-2022-Enterprise-Professional-License-EN-2-1.docx', '9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3'),
+          ]
+          rows = []
+          for name, url, expected in notices:
+              with urllib.request.urlopen(url, timeout=180) as response:
+                  data = response.read()
+                  status, final_url = response.status, response.url
+              digest = hashlib.sha256(data).hexdigest()
+              if status != 200 or expected is not None and digest != expected:
+                  raise RuntimeError('Official notice differs from unchanged pin: ' + name)
+              (folder / name).write_bytes(data)
+              rows.append({'file': name, 'requested_url': url, 'final_url': final_url, 'http_status': status, 'bytes': len(data), 'sha256': digest, 'expected_sha256': expected})
+          receipt = {'schema': 'gen006-portable-notice-acquisition-v1', 'workflow_source': os.environ['GITHUB_SHA'],
+                     'application_source': os.environ['GITHUB_SHA'], 'unchanged_stager_retains_historical_urls': True, 'notices': rows}
+          Path('build/gen006-expedition-resources/notice-acquisition.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+          print(json.dumps(receipt))
+          PY
       - name: Stage licensed portable dependencies
         shell: pwsh
         run: |
           $dependencies = Join-Path $env:RUNNER_TEMP 'gen006-engine'
-          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
-            curl.exe --fail --location --retry 3 --max-time 180 --output (Join-Path $dependencies "Godot-$name") "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
-            if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot notice acquisition failed' }
-          }
           $runtimeLicense = Join-Path $dependencies 'Microsoft-Visual-C-Runtime-LICENSE.docx'
           $developerLicense = Join-Path $dependencies 'Microsoft-Visual-Studio-2022-LICENSE.docx'
-          curl.exe --fail --location --retry 3 --max-time 180 --output $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime notice acquisition failed' }
-          curl.exe --fail --location --retry 3 --max-time 180 --output $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution notice acquisition failed' }
           $vc = Join-Path $env:RUNNER_TEMP 'gen006-vc-runtime'
           & tools/ci/stage_windows_vc_runtime.ps1 -Output $vc -License $runtimeLicense -DeveloperLicense $developerLicense
           if ($LASTEXITCODE -ne 0) { throw 'Signed VC runtime staging failed' }
