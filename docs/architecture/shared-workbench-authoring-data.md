@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation
 canonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]
-last-reviewed: 2026-11-22
+last-reviewed: 2026-12-14
 related-documents: [../systems/explore001-generated-playable-maps.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, data-ownership-and-lifetimes.md, liquid-prepared-setup-and-receipts.md, ../operations/github-development-and-release.md]
 ---
 
@@ -262,7 +262,8 @@ does not promise to turn unacknowledged or partial work into a saved edit.
 
 Canonical decoded storage is **unsigned 16-bit material IDs, little-endian,
 row-major**: cell `(x,y)` starts at `2*(y*width+x)`. The live material catalogue
-remains IDs **0–131 except reserved 10**. A 16-bit file does not widen `Material`,
+is checked by native `valid_material`; reserved or unsupported IDs refuse.
+A 16-bit file does not widen `Material`,
 change the eight-byte `PrecisionStorage` carrier or admit unsupported IDs.
 
 | Extent | Exact raw material bytes | Raw size |
@@ -270,8 +271,17 @@ change the eight-byte `PrecisionStorage` carrier or admit unsupported IDs.
 | 512 × 512 | 524,288 | 0.5 MiB |
 | 1024 × 1024 | 2,097,152 | 2 MiB |
 | 2048 × 2048 | 8,388,608 | 8 MiB |
+| 8192 × 1024 | 16,777,216 | 16 MiB |
+| 4096 × 2048 | 16,777,216 | 16 MiB |
 
-Each dimension is 512–2048 in multiples of 64. The file keeps existing named-start
+**Current source in #1014, admission pending:** each dimension is 512–8192 in
+multiples of 64, with at most **8,388,608 cells** in total. This aligns persistence
+with the already admitted Workbench canvas; 8192 × 2048 and 8192 × 8192 refuse.
+`workbench_material_baseline.gd::_extent_error` delegates to
+`workbench_canvas_limits.gd`; native `material_baseline::byte_count` uses the
+existing finite-setup limits and enforces the absolute area bound even when a
+caller supplies a larger staging budget. A smaller caller budget can still refuse.
+The file keeps existing named-start
 path discovery (`user://workbench/setup-<name>.json`); its contents are explicitly
 sniffed for the binary magic before legacy JSON readers. No existing file is
 migrated merely by loading it.
@@ -281,7 +291,7 @@ migrated merely by loading it.
 | 0 | 8 bytes | `CYSFLAT` followed by zero |
 | 8 | uint32 LE | Container version 1 |
 | 12 | uint32 LE | Manifest length, at most 1 MiB |
-| 16 | uint32 LE | Plane length, exactly `2*width*height`, at most 8 MiB |
+| 16 | uint32 LE | Plane length, exactly `2*width*height`, at most 16 MiB |
 | 20 | 32 bytes | SHA-256 over manifest bytes followed by plane bytes |
 | 52 | UTF-8 JSON | Bounded manifest |
 | 52 + manifest length | uint16 LE array | Complete row-major stored material plane |
@@ -294,7 +304,27 @@ metadata. `starting_setup` retains the existing Setup-v2 schema. Post-Flatten
 edits are ordered overlays including Empty; they must not be compacted as a blank
 canvas. Existing 32,768-record, native reconstruction-work and 1 MiB metadata
 bounds remain; the dense plane is not disguised as rectangle edits. Maximum
-container size is **9 MiB + 52 bytes**.
+container size is **17 MiB + 52 bytes** (17,825,844 bytes). Metadata admission and
+writing both use `JSON.stringify(...,"",true,true)` for full-precision floats;
+the encoded UTF-8 manifest must still fit 1 MiB. This preserves authored numbers
+whose exact companion representations would reject default JSON rounding.
+The container version, encoding, checksum and atomic replacement contract remain
+unchanged. Older codec builds retain their original smaller admission bounds.
+
+**Source and qualification boundary, 14 December 2026:** the recoverable
+[#1014 source](https://github.com/techrote/cybersand/pull/1014) is
+`bda9db9984d26fcd9982fe864a847af335f84263`, tree
+`d1fafe6785fd6407c61fbf4b379e9e81903d2ab9`, based on admitted main
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`. It changes the GDScript codec,
+native header and native fixture only. The same three files are byte-identical
+in the frozen [#1013 application](https://github.com/techrote/cybersand/pull/1013)
+`ae8e0fe99842be0162051645bd6e3809d9cc5853`; its successful hosted codec and
+8M-cell save/reopen witnesses are integrated-application evidence. They do not
+establish an independently built or fully qualified #1014 head. The inherited
+Windows/Linux runtime manifests still bind the older native codec header.
+Standalone source-matched runtime publication, applicable final-head gates and
+independent admission remain required; Draft/HOLD is retained. See the
+[qualification runbook](../operations/gen008-flatten-qualification.md#material-baseline-capacity-prerequisite-1014).
 
 Read validates version, exact keys, dimensions, lengths, complete checksum,
 current supported material IDs and the Setup metadata before preparation.

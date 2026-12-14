@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: GEN-008-FLAT-001 native material-baseline qualification, source-bound Windows evaluation and separate owner graphical acceptance
 canonical-for: [flatten-baseline-qualification]
-last-reviewed: 2026-11-13
+last-reviewed: 2026-12-14
 related-documents: [../architecture/shared-workbench-authoring-data.md, wb-art-paint-integrated-candidate.md, ../audits/2026-11-13-gen008-flatten-qualification.md]
 ---
 
@@ -95,6 +95,41 @@ start also refuse their unsafe recipe-only recovery path for generated or flatte
 starts, with guidance to Save, restart and Load.
 
 ## Source-backed qualification
+
+### Material-baseline capacity prerequisite #1014
+
+The [current container contract](../architecture/shared-workbench-authoring-data.md#standalone-material-baseline-v1-container)
+records the isolated #1014 source and its existing-canvas limits: 512–8192 per
+axis, multiples of 64, at most 8,388,608 cells and a complete 16 MiB LE16 plane.
+Its native fixture adds both 8192 × 1024 and 4096 × 2048 captures, row/corner/Empty
+checks, unchanged native storage, over-area refusal and a terminal
+`MATERIAL_BASELINE_NATIVE_REPORT`. A larger caller budget must not admit a
+16M-cell canvas. Full-precision JSON must preserve accepted authored floats while
+both admission and actual writing retain the 1 MiB metadata ceiling.
+
+The [Linux integrated qualification](https://github.com/techrote/cybersand/blob/b069d9b719240e4823eb7f9ea9a6172eeeaf5937/docs/research/pixelflyers/post976-hosted-linux-qualification.md)
+records 262,196 standalone codec checks in each normal and ASan/UBSan mode.
+The [Windows integrated qualification](https://github.com/techrote/cybersand/blob/b069d9b719240e4823eb7f9ea9a6172eeeaf5937/docs/research/pixelflyers/post976-hosted-windows-qualification.md)
+and Linux record each include a 277-check actual Workbench process and byte-exact
+reopening of both 16,777,216-byte principal planes. These witnesses execute
+#1013's frozen application `ae8e0fe99842be0162051645bd6e3809d9cc5853`, which has
+additional aircraft/native changes. Preserve their source, commands, toolchains,
+watchdogs and adverse outcomes; do not relabel its binaries as #1014 runtimes.
+
+At standalone #1014 source `bda9db9984d26fcd9982fe864a847af335f84263`, the
+13 December Documentation run
+[49102195847](https://github.com/techrote/cybersand/actions/runs/49102195847)
+passed consistency but skipped published-runtime provenance. The green
+[Native run 49102195939](https://github.com/techrote/cybersand/actions/runs/49102195939)
+executes the extreme-coordinate copy fixture; the required complete Native C++
+and GDExtension/Godot matrices were Draft-skipped. Required remaining work is a
+source-matched standalone build/provenance update, actual Save/exit/reopen at both
+8M shapes plus existing-format/corrupt-file/atomic-replacement preservation,
+appropriate exact-head checks and independent admission. Owner Ready/merge actions
+remain separate. No aircraft campaign or aircraft acceptance is a dependency of
+this shared persistence fix.
+
+### Retained GEN-008 qualification route
 
 The dedicated `gen008-flatten-qualification.yml` workflow is limited to the feature
 branch and an explicit source-bound request. It reuses the accepted MAT-AUTH and
