@@ -1,0 +1,124 @@
+name: Taper eraser preview salvage qualification
+on:
+  push:
+    branches: [salvage/taper-eraser-preview-001]
+    paths:
+      - 'godot/scripts/workbench_paint_editor_overlay.gd'
+      - 'godot/tests/test_paint_taper_erase_preview.gd'
+      - 'tools/ci/qualify_taper_preview_salvage.py'
+      - '.github/workflows/salvage-taper-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: salvage-taper-preview-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact requested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize the exact retained source-matched runtime pair
+        timeout-minutes: 15
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/taper-salvage/lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      - name: Download pinned official Godot archive
+        timeout-minutes: 10
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output build/taper-salvage/godot.zip \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      - name: Run exact-source preview and original native geometry populations
+        timeout-minutes: 120
+        run: |
+          python tools/ci/qualify_taper_preview_salvage.py --godot-archive build/taper-salvage/godot.zip \
+            --expected-source "$GITHUB_SHA" --output build/taper-salvage/execution
+      - name: Check current documentation, source/runtime provenance and CI provider
+        timeout-minutes: 5
+        run: |
+          python tools/ci/check_ci_provider_policy.py > build/taper-salvage/provider.json
+          python tools/ci/check_repository.py --json build/taper-salvage/repository.json
+      - name: Retain all original pass and failure receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: taper-salvage-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/taper-salvage/lfs/
+            build/taper-salvage/execution/
+            build/taper-salvage/provider.json
+            build/taper-salvage/repository.json
+          if-no-files-found: error
+          retention-days: 30
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact requested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize the exact retained source-matched runtime pair
+        timeout-minutes: 15
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/taper-salvage/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Download pinned official Godot archive
+        timeout-minutes: 10
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output build/taper-salvage/godot.zip \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Run exact-source preview and original native geometry populations
+        timeout-minutes: 120
+        run: |
+          python tools/ci/qualify_taper_preview_salvage.py --godot-archive build/taper-salvage/godot.zip \
+            --expected-source "$GITHUB_SHA" --output build/taper-salvage/execution
+      - name: Check current documentation, source/runtime provenance and CI provider
+        timeout-minutes: 5
+        run: |
+          python tools/ci/check_ci_provider_policy.py > build/taper-salvage/provider.json
+          python tools/ci/check_repository.py --json build/taper-salvage/repository.json
+      - name: Retain all original pass and failure receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: taper-salvage-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/taper-salvage/lfs/
+            build/taper-salvage/execution/
+            build/taper-salvage/provider.json
+            build/taper-salvage/repository.json
+          if-no-files-found: error
+          retention-days: 30

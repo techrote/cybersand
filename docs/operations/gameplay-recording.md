@@ -6,7 +6,7 @@ status: Current
 scope: REC-001 desktop material-state recording, ownership, bounded pressure, evidence format, controls and validation limits
 keywords: [recording, gameplay review, material state, immutable snapshot, bounded queue, dropped frames, REC-001]
 related-documents: [../architecture/data-ownership-and-lifetimes.md, ../architecture/rendering-and-gameplay-bridges.md, microscenarios.md, testing-validation-and-replay.md]
-last-reviewed: 2026-10-18
+last-reviewed: 2026-12-13
 ---
 
 # Desktop gameplay state recording
@@ -58,6 +58,12 @@ The following user arguments override the defaults for a run:
 
 The output root is `user://recordings/`. The control tooltip and stdout identify
 the session directory.
+
+Each stored recording creates a new session directory exclusively; an existing
+session is refused rather than resumed or overwritten. Explicit names contain
+only ASCII letters, digits, underscores or hyphens. Use a new name after a
+failed session. A missing native safe-replacement capability is reported before
+creating session output.
 
 ## Retained frame format
 
@@ -186,6 +192,19 @@ session incomplete. A simulation failure likewise stops admission and records
 the attempted failed tick plus the last retained completed tick. Existing
 queued frames may drain. None of these recorder outcomes changes the simulation
 failure/recovery contract.
+
+The post-976 failure-safe candidate stages every frame payload and manifest in
+a random sibling file, verifies the complete closed bytes, then commits through
+the existing native replacement helper. Failed writes or replacements preserve
+the prior target; failed temporary cleanup reports the retained path. A frame
+counts as written only after all required payloads and its JSON commit. These
+are per-file transactions: a failed later payload can leave an earlier complete
+payload in an incomplete session. If final manifest replacement fails, the valid
+earlier manifest remains; a `recording` disposition is not completion. The shared
+Windows bounded retries remain in force. This does not promise power-loss
+durability or atomic commit of an entire session. See the
+[focused storage qualification guide](../../tools/ci/failure-safe-storage.md)
+for commands and platform/evidence boundaries.
 
 ## Performance evidence required before closing #135
 

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Optional six-family native hierarchy on the admitted cumulative foundation; experimental source and scoped qualification
 canonical-for: [post976-strata-native-hierarchy]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-14
 related-documents: [strata-worldgen-renaissance-004.md, ../systems/strata-workbench.md, ../systems/procedural-hierarchical-generation.md]
 ---
 
@@ -17,6 +17,42 @@ from admitted main `521cf16d94e16e49811fd4707556b96fcc642c36`, tree
 the dated execution results in the PR are separate claims. Mainline merge and
 default promotion require separate owner admission. Portfolio coordination is
 recorded in [issue #997](https://github.com/techrote/cybersand/issues/997).
+
+## Current-main integration preparation — 14 December 2026
+
+The local `codex/admit-1006` checkout reconciles delivered source
+`808ff33b9495298bc67b05858f40f1b90a2dae1e` with admitted main
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5` through a history-preserving merge.
+Remote identities were checked before merging; Git reported no conflicts.
+The accepted-main storage, evaluator-lifecycle, paint-preview and retrieval
+changes are retained. This reconciliation changes no native/extension inputs,
+dependency pins, runtime pointers or STRATA product choices relative to the
+delivered candidate. No new feature or mission workflow edit is part of it.
+
+The #1001 `de02019220c8609fe197bcce2b83646a65fdb82c` packed-row implementation
+remains selectively included: `_stitch_chunks` and the complete
+`_chunk_assembly_control` function are byte-identical, and its test call remains
+present. The independent donor commit is not an ancestor; this is source
+inclusion, not a wholesale #1001 merge.
+
+The inherited Windows/Linux runtime manifests still describe native source
+`5f588bd3814366ba01bdc3ed602711acd4841ceb`. Their recorded
+`cyber_world_generator.cpp` and `world_generation.cpp` hashes differ from this
+candidate, and their compiled-input coverage lacks the new hierarchy header and
+sampler. `check_repository.py` therefore refuses both native provenance records.
+All twenty runtime payloads remain deliberately unmaterialized LFS pointers in
+this preparation checkout. No Godot, graphical or native execution is inferred
+from the local merge or lightweight checks.
+
+Documentation and retained-M11 integrity checks pass; the four synthetic
+`test_strata_hierarchy_package.py` controls pass. Frozen retrieval reports
+20/33 canonical hits at rank one and 31/33 within five. These local Windows/Python
+checks cover source, documentation and package-reader contracts only. The
+earlier hosted application and portable results retain their original exact
+sources. The resulting merged source still requires appropriate complete gates,
+source-matched runtime publication, independent admission and owner actions.
+Draft/HOLD remains; no push, CI dispatch or desktop execution accompanies this
+preparation.
 
 ## Owner route
 
