@@ -1,0 +1,1127 @@
+{
+  "schema": "pixelflyers-restored-linux-custody-audit-v1",
+  "created_utc": "2026-12-13T12:52:09.037634+00:00",
+  "audit_passed": true,
+  "errors": [],
+  "purpose": "Fresh independent custody verification after executor scratch loss. Original downloaded artifact bytes and executed receipts were restored; no engine or build was rerun.",
+  "historical_review": {
+    "sha256": "1c3d662019693e65dae375c38f7cafc9b3ad4b9d81f12f0eaebd3be8d2a343e1",
+    "status": "Historical completed audit identity retained from conversation. Its original scratch file was lost; this fresh record does not claim to reproduce its bytes."
+  },
+  "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+  "source_tree": "6043923cec7a0a11595ce01b38688612365bf2dd",
+  "linux_artifact": {
+    "sha256": "ae84d24bc8e371f6540decb2e2fa7ceae5e4435160fa407c693a2525ba813ba9",
+    "bytes": 21623657,
+    "members": 290,
+    "artifact_id": 16673907486,
+    "run_id": 49104838650,
+    "job_id": 151051046836
+  },
+  "linux_native": {
+    "sha256": "25b08986683cc7744b813dcaefb84abb41ffe408c3696a2d9b76163ea2ce3e75",
+    "bytes": 9606984,
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "recorded_godot_version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "independent_windows_source_reference": {
+    "sha256": "271e7e993d8821431e6bd0f0b4b24d09173cc50658deaf995138c6d5add6c87f",
+    "bytes": 421768,
+    "members": 12,
+    "artifact_id": 16674702439,
+    "audit_run_id": 49111131016,
+    "audit_workflow_commit": "f87937f7f48ca3a6e14b793181b5d3a241e6d923",
+    "passed_checks": 47,
+    "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+    "source_tree": "6043923cec7a0a11595ce01b38688612365bf2dd",
+    "verified_native_inputs_sha256": "fb5788f8a3e57ed0843638bb24b507163db0d37ebcfde192ddf0781b796bb698",
+    "verified_package_source_map_sha256": "e0b8e102551ffd95d34397c6698566c472a76b97c583b23d823d26f8177b606a",
+    "audit_sha256": "7f29522c0bc3155b5c95826da9dac73845d11f322cc0b08bbbc5639007f50601",
+    "scope": "Hosted independent47-check audit verified complete native and package-source maps against frozen Git; restored audit artifact CRCs and bytes verified again here."
+  },
+  "source_comparison": {
+    "complete_native_maps_equal": true,
+    "native_source_count": 230,
+    "shared_builder_inputs": {
+      "third_party/native-toolchain.lock.json": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
+      "tools/build_pinned_godot_cpp.sh": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1"
+    },
+    "additional_project_source_hashes_compared": 58,
+    "linux_only_builder": {
+      "path": "tools/build_native_extension.sh",
+      "source_ref": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+      "git_blob_sha1": "67e647a538fc422b1ff47908ceef9ce643385a4b",
+      "canonical_sha256": "b34c94afd57765aa6417235012679ac0b16993be2634cad2cae7c4cf0045b77e",
+      "github_url": "https://github.com/techrote/cybersand/blob/ae8e0fe99842be0162051645bd6e3809d9cc5853/tools/build_native_extension.sh",
+      "verification": "Fresh GitHub contents retrieval at exact commit; retrieved bytes independently matched Git blob SHA1 and manifest canonical SHA256. Stored for audit only, never executed."
+    }
+  },
+  "native_results": {
+    "passed": 10,
+    "total": 10,
+    "cases": [
+      {
+        "suite": "aircraft_structure",
+        "mode": "normal",
+        "checks": 5735730,
+        "passed": true
+      },
+      {
+        "suite": "aircraft_compound_capacity",
+        "mode": "normal",
+        "checks": 10,
+        "passed": true
+      },
+      {
+        "suite": "flight_world_admission",
+        "mode": "normal",
+        "checks": 24,
+        "passed": true
+      },
+      {
+        "suite": "hydromechanics",
+        "mode": "normal",
+        "checks": 6019,
+        "passed": true
+      },
+      {
+        "suite": "material_baseline",
+        "mode": "normal",
+        "checks": 262196,
+        "passed": true
+      },
+      {
+        "suite": "aircraft_structure",
+        "mode": "sanitized",
+        "checks": 5735730,
+        "passed": true
+      },
+      {
+        "suite": "aircraft_compound_capacity",
+        "mode": "sanitized",
+        "checks": 10,
+        "passed": true
+      },
+      {
+        "suite": "flight_world_admission",
+        "mode": "sanitized",
+        "checks": 24,
+        "passed": true
+      },
+      {
+        "suite": "hydromechanics",
+        "mode": "sanitized",
+        "checks": 6019,
+        "passed": true
+      },
+      {
+        "suite": "material_baseline",
+        "mode": "sanitized",
+        "checks": 262196,
+        "passed": true
+      }
+    ],
+    "scope": "Original standalone normal and ASan/UBSan terminal logs, command flags and exit records rechecked; not a new run or sanitizer claim for the full Godot application."
+  },
+  "application_results": {
+    "passed": 36,
+    "total": 37,
+    "workbench_checks": 277,
+    "full8M_roundtrips": 2,
+    "completed_routes": [
+      "skyline_horizontal",
+      "skyline_stock_high_speed",
+      "stratos_vertical"
+    ],
+    "failed_suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+    "pelican_angle_delta_radians": 0.17250970751047118,
+    "original_threshold_greater_than_radians": 0.2
+  },
+  "takeoff_landing": {
+    "checks": 7127,
+    "samples": 790,
+    "missed_ticks": 0,
+    "touchdown_preceding_speed_cells_per_second": 6.15696382522583,
+    "scope": "Original calm manual Wisp actual-host support/takeoff/hold/settled landing; not a new flight."
+  },
+  "atmosphere": {
+    "checks": 20032,
+    "exact_reference_queries": 8192,
+    "source_files_match_verified_package": true,
+    "scope": "Original prescribed-atmosphere output/cost probe; excludes total native/mechanical/render performance and conserved material atmosphere."
+  },
+  "continuous_and_adverse": {
+    "automated_checks": 427,
+    "frames": 199,
+    "all_frame_hashes_verified": true,
+    "black_frame45_sha256": "85c0dc27ccdcc66d2f29aa5cb3a2fa7b55b61f694a1bb8544a64be267f9c09c6",
+    "live_focus_checks": 5,
+    "live_focus_observations": 0,
+    "live_focus_captures": 0,
+    "live_focus_cause": "Unresolved. Window-manager explanation remains an unproven hypothesis."
+  },
+  "gate_matrix": {
+    "exit_codes": {
+      "application": 1,
+      "manifest": 0,
+      "gallery_contract": 0,
+      "native": 0,
+      "atmosphere": 0,
+      "takeoff_landing": 0,
+      "rendered": 0,
+      "live_input": 1,
+      "continuous_input": 0
+    },
+    "passed": false,
+    "disposition": "Experimental / Draft / HOLD"
+  },
+  "qualification_passed": false,
+  "disposition": "Experimental / Draft / HOLD",
+  "restored_receipt_hashes": {
+    "evidence/qualification.json": "8d5e62626902feacd7c0058ae1f52f01be34d3f6678c8a93209a531fdcad0c91",
+    "evidence/native-qualification.json": "2fd60145562a4fbb8dd7ee57e3b85f693fff20349914ea6afc160c6f290ba728",
+    "atmosphere/atmosphere-probe.json": "7bf0a907d6edaa8c105322b4f3f6db777291d2d3edd8cc6fc5ab52c621ec9f9d",
+    "takeoff-landing/verified.json": "48d6a40ee7a84510e467e8d2f0bd17de8e0b87c14edd2b5b2862526857c7957d",
+    "continuous/receipt.json": "ab77a820f17ffeb5f7cad3ffdd712a40533576e82c9066f7a9b05bd6208e1bc6",
+    "continuous/verified.json": "a8e928c5afd8e833573b13aeef002c6266a3eb12323f1fe82be655fefefe73cf",
+    "live-rendered/receipt.json": "47b78c43b6d1bc269eeb556aecdfc6f3540f4572ca8cd675d60c25de3c08ce27",
+    "rendered/verified.json": "b87a57211c2223a64cac62e5427710b7d5961545c6332070a847132d551fc2f7"
+  },
+  "receipt_bound_files_rehashed": 72,
+  "checks": [
+    {
+      "check": "pixelflyers-ae8e0fe99842-linux-evidence.zip exact preserved archive identity",
+      "passed": true
+    },
+    {
+      "check": "pixelflyers-ae8e0fe99842-linux-evidence.zip member count",
+      "passed": true
+    },
+    {
+      "check": "pixelflyers-ae8e0fe99842-linux-evidence.zip all CRCs",
+      "passed": true
+    },
+    {
+      "check": "pixelflyers-ae8e0fe99842-linux-evidence.zip all extracted bytes",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "pixelflyers-ae8e0fe99842-delivery-audit.zip exact preserved archive identity",
+      "passed": true
+    },
+    {
+      "check": "pixelflyers-ae8e0fe99842-delivery-audit.zip member count",
+      "passed": true
+    },
+    {
+      "check": "pixelflyers-ae8e0fe99842-delivery-audit.zip all CRCs",
+      "passed": true
+    },
+    {
+      "check": "pixelflyers-ae8e0fe99842-delivery-audit.zip all extracted bytes",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Hosted Windows audit receipt hash",
+      "passed": true
+    },
+    {
+      "check": "Hosted Windows independent delivery audit47 checks preserved",
+      "passed": true
+    },
+    {
+      "check": "Windows independently verified map belongs to exact frozen source",
+      "passed": true
+    },
+    {
+      "check": "Windows integrity is not physical acceptance",
+      "passed": true
+    },
+    {
+      "check": "Linux exact source and tree retained",
+      "passed": true
+    },
+    {
+      "check": "Linux standalone pre-build capture equals manifest capture",
+      "passed": true
+    },
+    {
+      "check": "All230 Linux native hashes equal independently Git-verified Windows map",
+      "passed": true
+    },
+    {
+      "check": "Linux builder capture maps agree",
+      "passed": true
+    },
+    {
+      "check": "Both shared builder/toolchain pins match independently verified Windows map",
+      "passed": true
+    },
+    {
+      "check": "Only Linux platform builder differs",
+      "passed": true
+    },
+    {
+      "check": "Linux-only builder freshly fetched at exact Git ref matches blob and captured canonical SHA256",
+      "passed": true
+    },
+    {
+      "check": "Restored Linux native bytes exact",
+      "passed": true
+    },
+    {
+      "check": "Restored Linux native ELF x86_64 format",
+      "passed": true
+    },
+    {
+      "check": "Recorded backend pins match",
+      "passed": true
+    },
+    {
+      "check": "Linux native manifest does not inherit qualification",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file native-build.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file toolchain.txt",
+      "passed": true
+    },
+    {
+      "check": "Native receipt exact source and10 completions",
+      "passed": true
+    },
+    {
+      "check": "Native executed input digest matches verified230-file map",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-compiler.txt",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_structure-normal.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_structure-normal-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal aircraft_structure/normal",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error aircraft_structure/normal",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_compound_capacity-normal.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_compound_capacity-normal-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal aircraft_compound_capacity/normal",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error aircraft_compound_capacity/normal",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-flight_world_admission-normal.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-flight_world_admission-normal-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal flight_world_admission/normal",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error flight_world_admission/normal",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-hydromechanics-normal.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-hydromechanics-normal-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal hydromechanics/normal",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error hydromechanics/normal",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-material_baseline-normal.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-material_baseline-normal-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal material_baseline/normal",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error material_baseline/normal",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_structure-sanitized.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_structure-sanitized-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal aircraft_structure/sanitized",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error aircraft_structure/sanitized",
+      "passed": true
+    },
+    {
+      "check": "Sanitizer command/options aircraft_structure",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_compound_capacity-sanitized.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-aircraft_compound_capacity-sanitized-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal aircraft_compound_capacity/sanitized",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error aircraft_compound_capacity/sanitized",
+      "passed": true
+    },
+    {
+      "check": "Sanitizer command/options aircraft_compound_capacity",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-flight_world_admission-sanitized.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-flight_world_admission-sanitized-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal flight_world_admission/sanitized",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error flight_world_admission/sanitized",
+      "passed": true
+    },
+    {
+      "check": "Sanitizer command/options flight_world_admission",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-hydromechanics-sanitized.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-hydromechanics-sanitized-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal hydromechanics/sanitized",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error hydromechanics/sanitized",
+      "passed": true
+    },
+    {
+      "check": "Sanitizer command/options hydromechanics",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-material_baseline-sanitized.log",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-material_baseline-sanitized-compile.log",
+      "passed": true
+    },
+    {
+      "check": "Native actual terminal material_baseline/sanitized",
+      "passed": true
+    },
+    {
+      "check": "No native runtime/sanitizer error material_baseline/sanitized",
+      "passed": true
+    },
+    {
+      "check": "Sanitizer command/options material_baseline",
+      "passed": true
+    },
+    {
+      "check": "Application receipt source/runtime identity",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_aerogenesis_water_rendered.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_aerogenesis_water_rendered.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_aerogenesis_water_rendered.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_glider_launch.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_glider_launch.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_glider_launch.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_spatial_rig_samples.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_spatial_rig_samples.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_spatial_rig_samples.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_flight_sources.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_flight_sources.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_flight_sources.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_airframe_coupled_destruction.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_airframe_coupled_destruction.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_airframe_coupled_destruction.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_weather_population.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_weather_population.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_weather_population.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_aerogenesis_continuity.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_aerogenesis_continuity.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_aerogenesis_continuity.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_atmosphere_runtime.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_atmosphere_runtime.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_atmosphere_runtime.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_weather_continuity.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_weather_continuity.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_weather_continuity.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_weather_view.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_weather_view.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_weather_view.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_flight_model.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_flight_model.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_flight_model.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_flight_physics.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_flight_physics.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_flight_physics.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_catalogue_flight.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_catalogue_flight.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_catalogue_flight.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_aircraft_structure.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_aircraft_structure.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_aircraft_structure.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_aircraft_native_coupling.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_aircraft_native_coupling.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_aircraft_native_coupling.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_flight_mass_transition.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_flight_mass_transition.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_flight_mass_transition.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_drop_weight.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_drop_weight.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_drop_weight.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_world_persistence.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_world_persistence.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_world_persistence.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_flight_routes.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_flight_routes.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_flight_routes.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_aircraft_hydromechanics.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_aircraft_hydromechanics.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_material_flight.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_material_flight.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_material_flight.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_payload_environment.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_payload_environment.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_payload_environment.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_lab_apparatus.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_lab_apparatus.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_lab_apparatus.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_flight_lab_panel.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_flight_lab_panel.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_flight_lab_panel.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_aircraft_integration.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_aircraft_integration.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_aircraft_integration.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_workbench_fleet_session.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_workbench_fleet_session.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_workbench_fleet_session.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_workbench_presentation_coherence.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_workbench_presentation_coherence.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_workbench_presentation_coherence.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_physical_flight_physics.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_physical_flight_physics.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_physical_flight_physics.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_flight_workbench.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_flight_workbench.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_flight_workbench.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_pixelboats_hydromechanics.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_pixelboats_hydromechanics.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_pixelboats_hydromechanics.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_workbench_pending_roster_bounds.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_workbench_pending_roster_bounds.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_workbench_pending_roster_bounds.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_rapier_native_roster_lifetime.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_rapier_native_roster_lifetime.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_rapier_native_roster_lifetime.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_physical_flight_profile.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_physical_flight_profile.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_physical_flight_profile.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_physical_flight_session.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_physical_flight_session.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_physical_flight_session.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_physical_flight_selection.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_physical_flight_selection.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_physical_flight_selection.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/test_play_input010_arcadelander.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package test_play_input010_arcadelander.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion test_play_input010_arcadelander.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/pixelflyers-test_post976_rigid_actor_contact.log",
+      "passed": true
+    },
+    {
+      "check": "Application fixture equals independently verified frozen package pixelflyers/test_post976_rigid_actor_contact.gd",
+      "passed": true
+    },
+    {
+      "check": "Application passed completion pixelflyers/test_post976_rigid_actor_contact.gd",
+      "passed": true
+    },
+    {
+      "check": "Original36/37 application adverse result preserved",
+      "passed": true
+    },
+    {
+      "check": "Pelican attitude failure preserved",
+      "passed": true
+    },
+    {
+      "check": "Workbench277 and both full8M save/reopens preserved",
+      "passed": true
+    },
+    {
+      "check": "Three completed physical traversals preserved",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file atmosphere/atmosphere-probe.log",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere20032 checks/8192 exact reference queries preserved",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/atmosphere_lab/atmosphere_world.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/atmosphere_lab/state_values.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/atmosphere_lab/source_bridge.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/atmosphere_lab/wind_field.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/atmosphere_lab/plume_field.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/atmosphere_lab/cloud_field.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/atmosphere_lab/velocity_grid.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/pixelflyers/atmosphere.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/pixelflyers/atmosphere_runtime.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/pixelflyers/atmosphere_view.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package godot/scripts/pixelflyers/flight_source_bridge.gd",
+      "passed": true
+    },
+    {
+      "check": "Atmosphere source equals independently verified frozen package tools/pixelflyers/post976_atmosphere_probe.gd",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file takeoff-landing/receipt.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file takeoff-landing/takeoff-landing.log",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package tests/pixelflyers/test_post976_takeoff_landing.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package tests/pixelflyers/test_flight_workbench.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/main.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/shared_workbench.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/physical_actor_session.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/pixelflyers/aircraft_rig.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/pixelflyers/catalogue.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/pixelflyers/flight_model.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/pixelflyers/input.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff source equals independently verified frozen package scripts/pixelflyers/workbench_flight.gd",
+      "passed": true
+    },
+    {
+      "check": "Takeoff executed identity/completion preserved",
+      "passed": true
+    },
+    {
+      "check": "Takeoff7127 checks/790 consecutive physical samples preserved",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file continuous/receipt.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file continuous/gameplay.log",
+      "passed": true
+    },
+    {
+      "check": "Continuous427 checks/199 frames preserved",
+      "passed": true
+    },
+    {
+      "check": "All199 continuous frame hashes",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Historical black child-viewport frame45 exact bytes retained",
+      "passed": true
+    },
+    {
+      "check": "Native Lab focus failure before observations retained",
+      "passed": true
+    },
+    {
+      "check": "Original HOLD gate matrix retained",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/qualification.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file evidence/native-qualification.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file atmosphere/atmosphere-probe.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file takeoff-landing/verified.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file continuous/receipt.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file continuous/verified.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file live-rendered/receipt.json",
+      "passed": true
+    },
+    {
+      "check": "receipt-bound file rendered/verified.json",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Read-only ZIP, hash, captured-source and receipt validation; no engine, compiler, new CI or full checkout.",
+    "The complete230-file map is compared to the independently Git-verified hosted Windows audit, rather than reconstructing all native source files locally.",
+    "Godot executable is not included in the Linux evidence ZIP; this fresh record preserves its original recorded pin without rehashing an unavailable local engine.",
+    "Pelican, native Lab-focus and original black-frame adverse results remain. Integrity verification does not establish Windows gameplay or owner acceptance.",
+    "The earlier local33/37 campaign and lost historical audit are preserved as historical records, not rewritten as newly executed successes."
+  ]
+}

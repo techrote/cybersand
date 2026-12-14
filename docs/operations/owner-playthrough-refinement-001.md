@@ -28,6 +28,45 @@ Fresh runtime publication and final qualification remain pending.
 also retains the one-cut Fragmentation Tower stop at 84/336 and the earlier
 two-cut failure at 85/339. A successful observation export does not resolve either.
 
+## Phase 3 local source integration · 14 December 2026
+
+The local `codex/admit-mechanics` candidate preserves the creative integration
+`1d04b623ce73830d15dfd3fbff2eb05fa08c853e`, merges owner refinement
+`05b8b810a3daf305f20d1dcd36b7327a42cb3270` through
+`fe2f2e3e2e753803d87693d7e96d98794c7ecec3`, then merges the atmospheric/aircraft
+recovery `b069d9b719240e4823eb7f9ea9a6172eeeaf5937`. All are history-preserving
+joins on admitted main `bd060b2c8da15a69c1f00b68fdb26e88c92591c5`.
+The local merge commit is the recoverable resulting-source checkpoint; this
+record does not promote a donor runtime to that source.
+
+Destruction Workshop, advanced PixelFlyers and the existing creative routes
+remain independently selectable experimental surfaces. Shared Workbench retains
+the authored read path, full-precision 8M-cell persistence and visible acknowledged
+save/export paths. Ordinary Arcadelander, Water controls, actor retirement and
+bounded native capacity remain in place. The launcher and retrieval catalogue
+were reconciled additively; the shared native aircraft sweep/geometry lane was
+reviewed alongside the retained boat and owner-refinement lanes.
+
+**HOLD:** no resulting-source runtime was built or executed at this checkpoint.
+Required LFS runtime files remain pointers, and retained native provenance does
+not qualify the joined native source. Publication, exact-source platform gates
+and owner assessment remain outstanding. The one-cut Tower 84/336 stop and
+two-cut 85/339 failure above remain open. The aircraft donor's
+[Pelican damage-attitude failure](pixelflyers-post976-atmospheric-recovery-001/README.md#executed-qualification-and-feature-disposition)
+also remains open: Linux 0.172510 rad and Windows 0.169407 rad against the
+unchanged greater-than-0.2-rad threshold. Neither merge changes these criteria.
+
+Local checks on 14 December: `check_docs.py`, historical
+`check_m11_consistency.py` and `check_ci_provider_policy.py` pass; focused Python
+discovery passes 3 owner-refinement tests and 50 PixelFlyers tests. The default
+retrieval evaluation finds 20/33 canonical routes at rank 1 and 31/33 within k
+(MRR 0.7333); the aircraft set finds 3/4 and 4/4 (MRR 0.875). Retrieval hits do
+not establish answer sufficiency. The committed-source `check_repository.py`
+audit passes documentation and fails Windows and Linux production native
+provenance: compiled source coverage or hashes differ. `git diff --check` reports
+five inherited aircraft-donor trailing blank lines, including frozen delivery
+and qualification records; those historical records are preserved.
+
 ## Owner walkthrough
 
 Open **Destruction Workshop (Experimental)** directly in the launcher, or use

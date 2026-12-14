@@ -10,6 +10,16 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Independent PixelFlyers recovery — 2026-12-13
+
+[PIXELFLYERS-POST976-ATMOSPHERIC-RECOVERY-001](pixelflyers-post976-atmospheric-recovery-001/README.md)
+starts from admitted `bd060b2c8d` on its assigned renaissance branch. Exactly three
+specialists recover atmospheric, aircraft and Workbench/test components; narrow
+shared adapters preserve current boats, Water and native ownership. It is an
+independent Draft/HOLD increment, with no authorization to merge or consume
+unmerged portfolio experiments. Read the source/donor/qualification register and
+[owner operation guide](pixelflyers-post976-owner-guide.md) before extending it.
+
 ## Cumulative development baseline 010A — current owner mandate
 
 Continue [010A](cumulative-development-baseline-010a.md) on the same authoritative #976 branch. Preserve the complete cumulative product; 010B and 010C publish donors for its sole integrator. Genuine resulting-source runtime builds and one Windows evaluator are authorized. Usable tank/boat integration proceeds with stable mechanics and explicit M5 containment rather than waiting for definitive M5 completion. Original mandatory admission gates, failures, physical-owner acceptance and mainline authorization remain distinct.

@@ -1,0 +1,253 @@
+name: PixelFlyers frozen Linux native focus follow-up (Draft HOLD)
+on:
+  push:
+    branches: [renaissance/pixelflyers-post976-atmospheric-recovery-001]
+    paths:
+      - .github/workflows/pixelflyers-post976-linux-focus-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pixelflyers-post976-linux-focus-recovery-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIXELFLYERS_APPLICATION_SHA: ae8e0fe99842be0162051645bd6e3809d9cc5853
+  CYBERSAND_SOURCE_REVISION: ae8e0fe99842be0162051645bd6e3809d9cc5853
+  PIXELFLYERS_SOURCE_COMMIT: ae8e0fe99842be0162051645bd6e3809d9cc5853
+jobs:
+  managed-native-focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      PXF_EVIDENCE: ${{ github.workspace }}/build/pixelflyers/linux-focus
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.PIXELFLYERS_APPLICATION_SHA }}
+          lfs: false
+          persist-credentials: false
+      - name: Define temporary paths after runner assignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'PXF_ARTIFACT=%s\n' "$RUNNER_TEMP/pixelflyers-frozen-linux" >> "$GITHUB_ENV"
+          printf 'PXF_ENGINE=%s\n' "$RUNNER_TEMP/pixelflyers-godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Record separate application and workflow identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIXELFLYERS_APPLICATION_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = '6043923cec7a0a11595ce01b38688612365bf2dd'
+          mkdir -p "$PXF_EVIDENCE"
+          python3 - <<'PY'
+          import json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ['PXF_EVIDENCE'])
+          record={'schema':'pixelflyers-linux-managed-focus-followup-v1',
+            'application_source':os.environ['PIXELFLYERS_APPLICATION_SHA'],
+            'application_tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+            'workflow_commit':os.environ['GITHUB_SHA'],'workflow_ref':os.environ['GITHUB_WORKFLOW_REF'],
+            'workflow_run':os.environ['GITHUB_RUN_ID'],'runtime_build_run':49104838650,
+            'runtime_artifact':16673907486,'disposition':'Experimental / Draft / HOLD',
+            'scope':'Unchanged native Lab and continuous tests only; existing source-bound runtime. Actual Openbox focus, no focus actuator or predicate override.'}
+          (p/'workflow-identity.json').write_text(json.dumps(record,indent=2)+'\n')
+          PY
+          python3 tools/ci/check_ci_provider_policy.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 16673907486
+          run-id: 49104838650
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: ${{ env.PXF_ARTIFACT }}
+      - name: Verify completed ELF and every native source and builder input
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "25b08986683cc7744b813dcaefb84abb41ffe408c3696a2d9b76163ea2ce3e75  $PXF_ARTIFACT/libcybersand_native.linux.x86_64.so" | sha256sum --check --strict
+          python3 tools/pixelflyers/native_manifest.py verify --platform linux \
+            --binary "$PXF_ARTIFACT/libcybersand_native.linux.x86_64.so" \
+            --manifest "$PXF_ARTIFACT/runtime-provenance.json" \
+            --output "$PXF_EVIDENCE/verified-native-manifest.json"
+          echo "85c0dc27ccdcc66d2f29aa5cb3a2fa7b55b61f694a1bb8544a64be267f9c09c6  $PXF_ARTIFACT/continuous/frames/000045.png" | sha256sum --check --strict
+          mkdir -p "$PXF_EVIDENCE/prior-adverse"
+          cp "$PXF_ARTIFACT/build-capture.json" "$PXF_EVIDENCE/original-build-capture.json"
+          cp "$PXF_ARTIFACT/ci-gates.json" "$PXF_EVIDENCE/prior-adverse/ci-gates.json"
+          cp "$PXF_ARTIFACT/live-rendered/receipt.json" "$PXF_EVIDENCE/prior-adverse/live-receipt.json"
+          cp "$PXF_ARTIFACT/live-rendered/live-rendered.log" "$PXF_EVIDENCE/prior-adverse/live-rendered.log"
+          cp "$PXF_ARTIFACT/continuous/receipt.json" "$PXF_EVIDENCE/prior-adverse/continuous-receipt.json"
+          cp "$PXF_ARTIFACT/continuous/frames/000045.png" "$PXF_EVIDENCE/prior-adverse/black-frame-000045.png"
+          cp "$PXF_ARTIFACT/libcybersand_native.linux.x86_64.so" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+      - name: Stage exact engine and Rapier with an actual X11 window manager
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth x11-utils openbox ffmpeg python3-pil
+          dpkg-query -W xvfb xauth x11-utils openbox ffmpeg python3-pil > "$PXF_EVIDENCE/gui-package-versions.txt"
+          openbox --version > "$PXF_EVIDENCE/openbox-version.txt"
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          echo 'e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' | sha256sum --check --strict
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/pixelflyers-godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/pixelflyers-godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/pixelflyers-godot.zip" -d "$RUNNER_TEMP/pixelflyers-godot"
+          echo "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75  $PXF_ENGINE" | sha256sum --check --strict
+          "$PXF_ENGINE" --version > "$PXF_EVIDENCE/engine-version.txt"
+      - name: Capture immutable execution inputs and import the frozen project
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/pixelflyers-input-identity.py" <<'PY'
+          import hashlib,json,os,pathlib,subprocess,sys
+          root=pathlib.Path.cwd(); out=pathlib.Path(os.environ['PXF_EVIDENCE'])
+          sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+          paths=subprocess.check_output(['git','ls-files','-z','--','godot','tools/pixelflyers']).decode().split('\0')
+          suffixes={'.gd','.py','.tscn','.tres','.godot','.gdextension'}
+          inputs={p:sha(p) for p in paths if p and pathlib.Path(p).suffix in suffixes}
+          for p in ['godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so',
+                    'godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so']:
+              inputs[p]=sha(p)
+          record={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+            'source_tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+            'source_inputs':inputs,'engine_sha256':sha(os.environ['PXF_ENGINE']),
+            'scope':'All tracked Godot/script/scene/resource and PixelFlyers Python source, plus exact engine/native/Rapier bytes. Generated import caches are excluded; complete native inputs are independently manifest-verified.'}
+          (out/('execution-inputs-'+sys.argv[1]+'.json')).write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+          if sys.argv[1]=='after':
+              before=json.loads((out/'execution-inputs-before.json').read_text())
+              if before!=record:raise SystemExit('Frozen execution inputs changed')
+          PY
+          python3 "$RUNNER_TEMP/pixelflyers-input-identity.py" before
+          timeout --kill-after=10s 120s "$PXF_ENGINE" --headless --path godot --editor --quit > "$PXF_EVIDENCE/import.log" 2>&1
+          python3 - <<'PY'
+          import os,pathlib
+          text=(pathlib.Path(os.environ['PXF_EVIDENCE'])/'import.log').read_text(errors='replace')
+          if any(x in text for x in ('SCRIPT ERROR','Parse Error','Failed to load')):
+              raise SystemExit('Project import failed; original log retained')
+          PY
+      - name: Run only unchanged native Lab and continuous witnesses under Openbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/pixelflyers-managed-focus.py" <<'PY'
+          import datetime,json,os,pathlib,re,signal,subprocess,threading,time
+          out=pathlib.Path(os.environ['PXF_EVIDENCE']); begun=time.monotonic()
+          stop=threading.Event(); phase='wm-startup'; observer=None
+          status={'live_input':None,'continuous_input':None}
+          def write_status():
+              (out/'gui-exit-codes.json').write_text(json.dumps({'exit_codes':status,
+                  'passed':all(x==0 for x in status.values()),'disposition':'Experimental / Draft / HOLD'},indent=2)+'\n')
+          def query(argv):
+              try:
+                  p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=2)
+                  return {'command':argv,'exit_code':p.returncode,'output':p.stdout}
+              except subprocess.TimeoutExpired:return {'command':argv,'timeout':True}
+          def observe():
+              index=0
+              with (out/'x11-focus-observations.jsonl').open('w') as log:
+                  while not stop.is_set():
+                      row={'seconds':time.monotonic()-begun,'phase':phase,
+                          'utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+                      active=query(['xprop','-root','_NET_ACTIVE_WINDOW']);row['active']=active
+                      match=re.search(r'0x[0-9a-fA-F]+',active.get('output',''))
+                      if match and int(match.group(),16):
+                          row['window']=query(['xprop','-id',match.group(),'_NET_WM_NAME','WM_NAME','WM_CLASS','_NET_WM_PID'])
+                      if index%4==0:row['tree']=query(['xwininfo','-root','-tree'])
+                      log.write(json.dumps(row)+'\n');log.flush();index+=1;stop.wait(0.25)
+          def run_gate(name,script,seconds):
+              global phase
+              phase=name
+              command=['python3','tools/pixelflyers/'+script,'--godot',os.environ['PXF_ENGINE'],
+                  '--project','godot','--output',str(out/name)]
+              with (out/(name+'-wrapper.log')).open('w') as log:
+                  process=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+                  try:code=process.wait(timeout=seconds)
+                  except subprocess.TimeoutExpired:
+                      os.killpg(process.pid,signal.SIGTERM)
+                      try:process.wait(timeout=5)
+                      except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()
+                      code=124
+              status[name]=code;write_status()
+          write_status()
+          wm_log=(out/'openbox.log').open('w')
+          manager=subprocess.Popen(['openbox','--sm-disable'],stdout=wm_log,stderr=subprocess.STDOUT)
+          (out/'window-manager-process.json').write_text(json.dumps({'command':['openbox','--sm-disable'],
+              'pid':manager.pid,'display':os.environ.get('DISPLAY'),'readiness':'Actual _NET_SUPPORTING_WM_CHECK plus Openbox _NET_WM_NAME'},indent=2)+'\n')
+          try:
+              attempts=[];ready=False
+              for _ in range(80):
+                  result=query(['xprop','-root','_NET_SUPPORTING_WM_CHECK']);attempt={'root':result}
+                  match=re.search(r'0x[0-9a-fA-F]+',result.get('output',''))
+                  if match and int(match.group(),16):
+                      owner=query(['xprop','-id',match.group(),'_NET_SUPPORTING_WM_CHECK','_NET_WM_NAME'])
+                      attempt['owner']=owner
+                      self_check=re.search(r'0x[0-9a-fA-F]+',owner.get('output',''))
+                      ready=owner.get('exit_code')==0 and 'Openbox' in owner.get('output','') \
+                          and self_check is not None and int(self_check.group(),16)==int(match.group(),16) \
+                          and manager.poll() is None
+                  attempts.append(attempt)
+                  if ready or manager.poll() is not None:break
+                  time.sleep(0.25)
+              (out/'window-manager-readiness.json').write_text(json.dumps({'ready':ready,'attempts':attempts},indent=2)+'\n')
+              if not ready:raise RuntimeError('A real managing Openbox window was not established')
+              observer=threading.Thread(target=observe,daemon=True);observer.start()
+              run_gate('live_input','run_live_rendered.py',300)
+              run_gate('continuous_input','run_post976_continuous.py',420)
+          finally:
+              stop.set()
+              if observer is not None:observer.join(timeout=5)
+              manager.terminate()
+              try:manager.wait(timeout=5)
+              except subprocess.TimeoutExpired:manager.kill();manager.wait()
+              wm_log.close();write_status()
+          raise SystemExit(0 if all(x==0 for x in status.values()) else 1)
+          PY
+          timeout --kill-after=10s 13m xvfb-run -a -s '-screen 0 1920x1080x24' \
+            python3 "$RUNNER_TEMP/pixelflyers-managed-focus.py"
+      - name: Retain source/runtime identity after either GUI outcome
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f "$PXF_EVIDENCE/execution-inputs-before.json"; then
+            python3 "$RUNNER_TEMP/pixelflyers-input-identity.py" after
+            python3 tools/pixelflyers/native_manifest.py verify --platform linux \
+              --binary godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+              --manifest "$PXF_ARTIFACT/runtime-provenance.json" \
+              --output "$PXF_EVIDENCE/verified-native-manifest-after.json"
+            git status --short > "$PXF_EVIDENCE/checkout-status-after.txt"
+          fi
+      - name: Independently inventory black viewport frames without changing the recording
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f "$PXF_EVIDENCE/continuous_input/receipt.json"; then
+            /usr/bin/python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          from PIL import Image,ImageStat
+          out=pathlib.Path(os.environ['PXF_EVIDENCE']);record=json.loads((out/'continuous_input/receipt.json').read_text())
+          rows=[]
+          for row in record.get('frames',[]):
+              p=out/'continuous_input'/row['file'];digest=hashlib.sha256(p.read_bytes()).hexdigest()
+              if digest!=row['sha256']:raise SystemExit('Continuous frame identity differs')
+              black=all(high==0 for low,high in ImageStat.Stat(Image.open(p).convert('RGB')).extrema)
+              rows.append({'index':row['index'],'phase':row['phase'],'seconds':row['seconds'],
+                  'viewport':row['viewport'],'sha256':digest,'all_black':black})
+          result={'schema':'pixelflyers-independent-viewport-pixel-observation-v1','frames':rows,
+              'black_frame_indices':[r['index'] for r in rows if r['all_black']],
+              'scope':'Read-only observation after the unchanged continuous runner; no frame removal or replacement.'}
+          (out/'viewport-pixel-observation.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps({'frames':len(rows),'black_frame_indices':result['black_frame_indices']}))
+          PY
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-post976-linux-managed-focus-${{ github.run_id }}
+          path: build/pixelflyers/linux-focus/
+          if-no-files-found: warn
+          retention-days: 30

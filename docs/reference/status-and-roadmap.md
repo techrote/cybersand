@@ -10,6 +10,22 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## PixelFlyers post-976 atmospheric recovery — 2026-12-13
+
+**Current experimental source / Draft / HOLD:** the [independent recovery](../operations/pixelflyers-post976-atmospheric-recovery-001/README.md)
+restores advanced aircraft, bounded atmosphere, Wind Lab, payload and material
+structure on admitted `bd060b2c8d`. Ten aircraft and seventeen authored
+environments are explicitly selectable. Arcadelander retains its existing
+ordinary STRATA default; seven current canvases retain the 8M-cell ceiling.
+Hosted source-matched gameplay, recordings, portable delivery and owner assessment
+remain separate gates. Historical sustained-route failures remain open.
+
+The [14 December local phase 3 source join](../operations/owner-playthrough-refinement-001.md#phase-3-local-source-integration--14-december-2026)
+preserves the creative and owner-refinement candidates alongside this recovery.
+It is source integration only; Tower 84/336 and 85/339 and the aircraft Pelican
+threshold failure remain open, with joined-source runtime publication and
+qualification outstanding.
+
 ## Cumulative development baseline 010A — one usable development product
 
 [010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. Mainline merge remains unauthorized.

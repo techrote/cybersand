@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-13",
+  "purpose": "Additive recovery questions; original frozen and historical populations unchanged.",
+  "questions": [
+    {
+      "id": "PXF97601",
+      "query": "Which exact donor application underlies PixelFlyers post-976 recovery, and are sustained failures closed?",
+      "canonical": [
+        "research/pixelflyers/post976-recovery-intake.md"
+      ],
+      "facts": [
+        "b0 is the broad reference; 9d65055 original Linux/Windows gates passed, both added endurance jobs failed.",
+        "Original Windows endurance failed before flight due to missing fresh import; Linux Storm Corridor remained adverse."
+      ],
+      "sources": [
+        "research/pixelflyers/post976-recovery-intake.md"
+      ]
+    },
+    {
+      "id": "PXF97602",
+      "query": "How do I open Wind Lab, select a plane and keep Water controls visible?",
+      "canonical": [
+        "operations/pixelflyers-post976-owner-guide.md"
+      ],
+      "facts": [
+        "Use PixelFlyers launcher or persistent Flight & Wind Lab quick action.",
+        "Flight view retains Water Lab and Stop/Cancel; advanced selection does not replace STRATA Arcadelander."
+      ],
+      "sources": [
+        "operations/pixelflyers-post976-owner-guide.md"
+      ]
+    },
+    {
+      "id": "PXF97603",
+      "query": "Do PixelFlyers thermals and smoke solve native gas dynamics or conserve heat and mass?",
+      "canonical": [
+        "operations/pixelflyers-post976-atmospheric-recovery-001/atmosphere.md"
+      ],
+      "facts": [
+        "Bounded authored airflow and copied exhaust proxies do not replace native gas/Water or conserve exhaust heat and matter.",
+        "Weather advances only completed mechanical steps; standalone helper is not another active global solver."
+      ],
+      "sources": [
+        "operations/pixelflyers-post976-atmospheric-recovery-001/atmosphere.md"
+      ]
+    },
+    {
+      "id": "PXF97604",
+      "query": "What qualifies a post-976 aircraft evaluator and can it merge automatically?",
+      "canonical": [
+        "operations/pixelflyers-post976-atmospheric-recovery-001/README.md"
+      ],
+      "facts": [
+        "Fresh source/native/dependency custody, extracted executable tests and genuine gameplay remain separate from component tests.",
+        "Draft/HOLD and owner physical assessment remain; no automatic merge."
+      ],
+      "sources": [
+        "operations/pixelflyers-post976-atmospheric-recovery-001/README.md"
+      ]
+    }
+  ]
+}

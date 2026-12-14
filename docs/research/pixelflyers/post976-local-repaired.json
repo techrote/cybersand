@@ -1,0 +1,560 @@
+{
+  "schema": "pixelflyers-post976-local-repair-v1",
+  "disposition": "Experimental / Draft / HOLD. Targeted diagnostic application evidence; hosted Windows/Linux display qualification and final package custody remain separate.",
+  "identity": {
+    "source_base": "398de0f1db71cd62d5923b038d8252f3b190a871",
+    "overlay_commit": "38cd048fd0",
+    "overlay_sha256": {
+      "godot/scripts/pixelflyers/workbench_flight.gd": "b861f72481c8be802c0624c925bbc97c38c9b39f260bacc25fa1d183211ca098",
+      "godot/tests/pixelflyers/input_lifecycle_fixture.gd": "51dfb482d7af575428a8c9283b1d3dd7826077b56c0bfba2bbdb681cc71707fe"
+    },
+    "native_sha256": "12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1",
+    "scope": "Diagnostic frozen source plus explicit reserved-chord commit; not represented as final PR-head qualification.",
+    "source_commit": "408e2a55a3693b6754d1311e5063c39ab1238096",
+    "equivalence": "Godot/tools archived398de, with all changed Godot/tools paths refreshed exactly from source_commit before execution.",
+    "refreshed_paths": [
+      "godot/scripts/pixelflyers/workbench_flight.gd",
+      "godot/tests/pixelflyers/input_lifecycle_fixture.gd",
+      "tools/pixelflyers/ci_linux.sh"
+    ]
+  },
+  "runtime": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier": "0.35.2",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "native_sha256": "12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1",
+    "toolchain": "Local diagnostic GCC14.2 original O3 build; compiler garbage-collection parameters changed to fit available host memory. Pinned hosted build qualification remains separate.",
+    "display": "headless"
+  },
+  "cases": [
+    {
+      "suite": "test_aircraft_integration.gd",
+      "checks": 303,
+      "failures": [],
+      "process_wall_seconds": 5.286321917999885,
+      "scope": "Production Main input/controller, native aircraft cells and actual Rapier session; isolated startup/UI selection/focus predicate. Includes reserved Ctrl+S/K/F1 fallthrough, lease cancellation and release-to-rearm while ordinary Ctrl Pump remains available."
+    },
+    {
+      "suite": "test_world_persistence.gd",
+      "checks": 34,
+      "failures": [],
+      "process_wall_seconds": 1.7199349149959744,
+      "scope": "Actual atomic file write/read and native validation at both 8,388,608-cell extents. This file-format witness does not substitute for a running World save/reopen witness.",
+      "extents": [
+        {
+          "cells": 8388608,
+          "extent": [
+            8192,
+            1024
+          ],
+          "file_bytes": 16778054,
+          "file_sha256": "2025ec70498557f37a3677f7f86afa368d04b2bda3d5057bdab55532b2ce63c8",
+          "payload_bytes": 16777216,
+          "plane_sha256": "de100abb224a4102b91d86131d8b4e6dc0708afb9c6b0ee45596f7d4b3de1898",
+          "read_usec": 98908,
+          "roundtrip": true,
+          "wall_usec": 430482,
+          "write_usec": 94353
+        },
+        {
+          "cells": 8388608,
+          "extent": [
+            4096,
+            2048
+          ],
+          "file_bytes": 16778054,
+          "file_sha256": "61370a2e032c5ed67bf67bc47ae86645c732016f7be5b17bb9e0845aac0e8a32",
+          "payload_bytes": 16777216,
+          "plane_sha256": "c952cb68ab2ef8f44f7cba57c425e345c1a7a14ede4f6846168d935b395b57ae",
+          "read_usec": 103412,
+          "roundtrip": true,
+          "wall_usec": 448544,
+          "write_usec": 86889
+        }
+      ]
+    },
+    {
+      "suite": "test_flight_workbench.gd --pixelflyers-compact-only",
+      "checks": 179,
+      "failures": [],
+      "process_wall_seconds": 122.51822716499737,
+      "reported_wall_seconds": 118.569331,
+      "scope": "Actual launcher and Workbench/native/Rapier integration; only input focus predicate overridden for headless operation. No Windows physical qualification or rendered screenshot.",
+      "stages": [
+        "aircraft_edit",
+        "payload",
+        "aircraft_edit",
+        "retained_cargo",
+        "ballast_material_conservation",
+        "aircraft_edit",
+        "aircraft_edit",
+        "geometry",
+        "geometry_material_conservation",
+        "aircraft_edit",
+        "persistence_local_state",
+        "persistence",
+        "native_terrain_ccd",
+        "native_terrain_ccd",
+        "native_terrain_ccd",
+        "native_terrain_ccd",
+        "install",
+        "aircraft_edit",
+        "integrated_mixed_operation",
+        "install",
+        "aircraft_edit",
+        "compartment_leak",
+        "install",
+        "environmental_reaction",
+        "test_save_cleanup"
+      ]
+    },
+    {
+      "suite": "test_aircraft_hydromechanics.gd",
+      "checks": 31726,
+      "failures": [
+        "real float loss changes actual immersion and attitude"
+      ],
+      "process_wall_seconds": 36.77009803099645,
+      "scope": "actual native cellular Water, material geometry, AircraftRig and Rapier; compact 512x256 basin; no rendered/Windows physical claim",
+      "limits": [
+        "Displaced solid area, without trapped air or flooding.",
+        "Water samples are read-only; contact/ejection remains the existing cellular protocol.",
+        "Air density is zero in these isolated Water witnesses.",
+        "Whole-cell removal stays in the native structure transfer outbox until delivered."
+      ],
+      "cases": [
+        {
+          "id": "dry_opted_in",
+          "ticks": 600,
+          "end": {
+            "position": [
+              255.999862670898,
+              236.000549316406
+            ],
+            "angle": 1.11184381239582e-05,
+            "velocity": [
+              2.81436074445196e-09,
+              4.94053296051788e-08
+            ]
+          },
+          "initial_water": {
+            "content_hash": "1c37771e8d8d35b3",
+            "state_hash": "36bb443000f7aab6",
+            "tick": 0,
+            "water_cells": 0,
+            "water_integer": 0,
+            "water_overfill": 0,
+            "water_visible": 0
+          },
+          "final_water": {
+            "content_hash": "1c37771e8d8d35b3",
+            "state_hash": "c795efb08211dac7",
+            "tick": 600,
+            "water_cells": 0,
+            "water_integer": 0,
+            "water_overfill": 0,
+            "water_visible": 0
+          }
+        },
+        {
+          "id": "legacy_water",
+          "ticks": 600,
+          "end": {
+            "position": [
+              234.85888671875,
+              236.001647949219
+            ],
+            "angle": -4.70423728984315e-05,
+            "velocity": [
+              0.000578471110202372,
+              -4.65661287307739e-09
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "1b27675cb93ad2df",
+            "state_hash": "d65b3916afe38c0a",
+            "tick": 600,
+            "water_cells": 59589,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        },
+        {
+          "id": "intact_float",
+          "ticks": 600,
+          "end": {
+            "position": [
+              261.531097412109,
+              119.786956787109
+            ],
+            "angle": 0.0853752717375755,
+            "velocity": [
+              0.428729802370071,
+              0.617569923400879
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "fb05878b128aecb1",
+            "state_hash": "bf8243c4e38fff7f",
+            "tick": 600,
+            "water_cells": 59664,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        },
+        {
+          "id": "damaged_float",
+          "ticks": 600,
+          "end": {
+            "position": [
+              260.777618408203,
+              128.370239257812
+            ],
+            "angle": 0.25132492184639,
+            "velocity": [
+              0.0214184429496527,
+              0.938263952732086
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "abbb285dacf8309b",
+            "state_hash": "a77907ecd0710975",
+            "tick": 600,
+            "water_cells": 59616,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        },
+        {
+          "id": "heavy_ballast",
+          "ticks": 600,
+          "end": {
+            "position": [
+              262.630340576172,
+              122.169258117676
+            ],
+            "angle": 0.106105588376522,
+            "velocity": [
+              -0.260246098041534,
+              2.58558511734009
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "b767e971468731b9",
+            "state_hash": "504b6afc70e09caf",
+            "tick": 600,
+            "water_cells": 59682,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        },
+        {
+          "id": "fully_immersed_intact",
+          "ticks": 600,
+          "end": {
+            "position": [
+              217.642807006836,
+              119.718635559082
+            ],
+            "angle": 0.106569387018681,
+            "velocity": [
+              0.156896367669106,
+              0.248909950256348
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "69c51d92cc270518",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "77a0cc70ea70c257",
+            "state_hash": "e69c4cd4570f4c61",
+            "tick": 600,
+            "water_cells": 59688,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        },
+        {
+          "id": "fully_immersed_damaged",
+          "ticks": 600,
+          "end": {
+            "position": [
+              250.509658813477,
+              135.147354125977
+            ],
+            "angle": 1.1265035867691,
+            "velocity": [
+              -0.0196098908782005,
+              0.979189395904541
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "69c51d92cc270518",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "7f4e847f4a6332c6",
+            "state_hash": "71f21dc7774fe399",
+            "tick": 600,
+            "water_cells": 59639,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        },
+        {
+          "id": "unweight_float",
+          "ticks": 600,
+          "end": {
+            "position": [
+              257.545715332031,
+              116.497428894043
+            ],
+            "angle": -0.000447422702563927,
+            "velocity": [
+              -0.0139063224196434,
+              0.595507621765137
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "69f7a2e647e2257a",
+            "state_hash": "7913773b5ed60bc8",
+            "tick": 600,
+            "water_cells": 59666,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        },
+        {
+          "id": "entry_and_powered_exit",
+          "ticks": 734,
+          "end": {
+            "position": [
+              443.592132568359,
+              77.7567367553711
+            ],
+            "angle": -1.12635970115662,
+            "velocity": [
+              294.010192871094,
+              -85.4275894165039
+            ]
+          },
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "387f86c84c57490a",
+            "state_hash": "6338567435cbf211",
+            "tick": 734,
+            "water_cells": 59620,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          }
+        }
+      ]
+    }
+  ],
+  "mixed_operation": {
+    "extent": [
+      512,
+      512
+    ],
+    "aircraft": [
+      "pxf_wisp",
+      "pxf_albatross",
+      "pxf_nimbus",
+      "pxf_icarus"
+    ],
+    "body_count": 5,
+    "physical_steps": 6000,
+    "native_steps": 6001,
+    "simulated_seconds": 100.0,
+    "wall_seconds": 104.823486,
+    "semantic_steps_per_wall_second": 57.2390809441312,
+    "timings": {
+      "rapier_step_ms": {
+        "maximum": 5.443,
+        "p50": 0.199,
+        "p95": 0.373,
+        "p99": 1.08,
+        "samples": 5991
+      },
+      "worker_step_ms": {
+        "maximum": 33.32,
+        "p50": 3.735,
+        "p95": 5.568,
+        "p99": 7.605,
+        "samples": 5991
+      }
+    },
+    "native_fresh_observation_profile": {
+      "scope": "Observed fresh native completions only; gaps are explicit. Latest worker/publication context can belong to a different turn. Quantiles are histogram bounds, not exact interpolated values. Tick modulo256 is descriptive and does not identify an epoch reset or establish causality.",
+      "accepted_native_samples": 4984,
+      "coverage_complete": false,
+      "mean_native_usec": 3040.55879153291,
+      "minimum_native_usec": 1709.653,
+      "maximum_native_usec": 39955.43,
+      "missing_native_ticks": 1014,
+      "native_tick_span": 5998,
+      "p50_native_usec_bounds": {
+        "lower_inclusive": false,
+        "lower_usec": 2500.0,
+        "rank": 2492,
+        "upper_inclusive": true,
+        "upper_usec": 2750.0
+      },
+      "p95_native_usec_bounds": {
+        "lower_inclusive": false,
+        "lower_usec": 4750.0,
+        "rank": 4735,
+        "upper_inclusive": true,
+        "upper_usec": 5000.0
+      },
+      "p99_native_usec_bounds": {
+        "lower_inclusive": false,
+        "lower_usec": 8000.0,
+        "rank": 4935,
+        "upper_inclusive": true,
+        "upper_usec": 8250.0
+      }
+    },
+    "godot_tracked_static_initial_bytes": 173540501,
+    "godot_tracked_static_final_bytes": 177505201,
+    "godot_tracked_static_sampled_peak_bytes": 177310085,
+    "memory_scope": "Godot allocator observations only, not process RSS. Sampled peak does not include the later final observation.",
+    "render_fps": null,
+    "render_fps_scope": "No display was present; headless frame counts are not render-performance evidence.",
+    "atmosphere_cpu_cost": null,
+    "atmosphere_cpu_scope": "This retained donor application fixture does not isolate atmosphere processing. Separate atmosphere probe and hosted continuous runner record those costs.",
+    "weather": "gusts",
+    "weather_elapsed": 99.9999999999956,
+    "weather_transport_enabled": false,
+    "identity_stable": true,
+    "missing_pose_observations": 0,
+    "faults": [],
+    "scope": "Actual Main, native cellular AEROLAB, seeded atmosphere, four authored aircraft, detached native material fragments, actual cargo and Rapier/PUBPRES.100simulated seconds; measured wall duration, not a long-wall soak or owner-PC performance claim. Static allocator is not process RSS."
+  },
+  "retained_failure": {
+    "suite": "test_aircraft_hydromechanics.gd",
+    "predicate": "real float loss changes actual immersion and attitude",
+    "original_required_attitude_delta_radians": 0.2,
+    "observed_attitude_delta_radians": 0.1659496501088145,
+    "disposition": "Original threshold retained without weakening. Actual Water support, finite native impulses, Water conservation and powered exit execute; Pelican damaged-float handling remains experimental."
+  },
+  "raw_evidence": {
+    "archive": "post976-local-repaired-evidence.tar.gz",
+    "sha256": "dc9680d983e10ba4ce05fb75ba56f1834f88b7f991a69ec82d6a4823f574e100",
+    "bytes": 102316,
+    "files": {
+      "identity.json": {
+        "sha256": "711662d553de71ba41cf5c898fa6c37a99e8cf5d5b623c98a74111e22278cebe",
+        "bytes": 957
+      },
+      "targeted.json": {
+        "sha256": "f47477e61e83b2b50ed0cffb3f88d020341f93dfebcc0a496fc71d4f1ee5ed97",
+        "bytes": 909
+      },
+      "application-repair.json": {
+        "sha256": "65e29129d5431c775c20b61e7e51e489b79218e2c85b98f0e5a19a6e57b66cda",
+        "bytes": 1582
+      },
+      "compact-application-receipt.json": {
+        "sha256": "19a564336f4e94d1ac14ca7d32bc25a00026e1a863c4ead3036c7671197ba809",
+        "bytes": 93374
+      },
+      "test_aircraft_integration.log": {
+        "sha256": "59640a660ca8d36f232c87e3bd7f0a131aa52247903912d6a17f9b43c50e75ea",
+        "bytes": 2575
+      },
+      "test_world_persistence.log": {
+        "sha256": "2408b856b32d36b3eba787a2d8126ee704b0e9095e1700ca8368694313344e62",
+        "bytes": 1344
+      },
+      "test_aircraft_hydromechanics-repaired.log": {
+        "sha256": "c036d3c249b952d27a07b3e1645dc3b5181ed9b04e24afd5bfa45abe079d8c02",
+        "bytes": 761380
+      },
+      "test_flight_workbench-repaired.log": {
+        "sha256": "d720188b259f37fef029383e72d3a0fb81ba3b769ed02e394be6b1d4102756a4",
+        "bytes": 69873
+      }
+    },
+    "custody": "Raw logs and receipts remain outside source Git and are intended for the separately published delivery evidence archive."
+  },
+  "limits": [
+    "These targeted passes do not convert the retained first full campaign of 19/29 passes into an unexecuted 29/29 current-source result.",
+    "Principal 8M binary file roundtrip and compact 512x512 actual running-World save/reopen are distinct witnesses.",
+    "No rendered screenshot, continuous gameplay video or Windows owner acceptance is claimed from this local run.",
+    "Aircraft-vs-rigid-actor collision and controlled takeoff/landing use separate independent specialist witnesses."
+  ]
+}

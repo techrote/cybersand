@@ -1,0 +1,217 @@
+name: PixelFlyers frozen Windows checkout recovery (Draft HOLD)
+on:
+  push:
+    branches: [renaissance/pixelflyers-post976-atmospheric-recovery-001]
+    paths:
+      - .github/workflows/pixelflyers-post976-windows-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  # Application and native bytes remain the independently audited request-3 candidate.
+  # The workflow revision is recorded separately in recovery-workflow.json.
+  PIXELFLYERS_APPLICATION_SHA: ae8e0fe99842be0162051645bd6e3809d9cc5853
+  CYBERSAND_SOURCE_REVISION: ae8e0fe99842be0162051645bd6e3809d9cc5853
+  PIXELFLYERS_SOURCE_COMMIT: ae8e0fe99842be0162051645bd6e3809d9cc5853
+concurrency:
+  group: pixelflyers-post976-windows-recovery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-evaluator-recovery:
+    runs-on: windows-2022
+    timeout-minutes: 80
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve source text and enable long Windows Git paths before checkout
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git source-text configuration failed' }
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw 'Git long-path configuration failed' }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.PIXELFLYERS_APPLICATION_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Record distinct application and recovery-workflow identities
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Actual = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $Actual -ne $env:PIXELFLYERS_APPLICATION_SHA) { throw 'Frozen application checkout differs' }
+          $Tree = (git rev-parse 'HEAD^{tree}').Trim()
+          if ($LASTEXITCODE -ne 0 -or $Tree -ne '6043923cec7a0a11595ce01b38688612365bf2dd') { throw 'Frozen application tree differs' }
+          New-Item -ItemType Directory -Force installed-evidence | Out-Null
+          @{ schema = 'pixelflyers-windows-checkout-recovery-v1'; application_source = $Actual; application_tree = $Tree; workflow_commit = '${{ github.sha }}'; workflow_run = '${{ github.run_id }}'; runtime_build_run = 49104838650; runtime_artifact = 16673710712; original_windows_job = 151058094075; original_disposition = 'Checkout filename-too-long failure before application execution' } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath installed-evidence/recovery-workflow.json -Encoding UTF8
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 16673710712
+          run-id: 49104838650
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/pixelflyers/windows
+      - name: Verify exact completed runtime against the frozen application source
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Binary = 'build/pixelflyers/windows/cybersand_native.windows.x86_64.dll'
+          if ((Get-FileHash -LiteralPath $Binary -Algorithm SHA256).Hash.ToLowerInvariant() -ne '301f179a6ac90282115ce3ef919bca4240b0a47a236e1a063b40e8a1553fb78f') { throw 'Verified runtime bytes differ' }
+          python tools/ci/native_candidate_identity.py build/pixelflyers/windows
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime candidate differs from frozen source' }
+          python tools/pixelflyers/native_manifest.py verify --platform windows --binary $Binary --manifest build/pixelflyers/windows/runtime-provenance.json
+          if ($LASTEXITCODE -ne 0) { throw 'Complete native or builder input custody differs' }
+      - name: Stage exact engine, Rapier, reciprocal CLI and signed VC runtime
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Fetch([string]$Url, [string]$File) {
+            curl.exe --fail --location --retry 3 --max-time 300 --output $File $Url
+            if ($LASTEXITCODE -ne 0) { throw ('Dependency download failed: ' + $Url) }
+          }
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained dependency materialization failed' }
+          Fetch 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip' (Join-Path $env:RUNNER_TEMP 'pixelflyers-godot.zip')
+          # The original Microsoft document URLs now return 404. Use the admitted
+          # capture decoder and unchanged license, DLL and Authenticode gates.
+          python -B tools/ci/test_retained_windows_licenses.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Retained license capture verification failed' }
+          $Dependencies = Join-Path $env:RUNNER_TEMP 'pixelflyers-dependencies'
+          & ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output $Dependencies
+          if (-not (Test-Path -LiteralPath (Join-Path $Dependencies 'vc/vc-runtime-provenance.json'))) { throw 'Signed runtime staging provenance absent' }
+          Copy-Item -LiteralPath (Join-Path $Dependencies 'LICENSE-RECOVERY.json') -Destination installed-evidence/retained-license-recovery.json
+          Copy-Item -LiteralPath (Join-Path $Dependencies 'vc/vc-runtime-provenance.json') -Destination installed-evidence/vc-runtime-provenance.json
+      - name: Package exact source and verify ordinary Windows extraction
+        id: package
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Zip = Join-Path $PWD ('delivery\CyberSand-PixelFlyers-' + '${{ env.PIXELFLYERS_APPLICATION_SHA }}'.Substring(0,12) + '-Windows.zip')
+          python tools/pixelflyers/package_windows.py --source-sha '${{ env.PIXELFLYERS_APPLICATION_SHA }}' --native build/pixelflyers/windows --godot-zip (Join-Path $env:RUNNER_TEMP 'pixelflyers-godot.zip') --notices (Join-Path $env:RUNNER_TEMP 'pixelflyers-dependencies/notices') --vc (Join-Path $env:RUNNER_TEMP 'pixelflyers-dependencies/vc') --output (Join-Path $env:RUNNER_TEMP 'pixelflyers-build') --archive $Zip
+          if ($LASTEXITCODE -ne 0) { throw 'Package failed' }
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          Expand-Archive -LiteralPath $Zip -DestinationPath $Installed
+          python tools/pixelflyers/package_windows.py --verify --output $Installed
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted package differs from manifest' }
+          & (Join-Path $Installed 'Launch-PixelFlyers.ps1') -CheckOnly
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged launcher/import failed' }
+      # Keep the verified immutable candidate available even if later gameplay gates fail.
+      # Its manifest and artifact name retain Draft/HOLD; qualification is separate.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: pixelflyers-post976-windows-candidate-${{ env.PIXELFLYERS_APPLICATION_SHA }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Test the actual extracted Windows application
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $Engine = Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe'
+          $Project = Join-Path $Installed 'godot'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ env.PIXELFLYERS_APPLICATION_SHA }}'
+          python tools/pixelflyers/run_qualification.py --godot $Engine --project $Project --output installed-evidence --include-host --include-post976-preservation --include-post976-aircraft
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted Windows qualification failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during tests' }
+      - name: Witness ordinary-key native-pad takeoff and controlled landing
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ env.PIXELFLYERS_APPLICATION_SHA }}'
+          python tools/pixelflyers/run_post976_takeoff_landing.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/takeoff-landing
+          if ($LASTEXITCODE -ne 0) { throw 'Actual ground departure and controlled arrival failed; adverse evidence retained' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during takeoff and landing' }
+      - name: Render the actual extracted Compatibility application and Flight Lab
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ env.PIXELFLYERS_APPLICATION_SHA }}'
+          python tools/pixelflyers/run_rendered.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/rendered
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Compatibility rendering qualification failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during rendered run' }
+      - name: Render cloud flight, fragment impacts and actual Water in the extracted application
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ env.PIXELFLYERS_APPLICATION_SHA }}'
+          python tools/pixelflyers/run_aerogenesis_gallery.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/aerogenesis-gallery
+          if ($LASTEXITCODE -ne 0) { throw 'Actual integrated atmosphere/destruction/Water gallery failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during integrated gallery' }
+      - name: Render six Renaissance expeditions in the extracted application
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ env.PIXELFLYERS_APPLICATION_SHA }}'
+          python tools/pixelflyers/run_renaissance_rendered.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/renaissance-gallery
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Renaissance gallery failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during Renaissance gallery' }
+      - name: Qualify focused live Flight Lab input and measured displays
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ env.PIXELFLYERS_APPLICATION_SHA }}'
+          python tools/pixelflyers/run_live_rendered.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/live-rendered
+          if ($LASTEXITCODE -ne 0) { throw 'Focused live Flight Lab qualification failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during live Lab run' }
+      - name: Record continuous ordinary-input flight and distinct performance counters
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ env.PIXELFLYERS_APPLICATION_SHA }}'
+          python tools/pixelflyers/run_post976_continuous.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/continuous
+          if ($LASTEXITCODE -ne 0) { throw 'Continuous flight witness failed; adverse evidence retained' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during continuous flight' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: pixelflyers-post976-windows-evaluator-${{ env.PIXELFLYERS_APPLICATION_SHA }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Collect packaged diagnostics with execution evidence
+        if: always()
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force installed-evidence | Out-Null
+          $Logs = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed/diagnostics'
+          if (Test-Path -LiteralPath $Logs) { Copy-Item -LiteralPath $Logs -Destination installed-evidence/packaged-diagnostics -Recurse -Force }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-post976-windows-evidence-${{ github.run_id }}
+          path: installed-evidence/
+          if-no-files-found: warn
+          retention-days: 30

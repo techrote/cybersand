@@ -1,0 +1,704 @@
+name: PixelFlyers post976 portable delivery audit (Draft HOLD)
+on:
+  push:
+    branches:
+      - renaissance/pixelflyers-post976-atmospheric-recovery-001
+    paths:
+      - .github/workflows/pixelflyers-post976-delivery-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pixelflyers-post976-delivery-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+      AUDIT_SOURCE: ae8e0fe99842be0162051645bd6e3809d9cc5853
+      AUDIT_TREE: 6043923cec7a0a11595ce01b38688612365bf2dd
+      PACKAGE_WORKFLOW_COMMIT: af2615ab6c06413e4301cb3f63ee406d27b72d00
+      PACKAGE_RUN: "49109616496"
+      PACKAGE_ARTIFACT: "16674462019"
+      PACKAGE_ARTIFACT_SIZE: "103219628"
+      PACKAGE_ARTIFACT_SHA256: 9c5e896ad98f195e01f4e08d3b476f707b5ecf661fbe83c509d90862233abcc4
+      AUDIT_OUT: build/pixelflyers-delivery-audit
+    steps:
+      - name: Checkout frozen application source without runtime downloads
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ae8e0fe99842be0162051645bd6e3809d9cc5853
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Independently audit exact artifact, portable archive and custody
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$AUDIT_OUT"
+          python -u - <<'PY' 2>&1 | tee "$AUDIT_OUT/audit.log"
+          import ast
+          import datetime
+          import hashlib
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+          import shutil
+          import stat
+          import struct
+          import subprocess
+          import sys
+          import tarfile
+          import tempfile
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import zipfile
+
+          SOURCE = os.environ["AUDIT_SOURCE"]
+          TREE = os.environ["AUDIT_TREE"]
+          PACKAGE_RUN = os.environ["PACKAGE_RUN"]
+          PACKAGE_WORKFLOW = os.environ["PACKAGE_WORKFLOW_COMMIT"]
+          ARTIFACT_ID = int(os.environ["PACKAGE_ARTIFACT"])
+          OUTER_SIZE = int(os.environ["PACKAGE_ARTIFACT_SIZE"])
+          OUTER_SHA = os.environ["PACKAGE_ARTIFACT_SHA256"]
+          OUT = Path(os.environ["AUDIT_OUT"])
+          WORK = Path(os.environ["RUNNER_TEMP"]) / "pixelflyers-delivery-audit"
+          WORK.mkdir(parents=True, exist_ok=True)
+          OUT.mkdir(parents=True, exist_ok=True)
+
+          MANIFEST = "PIXELFLYERS-MANIFEST.json"
+          NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+          NATIVE_PROVENANCE = "godot/addons/cybersand_native/runtime-provenance.json"
+          RETAINED_NATIVE = "godot/addons/cybersand_native/retained-runtime-provenance.reference.json"
+          RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+          RAPIER_PROVENANCE = "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+          GUIDE = "docs/operations/pixelflyers-post976-owner-guide.md"
+          NATIVE_SHA = "301f179a6ac90282115ce3ef919bca4240b0a47a236e1a063b40e8a1553fb78f"
+          RAPIER_SHA = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+          TOOLCHAIN_SHA = "3c22a835fbdefb2d7025ec34f7e7537e8a65521d042da43e05e7f2308d3cd6f2"
+          BUILD_LOG_SHA = "cb30c8e3c8db95df6d33a7e2cb2f04c7d35a3b183f14064cd1aa28125ebe162a"
+          CPP_COMMIT = "101ae38034304346a46ea9ea84ae156d3e860496"
+          LICENSES = {
+              "Microsoft-Visual-C-Runtime-LICENSE.docx": (
+                  39644,
+                  "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1"),
+              "Microsoft-Visual-Studio-2022-LICENSE.docx": (
+                  63513,
+                  "9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3"),
+          }
+          SCRIPTS = (
+              "Launch-PixelFlyers.ps1",
+              "Verify-Package.ps1",
+              "Collect-Diagnostics.ps1",
+          )
+          NATIVE_ROOTS = (
+              "native/include", "native/src", "godot/native_extension",
+              "native/experiments/terramechanics", "tools/objectshard_m5/native_debris",
+          )
+          NATIVE_SUFFIXES = {
+              ".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx",
+              ".inc", ".inl", ".tpp",
+          }
+          BUILDERS = (
+              "tools/build_native_extension_windows.sh",
+              "tools/build_pinned_godot_cpp.sh",
+              "third_party/native-toolchain.lock.json",
+          )
+
+          report = {
+              "schema": "pixelflyers-independent-portable-delivery-audit-v1",
+              "status": "incomplete",
+              "package_integrity_passed": False,
+              "physical_windows_acceptance": False,
+              "source_commit": SOURCE,
+              "source_tree": TREE,
+              "package_workflow_run": PACKAGE_RUN,
+              "package_workflow_commit": PACKAGE_WORKFLOW,
+              "audit_workflow_run": os.environ.get("GITHUB_RUN_ID"),
+              "audit_workflow_commit": os.environ.get("GITHUB_SHA"),
+              "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "python": sys.version,
+              "checks": [],
+              "limitations": [
+                  "Read-only artifact, source and custody audit; no application execution.",
+                  "Package integrity does not imply gameplay or owner physical acceptance.",
+                  "VC Authenticode is checked against the hosted staging receipt and exact DLL bytes; Ubuntu does not repeat Windows certificate verification.",
+                  "The fresh godot-cpp library is not claimed byte-identical to the retained historical M11 archive.",
+              ],
+          }
+
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+
+          def sha_file(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+
+          def save(name, value):
+              (OUT / name).write_text(
+                  json.dumps(value, indent=2, sort_keys=True) + "\n",
+                  encoding="utf-8")
+
+          def check(label, condition, detail=None):
+              row = {"check": label, "status": "pass" if condition else "adverse"}
+              if detail is not None:
+                  row["detail"] = detail
+              report["checks"].append(row)
+              print(json.dumps(row, sort_keys=True), flush=True)
+              if not condition:
+                  raise AssertionError(label)
+
+          def unique_object(pairs):
+              result = {}
+              for key, value in pairs:
+                  if key in result:
+                      raise ValueError("Duplicate JSON key: " + str(key))
+                  result[key] = value
+              return result
+
+          def parse_json(data):
+              return json.loads(
+                  data.decode("utf-8-sig"),
+                  object_pairs_hook=unique_object)
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], timeout=90)
+
+          def blob(name):
+              return git("show", SOURCE + ":" + name)
+
+          def literal_assignment(tree, name):
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Assign):
+                      if any(isinstance(target, ast.Name) and target.id == name
+                             for target in node.targets):
+                          return ast.literal_eval(node.value)
+                  if isinstance(node, ast.AnnAssign):
+                      if isinstance(node.target, ast.Name) and node.target.id == name:
+                          return ast.literal_eval(node.value)
+              raise ValueError("Frozen source assignment absent: " + name)
+
+          def safe_name(name, directory=False):
+              value = name[:-1] if directory and name.endswith("/") else name
+              path = PurePosixPath(value)
+              if (not value or path.is_absolute() or str(path) != value
+                      or any(part in ("", ".", "..") for part in path.parts)):
+                  raise ValueError("Unsafe archive path: " + repr(name))
+              for part in path.parts:
+                  if (re.search(r'[<>:"|?*\\\x00-\x1f]', part)
+                          or part.endswith((".", " "))
+                          or re.fullmatch(
+                              r"(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?",
+                              part)):
+                      raise ValueError("Windows-incompatible archive path: " + repr(name))
+              return value
+
+          def inventory(archive, label):
+              infos = archive.infolist()
+              check(label + " bounded entry count", len(infos) < 100000, len(infos))
+              expanded = sum(item.file_size for item in infos)
+              check(label + " bounded expanded size", expanded <= 2 * 1024**3, expanded)
+              files, seen = {}, set()
+              for item in infos:
+                  name = safe_name(item.filename, item.is_dir())
+                  folded = name.casefold()
+                  if folded in seen:
+                      raise ValueError(label + " duplicate or case-colliding path: " + name)
+                  seen.add(folded)
+                  mode = item.external_attr >> 16
+                  if stat.S_ISLNK(mode) or stat.S_IFMT(mode) not in (
+                          0, stat.S_IFREG, stat.S_IFDIR):
+                      raise ValueError(label + " nonregular entry: " + name)
+                  if item.flag_bits & 1:
+                      raise ValueError(label + " encrypted entry: " + name)
+                  if item.is_dir():
+                      continue
+                  digest = hashlib.sha256()
+                  size = 0
+                  prefix = b""
+                  prefix_limit = 65536 if name.endswith((".exe", ".dll")) else 128
+                  with archive.open(item) as stream:
+                      while chunk := stream.read(1024 * 1024):
+                          digest.update(chunk)
+                          size += len(chunk)
+                          if len(prefix) < prefix_limit:
+                              prefix += chunk[:prefix_limit - len(prefix)]
+                  if size != item.file_size:
+                      raise ValueError(label + " member length mismatch: " + name)
+                  files[name] = {
+                      "size": size, "sha256": digest.hexdigest(), "prefix": prefix}
+              folded_files = {name.casefold() for name in files}
+              for name in files:
+                  for parent in PurePosixPath(name).parents:
+                      if str(parent) != "." and str(parent).casefold() in folded_files:
+                          raise ValueError(label + " file/directory collision: " + name)
+              check(label + " every CRC and path passed", True, {
+                  "files": len(files), "entries": len(infos), "expanded_bytes": expanded})
+              return files
+
+          def pe_header(data, want_dll):
+              if len(data) < 64 or data[:2] != b"MZ":
+                  raise ValueError("Expected Windows PE image")
+              offset = struct.unpack_from("<I", data, 0x3c)[0]
+              if offset + 26 > len(data) or data[offset:offset + 4] != b"PE\0\0":
+                  raise ValueError("Invalid PE header")
+              machine, sections, timestamp, _, _, optional_size, flags = struct.unpack_from(
+                  "<HHIIIHH", data, offset + 4)
+              magic = struct.unpack_from("<H", data, offset + 24)[0]
+              if machine != 0x8664 or magic != 0x20b or bool(flags & 0x2000) != want_dll:
+                  raise ValueError("Unexpected PE architecture or DLL characteristic")
+              return {
+                  "machine": "AMD64", "format": "PE32+",
+                  "dll": want_dll, "sections": sections, "timestamp": timestamp,
+                  "optional_header_size": optional_size,
+              }
+
+          def download_artifact():
+              api = (
+                  "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"]
+                  + "/actions/artifacts/" + str(ARTIFACT_ID))
+              headers = {
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "User-Agent": "cybersand-pixelflyers-delivery-audit",
+              }
+              with urllib.request.urlopen(
+                      urllib.request.Request(api, headers=headers), timeout=60) as response:
+                  metadata = parse_json(response.read())
+              save("artifact-api.json", metadata)
+              check("artifact API exact identity",
+                    metadata.get("id") == ARTIFACT_ID
+                    and metadata.get("size_in_bytes") == OUTER_SIZE
+                    and metadata.get("digest") == "sha256:" + OUTER_SHA
+                    and metadata.get("expired") is False
+                    and str(metadata.get("workflow_run", {}).get("id")) == PACKAGE_RUN
+                    and metadata.get("workflow_run", {}).get("head_sha") == PACKAGE_WORKFLOW)
+
+              class NoRedirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self, request, fp, code, message, response_headers, new_url):
+                      return None
+
+              opener = urllib.request.build_opener(NoRedirect)
+              path = WORK / "artifact.zip"
+              request = urllib.request.Request(api + "/zip", headers=headers)
+              try:
+                  response = opener.open(request, timeout=60)
+              except urllib.error.HTTPError as error:
+                  if error.code not in (301, 302, 303, 307, 308):
+                      raise
+                  location = error.headers.get("Location")
+                  if not location or urllib.parse.urlsplit(location).scheme != "https":
+                      raise ValueError("Missing secure artifact redirect")
+                  response = urllib.request.urlopen(
+                      urllib.request.Request(location, headers={
+                          "User-Agent": "cybersand-pixelflyers-delivery-audit"}),
+                      timeout=120)
+              count = 0
+              with response, path.open("wb") as target:
+                  while chunk := response.read(1024 * 1024):
+                      count += len(chunk)
+                      if count > OUTER_SIZE:
+                          raise ValueError("Artifact exceeds the exact API size")
+                      target.write(chunk)
+              digest = sha_file(path)
+              report["outer_archive"] = {
+                  "artifact_id": ARTIFACT_ID, "size": count, "sha256": digest}
+              check("downloaded outer artifact size and SHA256",
+                    count == OUTER_SIZE and digest == OUTER_SHA)
+              return path
+
+          def expected_project(roots, fresh_hash):
+              expected, recipes = {}, {}
+              command = [
+                  "git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+                  "archive", SOURCE, "--", *roots,
+              ]
+              with tempfile.TemporaryFile() as errors:
+                  process = subprocess.Popen(
+                      command, stdout=subprocess.PIPE, stderr=errors,
+                      env=dict(os.environ, GIT_LFS_SKIP_SMUDGE="1"))
+                  try:
+                      with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
+                          for entry in archive:
+                              name = entry.name
+                              if not entry.isfile() or name.startswith("godot/.godot/"):
+                                  continue
+                              if name.startswith("godot/") and name.endswith(".import"):
+                                  continue
+                              if name in {
+                                  "godot/tools/gentek_reciprocal",
+                                  "godot/tools/swarm004-runtime.linux.json",
+                              }:
+                                  continue
+                              if "/bin/" in name and name not in (NATIVE, RAPIER):
+                                  continue
+                              safe_name(name)
+                              with archive.extractfile(entry) as stream:
+                                  data = stream.read()
+                              if name == NATIVE:
+                                  expected[name] = NATIVE_SHA
+                              else:
+                                  pointer = re.fullmatch(
+                                      rb"version https://git-lfs.github.com/spec/v1\n"
+                                      rb"oid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n",
+                                      data)
+                                  target = RETAINED_NATIVE if name == NATIVE_PROVENANCE else name
+                                  expected[target] = pointer[1].decode() if pointer else sha(data)
+                              if (name.startswith("examples/worldgen/")
+                                      and name.endswith(".json")
+                                      and len(PurePosixPath(name).parts) == 3):
+                                  recipes[PurePosixPath(name).name] = sha(data)
+                  finally:
+                      if process.stdout:
+                          process.stdout.close()
+                  code = process.wait(timeout=90)
+                  errors.seek(0)
+                  check("frozen Git export completed", code == 0,
+                        errors.read().decode(errors="replace")[:2000])
+              for name, digest in recipes.items():
+                  expected["godot/authoring/worldgen/" + name] = digest
+              expected[NATIVE_PROVENANCE] = fresh_hash
+              for name in SCRIPTS:
+                  expected[name] = expected["tools/pixelflyers/" + name]
+              expected["READ-ME.md"] = expected[GUIDE]
+              return expected
+
+          def audit_package(inner, files, all_paths):
+              manifest = parse_json(inner.read(MANIFEST))
+              save("package-manifest.json", manifest)
+              check("portable manifest frozen source and schema",
+                    manifest.get("schema") == "pixelflyers-windows-evaluator-v1"
+                    and manifest.get("source_commit") == SOURCE
+                    and manifest.get("source_tree") == TREE)
+              check("Draft HOLD and no owner acceptance",
+                    manifest.get("disposition") ==
+                    "Draft/HOLD pending owner physical Windows evaluation"
+                    and manifest.get("physical_windows_acceptance") is False)
+              ledger = manifest.get("files_sha256")
+              check("manifest file ledger exists", isinstance(ledger, dict))
+              for name, digest in ledger.items():
+                  safe_name(name)
+                  if re.fullmatch(r"[0-9a-f]{64}", str(digest)) is None:
+                      raise ValueError("Invalid manifest digest: " + name)
+              missing = sorted(set(ledger) - set(files))
+              extra = sorted(set(files) - set(ledger) - {MANIFEST})
+              check("no extra or missing manifest members", not missing and not extra,
+                    {"missing": missing, "extra": extra})
+              mismatches = [
+                  name for name, digest in ledger.items()
+                  if files[name]["sha256"] != digest]
+              check("every declared member hash matches", not mismatches, mismatches)
+              pointers = [
+                  name for name, value in files.items()
+                  if value["prefix"].startswith(b"version https://git-lfs.github.com/spec/v1")]
+              check("no unresolved LFS payloads", not pointers, pointers)
+
+              fresh = parse_json(inner.read(NATIVE_PROVENANCE))
+              candidate = parse_json(inner.read("NATIVE-CANDIDATE.json"))
+              save("fresh-native-provenance.json", fresh)
+              save("native-candidate.json", candidate)
+              check("candidate and package native records agree", candidate == manifest["native"])
+              check("native exact source, DLL and size",
+                    fresh.get("source_commit") == SOURCE
+                    and fresh.get("source_tree") == TREE
+                    and fresh.get("sha256") == NATIVE_SHA
+                    and fresh.get("size") == 10254336
+                    and candidate.get("source_commit") == SOURCE
+                    and candidate.get("source_tree") == TREE
+                    and candidate.get("sha256") == NATIVE_SHA
+                    and candidate.get("size") == 10254336)
+              check("fresh native qualification boundary",
+                    fresh.get("kind") == "source-built-pixelflyers-draft-runtime"
+                    and fresh.get("status") == "source-built-development-candidate"
+                    and fresh.get("qualification", {}).get("claimed_by_this_manifest") is False
+                    and fresh.get("build_commit") == SOURCE
+                    and fresh.get("workflow_observation", {}).get("GITHUB_RUN_ID") == "49104838650"
+                    and fresh.get("workflow_observation", {}).get("GITHUB_SHA") == SOURCE)
+              check("audited native toolchain and build-log custody",
+                    fresh.get("godot_cpp_commit") == CPP_COMMIT
+                    and fresh.get("godot_version") == "4.7.stable.official.5b4e0cb0f"
+                    and fresh.get("toolchain_record_sha256") == TOOLCHAIN_SHA
+                    and sha(fresh.get("toolchain", "").encode()) == TOOLCHAIN_SHA
+                    and fresh.get("build_log_sha256") == BUILD_LOG_SHA)
+
+              native_names = [
+                  name for name in all_paths
+                  if any(name.startswith(prefix + "/") for prefix in NATIVE_ROOTS)
+                  and Path(name).suffix in NATIVE_SUFFIXES]
+              native_hashes = {
+                  name: sha(blob(name).replace(b"\r\n", b"\n"))
+                  for name in native_names}
+              builders = {
+                  name: sha(blob(name).replace(b"\r\n", b"\n"))
+                  for name in BUILDERS}
+              check("complete 230 native input identities",
+                    len(native_hashes) == 230
+                    and native_hashes == fresh.get("source_inputs")
+                    == fresh.get("build_inputs") == candidate.get("source_inputs"))
+              check("complete three builder input identities",
+                    len(builders) == 3 and builders == fresh.get("builder_inputs"))
+              capture = fresh.get("build_capture", {})
+              check("pre-build capture exact frozen inputs",
+                    capture.get("source_commit") == SOURCE
+                    and capture.get("source_tree") == TREE
+                    and capture.get("source_inputs") == native_hashes
+                    and capture.get("builder_inputs") == builders
+                    and capture.get("platform") == "windows")
+              save("verified-native-inputs.json", {
+                  "source_commit": SOURCE, "source_tree": TREE,
+                  "source_inputs": native_hashes, "builder_inputs": builders})
+
+              packager_source = blob("tools/pixelflyers/package_windows.py")
+              check("frozen packaging recipe identity",
+                    sha(packager_source) ==
+                    "d424fc722a9c7a7cc23facc698a14084c1c62a3ffd09e34419406ca5afda202d")
+              packager = ast.parse(packager_source.decode())
+              roots = literal_assignment(packager, "roots")
+              expeditions = literal_assignment(packager, "expeditions")
+              notices = literal_assignment(packager, "NOTICE_HASHES")
+              expected = expected_project(roots, files[NATIVE_PROVENANCE]["sha256"])
+
+              engine_lock = parse_json(blob("third_party/workbench-godot.lock.json"))
+              official = engine_lock["official_reference"]
+              pe_pins = {
+                  official["gui"]: official["gui_sha256"],
+                  official["console"]: official["console_sha256"],
+                  NATIVE: NATIVE_SHA,
+                  RAPIER: RAPIER_SHA,
+              }
+              check("official Godot binary pins",
+                    official["version"] == "4.7.stable.official.5b4e0cb0f"
+                    and official["gui_sha256"] ==
+                    "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+                    and official["console_sha256"] ==
+                    "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c")
+              version_sources = [
+                  name for name in all_paths
+                  if name.endswith("/run_windows_godot_regressions.py")]
+              check("one frozen Godot version source", len(version_sources) == 1)
+              declared_version = literal_assignment(
+                  ast.parse(blob(version_sources[0]).decode()), "GODOT_VERSION")
+              check("manifest Godot version equals frozen package source",
+                    manifest.get("godot_version") == declared_version)
+              expected.update(pe_pins)
+              expected.update({
+                  "GODOT-" + name: digest for name, digest in notices.items()})
+              expected.update({
+                  name: digest for name, (_, digest) in LICENSES.items()})
+
+              source_missing = sorted(set(expected) - set(files))
+              source_mismatch = [
+                  name for name, digest in expected.items()
+                  if name in files and files[name]["sha256"] != digest]
+              check("all committed project and fixed dependency bytes",
+                    not source_missing and not source_mismatch, {
+                        "compared_files": len(expected),
+                        "missing": source_missing,
+                        "mismatches": source_mismatch,
+                    })
+              save("verified-package-source-map.json", expected)
+
+              commands = {}
+              for name, script in (
+                      ("Start PixelFlyers.cmd", SCRIPTS[0]),
+                      ("Verify Package.cmd", SCRIPTS[1]),
+                      ("Collect Diagnostics.cmd", SCRIPTS[2])):
+                  commands[name] = (
+                      '@echo off\npowershell.exe -NoLogo -NoProfile '
+                      '-ExecutionPolicy Bypass -File "%~dp0' + script
+                      + '"\nif errorlevel 1 pause\n')
+              for label, environment, aircraft in expeditions:
+                  commands["Start " + label + ".cmd"] = (
+                      '@echo off\npowershell.exe -NoLogo -NoProfile '
+                      '-ExecutionPolicy Bypass -File "%~dp0Launch-PixelFlyers.ps1" '
+                      '-Environment ' + environment + ' -Aircraft ' + aircraft
+                      + '\nif errorlevel 1 pause\n')
+              bad_commands = [
+                  name for name, value in commands.items()
+                  if inner.read(name).decode("ascii").replace("\r", "") != value]
+              check("all generated command launchers match frozen recipe",
+                    len(commands) == 16 and not bad_commands, bad_commands)
+              dynamic = {
+                  MANIFEST, "NATIVE-CANDIDATE.json",
+                  "vc-runtime-provenance.json", "vcruntime140.dll",
+              }
+              unexpected = sorted(set(files) - set(expected) - set(commands) - dynamic)
+              check("no members outside exact packaging recipe",
+                    not unexpected, unexpected)
+
+              pe_records = {}
+              for name, digest in pe_pins.items():
+                  check("pinned executable bytes: " + name,
+                        files[name]["sha256"] == digest)
+                  pe_records[name] = pe_header(
+                      files[name]["prefix"], name.endswith(".dll"))
+              pe_records["vcruntime140.dll"] = pe_header(
+                  files["vcruntime140.dll"]["prefix"], True)
+              report["pe_headers"] = pe_records
+              check("native and Rapier exact sizes",
+                    files[NATIVE]["size"] == 10254336
+                    and files[RAPIER]["size"] == 9985536)
+              rapier = parse_json(inner.read(RAPIER_PROVENANCE))
+              check("retained Rapier identity and provenance",
+                    manifest.get("rapier_sha256") == RAPIER_SHA
+                    and rapier.get("sha256") == RAPIER_SHA
+                    and rapier.get("size") == 9985536
+                    and rapier == parse_json(blob(RAPIER_PROVENANCE)))
+
+              for name, (size, digest) in LICENSES.items():
+                  check("exact retained license bytes: " + name,
+                        files[name]["size"] == size and files[name]["sha256"] == digest)
+              vc = parse_json(inner.read("vc-runtime-provenance.json"))
+              save("vc-runtime-provenance.json", vc)
+              runtime = vc.get("runtime", {})
+              installation = vc.get("visual_studio", {})
+              signature = vc.get("authenticode", {})
+              runner = vc.get("runner", {})
+              actual_vc = files["vcruntime140.dll"]
+              check("VC provenance binds actual DLL and licenses",
+                    vc.get("kind") == "app-local-microsoft-visual-c-runtime"
+                    and vc.get("architecture") == "x86_64"
+                    and runtime.get("file") == "vcruntime140.dll"
+                    and runtime.get("size") == actual_vc["size"]
+                    and runtime.get("sha256") == actual_vc["sha256"]
+                    and vc.get("files_sha256") == {
+                        "vcruntime140.dll": actual_vc["sha256"],
+                        **{name: digest for name, (_, digest) in LICENSES.items()},
+                    })
+              check("licensed release VS2022 provenance",
+                    installation.get("product_id") in {
+                        "Microsoft.VisualStudio.Product.Enterprise",
+                        "Microsoft.VisualStudio.Product.Professional",
+                    }
+                    and str(installation.get("installation_version", "")).split(".")[0] == "17"
+                    and installation.get("is_prerelease") is False
+                    and re.fullmatch(
+                        r"VC/Redist/MSVC/\d+\.\d+\.\d+(?:\.\d+)?/x64/Microsoft\.VC143\.CRT/vcruntime140\.dll",
+                        runtime.get("source_relative_redist_path", "")) is not None)
+              check("hosted Microsoft Authenticode success recorded",
+                    signature.get("status") == "Valid"
+                    and re.search(
+                        r'(?:^|,\s*)O="?Microsoft Corporation"?(?:,|$)',
+                        signature.get("signer_subject", "")) is not None)
+              check("VC custody belongs to expected recovery run",
+                    str(runner.get("workflow_run")) == PACKAGE_RUN
+                    and runner.get("source_commit") == PACKAGE_WORKFLOW
+                    and runner.get("runner_os") == "Windows")
+
+              check("owner guide is the exact frozen source copy",
+                    files["READ-ME.md"]["sha256"] == files[GUIDE]["sha256"]
+                    and files[GUIDE]["size"] > 1000)
+              check("owner PowerShell tools are exact archived source copies",
+                    all(files[name]["sha256"] ==
+                        files["tools/pixelflyers/" + name]["sha256"]
+                        for name in SCRIPTS))
+              report["package"] = {
+                  "manifest_sha256": files[MANIFEST]["sha256"],
+                  "declared_files": len(ledger),
+                  "observed_files": len(files),
+                  "source_compared_files": len(expected),
+                  "native_sha256": files[NATIVE]["sha256"],
+                  "rapier_sha256": files[RAPIER]["sha256"],
+                  "godot_version": official["version"],
+                  "vc_runtime_sha256": actual_vc["sha256"],
+                  "vc_runtime_version": runtime.get("file_version"),
+                  "disposition": manifest["disposition"],
+              }
+
+          exit_code = 1
+          try:
+              check("checkout is exact frozen application",
+                    git("rev-parse", "HEAD").decode().strip() == SOURCE
+                    and git("rev-parse", "HEAD^{tree}").decode().strip() == TREE)
+              all_paths = git(
+                  "ls-tree", "-r", "--name-only", SOURCE).decode().splitlines()
+              outer_path = download_artifact()
+              with zipfile.ZipFile(outer_path) as outer:
+                  outer_files = inventory(outer, "outer artifact ZIP")
+                  basename = "CyberSand-PixelFlyers-" + SOURCE[:12] + "-Windows.zip"
+                  candidates = [
+                      name for name in outer_files
+                      if PurePosixPath(name).name == basename]
+                  check("one expected portable archive", len(candidates) == 1, candidates)
+                  member = candidates[0]
+                  sidecar_name = str(PurePosixPath(member).with_suffix(".sha256.json"))
+                  check("outer artifact exact file set",
+                        set(outer_files) == {member, sidecar_name},
+                        sorted(outer_files))
+                  sidecar = parse_json(outer.read(sidecar_name))
+                  save("portable-archive-sidecar.json", sidecar)
+                  check("inner archive sidecar exact source, size and digest",
+                        sidecar.get("source_commit") == SOURCE
+                        and sidecar.get("archive") == basename
+                        and sidecar.get("size") == outer_files[member]["size"]
+                        and sidecar.get("sha256") == outer_files[member]["sha256"])
+                  report["inner_archive"] = {
+                      "member": member,
+                      "size": outer_files[member]["size"],
+                      "sha256": outer_files[member]["sha256"],
+                  }
+                  inner_path = WORK / "portable.zip"
+                  with outer.open(member) as stream, inner_path.open("wb") as target:
+                      shutil.copyfileobj(stream, target, length=1024 * 1024)
+              with zipfile.ZipFile(inner_path) as inner:
+                  files = inventory(inner, "portable ZIP")
+                  save("complete-member-ledger.json", {
+                      name: {"size": value["size"], "sha256": value["sha256"]}
+                      for name, value in files.items()})
+                  audit_package(inner, files, all_paths)
+              report["status"] = "integrity_pass"
+              report["package_integrity_passed"] = True
+              exit_code = 0
+          except Exception as error:
+              report["status"] = "adverse_or_incomplete"
+              report["exception"] = type(error).__name__ + ": " + str(error)
+              if not any(row["status"] == "adverse" for row in report["checks"]):
+                  report["checks"].append({
+                      "check": "audit completed",
+                      "status": "adverse",
+                      "detail": report["exception"],
+                  })
+              print("AUDIT_EXCEPTION " + report["exception"], flush=True)
+          finally:
+              report["adverse_register"] = [
+                  row for row in report["checks"] if row["status"] == "adverse"]
+              report["passed_check_count"] = sum(
+                  row["status"] == "pass" for row in report["checks"])
+              save("audit.json", report)
+              summary = {
+                  "status": report["status"],
+                  "package_integrity_passed": report["package_integrity_passed"],
+                  "physical_windows_acceptance": False,
+                  "passed_checks": report["passed_check_count"],
+                  "adverse": report["adverse_register"],
+                  "outer_archive": report.get("outer_archive"),
+                  "inner_archive": report.get("inner_archive"),
+                  "source_commit": SOURCE,
+                  "source_tree": TREE,
+                  "audit_sha256": sha_file(OUT / "audit.json"),
+              }
+              save("summary.json", summary)
+              print("PIXELFLYERS_DELIVERY_AUDIT_RESULT " +
+                    json.dumps(summary, sort_keys=True), flush=True)
+          raise SystemExit(exit_code)
+          PY
+      - name: Upload complete independent audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixelflyers-post976-delivery-audit-16674462019-${{ github.run_id }}
+          path: build/pixelflyers-delivery-audit/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
