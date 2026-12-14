@@ -10,6 +10,12 @@ related-documents: [../systems/strata-environments.md, ../systems/strata-workben
 
 # Strata Worldgen Renaissance 004 — experimental candidate
 
+The separately reviewable [post-976 native hierarchy increment](post976-strata-native-hierarchy-001.md)
+recovers the optional six-family `strata_district` sampler on admitted main,
+preserving the ordinary seventeen environments and GEN007 module-pair default.
+Its source and resulting-source qualification are distinct from the historical
+004 executions below.
+
 Disposition: **Draft / HOLD**. Base: `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`. Accepted #785 and GEN-007 are the foundation, not evidence of qualification of this successor.
 
 ## Cumulative Workbench controls — 6 December 2026

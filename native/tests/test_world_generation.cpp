@@ -1,4 +1,5 @@
 #include "cybersand/world_generation.hpp"
+#include "cybersand/strata_district_plan.hpp"
 
 #include <algorithm>
 #include <array>
@@ -1936,6 +1937,81 @@ void refined_architectural_details() {
     }
 }
 
+void strata_district_sampler_contract() {
+    namespace sd = cybersand::generation::strata_district;
+    constexpr std::array<Material,6> roles{Material::Empty,Material::ReinforcedConcrete,
+        Material::SteelGrating,Material::NeonAmber,Material::FrostedGlass,Material::SteelPlate};
+    std::set<std::uint64_t> fingerprints;
+    for (unsigned family=0; family<6; ++family) {
+        Recipe recipe;
+        recipe.schema=kArchitecturalSchemaVersion;
+        recipe.candidate=Candidate::Strata;
+        recipe.parameters.surface_y=-100;
+        recipe.chunk_size=64;
+        recipe.seed=42001;
+        recipe.architecture.automatic_tunnels=false;
+        auto module=instance("strata-hierarchy","strata_district",{-128,64,512,512});
+        module.version=1;
+        module.parameters={{"family",static_cast<double>(family)},{"bay_width",64},{"floor_height",64},
+            {"wall",3},{"density",2},{"variation",1}};
+        recipe.modules.push_back(module);
+        const auto generator=Generator::compile(recipe);
+        const sd::Plan expected({512,512,64,64,3,2,static_cast<sd::Family>(family),42001,true});
+        bool matched=true;
+        for(int y=0;y<512;++y) for(int x=0;x<512;++x)
+            matched=matched && generator->sample(-128+x,64+y)==roles[static_cast<std::size_t>(expected.sample(x,y))];
+        require(matched,"registered strata district maps every role to exact native material");
+        // Whole native region stays equal across chunk visitation order, fresh
+        // preparation and caller mutation after immutable compilation.
+        std::vector<ChunkResult> forward;
+        for (int cy=1;cy<9;++cy) for (int cx=-2;cx<6;++cx)
+            forward.push_back(generator->generate({cx,cy}));
+        auto changed_recipe=recipe;
+        const auto caller_owned=Generator::compile(changed_recipe);
+        changed_recipe.modules[0].parameters["family"]=(family+1)%6;
+        const auto repeat=Generator::compile(recipe);
+        for (std::size_t k=forward.size();k-- >0;)
+            same_cells(repeat->generate(forward[k].chunk),forward[k],
+                       "prepared hierarchy exact with reversed chunk traversal");
+        require(generator->recipe().modules[0].parameters.at("family")==family,
+                "compiled hierarchy owns immutable parameter and lot inputs");
+        const auto one=generator->generate({-2,1});
+        same_cells(caller_owned->generate({-2,1}),one,
+                   "caller parameter mutation cannot alter a prepared district");
+        auto incremental=generator->begin({-2,1});
+        while(incremental->state()==ResultState::Pending) (void)incremental->advance(137);
+        same_cells(incremental->result(),one,"district native chunk slicing invariant");
+        require(fingerprints.insert(one.content_hash).second,"six distinct registered family chunks");
+        auto invalid=recipe;invalid.modules[0].parameters["density"]=4;
+        rejects([&]{(void)Generator::compile(invalid);},"district rejects unbounded density");
+        invalid=recipe;invalid.modules[0].bounds.width=513;
+        rejects([&]{(void)Generator::compile(invalid);},"district rejects partial bay bounds");
+        invalid=recipe;invalid.modules[0].parameters["wall_material"]=3;
+        rejects([&]{(void)Generator::compile(invalid);},"district rejects nonstatic structural material");
+        for (const auto& key : {"family","bay_width","floor_height","wall","density","variation"}) {
+            invalid=recipe;invalid.modules[0].parameters[key]+=0.25;
+            rejects([&]{(void)Generator::compile(invalid);},
+                    std::string("district rejects fractional discrete control: ")+key);
+        }
+        invalid=recipe;invalid.modules[0].parameters["family"]=6;
+        rejects([&]{(void)Generator::compile(invalid);},"district rejects unknown family");
+        invalid=recipe;invalid.modules[0].version=2;
+        rejects([&]{(void)Generator::compile(invalid);},"district rejects unavailable version");
+        invalid=recipe;invalid.modules[0].bounds.height=513;
+        rejects([&]{(void)Generator::compile(invalid);},"district refuses partial floor lattice");
+        invalid=recipe;invalid.modules[0].parameters["floor_height"]=128;
+        const auto tall=Generator::compile(invalid);
+        const sd::Plan tall_expected({512,512,64,128,3,2,static_cast<sd::Family>(family),42001,true});
+        bool tall_matched=true;
+        for(int y=0;y<512;++y) for(int x=0;x<512;++x)
+            tall_matched=tall_matched && tall->sample(-128+x,64+y)==roles[static_cast<std::size_t>(tall_expected.sample(x,y))];
+        require(tall_matched,"independent whole-floor and bay dimensions preserve exact role mapping");
+        invalid=recipe;invalid.schema=kHierarchySchemaVersion;
+        rejects([&]{(void)Generator::compile(invalid);},"district is opt-in schema four only");
+    }
+}
+
+
 } // namespace
 
 int main() {
@@ -1966,6 +2042,7 @@ int main() {
         cathedral_megaframe_contracts();
         viaduct_parent_material_identity();
         refined_architectural_details();
+        strata_district_sampler_contract();
         std::cout << "PASS procedural generation: candidate/order/partition determinism, signed seams, "
                      "theme hierarchy/exclusions, broad/fine/hard controls, bounded modules, "
                      "incremental ownership/cancel/stale identity, invalid input and capacity controls; "

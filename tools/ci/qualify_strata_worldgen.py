@@ -43,9 +43,14 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--scenes", nargs="+", choices=SCENES + NATIVE_SCENES, required=True)
     parser.add_argument("--native-expansion", action="store_true")
+    parser.add_argument("--native-hierarchy", action="store_true",
+                        help="Exercise the optional source-built strata_district v1 sampler")
     parser.add_argument("--native-candidate", type=Path,
                         help="Explicit same-source pinned native candidate directory; original donor route remains unchanged")
     args = parser.parse_args()
+    hierarchy = args.native_hierarchy or os.environ.get("STRATA_NATIVE_HIERARCHY") == "1"
+    require(not hierarchy or args.native_expansion,
+            "Native hierarchy requires the complete six-family native expansion")
     require(len(set(args.scenes)) == len(args.scenes), "Duplicate scene")
     expected = NATIVE_SCENES if args.native_expansion else SCENES
     require(set(args.scenes) == set(expected), "Campaign must preserve its complete registered scene population")
@@ -57,6 +62,7 @@ def main():
     command = [str(args.godot.resolve()), "--audio-driver", "Dummy", "--rendering-method",
                "gl_compatibility", "--rendering-driver", "opengl3", "--path", str(ROOT / "godot")]
     report = {"schema": "strata-worldgen-campaign-v1", "source_commit": source,
+              "native_hierarchy": hierarchy,
               "source_tree": tree, "godot_sha256": sha(args.godot.resolve()),
               "scenes": {}, "processes": [], "errors": []}
     custody = None
@@ -65,6 +71,7 @@ def main():
         (output / "campaign.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     def run(label, flags, env):
+        env = dict(env, STRATA_NATIVE_HIERARCHY="1" if hierarchy else "0")
         if custody is not None:
             custody.checkpoint("before:" + label)
         result = metrics.execute(command + flags, output / label, env, 600)
