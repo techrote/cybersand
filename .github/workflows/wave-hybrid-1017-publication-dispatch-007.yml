@@ -18,7 +18,7 @@ jobs:
     env:
       EXPECTED_SOURCE: edc47a0879ee7a0e10ad7aafae3c8efa184b4d1d
       TARGET_BRANCH: claude/cybersand-water-physics-237c7c
-      SELECTED_RUN: '49188544281'
+      SELECTED_RUN: '49188737194'
       GIT_LFS_SKIP_SMUDGE: '1'
       PYTHONUTF8: '1'
       GH_TOKEN: ${{ github.token }}
