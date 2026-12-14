@@ -556,6 +556,44 @@ retirement on all three revised live reads. The local runtime delta from f889dd5
 case deadlines remain 3940 and 1200 seconds respectively. No runtime or
 physical acceptance follows from these local controls.
 
+### Gallery settlement across a long frame — 14 December 2026
+
+At a6dd8c577c894351c886701296921792c0bfdb79,
+[Windows shard 56](https://github.com/techrote/cybersand/actions/runs/49283872534/job/151636376286)
+failed the internal 60-second wait at Gradient terraces, despite a message
+reporting 1,912 cells recorded. This message alone cannot qualify the edit.
+The old observer only checked on process frames. The fixture now records
+the monotonic time of settlement before drawing if the same native receipt
+is complete with the exact cells and both editor and worker are idle.
+A later frame may report that earlier observation only if still settled,
+with a healthy worker. Without timely proof, a late result fails. The
+original receipt, independent material readback, uploaded generation,
+framebuffer, history, save and fresh reopen checks remain required.
+The Windows author and reopen deadlines remain 600 seconds each.
+
+Local diagnostics used the preceding Windows runtime pair with Godot 4.7
+Compatibility, ANGLE D3D11 and TITAN RTX. Run the Gallery author script
+with the ordinary graphical command and isolated profiles. In separate
+instrumented copies, record release-to-settlement wall time, certificate
+state and paint phase timings with CYBERSAND_PAINT_PHASE_PROFILE=1.
+Retained logs in Consolidation-001/liquid-check in observation order:
+
+| Log | Selection | Gradient terraces | Active program mask |
+|---|---|---:|---|
+| measured1.log | default | 33.420 s | 31 to literal |
+| conservative1.log | baseline010-conservative | 0.138 s | 30 to 30 |
+| conservative3.log | baseline010-conservative | 0.102 s | 30 to 30 |
+| measured3.log | default | 34.736 s | 31 to literal |
+
+Exclude the second pair with a changed observer. The first slow sample
+spent 6.103 ms inside native edit steps. The shader transition coincides
+with a long frame. No compiler stack or general speedup is established.
+The changed fixture on default settings passed 238 author and 46 reopen
+checks (settlement0.log and settlement1.log), with timely settlement at
+105 ms for this specimen and a 137 ms return. This fast sample does not
+qualify a late presentation or fix the visible stall. No application,
+shader selection, runtime or renderer default changed.
+
 ### Complete attempt-history cost accounting
 
 The accounting readers capture each bounded input once, then parse and hash

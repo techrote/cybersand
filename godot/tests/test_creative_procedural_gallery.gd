@@ -39,6 +39,34 @@ func ready() -> bool:
 func settled() -> bool:
 	return not editor.busy() and not host.simulation_worker.paint_state().busy
 
+# A cold shader bind may occupy the whole gap between two process frames.
+# Observe actual settlement before drawing as well. A late frame alone
+# cannot prove timely completion. Never substitute the UI status message.
+func gesture_settled(label: String, cells: PackedInt32Array) -> bool:
+	var started := Time.get_ticks_msec()
+	var deadline := started + 60000
+	var observation := {"at":-1}
+	var observe := func() -> void:
+		if observation.at >= 0 or not settled(): return
+		if editor.last_receipt.get("status")!="completed" or editor.last_receipt.get("cells")!=cells: return
+		var now := Time.get_ticks_msec()
+		if now < deadline: observation.at=now
+	RenderingServer.frame_pre_draw.connect(observe)
+	while Time.get_ticks_msec()<deadline:
+		if settled() or host.simulation_worker.has_failed(): break
+		await process_frame
+	RenderingServer.frame_pre_draw.disconnect(observe)
+	var current := settled()
+	var ended := Time.get_ticks_msec()
+	var failed: bool = host.simulation_worker.has_failed()
+	var timely: bool = ended<deadline or observation.at>=0
+	print("GALLERY_SETTLEMENT ",JSON.stringify({"gesture":label,"elapsed_ms":ended-started,
+		"pre_draw_ms":observation.at-started if observation.at>=0 else -1,
+		"settled":current,"worker_failed":failed,"timely":timely}))
+	if current and timely and not failed: return true
+	return check(false,label+" actual native gesture / "+str(bench.message))
+
+
 func local(cell: Vector2i) -> Vector2:
 	var area: Rect2=host.view_content_rect()
 	return area.position+(Vector2(cell)+Vector2(0.5,0.5)-Vector2(host.presentation_camera_origin()))*area.size/Vector2(host.current_view_size)
@@ -178,7 +206,7 @@ func gesture(tool: String,a: Vector2i,b: Vector2i,plan: Dictionary,label: String
 	release.pressed=false
 	release.position=local(b)
 	bench._world_input(release)
-	if not await until(settled,label+" actual native gesture"): return false
+	if not await gesture_settled(label,cells): return false
 	if not check(editor.last_receipt.get("status")=="completed" and editor.last_receipt.get("cells")==cells,
 		label+" exact native receipt"): return false
 	record(cells)

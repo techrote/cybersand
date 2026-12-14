@@ -1,9 +1,9 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 11,
-  "purpose": "Renew current-main controls for owner restoration and retirement observations",
+  "revision": 12,
+  "purpose": "Renew current-main controls for timestamped Gallery settlement",
   "full_regression_qualification": false,
-  "reason": "Preserve commands, case populations and deadlines. Observe actor rollback at the synchronous refusal boundary and require its matching published refusal. Distinguish mailbox lock contention from a read of authority. Retain the original failures and require full Ready qualification.",
+  "reason": "Observe the completed matching native edit before draw as well as on process frames. Keep the 60-second settlement deadline, 600-second Windows case deadline, every pixel, receipt and reopen check, default shader policy and complete job-history requirements. Preserve earlier stalls and failures.",
   "experiment": "current-main-admission",
   "reference_source": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5"
 }
