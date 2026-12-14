@@ -23,6 +23,12 @@ jobs:
       GODOT_SILENCE_ROOT_WARNING: '1'
       PYTHONUTF8: '1'
     steps:
+      - name: Preserve Windows repository path and line-ending semantics
+        shell: powershell
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+
       - name: Checkout isolated qualification correction
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
