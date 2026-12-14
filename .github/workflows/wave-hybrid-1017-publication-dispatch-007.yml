@@ -1,0 +1,27 @@
+name: Wave Hybrid 1017 selected-runtime dispatch 007
+
+on:
+  push:
+    branches:
+      - qualification/wave-hybrid-1017-publication-007
+    paths:
+      - '.github/workflows/wave-hybrid-1017-publication-dispatch-007.yml'
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  dispatch-selected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Dispatch existing committed-selection qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run cumulative-runtime-delivery-001.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "claude/cybersand-water-physics-237c7c" \
+            -f use_committed_selection=true
