@@ -211,7 +211,60 @@ func run() -> void:
 		cases.append({"kind":"injected-native-attempt", "case":label, "attempts":io.attempts,
 			"waits_ms":io.waits, "committed":outcome.committed, "before_sha256":prior,
 			"after_sha256":FileAccess.get_sha256(target), "staging_hashes":io.staging_hashes})
+	_test_binary_transactions(directory)
 	print("FILE_TRANSACTION_RESULT ", JSON.stringify({"schema":1, "checks":checks,
 		"failures":failures, "cases":cases, "platform":OS.get_name(),
 		"native_commit":"CyberDemoBridge.replace_material_baseline_file"}))
 	quit(0 if failures.is_empty() else 1)
+
+
+func _test_binary_transactions(directory: String) -> void:
+	# Invalid UTF-8 and embedded NULs prove the byte path does not round-trip
+	# through text. The same real native endpoint remains the commit boundary.
+	var original := PackedByteArray([0, 255, 128, 13, 10, 254, 1, 2, 3, 0])
+	var replacement := PackedByteArray([255, 0, 129, 0, 10, 13, 252, 3, 2, 1, 0])
+	var target := directory.path_join("frame-binary.ids")
+	var initial := Transaction.write_bytes(target, original, 1024)
+	check(initial.ok and FileAccess.get_file_as_bytes(target) == original, "binary initial write preserves exact non-text bytes")
+	var prior := FileAccess.get_sha256(target)
+	for fault: String in ["capability", "create", "write", "silent-truncate",
+			"same-length-corruption", "flush", "close", "verify", "replace", "cleanup"]:
+		var io := FaultIO.new()
+		io.fault = fault
+		var result := Transaction.write_bytes(target, replacement, 1024, io)
+		check(not result.ok and not result.committed, "binary " + fault + " truthfully refuses")
+		check(FileAccess.get_sha256(target) == prior, "binary " + fault + " preserves exact old bytes")
+		check(result.error.contains("did not replace"), "binary " + fault + " reports no commit")
+		if fault == "cleanup":
+			check(result.staging_retained == io.staging and FileAccess.file_exists(io.staging), "binary cleanup failure identifies retained staging")
+			DirAccess.remove_absolute(io.staging)
+		elif not io.staging.is_empty():
+			check(not FileAccess.file_exists(io.staging), "binary " + fault + " retires its staging")
+		cases.append({"kind":"injected-binary-boundary", "fault":fault, "phase":result.phase,
+			"before_sha256":prior, "after_sha256":FileAccess.get_sha256(target)})
+	var saved := Transaction.write_bytes(target, replacement, 1024)
+	check(saved.ok and saved.committed and FileAccess.get_file_as_bytes(target) == replacement,
+		"binary retry after refusals publishes complete exact bytes")
+	for budget: int in [0, replacement.size() - 1]:
+		var refused := Transaction.write_bytes(target, replacement, budget)
+		check(not refused.ok and refused.phase == "validate", "binary invalid budget refuses before mutation")
+	check(not Transaction.write_bytes(target, PackedByteArray(), 1024).ok, "binary empty payload refuses")
+	check(FileAccess.get_file_as_bytes(target) == replacement, "binary validation preserves committed replacement")
+	var fixtures := [
+		{"name":"windows-binary-last-allowed-attempt", "refusals":4, "ok":true},
+		{"name":"windows-binary-one-too-many-refusals", "refusals":5, "ok":false}]
+	for fixture: Dictionary in fixtures:
+		check(Transaction.write_bytes(target, original, 1024).ok, "binary retry baseline restored")
+		var io := RetryIO.new()
+		io.refusals = fixture.refusals
+		io.refusal_message = "Atomic material baseline replacement failed (Windows error 32)"
+		var outcome := Transaction.write_bytes(target, replacement, 1024, io)
+		check(outcome.ok == fixture.ok and outcome.committed == fixture.ok, fixture.name + " truthful outcome")
+		check(io.attempts == 5 and io.waits == [5,10,20,40], fixture.name + " stops at exact retry budget")
+		check(FileAccess.get_file_as_bytes(target) == (replacement if fixture.ok else original), fixture.name + " publishes or preserves exact bytes")
+		for index: int in io.staging_paths.size():
+			check(io.staging_paths[index] == io.staging_paths[0] and io.staging_hashes[index] == io.staging_hashes[0], fixture.name + " reuses verified staging")
+		check(not FileAccess.file_exists(io.staging_paths[0]), fixture.name + " cleans staging")
+		cases.append({"kind":"injected-native-attempt-binary", "case":fixture.name,
+			"attempts":io.attempts, "waits_ms":io.waits, "committed":outcome.committed,
+			"staging_hashes":io.staging_hashes, "after_sha256":FileAccess.get_sha256(target)})

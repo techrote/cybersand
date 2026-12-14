@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "authority": "historical-non-authoritative",
+  "disposition": "Draft/HOLD; independent knowledge-tooling increment; no mainline merge or default retriever replacement",
+  "recorded_utc": "2026-12-13T05:22:17.580783+00:00",
+  "mission": "ULTIMA-POST976-FAILURE-SAFE-INFRASTRUCTURE-001",
+  "source": {
+    "foundation": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "foundation_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+    "tested_implementation": "8ec26dfc4903fd92d5e5bd26ee1837f2b42a10cf",
+    "tested_tree": "35e6d252a7075b7a59b385f9865692e63ea7be42",
+    "current_integration_parent": "ced5c0386392f2361127734472ccbc3294946268",
+    "equivalence": "Only the independently sealed fixture and independent tests were added after the implementation/evaluation freeze. Four implementation modules and all existing selected source documents are unchanged; full paired execution is not relabelled as a new run.",
+    "modules": [
+      {
+        "path": "tools/docs/knowledge_retrieval.py",
+        "git_blob": "f2461e28f901e0448f997d1d1e44f93c99b03e05",
+        "sha256": "6958aa14c80052f88ffe3fa9d4e8fef14c013e5210af7dac265dcf3dc4637bdb",
+        "unchanged_since_tested_commit": true
+      },
+      {
+        "path": "tools/docs/evidence_custody.py",
+        "git_blob": "f84079bea976d899e6d22acf2ddeb57ef062a963",
+        "sha256": "672a68e7056d6b090cbe2481463482513a7a1c962bec648ae83f769fa91941c2",
+        "unchanged_since_tested_commit": true
+      },
+      {
+        "path": "tools/docs/evaluate_knowledge.py",
+        "git_blob": "c6a6ef967e209d5fa020877879e8a527dd9054aa",
+        "sha256": "7a310cf7ed63b5880fac1c006d081fd1498bdc27eb7a6abfad417057b803718d",
+        "unchanged_since_tested_commit": true
+      },
+      {
+        "path": "tools/docs/evaluate_holdout.py",
+        "git_blob": "c638e297a85dee214bfd34f035093b96eaf91cd1",
+        "sha256": "67864d195ec7a5d1325e253d9c13c67305d0edf937d123072fd7ff65266dc7af",
+        "unchanged_since_tested_commit": true
+      }
+    ],
+    "selected_document_byte_checks": 290,
+    "selected_documents_unchanged_since_evaluation": true
+  },
+  "independent_commits": [
+    {
+      "purpose": "Sealed new12 population",
+      "original": "7903c472b75ab632721a1bac91c3f25ce62aae34",
+      "integrated": "8e01d1d1be39ef6139f0d68e747d7159b266a099"
+    },
+    {
+      "purpose": "Independent9 adverse tests",
+      "original": "c8278858a694945adb11f38d890c797def1726e2",
+      "integrated": "ced5c0386392f2361127734472ccbc3294946268"
+    }
+  ],
+  "platform": {
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "git": "git version 2.56.1",
+    "scope": "Local Linux Python/Git execution. No generative model, engine build, Windows runtime or remote evidence availability inferred."
+  },
+  "tests": [
+    {
+      "population": "Adapter/custody/evaluation focused tests",
+      "passed": 71,
+      "command": "python3 -m unittest tools.ci.test_knowledge_retrieval tools.ci.test_evidence_custody tools.ci.test_knowledge_evaluation -v",
+      "receipt": {
+        "name": "knowledge-focused-final-8ec26.txt",
+        "bytes": 12592,
+        "sha256": "d7cec23c76faf9559106dadeecac09ad9f58f0b67fbc0df5cf3041733e677e06"
+      },
+      "source_commit": "8ec26dfc4903fd92d5e5bd26ee1837f2b42a10cf"
+    },
+    {
+      "population": "Unchanged existing historical-isolation tests",
+      "passed": 16,
+      "command": "python3 tools/ci/test_historical_retrieval.py",
+      "receipt": {
+        "name": "knowledge-historical-final-8ec26.txt",
+        "bytes": 115,
+        "sha256": "96a785a02c5a40c662497b4005d9db3666ab278db6b0817c83c2fb42a8fa26bd"
+      },
+      "source_commit": "8ec26dfc4903fd92d5e5bd26ee1837f2b42a10cf"
+    },
+    {
+      "population": "Independent C adverse tests after integration",
+      "passed": 9,
+      "command": "python3 tools/ci/test_ultima_knowledge_adversarial.py -v",
+      "receipt": {
+        "name": "independent-nine-integrated.txt",
+        "bytes": 1710,
+        "sha256": "a40dccbec4bc0e9554647aeab2bdd2abf3401348a2e9fd2555123fde3673996b"
+      },
+      "source_commit": "ced5c0386392f2361127734472ccbc3294946268"
+    }
+  ],
+  "adverse_findings_corrected_before_holdout": [
+    "Linked .inc/unknown-suffix changes originally escaped the dependency list; all mode-permitted local linked files now have streaming fingerprints.",
+    "A report could originally overwrite its sealed fixture; report, sidecar, source and alias collisions now refuse before output.",
+    "Cleanup failure originally obscured a successful custody publication; receipts now distinguish committed output with retained stage from primary publication failure."
+  ],
+  "paired_evaluation": {
+    "command": "python3 tools/docs/evaluate_knowledge.py --root . --output /tmp/ultima-post976/knowledge-paired-8ec26 --contexts",
+    "questions_per_method": 287,
+    "retrieval_executions": 574,
+    "comparison_receipt": {
+      "name": "comparison.json",
+      "bytes": 3281569,
+      "sha256": "dd63af632b989a068fa090199968623a03a8439755e2c6c5eea6e34d69fb39b2"
+    },
+    "populations": [
+      {
+        "suite": "current",
+        "population": "current-development",
+        "fixture": "docs/reference/retrieval-questions.json",
+        "fixture_sha256": "7fc1f4b1b33f0647e3e3cbbe827408c3715998b4ec615425bdc8f8eb3c803ac1",
+        "status": "completed",
+        "original_metrics": {
+          "questions": 33,
+          "top1": 20,
+          "top3": 28,
+          "top5": 31,
+          "mrr_at_5": 0.7333
+        },
+        "reference_metrics": {
+          "questions": 33,
+          "top1": 23,
+          "top3": 29,
+          "top5": 31,
+          "mrr_at_5": 0.7929
+        },
+        "authority_violations": 0,
+        "reference_mean_query_ms": 2135.233
+      },
+      {
+        "suite": "challenges",
+        "population": "current-development",
+        "fixture": "docs/reference/retrieval-challenges.json",
+        "fixture_sha256": "7fc65b65b5d66662e6ba9e276f00c4eabc91214c075d1977a3f9b78a703dd517",
+        "status": "completed",
+        "original_metrics": {
+          "questions": 170,
+          "top1": 127,
+          "top3": 160,
+          "top5": 164,
+          "mrr_at_5": 0.8445
+        },
+        "reference_metrics": {
+          "questions": 170,
+          "top1": 136,
+          "top3": 161,
+          "top5": 169,
+          "mrr_at_5": 0.8795
+        },
+        "authority_violations": 0,
+        "reference_mean_query_ms": 1576.346
+      },
+      {
+        "suite": "owner-intent",
+        "population": "current-development",
+        "fixture": "docs/reference/owner-intent-retrieval-questions.json",
+        "fixture_sha256": "9fdb9037f4b992256d81a621968e83bc3cd34d6030f34d467461c817ead3b37d",
+        "status": "completed",
+        "original_metrics": {
+          "questions": 6,
+          "top1": 4,
+          "top3": 4,
+          "top5": 4,
+          "mrr_at_5": 0.6667
+        },
+        "reference_metrics": {
+          "questions": 6,
+          "top1": 3,
+          "top3": 4,
+          "top5": 4,
+          "mrr_at_5": 0.5833
+        },
+        "authority_violations": 0,
+        "reference_mean_query_ms": 1396.562
+      },
+      {
+        "suite": "historical",
+        "population": "historical-development",
+        "fixture": "docs/history/engineering/retrieval-questions.json",
+        "fixture_sha256": "a0e5a6828dc014014cfdf0fcee9fb7d4fdf01d01ce050e1ade5ee4c759e9ad22",
+        "status": "completed",
+        "original_metrics": {
+          "questions": 10,
+          "top1": 7,
+          "top3": 9,
+          "top5": 10,
+          "mrr_at_5": 0.8033
+        },
+        "reference_metrics": {
+          "questions": 10,
+          "top1": 7,
+          "top3": 10,
+          "top5": 10,
+          "mrr_at_5": 0.8333
+        },
+        "authority_violations": 0,
+        "reference_mean_query_ms": 65.777
+      },
+      {
+        "suite": "ultima-frozen32",
+        "population": "legacy-development",
+        "fixture": "tools/docs/fixtures/ultima_frozen32.json",
+        "fixture_sha256": "21f22c828f89e422722527cbdff0132d7871815783ed8a25a101f4f8fbfbee3f",
+        "status": "completed",
+        "original_metrics": {
+          "questions": 32,
+          "top1": 19,
+          "top3": 27,
+          "top5": 30,
+          "mrr_at_5": 0.725
+        },
+        "reference_metrics": {
+          "questions": 32,
+          "top1": 22,
+          "top3": 28,
+          "top5": 30,
+          "mrr_at_5": 0.7865
+        },
+        "authority_violations": 0,
+        "reference_mean_query_ms": 1506.982
+      },
+      {
+        "suite": "ultima-development36",
+        "population": "legacy-development",
+        "fixture": "tools/docs/fixtures/ultima_development36.json",
+        "fixture_sha256": "cc3d38409ea132abc1e695830c5a9289badb5cc140fc423a144da53ffaaf084f",
+        "status": "completed",
+        "original_metrics": {
+          "questions": 36,
+          "top1": 17,
+          "top3": 28,
+          "top5": 30,
+          "mrr_at_5": 0.6296
+        },
+        "reference_metrics": {
+          "questions": 36,
+          "top1": 19,
+          "top3": 29,
+          "top5": 31,
+          "mrr_at_5": 0.6699
+        },
+        "authority_violations": 0,
+        "reference_mean_query_ms": 1436.743
+      }
+    ],
+    "corpora": {
+      "current": {
+        "documents": 277,
+        "source_fingerprint": "27a3d56c86226c71805f6952358bc093dc9fbc05fb78fcc878cfd7f65983b2d4",
+        "source_revision": {
+          "status": "local-objects-only",
+          "head": "8ec26dfc4903fd92d5e5bd26ee1837f2b42a10cf",
+          "tree": "35e6d252a7075b7a59b385f9865692e63ea7be42"
+        }
+      },
+      "historical": {
+        "documents": 13,
+        "source_fingerprint": "37fbab310f3c2eff7d88e2f09e1ef7e5ef3baa4ff7530097b6e895bb4a311be0",
+        "source_revision": {
+          "status": "local-objects-only",
+          "head": "8ec26dfc4903fd92d5e5bd26ee1837f2b42a10cf",
+          "tree": "35e6d252a7075b7a59b385f9865692e63ea7be42"
+        }
+      }
+    }
+  },
+  "independent_holdout": {
+    "fixture": "tools/docs/fixtures/ultima_post976_holdout.json",
+    "fixture_sha256": "95f15c971eb640442de1248470d1bc010743e2b470ed4efa7cb3dfe6dd127bad",
+    "questions": 12,
+    "current_questions": 8,
+    "historical_questions": 4,
+    "population": "New independently authored post-976 representative holdout; distinct from lost ULTIMA60 and all legacy development fixtures",
+    "chronology": "Fixture sealed in independent commit7903c472b before frozen implementation8ec26dfc was exposed to the questions/results; scoring ran once per method and ranking was not changed afterward.",
+    "lexical": {
+      "metrics": {
+        "questions": 12,
+        "top1": 7,
+        "top3": 10,
+        "top5": 11,
+        "mrr_at_5": 0.6972
+      },
+      "current_metrics": {
+        "questions": 8,
+        "top1": 3,
+        "top3": 6,
+        "top5": 7,
+        "mrr_at_5": 0.5458
+      },
+      "historical_metrics": {
+        "questions": 4,
+        "top1": 4,
+        "top3": 4,
+        "top5": 4,
+        "mrr_at_5": 1.0
+      },
+      "authority_errors": []
+    },
+    "reference": {
+      "metrics": {
+        "questions": 12,
+        "top1": 6,
+        "top3": 10,
+        "top5": 11,
+        "mrr_at_5": 0.6736
+      },
+      "current_metrics": {
+        "questions": 8,
+        "top1": 2,
+        "top3": 6,
+        "top5": 7,
+        "mrr_at_5": 0.5104
+      },
+      "historical_metrics": {
+        "questions": 4,
+        "top1": 4,
+        "top3": 4,
+        "top5": 4,
+        "mrr_at_5": 1.0
+      },
+      "authority_errors": []
+    },
+    "receipts": [
+      {
+        "name": "lexical.contexts.json",
+        "bytes": 255517,
+        "sha256": "536bc88f894ead2e8344c64799ec3c3834650e292359b4b749ab5d027ca10faa"
+      },
+      {
+        "name": "lexical.json",
+        "bytes": 103148,
+        "sha256": "30bf0d7592ad64f20c3914cee8a7fb6969436022889eabb228adbe25f997b664"
+      },
+      {
+        "name": "reference.contexts.json",
+        "bytes": 1462537,
+        "sha256": "b57ebf485edceff1a64a334b9814e948fa009f198e766971766a57ef7b3b2c3d"
+      },
+      {
+        "name": "reference.json",
+        "bytes": 1304562,
+        "sha256": "431336dbd523dd619b29aa75c783d4d69a102796d79ae01941eb438bbe9a1dd1"
+      }
+    ],
+    "interpretation": "Reference ranking is not superior on this independent population. Source freshness, authority and custody safeguards are separately useful; unchanged lexical retrieval remains the default.",
+    "source_equivalence": [
+      {
+        "historical_opt_in": false,
+        "source_revision": {
+          "status": "local-objects-only",
+          "head": "8ec26dfc4903fd92d5e5bd26ee1837f2b42a10cf",
+          "tree": "35e6d252a7075b7a59b385f9865692e63ea7be42"
+        },
+        "source_fingerprint": "27a3d56c86226c71805f6952358bc093dc9fbc05fb78fcc878cfd7f65983b2d4",
+        "lexical_corpus_matches_reference_documents": true
+      },
+      {
+        "historical_opt_in": true,
+        "source_revision": {
+          "status": "local-objects-only",
+          "head": "8ec26dfc4903fd92d5e5bd26ee1837f2b42a10cf",
+          "tree": "35e6d252a7075b7a59b385f9865692e63ea7be42"
+        },
+        "source_fingerprint": "37fbab310f3c2eff7d88e2f09e1ef7e5ef3baa4ff7530097b6e895bb4a311be0",
+        "lexical_corpus_matches_reference_documents": true
+      }
+    ]
+  },
+  "independent_context_review": {
+    "scope": "Specialist C reviewed complete top-five passages and sealed expected facts; this is source/context sufficiency review, not generated-answer accuracy.",
+    "current_full": [
+      "U976-C01",
+      "U976-C02",
+      "U976-C03",
+      "U976-C06"
+    ],
+    "current_partial": [
+      "U976-C04",
+      "U976-C05",
+      "U976-C07",
+      "U976-C08"
+    ],
+    "historical_full": 4,
+    "findings": {
+      "U976-C02": "Canonical route missed; principles rank1 and shared-authoring rank4 nevertheless support all ownership/immutability facts.",
+      "U976-C04": "32,768 capacity is absent from selected snippets. Load-current-selection expectation needs the narrower FreeMass-carrier qualifier because accepted saved per-material policy can restore.",
+      "U976-C05": "Post-baseline Empty overlay and authoring-generation fence are not explicit in selected passages.",
+      "U976-C07": "Bitmap-overlay/raw-ID distinction is omitted.",
+      "U976-C08": "Top2 supports recall versus correctness; historical-authority procedure is not explicit in selected current snippets, and rank1 is an irrelevant old planning checkpoint."
+    },
+    "handoff": "Documentation programme owns editorial/current-source reconciliation. Keep the sealed population and all misses/regressions intact; do not promote old planning instructions into active requirements."
+  },
+  "original_ultima_holdout": {
+    "questions": 60,
+    "bytes": 38904,
+    "sha256": "845a0978f50f22a279b8d772cd464e3adee86144e1fbde85e64ec14330497a27",
+    "status": "unavailable-original-payload",
+    "record_path": "docs/audits/2026-11-25-docs-renaissance-ultima/retrieval/closure-recovery-custody.json",
+    "record_git_blob": "68628d58992e015480711925b33572dc49f2e224",
+    "record_url": "https://github.com/techrote/cybersand/blob/e38e8f3025dd9d37007450af9928af68f092345b/docs/audits/2026-11-25-docs-renaissance-ultima/retrieval/closure-recovery-custody.json",
+    "reason": "The donor explicitly records loss after the 26 November scratch reset. A seal and chronology do not reconstruct missing questions. No new fixture replaces this population or inherits its score."
+  },
+  "retained_legacy_development_fixtures": [
+    {
+      "original_path": "docs/reference/retrieval-questions-frozen32.json",
+      "local_path": "tools/docs/fixtures/ultima_frozen32.json",
+      "git_blob": "b6d04705a34fb5a4b0a4dcbdd87448f650375100",
+      "sha256": "21f22c828f89e422722527cbdff0132d7871815783ed8a25a101f4f8fbfbee3f",
+      "bytes": 27099,
+      "questions": 32,
+      "population": "Original development fixture, not a held-out population"
+    },
+    {
+      "original_path": "docs/reference/retrieval-questions-docs-renaissance-v1.json",
+      "local_path": "tools/docs/fixtures/ultima_development36.json",
+      "git_blob": "ac439078107a9b747486c4e02731ac47bdd33aff",
+      "sha256": "cc3d38409ea132abc1e695830c5a9289badb5cc140fc423a144da53ffaaf084f",
+      "bytes": 28635,
+      "questions": 36,
+      "population": "Original additive development fixture, not a held-out population"
+    }
+  ],
+  "donor_module_disposition": [
+    {
+      "path": "tools/docs/evidence_custody.py",
+      "blob": "4e62e9135d918e217cbe034a7750fc018eed111d",
+      "disposition": "Adapted to explicit current immutable commit/file selection and independent expected-source verification. Historical v1 manifests stay unchanged; no 82-original import requirement."
+    },
+    {
+      "path": "tools/docs/knowledge_retrieval.py",
+      "blob": "8259bae17fa11fc8353ade01e9b6f05331d63eb1",
+      "disposition": "Adapted to the admitted historical-isolation-v1 policy and exact current corpus, with local strict metadata intake, scoped authority, clean/dirty source identities and unavailable-route reporting."
+    },
+    {
+      "path": "tools/docs/evaluate_knowledge.py",
+      "blob": "06ac2a97f3ba329d8afc8a087532f30face4be74",
+      "disposition": "Adapted to current suites and separately sealed legacy development populations; old targets are retained as misses when unavailable."
+    },
+    {
+      "path": "tools/docs/evaluate_holdout.py",
+      "blob": "8ec4fc0ef169a1c7a18c30aa4d809e3092390978",
+      "disposition": "Adapted with strict duplicate-key/field checks, independent fixture seal, explicit current/historical routing and distinct semantic-review limits."
+    },
+    {
+      "path": "tools/docs/retrieval_eval.py",
+      "disposition": "Current-main baseline retained unchanged. No historical ranking score is attached to current source."
+    },
+    {
+      "path": "tools/docs/retrieval_policy.py",
+      "disposition": "Current-main policy retained unchanged. Donor historical-isolation-v4 and donor default corpus are not substituted."
+    },
+    {
+      "path": "docs/audits/2026-11-24-docs-renaissance",
+      "disposition": "Immutable donor reference only; no predecessor originals or derived evidence payload imported."
+    }
+  ],
+  "actual_custody_cli": {
+    "status": "passed",
+    "source_commit": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "files": 2,
+    "bytes": 13965,
+    "policy_matches_current": true,
+    "manifest": {
+      "name": "source-custody-8ec26.json",
+      "bytes": 1174,
+      "sha256": "cb8edbea7c10d704cb0996e1cded05310e946b6bc10d0f7536f900763ee3a26c"
+    },
+    "extracted_policy": {
+      "name": "recovered-retrieval-policy-8ec26.py",
+      "bytes": 3603,
+      "sha256": "4ef09f096a61ba30f6c16b3465537e0baca27dc6d8637680dc4c877503848203"
+    }
+  },
+  "preserved_existing_modules": [
+    {
+      "path": "tools/docs/retrieval_eval.py",
+      "sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "unchanged_from_foundation": true
+    },
+    {
+      "path": "tools/docs/retrieval_policy.py",
+      "sha256": "4ef09f096a61ba30f6c16b3465537e0baca27dc6d8637680dc4c877503848203",
+      "unchanged_from_foundation": true
+    },
+    {
+      "path": "tools/docs/engineering_history.py",
+      "sha256": "e6bf4c41a2e24760eecfebe7e40bcc55e70e6ef226828aebe5851ec77ba6847b",
+      "unchanged_from_foundation": true
+    }
+  ],
+  "raw_evidence": "Full raw paired/holdout contexts, terminal receipts and custody manifests are kept in the separately delivered receipts archive; hashes here identify exact bytes. They are not imported into the source corpus.",
+  "limitations": [
+    "Independent sealed12 and C adverse receipts are separately owned by Specialist C; no ranking tuning after their exposure.",
+    "Ranking gains on development fixtures do not override owner-intent or sealed-population regressions.",
+    "Canonical recall does not certify semantic sufficiency, runtime results or owner acceptance.",
+    "Original ULTIMA60 payload remains unavailable; its seal and immutable donor recovery record are preserved.",
+    "Local Linux Python/Git execution; no model service, engine rebuild, Windows runtime or remote evidence availability claim.",
+    "Generated raw contexts are reproducible from recorded inputs and are not imported into the repository.",
+    "The adapter is a context/provenance interface, not an automatic source-truth or branch-admission oracle.",
+    "Full linked-source hashing favors freshness; observed current query means were roughly1.4\u20132.1seconds on this host. The optional snapshot cache is not a promised speedup."
+  ]
+}
