@@ -420,6 +420,42 @@ unproven, the recorded case remains failed and both canonical runners stop
 before admitting another case. After proven retirement, a failed case still
 follows the caller's existing keep-going policy and coverage remains strict.
 
+### Liquid comparison refusal publication — 14 December 2026
+
+At source `1406bedb5e8c76bf7046d43fdb878d9b6f6df92c`, the retained Windows
+shard-40 log `Consolidation-001/1009-r9fresh40.log` records the original UI
+refusal assertion, followed by missing `kind` access at fixture line 124 and
+the 3940-second process watchdog. The script abort prevented its normal failed
+terminal receipt; that timeout is not evidence of a native constructor hang.
+
+Main can read the worker's completed refusal outcome and retire its pending
+request before consuming the later immutable snapshot containing the native
+construction-attempt readback. `test_liquid_comparison_ui.gd` now captures that
+request's serial and uses its one existing operation wait for both the closed
+pending request and matching published refusal/attempt fields. The original
+policy hash, generation, empty applied-constructor receipt, normalization refusal
+and exact `construction_attempt` checks remain. Missing readback produces a
+diagnostic and natural failed terminal receipt instead of invalid dictionary
+access. No extra wait, timeout, native construction rule, UI or success predicate
+is introduced. The [MicroScenarios capture and limits](microscenarios.md#capture-provenance-and-limits)
+remain separate from this fixture synchronization.
+
+An isolated Windows source stage at `1406bedb5` was imported with official
+Godot 4.7, then executed using `--headless --path <stage>/godot --script
+res://tests/test_liquid_comparison_ui.gd`. The original fixture passes all 146
+assertions in three local processes; its non-reproduction does not replace the
+hosted failure. The same stage with only the corrected fixture also passes all
+146 assertions in three independent processes. Native DLL SHA-256 remains
+`d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1` and
+Rapier remains `8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22`.
+Corrected fixture SHA-256:
+`637f5edab17efbc835b54323115307cfa4a83f23ba6ad46f6d37db7d46e50f68`.
+Retained local logs are `Consolidation-001/liquid-check/before-{1,2,3}.log` and
+`after-{1,2,3}.log`. Import used `--headless --editor --quit`. These are scoped
+headless caller results, not rendered UI, source-matched platform aggregate or
+owner acceptance. The bounded infrastructure request advances to revision 10;
+its full-regression flag remains false, and no campaign was dispatched here.
+
 The [dated infrastructure record](ci-performance-infrastructure-001/regression-planning.md#windows-timeout-retirement-correction--14-december-2026)
 retains both original shard48 failures and the scoped local controls. These
 controls do not resolve Megaflora's original 1,200-second application timeout.

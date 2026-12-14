@@ -1,9 +1,9 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 9,
-  "purpose": "Renew bounded current-main admission controls after custody job pagination repair",
+  "revision": 10,
+  "purpose": "Renew bounded current-main admission controls after Liquid Comparison refusal readback synchronization",
   "full_regression_qualification": false,
-  "reason": "Preserve every current-main command, deadline and predicate while renewing custody controls for smaller complete-history job pages after repeated HTTP 502 responses. Original failed executions, ambiguous queued job records and failed coverage receipts remain failed evidence; this bounded experiment requests no full regression campaign or acceptance bypass.",
+  "reason": "Preserve every current-main command, deadline and assertion while the Liquid Comparison UI fixture waits once for its exact refused request and published native attempt, instead of racing Main's earlier outcome consumption. Retain the shard-40 failed assertion, missing-kind script abort and original watchdog failure. Local isolated before/after controls are not a full regression campaign or acceptance bypass; complete-history custody pagination and all runtime gates remain unchanged.",
   "experiment": "current-main-admission",
   "reference_source": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5"
 }
