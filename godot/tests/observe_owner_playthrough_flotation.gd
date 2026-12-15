@@ -24,6 +24,10 @@ func actor(mass: float = 1.0, position: Vector2 = Vector2(168,287), angle: float
 	value.workbench_options.hydromechanics = Maritime.hydro(selected_vessel) if selected_model == "maritime-v2" else Boat.hydro_defaults(selected_vessel)
 	var drag_text := OS.get_environment("CYBERSAND_OWNER_BOAT_DRAG")
 	if not drag_text.is_empty(): value.workbench_options.hydromechanics.drag = float(drag_text)
+	var calm_text := OS.get_environment("CYBERSAND_OWNER_BOAT_CALM")
+	if not calm_text.is_empty() and float(calm_text) > 0.0: value.workbench_options.flotation_damping = float(calm_text)
+	var pitch_text := OS.get_environment("CYBERSAND_OWNER_BOAT_CALM_PITCH")
+	if not pitch_text.is_empty() and float(pitch_text) > 0.0: value.workbench_options.flotation_pitch_damping = float(pitch_text)
 	return value
 
 func prepare(sample: Dictionary, wave: bool = true) -> bool:

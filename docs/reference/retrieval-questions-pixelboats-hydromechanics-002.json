@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for HYDROMECHANICS-002; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "HM2-001",
+      "query": "Why does a Wave Flow PixelBoat heave and drift without input in the Mechanical Basin?",
+      "canonical": ["operations/pixelboats-hydromechanics-002.md"],
+      "facts": [
+        "Native buoyancy does net positive work on heave (negative damping) because the cellular hull mask relocates or launches swept Water without consistent work; the limit cycle does not decay.",
+        "The basin itself settles and sloshes with no hull in the Water.",
+        "v1 drift is a steady legacy Water-contact push; v2 follows a sampled surface current."
+      ],
+      "sources": ["../godot/native_extension/cyber_native_cell_world.cpp", "../godot/scripts/pixelboat_flotation_damping.gd"]
+    },
+    {
+      "id": "HM2-002",
+      "query": "How do I make a boat float calmly without losing bow rise when accelerating?",
+      "canonical": ["operations/pixelboats-hydromechanics-002.md"],
+      "facts": [
+        "Set workbench_options.flotation_damping (seconds 0-1); it is heave-only by default and keeps bow rise, speed and pitch-key response.",
+        "flotation_pitch_damping is a separate optional pitch calm that reduces pitch authority.",
+        "boat.thrust_pitch (0-4) scales the thrust-line moment to strengthen bow rise."
+      ],
+      "sources": ["../godot/scripts/workbench_physics_bridge.gd", "../godot/scripts/pixelboat_controller.gd"]
+    }
+  ]
+}

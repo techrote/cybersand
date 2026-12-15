@@ -39,6 +39,12 @@ and remaining limits for donor PR #982. The [maritime control guide](operations/
 provides ordinary routes, original scenarios and live Water configuration. Mission
 010A / #976 remains the sole cumulative product and Windows delivery authority.
 
+[PixelBoats HYDROMECHANICS-002](operations/pixelboats-hydromechanics-002.md) (Draft/HOLD,
+2026-12-15) explains neutral heave and drift on gameplay Wave Water. Heave is
+self-excited by the cellular hull boundary, the basin has its own settling slosh, and v1
+drift comes from a Water-contact bias. It adds the opt-in flotation calm and bow-rise
+controls, with defaults unchanged.
+
 ## Cumulative stability and delivery 008
 
 The [current 008 route](operations/cumulative-stability008.md) owns the exact PressureFlow capacity correction, recovered benchmark diagnostics, cumulative preservation and Windows evaluation. Native correctness evidence, hosted execution, committed runtime publication and owner acceptance remain explicit separate scopes.
