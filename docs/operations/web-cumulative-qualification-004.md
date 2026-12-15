@@ -307,6 +307,64 @@ committed apparatus paths; the pushed checkpoint and hosted run are recorded
 separately after creation.
 
 
+### Focused file-admission diagnosis
+
+The clean recovery apparatus checkpoint is
+`c4fab7d0965cd31fbb77c942e94cbcc1eaa55f65`, tree
+`c2752a9af7a3c25dc6079a382de9f5a22fd388ae`; its fresh full campaign is
+[49638464714](https://github.com/techrote/cybersand/actions/runs/49638464714).
+Contracts and both builds/seals pass. Both resulting portable archives were
+independently read without execution: every one of the 30 sealed members per
+profile matches the package manifest. Compatibility artifact `16925403424`
+contains package SHA256 `b30bb3368defc75b235732e1488fabc18a22c37a32cd96b1a570cadaac8a0e04`;
+Threaded artifact `16926653590` contains package SHA256
+`18adb62bd1357d2b5dc08fb7a22ea4a8eb7c228d78987f680de71815d5a120a1`.
+Both identities match the exact clean commit/tree and compiled native source.
+The 2,250-entry Compatibility application-input comparison against `ac8337883f`
+differs only in its two generated native-provenance JSON inputs. This establishes
+unchanged Godot application inputs, not equivalent observed runtime outcomes.
+
+The fresh Firefox Compatibility Materials case completes its original download,
+runtime identity and reset predicates (18 checks), then its named-profile chooser
+wait fails after 30 seconds. Its prepared real click and subsequent-frame
+acknowledgement complete after 1,233.23 ms with roughly 749 seconds of route budget
+left. The original screenshot confirms the enabled Load named profile control is
+visible at the reported coordinates. No page or engine-console exception is
+recorded. This failure cannot be attributed to event preparation consuming its
+budget; neither a delivered native button signal nor browser chooser admission
+is established by the existing read-only observer.
+
+The optional `file_transport_observation` input on the existing retained-package
+workflow enables `file_transport_observation.mjs`. Passive capture listeners and
+a MutationObserver retain at most 128 records of trusted canvas clicks, file-input
+creation, synthetic file-input clicks, change/cancel, browser activation and the
+existing platform's pending/sequence/connectivity. They do not read file names,
+contents or input values; they issue no chooser, click, application command or
+state mutation. Listeners retire at capacity and report drops. The normal
+qualification route leaves this instrumentation disabled. Instrumented receipts
+identify its scope and source; its scheduling overhead is not ordinary performance
+evidence. A DOM input request still does not prove native validator acceptance.
+
+The retained-package workflow additionally accepts the exact cumulative producer
+workflow alongside its original exact post976 producer. Repository, full source,
+producer path, artifact name/head, sealed package/tree/profile and source-built
+editor/native identity checks remain enforced. The two producer families have
+distinct artifact prefixes; unknown workflows, wrong repositories/heads and
+unsupported profiles refuse. This allows focused original 900-second cases on
+already sealed cumulative bytes with a separately identified diagnostic harness.
+It does not rebuild, relabel or qualify the full cumulative product. The earlier
+full campaigns, original predicates and failures remain independent evidence.
+
+Diagnostic delta validation uses the same Windows/Python/Node identities above:
+26 strict Node controls pass, including passive event identity/capacity/privacy
+and existing event/click acknowledgement controls. Python Web runs 58 controls:
+57 pass and the unchanged real-symlink fixture retains local WinError 1314. Both
+supported producer families and forged repository/head/workflow/profile refusals
+pass. Both edited workflows parse and all embedded Python steps compile; provider
+policy, documentation and historical M11 checks pass. No new local browser or
+application runtime result is claimed by these synthetic tests.
+
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

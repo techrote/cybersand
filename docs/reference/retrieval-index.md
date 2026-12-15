@@ -22,6 +22,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | Does the refinement/Web join qualify seven-area expedition or reuse earlier browser passes? | [Local source reconciliation and retained HOLD](../operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026) |
 | Does the Web download timeout custody correction qualify failed Materials or STRATA? | [Download failure custody and unchanged gates](../operations/web-cumulative-qualification-004.md#download-failure-custody-correction--15-december-2026) |
 | Why prepare file controls before event registration, and what does supervisor termination mean? | [Recovery apparatus scope and retained failures](../operations/web-cumulative-qualification-004.md#recovery-apparatus-checkpoint--15-december-2026) |
+| What can the passive file-admission diagnostic prove when a prepared click produces no chooser? | [Focused browser file diagnosis](../operations/web-cumulative-qualification-004.md#focused-file-admission-diagnosis) |
 
 The [Web post976 retrieval questions](retrieval-questions-web-post976.json) are
 an additive development population. Original frozen questions remain unchanged.

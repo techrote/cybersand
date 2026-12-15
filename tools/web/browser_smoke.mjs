@@ -19,6 +19,7 @@ import {PRESENTATIONS,selectPresentation,requireMainPresentation} from './presen
 import {returnToLauncher} from './workbench_navigation.mjs';
 import {downloadWithClick,fileChooserWithClick} from './download_click_diagnostics.mjs';
 import {prepareControlClick} from './control_click.mjs';
+import {installFileTransportObservation} from './file_transport_observation.mjs';
 import {runCellularArtScenario,runCellularGeneratorScenario,runCellularMaterialsScenario} from './cellular_feature_scenarios.mjs';
 import {runCellularStrataScenario} from './cellular_strata_scenario.mjs';
 
@@ -58,7 +59,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','control_click.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','control_click.mjs','file_transport_observation.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -83,6 +84,7 @@ const snapshot = async (label,observedPage=page) => {
         finished:pool.finishedThreads?.size??null,pthreads:Object.keys(pool.pthreads||{}).length};
     }catch{}
     return {state:window.cybersand||null,...(window.__cybersandStrataGlTiming?{webgl_cpu_timing:window.__cybersandStrataGlTiming}:{}),browser:{
+      file_transport:window.__cybersandFileTransportObservation?.snapshot()??null,
       raf_intervals_ms:window.__cybersandBrowser.raf.slice(),
       workers_created:window.__cybersandBrowser.workers_created,
       workers_active:window.__cybersandBrowser.workers_active,
@@ -245,6 +247,11 @@ try {
   });
   page.on('pageerror',error=>{report.page_errors.push({text:error.stack||String(error),elapsed_ms:performance.now()-started});save();});
   page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure()}));
+  if(process.env.CYBERSAND_WEB_FILE_TRANSPORT_OBSERVATION==='1'){
+    report.file_transport_observation_scope='Capped passive DOM/activation instrumentation; no application command or file data. Scheduling overhead is separate from ordinary performance evidence.';
+    report.qualification_scope+='; passive file-transport diagnostic';
+    await context.addInitScript(installFileTransportObservation);
+  }
   await context.addInitScript(()=>{
     window.__cybersandBrowser={raf:[],workers_created:0,workers_active:0,worker_errors:[],worker_create_events:[],memory_samples:[],worker_constructor_attempts:0,worker_constructor_exceptions:0,worker_constructor_events:[]};
     const OriginalWorker=window.Worker;

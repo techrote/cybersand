@@ -121,6 +121,23 @@
         "../tools/web/download_click_diagnostics.mjs",
         "../tools/web_browser_smoke.py"
       ]
+    },
+    {
+      "id": "WEBPOST008",
+      "query": "What can the passive Web file-admission diagnostic prove when a prepared Materials Load named profile click produces no file chooser?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Passive capped observations distinguish trusted canvas clicks, file input creation and synthetic input activation; pending state does not establish byte validation.",
+        "File names, contents and input values are not read; no chooser, click or application mutation is issued by the observer.",
+        "The focused retained-package case authenticates the exact cumulative producer, immutable package and separate harness while preserving the original case budget and earlier failed campaigns."
+      ],
+      "sources": [
+        "../tools/web/file_transport_observation.mjs",
+        "../tools/web/retained_producer_identity.py",
+        "../.github/workflows/web-retained-package-post976.yml"
+      ]
     }
   ]
 }
