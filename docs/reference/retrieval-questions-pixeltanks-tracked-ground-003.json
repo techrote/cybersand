@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for TRACKED-GROUND-003; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "TG3-001",
+      "query": "Why does the Scout crawler overturn at the Granular Laboratory sand bank?",
+      "canonical": ["operations/pixeltanks-tracked-ground-003.md"],
+      "facts": [
+        "The raycast model's only supports are downward struts; at a steep bank the front struts hit a face refused as a wall, so the front stations carry zero load.",
+        "Drive traction below the centre of mass then pitches the nose up at about -1 rad/s until Scout overturns."
+      ],
+      "sources": ["../godot/track_lab/models/raycast_track.gd"]
+    },
+    {
+      "id": "TG3-002",
+      "query": "How do I help a tracked crawler climb banks and steps without adding torque?",
+      "canonical": ["operations/pixeltanks-tracked-ground-003.md"],
+      "facts": [
+        "Enable the Workshop Track runs toggle or vehicle.set_approach_run; inclined front/rear runs bear on faces ahead or behind.",
+        "Their traction shares the same load-share motor force, power and friction budget, so total traction cannot exceed the rated track force.",
+        "Off is the default; continuation stores the live strength explicitly."
+      ],
+      "sources": ["../godot/scripts/pixeltanks/pixeltanks_vehicle.gd", "../godot/scripts/pixeltanks/pixeltanks_workshop.gd"]
+    }
+  ]
+}
