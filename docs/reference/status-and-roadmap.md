@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -21,6 +21,17 @@ registers `codex/admit-refinement` for the unchanged corrective workflow while
 retaining its actual branch identity and fresh-build requirement. This is an
 experimental source checkpoint; resulting-source runtime and final gates remain
 outstanding, with Tower 84/336 and 85/339 still open.
+
+## Timber and Acid FRAGMENT-CONTACT-004 — 2026-12-15, Draft/HOLD
+
+[The TIMBER-337 hold](../operations/fragment-contact-004.md) was a contact defect, not a
+speed one. A one-cell Wood split child was activated asleep in the same transition as
+frozen → rigid while resting on the intact Wall floor. It had no floor contact, fell
+through once woken and left the admitted bounds at interval 337. Bodies now activate
+awake and honour sleep after one rigid step. The owner route runs 1,200 intervals clean
+in Step and Play at 1 and 4 workers, with unchanged CPU. Tower tick 85 is a different
+native refusal and is unchanged. The 1-segment `translation_limit` hold is pre-existing.
+Linux evidence only.
 
 ## Cumulative development baseline 010A — one usable development product
 

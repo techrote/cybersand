@@ -22,6 +22,10 @@ var _material_gravity: float = MATERIAL_GRAVITY
 var _material_lifetime_started: bool = false
 var _material_retirement_pending: bool = false
 var _material_world_custody: World2D
+var _material_bounds := Rect2i()
+# FRAGMENT-CONTACT-004: native sleeping requests applied after one rigid step.
+var _deferred_sleep_applied: int = 0
+var _deferred_sleep_released: int = 0
 # Explicit M5 routing suppresses automatic re-promotion of rubble.
 var _m5_enabled: bool = false
 var _m5_pending: bool = false
@@ -63,6 +67,7 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 	if error != OK:
 		return {"accepted":false,"reason":"mechanical_owner","error":error}
 	_material_lifetime_started = true
+	_material_bounds = bounds
 	_material_host = host
 	_material_world_custody = host.get_world_2d()
 	_material_gravity = gravity
@@ -486,7 +491,59 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 			"pose_serial":_material_pose_serial,"x":values[offset],"y":values[offset + 1],
 			"rotation":rotation,"vx":values[offset + 3],"vy":values[offset + 4],
 			"angular_velocity":values[offset + 5],"sleeping":values[offset + 9] != 0.0})
+	_apply_deferred_material_sleep()
 	return {"poses":poses,"workbench_sample":{}}
+
+
+# Honour a deferred native sleeping request once the body has completed a
+# rigid step. The request is dropped (the body stays awake and physics decides)
+# if that step already moved it beyond one step of gravity: something touched it.
+func _apply_deferred_material_sleep() -> void:
+	for id: Variant in _material_bodies:
+		var record: Dictionary = _material_bodies[id]
+		var due: int = int(record.get("deferred_sleep_step", -1))
+		if due < 0 or not record.active or _manual_step_count <= due:
+			continue
+		record["deferred_sleep_step"] = -1
+		var rid: RID = (record.node as RigidBody2D).get_rid()
+		var velocity: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var angular: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		if velocity.length() <= _material_gravity * _segment_delta * 1.5 + 0.01 and absf(angular) <= 0.05:
+			PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, true)
+			_deferred_sleep_applied += 1
+		else:
+			_deferred_sleep_released += 1
+
+
+# Owner-side witness for a refused commit: every body whose rectangles leave the
+# admitted material bounds at the attempted pose (the native NotResident path
+# leaves its motion diagnostic unpopulated). Empty when nothing left the
+# bounds. Diagnostic only; native outcome, custody and consumed time unchanged.
+func _refusal_witness(payload: Dictionary) -> Dictionary:
+	var outside: Array = []
+	for pose: Dictionary in payload.get("poses", []):
+		var id: int = int(pose.id)
+		if not _material_bodies.has(id): continue
+		var rectangles: PackedInt32Array = _material_bodies[id].rectangles
+		var transform := Transform2D(float(pose.rotation), Vector2(float(pose.x), float(pose.y)))
+		var low := Vector2(INF, INF)
+		var high := Vector2(-INF, -INF)
+		for index: int in range(0, rectangles.size(), 4):
+			for corner: Vector2 in [Vector2(rectangles[index], rectangles[index + 1]),
+					Vector2(rectangles[index] + rectangles[index + 2], rectangles[index + 1]),
+					Vector2(rectangles[index], rectangles[index + 1] + rectangles[index + 3]),
+					Vector2(rectangles[index] + rectangles[index + 2], rectangles[index + 1] + rectangles[index + 3])]:
+				var world: Vector2 = transform * corner
+				low = low.min(world)
+				high = high.max(world)
+		if low.x < _material_bounds.position.x or low.y < _material_bounds.position.y \
+				or high.x > _material_bounds.end.x or high.y > _material_bounds.end.y:
+			outside.append({"id":id, "cells":rectangles.size() / 4, "attempted_pose":[float(pose.x), float(pose.y), float(pose.rotation)],
+				"velocity":[float(pose.vx), float(pose.vy)], "footprint":[low.x, low.y, high.x, high.y]})
+	if outside.is_empty():
+		return {}
+	return {"bounds":[_material_bounds.position.x, _material_bounds.position.y, _material_bounds.end.x, _material_bounds.end.y],
+		"bodies_outside_bounds":outside}
 
 
 func _cached_native_identity(shard: Dictionary) -> Dictionary:
@@ -688,7 +745,15 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	node.collision_mask = 1
 	node.linear_velocity = velocity
 	node.angular_velocity = angular
-	node.sleeping = bool(shard.sleeping)
+	# FRAGMENT-CONTACT-004 (TIMBER-337): with the selected Rapier backend, a body
+	# switched from frozen to rigid and put to sleep before it completes one
+	# rigid step can obtain no contact with the static terrain it rests on. A
+	# rotated fragment (the one-cell Wood split child at -3.12 rad) then fell
+	# through the intact floor once woken. Activate awake; the native sleeping
+	# request is honoured after the first completed segment
+	# (_apply_deferred_material_sleep).
+	node.sleeping = false
+	record["deferred_sleep_step"] = _manual_step_count if bool(shard.sleeping) else -1
 	var rid: RID = node.get_rid()
 	if (PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_RIGID
 		or PhysicsServer2D.body_get_space(rid) != _space
@@ -1441,7 +1506,8 @@ func material_diagnostics() -> Dictionary:
 	return {"generation":_generation,"roster_revision":_roster_revision,"body_count":_material_bodies.size(),
 		"terrain_chunks":_material_terrain.size(),"fault":_material_fault,"pose_serial":_material_pose_serial,
 		"geometry_usec":_geometry_usec,"terrain_usec":_terrain_usec,"events":_material_events.duplicate(true),
-		"native_session":_material_session,"world_incarnation":_material_incarnation}
+		"native_session":_material_session,"world_incarnation":_material_incarnation,
+		"deferred_sleep_applied":_deferred_sleep_applied,"deferred_sleep_released":_deferred_sleep_released}
 
 
 func shutdown() -> void:
