@@ -209,6 +209,9 @@ int main() {
         check(plain.state_hash() == zero.state_hash() && plain.physical_state_hash() == zero.physical_state_hash(),
               "slot 0 changed the hybrid identity");
         check(eight.state_hash() != plain.state_hash(), "slot 8 shares the slot-0 identity");
+        World nine(config(1, true, 9));
+        check(eight.physical_state_hash() != plain.physical_state_hash() &&
+              eight.physical_state_hash() != nine.physical_state_hash(), "physical hash omits drain slot");
         const auto refuses = [](std::int32_t slot) {
             try { World w(config(1, true, slot)); } catch (const std::invalid_argument&) { return true; }
             return false;

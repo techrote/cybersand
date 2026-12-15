@@ -2430,10 +2430,13 @@ std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidSta
             for (const auto value : wave.clean) hash_integer(hash, static_cast<std::uint8_t>(value));
             for (const auto value : wave.dry_reset) hash_integer(hash, static_cast<std::uint8_t>(value));
             for (const auto value : wave.dry) hash_integer(hash, value);
+            // Slot zero retains the original Hybrid comparison stream.
+            const auto& hybrid = config_.wave_flow.hybrid;
+            const bool bind_slot = hybrid.enabled != 0 && hybrid.slot != 0;
             for (std::size_t i = 0; i < wave.flux.size(); ++i) {
                 if constexpr (kZeroRuns) {
                     // Exact: an all-zero Wave cell writes 4 + 4 + 1 zero bytes.
-                    if (wave.flux[i] == 0 && wave.weight[i] == 0 && wave.meta[i] == 0U) {
+                    if (!bind_slot && wave.flux[i] == 0 && wave.weight[i] == 0 && wave.meta[i] == 0U) {
                         hash.zeros(sizeof(wave.flux[i]) + sizeof(wave.weight[i]) + sizeof(wave.meta[i]));
                         continue;
                     }
@@ -2441,6 +2444,12 @@ std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidSta
                 hash_integer(hash, wave.flux[i]);
                 hash_integer(hash, wave.weight[i]);
                 hash_integer(hash, wave.meta[i]);
+                if (bind_slot) {
+                    hash_integer(hash, wave.vx[i]);
+                    hash_integer(hash, wave.vy[i]);
+                    hash_integer(hash, wave.scale[i]);
+                    hash_integer(hash, wave.rscale[i]);
+                }
             }
         }
         // Only non-default content enters the hash, so an allocated all-Empty,
@@ -2564,6 +2573,13 @@ std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidSta
                 hash_integer(hash, tune.spill.stream_draw);
             }
             hash_wave_discharge(hash, tune.spill, ballistic_parcels_);
+        }
+        if (tune.hybrid.enabled != 0 && tune.hybrid.slot != 0) {
+            for (const char c : std::string_view{"wave-hybrid-slot-v1"}) hash_byte(hash, static_cast<std::uint8_t>(c));
+#define CYBERSAND_HASH_SLOT_FIELD(F) hash_integer(hash, tune.hybrid.F);
+            WAVE_HYBRID_FIELDS(CYBERSAND_HASH_SLOT_FIELD)
+#undef CYBERSAND_HASH_SLOT_FIELD
+            hash_integer(hash, tune.hybrid.slot);
         }
         hash_integer(hash, wave_->round);
     }
