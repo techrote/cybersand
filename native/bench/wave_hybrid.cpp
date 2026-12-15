@@ -4,11 +4,15 @@
 // Not part of engine builds.
 //
 // usage: wave_hybrid SCENE variant=V [key=value ...]
-//   SCENE   lip | tank | plug | wedge | ramp | vessels
+//   SCENE   lip | tank | plug | wedge | ramp | vessels | lab006 | canvas | showcase
+//           showcase: the 1024x1024 Water Lab "Wave Hybrid showcase" (exact
+//           authored edits of setup-wave-hybrid-eval.json); mirror=1 flips it in x.
+//           Writes showcase=PATH (per-sample regions) and holeflow=PATH (per tick).
 //   variant raw | game | game_norel | fast | fast_norel | in | pf | fm | hyb | hyb_*
 //   keys    ticks=N every=N workers=N depth=N csv=PATH profile=PATH frames=PREFIX
 //           frameevery=N open=T (tick the gate/plug opens) hash=1
 //           w.FIELD=N / ws.FIELD=N / h.FIELD=N override Wave, spill and hybrid fields
+//           (h.slot=N: DISCHARGE-005 drain slot)
 #include "cybersand/world.hpp"
 
 #include <algorithm>
@@ -128,6 +132,18 @@ Scene make_scene(const std::string& name) {
         for (const auto& e : std::vector<std::array<int, 5>>{{0,504,512,8,58},{0,0,8,504,58},{504,0,8,504,58},{8,224,240,8,58},
                                                              {8,64,200,160,3},{240,360,160,8,58},{8,456,496,48,3}})
             s.rects.push_back({e[0], e[1], e[2], e[3], static_cast<Material>(e[4])});
+    } else if (name == "showcase") {
+        // DISCHARGE-005: godot/fixtures/water_fidelity/setup-wave-hybrid-eval.json edits, in order.
+        s.width = 1024; s.height = 1024; s.ledge = 420; s.lip = 400; s.bed_left = 8; s.floor = 420;
+        const bool mirror = num("mirror", 0) != 0;
+        for (const auto& e : std::vector<std::array<int, 5>>{
+                 {0,0,1024,8,58},{0,1016,1024,8,58},{0,0,8,1024,58},{1016,0,8,1024,58},{8,960,1008,56,3},
+                 {8,420,392,8,58},{8,250,392,170,3},{560,96,448,8,58},{560,296,448,8,58},{560,96,8,208,58},
+                 {1000,96,8,208,58},{568,216,432,80,3},{568,180,60,36,3},{560,460,8,168,58},{800,460,8,168,58},
+                 {560,620,118,8,58},{682,620,126,8,58},{568,500,232,120,3},{600,880,408,8,58},{1000,740,8,140,58},
+                 {860,760,140,120,3},{852,730,8,150,58}})
+            s.rects.push_back({mirror ? 1024 - e[0] - e[2] : e[0], e[1], e[2], e[3], static_cast<Material>(e[4])});
+        if (mirror) { s.bed_left = 624; s.lip = 1016; }
     } else if (name == "canvas") {
         // Authored Workbench canvas (width height, then x y w h material rows).
         // Drainage is reported for the upper half of the canvas.
@@ -239,6 +255,7 @@ WorldConfig make_config(const std::string& variant, const Scene& s) {
         if (g.count("ws.enabled")) wave.spill.enabled = num("ws.enabled", 1) != 0;
 #define SET_HYB(F) if (g.count("h." #F)) wave.hybrid.F = static_cast<std::int32_t>(num("h." #F, 0));
         WAVE_HYBRID_FIELDS(SET_HYB)
+        if (g.count("h.slot")) wave.hybrid.slot = static_cast<std::int32_t>(num("h.slot", 0)); // DISCHARGE-005
     }
     if (num("ballistic", -1) == 0) cfg.ballistic_water.enabled = false;
     return cfg;
@@ -302,6 +319,118 @@ int best_lag(const std::vector<double>& a, const std::vector<double>& b) {
         if (c > best) { best = c; lag_best = lag; }
     }
     return lag_best;
+}
+
+// Top of the contiguous Water column standing on row `floor` in column x
+// (scanning upward to row y0); `floor` when the cell above the floor is dry.
+// Airborne droplets above a gap are not part of the column.
+int water_top(const World& w, int x, int y0, int floor) {
+    int top = floor;
+    for (int y = floor - 1; y >= y0; --y) { if (w.get(x, y) != Material::Water) break; top = y; }
+    return top;
+}
+
+// Showcase regions (unmirrored coordinates; mx() maps a column when mirrored).
+struct ShowcaseStats {
+    double reservoir = 0, curtain = 0, plug_tank = 0, under_plug = 0, bottom = 0, receiver = 0, wave_tank = 0;
+    int lip_rise = 0;      // cells the brink stands above the reservoir surface 32-64 columns upstream
+    int plug_jet = 0;      // cells Water rises above the plughole tank's median surface near the hole
+    int plug_dimple = 0;   // cells the surface dips at the hole below that median
+    int bottom_spike = 0;  // cells Water rises above the bottom pool's median surface
+    double bottom_rough = 0; // RMS of bottom-pool surface minus its 9-column mean (left of the shelf)
+    double probe_l = 0, probe_r = 0; // wave tank mass heights near each end
+    double plug_rough = 0; // plughole tank surface RMS minus its 9-column mean, away from the hole
+    int plug_width = 0;    // columns holding Water in mid-air below the hole (rows 700-780): stream plus fan
+    int curtain_run = 0, plug_run = 0;  // longest vertical run of full cells in the open-air bands
+    double curtain_over = 0, plug_over = 0; // overfill (mass above one full cell) in those bands, cells
+};
+
+ShowcaseStats showcase_stats(const World& w, const Parcels& p, bool mirror) {
+    const auto mx = [&](int x) { return mirror ? 1023 - x : x; };
+    const auto q = [&](int x0, int y0, int x1, int y1) {
+        const int a = mirror ? 1024 - x1 : x0, b = mirror ? 1024 - x0 : x1;
+        return static_cast<double>(quantity(w, p, a, y0, b, y1)) / 255.0;
+    };
+    ShowcaseStats r;
+    r.reservoir = q(8, 0, 400, 420);
+    r.curtain = q(400, 0, 560, 960);
+    r.plug_tank = q(568, 300, 800, 620);
+    r.under_plug = q(600, 628, 852, 880);
+    r.bottom = q(8, 888, 1016, 1016);
+    r.receiver = q(860, 700, 1000, 880);
+    r.wave_tank = q(568, 104, 1000, 296);
+    {   // brink rise: surface at the last 8 columns vs the surface 32-64 columns upstream
+        double up = 0; int n = 0;
+        for (int x = 336; x < 368; ++x) { const int t = water_top(w, mx(x), 0, 420); if (t < 420) { up += t; ++n; } }
+        if (n) {
+            int brink = 420;
+            for (int x = 392; x < 400; ++x) brink = std::min(brink, water_top(w, mx(x), 0, 420));
+            r.lip_rise = brink < 420 ? static_cast<int>(std::lround(up / n)) - brink : 0;
+        }
+    }
+    {   // plughole tank surface near the hole (columns 640-720) vs its median surface
+        std::vector<int> tops;
+        for (int x = 568; x < 800; ++x) { const int t = water_top(w, mx(x), 300, 620); if (t < 620) tops.push_back(t); }
+        if (!tops.empty()) {
+            std::vector<int> sorted = tops; std::sort(sorted.begin(), sorted.end());
+            const int median = sorted[sorted.size() / 2];
+            int highest = 620, lowest = 0;
+            for (int x = 640; x < 720; ++x) {
+                const int t = water_top(w, mx(x), 300, 620);
+                if (t < 620) { highest = std::min(highest, t); lowest = std::max(lowest, t); }
+                else lowest = 620;
+            }
+            r.plug_jet = highest < 620 ? std::max(0, median - highest) : 0;
+            std::vector<double> surface;
+            for (int x = 572; x < 796; ++x) {
+                if (x >= 656 && x < 704) continue;
+                surface.push_back(static_cast<double>(620 - water_top(w, mx(x), 300, 620)));
+            }
+            r.plug_rough = serration(surface);
+            r.plug_dimple = std::max(0, lowest - median);
+        }
+    }
+    {   // bottom pool surface left of the shelf (columns 8-592)
+        std::vector<double> h;
+        for (int x = 8; x < 592; ++x) h.push_back(static_cast<double>(1016 - water_top(w, mx(x), 628, 1016)));
+        // (the falling curtain joins the pool only where it touches the surface)
+        std::vector<double> sorted = h; std::sort(sorted.begin(), sorted.end());
+        const double median = sorted[sorted.size() / 2];
+        double peak = 0; for (const auto v : h) peak = std::max(peak, v - median);
+        r.bottom_spike = static_cast<int>(peak);
+        r.bottom_rough = serration(h);
+    }
+    {   // wave tank probes: mass height near each end
+        const auto col = [&](int x) {
+            std::uint64_t m = 0; for (int y = 104; y < 296; ++y) if (w.get(mx(x), y) == Material::Water) m += w.liquid_mass(mx(x), y);
+            return static_cast<double>(m) / 255.0;
+        };
+        r.probe_l = col(660); r.probe_r = col(980);
+    }
+    {   // standing columns in open air: the curtain band below the ledge and the plughole stream
+        const auto band = [&](int x0, int x1, int y0, int y1, int& run_max, double& over) {
+            std::uint64_t ov = 0;
+            for (int x = x0; x < x1; ++x) {
+                int run = 0;
+                for (int y = y0; y < y1; ++y) {
+                    if (w.get(mx(x), y) == Material::Water) {
+                        const auto m = w.liquid_mass(mx(x), y);
+                        if (m >= 255) { ++run; run_max = std::max(run_max, run); } else run = 0;
+                        if (m > 255) ov += m - 255U;
+                    } else run = 0;
+                }
+            }
+            over = static_cast<double>(ov) / 255.0;
+        };
+        band(400, 560, 120, 900, r.curtain_run, r.curtain_over);
+        band(640, 720, 628, 872, r.plug_run, r.plug_over);
+        for (int x = 600; x < 852; ++x) {
+            bool any = false;
+            for (int y = 700; y < 780 && !any; ++y) any = w.get(mx(x), y) == Material::Water;
+            r.plug_width += any ? 1 : 0;
+        }
+    }
+    return r;
 }
 
 void write_frame(const World& w, const Scene& s, const Parcels& p, const std::string& prefix, long long t) {
@@ -380,6 +509,16 @@ int main(int argc, char** argv) {
         double probe_max = -1e9, probe_min = 1e9, quiet_moved = 0;
         std::vector<double> probe_series;
         const int x_hi = s.lip > 0 ? s.lip : s.width - 4;
+        double show_res0 = 0, show_plug0 = 0, show_res_half = -1, show_plug_half = -1, show_jet_sum = 0, show_dimple_sum = 0, show_rough_sum = 0;
+        int show_lip_max = 0, show_jet_max = 0, show_spike_max = 0, show_n = 0, show_crun_max = 0, show_prun_max = 0;
+        double show_crun_sum = 0, show_prun_sum = 0, show_cover_max = 0, show_prough_sum = 0, show_pwidth_sum = 0;
+        std::FILE* showcsv = g.count("showcase") ? std::fopen(str("showcase", "").c_str(), "w") : nullptr;
+        if (showcsv) std::fprintf(showcsv, "tick,reservoir,curtain,plug_tank,under_plug,bottom,receiver,wave_tank,lip_rise,plug_jet,"
+                                           "plug_dimple,bottom_spike,bottom_rough,probe_l,probe_r,tick_us,curtain_run,curtain_over,plug_run,plug_over\n");
+        std::FILE* holecsv = g.count("holeflow") ? std::fopen(str("holeflow", "").c_str(), "w") : nullptr;
+        if (holecsv) std::fprintf(holecsv, "tick,plug_tank,tick_us,solved_chunks,falling_cells\n");
+        std::vector<double> hole_out;
+        double prev_plug = -1;
         for (long long t = 0; t <= ticks; ++t) {
             if (t == open) {
                 for (const auto& r : s.gate)
@@ -469,6 +608,28 @@ int main(int argc, char** argv) {
                         std::printf("\n");
                     }
                 }
+                if (name == "showcase") {
+                    const auto st = showcase_stats(w, p, num("mirror", 0) != 0);
+                    if (t == baseline_tick) { show_res0 = st.reservoir; show_plug0 = st.plug_tank; }
+                    if (t > baseline_tick) {
+                        if (show_res_half < 0 && st.reservoir * 2 <= show_res0) show_res_half = static_cast<double>(t - baseline_tick);
+                        if (show_plug_half < 0 && st.plug_tank * 2 <= show_plug0) show_plug_half = static_cast<double>(t - baseline_tick);
+                        show_lip_max = std::max(show_lip_max, st.lip_rise);
+                        show_jet_max = std::max(show_jet_max, st.plug_jet);
+                        show_jet_sum += st.plug_jet; show_dimple_sum += st.plug_dimple; ++show_n;
+                        show_spike_max = std::max(show_spike_max, st.bottom_spike);
+                        show_rough_sum += st.bottom_rough;
+                        show_crun_max = std::max(show_crun_max, st.curtain_run); show_prun_max = std::max(show_prun_max, st.plug_run);
+                        show_crun_sum += st.curtain_run; show_prun_sum += st.plug_run;
+                        show_cover_max = std::max(show_cover_max, st.curtain_over);
+                        show_prough_sum += st.plug_rough; show_pwidth_sum += st.plug_width;
+                    }
+                    if (showcsv)
+                        std::fprintf(showcsv, "%lld,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d,%d,%d,%.3f,%.2f,%.2f,%.1f,%d,%.1f,%d,%.1f\n", t,
+                                     st.reservoir, st.curtain, st.plug_tank, st.under_plug, st.bottom, st.receiver, st.wave_tank,
+                                     st.lip_rise, st.plug_jet, st.plug_dimple, st.bottom_spike, st.bottom_rough, st.probe_l, st.probe_r,
+                                     tick_us.empty() ? 0.0 : tick_us.back(), st.curtain_run, st.curtain_over, st.plug_run, st.plug_over);
+                }
                 if (g.count("frames") && t % num("frameevery", 50) == 0) write_frame(w, s, p, str("frames", "f"), t);
             }
             if (t == ticks) break;
@@ -477,6 +638,18 @@ int main(int argc, char** argv) {
             const double us = std::chrono::duration<double, std::micro>(Clock::now() - t0).count();
             tick_us.push_back(us);
             if (t > open) active_us.push_back(us);
+            if (name == "showcase") {
+                Parcels none;
+                const bool mirror = num("mirror", 0) != 0;
+                const double plug = static_cast<double>(quantity(w, none, mirror ? 224 : 568, 300, mirror ? 456 : 800, 620)) / 255.0;
+                if (prev_plug >= 0 && t > open) hole_out.push_back(prev_plug - plug);
+                prev_plug = plug;
+                if (holecsv) {
+                    const auto d = w.wave_flow_diagnostics();
+                    std::fprintf(holecsv, "%lld,%.2f,%.1f,%u,%llu\n", t + 1, plug, us, d.last_solved_chunks,
+                                 static_cast<unsigned long long>(d.last_falling_cells));
+                }
+            }
             if ((name == "ramp" || name == "tank") && t >= ticks - 100) quiet_moved += static_cast<double>(stats.moved_cells);
             if (name == "plug" && t < open && t >= open - 10) quiet_moved += static_cast<double>(stats.moved_cells);
         }
@@ -521,6 +694,25 @@ int main(int argc, char** argv) {
                     static_cast<double>(peak_parcel_units) / 255.0, static_cast<long long>(drift), pct(tick_us, 0.5),
                     pct(tick_us, 0.95), pct(active_us, 0.5), quiet_moved, envelope.c_str(), vessel.c_str(),
                     static_cast<unsigned long long>(w.state_hash()));
+        if (name == "showcase") {
+            // Hole flow smoothness: mean outflow and its tick-to-tick RMS change over ticks 100-500 after opening.
+            double mean = 0, rough = 0; int n = 0;
+            for (std::size_t i = 100; i < std::min<std::size_t>(hole_out.size(), 500); ++i) {
+                mean += hole_out[i];
+                if (i > 100) { const double dlt = hole_out[i] - hole_out[i - 1]; rough += dlt * dlt; }
+                ++n;
+            }
+            if (n) { mean /= n; rough = std::sqrt(rough / std::max(1, n - 1)); }
+            std::printf("showcase reservoir_half=%.0f plug_half=%.0f lip_rise_max=%d plug_jet_max=%d plug_jet_mean=%.2f "
+                        "plug_dimple_mean=%.2f hole_out_mean=%.2f hole_out_jitter=%.2f bottom_spike_max=%d bottom_rough_mean=%.3f "
+                        "curtain_run_max=%d curtain_run_mean=%.1f plug_run_max=%d plug_run_mean=%.1f curtain_over_max=%.1f plug_rough_mean=%.3f plug_width_mean=%.1f\n",
+                        show_res_half, show_plug_half, show_lip_max, show_jet_max, show_n ? show_jet_sum / show_n : 0.0,
+                        show_n ? show_dimple_sum / show_n : 0.0, mean, rough, show_spike_max, show_n ? show_rough_sum / show_n : 0.0,
+                        show_crun_max, show_n ? show_crun_sum / show_n : 0.0, show_prun_max, show_n ? show_prun_sum / show_n : 0.0, show_cover_max,
+                        show_n ? show_prough_sum / show_n : 0.0, show_n ? show_pwidth_sum / show_n : 0.0);
+        }
+        if (showcsv) std::fclose(showcsv);
+        if (holecsv) std::fclose(holecsv);
         if (csv) std::fclose(csv);
         if (prof) std::fclose(prof);
         return 0;
