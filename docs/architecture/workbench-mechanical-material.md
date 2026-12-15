@@ -242,8 +242,10 @@ physical body count can briefly be 15 while all 16 native slots remain retained.
 
 Material bodies are reserved frozen with collision layer/mask 0 and become rigid
 with layer/mask 1 on activation. Since FRAGMENT-CONTACT-004 (Draft/HOLD) a body
-is always activated awake. A native sleeping request is honoured only after the
-body completes one rigid segment, and is dropped if that step already moved it.
+is always activated awake. An incoming sleep flag is counted in
+`sleep_requests_awakened` and does not force sleep on activation. Rapier
+determines subsequent sleep. Segment observation and native commit see the
+same sleep sample without an intervening owner state write.
 Sending a body to sleep in the same transition left the selected Rapier backend
 without a contact against the static terrain it rested on. In Timber and Acid, a
 one-cell Wood split child then fell through the intact Wall floor and held the

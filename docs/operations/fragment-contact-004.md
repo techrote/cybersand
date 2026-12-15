@@ -66,23 +66,29 @@ or sent to sleep only after one rigid step, it rested in all 20.
 
 ## Correction
 
-`object_shard_owned_session.gd::_activate_material_body` now always activates a
-body **awake**. A native sleeping request is remembered and honoured after the
-first completed segment (`_apply_deferred_material_sleep`, from the segment
-payload).
+`object_shard_owned_session.gd::_activate_material_body` always activates a
+body **awake**. Rapier alone decides when it later sleeps, using its unchanged
+sleep policy. The owner applies no delayed sleep request, speed threshold,
+angular threshold or post-solver sleep command. This preserves contact discovery
+while leaving subsequent motion, contact wake-up and natural quiescence to the
+selected solver.
 
-- If that rigid step left the body at rest, it is put to sleep.
-- If the step moved it by more than one step of gravity, something touched it.
-  The request is then dropped and the physics engine's own sleep decides.
+Activation reads back the awake state along with the existing mode, space,
+layers and velocities. Completed solver state is then captured, published and
+submitted to native without any intervening sleep mutation.
+`material_diagnostics()` reports `awake_activations` and
+`sleep_requests_awakened`; the latter counts native sleeping proposals that took
+this awake activation path. These are diagnostic counts, not sleep controls.
 
-This is the general rule: no material body goes to sleep before it has
-completed one rigid step in the space. Readback guards, consumed time,
-residency, custody and the frozen reservation are unchanged. There are no
-teleports, deletions, clamps or fixture checks.
-
-`material_diagnostics()` now reports `deferred_sleep_applied` and
-`deferred_sleep_released`. In the Timber and Acid route the single sleeping
-activation (body 15) was released, because its neighbours were already moving it.
+**Superseded initial proposal.** The original #1032 candidate deferred the
+native request by one segment and forced sleep below
+`gravity * segment_delta * 1.5 + 0.01` and angular speed `0.05`. Review found that
+this mutated the body after its completed observation/native payload was built,
+so the real sleeping state could differ from both receipts. Low speed also did
+not establish an absence of contact or sustained force. That heuristic and its
+`deferred_sleep_applied`/`deferred_sleep_released` counters are removed. The old
+Linux results below remain historical evidence for that earlier candidate;
+they do not qualify this corrective source.
 
 ### Refusal witness
 
@@ -95,7 +101,7 @@ absent when no body left the bounds, as in the separate `translation_limit` and
 Tower refusals. Populating the native-side diagnostic is a separate native
 change and was not attempted here.
 
-## Off/on comparison
+## Initial proposal off/on comparison (historical)
 
 | Route (600 intervals, Step and Play) | Base | Candidate |
 |---|---|---|
@@ -109,19 +115,18 @@ body 10 reaches about 240 px/s, about 4 px per single segment. Native fills its
 diagnostic correctly. It is not tunnelling.
 
 **How it looks.** Body 15 now lands and stays where the split put it. It joins
-the native floor cells at interval 297 instead of dropping out of the world. A
-split child that native marked sleeping may now take one segment (about 4 ms of
-game time) to settle, or a little longer if a neighbour is still moving it.
+the native floor cells at interval 297 instead of dropping out of the world. A split child marked sleeping by native is activated awake and subsequently follows the selected solver's contact and sleep decisions. This description concerns the earlier observation, not new-source acceptance.
 
 **Cost.** Process CPU to interval 330 is unchanged: base 6.68 / 6.67 / 6.65 s,
-candidate 6.64 / 6.71 / 6.67 s. The new per-segment scan touches at most the 16
-material records. Interval wall time is paced at 60 Hz (about 16.2 ms on both)
+candidate 6.64 / 6.71 / 6.67 s. The initial proposal scanned at most the 16 material records per segment; the natural-sleep correction removes that scan. Interval wall time is paced at 60 Hz (about 16.2 ms on both)
 and is not a cost measure.
 
-**Unassisted reference.** The correction has no switch. The old activation
-order is a hard-fault bug with no gameplay value. It remains reproducible from
-the base commit and is pinned by `test_material_activation_sleep_contact.gd`,
-which reports the legacy hazard on the selected backend without asserting it.
+**Unassisted reference.** The correction has no switch. The original activation
+order remains reproducible from the base commit; the earlier raw shape/drop
+matrix is retained in the #1032 evidence record. The current activation fixture
+calls the production owner and native transactions, checks every completed
+segment and requires natural quiescence rather than copying an activation
+sequence or manually putting test bodies to sleep.
 
 ### Controls that did not fix it
 
@@ -151,25 +156,93 @@ is **not** the TIMBER-337 mechanism and remains open (M5-03).
   default (`--timber-intervals=N`, minimum 400) and checks:
   - no fault;
   - no material rectangle centre more than 0.75 px inside intact terrain, every interval;
-  - every body inside the admitted bounds, every interval;
+  - every actual rectangle footprint inside the admitted bounds, every interval;
   - Wood count never above its start;
-  - every deferred sleep request resolved;
+  - a real native sleeping split proposal was activated awake;
+  - actual and published sleeping state agree after every interval, and native sleep agrees at the same completed solver frontier;
   - every remaining body asleep at the end;
   - the refusal witness.
 
   On the base it fails with the owner's reason and detects body 15 embedded
   from interval 298, 40 intervals before the hold.
 - `godot/tests/test_material_activation_sleep_contact.gd`: the activation
-  sequence on the selected physics server, for 1×1, 3×3, 8×2 and 2×5 bodies, gaps
-  0 and 2, upright and at −3.12 rad. Every corrected case must rest with a terrain
-  contact.
+  path through an actual native World and production material owner, using 1×1
+  and 3×3 Wood with one and four workers. A naturally sleeping parent is cut
+  through native witnessed edits to create an actual sleeping split child. Every
+  completed segment compares the actual sleep state with both the native pose
+  and immutable published observation; all bodies must settle naturally and
+  ownership leases must retire. No copied activation implementation or manual
+  test sleep command substitutes for that path.
 
 ## Integration handback
 
 - Stack on `codex/admit-refinement` (#1025). The change is two GDScript files
-  plus two tests. Run both new tests and the broad mechanical/ObjectShard/M5
+  plus two tests. The natural-sleep corrective checkpoint starts at integrated
+  `eead161fd37b1aae8be48ba708b9210a84eb3fb5` with a local GDScript/test delta. Run both new tests and the broad mechanical/ObjectShard/M5
   suites. In the local comparison, 117 runs had identical exit status and ok
   flags on base and candidate, and 48 original-exact cases produced identical
   results.
 - Hosted Native/GDExtension/Windows gates, runtime publication and owner
   replay on the Windows evaluator remain outstanding. Linux evidence only.
+
+## Natural-sleep corrective qualification — 15 December 2026
+
+This source removes post-observation mutation and delegates quiescence to the
+selected solver. The integration worktree, source index and production runtime
+bytes are unchanged by the local tests. Matched Linux source archives and test
+results are recorded under
+`CyberSand-Assessments/Consolidation-001/fragment-004-natural-sleep`; completion
+and any limitations are recorded after the isolated runs. Windows and resulting
+source application qualification remain independently required.
+
+### Completed solver state and roster updates
+
+A native chemistry/split boundary can legitimately propose a sleeping body
+while the adapter has just awakened its replacement collider. The existing
+`_install_material_geometry` already wakes changed geometry; new activation now
+follows the same explicit awake rule. Population reconciliation publishes the
+new roster without `native_tick_completed=true`. That is a new activation or
+geometry frontier, not a completed solver pose. The Timber control compares
+actual and immutable published state in both scopes, and compares native sleep
+only at the same completed native frontier. The focused activation control
+compares all three after **every prepared and advanced segment**, before native
+chemistry and population changes, so an intervening sleep mutation cannot be
+hidden by later segments.
+
+A paused ordinary native ERASE on the newly awakened split child is also
+exercised before its first segment. It accepts the exact current material/pose
+witness, removes exactly one owned Wood cell, consumes no solver or native
+time, acknowledges replacement geometry and then continues to natural rest.
+The separate exact sleeping comparisons in compact reciprocal-contact preflight
+and native velocity-only contact-response acknowledgement remain unchanged;
+they concern post-solver responses rather than paused user edits. Any refused
+contact response retains its existing custody and partial-time outcome.
+
+### Corrective Linux outcome
+
+The isolated receiving baseline is `eead161fd37b1aae8be48ba708b9210a84eb3fb5`.
+Pinned Linux native SHA256 is
+`61ecbc46845e439a0feb4f62ed257810a926c7d8b3e6b711c06975ad8cb721cf`,
+Rapier is `e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e`,
+and official Godot4.7 is
+`f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75`.
+Both source copies use the same verified bytes; only the candidate owner and
+the identical focused tests are overlaid in separate disposable WSL projects.
+No production checkout, index or native binary is changed by execution.
+
+- Real activation, native sleeping-parent split, paused child edit, per-segment
+  custody and natural quiescence: **26,784 checks pass**. The matched earlier
+  heuristic owner fails the same completed-state comparison with a clean
+  failure receipt, proving that the control exercises the unsafe applied path.
+- Timber Step: **4,816 checks pass**, 1,200 intervals / 4,800 segments.
+- Timber Play: **3,617 checks pass**, 1,200 intervals / 4,800 segments.
+- Each Timber run compares 5,319 completed-native body frontiers and 136 roster
+  frontiers, records zero sleep mismatches, and ends with no awake bodies.
+  Fifteen actual awake activations include one native sleeping proposal.
+- All final processes report zero script/parse/load errors. Earlier intermediate
+  test defects and failed comparisons are retained separately in the assessment;
+  they are not qualified passes.
+
+These are Linux headless controls with private data/config/cache and sequential
+`nice -n 10` processes, bounded at 180 seconds for import and 600 seconds per
+test. They establish no rendered/Windows or owner acceptance claim.

@@ -20,8 +20,8 @@ joined-source runtime publication and qualification remain outstanding.
 [Timber and Acid FRAGMENT-CONTACT-004](operations/fragment-contact-004.md) (Draft/HOLD,
 2026-12-15) explains the TIMBER-337 hold. A one-cell Wood split child was sent to sleep
 in the same step it became rigid, never touched the floor it rested on, and fell out of
-the world. Material bodies now wake on activation and sleep after one rigid step;
-refused commits name the body that left the bounds.
+the world. Material bodies activate awake and Rapier manages subsequent sleep.
+The owner can identify out-of-bounds bodies on refused commits.
 
 Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
 

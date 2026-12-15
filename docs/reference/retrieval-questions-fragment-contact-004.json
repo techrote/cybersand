@@ -18,8 +18,8 @@
       "query": "When does a coherent material fragment go to sleep after activation?",
       "canonical": ["operations/fragment-contact-004.md", "architecture/workbench-mechanical-material.md"],
       "facts": [
-        "Bodies always activate awake; a native sleeping request is honoured after one completed rigid segment.",
-        "The request is dropped if that step already moved the body, and material_diagnostics reports deferred_sleep_applied and deferred_sleep_released."
+        "Bodies always activate awake, and the unchanged selected solver alone decides subsequent sleep.",
+        "No delayed sleep heuristic or post-observation sleep mutation remains; material_diagnostics reports awake_activations and sleep_requests_awakened."
       ],
       "sources": ["../godot/scripts/object_shard_owned_session.gd"]
     },

@@ -8,7 +8,7 @@ extends "res://tests/test_cumulative_mechanical_workbench.gd"
 # contact, fell through it and held at interval 337 with NotResident.
 # Checks run beyond 400 intervals into settlement: no fault, no material body
 # embedded in intact terrain, every body inside the admitted bounds, no Wood
-# duplication, honoured deferred sleep, settled bodies, and the owner-side
+# duplication, natural solver sleep, settled bodies, and the owner-side
 # refusal witness. Usage: -- [--timber-mode=play] [--timber-intervals=N]
 
 const FLOOR_PENETRATION_SLACK: float = 0.75
@@ -16,6 +16,10 @@ var mode: String = "step"
 var target: int = 480
 var embedded_samples: Array[Dictionary] = []
 var interval_usec: Array[int] = []
+var sleep_frontier_mismatches: int = 0
+var sleep_frontier_differences: Array[Dictionary] = []
+var native_sleep_frontiers: int = 0
+var roster_sleep_frontiers: int = 0
 
 func terrain_rects(owner: RefCounted) -> Array[Rect2]:
 	var rects: Array[Rect2] = []
@@ -53,11 +57,18 @@ func embedded_bodies(owner: RefCounted) -> Array[Dictionary]:
 
 func outside_bounds(owner: RefCounted) -> Array[int]:
 	var result: Array[int] = []
-	var bounds := Rect2(owner.get("_material_bounds") if owner.get("_material_bounds") != null else Rect2i(0, 0, 512, 512))
+	var bounds := Rect2(owner._material_bounds)
 	for id: Variant in owner._material_bodies:
 		var record: Dictionary = owner._material_bodies[id]
-		if record.active and not bounds.has_point((record.node as RigidBody2D).global_position):
-			result.append(int(id))
+		if not record.active: continue
+		var transform: Transform2D = PhysicsServer2D.body_get_state((record.node as RigidBody2D).get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var rectangles: PackedInt32Array = record.rectangles
+		var outside: bool = false
+		for index: int in range(0,rectangles.size(),4):
+			for corner: Vector2 in [Vector2(rectangles[index],rectangles[index+1]),Vector2(rectangles[index]+rectangles[index+2],rectangles[index+1]),Vector2(rectangles[index],rectangles[index+1]+rectangles[index+3]),Vector2(rectangles[index]+rectangles[index+2],rectangles[index+1]+rectangles[index+3])]:
+				var point: Vector2 = transform*corner
+				outside = outside or point.x<bounds.position.x or point.y<bounds.position.y or point.x>bounds.end.x or point.y>bounds.end.y
+		if outside: result.append(int(id))
 	return result
 
 func run() -> void:
@@ -98,7 +109,7 @@ func run() -> void:
 			if not check(bench.step_once(),"ordinary Step accepted " + str(before)): break
 			if not await until(func() -> bool:return not bench.step_pending or not controller.active() or not controller.fault.is_empty(),"interval acknowledgement " + str(before)): break
 		else:
-			while controller.completed_intervals == before and controller.active() and controller.fault.is_empty(): await process_frame
+			while controller.completed_intervals == before and controller.active() and controller.fault.is_empty() and Time.get_ticks_msec()-started<600000: await process_frame
 		interval_usec.append(Time.get_ticks_usec() - tick_started)
 		var embedded: Array[Dictionary] = embedded_bodies(owner)
 		if not embedded.is_empty() and embedded_samples.size() < 8:
@@ -108,20 +119,37 @@ func run() -> void:
 			if owner._material_bodies[id].active: active_count += 1
 		peak_bodies = maxi(peak_bodies, active_count)
 		check(outside_bounds(owner).is_empty(), "material bodies inside admitted bounds at " + str(controller.completed_intervals))
-		wood_max = maxi(wood_max, actual_count(controller.material.frame(), Setup.WOOD))
+		var completed_frame: Dictionary = controller.material.frame()
+		var completed_publication: Dictionary = owner.observe()
+		var published_ids: PackedInt64Array = completed_publication.get("body_ids",PackedInt64Array())
+		var published_states: PackedFloat64Array = completed_publication.get("states",PackedFloat64Array())
+		if not check(published_states.size() == published_ids.size()*10,"complete immutable sleep publication"): break
+		for shard: Dictionary in completed_frame.get("shards",[]):
+			var id: int = int(shard.id)
+			if not owner._material_bodies.has(id) or not owner._material_bodies[id].active: continue
+			var rid: RID = (owner._material_bodies[id].node as RigidBody2D).get_rid()
+			var actual_sleep: bool = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING)
+			var slot: int = published_ids.find(id)
+			# A newly activated child has no completed solver sample until its first segment.
+			if slot < 0: continue
+			# Population reconciliation may publish a new activation/geometry
+			# frontier after native chemistry, before its first solver sample.
+			var native_completed: bool = bool(completed_publication.get("native_tick_completed",false))
+			if native_completed: native_sleep_frontiers += 1
+			else: roster_sleep_frontiers += 1
+			if actual_sleep != (published_states[slot*10+9] != 0.0) or (native_completed and actual_sleep != bool(shard.sleeping)):
+				sleep_frontier_mismatches += 1
+				if sleep_frontier_differences.size()<8: sleep_frontier_differences.append({"interval":controller.completed_intervals,"id":id,"actual":actual_sleep,"native":bool(shard.sleeping),"published":published_states[slot*10+9],"native_geometry":shard.geometry_revision,"applied_geometry":shard.applied_physics_revision,"published_geometry":completed_publication.get("geometry_revisions",{}).get(id,-1),"pose_serial":shard.pose_serial,"publication_step":completed_publication.get("step",-1)})
+		wood_max = maxi(wood_max, actual_count(completed_frame, Setup.WOOD))
 	if mode == "play" and not host.paused: bench.toggle_pause()
 	check(controller.fault.is_empty(), "no Structures fault: " + controller.fault)
 	check(controller.completed_intervals >= target, "%d intervals completed (%d)" % [target, controller.completed_intervals])
 	check(embedded_samples.is_empty(), "no material body passes into intact terrain")
 	check(wood_max <= wood_start, "Wood custody never duplicates (%d > %d)" % [wood_max, wood_start])
 	var diagnostics: Dictionary = owner.material_diagnostics()
-	# Every native sleeping request deferred at activation was resolved after one
-	# rigid step: honoured, or released because contact had already moved it.
-	var unresolved: Array[int] = []
-	for id: Variant in owner._material_bodies:
-		if int(owner._material_bodies[id].get("deferred_sleep_step", -1)) >= 0: unresolved.append(int(id))
-	check(int(diagnostics.get("deferred_sleep_applied", 0)) + int(diagnostics.get("deferred_sleep_released", 0)) > 0, "a sleeping split child was activated through the deferred path")
-	check(unresolved.is_empty(), "deferred sleeping requests resolved after one rigid step: " + str(unresolved))
+	check(int(diagnostics.get("sleep_requests_awakened", 0)) > 0, "a real native sleeping split child activates awake")
+	check(native_sleep_frontiers > 0,"completed native sleep frontiers were compared")
+	check(sleep_frontier_mismatches == 0, "actual, native and published sleeping states agree after every completed interval")
 	var awake: Array[int] = []
 	for id: Variant in owner._material_bodies:
 		var record: Dictionary = owner._material_bodies[id]
@@ -146,7 +174,7 @@ func run() -> void:
 	records.append({"case":"timber-acid-fragment-contact","mode":mode,"intervals":controller.completed_intervals,
 		"segments":controller.completed_segments,"fault":controller.fault,"wood_start":wood_start,"wood_max":wood_max,
 		"peak_active_bodies":peak_bodies,"embedded_samples":embedded_samples,"awake_at_end":awake,
-		"deferred_sleep_applied":diagnostics.get("deferred_sleep_applied", -1),"deferred_sleep_released":diagnostics.get("deferred_sleep_released", -1),
+		"awake_activations":diagnostics.get("awake_activations", -1),"sleep_requests_awakened":diagnostics.get("sleep_requests_awakened", -1),"sleep_frontier_mismatches":sleep_frontier_mismatches,"sleep_frontier_differences":sleep_frontier_differences,"native_sleep_frontiers":native_sleep_frontiers,"roster_sleep_frontiers":roster_sleep_frontiers,
 		"interval_wall_usec_mean":total / maxi(1, interval_usec.size()),
 		"interval_wall_usec_p95":sorted_usec[int(sorted_usec.size() * 0.95)] if not sorted_usec.is_empty() else 0,
 		"scope":"Headless ordinary route wall time per acknowledged interval; includes process-frame pacing"})

@@ -23,9 +23,9 @@ var _material_lifetime_started: bool = false
 var _material_retirement_pending: bool = false
 var _material_world_custody: World2D
 var _material_bounds := Rect2i()
-# FRAGMENT-CONTACT-004: native sleeping requests applied after one rigid step.
-var _deferred_sleep_applied: int = 0
-var _deferred_sleep_released: int = 0
+# Activation is awake; the selected solver alone decides subsequent sleep.
+var _material_awake_activations: int = 0
+var _material_sleep_requests_awakened: int = 0
 # Explicit M5 routing suppresses automatic re-promotion of rubble.
 var _m5_enabled: bool = false
 var _m5_pending: bool = false
@@ -491,28 +491,7 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 			"pose_serial":_material_pose_serial,"x":values[offset],"y":values[offset + 1],
 			"rotation":rotation,"vx":values[offset + 3],"vy":values[offset + 4],
 			"angular_velocity":values[offset + 5],"sleeping":values[offset + 9] != 0.0})
-	_apply_deferred_material_sleep()
 	return {"poses":poses,"workbench_sample":{}}
-
-
-# Honour a deferred native sleeping request once the body has completed a
-# rigid step. The request is dropped (the body stays awake and physics decides)
-# if that step already moved it beyond one step of gravity: something touched it.
-func _apply_deferred_material_sleep() -> void:
-	for id: Variant in _material_bodies:
-		var record: Dictionary = _material_bodies[id]
-		var due: int = int(record.get("deferred_sleep_step", -1))
-		if due < 0 or not record.active or _manual_step_count <= due:
-			continue
-		record["deferred_sleep_step"] = -1
-		var rid: RID = (record.node as RigidBody2D).get_rid()
-		var velocity: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
-		var angular: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
-		if velocity.length() <= _material_gravity * _segment_delta * 1.5 + 0.01 and absf(angular) <= 0.05:
-			PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, true)
-			_deferred_sleep_applied += 1
-		else:
-			_deferred_sleep_released += 1
 
 
 # Owner-side witness for a refused commit: every body whose rectangles leave the
@@ -750,20 +729,22 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	# rigid step can obtain no contact with the static terrain it rests on. A
 	# rotated fragment (the one-cell Wood split child at -3.12 rad) then fell
 	# through the intact floor once woken. Activate awake; the native sleeping
-	# request is honoured after the first completed segment
-	# (_apply_deferred_material_sleep).
+	# request is replaced by awake activation. Rapier decides subsequent sleep;
+	# no owner mutation may invalidate the completed sample or native payload.
 	node.sleeping = false
-	record["deferred_sleep_step"] = _manual_step_count if bool(shard.sleeping) else -1
 	var rid: RID = node.get_rid()
 	if (PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_RIGID
 		or PhysicsServer2D.body_get_space(rid) != _space
 		or PhysicsServer2D.body_get_collision_layer(rid) != 1
 		or PhysicsServer2D.body_get_collision_mask(rid) != 1
+		or bool(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING))
 		or not Vector2(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(velocity)
 		or not is_equal_approx(float(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),angular)):
 		return _material_hold("material_activation_readback")
 	record.active = true
 	record.native = _cached_native_identity(shard)
+	_material_awake_activations += 1
+	if bool(shard.sleeping): _material_sleep_requests_awakened += 1
 	return _reconcile_material_members()
 
 
@@ -1507,7 +1488,7 @@ func material_diagnostics() -> Dictionary:
 		"terrain_chunks":_material_terrain.size(),"fault":_material_fault,"pose_serial":_material_pose_serial,
 		"geometry_usec":_geometry_usec,"terrain_usec":_terrain_usec,"events":_material_events.duplicate(true),
 		"native_session":_material_session,"world_incarnation":_material_incarnation,
-		"deferred_sleep_applied":_deferred_sleep_applied,"deferred_sleep_released":_deferred_sleep_released}
+		"awake_activations":_material_awake_activations,"sleep_requests_awakened":_material_sleep_requests_awakened}
 
 
 func shutdown() -> void:

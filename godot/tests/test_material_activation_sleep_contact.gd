@@ -1,103 +1,112 @@
-extends SceneTree
+extends "res://tests/test_object_shard_owned_session.gd"
 
-# FRAGMENT-CONTACT-004: backend-level activation contract for coherent material
-# fragments. A fragment is reserved frozen with collision layer/mask 0, enters
-# the space, then becomes rigid with layer/mask 1 while already resting on
-# static terrain. Requesting sleep in that same transition left the selected
-# backend without a terrain contact for some rotated fragments (the TIMBER-337
-# one-cell Wood child at rotation -3.122 rad): once woken it fell straight
-# through the floor. The owner therefore activates awake and honours the native
-# sleeping request after one completed rigid step. This test proves the
-# corrected sequence rests in every shape/rotation/gap case and reports (without
-# asserting, since a backend fix may remove it) the legacy hazard.
+# Exercise the production owner, actual native promotion and post-solver sample.
+# No copied activation sequence or test-imposed sleep substitutes for this path.
+func sleep_custody(value: Dictionary, label: String) -> bool:
+	var owner: RefCounted = value.owner
+	var frame: Dictionary = owner.material_snapshot()
+	var publication: Dictionary = owner.observe()
+	var ids: PackedInt64Array = publication.get("body_ids",PackedInt64Array())
+	var states: PackedFloat64Array = publication.get("states",PackedFloat64Array())
+	if not check(states.size() == ids.size()*10,label + ": complete immutable sleep publication"): return false
+	var equal: bool = true
+	for shard: Dictionary in frame.shards:
+		var id: int = int(shard.id)
+		if not owner._material_bodies.has(id) or not owner._material_bodies[id].active: continue
+		var node: RigidBody2D = owner._material_bodies[id].node
+		var actual: bool = PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING)
+		var slot: int = ids.find(id)
+		if not check(slot >= 0,label + ": published body identity"): return false
+		equal = equal and actual == bool(shard.sleeping) and actual == (states[slot*10+9] != 0.0)
+	return check(equal,label + ": actual, publication and native sleep frontier agree")
 
-const FLOOR := Rect2(128, 464, 64, 8)
-const ROTATION := -3.1224806
-var checks: int = 0
-var failures: Array[String] = []
+func all_asleep(owner: RefCounted) -> bool:
+	for record: Dictionary in owner._material_bodies.values():
+		if record.active and not bool(PhysicsServer2D.body_get_state((record.node as RigidBody2D).get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING)):
+			return false
+	return true
 
-func _initialize() -> void:
-	run.call_deferred()
+func continue_owner(value: Dictionary, count: int, label: String) -> bool:
+	for interval: int in range(count):
+		if not check(value.owner.synchronize_population().get("accepted",false),label + ": native population ready"): return false
+		if not check(value.owner.begin_interval(4).get("accepted",false),label + ": interval begins"): return false
+		for segment: int in range(4):
+			if not check(value.owner.prepare_segment().get("accepted",false),label + ": segment prepares"): return false
+			var result: Dictionary = value.owner.advance_segment()
+			if not check(result.get("accepted",false),label + ": actual segment " + str(segment)):
+				records.append({"case":label,"interval":interval,"segment":segment,"failure":result})
+				return false
+			if not sleep_custody(value,label): return false
+		if not check(value.owner.complete_interval().get("accepted",false),label + ": native interval completes"): return false
+		if not check(value.owner.synchronize_population().get("accepted",false),label + ": continuation ready"): return false
+	return true
 
-func check(value: bool, label: String) -> bool:
-	checks += 1
-	if not value:
-		failures.append(label)
-		push_error("MATERIAL_ACTIVATION_SLEEP_CONTACT " + label)
-	return value
+func activation(workers: int, size: Vector2i) -> void:
+	var value: Dictionary = fixture(workers)
+	var label: String = "%dx%d/workers%d" % [size.x,size.y,workers]
+	if not value.admission.get("accepted",false): close(value);return
+	author(value,Vector2i(50,160),size)
+	if not check(value.owner.synchronize_population().get("accepted",false),label + ": real native promotion activates"):
+		close(value);return
+	for record: Dictionary in value.owner._material_bodies.values():
+		check(not bool(PhysicsServer2D.body_get_state((record.node as RigidBody2D).get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING)),label + ": activation readback is awake")
+	if continue_owner(value,180,label):
+		check(all_asleep(value.owner),label + ": solver settles naturally without owner sleep writes")
+		check(wood_census(value.owner.material_snapshot()) == size.x*size.y,label + ": exact owned Wood retained")
+	records.append({"case":label,"diagnostics":value.owner.material_diagnostics()})
+	close(value)
 
-func make_floor() -> StaticBody2D:
-	var node := StaticBody2D.new()
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = FLOOR.size
-	shape.shape = rect
-	shape.position = FLOOR.get_center()
-	node.add_child(shape)
-	root.add_child(node)
-	return node
-
-# Mirrors _reserve_material_body: frozen, layer/mask 0, CCD cast-shape, unit mass.
-func make_fragment(size: Vector2, origin: Vector2, flipped: bool) -> RigidBody2D:
-	var node := RigidBody2D.new()
-	node.freeze = true
-	node.collision_layer = 0
-	node.collision_mask = 0
-	node.continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
-	node.max_contacts_reported = 32
-	node.mass = 1.0
-	var material := PhysicsMaterial.new()
-	material.friction = 0.78
-	node.physics_material_override = material
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = size
-	shape.shape = rect
-	shape.position = size * 0.5
-	node.add_child(shape)
-	node.transform = Transform2D(ROTATION, origin + size) if flipped else Transform2D(0.0, origin)
-	return node
-
-func drop(size: Vector2, gap: float, flipped: bool, deferred: bool) -> Dictionary:
-	var floor_node := make_floor()
-	for _i: int in 3: await physics_frame
-	var node := make_fragment(size, Vector2(140.0, FLOOR.position.y - size.y - gap), flipped)
-	root.add_child(node)
-	await physics_frame
-	node.freeze = false
-	node.collision_layer = 1
-	node.collision_mask = 1
-	node.sleeping = not deferred
-	await physics_frame
-	if deferred: node.sleeping = true
-	var start_y: float = node.global_position.y
-	var floor_frames: int = 0
-	for i: int in 180:
-		if i == 30: node.sleeping = false # a neighbour wakes it
-		await physics_frame
-		var state := PhysicsServer2D.body_get_direct_state(node.get_rid())
-		for c: int in state.get_contact_count():
-			if state.get_contact_collider_object(c) == floor_node: floor_frames += 1
-	var result: Dictionary = {"size":[size.x,size.y],"gap":gap,"flipped":flipped,"deferred":deferred,
-		"drop":node.global_position.y - start_y,"floor_contact_frames":floor_frames}
-	node.free()
-	floor_node.free()
-	return result
+func sleeping_split() -> void:
+	var value: Dictionary = fixture()
+	if not value.admission.get("accepted",false):close(value);return
+	author(value,Vector2i(50,160),Vector2i(9,3))
+	if not check(value.owner.synchronize_population().get("accepted",false),"sleeping split: parent promoted"):
+		close(value);return
+	if not continue_owner(value,180,"sleeping split parent"):close(value);return
+	check(all_asleep(value.owner),"sleeping split: parent naturally asleep before native cut")
+	var parent: Dictionary = value.owner.material_snapshot().shards[0]
+	for y: int in range(int(parent.height)):
+		var fresh: Dictionary = value.owner.material_snapshot().shards[0]
+		var cell: int = y*int(parent.width)+5
+		if cell < fresh.roles.size() and int(fresh.roles[cell]) == 1:
+			if not check(value.owner.request_material_action(int(parent.id),cell,"erase").get("ok",false),"sleeping split: native witnessed cut"):
+				close(value);return
+			if not check(value.owner.synchronize_population(false).get("accepted",false),"sleeping split: geometry acknowledged"):
+				close(value);return
+	if not check(value.owner.synchronize_population().get("accepted",false),"sleeping split: actual child promoted"):
+		close(value);return
+	check(int(value.owner.material_diagnostics().get("sleep_requests_awakened",0))>0,"sleeping split: real native sleeping activation was awakened")
+	# A paused user edit is a native material transaction, not a contact ACK.
+	# Exercise it before the awakened child has consumed any solver time.
+	var before_edit: Dictionary = value.owner.material_snapshot()
+	var before_wood: int = wood_census(before_edit)
+	var before_tick: int = int(value.world.get_tick_index())
+	var before_steps: int = int(value.owner._manual_step_count)
+	var edited: bool = false
+	for child: Dictionary in before_edit.shards:
+		if int(child.id) == int(parent.id) or not child.owns_inventory: continue
+		for cell: int in range(child.roles.size()):
+			if int(child.roles[cell]) != 1: continue
+			var action: Dictionary = value.owner.request_material_action(int(child.id),cell,"erase")
+			edited = check(action.get("ok",false),"sleeping split: paused edit of newly awakened child accepts exact native witness")
+			records.append({"case":"paused sleeping-child edit","receipt":action})
+			break
+		break
+	check(edited,"sleeping split: a fresh child was edited before its first segment")
+	check(wood_census(value.owner.material_snapshot()) == before_wood-1,"paused child edit debits exactly one owned Wood cell")
+	check(int(value.world.get_tick_index()) == before_tick and int(value.owner._manual_step_count) == before_steps,"paused child edit consumes no native or solver time")
+	if not check(value.owner.synchronize_population(false).get("accepted",false),"paused child edit geometry acknowledged"):
+		close(value);return
+	if continue_owner(value,180,"sleeping split children"):
+		check(all_asleep(value.owner),"sleeping split: children naturally quiescent")
+		records.append({"case":"sleeping split","diagnostics":value.owner.material_diagnostics(),"wood":wood_census(value.owner.material_snapshot())})
+	close(value)
 
 func run() -> void:
-	var rows: Array[Dictionary] = []
-	var hazard: int = 0
-	for size: Vector2 in [Vector2(1,1), Vector2(3,3), Vector2(8,2), Vector2(2,5)]:
-		for gap: float in [0.0, 2.0]:
-			for flipped: bool in [false, true]:
-				var corrected: Dictionary = await drop(size, gap, flipped, true)
-				var legacy: Dictionary = await drop(size, gap, flipped, false)
-				rows.append(corrected); rows.append(legacy)
-				var label: String = "%dx%d gap %.0f %s" % [size.x, size.y, gap, "flipped" if flipped else "upright"]
-				check(float(corrected.drop) <= gap + 0.25, "corrected activation rests on terrain: " + label + " drop " + str(corrected.drop))
-				check(int(corrected.floor_contact_frames) > 0, "corrected activation obtains a terrain contact: " + label)
-				if float(legacy.drop) > FLOOR.size.y: hazard += 1
-	print("MATERIAL_ACTIVATION_SLEEP_CONTACT ", JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures,
-		"legacy_sleep_in_transition_fell_through":hazard,"rows":rows,
-		"engine":PhysicsServer2D.get_class(),"physics_engine":ProjectSettings.get_setting("physics/2d/physics_engine")}))
+	for workers: int in [1,4]:
+		activation(workers,Vector2i(1,1))
+		activation(workers,Vector2i(3,3))
+	sleeping_split()
+	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"all real owner leases retired")
+	print("MATERIAL_ACTIVATION_SLEEP_CONTACT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":records,"scope":"production owner activation, natural quiescence and exact completed sleep custody"}))
 	quit(0 if failures.is_empty() else 1)

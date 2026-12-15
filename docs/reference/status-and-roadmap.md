@@ -28,10 +28,10 @@ outstanding, with Tower 84/336 and 85/339 still open.
 speed one. A one-cell Wood split child was activated asleep in the same transition as
 frozen → rigid while resting on the intact Wall floor. It had no floor contact, fell
 through once woken and left the admitted bounds at interval 337. Bodies now activate
-awake and honour sleep after one rigid step. The owner route runs 1,200 intervals clean
-in Step and Play at 1 and 4 workers, with unchanged CPU. Tower tick 85 is a different
-native refusal and is unchanged. The 1-segment `translation_limit` hold is pre-existing.
-Linux evidence only.
+awake and rely on Rapier for subsequent sleep. The original Linux donor ran
+1,200 intervals in Step and Play at 1 and 4 workers with a different deferred
+sleep policy. Its timings do not qualify the revised policy. Tower tick 85 is
+a separate native refusal. The 1-segment `translation_limit` hold is pre-existing.
 
 ## Cumulative development baseline 010A — one usable development product
 
