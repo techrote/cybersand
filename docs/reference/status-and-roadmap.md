@@ -60,6 +60,18 @@ tracks the independent #1027 runtime qualification. The
 [Windows pacing comparison](../operations/megaflora/performance-001/mature-response-reliability.md)
 covers the integrated refinement candidate and its limits.
 
+## Repeated Split FRAGMENT-CONTINUITY-005 — 2026-12-15, Draft/HOLD
+
+[Repeated Split](../operations/fragment-continuity-005.md) on one Structures body
+committed 8, 0, 0 cells while reporting acceptance (#983). The cut used the carrier
+frame's centre column, which the parent keeps empty after the first split. Split now
+cuts the balanced line through the body's occupied cells on its longer axis. It
+reports `cut`, `split_outcome` and `new_body_ids`, and refuses with
+`material_split_too_small` or `material_split_empty` instead of a zero-cell success.
+On the witness route it commits 8, 8, 8, 4, 4, 2 and then refuses. The Fragmentation
+Tower stall (native tick 83–85, protected-motion chain refusals) is a separate native
+motion-custody limit and is unchanged. GDScript only; no native or runtime change.
+
 ## Timber and Acid FRAGMENT-CONTACT-004 — 2026-12-15, Draft/HOLD
 
 [The TIMBER-337 hold](../operations/fragment-contact-004.md) was a contact defect, not a

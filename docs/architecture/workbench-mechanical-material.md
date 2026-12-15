@@ -253,6 +253,21 @@ session at interval 337 (`NotResident`). A refused commit also carries an
 owner-side `owner_witness` naming bodies whose attempted footprint leaves the
 admitted bounds. See [FRAGMENT-CONTACT-004](../operations/fragment-contact-004.md).
 
+## Structural Split
+
+`action("split")` erases one full line of the selected body's structural cells
+through the witnessed per-cell erase, then synchronises the population. Since
+FRAGMENT-CONTINUITY-005 (Draft/HOLD), the line is chosen from occupied structural
+cells, not from the carrier frame. It runs along the longer occupied axis and is
+the interior line that best balances structural cells on both sides (ties: carrier
+centre, then occupied centre). A parent keeps its carrier after a split, so the old
+fixed `width / 2` column was empty on every repeat. The receipt adds `cut`,
+`split_outcome` (`separated`, `separated_deferred` or `notched`) and
+`new_body_ids`. Bodies under three occupied cells in both directions refuse with
+`material_split_too_small`; a line with nothing erasable refuses with
+`material_split_empty`. Neither changes state, and no accepted Split commits zero
+cells. See [FRAGMENT-CONTINUITY-005](../operations/fragment-continuity-005.md).
+
 ## Mature botanical contact boundary
 
 The additional `test_workbench_mechanical_biology_capacity.gd` grows the original
