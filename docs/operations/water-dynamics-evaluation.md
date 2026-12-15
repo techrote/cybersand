@@ -188,3 +188,14 @@ historical artifact and all 116 original source inputs, materializes original
 Rapier/CLI LFS bytes, and records its completed preparation separately. The
 comparison uses owned child process trees, retaining timeouts, cleanup failures
 and all simulation differences. It never marks the previous failed run passed.
+
+## Drain profile coverage (15 December 2026)
+
+The integrated DISCHARGE-005 candidate adds profile 13. Each graphical
+scene must report all 14 profiles (154 frames across 11 scenes). The
+headless test requires 16 applications, including the return through 12
+to 0. Both required and completed counts must match the chosen mode.
+On Windows, `python -X utf8 tools/ci/test_water_dynamics_context.py`
+initially returned two failures and two errors under the old expectations.
+All 15 routing and receipt controls passed after correction. These synthetic
+checks do not establish live application behaviour.

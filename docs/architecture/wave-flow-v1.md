@@ -811,7 +811,10 @@ wall and the reservoir surface stays flat right up to the brink: the waterwall.
 | Deep flow | Wet faces below the 32 responding rows relax at gain `deep_flow` (default 4). A tall free-standing body then slumps instead of draining only through its top rows; contained waves also reflect more strongly. |
 
 `vx`, `vy` and both factors are authoritative per-cell state of a hybrid World
-and enter `state_hash` and `physical_state_hash`; `fv` is per-round scratch.
+and enter `state_hash`. With a nonzero drain slot, `physical_state_hash`
+also binds them and the Hybrid settings. The original slot-zero physical
+comparison omits those Hybrid fields for compatibility. Use `state_hash`
+as well when comparing that profile. `fv` is per-round scratch.
 Storage adds 13 bytes per resident cell (two int16, one uint8, two uint32) only when the hybrid is enabled. The
 reconcile pass skips rows whose faces are all zero, so a resting pool pays only
 the existing dry/zero-flux checks. Determinism is unchanged: no pass depends on
