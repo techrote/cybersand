@@ -15,7 +15,16 @@ func check(value: bool, message: String) -> void:
 
 func _run() -> void:
 	var began: int=Time.get_ticks_usec()
-	check(Settings.Shared.WATER_PROFILES.size()==13,"all historical profile indices retained plus the #1015 hybrid")
+	check(Settings.Shared.WATER_PROFILES.size()==14,"all historical profile indices retained plus the #1015 hybrid and appended smooth-drain profile")
+	var slot_key: String=Settings.Shared.HYBRID_SLOT_KEY
+	for invalid: Variant in [-1,33,1.5,true,"8"]:
+		var request: Dictionary=Settings.profile(13)
+		request.options[slot_key]=invalid
+		check(not bool(Settings.native_options(request).get("ok",true)),"invalid drain slot refused: "+str(invalid))
+	for required: String in ["workbench_wave_flow","workbench_wave_hybrid","workbench_wave_spill"]:
+		var request: Dictionary=Settings.profile(13)
+		request.options[required]=false
+		check(not bool(Settings.native_options(request).get("ok",true)),"drain slot refuses disabled "+required)
 	for index: int in range(Settings.Shared.WATER_PROFILES.size()):
 		var request: Dictionary=Settings.profile(index)
 		var translated: Dictionary=Settings.native_options(request)
@@ -50,9 +59,11 @@ func _run() -> void:
 				for spec: Array in Settings.Shared.SPILL_SPINS:
 					check(int(wave.spill[spec[6]])==int(request.options[spec[0]]),"profile %d native spill %s" % [index,spec[6]])
 		if expected_wave:
-			check(int(wave.get("hybrid",{}).get("enabled",-1))==(1 if index==12 else 0),"profile %d hybrid selection" % index)
-		if index==12:
+			check(int(wave.get("hybrid",{}).get("enabled",-1))==(1 if index in [12,13] else 0),"profile %d hybrid selection" % index)
+			check(int(wave.get("hybrid",{}).get("slot",-1))==(Settings.Shared.HYBRID_SMOOTH_SLOT if index==13 else 0),"profile %d exact drain slot" % index)
+		if index==12 or index==13:
 			check(int(wave.spill.launch_budget)==0 and not bool(wave.spill.full_face) and int(wave.parameters.flux_smoothing)==64,"Wave Hybrid has no supplementary release")
+			check(not bool(wave.get("physical_save_supported",true)) and not bool(wave.get("pixelboats_checkpoint_supported",true)),"Hybrid exposes unsupported exact continuation instead of omitting its state")
 		if index==6:
 			check(int(wave.substeps)==3 and int(wave.parameters.coast)==256 and int(wave.spill.launch_speed)==512 and int(wave.spill.launch_budget)==1024,"Fast Lip exact owner reference")
 		check(world.diagnostic_fill_rect(Vector2i(0,120),Vector2i(128,8),58),"profile floor")

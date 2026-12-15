@@ -49,6 +49,9 @@ var _wave_fields: Dictionary = {}
 var _spill_toggles: Dictionary = {}
 var _spill_fields: Dictionary = {}
 var _spill_applied: Dictionary = {}
+# DISCHARGE-005 drain slot: staged only while the hybrid is requested.
+var _hybrid_slot: SpinBox
+var _hybrid_slot_applied: Label
 var _spill_status := Label.new()
 var _max_over_ledge: Button
 var _jet_point: Callable
@@ -181,7 +184,12 @@ const WATER_PROFILES := [
 	["Wave balanced lip · exploratory",true,false,0,false],
 	["Raw Wave · reference (spill off)",true,false,0,false],
 	["Wave Hybrid · native discharge (#1015)",true,false,0,false],
+	["Wave Hybrid · smooth drains (DISCHARGE-005)",true,false,0,false],
 ]
+# DISCHARGE-005: the drain slot. 0 keeps the #1015 law exactly; profile 13
+# stages it at HYBRID_SMOOTH_SLOT so plugholes pour straight and calm.
+const HYBRID_SLOT_KEY := "workbench_wave_hybrid_slot"
+const HYBRID_SMOOTH_SLOT := 8
 # WAVEFLOW-HYBRID-HYDRODYNAMICS-004 (#1015): gameplay Wave with the hybrid
 # transport and every supplementary release off (no throws, sheet shedding,
 # full-face or parcel conversion). Ballistic Water is off so all discharge is native.
@@ -534,6 +542,25 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 		actual.text = "native —"
 		pair.add_child(actual)
 		_spill_applied[key] = actual
+	row = row_factory.call(tuning)
+	var slot_pair := HBoxContainer.new()
+	row.add_child(slot_pair)
+	var slot_label := Label.new()
+	slot_label.text = "Drain slot"
+	slot_label.tooltip_text = _hybrid_slot_help()
+	slot_pair.add_child(slot_label)
+	_hybrid_slot = SpinBox.new()
+	_hybrid_slot.min_value = 0
+	_hybrid_slot.max_value = 32
+	_hybrid_slot.step = 1
+	_hybrid_slot.custom_minimum_size.x = 76
+	_hybrid_slot.value = int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0))
+	_hybrid_slot.tooltip_text = "%s\nAllowed 0–32; default 0 (off). Hybrid transport only. Staged until Apply solver / tuning or an explicit Load." % _hybrid_slot_help()
+	_hybrid_slot.value_changed.connect(func(value: float) -> void: _stage_hybrid_slot(int(value)))
+	slot_pair.add_child(_hybrid_slot)
+	_hybrid_slot_applied = Label.new()
+	_hybrid_slot_applied.text = "native —"
+	slot_pair.add_child(_hybrid_slot_applied)
 	_spill_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_spill_status.text = "Waterwall spill · awaiting native readback"
 	tuning.add_child(_spill_status)
@@ -544,6 +571,8 @@ func stage_fast_lip_drain() -> void:
 	if not host.pending_microscenario_apply.is_empty():
 		_comparison_refused("Wait for the current solver application before staging Fast Lip.")
 		return
+	# A complete non-Hybrid profile must not inherit a previous Hybrid/slot.
+	_set_spill("workbench_wave_hybrid",false)
 	for index: int in WAVE_PRESETS.size():
 		if WAVE_PRESETS[index].get("gameplay",false): _select_wave_preset(index)
 	for key: String in FAST_LIP_DRAIN:
@@ -555,8 +584,21 @@ func stage_fast_lip_drain() -> void:
 	_wave_notice.text = _fallback_message
 	_sync_studio_solver()
 
+func _hybrid_slot_help() -> String:
+	return "Hybrid only. Water pouring into an opening narrower than this many cells (a plughole or slot) drops straight instead of keeping the pool's sideways speed, so the drain stays smooth without fans or upward jets. Wide brinks still throw their pour outward. 0 = original Hybrid (energetic drains)."
+
+# DISCHARGE-005: the slot travels only with the hybrid; 0 removes the request.
+func _stage_hybrid_slot(value: int) -> void:
+	if value > 0 and _option_on("workbench_wave_hybrid"):
+		host.workbench_water_options[HYBRID_SLOT_KEY] = value
+	else:
+		host.workbench_water_options.erase(HYBRID_SLOT_KEY)
+	if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0)))
+	_fallback_message = "Drain slot staged; Apply solver / tuning to rebuild. Native World unchanged."
+	_wave_notice.text = _fallback_message
+
 # Stage the #1015 hybrid on top of the gameplay Wave preset.
-func stage_wave_hybrid() -> void:
+func stage_wave_hybrid(slot: int = 0) -> void:
 	for i: int in WAVE_PRESETS.size():
 		if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 	for key: String in WAVE_HYBRID:
@@ -567,9 +609,10 @@ func stage_wave_hybrid() -> void:
 		if _spill_fields.has(key): _spill_fields[key].set_value_no_signal(int(value))
 	_wave.set_pressed_no_signal(true)
 	_ballistic.set_pressed_no_signal(false)
+	_stage_hybrid_slot(slot)
 	_update_wave_controls()
 	_sync_studio_solver()
-	_fallback_message = "Wave Hybrid staged (native discharge, no parcels). Apply solver / tuning to use it."
+	_fallback_message = "Wave Hybrid staged (native discharge, no parcels%s). Apply solver / tuning to use it." % (", drain slot %d" % slot if slot > 0 else "")
 	_wave_notice.text = _fallback_message
 
 func _stage_max_over_ledge() -> void:
@@ -593,6 +636,10 @@ func _set_spill(key: String, on: bool) -> void:
 		for dependent: String in ["workbench_wave_spill_parcels","workbench_wave_spill_full_face","workbench_wave_hybrid"]:
 			host.workbench_water_options[dependent] = false
 			_spill_toggles[dependent].set_pressed_no_signal(false)
+	# Native refuses hybrid tuning without the hybrid: never leave the slot staged.
+	if not _option_on("workbench_wave_hybrid"):
+		host.workbench_water_options.erase(HYBRID_SLOT_KEY)
+		if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(0)
 	if key == "workbench_wave_hybrid" and on:
 		host.workbench_water_options["workbench_wave_spill"] = true
 		_spill_toggles["workbench_wave_spill"].set_pressed_no_signal(true)
@@ -685,6 +732,14 @@ func _revert_wave() -> void:
 	if wave.is_empty():
 		_wave_notice.text = "No native configuration has been published yet."
 		return
+	# Validate the new readback BEFORE changing any requested setting. An older
+	# enabled-Hybrid runtime cannot truthfully report a missing slot as zero.
+	var hybrid: Variant = wave.get("hybrid",{})
+	if not hybrid is Dictionary or not hybrid.get("enabled") is int or int(hybrid.enabled) not in [0,1] \
+			or (hybrid.has("slot") and (not hybrid.slot is int or int(hybrid.slot)<0 or int(hybrid.slot)>32)) \
+			or (int(hybrid.enabled)==1 and not hybrid.has("slot")):
+		_wave_notice.text = "Native Hybrid readback is incomplete; requested values were not changed. Rebuild the source-matched runtime."
+		return
 	var values := {}
 	for spec: Array in WAVE_SPINS:
 		var value: Variant = _native_wave_value(wave,str(spec[0]))
@@ -724,6 +779,10 @@ func _revert_wave() -> void:
 		if spill.get(spec[6]) is int:
 			host.workbench_water_options[spec[0]] = int(spill[spec[6]])
 			_spill_fields[spec[0]].set_value_no_signal(int(spill[spec[6]]))
+	host.workbench_water_options.erase(HYBRID_SLOT_KEY)
+	if int(hybrid.get("enabled",0)) == 1 and int(hybrid.get("slot",0)) > 0:
+		host.workbench_water_options[HYBRID_SLOT_KEY] = int(hybrid.slot)
+	if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0)))
 	if context.get("liquid_solver_policy",{}).has("envelope"):
 		_workbench._liquids.requested_policy = PackedInt32Array(context.liquid_solver_policy.envelope)
 		_workbench._liquids._dirty = false
@@ -923,6 +982,7 @@ func _update_wave_controls() -> void:
 	var spill_on := enabled and _option_on("workbench_wave_spill")
 	for toggle: CheckButton in _spill_toggles.values(): toggle.disabled = not enabled
 	_spill_toggles.workbench_wave_spill_full_face.disabled = not (spill_on and _option_on("workbench_wave_spill_parcels"))
+	if _hybrid_slot != null: _hybrid_slot.editable = spill_on and _option_on("workbench_wave_hybrid")
 	for key: String in _spill_fields:
 		var spill_field: SpinBox = _spill_fields[key]
 		# Blobs also shapes generic Ballistic Water meeting falling spill Water.
@@ -958,6 +1018,8 @@ func adopt_marine_construction(accepted: Dictionary) -> void:
 	for controls: Dictionary in [_wave_fields,_spill_fields]:
 		for key: String in controls:
 			if accepted.has(key): controls[key].set_value_no_signal(accepted[key])
+	if not accepted.has(HYBRID_SLOT_KEY): host.workbench_water_options.erase(HYBRID_SLOT_KEY)
+	if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0)))
 	for key: String in _spill_toggles:
 		if accepted.has(key): _spill_toggles[key].set_pressed_no_signal(accepted[key])
 	if accepted.has("workbench_worker_threads"): _worker_threads.set_value_no_signal(accepted.workbench_worker_threads)
@@ -1008,10 +1070,10 @@ func stage_water_profile(index: int) -> bool:
 			for i: int in WAVE_PRESETS.size():
 				if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 		var overrides := {}
-		# Only the hybrid profile requests the #1015 transport.
-		host.workbench_water_options["workbench_wave_hybrid"] = false
-		if index == 12:
-			stage_wave_hybrid()
+		# Only the hybrid profiles request the #1015 transport.
+		_set_spill("workbench_wave_hybrid",false)
+		if index == 12 or index == 13:
+			stage_wave_hybrid(HYBRID_SMOOTH_SLOT if index == 13 else 0)
 			return true
 		if index == 10:
 			overrides = {"workbench_wave_coast":128,"workbench_wave_substeps":2,"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512}
@@ -1023,6 +1085,7 @@ func stage_water_profile(index: int) -> bool:
 		var family := "freemass_v1" if index == 0 else "pressure_flow_v1"
 		var variant := "reference" if index == 0 else "cached_dormant"
 		if not _stage_solver(family,variant): return false
+		_set_spill("workbench_wave_hybrid",false)
 		_set_pf_bulk(bool(entry[2]))
 		_pf_bulk.set_pressed_no_signal(bool(entry[2]))
 		_set_pf_pour_rate(int(entry[3]))
@@ -1283,6 +1346,15 @@ func _refresh_spill(wave: Dictionary, wave_requested: bool, changes: Array[Strin
 		label.modulate = Color(1.0,0.76,0.38) if different else Color(0.72,0.90,0.80)
 		if different: changes.append(str(spec[1]))
 		actual_values.append("%s: requested %s; %s" % [spec[1],str(requested_value),label.text])
+	if _hybrid_slot_applied != null:
+		var hybrid: Dictionary = wave.get("hybrid",{})
+		var native_slot: Variant = hybrid.get("slot")
+		var requested_slot := int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0))
+		_hybrid_slot_applied.text = "native %d" % int(native_slot) if native_slot is int else "native unavailable"
+		var slot_different := wave_requested and _option_on("workbench_wave_hybrid") and (not native_slot is int or int(native_slot) != requested_slot)
+		_hybrid_slot_applied.modulate = Color(1.0,0.76,0.38) if slot_different else Color(0.72,0.90,0.80)
+		if slot_different: changes.append("Drain slot")
+		actual_values.append("Drain slot: requested %d; %s" % [requested_slot,_hybrid_slot_applied.text])
 	if not bool(spill.enabled):
 		_spill_status.text = "Waterwall spill OFF"
 		return

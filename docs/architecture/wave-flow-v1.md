@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-15
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
 ---
 
@@ -811,7 +811,10 @@ wall and the reservoir surface stays flat right up to the brink: the waterwall.
 | Deep flow | Wet faces below the 32 responding rows relax at gain `deep_flow` (default 4). A tall free-standing body then slumps instead of draining only through its top rows; contained waves also reflect more strongly. |
 
 `vx`, `vy` and both factors are authoritative per-cell state of a hybrid World
-and enter `state_hash` and `physical_state_hash`; `fv` is per-round scratch.
+and enter `state_hash`. With a nonzero drain slot, `physical_state_hash`
+also binds them and the Hybrid settings. The original slot-zero physical
+comparison omits those Hybrid fields for compatibility. Use `state_hash`
+as well when comparing that profile. `fv` is per-round scratch.
 Storage adds 13 bytes per resident cell (two int16, one uint8, two uint32) only when the hybrid is enabled. The
 reconcile pass skips rows whose faces are all zero, so a resting pool pays only
 the existing dry/zero-flux checks. Determinism is unchanged: no pass depends on
@@ -825,8 +828,32 @@ full-face release and Ballistic Water off, so all discharge is native. The
 selection. `--workbench --wave-hybrid` opens directly on it. Status readback
 reports the applied values under `get_wave_flow_status().hybrid`.
 
+**Drain slot (DISCHARGE-005, opt-in).** `hybrid.slot` (0–32, default 0) limits
+brink carry to pours into open air. Before a resting face hands its velocity to
+the Water it pours, the flux pass walks at most `slot` cells along the
+receiver's row in the pour direction. It reads only the start-of-round meta,
+so the answer is deterministic. If the open run ends sooner at resting Water,
+a solid, or a missing or excluded neighbour, the pour is a drain and keeps no
+sideways speed. The lookahead does not wake excluded chunks. With small
+native chunks a long slot can extend past the one-chunk solve halo. Even
+resident air outside that halo counts as confined until included. For
+example, a 32-cell scan can cross four 8-cell chunks. This is a conservative
+boundary approximation, not a guarantee of chunk-size independence.
+
+Without it, a plughole's two sides inherit opposite sideways speeds. They cross
+below the hole and fan out as feather sprays. Overfill credited to the moving
+receivers lands on the shelf, joins a supported stack and is carried up through
+the hole as a jet above the tank. Slot 0 is the #1015 law byte for byte. The
+field is hashed only when nonzero, so every existing hybrid hash is unchanged.
+Gallery profile 13, *Wave Hybrid · smooth drains (DISCHARGE-005)*, is profile 12
+with slot 8. The Workbench's **Drain slot** spin stages it on any hybrid
+selection (`workbench_wave_hybrid_slot`), with native readback under
+`hybrid.slot`. Measurements, tradeoffs and rejected alternatives:
+[DISCHARGE-005](../operations/wave-discharge-005.md).
+
 **Known limits.** Surface teeth remain on tall free-standing bodies under deep
-flow; a drain can still show a short fountain during fast draining; deep convergence
+flow; a drain can still show a short fountain during fast draining (slot 0;
+see the drain slot above); deep convergence
 caps that remove the teeth also starve communicating vessels and are left off;
 falling Water's sideways transport is diffusive (donor-cell), so a nappe spreads
 into spray rather than staying a sharp sheet. Trapped gas is not part of this

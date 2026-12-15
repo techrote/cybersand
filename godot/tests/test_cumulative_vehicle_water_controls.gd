@@ -199,7 +199,28 @@ func run() -> void:
 		await finish(); return
 	check(not bool(host.tower_context.get("wave_flow",{}).get("enabled",true)) and bench.applied.get("pixelboats",{}).get("solver","") == "current","actual FreeMass selected in the same boat environment")
 	check(not bench.pixelboats.persistence.request_save("user://unsupported-cumulative-water.cyboat"),"unsupported live-voyage law returns a clear ordinary save refusal")
-	check(bench.water_spray._profile_picker.item_count == 13,"all pre-existing reference profiles plus Wave Hybrid remain accessible")
+	check(bench.water_spray._profile_picker.item_count == 14,"all pre-existing reference profiles plus Wave Hybrid and its smooth-drain profile remain accessible")
+	# Hybrid remains format 0: ordinary voyage refusal must preserve a previous
+	# file and the live owner, rather than waiting to discard unsupported state.
+	check(bench.water_spray.stage_water_profile(13),"stage smooth-drain Hybrid on the actual boat")
+	if not await apply_and_wait("boat-smooth-hybrid"):
+		await finish(); return
+	check(int(host.tower_context.get("wave_flow",{}).get("hybrid",{}).get("slot",-1)) == 8,"boat applies the actual drain slot")
+	var refusal_path := "user://drain-slot-save-refusal-%d.cyboat" % Time.get_ticks_usec()
+	var sentinel := "retained voyage fixture bytes".to_utf8_buffer()
+	if check(not FileAccess.file_exists(refusal_path),"save-refusal fixture uses an unoccupied path"):
+		var file := FileAccess.open(refusal_path,FileAccess.WRITE)
+		if check(file != null,"save-refusal fixture file opens"):
+			file.store_buffer(sentinel)
+			file.close()
+			var saved_generation: int = host.last_uploaded_world_generation
+			var saved_tick := int(host.latest_snapshot.tick_index)
+			var saved_pause: bool = host.paused
+			check(not bench.pixelboats.persistence.request_save(refusal_path) and str(bench.pixelboats.persistence.last_report.get("reason","")).contains("Hybrid"),"ordinary Hybrid voyage save returns its explicit unsupported-state refusal")
+			check(FileAccess.get_file_as_bytes(refusal_path) == sentinel,"refused Hybrid voyage leaves existing file bytes untouched")
+			check(host.last_uploaded_world_generation == saved_generation and int(host.latest_snapshot.tick_index) == saved_tick and host.paused == saved_pause \
+				and not bench.pixelboats.persistence.busy(),"refused save leaves owner, clock and pause state unchanged without capture")
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(refusal_path))
 	await mechanical_to_marine_replacement()
 	await finish()
 

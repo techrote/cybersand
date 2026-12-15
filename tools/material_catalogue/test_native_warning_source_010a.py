@@ -70,8 +70,8 @@ class NativeWarningSource010ATests(unittest.TestCase):
         admitted = optimization.admitted(
             guard.ROOT, guard.ROOT, botanical_successor.SUCCESSOR, guard)
         self.assertEqual(admitted["source_commit"],
-                         "ebfa7a87e34dfce701e5ee6df2b6506d11cb4ed2")
-        self.assertEqual(admitted["mission"], optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION)
+                         "b04e220de32c702150799740214baf2d2720a6ac")
+        self.assertEqual(admitted["mission"], optimization.WAVE_DISCHARGE_HASH_MISSION)
         successor = optimization.TRANSITIONS[88]
         self.assertEqual(successor["path"], path)
         self.assertEqual(successor["from_lf_sha256"], guard.sha(after))
@@ -79,6 +79,37 @@ class NativeWarningSource010ATests(unittest.TestCase):
         self.assertEqual(current, guard.lf(admitted["sources"][path]))
         self.assertEqual(current, guard.lf(source(successor["source_commit"])))
         self.assertEqual(guard.sha(current), successor["to_lf_sha256"])
+
+
+    def test_discharge_appends_exact_two_paths_after_all_91_prior_records(self):
+        prefix = json.dumps(optimization.TRANSITIONS[:91],sort_keys=True,separators=(",",":")).encode()
+        self.assertEqual(hashlib.sha256(prefix).hexdigest(),"a8e5d1ab09281343be430439659fd3729fc978ae265c1eedc00d6c7b44a4d986")
+        self.assertEqual(len(optimization.TRANSITIONS[:93]),93)
+        mission = optimization.WAVE_DISCHARGE_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission],frozenset(("native/include/cybersand/world.hpp","native/src/world_wave.inc")))
+        self.assertGreater(optimization.MISSION_ORDER[mission],optimization.MISSION_ORDER[optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION])
+        for row in optimization.TRANSITIONS[91:93]:
+            self.assertEqual(row["mission"],mission)
+            self.assertEqual(row["source_commit"],"76cd2ad747058091cce469d36d73ba3c72c64f9b")
+            self.assertEqual(row["record"],"docs/audits/2026-12-15-wave-discharge-005-source-admission.md")
+            prior = next(r for r in reversed(optimization.TRANSITIONS[:91]) if r["path"]==row["path"])
+            self.assertEqual(row["from_lf_sha256"],prior["to_lf_sha256"])
+            self.assertEqual(guard.sha(guard._retained_file(guard.ROOT,row["source_commit"],row["path"])),row["to_lf_sha256"])
+
+
+    def test_physical_hash_is_a_separate_exact_single_path_after_frozen_93(self):
+        prefix=json.dumps(optimization.TRANSITIONS[:93],sort_keys=True,separators=(",",":")).encode()
+        self.assertEqual(hashlib.sha256(prefix).hexdigest(),"d9eb5a26ce31dae8fe1e9ebb4c3baecde916988f2a64a89dc070e290f044a511")
+        self.assertEqual(len(optimization.TRANSITIONS),94)
+        mission=optimization.WAVE_DISCHARGE_HASH_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission],frozenset(("native/src/world_pressure.inc",)))
+        self.assertGreater(optimization.MISSION_ORDER[mission],optimization.MISSION_ORDER[optimization.WAVE_DISCHARGE_MISSION])
+        row=optimization.TRANSITIONS[93]
+        self.assertEqual(row["mission"],mission)
+        self.assertEqual(row["source_commit"],"b04e220de32c702150799740214baf2d2720a6ac")
+        self.assertEqual(row["from_lf_sha256"],optimization.TRANSITIONS[90]["to_lf_sha256"])
+        self.assertEqual(row["to_lf_sha256"],"7c856d51b1f52d239344f87dbd7ba5a3b157cba433ab3a40479abd2fa6a3a5fd")
+        self.assertEqual(guard.sha(guard._retained_file(guard.ROOT,row["source_commit"],row["path"])),row["to_lf_sha256"])
 
 
 if __name__ == "__main__":

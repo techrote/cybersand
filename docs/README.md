@@ -23,6 +23,12 @@ in the same step it became rigid, never touched the floor it rested on, and fell
 the world. Material bodies activate awake and Rapier manages subsequent sleep.
 The owner can identify out-of-bounds bodies on refused commits.
 
+[Wave Hybrid DISCHARGE-005](operations/wave-discharge-005.md) (Draft/HOLD, 2026-12-15)
+explains why Hybrid throws upward jets and fans at plugholes and brinks. Opposed
+brink carry crosses below a drain, and credited overfill climbs the stacks it
+lands on. An opt-in **drain slot** (profile 13) keeps the wide pour and makes
+plugholes calm. Slot 0 is the #1015 law exactly.
+
 [Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)
 landed at `1a0d4fb3ea6af66d9658907fccdb1582e8f13581` after shared readers
 and large authored-world persistence. It includes the Materials Lab gallery,

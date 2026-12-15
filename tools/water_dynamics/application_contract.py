@@ -15,7 +15,10 @@ SCENES = ("lip-006", "gorge-006", "reservoir-006", "spillway-006", "floodplain-0
 GRAPHICAL_SECONDS = 2400
 # Original indices 0–10 are unchanged; the accepted raw-Wave reference is
 # appended at index 11 and experimental Wave Hybrid at index 12. Qualify the complete current population.
-PROFILE_COUNT = 13
+# Profile 13 adds Hybrid with the confined drain option. The headless
+# sequence revisits profiles 12 and 0 to test restoration after staging.
+PROFILE_COUNT = 14
+PROFILE_TRANSITIONS = 16
 RESULT_MARKER = "WATER_DYNAMICS_GRAPHICAL_RESULT "
 ROW_MARKER = "WATER_DYNAMICS_GRAPHICAL_ROW "
 

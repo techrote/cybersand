@@ -9,13 +9,19 @@ import compatibility as guard
 
 
 class LegacySaveRefusalRegistration(unittest.TestCase):
-    def test_all_90_prior_records_are_unchanged_and_only_one_record_is_appended(self):
-        self.assertEqual(len(optimization.TRANSITIONS), 91)
+    def test_exact_legacy_refusal_after_90_records_and_ordered_drain_successors(self):
+        self.assertEqual(len(optimization.TRANSITIONS), 94)
+        self.assertEqual([row["mission"] for row in optimization.TRANSITIONS[90:]], [
+            optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION,
+            optimization.WAVE_DISCHARGE_MISSION,
+            optimization.WAVE_DISCHARGE_MISSION,
+            optimization.WAVE_DISCHARGE_HASH_MISSION,
+        ])
         prefix = json.dumps(optimization.TRANSITIONS[:90], sort_keys=True,
                             separators=(",", ":")).encode()
         self.assertEqual(hashlib.sha256(prefix).hexdigest(),
                          "9505ed7e18a6ab405fdb71b64a5e2c4d3785a4d2b138c89f7f64b60f075c3af6")
-        self.assertEqual(optimization.TRANSITIONS[-1], {
+        self.assertEqual(optimization.TRANSITIONS[90], {
             "path": "native/src/world_pressure.inc",
             "source_commit": "ebfa7a87e34dfce701e5ee6df2b6506d11cb4ed2",
             "from_lf_sha256": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5",
@@ -25,7 +31,7 @@ class LegacySaveRefusalRegistration(unittest.TestCase):
         })
 
     def test_committed_delta_is_exactly_the_two_line_pre_serialization_refusal(self):
-        row = optimization.TRANSITIONS[-1]
+        row = optimization.TRANSITIONS[90]
         def source(revision):
             return guard.lf(subprocess.check_output(
                 ["git", "-C", str(guard.ROOT), "show", revision + ":" + row["path"]], timeout=120))
@@ -37,6 +43,7 @@ class LegacySaveRefusalRegistration(unittest.TestCase):
         self.assertEqual(before.count(marker), 1)
         self.assertNotIn(refusal, before)
         self.assertEqual(after, before.replace(marker, marker + refusal))
+        self.assertEqual(source("HEAD").count(marker + refusal), 1)
         self.assertEqual(guard.sha(before), row["from_lf_sha256"])
         self.assertEqual(guard.sha(after), row["to_lf_sha256"])
 
