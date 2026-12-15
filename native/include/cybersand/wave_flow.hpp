@@ -150,6 +150,47 @@ struct WaveSpillConfig {
     [[nodiscard]] bool operator==(const WaveSpillConfig&) const = default;
 };
 
+// WAVEFLOW-HYBRID-HYDRODYNAMICS-004 (#1015, experimental, off by default).
+// Native bulk discharge without parcels. Requires spill (its falling-Water
+// classification); supplementary releases may stay off. Three changes:
+//  * one-sided donor allocation: a face may draw up to the whole donor; a
+//    reconcile pass scales a donor's outgoing faces so they never overdraw it;
+//  * falling Water carries a horizontal velocity and an accelerating fall
+//    speed, so a curtain leaves the wall, thins and stops choking the brink;
+//  * the brink hands its face velocity to the Water it pours.
+// Every transfer still goes through the conserved faces or the column pass.
+struct WaveHybridConfig {
+    std::int32_t enabled = 0;   // 0: the preceding Wave law exactly
+    std::int32_t coast = 128;   // per-face inertia limit for wet-wet faces, units/round (replaces coast/draw)
+    std::int32_t face_shift = 0; // exposed face sheds 1/2^n of its donor per round, 0..8
+    std::int32_t gravity = 4;   // fall acceleration, 1/16 cell per round^2, 1..64
+    std::int32_t launch = 16;   // fall speed of Water that just lost support, 1/16 cell per round, 0..255
+    std::int32_t vmax = 128;    // maximum fall speed, 1/16 cell per round, 16..255
+    std::int32_t carry = 512;   // n/256 of the brink face velocity handed to poured Water, 0..512
+    std::int32_t drag = 2;      // falling horizontal velocity lost per round, n/256, 0..256
+    std::int32_t receive_shift = 0; // receiving room share for falling/empty receivers, 0..2
+    // Net inflow (units/round) a resting cell may take beyond its free room and
+    // its own simultaneous outflow. Bounds convergence (crest growth, piling at a
+    // blocked drain) without capping free-flowing velocity, 1..65535.
+    std::int32_t compress = 4;
+    // The same for deep, unsealed Water away from the surface band. Low values
+    // stop a fountain over a busy drain but slow communicating vessels, 1..65535.
+    std::int32_t compress_deep = 65535;
+    // A resting wet-wet face draws at most 1/2^n of its donor per round, 0..2.
+    std::int32_t share_shift = 1;
+    // Restoring gain for wet faces below the responding band (deep Water), 0..64.
+    // Zero keeps deep Water horizontally still; it then drains only through
+    // the top rows and exposed faces. Pure relaxation: no wave inertia is kept.
+    std::int32_t deep_flow = 4;
+    // Pour speed follows the brink's depth: the inherited sideways speed is at
+    // most carry_depth/256 cell per round per (sqrt(head units) - 16), so the
+    // first cell of depth throws nothing, 0..64 (0: no cap).
+    // A thin film then drops almost straight down; a deep pour still arcs out.
+    std::int32_t carry_depth = 6;
+    [[nodiscard]] bool operator==(const WaveHybridConfig&) const = default;
+};
+#define WAVE_HYBRID_FIELDS(X) X(coast) X(face_shift) X(gravity) X(launch) X(vmax) X(carry) X(drag) X(receive_shift) X(compress) X(compress_deep) X(share_shift) X(deep_flow) X(carry_depth)
+
 struct WaveFlowConfig {
     bool enabled = false;
     // Keep the historical byte width: the physical hash binds integer width.
@@ -181,6 +222,7 @@ struct WaveFlowConfig {
     // Zero uses the ordinary face law, including static thin-film leveling.
     std::int32_t floor_gain = 0;
     WaveSpillConfig spill{};
+    WaveHybridConfig hybrid{};
     // How hard Wave Water pushes transient bodies (Rapier actors). Observation
     // only: it changes the contact impulse offered to the body owner, never the
     // Water law, so it is not part of physical identity.

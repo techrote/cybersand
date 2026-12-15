@@ -12,6 +12,11 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 ## Integrated desktop checkpoint — 15 December 2026
 
+[Wave Hybrid admission](operations/wave-hybrid-phase4-admission.md)
+tracks the independent #1027 runtime qualification. The
+[Windows pacing comparison](operations/megaflora/performance-001/mature-response-reliability.md)
+covers the integrated refinement candidate and its limits.
+
 [Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)
 landed at `1a0d4fb3ea6af66d9658907fccdb1582e8f13581` after shared readers
 and large authored-world persistence. It includes the Materials Lab gallery,
@@ -170,6 +175,8 @@ custody. It grants no admission or gate-skipping authority.
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Megaflora — landscape-scale candidate
+
+[Mature-world response reliability](operations/megaflora/performance-001/mature-response-reliability.md) owns the 2026-12-14 analysis of the intermittent Windows timeout of the graphical `test_megaflora_performance_app` case: phase budget, clock reconciliation, measured causes and the remaining hosted experiment.
 
 [MEGAFLORA-PERFORMANCE-001](operations/megaflora/performance-001/README.md) and [Draft/HOLD PR #864](https://github.com/techrote/cybersand/pull/864) own exact computation and scheduling optimisation over the pinned #862 source. The [performance owner route](operations/megaflora/performance-001/owner-evaluation.md) includes ready native control/candidate comparisons and existing worker controls. Original failed campaigns, botanical trajectories and physical owner acceptance remain separate gates.
 

@@ -5,6 +5,9 @@ on:
     paths:
       - 'native/src/world_pressure.inc'
       - 'native/bench/pf_gas_exact_pairs.cpp'
+      - 'native/include/cybersand/liquid_policy_catalogue.hpp'
+      - 'native/include/cybersand/liquid_solver_policy.hpp'
+      - 'tools/pf_gas_bridge/**'
       - '.github/workflows/pf-gas-exact-paired-native.yml'
   workflow_dispatch:
 
@@ -28,7 +31,13 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify strict bridge controls
+        run: python3 tools/pf_gas_bridge/test_bridge.py
+      - name: Select the exact physical policy domain
+        id: domain
+        run: python3 tools/pf_gas_bridge/select_domain.py --github-output "$GITHUB_OUTPUT" --report build/pf-gas-paired/domain.json
       - name: Verify provenance and construct frozen baseline source
+        if: steps.domain.outputs.domain == 'historical'
         shell: bash
         run: |
           set -euo pipefail
@@ -42,6 +51,7 @@ jobs:
           sha256sum native/bench/pf_gas_exact_pairs.cpp "$RUNNER_TEMP/pf-gas-base/native/bench/pf_gas_exact_pairs.cpp" |
             tee build/pf-gas-paired/harness-sha256.txt
       - name: Build same optimized native harness against baseline and candidate
+        if: steps.domain.outputs.domain == 'historical'
         shell: bash
         run: |
           set -euo pipefail
@@ -55,6 +65,7 @@ jobs:
           sha256sum build/pf-gas-paired/baseline build/pf-gas-paired/candidate |
             tee build/pf-gas-paired/runtime-sha256.txt
       - name: Compare exact 40-tick native traces and repeated paired timings
+        if: steps.domain.outputs.domain == 'historical'
         shell: bash
         run: |
           set -euo pipefail
@@ -77,6 +88,11 @@ jobs:
                                               text=True, timeout=180)
                       pair[label] = json.loads(result.stdout)
                   left, right = pair['baseline'], pair['candidate']
+                  # Retain the literal, unmodified failed comparison before its
+                  # original strict refusal. The separate bridge never turns
+                  # this cross-catalogue historical result into a literal pass.
+                  if (gas, variant, workers, mask, repetition) == (0, 0, 1, 0, 0):
+                      (out / 'literal-first-pair.json').write_text(json.dumps(pair, indent=2) + '\n')
                   if left['hashes'] != right['hashes']:
                       position = next(i for i, (a, b) in enumerate(zip(left['hashes'], right['hashes'])) if a != b)
                       raise RuntimeError(f'PHYSICAL HASH MISMATCH {gas=} {variant=} {workers=} '
@@ -127,6 +143,9 @@ jobs:
           print(json.dumps(report, indent=2))
           print(f'PASS: {len(rows)} identical 40-tick source pairs + worker parity')
           PY
+      - name: Compare expanded physical streams and exact pre-integration source
+        if: steps.domain.outputs.domain == 'expanded'
+        run: python3 tools/pf_gas_bridge/run.py --output build/pf-gas-paired/bridge
       - name: Retain exact source and paired timing evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -137,5 +156,8 @@ jobs:
             build/pf-gas-paired/harness-sha256.txt
             build/pf-gas-paired/runtime-sha256.txt
             build/pf-gas-paired/paired-results.json
+            build/pf-gas-paired/literal-first-pair.json
+            build/pf-gas-paired/domain.json
+            build/pf-gas-paired/bridge
           if-no-files-found: warn
           retention-days: 90

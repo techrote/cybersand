@@ -2657,6 +2657,8 @@ void refuse_state(const char* detail) {
 }  // namespace
 
 std::vector<std::uint8_t> World::save_physical_state() const {
+    if (config_.wave_flow.enabled && config_.wave_flow.hybrid.enabled != 0)
+        throw std::logic_error("Wave Hybrid has no registered physical-state continuation");
     if (has_material_primitives())
         throw std::logic_error("experimental material configuration has no admitted CYPS continuation");
     if (material_audition_changes_behavior())

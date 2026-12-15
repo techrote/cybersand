@@ -102,6 +102,17 @@ Sources: [Water Lab tabs and save scope](https://github.com/techrote/cybersand/b
 [solver selector and profile controls](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L209-L252),
 [capacity and gas/transport tooltips](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L345-L385).
 
+### Wave Hybrid candidate
+
+In the [#1027](https://github.com/techrote/cybersand/pull/1027) candidate,
+look for **Wave Hybrid · native discharge (#1015)** in the Water controls.
+Use **Apply solver / tuning** to activate the staged profile. Choose **Wave
+Hybrid showcase · 1024²** and **Load / reset scene** to compare the same
+reservoir, plughole and receiving pools across profiles. Native discharge
+does not depend on a shower of ballistic parcels. Leave Hybrid off for a
+physical continuation save. It has no registered continuation format.
+See [the admission record](wave-hybrid-phase4-admission.md) for the tested scope.
+
 ## Materials Lab and palette navigation
 
 The paint selector presents native paintable materials as names plus IDs, with separators for Industrial & energetic, Programmable matter, Living flora, Living critters and Experimental laboratory. Brush radius zero paints one cell; [ and ] adjust the width. The 198-slot definition table is not the filtered paint list.
@@ -168,6 +179,21 @@ works. A refusal is not success; preserve its reason and the actual state.
 See the [owner evaluation](https://github.com/techrote/cybersand/issues/983),
 [mechanical consumers](../architecture/mechanical-consumers.md) and
 [launcher scene map](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/feature_launcher.gd#L5-L18).
+
+### Recover from a held Structures scene
+
+When the toolbar shows **Structures HELD**, open **Structures / Mechanics**
+and scroll down to **Ownership / timing details**. Read the last outcome
+before retrying a brush edit. An edit can still say it is waiting for native
+confirmation while the simulation is held. **End mechanics / Restore start**
+opens a confirmation. **Restore start / Structures off** discards the live
+motions and chemistry and recovers the authored layout.
+
+In the [refinement evaluator](https://github.com/techrote/cybersand/actions/runs/49406683365),
+**Timber and Acid** at one worker and four segments stopped at 337 completed
+intervals, including on a hands-off replay. A Wood fragment passed through
+the channel floor and reached the world boundary. See [#983](https://github.com/techrote/cybersand/issues/983)
+for the reproduction. This scene is separate from M5 Acid Undercut.
 
 ### Flight and persistent navigation
 

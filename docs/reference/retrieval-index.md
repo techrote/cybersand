@@ -34,6 +34,11 @@ expected facts describe that checkpoint, not the present main head. The
 [additive post-merge question set](retrieval-questions-post-megamerge-001.json)
 tests the distinction without changing the frozen original questions.
 
+[Wave Hybrid admission](../operations/wave-hybrid-phase4-admission.md)
+tracks the independent #1027 runtime qualification. The
+[Windows pacing comparison](../operations/megaflora/performance-001/mature-response-reliability.md)
+covers the integrated refinement candidate and its limits.
+
 ## Cumulative feature reconciliation 009
 
 | Question | Canonical route |
