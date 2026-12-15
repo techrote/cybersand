@@ -82,9 +82,8 @@ jobs:
             git clone --quiet --local --no-checkout . "$dest"
             git -C "$dest" lfs install --local --skip-smudge
             git -C "$dest" checkout --quiet --detach "$sha"
-            for lib in godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll; do
-              cp "$lib" "$dest/$lib"
-            done
+            git -C "$dest" remote set-url origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+            (cd "$dest" && python tools/ci/materialize_lfs.py --expected-source "$sha" --output build/recovery-diagnostics/lfs --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll)
             out="$(cygpath -w "$root/build/recovery-diagnostics/$leg")"
             (cd "$dest" && python tools/cumulative_mechanical/run_recovery_application_diagnostics.py --godot "$GODOT_BIN" --case '${{ matrix.case }}' --expected-source "$sha" --output "$out") || failed=1
           done
