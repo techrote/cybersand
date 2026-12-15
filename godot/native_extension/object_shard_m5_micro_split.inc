@@ -227,6 +227,7 @@ if(operation.begins_with("micro_split_")) {
             receipt["body_freed"]=false;receipt["scope"]="cancelled_uncredited_compact_split_child";
             resource.retirement=receipt;retired.push_back(receipt);
             server->free_rid(resource.resource);resource.resource=RID();receipt["body_freed"]=true;
+            object_shard_m5_seed_compact_frontier(r.children[child].reservation.micro_slot);
         }
         const auto cancelled=c.cancel_microfragment_split(r.transaction);
         if(cancelled!=os::Outcome::Cancelled){r.phase=SP::Quarantined;return finished(false,"micro_split_cancel_acknowledgement");}

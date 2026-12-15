@@ -30,7 +30,7 @@ jobs:
       github.repository == 'techrote/cybersand' &&
       (github.ref == 'refs/heads/research/material-interaction-gameplay-laboratory-001' ||
       (github.event_name == 'workflow_dispatch' &&
-      (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement' || github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave' || github.ref == 'refs/heads/codex/admit-assists' || github.ref == 'refs/heads/codex/admit-drain' || github.ref == 'refs/heads/codex/admit-tracks' || github.ref == 'refs/heads/codex/admit-split')))
+      (github.ref == 'refs/heads/codex/admit-creative' || github.ref == 'refs/heads/codex/admit-refinement' || github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave' || github.ref == 'refs/heads/codex/admit-assists' || github.ref == 'refs/heads/codex/admit-drain' || github.ref == 'refs/heads/codex/admit-tracks' || github.ref == 'refs/heads/codex/admit-split' || github.ref == 'refs/heads/codex/admit-tower')))
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     steps:

@@ -225,7 +225,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
         M5_COUNT(prepared_support_contacts);
         M5_COUNT(owner_contacts);M5_COUNT(owner_contact_holds);M5_COUNT(owner_mask_misses);M5_COUNT(owner_commit_holds);
-        M5_COUNT(peer_projection_passes);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
+        M5_COUNT(peer_projection_passes);M5_COUNT(owner_tie_arrests);M5_COUNT(owner_absorbed_contacts);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
         M5_COUNT(peer_sweep_impulses);M5_COUNT(peer_position_corrections);M5_COUNT(peer_maximum_position_correction_q);
         M5_COUNT(peer_path_misses);M5_COUNT(peer_dependency_visits);M5_COUNT(peer_contact_holds);M5_COUNT(peer_sweep_holds);
 #undef M5_COUNT
@@ -455,6 +455,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         auto& resource=s.micro_resources[s.reservation.micro_slot];
         resource.resource=s.micro_resource;resource.transaction=tx;
         resource.destination_generation=s.reservation.generation;resource.installation=physical;
+        object_shard_m5_seed_compact_frontier(s.reservation.micro_slot);
         s.micro_resource=RID();s.micro_installation=physical;s.physical_frozen=frozen;s.phase=Phase::Complete;++revision_;
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
         d["material_domain"]="inert_redbrick_structural_only";
@@ -592,6 +593,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         resource.resource=s.micro_resource;resource.transaction=s.reservation.transaction;
         resource.destination_generation=s.reservation.generation;
         resource.installation=physical;resource.retirement={};
+        object_shard_m5_seed_compact_frontier(s.reservation.micro_slot);
         s.micro_resource=RID();s.micro_installation=physical;s.phase=Phase::Complete;++revision_;
     }else if(operation=="frozen"||operation=="geometry"){
         const bool frozen=operation=="frozen";
@@ -852,23 +854,60 @@ bool CyberNativeCellWorld::object_shard_m5_contact_readback(const Array& rows,
         while(slot<slots.size() && (!slots[slot].active ||
             supplied.get("resource_id",Variant())!=Variant(number(slots[slot].observation.resource.resource_id))))++slot;
         if(slot==slots.size() || seen[slot])return false;seen[slot]=true;
-        const auto& micro=slots[slot];const auto& resource=state.micro_resources[slot];
+        const auto& micro=slots[slot];auto& resource=state.micro_resources[slot];
         if(micro.quarantined || resource.completed_pose_serial!=micro.observation.pose_serial ||
             resource.resource.get_id()!=micro.observation.resource.resource_id ||
             resource.transaction!=micro.observation.transaction ||
             resource.destination_generation!=micro.observation.resource.destination_generation)return false;
-        auto expected=micro.observation;
+        auto expected=micro.observation;bool rewind=false;
         for(const auto& response:coordinator.protected_motion_responses())
-            if(response.compact_slot==slot)expected=response.compact_after;
+            if(response.compact_slot==slot){expected=response.compact_after;rewind=response.pose_rewind;}
         if(supplied!=micro_observation(expected))return false;
+        // An opt-in arrest restores exactly the previous completed transform.
+        if(rewind && resource.previous_pose_serial==0)return false;
+        const Transform2D target=rewind ? resource.previous_transform : resource.completed_transform;
+        const Transform2D held=server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
+        // A restored transform keeps its exact origin; the backend re-derives
+        // its binary32 basis from the stored angle (<= 1e-5 per component).
+        constexpr real_t basis_tolerance=static_cast<real_t>(1.0e-5);
+        const bool pose_matches=rewind ?
+            (held.columns[2]==target.columns[2] &&
+             std::abs(held.columns[0].x-target.columns[0].x)<=basis_tolerance &&
+             std::abs(held.columns[0].y-target.columns[0].y)<=basis_tolerance &&
+             std::abs(held.columns[1].x-target.columns[1].x)<=basis_tolerance &&
+             std::abs(held.columns[1].y-target.columns[1].y)<=basis_tolerance) : held==target;
         os::MicrofragmentInstallation actual;Dictionary physical;
-        if(!micro_body(resource.resource,micro.capture,state.space,true,actual,physical) ||
-            Transform2D(server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM))!=resource.completed_transform ||
+        if(!micro_body(resource.resource,micro.capture,state.space,true,actual,physical) || !pose_matches ||
             actual.observation.x!=expected.x || actual.observation.y!=expected.y ||
             actual.observation.vx!=expected.vx || actual.observation.vy!=expected.vy ||
             actual.observation.angular_velocity!=expected.angular_velocity ||
             actual.observation.sleeping!=expected.sleeping)return false;
+        // The restored transform is now this resource's completed frontier: a
+        // later arrest must return to it, never to the discarded solver pose.
+        if(rewind)resource.completed_transform=held;
         output[count++]=expected;
     }
     return true;
+}
+
+// M5-TOWER-CONTINUATION-006. Seeds (or clears) one compact slot's exact rewind
+// frontier from its actual resource and native observation. Called on every
+// installation (original, microfragment, split child), on slot release, and
+// before each prepared segment while contact arrest is enabled, so reuse,
+// recut and installation can never leave a previous occupant's frontier.
+void CyberNativeCellWorld::object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only) {
+    if(!object_shard_m5_ || slot>=object_shard_m5_->micro_resources.size()) return;
+    auto& resource=object_shard_m5_->micro_resources[slot];
+    std::uint64_t serial=0;Transform2D transform;
+    auto* server=PhysicsServer2D::get_singleton();
+    if(resource.resource.is_valid() && server && shard_owner()) {
+        const auto slots=shard_lab_->coordinator_->registry().microfragments();
+        if(slot<slots.size() && slots[slot].active &&
+            slots[slot].observation.resource.resource_id==resource.resource.get_id()) {
+            serial=slots[slot].observation.pose_serial;
+            transform=server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
+        }
+    }
+    resource.previous_transform=transform;resource.previous_pose_serial=serial;
+    if(!previous_only) {resource.completed_transform=transform;resource.completed_pose_serial=serial;}
 }

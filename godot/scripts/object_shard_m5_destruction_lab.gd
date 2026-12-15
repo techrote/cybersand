@@ -19,6 +19,13 @@ var _lab_mixed_receipt: Dictionary = {}
 const TransitionQueue = preload("res://scripts/object_shard_m5_transition_queue.gd")
 const RepresentationPolicy = preload("res://scripts/object_shard_m5_representation_policy.gd")
 const SceneGallery = preload("res://scripts/object_shard_m5_scene_gallery.gd")
+# M5-TOWER-CONTINUATION-006: opt-in jam response. Off is the unassisted
+# reference; Arrest stops a body at its previous pose against a packed jam;
+# Bounce adds restitution 0.35 to the same arrest.
+const JAM_MODES: Array = ["Off","Arrest","Bounce"]
+const JAM_RESTITUTION: Array[float] = [0.0,0.0,0.35]
+var _jam_mode: int = 0
+var _jam_picker: OptionButton
 const RENAISSANCE_SCENARIOS: Array[String] = ["Capacity relief tower","Timber splinters","Steel frame","Blank authoring","Moving structure","Rubble basin","Compact lifecycle","Mixed destruction","Population challenge","Chemical destruction","Brick crumble"]
 var _renaissance_queue: RefCounted
 var _scenario: int = 0
@@ -200,6 +207,16 @@ func _make_ui() -> void:
 	column.add_child(settings)
 	_segment_picker = _selector(settings,"Mechanical segments",SEGMENTS,2,func(index: int) -> void: _segments = SEGMENTS[index])
 	_worker_picker = _selector(settings,"Native workers on reset",WORKERS,0,func(index: int) -> void: _workers = WORKERS[index])
+	var jam_heading := Label.new()
+	jam_heading.text = "Jam response"
+	settings.add_child(jam_heading)
+	_jam_picker = OptionButton.new()
+	for mode: String in JAM_MODES:
+		_jam_picker.add_item(mode)
+	_jam_picker.selected = _jam_mode
+	_jam_picker.tooltip_text = "Off: a packed debris jam holds play (reference). Arrest: the jammed body stops at its previous pose. Bounce: it rebounds (restitution 0.35).\nTower: try 2 mechanical segments with Bounce, or 8 with either response. At 4 the Tower can still stop."
+	_jam_picker.item_selected.connect(_set_jam_mode)
+	settings.add_child(_jam_picker)
 	var timing := CheckButton.new()
 	timing.text = "Timing diagnostics"
 	timing.toggled.connect(_renaissance_timing)
@@ -320,6 +337,11 @@ func _replace_world() -> void:
 	if not admitted.get("accepted",false):
 		_stop("The material owner refused initialization.")
 		return
+	if _jam_mode != 0:
+		var jam: Dictionary = _owner.set_contact_arrest(true,JAM_RESTITUTION[_jam_mode])
+		if not jam.get("accepted",false):
+			_stop("Jam response refused: " + str(jam.get("reason","unknown")))
+			return
 	# Fixed, grid-aligned parents isolate the current conservative placement
 	# domain. Released lattice claims use their separately declared motion law.
 	var population: int = int(_gallery_recipe.expected_bodies) if not _gallery_recipe.is_empty() else (0 if _scenario == 3 else 16)
@@ -1857,6 +1879,15 @@ func _pulse_selected() -> void:
 	_record_renaissance_event("owner-impulse",{"accepted":accepted,"commands":commands})
 	_notice.text = "One impulse consumed by the selected owner. Subsequent routing still requires valid motion and placement."
 	_present()
+
+
+func _set_jam_mode(index: int) -> void:
+	_jam_mode = clampi(index,0,JAM_MODES.size()-1)
+	if _owner == null or not _owner.has_method("set_contact_arrest"):
+		return
+	var applied: Dictionary = _owner.set_contact_arrest(_jam_mode != 0,JAM_RESTITUTION[_jam_mode])
+	if not applied.get("accepted",false):
+		_notice.text = "Jam response applies between segments: " + str(applied.get("reason","refused"))
 
 
 func _renaissance_timing(enabled: bool) -> void:

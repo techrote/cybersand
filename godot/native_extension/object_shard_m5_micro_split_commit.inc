@@ -47,8 +47,10 @@ if(operation=="micro_split_credit") {
     // Save actual resource installation immediately after the atomic custody
     // change, before any diagnostic allocation or external helper cleanup.
     r.phase=SP::Credited;++revision_;
-    for(std::size_t child=0;child<2;++child)
+    for(std::size_t child=0;child<2;++child) {
         s.micro_resources[r.children[child].reservation.micro_slot].installation=physical[child];
+        object_shard_m5_seed_compact_frontier(r.children[child].reservation.micro_slot);
+    }
     r.installed_children=physical;
     if(s.debris&&!s.debris->reconcile_owner_mutations()) {
         r.phase=SP::Quarantined;return finished(false,"micro_split_credited_motion_reconciliation_quarantined");
@@ -73,6 +75,7 @@ if(operation=="micro_split_retire") {
     receipt["scope"]="exact_compact_to_compact_severance";
     receipt["body_freed"]=false;source_resource.retirement=receipt;r.source_retirement=receipt;
     server->free_rid(source_resource.resource);source_resource.resource=RID();receipt["body_freed"]=true;
+    object_shard_m5_seed_compact_frontier(r.source_slot);
     r.phase=SP::ResourceRetired;
     return finished(true,"");
 }

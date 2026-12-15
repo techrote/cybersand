@@ -2,12 +2,14 @@
 #include "cybersand/object_shard_microfragment.hpp"
 #include "cybersand/object_shard_m4_mutable_adapter.hpp"
 #include "cybersand/object_shard_contact.hpp"
+#include "cybersand/object_shard_native_contact.hpp"
 #include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/material_lifecycle.hpp"
 #include "cybersand/megaflora.hpp"
 #include "../../tools/objectshard_m5/native_debris/world_lane.hpp"
 
 #include <algorithm>
+#include <memory>
 #include <array>
 #include <chrono>
 #include <cmath>
@@ -2791,6 +2793,7 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
 }
 
 #include "test_object_shard_native_contact.inc"
+#include "test_object_shard_contact_arrest.inc"
 
 void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     World world;
@@ -4689,6 +4692,12 @@ int main() {
     m5_earliest_owner_precedes_an_ambiguous_later_pair();
     m5_live_claim_swept_pass_through_has_conservative_frontier();
     m5_relocation_never_crosses_a_foreign_full_body();
+    m5_opt_in_contact_arrest_resolves_packed_jam();
+    m5_contact_arrest_cascades_a_follower_without_overlap();
+    m5_contact_arrest_capacity_refusal_rolls_back();
+    m5_contact_arrest_requires_proven_support();
+    m5_contact_arrest_rewinds_a_compact_owner();
+    m5_contact_admission_thresholds_are_bounded();
     m5_extreme_solver_velocity_refuses_before_quantization();
     m5_compact_swept_claim_response_retains_exact_frontier();
     m5_multiple_coherent_contacts_commit_one_complete_claim_batch();

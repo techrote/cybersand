@@ -8,7 +8,9 @@ namespace m5_debris::world_v2 {
 // A conservative occupancy hit is only a broad-phase candidate. The external
 // owner authenticates its current physical resources before authorizing an
 // impulse; the native lane never calls Godot or assumes a mask is a manifold.
-enum class OwnerContactDisposition : std::uint8_t { hold, broad_phase_only, resolve };
+// absorb (opt-in jam response only): the grain stops at its clear prefix
+// through the ordinary static-hit response; the owner receives no impulse.
+enum class OwnerContactDisposition : std::uint8_t { hold, broad_phase_only, resolve, absorb };
 struct OwnerContactRequest {
     std::uint64_t world{},session{},lane_generation{},completed_tick{},serial{};
     Pos source{},destination{},origin_q{},target_q{},sweep_from_q{},sweep_to_q{},blocker{};

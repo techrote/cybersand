@@ -174,7 +174,38 @@ Dictionary motion_diagnostic(const os::MotionDiagnostic& value) {
     MOTION_NUMBER(relocation_probes);MOTION_NUMBER(planned_relocations);
     MOTION_NUMBER(destination_outside);MOTION_NUMBER(destination_occupied);MOTION_NUMBER(destination_structural);
     MOTION_NUMBER(destination_immutable);MOTION_NUMBER(destination_reserved);MOTION_NUMBER(destination_ingress);
-    MOTION_NUMBER(composition_outcome);
+    MOTION_NUMBER(composition_outcome);MOTION_NUMBER(contact_arrests);
+    MOTION_NUMBER(chain_support_proven);MOTION_NUMBER(arrest_overlap_depth);
+    MOTION_NUMBER(arrest_overlap_submitted);MOTION_NUMBER(arrest_overlap_previous);
+    row["arrest_overlap_owner"]=static_cast<std::int64_t>(value.arrest_overlap_owner);
+    if (value.chain_traced) {
+        Dictionary chain;
+        chain["owner_compact_slot"]=value.chain_owner_compact_slot==UINT32_MAX ? -1 : static_cast<std::int64_t>(value.chain_owner_compact_slot);
+        chain["maximum_translation"]=value.chain_maximum_translation;
+        chain["normal"]=Array::make(value.chain_normal_x,value.chain_normal_y);
+        chain["fraction"]=value.chain_fraction;chain["outward_support"]=value.chain_outward_support;
+        chain["corner_motion"]=value.chain_corner_motion;
+        chain["owner_id"]=static_cast<std::int64_t>(value.chain_owner_id);
+        chain["penetration_gap"]=value.chain_penetration_gap;
+        chain["sweep_gap"]=value.chain_sweep_gap;chain["sweep_fraction"]=value.chain_sweep_fraction;
+        chain["sweep_probes"]=static_cast<std::int64_t>(value.chain_sweep_iterations);
+        chain["reorders"]=static_cast<std::int64_t>(value.chain_reorders);
+        Array directions;
+        for (std::size_t d=0;d<4;++d) {
+            Dictionary direction;
+            direction["dx"]=value.chain_direction_dx[d];direction["dy"]=value.chain_direction_dy[d];
+            direction["reason"]=value.chain_direction_reason[d];direction["members"]=value.chain_direction_members[d];
+            direction["stop"]=value.chain_direction_stop[d];direction["margin"]=value.chain_direction_margin[d];
+            directions.push_back(direction);
+        }
+        chain["directions"]=directions;
+        if (value.chain_neighbourhood[0]) {
+            Array rows;
+            for (std::size_t r=0;r<11;++r) rows.push_back(String::utf8(value.chain_neighbourhood.data()+r*11,11));
+            chain["neighbourhood"]=rows;
+        }
+        row["chain"]=chain;
+    }
     row["material_revision_before"]=static_cast<std::int64_t>(value.material_revision_before);
     row["material_revision_after"]=static_cast<std::int64_t>(value.material_revision_after);
     row["semantic_tick_before"]=static_cast<std::int64_t>(value.semantic_tick_before);
@@ -206,7 +237,8 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(composed_overlap_cells); COPY_METRIC(composed_reuses); COPY_METRIC(fragments); COPY_METRIC(fragment_refusals); COPY_METRIC(reabsorptions);
     COPY_METRIC(batch_edits); COPY_METRIC(batch_requested_cells); COPY_METRIC(batch_changed_cells); COPY_METRIC(batch_geometry_rebuilds);
     COPY_METRIC(batch_target_ns); COPY_METRIC(batch_mutation_ns); COPY_METRIC(batch_geometry_ns);
-    COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits);
+    COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests);
+    COPY_METRIC(contact_touch_admissions); COPY_METRIC(contact_embed_admissions); COPY_METRIC(contact_persistent_arrests); COPY_METRIC(contact_cascade_arrests);
     COPY_METRIC(relocated_cells); COPY_METRIC(relocated_water_cells); COPY_METRIC(relocated_sand_cells);
     COPY_METRIC(relocated_vacated_cells);
     COPY_METRIC(overlap_scratch_cleared_cells); COPY_METRIC(overlap_scratch_dense_fallbacks);

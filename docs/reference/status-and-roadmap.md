@@ -72,6 +72,28 @@ On the witness route it commits 8, 8, 8, 4, 4, 2 and then refuses. The Fragmenta
 Tower stall (native tick 83–85, protected-motion chain refusals) is a separate native
 motion-custody limit and is unchanged. GDScript only; no native or runtime change.
 
+## Fragmentation Tower M5-TOWER-CONTINUATION-006 — 2026-12-15, Draft/HOLD (corrected after review)
+
+[The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
+- **4/8/16 segments:** a packed debris jam.
+- **2 segments:** a grazing sweep.
+- **1 segment:** an embedded grain.
+
+An opt-in Jam response (default Off):
+- arrests only on proven support;
+- cascades or refuses any rewind-induced rigid overlap;
+- seeds the exact compact frontier, refuses mode changes inside a segment, and charges every
+  admission to the probe budget.
+
+Results:
+- **Off** reproduces the base hashes.
+- **Arrest and Bounce** complete 360 intervals at 8 and 16 segments with 1 and 4 workers.
+  At 2 segments both complete on Linux. Windows Bounce completes but Arrest holds at tick 108.
+- **4 segments** still refuses on the velocity lattice at tick 89, and **1 segment** on a
+  reservation at tick 83. Both are retained as limits.
+
+Nothing is published.
+
 ## Timber and Acid FRAGMENT-CONTACT-004 — 2026-12-15, Draft/HOLD
 
 [The TIMBER-337 hold](../operations/fragment-contact-004.md) was a contact defect, not a
