@@ -1,0 +1,7 @@
+SEARCH RESULT 0 predicate=none cell=0,0 plans=0 probes=0
+move2 29,29 -> 27,29 fraction0.12028784
+move1 30,29 -> 28,29 fraction0.12028784
+move5 30,30 -> 28,30 fraction0.204353326
+move4 31,30 -> 29,30 fraction0.204353326
+move3 32,30 -> 30,30 fraction0.204353326
+Placement search fixture 88 checks, 0 failures

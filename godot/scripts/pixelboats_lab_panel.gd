@@ -446,6 +446,11 @@ func start_experiment() -> void:
 	var session: Variant = owner.wb.host.physical_actor_session
 	if session == null: return
 	var item: Dictionary = Laboratory.PRESETS[preset.selected]
+	if str(item.id)=="neutral_flotation":
+		var state: Dictionary = _rig().pixelboat_state()
+		if float(state.get("water_mass",0.0))>0.0 or bool(state.get("flood_settings",{}).get("depth_hold",false)) or bool(state.get("parameters",{}).get("level_trim",false)):
+			_message = "Neutral flotation needs a dry unassisted start. Restore world start or empty the tanks and turn off Depth hold and Level trim first."
+			return
 	stop_experiment()
 	if not laboratory.start(str(item.id),int(session.tick)):
 		_message = "Experiment was refused."
@@ -634,6 +639,24 @@ func refresh(context: Dictionary) -> void:
 		var measured: Variant = hydro_reading.get(str(pair[0]))
 		lines.append(str(pair[1])+": "+_value(measured/float(state.physics_delta) if measured is Vector2 and float(state.physics_delta)>0.0 else null))
 	lines.append("Hull force estimates exclude the additional Water resistance of attached gear and contact loads from other bodies.")
+	var flotation: Dictionary = state.get("flotation",{})
+	lines.append("Whole-assembly flotation: "+("current native samples" if bool(flotation.get("available",false)) else str(flotation.get("reason","unavailable"))))
+	if bool(flotation.get("available",false)):
+		for pair: Array in [["displaced_mass","Displaced Water mass / attached assembly"],
+			["full_displacement_mass","Full displacement capacity / Water mass"],
+			["buoyancy_force","Measured assembly hydrostatic force"],["resistance_force","Measured assembly Water resistance"],
+			["full_buoyancy_reserve","Full-immersion lift minus current effective weight"],
+			["required_submerged_fraction","Required submerged fraction / above 1 cannot float neutrally"],
+			["hull_water_relative_velocity","Hull velocity relative to sampled Water"],
+			["hull_mean_draft","Mean immersed hull depth / cells"],
+			["hull_length","Measured hull length / cells"],["hull_depth","Measured hull depth / cells"],
+			["fluid_gravity","Displaced-fluid gravity / unaffected by Pump"],["coupled_delta","Actual coupled interval / seconds"]]:
+			var value: Variant = flotation.get(str(pair[0]))
+			lines.append(str(pair[1])+": "+("%.6f" % float(value) if str(pair[0])=="coupled_delta" else _value(value)))
+		if bool(flotation.get("overloaded",false)):
+			lines.append("Current weight exceeds full displacement. Release Pump or reduce carried mass to recover flotation reserve.")
+		lines.append("Mean immersed depth is wet hull area divided by hull length. It excludes equipment and is distinct from maximum keel depth on waves or the authored-waterline position reference.")
+		lines.append("Assembly readings exclude terrain contact, tether forces and legacy overlap/parcel impulses.")
 	var flood_reading: Dictionary = state.get("flooding",{})
 	lines.append("Aft / fore compartment Water quanta: "+_value(flood_reading.get("compartment_quantities")))
 	lines.append("Tank actual / requested fill: "+_value(flood_reading.get("tank_actual_fill"))+" / "+_value(flood_reading.get("tank_fill")))
@@ -676,4 +699,6 @@ func export_session() -> void:
 		return
 	var timestamp := Time.get_datetime_string_from_system().replace(":","-")
 	var path := folder+"/session-"+timestamp+"-"+str(Time.get_ticks_msec())+".csv"
-	_message = "Exported "+ProjectSettings.globalize_path(path) if laboratory.export_csv(path) else "Experiment export failed."
+	var exported := laboratory.export_csv(path)
+	_message = "Experiment exported." if exported else "Experiment export failed."
+	if exported: preload("res://scripts/export_path_actions.gd").show_for(status,path)

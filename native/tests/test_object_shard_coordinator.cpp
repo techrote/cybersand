@@ -2407,6 +2407,58 @@ void m4_conservative_contact_keeps_native_terrain_live() {
 
 std::vector<ShardEditRequest> batch_witnesses(Coordinator& coordinator,Handle handle);
 
+void m5_witnessed_world_support_withdrawal_preserves_ordinary_custody() {
+    const auto exercise=[](Coordinator& coordinator) {
+        CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
+        CHECK(coordinator.edit(28,30,{Material::Wood}).outcome==Outcome::Accepted);
+        const auto promotion=discover(coordinator);
+        CHECK(promotion.outcome==Outcome::Accepted);
+        if (promotion.outcome!=Outcome::Accepted || !activate(coordinator,promotion.shard)) return;
+        auto poses=next_poses(coordinator);poses[0].x+=2.25;
+        CHECK(coordinator.accept_motion(poses).outcome==Outcome::Accepted);
+        CHECK(coordinator.edit(31,30,empty()).outcome==Outcome::DestinationUnavailable);
+        CHECK(coordinator.registry().find(promotion.shard)->payload(4).material==Material::Wood);
+        CHECK(coordinator.edit(10,10,{Material::Wall}).outcome==Outcome::Accepted);
+        CHECK(coordinator.edit(11,10,{Material::Water,255,0,200}).outcome==Outcome::Accepted);
+        const auto tick=coordinator.world().completed_tick_index();
+        const auto revision=coordinator.world_material_revision();
+        const auto proof=coordinator.m4_owner_readback();
+        const std::array<WorldEditTarget,2> invalid{{
+            {10,10,coordinator.inspect_world(10,10),coordinator.world_witness(10,10)},
+            {11,10,coordinator.inspect_world(11,10),coordinator.world_witness(11,10)}}};
+        auto rejected=coordinator.remove_world_supports(proof.session,coordinator.next_transaction(),revision,invalid);
+        CHECK(rejected.result.outcome==Outcome::Unsupported && rejected.stats.changed_cells==0);
+        CHECK(coordinator.world_material_revision()==revision);
+        const std::array<WorldEditTarget,2> supports{{
+            {10,10,coordinator.inspect_world(10,10),coordinator.world_witness(10,10)},
+            {31,30,coordinator.inspect_world(31,30),coordinator.world_witness(31,30)}}};
+        const auto sequence=coordinator.next_transaction();
+        const auto removed=coordinator.remove_world_supports(proof.session,sequence,revision,supports);
+        CHECK(removed.result.outcome==Outcome::Accepted);
+        CHECK(removed.stats.changed_cells==2 && removed.stats.removed_cells==2);
+        CHECK(coordinator.inspect_world(31,30).material==Material::Empty);
+        CHECK(coordinator.inspect_world(10,10).material==Material::Empty);
+        CHECK(coordinator.registry().find(promotion.shard)->counts().structural==1);
+        const auto replay=coordinator.remove_world_supports(proof.session,sequence,revision,supports);
+        CHECK(replay.replayed && replay.stats.removed_cells==2);
+        // An ordinary edit cannot replay the more specific withdrawal receipt.
+        CHECK(coordinator.act_on_world_batch(proof.session,sequence,revision,supports,
+            ShardAction::Erase).result.outcome==Outcome::Stale);
+        const auto stale=coordinator.remove_world_supports(proof.session,coordinator.next_transaction(),revision,supports);
+        CHECK(stale.result.outcome==Outcome::Stale && stale.stats.changed_cells==0);
+        CHECK(coordinator.accept_motion(next_poses(coordinator)).outcome==Outcome::Accepted);
+        CHECK(coordinator.world().transient_obstacle_at(31,30)!=0);
+        CHECK(coordinator.edit(31,30,{Material::Water,255,0,200}).outcome==Outcome::DestinationUnavailable);
+        CHECK(coordinator.world().completed_tick_index()==tick);
+        check_population_balance(coordinator);
+    };
+    Coordinator standalone(small_config());exercise(standalone);
+    World owner;owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());exercise(attached);
+}
+
 void m4_retained_native_terrain_edits_keep_projected_custody() {
     const auto exercise=[](Coordinator& coordinator) {
         const auto initial_walls=owned_population(coordinator,Material::Wall);
@@ -4632,6 +4684,7 @@ int main() {
     m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans();
     m5_protected_motion_claim_contact_is_recoverable_and_generation_safe();
     m5_live_claim_chain_contact_preserves_custody_and_reciprocal_response();
+    m5_contact_claim_order_follows_the_physical_sweep();
     m5_live_claim_swept_frontier_ignores_raster_id_order();
     m5_earliest_owner_precedes_an_ambiguous_later_pair();
     m5_live_claim_swept_pass_through_has_conservative_frontier();
@@ -4650,6 +4703,7 @@ int main() {
     m4_vacancy_pool_keeps_the_exact_radius_boundary();
     m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses();
     m4_conservative_contact_keeps_native_terrain_live();
+    m5_witnessed_world_support_withdrawal_preserves_ordinary_custody();
     m4_retained_native_terrain_edits_keep_projected_custody();
     m4_native_hard_retirement_preserves_stationary_edit_custody();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();

@@ -286,7 +286,13 @@ func recut_refusal_case(protected_neighbour: bool) -> void:
 	var source: Dictionary = record.before.m5.microfragments[0]
 	var index: int = int(source.inventory[7].local_index)
 	if protected_neighbour:
-		record.refusals.append({"kind":"protected_native_halo","receipt":owner.request_m5_micro_split(0,index,"",source.observation,source.inventory[7])})
+		# A neighbouring World cell no longer forbids monotone source geometry
+		# removal. Missing actual terrain evidence must still refuse precommit.
+		var terrain: Dictionary = owner._material_terrain
+		owner._material_terrain = {}
+		var refused: Dictionary = owner.request_m5_micro_split(0,index,"",source.observation,source.inventory[7])
+		owner._material_terrain = terrain
+		record.refusals.append({"kind":"unverified_native_terrain","receipt":refused})
 	else:
 		var stale: Dictionary = source.observation.duplicate(true)
 		stale.destination_generation = str(int(stale.destination_generation)+1)

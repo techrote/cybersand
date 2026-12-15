@@ -1883,6 +1883,7 @@ func save_profile(path: String) -> bool:
 		last_error = ""
 		_set_status(message)
 	profile_status.text = message
+	preload("res://scripts/export_path_actions.gd").show_for(profile_status,path)
 	return true
 
 static func _material_label(id: int) -> String:

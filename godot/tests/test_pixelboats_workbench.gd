@@ -289,7 +289,7 @@ func _physics_lab() -> bool:
 		if not same: apply_differences.append(key)
 	check(apply_differences.is_empty(),
 		"applying untouched Lab defaults preserves every vessel and flooding setting: "+str(apply_differences))
-	check(lab.preset.item_count==11,"eleven ordinary-runtime experiments are selectable")
+	check(lab.preset.item_count==12,"twelve ordinary-runtime experiments are selectable")
 	lab.preset.select(8)
 	lab.preset.item_selected.emit(8)
 	check(lab.preset_help.text.contains("Flooding Test Vessel") and lab.preset_help.text.contains("0.5"),

@@ -1,0 +1,3 @@
+FAIL 150: result.outcome==Outcome::Accepted
+TOWER CONTACT ORDER refused=contact_chain_destination_unavailable cell=33,28 planned=1
+Focused contact order: 80 checks, 1 failures

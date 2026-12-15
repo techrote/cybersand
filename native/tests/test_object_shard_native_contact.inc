@@ -99,6 +99,81 @@ void m5_live_claim_chain_contact_preserves_custody_and_reciprocal_response() {
     std::printf("M5_LIVE_CLAIM_CONTACT {\"maximum_chain_cells\":64,\"same_identity\":true,\"pose_rewind\":false,\"contact_native_ticks_added\":0,\"blocked_destination\":\"HOLD\",\"physical_receipts\":\"SYNTHETIC\"}\n");
 }
 
+void m5_contact_claim_order_follows_the_physical_sweep() {
+    // Tower84/335 reduced to its two contacting carriers, translated by
+    //(-150,-140). Carrier33,28 touches at~.169537; the lower-x carrier32,28
+    //touches at~.934148. Row order wrongly plans the later carrier first.
+    // The downstream column is blocked, but a complete left chain is clear.
+    using namespace m5_debris::world_v2;
+    for(const bool blocked:{false,true}) {
+        World world;const RectI64 region{0,0,128,96};
+        world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+        world.set_simulation_region(region);world.configure_transient_obstacles(region,true);(void)world.tick();
+        Coordinator c(world,small_config());const Payload brick{Material::RedBrick,0,0,200};
+        for(int y=19;y<26;++y)for(int x=34;x<41;++x)CHECK(c.edit(x,y,brick).outcome==Outcome::Accepted);
+        const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+        if(prepared.outcome!=Outcome::Accepted||!activate(c,prepared.shard))return;
+        const auto origin=next_poses(c).front();
+        for(int step=1;step<=3;++step) {
+            auto staged=next_poses(c);const auto part=step/3.;
+            staged[0].x=origin.x+(33.4031524658203-origin.x)*part;
+            staged[0].y=origin.y+(18.76095581054688-origin.y)*part;
+            staged[0].rotation=.4422633945941925*part;
+            staged[0].vx=1.153120994567871;staged[0].vy=148.41162109375;
+            staged[0].angular_velocity=-.2371472269296646;staged[0].sleeping=false;
+            CHECK(c.accept_motion(staged).outcome==Outcome::Accepted);
+        }
+        CHECK(c.edit(33,33,{Material::Wall,0,0,200}).outcome==Outcome::Accepted);
+        if(blocked)for(int x=30;x<=31;++x)CHECK(c.edit(x,28,{Material::Wall,0,0,200}).outcome==Outcome::Accepted);
+        const std::array<m5_debris::Pos,6> cells{{{32,28},{33,28},{33,29},{33,30},{33,31},{33,32}}};
+        Lane lane(world,993,128,96,cells.size(),Contact::finite);
+        for(const auto p:cells) {
+            CHECK(c.edit(p.x,p.y,brick).outcome==Outcome::Accepted);
+            CHECK(lane.admit(p,{})==m5_debris::Admission::accepted);
+        }
+        std::array<MotionClaim,6> raw{};CHECK(lane.copy_motion_claims(raw)==6);
+        std::vector<ProtectedMotionClaim> claims;
+        for(const auto& p:raw)claims.push_back({p.position.x,p.position.y,brick,p.serial,
+            p.velocity.x,p.velocity.y,p.residual.velocity,p.witness,true});
+        CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+        const auto census=world.quantity_ledger().material_cells;const auto tick=world.completed_tick_index();
+        auto moved=next_poses(c);moved[0].x=33.4020538330078;moved[0].y=19.38314819335938;
+        moved[0].rotation=.4412752687931061;moved[0].vx=1.1526408195495605;
+        moved[0].vy=148.99957275390625;moved[0].angular_velocity=-.2361631989479065;
+        const auto result=c.accept_motion(moved);
+        if(blocked) {
+            CHECK(result.outcome==Outcome::DestinationUnavailable);
+            CHECK(std::string_view(c.motion_diagnostic().predicate)=="contact_chain_destination_unavailable");
+            CHECK(!c.motion_diagnostic().material_committed&&!c.motion_diagnostic().occupancy_committed);
+            for(const auto p:cells)CHECK(lane.has_motion_claim(p)&&c.inspect_world(p.x,p.y)==brick);
+        } else {
+            CHECK(result.outcome==Outcome::Accepted);
+            if(result.outcome!=Outcome::Accepted) {
+                std::fprintf(stderr,"TOWER CONTACT ORDER refused=%s cell=%lld,%lld planned=%u\n",
+                    c.motion_diagnostic().predicate,static_cast<long long>(c.motion_diagnostic().source_x),
+                    static_cast<long long>(c.motion_diagnostic().source_y),c.motion_diagnostic().planned_relocations);return;
+            }
+            const auto moves=c.protected_motion_relocations();CHECK(moves.size()==2);
+            for(const auto& move:moves) {
+                CHECK(move.claim.y==28&&move.to_y==28&&move.to_x==move.claim.x-2);
+                CHECK(move.contact_fraction>.16&&move.contact_fraction<.18);
+            }
+            CHECK(c.protected_motion_responses().size()==1);
+            const auto& response=c.protected_motion_responses().front();
+            CHECK(response.energy_after<=response.energy_before+response.backend_rounding_energy_bound+
+                response.numerical_energy_bound);
+            CHECK(lane.accept_owner_relocations(moves));
+            CHECK(lane.has_motion_claim({30,28})&&lane.has_motion_claim({31,28})&&lane.active()==6);
+            auto acknowledged=next_poses(c);const auto serial=acknowledged[0].pose_serial;
+            acknowledged[0]=response.after;acknowledged[0].pose_serial=serial;
+            CHECK(c.acknowledge_protected_motion_response(acknowledged).outcome==Outcome::Accepted);
+        }
+        CHECK(world.completed_tick_index()==tick&&world.quantity_ledger().material_cells==census);
+        check_population_balance(c);
+    }
+    std::printf("M5_CONTACT_CLAIM_ORDER first_fraction=0.169537 later_fraction=0.934148 clear_chain=ACCEPTED blocked_chain=HOLD physical_receipts=SYNTHETIC\n");
+}
+
 void m5_live_claim_swept_frontier_ignores_raster_id_order() {
     using namespace m5_debris::world_v2;
     for(const bool reverse:{false,true}) for(const bool simultaneous:{false,true}) {

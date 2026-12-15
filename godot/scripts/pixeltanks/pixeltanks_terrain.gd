@@ -138,6 +138,22 @@ func apply_track_contacts(contacts: Array, drive: float, effective_weight: float
 		if receipts.size() >= 4: break
 	return receipts
 
+# A finite pressure pad can overhang the bounded World while its real support
+# witness remains inside. Use its smaller centered in-World pressure footprint;
+# never move the witness, synthesize terrain or suppress a native refusal for an
+# outside primary contact. Rigid reactions and native capacity limits are intact.
+func _bounded_pressure_footprint(row: Dictionary) -> Vector2:
+	var footprint: Vector2 = row.footprint
+	if not bool(row.get("native_support",false)): return footprint
+	var point: Vector2 = row.position
+	var projected: float = absf(Vector2(row.tangent).x)
+	if not point.is_finite() or projected < 0.25 or point.x < 0.0 or point.x >= extent.x: return footprint
+	var inside_width: int = floori(2.0 * minf(point.x,float(extent.x)-point.x))
+	if inside_width >= 1 and ceili(footprint.x * projected) > inside_width:
+		# Native projection rounds the horizontal extent up to a whole cell.
+		footprint.x = minf(footprint.x,(float(inside_width)-0.0001)/projected)
+	return footprint
+
 # The packed value seam preserves signed belt and relative speed. Native
 # projection admits paired stations and owns the soil/history transaction.
 func apply_raycast_contacts(rows: Array[Dictionary], expected_tick: int, tools_idle: bool) -> Dictionary:
@@ -155,7 +171,7 @@ func apply_raycast_contacts(rows: Array[Dictionary], expected_tick: int, tools_i
 		var soil: bool = native_support
 		var point: Vector2 = row.position
 		var tangent: Vector2 = row.tangent
-		var footprint: Vector2 = row.footprint
+		var footprint: Vector2 = _bounded_pressure_footprint(row)
 		var load: float = float(row.normal_load)
 		var loaded: bool = bool(row.contact) and load >= 0.0625
 		values.append_array(PackedFloat64Array([float(row.station),
@@ -188,7 +204,7 @@ func apply_raycast_fleet(members: Array[Dictionary], expected_tick: int, tools_i
 			var soil: bool = bool(row.get("native_support",false))
 			var point: Vector2 = row.position
 			var tangent: Vector2 = row.tangent
-			var footprint: Vector2 = row.footprint
+			var footprint: Vector2 = _bounded_pressure_footprint(row)
 			var load: float = float(row.normal_load)
 			var loaded: bool = bool(row.contact) and load>=0.0625
 			# Suppressed hull-bearing rays cannot prove unloaded ground.

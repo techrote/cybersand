@@ -495,6 +495,7 @@ func save_profile(path: String) -> Dictionary:
 	if not _commit_fields(): return {"ok":false,"error":_status.text}
 	var result := Profiles.save(path,draft_profile,active_state,_name.text,_description.text)
 	_set_status("Named draft profile saved. Saving does not activate it or save simulation state." if result.get("ok",false) else str(result.error))
+	if result.get("ok",false): preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 	return result
 
 func load_profile(path: String) -> Dictionary:

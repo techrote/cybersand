@@ -121,8 +121,46 @@ if(operation=="micro_split_complete") {
         if(found==references.end()||static_cast<std::int64_t>(shape["references"])!=static_cast<std::int64_t>(found->second))
             return refuse("micro_split_helper_shape_reference_mismatch");
     }
-    const auto acknowledged=c.acknowledge_microfragment_split(r.transaction,r.source.resource);
+    // Rapier can clear sleeping contact reports and does not reliably wake
+    // neighbours when their support collider disappears. Authenticate and wake
+    // the existing bounded cohort, preserving every actual pose and velocity.
+    // No selected-server or native time can pass before this final ACK.
+    constexpr std::size_t wake_capacity=16+os::kMicrofragmentSlots;
+    std::array<RID,wake_capacity> wakes{};
+    std::array<Transform2D,wake_capacity> transforms{};
+    std::array<Vector2,wake_capacity> velocities{};
+    std::array<double,wake_capacity> angular{};
+    std::size_t wake_count=0;Array wake_evidence;
+    auto capture_wake=[&](RID rid) {
+        if(!rid.is_valid()||wake_count==wake_capacity)return false;
+        for(std::size_t i=0;i<wake_count;++i)if(wakes[i]==rid)return false;
+        wakes[wake_count]=rid;
+        transforms[wake_count]=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_TRANSFORM);
+        velocities[wake_count]=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY);
+        angular[wake_count]=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY);
+        Dictionary row;row["resource_id"]=number(rid.get_id());
+        row["sleeping_before"]=bool(server->body_get_state(rid,PhysicsServer2D::BODY_STATE_SLEEPING));
+        wake_evidence.push_back(row);++wake_count;return true;
+    };
+    for(std::int64_t i=0;i<r.full_resources.size();++i) {
+        const Dictionary resource=r.full_resources[i];
+        auto* node=Object::cast_to<RigidBody2D>(ObjectDB::get_instance(static_cast<std::uint64_t>(String(resource["instance_id"]).to_int())));
+        if(!node||!capture_wake(node->get_rid()))return refuse("micro_split_full_wake_identity");
+    }
+    for(std::size_t i=0;i<s.micro_resources.size();++i)if(c.registry().microfragments()[i].active)
+        if(!capture_wake(s.micro_resources[i].resource))return refuse("micro_split_compact_wake_identity");
+    for(std::size_t i=0;i<wake_count;++i)server->body_set_state(wakes[i],PhysicsServer2D::BODY_STATE_SLEEPING,false);
+    for(std::size_t i=0;i<wake_count;++i)
+        if(bool(server->body_get_state(wakes[i],PhysicsServer2D::BODY_STATE_SLEEPING))||
+            Transform2D(server->body_get_state(wakes[i],PhysicsServer2D::BODY_STATE_TRANSFORM))!=transforms[i]||
+            Vector2(server->body_get_state(wakes[i],PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY))!=velocities[i]||
+            double(server->body_get_state(wakes[i],PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY))!=angular[i])
+            return finished(false,"micro_split_actual_peer_wake_frontier_changed");
+    const auto acknowledged=c.acknowledge_microfragment_split(r.transaction,r.source.resource,true);
     if(acknowledged!=os::Outcome::Accepted)return finished(false,"micro_split_final_custody_acknowledgement");
+    r.phase=SP::Complete;
+    r.peer_wake["actual_resources"]=wake_evidence;r.peer_wake["woken_count"]=static_cast<std::int64_t>(wake_count);
+    r.peer_wake["scope"]="bounded current full/compact cohort; sleep-only change without time, pose, velocity or material mutation";
     r.source_retirement["slot_released"]=true;r.source_retirement["derived_shape_references_released"]=true;
     source_resource.retirement=r.source_retirement;r.phase=SP::Complete;return finished(true,"");
 }

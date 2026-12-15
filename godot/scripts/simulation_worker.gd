@@ -5304,7 +5304,19 @@ func _worker_loop() -> void:
 			OS.delay_usec(wait_usec)
 		elif -wait_usec > local_pixel_interval_usec * MAX_BACKLOG_TICKS:
 			_worker_overruns += 1
-			next_tick_usec = now_usec
+			var running_canvas := native_ticked_this_turn and not local_paused and not local_pause_request \
+					and not _simulation_failed and not local_reset_requested \
+					and _workbench_extent != Vector2i.ZERO and workbench_serial < 0 \
+					and local_rigid_body_states.is_empty()
+			next_tick_usec = now_usec - retained_overrun_usec(-wait_usec, local_pixel_interval_usec, running_canvas)
+
+
+# Preserve the usual three-tick catch-up bound across short scheduler stalls.
+# Each catch-up turn still samples commands and earns its own tick normally.
+static func retained_overrun_usec(late_usec: int, interval_usec: int, running_canvas: bool) -> int:
+	if not running_canvas or interval_usec != TICK_INTERVAL_USEC or late_usec > 200000:
+		return 0
+	return mini(maxi(late_usec, 0), MAX_BACKLOG_TICKS * interval_usec)
 
 
 func _refresh_hard_surface_snapshot(force_refresh: bool, rigid_body_epoch: int, now_usec: int) -> float:

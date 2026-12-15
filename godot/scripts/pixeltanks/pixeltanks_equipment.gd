@@ -54,7 +54,8 @@ static func default_spec(kind: String = "none") -> Dictionary:
 		"max_torque": 60000.0 if kind == "crane" else 24000.0,
 		"actuator_stiffness": 70.0, "actuator_damping": 16.0, "gravity_compensation": true,
 		"actuator_speed": 1.2, "tool_enabled": true, "tether_max_force": 12000.0,
-		"tether_break_force": 18000.0, "gravity": 156.0, "outrigger_mount_outset": 8.0}
+		"tether_break_force": 18000.0, "gravity": 156.0, "outrigger_mount_outset": 8.0,
+		"support_friction": 0.85}
 
 
 static func validate_spec(specification: Dictionary) -> String:
@@ -70,7 +71,7 @@ static func validate_spec(specification: Dictionary) -> String:
 		"actuator_damping": Vector2(0.1, 50.0), "actuator_speed": Vector2(0.1, 3.0),
 		"tether_max_force": Vector2(1.0, 50000.0), "tether_break_force": Vector2(1.0, 100000.0),
 		"gravity": Vector2(0.0, 500.0), "outrigger_mount_outset": Vector2(-2.0, 20.0),
-		"carrier_dry_mass": Vector2(0.1,100.0)}
+		"carrier_dry_mass": Vector2(0.1,100.0), "support_friction": Vector2(0.0,1.0)}
 	for key: String in bounds:
 		if specification.has(key):
 			var value: Variant = specification[key]
@@ -276,6 +277,7 @@ func _build_outriggers(origin: Transform2D) -> void:
 		var pivot: Vector2 = origin * local_mount
 		var foot: RigidBody2D = _make_part("left_foot" if side < 0.0 else "right_foot", pivot,
 			origin.get_rotation(), Vector2(7.0, 2.0), maxf(0.15, _carrier_dry_mass * 0.06))
+		foot.physics_material_override.friction = float(_spec.support_friction)
 		for spacing: float in [-1.0, 1.0]:
 			var groove := GrooveJoint2D.new()
 			groove.position = to_local(pivot + Vector2(spacing, -2.0-retraction).rotated(origin.get_rotation()))
@@ -285,6 +287,19 @@ func _build_outriggers(origin: Transform2D) -> void:
 			_attach_constraint(groove, _chassis, foot)
 		_legs.append({"body": foot, "mount": local_mount, "target": 0.0,
 			"extension": 0.0, "force": 0.0})
+
+func set_support_friction(value: float) -> bool:
+	if not configured or not is_finite(value) or value < 0.0 or value > 1.0: return false
+	# Main-thread material change between complete coupled turns; no native cells,
+	# collision shapes, mass, custody or finite actuator ratings are changed.
+	_spec["support_friction"] = value
+	for leg: Dictionary in _legs:
+		var foot: RigidBody2D = leg.body
+		foot.physics_material_override.friction = value
+		PhysicsServer2D.body_set_state(foot.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
+	if is_instance_valid(_chassis):
+		PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
+	return true
 
 func _outrigger_target_bounds() -> Vector2:
 	return Vector2(0.0,14.0)
@@ -826,6 +841,7 @@ func refresh_observation() -> Dictionary:
 		"joint_count": _constraints.size(), "actuators": actuators,
 		"outriggers_deployed": _outriggers_deployed, "outriggers": legs, "tether": tether,
 		"outrigger_mount_outset": float(_spec.get("outrigger_mount_outset", 8.0)),
+		"support_friction": float(_spec.get("support_friction", 0.85)),
 		"grapple_attached": not _grapple.is_empty(),
 		"grapple_anchor_error_cells": _grapple_anchor_error(),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count,
@@ -854,6 +870,7 @@ func export_state() -> Dictionary:
 		"carrier_dry_mass": _carrier_dry_mass,
 		"targets": targets, "leg_targets": leg_targets, "outriggers_deployed": _outriggers_deployed,
 		"outrigger_mount_outset": float(_spec.get("outrigger_mount_outset", 8.0)),
+		"support_friction": float(_spec.get("support_friction", 0.85)),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count, "bucket_mass": _bucket_mass,
 		"tether_restore": "released", "grapple_restore": "released", "held_controls": "cleared"}
 
@@ -869,6 +886,8 @@ func restore_state(state: Dictionary) -> Error:
 		return ERR_INVALID_DATA
 	if not _legs.is_empty() and (not _finite_number(state.get("outrigger_mount_outset")) or not is_equal_approx(float(state.outrigger_mount_outset), float(_spec.outrigger_mount_outset))):
 		return ERR_INVALID_DATA
+	var support_friction: Variant = state.get("support_friction", _spec.get("support_friction", 0.85))
+	if not _finite_number(support_friction) or float(support_friction)<0.0 or float(support_friction)>1.0: return ERR_INVALID_DATA
 	var parts: Variant = state.get("parts")
 	var targets: Variant = state.get("targets")
 	var leg_targets: Variant = state.get("leg_targets")
@@ -923,6 +942,7 @@ func restore_state(state: Dictionary) -> Error:
 	for index: int in range(leg_targets.size()):
 		_legs[index].target = float(leg_targets[index])
 	_outriggers_deployed = bool(state.get("outriggers_deployed", false))
+	set_support_friction(float(support_friction))
 	_bucket_count = int(state.get("bucket_cells", 0))
 	_bucket_mass = float(state.bucket_mass)
 	# Saved velocities already describe a loaded bucket. Avoid loading twice.

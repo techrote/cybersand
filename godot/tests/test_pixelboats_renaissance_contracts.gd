@@ -32,7 +32,9 @@ func _initialize() -> void:
 			var region: Rect2i = driver.region
 			_expect(region.size.x*region.size.y<=4096,"bounded driver work")
 			_expect(Rect2i(Vector2i.ZERO,extent).encloses(region),"driver inside canvas")
-	_expect(Config.SCENES.size()==16,"all sixteen successor scenes present")
+	_expect(Config.SCENES.size()==17,"all sixteen successor scenes and the neutral flotation control present")
+	var neutral := Scenes.create("neutral_flotation",policy)
+	_expect(neutral.pixelboats.solver=="current" and not neutral.pixelboats.enabled,"neutral control names original Water and disables the external wave driver")
 	var principal := Scenes.create("long_coast",policy)
 	_expect(principal.extent==[8192,1024],"principal first-class default")
 	_expect(Scenes.landmarks("long_coast",Vector2i(8192,1024)).size()==10,"ten journey landmarks")

@@ -10,6 +10,12 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+The [14 December separate creative and refinement producer](../operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
+registers `codex/admit-refinement` for the unchanged corrective workflow while
+retaining its actual branch identity and fresh-build requirement. This is an
+experimental source checkpoint; resulting-source runtime and final gates remain
+outstanding, with Tower 84/336 and 85/339 still open.
+
 ## Cumulative development baseline 010A — one usable development product
 
 [010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. Mainline merge remains unauthorized.
@@ -199,6 +205,8 @@ remain outside this mission.
 [Material Convergence 002](../operations/material-convergence-002/README.md) preserves the complete #864/#868 ancestry and accepted main while investigating exact botanical acceleration, derived storage and largest-world admission. The latest scout has corrected Windows checkout and passed actual MSVC; the earlier largest one-worker forest budget failure and AMD ordinary-rest observations remain open. Final source qualification and physical owner acceptance are separate gates.
 
 ## Botanical Renaissance — second-generation development
+
+[Mature-world response reliability](../operations/megaflora/performance-001/mature-response-reliability.md) (2026-12-14, Draft/HOLD) records why `test_megaflora_performance_app` intermittently exceeds 1,200 s on hosted Windows. Linux passed 8/8 at 730–841 s. Windows WARP passed 3/9: its worker held 42–54 publications/s instead of 60, startup took 55–113 s and frame-paced literal Steps were slow. Test-only phase/overrun instrumentation and a pacing probe are added; the worker-loss mechanism still needs hosted Windows Server evidence before any product change.
 
 [MEGAFLORA-PERFORMANCE-001](../operations/megaflora/performance-001/README.md), [Draft/HOLD PR #864](https://github.com/techrote/cybersand/pull/864), develops exact botanical and native scheduling optimisations over pinned #862 source. Original failed costs, 95% retention, portable delivery and physical owner acceptance remain independently qualified. Production integration stays with #839/#838.
 

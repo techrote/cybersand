@@ -5,7 +5,7 @@ document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
 last-reviewed: 2026-12-14
-related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
+related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md, ../operations/owner-playthrough-m5.md, ../operations/owner-playthrough-refinement-001.md, ../operations/pixelboats-owner-playthrough-refinement-001.md]
 ---
 
 # Retrieval question index
@@ -20,6 +20,23 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | Which PressureFlow failures remain on HOLD? | [Retained adverse evidence](../operations/cumulative-feature-reconciliation-009.md#pressureflow-hold-and-retained-adverse-evidence) |
 | Which M5 source is actually admitted, and which mechanical tests still fail? | [M5 and resulting-source limits](../operations/cumulative-feature-reconciliation-009.md#recovered-m5-and-resulting-source-preservation) |
 | Where are all 39 programme decisions and exact next donors recorded? | [Controlling feature register](../operations/cumulative-feature-reconciliation-009/feature-register.md) |
+
+## Issue #983 owner-playthrough refinements — PR #1005 Draft/HOLD
+
+| Question | Explicit route |
+| --- | --- |
+| Which producer qualifies the creative and owner-refinement source join without aircraft? | [Separate producer and outstanding gates](../operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026) |
+| How do I exercise the practical M5/ObjectShard corrections, and what remains unaccepted? | [M5 owner playthrough guide](../operations/owner-playthrough-m5.md) and the [#1005 refinement route](../operations/owner-playthrough-refinement-001.md) |
+| What physical neutral-flotation criteria and rejected hypotheses were examined for PixelBoats? | [PixelBoats owner playthrough guide](../operations/pixelboats-owner-playthrough-refinement-001.md); the cumulative product route remains [010A](../operations/cumulative-development-baseline-010a.md) with the selected vehicle scope in [010C](../operations/cumulative-vehicle-integration-010c.md) |
+| Which matched Water, Long Coast and presentation observations were recorded? | [Measurement report](../operations/owner-playthrough-measurements-001.md) and the separate [Linux Water](../operations/owner-playthrough-refinement-001/evidence/ci2-linux-water/summary.md), [Windows Water](../operations/owner-playthrough-refinement-001/evidence/ci2-windows-water/summary.md), [Linux boats](../operations/owner-playthrough-refinement-001/evidence/ci2-linux-boats/summary.md) and [Windows boats](../operations/owner-playthrough-refinement-001/evidence/ci2-windows-boats/summary.md) receipts |
+| How are the original boat evidence archives reconstructed? | [Boat evidence packaging receipt](../operations/owner-playthrough-refinement-001/evidence/boats/README.md) |
+
+These issue-specific guides remain Experimental / Draft / HOLD routes. The four
+CI2 receipts are source-bound to `3d4225da7ed6e0a593ef71a0b155155ed03d6438`
+and run `49072655952`; keep each platform and population attached to its result.
+They do not qualify the later integrated #1005 source or establish physical owner
+acceptance. Neutral flotation remains a physical question, ordinary Wave retains
+its negative gate, and PressureFlow redevelopment remains HOLD under #975.
 
 ## Cumulative stability 008
 

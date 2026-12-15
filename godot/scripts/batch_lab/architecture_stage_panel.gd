@@ -1386,7 +1386,8 @@ func annotate_module() -> void:
 		_result(library.save())
 
 func save_modules() -> void:
-	_result(library.save())
+	if _result(library.save()):
+		preload("res://scripts/export_path_actions.gd").show_for(status,Library.DEFAULT_PATH)
 
 func add_curated_templates() -> void:
 	if session.busy() or _harvesting or _building_starters: _note("Wait for the current architecture action."); return
@@ -1807,7 +1808,9 @@ func _choose_file(action: String) -> void:
 
 func _file_selected(path: String) -> void:
 	match _action:
-		"save_session": _result(session.save_session(path))
+		"save_session":
+			if _result(session.save_session(path)):
+				preload("res://scripts/export_path_actions.gd").show_for(status,path)
 		"open_session":
 			var opened: Dictionary=workflow.open_session(path) if is_instance_valid(workflow) and workflow.has_method("open_session") else session.open_session(path)
 			if _result(opened):
@@ -1815,7 +1818,8 @@ func _file_selected(path: String) -> void:
 				_last_stage=""; _refresh_session()
 		"save_decisions":
 			if not is_instance_valid(workflow): _note("Planning adapter is unavailable."); return
-			_result(Library._atomic_write(path,workflow.export_history(),64*1024*1024))
+			if _result(Library._atomic_write(path,workflow.export_history(),64*1024*1024)):
+				preload("res://scripts/export_path_actions.gd").show_for(status,path)
 		"open_decisions":
 			if not is_instance_valid(workflow): _note("Planning adapter is unavailable."); return
 			var loaded:=Library._read_json(path,64*1024*1024)
@@ -1827,7 +1831,8 @@ func _file_selected(path: String) -> void:
 		"export_module":
 			var module := _selected_module()
 			if module.is_empty(): _note("Select a module first.")
-			else: _result(library.export_module(module.id,path))
+			elif _result(library.export_module(module.id,path)):
+				preload("res://scripts/export_path_actions.gd").show_for(status,path)
 		"import_plan":
 			var file := FileAccess.open(path,FileAccess.READ)
 			if file==null or file.get_length()>Compiler.MAX_INPUT_BYTES: _note("Plan is unavailable or exceeds 2 MiB."); return

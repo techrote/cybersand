@@ -16,6 +16,7 @@ const FEATURE_SCENES := {
 	"depth":"res://depth_lab.tscn", "deepworks":"res://deepworks.tscn",
 	"player_playground":"res://player_playground.tscn",
 	"pixeltanks":"res://pixeltanks.tscn", "pixelboats":"res://main.tscn",
+	"destruction_workshop":"res://object_shard_m5_destruction.tscn",
 }
 var _launch_pending := false
 var launch_error := ""
@@ -31,6 +32,9 @@ func _ready() -> void:
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
 	if first_launch:
 		preload("res://scripts/window_placement.gd").apply_at_launch(get_window())
+	if first_launch and "--destruction-workshop" in OS.get_cmdline_user_args():
+		launch.call_deferred("destruction_workshop")
+		return
 	if first_launch and "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args():
 		launch.call_deferred("pixeltanks")
 		return
@@ -109,6 +113,7 @@ func _build_menu() -> void:
 	_launch_status.visible = not launch_error.is_empty()
 	column.add_child(_launch_status)
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
+	_button(column, "Destruction Workshop (Experimental) — destructible matter, supports, fragments and native debris", "destruction_workshop")
 	_button(column, "PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain", "pixeltanks")
 	_button(column, "Pixelboats — pilot Inlet Runner through simulated waves in the Workbench", "pixelboats")
 	for route: String in BoatConfig.EXPEDITIONS:

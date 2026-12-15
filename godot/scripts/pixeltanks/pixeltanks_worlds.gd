@@ -8,9 +8,9 @@ const CANVASES: Array[Vector2i] = [Vector2i(512,512),Vector2i(1024,512),
 	Vector2i(2048,512),Vector2i(2048,1024),Vector2i(4096,1024),
 	Vector2i(8192,1024),Vector2i(4096,2048),Vector2i(8192,2048)]
 const ENVIRONMENTS: Array[String] = ["suspension","traction","granular","constraints",
-	"excavation","articulation","traverse","ascent","amphibious","mechanogenesis","expedition","quarry_works","floodplain","vertical_frontier","proving_ground","open_sandbox","mountain_excavation","floodplain_works","deep_quarry","swamp_recovery","alpine_expedition","industrial_construction","cargo_route"]
+	"excavation","articulation","traverse","ascent","amphibious","mechanogenesis","expedition","quarry_works","floodplain","vertical_frontier","proving_ground","open_sandbox","mountain_excavation","floodplain_works","deep_quarry","swamp_recovery","alpine_expedition","industrial_construction","cargo_route","owner_workyard"]
 const NAMES: Array[String] = ["Suspension Laboratory","Traction Laboratory","Granular Laboratory",
-	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory","Mechanogenesis Tracked Excavation","Mechanogenesis Expedition","Quarry Works","Floodplain Engineering","Vertical Frontier","Mechanical Proving Ground","Open Sandbox","Mountain Excavation","Floodplain Works","Deep Quarry","Swamp Recovery","Alpine Expedition","Industrial Construction","Long-distance Cargo Route"]
+	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory","Mechanogenesis Tracked Excavation","Mechanogenesis Expedition","Quarry Works","Floodplain Engineering","Vertical Frontier","Mechanical Proving Ground","Open Sandbox","Mountain Excavation","Floodplain Works","Deep Quarry","Swamp Recovery","Alpine Expedition","Industrial Construction","Long-distance Cargo Route","Owner Workyard"]
 const CONCRETE: int = 58 # Existing ReinforcedConcrete; native Wall is material 1.
 const SAND: int = 2
 const WATER: int = 3
@@ -76,6 +76,21 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 		_add(rows,extent,4,floor_y,extent.x-8,extent.y-floor_y-8,CONCRETE)
 		landmarks.append({"name":"Start","position":spawn})
 		match id:
+			"owner_workyard":
+				# Ordinary, constructor-authored service route: firm work pad,
+				# reachable native borrow bank, then repeatable ascending AND
+				# descending small steps. Original lab cliffs remain unchanged.
+				for i: int in range(22):
+					var h: int = mini(20,2+i*2) if i<11 else mini(20,2+(21-i)*2)
+					_add(rows,extent,240+i*4,floor_y-h,4,h,SAND)
+				for i: int in range(12):
+					var h: int = 3*(i+1) if i<6 else 3*(12-i)
+					_add(rows,extent,460+i*20,floor_y-h,20,h,CONCRETE)
+				_add(rows,extent,760,floor_y-12,136,12,SAND)
+				landmarks.append({"name":"Receiver / brake and supports","position":Vector2(100,floor_y),"brief":"H latches the ordinary brake. O deploys supports; Foot friction changes the actual feet. Deposit here with N."})
+				landmarks.append({"name":"Borrow bank / loaded work","position":Vector2(264,floor_y-20),"brief":"Approach with Carry pose; stop near x=200. Latch H, deploy O, choose Cut and hold M. Carry lifts; stow O and release H before returning."})
+				landmarks.append({"name":"Ascending / descending steps","position":Vector2(580,floor_y-18),"brief":"Compare slow and ordinary approach speeds; watch trailing support and pitch on the descent."})
+				landmarks.append({"name":"Loose bearing bed","position":Vector2(828,floor_y-12),"brief":"Compare Scout, Mammoth and Centipede at the same throttle; soil movement remains native-owned."})
 			"suspension":
 				for k: int in range(7): _add(rows,extent,180+k*24,floor_y-4*(k+1),24,4*(k+1),CONCRETE)
 				_add(rows,extent,420,floor_y-50,42,8,CONCRETE)

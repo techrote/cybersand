@@ -1106,6 +1106,8 @@ func save_proposal_to_notebook(digest: String, label: String) -> Dictionary:
 	if payload.is_empty(): return {"ok":false,"error":"That displayed proposal is no longer retained in this session."}
 	var saved: Dictionary = notebook.save_proposal(payload,label)
 	_refresh_notebook("Saved typed geometry locally. No native source evidence or approval was stored." if saved.get("ok",false) else str(saved.get("error","Notebook save refused.")))
+	if saved.get("ok",false) and is_instance_valid(view):
+		preload("res://scripts/export_path_actions.gd").show_for(view.notebook_message,notebook.path)
 	return saved
 
 func remove_notebook_proposal(id: String) -> Dictionary:

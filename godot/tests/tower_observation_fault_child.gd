@@ -74,8 +74,10 @@ func run() -> void:
 	var keys: Array = parsed.keys() if parsed is Dictionary else []
 	keys.sort()
 	var blind: Dictionary = parsed.get("blind", {}) if parsed is Dictionary else {}
+	var receipt: Variant = panel.observation_export_status.get_meta("cybersand_export_path_actions", null) if panel.observation_export_status.has_meta("cybersand_export_path_actions") else null
+	var receipt_path: String = receipt.absolute_path if is_instance_valid(receipt) else ""
 	print("TOWER_OBSERVATION_RESULT ", JSON.stringify({"kind":kind,"path":path,"requested_value":value,
-		"through_button":through_button,"return_value":returned,"acknowledged":acknowledged,"status":status,
+		"receipt_path":receipt_path,"through_button":through_button,"return_value":returned,"acknowledged":acknowledged,"status":status,
 		"visible_status":panel.observation_export_status.text,"status_label_visible":panel.observation_export_status.visible,
 		"json_loadable":parsed is Dictionary,"loaded_value":parsed.context.fixture_value if parsed is Dictionary else null,
 		"report_keys":keys,"blind_mapping_size":blind.get("hidden_mapping", {}).size(),

@@ -75,6 +75,8 @@ class Runner:
                     "Tower export button did not expose its result")
         else:
             require(record["return_value"] is record["acknowledged"], "Public method returned a false acknowledgement")
+        expected_path = record["path"] if button and record["acknowledged"] else ""
+        require(record["receipt_path"] == expected_path, "Unexpected Tower export path receipt")
         if record["clipboard_available"]:
             require(record["clipboard_outcome_matches"], "Clipboard changed on refusal or differs from the committed export")
         else:

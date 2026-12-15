@@ -892,7 +892,10 @@ func _invoke(method: String, args: Array = []) -> Variant:
 	if controller == null or not controller.has_method(method):
 		if is_instance_valid(_authoring_status): _authoring_status.text = "This authoring action is unavailable: " + method
 		return null
-	return controller.callv(method, args)
+	var result: Variant = controller.callv(method, args)
+	if method == "export_module" and result is Dictionary and result.get("ok",false) and args.size() == 2:
+		preload("res://scripts/export_path_actions.gd").show_for(_authoring_status,str(args[1]))
+	return result
 
 
 func _dict_call(method: String, args: Array = []) -> Dictionary:

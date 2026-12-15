@@ -2,6 +2,8 @@ extends Node
 
 signal navigation_failed(reason: String)
 
+const LAUNCHER_SCENE := "res://feature_launcher.tscn"
+const DESTRUCTION_SCENE := "res://object_shard_m5_destruction.tscn"
 var _launcher_change_pending := false
 var last_error := ""
 
@@ -37,12 +39,13 @@ func return_to_launcher() -> void:
 	_leave_scene(tree, scene)
 
 
-func complete_workbench_exit(workbench: Control) -> void:
+func complete_workbench_exit(workbench: Control, destination: String = "") -> void:
 	if not is_instance_valid(workbench) or not is_instance_valid(workbench.host): return
-	_complete_workbench_exit.call_deferred(workbench.get_instance_id(), workbench.host.get_instance_id())
+	if destination not in ["", "destruction_workshop"]: return
+	_complete_workbench_exit.call_deferred(workbench.get_instance_id(), workbench.host.get_instance_id(), destination)
 
 
-func _complete_workbench_exit(workbench_id: int, host_id: int) -> void:
+func _complete_workbench_exit(workbench_id: int, host_id: int, destination: String = "") -> void:
 	# Confirmation is bound to one live scene and one authored request serial.
 	# Recheck after the deferred boundary, then consume the one-shot permission.
 	if _launcher_change_pending: return
@@ -52,10 +55,10 @@ func _complete_workbench_exit(workbench_id: int, host_id: int) -> void:
 	if not is_instance_valid(workbench) or workbench.get_instance_id() != workbench_id: return
 	var layout: Variant = workbench.get("workspace_layout")
 	if not is_instance_valid(layout) or not layout.consume_exit_permission(scene): return
-	_leave_scene(get_tree(), scene, true)
+	_leave_scene(get_tree(), scene, true, DESTRUCTION_SCENE if destination == "destruction_workshop" else LAUNCHER_SCENE)
 
 
-func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false) -> void:
+func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false, destination: String = LAUNCHER_SCENE) -> void:
 	if _launcher_change_pending: return
 	# A failed-session reload may have removed old Main but not yet entered
 	# its replacement. Navigation must cancel that pending recovery as well.
@@ -76,16 +79,16 @@ func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false) 
 		if already_deferred:
 			# The confirmed Workbench check and retirement share one Main turn.
 			# Do not leave a second deferred gap for a new edit to enter.
-			_change_to_launcher(scene_id)
+			_change_to_launcher(scene_id, destination)
 		else:
-			_change_to_launcher.call_deferred(scene_id)
+			_change_to_launcher.call_deferred(scene_id, destination)
 
 
 func _request_launcher_scene() -> Error:
 	return get_tree().change_scene_to_file("res://feature_launcher.tscn")
 
 
-func _change_to_launcher(expected_scene_id: int) -> void:
+func _change_to_launcher(expected_scene_id: int, destination: String = LAUNCHER_SCENE) -> void:
 	var tree: SceneTree = get_tree()
 	var scene: Node = tree.current_scene
 	if expected_scene_id != 0 and (scene == null or scene.get_instance_id() != expected_scene_id):
@@ -106,13 +109,13 @@ func _change_to_launcher(expected_scene_id: int) -> void:
 	var had_feature: bool = tree.has_meta("cybersand_feature")
 	var previous_feature: Variant = tree.get_meta("cybersand_feature") if had_feature else null
 	if had_feature: tree.remove_meta("cybersand_feature")
-	var error: Error = _request_launcher_scene()
+	var error: Error = _request_launcher_scene() if destination == LAUNCHER_SCENE else tree.change_scene_to_file(destination)
 	_launcher_change_pending = false
 	if error == OK: return
 	if had_feature: tree.set_meta("cybersand_feature",previous_feature)
 	if is_instance_valid(scene) and scene.has_method("workbench_navigation_refused"):
 		scene.workbench_navigation_refused()
-	last_error = "Could not return to the launcher (%s). The current session remains open; use Menu or F2 to retry." % error_string(error)
+	last_error = "Could not open %s (%s). The current session remains open; use Menu or F2 to retry." % ["the launcher" if destination == LAUNCHER_SCENE else "Destruction Workshop", error_string(error)]
 	if mechanical_retired:
 		last_error += " Structures has retired; Restore start before continuing simulation."
 	navigation_failed.emit(last_error)

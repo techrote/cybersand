@@ -1,0 +1,19 @@
+{
+  "archive": {
+    "bytes": 132012735,
+    "file": "CyberSand-010A-3d4225da7ed6-Windows.zip",
+    "sha256": "f4fbb02a5aab99051ba84d194426a4d0dff33ea2621dc0d7ade4bfa9c2a7bf88"
+  },
+  "cli_sha256": "112f15f602c42da3aefd946aac9bb963696440f6612710fbe412329456400194",
+  "immutable_files": 5108,
+  "manifest_sha256": "8a5c22f0eb95dda5fcf3d5e659a36680acf40a44a7f4b79e33b92a69c3d3e003",
+  "merge_authorized": false,
+  "native_sha256": "321761a23cde9845a5a7c37a8b842902fd509f62b8348e1bf6f04f75fe7beb34",
+  "physical_acceptance": false,
+  "runtime_manifest_sha256": "0ecf0fc2b5fb1fa8e42626327e41071e89a605fe82c0741a03111bffde94eea3",
+  "schema": "cybersand-development-baseline010-construction-v1",
+  "source_commit": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "source_tree": "ff0edd3eb459af918ff1887fb9114e9a51965ea5",
+  "status": "PASS",
+  "windows_execution": false
+}

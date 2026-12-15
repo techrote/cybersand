@@ -1,0 +1,244 @@
+{
+  "actual_target_os_execution": true,
+  "build_context": {
+    "branch": "renaissance/owner-playthrough-refinement-001",
+    "repository": "techrote/cybersand",
+    "run_attempt": "1",
+    "run_id": "49072655952",
+    "url": "https://github.com/techrote/cybersand/actions/runs/49072655952",
+    "workflow": ".github/workflows/owner-playthrough-refinement-001.yml"
+  },
+  "cli_sha256": "112f15f602c42da3aefd946aac9bb963696440f6612710fbe412329456400194",
+  "consumer_source": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "full_scientific_programme_qualification": false,
+  "linux_runtime_floor": null,
+  "native_sha256": "321761a23cde9845a5a7c37a8b842902fd509f62b8348e1bf6f04f75fe7beb34",
+  "platform": "windows",
+  "producer_source": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "results": [
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_assembly.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.06200000000001182,
+      "log_sha256": "318297f98684ba821fc4a03431aca52f7954d081b694c7cd576851f84daa9d7a",
+      "name": "test_assembly",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_custody_hash.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.0,
+      "log_sha256": "082d8ef47beebf489e332eaaf8ec647c5b221339e2ca9d505120a7e86cda6236",
+      "name": "test_custody_hash",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_epoch_clear_certificate.exe"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 19.218999999999994,
+      "log_sha256": "281695947d98ef6aa29841dd8c6f149197a4137116d74e640497c15062571505",
+      "name": "test_epoch_clear_certificate",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_m5_native_world_owner.exe"
+      ],
+      "deadline_seconds": 1200,
+      "elapsed_seconds": 18.04699999999997,
+      "log_sha256": "0fc882b2f1358a618aa5a5a03570b2d670515365e0ca76431fa6e6ac879ca18d",
+      "name": "test_m5_native_world_owner",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_object_shard_coordinator.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 3.390000000000043,
+      "log_sha256": "7161add32f609bd8634bda844730a3ae8d02950323af66def2a523c112f7466a",
+      "name": "test_object_shard_coordinator",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_object_shard_native_contact.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.01599999999996271,
+      "log_sha256": "0321e6f552aa8d6860aed8ff401027eab7896df630524c5c50fe883a3b084e1b",
+      "name": "test_object_shard_native_contact",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_reciprocal.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.7030000000000314,
+      "log_sha256": "0f52f371242749853ea537004fc45bc8d54869b64a56f492f146e26751b4c797",
+      "name": "test_reciprocal",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_reciprocal_mosaic.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.17199999999996862,
+      "log_sha256": "4175a0589633e27063b7a28d964f49381235cb5737ce137e07f28bd9fb4d80f0",
+      "name": "test_reciprocal_mosaic",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_support_wake_graph.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.0,
+      "log_sha256": "f4c3c8b4cc65c697c6e60b6e4b5c34062a42838bcd0f59be3c0a38a04db42888",
+      "name": "test_support_wake_graph",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_swarm005.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.20300000000003138,
+      "log_sha256": "bb273db6392c442ce5e5bd889b6089987ec390abda35d8b5b49d286d0cbfa0e8",
+      "name": "test_swarm005",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_swarm006_admission.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.03100000000000591,
+      "log_sha256": "5150632b0e66a0d638bae9a4f249b88f7563b7ef3226c88c585525a75becede5",
+      "name": "test_swarm006_admission",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_swarm006_recovery.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.8909999999999627,
+      "log_sha256": "d5f7284f269bb2d7c428bf80faa66bd8b7983e2fd9f7e7668ad20bca9c04ad3e",
+      "name": "test_swarm006_recovery",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_swarm006_source.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.06200000000001182,
+      "log_sha256": "4cb9a72b3ef016ff0fe2ddfaf34db4aaa24d7e58757d9b42d046ac9de2c0c5b2",
+      "name": "test_swarm006_source",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\tests\\test_workbench_authoring_patch.exe"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.07900000000000773,
+      "log_sha256": "8a4d93f050f21b6790df7524a4347b93dc1794bbee6fbfb62e4a3e241c149933",
+      "name": "test_workbench_authoring_patch",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "native/experiments/gentek_swarm/test_reciprocal_io.py",
+        "--binary",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\cli\\gentek_reciprocal.exe",
+        "-v"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.6560000000000059,
+      "log_sha256": "5f650647c2f945a87f71bd8fe5eab86e8f1fbc26dc79ced6070d55943a045d99",
+      "name": "v1-v2-request",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/swarm005/test_v3_request.py",
+        "--exe",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\cli\\gentek_reciprocal.exe",
+        "--output",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-native-controls\\v3"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 2.406000000000006,
+      "log_sha256": "255c27cfea8bd8f9b389c35ad117a7f19d0eb5ced46c2e2ba07782827603de28",
+      "name": "v3-request",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/swarm006/test_v4_request.py",
+        "--exe",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-runtime\\cli\\gentek_reciprocal.exe",
+        "--output",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-native-controls\\v4",
+        "--source",
+        "3d4225da7ed6e0a593ef71a0b155155ed03d6438"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 5.125,
+      "log_sha256": "3b6bd0c5887b545053004445d6c0c0ba99ffe2943edb143ee2c9d9187d1111d7",
+      "name": "v4-request",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    }
+  ],
+  "runtime_manifest_sha256": "0ecf0fc2b5fb1fa8e42626327e41071e89a605fe82c0741a03111bffde94eea3",
+  "sanitizers": [],
+  "schema": "cybersand-development-baseline010-native-controls-v1",
+  "status": "PASS"
+}

@@ -50,6 +50,7 @@ var traffic_dirty := false
 var traffic_refresh_after := 0
 var raw_traffic := CheckBox.new()
 var traffic_path := Label.new()
+var _shown_traffic_location := ""
 var export_button := Button.new()
 var export_cancel := Button.new()
 var export_message := ""
@@ -1133,7 +1134,8 @@ func _poll_traffic_export() -> void:
 	var progress: Dictionary = provider.poll_export()
 	if bool(progress.get("done",false)):
 		var err := int(progress.get("error",FAILED))
-		export_message = "Full session export completed: "+export_destination if err == OK else "Export refused (%d). %s" % [err,provider.export_message]
+		export_message = "Full session export completed." if err == OK else "Export refused (%d). %s" % [err,provider.export_message]
+		if err == OK: preload("res://scripts/export_path_actions.gd").show_for(traffic_path,export_destination)
 		if err == OK and not provider.export_message.is_empty(): export_message += " · "+provider.export_message
 	else:
 		var phase := "Verifying closed export" if progress.get("phase", "") == "verify" else "Exporting"
@@ -2108,4 +2110,7 @@ func refresh_traffic() -> void:
 	if content.length() > 120000: content = "[Showing latest matching traffic; Save JSONL exports the complete session]\n"+content.right(120000)
 	traffic_text.text = content
 	var active_path: String = provider.log_path if not provider.log_path.is_empty() else provider.parent_log_path
+	if export_message.is_empty() and not active_path.is_empty() and active_path != _shown_traffic_location and FileAccess.file_exists(active_path):
+		preload("res://scripts/export_path_actions.gd").show_for(traffic_path,active_path)
+		_shown_traffic_location = active_path
 	_set_traffic_path(export_message if not export_message.is_empty() else (ProjectSettings.globalize_path(active_path) if not active_path.is_empty() else "No traffic file yet")+(" · "+provider.log_warning if not provider.log_warning.is_empty() else ""))

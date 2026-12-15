@@ -1,0 +1,58 @@
+{
+  "schema": "cybersand.owner-m5-rejected-placement-evidence.v1",
+  "status": "REJECTED: full Tower route remains incomplete; no product source promoted",
+  "base_source": "b27e9c850",
+  "native_sha256": "b3008a6bf7bd13d6c53161c924a5d437d6aa93e9783d70a59e27bef20ad0257a",
+  "local_compiler_scope": "GCC14 development only",
+  "first_failure": {
+    "native_tick": 85,
+    "physical_step": 340,
+    "cell": [
+      183,
+      171
+    ],
+    "predicate": "contact_chain_destination_unavailable",
+    "planned_relocations": 0,
+    "relocation_probes": 1007,
+    "RedBrick_census": 1582,
+    "native_carriers": 49
+  },
+  "independent_review": "Existing Specialist C reviewed termination, preflight rollback, identity and energy accounting read-only; found no new blocker in inspected paths. Retained caveat: the same probe capacity does not tightly bound whole-sweep rescans and reservation clearing. No unchanged-cost claim is made.",
+  "interpretation": "Exact current-pose SAT checks show full body2 blocks the left and downward carrier paths under the retained cardinal-chain policy. This is evidence of a broader coherent/native/coherent contact limitation, not evidence that no physical response exists.",
+  "files": {
+    "prototype.patch.gz": {
+      "sha256": "97b3f8344e530919fa2e96f3781b7484f0299234615f38441ef53fe3fdfea5a5",
+      "uncompressed_sha256": "67cd0b162acccfaf8db2d79267352eb1eeccd302ac62943a8aa1de365762f84c",
+      "bytes": 1864
+    },
+    "actual-tower.json.gz": {
+      "sha256": "5b37ecf67bd4413ecd229d22b276e466bb422ea28a7dc1f660425c6d71c49d42",
+      "uncompressed_sha256": "f5e231f2f469895d3f928f42d45b44de1c6f6e2ba4ff8cb6ca4465b0ef40e288",
+      "bytes": 31893
+    },
+    "before-counterexample.txt": {
+      "sha256": "fe0a7ce01f8a21f393102de79290e86cee5eab06987eea62edd064aad1ac9496",
+      "bytes": 184
+    },
+    "after-counterexample.txt": {
+      "sha256": "7f0cba466bab35e84fd22b1ef247962c653c3b70681fab2d7086b4912c1aa482",
+      "bytes": 307
+    },
+    "full-native-suite.txt": {
+      "sha256": "966bb9b3d64b3c61eee441f73b9989df38f8b36af7220ca3ae5df45b93a89d56",
+      "bytes": 17149
+    },
+    "terminal-geometry.txt": {
+      "sha256": "b8d9b7631c810840463608cf54e813311ca25618b5fe39c3ee97a18db506fb88",
+      "bytes": 604
+    },
+    "counterexample-executed.txt": {
+      "sha256": "7b7c36567c9b25605b4f98393f812f0d8d870153c68a379b0a5aafceaae076dc",
+      "bytes": 4251
+    },
+    "terminal-geometry-executed.txt": {
+      "sha256": "9145e98e0e1e9a5696ad4343db2a9c97116383b352a4a6084a6c58963db19484",
+      "bytes": 1978
+    }
+  }
+}

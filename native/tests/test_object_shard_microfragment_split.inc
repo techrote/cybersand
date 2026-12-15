@@ -57,6 +57,8 @@ void m5_microfragment_split_custody() {
     CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
     std::vector<PoseSample> full;
     for (const auto& body:c.m4_owner_readback().bodies) if (body.has_body) full.push_back(body.pose);
+    auto* sleeping_peer=CoordinatorTestAccess::body(c,full.back().shard);
+    sleeping_peer->pose.sleeping=true;full.back().sleeping=true;
     std::array<MicrofragmentObservation,1> compact{observation};
     const auto original=c.registry().microfragments()[0].capture;
     const auto removed=original.atoms[7];const auto before=owned_population(c,Material::RedBrick);
@@ -91,15 +93,18 @@ void m5_microfragment_split_custody() {
         install.reservation=child.reservation;install.observation=child.proposed;
         install.observation.resource.resource_id=2001+i;install.mass=child.capture.mass;
         CHECK(microfragment_detail::cover(child.capture,install.shapes,install.shape_count)==Outcome::Accepted);
-        CHECK(child.capture.atoms.size()==7&&child.capture.bounds.height==1);
+        CHECK(child.capture.atoms.size()==7&&child.capture.bounds==original.bounds);
+        CHECK(child.proposed.x==observation.x&&child.proposed.y==observation.y&&child.proposed.rotation==observation.rotation);
         for (const auto& atom:child.capture.atoms) {
             const auto prior=std::find_if(original.atoms.begin(),original.atoms.end(),[&](const auto& value){return value.source_index==atom.source_index;});
-            CHECK(prior!=original.atoms.end()&&prior->payload==atom.payload&&prior->role==atom.role&&
+            CHECK(prior!=original.atoms.end()&&prior->local_index==atom.local_index&&prior->payload==atom.payload&&prior->role==atom.role&&
                 prior->schedule.incarnation==atom.schedule.incarnation&&prior->schedule.birth_tick==atom.schedule.birth_tick&&
                 prior->schedule.next_due_tick==atom.schedule.next_due_tick);
         }
     }
     auto corrupt=children;corrupt[1].mass.mass+=1;
+    CHECK(c.commit_microfragment_split(plan.transaction,corrupt)==Outcome::Stale);
+    corrupt=children;corrupt[1].observation.x+=1e-8;
     CHECK(c.commit_microfragment_split(plan.transaction,corrupt)==Outcome::Stale);
     CHECK(owned_population(c,Material::RedBrick)==before&&c.registry().microfragment_count()==1);
     CHECK(c.commit_microfragment_split(plan.transaction,children)==Outcome::Accepted);
@@ -111,8 +116,11 @@ void m5_microfragment_split_custody() {
     CHECK(c.commit_microfragment_split(plan.transaction,children)==Outcome::Stale);
     CHECK(owned_population(c,Material::RedBrick)==before-1);
     auto wrong_resource=plan.source.resource;++wrong_resource.destination_generation;
-    CHECK(c.acknowledge_microfragment_split(plan.transaction,wrong_resource)==Outcome::Stale);
-    CHECK(c.acknowledge_microfragment_split(plan.transaction,plan.source.resource)==Outcome::Accepted);
+    CHECK(c.acknowledge_microfragment_split(plan.transaction,wrong_resource,true)==Outcome::Stale);
+    CHECK(sleeping_peer->pose.sleeping);
+    CHECK(c.acknowledge_microfragment_split(plan.transaction,plan.source.resource,true)==Outcome::Accepted);
+    auto awake=full.back();awake.sleeping=false;
+    CHECK(sleeping_peer->pose==awake);
     CHECK(!c.paused()&&!c.registry().microfragments()[0].retirement_pending);
     check_population_balance(c);
     std::printf("M5_MICRO_SPLIT_NATIVE original=15 children=7,7 sink=1 coherent_roster=16 physical_receipts=SYNTHETIC\n");

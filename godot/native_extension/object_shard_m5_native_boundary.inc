@@ -191,13 +191,36 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         }
         if(index==boundary.owner_count){++boundary.lifetime_mask_misses;return {OwnerContactDisposition::broad_phase_only,{},{},0};}
         if(!(hit.fraction<other_contact_lower))return refuse("native_contact_simultaneous_owners_require_coupled_response");
+        // The raster's last-clear cell is only a storage proposal. A rotating
+        // owner's exact boundary can contact the unit carrier before that cell
+        // centre (issue983 tower serial37 at tick82). Certify the retained
+        // prefix against both native storage and every actual physical owner.
+        const auto retained=clear_owner_prefix(request.source,request.destination,[&](m5_debris::Pos candidate) {
+            if(world_->transient_obstacle_at(candidate.x,candidate.y))return false;
+            const auto native=m5_debris::world_v2::finite_prefix(request.source,candidate,[&](m5_debris::Pos at) {
+                return at!=request.source && (world_->stored_material(at.x,at.y)!=cybersand::Material::Empty ||
+                    world_->transient_obstacle_at(at.x,at.y)!=0);
+            });
+            if(native.blocked || native.last!=candidate)return false;
+            const os::contact::Vec advance{candidate.x+.5-start.x,candidate.y+.5-start.y};
+            for(std::size_t i=0;i<boundary.owner_count;++i) {
+                const auto& peer=boundary.owners[i];const auto origin=peer.transform.get_origin();
+                const os::contact::Pose first{origin.x,origin.y,peer.transform.get_rotation()};
+                const os::contact::Pose last{first.x-advance.x,first.y-advance.y,first.angle};
+                const auto swept=nc::sweep(first,last,{peer.mass.com_x,peer.mass.com_y},
+                    std::span(peer.shapes.data(),peer.shape_count),start,budget);
+                if(!swept.valid || swept.hit)return false;
+            }
+            return true;
+        });
+        if(!retained)return refuse(budget ? "native_contact_no_clear_lattice_prefix" : "native_contact_prefix_capacity");
         auto& owner=boundary.owners[index];
         const os::contact::Vec native_before{request.velocity.x*(60.0/256.0),
             (15*request.velocity.y+request.velocity_residual)/64.0};
         // Native placement retains the actual last clear lattice carrier.
         // Exchange impulse at that retained centre and disclose the separate
         // discrete placement contribution to orbital angular momentum.
-        const os::contact::Vec center{request.destination.x+.5,request.destination.y+.5};
+        const os::contact::Vec center{retained->x+.5,retained->y+.5};
         const std::array<os::contact::Vec,1> velocities{{native_before}};
         const auto response=nc::chain_response(owner.mass,owner.velocity,owner.world_com,center,hit.normal,velocities);
         if(!response.valid)return refuse("native_contact_response_invalid");
@@ -227,16 +250,16 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         ObjectShardM5State::NativeBoundary::Receipt receipt;
         receipt.id=boundary.next_receipt++;receipt.native_serial=request.serial;receipt.mask=owner.mask;
         receipt.broad_phase_mask=request.mask_id;receipt.owner=index;
-        receipt.source=request.source;receipt.destination=request.destination;
+        receipt.source=request.source;receipt.destination=*retained;receipt.raster_destination=request.destination;
         receipt.sweep_from_q=request.sweep_from_q;receipt.sweep_to_q=request.sweep_to_q;receipt.before_witness=request.witness;
         receipt.normal=hit.normal;receipt.fraction=hit.fraction;receipt.fraction_lower=hit.fraction_lower;receipt.probes=65536-budget;
         receipt.native_before=native_before;receipt.native_after=native_after;receipt.impulse=impulse;
         receipt.body_before=owner.velocity;receipt.body_after=actual;receipt.energy=energy;receipt.angular_impulse=torque;
         receipt.quantization_error=os::contact::magnitude(native_after.x-desired.x,native_after.y-desired.y);
-        receipt.lattice_angular_change=(request.destination.x-request.source.x)*native_before.y-
-            (request.destination.y-request.source.y)*native_before.x;
+        receipt.lattice_angular_change=(retained->x-request.source.x)*native_before.y-
+            (retained->y-request.source.y)*native_before.x;
         boundary.pending_receipt=receipt;
-        boundary.pending_decision={OwnerContactDisposition::resolve,{static_cast<int>(qx),static_cast<int>(qy)},residual,receipt.id};
+        boundary.pending_decision={OwnerContactDisposition::resolve,{static_cast<int>(qx),static_cast<int>(qy)},residual,receipt.id,*retained,true};
         boundary.pending=true;return boundary.pending_decision;
     }catch(...){if(object_shard_m5_){object_shard_m5_->native_boundary.held=true;object_shard_m5_->native_boundary.hold_reason="native_contact_exception";}return {};}
 }
@@ -252,8 +275,9 @@ bool CyberNativeCellWorld::object_shard_m5_commit_native_contact(
         const auto& staged=boundary.pending_decision;auto& receipt=boundary.pending_receipt;
         if(!boundary.pending || decision.receipt!=staged.receipt || decision.velocity.x!=staged.velocity.x ||
             decision.velocity.y!=staged.velocity.y || decision.velocity_residual!=staged.velocity_residual ||
+            !decision.destination_override || decision.destination!=staged.destination ||
             request.serial!=receipt.native_serial || request.mask_id!=receipt.broad_phase_mask ||
-            request.source!=receipt.source || request.destination!=receipt.destination ||
+            request.source!=receipt.source || request.destination!=receipt.raster_destination || decision.destination!=receipt.destination ||
             request.witness!=receipt.before_witness || request.completed_tick!=boundary.tick ||
             world_->completed_tick_index()!=boundary.tick || receipt.owner>=boundary.owner_count ||
             boundary.receipts.size()==boundary.receipts.capacity() ||
@@ -267,6 +291,7 @@ bool CyberNativeCellWorld::object_shard_m5_commit_native_contact(
         auto& owner=boundary.owners[receipt.owner];owner.velocity=receipt.body_after;owner.changed=true;
         boundary.receipts.push_back(receipt);boundary.acknowledged_receipt=receipt.id;
         boundary.pending=false;++boundary.lifetime_contacts;
+        if(receipt.destination!=receipt.raster_destination)++boundary.lifetime_placement_clamps;
         // Acknowledge retained reciprocal custody. Actual backend/native owner
         // ACK follows after World::tick; refusal retains this complete ledger.
         return true;
@@ -358,6 +383,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
     result["owners"]=int(boundary.owner_count);result["contacts"]=int(boundary.receipts.size());
     result["lifetime_contacts"]=number(boundary.lifetime_contacts);result["lifetime_holds"]=number(boundary.lifetime_holds);
     result["lifetime_mask_misses"]=number(boundary.lifetime_mask_misses);
+    result["lifetime_placement_clamps"]=number(boundary.lifetime_placement_clamps);
     result["receipt_capacity"]=int(boundary.receipts.capacity());
     result["receipt_memory_bytes"]=number(boundary.receipts.capacity()*sizeof(ObjectShardM5State::NativeBoundary::Receipt));
     result["fixed_state_bytes"]=number(sizeof(ObjectShardM5State::NativeBoundary));
@@ -372,6 +398,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
             Array sweep_to; sweep_to.push_back(r.sweep_to_q.x); sweep_to.push_back(r.sweep_to_q.y);
             row["sweep_from_q"]=sweep_from;row["sweep_to_q"]=sweep_to;
             row["source"]=values({double(r.source.x),double(r.source.y)});row["destination"]=values({double(r.destination.x),double(r.destination.y)});
+            row["raster_destination"]=values({double(r.raster_destination.x),double(r.raster_destination.y)});
+            row["lattice_prefix_clamped"]=r.destination!=r.raster_destination;
             row["normal"]=values({r.normal.x,r.normal.y});row["fraction"]=r.fraction;row["fraction_lower"]=r.fraction_lower;
             row["sweep_probes"]=int(r.probes);row["native_before"]=values({r.native_before.x,r.native_before.y});
             row["native_after"]=values({r.native_after.x,r.native_after.y});
