@@ -12,7 +12,7 @@ related-documents: [pixelboats-owner-playthrough-refinement-001.md]
 
 **Draft/HOLD — HYDROMECHANICS-002.** Base: #1025 head
 `a0b19ce5944ef4be9ab6a0dd04d975d7e0b21726`, tree `67d958b9c47ca6cece075af281172de5f9bdcb05`.
-The native runtime is unchanged. The base Linux runtime rebuilds bit-identically to the
+The donor changed no native runtime. Its base Linux runtime rebuilds bit-identically to the
 committed `ec1e363b20fd59717c7d8d0c17031f8d9bded7a9d703336c2e34fd95d442bd50`. Defaults, saves,
 force models, Water laws and the [owner refinement](pixelboats-owner-playthrough-refinement-001.md)
 routes are unchanged. Owner acceptance remains open. Evidence:
@@ -64,6 +64,11 @@ and Inlet Runner unless stated. Late values cover the final 240 of 1,200 interva
 
 ## Controls added (opt-in; absent means unchanged)
 
+These are **authoring/API settings**, supplied in the actor's saved options or
+through the existing boat-parameter API. This change adds no dedicated ordinary
+Workbench sliders or toggles for flotation calm or bow-rise gain. The observer's
+environment variables select test inputs, not an owner UI control.
+
 **Flotation calm** (`workbench_options.flotation_damping`, seconds 0–1, and the separate
 `flotation_pitch_damping`, default 0) is a main-thread
 [helper](../../godot/scripts/pixelboat_flotation_damping.gd) applied in
@@ -73,17 +78,79 @@ and Inlet Runner unless stated. Late values cover the final 240 of 1,200 interva
     F_y = −τ·K_heave·w·(v_y − u_y),   M = −τ_p·K_pitch·w·ω,   w = clamp(4f(1−f), 0, 1)
 
 Here ρ is the hull's Water density coefficient (0.02), g the coupled gravity (156 cells/s²),
-L the body's longest local extent, f the wet fraction and u the sampled Water velocity.
+L the body's local X span across its rectangles, f the wet fraction and u the sampled
+Water velocity. L is an authored geometry approximation, not the longest extent or a
+measured instantaneous waterline.
 Water-frame work is −τKwv² ≤ 0, so the control is passive. Each step removes at most half of
 the relative speed. It supplies the radiation damping the cellular coupling lacks; it is a
 gameplay assist sized from physics, not a hidden correction. It is GDScript only, with no
 native, Water, save-format or default change. Saves admit the optional keys only when present.
 
 **Bow-rise gain** (`boat.thrust_pitch`, 0–4, absent = 1) scales only the thrust line's moment
-about the COM in `pixelboat_controller.gd`, like lowering the propeller line. Thrust force
-is unchanged. It is intended for the "manage bow rise under hard acceleration" mechanic.
+about the COM in `pixelboat_controller.gd`, like lowering the propeller line. Without
+finite shaft power the thrust force is unchanged. With finite shaft power, force may
+be reduced to keep the actual gained wrench within the same rating. It is intended
+for the "manage bow rise under hard acceleration" mechanic.
+
+## Integrated finite shaft-power correction — 15 December 2026
+
+Current local correction starts at `codex/admit-assists`
+`597881165abc19420dc98cafc6efe2cf64a6956f`. It changes only the controller,
+`test_pixelboat_flotation_damping.gd`, the damping helper's length description and
+this guide. It changes no native/Water law, default setting, save schema, runtime
+library or owner control. These four uncommitted files are the local delta; the
+retained donor results below are not new integrated-source execution.
+
+The donor multiplied propulsion torque by gain g after limiting force for the
+original mount. Its finite-power work/readback therefore omitted gained rotational
+work. At zero velocity, m=3.5, I=1000, mount.y=8, g=4, dt=1/60 and shaft power=1,
+it reported 0.016667 work while the returned force/moment imparted 0.0624183,
+3.745 times the available step work. This negative control remains retained.
+
+Current `pixelboat_controller.gd::advance` uses the actual propulsion wrench:
+
+    r_eff = g · mount.y
+    s = propulsor_speed − (g−1) · angular_velocity · mount.y
+    W = dt · F · s + 0.5 · dt² · F² · (1/m + r_eff²/I)
+
+The original bounded quadratic solver now limits this W to the same shaft step
+budget. `propulsive_power` and `propulsive_step_work` report the actual gained
+propulsion wrench; `propulsor_speed` still describes the original sampled physical
+mount. Steering, brace and other independent forces are outside this isolated
+propulsion work bound. Opposing motion can still do negative work; reverse keeps
+its original force/power scaling. A non-unity gain requires finite angular velocity.
+Absent gain and exact gain 1 retain the original arithmetic path and settings.
+
+Local isolated validation uses official Godot
+`4.7.stable.official.5b4e0cb0f` console SHA256
+`d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c`.
+A minimal headless project copies the actual profile/controller/damping scripts
+and the new regression helper functions verbatim; it loads no native or Rapier
+extension. Its APPDATA and LOCALAPPDATA are scoped outside the worktree, and the
+retained engine package is read only. New controls compute work independently
+from returned world-space force and torque, covering stationary gain 4, gains
+0/1/2.5/4, rotated forward/reverse motion with both angular signs, exact
+unity/absent equality, nonfinite rotation refusal and local X span.
+The command is `godot --headless --path <isolated-project> --script
+res://power_regressions.gd`: 72 checks, zero failures. The identical observer/test
+against the retained uncorrected controller fails 33/72 checks, including actual
+work and finite-work readback for the stationary counterexample. It is an expected
+adverse result, not waived validation.
+
+A separate `default_probe.gd` runs absent gain with shaft ratings 0/1/8800,
+forward/reverse, both angular signs and two orientations: all 24 complete response
+JSON records are byte-identical before/after. Their common serialized line SHA256
+is `f9ea2301b78a754d021074496f0c3cb74d7cd9e2591ccec4ceb0139fc9502f0b`.
+Logs (`before.log`, `after.log`, `power.log`, `adverse.log`) and the copied-helper
+identity remain in the external assessment at
+`Consolidation-001/assists-power-readers-20261215`. These are isolated controller
+results, not the full Rig/Setup, native, graphical or owner qualification; full
+integrated Windows runs remain a separate gate. Existing neutral-limit failures
+and owner HOLD remain unchanged.
 
 ## Results
+
+These are retained donor measurements, not new integrated-source qualification.
 
 Three alternating matched pairs ran through the official flotation observer with the same
 runtime, headless and synchronous. Outcomes were bit-identical within each arm across pairs.

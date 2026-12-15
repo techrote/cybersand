@@ -13,7 +13,8 @@ extends RefCounted
 #   F = -tau * K_heave * w * (v_y - u_y)     M = -tau * K_pitch * w * omega
 #
 # rho is the hull's Water density coefficient, g the coupled gravity, L the
-# body's longest local extent, w = clamp(4 f (1 - f), 0, 1) the free-surface
+# body's local X span (not its longest extent or a measured waterline),
+# w = clamp(4 f (1 - f), 0, 1) the free-surface
 # weight of its wetted fraction f (zero in air and when fully submerged, where a
 # waterplane has no stiffness), u the sampled Water velocity and tau seconds.
 # Work in the Water frame is -tau K w v_rel^2 <= 0: it can only remove energy.

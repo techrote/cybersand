@@ -36,8 +36,10 @@ func cancel() -> void:
 func advance(action: Dictionary,angle: float,mount: Vector2,wetness: float,delta: float,
 		angular_velocity: float=0.0,inertia: float=1.0,propulsor_speed: float=0.0,body_mass: float=1.0) -> Dictionary:
 	var buttons:=normalized_buttons(action.get("boat",{}))
+	var pitch_gain: float=float(tuning.get("thrust_pitch",1.0))
 	if buttons.is_empty() or not is_finite(delta) or delta<=0.0 or delta>0.1 or not is_finite(propulsor_speed) \
-			or not is_finite(body_mass) or body_mass<=0.0 or not is_finite(inertia) or inertia<=0.0:
+			or not is_finite(body_mass) or body_mass<=0.0 or not is_finite(inertia) or inertia<=0.0 \
+			or (pitch_gain!=1.0 and not is_finite(angular_velocity)):
 		cancel()
 		return {"force":Vector2.ZERO,"torque":0.0,"gravity_multiplier":gravity_multiplier,"valid":false}
 	var move: Vector2=action.get("move",Vector2.ZERO)
@@ -54,10 +56,18 @@ func advance(action: Dictionary,angle: float,mount: Vector2,wetness: float,delta
 	# Opposing motion remains ordinary dissipative braking.
 	var shaft_power_limit: float=float(tuning.get("shaft_power",0.0))*float(tuning.thrust_multiplier)*absf(throttle)*effort*clampf(wetness,0.0,1.0)
 	if amount<0.0: shaft_power_limit*=0.55
-	var inverse_point_mass: float=1.0/body_mass+mount.y*mount.y/inertia
+	# The gained moment is equivalent to a thrust lever -gain * mount.y.
+	# propulsor_speed samples the ORIGINAL mount, so adjust its rotational
+	# contribution too. Gain 1 retains the exact original arithmetic path.
+	var effective_mount_y: float=mount.y
+	var wrench_speed: float=propulsor_speed
+	if pitch_gain!=1.0:
+		effective_mount_y*=pitch_gain
+		wrench_speed-=(pitch_gain-1.0)*angular_velocity*mount.y
+	var inverse_point_mass: float=1.0/body_mass+effective_mount_y*effective_mount_y/inertia
 	var finite_power: float=0.5*delta*inverse_point_mass
-	if shaft_power_limit>0.0 and amount*propulsor_speed+finite_power*amount*amount>shaft_power_limit:
-		var speed: float=signf(amount)*propulsor_speed
+	if shaft_power_limit>0.0 and amount*wrench_speed+finite_power*amount*amount>shaft_power_limit:
+		var speed: float=signf(amount)*wrench_speed
 		var root: float=sqrt(speed*speed+4.0*finite_power*shaft_power_limit)
 		# Stable positive quadratic root, including a command that could reverse
 		# an opposing attachment velocity within this finite mechanical step.
@@ -67,7 +77,7 @@ func advance(action: Dictionary,angle: float,mount: Vector2,wetness: float,delta
 	# Optional bow-rise gain on the thrust line's moment about the COM. Absent
 	# is the exact mounted moment; >1 behaves like a lower propeller line, so
 	# hard acceleration lifts the bow for the player to manage with pitch input.
-	var propulsion_torque: float=mount.rotated(angle).cross(force)*float(tuning.get("thrust_pitch",1.0))
+	var propulsion_torque: float=mount.rotated(angle).cross(force)*pitch_gain
 	var steering_torque: float=clampf(move.x,-1.0,1.0)*float(tuning.steering_torque)*effort
 	var brace_torque: float=0.0
 	if bool(buttons.brace):
@@ -79,8 +89,8 @@ func advance(action: Dictionary,angle: float,mount: Vector2,wetness: float,delta
 	else: gravity_multiplier=move_toward(gravity_multiplier,target_gravity,float(tuning.gravity_ramp)*delta)
 	return {"valid":true,"force":force,"torque":propulsion_torque+steering_torque+brace_torque,
 		"throttle":throttle,"trim_command":trim,"wetness":wetness,
-		"propulsor_speed":propulsor_speed,"propulsive_power":amount*propulsor_speed,"shaft_power_limit":shaft_power_limit,
-		"propulsive_step_work":(amount*propulsor_speed+finite_power*amount*amount)*delta,"shaft_step_work_limit":shaft_power_limit*delta,
+		"propulsor_speed":propulsor_speed,"propulsive_power":amount*wrench_speed,"shaft_power_limit":shaft_power_limit,
+		"propulsive_step_work":(amount*wrench_speed+finite_power*amount*amount)*delta,"shaft_step_work_limit":shaft_power_limit*delta,
 		"propulsion_power_scale":absf(amount/commanded_amount) if commanded_amount!=0.0 else 1.0,
 		"steering_torque":steering_torque,"propulsion_torque":propulsion_torque,"brace_torque":brace_torque,
 		"gravity_multiplier":gravity_multiplier,"pump":bool(buttons.pump),"unweight":bool(buttons.unweight),"brace":bool(buttons.brace)}

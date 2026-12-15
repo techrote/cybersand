@@ -20,6 +20,58 @@ func check(ok: bool, label: String) -> void:
 func receipt(fraction: float, flow: Vector2 = Vector2.ZERO) -> Dictionary:
 	return {"area":100.0, "wet_area":100.0*fraction, "mean_flow":flow}
 
+func shaft_case(gain: float, command: float, omega: float, local_velocity: Vector2, angle: float, label: String) -> void:
+	var dt := 1.0/60.0
+	var mass := 3.5
+	var inertia := 1000.0
+	var mount := Vector2(-26,8)
+	var velocity := local_velocity.rotated(angle) # COM velocity relative to sampled Water.
+	var arm := mount.rotated(angle)
+	var speed := (velocity+Vector2(-omega*arm.y,omega*arm.x)).dot(Vector2.RIGHT.rotated(angle))
+	var tuning := Boat.boat_defaults()
+	tuning.thrust_pitch = gain
+	tuning.shaft_power = 1.0
+	var controller: Variant = Controller.new()
+	check(controller.configure(tuning,220.0), label+" configures")
+	controller.throttle = command
+	var r: Dictionary = controller.advance({"move":Vector2(0,-command),"boat":{}},angle,mount,1.0,dt,omega,inertia,speed,mass)
+	# Independent work of the RETURNED force and moment, not its power readback.
+	var force: Vector2 = r.force
+	var torque := float(r.torque) # No steering/brace is commanded in this fixture.
+	var power := force.dot(velocity)+torque*omega
+	var work := power*dt+0.5*dt*dt*(force.length_squared()/mass+torque*torque/inertia)
+	check(bool(r.valid) and is_finite(work) and work<=float(r.shaft_step_work_limit)+0.00001, label+" actual wrench work obeys shaft budget")
+	check(absf(float(r.propulsive_power)-power)<=0.00001*maxf(1.0,absf(power)), label+" power readback includes gained rotation")
+	check(absf(float(r.propulsive_step_work)-work)<=0.00001*maxf(1.0,absf(work)), label+" finite work readback matches actual wrench")
+
+func test_shaft_power() -> void:
+	# Previously gain 4 reported 1/60 work but applied 0.0624183 (3.745x budget).
+	shaft_case(4.0,1.0,0.0,Vector2.ZERO,0.0,"stationary gain 4 counterexample")
+	for gain: float in [0.0,1.0,2.5,4.0]:
+		for command: float in [-1.0,1.0]:
+			for omega: float in [-3.0,3.0]:
+				shaft_case(gain,command,omega,Vector2(command*20.0,-2.0),0.61,
+					"gain %.1f command %.0f omega %.0f" % [gain,command,omega])
+	# An explicit unity gain has exactly the same force, moment and readback as
+	# an absent gain, with and without the optional finite shaft-power control.
+	for rating: float in [0.0,8800.0]:
+		var responses := []
+		for explicit: bool in [false,true]:
+			var tuning := Boat.boat_defaults()
+			if explicit: tuning.thrust_pitch = 1.0
+			if rating>0.0: tuning.shaft_power = rating
+			var controller: Variant = Controller.new()
+			controller.configure(tuning,220.0)
+			controller.throttle = -1.0
+			responses.append(controller.advance({"move":Vector2(0,1),"boat":{}},0.0,Vector2(-26,8),1.0,1.0/60.0,3.0,1000.0,-44.0,3.5))
+		check(responses[0]==responses[1], "unity/absent gain exact response at shaft rating "+str(rating))
+	var invalid: Variant = Controller.new()
+	var tuning := Boat.boat_defaults()
+	tuning.thrust_pitch = 4.0
+	tuning.shaft_power = 1.0
+	invalid.configure(tuning)
+	check(not bool(invalid.advance({"boat":{}},0.0,Vector2(-26,8),1.0,1.0/60.0,NAN,1000.0,0.0,3.5).valid), "gained wrench refuses nonfinite rotation")
+
 func _initialize() -> void:
 	var dt := 1.0/60.0
 	# Off is exactly zero.
@@ -50,6 +102,7 @@ func _initialize() -> void:
 	check(not Calm.valid_tau(-0.1) and not Calm.valid_tau(1.1) and not Calm.valid_tau(NAN) and not Calm.valid_tau("0.2"), "tau bounded 0..1 numeric")
 	check(Calm.response(receipt(0.5), Vector2(INF,0), 0.0, 5.0, 900.0, 156.0, 0.02, 40.0, 0.4, dt).impulse == Vector2.ZERO, "non-finite velocity refused")
 	check(is_equal_approx(Calm.waterline_length([{"center":Vector2(-4,0),"size":Vector2(30,6)},{"center":Vector2(10,2),"size":Vector2(8,4)}]), 33.0), "waterline length spans the body rectangles")
+	check(Calm.waterline_length([{"center":Vector2.ZERO,"size":Vector2(4,200)}])==4.0, "damping length is local X span, not longest extent")
 	# Review options: absent keys keep the original admission; bad values refuse.
 	var options := {"response":"LA-SELECTIVE","budget":20.0,"mass_multiplier":1.0,"inertia_multiplier":1.0}
 	check(Rig.valid_review_options(options), "original options unchanged")
@@ -80,5 +133,6 @@ func _initialize() -> void:
 		check(is_equal_approx(float(torques[1].torque), 2.5*float(torques[0].torque)), "bow-rise gain scales the thrust moment")
 	else:
 		check(false, "controller produced a valid thrust response")
+	test_shaft_power()
 	print("FLOTATION_CALM_RESULT ",JSON.stringify({"checks":checks,"failures":failures}))
 	quit(1 if failures else 0)
