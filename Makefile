@@ -692,6 +692,7 @@ clean:
 		test_wave_flow test_wave_flow_sanitized test_wave_flow_tsan wave_mt_matrix \
 		test_wave_empty_derived test_wave_empty_derived_sanitized \
 		test_wave_spill test_wave_spill_sanitized test_wave_spill_tsan wave_waterwall \
+		test_wave_hybrid test_wave_hybrid_sanitized test_wave_hybrid_tsan wave_hybrid \
 		test_wave_body_boundary test_wave_body_boundary_sanitized test_wave_body_boundary_tsan \
 		test_persistent_area_continuation test_persistent_area_continuation_sanitized \
 		test_persistent_area_residency_lifetime test_persistent_area_residency_lifetime_sanitized \
