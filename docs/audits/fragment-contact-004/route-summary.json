@@ -1,0 +1,1173 @@
+{
+ "schema": "cybersand.fragment-contact-004.route-summary.v1",
+ "date": "2026-12-15",
+ "base": {
+  "commit": "a0b19ce5944ef4be9ab6a0dd04d975d7e0b21726",
+  "tree": "67d958b9c47ca6cece075af281172de5f9bdcb05"
+ },
+ "owner_evaluator": "55f6c7661ceb6ae067ce319c4639cc7dbdf3bb0e",
+ "runtime": {
+  "linux_native_sha256": "ec1e363b20fd59717c7d8d0c17031f8d9bded7a9d703336c2e34fd95d442bd50",
+  "rapier_linux_prefix": "e2be5d38",
+  "godot": "4.7-stable official Linux"
+ },
+ "host": "WSL2 Ubuntu 24.04 headless; taskset CPU subsets; at most two Godot processes at once",
+ "owner_route_matrix": [
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 1,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 164,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "Unsupported",
+   "native_detail": "translation_limit"
+  },
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 1,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 164,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "Unsupported",
+   "native_detail": "translation_limit"
+  },
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 2,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 2,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 4,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 4,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 8,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "candidate",
+   "workers": 1,
+   "segments": 8,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "candidate",
+   "workers": 4,
+   "segments": 4,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "candidate",
+   "workers": 4,
+   "segments": 4,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 1,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 164,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "Unsupported",
+   "native_detail": "translation_limit"
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 1,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 164,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "Unsupported",
+   "native_detail": "translation_limit"
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 2,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 2,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 4,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 337,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "NotResident",
+   "native_detail": "actual motion segment refused; no semantic tick advanced"
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 4,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 337,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "NotResident",
+   "native_detail": "actual motion segment refused; no semantic tick advanced"
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 8,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "base",
+   "workers": 1,
+   "segments": 8,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 600,
+   "fault": "",
+   "native_outcome": null,
+   "native_detail": null
+  },
+  {
+   "tree": "base",
+   "workers": 4,
+   "segments": 4,
+   "mode": "play",
+   "target_intervals": 600,
+   "completed_intervals": 337,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "NotResident",
+   "native_detail": "actual motion segment refused; no semantic tick advanced"
+  },
+  {
+   "tree": "base",
+   "workers": 4,
+   "segments": 4,
+   "mode": "step",
+   "target_intervals": 600,
+   "completed_intervals": 337,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "native_outcome": "NotResident",
+   "native_detail": "actual motion segment refused; no semantic tick advanced"
+  }
+ ],
+ "body15_trace": {
+  "base_step": [
+   {
+    "interval": 290,
+    "y": 465.034,
+    "vy": 0.0,
+    "sleep": true,
+    "contacts": []
+   },
+   {
+    "interval": 291,
+    "y": 465.057,
+    "vy": 2.597,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 292,
+    "y": 465.123,
+    "vy": 5.19,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 293,
+    "y": 465.232,
+    "vy": 7.779,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 294,
+    "y": 465.385,
+    "vy": 10.363,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 295,
+    "y": 465.58,
+    "vy": 12.943,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 296,
+    "y": 465.819,
+    "vy": 15.519,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 297,
+    "y": 466.1,
+    "vy": 18.091,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 298,
+    "y": 466.425,
+    "vy": 20.658,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 299,
+    "y": 466.792,
+    "vy": 23.221,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 300,
+    "y": 467.202,
+    "vy": 25.779,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 301,
+    "y": 467.654,
+    "vy": 28.334,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 302,
+    "y": 468.149,
+    "vy": 30.884,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 303,
+    "y": 468.686,
+    "vy": 33.43,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 304,
+    "y": 469.266,
+    "vy": 35.971,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8"
+    ]
+   },
+   {
+    "interval": 305,
+    "y": 469.888,
+    "vy": 38.509,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13"
+    ]
+   },
+   {
+    "interval": 306,
+    "y": 470.833,
+    "vy": 41.042,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 307,
+    "y": 471.663,
+    "vy": 43.571,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 308,
+    "y": 472.412,
+    "vy": 46.095,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 309,
+    "y": 473.202,
+    "vy": 48.616,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 310,
+    "y": 474.035,
+    "vy": 51.132,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 311,
+    "y": 474.91,
+    "vy": 53.644,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 312,
+    "y": 475.826,
+    "vy": 56.152,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 313,
+    "y": 476.785,
+    "vy": 58.656,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 314,
+    "y": 477.785,
+    "vy": 61.156,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 315,
+    "y": 478.826,
+    "vy": 63.651,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 316,
+    "y": 479.91,
+    "vy": 66.143,
+    "sleep": false,
+    "contacts": [
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 317,
+    "y": 481.034,
+    "vy": 68.63,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 318,
+    "y": 482.2,
+    "vy": 71.113,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 319,
+    "y": 483.408,
+    "vy": 73.592,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 320,
+    "y": 484.657,
+    "vy": 76.066,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 321,
+    "y": 485.947,
+    "vy": 78.537,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 322,
+    "y": 487.278,
+    "vy": 81.004,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 323,
+    "y": 488.65,
+    "vy": 83.466,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 324,
+    "y": 490.063,
+    "vy": 85.924,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 325,
+    "y": 491.517,
+    "vy": 88.379,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 326,
+    "y": 493.013,
+    "vy": 90.829,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 327,
+    "y": 494.548,
+    "vy": 93.275,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 328,
+    "y": 496.125,
+    "vy": 95.717,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 329,
+    "y": 497.742,
+    "vy": 98.155,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 330,
+    "y": 499.4,
+    "vy": 100.589,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 331,
+    "y": 501.099,
+    "vy": 103.018,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 332,
+    "y": 502.838,
+    "vy": 105.444,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 333,
+    "y": 504.617,
+    "vy": 107.866,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 334,
+    "y": 506.436,
+    "vy": 110.284,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 335,
+    "y": 508.296,
+    "vy": 112.697,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 336,
+    "y": 510.197,
+    "vy": 115.107,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 337,
+    "y": 512.137,
+    "vy": 117.513,
+    "sleep": false,
+    "contacts": []
+   }
+  ],
+  "candidate_step": [
+   {
+    "interval": 290,
+    "y": 465.034,
+    "vy": 0.0,
+    "sleep": false,
+    "contacts": []
+   },
+   {
+    "interval": 291,
+    "y": 465.027,
+    "vy": 0.429,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8",
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 292,
+    "y": 465.007,
+    "vy": 0.708,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8",
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 293,
+    "y": 465.001,
+    "vy": -0.0,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8",
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 294,
+    "y": 465.001,
+    "vy": 0.0,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8",
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 295,
+    "y": 465.001,
+    "vy": -0.0,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8",
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 296,
+    "y": 465.001,
+    "vy": 0.0,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8",
+     "NativeTerrain_58"
+    ]
+   },
+   {
+    "interval": 297,
+    "y": 465.003,
+    "vy": 0.0,
+    "sleep": false,
+    "contacts": [
+     "CoherentMaterial_13",
+     "CoherentMaterial_8",
+     "NativeTerrain_58"
+    ]
+   }
+  ],
+  "note": "Rotation about -3.12 rad; the cell's bottom edge is y - 1.0. Floor chunk 58 spans y 464-472 (64x8 at centre 160,468); bounds edge y 512."
+ },
+ "fresh_drop": {
+  "setup": "Static 64x8 floor; RigidBody2D mass 1, CCD cast-shape, friction 0.78, reserved frozen with layer/mask 0, one physics frame, then rigid with layer/mask 1; sizes 1x1,3x3,8x2,2x5,16x4; gaps 0 and 2 px; upright and rotated -3.1224806 rad; woken after 30 frames; 240 frames observed",
+  "sequences": {
+   "production": {
+    "cases": 20,
+    "fell_through": 0,
+    "asleep_after_one_step": 0
+   },
+   "production_sleeping": {
+    "cases": 20,
+    "fell_through": 3,
+    "asleep_after_one_step": 7
+   },
+   "sleep_resync": {
+    "cases": 20,
+    "fell_through": 3,
+    "asleep_after_one_step": 7
+   },
+   "sleep_reinsert": {
+    "cases": 20,
+    "fell_through": 3,
+    "asleep_after_one_step": 7
+   },
+   "sleep_after_step": {
+    "cases": 20,
+    "fell_through": 0,
+    "asleep_after_one_step": 20
+   },
+   "sleep_before_unfreeze": {
+    "cases": 20,
+    "fell_through": 0,
+    "asleep_after_one_step": 0
+   },
+   "sleep_server": {
+    "cases": 20,
+    "fell_through": 3,
+    "asleep_after_one_step": 7
+   }
+  },
+  "meaning": {
+   "production": "activate awake (legacy code with shard.sleeping false)",
+   "production_sleeping": "legacy: sleep in the same transition",
+   "sleep_resync": "legacy + transform re-set",
+   "sleep_reinsert": "legacy + body_set_space off/on",
+   "sleep_server": "legacy via PhysicsServer2D sleeping state",
+   "sleep_after_step": "candidate: sleep after one rigid step",
+   "sleep_before_unfreeze": "sleep while frozen, then unfreeze (unfreezing wakes it)"
+  }
+ },
+ "regression_test": {
+  "base_step": {
+   "ok": false,
+   "checks": 1027,
+   "failures": [
+    "material bodies inside admitted bounds at 337",
+    "material bodies inside admitted bounds at 337",
+    "no Structures fault: Mechanical interval held: native_commit_native_material_motion_refused",
+    "480 intervals completed (337)",
+    "no material body passes into intact terrain",
+    "a sleeping split child was activated through the deferred path",
+    "every remaining material body has settled asleep: [15]",
+    "owner refusal witness and a probe body are available"
+   ],
+   "mode": "step",
+   "intervals": 337,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "wood_start": 1526,
+   "wood_max": 1526,
+   "peak_active_bodies": 8,
+   "deferred_sleep_applied": -1,
+   "deferred_sleep_released": -1,
+   "awake_at_end": [
+    15
+   ],
+   "interval_wall_usec_mean": 16148,
+   "interval_wall_usec_p95": 21557,
+   "first_embedded_interval": 298
+  },
+  "base_play": {
+   "ok": false,
+   "checks": 690,
+   "failures": [
+    "material bodies inside admitted bounds at 337",
+    "material bodies inside admitted bounds at 337",
+    "no Structures fault: Mechanical interval held: native_commit_native_material_motion_refused",
+    "480 intervals completed (337)",
+    "no material body passes into intact terrain",
+    "a sleeping split child was activated through the deferred path",
+    "every remaining material body has settled asleep: [15]",
+    "owner refusal witness and a probe body are available"
+   ],
+   "mode": "play",
+   "intervals": 337,
+   "fault": "Mechanical interval held: native_commit_native_material_motion_refused",
+   "wood_start": 1526,
+   "wood_max": 1526,
+   "peak_active_bodies": 8,
+   "deferred_sleep_applied": -1,
+   "deferred_sleep_released": -1,
+   "awake_at_end": [
+    15
+   ],
+   "interval_wall_usec_mean": 16211,
+   "interval_wall_usec_p95": 21292,
+   "first_embedded_interval": 298
+  },
+  "candidate_step": {
+   "ok": true,
+   "checks": 1455,
+   "failures": [],
+   "mode": "step",
+   "intervals": 480,
+   "fault": "",
+   "wood_start": 1526,
+   "wood_max": 1526,
+   "peak_active_bodies": 8,
+   "deferred_sleep_applied": 0,
+   "deferred_sleep_released": 1,
+   "awake_at_end": [],
+   "interval_wall_usec_mean": 16237,
+   "interval_wall_usec_p95": 21077,
+   "first_embedded_interval": null
+  },
+  "candidate_play": {
+   "ok": true,
+   "checks": 976,
+   "failures": [],
+   "mode": "play",
+   "intervals": 480,
+   "fault": "",
+   "wood_start": 1526,
+   "wood_max": 1526,
+   "peak_active_bodies": 8,
+   "deferred_sleep_applied": 0,
+   "deferred_sleep_released": 1,
+   "awake_at_end": [],
+   "interval_wall_usec_mean": 16273,
+   "interval_wall_usec_p95": 20673,
+   "first_embedded_interval": null
+  },
+  "candidate_step_1200": {
+   "ok": true,
+   "checks": 3615,
+   "failures": [],
+   "mode": "step",
+   "intervals": 1200,
+   "fault": "",
+   "wood_start": 1526,
+   "wood_max": 1526,
+   "peak_active_bodies": 8,
+   "deferred_sleep_applied": 0,
+   "deferred_sleep_released": 1,
+   "awake_at_end": [],
+   "interval_wall_usec_mean": 16237,
+   "interval_wall_usec_p95": 20710,
+   "first_embedded_interval": null
+  },
+  "candidate_play_1200": {
+   "ok": true,
+   "checks": 2416,
+   "failures": [],
+   "mode": "play",
+   "intervals": 1200,
+   "fault": "",
+   "wood_start": 1526,
+   "wood_max": 1526,
+   "peak_active_bodies": 8,
+   "deferred_sleep_applied": 0,
+   "deferred_sleep_released": 1,
+   "awake_at_end": [],
+   "interval_wall_usec_mean": 16277,
+   "interval_wall_usec_p95": 20607,
+   "first_embedded_interval": null
+  }
+ },
+ "activation_test_candidate": {
+  "ok": true,
+  "checks": 32,
+  "failures": [],
+  "legacy_sleep_in_transition_fell_through": 3,
+  "engine": "RapierPhysicsServer2D"
+ },
+ "cpu_to_interval_330": {
+  "command": "/usr/bin/time diag_timber_337.gd step TIMBER_TARGET=330, CPUs 2-5, alternating base/candidate x3",
+  "runs": [
+   "cand run1 user=6.64 sys=0.51 wall=9.17",
+   "cand run2 user=6.71 sys=0.45 wall=9.17",
+   "cand run3 user=6.67 sys=0.54 wall=12.70",
+   "src run1 user=6.68 sys=0.55 wall=9.17",
+   "src run2 user=6.67 sys=0.54 wall=12.68",
+   "src run3 user=6.65 sys=0.52 wall=9.17"
+  ]
+ },
+ "broad_suites": {
+  "scope": "117 headless runs: every test_object_shard_*, test_mechanical_*, test_cumulative_mechanical_*, test_workbench_mechanical_* script plus owner playthrough M5 tower/footing/acid/recut and recut support; no case arguments",
+  "base": [
+   "test_cumulative_mechanical_callback_exit rc=0 6114ms",
+   "test_cumulative_mechanical_gallery rc=0 19500ms",
+   "test_cumulative_mechanical_navigation_recovery rc=0 8015ms",
+   "test_cumulative_mechanical_scene_lifecycle rc=0 12073ms",
+   "test_cumulative_mechanical_workbench rc=0 5658ms",
+   "test_cumulative_mechanical_worker_lease rc=0 1644ms",
+   "test_mechanical_boat_boundaries rc=0 1552ms",
+   "test_mechanical_consumer_binding rc=0 428ms",
+   "test_mechanical_consumer_delivery rc=0 12366ms",
+   "test_mechanical_consumer_segments rc=0 525ms",
+   "test_mechanical_consumer_specimens rc=0 4070ms",
+   "test_mechanical_consumer_workshop rc=0 8055ms",
+   "test_mechanical_contact_roster_frontier rc=0 344ms",
+   "test_mechanical_finite_actuators rc=0 1826ms",
+   "test_mechanical_fixed_pivot rc=0 3313ms",
+   "test_mechanical_interval_lifecycle rc=0 712ms",
+   "test_mechanical_material_flight rc=0 28171ms",
+   "test_mechanical_material_view_isolation rc=0 429ms",
+   "test_mechanical_member_roster rc=0 337ms",
+   "test_mechanical_native_boom rc=0 6842ms",
+   "test_mechanical_persistence_boundaries rc=0 1545ms",
+   "test_mechanical_segment_collision rc=0 1542ms",
+   "test_mechanical_vehicle_consumers rc=0 1265ms",
+   "test_mechanical_workshop_navigation rc=0 1639ms",
+   "test_object_shard_m5_acid_severance rc=0 2758ms",
+   "test_object_shard_m5_bounded rc=0 12094ms",
+   "test_object_shard_m5_brick_crumble rc=0 4630ms",
+   "test_object_shard_m5_common_renaissance rc=0 10849ms",
+   "test_object_shard_m5_common_subset rc=0 1640ms",
+   "test_object_shard_m5_compact_cost_scopes rc=0 11827ms",
+   "test_object_shard_m5_compact_envelope rc=0 5014ms",
+   "test_object_shard_m5_compact_envelope_reuse rc=0 6318ms",
+   "test_object_shard_m5_compact_forward_contact rc=0 1920ms",
+   "test_object_shard_m5_compact_recut rc=0 11819ms",
+   "test_object_shard_m5_compact_step_budget rc=0 1743ms",
+   "test_object_shard_m5_compact_ui rc=0 1080ms",
+   "test_object_shard_m5_compact_ui_cancel rc=0 3136ms",
+   "test_object_shard_m5_compact_ui_pump rc=0 4740ms",
+   "test_object_shard_m5_contact_erasure rc=0 1917ms",
+   "test_object_shard_m5_continuing_mixed rc=0 2200ms",
+   "test_object_shard_m5_cost_scopes rc=0 2564ms",
+   "test_object_shard_m5_cut_geometry_boundaries rc=0 990ms",
+   "test_object_shard_m5_destruction_tools rc=0 2481ms",
+   "test_object_shard_m5_disabled rc=0 524ms",
+   "test_object_shard_m5_dynamic_destruction rc=0 2302ms",
+   "test_object_shard_m5_dynamic_native_boundary rc=0 616ms",
+   "test_object_shard_m5_fast_return rc=0 525ms",
+   "test_object_shard_m5_graphical_lifecycle rc=0 8170ms",
+   "test_object_shard_m5_interval_frontier rc=0 896ms",
+   "test_object_shard_m5_lifecycle rc=0 2009ms",
+   "test_object_shard_m5_matched_contacts rc=0 19964ms",
+   "test_object_shard_m5_material_eligibility rc=0 1194ms",
+   "test_object_shard_m5_micro_contacts rc=0 4000ms",
+   "test_object_shard_m5_micro_exact_geometry rc=0 524ms",
+   "test_object_shard_m5_micro_foreign_reset rc=0 528ms",
+   "test_object_shard_m5_micro_inherited_motion rc=0 523ms",
+   "test_object_shard_m5_micro_lifecycle rc=0 617ms",
+   "test_object_shard_m5_micro_material rc=0 3035ms",
+   "test_object_shard_m5_micro_reuse rc=0 1461ms",
+   "test_object_shard_m5_micro_roster rc=0 2956ms",
+   "test_object_shard_m5_native_authoring rc=0 1277ms",
+   "test_object_shard_m5_native_contact_support rc=0 5088ms",
+   "test_object_shard_m5_native_material_chemistry rc=0 5908ms",
+   "test_object_shard_m5_native_population rc=0 6384ms",
+   "test_object_shard_m5_native_population_4096 rc=0 21384ms",
+   "test_object_shard_m5_native_reciprocal rc=0 12298ms",
+   "test_object_shard_m5_native_wake rc=0 2669ms",
+   "test_object_shard_m5_navigation_retirement rc=0 3973ms",
+   "test_object_shard_m5_obstruction_v3 rc=0 1552ms",
+   "test_object_shard_m5_original_compact_rest rc=0 30721ms",
+   "test_object_shard_m5_original_cover_followup rc=0 2479ms",
+   "test_object_shard_m5_original_input_refusal rc=0 617ms",
+   "test_object_shard_m5_original_motion rc=0 102793ms",
+   "test_object_shard_m5_original_native rc=0 123828ms",
+   "test_object_shard_m5_partial_native_credit rc=0 706ms",
+   "test_object_shard_m5_pending_motion rc=0 708ms",
+   "test_object_shard_m5_prepare_custody rc=0 720ms",
+   "test_object_shard_m5_presentation_observation rc=0 618ms",
+   "test_object_shard_m5_receipt_isolation rc=0 1738ms",
+   "test_object_shard_m5_reciprocal_impact rc=0 6858ms",
+   "test_object_shard_m5_recut_continuing_stress rc=0 19081ms",
+   "test_object_shard_m5_recut_gallery rc=0 909ms",
+   "test_object_shard_m5_recut_retirement_reuse rc=0 3419ms",
+   "test_object_shard_m5_renaissance_benchmark rc=0 11773ms",
+   "test_object_shard_m5_renaissance_native rc=0 15082ms",
+   "test_object_shard_m5_representation_policy rc=0 3979ms",
+   "test_object_shard_m5_reverse_owner_selection rc=0 3132ms",
+   "test_object_shard_m5_scene_gallery rc=0 7313ms",
+   "test_object_shard_m5_shared_acceleration rc=0 988ms",
+   "test_object_shard_m5_shared_gravity_adverses rc=0 4726ms",
+   "test_object_shard_m5_support_wake_lifecycle rc=0 893ms",
+   "test_object_shard_m5_sync_snapshot rc=0 987ms",
+   "test_object_shard_m5_synthesis rc=0 2193ms",
+   "test_object_shard_m5_terrain_capacity rc=0 428ms",
+   "test_object_shard_m5_transition_queue rc=0 1274ms",
+   "test_object_shard_m5_translating rc=0 2289ms",
+   "test_object_shard_material_compatibility rc=0 430ms",
+   "test_object_shard_microfragment_raw_physics rc=0 337ms",
+   "test_object_shard_microfragment_same_space rc=0 707ms",
+   "test_object_shard_native_cancellation rc=0 522ms",
+   "test_object_shard_original_exact_compact rc=124 462491ms",
+   "test_object_shard_original_exact_debris rc=0 338ms",
+   "test_object_shard_original_exact_full rc=0 335ms",
+   "test_object_shard_owned_chemistry rc=0 2197ms",
+   "test_object_shard_owned_lifecycle rc=0 1177ms",
+   "test_object_shard_owned_session rc=0 1637ms",
+   "test_object_shard_workshop rc=0 1821ms",
+   "test_workbench_mechanical_biology_capacity rc=0 33710ms",
+   "test_workbench_mechanical_biology_return rc=0 45817ms",
+   "test_workbench_mechanical_material rc=0 894ms",
+   "test_workbench_mechanical_material_ecosystem rc=0 707ms",
+   "test_workbench_mechanical_retirement rc=0 427ms",
+   "test_owner_playthrough_m5___case_tower_ rc=0 1917ms",
+   "test_owner_playthrough_m5___case_footing_ rc=0 6368ms",
+   "test_owner_playthrough_m5___case_acid_ rc=0 2382ms",
+   "test_owner_playthrough_m5___case_recut_ rc=0 2117ms",
+   "test_owner_playthrough_m5_recut_support rc=0 3419ms"
+  ],
+  "candidate": [
+   "test_cumulative_mechanical_callback_exit rc=0 6114ms",
+   "test_cumulative_mechanical_gallery rc=0 19596ms",
+   "test_cumulative_mechanical_navigation_recovery rc=0 8018ms",
+   "test_cumulative_mechanical_scene_lifecycle rc=0 12263ms",
+   "test_cumulative_mechanical_workbench rc=0 5556ms",
+   "test_cumulative_mechanical_worker_lease rc=0 1738ms",
+   "test_mechanical_boat_boundaries rc=0 1554ms",
+   "test_mechanical_consumer_binding rc=0 428ms",
+   "test_mechanical_consumer_delivery rc=0 12280ms",
+   "test_mechanical_consumer_segments rc=0 524ms",
+   "test_mechanical_consumer_specimens rc=0 3879ms",
+   "test_mechanical_consumer_workshop rc=0 7499ms",
+   "test_mechanical_contact_roster_frontier rc=0 375ms",
+   "test_mechanical_finite_actuators rc=0 1655ms",
+   "test_mechanical_fixed_pivot rc=0 2851ms",
+   "test_mechanical_interval_lifecycle rc=0 709ms",
+   "test_mechanical_material_flight rc=0 26510ms",
+   "test_mechanical_material_view_isolation rc=0 434ms",
+   "test_mechanical_member_roster rc=0 335ms",
+   "test_mechanical_native_boom rc=0 6289ms",
+   "test_mechanical_persistence_boundaries rc=0 1545ms",
+   "test_mechanical_segment_collision rc=0 2008ms",
+   "test_mechanical_vehicle_consumers rc=0 1264ms",
+   "test_mechanical_workshop_navigation rc=0 1734ms",
+   "test_object_shard_m5_acid_severance rc=0 2664ms",
+   "test_object_shard_m5_bounded rc=0 11445ms",
+   "test_object_shard_m5_brick_crumble rc=0 4539ms",
+   "test_object_shard_m5_common_renaissance rc=0 10381ms",
+   "test_object_shard_m5_common_subset rc=0 1550ms",
+   "test_object_shard_m5_compact_cost_scopes rc=0 8530ms",
+   "test_object_shard_m5_compact_envelope rc=0 8038ms",
+   "test_object_shard_m5_compact_envelope_reuse rc=0 6130ms",
+   "test_object_shard_m5_compact_forward_contact rc=0 1826ms",
+   "test_object_shard_m5_compact_recut rc=0 11909ms",
+   "test_object_shard_m5_compact_step_budget rc=0 2053ms",
+   "test_object_shard_m5_compact_ui rc=0 1088ms",
+   "test_object_shard_m5_compact_ui_cancel rc=0 3046ms",
+   "test_object_shard_m5_compact_ui_pump rc=0 1463ms",
+   "test_object_shard_m5_contact_erasure rc=0 2010ms",
+   "test_object_shard_m5_continuing_mixed rc=0 5491ms",
+   "test_object_shard_m5_cost_scopes rc=0 2570ms",
+   "test_object_shard_m5_cut_geometry_boundaries rc=0 899ms",
+   "test_object_shard_m5_destruction_tools rc=0 2483ms",
+   "test_object_shard_m5_disabled rc=0 521ms",
+   "test_object_shard_m5_dynamic_destruction rc=0 2113ms",
+   "test_object_shard_m5_dynamic_native_boundary rc=0 615ms",
+   "test_object_shard_m5_fast_return rc=0 521ms",
+   "test_object_shard_m5_graphical_lifecycle rc=0 8098ms",
+   "test_object_shard_m5_interval_frontier rc=0 1019ms",
+   "test_object_shard_m5_lifecycle rc=0 2018ms",
+   "test_object_shard_m5_matched_contacts rc=0 19674ms",
+   "test_object_shard_m5_material_eligibility rc=0 1177ms",
+   "test_object_shard_m5_micro_contacts rc=0 3886ms",
+   "test_object_shard_m5_micro_exact_geometry rc=0 526ms",
+   "test_object_shard_m5_micro_foreign_reset rc=0 625ms",
+   "test_object_shard_m5_micro_inherited_motion rc=0 528ms",
+   "test_object_shard_m5_micro_lifecycle rc=0 620ms",
+   "test_object_shard_m5_micro_material rc=0 3127ms",
+   "test_object_shard_m5_micro_reuse rc=0 1366ms",
+   "test_object_shard_m5_micro_roster rc=0 2851ms",
+   "test_object_shard_m5_native_authoring rc=0 1275ms",
+   "test_object_shard_m5_native_contact_support rc=0 4999ms",
+   "test_object_shard_m5_native_material_chemistry rc=0 2482ms",
+   "test_object_shard_m5_native_population rc=0 9342ms",
+   "test_object_shard_m5_native_population_4096 rc=0 21555ms",
+   "test_object_shard_m5_native_reciprocal rc=0 11825ms",
+   "test_object_shard_m5_native_wake rc=0 2478ms",
+   "test_object_shard_m5_navigation_retirement rc=0 3971ms",
+   "test_object_shard_m5_obstruction_v3 rc=0 1552ms",
+   "test_object_shard_m5_original_compact_rest rc=0 29973ms",
+   "test_object_shard_m5_original_cover_followup rc=0 2484ms",
+   "test_object_shard_m5_original_input_refusal rc=0 617ms",
+   "test_object_shard_m5_original_motion rc=0 94633ms",
+   "test_object_shard_m5_original_native rc=0 121610ms",
+   "test_object_shard_m5_partial_native_credit rc=0 717ms",
+   "test_object_shard_m5_pending_motion rc=0 711ms",
+   "test_object_shard_m5_prepare_custody rc=0 707ms",
+   "test_object_shard_m5_presentation_observation rc=0 617ms",
+   "test_object_shard_m5_receipt_isolation rc=0 1831ms",
+   "test_object_shard_m5_reciprocal_impact rc=0 3428ms",
+   "test_object_shard_m5_recut_continuing_stress rc=0 21957ms",
+   "test_object_shard_m5_recut_gallery rc=0 994ms",
+   "test_object_shard_m5_recut_retirement_reuse rc=0 3609ms",
+   "test_object_shard_m5_renaissance_benchmark rc=0 7593ms",
+   "test_object_shard_m5_renaissance_native rc=0 14818ms",
+   "test_object_shard_m5_representation_policy rc=0 7916ms",
+   "test_object_shard_m5_reverse_owner_selection rc=0 3227ms",
+   "test_object_shard_m5_scene_gallery rc=0 7224ms",
+   "test_object_shard_m5_shared_acceleration rc=0 1085ms",
+   "test_object_shard_m5_shared_gravity_adverses rc=0 1733ms",
+   "test_object_shard_m5_support_wake_lifecycle rc=0 803ms",
+   "test_object_shard_m5_sync_snapshot rc=0 987ms",
+   "test_object_shard_m5_synthesis rc=0 2195ms",
+   "test_object_shard_m5_terrain_capacity rc=0 521ms",
+   "test_object_shard_m5_transition_queue rc=0 1461ms",
+   "test_object_shard_m5_translating rc=0 2290ms",
+   "test_object_shard_material_compatibility rc=0 429ms",
+   "test_object_shard_microfragment_raw_physics rc=0 336ms",
+   "test_object_shard_microfragment_same_space rc=0 708ms",
+   "test_object_shard_native_cancellation rc=0 523ms",
+   "test_object_shard_original_exact_compact rc=124 462606ms",
+   "test_object_shard_original_exact_debris rc=0 335ms",
+   "test_object_shard_original_exact_full rc=0 335ms",
+   "test_object_shard_owned_chemistry rc=0 2007ms",
+   "test_object_shard_owned_lifecycle rc=0 985ms",
+   "test_object_shard_owned_session rc=0 5215ms",
+   "test_object_shard_workshop rc=0 3510ms",
+   "test_workbench_mechanical_biology_capacity rc=0 34096ms",
+   "test_workbench_mechanical_biology_return rc=0 43225ms",
+   "test_workbench_mechanical_material rc=0 906ms",
+   "test_workbench_mechanical_material_ecosystem rc=0 711ms",
+   "test_workbench_mechanical_retirement rc=0 527ms",
+   "test_owner_playthrough_m5___case_tower_ rc=0 2014ms",
+   "test_owner_playthrough_m5___case_footing_ rc=0 2942ms",
+   "test_owner_playthrough_m5___case_acid_ rc=0 2383ms",
+   "test_owner_playthrough_m5___case_recut_ rc=0 2481ms",
+   "test_owner_playthrough_m5_recut_support rc=0 3311ms"
+  ],
+  "comparison": "Identical exit status and final ok flag for all 117. Only test_object_shard_original_exact_compact timed out on both (it requires the CI-provided original input; covered below)."
+ },
+ "original_exact_sweep": {
+  "scope": "48 independent cases: original lanes full/compact/debris, ordinals 1,27,...,391, input generated by tools/ci/m5_original_context.population, --rapier-production-owned",
+  "result": "48/48 exit 0 on both; result JSON identical after removing timing fields and workers_observed (thread-scheduling observation)"
+ },
+ "tower": {
+  "base_and_candidate": "OWNER_PLAYTHROUGH_M5 tower holds at native tick 85: Quarantined, predicate contact_chain_destination_unavailable, stage protected_motion_claim, body 0 airborne at y 161.8 vy 146; identical on both",
+  "relation": "Not the TIMBER-337 mechanism: valid native diagnostic, no body outside bounds or inside terrain"
+ }
+}
