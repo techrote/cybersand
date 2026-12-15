@@ -15,8 +15,8 @@ env:
   CYBERSAND_SOURCE_REVISION: ae8e0fe99842be0162051645bd6e3809d9cc5853
   PIXELFLYERS_SOURCE_COMMIT: ae8e0fe99842be0162051645bd6e3809d9cc5853
 concurrency:
-  group: pixelflyers-post976-windows-recovery-${{ github.ref }}
-  cancel-in-progress: true
+  group: pixelflyers-post976-windows-recovery-${{ github.run_id }}
+  cancel-in-progress: false
 jobs:
   windows-evaluator-recovery:
     runs-on: windows-2022
