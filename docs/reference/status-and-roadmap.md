@@ -72,6 +72,22 @@ On the witness route it commits 8, 8, 8, 4, 4, 2 and then refuses. The Fragmenta
 Tower stall (native tick 83–85, protected-motion chain refusals) is a separate native
 motion-custody limit and is unchanged. GDScript only; no native or runtime change.
 
+## PixelBoats HYDROMECHANICS-003 — 2026-12-15, Draft/HOLD
+
+[Mask transport](../operations/pixelboats-hydromechanics-003.md) is unpaid. Swept Water is
+relocated on average about 3 cells upward with no reaction and no momentum, and spray launch
+energy is also unpaid. The buoyancy response lags relocation by 22–38 ticks, which is the
+self-excited heave HYDROMECHANICS-002 found.
+
+Added: read-only `mask_transport` packet fields, `diagnostic_water_moment` and an
+observation probe. Matched World hashes are unchanged.
+
+An opt-in passive mask exchange was tested on 186 matched runs and rejected. The
+full-velocity form cost 25% of throttle travel and dragged the hull along currents. The
+heave-only form adds nothing beyond flotation calm 0.8.
+
+No default, Water law or runtime publication changes.
+
 ## Timber and Acid FRAGMENT-CONTACT-004 — 2026-12-15, Draft/HOLD
 
 [The TIMBER-337 hold](../operations/fragment-contact-004.md) was a contact defect, not a

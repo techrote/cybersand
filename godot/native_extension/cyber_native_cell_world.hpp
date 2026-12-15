@@ -115,6 +115,9 @@ public:
         const Dictionary& identity, Object* source_body, const Array& terrain_nodes,
         bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_m5_status() const;
+    // HYDROMECHANICS-003 read-only evidence: stored Water quantity in a region
+    // and its first moment about y (cell centres), for a potential-energy ledger.
+    [[nodiscard]] Dictionary diagnostic_water_moment(const Rect2i& region) const;
     [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
@@ -361,6 +364,23 @@ private:
         std::uint64_t contacts = 0;
         std::uint64_t displaced = 0;
         std::uint64_t unresolved = 0;
+        // HYDROMECHANICS-003 mask-transport evidence (diagnostic only; read
+        // from the coupling packet, never applied). Water quantity is in
+        // fractions of one full cell; heights and distances in cells (+y down,
+        // lift = source_y - target_y > 0 when Water is raised).
+        std::uint64_t water_relocations = 0;
+        double water_relocated_quantity = 0.0;
+        double water_lift = 0.0;              // sum of quantity * lift
+        double water_shift_x = 0.0;           // sum of quantity * dx
+        double water_distance = 0.0;          // sum of quantity * |d|
+        std::uint64_t water_targets_refused = 0;
+        std::uint64_t spray_launches = 0;
+        double spray_quantity = 0.0;
+        double spray_lift = 0.0;
+        double spray_energy = 0.0;            // sum of 0.5 * quantity * |v|^2, launch units
+        Vector2 spray_momentum{};             // sum of quantity * v, launch units
+        Vector2 displacement_applied{};       // legacy per-cell reaction booked to the body
+        Vector2 displacement_excluded{};      // the same reaction excluded (maritime v2)
     };
     struct BodyDiagnostic {
         Vector2 displacement{};

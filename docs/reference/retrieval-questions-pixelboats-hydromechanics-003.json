@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for HYDROMECHANICS-003; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "HM3-001",
+      "query": "What pays for the energy and momentum when a moving boat hull mask relocates Water?",
+      "canonical": [
+        "operations/pixelboats-hydromechanics-003.md"
+      ],
+      "facts": [
+        "Nothing: in the Workbench route the legacy displacement reaction is skipped for Water, relocated Water rises about three cells with no charge, and relocation carries no momentum.",
+        "Buoyancy already pays for displaced Water physically, so charging relocation lift would double-charge it; the defect is a 22-38 tick lag from relocation to buoyancy."
+      ],
+      "sources": [
+        "../godot/native_extension/cyber_native_cell_world.cpp"
+      ]
+    },
+    {
+      "id": "HM3-002",
+      "query": "Was a mask energy exchange added to PixelBoats?",
+      "canonical": [
+        "operations/pixelboats-hydromechanics-003.md"
+      ],
+      "facts": [
+        "No: a passive opt-in exchange was tested on 186 matched runs; the full-velocity form cut throttle travel 25% and dragged the hull along currents, and the heave-only form added nothing beyond flotation calm 0.8.",
+        "Its patch and unit contract are retained as rejected evidence in the audit record."
+      ],
+      "sources": [
+        "../godot/tests/probe_pixelboat_mask_transport.gd"
+      ]
+    },
+    {
+      "id": "HM3-003",
+      "query": "How do I measure mask transport, impulses and stage cost for a boat run?",
+      "canonical": [
+        "operations/pixelboats-hydromechanics-003.md"
+      ],
+      "facts": [
+        "Run godot/tests/probe_pixelboat_mask_transport.gd with HYDRO3_* environment inputs; it logs per-tick mask_transport packet fields, the response wrench split, work proxies, Water gauges and per-stage wall time."
+      ],
+      "sources": [
+        "../godot/tests/probe_pixelboat_mask_transport.gd"
+      ]
+    }
+  ]
+}

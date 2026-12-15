@@ -404,6 +404,17 @@ bool CyberNativeCellWorld::try_water_spray(const BodyState& body, std::uint16_t 
         return false;
     }
     ++spray_budget_used_[body_id];
+    {
+        // HYDROMECHANICS-003 diagnostic evidence only.
+        auto& evidence = observations_[body_id];
+        const double share = static_cast<double>(result.quantity) /
+            static_cast<double>(std::max<std::uint32_t>(1U, world_->config().water_experiment_policy.maximum()));
+        ++evidence.spray_launches;
+        evidence.spray_quantity += share;
+        evidence.spray_lift += share * static_cast<double>(y - spawn.y);
+        evidence.spray_energy += 0.5 * share * (vx * vx + vy * vy);
+        evidence.spray_momentum += Vector2(static_cast<real_t>(share * vx), static_cast<real_t>(share * vy));
+    }
     if (fast) { ++spray_tick_.launched; ++spray_total_.launched; }
     else { ++spray_tick_.lifted; ++spray_total_.lifted; }
     if (spray_.reaction_gain > 0.0) {

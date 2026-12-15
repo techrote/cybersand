@@ -22,6 +22,12 @@ covers the integrated refinement candidate and its limits.
 0 cells. It cut the carrier's already-empty centre column. Split now cuts the body's
 occupied cells, reports whether it separated and refuses honestly when too small.
 
+[PixelBoats HYDROMECHANICS-003](operations/pixelboats-hydromechanics-003.md) (Draft/HOLD,
+2026-12-15) measures what pays when the hull mask relocates Water: nothing. It finds about
+3 cells of unpaid lift per relocated cell, no transported momentum, and a buoyancy response
+lagging 22–38 ticks. It adds read-only instrumentation and a replay probe; an opt-in energy
+exchange was rejected because flotation calm 0.8 alone does as well.
+
 [Timber and Acid FRAGMENT-CONTACT-004](operations/fragment-contact-004.md) (Draft/HOLD,
 2026-12-15) explains the TIMBER-337 hold. A one-cell Wood split child was sent to sleep
 in the same step it became rigid, never touched the floor it rested on, and fell out of

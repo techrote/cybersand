@@ -365,6 +365,30 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     std::int64_t gx_sum=0, gy_sum=0, ax_sum=0, ay_sum=0, event_moment=0, arrival_moment=0;
     double legacy_moment=0, legacy_cost=0, area=0, radius=0;
     std::int64_t arrivals=0, missing=0, misaligned=0, contacts=0, displaced=0, unresolved=0;
+    Dictionary transport;
+    {
+        // HYDROMECHANICS-003 mask-transport evidence, summed over this owner's proxies.
+        std::uint64_t relocations=0, refused=0, launches=0;
+        double quantity=0, lift=0, shift=0, distance=0, spray_quantity=0, spray_lift=0, spray_energy=0;
+        Vec spray_momentum{}, applied{}, excluded{};
+        for (int i=owner.first; i<owner.first+owner.count; ++i) {
+            const auto& o=observations_[static_cast<std::uint16_t>(i)];
+            relocations+=o.water_relocations; refused+=o.water_targets_refused; launches+=o.spray_launches;
+            quantity+=o.water_relocated_quantity; lift+=o.water_lift; shift+=o.water_shift_x; distance+=o.water_distance;
+            spray_quantity+=o.spray_quantity; spray_lift+=o.spray_lift; spray_energy+=o.spray_energy;
+            spray_momentum=spray_momentum+Vec{o.spray_momentum.x,o.spray_momentum.y};
+            applied=applied+Vec{o.displacement_applied.x,o.displacement_applied.y};
+            excluded=excluded+Vec{o.displacement_excluded.x,o.displacement_excluded.y};
+        }
+        transport["relocations"]=static_cast<std::int64_t>(relocations);
+        transport["relocated_quantity"]=quantity; transport["lift"]=lift; transport["shift_x"]=shift;
+        transport["distance"]=distance; transport["targets_refused"]=static_cast<std::int64_t>(refused);
+        transport["spray_launches"]=static_cast<std::int64_t>(launches); transport["spray_quantity"]=spray_quantity;
+        transport["spray_lift"]=spray_lift; transport["spray_energy"]=spray_energy;
+        transport["spray_momentum"]=sampled_vec(spray_momentum.x,spray_momentum.y);
+        transport["displacement_applied"]=sampled_vec(applied.x,applied.y);
+        transport["displacement_excluded"]=sampled_vec(excluded.x,excluded.y);
+    }
     std::array<const cybersand::gcr::Bin*,8*8> bins{};
     std::size_t bin_count=0;
     for (int i=owner.first; i<owner.first+owner.count; ++i) {
@@ -484,6 +508,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     row["passive_impulse"]=sampled_vec(passive.impulse.x,passive.impulse.y); row["passive_torque"]=passive.torque;
     row["passivity_rejected"]=passive.passive_rejected; row["nodes"]=passive.nodes;
     if (owner.hydro.enabled) row["hydromechanics"]=hydro;
+    row["mask_transport"]=transport;
     if (maritime_water) {
         row["water_force_policy"]="distributed-maritime-v2-plus-booked-parcel-momentum";
         row["legacy_water_overlap_excluded"]=sampled_vec(excluded_water_overlap.x,excluded_water_overlap.y);

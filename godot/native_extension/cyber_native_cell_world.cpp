@@ -295,6 +295,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
     ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes", "full_evidence"), &CyberNativeCellWorld::object_shard_m5_action, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
+    ClassDB::bind_method(D_METHOD("diagnostic_water_moment", "region"), &CyberNativeCellWorld::diagnostic_water_moment);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
     ClassDB::bind_method(D_METHOD("get_attempted_tick_index"),
@@ -1568,15 +1569,22 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
         ++observation.displaced;
         const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-        if (maritime_water) observation.water_overlap_excluded += impulse;
-        else record_impulse_at(body_id, impulse,
-            {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
+        if (maritime_water) {observation.water_overlap_excluded += impulse;observation.displacement_excluded += impulse;}
+        else {
+            observation.displacement_applied += impulse;
+            record_impulse_at(body_id, impulse,
+                {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
+        }
         ++revision_;
         return;
     }
+    const double moved_quantity = material == cybersand::Material::Water ?
+        static_cast<double>(world_->water_quantity({x, y, 1, 1})) /
+        static_cast<double>(std::max<std::uint32_t>(1U, world_->config().water_experiment_policy.maximum())) : 0.0;
     coupling_failure_context_ = {"cell relocation", body_id, x, y, target.x, target.y};
     if (target.x < 0 || !world_->relocate_stored_cell(x, y, target.x, target.y)) {
         ++observation.unresolved;
+        if (material == cybersand::Material::Water) ++observation.water_targets_refused;
         const auto impulse = -outward * displacement_gain_ * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
         if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material)) {
@@ -1587,12 +1595,23 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
         return;
     }
     ++observation.displaced;
+    if (material == cybersand::Material::Water) {
+        const double lift = static_cast<double>(y - target.y), shift = static_cast<double>(target.x - x);
+        ++observation.water_relocations;
+        observation.water_relocated_quantity += moved_quantity;
+        observation.water_lift += moved_quantity * lift;
+        observation.water_shift_x += moved_quantity * shift;
+        observation.water_distance += moved_quantity * std::sqrt(lift * lift + shift * shift);
+    }
     const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
     if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
     if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material)) {
-        if (maritime_water) observation.water_overlap_excluded += impulse;
-        else record_impulse_at(body_id, impulse,
-            {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
+        if (maritime_water) {observation.water_overlap_excluded += impulse;observation.displacement_excluded += impulse;}
+        else {
+            observation.displacement_applied += impulse;
+            record_impulse_at(body_id, impulse,
+                {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
+        }
     }
     ++revision_;
 }
@@ -4167,5 +4186,20 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "mechanical_native_interval.inc"
 #include "object_shard_m5_adapter.inc"
 #include "object_shard_m5_native_boundary.inc"
+
+
+Dictionary CyberNativeCellWorld::diagnostic_water_moment(const Rect2i& region) const {
+    Dictionary result;result["ok"]=false;
+    if (world_ == nullptr || world_->has_failed() || world_->is_tick_in_progress() ||
+        region.size.x <= 0 || region.size.y <= 0) return result;
+    double quantity = 0.0, moment = 0.0;
+    for (int y = region.position.y; y < region.position.y + region.size.y; ++y) {
+        const auto row = static_cast<double>(world_->water_quantity({region.position.x, y, region.size.x, 1}));
+        quantity += row; moment += row * (static_cast<double>(y) + 0.5);
+    }
+    const auto full = static_cast<double>(std::max<std::uint32_t>(1U, world_->config().water_experiment_policy.maximum()));
+    result["ok"]=true;result["quantity"]=quantity/full;result["y_moment"]=moment/full;
+    return result;
+}
 
 }  // namespace godot

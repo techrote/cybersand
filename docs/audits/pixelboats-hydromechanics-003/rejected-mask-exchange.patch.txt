@@ -1,0 +1,211 @@
+diff --git a/godot/scripts/physical_actor_rig.gd b/godot/scripts/physical_actor_rig.gd
+index c0be4ef61..46ccc191c 100644
+--- a/godot/scripts/physical_actor_rig.gd
++++ b/godot/scripts/physical_actor_rig.gd
+@@ -30,6 +30,7 @@ const FlightController = preload("res://scripts/physical_flight_controller.gd")
+ const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+ const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+ const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
++const MaskExchange = preload("res://scripts/pixelboat_mask_exchange.gd")
+ const BoatController = preload("res://scripts/pixelboat_controller.gd")
+ const BoatRuntime = preload("res://scripts/pixelboat_runtime.gd")
+ 
+@@ -310,12 +311,13 @@ static func valid_action(action: Dictionary) -> bool:
+ 
+ static func valid_review_options(options: Dictionary) -> bool:
+ 	if options.is_empty(): return true # Retained RFT reference authoring.
+-	if options.size()<4 or options.size()>11: return false
++	if options.size()<4 or options.size()>12: return false
+ 	for key: Variant in options:
+ 		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier","boat","hydromechanics",
+-				"flotation_damping","flotation_pitch_damping"]: return false
++				"flotation_damping","flotation_pitch_damping","mask_exchange"]: return false
+ 	for key: String in ["flotation_damping","flotation_pitch_damping"]:
+ 		if options.has(key) and not FlotationDamping.valid_tau(options[key]): return false
++	if options.has("mask_exchange") and not MaskExchange.valid_gain(options.mask_exchange): return false
+ 	if options.has("boat") and not BoatProfile.validate_boat(options.boat).is_empty(): return false
+ 	if options.has("hydromechanics") and not BoatProfile.validate_hydro(options.hydromechanics).is_empty(): return false
+ 	if not options.get("response") is String or options.response not in ["LA","LA-EVENT-OFF","LA-SELECTIVE","RFT"]: return false
+diff --git a/godot/scripts/workbench_physics_bridge.gd b/godot/scripts/workbench_physics_bridge.gd
+index dcf8bbfc0..4e5fc76cd 100644
+--- a/godot/scripts/workbench_physics_bridge.gd
++++ b/godot/scripts/workbench_physics_bridge.gd
+@@ -6,6 +6,7 @@ extends "res://scripts/rapier_owned_session.gd"
+ const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+ const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+ const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
++const MaskExchange = preload("res://scripts/pixelboat_mask_exchange.gd")
+ const MAX_AGE: int = 1
+ const MAX_CORNER_TRAVEL: float = 0.5
+ # Delayed wrenches remain usable during smooth COM motion, but large loading
+@@ -166,6 +167,10 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
+ 					members[-1]["flotation_damping"] = float(calm)
+ 					members[-1]["flotation_pitch_damping"] = float(calm_pitch)
+ 					members[-1]["waterline_length"] = FlotationDamping.waterline_length(rectangles)
++				# HYDROMECHANICS-003 opt-in mask exchange; absent or zero is unchanged.
++				var exchange: Variant = options.get("mask_exchange", 0.0)
++				if not MaskExchange.valid_gain(exchange): return ERR_INVALID_DATA
++				if float(exchange) > 0.0: members[-1]["mask_exchange"] = float(exchange)
+ 			hydro_rigs.append(rig if hydro != null else null)
+ 			rects.append(rectangles.duplicate(true))
+ 			for rect: Dictionary in rectangles:
+@@ -443,8 +448,13 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
+ 				float(member.flotation_pitch_damping))
+ 		var calm_impulse: Vector2 = calm.get("impulse", Vector2.ZERO)
+ 		var calm_torque: float = float(calm.get("torque", 0.0))
++		var exchange := {}
++		if member.has("mask_exchange") and row.get("hydromechanics") is Dictionary and row.get("mask_transport") is Dictionary:
++			exchange = MaskExchange.response(row.mask_transport, row.hydromechanics, direct.linear_velocity, current_mass,
++				float(row.gravity), float(member.hydromechanics.density), float(member.mask_exchange))
++			calm_impulse += exchange.get("impulse", Vector2.ZERO)
+ 		actions.append({"id":row.id, "instance_id":member.instance_id, "sample":serial, "age":age,
+-			"impulse":row.impulse * scale + calm_impulse, "torque":torque * scale + calm_torque, "flotation_damping":calm,
++			"impulse":row.impulse * scale + calm_impulse, "torque":torque * scale + calm_torque, "flotation_damping":calm, "mask_exchange":exchange,
+ 			"correction":correction, "dynamic_properties_scale":properties_scale,
+ 			"hydromechanics":row.get("hydromechanics",{}).duplicate(true),"flooding":row.get("flooding",{}).duplicate(true)})
+ 	# Validate the complete batch before mutating any RID. A stale peer does
+diff --git a/godot/scripts/workbench_setup.gd b/godot/scripts/workbench_setup.gd
+index b25dbad42..f481887c9 100644
+--- a/godot/scripts/workbench_setup.gd
++++ b/godot/scripts/workbench_setup.gd
+@@ -11,6 +11,7 @@ const AmbientAuthoring = preload("res://scripts/ambient/ambient_authoring.gd")
+ const Pixelboats = preload("res://scripts/pixelboats_config.gd")
+ const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+ const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
++const MaskExchange = preload("res://scripts/pixelboat_mask_exchange.gd")
+ const BARREL := "reference_barrel"
+ const RESPONSES := ["LA-SELECTIVE", "LA", "LA-EVENT-OFF", "RFT"]
+ # The first nine are the powders a 4 x 24 source may emit; later entries are
+@@ -516,7 +517,8 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
+ 			+ (["boat"] if a.options.has("boat") else []) \
+ 			+ (["hydromechanics"] if a.options.has("hydromechanics") else []) \
+ 			+ (["flotation_damping"] if a.options.has("flotation_damping") else []) \
+-			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else [])):
++			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else []) \
++			+ (["mask_exchange"] if a.options.has("mask_exchange") else [])):
+ 		return "Missing or unknown body settings."
+ 	for calm_key: String in ["flotation_damping","flotation_pitch_damping"]:
+ 		if not a.options.has(calm_key): continue
+@@ -524,6 +526,11 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
+ 			return "Flotation calm applies only to Water bodies."
+ 		if not FlotationDamping.valid_tau(a.options[calm_key]):
+ 			return "Flotation calm must be 0–1 seconds."
++	if a.options.has("mask_exchange"):
++		if not a.options.has("hydromechanics") and StringName(model) not in BoatProfile.IDS:
++			return "Mask exchange applies only to Water bodies."
++		if not MaskExchange.valid_gain(a.options.mask_exchange):
++			return "Mask exchange must be 0–1."
+ 	if a.options.has("boat"):
+ 		if StringName(model) not in BoatProfile.IDS: return "Boat propulsion tuning requires a motorboat."
+ 		var boat_error := BoatProfile.validate_boat(a.options.boat)
+
+--- new file godot/scripts/pixelboat_mask_exchange.gd ---
+extends RefCounted
+
+# HYDROMECHANICS-003: explicit, opt-in mask-transport energy exchange.
+#
+# Measured (docs/operations/pixelboats-hydromechanics-003.md): each native tick
+# the moving hull mask relocates the Water it sweeps to ejection targets, raising
+# it on average by about three cells. No body pays for that work: the legacy
+# per-cell reaction is not booked for Water in the Workbench route, and the
+# raised Water returns as a hydrostatic load 0.4-0.6 s later.
+#
+# This control charges the hull for a fraction k of the potential energy the
+# transport gave the Water in that tick, as a passive impulse along its velocity
+# relative to the sampled Water flow:
+#
+#   E = k * rho * g * max(0, sum(q * lift))        (only Water raised this tick)
+#   J = -E * v_rel / |v_rel|^2,  |J| <= 0.5 * m * |v_rel|
+#
+# Work in the Water frame is J . v_rel = -E <= 0 (less when capped), so it can
+# only remove relative energy: no free thrust, no sticking (it never reverses
+# the relative velocity) and nothing for a hull that does not sweep Water or
+# moves slower than MINIMUM_SPEED. The relocation lift is a numerical transport
+# height, not a measured free-surface rise: k sizes how much of it the hull pays.
+# k = 0 (absent) is the unchanged native response.
+const MAXIMUM_GAIN := 1.0
+const MAXIMUM_STEP_FRACTION := 0.5
+const MINIMUM_SPEED := 0.5
+
+static func valid_gain(value: Variant) -> bool:
+	return (value is float or value is int) and is_finite(float(value)) and float(value) >= 0.0 and float(value) <= MAXIMUM_GAIN
+
+static func response(transport: Dictionary, hydro: Dictionary, velocity: Vector2, mass: float,
+		gravity: float, density: float, gain: float) -> Dictionary:
+	var result := {"impulse":Vector2.ZERO, "energy":0.0, "charged":0.0, "capped":false}
+	if not valid_gain(gain) or gain <= 0.0 or not (mass > 0.0) or not (gravity > 0.0) or not (density > 0.0) \
+			or not velocity.is_finite(): return result
+	var lift := float(transport.get("lift", 0.0))
+	if not is_finite(lift) or lift <= 0.0: return result
+	var flow: Vector2 = hydro.get("mean_flow", Vector2.ZERO)
+	if not flow.is_finite(): flow = Vector2.ZERO
+	# Heave only: horizontal relocation transport is wave-making drag the hull
+	# already meets through resistance, and charging it there measured as a
+	# 25% throttle-speed loss and current-following drift (HYDROMECHANICS-003).
+	var relative := Vector2(0.0, velocity.y - flow.y)
+	var speed := absf(relative.y)
+	if speed < MINIMUM_SPEED: return result
+	var energy := gain * density * gravity * lift
+	var magnitude := energy / speed
+	var cap := MAXIMUM_STEP_FRACTION * mass * speed
+	if magnitude > cap:
+		magnitude = cap
+		result.capped = true
+	result.impulse = -relative / speed * magnitude
+	result.energy = energy
+	result.charged = magnitude * speed
+	return result
+
+--- new file godot/tests/test_pixelboat_mask_exchange.gd ---
+extends SceneTree
+
+# HYDROMECHANICS-003: contract of the opt-in mask-transport exchange helper and
+# its authoring validation. Pure GDScript; no native or Rapier runtime needed.
+
+const Exchange = preload("res://scripts/pixelboat_mask_exchange.gd")
+const Rig = preload("res://scripts/physical_actor_rig.gd")
+var checks := 0
+var failures: Array[String] = []
+
+
+func check(ok: bool, label: String) -> bool:
+	checks += 1
+	if not ok: failures.append(label)
+	return ok
+
+
+func _initialize() -> void:
+	var transport := {"lift":12.0}
+	var hydro := {"mean_flow":Vector2(3.0, 1.0)}
+	var mass := 3.5
+	# Absent / zero / invalid gains are the unchanged response.
+	for gain: Variant in [0.0, -0.1, 1.5, NAN, INF, "0.2", null]:
+		var r: Dictionary = Exchange.response(transport, hydro, Vector2(4.0, 9.0), mass, 156.0, 0.02, float(gain) if gain is float else 0.0)
+		check(r.impulse == Vector2.ZERO, "gain %s applies nothing" % str(gain))
+	check(Exchange.valid_gain(0.0) and Exchange.valid_gain(1.0) and Exchange.valid_gain(0.25), "0..1 gains valid")
+	check(not Exchange.valid_gain(-0.01) and not Exchange.valid_gain(1.01) and not Exchange.valid_gain(NAN) and not Exchange.valid_gain("0.5"), "out-of-range gains refused")
+	# No Water raised, or Water lowered: nothing charged.
+	for lift: float in [0.0, -5.0, NAN]:
+		check(Exchange.response({"lift":lift}, hydro, Vector2(0, 9), mass, 156.0, 0.02, 0.5).impulse == Vector2.ZERO, "lift %s charges nothing" % str(lift))
+	# A hull at rest relative to the Water (heave) is never charged.
+	check(Exchange.response(transport, hydro, Vector2(25.0, 1.0), mass, 156.0, 0.02, 0.5).impulse == Vector2.ZERO, "no vertical relative motion: no charge, even moving forward")
+	check(Exchange.response(transport, hydro, Vector2(0.0, 1.0 + Exchange.MINIMUM_SPEED*0.9), mass, 156.0, 0.02, 0.5).impulse == Vector2.ZERO, "below minimum relative speed: no charge")
+	# Passive, heave-only, sized from the raised Water and capped.
+	for v: Vector2 in [Vector2(0, 9), Vector2(5, -7), Vector2(-20, 3), Vector2(0, 60)]:
+		for gain: float in [0.05, 0.25, 0.5, 1.0]:
+			var r: Dictionary = Exchange.response(transport, hydro, v, mass, 156.0, 0.02, gain)
+			var relative := v.y - 1.0
+			check(r.impulse.x == 0.0, "heave only %s %s" % [str(v), str(gain)])
+			check(r.impulse.y * relative <= 0.0, "passive in the Water frame %s %s" % [str(v), str(gain)])
+			check(absf(r.impulse.y) <= Exchange.MAXIMUM_STEP_FRACTION * mass * absf(relative) + 1e-9, "never removes more than half the relative heave momentum")
+			check(r.charged <= gain*0.02*156.0*12.0 + 1e-9 and r.charged >= 0.0, "charges at most k * rho * g * lift")
+			check(is_equal_approx(absf(r.impulse.y) * absf(relative), r.charged), "charged energy equals the impulse's relative work")
+			# Applying it can only reduce the relative heave speed, never reverse it.
+			var after: float = relative + float(r.impulse.y) / mass
+			check(signf(after) == signf(relative) or is_zero_approx(after), "no reversal (no sticking or bounce) %s %s" % [str(v), str(gain)])
+	# Authoring validation.
+	var base := {"response":"LA","budget":20.0,"mass_multiplier":1.0,"inertia_multiplier":1.0}
+	check(Rig.valid_review_options(base.merged({"mask_exchange":0.25})), "rig accepts a valid exchange")
+	check(not Rig.valid_review_options(base.merged({"mask_exchange":2.0})), "rig refuses an invalid exchange")
+	print("PIXELBOAT_MASK_EXCHANGE ", JSON.stringify({"checks":checks,"failures":failures}))
+	quit(1 if failures else 0)
