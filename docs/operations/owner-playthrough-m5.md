@@ -99,8 +99,9 @@ The workshop's **Jam response** setting offers three modes:
 - **Bounce** adds restitution 0.35.
 
 After admission review, arrest requires proven support and never leaves an induced rigid
-overlap. With either mode on, the route completes all 360 continuation intervals at 2, 8 and 16
-segments. At 4 segments it keeps an explicit `contact_quantization_adds_energy` refusal at
+overlap. For this route try **Mechanical segments** 2 and **Bounce** before starting,
+or 8 for either mode. Both modes complete 360 intervals at 8 and 16 segments. At 2 segments
+Arrest completes on Linux but holds at tick 108 on Windows. At 4 segments it keeps an explicit `contact_quantization_adds_energy` refusal at
 tick89, and at 1 segment a reservation refusal at tick83.
 
 **Recut Workshop.** Choose Cut selected, then Release compact. Resume and pause

@@ -26,7 +26,7 @@
       ],
       "facts": [
         "Off is the unassisted reference and keeps every refusal; Arrest stops a jammed body at its exact previous accepted pose with a finite inelastic frictional impulse, only when support is proven; Bounce adds restitution 0.35.",
-        "With it on, the Tower completes 360 continuation intervals at 2, 8 and 16 segments; 4 segments keeps a contact_quantization_adds_energy refusal and 1 segment a reservation refusal."
+        "Both modes complete 360 continuation intervals at 8 and 16 segments. At 2, Bounce completes on both platforms and Arrest holds at tick 108 on Windows but completes on Linux. At other settings, 4 segments keeps a contact_quantization_adds_energy refusal and 1 segment a reservation refusal."
       ],
       "sources": [
         "../godot/scripts/object_shard_m5_destruction_lab.gd",

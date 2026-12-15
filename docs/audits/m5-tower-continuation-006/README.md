@@ -254,3 +254,47 @@ The new tests cover:
 - The gallery has no mirrored layout; mirrored scenes were not tested.
 - Momentum is not conserved locally for arrests, grain arrests and absorbs; energy is never
   increased.
+
+## Integrated Windows control
+
+2026-12-15. Source f2c4f4c9bc924766bc190cb728d4a3cc9dce1f28 integrates 01b2ec6c
+on 31eff9fb with the codex/admit-tower branch added to delivery controls. Native
+[producer 49569922680](https://github.com/techrote/cybersand/actions/runs/49569922680)
+supplied Windows 16895482898 and Linux 16895368304. Both archive digests and input custody
+were verified before selection. Godot 4.7 stable Windows x86_64 headless console and Rapier
+from the c8ea005c Windows delivery, fresh Git archive with the produced native DLL.
+SHA-256 values in native, Rapier and console order:
+
+- B6690C828F93F86B8C169A6153A597231FF80F71EC53F6608EB4BE0D8BA3032E
+- 8643A3178A1EB6FF66E298F4792D6B0DB0811E0A7B5F6C4C277FC578B1BFFD22
+- D8055FB8C7E7F5010D7439EC69BE051554055DAE55A265F8647BD7301C34161C
+
+After headless editor import, the Tower jam response and Workbench repeat Split scripts
+passed 31 and 552 checks respectively (no explicit local deadline). The only subsequent
+gameplay script edit for this integration was tooltip guidance.
+
+`python tools/m5_tower_continuation/run_matrix.py --godot <console> --out <fresh> --workers 1 4 --timeout 150`
+ran 30 isolated processes. Repeated with `--workers 1 --segments 2 8 --jam 1 2`.
+Final ticks on this cut route, with one-worker median and p99 interval time in ms for
+the optional modes. These are sequential samples on a Ryzen 5 5600X, without graphical
+frame costs. A hold truncates the sample and prevents an equal-duration cost comparison.
+
+| Segments | Off | Arrest tick (median / p99) | Bounce tick (median / p99) |
+|---|---:|---:|---:|
+| 1 | 83 | 83 (5.36 / 9.22) | 83 (5.77 / 9.55) |
+| 2 | 83 | 108 (6.12 / 10.40) | 361 (7.99 / 16.24) |
+| 4 | 85 | 89 (9.98 / 20.26) | 89 (9.73 / 20.97) |
+| 8 | 84 | 361 (27.32 / 30.82) | 361 (26.12 / 28.29) |
+| 16 | 83 | 361 (29.16 / 50.95) | 361 (26.23 / 48.82) |
+
+All 15 worker pairs agreed on recorded tick, World hash, arrest and sampled energy traces.
+Two-segment Arrest reported `contact_chain_destination_unavailable` at 108 in all three Windows runs.
+Eight-segment Arrest counted 4,249 arrests, one more than reported on Linux.
+Cross-platform trajectory equivalence is unproven. Four segments retain the energy refusal.
+
+Independent WSL GCC replay of the original review probes stopped both 3×3 bodies at
+x=29 and 25 with y=29, acknowledgement accepted. The unsupported 65-grain line refused with
+`contact_chain_destination_unavailable`. A fresh build of the stock coordinator test
+(`make -j2 build/test_object_shard_coordinator`, then
+`timeout 300 ./build/test_object_shard_coordinator`) passed 563,783 checks with
+compiler warnings. These checks supplement the retained adverse record.

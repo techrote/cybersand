@@ -214,7 +214,7 @@ func _make_ui() -> void:
 	for mode: String in JAM_MODES:
 		_jam_picker.add_item(mode)
 	_jam_picker.selected = _jam_mode
-	_jam_picker.tooltip_text = "Off: a packed debris jam holds play (reference). Arrest: the jammed body stops at its previous pose. Bounce: it rebounds (restitution 0.35)."
+	_jam_picker.tooltip_text = "Off: a packed debris jam holds play (reference). Arrest: the jammed body stops at its previous pose. Bounce: it rebounds (restitution 0.35).\nTower: try 2 mechanical segments with Bounce, or 8 with either response. At 4 the Tower can still stop."
 	_jam_picker.item_selected.connect(_set_jam_mode)
 	settings.add_child(_jam_picker)
 	var timing := CheckButton.new()

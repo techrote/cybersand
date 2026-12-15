@@ -87,8 +87,8 @@ An opt-in Jam response (default Off):
 
 Results:
 - **Off** reproduces the base hashes.
-- **Arrest and Bounce** complete 360 intervals at 2, 8 and 16 segments, deterministically across
-  1 and 4 workers.
+- **Arrest and Bounce** complete 360 intervals at 8 and 16 segments with 1 and 4 workers.
+  At 2 segments both complete on Linux. Windows Bounce completes but Arrest holds at tick 108.
 - **4 segments** still refuses on the velocity lattice at tick 89, and **1 segment** on a
   reservation at tick 83. Both are retained as limits.
 

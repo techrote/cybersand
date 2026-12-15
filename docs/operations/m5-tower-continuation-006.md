@@ -103,6 +103,17 @@ Constraint, while a reciprocal response is pending, and during a compact cohort 
    - **Reorder:** a contact blocked only by a reservation may be planned first, with 2 full
      replans at most.
 
+## Windows integration (15 December 2026)
+
+In the measured Tower route try **Mechanical segments** 2 and **Jam response** Bounce
+for faster play, or 8 for both responses. The default 4 still stops. Other cuts can
+produce different outcomes. Changing segments also changes the motion integration.
+
+On Windows, 2-segment Arrest held at tick 108 with six arrests and
+`contact_chain_destination_unavailable`, including a fresh repeat. Linux completed.
+The cause of this difference is unknown. Both modes reached tick 361 at 8 and 16
+segments. See the [integration measurements](../audits/m5-tower-continuation-006/README.md#integrated-windows-control).
+
 ## Measured results (Linux, 360 continuation intervals per run)
 
 The committed probe `godot/tests/probe_object_shard_m5_tower_jam.gd`, run by
