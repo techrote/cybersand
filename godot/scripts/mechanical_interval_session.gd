@@ -222,6 +222,7 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 				continue
 			command.slot = _logical_slots[id]
 			_apply_command(command)
+	_before_mechanical_segment()
 	var before: int = _manual_step_count
 	var outcome: Dictionary = super.advance()
 	_interval_dispatch = false
@@ -261,6 +262,11 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 		if receipt.get("recoverable", false) and receipt.get("reason", "") == "native_motion_response_required":
 			continuation = _recover_native_motion_constraint(receipt, payload, observation)
 		if not continuation.get("accepted", false):
+			if not continuation.is_empty():
+				# Diagnostic only: why the owner could not honour the response.
+				_last_native_receipt = receipt.duplicate(true)
+				_last_native_receipt["constraint_refusal"] = {"reason": str(continuation.get("reason", "")),
+					"detail": continuation.get("detail", {})}
 			var witness: Dictionary = _refusal_witness(payload)
 			if not witness.is_empty():
 				_last_native_receipt = receipt.duplicate(true)
@@ -292,6 +298,12 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 
 func _recover_native_motion_constraint(_receipt: Dictionary, _payload: Dictionary, _observation: Dictionary) -> Dictionary:
 	return {}
+
+
+# Consumer specialization may record the exact pre-step frontier it would need
+# to honour an opt-in native contact arrest (value snapshot only, no effects).
+func _before_mechanical_segment() -> void:
+	pass
 
 
 # Consumer specialization may describe a refused payload (diagnostic only).

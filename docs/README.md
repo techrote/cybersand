@@ -22,6 +22,11 @@ covers the integrated refinement candidate and its limits.
 0 cells. It cut the carrier's already-empty centre column. Split now cuts the body's
 occupied cells, reports whether it separated and refuses honestly when too small.
 
+[Fragmentation Tower M5-TOWER-CONTINUATION-006](operations/m5-tower-continuation-006.md)
+(Draft/HOLD, 2026-12-15) traces the Tower holds at native ticks 83–85 to a packed debris jam,
+a grazing sweep and an embedded grain. It adds an opt-in **Jam response** (Off / Arrest / Bounce).
+Off is bit-identical to the base; Arrest or Bounce completes the route at 1–16 segments.
+
 [Timber and Acid FRAGMENT-CONTACT-004](operations/fragment-contact-004.md) (Draft/HOLD,
 2026-12-15) explains the TIMBER-337 hold. A one-cell Wood split child was sent to sleep
 in the same step it became rigid, never touched the floor it rested on, and fell out of

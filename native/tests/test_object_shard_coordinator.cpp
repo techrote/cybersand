@@ -2791,6 +2791,7 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
 }
 
 #include "test_object_shard_native_contact.inc"
+#include "test_object_shard_contact_arrest.inc"
 
 void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     World world;
@@ -4689,6 +4690,7 @@ int main() {
     m5_earliest_owner_precedes_an_ambiguous_later_pair();
     m5_live_claim_swept_pass_through_has_conservative_frontier();
     m5_relocation_never_crosses_a_foreign_full_body();
+    m5_opt_in_contact_arrest_resolves_packed_jam();
     m5_extreme_solver_velocity_refuses_before_quantization();
     m5_compact_swept_claim_response_retains_exact_frontier();
     m5_multiple_coherent_contacts_commit_one_complete_claim_batch();
