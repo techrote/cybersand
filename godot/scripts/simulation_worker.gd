@@ -5305,6 +5305,13 @@ func _worker_loop() -> void:
 		elif -wait_usec > local_pixel_interval_usec * MAX_BACKLOG_TICKS:
 			_worker_overruns += 1
 			next_tick_usec = now_usec
+			# Diagnostic candidate. Keep only the already permitted three ticks
+			# after a short scheduling stall on an unfenced running canvas.
+			if native_ticked_this_turn and not local_paused and not local_pause_request \
+					and not _simulation_failed and not local_reset_requested \
+					and _workbench_extent != Vector2i.ZERO and workbench_serial < 0 \
+					and local_rigid_body_states.is_empty() and -wait_usec <= 200000:
+				next_tick_usec -= local_pixel_interval_usec * MAX_BACKLOG_TICKS
 
 
 func _refresh_hard_surface_snapshot(force_refresh: bool, rigid_body_epoch: int, now_usec: int) -> float:
