@@ -53,3 +53,32 @@ focused material-catalogue tests and
 `python tools/material_catalogue/compatibility.py --check`. Fresh native,
 sanitizer, application, source-provenance and independent platform gates remain
 separate from this source-only registration.
+
+## Separate nonzero-slot physical-hash correction
+
+Mission: `WAVE-DISCHARGE-005-PHYSICAL-HASH-SOURCE-ADMISSION-002`.
+Disposition: **Draft/HOLD**. Source
+`b04e220de32c702150799740214baf2d2720a6ac`, tree
+`578839ac3c78b973e1e30bd55655625036cb73a7`.
+
+| Path | Previous LF SHA256 | Target LF SHA256 |
+| --- | --- | --- |
+| `native/src/world_pressure.inc` | `c1218019f11f9529784a4d8691bcb921bfb922f652288347011169646108f3a5` | `7c856d51b1f52d239344f87dbd7ba5a3b157cba433ab3a40479abd2fa6a3a5fd` |
+
+Only the later physical-comparison path is registered. For enabled Hybrid with
+nonzero slot, its existing input stream now binds the Hybrid knobs and slot,
+plus retained vx/vy/scale/rscale. The zero-run shortcut is bypassed for those
+cells so the production and serial evaluations consume the same bytes. Slot0
+retains its original stream; no transport or persistence format is changed.
+This is one exact pressure-fragment registration after the frozen two-path drain
+registration, not an expansion of that earlier mission.
+
+All first93 records remain exact; their canonical JSON SHA256 is
+`d9eb5a26ce31dae8fe1e9ebb4c3baecde916988f2a64a89dc070e290f044a511`.
+The separate source identities and ordering of the Hybrid, legacy refusal,
+drain and M5 reader remain mandatory. The new one-path row authenticates the
+full target from fixed control `867b31fcb3bee9a7b092e74641e30053fe1bb27a`.
+Missing/duplicate/wrong-path/wrong-source/wrong-hash records, predecessor
+relabeling and resuming an earlier mission still refuse. This appended audit
+section must itself be committed before the guard may qualify the new row.
+No compilation, runtime execution or scientific acceptance is supplied here.
