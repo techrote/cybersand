@@ -112,6 +112,7 @@ PALETTE_GRAPHICAL_CASES = frozenset({"test_palette_material_domain_render",
 GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES
                    | mainline_feature_context.GRAPHICAL_CASES | water_dynamics_context.GRAPHICAL_CASES
                    | creative_gallery_context.GRAPHICAL_CASES) | frozenset({
+    "test_wave_hybrid_canvas",
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",

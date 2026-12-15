@@ -26,6 +26,13 @@ env:
 
 jobs:
   runtime:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
     name: Pinned ${{ matrix.platform }} corrective runtime
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -81,6 +88,13 @@ jobs:
           retention-days: 90
 
   observations-linux:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
     name: Isolated Linux ${{ matrix.population }} observations
     needs: runtime
     runs-on: ubuntu-24.04
@@ -133,6 +147,13 @@ jobs:
           retention-days: 90
 
   observations-windows:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
     name: Isolated Windows ${{ matrix.population }} observations
     needs: runtime
     runs-on: windows-2022
@@ -193,6 +214,13 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
   linux:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
     needs: runtime
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -247,6 +275,13 @@ jobs:
           retention-days: 90
 
   windows:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
     needs: runtime
     runs-on: windows-2022
     timeout-minutes: 120

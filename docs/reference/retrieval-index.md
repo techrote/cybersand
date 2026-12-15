@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+For integrated Wave Hybrid source, temporary unqualified native pointers,
+canvas setup and the separate legacy spill successor plan, read
+[Phase 4 admission preparation](../operations/wave-hybrid-phase4-admission.md).
+
 ## Cumulative feature reconciliation 009
 
 | Question | Canonical route |

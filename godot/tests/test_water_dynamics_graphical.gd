@@ -24,6 +24,8 @@ func _run() -> void:
 		quit(1)
 		return
 	var results: Array = []
+	# Optional longer capture (default 60 ticks); e.g. 240 shows a developed waterfall.
+	var capture_ticks := maxi(60,int(OS.get_environment("WATER_DYNAMICS_TICKS"))) if not OS.get_environment("WATER_DYNAMICS_TICKS").is_empty() else 60
 	for index: int in range(ProfilePanel.WATER_PROFILES.size()):
 		main.paused = true
 		var before := generation()
@@ -40,7 +42,7 @@ func _run() -> void:
 		var first := int(main.latest_snapshot.tick_index)
 		var began := Time.get_ticks_msec()
 		main.paused = false
-		if not await until(func() -> bool: return main.latest_snapshot != null and int(main.latest_snapshot.tick_index) >= first+60,"60 ticks "+str(index)): break
+		if not await until(func() -> bool: return main.latest_snapshot != null and int(main.latest_snapshot.tick_index) >= first+capture_ticks,str(capture_ticks)+" ticks "+str(index)): break
 		main.paused = true
 		await process_frame
 		var final: Dictionary = main.tower_context.get("wave_flow",{}).duplicate(true)

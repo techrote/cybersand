@@ -43,6 +43,7 @@ static func profile(index: int) -> Dictionary:
 			options["workbench_ballistic"]=true
 			for spec: Array in Shared.SPILL_SPINS: options[spec[0]]=int(gameplay.get(spec[0],spec[5]))
 			if index == 6: options.merge(Shared.FAST_LIP_DRAIN,true)
+			elif index == 12: options.merge(Shared.WAVE_HYBRID,true)
 			elif index == 10:
 				options.merge({"workbench_wave_coast":128,"workbench_wave_substeps":2,
 					"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512},true)

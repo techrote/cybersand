@@ -15,7 +15,7 @@ func check(value: bool, message: String) -> void:
 
 func _run() -> void:
 	var began: int=Time.get_ticks_usec()
-	check(Settings.Shared.WATER_PROFILES.size()==12,"all historical profile indices retained")
+	check(Settings.Shared.WATER_PROFILES.size()==13,"all historical profile indices retained plus the #1015 hybrid")
 	for index: int in range(Settings.Shared.WATER_PROFILES.size()):
 		var request: Dictionary=Settings.profile(index)
 		var translated: Dictionary=Settings.native_options(request)
@@ -49,6 +49,10 @@ func _run() -> void:
 			if index!=11:
 				for spec: Array in Settings.Shared.SPILL_SPINS:
 					check(int(wave.spill[spec[6]])==int(request.options[spec[0]]),"profile %d native spill %s" % [index,spec[6]])
+		if expected_wave:
+			check(int(wave.get("hybrid",{}).get("enabled",-1))==(1 if index==12 else 0),"profile %d hybrid selection" % index)
+		if index==12:
+			check(int(wave.spill.launch_budget)==0 and not bool(wave.spill.full_face) and int(wave.parameters.flux_smoothing)==64,"Wave Hybrid has no supplementary release")
 		if index==6:
 			check(int(wave.substeps)==3 and int(wave.parameters.coast)==256 and int(wave.spill.launch_speed)==512 and int(wave.spill.launch_budget)==1024,"Fast Lip exact owner reference")
 		check(world.diagnostic_fill_rect(Vector2i(0,120),Vector2i(128,8),58),"profile floor")

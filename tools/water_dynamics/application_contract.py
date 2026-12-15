@@ -14,8 +14,8 @@ SCENES = ("lip-006", "gorge-006", "reservoir-006", "spillway-006", "floodplain-0
           "coast-006", "river-006", "cavern-006", "oil-006", "mountain-006", "canal-006")
 GRAPHICAL_SECONDS = 2400
 # Original indices 0–10 are unchanged; the accepted raw-Wave reference is
-# appended at index 11. Qualify the complete current population.
-PROFILE_COUNT = 12
+# appended at index 11 and experimental Wave Hybrid at index 12. Qualify the complete current population.
+PROFILE_COUNT = 13
 RESULT_MARKER = "WATER_DYNAMICS_GRAPHICAL_RESULT "
 ROW_MARKER = "WATER_DYNAMICS_GRAPHICAL_ROW "
 

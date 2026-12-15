@@ -40,7 +40,7 @@ def expand_cases(cases):
 
 
 def group_members(cases):
-    return {}  # Every scene starts independently and runs all eleven profiles.
+    return {}  # Every scene starts independently and runs the complete thirteen-profile population.
 
 
 def failed_dependencies(name, results):

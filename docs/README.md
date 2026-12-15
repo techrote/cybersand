@@ -10,6 +10,9 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+[Wave Hybrid Phase 4 preparation](operations/wave-hybrid-phase4-admission.md)
+owns the integrated source/runtime boundary and remaining admission operations.
+
 The [separate creative and owner-refinement producer](operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
 registers the experimental source join without the aircraft recovery. Fresh
 joined-source runtime publication and qualification remain outstanding.
