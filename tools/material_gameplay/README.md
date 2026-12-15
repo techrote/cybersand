@@ -11,8 +11,8 @@ The workflow has one Windows job. Its push trigger is restricted to
 research/material-interaction-gameplay-laboratory-001. A push runs it only when
 .github/material-gameplay-laboratory-windows-request.json changes. Routine scene,
 evidence and documentation commits do not trigger another execution. Its explicit
-manual trigger also accepts the exact codex/admit-creative and
-codex/admit-refinement integration branches in techrote/cybersand. The request is bound to
+manual trigger also accepts the exact codex/admit-creative,
+codex/admit-refinement, codex/admit-web and codex/admit-wave integration branches in techrote/cybersand. The request is bound to
 the actual event SHA, repository, workflow ref and run/attempt.
 
 The job materializes three existing Windows LFS objects, validates the pinned

@@ -207,10 +207,34 @@ def plan(split,before):
             "maximum_prepared_point_error":max_point_error,"point_velocity":"PASS","linear_and_angular_momentum_with_sink":"PASS"}
 
 
-def unchanged(before,after,allow_raw=False):
+def without_sleep(value):
+    if isinstance(value,dict):return {k:without_sleep(v) for k,v in value.items() if k!="sleeping"}
+    if isinstance(value,(list,tuple)):return [without_sleep(v) for v in value]
+    return value
+
+
+def actual_peer_wake(before,after,wake):
+    previous={r["physical"]["resource_id"]:r["physical"] for r in before["full_physical"]}
+    previous.update({r["resource_id"]:r["physical"] for r in before["raw_resources"] if "physical" in r})
+    current={r["physical"]["resource_id"]:r["physical"] for r in after["full_physical"]}
+    current.update({r["resource_id"]:r["physical"] for r in after["raw_resources"] if "physical" in r})
+    resources=wake.get("actual_resources",[])
+    require(wake.get("woken_count")==len(resources)==len(current)<=20 and
+            {r["resource_id"] for r in resources}==set(current),"Actual bounded peer wake population missing")
+    for resource in resources:
+        rid=resource["resource_id"];require(current[rid]["sleeping"] is False,"An acknowledged peer remains asleep")
+        if rid in previous:
+            require(resource["sleeping_before"]==previous[rid]["sleeping"] and
+                    without_sleep(previous[rid])==without_sleep(current[rid]),"Peer wake changed more than actual sleep state")
+        else:require(resource["sleeping_before"] is False,"A newly installed child was not awake before acknowledgement")
+
+
+def unchanged(before,after,allow_raw=False,wake=None):
     require(before["tick"]==after["tick"] and before["physics_step"]==after["physics_step"],"Simulation time crossed split boundary")
-    require([(r["id"],r["physical"]) for r in before["full_physical"]]==[(r["id"],r["physical"]) for r in after["full_physical"]] and
-            before["native_shards"]==after["native_shards"] and before["full_resources"]==after["full_resources"],"Unaffected full cohort changed")
+    if wake is not None:actual_peer_wake(before,after,wake)
+    canonical=without_sleep if wake is not None else lambda value:value
+    require(canonical([(r["id"],r["physical"]) for r in before["full_physical"]])==canonical([(r["id"],r["physical"]) for r in after["full_physical"]]) and
+            canonical(before["native_shards"])==canonical(after["native_shards"]) and before["full_resources"]==after["full_resources"],"Unaffected full cohort changed")
     require(before["inventory"]["coherent_atoms"]==after["inventory"]["coherent_atoms"] and
             before["inventory"]["world_material_counts"]==after["inventory"]["world_material_counts"],"Unrelated matter changed")
     if not allow_raw:require(before["raw_resources"]==after["raw_resources"],"Unrelated raw resources changed")
@@ -227,7 +251,7 @@ def barrier(row,corrupt=False):
 
 
 def transition(before,receipt,after):
-    snapshot(before);snapshot(after);unchanged(before,after,True)
+    snapshot(before);snapshot(after);unchanged(before,after,True,receipt["compact_split"].get("peer_wake",{}))
     require(receipt["accepted"] and receipt["compact_split"]["phase"]=="Complete" and not receipt["compact_split"]["pending"],"Split did not complete")
     split=receipt["compact_split"];prepared=copy.deepcopy(split);prepared["phase"]="Prepared";prepared["pending"]=True
     result=plan(prepared,before)
@@ -255,7 +279,8 @@ def transition(before,receipt,after):
     for slot,micro in enumerate(before["m5"]["microfragments"]):
         if slot!=source_slot and micro["active"]:
             current=after["m5"]["microfragments"][slot]
-            require(current["observation"]==micro["observation"] and current["inventory"]==micro["inventory"],"Existing compact owner changed")
+            expected=copy.deepcopy(micro["observation"]);expected["sleeping"]=False
+            require(current["observation"]==expected and current["inventory"]==micro["inventory"],"Existing compact owner changed beyond acknowledged wake")
     retired=split["source_retirement"]
     require(all(retired.get(key) is True for key in ("body_freed","slot_released","derived_shape_references_released","native_material_partition_committed")) and
             retired["natural_material_retirement"] is False and digest_value(retired["resource_id"])==source_rid and
@@ -288,7 +313,8 @@ def moving(record):
     for row in record["barriers"]:barrier(row)
     for index,stage in enumerate(record["stages"]):
         require(stage["receipt"]["accepted"],"Interrupted frontier refused")
-        after=stage["after"];snapshot(after);unchanged(initial,after,True)
+        after=stage["after"];snapshot(after);unchanged(initial,after,True,
+            stage["receipt"]["compact_split"].get("peer_wake",{}) if stage["phase"]=="Complete" else None)
         credited=index>=5;expected=initial["inventory"]["complete_material_counts"].copy();expected[43]-=int(credited)
         require(after["inventory"]["complete_material_counts"]==expected,"Prepared child copied material before credit")
         expected_raw=2 if index in (0,7) else 3
@@ -358,13 +384,13 @@ def cancellation(record):
 def refusal(record):
     snapshot(record["before"]);snapshot(record["after"]);unchanged(record["before"],record["after"])
     require(record["before"]["inventory"]==record["after"]["inventory"],"Precommit refusal changed custody")
-    expected=["protected_native_halo"] if record["protected_neighbour"] else ["stale_generation","stale_atom","nonsevering_end_cell","missing_full_cohort","missing_actual_helper"]
+    expected=["unverified_native_terrain"] if record["protected_neighbour"] else ["stale_generation","stale_atom","nonsevering_end_cell","missing_full_cohort","missing_actual_helper"]
     require([r["kind"] for r in record["refusals"]]==expected,"Precommit refusal population changed")
     for row in record["refusals"]:require(not row["receipt"]["accepted"],"Stale/unsupported precommit was admitted")
     if record["protected_neighbour"]:
-        require(record["refusals"][0]["receipt"]["reason"]=="DestinationUnavailable" and
+        require(record["refusals"][0]["receipt"]["reason"]=="required_terrain_actual_shape_policy" and
                 record["preparation"]["native_neighbour"]["accepted"] and
-                record["before"]["inventory"]["world_material_counts"][1]==2049,"Protected native halo witness missing")
+                record["before"]["inventory"]["world_material_counts"][1]==2049,"Missing actual native terrain witness was admitted")
     whole_retirement(record,record["after"])
     return {"case_id":record["case_id"],"refusals":expected,"physical_disposition":"PASS_BOUNDED_REFUSALS"}
 
@@ -506,6 +532,7 @@ def adverse(report):
         ("accepted_direct_native_step",lambda r:r["barriers"][0]["receipts"].update(direct_native_tick=True)),
         ("unfreed_original_rid",lambda r:r["stages"][-1]["receipt"]["compact_split"]["source_retirement"].update(body_freed=False)),
         ("unreleased_original_shapes",lambda r:r["stages"][-1]["receipt"]["compact_split"]["source_retirement"].update(derived_shape_references_released=False)),
+        ("missing_actual_peer_wake",lambda r:r["stages"][-1]["receipt"]["compact_split"]["peer_wake"].update(woken_count=0)),
         ("wrong_actual_child_mass",lambda r:r["first_final"]["raw_resources"][0]["physical"].update(mass=99)),
         ("wrong_actual_child_velocity",lambda r:r["first_final"]["raw_resources"][0]["physical"]["velocity"].__setitem__(0,99)),
         ("second_authored_sink",lambda r:r["first_final"]["accounting"]["authored_destroyed"].__setitem__(43,3)),
@@ -515,7 +542,7 @@ def adverse(report):
     for name,mutate in controls:control(name,0,moving,mutate)
     control("cancelled_actual_resource_missing",4,cancellation,lambda r:r["cancelled"]["derived_shape_retirement"]["resources"].clear())
     control("cancelled_generation_reaccepted",3,cancellation,lambda r:r["stale_after_cancel"].update(accepted=True))
-    control("protected_native_halo_accepted",2,refusal,lambda r:r["refusals"][0]["receipt"].update(accepted=True))
+    control("unverified_native_terrain_accepted",2,refusal,lambda r:r["refusals"][0]["receipt"].update(accepted=True))
     control("actual_fault_not_applied",7,disposal,lambda r:r["fault"].update(injected=99))
     control("corrupted_child_accepted",7,disposal,lambda r:r["refused"].update(accepted=True))
     control("held_child_resource_leaked",7,disposal,lambda r:r["disposal"]["resource_retirement"]["m5_micro_resource_retirement"]["resources"].pop())

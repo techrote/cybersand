@@ -1,0 +1,834 @@
+{
+  "schema": "cybersand.owner-playthrough-boats-evidence.v1",
+  "status": "Experimental / Draft / HOLD pending owner evaluation",
+  "foundation": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "final_specialist_source": "18b0751eb9bcf24b1be3fa672d2607489f79ecad",
+  "qualified_control_scope": "Explicit neutral_flotation authored scene, Original FreeMass Water, impact spray off, retained v1 hulls; Inlet and Platform only",
+  "default_wave_status": "Unresolved. The committed physical gate fails five criteria despite completed native/Rapier turns and conserved Water.",
+  "force_changes_promoted": false,
+  "runtime": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "foundation_native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "scopes": [
+    "Actual native World and Rapier execution; no scripted body poses after construction.",
+    "Current/Original Water is an explicit labelled usable control, not a silent replacement of existing Wave starts.",
+    "Graphical observations use local Mesa llvmpipe under host contention; no owner GPU performance claim.",
+    "Long Coast and Water performance are evaluated separately by the supervisor on matched isolated Linux/Windows runners.",
+    "Early observational source labels may name working-tree instrumentation. Decisive graphical controls are source38d666b40, negative gate03ab4aefc, final Lab UI18b0751eb.",
+    "Native force/wake prototypes are rejected development experiments; exact native hashes are retained in each raw result. No prototype runtime is packaged.",
+    "Amphibian observations demonstrate actual Water traversal and retained support; completion markers do not assert every profile meets the stricter boat neutral gate.",
+    "Interrupted runs are listed explicitly and are excluded from acceptance and this archive of complete route traces."
+  ],
+  "cases": [
+    {
+      "folder": "graphical-baseline-inlet",
+      "classification": "Existing Wave graphical observation; completion is not neutral acceptance",
+      "source_revision": "521cf16d94e16e49811fd4707556b96fcc642c36",
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "checks": 54,
+      "failures": [],
+      "neutral_evaluation": {},
+      "screenshots": 11,
+      "phases": [
+        {
+          "label": "neutral-0",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-1",
+          "native_steps": 179,
+          "physical_steps": 181
+        },
+        {
+          "label": "neutral-2",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-3",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "forward-0",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-1",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-2",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "coast-0",
+          "native_steps": 60,
+          "physical_steps": 63
+        },
+        {
+          "label": "coast-1",
+          "native_steps": 59,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-2",
+          "native_steps": 59,
+          "physical_steps": 60
+        }
+      ]
+    },
+    {
+      "folder": "neutral-criteria-graphical-inlet",
+      "classification": "Qualified explicit Original Water control; actual graphical neutral gate",
+      "source_revision": "38d666b40",
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "checks": 64,
+      "failures": [],
+      "neutral_evaluation": {
+        "checks": 9,
+        "clear_of_terrain": true,
+        "complete_fixed_steps": true,
+        "complete_intervals": 726,
+        "conserved_loading_and_water": true,
+        "failures": [],
+        "late_intervals": 240,
+        "late_peak_abs_vy": 1.08522272109985,
+        "late_pitch_span": 0.00161628425121307,
+        "late_y_span": 0.037200927734375,
+        "limits": {
+          "horizontal_drift": 10.0,
+          "late_peak_abs_vy": 4.0,
+          "late_pitch_span": 0.08,
+          "late_y_span": 1.5
+        },
+        "mean_native_lift_fraction": 0.825753466709804,
+        "neutral_horizontal_drift": 2.73286437988281,
+        "ok": true,
+        "partial_buoyant_support": true,
+        "passed": true,
+        "schema": "owner-neutral-flotation-criteria-v1",
+        "unassisted": true
+      },
+      "screenshots": 11,
+      "phases": [
+        {
+          "label": "neutral-0",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-1",
+          "native_steps": 180,
+          "physical_steps": 181
+        },
+        {
+          "label": "neutral-2",
+          "native_steps": 182,
+          "physical_steps": 183
+        },
+        {
+          "label": "neutral-3",
+          "native_steps": 180,
+          "physical_steps": 182
+        },
+        {
+          "label": "forward-0",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-1",
+          "native_steps": 29,
+          "physical_steps": 31
+        },
+        {
+          "label": "forward-2",
+          "native_steps": 29,
+          "physical_steps": 31
+        },
+        {
+          "label": "coast-0",
+          "native_steps": 59,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-1",
+          "native_steps": 59,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-2",
+          "native_steps": 59,
+          "physical_steps": 60
+        }
+      ]
+    },
+    {
+      "folder": "neutral-criteria-graphical-platform",
+      "classification": "Qualified explicit Original Water control; actual graphical neutral gate",
+      "source_revision": "38d666b40",
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "checks": 65,
+      "failures": [],
+      "neutral_evaluation": {
+        "checks": 9,
+        "clear_of_terrain": true,
+        "complete_fixed_steps": true,
+        "complete_intervals": 721,
+        "conserved_loading_and_water": true,
+        "failures": [],
+        "late_intervals": 240,
+        "late_peak_abs_vy": 2.03388071060181,
+        "late_pitch_span": 0.00735774636268616,
+        "late_y_span": 0.361419677734375,
+        "limits": {
+          "horizontal_drift": 10.0,
+          "late_peak_abs_vy": 4.0,
+          "late_pitch_span": 0.08,
+          "late_y_span": 1.5
+        },
+        "mean_native_lift_fraction": 0.892104505077622,
+        "neutral_horizontal_drift": 4.58308410644531,
+        "ok": true,
+        "partial_buoyant_support": true,
+        "passed": true,
+        "schema": "owner-neutral-flotation-criteria-v1",
+        "unassisted": true
+      },
+      "screenshots": 11,
+      "phases": [
+        {
+          "label": "neutral-0",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-1",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-2",
+          "native_steps": 179,
+          "physical_steps": 181
+        },
+        {
+          "label": "neutral-3",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "forward-0",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-1",
+          "native_steps": 29,
+          "physical_steps": 31
+        },
+        {
+          "label": "forward-2",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "coast-0",
+          "native_steps": 59,
+          "physical_steps": 61
+        },
+        {
+          "label": "coast-1",
+          "native_steps": 59,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-2",
+          "native_steps": 59,
+          "physical_steps": 60
+        }
+      ]
+    },
+    {
+      "folder": "neutral-criteria-negative-wave-inlet-committed",
+      "classification": "Expected failing physical gate on unchanged Wave; complete real route",
+      "source_revision": "03ab4aefc",
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "checks": 42,
+      "failures": [
+        "late flotation has partial native displacement and supporting lift near the surface without terrain contact",
+        "late neutral heave stays within 1.5 cells",
+        "late neutral vertical speed stays within 4 cells per physical second",
+        "late neutral pitch variation stays within 0.08 radians",
+        "neutral horizontal drift stays within 10 cells"
+      ],
+      "neutral_evaluation": {
+        "checks": 9,
+        "clear_of_terrain": false,
+        "complete_fixed_steps": true,
+        "complete_intervals": 720,
+        "conserved_loading_and_water": true,
+        "failures": [
+          "late flotation has partial native displacement and supporting lift near the surface without terrain contact",
+          "late neutral heave stays within 1.5 cells",
+          "late neutral vertical speed stays within 4 cells per physical second",
+          "late neutral pitch variation stays within 0.08 radians",
+          "neutral horizontal drift stays within 10 cells"
+        ],
+        "late_intervals": 240,
+        "late_peak_abs_vy": 17.2893409729004,
+        "late_pitch_span": 0.499817259609699,
+        "late_y_span": 9.46115112304688,
+        "limits": {
+          "horizontal_drift": 10.0,
+          "late_peak_abs_vy": 4.0,
+          "late_pitch_span": 0.08,
+          "late_y_span": 1.5
+        },
+        "mean_native_lift_fraction": 1.1703119233861,
+        "neutral_horizontal_drift": 42.0029830932617,
+        "ok": false,
+        "partial_buoyant_support": true,
+        "passed": false,
+        "schema": "owner-neutral-flotation-criteria-v1",
+        "unassisted": true
+      },
+      "screenshots": 0,
+      "phases": [
+        {
+          "label": "neutral-0",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-1",
+          "native_steps": 181,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-2",
+          "native_steps": 180,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-3",
+          "native_steps": 180,
+          "physical_steps": 180
+        },
+        {
+          "label": "forward-0",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-1",
+          "native_steps": 30,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-2",
+          "native_steps": 30,
+          "physical_steps": 30
+        },
+        {
+          "label": "coast-0",
+          "native_steps": 61,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-1",
+          "native_steps": 60,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-2",
+          "native_steps": 59,
+          "physical_steps": 60
+        }
+      ]
+    },
+    {
+      "folder": "completion-clocks-headless-inlet",
+      "classification": "Native completion clock and flow receipt-age validation",
+      "source_revision": "38d666b40-plus-completion-clocks",
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "checks": 42,
+      "failures": [],
+      "neutral_evaluation": {
+        "checks": 9,
+        "clear_of_terrain": true,
+        "complete_fixed_steps": true,
+        "complete_intervals": 720,
+        "conserved_loading_and_water": true,
+        "failures": [],
+        "late_intervals": 240,
+        "late_peak_abs_vy": 1.21201419830322,
+        "late_pitch_span": 0.00161628425121307,
+        "late_y_span": 0.037200927734375,
+        "limits": {
+          "horizontal_drift": 10.0,
+          "late_peak_abs_vy": 4.0,
+          "late_pitch_span": 0.08,
+          "late_y_span": 1.5
+        },
+        "mean_native_lift_fraction": 0.826104509142439,
+        "neutral_horizontal_drift": 2.73089599609375,
+        "ok": true,
+        "partial_buoyant_support": true,
+        "passed": true,
+        "schema": "owner-neutral-flotation-criteria-v1",
+        "unassisted": true
+      },
+      "screenshots": 0,
+      "phases": [
+        {
+          "label": "neutral-0",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-1",
+          "native_steps": 181,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-2",
+          "native_steps": 180,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-3",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "forward-0",
+          "native_steps": 31,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-1",
+          "native_steps": 30,
+          "physical_steps": 30
+        },
+        {
+          "label": "forward-2",
+          "native_steps": 29,
+          "physical_steps": 30
+        },
+        {
+          "label": "coast-0",
+          "native_steps": 61,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-1",
+          "native_steps": 59,
+          "physical_steps": 60
+        },
+        {
+          "label": "coast-2",
+          "native_steps": 60,
+          "physical_steps": 60
+        }
+      ]
+    },
+    {
+      "folder": "final-draft-lab-ui",
+      "classification": "Ordinary scene picker, Neutral Flotation preset and actual draft/measurement UI",
+      "source_revision": "18b0751eb9bcf24b1be3fa672d2607489f79ecad",
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "checks": 19,
+      "failures": [],
+      "neutral_evaluation": {},
+      "screenshots": 1,
+      "phases": [
+        {
+          "label": "neutral-readback",
+          "native_steps": 179,
+          "physical_steps": 180
+        },
+        {
+          "label": "neutral-preset",
+          "native_steps": 121,
+          "physical_steps": 120
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "amphibian-current-ordinary.json",
+      "bytes": 1232182,
+      "sha256": "5c5e0dcbfbee864356d050a28427c28d54f8b33adac3617f65f674e925d4784d"
+    },
+    {
+      "path": "amphibian-wave-boating-full.json",
+      "bytes": 1252675,
+      "sha256": "2b582da8aa392c44c4ee523e441c6967da403872921372180dbe8c9432b8ae50"
+    },
+    {
+      "path": "amphibian-wave-ordinary.json",
+      "bytes": 1252099,
+      "sha256": "22cc478d0bfe66eee0945377fa40e5cb96d3462597e0bdaa8d6b90aa0e1cbec7"
+    },
+    {
+      "path": "authored_start_draft_probe.gd",
+      "bytes": 429,
+      "sha256": "56697328af878bef322663e56ed303bff8a432c168434db0a1f43e91239a3ec1"
+    },
+    {
+      "path": "completion-clocks-headless-inlet/owner-boats-graphical.json",
+      "bytes": 23431185,
+      "sha256": "afc1056d4439c1e2c754821cb75b4b31b043ed656907dda943878b43422068d3"
+    },
+    {
+      "path": "current-spray-disabled.json",
+      "bytes": 3513699,
+      "sha256": "66739cc572fea316df3c46358b2cf7dba2c4dda1d7ff744169718f5088dda4f6"
+    },
+    {
+      "path": "current-spray-full.json",
+      "bytes": 3733651,
+      "sha256": "fb340ddac8e04b35a534dd5c0e8256e076c05f748d42879116c0d65e4a9f6899"
+    },
+    {
+      "path": "final-draft-lab-ui/flotation-measurements.png",
+      "bytes": 207054,
+      "sha256": "d668af3daaa8e4e0e6ec5e83db34d964f0885b2cfa85585ef76d6bd9f0e6d409"
+    },
+    {
+      "path": "final-draft-lab-ui/owner-boats-graphical.json",
+      "bytes": 4930515,
+      "sha256": "cee2b450753440f19fe8e7d38ce53ee1cdfbff896e8e4ddfb0968997469ccd40"
+    },
+    {
+      "path": "flotation-readback-draft.log",
+      "bytes": 14882,
+      "sha256": "2088c12154ba24f13caaf48de1ae801a7e1be068a066afbf73ed50f900b21a52"
+    },
+    {
+      "path": "gameplay-drag4.json",
+      "bytes": 3784043,
+      "sha256": "fa258adcedcffc7176275aece5388a282725834b80a8bb2159e38b644b7c71bb"
+    },
+    {
+      "path": "gameplay-gauge-mean.json",
+      "bytes": 1531163,
+      "sha256": "7904851dee98e02810289f784f5f80c28689f242015aca01a58be50a0efcaf13"
+    },
+    {
+      "path": "gameplay-radiation.json",
+      "bytes": 1620137,
+      "sha256": "cc660667747d94c829387d21cc447446d785ab11410a89b9fdcc997f9024f748"
+    },
+    {
+      "path": "gameplay-signed-normal-drag1.json",
+      "bytes": 1532182,
+      "sha256": "1c80450181aa7ef729214b0e2caa5034556df5a299ef9dddb5e55d048d4a2c32"
+    },
+    {
+      "path": "gameplay-signed-normal-drag4.json",
+      "bytes": 1531852,
+      "sha256": "e4ce00a4e1b209afd2b2213999bbbeda462be1ff0aa700954bced78c95d56cdd"
+    },
+    {
+      "path": "gameplay-spray-disabled.json",
+      "bytes": 3771664,
+      "sha256": "185cc03729818bd2525c82af43cb08fa1d7c7457859e738c405f01bd8d64e760"
+    },
+    {
+      "path": "gameplay-spray-full.json",
+      "bytes": 3785799,
+      "sha256": "fcbb9ab9f4acbadf2d36614bc2fcd2d84ad40a8d6b6c67ce89e22438d64e8f3f"
+    },
+    {
+      "path": "gameplay-spray-impact-only.json",
+      "bytes": 3782754,
+      "sha256": "ad78d78b233fa1b8fcbcf4bf7c1b9ab6b8b1f88df69a7a8e80b6d2fc5d70c0d7"
+    },
+    {
+      "path": "gauge-mean-prototype.patch",
+      "bytes": 1626,
+      "sha256": "58c94f45e134399d6e802b7af4f0c88c00f727950d5b484f2cd7f9abbb72cdd4"
+    },
+    {
+      "path": "graphical-baseline-inlet/00-authored-start.png",
+      "bytes": 252950,
+      "sha256": "dfb5b19f99f87bb5d08c786cc9a359c4e81559d89a982dc3b273053e38f7e7b9"
+    },
+    {
+      "path": "graphical-baseline-inlet/coast-060.png",
+      "bytes": 273004,
+      "sha256": "7c7dadb818aa9365b9989bf9a2bd80b561b2250635f1c5310a60abd088ad2b5c"
+    },
+    {
+      "path": "graphical-baseline-inlet/coast-120.png",
+      "bytes": 281201,
+      "sha256": "a4e017044c0db94ed8e44fea616f0e7232475f593e91d755aa152f2c154766df"
+    },
+    {
+      "path": "graphical-baseline-inlet/coast-180.png",
+      "bytes": 267168,
+      "sha256": "bb998070d181790ae23158d6c399f8f50b56e75cc27c90bee4351c80a3cf5eac"
+    },
+    {
+      "path": "graphical-baseline-inlet/forward-030.png",
+      "bytes": 280126,
+      "sha256": "fb5015a5219d98da847638e74aa8e2a6c4fe4b47d50630a5ff4c3aab98383fac"
+    },
+    {
+      "path": "graphical-baseline-inlet/forward-060.png",
+      "bytes": 277360,
+      "sha256": "9a87dab1a5e14d1ff1357bc5a83c286a85a961035288b65d853ae9b179182fad"
+    },
+    {
+      "path": "graphical-baseline-inlet/forward-090.png",
+      "bytes": 276816,
+      "sha256": "2a98c2554c14f0b9a1cfd2cdca1ffa3aae9976258dab88f4ecd564156e9dd562"
+    },
+    {
+      "path": "graphical-baseline-inlet/neutral-180.png",
+      "bytes": 277259,
+      "sha256": "f75f31486e34b52923faa7e13560838029fd8efd747ba8653d304af8e15b6de1"
+    },
+    {
+      "path": "graphical-baseline-inlet/neutral-360.png",
+      "bytes": 278836,
+      "sha256": "0c8114863c05828f3be2e1c34e63bc08eb5e5311fa6655d3ed9dff91aca23e7c"
+    },
+    {
+      "path": "graphical-baseline-inlet/neutral-540.png",
+      "bytes": 278428,
+      "sha256": "fd744a691d75f99687eeb9082243926d009a8729a0dea2d9e4b2a3d2a7fbe414"
+    },
+    {
+      "path": "graphical-baseline-inlet/neutral-720.png",
+      "bytes": 275832,
+      "sha256": "bd6f47534a5a53f32d76b5273d7fc73f566f5458e8c1b9c218eaccf6a5dd9e58"
+    },
+    {
+      "path": "graphical-baseline-inlet/owner-boats-graphical.json",
+      "bytes": 13294134,
+      "sha256": "7bc99e678daf19c9cf250b235833c3a70d5d11991cdcab08a2dd0c5a8689c810"
+    },
+    {
+      "path": "interrupted-runs.json",
+      "bytes": 577,
+      "sha256": "43b7ca11f0bbbaee28bc2ee636b83351ba65024c70baf3770c2e742c37de00a4"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/00-authored-start.png",
+      "bytes": 249702,
+      "sha256": "4d13756c9abcb2622590e98a9157eea9eaa24c511af6ea57937392bfd2474957"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/coast-060.png",
+      "bytes": 262935,
+      "sha256": "0a8161fd9df89a21d6ff73480387358d4342a63981ac9d89a12f8003fe4b11ec"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/coast-120.png",
+      "bytes": 261820,
+      "sha256": "1097e2d6c48c6c11a43bb7156d6f5bae4a2041074b682790993171e206cafdee"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/coast-180.png",
+      "bytes": 263177,
+      "sha256": "eb7a7139f426f52e06f410000e0d586c0739239ef58ef838e281825726e73089"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/forward-030.png",
+      "bytes": 264923,
+      "sha256": "37f1ae3961e8cd456a7472ec338960e8d4b545ea367dd21cb99238874a648715"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/forward-060.png",
+      "bytes": 263144,
+      "sha256": "faea42c0eb061cfefdb287098753420cc397af2c3609e80563b89a9d7b8d0fdc"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/forward-090.png",
+      "bytes": 262683,
+      "sha256": "13ae7fa14d7f03d59fe37668a4557fab70ecc86bc7ba2bd59bfde4e0aa50e061"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/neutral-180.png",
+      "bytes": 264571,
+      "sha256": "d9fd9c43c203136f904b21d8987b49bd03e0bfde370f8cbaeb154c98fc3c946c"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/neutral-360.png",
+      "bytes": 263628,
+      "sha256": "e1e73ceb22b1113ed87d23d833f8e85d6414262869d776b275848b3b51ef8efa"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/neutral-540.png",
+      "bytes": 264231,
+      "sha256": "7cb0a7ab626abac577059e554165b5f4a5f96f589a277d764be46c679c4d19e1"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/neutral-720.png",
+      "bytes": 263632,
+      "sha256": "64c80d5653006662e07601127a1ce16e002d0866a74fd3cf2bee5a758322b2bb"
+    },
+    {
+      "path": "neutral-criteria-graphical-inlet/owner-boats-graphical.json",
+      "bytes": 16351930,
+      "sha256": "7c17dd037ad755e89f47d666ef89706170d60e8d3312ae09c9b974e2e5438849"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/00-authored-start.png",
+      "bytes": 249725,
+      "sha256": "34d5bce39c23eec5e597d4a5cea8c9594baba719cade086c67ba4be52de3f113"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/coast-060.png",
+      "bytes": 264403,
+      "sha256": "6a54241ce655364aaf27174991a238ea425c57c467ad0fc10fa3395a73fa5492"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/coast-120.png",
+      "bytes": 264175,
+      "sha256": "bba8769ca141822691e54a102beaf860a172e5424777ca9e6e8b4a5ce4c308ef"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/coast-180.png",
+      "bytes": 264137,
+      "sha256": "b372f3398d500fbc16e4424c0ba2d56e7a2017739c6f1397addf129ff4b4e32a"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/forward-030.png",
+      "bytes": 263552,
+      "sha256": "8708c7ccce2f9a61a30d2433b5f737229cb26a4da69430a39a549fad5ee7e62c"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/forward-060.png",
+      "bytes": 264273,
+      "sha256": "ee39263ac67779e89f770699bdbd7e77c6946e0f7a5837d7adb430b57badab4c"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/forward-090.png",
+      "bytes": 264839,
+      "sha256": "3348b4ff1fad9b80f8f16e18461f013b6a3a4fcacc5c420b586ae830f527c578"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/neutral-180.png",
+      "bytes": 263254,
+      "sha256": "a4f3eed4c78b8f19c81452935384b4366a5a39ecf7b8efdfe721b5bdabf5eedb"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/neutral-360.png",
+      "bytes": 263980,
+      "sha256": "8a56c2021ce1b2fe010fd55d0143a23e144f9dd7f6ed7e7e342b3cf3ed58a384"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/neutral-540.png",
+      "bytes": 263602,
+      "sha256": "4c1d468ccc08b32453d685e5c4f0e096f5f0917776a2c950ee5c75e92e97e50e"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/neutral-720.png",
+      "bytes": 263678,
+      "sha256": "6e63229ea8ab421dc4b9158464d5b586e516e42fd317bca00380b38fc477e387"
+    },
+    {
+      "path": "neutral-criteria-graphical-platform/owner-boats-graphical.json",
+      "bytes": 20384143,
+      "sha256": "67b20ac5210750e9946222bd589f2cfec9f632095d059db9ef4f626272b67339"
+    },
+    {
+      "path": "neutral-criteria-negative-wave-inlet-committed/owner-boats-graphical.json",
+      "bytes": 24053193,
+      "sha256": "775a3680b8befbcfbec643aef94f1cf6463d04c48a0437891a36e9308ba5196e"
+    },
+    {
+      "path": "neutral-flotation-physical-comparison.png",
+      "bytes": 387132,
+      "sha256": "f7b53572d94194bda6fb9a6e62f3623992e35aaa3f92b569bc2f2af4c8cd5037"
+    },
+    {
+      "path": "neutral-flotation-physical-comparison.svg",
+      "bytes": 159373,
+      "sha256": "e2b3f043582443f5052ee69b896c10796820db0d390b00a308a9208c73b44d2b"
+    },
+    {
+      "path": "neutral-flotation-plot-metadata.json",
+      "bytes": 3295,
+      "sha256": "a0e8d635abae8ab41fe13e6a62d3737adc0d2d065a548e7f31abc7d481f12f4e"
+    },
+    {
+      "path": "rejected-radiation-prototype.patch",
+      "bytes": 7907,
+      "sha256": "7255aa55bd4338824a6ed860e9fb9da480eafb8473fe7f029a0c2ac6a5170380"
+    },
+    {
+      "path": "render_neutral_evidence.py",
+      "bytes": 3135,
+      "sha256": "77dac4c4101d0356b4aa4b5ca5344be366fdaaa08c0c05647445311c19ca6397"
+    },
+    {
+      "path": "source/docs/operations/pixelboats-owner-playthrough-refinement-001.md",
+      "bytes": 18268,
+      "sha256": "8fee04f0acb422bae80e99cf0c5fe127da0f1bb7b5a18a6bfa9d2e509f74b203"
+    },
+    {
+      "path": "source/godot/tests/observe_owner_playthrough_amphibian.gd",
+      "bytes": 6889,
+      "sha256": "29e430576471912013357068725da7a8f2483ca50c586da655e70b3506db1d01"
+    },
+    {
+      "path": "source/godot/tests/observe_owner_playthrough_boats_graphical.gd",
+      "bytes": 17242,
+      "sha256": "45726b927cacfdf905610cde3d3d6798ad888055d7b1c643f16174080b5f97d6"
+    },
+    {
+      "path": "source/godot/tests/observe_owner_playthrough_flotation.gd",
+      "bytes": 10206,
+      "sha256": "417894878131919b7e31748f67229fdbe2d1b9a1175f4ea950e3791938717255"
+    },
+    {
+      "path": "source/godot/tests/test_owner_playthrough_flotation_readback.gd",
+      "bytes": 5913,
+      "sha256": "15f97914eae759d2649325f466e66f705342bc5b3f88cec797468db8cb33852d"
+    },
+    {
+      "path": "source/godot/tests/test_owner_playthrough_flotation_ui.gd",
+      "bytes": 3489,
+      "sha256": "22989b8c5263b7a1ea7920200574dcf0125be99505f3c51d12e3d666c8f53fae"
+    },
+    {
+      "path": "start-draft-v1.json",
+      "bytes": 1507223,
+      "sha256": "c29e8e58e1fb7241c5229d34db04076195802bfcf849409bec3716241acbeb69"
+    },
+    {
+      "path": "start-draft-v2.json",
+      "bytes": 1535767,
+      "sha256": "d5df1172b00d14e86e7e8fb1cd864a0afa3964df92bc1d1bfade82b999ae3f05"
+    },
+    {
+      "path": "wake-disabled-v2.json",
+      "bytes": 1534437,
+      "sha256": "2f4d29444d3cb478d1282d22a3b29337a4f39865da1a6a7d6697090ccf19d258"
+    },
+    {
+      "path": "wake-isolation-diagnostic.patch",
+      "bytes": 977,
+      "sha256": "25b199455074a3a6e6901a149122d3279dec53043ee587a5a5745b4814eec91c"
+    },
+    {
+      "path": "wake-normal-v2.json",
+      "bytes": 1534461,
+      "sha256": "c14ba3d454cfd20f0f8c3a67aa28cbdee5297e844c4b0f2ad3304bc9cdece9bb"
+    }
+  ]
+}

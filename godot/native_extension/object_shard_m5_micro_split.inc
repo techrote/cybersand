@@ -48,8 +48,30 @@ if(operation.begins_with("micro_split_")) {
         for(std::int64_t i=0;i<compact_physical.size();++i) {
             const Dictionary value=compact_physical[i];if(int(value["slot"])==static_cast<int>(slot))source_physical=value;
         }
-        if(source_physical.is_empty()||!Array(source_physical["contact_resource_ids"]).is_empty())
-            return refuse("micro_split_actual_contact_free_source_required");
+        if(source_physical.is_empty())return refuse("micro_split_actual_source_required");
+        const Array contacts=source_physical["contact_resource_ids"];
+        // The selected backend reports at most32 contacts for these resources.
+        // A saturated report cannot certify that every partner was observed.
+        if(contacts.size()>=32)return refuse("micro_split_contact_report_capacity");
+        const auto& snapshot=c.snapshot(false);
+        std::vector<os::TerrainReceipt> required,installed;Array terrain_physical;
+        required.reserve(snapshot.terrain_chunks.size());
+        for(const auto& chunk:snapshot.terrain_chunks)required.push_back(chunk.identity);
+        if(const auto* reason=required_terrain_readback(server,s.space,terrain_nodes,
+                snapshot.terrain_chunks,required,installed,terrain_physical))return refuse(reason);
+        for(std::int64_t i=0;i<contacts.size();++i) {
+            bool authenticated_partner=false;
+            for(std::int64_t j=0;j<terrain_physical.size();++j) {
+                const Dictionary physical=terrain_physical[j];
+                authenticated_partner=authenticated_partner||physical["resource_id"]==contacts[i];
+            }
+            for(const Array cohort:{full_physical,compact_physical})for(std::int64_t j=0;j<cohort.size();++j) {
+                const Dictionary physical=cohort[j];
+                authenticated_partner=authenticated_partner||
+                    (physical["resource_id"]!=source_physical["resource_id"]&&physical["resource_id"]==contacts[i]);
+            }
+            if(!authenticated_partner)return refuse("micro_split_foreign_contact_partner");
+        }
         auto source_capture=micro.capture;
         if(!compose_shard_with_workbench_occupancy())return refuse("micro_split_completed_composition_refresh");
         if(s.debris&&!s.debris->before_managed_edit())return refuse("micro_split_native_motion_boundary");
@@ -64,9 +86,11 @@ if(operation.begins_with("micro_split_")) {
         }
         staged.phase=SP::Prepared;staged.transaction=c.microfragment_split_plan().transaction;
         staged.source_slot=static_cast<std::uint32_t>(slot);staged.source=micro.observation;
+        staged.source_transform=server->body_get_state(s.micro_resources[slot].resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
         staged.source_capture=std::move(source_capture);staged.helper_object=helper->get_instance_id();
         staged.full_resources=resources;staged.full_before=full_physical;staged.compact_before=compact_physical;
         staged.source_before=source_physical;staged.removed=c.microfragment_split_plan().removed;
+        staged.terrain_receipts=std::move(installed);staged.terrain_before=terrain_physical;
         r=std::move(staged);
         return finished(true,"");
     }
@@ -128,6 +152,7 @@ if(operation.begins_with("micro_split_")) {
         return source_resource.resource.is_valid()&&source_resource.resource.get_id()==r.source.resource.resource_id&&
             source_resource.transaction==r.source.transaction&&
             source_resource.destination_generation==r.source.resource.destination_generation&&
+            Transform2D(server->body_get_state(source_resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM))==r.source_transform&&
             micro_body(source_resource.resource,r.source_capture,s.space,!frozen,actual,evidence)&&
             same_pose(actual.observation,r.source,frozen);
     };
@@ -135,6 +160,7 @@ if(operation.begins_with("micro_split_")) {
         const auto& expected=r.children[child];const auto& resource=s.micro_resources[expected.reservation.micro_slot];
         if(!r.reserved[child]||!resource.resource.is_valid()||resource.transaction!=expected.reservation.transaction||
             resource.destination_generation!=expected.reservation.generation||
+            Transform2D(server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM))!=r.source_transform||
             !micro_body(resource.resource,expected.capture,s.space,installed,actual,evidence)||
             !same_pose(actual.observation,expected.proposed,!installed))return false;
         const auto observed=actual.observation;actual.reservation=expected.reservation;actual.observation=expected.proposed;
@@ -147,6 +173,11 @@ if(operation.begins_with("micro_split_")) {
     };
     Array full_current,compact_current;
     if(const auto* reason=micro_split_other_cohort(c,s,identity,full_current,compact_current))return refuse(reason);
+    std::vector<os::TerrainReceipt> installed_terrain;Array actual_terrain;
+    const auto& current_snapshot=c.snapshot(false);
+    if(const auto* reason=required_terrain_readback(server,s.space,terrain_nodes,current_snapshot.terrain_chunks,
+            r.terrain_receipts,installed_terrain,actual_terrain))return refuse(reason);
+    if(actual_terrain!=r.terrain_before)return refuse("micro_split_actual_terrain_changed");
     if(operation=="micro_split_reserved") {
         if(r.phase!=SP::Prepared)return refuse("micro_split_reservation_order");
         std::uint64_t child{};
@@ -170,6 +201,7 @@ if(operation.begins_with("micro_split_")) {
         for(const auto& existing:s.micro_resources)if(existing.resource==rid)return refuse("micro_split_duplicate_resource");
         os::MicrofragmentInstallation actual;Dictionary evidence;
         if(!micro_body(rid,expected.capture,s.space,false,actual,evidence)||
+            Transform2D(server->body_get_state(rid,PhysicsServer2D::BODY_STATE_TRANSFORM))!=r.source_transform||
             !same_pose(actual.observation,expected.proposed,true))return refuse("micro_split_reserved_actual_readback");
         resource={};resource.resource=rid;resource.transaction=expected.reservation.transaction;
         resource.destination_generation=expected.reservation.generation;resource.installation=evidence;

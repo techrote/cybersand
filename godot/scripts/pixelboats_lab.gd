@@ -16,13 +16,18 @@ const PRESETS := [
 	{"id":"progressive_flooding","label":"Progressive Flooding","help":"Set 0.5 ballast, open one valve then both. Select Flooding Test Vessel for sinking; only real external Water enters."},
 	{"id":"flooding_recovery","label":"Flooding Recovery","help":"Select Flooding Test Vessel for sinking. Set 0.5 ballast, flood actual compartments, close valves and bilge Water back to the world."},
 	{"id":"compound_excitation","label":"Compound Excitation","help":"Reset equipment. Combine normal thrust, weight changes, Brace, tether, payload and flooding."},
+	{"id":"neutral_flotation","label":"Neutral Flotation","help":"Restore world start first. Observe 1200 physical ticks with neutral weight, no added ballast, no motor or assistance. Keep the chosen Water law visible when comparing boats and Amphibian."},
 ]
 const CSV_FIELDS := ["physics_tick","native_tick","elapsed_seconds","x","y","vx","vy","angular_velocity","attitude","mass","inertia","effective_weight","buoyancy_force_estimate","anchor_load","drogue_load","water_quantity","water_mass","render_fps","simulation_ms"]
 const MARINE_CSV_FIELDS := ["vessel_model","water_solver","hydro_model","depth","attached_mass","solid_ballast","solid_trim",
 	"immersion","wet_area","froude_number","planing_force_estimate","drag_force_estimate","entry_force_estimate","restoring_torque_estimate",
 	"water_a","water_b","tank_actual_fill","tank_target_fill","tank_trim","breach_a","breach_b","water_ingress_total","water_discharge_total",
 	"tow_load","tow_length","winch_work","brake_work","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale",
-	"external_water_quantity","owned_water_quantity","combined_water_quantity"]
+	"external_water_quantity","owned_water_quantity","combined_water_quantity",
+	"coupled_delta","gravity_multiplier","assembly_com_x","assembly_com_y","displaced_mass","full_displacement_mass",
+	"assembly_buoyancy_force_x","assembly_buoyancy_force_y","assembly_resistance_force_x","assembly_resistance_force_y",
+	"full_buoyancy_reserve","required_submerged_fraction","water_relative_vx","water_relative_vy",
+	"hull_mean_draft","hull_length","hull_depth"]
 
 var _running := false
 var _preset := ""
@@ -91,6 +96,9 @@ func start(id: String, physics_tick: int) -> bool:
 	_status = "Running: reset before each preset for comparable initial conditions."
 	_parameters(0,{"valve_mask":0,"bilge":false,"trim":0.0})
 	match id:
+		"neutral_flotation":
+			_end = 1200
+			_parameters(0,{"ballast":0.0,"base_gravity_multiplier":1.0})
 		"static_equilibrium":
 			_end = 900
 			_parameters(0,{"ballast":0.75})
@@ -231,6 +239,21 @@ func observe(telemetry: Dictionary, context: Dictionary) -> void:
 	if velocity is Vector2 and velocity.is_finite():
 		row.vx = velocity.x
 		row.vy = velocity.y
+	_finite_number(row,"coupled_delta",context.get("physics_delta"))
+	_finite_number(row,"gravity_multiplier",telemetry.get("gravity_multiplier"))
+	var assembly_com: Variant = telemetry.get("assembly_center_of_mass")
+	if assembly_com is Vector2 and assembly_com.is_finite():
+		row.assembly_com_x = assembly_com.x
+		row.assembly_com_y = assembly_com.y
+	var flotation: Dictionary = telemetry.get("flotation",{})
+	if bool(flotation.get("available",false)):
+		for key: String in ["displaced_mass","full_displacement_mass","full_buoyancy_reserve","required_submerged_fraction","hull_mean_draft","hull_length","hull_depth"]:
+			_finite_number(row,key,flotation.get(key))
+		for item: Array in [["buoyancy_force","assembly_buoyancy_force_x","assembly_buoyancy_force_y"],["resistance_force","assembly_resistance_force_x","assembly_resistance_force_y"],["hull_water_relative_velocity","water_relative_vx","water_relative_vy"]]:
+			var vector: Variant = flotation.get(item[0])
+			if vector is Vector2 and vector.is_finite():
+				row[str(item[1])] = vector.x
+				row[str(item[2])] = vector.y
 	var flooding: Dictionary = telemetry.get("flooding",{})
 	_finite_number(row,"water_quantity",flooding.get("quantity"))
 	for key: String in ["tank_actual_fill","tank_trim","breach_a","breach_b"]:

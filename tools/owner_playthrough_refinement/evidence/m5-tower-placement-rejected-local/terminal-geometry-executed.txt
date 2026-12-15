@@ -1,0 +1,19 @@
+#include "cybersand/object_shard_native_contact.hpp"
+#include <array>
+#include <cstdio>
+int main(){namespace n=cybersand::object_shard::native_contact;namespace c=cybersand::object_shard::contact;
+c::Pose before{183.46131896972656,161.8345489501953,0.4449206292629242};
+c::Pose after{183.49273681640625,162.434814453125,0.44741836190223694};
+c::Pose full{178.70697021484375,170.37733459472656,0.5535985827445984};
+std::array<cybersand::object_shard::Rect,1> shapes{{{1,1,7,7}}};std::uint32_t budget=1048576;auto hit=n::sweep(before,after,{4.5,4.5},shapes,{183.5,171.5},budget);std::printf("Exact compact contact valid%d fraction%.17g normal%.17g,%.17g\n",hit.valid,hit.fraction,hit.normal.x,hit.normal.y);
+{auto gap=n::separation(c::frame(full),shapes[0],{183.5,171.5}).gap;std::printf("carrier183,171 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{182.5,171.5}).gap;std::printf("carrier182,171 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{181.5,171.5}).gap;std::printf("carrier181,171 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{180.5,171.5}).gap;std::printf("carrier180,171 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{179.5,171.5}).gap;std::printf("carrier179,171 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{178.5,171.5}).gap;std::printf("carrier178,171 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{183.5,172.5}).gap;std::printf("carrier183,172 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{183.5,173.5}).gap;std::printf("carrier183,173 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{183.5,174.5}).gap;std::printf("carrier183,174 full_body2_gap %.17g\n",gap);}
+{auto gap=n::separation(c::frame(full),shapes[0],{183.5,175.5}).gap;std::printf("carrier183,175 full_body2_gap %.17g\n",gap);}
+}

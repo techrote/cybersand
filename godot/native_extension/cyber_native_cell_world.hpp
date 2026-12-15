@@ -93,6 +93,7 @@ public:
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
     // Worker-only native edits and exact payload inspections in this SAME World.
+    [[nodiscard]] Dictionary object_shard_remove_supports(const Dictionary& request);
     [[nodiscard]] Dictionary object_shard_edit_cell(Vector2i cell, std::int64_t material,
         std::int64_t state_a, std::int64_t state_b, std::int64_t temperature);
     [[nodiscard]] Dictionary object_shard_inspect_cell(Vector2i cell) const;

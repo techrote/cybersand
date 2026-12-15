@@ -174,6 +174,7 @@ func poll() -> void:
 	last_report = {"status":"saved","path":save_path,"bytes":encoded.size(),"native_tick":capsule.get("completed_tick",-1),
 		"physical_tick":packet.physical_tick,"actors":bodies.size(),"elapsed_usec":Time.get_ticks_usec()-started_usec}
 	owner._status = "Voyage saved. The world remains paused; Play continues from this boundary."
+	preload("res://scripts/export_path_actions.gd").show_for(owner.wb._status,save_path)
 	print("PIXELBOATS_VOYAGE_SAVED ",JSON.stringify(last_report))
 
 func _capture_bodies(capsule: Dictionary) -> Dictionary:

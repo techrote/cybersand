@@ -1,0 +1,68 @@
+{
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "files": {
+    "after.json.gz": {
+      "bytes": 31531,
+      "sha256": "481b597e3c2e4406d6fe0e22bfeaf4c7a9e8bd2c6e1798c77e5446710c57bf4d",
+      "uncompressed_sha256": "ee1503a9921a572d4aba72673a30df1c06ad29e0d9220a11041f19effd4ba81e"
+    },
+    "after.png": {
+      "bytes": 204097,
+      "sha256": "58890334b755e07c7b2a5f8ebb3142dab2e1e40a52aa2bb908da23b9140c516f"
+    },
+    "before.json.gz": {
+      "bytes": 30921,
+      "sha256": "f74d32b4fc6d83727c0770b4d808b326380957555c0e27555f8ae3f3bef8c89c",
+      "uncompressed_sha256": "8a8d12906b1c770a3daf1aa485b5b30f58b9692d01a775f557197444f07fe479"
+    },
+    "before.png": {
+      "bytes": 203514,
+      "sha256": "37c24b76c3502afe01e0fd718832b325e7005b940d509a12a7925b14f825bf2d"
+    }
+  },
+  "gameplay_status": "Tower remains unresolved; both actual stops are retained.",
+  "observations": {
+    "after": {
+      "completed_without_hold": false,
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "refusal_detail": "the debris contact chain has no qualified destination [contact_chain_destination_unavailable]",
+      "runtime_sha256": "e8e6ee3e0ac979f69114c0a5409e6c2ba61afcfb539564f3900e39e419e1a935",
+      "screenshot": {
+        "partial_failure_view": true,
+        "path": "/tmp/cybersand-owner-refinement-001/m5/tower-quantized-accepted-view/tower-after.png",
+        "physics_step": 335,
+        "rendered_native_tick": 84,
+        "rendered_physics_step": 332,
+        "saved": true,
+        "tick": 84,
+        "zoom": 1
+      },
+      "script_sha256": "22bcb20ae6368b1c8a2b92cc0cd45ada6ec29fc35e18cf97e5e3be50edbc7bee",
+      "source_id": "4626d42c6-plus-HOLD-presentation"
+    },
+    "before": {
+      "completed_without_hold": false,
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "refusal_detail": "native debris already intersects owned geometry [claim_already_penetrated]",
+      "runtime_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "screenshot": {
+        "partial_failure_view": true,
+        "path": "/tmp/cybersand-owner-refinement-001/m5/tower-baseline-accepted-view/tower-after.png",
+        "physics_step": 329,
+        "rendered_native_tick": 83,
+        "rendered_physics_step": 328,
+        "saved": true,
+        "tick": 83,
+        "zoom": 1
+      },
+      "script_sha256": "22bcb20ae6368b1c8a2b92cc0cd45ada6ec29fc35e18cf97e5e3be50edbc7bee",
+      "source_id": "521cf16d94e16e49811fd4707556b96fcc642c36-plus-common-replay-diagnostics"
+    }
+  },
+  "schema": "cybersand.owner-playthrough.m5-terminal-presentation.local-evidence.v1",
+  "scope": "Actual graphical last accepted snapshots, with failed physical/native boundary explicitly distinguished. Foundation mechanics before, bounded prefix+energy corrections after. Common replay and reporting instrumentation only on baseline.",
+  "source_files_sha256": {
+    "godot/scripts/object_shard_mechanical_workshop.gd": "6c4e0e6ef4109ddc3afdc97a7355a4ab9d62d6f2a3117f736e950d52d30d4130",
+    "godot/tests/test_owner_playthrough_m5.gd": "22bcb20ae6368b1c8a2b92cc0cd45ada6ec29fc35e18cf97e5e3be50edbc7bee"
+  }
+}

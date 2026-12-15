@@ -2,22 +2,25 @@ extends Node
 
 signal navigation_failed(reason: String)
 
+const LAUNCHER_SCENE := "res://feature_launcher.tscn"
+const DESTRUCTION_SCENE := "res://object_shard_m5_destruction.tscn"
 var _launcher_change_pending := false
 var last_error := ""
+var _browser_return: Button
 
 func _input(event: InputEvent) -> void:
 	handle_navigation_input(event, get_viewport())
 
 
 func handle_navigation_input(event: InputEvent, viewport: Viewport) -> void:
-	if OS.has_feature("web") or bool(ProjectSettings.get_setting("cybersand/web_demo", false)): return
+	if bool(ProjectSettings.get_setting("cybersand/web_demo", false)): return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
 		viewport.set_input_as_handled()
 		return_to_launcher()
 
 
 func return_to_launcher() -> void:
-	if OS.has_feature("web") or bool(ProjectSettings.get_setting("cybersand/web_demo", false)): return
+	if bool(ProjectSettings.get_setting("cybersand/web_demo", false)): return
 	if _launcher_change_pending: return
 	var tree: SceneTree = get_tree()
 	var scene: Node = tree.current_scene
@@ -37,12 +40,13 @@ func return_to_launcher() -> void:
 	_leave_scene(tree, scene)
 
 
-func complete_workbench_exit(workbench: Control) -> void:
+func complete_workbench_exit(workbench: Control, destination: String = "") -> void:
 	if not is_instance_valid(workbench) or not is_instance_valid(workbench.host): return
-	_complete_workbench_exit.call_deferred(workbench.get_instance_id(), workbench.host.get_instance_id())
+	if destination not in ["", "destruction_workshop"]: return
+	_complete_workbench_exit.call_deferred(workbench.get_instance_id(), workbench.host.get_instance_id(), destination)
 
 
-func _complete_workbench_exit(workbench_id: int, host_id: int) -> void:
+func _complete_workbench_exit(workbench_id: int, host_id: int, destination: String = "") -> void:
 	# Confirmation is bound to one live scene and one authored request serial.
 	# Recheck after the deferred boundary, then consume the one-shot permission.
 	if _launcher_change_pending: return
@@ -52,10 +56,10 @@ func _complete_workbench_exit(workbench_id: int, host_id: int) -> void:
 	if not is_instance_valid(workbench) or workbench.get_instance_id() != workbench_id: return
 	var layout: Variant = workbench.get("workspace_layout")
 	if not is_instance_valid(layout) or not layout.consume_exit_permission(scene): return
-	_leave_scene(get_tree(), scene, true)
+	_leave_scene(get_tree(), scene, true, DESTRUCTION_SCENE if destination == "destruction_workshop" else LAUNCHER_SCENE)
 
 
-func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false) -> void:
+func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false, destination: String = LAUNCHER_SCENE) -> void:
 	if _launcher_change_pending: return
 	# A failed-session reload may have removed old Main but not yet entered
 	# its replacement. Navigation must cancel that pending recovery as well.
@@ -76,16 +80,16 @@ func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false) 
 		if already_deferred:
 			# The confirmed Workbench check and retirement share one Main turn.
 			# Do not leave a second deferred gap for a new edit to enter.
-			_change_to_launcher(scene_id)
+			_change_to_launcher(scene_id, destination)
 		else:
-			_change_to_launcher.call_deferred(scene_id)
+			_change_to_launcher.call_deferred(scene_id, destination)
 
 
 func _request_launcher_scene() -> Error:
 	return get_tree().change_scene_to_file("res://feature_launcher.tscn")
 
 
-func _change_to_launcher(expected_scene_id: int) -> void:
+func _change_to_launcher(expected_scene_id: int, destination: String = LAUNCHER_SCENE) -> void:
 	var tree: SceneTree = get_tree()
 	var scene: Node = tree.current_scene
 	if expected_scene_id != 0 and (scene == null or scene.get_instance_id() != expected_scene_id):
@@ -106,13 +110,35 @@ func _change_to_launcher(expected_scene_id: int) -> void:
 	var had_feature: bool = tree.has_meta("cybersand_feature")
 	var previous_feature: Variant = tree.get_meta("cybersand_feature") if had_feature else null
 	if had_feature: tree.remove_meta("cybersand_feature")
-	var error: Error = _request_launcher_scene()
+	var error: Error = _request_launcher_scene() if destination == LAUNCHER_SCENE else tree.change_scene_to_file(destination)
 	_launcher_change_pending = false
 	if error == OK: return
 	if had_feature: tree.set_meta("cybersand_feature",previous_feature)
 	if is_instance_valid(scene) and scene.has_method("workbench_navigation_refused"):
 		scene.workbench_navigation_refused()
-	last_error = "Could not return to the launcher (%s). The current session remains open; use Menu or F2 to retry." % error_string(error)
+	last_error = "Could not open %s (%s). The current session remains open; use Menu or F2 to retry." % ["the launcher" if destination == LAUNCHER_SCENE else "Destruction Workshop", error_string(error)]
 	if mechanical_retired:
 		last_error += " Structures has retired; Restore start before continuing simulation."
 	navigation_failed.emit(last_error)
+
+
+func _ready() -> void:
+	if not OS.has_feature("web") or bool(ProjectSettings.get_setting("cybersand/web_demo", false)): return
+	var overlay := CanvasLayer.new()
+	overlay.layer = 80
+	add_child(overlay)
+	_browser_return = Button.new()
+	_browser_return.text = "Launcher [F2]"
+	_browser_return.tooltip_text = "Close this session and return to the feature launcher. Save your authored start first."
+	_browser_return.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_browser_return.offset_left = -156
+	_browser_return.offset_top = -42
+	_browser_return.offset_right = -12
+	_browser_return.offset_bottom = -10
+	_browser_return.pressed.connect(return_to_launcher)
+	overlay.add_child(_browser_return)
+
+func _process(_delta: float) -> void:
+	if _browser_return == null: return
+	var scene := get_tree().current_scene
+	_browser_return.visible = scene != null and scene.scene_file_path != "res://feature_launcher.tscn"

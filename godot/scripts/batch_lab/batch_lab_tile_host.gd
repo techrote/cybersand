@@ -193,6 +193,9 @@ func _begin_drawing() -> void:
 	phase_ms = Time.get_ticks_msec()
 
 func poll() -> void:
+	if simulation_worker != null and simulation_worker.is_synchronous_owner():
+		# This isolated authoring job counts exact native turns, not gameplay FPS.
+		simulation_worker.advance_synchronous()
 	if phase in ["idle","finished"] or simulation_worker == null: return
 	var update: RefCounted = simulation_worker.take_latest_snapshot(snapshot_serial)
 	if update != null:

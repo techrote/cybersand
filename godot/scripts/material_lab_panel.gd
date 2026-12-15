@@ -28,6 +28,8 @@ var policy_context: String = "Showing built-in settings; no running game has bee
 var _revision: int = 0
 var _job_revision: int = 0
 var _job_op: String = ""
+var _job_written_path := ""
+var _job_written_directory := false
 var _job_reaction_slot: int = -1
 var _reaction_input_revision: int = 0
 var _job_reaction_input_revision: int = -1
@@ -110,6 +112,9 @@ func _button(parent: Node, text: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.pressed.connect(action)
+	if OS.has_feature("web") and text in ["Validate", "Validate candidate", "Build + check definition", "Build + check reaction", "Run edited reaction", "Export built definition…", "Cancel build", "Import preset…", "Save material preset…", "Save World recipe…", "Import World recipe…"]:
+		button.disabled = true
+		button.tooltip_text = preload("res://scripts/web_execution_policy.gd").source_authoring_refusal()
 	parent.add_child(button)
 	return button
 
@@ -162,6 +167,8 @@ func _build() -> void:
 		_pause_experiment()
 		close_requested.emit())
 	_label(self,"Inspect built-in definitions, compare an isolated edit, or deliberately audition admitted changes in your current Workbench scene.",true)
+	if OS.has_feature("web"):
+		_label(self,preload("res://scripts/web_execution_policy.gd").source_authoring_refusal(),true)
 	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_summary)
 	var split := HSplitContainer.new()
@@ -252,6 +259,9 @@ func _build_candidate(page: VBoxContainer) -> void:
 	var tools := CheckButton.new()
 	tools.text = "Choose build tools…"
 	tools.tooltip_text = "Source-definition authoring requires a full repository checkout and Python 3. Building definitions also requires a C++20 compiler. Choose executable paths available on this computer."
+	if OS.has_feature("web"):
+		tools.disabled = true
+		tools.tooltip_text = preload("res://scripts/web_execution_policy.gd").source_authoring_refusal()
 	page.add_child(tools)
 	page.move_child(tools,page.get_child_count()-2)
 	environment.hide()
@@ -398,6 +408,9 @@ func _build_experiment(page: VBoxContainer) -> void:
 	_label(row,"Simulation threads")
 	_workers.add_item("1",1)
 	_workers.add_item("4",4)
+	if OS.has_feature("web") and not OS.has_feature("threads"):
+		_workers.set_item_disabled(_workers.get_item_index(4),true)
+		_workers.tooltip_text = "Compatibility runtime supports one native worker. Four-worker experiments require the threaded browser profile."
 	row.add_child(_workers)
 	_label(row,"Water movement model")
 	for family: String in Experiment.WATER_FAMILIES:
@@ -696,6 +709,8 @@ func _start_job(request: Dictionary) -> void:
 		return
 	_job_revision = _revision
 	_job_op = str(request.op)
+	_job_written_directory = request.has("output_dir")
+	_job_written_path = str(request.get("output_dir","")) if _job_written_directory else (str(request.get("path","")) if _job_op in ["export","export_world_case"] else "")
 	_job_world_revision = world_panel.revision
 	_job_reaction_slot = _reaction_picker.get_selected_id() if request.has("diagnostic") and _reaction_picker.selected >= 0 else -1
 	_job_reaction_input_revision = _reaction_input_revision
@@ -899,6 +914,9 @@ func _backend_completed(result: Dictionary) -> void:
 		_reaction_report.text += "\n\nCHANGES ACROSS PRODUCTION + CANDIDATE PAIRS\n" + JSON.stringify(result.receipt.get("observed",{}).get("comparison",{}),"\t")
 		if _job_reaction_input_revision != _reaction_input_revision: _retire_reaction_diagnostic()
 	_status.text = "%s completed. %s" % [_job_op,candidate_state]
+	if not _job_written_path.is_empty():
+		var exists := DirAccess.dir_exists_absolute(_job_written_path) if _job_written_directory else FileAccess.file_exists(_job_written_path)
+		if exists: preload("res://scripts/export_path_actions.gd").show_for(_status,_job_written_path,_job_written_directory)
 	_refresh_candidate(_job_reaction_slot if result.has("receipt") else -1)
 	if world_result:
 		_tabs.current_tab = 4
@@ -1176,6 +1194,21 @@ func _process(_delta: float) -> void:
 		if not _running or experiment.completed_tick() % 4 == 0: _refresh_experiment()
 
 func _open_file(action: String, saving: bool) -> void:
+	if OS.has_feature("web"):
+		if action == "export_test":
+			var data := experiment.case_json()
+			if data.is_empty():
+				_status.text = "Prepare a valid native test before downloading."
+				return
+			var platform: Node = preload("res://scripts/web_platform.gd").ensure(get_tree())
+			var error: Error = platform.download_bytes((data+"\n").to_utf8_buffer(),"material-test.json","application/json")
+			_status.text = "Native test download requested." if error == OK else "Could not download native test: " + error_string(error)
+		elif action == "import_test":
+			var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json",1024*1024,_browser_test_selected,func(reason: String) -> void: _status.text = reason)
+			if error != OK: _status.text = "Could not open the browser file picker: " + error_string(error)
+		else:
+			_status.text = preload("res://scripts/web_execution_policy.gd").source_authoring_refusal()
+		return
 	_commit_candidate_fields()
 	world_panel.commit_fields()
 	if action in ["export_preset","compile_bundle","world_bundle","export_world_case"] and candidate.is_empty():
@@ -1226,7 +1259,8 @@ func _file_selected(path: String) -> void:
 			if not saved.ok:
 				_status.text = "Test case save: " + str(saved.error)
 				return
-			_status.text = "Saved reproducible test case: " + path
+			_status.text = "Reproducible test case saved."
+			preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 
 func _commit_candidate_fields() -> void:
 	# Button activation can precede the SpinBox focus-exit callback. Commit
@@ -1241,3 +1275,13 @@ func _commit_spinbox(field: SpinBox) -> void:
 		field.apply()
 		field.set_meta("lab_pending_text",false)
 		field.get_line_edit().release_focus()
+
+func _browser_test_selected(_filename: String, bytes: PackedByteArray) -> void:
+	_running = false
+	if not experiment.start_case_json(bytes.get_string_from_utf8()):
+		_status.text = "Test case rejected: " + experiment.last_error
+		return
+	_status.text = "Browser test case loaded with its native policy and source-bound configuration."
+	_sync_experiment_controls()
+	_tabs.current_tab = 3
+	_refresh_experiment()

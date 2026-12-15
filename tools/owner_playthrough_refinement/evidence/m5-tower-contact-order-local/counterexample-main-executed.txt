@@ -1,0 +1,4 @@
+#define main original_full_coordinator_main
+#include "/workspace/scratch/2a7f4a05103d/m5/native/tests/test_object_shard_coordinator.cpp"
+#undef main
+int main(){m5_contact_claim_order_follows_the_physical_sweep();std::printf("Focused contact order: %llu checks, %llu failures\n",(unsigned long long)checks,(unsigned long long)failures);return failures?1:0;}

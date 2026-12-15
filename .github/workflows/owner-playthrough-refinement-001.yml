@@ -1,0 +1,374 @@
+name: CyberSand owner playthrough corrective evaluator
+
+on:
+  push:
+    branches: [renaissance/owner-playthrough-refinement-001]
+    paths:
+      - .github/workflows/owner-playthrough-refinement-001.yml
+      - .github/owner-playthrough-refinement-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: owner-refinement-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  TARGET_SOURCE: ${{ github.sha }}
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+jobs:
+  runtime:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
+    name: Pinned ${{ matrix.platform }} corrective runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        platform: [linux, windows]
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify provider, request, and preserved custody boundaries
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/owner_playthrough_refinement -p 'test_*.py' -v
+          python3 -m unittest discover -s tools/development_baseline010 -p 'test_custody.py' -v
+          python3 -c "import sys; sys.path.insert(0,'tools/development_baseline010'); import common; print(common.request()); print(common.context())"
+      - name: Prepare pinned compiler and dependency source
+        run: bash tools/swarm45/prepare_build.sh ${{ matrix.platform }}
+      - name: Build pinned Godot C++ dependency
+        run: |
+          set -euo pipefail
+          mkdir -p build/owner-build-evidence
+          bash tools/build_pinned_godot_cpp.sh ${{ matrix.platform }} > build/owner-build-evidence/godot-cpp.log 2>&1
+          echo "PUBPRES_GODOT_CPP_BUILD_LOG=$GITHUB_WORKSPACE/build/owner-build-evidence/godot-cpp.log" >> "$GITHUB_ENV"
+      - name: Build source-bound native and CLI payloads
+        env:
+          CYBERSAND_NATIVE_BUILD_JOBS: '2'
+        run: >-
+          python3 tools/development_baseline010/build_runtime.py
+          --platform ${{ matrix.platform }} --output build/owner-runtime
+          --evidence build/owner-build-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: owner-runtime-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-runtime/
+          if-no-files-found: error
+          compression-level: 3
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: owner-build-evidence-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-build-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  observations-linux:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
+    name: Isolated Linux ${{ matrix.population }} observations
+    needs: runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        population: [water-timing, boats-timing]
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: owner-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-runtime
+      - name: Authenticate original engine and retained backend
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          includes="$(python tools/development_baseline010/package.py required-lfs --platform linux)"
+          git lfs pull --include="$includes" --exclude=''
+          curl -fL --retry 3 --max-time 300 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/owner-engine.json
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Stage identical application and runtime on an isolated observation host
+        run: python tools/development_baseline010/package.py stage --runtime build/owner-runtime --output build/owner-source
+      - name: Observe matched ordinary workloads in forward and reverse worker order
+        run: >-
+          xvfb-run -a -s '-screen 0 1920x1080x24'
+          python tools/owner_playthrough_refinement/qualify.py
+          --godot "$GODOT_BIN" --package build/owner-source --runtime build/owner-runtime
+          --population ${{ matrix.population }} --output build/owner-observations
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: owner-Linux-${{ matrix.population }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/owner-engine.json
+            build/owner-observations/
+          if-no-files-found: warn
+          retention-days: 90
+
+  observations-windows:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
+    name: Isolated Windows ${{ matrix.population }} observations
+    needs: runtime
+    runs-on: windows-2022
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        population: [water-timing, boats-timing]
+    steps:
+      - name: Preserve exact source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: owner-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-runtime
+      - name: Authenticate original Windows engine and retained backend
+        shell: pwsh
+        run: |
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Committed payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained backend materialization failed' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/owner-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+      - name: Stage identical application and runtime on an isolated observation host
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/owner-runtime --output build/owner-source
+          if ($LASTEXITCODE -ne 0) { throw 'Observation source/runtime join failed' }
+      - name: Observe matched ordinary workloads in forward and reverse worker order
+        shell: pwsh
+        run: |
+          python tools/owner_playthrough_refinement/qualify.py --godot "$env:GODOT_BIN" --package build/owner-source --runtime build/owner-runtime --population ${{ matrix.population }} --output build/owner-observations
+          if ($LASTEXITCODE -ne 0) { throw 'Observation population incomplete; retained failed evidence is authoritative' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: owner-Windows-${{ matrix.population }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/owner-engine.json
+            build/owner-observations/
+          if-no-files-found: warn
+          retention-days: 90
+  linux:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
+    needs: runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: owner-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-runtime
+      - name: Authenticate original engine and retained backend
+        id: dependencies
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          includes="$(python tools/development_baseline010/package.py required-lfs --platform linux)"
+          git lfs pull --include="$includes" --exclude=''
+          curl -fL --retry 3 --max-time 300 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/owner-engine.json
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Execute original native and CLI controls
+        id: native
+        run: python tools/development_baseline010/qualify_runtime.py --runtime build/owner-runtime --output build/owner-native-controls
+      - name: Stage exact application and current runtime
+        id: stage
+        if: always() && steps.dependencies.outcome == 'success'
+        run: python tools/development_baseline010/package.py stage --runtime build/owner-runtime --output build/owner-source
+      - name: Execute targeted original regressions and actual graphical corrective routes
+        if: always() && steps.stage.outcome == 'success'
+        run: >-
+          xvfb-run -a -s '-screen 0 1920x1080x24'
+          python tools/owner_playthrough_refinement/qualify.py
+          --godot "$GODOT_BIN" --package build/owner-source --runtime build/owner-runtime
+          --output build/owner-application-controls
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: owner-Linux-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/owner-engine.json
+            build/owner-native-controls/
+            build/owner-application-controls/
+          if-no-files-found: warn
+          retention-days: 90
+
+  windows:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      (((github.ref == 'refs/heads/renaissance/owner-playthrough-refinement-001' ||
+         github.ref == 'refs/heads/codex/admit-refinement') &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/admit-wave')))
+    needs: runtime
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - name: Preserve exact source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: owner-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-runtime
+      - name: Authenticate engine, backend, licenses and redistribution dependencies
+        id: dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl#sha256=ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned image reader dependency failed' }
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Committed payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Required retained payload materialization failed' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/owner-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/owner-dependencies"
+          if ($LASTEXITCODE -ne 0) { throw 'Retained license/dependency preparation failed' }
+      - name: Execute original native and CLI controls on actual Windows
+        id: native
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_runtime.py --runtime build/owner-runtime --output build/owner-native-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Original native controls failed' }
+      - name: Construct and independently extract the corrective portable evaluator
+        id: package
+        if: always() && steps.dependencies.outcome == 'success'
+        shell: pwsh
+        run: |
+          $Gui = Join-Path (Split-Path -Parent $env:GODOT_BIN) 'Godot_v4.7-stable_win64.exe'
+          python tools/development_baseline010/package.py build --runtime build/owner-runtime --engine $Gui --engine-notices "$env:RUNNER_TEMP/owner-dependencies/notices" --vc-runtime "$env:RUNNER_TEMP/owner-dependencies/vc" --output build/owner-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Source-matched portable construction failed' }
+      - name: Execute extracted ordinary batch launchers under Windows PowerShell 5.1
+        id: launcher
+        if: always() && steps.package.outcome == 'success'
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_windows.py --construction build/owner-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted launcher qualification failed' }
+      - name: Execute graphical corrective routes and targeted original regressions on extracted bytes
+        id: application
+        if: always() && steps.package.outcome == 'success'
+        shell: pwsh
+        run: |
+          $Package = Resolve-Path 'build/owner-delivery/Independent Windows extraction'
+          python tools/owner_playthrough_refinement/qualify.py --godot (Join-Path $Package 'Godot_v4.7-stable_win64_console.exe') --package $Package --runtime build/owner-runtime --output build/owner-application-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Corrective application qualification failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: owner-Windows-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/owner-engine.json
+            build/owner-native-controls/
+            build/owner-application-controls/
+            build/owner-delivery/receipts/
+            build/owner-delivery/launcher-qualification/
+            build/owner-delivery/Independent Windows extraction/logs/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Publish independently qualified experimental evaluator
+        if: success() && steps.native.outcome == 'success' && steps.launcher.outcome == 'success' && steps.application.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CyberSand-Owner-Refinement-Windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-delivery/product/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90

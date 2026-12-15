@@ -189,7 +189,7 @@ func _build_window() -> void:
 	wb._button(row,"Apply sea conditions",apply_wave_fields)
 	wb._button(row,"Restore named sea",func() -> void: change_sea(str(Config.SEAS[sea.selected].id)))
 	_caption(body,"A bounded strip at the far shore pushes existing Water. Negative current opposes the boat's forward direction. Strength and current are cell-model controls, not ocean metres. Changes preserve phase and live Water; acknowledgements appear below.")
-	_caption(body,"Physical impact spray is enabled for boating starts: overlapping Water launches as native parcels and re-enters the same material ledger. Water Lab → Transport & spray exposes its bounded controls.")
+	_caption(body,"Neutral flotation uses original Water with impact spray off. Other boating starts enable physical impact spray: overlapping Water launches as native parcels and re-enters the same material ledger. Water Lab → Transport & spray exposes its bounded controls.")
 	_caption(body,"Hull and propulsion · prepared physical tuning",17)
 	row = wb._row(body)
 	wb._picker(row,hydro_model,["Original wet-surface forces","Maritime hull and planing forces"])
@@ -258,6 +258,9 @@ func _restart_selected_solver() -> void:
 
 func open() -> void:
 	if wb == null: return
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		wb.refuse("Boating requires a source-built Rapier browser runtime. Use Water Lab for native Water configuration in this evaluator.")
+		return
 	wb._cancel()
 	if not is_instance_valid(window): _build_window()
 	_sync_fields()
@@ -414,7 +417,7 @@ func installed() -> void:
 	if not _spray_owned and _spray_restore.is_empty():
 		_spray_restore = wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
 	_spray_owned = true
-	_spray_target = {"enabled":true,"launch_scale":1.4,"threshold":0.25,"budget":96,
+	_spray_target = {"enabled":_installed_scene!="neutral_flotation","launch_scale":1.4,"threshold":0.25,"budget":96,
 		"upward_bias":0.65,"reaction_gain":0.0,"jet_enabled":false} if fresh_boating else wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
 	wb.water_spray._requested.merge(_spray_target,true)
 	_spray_queued = false
@@ -675,6 +678,11 @@ func _select_environment(index: int) -> void:
 	if str(Config.SCENES[index].id) == "long_coast":
 		for canvas_index: int in Canvas.PRESETS.size():
 			if str(Canvas.PRESETS[canvas_index].id) == Canvas.PRINCIPAL: canvas.select(canvas_index)
+	elif str(Config.SCENES[index].id) == "neutral_flotation":
+		for canvas_index: int in Canvas.PRESETS.size():
+			if str(Canvas.PRESETS[canvas_index].id) == "compact": canvas.select(canvas_index)
+		for solver_index: int in Config.SOLVERS.size():
+			if str(Config.SOLVERS[solver_index].id) == "current": solver.select(solver_index)
 	_update_canvas_description()
 
 func _update_canvas_description() -> void:
@@ -698,6 +706,9 @@ func _update_operation_description() -> void:
 		operation_description.text += "\n"+MaritimeWorlds.guidance(str(scene.id),extent)
 
 func open_lab() -> void:
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		if wb != null: wb.refuse("The boating laboratory requires a source-built Rapier browser runtime. Native Water controls remain available in Water Lab.")
+		return
 	close()
 	laboratory.open()
 

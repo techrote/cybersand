@@ -47,14 +47,14 @@ static func _engineering_entry(id: String) -> Dictionary:
 				"equipment":{"kind":"blade","blade_width":4.0,"blade_height":18.0,"max_torque":32000.0,"tool_radius":6,"tool_limit":24},
 				"tint":Color(0.86,0.53,0.19),"description":"Heavy low-speed grading blade and earthmoving chassis"},true)
 		"front_loader":
-			result = entry("excavator","raycast_virtual")
+			result = entry("excavator","raycast_virtual",false)
 			result.merge({"chassis_size":Vector2(52,14),"chassis_mass":10.5,"spring_stiffness":210.0,
 				"spring_damping":29.0,"drive_torque":4200.0,"target_speed":21.0,"drive_slew":22.0,
 				"equipment":{"kind":"excavator","outriggers":false,"boom_length":14.0,"stick_length":10.0,
 					"bucket_width":12.0,"bucket_height":8.0,"max_torque":32000.0,"tool_radius":5,"tool_limit":24},
 				"tint":Color(0.95,0.70,0.35),"description":"Short-reach high-throughput loading bucket; no stabiliser feet"},true)
 		"precision_excavator":
-			result = entry("excavator","raycast_virtual")
+			result = entry("excavator","raycast_virtual",false)
 			result.merge({"chassis_size":Vector2(36,10),"chassis_mass":5.5,"wheel_radius":4.5,
 				"suspension_rest":6.0,"suspension_travel":9.0,"spring_stiffness":115.0,"spring_damping":18.0,
 				"drive_torque":2000.0,"target_speed":16.0,"drive_slew":18.0,
@@ -73,7 +73,7 @@ static func _engineering_entry(id: String) -> Dictionary:
 	result["name"] = id.replace("_"," ").to_upper()
 	return result
 
-static func entry(id: String, architecture: String = "sampled") -> Dictionary:
+static func entry(id: String, architecture: String = "sampled", owner_refinement: bool = true) -> Dictionary:
 	if id in ENGINEERING_IDS:
 		return _engineering_entry(id) if architecture == "raycast_virtual" else {}
 	if id not in IDS or architecture not in ARCHITECTURES:
@@ -164,6 +164,17 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 		result["fidelity"]="selected virtual traction"
 		if id in ["mammoth","atlas","proteus"]:
 			result["initial_ballast_mass"]=2.0 if id=="proteus" else 4.0
+		if owner_refinement and id == "excavator":
+			# Real support geometry and finite rear stock keep the loaded arm
+			# inside its bearing span. The hydraulic ratio trades half target
+			# speed for twice stall torque at the SAME rated positive power.
+			# Track motor ratings, native bucket capacity and derived machines
+			# retain their independent definitions.
+			result.merge({"support_span_ratio":1.0,"projected_wheel_radius":true,
+				"rigid_footprint_normals":true,"spring_damping":40.0,
+				"initial_ballast_mass":2.0,"initial_ballast_offset_x":-16.8},true)
+			result.equipment.merge({"carrier_dry_mass":9.0,"max_torque":48000.0,
+				"actuator_speed":0.6,"max_actuator_power":345600.0},true)
 	return result
 
 static func validate(value: Variant) -> String:
@@ -185,6 +196,10 @@ static func validate(value: Variant) -> String:
 		return "section count outside 1..2"
 	if str(definition.track_architecture) == "raycast_virtual" and int(definition.wheel_count) * int(definition.get("section_count", 1)) > 6:
 		return "raycast_virtual admits at most six contact stations across the assembly"
+	if definition.has("projected_wheel_radius") and not definition.projected_wheel_radius is bool:
+		return "projected wheel radius selection must be boolean"
+	if definition.has("rigid_footprint_normals") and not definition.rigid_footprint_normals is bool:
+		return "rigid footprint normal selection must be boolean"
 	if definition.has("footprint_normals") and not definition.footprint_normals is bool:
 		return "footprint normal selection must be boolean"
 	for key: String in BOUNDS:
@@ -203,7 +218,8 @@ static func validate(value: Variant) -> String:
 		if float(stock) > 0.0 and float(stock) <= 0.001:
 			return "positive initial ballast stock must exceed the release threshold"
 	var optional_bounds: Dictionary={"drive_response":Vector2(1,24),"brake_response":Vector2(1,30),
-		"drive_slew":Vector2(0,float(definition.target_speed)*8),"suspension_actuator_speed":Vector2(0,24)}
+		"drive_slew":Vector2(0,float(definition.target_speed)*8),"suspension_actuator_speed":Vector2(0,24),
+		"support_span_ratio":Vector2(0.6,1.0)}
 	for key: String in optional_bounds:
 		if not definition.has(key): continue
 		var number: Variant=definition[key]

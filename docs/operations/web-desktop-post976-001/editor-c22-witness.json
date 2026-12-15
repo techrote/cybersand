@@ -1,0 +1,188 @@
+{
+  "schema": "cybersand-local-editor-witness-v1",
+  "identity": {
+    "schema": "cybersand-editor-input-equivalence-v1",
+    "script_source_commit": "c22d2c31e537a052bf5f1ca6e84f456d06332518",
+    "script_source_tree": "50a002287eafa7e172979706aedd99330c34560b",
+    "native_producer_commit": "8348b17e96b527ea0e69ad2e79a33d39b8c95454",
+    "native_producer_tree": "5b83e977a32106ce3b4f1249ab60e389704b3d2d",
+    "native_input_count": 231,
+    "native_inputs_equal": true,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "native_binary_sha256": "8c7b85a2a40d70d4b3177bc7c44ddc91332c03070d952d2d539816f9778ede92",
+    "native_binary_matches": true,
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "godot_pin_matches": true,
+    "scope": "Unpublished source-input-equal editor witness. Original native producer remains8348; current application scripts are independently identified. This is not a new browser export or desktop publication."
+  },
+  "cases": [
+    {
+      "case": "test_web_synchronous_pacing",
+      "exit_code": 0,
+      "elapsed_seconds": 2.776,
+      "log_sha256": "6a7719898dd8feb20cf62587e9e648b77027f921c38cf8b5d5e6bf487a9dca8d",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_SYNCHRONOUS_PACING {\"checks\":184,\"failures\":[],\"scope\":\"real native target-rate admission and exact state; browser timing qualified separately\"}"
+      ]
+    },
+    {
+      "case": "test_web_authored_file_transport",
+      "exit_code": 0,
+      "elapsed_seconds": 2.828,
+      "log_sha256": "16732614110a7fab4dcf528553da7b0f45d33ebb7012ae2ec4f36141eea9a7dd",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_AUTHORED_TRANSPORT: 24 checks, 0 failures"
+      ]
+    },
+    {
+      "case": "test_art_conversation_preparation",
+      "exit_code": 0,
+      "elapsed_seconds": 2.276,
+      "log_sha256": "d8649b0e0f85dfedc654f454db0219734ab57535099e1e30abb9f584b3414988",
+      "errors": [],
+      "terminal_lines": [
+        "ART_CONVERSATION_PREPARATION_CHECK queued provider refuses ready-value access before delete flush true",
+        "ART_CONVERSATION_PREPARATION_CHECK queued provider refuses ready commit before delete flush true",
+        "ART_CONVERSATION_PREPARATION_CHECK queued provider publishes no edited archive or live projections true",
+        "ART_CONVERSATION_PREPARATION_CHECK queued ready provider leaves no unreaped value work true",
+        "ART_CONVERSATION_PREPARATION_CHECK reentrant journal refusal leaves no unstarted worker in the stopping slot true",
+        "ART_CONVERSATION_PREPARATION_RESULT {\"actual_http_exchanges\":0,\"checks\":66,\"failures\":[],\"model_calls\":0,\"observations\":[{\"admission_usec\":1427,\"characters\":1048686}],\"ordinary_completions\":0,\"scope\":\"Actual finite worker values and native atomic audit owner; host guard fixtures, no native World mutation.\",\"source_revision\":\"c22d2c31e537a052bf5f1ca6e84f456d06332518\"}"
+      ]
+    },
+    {
+      "case": "test_web_art_conversation_preparation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.569,
+      "log_sha256": "1d83a6f754acf3263a46d94840b3466e712b9343ef1f7ea548b6baeadadb0ee5",
+      "errors": [],
+      "terminal_lines": [
+        "ART_CONVERSATION_PREPARATION_CHECK queued provider refuses ready-value access before delete flush true",
+        "ART_CONVERSATION_PREPARATION_CHECK queued provider refuses ready commit before delete flush true",
+        "ART_CONVERSATION_PREPARATION_CHECK queued provider publishes no edited archive or live projections true",
+        "ART_CONVERSATION_PREPARATION_CHECK queued ready provider leaves no unreaped value work true",
+        "ART_CONVERSATION_PREPARATION_CHECK reentrant journal refusal leaves no unstarted worker in the stopping slot true",
+        "ART_CONVERSATION_PREPARATION_RESULT {\"actual_http_exchanges\":0,\"checks\":66,\"failures\":[],\"model_calls\":0,\"observations\":[{\"admission_usec\":72498,\"characters\":1048686}],\"ordinary_completions\":0,\"scope\":\"Actual finite worker values and native atomic audit owner; host guard fixtures, no native World mutation.\",\"source_revision\":\"c22d2c31e537a052bf5f1ca6e84f456d06332518\"}"
+      ]
+    },
+    {
+      "case": "test_web_observation_clock",
+      "exit_code": 0,
+      "elapsed_seconds": 0.215,
+      "log_sha256": "d0330b1573b03f8652375ce1a203f69f93c90b8a9aac2b417fcfff9bb649a334",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "Web observation clock: 21 checks, 0 failures"
+      ]
+    },
+    {
+      "case": "test_web_observer_coordinates",
+      "exit_code": 0,
+      "elapsed_seconds": 2.522,
+      "log_sha256": "50793b83f374d7a40e1a16a9bf848868ffd79ff5dc2ecfa0db7ef758101bb488",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "{\"checks\":18,\"failures\":[],\"lab_hits\":2,\"root_hits\":2,\"schema\":\"cybersand-web-observer-coordinates-v1\",\"scrolled_hits\":1}"
+      ]
+    },
+    {
+      "case": "test_web_option_navigation",
+      "exit_code": 0,
+      "elapsed_seconds": 2.523,
+      "log_sha256": "7ed827e1c37dbdc7fe251b3bb580bbde9d23336d88bad9e4473a06ff02ccaad4",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_OPTION_NAVIGATION_RESULT {\"checks\":30,\"failures\":[],\"observations\":[{\"key\":\"Up\",\"presses\":1,\"previous\":0,\"selected\":130,\"selected_id\":131,\"target\":130},{\"key\":\"Down\",\"presses\":1,\"previous\":130,\"selected\":0,\"selected_id\":1,\"target\":0},{\"key\":\"Down\",\"presses\":66,\"previous\":0,\"selected\":65,\"selected_id\":66,\"target\":65},{\"key\":\"Up\",\"presses\":2,\"previous\":65,\"selected\":129,\"selected_id\":130,\"target\":129},{\"key\":\"Down\",\"presses\":2,\"previous\":129,\"selected\":1,\"selected_id\":2,\"target\":1}],\"root_final_transform\":\"[X: (0.666667, 0.0), Y: (0.0, 0.666667), O: (0.0, 40.0)]\",\"scope\":\"Actual OptionButton and embedded PopupMenu with ordinary engine input; no browser timing claim\"}"
+      ]
+    },
+    {
+      "case": "test_web_capture_identity",
+      "exit_code": 0,
+      "elapsed_seconds": 0.265,
+      "log_sha256": "152c2230dd66923fe82968769105c042122b6255ee169ce8f399cacce69aa47a",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_CAPTURE_IDENTITY {\"checks\":27,\"failures\":[],\"scope\":\"Provenance declarations and original pose JSONL header; no browser execution or benchmark measurement\"}"
+      ]
+    },
+    {
+      "case": "test_web_persistent_storage",
+      "exit_code": 0,
+      "elapsed_seconds": 0.32,
+      "log_sha256": "84d5f885c3440e1c60d1b921233facd63344c0333e6d92972b996f4a4d9fa71b",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_PERSISTENT_STORAGE_STAGING {\"checks\":89,\"failures\":0}"
+      ]
+    },
+    {
+      "case": "test_web_performance_profile",
+      "exit_code": 0,
+      "elapsed_seconds": 0.316,
+      "log_sha256": "2e73f402b9597b5cb22d370ce67941e21895928335197bcc5f7e38b16ce75dbd",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "Web performance profile: 6 checks, 0 failures"
+      ]
+    },
+    {
+      "case": "test_web_synchronous_owner",
+      "exit_code": 0,
+      "elapsed_seconds": 2.423,
+      "log_sha256": "c98f31922242938f9cafb2833ef98225db2ae21b1e0c25be9853c57069c1239d",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_SYNCHRONOUS_OWNER: 67 assertions; 0 failures",
+        "WEB_SYNCHRONOUS_OWNER {\"checks\":67,\"failures\":[],\"scope\":\"real native synchronous owner; browser execution separately required\"}"
+      ]
+    },
+    {
+      "case": "test_web_profile_archive",
+      "exit_code": 0,
+      "elapsed_seconds": 6.388,
+      "log_sha256": "4401612a205093eb4eb32f1cec2883d91c0666156411f862396a8e8a2120ccfe",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_PROFILE_ARCHIVE {\"bytes\":19593826,\"checks\":61,\"failures\":0,\"scope\":\"Real native evolution, original envelope/transport refusal, independent copy and all-area native restore; browser file/IndexedDB paths qualified separately\",\"sha256\":\"0a69d751675081643334d57e05bcf34034b6c0e54b0982479337a8278bc24dc7\"}"
+      ]
+    },
+    {
+      "case": "test_web_residency_probe",
+      "exit_code": 0,
+      "elapsed_seconds": 2.974,
+      "log_sha256": "f51b3bafa63c238853a5b04ca816c5bf52ec6d657ce016a8deaff981b61bce30",
+      "errors": [],
+      "terminal_lines": [
+        "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+        "",
+        "WEB_RESIDENCY_PROBE {\"checks\":[{\"name\":\"Bounded native worker request resolves\",\"passed\":true},{\"name\":\"Native 512 continuation reference constructs\",\"passed\":true},{\"name\":\"Independent native continuation captures\",\"passed\":true},{\"name\":\"Independent reference actually ticks\",\"passed\":true},{\"name\":\"Independent native continuation captures\",\"passed\":true},{\"name\":\"Independent reference actually ticks\",\"passed\":true},{\"name\":\"Independent native continuation captures\",\"passed\":true},{\"name\":\"Private synchronous owner starts\",\"passed\":true},{\"name\":\"Private current Workbench installs\",\"passed\":true},{\"name\":\"Active A captures through ordinary owner API\",\"passed\":true},{\"name\":\"Active A binds real native resident handle\",\"passed\":true},{\"name\":\"Active native worker capacity matches requested profile\",\"passed\":true},{\"name\":\"Initial native lease releases\",\"passed\":true},{\"name\":\"Active A actually advances\",\"passed\":true},{\"name\":\"Cold B preparation admits\",\"passed\":true},{\"name\":\"B private preparation completes: \",\"passed\":true},{\"name\":\"Inactive B captures without replacing A\",\"passed\":true},{\"name\":\"Prepared native continuation exactly matches uninterrupted reference\",\"passed\":true},{\"name\":\"Active A advances while B prepares\",\"passed\":true},{\"name\":\"C preparation admits with two resident native Worlds\",\"passed\":true},{\"name\":\"Actual private C preparation starts before cancellation\",\"passed\":true},{\"name\":\"Cancellation binds exact outstanding private token\",\"passed\":true},{\"name\":\"Cancelled C joins and retires without adoption\",\"passed\":true},{\"name\":\"Cancellation retains exactly A/B and original active A\",\"passed\":true},{\"name\":\"Successor C preparation reuses retired resources\",\"passed\":true},{\"name\":\"Successor C completes with two retained native Worlds\",\"passed\":true},{\"name\":\"Three native resident owners retain original active authority\",\"passed\":true},{\"name\":\"Process worker setting remains untouched\",\"passed\":true}],\"failures\":[],\"main_frames\":88,\"ok\":true,\"owner_before_retirement\":{\"mode\":\"synchronous\",\"native_workers\":6,\"running\":true,\"synchronous_next_tick_usec\":-1,\"synchronous_rate_holds\":0,\"synchronous_target_hz\":60,\"synchronous_turn_last_ms\":1.834,\"synchronous_turn_max_ms\":41.708,\"synchronous_turn_scope\":\"Complete owner turn including commands, native tick if admitted, and publication; a paused/held turn need not tick. Excludes Main Rapier and renderer.\",\"synchronous_turn_total_ms\":249.323,\"synchronous_turns\":88,\"thread_started\":false},\"phases\":[{\"completed_tick\":2,\"continuation_sha256\":\"e7bd562d912749aae94e3e0806573b9958030f8f8409f2fc0f52197e4ed02641\",\"native_workers\":6,\"phase\":\"B-ready\",\"pool\":{}},{\"phase\":\"C-cancelled\",\"pool\":{}},{\"native_counters\":{\"admissions\":1,\"captures\":1,\"hot_activations\":0,\"imports\":2,\"native_restorations\":2,\"private_ticks\":0,\"releases\":0,\"source_constructions\":3},\"native_workers\":6,\"phase\":\"C-ready-three-HOT\",\"pool\":{},\"private_preparations_started\":3,\"resident_count\":3}],\"pool_after_retirement\":{},\"pool_at_start\":{},\"pool_before_retirement\":{},\"schema\":\"cybersand-web-residency-probe-v1\",\"scope\":\"private native three-area RAMCACHE lifecycle; no persistent storage or gameplay timing claim\",\"terminal\":true,\"threaded\":true,\"web\":false,\"worker_resolution\":{\"auto_workers\":4,\"logical_threads\":9,\"ok\":true,\"requested_workers\":6,\"resolution_source\":\"explicit-request-clamped-to-host\",\"resolved_workers\":6,\"threaded_runtime\":true}}"
+      ]
+    }
+  ],
+  "status": "passed",
+  "omitted_resources": "examples/worldgen (not loaded by these adapter cases; current project import succeeded without errors)",
+  "scope": "Actual pinned Godot4.7 plus input-equal source-built native extension on current scripts. No browser execution or interactive performance qualification."
+}

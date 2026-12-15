@@ -102,6 +102,7 @@ struct ProtectedMotionResponse {
     std::uint32_t compact_slot{UINT32_MAX};
     MicrofragmentObservation compact_before{},compact_after{};
     std::uint32_t solver_constraints{},solver_additions{};
+    std::uint32_t quantization_candidates{},quantization_fallbacks{};
     double solver_residual{},solver_residual_bound{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
@@ -463,6 +464,12 @@ public:
     [[nodiscard]] BatchEditResult act_on_world_batch(std::uint64_t session,
         std::uint64_t sequence, std::uint64_t material_revision,
         std::span<const WorldEditTarget> targets, ShardAction action, EditSelection selection = {});
+    // Explicit monotone withdrawal of witnessed World-owned inert supports.
+    // Ordinary authoring retains its projected custody fence. This route may
+    // erase a resting contact's raster fringe, never visible/foreign inventory.
+    [[nodiscard]] BatchEditResult remove_world_supports(std::uint64_t session,
+        std::uint64_t sequence, std::uint64_t material_revision,
+        std::span<const WorldEditTarget> targets);
     [[nodiscard]] NativeEditFrontier native_edit_frontier() const noexcept;
     [[nodiscard]] Outcome commit_native_edit_with_micro(const NativeEditFrontier& frontier,
         std::span<const NativeEditTarget> targets, std::span<const PoseSample> full_poses,
@@ -526,7 +533,7 @@ public:
     [[nodiscard]] Outcome commit_microfragment_split(std::uint64_t transaction,
         std::span<const MicrofragmentInstallation> children);
     [[nodiscard]] Outcome acknowledge_microfragment_split(std::uint64_t transaction,
-        const MicrofragmentResource& retired_source) noexcept;
+        const MicrofragmentResource& retired_source,bool surviving_peers_awake = false) noexcept;
     [[nodiscard]] const MicrofragmentSplitPlan& microfragment_split_plan() const noexcept { return micro_split_.plan; }
     [[nodiscard]] bool microfragment_split_pending() const noexcept {
         const auto stage=micro_split_.plan.stage;
@@ -588,6 +595,15 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_;
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
+    [[nodiscard]] BatchEditResult act_on_world_batch_impl(std::uint64_t session,
+        std::uint64_t sequence, std::uint64_t material_revision,
+        std::span<const WorldEditTarget> targets, ShardAction action,
+        EditSelection selection, bool support_withdrawal);
+    struct ProtectedContactSweep {
+        std::uint32_t claim_index{},owner_index{UINT32_MAX},shape_index{UINT32_MAX};
+        double fraction{1},fraction_lower{1},normal_x{},normal_y{};
+    };
+    std::vector<ProtectedContactSweep> protected_contact_sweeps_;
     std::vector<ProtectedMotionClaim> protected_motion_claims_;
     std::vector<std::uint64_t> protected_motion_serial_scratch_;
     std::vector<ProtectedMotionRelocation> protected_motion_relocations_;
@@ -815,7 +831,9 @@ private:
         std::uint32_t compact_slot{UINT32_MAX};
         MicrofragmentObservation compact{};
     };
-    [[nodiscard]] Outcome plan_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+    [[nodiscard]] Outcome inspect_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+        std::span<const ProtectedContactOwner> owners,ProtectedContactSweep& sweep);
+    [[nodiscard]] Outcome plan_protected_contact(const ProtectedContactSweep& sweep,std::uint32_t& probes,
         std::span<const ProtectedContactOwner> owners);
     void automatic_ingress(bool transfer = true);
     void refresh_ingress_fences();

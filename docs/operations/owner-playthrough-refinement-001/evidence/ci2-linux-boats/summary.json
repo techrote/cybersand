@@ -1,0 +1,1411 @@
+{
+  "schema": "cybersand-owner-refinement-observation-summary-v1",
+  "artifact_id": 16659696807,
+  "analysis_tool_sha256": "0674810142ab421d7bdfdca26a7c6bd2d72e5b8802253484566c069ad9eb562c",
+  "artifact_sha256": "a4c75243d24ab6eeaafed85eb4cf4b660d3a53013f46a624ef30f396f7cdad76",
+  "run_id": 49072655952,
+  "source": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "source_tree": "ff0edd3eb459af918ff1887fb9114e9a51965ea5",
+  "native_sha256": "367a59857056b3925fa0281e01133cbc973cb8af7139a7233cba094bad0b0e56",
+  "platform": "linux",
+  "population": "boats-timing",
+  "host": {
+    "logical_cpus": 4,
+    "processor": "x86_64",
+    "runner": "GitHub Actions 1000216317",
+    "runner_os": "Linux",
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "aggregate_status": "PASS",
+  "qualification_errors": [],
+  "cases": [
+    {
+      "case": "long-coast-r1-w1-headless",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 100.68497859300001,
+      "kind": "long-coast",
+      "workers": 1,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 990,
+      "measured_phase_seconds": 90.890299,
+      "physical_hz": 10.892251548209781,
+      "native_hz": 10.892251548209781,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 816,
+          "mean": 77.53002103186274,
+          "p50": 70.8583505,
+          "minimum": 0.0,
+          "maximum": 275.193763
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 51.31139152371342,
+          "p50": 56.052,
+          "minimum": 0.093,
+          "maximum": 276.058
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.6260988900100908,
+          "p50": 0.716,
+          "minimum": 0.006,
+          "maximum": 6.33
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.6158173562058527,
+          "p50": 0.705,
+          "minimum": 0.0,
+          "maximum": 6.318
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.6184238143289607,
+          "p50": 0.599,
+          "minimum": 0.465,
+          "maximum": 1.087
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.12881130171543895,
+          "p50": 0.126,
+          "minimum": 0.0,
+          "maximum": 1.056
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.01634611503531786,
+          "p50": 0.016,
+          "minimum": 0.0,
+          "maximum": 0.041
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 6.898729453974658,
+          "p50": 6.896,
+          "minimum": 6.66666666666667,
+          "maximum": 6.94444444444444
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 2.007183652875883,
+          "p50": 1.984,
+          "minimum": 0.994,
+          "maximum": 9.023
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 0.9989909182643795,
+        "p50": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 23418461
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 12082060
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 181,
+          "elapsed_usec": 14234069
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 15152366
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 31,
+          "elapsed_usec": 2766541
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 2684277
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 30,
+          "elapsed_usec": 2601013
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 61,
+          "elapsed_usec": 5918007
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 60,
+          "elapsed_usec": 6009811
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 60,
+          "elapsed_usec": 6023694
+        }
+      ]
+    },
+    {
+      "case": "long-coast-r1-w1-graphical",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 199.12193358500002,
+      "kind": "long-coast",
+      "workers": 1,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 980,
+      "measured_phase_seconds": 162.277549,
+      "physical_hz": 6.100659062825752,
+      "native_hz": 6.03903624400933,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 987,
+          "mean": 121.20761900303951,
+          "p50": 110.107474,
+          "minimum": 0.0,
+          "maximum": 421.120158
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 33.63402320887992,
+          "p50": 0.185,
+          "minimum": 0.061,
+          "maximum": 317.453
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.5221786074672048,
+          "p50": 0.009,
+          "minimum": 0.005,
+          "maximum": 18.883
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.5122815338042381,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 18.866
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.748832492431887,
+          "p50": 0.723,
+          "minimum": 0.378,
+          "maximum": 12.857
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.1417003027245207,
+          "p50": 0.122,
+          "minimum": 0.0,
+          "maximum": 13.115
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.01639455095862765,
+          "p50": 0.015,
+          "minimum": 0.0,
+          "maximum": 0.044
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 107.37056392719667,
+          "p50": 107.575757575758,
+          "minimum": 83.2463333333333,
+          "maximum": 149.556333333335
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 3.803417759838547,
+          "p50": 3.789,
+          "minimum": 3.01,
+          "maximum": 9.629
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 0.9979818365287588,
+        "p50": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 39026766
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 19542838
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 20544437
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 30028106
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 5807951
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 5685545
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 5794427
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 12015312
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 11827191
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 12004976
+        }
+      ]
+    },
+    {
+      "case": "long-coast-r1-w4-headless",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 63.52695986699996,
+      "kind": "long-coast",
+      "workers": 4,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 990,
+      "measured_phase_seconds": 53.667071,
+      "physical_hz": 18.44706598576993,
+      "native_hz": 18.44706598576993,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 747,
+          "mean": 41.6624398647925,
+          "p50": 38.40792,
+          "minimum": 0.0,
+          "maximum": 110.055654
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 25.995523713420788,
+          "p50": 32.184,
+          "minimum": 0.073,
+          "maximum": 110.939
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.6579848637739657,
+          "p50": 0.755,
+          "minimum": 0.007,
+          "maximum": 16.045
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.6469485368314833,
+          "p50": 0.744,
+          "minimum": 0.0,
+          "maximum": 16.032
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.6676498486377397,
+          "p50": 0.632,
+          "minimum": 0.422,
+          "maximum": 2.719
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.12964783047426842,
+          "p50": 0.127,
+          "minimum": 0.0,
+          "maximum": 1.003
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.016663975782038345,
+          "p50": 0.016,
+          "minimum": 0.0,
+          "maximum": 0.05
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 6.919594387486414,
+          "p50": 6.896,
+          "minimum": 5.131,
+          "maximum": 11.1111111111111
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 2.433450050454087,
+          "p50": 2.002,
+          "minimum": 1.044,
+          "maximum": 9.87
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 3.9919273461150353,
+        "p50": 4.0,
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 13045783
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 7567238
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 8926388
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 9097590
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 30,
+          "elapsed_usec": 1555490
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 30,
+          "elapsed_usec": 1577184
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 30,
+          "elapsed_usec": 1582071
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 61,
+          "elapsed_usec": 3334233
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 3426322
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 61,
+          "elapsed_usec": 3554772
+        }
+      ]
+    },
+    {
+      "case": "long-coast-r1-w4-graphical",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 157.112824111,
+      "kind": "long-coast",
+      "workers": 4,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 980,
+      "measured_phase_seconds": 121.887324,
+      "physical_hz": 8.122255600590591,
+      "native_hz": 8.04021261472604,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 988,
+          "mean": 52.06103443218623,
+          "p50": 44.770776999999995,
+          "minimum": 0.0,
+          "maximum": 169.583557
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 3.7979909182643796,
+          "p50": 0.164,
+          "minimum": 0.071,
+          "maximum": 166.315
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.07610696266397578,
+          "p50": 0.008,
+          "minimum": 0.005,
+          "maximum": 25.608
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.0676417759838547,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 25.593
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.7896881937436933,
+          "p50": 0.744,
+          "minimum": 0.403,
+          "maximum": 17.423
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.13476286579212915,
+          "p50": 0.127,
+          "minimum": 0.0,
+          "maximum": 1.918
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.017625630676084764,
+          "p50": 0.017,
+          "minimum": 0.0,
+          "maximum": 0.045
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 120.79070433905149,
+          "p50": 120.769666666667,
+          "minimum": 82.519,
+          "maximum": 149.334000000004
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 5.17579717457114,
+          "p50": 4.328,
+          "minimum": 3.259,
+          "maximum": 12.469
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 3.9919273461150353,
+        "p50": 4.0,
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 25055774
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 20420450
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 21258889
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 21717770
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 3643404
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 3636918
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 3664944
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 7450763
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 7525018
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 7513394
+        }
+      ]
+    },
+    {
+      "case": "long-coast-r2-w4-headless",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 62.41670879399999,
+      "kind": "long-coast",
+      "workers": 4,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 990,
+      "measured_phase_seconds": 52.564191,
+      "physical_hz": 18.83411465421393,
+      "native_hz": 18.83411465421393,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 749,
+          "mean": 40.52816313751669,
+          "p50": 37.454164,
+          "minimum": 0.0,
+          "maximum": 143.068482
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 25.81091927346115,
+          "p50": 31.819,
+          "minimum": 0.057,
+          "maximum": 143.982
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.6614843592330979,
+          "p50": 0.776,
+          "minimum": 0.006,
+          "maximum": 8.671
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.6506508577194753,
+          "p50": 0.763,
+          "minimum": 0.0,
+          "maximum": 8.656
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.6357669021190716,
+          "p50": 0.594,
+          "minimum": 0.345,
+          "maximum": 1.766
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.12384258324924319,
+          "p50": 0.121,
+          "minimum": 0.0,
+          "maximum": 0.996
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.015887991927346114,
+          "p50": 0.015,
+          "minimum": 0.0,
+          "maximum": 0.043
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 6.91506476275901,
+          "p50": 6.896,
+          "minimum": 5.29167003367054,
+          "maximum": 9.56488888888866
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 2.2951664984863775,
+          "p50": 1.764,
+          "minimum": 1.033,
+          "maximum": 9.454
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 3.995963673057518,
+        "p50": 4.0,
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 12801272
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 7265756
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 181,
+          "elapsed_usec": 8865193
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 9061542
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 1514822
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 31,
+          "elapsed_usec": 1597327
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 1521569
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 60,
+          "elapsed_usec": 3235089
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 61,
+          "elapsed_usec": 3140918
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 60,
+          "elapsed_usec": 3560703
+        }
+      ]
+    },
+    {
+      "case": "long-coast-r2-w4-graphical",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 157.68749099700005,
+      "kind": "long-coast",
+      "workers": 4,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 980,
+      "measured_phase_seconds": 122.118085,
+      "physical_hz": 8.106907343003291,
+      "native_hz": 8.025019390043662,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 990,
+          "mean": 52.047321357575754,
+          "p50": 45.048500000000004,
+          "minimum": 0.0,
+          "maximum": 206.8902
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 2.711372351160444,
+          "p50": 0.168,
+          "minimum": 0.076,
+          "maximum": 207.984
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.05404742684157417,
+          "p50": 0.008,
+          "minimum": 0.006,
+          "maximum": 22.835
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.04555802219979818,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 22.818
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.7818789101917255,
+          "p50": 0.741,
+          "minimum": 0.452,
+          "maximum": 3.811
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.13492431886982845,
+          "p50": 0.125,
+          "minimum": 0.0,
+          "maximum": 1.146
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.01787689202825429,
+          "p50": 0.017,
+          "minimum": 0.0,
+          "maximum": 0.054
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 120.91399170310574,
+          "p50": 120.932666666667,
+          "minimum": 85.034,
+          "maximum": 148.807666666666
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 5.374220988900101,
+          "p50": 4.45,
+          "minimum": 3.122,
+          "maximum": 13.26
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 3.9919273461150353,
+        "p50": 4.0,
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 25216750
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 20356029
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 21134703
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 21987523
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 3661078
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 3642776
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 3655780
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 7493650
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 7433227
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 7536569
+        }
+      ]
+    },
+    {
+      "case": "long-coast-r2-w1-headless",
+      "status": "PASS",
+      "error": null,
+      "graphical": false,
+      "process_wall_seconds": 100.68085808700005,
+      "kind": "long-coast",
+      "workers": 1,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 989,
+      "measured_phase_seconds": 90.808691,
+      "physical_hz": 10.902040202297378,
+      "native_hz": 10.891028040476876,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 803,
+          "mean": 78.05214408592776,
+          "p50": 71.659401,
+          "minimum": 0.0,
+          "maximum": 282.936084
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 47.998546922300704,
+          "p50": 53.304,
+          "minimum": 0.094,
+          "maximum": 283.976
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.6102108980827448,
+          "p50": 0.656,
+          "minimum": 0.006,
+          "maximum": 12.503
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.5998768920282543,
+          "p50": 0.644,
+          "minimum": 0.0,
+          "maximum": 12.49
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.6257124117053481,
+          "p50": 0.608,
+          "minimum": 0.437,
+          "maximum": 0.967
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.12845913218970736,
+          "p50": 0.126,
+          "minimum": 0.0,
+          "maximum": 1.096
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.016427850655903128,
+          "p50": 0.016,
+          "minimum": 0.0,
+          "maximum": 0.042
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 6.898512725641887,
+          "p50": 6.896,
+          "minimum": 6.66666666666667,
+          "maximum": 6.94444444444444
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 1.9921140262361252,
+          "p50": 1.966,
+          "minimum": 1.144,
+          "maximum": 9.055
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 0.9989909182643795,
+        "p50": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 23262407
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 12081200
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 14151422
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 180,
+          "elapsed_usec": 15325319
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 30,
+          "elapsed_usec": 2607841
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 30,
+          "elapsed_usec": 2628079
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 30,
+          "elapsed_usec": 2822067
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 61,
+          "elapsed_usec": 5910560
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 60,
+          "elapsed_usec": 6003284
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 6016512
+        }
+      ]
+    },
+    {
+      "case": "long-coast-r2-w1-graphical",
+      "status": "PASS",
+      "error": null,
+      "graphical": true,
+      "process_wall_seconds": 198.39760914299984,
+      "kind": "long-coast",
+      "workers": 1,
+      "extent": [
+        8192,
+        1024
+      ],
+      "vessel": "pixelboat_motor",
+      "physical_steps": 990,
+      "native_steps": 980,
+      "measured_phase_seconds": 163.363437,
+      "physical_hz": 6.060107562501884,
+      "native_hz": 5.998894354799844,
+      "completed_phases": 10,
+      "native_timing_identity": "native tick (older observer)",
+      "timing_ms": {
+        "native_tick_ms": {
+          "samples": 985,
+          "mean": 121.83653362639593,
+          "p50": 111.043421,
+          "minimum": 0.0,
+          "maximum": 438.722135
+        },
+        "worker_step_ms": {
+          "samples": 991,
+          "mean": 34.08000201816347,
+          "p50": 0.193,
+          "minimum": 0.084,
+          "maximum": 324.178
+        },
+        "snapshot_copy_ms": {
+          "samples": 991,
+          "mean": 0.5325196770938446,
+          "p50": 0.008,
+          "minimum": 0.005,
+          "maximum": 25.669
+        },
+        "render_exchange_ms": {
+          "samples": 991,
+          "mean": 0.5227336024217961,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 25.654
+        },
+        "publication_ms": {
+          "samples": 991,
+          "mean": 0.7502704339051464,
+          "p50": 0.741,
+          "minimum": 0.383,
+          "maximum": 6.48
+        },
+        "hard_surface_packet_ms": {
+          "samples": 991,
+          "mean": 0.0,
+          "p50": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "rapier_step_ms": {
+          "samples": 991,
+          "mean": 0.14223915237134208,
+          "p50": 0.123,
+          "minimum": 0.0,
+          "maximum": 10.797
+        },
+        "rapier_flush_ms": {
+          "samples": 991,
+          "mean": 0.01760443995963673,
+          "p50": 0.017,
+          "minimum": 0.0,
+          "maximum": 0.052
+        },
+        "frame_ms": {
+          "samples": 991,
+          "mean": 108.0891066437768,
+          "p50": 108.104545454545,
+          "minimum": 76.9166666666667,
+          "maximum": 149.124666666669
+        },
+        "upload_ms": {
+          "samples": 991,
+          "mean": 3.990546922300706,
+          "p50": 3.979,
+          "minimum": 3.228,
+          "maximum": 10.055
+        }
+      },
+      "worker_participants": {
+        "samples": 991,
+        "mean": 0.9979818365287588,
+        "p50": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "phases": [
+        {
+          "label": "neutral-0",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 39053563
+        },
+        {
+          "label": "neutral-1",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 19718720
+        },
+        {
+          "label": "neutral-2",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 21072099
+        },
+        {
+          "label": "neutral-3",
+          "passed": true,
+          "physical_steps": 180,
+          "native_steps": 179,
+          "elapsed_usec": 29870158
+        },
+        {
+          "label": "forward-0",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 5830204
+        },
+        {
+          "label": "forward-1",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 5813725
+        },
+        {
+          "label": "forward-2",
+          "passed": true,
+          "physical_steps": 30,
+          "native_steps": 29,
+          "elapsed_usec": 5813895
+        },
+        {
+          "label": "coast-0",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 11867717
+        },
+        {
+          "label": "coast-1",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 12175839
+        },
+        {
+          "label": "coast-2",
+          "passed": true,
+          "physical_steps": 60,
+          "native_steps": 59,
+          "elapsed_usec": 12147517
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "A successful population means complete actual execution, source correspondence and conserved contracts, not owner physical/performance acceptance.",
+    "Water headless Hz is unthrottled coupled capacity; ordinary cadence Hz and actual draw counts are separate measurements.",
+    "Water stage means exclude the first180 warm-up intervals; achieved Hz measures all900 intervals and need not equal the reciprocal of the later mean.",
+    "Amphibian completion and floating support preserve the owner's traversal comparator; they do not assert the boat neutral-idle acceptance thresholds.",
+    "Long Coast phases measure the authored start harbour plus neutral/forward/coast inputs, not the entire voyage.",
+    "Long Coast native timing uses distinct completion identities when present, otherwise the older observer's coarser native tick. Other stage costs are frame-sampled last-completed readbacks, not exhaustive per-interval CPU totals.",
+    "worker_step_ms can describe a coupling/status publication without a new native tick. frame_ms is main-loop delta, not pure render or GPU duration; upload_ms is CPU upload work.",
+    "Do not add overlapping stages or attribute all costs to Water. Headless/graphical comparison is descriptive; it does not isolate GPU alone.",
+    "One/six and one/four worker requests run on the recorded hosted CPU. Participation is observed task claimants, not CPU utilization or owner-machine scaling.",
+    "Fixed limits and failures are retained. PressureFlow solver redevelopment remains HOLD under issue975."
+  ]
+}

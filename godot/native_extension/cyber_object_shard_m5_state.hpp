@@ -88,13 +88,16 @@ struct ObjectShardM5State {
         std::uint64_t transaction{}, helper_object{};
         std::uint32_t source_slot{UINT32_MAX};
         cybersand::object_shard::MicrofragmentObservation source{};
+        Transform2D source_transform;
         cybersand::object_shard::FragmentCapture source_capture;
         cybersand::object_shard::FragmentAtom removed{};
         std::array<cybersand::object_shard::MicrofragmentSplitChild,2> children;
         std::array<bool,2> reserved{};
         bool disposal_requested{};
-        Dictionary source_before, source_frozen, source_retirement, disposal_acknowledgement;
+        Dictionary source_before, source_frozen, source_retirement, disposal_acknowledgement, peer_wake;
         Array full_resources, full_before, compact_before, prepared_children, installed_children;
+        std::vector<cybersand::object_shard::TerrainReceipt> terrain_receipts;
+        Array terrain_before;
         [[nodiscard]] bool pending() const noexcept {
             return phase!=Phase::Empty && phase!=Phase::Complete && phase!=Phase::Cancelled && phase!=Phase::Disposed;
         }
@@ -144,7 +147,7 @@ struct ObjectShardM5State {
             std::uint64_t id{}, native_serial{};
             std::uint16_t mask{}, broad_phase_mask{};
             std::size_t owner{};
-            m5_debris::Pos source{}, destination{}, sweep_from_q{}, sweep_to_q{};
+            m5_debris::Pos source{}, destination{}, raster_destination{}, sweep_from_q{}, sweep_to_q{};
             cybersand::World::StoredMutationWitness before_witness{}, after_witness{};
             cybersand::object_shard::contact::Vec normal{}, native_before{}, native_after{}, impulse{};
             cybersand::object_shard::native_contact::Velocity body_before{}, body_after{};
@@ -157,7 +160,7 @@ struct ObjectShardM5State {
         std::size_t binding_count{}, owner_count{};
         RID space;
         std::uint64_t generation{}, native_generation{}, world_incarnation{}, session{}, lane_generation{}, bound_tick{}, tick{}, next_receipt{1};
-        std::uint64_t acknowledged_receipt{}, applied_tick{}, lifetime_contacts{}, lifetime_holds{}, lifetime_mask_misses{};
+        std::uint64_t acknowledged_receipt{}, applied_tick{}, lifetime_contacts{}, lifetime_holds{}, lifetime_mask_misses{}, lifetime_placement_clamps{};
         bool bound{}, prepared{}, applied{}, held{}, pending{};
         const char* hold_reason{};
         Receipt pending_receipt{};

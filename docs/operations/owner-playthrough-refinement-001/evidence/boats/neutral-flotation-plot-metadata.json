@@ -1,0 +1,98 @@
+[
+  {
+    "folder": "neutral-criteria-negative-wave-inlet-committed",
+    "source": "03ab4aefc",
+    "native": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+    "neutral_evaluation": {
+      "checks": 9,
+      "clear_of_terrain": false,
+      "complete_fixed_steps": true,
+      "complete_intervals": 720,
+      "conserved_loading_and_water": true,
+      "failures": [
+        "late flotation has partial native displacement and supporting lift near the surface without terrain contact",
+        "late neutral heave stays within 1.5 cells",
+        "late neutral vertical speed stays within 4 cells per physical second",
+        "late neutral pitch variation stays within 0.08 radians",
+        "neutral horizontal drift stays within 10 cells"
+      ],
+      "late_intervals": 240,
+      "late_peak_abs_vy": 17.2893409729004,
+      "late_pitch_span": 0.499817259609699,
+      "late_y_span": 9.46115112304688,
+      "limits": {
+        "horizontal_drift": 10.0,
+        "late_peak_abs_vy": 4.0,
+        "late_pitch_span": 0.08,
+        "late_y_span": 1.5
+      },
+      "mean_native_lift_fraction": 1.1703119233861,
+      "neutral_horizontal_drift": 42.0029830932617,
+      "ok": false,
+      "partial_buoyant_support": true,
+      "passed": false,
+      "schema": "owner-neutral-flotation-criteria-v1",
+      "unassisted": true
+    }
+  },
+  {
+    "folder": "neutral-criteria-graphical-inlet",
+    "source": "38d666b40",
+    "native": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+    "neutral_evaluation": {
+      "checks": 9,
+      "clear_of_terrain": true,
+      "complete_fixed_steps": true,
+      "complete_intervals": 726,
+      "conserved_loading_and_water": true,
+      "failures": [],
+      "late_intervals": 240,
+      "late_peak_abs_vy": 1.08522272109985,
+      "late_pitch_span": 0.00161628425121307,
+      "late_y_span": 0.037200927734375,
+      "limits": {
+        "horizontal_drift": 10.0,
+        "late_peak_abs_vy": 4.0,
+        "late_pitch_span": 0.08,
+        "late_y_span": 1.5
+      },
+      "mean_native_lift_fraction": 0.825753466709804,
+      "neutral_horizontal_drift": 2.73286437988281,
+      "ok": true,
+      "partial_buoyant_support": true,
+      "passed": true,
+      "schema": "owner-neutral-flotation-criteria-v1",
+      "unassisted": true
+    }
+  },
+  {
+    "folder": "neutral-criteria-graphical-platform",
+    "source": "38d666b40",
+    "native": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+    "neutral_evaluation": {
+      "checks": 9,
+      "clear_of_terrain": true,
+      "complete_fixed_steps": true,
+      "complete_intervals": 721,
+      "conserved_loading_and_water": true,
+      "failures": [],
+      "late_intervals": 240,
+      "late_peak_abs_vy": 2.03388071060181,
+      "late_pitch_span": 0.00735774636268616,
+      "late_y_span": 0.361419677734375,
+      "limits": {
+        "horizontal_drift": 10.0,
+        "late_peak_abs_vy": 4.0,
+        "late_pitch_span": 0.08,
+        "late_y_span": 1.5
+      },
+      "mean_native_lift_fraction": 0.892104505077622,
+      "neutral_horizontal_drift": 4.58308410644531,
+      "ok": true,
+      "partial_buoyant_support": true,
+      "passed": true,
+      "schema": "owner-neutral-flotation-criteria-v1",
+      "unassisted": true
+    }
+  }
+]

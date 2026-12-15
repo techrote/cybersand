@@ -250,7 +250,7 @@ func _build() -> void:
 	body.add_child(_session_tools)
 	_button(_session_tools,"Save session…",func() -> void: _choose_file("save_session"))
 	_button(_session_tools,"Open session…",func() -> void: _choose_file("open_session"))
-	_button(_session_tools,"Save modules",save_modules)
+	_button(_session_tools,"Download modules" if OS.has_feature("web") else "Save modules",save_modules)
 	_button(_session_tools,"Build 8 starter parts",build_starter_parts,"Build and harvest actual native parts in private Batch Worlds.")
 	_button(_session_tools,"Import module…",func() -> void: _choose_file("import_module"))
 	_button(_session_tools,"Import library…",func() -> void: _choose_file("import_library"))
@@ -1386,7 +1386,15 @@ func annotate_module() -> void:
 		_result(library.save())
 
 func save_modules() -> void:
-	_result(library.save())
+	if not _result(library.save()): return
+	if OS.has_feature("web"):
+		var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(
+			self,Library.DEFAULT_PATH,"architecture-modules.json","application/json")
+		if error != OK: _note("Architecture library download failed: " + error_string(error)); return
+		preload("res://scripts/web_platform.gd").ensure(get_tree()).flush_user_storage()
+		_note("Complete Architecture library download requested. Browser storage sync was requested separately; retain the downloaded library for a portable copy.")
+	else:
+		preload("res://scripts/export_path_actions.gd").show_for(status,Library.DEFAULT_PATH)
 
 func add_curated_templates() -> void:
 	if session.busy() or _harvesting or _building_starters: _note("Wait for the current architecture action."); return
@@ -1800,14 +1808,35 @@ func _history(redo: bool) -> void:
 
 func _choose_file(action: String) -> void:
 	if session.busy() or _harvesting: _note("Wait for the current architecture action."); return
+	if OS.has_feature("web"):
+		var transfer := preload("res://scripts/web_file_transfer.gd")
+		if action in ["save_session","export_module","save_decisions"]:
+			var staged := transfer.temporary_path()
+			if staged.has("error"): _note(str(staged.error)); return
+			_apply_file(staged.path,action)
+			if FileAccess.file_exists(staged.path):
+				var error: Error = transfer.download_file(self,staged.path,"architecture-" + action.trim_prefix("save_").trim_prefix("export_") + ".json","application/json")
+				_note("Browser download requested for " + action.replace("_"," ") + "." if error == OK else "Browser download failed: " + error_string(error))
+				DirAccess.remove_absolute(staged.path)
+		else:
+			var maximum: int = Compiler.MAX_INPUT_BYTES if action == "import_plan" else Library.MAX_FILE_BYTES
+			var error: Error = transfer.request(self,".json,application/json",maximum,
+				_browser_file_selected.bind(action),_note)
+			if error != OK: _note("Browser file selection unavailable: " + error_string(error))
+		return
 	_action = action
 	_file.file_mode = FileDialog.FILE_MODE_SAVE_FILE if action in ["save_session","export_module","save_decisions"] else FileDialog.FILE_MODE_OPEN_FILE
 	_file.title = action.replace("_"," ").capitalize()
 	_file.popup_centered_ratio(0.8)
 
 func _file_selected(path: String) -> void:
-	match _action:
-		"save_session": _result(session.save_session(path))
+	_apply_file(path,_action)
+
+func _apply_file(path: String, action: String) -> void:
+	match action:
+		"save_session":
+			if _result(session.save_session(path)) and not OS.has_feature("web"):
+				preload("res://scripts/export_path_actions.gd").show_for(status,path)
 		"open_session":
 			var opened: Dictionary=workflow.open_session(path) if is_instance_valid(workflow) and workflow.has_method("open_session") else session.open_session(path)
 			if _result(opened):
@@ -1815,7 +1844,8 @@ func _file_selected(path: String) -> void:
 				_last_stage=""; _refresh_session()
 		"save_decisions":
 			if not is_instance_valid(workflow): _note("Planning adapter is unavailable."); return
-			_result(Library._atomic_write(path,workflow.export_history(),64*1024*1024))
+			if _result(Library._atomic_write(path,workflow.export_history(),64*1024*1024)):
+				preload("res://scripts/export_path_actions.gd").show_for(status,path)
 		"open_decisions":
 			if not is_instance_valid(workflow): _note("Planning adapter is unavailable."); return
 			var loaded:=Library._read_json(path,64*1024*1024)
@@ -1827,7 +1857,8 @@ func _file_selected(path: String) -> void:
 		"export_module":
 			var module := _selected_module()
 			if module.is_empty(): _note("Select a module first.")
-			else: _result(library.export_module(module.id,path))
+			elif _result(library.export_module(module.id,path)):
+				preload("res://scripts/export_path_actions.gd").show_for(status,path)
 		"import_plan":
 			var file := FileAccess.open(path,FileAccess.READ)
 			if file==null or file.get_length()>Compiler.MAX_INPUT_BYTES: _note("Plan is unavailable or exceeds 2 MiB."); return
@@ -1838,3 +1869,10 @@ func _file_selected(path: String) -> void:
 func _close() -> void:
 	stop_all()
 	hide()
+
+func _browser_file_selected(_filename: String, bytes: PackedByteArray, action: String) -> void:
+	if session.busy() or _harvesting: _note("Selected file was not applied: wait for the current architecture action."); return
+	var staged := preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"): _note(str(staged.error)); return
+	_apply_file(staged.path,action)
+	DirAccess.remove_absolute(staged.path)

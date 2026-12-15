@@ -415,8 +415,16 @@ func cache_layout_checks(label: String, verify_export: bool = false) -> void:
 			check(int(observed.counters.hot_hits)>0 and int(observed.counters.warm_hits)>0 \
 				and int(observed.counters.cold_misses)>0,"visible counters include actual HOT/WARM/COLD lookups")
 			export_button.pressed.emit()
-			check(controller.message.begins_with("Diagnostics exported to "),"real diagnostics button exports the observed state")
-			var exported: Variant = JSON.parse_string(FileAccess.get_file_as_string(controller.message.trim_prefix("Diagnostics exported to ")))
+			# The owner UI separates the status and selectable path.
+			var actions: Variant = controller.panel._message.get_meta("cybersand_export_path_actions",null)
+			var path: String = actions.path_field.text if is_instance_valid(actions) else ""
+			var directory := ProjectSettings.globalize_path("user://persistent-areas").simplify_path()
+			var valid: bool = controller.message=="Diagnostics exported." and is_instance_valid(actions) \
+				and not actions.path_field.editable and actions.path_field.selecting_enabled \
+				and path.is_absolute_path() and path.get_base_dir()==directory \
+				and path.get_file().match("ramcache-diagnostics-*.json") and FileAccess.file_exists(path)
+			check(valid,"real diagnostics button exports the observed state")
+			var exported: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if valid else null
 			check(exported is Dictionary,"exported cache diagnostics decode as a dictionary")
 			if exported is Dictionary:
 				for key: String in observed.counters:

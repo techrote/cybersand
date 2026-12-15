@@ -1,0 +1,91 @@
+{
+  "after": {
+    "display": "X11",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "qualification": {
+      "failures": [],
+      "passed": true,
+      "status": "PASS"
+    },
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "runtime_sha256": "d4b09b58398d8554426980cbf98782e66f910cbb2254d8d8e42a656fa7a4221d",
+    "script_sha256": "e7acecd94d64f81a730371373faf5e268218de9f984d103acaaaf5df9f26bebb",
+    "source_id": "6906db63f"
+  },
+  "baseline_instrumentation": "Foundation physical/scenario scripts and exact foundation runtime, with the common replay and terminal-diagnostic instrumentation copied in; physical behavior unchanged.",
+  "before": {
+    "display": "X11",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "qualification": {
+      "passed": false,
+      "status": "OBSERVATION_ONLY"
+    },
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "runtime_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+    "script_sha256": "e7acecd94d64f81a730371373faf5e268218de9f984d103acaaaf5df9f26bebb",
+    "source_id": "521cf16d94e16e49811fd4707556b96fcc642c36"
+  },
+  "custody_suite": {
+    "adverse_rejections": 42,
+    "assertions": 5051,
+    "cases": 17,
+    "clean_exit_gate": "NOT_PASSED_LOCAL_RESOURCE_KILL_AFTER_COMPLETE_TERMINAL",
+    "continued_intervals": 120,
+    "process_exit": 137,
+    "raw_log_bytes": 119639465,
+    "raw_log_sha256": "48d2db9331da2bc80ba961feaea56add714dfe811e02fe8fc4bfba1b591648b6",
+    "terminal_report": "complete valid JSON with ok=true"
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "files": {
+    "after.json.gz": {
+      "bytes": 27243,
+      "sha256": "ba3d5d809f3974447389ac4513019324d8796d502372c3d90e245067f5683a4f",
+      "uncompressed_bytes": 462257,
+      "uncompressed_sha256": "aa5a9fff48bde6f6f68748f00102b288cc4f2cc1260eaf540d0cf970f1704b8f"
+    },
+    "after.png": {
+      "bytes": 225727,
+      "sha256": "e80cc9d151c70d82e4673bb974b3352778a8b3bae979e218b07281e0b16f5cfd"
+    },
+    "before.json.gz": {
+      "bytes": 15433,
+      "sha256": "2e083a3b73f7220adce604e0219f0b0648f75d2c48276132126a880ceb9549d3",
+      "uncompressed_bytes": 271440,
+      "uncompressed_sha256": "12a8c09450078a19934ebffdda4095f62a35b78c9703b8b4be43300397d4ebce"
+    },
+    "before.png": {
+      "bytes": 227766,
+      "sha256": "c8d558ed7385e16d177c268e3fd3289a4bd6ed66824d8dec95840f5cfb0908cd"
+    },
+    "custody-reduction.json": {
+      "bytes": 10330,
+      "sha256": "cf4d14afa0ac91e09e622b022c506e242b33316a9982340f792e627fb6340b83"
+    }
+  },
+  "notice_followup": "The after.png inspector still contains a stale no-contact sentence; the accompanying source change corrects that copy. The actual cut and notice already show the successful contact-domain implementation.",
+  "schema": "cybersand.owner-playthrough.m5-recut.local-evidence.v1",
+  "scope": "Actual Godot4.7/Rapier graphical resting-floor recut; local development extension after; pinned OS gates are independent",
+  "screenshot_timing": "before.png tick901 after first refused cut; after.png tick1021 immediately after second completed cut. Full subsequent continuation to tick1141 is retained in after.json.gz.",
+  "visual_observation": "Before: sleeping39-cell compact on actual floor, DestinationUnavailable. After: two completed cuts, three compact children resting beside the39-cell full body."
+}

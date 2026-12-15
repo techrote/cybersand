@@ -2,6 +2,7 @@
 #include "lab.hpp"
 #include "cybersand/world.hpp"
 #include <cstdint>
+#include <optional>
 
 namespace m5_debris::world_v2 {
 // A conservative occupancy hit is only a broad-phase candidate. The external
@@ -29,7 +30,27 @@ struct OwnerContactDecision {
     Velocity velocity{};
     std::int8_t velocity_residual{};
     std::uint64_t receipt{};
+    // An exact physical hit can precede the raster's last-clear carrier.
+    // The owner may withdraw that proposed placement to a checked earlier
+    // lattice prefix. Native storage independently rechecks its whole path.
+    Pos destination{};
+    bool destination_override{};
 };
+
+template<class Clear>
+std::optional<Pos> clear_owner_prefix(Pos source,Pos proposed,Clear&& clear) {
+    const auto dx=proposed.x-source.x,dy=proposed.y-source.y;
+    const auto count=std::max(std::abs(dx),std::abs(dy));
+    if(count>speed_cap/Q+1)return {};
+    const auto nearest=[](int numerator,int denominator) {
+        return numerator>=0 ? (numerator+denominator/2)/denominator : -((-numerator+denominator/2)/denominator);
+    };
+    for(int step=count;step>=0;--step) {
+        const Pos candidate=count ? Pos{source.x+nearest(dx*step,count),source.y+nearest(dy*step,count)} : source;
+        if(clear(candidate))return candidate;
+    }
+    return {};
+}
 using OwnerContactResolver=OwnerContactDecision (*)(void*,const OwnerContactRequest&) noexcept;
 // Called exactly once after native commit unless it returns false. A false
 // acknowledgement retains the same pending receipt; retry must be idempotent

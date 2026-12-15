@@ -1,0 +1,3 @@
+FAIL 39: result.outcome==Outcome::Accepted
+SEARCH RESULT 10 predicate=contact_chain_destination_unavailable cell=32,30 plans=2 probes=82
+Placement search fixture 84 checks, 1 failures

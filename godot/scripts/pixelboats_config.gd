@@ -10,6 +10,7 @@ const KEY := "pixelboats"
 const EXPEDITIONS := {"archipelago":"pixelboat_rescue","coastal_trench":"pixelboat_tug",
 	"reef_passage":"pixelboat_survey","cargo_route":"pixelboat_platform"}
 const SCENES := [
+	{"id":"neutral_flotation","label":"Neutral flotation / original Water","help":"Compare Inlet Runner, Floating Engineering Platform and Amphibian loading on original Water without impact spray. Use F9 Neutral Flotation to record an unassisted run. Existing Water controls can restart the same geometry with Wave Flow or another law."},
 	{"id":"inlet","label":"Wavy Boats inlet","help":"Leave the sheltered harbour, cross the submerged breakwater and meet the swell. Paint or erase the shore while piloting."},
 	{"id":"flotation","label":"Still-water harbour","help":"Let the boat settle, change loading, coast and watch the natural rocking. The wave driver starts off."},
 	{"id":"wave_tank","label":"Wave tank","help":"A long clear basin for travelling waves, reflection, wave climbing and capsize recovery."},
@@ -56,12 +57,12 @@ static func item(items: Array, id: String) -> Dictionary:
 
 static func defaults(scene: String = "inlet") -> Dictionary:
 	var sea := "coastal"
-	if scene in ["flotation","impacts","mechanical_basin","constraint_lab","flooding_lab"]: sea = "harbour"
+	if scene in ["neutral_flotation","flotation","impacts","mechanical_basin","constraint_lab","flooding_lab"]: sea = "harbour"
 	elif scene == "current_channel": sea = "opposing_current"
 	elif scene in ["overtopping","wave_lab","long_coast"]: sea = "rough_inlet"
 	var profile := item(SEAS,sea)
-	return {"version":VERSION,"scene":scene,"sea":sea,"feel":"balanced","solver":"wave",
-		"enabled":scene not in ["flotation","impacts","mechanical_basin","constraint_lab","flooding_lab"],"amplitude":profile.amplitude,
+	return {"version":VERSION,"scene":scene,"sea":sea,"feel":"balanced","solver":"current" if scene=="neutral_flotation" else "wave",
+		"enabled":scene not in ["neutral_flotation","flotation","impacts","mechanical_basin","constraint_lab","flooding_lab"],"amplitude":profile.amplitude,
 		"period_ticks":profile.period_ticks,"current":profile.current}
 
 static func _number(value: Variant, low: float, high: float) -> bool:

@@ -1,0 +1,82 @@
+{
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "files": {
+    "after-energy.json.gz": {
+      "bytes": 31206,
+      "sha256": "35bd8ff442071eadc9cf5463228a6f297fa98d32d37d25bc26def2e9db89db2e",
+      "uncompressed_bytes": 507921,
+      "uncompressed_sha256": "62985b1b2952a86fc87bfef215322fa46df2ef9d74e261348094ed49144c36cc"
+    },
+    "before-energy.json.gz": {
+      "bytes": 30564,
+      "sha256": "d3bb6b4f906b824f40c3b96906acb8c4311f337c4971b3b6d4629573e8e544d5",
+      "uncompressed_bytes": 506758,
+      "uncompressed_sha256": "5dab7d6a17d5306aea385cf2d21ab70293050178f199b6bd7762ce6e881da935"
+    },
+    "coordinator-recut-quantization.txt": {
+      "bytes": 17010,
+      "sha256": "f3a971b03ec0dfc8aca3eba85ac4ec4d139ee50b8862f3811576dc3ae3a30035"
+    },
+    "native-contact-quantization.txt": {
+      "bytes": 135,
+      "sha256": "658777fdbb506601e5f83efec810bb20a43ebed39a4dc8c0c6d2ec90b9b70f12"
+    },
+    "native-contact-science-quantized.txt": {
+      "bytes": 251,
+      "sha256": "aa7f6ae0e82c26e4c7ea8bd11b4df1a122ec418bbab55e74056dcf947c68985e"
+    },
+    "tower-quantization-prototype.patch": {
+      "bytes": 22006,
+      "sha256": "447a27a107736498238f48b77a9400752e09a0f0fe4810683afba3b918452a5f"
+    }
+  },
+  "gameplay_status": "UNRESOLVED: actual mixed continuation still stops at tick84 / physics335",
+  "observations": {
+    "after-energy.json": {
+      "completed_without_hold": false,
+      "physics_step": 335,
+      "predicate": "contact_chain_destination_unavailable",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "runtime_sha256": "e8e6ee3e0ac979f69114c0a5409e6c2ba61afcfb539564f3900e39e419e1a935",
+      "script_sha256": "2dde3b155190ab31fed0a7f1968f4a6f32af9ec721c969662fb957e22c4b72dd",
+      "source_cell": [
+        183,
+        168
+      ],
+      "source_id": "c1196ed13-plus-retained-quantization-prototype-patch",
+      "tick": 84
+    },
+    "before-energy.json": {
+      "completed_without_hold": false,
+      "physics_step": 331,
+      "predicate": "contact_quantization_adds_energy",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "runtime_sha256": "1865b4e3e49d834ee239642204f8404e3e8c366e852d9d2df7cefcdc7cc252ba",
+      "script_sha256": "0e7b7dc8ec8d6f514977d12292e03b89812a82b6292551fca6fde54494cf7479",
+      "source_cell": [
+        183,
+        166
+      ],
+      "source_id": "b686b96137a850232b7ab45d5dcd8d197411cc6c+physical-prefix",
+      "tick": 83
+    }
+  },
+  "presentation_note": "The initial graphical replay retained an old rendered snapshot after HOLD. Those stale Tower PNGs are deliberately excluded; the separate replay fix records the last accepted rendered frontier and partial physical clocks.",
+  "qualification": {
+    "coordinator_checks": 562916,
+    "coordinator_failures": 0,
+    "independent_contact_cases": 51840,
+    "independent_contact_checks": 1202838,
+    "pure_contact_checks": 1490,
+    "pure_contact_failures": 0
+  },
+  "schema": "cybersand.owner-playthrough.m5-tower-quantization.local-evidence.v1",
+  "scope": "Exact previously failing energy interval corrected; subsequent chain-placement refusal retained. Local GCC14 extension is development evidence; pinned hosted OS qualification remains separate.",
+  "source_files_sha256": {
+    "godot/native_extension/mechanical_native_interval.inc": "93d42b882ad34c3dc6edc40eb4bc29a04d754f7326b206fc55cee8d1dacad894",
+    "native/include/cybersand/object_shard_coordinator.hpp": "a3534db473640130893e8aeccda7cf7343e7d86f476c09b72b0c731ef2098ff4",
+    "native/include/cybersand/object_shard_native_contact.hpp": "668eca78e4c7956d6a98d823eb412eb02f30e3fd773e935a5b8254472220ceac",
+    "native/src/object_shard_coordinator.cpp": "007ebbe3145471a53808195f6927c7e3944790956d62b1bd668ef37b573b5222",
+    "native/tests/test_object_shard_native_contact.cpp": "b5798619e26ab8714ef2b2794758c87a56580a2205123fcbbf998aaa83faccaa"
+  }
+}

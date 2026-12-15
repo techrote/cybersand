@@ -411,4 +411,102 @@ struct ChainAxesResponse {
         result.after<=result.before+result.backend_rounding_bound+result.numerical_bound;
     return result;
 }
+
+enum class QuantizationOutcome : std::uint8_t { Accepted, Invalid, Capacity, ChainTension, BodyTension, Energy };
+struct QuantizedVelocity { std::int32_t x{},y{};std::int8_t residual{}; };
+struct QuantizedChainResponse {
+    QuantizationOutcome outcome{QuantizationOutcome::Invalid};
+    std::array<QuantizedVelocity,64> encoded{};
+    std::array<Vec,64> velocities{};
+    Velocity unrounded{},rigid{};
+    Vec impulse{};
+    EnergyCheck energy{},nearest_energy{};
+    double torque{},maximum_error{},squared_error{};
+    std::uint32_t candidates{};
+    std::uint8_t selected_candidate{};
+};
+
+// Nearest component rounding is preferred, but it is not a physical energy
+// projection. A weak oblique contact can lose less energy than that rounding
+// adds. Inspect the four corners of the same containing velocity cells before
+// refusing: use one common floor/ceil direction per world axis across the
+// chain, rather than independent per-particle corners. This is at most five bounded
+// candidates, not an enlarged speed cap or a relaxation of energy/tension.
+// Every accepted candidate exchanges its actual lattice impulse reciprocally
+// with the rigid body and passes the unchanged binary32/energy certificate.
+[[nodiscard]] inline QuantizedChainResponse quantize_chain_response(MassProperties mass,Velocity body,
+        Vec rigid_com,Vec contact_center,Vec normal,Vec chain_axis,
+        std::span<const Vec> before,std::span<const Vec> desired) noexcept {
+    QuantizedChainResponse result;
+    if(before.empty()||before.size()>64||before.size()!=desired.size()||
+        !(mass.mass>0)||!(mass.inertia>0)||!std::isfinite(mass.mass)||!std::isfinite(mass.inertia)||
+        !std::isfinite(body.x)||!std::isfinite(body.y)||!std::isfinite(body.angular)||
+        !contact::finite(rigid_com)||!contact::finite(contact_center)||!contact::finite(normal)||
+        !(contact::magnitude(normal.x,normal.y)>0)||
+        !std::isfinite(contact::magnitude(normal.x,normal.y))||
+        !((std::abs(chain_axis.x)==1&&chain_axis.y==0)||
+          (chain_axis.x==0&&std::abs(chain_axis.y)==1)))return result;
+    std::array<Vec,64> scaled{};
+    for(std::size_t i=0;i<before.size();++i) {
+        if(!contact::finite(before[i])||!contact::finite(desired[i]))return result;
+        scaled[i]={desired[i].x*(256.0/60.0),desired[i].y*64.0};
+        // Check the original open nearest-rounding capacity before any integer
+        // conversion. A neighbouring corner outside it is separately refused.
+        if(!(scaled[i].x>-2048.5&&scaled[i].x<2048.5&&scaled[i].y>-30720.5&&scaled[i].y<30720.5)) {
+            result.outcome=QuantizationOutcome::Capacity;return result;
+        }
+    }
+    auto evaluate=[&](unsigned candidate) {
+        QuantizedChainResponse q;q.selected_candidate=static_cast<std::uint8_t>(candidate);
+        for(std::size_t i=0;i<before.size();++i) {
+            const auto s=scaled[i];
+            const auto x=candidate==0?std::llround(s.x):
+                static_cast<long long>(candidate<=2?std::floor(s.x):std::ceil(s.x));
+            const auto y=candidate==0?std::llround(s.y):
+                static_cast<long long>(candidate==1||candidate==3?std::floor(s.y):std::ceil(s.y));
+            if(x < -2048||x>2048||y < -30720||y>30720) {
+                q.outcome=QuantizationOutcome::Capacity;return q;
+            }
+            const auto qy=std::llround(static_cast<double>(y)/15.0);
+            q.encoded[i]={static_cast<std::int32_t>(x),static_cast<std::int32_t>(qy),
+                static_cast<std::int8_t>(y-qy*15)};
+            q.velocities[i]={static_cast<double>(x)*(60.0/256.0),static_cast<double>(y)*(1.0/64.0)};
+            const auto actual=q.velocities[i];
+            q.impulse.x+=actual.x-before[i].x;q.impulse.y+=actual.y-before[i].y;
+            const auto ex=actual.x-desired[i].x,ey=actual.y-desired[i].y;
+            q.maximum_error=std::max(q.maximum_error,contact::magnitude(ex,ey));
+            q.squared_error+=ex*ex+ey*ey;
+        }
+        if(before.size()>1) {
+            double suffix=0;
+            for(std::size_t i=before.size();i>0;--i) {
+                suffix+=(q.velocities[i-1].x-before[i-1].x)*chain_axis.x+
+                    (q.velocities[i-1].y-before[i-1].y)*chain_axis.y;
+                if(suffix<0){q.outcome=QuantizationOutcome::ChainTension;return q;}
+            }
+        }
+        if(q.impulse.x*normal.x+q.impulse.y*normal.y<0) {
+            q.outcome=QuantizationOutcome::BodyTension;return q;
+        }
+        q.torque=(contact_center.x-rigid_com.x)*q.impulse.y-(contact_center.y-rigid_com.y)*q.impulse.x;
+        q.unrounded={body.x-q.impulse.x/mass.mass,body.y-q.impulse.y/mass.mass,
+            body.angular-q.torque/mass.inertia};
+        q.rigid={static_cast<float>(q.unrounded.x),static_cast<float>(q.unrounded.y),
+            static_cast<float>(q.unrounded.angular)};
+        q.energy=energy_check(mass,body,q.unrounded,q.rigid,before,
+            std::span(q.velocities.data(),before.size()));
+        q.outcome=q.energy.admissible?QuantizationOutcome::Accepted:QuantizationOutcome::Energy;
+        return q;
+    };
+    result=evaluate(0);result.candidates=1;result.nearest_energy=result.energy;
+    if(result.outcome==QuantizationOutcome::Accepted)return result;
+    const auto nearest_energy=result.energy;
+    for(unsigned candidate=1;candidate<=4;++candidate) {
+        auto q=evaluate(candidate);
+        if(q.outcome==QuantizationOutcome::Accepted&&
+            (result.outcome!=QuantizationOutcome::Accepted||q.squared_error<result.squared_error))result=q;
+    }
+    result.candidates=5;result.nearest_energy=nearest_energy;
+    return result;
+}
 } // namespace cybersand::object_shard::native_contact

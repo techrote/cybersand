@@ -1,0 +1,10 @@
+{
+  "artifact_id": 16657652734,
+  "artifact_sha256": "066b3c7823808e5909f1f3a6f94d152404f5d94e738d06197a848cd5986fd6ce",
+  "run": 49069821409,
+  "source": "5762135ffc1d67aa1acfec59e7bc6c63334d9324",
+  "test_terminal": [
+    "OWNER_PLAYTHROUGH_FLOTATION_READBACK: 19 checks, 0 failures"
+  ],
+  "qualification": "FAIL: reader expected JSON; child emitted the genuine19-check0-failure human marker. This receipt does not convert the failed workflow into a pass."
+}

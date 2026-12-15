@@ -942,7 +942,7 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}, full
 		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
 	request.merge(extra,true)
 	var terrain: Array = []
-	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"]:
+	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"] or operation.begins_with("micro_split_"):
 		for id: Variant in _material_terrain:
 			terrain.append({"id":int(id),"node":_material_terrain[id].node})
 	if operation in ["native_edit_inspect","native_edit_commit","native_edit_terrain","cut"]:
@@ -1346,6 +1346,46 @@ func continue_m5_micro_retirement(stop_after: String = "", max_operations: int =
 	return {"accepted":false,"deferred":true,"reason":"m5_retirement_forward_completion_deferred","custody":m5_status()}
 
 
+func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
+	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size()>256:
+		return {"accepted":false,"reason":"world_support_completed_owner_boundary_required"}
+	if _m5_enabled and int(m5_status().get("microfragment_count",0))>0:
+		return {"accepted":false,"reason":"world_support_compact_contact_cohort_not_qualified"}
+	# A specific erasure operation retains ordinary edit protection. It only
+	# removes witnessed ambient World Wall; the native owner authenticates every
+	# cell before its first write, including fringe contact and foreign custody.
+	var receipt: Dictionary = _native_world.object_shard_remove_supports({
+		"native_instance_id":_native_world.get_instance_id(),"shard_session":_material_session,
+		"world_incarnation":_material_incarnation,"generation":_generation,
+		"world_revision":_native_world.get_revision(),"cells":cells})
+	if not receipt.get("accepted",false):
+		return receipt
+	var synchronized: Dictionary = synchronize_population(false)
+	if not synchronized.get("accepted",false):
+		return _material_hold("world_support_terrain_installation",{"removal":receipt,"terrain":synchronized})
+	# Rapier does not automatically wake neighbours when a static collider is
+	# withdrawn. Wake the bounded full cohort (including loads resting on loads)
+	# after replacement terrain is installed; no pose, velocity, impulse or time
+	# is fabricated. Re-publish the actual selected-backend readback immediately.
+	var woken: Array[int] = []
+	for id: Variant in _material_bodies:
+		var body: Dictionary = _material_bodies[id]
+		if body.get("active",false) and is_instance_valid(body.node):
+			PhysicsServer2D.body_set_state(body.node.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING,false)
+			woken.append(int(id))
+	refresh_dynamic_states()
+	_publish()
+	var payload: Dictionary = _native_segment_payload(observe())
+	var acknowledged: Dictionary = _native_world.object_shard_accept_motion(payload.get("poses",[]))
+	if not acknowledged.get("ok",false):
+		return _material_hold("world_support_wake_publication",{"removal":receipt,"wake":acknowledged})
+	receipt["committed"] = true
+	receipt["woken_bodies"] = woken
+	receipt["physics_step"] = _manual_step_count
+	receipt["reason"] = "world_supports_removed_terrain_installed_actual_cohort_woken"
+	return receipt
+
+
 func request_m5_native_edit(changes: Array, stop_after: String = "") -> Dictionary:
 	if not _material_boundary() or _m5_pending or not _m5_enabled or changes.is_empty() or changes.size() > 64:
 		return {"accepted":false,"reason":"m5_native_edit_owner_boundary"}
@@ -1510,6 +1550,16 @@ func request_m5_micro_split(slot: int, local_index: int, stop_after: String = ""
 		return {"accepted":false,"reason":"micro_split_exact_occupied_cell_required"}
 	if (not expected_source.is_empty() and expected_source != rows[slot].observation) or (not expected_atom.is_empty() and expected_atom != selected):
 		return {"accepted":false,"reason":"micro_split_stale_selection"}
+	# Capacity is already impossible at this completed native frontier. Report
+	# that stable reason before inspecting transient contact-cache partners from
+	# an immediately preceding retirement. Native admission still repeats its
+	# own capacity and complete contact/custody checks for every possible cut.
+	var free_slots: int = 0
+	for row: Dictionary in rows:
+		if not row.get("active",false) and not row.get("retirement_pending",false):
+			free_slots += 1
+	if free_slots < 2:
+		return {"accepted":false,"reason":"Capacity","free_slots":free_slots,"required_free_slots":2}
 	var prepared: Dictionary = _m5_split_operation("micro_split_prepare",{"micro_slot":slot,
 		"local_index":local_index,"source":rows[slot].observation.duplicate(true),"atom":selected})
 	if not prepared.get("accepted",false):
@@ -1542,6 +1592,12 @@ func _reserve_m5_split_child(child: Dictionary) -> Dictionary:
 		var reserved: Dictionary = _m5_micro_destination.reserve_physics(specification)
 		if not reserved.get("accepted",false):
 			return reserved
+		# Recut children keep the exact source basis, including its binary32
+		# rotation, rather than round-tripping it through an angle and new origin.
+		var split: Dictionary = m5_status().compact_split
+		var source: Dictionary = _m5_micro_destination._slots[int(split.source.transaction)]
+		PhysicsServer2D.body_set_state(_m5_micro_destination._slots[transaction].rid,PhysicsServer2D.BODY_STATE_TRANSFORM,
+			PhysicsServer2D.body_get_state(source.rid,PhysicsServer2D.BODY_STATE_TRANSFORM))
 	return {"accepted":true,"transaction":transaction,"rid":_m5_micro_destination._slots[transaction].rid}
 
 

@@ -529,10 +529,14 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
                 row["native_angular_impulse"]=response.angular_impulse;
                 row["energy_before"]=response.energy_before;row["energy_after"]=response.energy_after;
                 row["velocity_quantization_error"]=response.quantization_error;
+                row["velocity_quantization_candidates"]=static_cast<int64_t>(response.quantization_candidates);
+                row["velocity_quantization_fallbacks"]=static_cast<int64_t>(response.quantization_fallbacks);
+                row["velocity_quantization_policy"]="nearest-then-four-admissible-cell-corners-v1";
                 row["backend_rounding_energy_bound"]=response.backend_rounding_energy_bound;
                 row["numerical_energy_bound"]=response.numerical_energy_bound;
                 row["lattice_projection_angular_change"]=response.projection_angular_change;
                 row["contact_solver"]="bounded-unilateral-body-cardinal-chain-v1";
+                row["contact_claim_order"]="ascending-authenticated-sweep-fraction-v1";
                 row["active_contact_constraints"]=static_cast<int64_t>(response.solver_constraints);
                 row["contact_solver_additions"]=static_cast<int64_t>(response.solver_additions);
                 row["contact_constraint_residual"]=response.solver_residual;
