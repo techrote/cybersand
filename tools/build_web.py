@@ -49,6 +49,53 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+# Firefox has no WebAssembly.Function, so the pinned Emscripten dynamic-linking
+# loader wraps every unresolved JS import in its own one-function wasm module.
+# reportUndefinedSymbols does this for each GOT.func entry in the main thread and
+# in every pthread worker: 357 imports x (1 + 32 pool workers) ~= 11,800 modules
+# per Threaded document. Firefox charges each about 128 KiB of a ~2 GiB per-process
+# executable budget (16,350 measured), leaving no margin, so an ordinary owner
+# transfer exhausted it (docs/audits/2026-12-15-web-firefox-threaded-loader-oom.md).
+# This keeps the loader's semantics and exact table-slot order (pthreads need
+# identical function-pointer indices in every context; a JS function backing
+# several symbols keeps one slot) and builds ONE module per context. The toolchain pin is unchanged; an unexpected loader shape fails closed.
+THREADED_LOADER_TRANSFORM = "firefox-batched-undefined-symbol-wrappers-v1"
+_UNDEFINED_SYMBOLS_ORIGINAL = ('reportUndefinedSymbols=()=>{for(var[symName,entry]of Object.entries(GOT)){if(entry.value==-1)'
+            '{var value=resolveGlobalSymbol(symName,true).sym;if(!value&&!entry.required){entry.value=0;continue}'
+            'if(typeof value=="function"){entry.value=addFunction(value,value.sig)}else if(typeof value=="number")'
+            '{entry.value=value}else if(typeof value.value=="number"){entry.value=value}else{throw new Error(`bad '
+            'export type for \'${symName}\': ${typeof value} (${value})`)}}}};')
+_UNDEFINED_SYMBOLS_BATCHED = ('reportUndefinedSymbols=()=>{var cybersandBatch=[],cybersandPending=new Map;for(var[symName,entry]of Object.entries(GOT))'
+               '{if(entry.value==-1){var value=resolveGlobalSymbol(symName,true).sym;if(!value&&!entry.required)'
+               '{entry.value=0;continue}if(typeof value=="function"){var known=getFunctionAddress(value)||cybersandPending.get(value);if(known)'
+               '{entry.value=known;continue}var slot=getEmptyTableSlot();try{setWasmTableEntry(slot,value);'
+               'functionsInTableMap.set(value,slot);entry.value=slot}catch(err){if(!(err instanceof TypeError))'
+               '{throw err}cybersandPending.set(value,slot);cybersandBatch.push([entry,value,slot])}}else if(typeof value=="number"){entry.value=value}'
+               'else if(typeof value.value=="number"){entry.value=value}else{throw new Error(`bad export type for '
+               '\'${symName}\': ${typeof value} (${value})`)}}}cybersandBatchWrap(cybersandBatch)};'
+               # One module per context: K typed imports, each re-exported (same calling
+               # semantics as convertJsFunctionToWasm's single import re-export).
+               'var cybersandBatchWrap=pending=>{if(!pending.length)return;var leb=n=>{var o=[];do{var b=n&127;'
+               'n>>>=7;if(n)b|=128;o.push(b)}while(n);return o};var name=s=>[...leb(s.length),...Array.from(s,'
+               'c=>c.charCodeAt(0))];var section=(id,body)=>[id,...leb(body.length),...body];var types=[],typeIndex='
+               'new Map(),imports=[],exports=[],functions={};pending.forEach(([entry,func,slot],i)=>{var sig=func.sig;'
+               'if(!typeIndex.has(sig)){typeIndex.set(sig,types.length);types.push([96,...generateTypePack(sig.slice(1)),'
+               '...generateTypePack(sig[0]==="v"?"":sig[0])])}imports.push(...name("e"),...name(""+i),0,'
+               '...leb(typeIndex.get(sig)));exports.push(...name(""+i),0,...leb(i));functions[""+i]=func});'
+               'var bytes=Uint8Array.from([0,97,115,109,1,0,0,0,...section(1,[...leb(types.length),...types.flat()]),'
+               '...section(2,[...leb(pending.length),...imports]),...section(7,[...leb(pending.length),...exports])]);'
+               'var instance=new WebAssembly.Instance(new WebAssembly.Module(bytes),{e:functions});'
+               'pending.forEach(([entry,func,slot],i)=>{setWasmTableEntry(slot,instance.exports[""+i]);'
+               'functionsInTableMap.set(func,slot);entry.value=slot})};')
+
+
+def batch_undefined_symbol_wrappers(loader: str) -> str:
+    if loader.count(_UNDEFINED_SYMBOLS_ORIGINAL) != 1:
+        raise RuntimeError("Pinned Emscripten reportUndefinedSymbols shape not found exactly once; "
+                           "refusing to emit an unbatched Firefox Threaded loader")
+    return loader.replace(_UNDEFINED_SYMBOLS_ORIGINAL, _UNDEFINED_SYMBOLS_BATCHED)
+
+
 def verify_source_commit(source_commit: str | None) -> str | None:
     """Refuse a Git label that does not describe this checkout before mutation."""
     head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"],
@@ -569,6 +616,14 @@ def main() -> None:
     exported_native = output_dir / library.name
     if not exported_native.is_file() or sha256(exported_native) != sha256(library):
         raise RuntimeError("Export omitted or selected the wrong native Web side module")
+    loader_transform = None
+    if threaded:
+        loader = output_dir / "index.js"
+        before = sha256(loader)
+        loader.write_text(batch_undefined_symbol_wrappers(loader.read_text(encoding="utf-8")),
+                          encoding="utf-8", newline="")
+        loader_transform = {"name": THREADED_LOADER_TRANSFORM, "index_js_exported_sha256": before,
+                            "index_js_sha256": sha256(loader)}
     shutil.copy2(stage / "web-application-source.json", output_dir / "web-application-source.json")
     for name in ("THIRD_PARTY_NOTICES.md", "LICENSE_STATUS.md"):
         shutil.copy2(ROOT / name, output_dir / name)
@@ -595,7 +650,8 @@ def main() -> None:
                 "auto_worker_policy": "logical<4:2; logical<12:4; otherwise:6",
                 "rapier": "disabled" if args.cellular_only else "0.35.2",
                 "rapier_sha256": None if args.cellular_only else artifact["sha256"],
-                "water_runtime": web_runtime_identity}
+                "water_runtime": web_runtime_identity,
+                "loader_transform": loader_transform}
     identity["editor_runtime"] = (
         json.loads(manifest_path(native_library).read_text(encoding="utf-8"))
         if native_library else {
