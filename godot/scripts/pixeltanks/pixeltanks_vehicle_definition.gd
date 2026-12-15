@@ -217,9 +217,17 @@ static func validate(value: Variant) -> String:
 			return "initial ballast stock outside authored capacity"
 		if float(stock) > 0.0 and float(stock) <= 0.001:
 			return "positive initial ballast stock must exceed the release threshold"
+	# TRACKED-GROUND-002: track runs exist only in the raycast model. Sampled and
+	# linked tracks would ignore them, then capture a differing live zero that
+	# restore refuses, so the authored keys are refused up front.
+	for key: String in ["approach_run","approach_angle","approach_reach","approach_terrain","traction_control"]:
+		if definition.has(key) and str(definition.track_architecture) != "raycast_virtual":
+			return "track runs require raycast_virtual: "+key
+	if definition.has("approach_terrain") and str(definition.approach_terrain) not in ["coupled","rigid"]:
+		return "invalid bounded control approach_terrain"
 	var optional_bounds: Dictionary={"drive_response":Vector2(1,24),"brake_response":Vector2(1,30),
 		"drive_slew":Vector2(0,float(definition.target_speed)*8),"suspension_actuator_speed":Vector2(0,24),
-		"support_span_ratio":Vector2(0.6,1.0),"approach_run":Vector2(0,1),"approach_angle":Vector2(15,75),"approach_reach":Vector2(0.6,1.25)}
+		"support_span_ratio":Vector2(0.6,1.0),"approach_run":Vector2(0,1),"approach_angle":Vector2(15,75),"approach_reach":Vector2(0.6,1.25),"traction_control":Vector2(0,1)}
 	for key: String in optional_bounds:
 		if not definition.has(key): continue
 		var number: Variant=definition[key]

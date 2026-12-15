@@ -15,6 +15,17 @@ var _queries: Array[PhysicsRayQueryParameters2D] = []
 var _rows: Array[Dictionary] = []
 # TRACKED-GROUND-003 optional approach/departure track runs (see _approach_sample).
 var _approach_rows: Array[Dictionary] = []
+# TRACKED-GROUND-002: the rows the terrain adapter receives. Identical to _rows
+# unless a loaded run on native soil folds into its end station (see
+# _fuse_approach_terrain); never more than the ordinary stations x 2 rows.
+var _terrain_rows: Array[Dictionary] = []
+var _approach_terrain: Dictionary = {}
+# Engaged run strength. A live toggle ramps it at APPROACH_ENGAGE_RATE per
+# second, so switching runs on against a bank does not apply a full preloaded
+# spring in one tick. -1: snap to the configured value on the first step
+# (construction and restore start engaged, preserving continuation).
+const APPROACH_ENGAGE_RATE: float = 4.0
+var _approach_engaged: float = -1.0
 var _centers := PackedVector2Array()
 var _last_mounts := PackedVector2Array()
 var _lost_wheel: int = -1
@@ -83,6 +94,7 @@ func joints() -> Array[Joint2D]:
 
 func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(), operating: Dictionary = {}) -> Array[Dictionary]:
 	_rows.clear()
+	_terrain_rows.clear()
 	if not _configured:
 		return _rows
 	if not is_finite(dt) or dt <= 0.0 or dt > 1.0 / 30.0:
@@ -237,7 +249,9 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 	# Optional inclined track runs. They join the same load-share budget below,
 	# so total traction stays within the rated force, power and friction.
 	_approach_rows.clear()
-	var approach_strength: float = clampf(float(_config.get("approach_run", 0.0)), 0.0, 1.0) if is_finite(float(_config.get("approach_run", 0.0))) else 0.0
+	var approach_target: float = clampf(float(_config.get("approach_run", 0.0)), 0.0, 1.0) if is_finite(float(_config.get("approach_run", 0.0))) else 0.0
+	_approach_engaged = approach_target if _approach_engaged < 0.0 else move_toward(_approach_engaged, approach_target, APPROACH_ENGAGE_RATE * dt)
+	var approach_strength: float = _approach_engaged
 	if approach_strength > 0.0:
 		for end: int in [1, -1]:
 			var approach: Dictionary = _approach_sample(end, approach_strength, pose, com, linear, omega, transport, transport_origin, down, contact_provider, space, dt, normal_cap)
@@ -314,8 +328,21 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 				# gravity feedforward. The old endpoint law remains a named control.
 				var controlled_speed: float = float(sample.transport_relative_speed) if regulated else speed
 				var grade: float = Vector2(0.0, gravity).dot(tangent) if regulated else 0.0
-				requested = ((belt - controlled_speed) * _number("drive_response", 10.0, 1.0, 24.0) - grade) * mass * share
+				var response: float = _number("drive_response", 10.0, 1.0, 24.0)
 				force_limit = minf(force_limit, maximum_power * share / maxf(1.0, maxf(absf(belt), absf(speed))))
+				# TRACKED-GROUND-002 traction control (optional, 0..1): a belt never
+				# spins faster than the slip that already delivers this contact's
+				# available traction (x1.25, +1 cell/s). Delivered force is unchanged;
+				# only surplus spin, which shears and digs native soil, is removed.
+				var control: float = clampf(_number("traction_control", 0.0, 0.0, 1.0), 0.0, 1.0)
+				if control > 0.0 and share > 0.0 and regulated:
+					var available: float = minf(force_limit, maxf(0.0, float(sample.material_mu)) * _grip_scale * load * 0.5)
+					var direction: float = signf(belt - controlled_speed)
+					var needed: float = (direction * available / (mass * share) + grade) / response
+					var cap: float = controlled_speed + needed * 1.25 + direction
+					if (belt - cap) * direction > 0.0:
+						belt = lerpf(belt, cap, control)
+				requested = ((belt - controlled_speed) * response - grade) * mass * share
 			else:
 				# Neutral coasts: no hidden target-velocity drag.
 				belt = speed
@@ -333,7 +360,7 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 			else:
 				brake_power_used += absf(traction) * maxf(absf(speed), absf(float(sample.transport_relative_speed)))
 			var target_rows: Array[Dictionary] = _approach_rows if bool(sample.get("approach", false)) else _rows
-			target_rows.append({"approach": bool(sample.get("approach", false)), "position": point, "normal": normal, "tangent": tangent, "footprint": footprint, "normal_load": load * 0.5, "traction_requested": requested, "traction_applied": traction, "slip": slip, "relative_speed": speed, "transport_relative_speed": float(sample.transport_relative_speed), "belt_speed": belt, "commanded_speed": commanded_speed, "left_command": left, "right_command": right, "contact_id": index * 2 + side, "station": index, "track_side": "left" if side == 0 else "right", "contact": bool(sample.contact), "geometric_contact": bool(sample.geometric_contact), "out_of_reach": bool(sample.get("out_of_reach",false)), "normal_rejected": bool(sample.normal_rejected), "extension": float(sample.extension), "compression": float(sample.compression), "suspension_travel": float(sample.extension), "saturation": float(sample.extension) <= travel * 0.12 or load >= normal_cap, "spring_force": float(sample.spring_force) * 0.5, "damping_force": float(sample.damping_force) * 0.5, "bump_force": float(sample.bump_force) * 0.5, "terrain_mu": float(sample.material_mu) * _grip_scale, "normal_load_measured": false, "normal_load_source": "unilateral_spring_estimate", "belt_speed_measured": false, "belt_speed_source": "virtual_command_or_free_coast", "traction_source": "applied_impulse", "contact_measured": true, "dynamic_support": is_instance_valid(sample.support_body), "impulse_applied": apply_forces, "native_support": bool(sample.native_support), "displaceable": bool(sample.displaceable), "native_bearing_suppressed": bool(sample.native_bearing_suppressed), "source": str(sample.source), "material_id": int(sample.material_id), "support_distance_offset": float(sample.support_distance_offset)})
+			target_rows.append({"approach": bool(sample.get("approach", false)), "approach_end": int(sample.get("approach_end", 0)), "support": float(sample.get("support", 1.0)), "approach_suppressed": str(sample.get("approach_suppressed", "")), "position": point, "normal": normal, "tangent": tangent, "footprint": footprint, "normal_load": load * 0.5, "traction_requested": requested, "traction_applied": traction, "slip": slip, "relative_speed": speed, "transport_relative_speed": float(sample.transport_relative_speed), "belt_speed": belt, "commanded_speed": commanded_speed, "left_command": left, "right_command": right, "contact_id": index * 2 + side, "station": index, "track_side": "left" if side == 0 else "right", "contact": bool(sample.contact), "geometric_contact": bool(sample.geometric_contact), "out_of_reach": bool(sample.get("out_of_reach",false)), "normal_rejected": bool(sample.normal_rejected), "extension": float(sample.extension), "compression": float(sample.compression), "suspension_travel": float(sample.extension), "saturation": float(sample.extension) <= travel * 0.12 or load >= normal_cap, "spring_force": float(sample.spring_force) * 0.5, "damping_force": float(sample.damping_force) * 0.5, "bump_force": float(sample.bump_force) * 0.5, "terrain_mu": float(sample.material_mu) * _grip_scale, "normal_load_measured": false, "normal_load_source": "unilateral_spring_estimate", "belt_speed_measured": false, "belt_speed_source": "virtual_command_or_free_coast", "traction_source": "applied_impulse", "contact_measured": true, "dynamic_support": is_instance_valid(sample.support_body), "impulse_applied": apply_forces, "native_support": bool(sample.native_support), "displaceable": bool(sample.displaceable), "native_bearing_suppressed": bool(sample.native_bearing_suppressed), "source": str(sample.source), "material_id": int(sample.material_id), "support_distance_offset": float(sample.support_distance_offset)})
 		accumulated_force += force
 		accumulated_torque += (point - com).cross(force)
 		if apply_forces and force.length_squared() > FORCE_EPSILON:
@@ -358,9 +385,89 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 	for row: Dictionary in _approach_rows:
 		approach_load += float(row.normal_load)
 		approach_traction += float(row.traction_applied)
-	_diag.merge({"approach_run": approach_strength, "approach_contacts": _approach_rows.filter(func(r: Dictionary) -> bool: return bool(r.contact)).size() / 2,
+	_diag.merge({"approach_run": approach_target, "approach_engaged": approach_strength, "approach_contacts": _approach_rows.filter(func(r: Dictionary) -> bool: return bool(r.contact)).size() / 2,
 		"approach_load": approach_load, "approach_traction": approach_traction}, true)
+	_fuse_approach_terrain()
+	_diag.merge(_approach_terrain, true)
 	return _rows.duplicate(true)
+
+# Rows for the terrain adapter: the ordinary station rows, with any loaded run
+# on native soil folded into its end station.
+func terrain_rows() -> Array[Dictionary]:
+	return _terrain_rows.duplicate(true)
+
+# TRACKED-GROUND-002 bounded load/shear transfer. The native soil seam admits
+# at most six stations x two rows, one horizontal pressure patch per station.
+# A run is the end of the same belt as its end station, so its load and shear
+# join that station's patch instead of adding rows:
+# * end station not on soil: the patch moves to the run's contact;
+# * both on soil: one patch spans both supported contacts (longer footprint,
+#   lower pressure), carries both loads, and its slip and speeds are the
+#   load-weighted horizontal mean. The Rapier impulses are unchanged.
+# Contacts more than FUSE_HEIGHT apart vertically cannot share a patch (native
+# scans 32 rows up); that load is reported unforwarded, not invented elsewhere.
+const FUSE_HEIGHT: float = 24.0
+func _fuse_approach_terrain() -> void:
+	_terrain_rows = _rows.duplicate(true)
+	var forwarded := 0.0
+	var unforwarded := 0.0
+	var fused := 0
+	var moved := 0
+	for a: Dictionary in _approach_rows:
+		if not bool(a.contact) or not bool(a.native_support) or bool(a.dynamic_support): continue
+		var station: int = _mounts.size() - 1 if int(a.approach_end) > 0 else 0
+		var index: int = station * 2 + (0 if str(a.track_side) == "left" else 1)
+		if index >= _terrain_rows.size(): continue
+		var w: Dictionary = _terrain_rows[index]
+		var a_tx: float = Vector2(a.tangent).x
+		if absf(a_tx) < 0.25:
+			unforwarded += float(a.normal_load)
+			continue
+		var w_soil: bool = bool(w.contact) and bool(w.native_support) and not bool(w.dynamic_support)
+		if not w_soil:
+			# The belt end on soil is this station's only native footprint.
+			var replaced: Dictionary = w.duplicate(true)
+			for key: String in ["position", "normal", "tangent", "footprint", "normal_load", "relative_speed", "transport_relative_speed",
+					"belt_speed", "slip", "contact", "geometric_contact", "native_support", "displaceable", "dynamic_support", "source", "material_id"]:
+				replaced[key] = a[key]
+			replaced["approach_fused"] = "replaced"
+			replaced["approach_load"] = float(a.normal_load)
+			_terrain_rows[index] = replaced
+			forwarded += float(a.normal_load)
+			moved += 1
+			continue
+		var wp: Vector2 = w.position
+		var ap: Vector2 = a.position
+		if absf(ap.y - wp.y) > FUSE_HEIGHT:
+			unforwarded += float(a.normal_load)
+			continue
+		var w_tx: float = Vector2(w.tangent).x
+		var w_half: float = Vector2(w.footprint).x * absf(w_tx) * 0.5
+		var a_half: float = Vector2(a.footprint).x * absf(a_tx) * 0.5
+		var left_x: float = minf(wp.x - w_half, ap.x - a_half)
+		var right_x: float = maxf(wp.x + w_half, ap.x + a_half)
+		var span: float = minf(right_x - left_x, 120.0)
+		var lw: float = float(w.normal_load)
+		var la: float = float(a.normal_load)
+		var total: float = maxf(lw + la, FORCE_EPSILON)
+		# Horizontal components, then expressed along the station tangent.
+		var rel: float = (lw * float(w.relative_speed) * w_tx + la * float(a.relative_speed) * a_tx) / total / w_tx
+		var belt: float = (lw * float(w.belt_speed) * w_tx + la * float(a.belt_speed) * a_tx) / total / w_tx
+		var merged: Dictionary = w.duplicate(true)
+		merged["position"] = Vector2((left_x + right_x) * 0.5, wp.y)
+		merged["footprint"] = Vector2(span / absf(w_tx), Vector2(w.footprint).y)
+		merged["normal_load"] = lw + la
+		merged["relative_speed"] = rel
+		merged["belt_speed"] = belt
+		merged["slip"] = (belt - rel) / maxf(1.0, maxf(absf(belt), absf(rel)))
+		merged["approach_fused"] = "spanned"
+		merged["approach_load"] = la
+		merged["load_centroid_x"] = (lw * wp.x + la * ap.x) / total
+		_terrain_rows[index] = merged
+		forwarded += la
+		fused += 1
+	_approach_terrain = {"approach_soil_forwarded": forwarded, "approach_soil_unforwarded": unforwarded,
+		"approach_spanned_rows": fused, "approach_replaced_rows": moved, "terrain_rows": _terrain_rows.size()}
 
 func approach_rows() -> Array[Dictionary]:
 	return _approach_rows.duplicate(true)
@@ -410,10 +517,28 @@ func _approach_sample(end: int, strength: float, pose: Transform2D, com: Vector2
 	var normal: Vector2 = Vector2(hit.normal).normalized()
 	var point: Vector2 = Vector2(hit.position)
 	if normal.dot(-direction) < 0.2 or normal.dot(Vector2.UP) < -0.3: return {}
+	# A near-vertical face may be one pixel riser of a stepped slope. Probe the
+	# surface STAIR_PROBE cells further along: if it continues within that rise,
+	# the contact takes the slope's chord normal; a tall riser keeps its own.
+	if absf(normal.y) < 0.25:
+		var along: float = signf(-normal.x) if absf(normal.x) > 0.001 else float(end)
+		var top: Vector2 = point + Vector2(along * STAIR_PROBE, -STAIR_PROBE - 0.5)
+		var above: Dictionary = contact_provider.call(top, top + Vector2(0.0, STAIR_PROBE + 0.5)) if contact_provider.is_valid() else _probe(space, top, top + Vector2(0.0, STAIR_PROBE + 0.5))
+		if not above.is_empty() and Vector2(above.normal).dot(Vector2.UP) >= MIN_UP_DOT:
+			var chord: Vector2 = Vector2(above.position) - point
+			if chord.length() > 0.5:
+				var slope_normal := Vector2(chord.y, -chord.x).normalized()
+				if slope_normal.dot(Vector2.UP) < 0.0: slope_normal = -slope_normal
+				normal = slope_normal
 	var distance: float = mount.distance_to(point)
 	var compression: float = rest_distance - distance
-	var spring_rate: float = float(_config.get("spring_rate", 110.0)) * strength
-	var damping: float = float(_config.get("damping", 16.0)) * strength
+	# TRACKED-GROUND-002: the same support law as the ordinary stations. Soft
+	# native support scales stiffness; a damaged end station is weak here too.
+	var end_station: int = _mounts.size() - 1 if end > 0 else 0
+	var support: float = clampf(float(hit.get("support", 1.0)), 0.05, 1.0)
+	var station_strength: float = 0.2 if end_station == _damaged_suspension else 1.0
+	var spring_rate: float = float(_config.get("spring_rate", 110.0)) * strength * station_strength * support
+	var damping: float = float(_config.get("damping", 16.0)) * strength * station_strength
 	var transport_relative: Vector2 = Vector2(transport.x, transport.y) + _cross_velocity(transport.z, point - transport_origin) - _support_velocity(hit, point, dt)
 	var relative: Vector2 = linear + _cross_velocity(omega, point - com) - _support_endpoint_velocity(hit, point)
 	var raw_load: float = spring_rate * compression - damping * transport_relative.dot(normal)
@@ -421,6 +546,25 @@ func _approach_sample(end: int, strength: float, pose: Transform2D, com: Vector2
 	var tangent := Vector2(-normal.y, normal.x)
 	# Front run: forward-up. Rear run: backward-up (its belt sign flips below).
 	if tangent.dot(pose.x.normalized() * float(end) - down) < 0.0: tangent = -tangent
+	# Every native material is a "cellular" contact; only displaceable native
+	# material yields. Rigid native material (concrete, rock) keeps the run.
+	var native_soil: bool = str(hit.get("source", "")) == "cellular" and bool(hit.get("displaceable", false))
+	var suppressed: String = ""
+	if end_station == _lost_wheel:
+		suppressed = "lost_end_station"
+	elif bool(hit.get("native_granular_bearing", false)) and _inside_hull(pose, point):
+		# The hull already bears on this native soil; no second strut reaction.
+		suppressed = "native_bearing"
+	elif native_soil and str(_config.get("approach_terrain", "coupled")) == "rigid":
+		# Rigid-only fallback: runs bear only on Rapier/rigid supports.
+		suppressed = "rigid_only"
+	elif absf(tangent.x) < 0.25:
+		# A near-vertical face (over ~75 deg, any material) is a step riser:
+		# a run pressing on it only pushes the machine back, and soil there has
+		# no native footprint. Stations and hull climb the edge; the run takes
+		# inclined faces only.
+		suppressed = "near_vertical_face"
+	if not suppressed.is_empty(): load = 0.0
 	var support_body: RigidBody2D = hit.get("collider") as RigidBody2D
 	if is_instance_valid(support_body) and support_body.freeze: support_body = null
 	var mu: float = float(_config.get("terrain_mu", 0.8)) * (float(hit.get("friction", 1.0)) if contact_provider.is_valid() else 1.0)
@@ -430,8 +574,26 @@ func _approach_sample(end: int, strength: float, pose: Transform2D, com: Vector2
 		"transport_relative_speed": transport_relative.dot(tangent), "contact": load > FORCE_EPSILON, "geometric_contact": true,
 		"normal_rejected": false, "support_body": support_body, "support_id": 0, "support_velocity": Vector2.ZERO,
 		"material_mu": mu, "native_support": str(hit.get("source", "")) == "cellular", "displaceable": bool(hit.get("displaceable", false)),
-		"native_bearing_suppressed": false, "source": str(hit.get("source", "rapier")), "material_id": int(hit.get("material_id", -1)),
-		"support_distance_offset": 0.0}
+		"native_bearing_suppressed": suppressed == "native_bearing", "source": str(hit.get("source", "rapier")), "material_id": int(hit.get("material_id", -1)),
+		"support_distance_offset": 0.0, "support": support, "approach_suppressed": suppressed}
+
+const STAIR_PROBE: float = 3.0
+
+func _probe(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2) -> Dictionary:
+	var query: PhysicsRayQueryParameters2D = _queries[0]
+	var saved_from: Vector2 = query.from
+	var saved_to: Vector2 = query.to
+	query.from = from
+	query.to = to
+	var hit: Dictionary = space.intersect_ray(query)
+	query.from = saved_from
+	query.to = saved_to
+	return hit
+
+func _inside_hull(pose: Transform2D, point: Vector2) -> bool:
+	var half: Vector2 = Vector2(_config.get("chassis_size", Vector2(40, 10))) * 0.5
+	var local: Vector2 = pose.affine_inverse() * point
+	return absf(local.x) <= half.x and absf(local.y) <= half.y
 
 func damage(kind: String) -> void:
 	match kind:
@@ -489,6 +651,9 @@ func shutdown() -> void:
 	_mounts.clear()
 	_queries.clear()
 	_rows.clear()
+	_approach_rows.clear()
+	_terrain_rows.clear()
+	_approach_engaged = -1.0
 	_centers.clear()
 	_last_mounts.clear()
 	_sleep_support.clear()

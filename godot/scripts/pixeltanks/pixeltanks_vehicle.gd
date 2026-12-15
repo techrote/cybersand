@@ -29,10 +29,14 @@ var brake_latched: bool = false
 # definition's approach_run is only the authored default; continuation stores
 # this value explicitly so a rebuilt vehicle restores it.
 var _approach_run: float = 0.0
+# TRACKED-GROUND-002 optional traction control (0..1, raycast only).
+var _traction_control: float = 0.0
 var effective_gravity_multiplier: float = 1.0
 var _linked_track: RefCounted
 var _raycast_track: RefCounted
 var _raycast_rows: Array[Dictionary] = []
+# TRACKED-GROUND-002: what the terrain adapter receives (runs folded into stations).
+var _raycast_terrain_rows: Array[Dictionary] = []
 var _coupled_suspension: bool = false
 var _space: RID
 var _chassis: RigidBody2D
@@ -104,6 +108,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	ride_offset = 0.0
 	brake_latched = false
 	_approach_run = clampf(float(definition.get("approach_run", 0.0)), 0.0, 1.0) if str(definition.get("track_architecture","")) == "raycast_virtual" else 0.0
+	_traction_control = clampf(float(definition.get("traction_control", 0.0)), 0.0, 1.0) if str(definition.get("track_architecture","")) == "raycast_virtual" else 0.0
 	_previous_velocity = Vector2.ZERO
 	_previous_position = origin
 	_transport_velocity = Vector2.ZERO
@@ -390,6 +395,18 @@ func set_approach_run(value: float) -> bool:
 func approach_run() -> float:
 	return _approach_run
 
+# TRACKED-GROUND-002: live, bounded traction control for the virtual tracks.
+# 0 is the unchanged drive law. Stored like the track runs: explicit state,
+# written to continuation only when it differs from the authored default.
+func set_traction_control(value: float) -> bool:
+	if not is_finite(value) or value < 0.0 or value > 1.0 or str(definition.get("track_architecture","")) != "raycast_virtual": return false
+	_traction_control = value
+	if is_instance_valid(_chassis): PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
+	return true
+
+func traction_control() -> float:
+	return _traction_control
+
 func set_brake_latched(engaged: bool) -> void:
 	brake_latched = engaged
 	if is_instance_valid(_chassis):
@@ -586,6 +603,7 @@ func _configure_raycast_track() -> void:
 	if _raycast_track != null: _raycast_track.shutdown()
 	_raycast_track = RaycastTrack.new()
 	_raycast_rows.clear()
+	_raycast_terrain_rows.clear()
 	_raycast_track.configure(self, _chassis, {
 		"wheel_count": int(definition.wheel_count),
 		"mount_span": _support_span(),
@@ -633,8 +651,13 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 		"max_power": maximum_force * float(definition.target_speed),
 		# TRACKED-GROUND-003: optional inclined track runs; 0 is the unchanged model.
 		"approach_run": _approach_run,
-		"approach_reach": float(definition.get("approach_reach", 1.0))}
+		"approach_reach": float(definition.get("approach_reach", 1.0)),
+		# TRACKED-GROUND-002: "coupled" folds run load on native soil into the
+		# end station's terrain row; "rigid" lets runs bear only on rigid supports.
+		"approach_terrain": str(definition.get("approach_terrain", "coupled")),
+		"traction_control": _traction_control}
 	_raycast_rows = _raycast_track.step(delta, {"left": drive, "right": drive, "brake": 1.0 if brake else 0.0}, Callable(self, "_contact").bind(material_probe), operating)
+	_raycast_terrain_rows = _raycast_track.terrain_rows()
 	var diagnostics: Dictionary = _raycast_track.diagnostics()
 	if not str(diagnostics.get("fault", "")).is_empty() or _raycast_rows.size() != _mounts.size() * 2:
 		fault = "Track Lab raycast step refused: " + str(diagnostics.get("fault", "incomplete rows"))
@@ -665,8 +688,10 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 	_belt_omega = belt_speed / float(_mounts.size()) / radius
 	_motor_torque = _applied_traction * radius
 
+# The station rows the native terrain adapter receives. Without loaded track
+# runs on soil they equal the physical station rows exactly.
 func raycast_contact_rows() -> Array[Dictionary]:
-	return _raycast_rows.duplicate(true)
+	return _raycast_terrain_rows.duplicate(true)
 
 func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe: Callable) -> void:
 	var pose: Transform2D = _pose(_chassis)
@@ -871,6 +896,7 @@ func refresh_observation() -> Dictionary:
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
 		"terrain_assist_active": _terrain_assist_active, "terrain_assist_scale": _terrain_assist_scale,
 		"approach_run": approach_run(),
+		"traction_control": traction_control(),
 		"contact_count": contacts, "normal_load_estimate": load, "traction_force_model": _applied_traction,
 		# Reconstructed poses do not fabricate a controller contact sample.
 		# This describes the last completed turn, not a fresh paused-world ray.
@@ -970,6 +996,7 @@ func capture_state() -> Dictionary:
 	if _raycast_track != null: result["raycast_actuation"] = _raycast_track.capture_actuation_state()
 	# Written only when it differs from the authored default: unchanged saves keep their bytes.
 	if not is_equal_approx(_approach_run, float(definition.get("approach_run", 0.0))): result["approach_run"] = _approach_run
+	if not is_equal_approx(_traction_control, float(definition.get("traction_control", 0.0))): result["traction_control"] = _traction_control
 	return result
 
 func can_restore_state(value: Dictionary) -> bool:
@@ -979,6 +1006,8 @@ func can_restore_state(value: Dictionary) -> bool:
 	if value.has("brake_latched") and not value.brake_latched is bool: return false
 	if value.has("approach_run") and (typeof(value.approach_run) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value.approach_run)) \
 		or float(value.approach_run) < 0.0 or float(value.approach_run) > 1.0 or str(definition.get("track_architecture","")) != "raycast_virtual"): return false
+	if value.has("traction_control") and (typeof(value.traction_control) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value.traction_control)) \
+		or float(value.traction_control) < 0.0 or float(value.traction_control) > 1.0 or str(definition.get("track_architecture","")) != "raycast_virtual"): return false
 	var parts: Array = value.parts
 	var fixed_parts: int = _bodies.size() - _released.size()
 	# In-place restoration cannot remove live owned payloads; the runtime
@@ -1027,6 +1056,7 @@ func restore_state(value: Dictionary) -> bool:
 	ride_offset = float(value.ride_offset)
 	brake_latched = bool(value.get("brake_latched", false))
 	_approach_run = float(value.get("approach_run", definition.get("approach_run", 0.0))) if str(definition.get("track_architecture","")) == "raycast_virtual" else 0.0
+	_traction_control = float(value.get("traction_control", definition.get("traction_control", 0.0))) if str(definition.get("track_architecture","")) == "raycast_virtual" else 0.0
 	_belt_omega = float(value.belt_omega)
 	_set_mass_properties()
 	for index: int in range(parts.size()):
@@ -1067,6 +1097,7 @@ func shutdown() -> void:
 		_raycast_track.shutdown()
 		_raycast_track = null
 	_raycast_rows.clear()
+	_raycast_terrain_rows.clear()
 	if _linked_track != null:
 		_linked_track.shutdown()
 		_linked_track = null
