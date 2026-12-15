@@ -632,11 +632,15 @@ class OptimizationCustody(unittest.TestCase):
                          "f231331733a7dd0e0d4ca11fd2bf46bda8fdc091efd1c69d944b8cfad54d291c")
         self.assertEqual(digest({k: sorted(v) for k, v in optimization.MISSION_PATHS.items()
                                  if k not in (mission, optimization.WAVE_HYBRID_MISSION,
-                                              optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION)}),
+                                              optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION,
+                                              optimization.WAVE_DISCHARGE_MISSION,
+                                              optimization.WAVE_DISCHARGE_HASH_MISSION)}),
                          "cf61ae154c64b2ea61856feb1b9eed462cd94d1fce47c635211d1c23e2a0d12f")
         self.assertEqual(digest({k: v for k, v in optimization.MISSION_ORDER.items()
                                  if k not in (mission, optimization.WAVE_HYBRID_MISSION,
-                                              optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION)}),
+                                              optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION,
+                                              optimization.WAVE_DISCHARGE_MISSION,
+                                              optimization.WAVE_DISCHARGE_HASH_MISSION)}),
                          "ddc6cdc7def392ad93a82a851ff84132c051e33931769cecfb77f4bfb0d590af")
         selected = optimization.TRANSITIONS[82:86]
         self.assertEqual(len(selected), 4)
@@ -698,6 +702,35 @@ class OptimizationCustody(unittest.TestCase):
         self.refuse([self.entry, {**entry, "record": "docs/audits/missing-refusal.md"}])
         self.write(pressure, b"later unregistered serialization drift\n")
         self.refuse([self.entry, entry])
+
+    def test_discharge_two_path_scope_refuses_drift_and_earlier_mission_resume(self):
+        mission=optimization.WAVE_DISCHARGE_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission],frozenset((self.header,self.wave)))
+        header=self.successor_entry(self.header,mission=mission)
+        wave=self.successor_entry(self.wave,mission=mission)
+        entries=[self.entry,header,wave]
+        self.assertEqual(self.check(entries)["mission"],mission)
+        for path in (self.path,self.shader,self.catalogue,self.storage,"native/src/world_pressure.inc"):
+            self.refuse([self.entry,header,{**wave,"path":path}])
+        for field in ("from_lf_sha256","to_lf_sha256"):
+            self.refuse([self.entry,header,{**wave,field:"0"*64}])
+        self.refuse([self.entry,header,{**wave,"record":"docs/audits/missing-discharge.md"}])
+        resumed=self.successor_entry(self.path,mission=optimization.WAVE_HYBRID_MISSION)
+        self.refuse([*entries,resumed])
+        self.write(self.wave,b"unregistered later drain-slot law\n")
+        self.refuse(entries)
+
+    def test_discharge_physical_hash_scope_cannot_resume_the_drain_mission(self):
+        mission=optimization.WAVE_DISCHARGE_HASH_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission],frozenset(("native/src/world_pressure.inc",)))
+        entry=self.successor_entry("native/src/world_pressure.inc",mission=mission)
+        self.assertEqual(self.check([self.entry,entry])["mission"],mission)
+        for path in (self.header,self.wave,self.path,self.storage,self.shader):
+            self.refuse([self.entry,{**entry,"path":path}])
+        for field in ("from_lf_sha256","to_lf_sha256"):
+            self.refuse([self.entry,{**entry,field:"0"*64}])
+        resumed=self.successor_entry(self.wave,mission=optimization.WAVE_DISCHARGE_MISSION)
+        self.refuse([self.entry,entry,resumed])
 
     def test_hybrid_cannot_resume_after_legacy_refusal(self):
         entry = self.successor_entry("native/src/world_pressure.inc",

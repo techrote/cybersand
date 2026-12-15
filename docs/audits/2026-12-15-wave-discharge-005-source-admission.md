@@ -18,11 +18,11 @@ hashes remain unchanged.
 | `native/src/world_wave.inc` | `e21fa25a0a1e7fbe1005d6077e81a38711c24d5d64183544b792986f2b844746` | `144ec69ebe78b25007b1de075e81d0b32c29b68adb6501b8fcaa45f70f8358a0` |
 
 The header declares the private bounded drain-slot query. The Wave fragment
-validates slot0..32, conditionally binds nonzero slot to its existing Wave state
+validates slot 0..32, conditionally binds nonzero slot to its existing Wave state
 hash, and uses start-of-round metadata to suppress carried sideways speed for a
 confined resting-face pour. Its lookup is bounded, reads after the column/flux
 barrier and treats unavailable/excluded neighbours conservatively. The option
-is off at slot0. This record authenticates the exact full bytes above; it does
+is off at slot 0. This record authenticates the exact full bytes above; it does
 not decide whether the experimental law is physically acceptable or complete
 other identity, sparse-boundary, adapter or platform qualification obligations.
 The separate `wave_flow.hpp` option definition and adapter/UI source remain
@@ -31,7 +31,7 @@ registration grants no new material or native source scope to any old mission.
 
 ## Preserved custody
 
-The first91 records have canonical JSON SHA256
+The first 91 records have canonical JSON SHA256
 `a8e5d1ab09281343be430439659fd3729fc978ae265c1eedc00d6c7b44a4d986`.
 Exactly two records follow them, with a new two-path mission after the legacy
 refusal. All old mission scopes/order, material catalogue/ABI baselines and
@@ -68,12 +68,12 @@ Disposition: **Draft/HOLD**. Source
 Only the later physical-comparison path is registered. For enabled Hybrid with
 nonzero slot, its existing input stream now binds the Hybrid knobs and slot,
 plus retained vx/vy/scale/rscale. The zero-run shortcut is bypassed for those
-cells so the production and serial evaluations consume the same bytes. Slot0
+cells so the production and serial evaluations consume the same bytes. Slot 0
 retains its original stream; no transport or persistence format is changed.
 This is one exact pressure-fragment registration after the frozen two-path drain
 registration, not an expansion of that earlier mission.
 
-All first93 records remain exact; their canonical JSON SHA256 is
+All first 93 records remain exact; their canonical JSON SHA256 is
 `d9eb5a26ce31dae8fe1e9ebb4c3baecde916988f2a64a89dc070e290f044a511`.
 The separate source identities and ordering of the Hybrid, legacy refusal,
 drain and M5 reader remain mandatory. The new one-path row authenticates the

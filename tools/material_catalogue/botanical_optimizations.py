@@ -34,6 +34,8 @@ OBJECTSHARD_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJE
 DEVELOPMENT_BASELINE_MISSION = "CUMULATIVE-DEVELOPMENT-BASELINE-010A"
 WAVE_HYBRID_MISSION = "WAVE-HYBRID-INDEPENDENT-ADMISSION-005"
 WAVE_HYBRID_LEGACY_REFUSAL_MISSION = "WAVE-HYBRID-LEGACY-SAVE-REFUSAL-006"
+WAVE_DISCHARGE_MISSION = "WAVE-DISCHARGE-005-SOURCE-ADMISSION-001"
+WAVE_DISCHARGE_HASH_MISSION = "WAVE-DISCHARGE-005-PHYSICAL-HASH-SOURCE-ADMISSION-002"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -137,6 +139,9 @@ MISSION_PATHS = {
     # Exact refusal of the legacy save API for effective Hybrid Worlds only.
     # The prior three-path Hybrid transport admission remains unchanged.
     WAVE_HYBRID_LEGACY_REFUSAL_MISSION: frozenset(("native/src/world_pressure.inc",)),
+    # Exact opt-in drain-slot source; earlier Wave scopes stay frozen.
+    WAVE_DISCHARGE_MISSION: frozenset(("native/include/cybersand/world.hpp", "native/src/world_wave.inc")),
+    WAVE_DISCHARGE_HASH_MISSION: frozenset(("native/src/world_pressure.inc",)),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -152,7 +157,9 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  OBJECTSHARD_RECONCILIATION_MISSION: 15,
                  DEVELOPMENT_BASELINE_MISSION: 16,
                  WAVE_HYBRID_MISSION: 17,
-                 WAVE_HYBRID_LEGACY_REFUSAL_MISSION: 18}
+                 WAVE_HYBRID_LEGACY_REFUSAL_MISSION: 18,
+                 WAVE_DISCHARGE_MISSION: 19,
+                 WAVE_DISCHARGE_HASH_MISSION: 20}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -557,6 +564,34 @@ TRANSITIONS += (
      "to_lf_sha256": "c1218019f11f9529784a4d8691bcb921bfb922f652288347011169646108f3a5",
      "record": "docs/audits/2026-12-15-wave-hybrid-legacy-save-refusal-source-admission.md",
      "mission": WAVE_HYBRID_LEGACY_REFUSAL_MISSION},
+)
+
+
+# Append-only: the opt-in drain slot does not broaden any earlier admission.
+TRANSITIONS += (
+    {"path": "native/include/cybersand/world.hpp",
+     "source_commit": "76cd2ad747058091cce469d36d73ba3c72c64f9b",
+     "from_lf_sha256": "c35ca9241051ed2df7dbb7b24f6e2a67b128900aabba3a260a9b6260659c565c",
+     "to_lf_sha256": "ba4ee18c5224efdcadc0d5c65f5892c43792752183c1d33f00f9dbcfced864f2",
+     "record": "docs/audits/2026-12-15-wave-discharge-005-source-admission.md",
+     "mission": WAVE_DISCHARGE_MISSION},
+    {"path": "native/src/world_wave.inc",
+     "source_commit": "76cd2ad747058091cce469d36d73ba3c72c64f9b",
+     "from_lf_sha256": "e21fa25a0a1e7fbe1005d6077e81a38711c24d5d64183544b792986f2b844746",
+     "to_lf_sha256": "144ec69ebe78b25007b1de075e81d0b32c29b68adb6501b8fcaa45f70f8358a0",
+     "record": "docs/audits/2026-12-15-wave-discharge-005-source-admission.md",
+     "mission": WAVE_DISCHARGE_MISSION},
+)
+
+
+# Separate append-only correction: no earlier mission receives another path.
+TRANSITIONS += (
+    {"path": "native/src/world_pressure.inc",
+     "source_commit": "b04e220de32c702150799740214baf2d2720a6ac",
+     "from_lf_sha256": "c1218019f11f9529784a4d8691bcb921bfb922f652288347011169646108f3a5",
+     "to_lf_sha256": "7c856d51b1f52d239344f87dbd7ba5a3b157cba433ab3a40479abd2fa6a3a5fd",
+     "record": "docs/audits/2026-12-15-wave-discharge-005-source-admission.md",
+     "mission": WAVE_DISCHARGE_HASH_MISSION},
 )
 
 
