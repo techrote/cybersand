@@ -31,7 +31,7 @@ func run() -> void:
 		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 		policy = bridge.call(&"default_liquid_policy")
 	var models := Catalog.ids()
-	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + Boats.IDS.size() + 1,
+	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + Boats.IDS.size() + 1 + 10,
 		"all accepted physical identities and unchanged fleet are discoverable")
 	var historical_models: Array[String] = []
 	for index: int in Fleet.count(): historical_models.append(Fleet.stable_id(index))
@@ -42,8 +42,12 @@ func run() -> void:
 		"complete original fleet, barrel, physical and 4LY catalogue retains its exact ordering")
 	var boat_models: Array[String] = []
 	for model: StringName in Boats.IDS: boat_models.append(str(model))
-	check(models.slice(historical_models.size()) == boat_models and boat_models.size() == 9,
+	var aircraft_start := historical_models.size() + boat_models.size()
+	check(models.slice(historical_models.size(), aircraft_start) == boat_models and boat_models.size() == 9,
 		"exact nine recovered boat identities append without replacing an original family")
+	check(models.slice(aircraft_start) == ["pxf_wisp", "pxf_albatross", "pxf_kestrel", "pxf_stratus",
+		"pxf_helix", "pxf_atlas", "pxf_nimbus", "pxf_pelican", "pxf_icarus", "pxf_zephyr"],
+		"all ten PixelFlyers append after the unchanged boat catalogue in authored order")
 	var seen := {}
 	var maximum_parts := 0
 	for model: String in models:
