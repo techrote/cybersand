@@ -3,6 +3,7 @@
   "reviewed": "2026-12-14",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/wave-hybrid-phase4-admission.md",
     "operations/persistent-expedition-evaluation.md",
     "operations/final-repository-admission-013.md",
     "operations/final-repository-admission-013-rendering.md",

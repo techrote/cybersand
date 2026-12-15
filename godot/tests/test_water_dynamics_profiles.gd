@@ -43,10 +43,15 @@ func matches_profile(index: int, previous_generation: int) -> bool:
 				and not bool(spill.get("enabled",true)) and not bool(spill.get("parcels",true)) \
 				and int(spill.get("parcels_capacity",-1)) == 0 \
 				and w.get("construction_options",{}).get("workbench_ballistic") == false
+		if index == 12:
+			# #1015 hybrid: gameplay rounds/coast, spill on, no parcel release.
+			return int(w.get("substeps",0)) == 2 and int(w.get("hybrid",{}).get("enabled",0)) == 1 \
+				and bool(spill.get("enabled",false)) and not bool(spill.get("parcels",true)) \
+				and int(spill.get("launch_budget",-1)) == 0
 		var rounds := 3 if index == 6 else 2
 		var coast := 256 if index == 6 else (128 if index == 10 else 32)
 		var budget := 1024 if index == 6 else (512 if index == 10 else 128)
-		return int(w.get("substeps",0)) == rounds and int(w.get("parameters",{}).get("coast",-1)) == coast \
+		return int(w.get("hybrid",{}).get("enabled",0)) == 0 and int(w.get("substeps",0)) == rounds and int(w.get("parameters",{}).get("coast",-1)) == coast \
 			and bool(spill.get("parcels",false)) and int(spill.get("launch_budget",-1)) == budget \
 			and int(spill.get("parcels_capacity",0)) == (32768 if budget > 256 else 4096)
 	var c: Dictionary = w.get("construction_options",{})
@@ -67,7 +72,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var completed := 0
-	for index: int in [0,1,2,3,4,5,6,10,7,8,9,0]:
+	for index: int in [0,1,2,3,4,5,6,10,7,8,9,11,12,0]:
 		var before := generation()
 		if not require(panel.water_spray.stage_water_profile(index),"stage "+str(index)): break
 		if not require(generation() == before,"stage must not replace World"): break
@@ -82,5 +87,5 @@ func _run() -> void:
 	main.queue_free()
 	await process_frame
 	await process_frame
-	print("WATER_DYNAMICS_PROFILE_RESULT ",JSON.stringify({"completed":completed,"required":12,"failures":failures}))
-	quit(0 if failures.is_empty() and completed == 12 else 1)
+	print("WATER_DYNAMICS_PROFILE_RESULT ",JSON.stringify({"completed":completed,"required":14,"failures":failures}))
+	quit(0 if failures.is_empty() and completed == 14 else 1)

@@ -59,6 +59,7 @@ SOLIDING_SAN_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefine
 BENCH_SOURCES := native/bench/benchmark.cpp
 PHYSICS_CHARACTERISATION_SOURCES := $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/bench/physics_characterisation.cpp
 
+.PHONY: wave-hybrid-test wave-hybrid-bench wave-hybrid-sanitize wave-hybrid-thread-sanitize
 .PHONY: all soliding-test soliding-sanitize soliding-benchmark-smoke soliding-stage3-cost-smoke soliding-stage3b-validation-apparatus-test soliding-stage3b-runtime-storage-test soliding-stage3b-spatial-index-test soliding-stage3b-sparse-mutation-witness-test test c-header-check benchmark shared debug sanitize thread-sanitize clean
 
 all: test benchmark shared
@@ -250,6 +251,30 @@ $(BUILD_DIR)/wave_waterwall: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/
 	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/wave_waterwall.cpp -o $@
 
 wave-waterwall: $(BUILD_DIR)/wave_waterwall
+
+# WAVEFLOW-HYBRID-HYDRODYNAMICS-004 (#1015): opt-in hybrid Wave candidate.
+$(BUILD_DIR)/test_wave_hybrid: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_hybrid.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) native/tests/test_wave_hybrid.cpp -o $@
+
+wave-hybrid-test: $(BUILD_DIR)/test_wave_hybrid
+	./$(BUILD_DIR)/test_wave_hybrid
+
+$(BUILD_DIR)/test_wave_hybrid_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_hybrid.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) native/tests/test_wave_hybrid.cpp -o $@
+
+$(BUILD_DIR)/test_wave_hybrid_tsan: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_hybrid.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(CORE_SOURCES) native/tests/test_wave_hybrid.cpp -o $@
+
+wave-hybrid-sanitize: $(BUILD_DIR)/test_wave_hybrid_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_hybrid_sanitized
+
+wave-hybrid-thread-sanitize: $(BUILD_DIR)/test_wave_hybrid_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_hybrid_tsan
+
+$(BUILD_DIR)/wave_hybrid: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/wave_hybrid.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/wave_hybrid.cpp -o $@
+
+wave-hybrid-bench: $(BUILD_DIR)/wave_hybrid
 
 wave-spill-test: $(BUILD_DIR)/test_wave_spill
 	./$(BUILD_DIR)/test_wave_spill

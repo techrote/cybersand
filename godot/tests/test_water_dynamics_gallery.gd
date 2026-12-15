@@ -19,7 +19,7 @@ func _initialize() -> void:
 		var again := Gallery.create(entry.id,PackedInt32Array([1]))
 		if data != again: errors.append("unstable start "+str(entry.id))
 		if data.edits.is_empty(): errors.append("empty start "+str(entry.id))
-	if Renaissance.STARTS.size() != 11 or ids.size() != 16: errors.append("wrong gallery population")
+	if Renaissance.STARTS.size() != 11 or ids.size() != 17: errors.append("wrong gallery population")
 	var original := Gallery.create(Original.ID,PackedInt32Array([1]))
 	if original.get("extent",[]) != [1280,1024] or original.get("edits",[]).size() != 1530:
 		errors.append("original owner canvas was not recovered exactly")

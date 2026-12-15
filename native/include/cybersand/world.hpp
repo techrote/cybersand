@@ -766,7 +766,10 @@ public:
     static constexpr std::uint32_t kPhysicalStateFormatVersion = 2;
     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
         // Zero explicitly means that exact physical continuation is unsupported.
-        return has_material_primitives() || material_audition_changes_behavior() ? 0U
+        // The #1015 hybrid Wave candidate keeps per-cell fall velocity that
+        // CYPS6 cannot represent: its continuation is explicitly unsupported.
+        return has_material_primitives() || material_audition_changes_behavior() ||
+               (config_.wave_flow.enabled && config_.wave_flow.hybrid.enabled != 0) ? 0U
              : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
@@ -915,6 +918,9 @@ private:
     void wave_column_task_impl(std::size_t task_index) noexcept;
     void wave_flux_task(std::size_t task_index) noexcept;
     void wave_apply_task(std::size_t task_index) noexcept;
+    void wave_reconcile_task(std::size_t task_index) noexcept;
+    void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
+                               std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);

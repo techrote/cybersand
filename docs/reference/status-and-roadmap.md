@@ -10,6 +10,12 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+**Wave Hybrid Phase 4: source preparation, Draft/HOLD.** The
+[integration route](../operations/wave-hybrid-phase4-admission.md) preserves
+refinement and the Hybrid law, registers the actual canvas regression and keeps
+temporary unqualified runtimes. The three legacy spill cases now have local
+successor evidence. Fresh publication and hosted qualification remain required.
+
 The [14 December separate creative and refinement producer](../operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
 registers `codex/admit-refinement` for the unchanged corrective workflow while
 retaining its actual branch identity and fresh-build requirement. This is an

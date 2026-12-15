@@ -1516,6 +1516,45 @@ def registered_cases():
 
 
 class ArchitectureContextTests(unittest.TestCase):
+    def test_wave_hybrid_canvas_uses_graphical_owner_route_on_both_platforms(self):
+        case = next(case for case in subject.discover_cases() if case.name == "test_wave_hybrid_canvas")
+        self.assertTrue(case.requires_display)
+        self.assertTrue(context.windows_applicable(case))
+        self.assertEqual(case.timeout, subject.execution_policy.case_seconds(case.name, True))
+        for platform, driver in (("linux", "x11"), ("win32", "opengl3_angle")):
+            with self.subTest(platform=platform):
+                command = subject.case_command("godot", case, platform)
+                self.assertNotIn("--headless", command)
+                self.assertIn(driver, command)
+                self.assertEqual(command[-5:], ["--script", "res://tests/test_wave_hybrid_canvas.gd",
+                                               "--", "--workbench", "--wave-hybrid"])
+
+    def test_wave_hybrid_canvas_keeps_exact_showcase_horizon_and_private_capture_path(self):
+        inherited = {**os.environ, "WAVE_HYBRID_CANVASES": "unrelated-save",
+                     "WAVE_HYBRID_TICKS": "60", "WAVE_HYBRID_OUTPUT": "unrelated-output"}
+        keys = ("WAVE_HYBRID_CANVASES", "WAVE_HYBRID_TICKS", "WAVE_HYBRID_OUTPUT")
+        command = [sys.executable, "-c", "import json,os; print(json.dumps({key:os.environ.get(key) for key in "
+                   + repr(keys) + "}))"]
+        with tempfile.TemporaryDirectory() as directory:
+            paths = []
+            for index in range(2):
+                output = Path(directory) / str(index)
+                output.mkdir()
+                with mock.patch.object(subject, "case_command", return_value=command), redirect_stdout(io.StringIO()):
+                    record, failed = subject.run_case("unused", fake("test_wave_hybrid_canvas", 1),
+                                                      output, "case", env=inherited)
+                self.assertFalse(failed)
+                observed = json.loads((output / record["log"]).read_text())
+                self.assertEqual(observed["WAVE_HYBRID_CANVASES"], "wave-hybrid-eval")
+                self.assertEqual(observed["WAVE_HYBRID_TICKS"], "300")
+                expected = str((output / "test_wave_hybrid_canvas-artifacts").resolve())
+                self.assertEqual(observed["WAVE_HYBRID_OUTPUT"], expected)
+                paths.append(expected)
+            self.assertNotEqual(*paths)
+        self.assertEqual(inherited["WAVE_HYBRID_CANVASES"], "unrelated-save")
+        self.assertEqual(inherited["WAVE_HYBRID_TICKS"], "60")
+        self.assertEqual(inherited["WAVE_HYBRID_OUTPUT"], "unrelated-output")
+
     def test_megaflora_performance_uses_real_display_and_original_experiment(self):
         case = next(case for case in subject.discover_cases()
                     if case.name == "test_megaflora_performance_app")

@@ -605,7 +605,10 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             command += ["--render-thread", "safe"]
     else:
         command.append("--headless")
-    return [*command, "--path", str(ROOT / "godot"), *case.flags]
+    command = [*command, "--path", str(ROOT / "godot"), *case.flags]
+    if case.name == "test_wave_hybrid_canvas":
+        command += ["--", "--workbench", "--wave-hybrid"]
+    return command
 
 
 def _bounded_file_tail(handle, byte_limit: int) -> tuple[bytes, bool]:
@@ -1133,6 +1136,12 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    if case.name == "test_wave_hybrid_canvas":
+        # The ordinary Water Lab route loads the permanent exact showcase.
+        # Keep the fixture's original 300-tick horizon and per-case captures;
+        # inherited diagnostic overrides cannot shorten or replace the case.
+        process_env.update(WAVE_HYBRID_CANVASES="wave-hybrid-eval", WAVE_HYBRID_TICKS="300",
+                           WAVE_HYBRID_OUTPUT=process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
     historical_input = pixelboats_historical_context.prepare(case.name, process_env, output_dir, ROOT)
     mainline_before = None
     if mainline_feature_context.registered(case.name):

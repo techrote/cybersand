@@ -2,7 +2,7 @@ name: Cumulative runtime delivery preflight (candidate only)
 
 on:
   push:
-    branches: [integration/cumulative-foundation-performance-closure-002, research/foundation-workbench-startup-002, codex/parallel-portfolio-convergence-001]
+    branches: [integration/cumulative-foundation-performance-closure-002, research/foundation-workbench-startup-002, codex/parallel-portfolio-convergence-001, claude/cybersand-water-physics-237c7c]
     paths:
       - '.github/workflows/cumulative-runtime-delivery-001.yml'
       - 'tools/cumulative_runtime_preflight/**'

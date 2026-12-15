@@ -630,16 +630,51 @@ class OptimizationCustody(unittest.TestCase):
         self.assertEqual(digest(sorted(optimization.ALLOWED_PATHS)),
                          "f231331733a7dd0e0d4ca11fd2bf46bda8fdc091efd1c69d944b8cfad54d291c")
         self.assertEqual(digest({k: sorted(v) for k, v in optimization.MISSION_PATHS.items()
-                                 if k != mission}),
+                                 if k not in (mission, optimization.WAVE_HYBRID_MISSION)}),
                          "cf61ae154c64b2ea61856feb1b9eed462cd94d1fce47c635211d1c23e2a0d12f")
         self.assertEqual(digest({k: v for k, v in optimization.MISSION_ORDER.items()
-                                 if k != mission}),
+                                 if k not in (mission, optimization.WAVE_HYBRID_MISSION)}),
                          "ddc6cdc7def392ad93a82a851ff84132c051e33931769cecfb77f4bfb0d590af")
         selected = optimization.TRANSITIONS[82:86]
         self.assertEqual(len(selected), 4)
         self.assertEqual({row["mission"] for row in selected}, {mission})
         self.assertEqual({row["source_commit"] for row in selected},
                          {"83608c95362ca6bd174b482b0ef62c6ccf25acbb"})
+
+    def test_wave_hybrid_adds_only_three_exact_records_and_retains_87(self):
+        import hashlib
+        import json
+        prior = optimization.TRANSITIONS[:87]
+        self.assertEqual(hashlib.sha256(json.dumps(prior[:86], sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest(),
+            "0a08d24a9e68211dd5bf33182e7b37220379b9c78ed400ceef8ced8b0c9d354a")
+        self.assertEqual(prior[86]["source_commit"], "ae8c4270592be3157af1d0d78b543e71eb26a4e8")
+        mission = optimization.WAVE_HYBRID_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.header, self.path, self.wave)))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.DEVELOPMENT_BASELINE_MISSION])
+        rows = optimization.TRANSITIONS[87:90]
+        self.assertEqual(len(optimization.TRANSITIONS), 90)
+        self.assertEqual({row["path"] for row in rows}, optimization.MISSION_PATHS[mission])
+        self.assertEqual({row["source_commit"] for row in rows}, {"18acc5f91fa041535a58c5791b6ab36c5a58158e"})
+        self.assertEqual({row["mission"] for row in rows}, {mission})
+        self.assertEqual({row["record"] for row in rows}, {"docs/audits/2026-12-13-wave-hybrid-005-source-admission.md"})
+        for row in rows:
+            self.assertEqual(guard.sha(guard._retained_file(guard.ROOT, row["source_commit"], row["path"])),
+                             row["to_lf_sha256"])
+            self.assertEqual(guard.sha(guard._retained_file(guard.ROOT, "bd060b2c8da15a69c1f00b68fdb26e88c92591c5", row["path"])),
+                             row["from_lf_sha256"])
+
+    def test_wave_hybrid_rejects_out_of_scope_and_later_drift(self):
+        mission = optimization.WAVE_HYBRID_MISSION
+        entry = self.successor_entry(self.wave, mission=mission)
+        self.assertEqual(self.check([self.entry, entry])["mission"], mission)
+        for path in (self.shader, self.storage, self.catalogue, "native/src/world_pressure.inc"):
+            self.refuse([self.entry, {**entry, "path": path}])
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([self.entry, {**entry, field: "0" * 64}])
+        self.write(self.wave, b"unreviewed Wave drift\n")
+        self.refuse([self.entry, entry])
 
     def test_development_baseline_has_exact_four_path_scope_and_cannot_reopen_m5(self):
         mission = optimization.DEVELOPMENT_BASELINE_MISSION

@@ -183,9 +183,9 @@ $record = [ordered]@{
     }
     licensing = [ordered]@{
         runtime_end_user_license = 'Microsoft-Visual-C-Runtime-LICENSE.docx'
-        runtime_license_url = 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+        runtime_license_url = 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-C-Runtime-2015-2022-License-1-2-1.docx'
         developer_license = 'Microsoft-Visual-Studio-2022-LICENSE.docx'
-        developer_license_url = 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+        developer_license_url = 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-Studio-2022-Enterprise-Professional-License-EN-2-1.docx'
         redistribution_basis = 'Visual Studio 2022 Professional/Enterprise licence, section 5, and the referenced distributable-code list; the runtime end-user licence is not the redistribution grant.'
         redistribution_list_url = 'https://aka.ms/vs/17/redistribution'
         deployment_guidance_url = 'https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files'
