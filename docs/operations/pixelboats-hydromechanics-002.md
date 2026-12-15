@@ -188,3 +188,13 @@ and the v1 contact bias (point 4) remain.
 * Graphical frame cost, Windows behaviour and per-stage coupling profiles (candidate search,
   quadrature, Rapier, spray, draw) were not measured here. Native tick time on this basin
   was 5.8 ms (Linux, one worker).
+
+### Integrated Windows control on 15 December 2026
+
+For the same [integrated Windows source and binaries](fragment-contact-004.md#integrated-windows-verification-on-15-december-2026),
+`Godot --headless --path godot --script res://tests/test_pixelboat_flotation_damping.gd`
+passed all 100 checks, including the Rig and Setup paths. The separate
+hydromechanics, checkpoint, hydro geometry, maritime hydrodynamics and mechanical
+boat boundary fixtures also passed with those controller and damping scripts.
+No local per-test timeout was set. Neutral heave and drift still require
+independent assessment. The optional authoring controls leave defaults intact.

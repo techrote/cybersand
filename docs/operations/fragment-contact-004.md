@@ -246,3 +246,36 @@ No production checkout, index or native binary is changed by execution.
 These are Linux headless controls with private data/config/cache and sequential
 `nice -n 10` processes, bounded at 180 seconds for import and 600 seconds per
 test. They establish no rendered/Windows or owner acceptance claim.
+
+### Integrated Windows verification on 15 December 2026
+
+The isolated Windows project used the Godot sources of `ac6ac03f56427b184274b42d641eebfa87e6be9b`
+for these controls (final activation fixture copied as `latest_activation.gd`).
+Godot 4.7 stable headless, Rapier 0.35.2, one worker and four segments for Timber.
+SHA-256 values for the console launcher, engine, Rapier and native extension follow in order.
+
+```text
+d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c
+b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8
+8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22
+b6d87525ccdfdb62d6314c3b76607480747fac2cc82e0176130557551a0b30cc
+```
+
+After an isolated import, run Godot with `--headless --path godot --script`
+and each resource below. No per-test timeout was set for these local runs.
+Require successful exit and no script errors in addition to the result marker.
+
+- `res://tests/test_material_activation_sleep_contact.gd` passed 26,784 checks including a paused child edit.
+- `res://tests/test_timber_acid_fragment_contact.gd -- --timber-mode=step --timber-intervals=1200`
+  passed 4,816 checks. Replacing `step` with `play` passed 3,617.
+  Both completed 4,800 segments with 5,319 completed and 136 roster samples,
+  zero sleep mismatches, no floor penetrations, no bodies awake at the end
+  and a peak Wood count equal to the starting 1,526.
+- The earlier fixture incorrectly read a consumed scratch array and reported
+  success despite a script error. A subsequent comparison at interval 290
+  found native sleep proposals for bodies 8 and 15 while both Rapier and the
+  fresh roster reported awake. The corrected fixture checks roster and
+  completed solver observations separately as described above.
+
+These checks cover headless behaviour. The Tower continuation and single-segment
+refusal remain separate issues.
