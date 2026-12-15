@@ -60,9 +60,31 @@ tracks the independent #1027 runtime qualification. The
 [Windows pacing comparison](../operations/megaflora/performance-001/mature-response-reliability.md)
 covers the integrated refinement candidate and its limits.
 
+## Timber and Acid FRAGMENT-CONTACT-004 — 2026-12-15, Draft/HOLD
+
+[The TIMBER-337 hold](../operations/fragment-contact-004.md) was a contact defect, not a
+speed one. A one-cell Wood split child was activated asleep in the same transition as
+frozen → rigid while resting on the intact Wall floor. It had no floor contact, fell
+through once woken and left the admitted bounds at interval 337. Bodies now activate
+awake and rely on Rapier for subsequent sleep. The original Linux donor ran
+1,200 intervals in Step and Play at 1 and 4 workers with a different deferred
+sleep policy. Its timings do not qualify the revised policy. Tower tick 85 is
+a separate native refusal. The 1-segment `translation_limit` hold is pre-existing.
+
 ## Cumulative development baseline 010A — one usable development product
 
 [010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. The later #976 composite admission and normal merge completed; this paragraph records the pre-merge 010A mandate.
+
+## PixelBoats HYDROMECHANICS-002 — 2026-12-15, Draft/HOLD
+
+[Neutral heave, drift and coupling](../operations/pixelboats-hydromechanics-002.md) records
+the causes for ordinary Wave Flow boats. On gameplay Wave, native buoyancy does net positive
+work on heave because the cellular hull boundary relocates or launches swept Water. The
+Mechanical Basin also settles and sloshes with no hull in the Water. v1 drift is a
+legacy Water-contact push. The opt-in, GDScript-only flotation calm (heave-only by default)
+cuts late heave by 3–4× and keeps bow rise and pitch authority. An optional `thrust_pitch`
+gain strengthens bow rise. Defaults, saves, native runtime and the preregistered neutral
+limits (still failed) are unchanged. Energy-consistent displacement is a separate native task.
 
 ## Cumulative feature reconciliation 009 — source recovery, Draft/HOLD
 

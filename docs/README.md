@@ -17,6 +17,12 @@ tracks the independent #1027 runtime qualification. The
 [Windows pacing comparison](operations/megaflora/performance-001/mature-response-reliability.md)
 covers the integrated refinement candidate and its limits.
 
+[Timber and Acid FRAGMENT-CONTACT-004](operations/fragment-contact-004.md) (Draft/HOLD,
+2026-12-15) explains the TIMBER-337 hold. A one-cell Wood split child was sent to sleep
+in the same step it became rigid, never touched the floor it rested on, and fell out of
+the world. Material bodies activate awake and Rapier manages subsequent sleep.
+The owner can identify out-of-bounds bodies on refused commits.
+
 [Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)
 landed at `1a0d4fb3ea6af66d9658907fccdb1582e8f13581` after shared readers
 and large authored-world persistence. It includes the Materials Lab gallery,
@@ -60,6 +66,12 @@ and remaining limits for donor PR #982. The [maritime control guide](operations/
 provides ordinary routes, original scenarios and live Water configuration. Mission
 010A / #976 was the cumulative product and Windows delivery authority; the admitted
 mainline is now the development foundation.
+
+[PixelBoats HYDROMECHANICS-002](operations/pixelboats-hydromechanics-002.md) (Draft/HOLD,
+2026-12-15) explains neutral heave and drift on gameplay Wave Water. Heave is
+self-excited by the cellular hull boundary, the basin has its own settling slosh, and v1
+drift comes from a Water-contact bias. It adds the opt-in flotation calm and bow-rise
+controls, with defaults unchanged.
 
 ## Cumulative stability and delivery 008
 

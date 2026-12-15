@@ -22,6 +22,7 @@ const NUMERIC_LIMITS := {
 	"kick_cooldown":Vector2(0.1,10),
 	"ballast":Vector2(0,12),
 	"trim":Vector2(-1,1),
+	"thrust_pitch":Vector2(0,4),
 	"tether_length":Vector2(4,300),
 	"tether_slack":Vector2(0,100),
 	"tether_stiffness":Vector2(1,1200),

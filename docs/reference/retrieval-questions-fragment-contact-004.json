@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for FRAGMENT-CONTACT-004; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "FC4-001",
+      "query": "Why does Timber and Acid stop with native_commit_native_material_motion_refused after 337 intervals?",
+      "canonical": ["operations/fragment-contact-004.md"],
+      "facts": [
+        "A one-cell Wood split child was activated asleep in the same transition as frozen to rigid while resting on the intact Wall floor and obtained no floor contact.",
+        "Once neighbours woke it, it fell through the floor and left the admitted bounds, which native reports as NotResident."
+      ],
+      "sources": ["../godot/scripts/object_shard_owned_session.gd"]
+    },
+    {
+      "id": "FC4-002",
+      "query": "When does a coherent material fragment go to sleep after activation?",
+      "canonical": ["operations/fragment-contact-004.md", "architecture/workbench-mechanical-material.md"],
+      "facts": [
+        "Bodies always activate awake, and the unchanged selected solver alone decides subsequent sleep.",
+        "No delayed sleep heuristic or post-observation sleep mutation remains; material_diagnostics reports awake_activations and sleep_requests_awakened."
+      ],
+      "sources": ["../godot/scripts/object_shard_owned_session.gd"]
+    },
+    {
+      "id": "FC4-003",
+      "query": "How do I find which body left the bounds when a mechanical commit is refused?",
+      "canonical": ["operations/fragment-contact-004.md"],
+      "facts": [
+        "A refused commit attaches owner_witness to last_native_receipt, listing bodies whose attempted footprint leaves the admitted bounds with pose, velocity and footprint.",
+        "It is absent when no body left the bounds; the native NotResident motion diagnostic remains unpopulated."
+      ],
+      "sources": ["../godot/scripts/mechanical_interval_session.gd", "../godot/scripts/object_shard_owned_session.gd"]
+    }
+  ]
+}

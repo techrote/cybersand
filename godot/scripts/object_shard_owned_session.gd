@@ -22,6 +22,10 @@ var _material_gravity: float = MATERIAL_GRAVITY
 var _material_lifetime_started: bool = false
 var _material_retirement_pending: bool = false
 var _material_world_custody: World2D
+var _material_bounds := Rect2i()
+# Activation is awake; the selected solver alone decides subsequent sleep.
+var _material_awake_activations: int = 0
+var _material_sleep_requests_awakened: int = 0
 # Explicit M5 routing suppresses automatic re-promotion of rubble.
 var _m5_enabled: bool = false
 var _m5_pending: bool = false
@@ -63,6 +67,7 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 	if error != OK:
 		return {"accepted":false,"reason":"mechanical_owner","error":error}
 	_material_lifetime_started = true
+	_material_bounds = bounds
 	_material_host = host
 	_material_world_custody = host.get_world_2d()
 	_material_gravity = gravity
@@ -489,6 +494,37 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 	return {"poses":poses,"workbench_sample":{}}
 
 
+# Owner-side witness for a refused commit: every body whose rectangles leave the
+# admitted material bounds at the attempted pose (the native NotResident path
+# leaves its motion diagnostic unpopulated). Empty when nothing left the
+# bounds. Diagnostic only; native outcome, custody and consumed time unchanged.
+func _refusal_witness(payload: Dictionary) -> Dictionary:
+	var outside: Array = []
+	for pose: Dictionary in payload.get("poses", []):
+		var id: int = int(pose.id)
+		if not _material_bodies.has(id): continue
+		var rectangles: PackedInt32Array = _material_bodies[id].rectangles
+		var transform := Transform2D(float(pose.rotation), Vector2(float(pose.x), float(pose.y)))
+		var low := Vector2(INF, INF)
+		var high := Vector2(-INF, -INF)
+		for index: int in range(0, rectangles.size(), 4):
+			for corner: Vector2 in [Vector2(rectangles[index], rectangles[index + 1]),
+					Vector2(rectangles[index] + rectangles[index + 2], rectangles[index + 1]),
+					Vector2(rectangles[index], rectangles[index + 1] + rectangles[index + 3]),
+					Vector2(rectangles[index] + rectangles[index + 2], rectangles[index + 1] + rectangles[index + 3])]:
+				var world: Vector2 = transform * corner
+				low = low.min(world)
+				high = high.max(world)
+		if low.x < _material_bounds.position.x or low.y < _material_bounds.position.y \
+				or high.x > _material_bounds.end.x or high.y > _material_bounds.end.y:
+			outside.append({"id":id, "cells":rectangles.size() / 4, "attempted_pose":[float(pose.x), float(pose.y), float(pose.rotation)],
+				"velocity":[float(pose.vx), float(pose.vy)], "footprint":[low.x, low.y, high.x, high.y]})
+	if outside.is_empty():
+		return {}
+	return {"bounds":[_material_bounds.position.x, _material_bounds.position.y, _material_bounds.end.x, _material_bounds.end.y],
+		"bodies_outside_bounds":outside}
+
+
 func _cached_native_identity(shard: Dictionary) -> Dictionary:
 	# Only roster/pose custody and the original physical benchmark consume this
 	# private record. Full carriers, geometry and chemistry remain in the native
@@ -688,17 +724,27 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	node.collision_mask = 1
 	node.linear_velocity = velocity
 	node.angular_velocity = angular
-	node.sleeping = bool(shard.sleeping)
+	# FRAGMENT-CONTACT-004 (TIMBER-337): with the selected Rapier backend, a body
+	# switched from frozen to rigid and put to sleep before it completes one
+	# rigid step can obtain no contact with the static terrain it rests on. A
+	# rotated fragment (the one-cell Wood split child at -3.12 rad) then fell
+	# through the intact floor once woken. Activate awake; the native sleeping
+	# request is replaced by awake activation. Rapier decides subsequent sleep;
+	# no owner mutation may invalidate the completed sample or native payload.
+	node.sleeping = false
 	var rid: RID = node.get_rid()
 	if (PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_RIGID
 		or PhysicsServer2D.body_get_space(rid) != _space
 		or PhysicsServer2D.body_get_collision_layer(rid) != 1
 		or PhysicsServer2D.body_get_collision_mask(rid) != 1
+		or bool(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING))
 		or not Vector2(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(velocity)
 		or not is_equal_approx(float(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),angular)):
 		return _material_hold("material_activation_readback")
 	record.active = true
 	record.native = _cached_native_identity(shard)
+	_material_awake_activations += 1
+	if bool(shard.sleeping): _material_sleep_requests_awakened += 1
 	return _reconcile_material_members()
 
 
@@ -1441,7 +1487,8 @@ func material_diagnostics() -> Dictionary:
 	return {"generation":_generation,"roster_revision":_roster_revision,"body_count":_material_bodies.size(),
 		"terrain_chunks":_material_terrain.size(),"fault":_material_fault,"pose_serial":_material_pose_serial,
 		"geometry_usec":_geometry_usec,"terrain_usec":_terrain_usec,"events":_material_events.duplicate(true),
-		"native_session":_material_session,"world_incarnation":_material_incarnation}
+		"native_session":_material_session,"world_incarnation":_material_incarnation,
+		"awake_activations":_material_awake_activations,"sleep_requests_awakened":_material_sleep_requests_awakened}
 
 
 func shutdown() -> void:
