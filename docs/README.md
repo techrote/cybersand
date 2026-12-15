@@ -30,6 +30,12 @@ and remaining limits for donor PR #982. The [maritime control guide](operations/
 provides ordinary routes, original scenarios and live Water configuration. Mission
 010A / #976 remains the sole cumulative product and Windows delivery authority.
 
+[PixelTanks TRACKED-GROUND-003](operations/pixeltanks-tracked-ground-003.md) (Draft/HOLD,
+2026-12-15) explains why raycast crawlers overturn or stall at banks: the front struts meet
+a face the model refuses. It adds opt-in inclined front/rear **Track runs** inside the
+existing motor and friction budget, which lift Scout over the original Granular and
+Workyard routes. Off is the default.
+
 ## Cumulative stability and delivery 008
 
 The [current 008 route](operations/cumulative-stability008.md) owns the exact PressureFlow capacity correction, recovered benchmark diagnostics, cumulative preservation and Windows evaluation. Native correctness evidence, hosted execution, committed runtime publication and owner acceptance remain explicit separate scopes.
