@@ -10,6 +10,9 @@ var progress_rows: Array[Dictionary] = []
 var progress_phase := ""
 var progress_next_msec := 0
 var progress_phase_started_msec := 0
+# Monotonic phase budget (bounded). Each transition closes the previous phase
+# with already published counters: no extra tick, frame, capture or wait.
+var phase_budget: Array[Dictionary] = []
 
 func identity() -> Dictionary:
 	var observed: Dictionary = super.identity()
@@ -31,7 +34,9 @@ func progress_observation(phase: String, force: bool = false) -> void:
 	# captures, pauses or replacement acceptance predicates.
 	var now := Time.get_ticks_msec()
 	if not force and phase==progress_phase and now<progress_next_msec: return
-	if phase!=progress_phase: progress_phase_started_msec = now
+	if phase!=progress_phase:
+		progress_phase_started_msec = now
+		phase_transition(phase)
 	progress_phase = phase
 	progress_next_msec = now+10000
 	var row := native_sample(phase)
@@ -43,8 +48,34 @@ func progress_observation(phase: String, force: bool = false) -> void:
 	row.paused = host.paused
 	row.step_pending = bench.step_pending
 	row.worker_failed = worker.has_failed()
+	row.monotonic_usec = Time.get_ticks_usec()
+	row.worker_overruns = int(host.latest_snapshot.worker_overruns)
+	row.worker_step_ms = float(host.latest_snapshot.worker_step_time_ms)
 	if progress_rows.size()<256: progress_rows.append(row)
 	print("MEGAFLORA_PERFORMANCE_PROGRESS ",JSON.stringify(row))
+
+func phase_counters() -> Dictionary:
+	var snapshot: Variant = host.latest_snapshot
+	return {"usec":Time.get_ticks_usec(),"tick":int(snapshot.tick_index),"process_frames":Engine.get_process_frames(),
+		"rendered_frames":Engine.get_frames_drawn(),"publication_serial":int(snapshot.serial),
+		"worker_overruns":int(snapshot.worker_overruns)}
+
+func phase_transition(phase: String) -> void:
+	# The first entry starts at engine start (usec 0), so it also accounts for
+	# launch, import-free startup and ordinary Workbench readiness.
+	var counters := phase_counters()
+	if phase_budget.is_empty():
+		phase_budget.append({"phase":"startup","start":{"usec":0},"end":counters,
+			"seconds":float(counters.usec)/1000000.0})
+		print("MEGAFLORA_PERFORMANCE_PHASE ",JSON.stringify(phase_budget.back()))
+	else:
+		var open: Dictionary = phase_budget.back()
+		if not open.has("end"):
+			open.end = counters
+			open.seconds = float(counters.usec-int(open.start.usec))/1000000.0
+			print("MEGAFLORA_PERFORMANCE_PHASE ",JSON.stringify(open))
+	if phase.is_empty() or phase_budget.size()>=64: return
+	phase_budget.append({"phase":phase,"start":counters})
 
 func literal_step(phase: String, require_rest: bool = false) -> bool:
 	var before := int(worker.paint_state().tick)
@@ -94,6 +125,7 @@ func play_window(phase: String, ticks: int, timeout_seconds: int) -> bool:
 	return check(completed>=ticks and not worker.has_failed(),"complete ordinary Play window: "+phase)
 
 func install_fixture() -> bool:
+	progress_observation("fixture-install",true)
 	fixture = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE_PATH))
 	if not check(fixture.get("schema","")=="cybersand.megaflora-performance.app-rest-cut-fixture","exact diagnostic recipe schema"): return false
 	var data: Dictionary = Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(2048,1024))
@@ -106,6 +138,7 @@ func install_fixture() -> bool:
 	if not await laboratory_installed("performance-rested-cut",previous,request): return false
 	performance.recipe = fixture
 	performance.generation = int(worker.paint_state().generation)
+	progress_observation("seed-census",true)
 	performance.seed_census = await flora_census(Vector2i(2048,1024))
 	bench.set_camera(2)
 	return not performance.seed_census.is_empty()
@@ -123,10 +156,12 @@ func damage_and_recover() -> bool:
 	performance.cut_tick = int(worker.paint_state().tick)
 	performance.cut_cells = points.size()/3
 	performance.cut_before_materials = Array(before)
+	progress_observation("cut-paint-acknowledgement",true)
 	var began := Time.get_ticks_usec()
 	if not check(editor.commit_cells(points,"Botanical performance cut"),"ordinary PAINT erasure admitted"): return false
 	if not await until(settled,"ordinary cut receipt completes",240000): return false
 	performance.cut_acknowledgement_ms = float(Time.get_ticks_usec()-began)/1000.0
+	progress_observation("cut-readback-screenshot",true)
 	var erased: PackedInt32Array = await capture(region)
 	performance.cut_erased_materials = Array(erased)
 	var exact := erased.size()==before.size()
@@ -148,6 +183,7 @@ func damage_and_recover() -> bool:
 	performance.response_rest_steps = consecutive_rest
 	performance.local_wake_observed = responded
 	if not check(responded and consecutive_rest>=int(fixture.consecutive_response_rest_steps),"cut wakes native computation and returns to rest"): return false
+	progress_observation("recovered-readback-census",true)
 	var final_cells: PackedInt32Array = await capture(region)
 	performance.cut_recovered_materials = Array(final_cells)
 	var regrown := 0
@@ -158,9 +194,11 @@ func damage_and_recover() -> bool:
 	performance.recovered_census = await flora_census(Vector2i(2048,1024))
 	for step: int in range(int(fixture.literal_rest_steps)):
 		if not await literal_step("mature-after-cut",true): return false
+	progress_observation("recovered-screenshot",true)
 	return await laboratory_screenshot("performance-recovered")
 
 func live_edit_and_reopen() -> bool:
+	progress_observation("live-edit",true)
 	var generation := int(worker.paint_state().generation)
 	var paint_before: PackedInt32Array = await capture(Rect2i(14,14,5,5))
 	performance.live_edit_before_materials = Array(paint_before)
@@ -177,17 +215,20 @@ func live_edit_and_reopen() -> bool:
 	if not await pause_ack(): return false
 	performance.live_edit_tick = int(worker.paint_state().tick)
 	if not check(int(worker.paint_state().generation)==generation,"live paint and camera preserve native owner generation"): return false
+	progress_observation("live-edit-census-screenshot",true)
 	performance.live_edit_census = await flora_census(Vector2i(2048,1024))
 	if not check(not performance.live_edit_census.is_empty() and
 		int(performance.live_edit_census.counts[2])==int(performance.recovered_census.counts[2])+13,
 		"running ordinary Sand brush adds exactly thirteen native cells"): return false
 	bench.set_camera(2)
 	if not await laboratory_screenshot("performance-live-edit"): return false
+	progress_observation("save-reopen",true)
 	bench._name.text = "megaflora-performance-authored-start"
 	if not check(bench.save_setup(),"ordinary Save Setup after mature cutting and live edit"): return false
 	if not check(bench.load_setup(),"ordinary authored start reopens"): return false
 	var request := int(host.pending_microscenario_apply.get("serial",0))
 	if not await laboratory_installed("performance-authored-reopen",generation,request): return false
+	progress_observation("reopened-census-screenshot",true)
 	performance.reopened_census = await flora_census(Vector2i(2048,1024))
 	performance.persistence_scope = "Authored seed start, including recorded erasure and Sand paint; not exact live-state continuation."
 	if not check(performance.reopened_census.get("megaflora_cells",-1)==performance.seed_census.get("megaflora_cells",-2),
@@ -200,10 +241,12 @@ func live_edit_and_reopen() -> bool:
 func exercise() -> bool:
 	if not await install_fixture(): return false
 	if not await play_window("growth",int(fixture.minimum_growth_ticks),1800): return false
+	progress_observation("mature-census",true)
 	performance.mature_census = await flora_census(Vector2i(2048,1024))
 	if not check(performance.mature_census.get("megaflora_cells",0)>performance.seed_census.get("megaflora_cells",0),"original seeds develop into a real forest"): return false
 	for step: int in range(int(fixture.literal_rest_steps)):
 		if not await literal_step("mature-before-cut",true): return false
+	progress_observation("settled-screenshot",true)
 	if not await laboratory_screenshot("performance-settled"): return false
 	if not await damage_and_recover(): return false
 	return await live_edit_and_reopen()
@@ -227,6 +270,9 @@ func run() -> void:
 		if await until(ready,"initial ordinary native Workbench",180000):
 			native_backend = int(worker.paint_state().generation)>0
 			if native_backend: await exercise()
+	if host!=null and is_instance_valid(host) and host.latest_snapshot!=null:
+		phase_transition("")
+	performance.phase_budget = phase_budget
 	if host!=null:
 		host.queue_free()
 		await process_frame
