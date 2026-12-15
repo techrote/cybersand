@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><script type=module>
+// ?label=&workers=&per=&next=&delay=  : start W module workers that each convert `per`
+// functions (as 1 main + 32 pthread contexts do), report, then optionally navigate to next.
+import {fill} from './tiny.js';
+const q=new URLSearchParams(location.search), W=+q.get('workers'), per=+q.get('per'), label=q.get('label');
+const keep=[]; const t0=performance.now();
+const main=fill(per,keep);
+const res=await Promise.all([...Array(W)].map(()=>new Promise(ok=>{ const w=new Worker('worker.js',{type:'module'}); w.onmessage=e=>ok(e.data); w.onerror=e=>ok({error:'worker error '+e.message}); w.postMessage({n:per}); })));
+const total=main.count+res.reduce((a,r)=>a+(r.count||0),0), errs=[main,...res].filter(r=>r.error).map(r=>r.error);
+await fetch('/report',{method:'POST',body:JSON.stringify({label,workers:W,per,total,expected:per*(W+1),errors:errs.length,first_error:errs[0]||null,ms:performance.now()-t0,coi:crossOriginIsolated})});
+const next=q.get('next'); if(next){ setTimeout(()=>location.href=next, +(q.get('delay')||0)); }
+</script>

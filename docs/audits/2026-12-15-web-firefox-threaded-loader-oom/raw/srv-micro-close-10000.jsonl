@@ -1,0 +1,2 @@
+{"label":"A","workers":32,"per":357,"total":11781,"expected":11781,"errors":0,"first_error":null,"ms":377.98,"coi":true}
+{"label":"capacity","count":16349,"error":"InternalError: out of memory"}

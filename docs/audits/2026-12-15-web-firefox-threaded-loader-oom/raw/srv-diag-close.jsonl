@@ -1,0 +1,73 @@
+{"role":"diag","ctx":"main","event":"loadDylibs-begin","conversions":0,"wall":1797369945200}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946491}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946498}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946499}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946505}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946505}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946506}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946513}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946508}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946519}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946532}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946533}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946533}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946540}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946555}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946559}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946572}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946576}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946585}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946593}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946603}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946604}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946594}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946606}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946611}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946612}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946622}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946627}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946641}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946659}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946693}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946755}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369946514}
+{"role":"solo","run":null,"gen":"0","phase":"ready","detail":"Live application scene and native extension acknowledged; this is not a save acknowledgement.","elapsed_ms":12551,"admitted":true,"invoked":true,"linear":144703488,"pool":{"running":4,"unused":28},"assets":{"index.js":33,"cybersand-browser.js":1,"lab-reporter.js":1,"index.wasm":1,"index.pck":1,"index.side.wasm":1,"libcybersand_native.web.threads.wasm":1,"index.audio.position.worklet.js":1,"index.audio.worklet.js":1},"events":[{"phase":"checking","elapsed_ms":1},{"phase":"admission","elapsed_ms":143},{"phase":"downloading","elapsed_ms":150},{"phase":"initializing","elapsed_ms":438},{"phase":"preparing","elapsed_ms":11989},{"phase":"ready","elapsed_ms":12518}],"wall":1797369957498}
+{"role":"solo","run":null,"gen":"0","phase":"busy","detail":"Save and close the other Firefox Threaded CyberSand tab, then reload this tab. Independent browser profiles and origins are not locked by this tab.","elapsed_ms":118,"admitted":false,"invoked":false,"linear":null,"pool":null,"assets":{"index.js":1,"cybersand-browser.js":1,"lab-reporter.js":1},"events":[{"phase":"checking","elapsed_ms":1},{"phase":"admission","elapsed_ms":4},{"phase":"busy","elapsed_ms":6}],"wall":1797369957819}
+{"role":"diag","ctx":"main","event":"loadDylibs-begin","conversions":0,"wall":1797369958405}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959713}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959715}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959715}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959716}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959723}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959725}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959749}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959750}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959753}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959762}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959786}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959796}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959801}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959804}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959811}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959819}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959820}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959831}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959832}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959841}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959852}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959861}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959869}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959873}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959874}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959875}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959874}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959878}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959896}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959897}
+{"role":"diag","ctx":"worker","event":"loadDylibs-begin","conversions":0,"wall":1797369959884}
+{"role":"diag","ctx":"worker","conversions":321,"table":97830,"error":"InternalError: out of memory","stage":"__cjfOrig@http://127.0.0.1:8771/index.js:1:21349 | convertJsFunctionToWasm@http://127.0.0.1:8771/index.js:1:21061 | addFunction@http://127.0.0.1:8771/index.js:1:21725","wall":1797369961154}
+{"role":"diag","ctx":"worker","conversions":145,"table":97654,"error":"InternalError: out of memory","stage":"__cjfOrig@http://127.0.0.1:8771/index.js:1:21349 | convertJsFunctionToWasm@http://127.0.0.1:8771/index.js:1:21061 | addFunction@http://127.0.0.1:8771/index.js:1:21725","wall":1797369961469}
+{"role":"diag","ctx":"worker","conversions":236,"table":97745,"error":"InternalError: out of memory","stage":"__cjfOrig@http://127.0.0.1:8771/index.js:1:21349 | convertJsFunctionToWasm@http://127.0.0.1:8771/index.js:1:21061 | addFunction@http://127.0.0.1:8771/index.js:1:21725","wall":1797369961649}
+{"role":"diag","ctx":"worker","conversions":304,"table":97813,"error":"InternalError: out of memory","stage":"__cjfOrig@http://127.0.0.1:8771/index.js:1:21349 | convertJsFunctionToWasm@http://127.0.0.1:8771/index.js:1:21061 | addFunction@http://127.0.0.1:8771/index.js:1:21725","wall":1797369961914}
+{"role":"diag","ctx":"worker","conversions":317,"table":97826,"error":"InternalError: out of memory","stage":"__cjfOrig@http://127.0.0.1:8771/index.js:1:21349 | convertJsFunctionToWasm@http://127.0.0.1:8771/index.js:1:21061 | addFunction@http://127.0.0.1:8771/index.js:1:21725","wall":1797369961960}
+{"role":"solo","run":null,"gen":"0","phase":"exhausted","detail":"out of memory","elapsed_ms":3930,"admitted":true,"invoked":true,"linear":null,"pool":null,"assets":{},"events":[{"phase":"checking","elapsed_ms":2},{"phase":"admission","elapsed_ms":6},{"phase":"downloading","elapsed_ms":9},{"phase":"initializing","elapsed_ms":333},{"phase":"exhausted","elapsed_ms":3821}],"wall":1797369962059}

@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><script type=module>
+if(location.hash!=='#noop'){ const {fill}=await import('./tiny.js'); const keep=[]; const r=fill(200000,keep);
+await fetch('/report',{method:'POST',body:JSON.stringify({label:'capacity',...r})}); }
+</script>
