@@ -261,6 +261,10 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 		if receipt.get("recoverable", false) and receipt.get("reason", "") == "native_motion_response_required":
 			continuation = _recover_native_motion_constraint(receipt, payload, observation)
 		if not continuation.get("accepted", false):
+			var witness: Dictionary = _refusal_witness(payload)
+			if not witness.is_empty():
+				_last_native_receipt = receipt.duplicate(true)
+				_last_native_receipt["owner_witness"] = witness
 			return _interval_quarantine("native_commit_" + str(receipt.get("reason", "refused")))
 		receipt = continuation.get("native_receipt", {})
 		observation = continuation.get("observation", observation)
@@ -287,6 +291,11 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 
 
 func _recover_native_motion_constraint(_receipt: Dictionary, _payload: Dictionary, _observation: Dictionary) -> Dictionary:
+	return {}
+
+
+# Consumer specialization may describe a refused payload (diagnostic only).
+func _refusal_witness(_payload: Dictionary) -> Dictionary:
 	return {}
 
 

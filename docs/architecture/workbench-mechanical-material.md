@@ -5,7 +5,7 @@ document-kind: contract
 canonical-for: [ordinary-workbench-coherent-material-component]
 scope: Draft/HOLD same-World material adapter, bounded authoring, presentation and explicit retirement for cumulative mechanical reconciliation
 keywords: [Workbench, ObjectShard, coherent material, native ownership, Rapier, segmentation]
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-15
 related-documents: [mechanical-consumers.md, mechanical-consumer-adapters.md, rapier-owned-physics-sessions.md]
 ---
 
@@ -237,6 +237,19 @@ fenced until the next completed native product/exchange step. A pending fragment
 therefore resumes at that next native boundary rather than acquiring the slot
 during the erase call. This distinction is visible at the 16-body ceiling:
 physical body count can briefly be 15 while all 16 native slots remain retained.
+
+## Fragment activation and sleep
+
+Material bodies are reserved frozen with collision layer/mask 0 and become rigid
+with layer/mask 1 on activation. Since FRAGMENT-CONTACT-004 (Draft/HOLD) a body
+is always activated awake. A native sleeping request is honoured only after the
+body completes one rigid segment, and is dropped if that step already moved it.
+Sending a body to sleep in the same transition left the selected Rapier backend
+without a contact against the static terrain it rested on. In Timber and Acid, a
+one-cell Wood split child then fell through the intact Wall floor and held the
+session at interval 337 (`NotResident`). A refused commit also carries an
+owner-side `owner_witness` naming bodies whose attempted footprint leaves the
+admitted bounds. See [FRAGMENT-CONTACT-004](../operations/fragment-contact-004.md).
 
 ## Mature botanical contact boundary
 
