@@ -476,7 +476,13 @@ private:
             const Dictionary value = values[i]; Region region;
             if (value.get("id", Variant()).get_type() != Variant::STRING || value.get("kind", Variant()).get_type() != Variant::STRING) return false;
             const String name = value["id"], kind = value["kind"];
-            region.id = name.utf8().get_data();
+            // Keep the GLIBCXX_3.4.30 floor. Pointer assignment can import
+            // std::string::_M_replace_cold from 3.4.31. Preserve one excess
+            // byte so the core still rejects IDs beyond its 64-byte limit.
+            const auto utf8 = name.utf8();
+            for (const char *c = utf8.get_data(); *c && region.id.size() <= 64; ++c) {
+                region.id.push_back(*c);
+            }
             if (kind == "aerodynamic") region.kind = RegionKind::Aerodynamic;
             else if (kind == "propulsion") region.kind = RegionKind::Propulsion;
             else if (kind == "compartment") region.kind = RegionKind::Compartment;
