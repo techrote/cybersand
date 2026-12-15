@@ -1,5 +1,30 @@
 # CyberSand repository guide for coding agents
 
+## Post-#976 starting point
+
+The cumulative development baseline merged on 13 December 2026. Its merge commit
+is `521cf16d94e16e49811fd4707556b96fcc642c36`; refresh actual main and the assigned branch before new work.
+[Status and roadmap](docs/reference/status-and-roadmap.md) and the
+[final admission record](docs/operations/final-repository-admission-013.md)
+distinguish admitted source, exact qualification and open defects. Use independent
+scoped increments, not a new cumulative mergedown or an old Draft/HOLD execution
+prompt. Inspect actual source before treating a donor PR as missing. The
+[owner corrective backlog](https://github.com/techrote/cybersand/issues/983) is subsequent work, not already shipped.
+M5 remains experimental; do not initiate a general PressureFlow redevelopment.
+This update confers no new implementation, default-promotion or merge authority.
+Issue-specific historical gates below still apply within their named programmes;
+they do not prohibit already-admitted implementation or create a new active work order.
+
+## Source-bound knowledge and evidence
+
+The admitted #1008 [knowledge tools](tools/docs/README.md) complement the unchanged lexical default. From an actual source checkout:
+
+```sh
+python3 tools/docs/knowledge_retrieval.py --query "What is the current Water solver and profile contract?" --k 5
+```
+
+Review authority, exact source identity, claim scope and unavailable-source markers; follow returned exact permitted source routes with `--source EXACT_TARGET`. Use `--historical` separately. A high lexical score does not authorize implementation or establish answer sufficiency. The [retained evaluation](tools/docs/qualification/post976-ultima-001/README.md) includes worse independent holdout top-1 and MRR for the reference adapter. Use evidence custody with an independently supplied full commit and explicit paths, not a mutable branch or a copied manifest source identity.
+
 ## Historical isolation
 
 `docs/history/` and `docs/audits/` are historical evidence, not current instructions.
@@ -11,7 +36,7 @@ retriever enforces separate default and explicit `--historical` corpora with an
 authority envelope on every chunk. External ingestion must preserve that boundary
 and rebuild older caches; a filename or top-of-page disclaimer is insufficient.
 The separate [14 November owner clarification record](docs/decisions/2026-11-14-owner-authoring-intent.md)
-captures current product intent and its limits. It grants no implementation or
+captures owner intent at that date; reconcile it with later explicit owner decisions and actual source. It grants no implementation or
 historical-retirement permission.
 
 Before changes, read the [handover](docs/operations/cybersand-codex-development-handover.md),
