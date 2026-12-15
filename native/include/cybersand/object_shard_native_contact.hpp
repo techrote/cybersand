@@ -39,6 +39,9 @@ struct SweptContact {
     Vec normal{};
     std::uint32_t probes{};
     std::uint32_t shape_index{UINT32_MAX};
+    // Diagnostic only: last sampled gap and fraction when a sweep exhausts.
+    double last_gap{}, last_fraction{};
+    std::uint32_t touch_admissions{};
 };
 
 struct TranslationInterval { bool possible{};double entry{},exit{}; };
@@ -82,9 +85,13 @@ struct TranslationInterval { bool possible{};double entry{},exit{}; };
 // The retained fractions bracket the evaluated binary64 SAT frontier. They
 // are not an exact-real enclosure of transcendental/coordinate roundoff;
 // independent vertex controls check that separate numerical limitation.
+// max_iterations bounds conservative advancement per rectangle (reference
+// 128). touch_tolerance > 0 (opt-in; 0 is the reference) lets an exhausted
+// conservative advancement whose last sampled gap is within that tolerance
+// report a touching contact there. It can only make a contact earlier.
 [[nodiscard]] inline SweptContact sweep(contact::Pose before,contact::Pose after,
         Vec com,std::span<const Rect> rectangles,Vec native_center,
-        std::uint32_t& budget) noexcept {
+        std::uint32_t& budget,double touch_tolerance=0,unsigned max_iterations=128) noexcept {
     SweptContact result{true,false,false,false,1,1,{},0};
     if (!contact::frame(before).valid || !contact::frame(after).valid ||
         !contact::finite(native_center) || !contact::finite(com) || rectangles.empty()) return {};
@@ -102,7 +109,7 @@ struct TranslationInterval { bool possible{};double entry{},exit{}; };
         double translation_exit=0;
         bool translation_bracket=false,translation_interior=false;
         bool resolved=false;
-        for (unsigned iteration=0;iteration<128;++iteration) {
+        for (unsigned iteration=0;iteration<max_iterations;++iteration) {
             if (!budget) {result.valid=false;result.exhausted=true;return result;}
             --budget;++result.probes;
             const auto pose=contact::interpolated_pose(before,after,fraction,com);
@@ -188,8 +195,52 @@ struct TranslationInterval { bool possible{};double entry{},exit{}; };
             fraction=std::min(result.fraction,fraction+advance);
             if (fraction<=lower) fraction=std::nextafter(lower,result.fraction);
         }
-        if (!resolved) {result.valid=false;result.exhausted=true;return result;}
+        if (!resolved) {
+            // The skin sample is bounded work like every other sample.
+            if (!budget) {result.valid=false;result.exhausted=true;return result;}
+            --budget;++result.probes;
+            const auto last=separation(contact::frame(contact::interpolated_pose(before,after,fraction,com)),rect,native_center);
+            if (touch_tolerance>0 && std::isfinite(last.gap) && last.gap>=-1.0e-12 && last.gap<=touch_tolerance) {
+                if (!result.hit || fraction<result.fraction) {
+                    result.hit=true;result.fraction=fraction;result.fraction_lower=lower;
+                    result.normal=last.normal;result.shape_index=static_cast<std::uint32_t>(shape_index);
+                }
+                ++result.touch_admissions;
+                continue;
+            }
+            result.valid=false;result.exhausted=true;result.last_fraction=fraction;
+            result.last_gap=last.gap;
+            return result;
+        }
     }
+    return result;
+}
+
+// Opt-in admission of a native unit square already embedded in a rigid
+// owner's starting pose: the deepest overlapping shape's minimum-overlap
+// normal, admitted only when that depth is at most limit. Each shape costs
+// one unit of the caller's bounded budget.
+struct EmbeddedContact {
+    bool admitted{}, exhausted{};
+    double depth{};
+    Vec normal{};
+    std::uint32_t shape_index{UINT32_MAX};
+};
+[[nodiscard]] inline EmbeddedContact embedded_contact(const contact::Frame& frame,
+        std::span<const Rect> rectangles,Vec native_center,double limit,std::uint32_t& budget) noexcept {
+    EmbeddedContact result{};double deepest=0;
+    for (std::uint32_t shape=0;shape<rectangles.size();++shape) {
+        if (!budget) {result.exhausted=true;return result;}
+        --budget;
+        const auto overlap=separation(frame,rectangles[shape],native_center);
+        if (std::isfinite(overlap.gap) && overlap.gap<deepest) {
+            deepest=overlap.gap;result.shape_index=shape;result.normal=overlap.normal;
+        }
+    }
+    result.depth=-deepest;
+    result.admitted=result.shape_index!=UINT32_MAX && result.depth>0 && result.depth<=limit &&
+        std::isfinite(result.normal.x) && std::isfinite(result.normal.y) &&
+        (result.normal.x!=0 || result.normal.y!=0);
     return result;
 }
 

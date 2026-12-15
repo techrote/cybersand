@@ -354,6 +354,15 @@ func action(kind: String) -> Dictionary:
 		return last_action.duplicate(true)
 	var accepted: bool = bool(last_action.get("accepted",last_action.get("ok",false)))
 	bench.message = ("Material operation completed · " if accepted else "Material operation refused · ") + str(last_action.get("reason",last_action.get("outcome",kind)))
+	if kind == "split":
+		# FRAGMENT-CONTINUITY-005: say what the cut actually did.
+		var outcome: String = str(last_action.get("split_outcome",""))
+		var words: Dictionary = {"separated":"split into separate pieces","separated_deferred":"cut through; the pieces separate when a body slot frees",
+			"notched":"cut a notch; the body is still one piece"}
+		if accepted:
+			bench.message = "Split · %s · %d cells cut" % [words.get(outcome,outcome), int(last_action.get("committed_cells",0))]
+		elif not str(last_action.get("message","")).is_empty():
+			bench.message = "Split refused · " + str(last_action.message)
 	var publication: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id)
 	last_action["publication"] = publication.duplicate(true)
 	if not publication.get("accepted",false):

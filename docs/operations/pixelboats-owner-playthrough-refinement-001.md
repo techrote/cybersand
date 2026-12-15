@@ -206,6 +206,9 @@ itself. No start-pose or wake change is included in the proposed correction.
 
 The default Wave cause therefore remains unresolved; the explicitly labelled
 original-Water control is the independently qualified usable starting point.
+The later [HYDROMECHANICS-002 analysis](pixelboats-hydromechanics-002.md) traces the
+heave to self-excitation by the cellular hull boundary and the drift to two separate
+mechanisms. It adds opt-in calm and bow-rise controls without changing these routes.
 
 ## Matched ordinary Amphibian comparator
 

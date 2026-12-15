@@ -197,6 +197,7 @@ void configure_pixeltanks_water(cybersand::WorldConfig& configuration,
             config->wave_flow.spill.*(knob.member) = static_cast<std::int32_t>(value);
         }
         if (config->wave_flow.spill.enabled && !spill_parcels) config->wave_flow.spill.launch_budget = 0;
+        apply_wave_hybrid_options(options, workbench, config);
         // Explicit high-rate spill only: independently reproduce the #922 bounded pool rule.
         if (config->wave_flow.spill.enabled && spill_parcels && config->wave_flow.spill.launch_budget > 256)
             config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);

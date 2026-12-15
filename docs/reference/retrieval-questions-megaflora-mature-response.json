@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-14",
+  "purpose": "Independent development questions for MEGAFLORA-MATURE-RESPONSE-001; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "MMR001",
+      "query": "Why does test_megaflora_performance_app intermittently time out at 1200 seconds on Windows but not on Linux?",
+      "canonical": ["operations/megaflora/performance-001/mature-response-reliability.md"],
+      "facts": [
+        "It is a cumulative overrun on GPU-less hosted Windows WARP, not blocked progress; every timed-out attempt was still in damage response or post-cut rest.",
+        "Hosted Windows worker publications run at 42-54 per second instead of 60, growth takes 656-860 s instead of the 546 s floor, startup takes 55-113 s and literal Steps cost one WARP frame each.",
+        "The worker-loss mechanism is not established; the local Windows 11 probe held 60 Hz, so hosted Windows Server evidence is required before any product change."
+      ],
+      "sources": ["../godot/tests/test_megaflora_performance_app.gd", "../tools/megaflora_performance/mature_response.py"]
+    },
+    {
+      "id": "MMR002",
+      "query": "Which MEGAFLORA performance progress samples after a Windows case timeout are post-deadline output?",
+      "canonical": ["operations/megaflora/performance-001/mature-response-reliability.md"],
+      "facts": [
+        "The process keeps running during two 12-second Windows diagnostic captures after the 1200 s deadline, so rows stamped after the observed deadline are post-deadline output.",
+        "mature_response.py separates those rows, removes duplicated log tails and reports the frontier at the deadline.",
+        "Local WSL2 Godot ticks ran about 5% fast against system time, so local application seconds are compared only by runner wall time."
+      ],
+      "sources": ["../tools/megaflora_performance/mature_response.py"]
+    }
+  ]
+}

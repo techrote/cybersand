@@ -11,12 +11,38 @@
 #include <cstdlib>
 #include <stdexcept>
 #include <span>
+#include <string>
 #include <vector>
+
+#ifdef CYBERSAND_PF_BRIDGE_CAPTURE
+// Only the bridge's disposable World copies observe the serial physical-hash
+// input. Ordinary production sources and this benchmark's timed tick are intact.
+std::FILE* cybersand_pf_bridge_stream = nullptr;
+#endif
 
 namespace {
 using namespace cybersand;
 void require(bool ok, const char* why) {
     if (!ok) throw std::runtime_error(why);
+}
+std::uint64_t physical_sample(const World& world, const char* name) {
+#ifdef CYBERSAND_PF_BRIDGE_CAPTURE
+    const char* directory = std::getenv("CYBERSAND_PF_BRIDGE_OUTPUT");
+    require(directory != nullptr && directory[0] != '\0', "bridge output is required");
+    const auto path = std::string(directory) + "/" + name + ".bin";
+    require(cybersand_pf_bridge_stream == nullptr, "nested physical stream capture");
+    cybersand_pf_bridge_stream = std::fopen(path.c_str(), "wb");
+    require(cybersand_pf_bridge_stream != nullptr, "physical stream open failed");
+#else
+    (void)name;
+#endif
+    const auto hash = world.physical_state_hash();
+#ifdef CYBERSAND_PF_BRIDGE_CAPTURE
+    const auto closed = std::fclose(cybersand_pf_bridge_stream);
+    cybersand_pf_bridge_stream = nullptr;
+    require(closed == 0, "physical stream close failed");
+#endif
+    return hash;
 }
 void fill(World& world, std::int64_t x, std::int64_t y, std::int64_t w, std::int64_t h,
           Material material) {
@@ -102,6 +128,7 @@ int main(int argc, char** argv) {
                 (repetition >= 0 && repetition < 4), "invalid args");
         World world(config_for(gas, variant, workers));
         build(world, mask);
+        const auto initial_hash = physical_sample(world, "initial");
         constexpr int warmup = 8;
         constexpr int measured = 32;
         std::vector<std::uint64_t> hashes;
@@ -117,7 +144,8 @@ int main(int argc, char** argv) {
             if (i >= warmup) {
                 durations.push_back(std::chrono::duration<double, std::milli>(stop - start).count());
             }
-            hashes.push_back(world.physical_state_hash());
+            const auto sample_name = "tick" + std::to_string(i);
+            hashes.push_back(physical_sample(world, sample_name.c_str()));
         }
         const auto counters = world.pressure_optimization_snapshot().counters;
         std::sort(durations.begin(), durations.end());
@@ -134,7 +162,12 @@ int main(int argc, char** argv) {
         for (std::size_t i = 0; i < hashes.size(); ++i) {
             std::printf("%s%llu", i ? "," : "", static_cast<unsigned long long>(hashes[i]));
         }
-        std::puts("]}");
+        std::printf("],\"initial_hash\":%llu,\"hash_version\":%u,\"policy_hash\":\"%s\",\"policy_bytes\":\"",
+                    static_cast<unsigned long long>(initial_hash), world.physical_state_hash_version(),
+                    world.config().liquid_solver_policy.policy_hash_hex().c_str());
+        for (const auto byte : world.config().liquid_solver_policy.canonical_bytes())
+            std::printf("%02x", static_cast<unsigned>(byte));
+        std::puts("\"}");
     } catch (const std::exception& e) {
         std::fprintf(stderr, "pf_gas_exact_pairs: %s\n", e.what());
         return 1;

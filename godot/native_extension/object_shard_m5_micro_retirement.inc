@@ -205,6 +205,7 @@ if(operation.begins_with("micro_retire_")) {
         // Capacity stays held until actual irreversible free and exact resource
         // acknowledgement both complete; a later failure records the real free.
         server->free_rid(resource.resource);resource.resource=RID();receipt["body_freed"]=true;
+        object_shard_m5_seed_compact_frontier(r.reservation.slot);
         resource.retirement=receipt;r.receipt=receipt;
         const auto acknowledged=c.acknowledge_microfragment_retirement(r.reservation,r.reservation.source.resource);
         if(acknowledged!=os::Outcome::Accepted) {

@@ -15,13 +15,67 @@ preserves creative/refinement controls and browser profile boundaries on
 `codex/admit-web`. Original Web failures and resulting-source qualification remain
 explicit; no browser parity, mainline admission or hosting is implied.
 
-The [separate creative and owner-refinement producer](operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
-registers the experimental source join without the aircraft recovery. Fresh
-joined-source runtime publication and qualification remain outstanding.
+## Integrated desktop checkpoint — 15 December 2026
 
-Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
+[Wave Hybrid admission](operations/wave-hybrid-phase4-admission.md)
+tracks the independent #1027 runtime qualification. The
+[Windows pacing comparison](operations/megaflora/performance-001/mature-response-reliability.md)
+covers the integrated refinement candidate and its limits.
 
-Current repository admission: [final admission013](operations/final-repository-admission-013.md) preserves the original failed campaign and links the live exact-source qualification and merge register.
+[Repeated Split FRAGMENT-CONTINUITY-005](operations/fragment-continuity-005.md) (Draft/HOLD,
+2026-12-15) explains why repeated Split on one Structures body reported accepted with
+0 cells. It cut the carrier's already-empty centre column. Split now cuts the body's
+occupied cells, reports whether it separated and refuses honestly when too small.
+
+[Fragmentation Tower M5-TOWER-CONTINUATION-006](operations/m5-tower-continuation-006.md)
+(Draft/HOLD, 2026-12-15) traces the Tower holds at native ticks 83–85 to a packed debris jam,
+a grazing sweep and an embedded grain. It adds an opt-in **Jam response** (Off / Arrest / Bounce) that arrests only on proven
+support and never leaves an induced rigid overlap. Off is unchanged. Both modes complete the measured
+route at 8 and 16 segments. At 2, Bounce completes on Windows and Linux, Arrest only on
+Linux. Settings 1 and 4 keep explicit refusals.
+
+[Timber and Acid FRAGMENT-CONTACT-004](operations/fragment-contact-004.md) (Draft/HOLD,
+2026-12-15) explains the TIMBER-337 hold. A one-cell Wood split child was sent to sleep
+in the same step it became rigid, never touched the floor it rested on, and fell out of
+the world. Material bodies activate awake and Rapier manages subsequent sleep.
+The owner can identify out-of-bounds bodies on refused commits.
+
+[Wave Hybrid DISCHARGE-005](operations/wave-discharge-005.md) (Draft/HOLD, 2026-12-15)
+explains why Hybrid throws upward jets and fans at plugholes and brinks. Opposed
+brink carry crosses below a drain, and credited overfill climbs the stacks it
+lands on. An opt-in **drain slot** (profile 13) keeps the wide pour and makes
+plugholes calm. Slot 0 is the #1015 law exactly.
+
+[Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)
+landed at `1a0d4fb3ea6af66d9658907fccdb1582e8f13581` after shared readers
+and large authored-world persistence. It includes the Materials Lab gallery,
+STRATA hierarchy and persistent expedition.
+
+See the [integrated desktop status](reference/status-and-roadmap.md) for refinement, Wave Hybrid and outstanding physical limitations.
+See the [operator guide](operations/getting-started-and-advanced-features.md).
+
+**Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
+
+## Start with the current product
+
+| Need | Authoritative route |
+| --- | --- |
+| Run, create, play and configure | [Getting started and advanced features](operations/getting-started-and-advanced-features.md) |
+| Architecture and ownership | [Architecture overview](architecture/overview.md), [ownership and lifetimes](architecture/data-ownership-and-lifetimes.md) |
+| Water controls and defaults | [Water Lab](operations/workbench-water-lab.md), [configuration reference](reference/configuration-reference.md) |
+| Current implementation and limitations | [Status and roadmap](reference/status-and-roadmap.md), [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) |
+| Agent onboarding and retrieval | [AGENTS.md](../AGENTS.md), [handover](operations/cybersand-codex-development-handover.md), [retrieval index](reference/retrieval-index.md), [source-bound knowledge tools](../tools/docs/README.md) |
+| Independent development and admission | [Repository workflow](operations/github-development-and-release.md), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
+| Recording and transactional observations | [Gameplay recording](operations/gameplay-recording.md), [MicroScenarios](operations/microscenarios.md), [Experiment Tower](operations/experiment-tower.md) |
+| Exact admission and Windows delivery | [Final admission record](operations/final-repository-admission-013.md), [final Windows artifact](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) |
+| Historical research and donor evidence | [Engineering history](history/engineering/README.md), [010A overlay](operations/cumulative-development-baseline-010a/feature-register.md), [009 register](operations/cumulative-feature-reconciliation-009/feature-register.md) |
+
+The following programme-specific routes preserve their original checkpoint dates,
+source identities, restrictions and adverse evidence. A dated “current”, “continue”
+or “Draft/HOLD” instruction below is not a current branch assignment; the completed
+#976 admission supersedes that cumulative delivery mandate. Donor dispositions
+must still be checked against live GitHub and actual source. Do not use history as
+present-day agent authority.
 
 Current browser recovery: [Web/Desktop renaissance after post976](operations/web-desktop-post976-001.md) records the source-built compatibility/threaded evaluators, local preview instructions, supported-feature boundaries and actual Chromium/Firefox evidence. It remains Experimental / Draft / HOLD and has no public deployment.
 
@@ -35,7 +89,26 @@ The [vehicle integration guide](operations/cumulative-vehicle-integration-010c.m
 records selected tank/boat donors, shared physical interfaces, actual qualification
 and remaining limits for donor PR #982. The [maritime control guide](operations/pixelboats-cumulative-010c.md)
 provides ordinary routes, original scenarios and live Water configuration. Mission
-010A / #976 remains the sole cumulative product and Windows delivery authority.
+010A / #976 was the cumulative product and Windows delivery authority; the admitted
+mainline is now the development foundation.
+
+[PixelBoats HYDROMECHANICS-002](operations/pixelboats-hydromechanics-002.md) (Draft/HOLD,
+2026-12-15) explains neutral heave and drift on gameplay Wave Water. Heave is
+self-excited by the cellular hull boundary, the basin has its own settling slosh, and v1
+drift comes from a Water-contact bias. It adds the opt-in flotation calm and bow-rise
+controls, with defaults unchanged.
+
+[PixelTanks TRACKED-GROUND-002](operations/pixeltanks-tracked-ground-002.md) (Draft/HOLD,
+2026-12-15) couples the TRACKED-GROUND-003 track runs to yielding native soil within the
+six-station seam and fixes their persistence. It adds optional **Traction control**: belts
+spin only as fast as their grip can use. Together they take Scout over the Granular bank
+(576) and the Workyard and back, with the soil really loaded.
+
+[PixelTanks TRACKED-GROUND-003](operations/pixeltanks-tracked-ground-003.md) (Draft/HOLD,
+2026-12-15) explains why raycast crawlers overturn or stall at banks: the front struts meet
+a face the model refuses. It adds opt-in inclined front/rear **Track runs** inside the
+existing motor and friction budget, which lift Scout over the original Granular and
+Workyard routes. Off is the default.
 
 ## Cumulative stability and delivery 008
 
@@ -150,6 +223,8 @@ custody. It grants no admission or gate-skipping authority.
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Megaflora — landscape-scale candidate
+
+[Mature-world response reliability](operations/megaflora/performance-001/mature-response-reliability.md) owns the 2026-12-14 analysis of the intermittent Windows timeout of the graphical `test_megaflora_performance_app` case: phase budget, clock reconciliation, measured causes and the remaining hosted experiment.
 
 [MEGAFLORA-PERFORMANCE-001](operations/megaflora/performance-001/README.md) and [Draft/HOLD PR #864](https://github.com/techrote/cybersand/pull/864) own exact computation and scheduling optimisation over the pinned #862 source. The [performance owner route](operations/megaflora/performance-001/owner-evaluation.md) includes ready native control/candidate comparisons and existing worker controls. Original failed campaigns, botanical trajectories and physical owner acceptance remain separate gates.
 

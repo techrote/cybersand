@@ -32,7 +32,7 @@ jobs:
       github.repository == 'techrote/cybersand' &&
       ((github.ref == 'refs/heads/integration/web-cumulative-qualification-publication-004' &&
         (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-cumulative-build]'))) ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/admit-web'))
+       (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/recover-web')))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -57,7 +57,7 @@ jobs:
       github.repository == 'techrote/cybersand' &&
       ((github.ref == 'refs/heads/integration/web-cumulative-qualification-publication-004' &&
         (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-cumulative-build]'))) ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/admit-web'))
+       (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/codex/admit-web' || github.ref == 'refs/heads/codex/recover-web')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:

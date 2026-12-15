@@ -4,7 +4,7 @@ status: Planned
 document-kind: guide
 scope: Draft Windows Water Lab evaluation, profile comparisons and physical acceptance boundaries
 canonical-for: []
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-15
 related-documents: [workbench-water-lab.md, ../audits/water-dynamics-006/campaign-47511385100.md]
 ---
 
@@ -15,7 +15,7 @@ related-documents: [workbench-water-lab.md, ../audits/water-dynamics-006/campaig
 Open Water Lab → Solvers & scenes, select a Water profile and press Stage Water profile. Choose one of the eleven additional scenes and press Load / reset scene. Save your authored work first. Confirm Applied/native status, then run. Compare with the same scene and worker count; for PF use the same gas setting. The native campaign used gas off, four workers and ordinary scheduling geometry. Other Water parameters remain inspectable.
 
 Suggested comparisons:
-- Compact waterfall lip: Gameplay Wave, Balanced Lip, Fast Lip, PF inertia 8 and high-inertia 16.
+- Compact waterfall lip: Gameplay Wave, Balanced Lip, Fast Lip, PF inertia 8, high-inertia 16 and Wave Hybrid (#1015).
 - Waterfall gorge: compare sheet, splash and pool response; do not judge only throughput.
 - Canal system: Gameplay Wave and Balanced Lip are cheaper than PF inertia under dense active load; watch settlement and responsive camera/edit controls.
 - Floating Oil and floodplain: watch the interactions; PF bulk does not implement the same Water per-cell reaction/mixing kernel as standard PF. No parity claim.
@@ -23,6 +23,44 @@ Suggested comparisons:
 Record solver readback, native tick times, worker count, approximate subjective feel, any refusal, frozen frame or error. Preserve exact initial scene and note any edits. Repeat on the owner's actual GPU and CPU. Hosted graphical runs are not physical owner acceptance.
 
 No new default. No Salva integration. Do not publish or merge based solely on the short native comparison.
+
+## Wave Hybrid · native discharge (#1015)
+
+Draft/HOLD. Open the Workbench with `--workbench --wave-hybrid`, or stage
+profile **Wave Hybrid · native discharge (#1015)** in Water Lab → Solvers &
+scenes. It is gameplay Wave plus the [hybrid transport](../architecture/wave-flow-v1.md#hybrid-transport-experimental-1015)
+with every supplementary release off and Ballistic Water off, so everything
+that pours is grid Water. The **Hybrid transport** switch in the spill row turns
+it on or off for any Wave selection; turn **Ballistic Water** back on to add
+generic splash and spray. Same tuning for every scene; nothing else changes.
+
+The permanent **Wave Hybrid showcase · 1024²** in Water Lab → Solvers & scenes
+reads the committed `setup-wave-hybrid-eval.json` geometry (22 ordered stamps),
+without requiring a user-save copy. Stage the desired Water profile, then use
+**Load / reset scene** to rebuild the same authored start under that profile.
+Save unrelated authored work first; the gallery does not write over saved files.
+Exact Hybrid physical continuation remains unsupported (format version 0).
+
+One editable reservoir covers the five owner situations: close a tank with
+walls (wave tank), erase a few floor cells (plughole), erase one side wall above
+a ledge (open lip / dam breach, widening it in steps), and erase the ledge under
+the stream (free waterfall). Compare against **Gameplay Wave**, **Wave Fast Lip
+· reference** and **PF bulk + inertia · owner reference** on the same start.
+The [evidence record](../audits/2026-12-13-waveflow-hybrid-004.md) lists the
+matched native measurements and the defects still visible.
+
+## Wave Hybrid · smooth drains (DISCHARGE-005)
+
+Draft/HOLD. Profile **Wave Hybrid · smooth drains (DISCHARGE-005)** is profile
+12 plus the opt-in [drain slot](wave-discharge-005.md) of 8 cells. On the
+showcase, compare it with profile 12 and **Raw Wave · reference (spill off)**:
+
+- **Kept:** the wide curtain and the reservoir drawdown.
+- **Gone:** the jet above the plughole, the fans below it and the spike at the lip.
+- **Changed:** the plughole drains at about Raw Wave speed.
+
+The **Drain slot** spin in Wave tuning sets the same control on any Hybrid
+selection; 0 is the #1015 law exactly.
 
 ## Cumulative 010A historical comparison
 
@@ -150,3 +188,14 @@ historical artifact and all 116 original source inputs, materializes original
 Rapier/CLI LFS bytes, and records its completed preparation separately. The
 comparison uses owned child process trees, retaining timeouts, cleanup failures
 and all simulation differences. It never marks the previous failed run passed.
+
+## Drain profile coverage (15 December 2026)
+
+The integrated DISCHARGE-005 candidate adds profile 13. Each graphical
+scene must report all 14 profiles (154 frames across 11 scenes). The
+headless test requires 16 applications, including the return through 12
+to 0. Both required and completed counts must match the chosen mode.
+On Windows, `python -X utf8 tools/ci/test_water_dynamics_context.py`
+initially returned two failures and two errors under the old expectations.
+All 15 routing and receipt controls passed after correction. These synthetic
+checks do not establish live application behaviour.

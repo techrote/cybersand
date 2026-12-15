@@ -4,17 +4,24 @@ status: Current
 document-kind: guide
 scope: One cumulative integration lineage, authenticated donor recovery, qualification limits and successor admission order
 canonical-for: [cumulative-feature-reconciliation-009]
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-13
 related-documents: [cumulative-stability008.md, parallel-portfolio-convergence-001.md, workbench-water-lab.md, ../reference/status-and-roadmap.md]
 ---
 
 # Cumulative feature reconciliation 009
 
+**Historical integration lineage, now incorporated into #976.** The completed
+cumulative product was merged to main at `521cf16d94e16e49811fd4707556b96fcc642c36` on 13 December 2026.
+See [final admission](final-repository-admission-013.md). The original
+source checkpoints, adverse observations and permissions below remain scoped
+to 009 and its successors. Use the feature register for actual donor-delta
+reconciliation; do not resume the former integration branch as a current assignment.
+
 ## Current mandate and source authority
 
-The current delivery mandate is [010A](cumulative-development-baseline-010a.md). It keeps this complete source/register, authorizes genuine candidate runtime delivery and admits usable vehicles without waiting for definitive M5 completion. The permissions and ordering below record 009's original scope.
+The subsequent delivery mandate was [010A](cumulative-development-baseline-010a.md). It keeps this complete source/register, authorizes genuine candidate runtime delivery and admits usable vehicles without waiting for definitive M5 completion. The permissions and ordering below record 009's original scope.
 
-Continue `integration/cumulative-feature-reconciliation-009` as the **single cumulative product branch**, Draft/HOLD. The 11 December owner instruction prioritises actual feature recovery. No mainline merge, Ready transition, default promotion, donor deletion or runtime promotion is authorised.
+At the 11 December 009 checkpoint, `integration/cumulative-feature-reconciliation-009` was the **single cumulative product branch**, Draft/HOLD. The owner instruction prioritised actual feature recovery; mainline merge, Ready transition, default promotion, donor deletion and runtime promotion were not then authorised. The completed later admission supersedes that delivery state without retroactively changing 009's scope.
 
 The first source join preserves the three authenticated histories below. Source integration, compilation, actual application operation, final qualification and physical owner acceptance are separate claims. Existing runtime pointers retain their genuine producer identities and do not qualify the joined native inputs.
 

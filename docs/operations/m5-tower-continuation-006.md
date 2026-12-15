@@ -1,0 +1,179 @@
+---
+title: Fragmentation Tower jam response (M5-TOWER-CONTINUATION-006)
+status: Current
+document-kind: guide
+scope: Why the ObjectShard M5 Fragmentation Tower holds at native tick 83-85, the opt-in Jam response (proven-support contact arrest with cascade, grain arrest, bounded discretization admissions), the unchanged reference, controls, measured results, adverse cases and remaining limits
+canonical-for: [m5-tower-continuation-006, tower-jam-response, contact-arrest]
+last-reviewed: 2026-12-15
+related-documents: [owner-playthrough-m5.md, ../audits/m5-tower-continuation-006/README.md]
+---
+
+# Fragmentation Tower jam response (M5-TOWER-CONTINUATION-006)
+
+**Draft/HOLD, opt-in, corrected after admission review.** The base is the published combined
+`be51b82d939682c38842fb4282a94ace60223802` (#1037); the branch was kept on this base. The
+**Jam response** setting defaults to Off. With Off, the Tower reproduces the base's World
+hashes. Native, debris-lane, extension and GDScript sources change. No binary is published
+and no Workbench Split file is touched.
+
+Evidence: [M5-TOWER-CONTINUATION-006 record](../audits/m5-tower-continuation-006/README.md).
+It retains both the pre-correction evidence and the correction.
+
+## What holds and why
+
+Route: Destruction Workshop > Fragmentation Tower > cut source 2 and release compact, then
+cut source 6 and release native.
+
+| Segments | Off hold | First refusal | Cause |
+|---|---|---|---|
+| 1 | 83 | `claim_already_penetrated` | A RedBrick grain lies 0.19 px inside full body 2's starting pose. |
+| 2 | 83 | `contact_sweep_budget` | A grazing sweep exhausts 128 conservative-advancement steps (gap 6×10⁻⁹ px). |
+| 4, 8, 16 | 85, 84, 83 | `contact_chain_destination_unavailable` | A falling compact body wedges grains against full body 2; every admissible chain direction ends at that body. |
+
+Each such refusal carries a `chain` diagnostic in its motion diagnostic: per direction, the
+stop reason, margin and member count, plus `chain_support_proven` and an 11×11 occupancy map.
+
+## Jam response (opt-in)
+
+**Controls.**
+- Destruction Workshop > settings > **Jam response**:
+  - **Off** (default, the reference);
+  - **Arrest** (restitution 0);
+  - **Bounce** (restitution 0.35).
+- Scripts: `ObjectShardOwnedSession.set_contact_arrest(enabled, restitution)`.
+- Native: `object_shard_set_contact_arrest`, `Coordinator::set_contact_arrest`.
+
+Changes are refused unless the owner is at a segment boundary. The Godot owner refuses while it
+is stepping, dispatching, prepared or awaiting native. Native code refuses in Prepared or
+Constraint, while a reciprocal response is pending, and during a compact cohort dispatch.
+
+**Behaviour with the option on.**
+
+1. **Proven support only.** An owner is arrested only when its contact chain is refused and
+   support is *proven*: at least one admissible push direction ended at
+   - the resident edge,
+   - immutable or foreign rigid occupancy,
+   - solid native matter, or
+   - a member destination inside rigid occupancy;
+
+   and every other admissible direction ended likewise, or cannot separate the contact even at
+   the law's 8-cell reach.
+
+   None of these prove support, and each keeps the explicit refusal:
+   - chain capacity (64 members);
+   - another plan's reservation;
+   - an unmovable, stale or unknown claim;
+   - powder, liquid or gas;
+   - a short reach, or an exhausted run;
+   - velocity-lattice refusals (`contact_quantization_*`).
+2. **Contact arrest.** The owner is accepted at its exact previous accepted pose. It receives a
+   finite contact impulse at the grain, with the chosen restitution and Coulomb friction (μ 0.6).
+   - Velocities are rounded toward zero until the stored kinetic energy of that owner does not
+     exceed its submitted energy.
+   - An owner arrested again in the next accepted call is brought to rest.
+   - The whole cohort is then planned again under the unchanged rules.
+3. **No induced rigid overlap.** After every arrest, each arrested owner's rewound shapes are
+   compared, as exact oriented rectangles, with every other full and compact owner. An overlap
+   deeper than both the submitted and previous configurations by more than 1/64 cell counts as
+   created by the rewind. The other owner is then cascade-arrested against the arrested one.
+   This is limited to 4 owners per segment; beyond that the whole cohort refuses before commit
+   (`contact_arrest_overlap_capacity` / `_induced_overlap`), with poses, compact observations and
+   masks restored. Resting bodies in the backend already overlap by about 0.05 cell; the 1/64
+   slack absorbs the few 10⁻⁴ cell a rewind adds to that.
+4. **Exact restore.**
+   - **Full bodies:** the Godot owner restores the transform it recorded before the step.
+   - **Compact bodies:** native code records each live compact's exact transform and
+     observation serial at segment prepare. It also seeds that frontier on original and
+     microfragment installation and on split children, and clears it on slot release.
+
+   The origin must match exactly and the rotation basis within 1×10⁻⁵, the backend's binary32
+   re-derivation. Acknowledgement goes through the existing response protocol
+   (`native_motion_response_required`, `pose_rewind: true`).
+5. **Grains in the native tick.** A grain may stop in its last clear cell instead of refusing,
+   via the lane's ordinary static-hit response, with no owner impulse. This applies in two cases:
+   - its sweep meets two different owners at the same instant;
+   - its reciprocal impulse would gain energy on the lattice.
+6. **Bounded discretization admissions.** All of the following work is charged to the shared
+   relocation probe budget:
+   - **Grazing sweep:** advancement may continue to 1,024 steps (reference 128). If it still
+     exhausts within 0.05 cell, contact is placed at its proven-separated frontier.
+   - **Embedded grain:** a grain embedded ≤ 0.5 cell in a starting pose is a time-zero contact
+     that the ordinary chain must still eject.
+   - **Squeeze reach:** a supported chain may use the law's 8-cell translation cap.
+   - **Reorder:** a contact blocked only by a reservation may be planned first, with 2 full
+     replans at most.
+
+## Windows integration (15 December 2026)
+
+In the measured Tower route try **Mechanical segments** 2 and **Jam response** Bounce
+for faster play, or 8 for both responses. The default 4 still stops. Other cuts can
+produce different outcomes. Changing segments also changes the motion integration.
+
+On Windows, 2-segment Arrest held at tick 108 with six arrests and
+`contact_chain_destination_unavailable`, including a fresh repeat. Linux completed.
+The cause of this difference is unknown. Both modes reached tick 361 at 8 and 16
+segments. See the [integration measurements](../audits/m5-tower-continuation-006/README.md#integrated-windows-control).
+
+## Measured results (Linux, 360 continuation intervals per run)
+
+The committed probe `godot/tests/probe_object_shard_m5_tower_jam.gd`, run by
+`tools/m5_tower_continuation/run_matrix.py`, gives:
+
+| Segments | Off | Arrest | Bounce |
+|---|---|---|---|
+| 1 | hold 83 | hold 83, reservation (`contact_chain_destination_unavailable`, support unproven) | hold 83, same |
+| 2 | hold 83 | **361**, 507 arrests, p50 7.4 / p99 11.1 ms | **361**, 8 arrests, 5.6 / 10.4 ms |
+| 4 | hold 85 | hold 89, `contact_quantization_adds_energy` | hold 89, same |
+| 8 | hold 84 | **361**, 4,248 arrests, 22.0 / 30.1 ms | **361**, 2,057 arrests, 19.0 / 24.5 ms |
+| 16 | hold 83 | **361**, 2,605 arrests, 24.6 / 42.1 ms | **361**, 119 arrests, 19.2 / 34.3 ms |
+
+What these runs measured:
+- **Reference prefix.** Every opt-in run has the same World physical-state hash as Off at every
+  interval before Off's hold (82–84 intervals).
+- **Determinism.** 1 vs 4 native workers, and a repeat 1-worker run, give identical
+  per-interval World hash traces and final hashes for all 15 combinations.
+- **Settlement.** Completed runs end with full-body kinetic energy (translational plus
+  rotational, Rapier bodies only, compact bodies excluded) ≤ 1.84 over their last 10 intervals.
+- **Timing scope.** Interval wall time is the synchronous interval step, with three processes on
+  separate CPU sets (2-5, 6-9, 10-11 on a 12-CPU host). It is not a frame-rate claim and not comparable across machines.
+
+## Adverse evidence and limits
+
+- **4 segments (both modes): tick 89, `contact_quantization_adds_energy`.** A chain push exists,
+  but no quantized velocity on the lattice is non-energetic. It is not support evidence. The
+  smallest next fix is an energy-safe quantization fallback for the chain response.
+- **1 segment (both modes): tick 83.** The single admissible direction is blocked by another
+  chain's reservation, even after reordering (4 replans also fail). The smallest next fix is
+  joint planning of the two conflicting chains.
+- **Earlier build (`e37351f6`).** It arrested on capacity and lattice refusals and did not check
+  induced overlap; both independent reproducers were accepted. Its "all five segment counts
+  complete" result does not hold for the corrected code. The Windows evaluation of that build
+  does not cover the changed code.
+- **Momentum.** It is not conserved locally for arrests, grain arrests or absorbs; the supported
+  jam absorbs it. The energy guard is per arrested owner. Whole-scene energy is not asserted
+  beyond the settlement measurement above.
+- **Cost.** A body resting on a proven jam is re-arrested each segment; those intervals cost more.
+- **Not run:** Windows/MSVC, GUI and hosted CI. Mirrored layouts are not in the gallery.
+
+## Protected source changes
+
+- **Native core.**
+  - `object_shard_coordinator.{hpp,cpp}`: chain trace, support proof, arrest and cascade,
+    overlap closure, reorder, admissions, metrics.
+  - `object_shard_native_contact.hpp`: sweep iteration cap, skin, embedded contact, all charged
+    to the probe budget.
+- **Debris lane.** `tools/objectshard_m5/native_debris/world_lane.hpp` and `owner_contact.hpp`:
+  tie arrest and absorb.
+- **Extension.**
+  - `mechanical_native_interval.inc`, `object_shard_m5_adapter.inc`,
+    `object_shard_m5_native_boundary.inc`;
+  - the split commit, split and retirement includes (frontier seeding);
+  - `cyber_object_shard_m5_state.hpp`, `cyber_native_cell_world.{hpp,cpp}`,
+    `cyber_object_shard_lab.cpp`.
+- **GDScript.** `object_shard_owned_session.gd`, `mechanical_interval_session.gd`,
+  `object_shard_m5_destruction_lab.gd`.
+- **Tests and probes.**
+  - `native/tests/test_object_shard_contact_arrest.inc`
+  - `godot/tests/test_object_shard_m5_tower_jam_response.gd`
+  - `godot/tests/probe_object_shard_m5_tower_jam.gd`
+  - `tools/m5_tower_continuation/run_matrix.py`

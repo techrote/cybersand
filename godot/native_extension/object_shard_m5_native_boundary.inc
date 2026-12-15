@@ -44,6 +44,8 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
     if(!lane.active()) {boundary.receipts.clear();boundary.prepared=false;return true;}
     if(!Thread::is_main_thread() || !mechanical_owner() || !shard_owner() || boundary.held) return false;
     if(lane.preparation_pending()) return boundary.prepared&&!boundary.applied;
+    if(lane.owner_tie_arrest()!=shard_lab_->coordinator_->contact_arrest_enabled() &&
+        !lane.set_owner_tie_arrest(shard_lab_->coordinator_->contact_arrest_enabled())) return false;
     const auto proof=shard_lab_->coordinator_->m4_owner_readback();auto& coordinator=*shard_lab_->coordinator_;
     const auto tick=world_->completed_tick_index();
     if(proof.paused || proof.quarantined || proof.truncated || proof.promotion_pending ||
@@ -146,15 +148,21 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         if(!object_shard_m5_ || !object_shard_m5_->debris || !world_ || !shard_owner())return {};
         auto& boundary=object_shard_m5_->native_boundary;
         auto refuse=[&](const char* reason) {boundary.hold_reason=reason;++boundary.lifetime_holds;return OwnerContactDecision{};};
-        if(!Thread::is_main_thread() || !boundary.prepared || boundary.applied || boundary.held || boundary.pending ||
-            (request.incompatible_tie&&!request.single_owner_raster) ||
-            request.world!=world_->material_audition_world_id() ||
+        // Distinct literal predicates (M5-TOWER-CONTINUATION-006 evidence); the
+        // admitted set and every refusal are unchanged.
+        if(!Thread::is_main_thread() || !boundary.prepared || boundary.applied || boundary.held || boundary.pending)
+            return refuse("native_contact_identity_or_tied_boundary");
+        if(request.incompatible_tie&&!request.single_owner_raster)
+            return refuse("native_contact_incompatible_tie");
+        if(request.world!=world_->material_audition_world_id() ||
             request.session!=boundary.session || request.completed_tick!=boundary.tick ||
             request.completed_tick!=world_->completed_tick_index() || world_->is_tick_in_progress() ||
-            request.lane_generation!=boundary.lane_generation ||
-            world_->stored_mutation_witness(request.source.x,request.source.y)!=request.witness ||
-            world_->transient_obstacle_at(request.blocker.x,request.blocker.y)!=request.mask_id)
+            request.lane_generation!=boundary.lane_generation)
             return refuse("native_contact_identity_or_tied_boundary");
+        if(world_->stored_mutation_witness(request.source.x,request.source.y)!=request.witness)
+            return refuse("native_contact_source_witness");
+        if(world_->transient_obstacle_at(request.blocker.x,request.blocker.y)!=request.mask_id)
+            return refuse("native_contact_blocker_mask");
         bool bound_mask=false;
         for(std::size_t i=0;i<boundary.owner_count;++i)
             bound_mask=bound_mask||boundary.owners[i].mask==request.mask_id;
@@ -244,7 +252,15 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         const nc::Velocity actual{static_cast<float>(unrounded.x),static_cast<float>(unrounded.y),static_cast<float>(unrounded.angular)};
         const std::array<os::contact::Vec,1> outgoing{{native_after}};
         const auto energy=nc::energy_check(owner.mass,owner.velocity,unrounded,actual,velocities,outgoing);
-        if(!energy.admissible)return refuse("native_contact_quantized_energy");
+        if(!energy.admissible) {
+            // Opt-in jam response: the lattice cannot represent this reciprocal
+            // impulse without energy gain; stop the grain instead (no impulse).
+            if(shard_lab_->coordinator_->contact_arrest_enabled()) {
+                OwnerContactDecision absorbed{};absorbed.disposition=OwnerContactDisposition::absorb;
+                return absorbed;
+            }
+            return refuse("native_contact_quantized_energy");
+        }
         if(boundary.next_receipt==UINT64_MAX || boundary.receipts.size()==boundary.receipts.capacity())
             return refuse("native_contact_receipt_capacity");
         ObjectShardM5State::NativeBoundary::Receipt receipt;

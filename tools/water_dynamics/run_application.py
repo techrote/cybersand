@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/"tools/ci"))
 import run_godot_regressions as runner
 import execution_policy
-from application_contract import SCENES, GRAPHICAL_SECONDS, graphical_receipt
+from application_contract import SCENES, GRAPHICAL_SECONDS, PROFILE_COUNT, PROFILE_TRANSITIONS, graphical_receipt
 
 
 def main():
@@ -56,7 +56,10 @@ def main():
             graphical=case.name.endswith("graphical")
             marker="WATER_DYNAMICS_GRAPHICAL_RESULT " if graphical else "WATER_DYNAMICS_PROFILE_RESULT "
             rows=[json.loads(l[len(marker):]) for l in log.splitlines() if l.startswith(marker)]
-            failed=len(rows)!=1 or rows[0].get("completed")!=12 or rows[0].get("failures")!=[]
+            required = PROFILE_COUNT if graphical else PROFILE_TRANSITIONS
+            failed = (len(rows) != 1 or not isinstance(rows[0], dict)
+                      or rows[0].get("completed") != required or rows[0].get("required") != required
+                      or rows[0].get("failures") != [])
             if graphical and not failed:
                 try:
                     record["frames_sha256"]=graphical_receipt(log,out/"frames",a.scene)["frames_sha256"]

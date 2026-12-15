@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for M5-TOWER-CONTINUATION-006; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "MT6-001",
+      "query": "Why does the Fragmentation Tower stop at native tick 83 to 85?",
+      "canonical": [
+        "operations/m5-tower-continuation-006.md"
+      ],
+      "facts": [
+        "At 4, 8 and 16 segments a falling compact body wedges RedBrick debris against full body 2, so no admissible cardinal chain exists (contact_chain_destination_unavailable).",
+        "At 2 segments a grazing sweep exhausts conservative advancement, and at 1 segment a grain is embedded 0.19 px in body 2's starting pose."
+      ],
+      "sources": [
+        "../native/src/object_shard_coordinator.cpp"
+      ]
+    },
+    {
+      "id": "MT6-002",
+      "query": "What does the Jam response setting in the Destruction Workshop do?",
+      "canonical": [
+        "operations/m5-tower-continuation-006.md",
+        "operations/owner-playthrough-m5.md"
+      ],
+      "facts": [
+        "Off is the unassisted reference and keeps every refusal; Arrest stops a jammed body at its exact previous accepted pose with a finite inelastic frictional impulse, only when support is proven; Bounce adds restitution 0.35.",
+        "Both modes complete 360 continuation intervals at 8 and 16 segments. At 2, Bounce completes on both platforms and Arrest holds at tick 108 on Windows but completes on Linux. At other settings, 4 segments keeps a contact_quantization_adds_energy refusal and 1 segment a reservation refusal."
+      ],
+      "sources": [
+        "../godot/scripts/object_shard_m5_destruction_lab.gd",
+        "../godot/scripts/object_shard_owned_session.gd"
+      ]
+    },
+    {
+      "id": "MT6-003",
+      "query": "Does contact arrest delete matter, permit penetration or add energy?",
+      "canonical": [
+        "operations/m5-tower-continuation-006.md"
+      ],
+      "facts": [
+        "No matter is deleted or relocated by an arrest; the arrested pose is the previously accepted pose, a rewind that would deepen rigid overlap with another owner cascades the arrest or refuses the cohort, and each arrested owner's stored kinetic energy never exceeds its submitted energy.",
+        "Capacity, reservation, stale claims, soft matter, short reach and lattice refusals are not support evidence and keep the explicit refusal."
+      ],
+      "sources": [
+        "../native/src/object_shard_coordinator.cpp"
+      ]
+    },
+    {
+      "id": "MT6-004",
+      "query": "When can the Jam response mode be changed?",
+      "canonical": [
+        "operations/m5-tower-continuation-006.md"
+      ],
+      "facts": [
+        "Only at a segment boundary: the owner refuses while stepping, dispatching, prepared or awaiting native, and native refuses in Prepared or Constraint, with a pending response or during compact dispatch."
+      ],
+      "sources": [
+        "../godot/scripts/object_shard_owned_session.gd",
+        "../godot/native_extension/cyber_native_cell_world.cpp"
+      ]
+    }
+  ]
+}

@@ -128,9 +128,31 @@ void spill_is_off_by_default_and_admission_is_typed() {
     require(face_release.wave_flow_enabled(), "face release without spill refused under Wave");
     World hybrid(config(Mode::Hybrid));
     require(hybrid.wave_flow_enabled() && hybrid.ballistic_water_enabled(), "hybrid release was not admitted");
-    bool refused = false;
-    try { (void)hybrid.save_physical_state(); } catch (const std::logic_error&) { refused = true; }
-    require(refused && hybrid.physical_state_format_version() == 0U, "hybrid Wave World claimed exact persistence");
+    // Mode::Hybrid here is legacy spill plus Ballistic Water, with CYPS6.
+    // The newer Hybrid transport has its own format-zero negative control.
+    require(hybrid.physical_state_format_version() == 6U, "legacy Wave spill lost CYPS6");
+}
+
+// Frozen predecessor pins remain below. Rebind only their 32-byte catalogue
+// policy field, verified independently from archived per-byte streams. See
+// docs/operations/wave-hybrid-phase4-admission.md for offsets and derivation.
+std::uint64_t catalogue_physical(const World& world, std::uint64_t predecessor) {
+    const auto& policy = world.config().liquid_solver_policy;
+    require(policy.policy_hash_hex() == "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+            "Wave spill current liquid policy changed");
+    switch (predecessor) {
+        case 0x52e829f3cb1be141ULL: return 0xda3e0ecfe8efbf99ULL;
+        case 0x53e78f8bcb64f901ULL: return 0xdb3d7467e938d759ULL;
+        case 0x52796ca29d7a2ec9ULL: return 0xe822ba8733a526a1ULL;
+        case 0x8739a49c8ea34e20ULL: return 0x6d77da316aaa1ebcULL;
+        case 0x844fd61f59021a8aULL: return 0xa5e14a56ac287996ULL;
+        case 0xa9660fab732c5bbcULL: return 0x72f661bd062c942cULL;
+        case 0xe411c9c748147d80ULL: return 0xc8ea8185a21b905cULL;
+        case 0xad40bf19f78ae119ULL: return 0x1686a0054ede8935ULL;
+        case 0x9d9ec4def35afb59ULL: return 0x2fe0b19b861a5a95ULL;
+        case 0x1b1d302b9af3c235ULL: return 0x786f3c8a4d2d4f79ULL;
+        default: throw std::runtime_error("unregistered historical Wave spill identity");
+    }
 }
 
 // Pinned from the unmodified base law (origin/experiment/waterlab-631-consolidated-ui,
@@ -179,7 +201,7 @@ void disabled_spill_reproduces_the_base_law() {
             w.set_simulation_region(RectI64{0, 0, 192, n});
         }
         for (int t = 0; t < 400; ++t) (void)w.tick();
-        require(w.physical_state_hash() == golden.physical && w.state_hash() == golden.state && w.content_hash() == golden.content,
+        require(w.physical_state_hash() == catalogue_physical(w, golden.physical) && w.state_hash() == golden.state && w.content_hash() == golden.content,
                 "spill-disabled Wave diverged from the pinned base law (scene " + std::to_string(golden.scene) + ", substeps " +
                     std::to_string(golden.substeps) + ", workers " + std::to_string(golden.workers) + ")");
     }
@@ -1005,9 +1027,24 @@ void stream_draw_zero_is_the_earlier_spill_world() {
     for (const auto& pin : kPins) {
         auto world = build(pin.ballistic, pin.share, 0);
         for (int t = 0; t < 120; ++t) (void)world->tick();
-        require(world->physical_state_hash() == pin.physical && world->state_hash() == pin.state,
+        require(world->physical_state_hash() == catalogue_physical(*world, pin.physical) && world->state_hash() == pin.state,
                 "stream_draw = 0 diverged from the pinned spill World (ballistic " + std::to_string(pin.ballistic) +
                     ", share " + std::to_string(pin.share) + ")");
+        if (pin.ballistic != 0) {
+            require(world->ballistic_parcel_count() > 0, "legacy continuation needs live parcels");
+            const auto bytes = world->save_physical_state();
+            auto execution = world->config();
+            execution.worker_threads = 1;
+            auto restored = World::restore_physical_state(execution, bytes);
+            require(restored->save_physical_state() == bytes, "legacy Wave spill CYPS6 bytes changed");
+            for (int step = 0; step < 16; ++step) {
+                (void)world->tick();
+                (void)restored->tick();
+                require(world->physical_state_hash() == restored->physical_state_hash() &&
+                        world->state_hash() == restored->state_hash() &&
+                        world->quantity_ledger() == restored->quantity_ledger(), "legacy spill continuation diverged");
+            }
+        }
         auto zero = build(pin.ballistic, pin.share, 0), one = build(pin.ballistic, pin.share, 1);
         require(zero->physical_state_hash() != one->physical_state_hash() && zero->state_hash() != one->state_hash(),
                 "stream_draw is missing from a hash before any tick");

@@ -121,7 +121,9 @@ def retained_mechanical_context(optimization, repository, g):
         return None
     if optimization['mission'] == reviewed.OBJECTSHARD_RECONCILIATION_MISSION:
         return optimization
-    if optimization['mission'] != reviewed.DEVELOPMENT_BASELINE_MISSION:
+    if optimization['mission'] not in (reviewed.DEVELOPMENT_BASELINE_MISSION,
+            reviewed.WAVE_HYBRID_MISSION, reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION,
+            reviewed.WAVE_DISCHARGE_MISSION, reviewed.WAVE_DISCHARGE_HASH_MISSION):
         return None
     import mechanical_consumers
     def require(ok, why):
@@ -132,6 +134,60 @@ def retained_mechanical_context(optimization, repository, g):
              if row['mission'] == reviewed.OBJECTSHARD_RECONCILIATION_MISSION]
     current = [(index, row) for index, row in enumerate(chain)
                if row['mission'] == reviewed.DEVELOPMENT_BASELINE_MISSION]
+    if optimization['mission'] in (reviewed.WAVE_HYBRID_MISSION, reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION,
+                                   reviewed.WAVE_DISCHARGE_MISSION, reviewed.WAVE_DISCHARGE_HASH_MISSION):
+        hybrid = [(index, row) for index, row in enumerate(chain)
+                  if row['mission'] == reviewed.WAVE_HYBRID_MISSION]
+        require(len(hybrid) == 3 and {row['path'] for _, row in hybrid} ==
+                reviewed.MISSION_PATHS[reviewed.WAVE_HYBRID_MISSION],
+                'requires its exact three Wave Hybrid source records')
+        require(current and max(index for index, _ in current) < min(index for index, _ in hybrid),
+                '010A must precede the Wave Hybrid source records')
+        hybrid_source = (optimization['source_commit'] if optimization['mission'] == reviewed.WAVE_HYBRID_MISSION
+                         else "18acc5f91fa041535a58c5791b6ab36c5a58158e")
+        require({row['source_commit'] for _, row in hybrid} == {hybrid_source},
+                'requires the same Wave Hybrid source identity')
+        if optimization['mission'] in (reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION, reviewed.WAVE_DISCHARGE_MISSION,
+                                       reviewed.WAVE_DISCHARGE_HASH_MISSION):
+            refusal = [(index, row) for index, row in enumerate(chain)
+                       if row['mission'] == reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION]
+            registered_refusal = [row for row in reviewed.TRANSITIONS
+                                  if row['mission'] == reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION]
+            refusal_source = (optimization['source_commit']
+                              if optimization['mission'] == reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION
+                              else "ebfa7a87e34dfce701e5ee6df2b6506d11cb4ed2")
+            require(len(registered_refusal) == 1 and len(refusal) == 1
+                    and refusal[0][1] == registered_refusal[0]
+                    and refusal[0][1]['source_commit'] == refusal_source,
+                    'requires its exact single legacy-save refusal record')
+            require(max(index for index, _ in hybrid) < refusal[0][0]
+                    and g._is_ancestor(repository, hybrid_source, refusal_source),
+                    'Wave Hybrid must precede the legacy-save refusal')
+            if optimization['mission'] in (reviewed.WAVE_DISCHARGE_MISSION, reviewed.WAVE_DISCHARGE_HASH_MISSION):
+                discharge = [(index, row) for index, row in enumerate(chain)
+                             if row['mission'] == reviewed.WAVE_DISCHARGE_MISSION]
+                registered = [row for row in reviewed.TRANSITIONS if row['mission'] == reviewed.WAVE_DISCHARGE_MISSION]
+                discharge_source = (optimization['source_commit'] if optimization['mission'] == reviewed.WAVE_DISCHARGE_MISSION
+                                    else "76cd2ad747058091cce469d36d73ba3c72c64f9b")
+                require(len(registered) == 2 and len(discharge) == 2
+                        and [row for _, row in discharge] == registered
+                        and {row['path'] for _, row in discharge} == reviewed.MISSION_PATHS[reviewed.WAVE_DISCHARGE_MISSION]
+                        and {row['source_commit'] for _, row in discharge} == {discharge_source},
+                        'requires its exact two drain-slot source records')
+                require(refusal[0][0] < min(index for index, _ in discharge)
+                        and g._is_ancestor(repository, refusal_source, discharge_source),
+                        'legacy-save refusal must precede the drain slot')
+                if optimization['mission'] == reviewed.WAVE_DISCHARGE_HASH_MISSION:
+                    corrected = [(index, row) for index, row in enumerate(chain)
+                                 if row['mission'] == reviewed.WAVE_DISCHARGE_HASH_MISSION]
+                    registered_hash = [row for row in reviewed.TRANSITIONS if row['mission'] == reviewed.WAVE_DISCHARGE_HASH_MISSION]
+                    require(len(registered_hash) == 1 and len(corrected) == 1
+                            and corrected[0][1] == registered_hash[0]
+                            and corrected[0][1]['source_commit'] == optimization['source_commit'],
+                            'requires its exact single drain physical-hash record')
+                    require(max(index for index, _ in discharge) < corrected[0][0]
+                            and g._is_ancestor(repository, discharge_source, optimization['source_commit']),
+                            'drain slot must precede the physical-hash correction')
     require(len(prior) == 2 and {row['path'] for _, row in prior} ==
             reviewed.MISSION_PATHS[reviewed.OBJECTSHARD_RECONCILIATION_MISSION],
             'requires its exact two World source records')
@@ -142,7 +198,7 @@ def retained_mechanical_context(optimization, repository, g):
     require({row['source_commit'] for _, row in prior} == {source},
             'source does not match the retained reader registration')
     require(current and max(index for index, _ in prior) < min(index for index, _ in current)
-            and chain[-1]['mission'] == reviewed.DEVELOPMENT_BASELINE_MISSION
+            and chain[-1]['mission'] == optimization['mission']
             and chain[-1]['source_commit'] == optimization['source_commit'],
             'must precede the authenticated current source')
     require(g._is_ancestor(repository, optimization['base_source_commit'], source)

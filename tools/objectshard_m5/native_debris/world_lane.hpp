@@ -80,6 +80,9 @@ struct Stats {
     std::uint64_t owner_contacts{},owner_contact_holds{},owner_mask_misses{},owner_commit_holds{};
     std::uint64_t peer_dependency_visits{},peer_impulse_events{},peer_impulse_cells{},peer_contact_holds{},peer_sweep_holds{};
     std::uint64_t peer_sweep_impulses{},peer_path_misses{},peer_projection_passes{};
+    // Opt-in jam response (M5-TOWER-CONTINUATION-006): grains stopped at a
+    // simultaneous multi-owner seam instead of holding the native tick.
+    std::uint64_t owner_tie_arrests{},owner_absorbed_contacts{};
     std::uint64_t peer_position_corrections{},peer_maximum_position_correction_q{};
     std::uint64_t peer_pair_queries{},peer_projection_cells{};
 };
@@ -150,6 +153,7 @@ class Lane {
     int preparing_gravity_delta_{};
     void* owner_contact_context_{};
     OwnerContactResolver owner_contact_resolver_{};
+    bool owner_tie_arrest_{};
     OwnerContactCommitted owner_contact_committed_{};
     OwnerContactRequest pending_owner_contact_{};
     OwnerContactDecision pending_owner_decision_{};
@@ -738,6 +742,15 @@ public:
     std::uint64_t generation_identity()const noexcept{return generation_;}
     GravityLaw gravity_law()const noexcept{return gravity_law_;}
     const char* contact_law()const noexcept{return uses_peer_mechanics()?"unit_cell_integer_unilateral_v2":"historical_static_peer_v1";}
+    // Opt-in (default off). A grain whose finite sweep meets two different
+    // owners (or incompatible normals) at the same entry fraction stops at its
+    // clear prefix through the ordinary static-hit response: velocity zeroed,
+    // support derived as usual. No owner impulse, relocation or storage change.
+    bool set_owner_tie_arrest(bool enabled)noexcept {
+        if(std::this_thread::get_id()!=owner_thread_||interval_open_||interval_preparing_)return false;
+        owner_tie_arrest_=enabled;return true;
+    }
+    bool owner_tie_arrest()const noexcept{return owner_tie_arrest_;}
     bool set_owner_contact_resolver(void* context,OwnerContactResolver resolver,
             OwnerContactCommitted committed)noexcept {
         if(std::this_thread::get_id()!=owner_thread_||interval_open_||interval_preparing_||
@@ -989,6 +1002,9 @@ public:
                             result=observed.hit;
                             peer_contact=observed.contact;
                             if(!result.blocked||!observed.contact.mask_id||!owner_contact_resolver_)break;
+                            if(owner_tie_arrest_&&observed.contact.incompatible_tie&&!observed.contact.single_owner_raster){
+                                ++stats_.owner_tie_arrests;break;
+                            }
                             const auto& contact=observed.contact;const double t=contact.entry.value();
                             const auto witness=claims_.find(key(source));
                             owner_request={};owner_request.world=world_;owner_request.session=session_;
@@ -1009,6 +1025,10 @@ public:
                             if(w_.hard_surface_revision()!=revision_||w_.stored_mutation_frontier()!=mutation_frontier_||
                                 w_.completed_tick_index()!=tick_||!current(live_[piece_index])){
                                 ++stats_.owner_contact_holds;return defer();
+                            }
+                            if(owner_decision.disposition==OwnerContactDisposition::absorb){
+                                if(!owner_tie_arrest_){++stats_.owner_contact_holds;return defer();}
+                                ++stats_.owner_absorbed_contacts;break;
                             }
                             if(owner_decision.disposition==OwnerContactDisposition::broad_phase_only){
                                 if(contact.incompatible_tie||ignored_count==ignored.size()){

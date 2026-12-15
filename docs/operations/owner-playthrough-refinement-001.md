@@ -1,5 +1,9 @@
 # Owner playthrough refinement 001
 
+**Integrated on 15 December 2026** via [#1025](https://github.com/techrote/cybersand/pull/1025).
+The [roadmap](../reference/status-and-roadmap.md) tracks remaining mechanical limitations.
+The following paragraphs record the original experimental delivery.
+
 **Experimental / Draft / HOLD.** Foundation: `521cf16d94e16e49811fd4707556b96fcc642c36`.
 This corrective mission implements the practical feedback in [issue #983](https://github.com/techrote/cybersand/issues/983).
 The focused delivery is [draft PR #1005](https://github.com/techrote/cybersand/pull/1005).

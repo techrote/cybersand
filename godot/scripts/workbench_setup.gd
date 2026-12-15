@@ -10,6 +10,7 @@ const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const AmbientAuthoring = preload("res://scripts/ambient/ambient_authoring.gd")
 const Pixelboats = preload("res://scripts/pixelboats_config.gd")
 const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
 const BARREL := "reference_barrel"
 const RESPONSES := ["LA-SELECTIVE", "LA", "LA-EVENT-OFF", "RFT"]
 # The first nine are the powders a 4 x 24 source may emit; later entries are
@@ -513,8 +514,16 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 		return "Place the whole body inside the canvas."
 	if not a.options is Dictionary or not _keys(a.options,DEFAULT_OPTIONS.keys() \
 			+ (["boat"] if a.options.has("boat") else []) \
-			+ (["hydromechanics"] if a.options.has("hydromechanics") else [])):
+			+ (["hydromechanics"] if a.options.has("hydromechanics") else []) \
+			+ (["flotation_damping"] if a.options.has("flotation_damping") else []) \
+			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else [])):
 		return "Missing or unknown body settings."
+	for calm_key: String in ["flotation_damping","flotation_pitch_damping"]:
+		if not a.options.has(calm_key): continue
+		if not a.options.has("hydromechanics") and StringName(model) not in BoatProfile.IDS:
+			return "Flotation calm applies only to Water bodies."
+		if not FlotationDamping.valid_tau(a.options[calm_key]):
+			return "Flotation calm must be 0–1 seconds."
 	if a.options.has("boat"):
 		if StringName(model) not in BoatProfile.IDS: return "Boat propulsion tuning requires a motorboat."
 		var boat_error := BoatProfile.validate_boat(a.options.boat)

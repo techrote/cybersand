@@ -5,7 +5,7 @@ document-kind: contract
 canonical-for: [ordinary-workbench-coherent-material-component]
 scope: Draft/HOLD same-World material adapter, bounded authoring, presentation and explicit retirement for cumulative mechanical reconciliation
 keywords: [Workbench, ObjectShard, coherent material, native ownership, Rapier, segmentation]
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-15
 related-documents: [mechanical-consumers.md, mechanical-consumer-adapters.md, rapier-owned-physics-sessions.md]
 ---
 
@@ -237,6 +237,36 @@ fenced until the next completed native product/exchange step. A pending fragment
 therefore resumes at that next native boundary rather than acquiring the slot
 during the erase call. This distinction is visible at the 16-body ceiling:
 physical body count can briefly be 15 while all 16 native slots remain retained.
+
+## Fragment activation and sleep
+
+Material bodies are reserved frozen with collision layer/mask 0 and become rigid
+with layer/mask 1 on activation. Since FRAGMENT-CONTACT-004 (Draft/HOLD) a body
+is always activated awake. An incoming sleep flag is counted in
+`sleep_requests_awakened` and does not force sleep on activation. Rapier
+determines subsequent sleep. Segment observation and native commit see the
+same sleep sample without an intervening owner state write.
+Sending a body to sleep in the same transition left the selected Rapier backend
+without a contact against the static terrain it rested on. In Timber and Acid, a
+one-cell Wood split child then fell through the intact Wall floor and held the
+session at interval 337 (`NotResident`). A refused commit also carries an
+owner-side `owner_witness` naming bodies whose attempted footprint leaves the
+admitted bounds. See [FRAGMENT-CONTACT-004](../operations/fragment-contact-004.md).
+
+## Structural Split
+
+`action("split")` erases one full line of the selected body's structural cells
+through the witnessed per-cell erase, then synchronises the population. Since
+FRAGMENT-CONTINUITY-005 (Draft/HOLD), the line is chosen from occupied structural
+cells, not from the carrier frame. It runs along the longer occupied axis and is
+the interior line that best balances structural cells on both sides (ties: carrier
+centre, then occupied centre). A parent keeps its carrier after a split, so the old
+fixed `width / 2` column was empty on every repeat. The receipt adds `cut`,
+`split_outcome` (`separated`, `separated_deferred` or `notched`) and
+`new_body_ids`. Bodies under three occupied cells in both directions refuse with
+`material_split_too_small`; a line with nothing erasable refuses with
+`material_split_empty`. Neither changes state, and no accepted Split commits zero
+cells. See [FRAGMENT-CONTINUITY-005](../operations/fragment-continuity-005.md).
 
 ## Mature botanical contact boundary
 

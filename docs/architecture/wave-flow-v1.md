@@ -4,11 +4,16 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-15
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
 ---
 
 # Wave flow Water solver (experimental)
+
+The [15 December Phase 4 preparation](../operations/wave-hybrid-phase4-admission.md)
+records merged refinement/Hybrid source, canvas registration, temporary
+unqualified runtimes and remaining spill disposition. It is source preparation,
+not resulting-source runtime or mainline acceptance.
 
 Wave Flow entered the shared Workbench through PR #631. New sandbox and Workbench sessions use the owner-approved gameplay profile with waterfall spill and ballistic release. Native callers opt in through `WorldConfig::wave_flow`; disabled Worlds keep their original kernels, physical hashes, save formats and memory use. Wave runs on the FreeMass carrier. The [ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) records the default transition and the [Oil tank](../audits/2026-11-20-wave-oil-impinge.md) records the final playtest.
 
@@ -774,6 +779,85 @@ Cost (ABBA ×2, 6 workers, mean ms per tick):
 On water-silly-adv2, PF bulk inertia costs 19.3 ms per tick, so the preset still runs 20% faster. The third round accounts for most of the increase.
 
 Making bulk Wave flow faster without more rounds would mean letting a donor send its whole cell through one face when its other face draws nothing. The flux pass updates faces in place across parallel half-chunk strips, so that change needs a start-of-round flux copy and is not made here.
+
+## Hybrid transport (experimental, #1015)
+
+**Status:** Draft/HOLD candidate for WAVEFLOW-HYBRID-HYDRODYNAMICS-004
+([#1015](https://github.com/techrote/cybersand/issues/1015)). Opt in with
+`WaveFlowConfig::hybrid.enabled = 1`; it requires Waterwall spill, whose
+falling-Water classification it uses. With `enabled = 0` (the default) every
+existing Wave World keeps its law, hashes and CYPS6 continuation. A hybrid World
+reports `physical_state_format_version() == 0`: its per-cell fall velocity is not
+part of CYPS6. The writer rejects this mode before emitting any bytes.
+Legacy spill with Ballistic Water retains CYPS6. See the
+[checkpoint and catalogue comparison](../operations/wave-hybrid-phase4-admission.md#legacy-spill-successor-evidence). The dated
+[evidence record](../audits/2026-12-13-waveflow-hybrid-004.md) owns the diagnosis,
+measurements, rejected variants and residual defects.
+
+**What it fixes.** With supplementary releases off, gameplay Wave drains a ledge
+through two caps that act together: every bulk face is clipped at the
+`coast`/`draw`/`deep_draw` limit (64 units per round on the measured fixture), and
+the exposed brink can pass only half the free room of a dense curtain that falls
+at a constant `fall` cells per round with no sideways speed. The curtain hugs the
+wall and the reservoir surface stays flat right up to the brink: the waterwall.
+
+| Part | Rule (source: `world_wave.inc`) |
+|---|---|
+| One-sided donor allocation | A wet-wet face may draw up to `hybrid.coast` units (or the downhill share), bounded by `donor >> hybrid.share_shift`. An exposed face sheds `donor >> hybrid.face_shift`. |
+| Reconcile pass | `wave_reconcile_task`, a fourth barrier between flux and apply. Each cell gets a donor factor (its outgoing faces never take more than it holds, with one unit of headroom per rounded face) and a receiver factor. Apply moves `flux × min(donor factor, receiver factor)`; both sides evaluate the same pure function, so mass is conserved exactly. Retained flux is scaled by the same factor before the next round. |
+| Throughflow | An open (falling or Empty) receiver accepts its free room plus the outflow it can itself pass on this round; resting Water may additionally overfill by `hybrid.compress` per round in the surface band (`compress_deep` below it). Credit is only given for outflow the next cell can take, which removed a drain geyser and brink jets. |
+| Falling Water | Unsupported Water carries a horizontal velocity `vx` (1/256 cell per round) and a fall speed `vy` (1/16 cell per round). It starts at `launch`, gains `gravity` per round up to `vmax`, loses `drag`/256 of `vx` per round and merges mass-weighted. The column pass moves it `vy` cells (dithered, at least one); faces move it sideways by donor-cell transport. |
+| Brink carry | Water poured into open air takes `carry`/256 (default 512) of the brink face velocity, capped at `carry_depth` × (√head − 16)/256 cell per round. A deep pour arcs out; a thin film tips over almost straight down (owner feedback, 13 December). |
+| Deep flow | Wet faces below the 32 responding rows relax at gain `deep_flow` (default 4). A tall free-standing body then slumps instead of draining only through its top rows; contained waves also reflect more strongly. |
+
+`vx`, `vy` and both factors are authoritative per-cell state of a hybrid World
+and enter `state_hash`. With a nonzero drain slot, `physical_state_hash`
+also binds them and the Hybrid settings. The original slot-zero physical
+comparison omits those Hybrid fields for compatibility. Use `state_hash`
+as well when comparing that profile. `fv` is per-round scratch.
+Storage adds 13 bytes per resident cell (two int16, one uint8, two uint32) only when the hybrid is enabled. The
+reconcile pass skips rows whose faces are all zero, so a resting pool pays only
+the existing dry/zero-flux checks. Determinism is unchanged: no pass depends on
+task order (`test_wave_hybrid` compares 1, 2, 4 and 6 workers, edits and a paused
+region). All tuning is validated at construction (`validate_wave_flow_config`).
+
+**Workbench.** Gallery profile 12, *Wave Hybrid · native discharge (#1015)*,
+stages gameplay Wave with the hybrid on and spill throws, sheet shedding,
+full-face release and Ballistic Water off, so all discharge is native. The
+*Hybrid transport* switch beside the spill switches toggles it on any Wave
+selection. `--workbench --wave-hybrid` opens directly on it. Status readback
+reports the applied values under `get_wave_flow_status().hybrid`.
+
+**Drain slot (DISCHARGE-005, opt-in).** `hybrid.slot` (0–32, default 0) limits
+brink carry to pours into open air. Before a resting face hands its velocity to
+the Water it pours, the flux pass walks at most `slot` cells along the
+receiver's row in the pour direction. It reads only the start-of-round meta,
+so the answer is deterministic. If the open run ends sooner at resting Water,
+a solid, or a missing or excluded neighbour, the pour is a drain and keeps no
+sideways speed. The lookahead does not wake excluded chunks. With small
+native chunks a long slot can extend past the one-chunk solve halo. Even
+resident air outside that halo counts as confined until included. For
+example, a 32-cell scan can cross four 8-cell chunks. This is a conservative
+boundary approximation, not a guarantee of chunk-size independence.
+
+Without it, a plughole's two sides inherit opposite sideways speeds. They cross
+below the hole and fan out as feather sprays. Overfill credited to the moving
+receivers lands on the shelf, joins a supported stack and is carried up through
+the hole as a jet above the tank. Slot 0 is the #1015 law byte for byte. The
+field is hashed only when nonzero, so every existing hybrid hash is unchanged.
+Gallery profile 13, *Wave Hybrid · smooth drains (DISCHARGE-005)*, is profile 12
+with slot 8. The Workbench's **Drain slot** spin stages it on any hybrid
+selection (`workbench_wave_hybrid_slot`), with native readback under
+`hybrid.slot`. Measurements, tradeoffs and rejected alternatives:
+[DISCHARGE-005](../operations/wave-discharge-005.md).
+
+**Known limits.** Surface teeth remain on tall free-standing bodies under deep
+flow; a drain can still show a short fountain during fast draining (slot 0;
+see the drain slot above); deep convergence
+caps that remove the teeth also starve communicating vessels and are left off;
+falling Water's sideways transport is diffusive (donor-cell), so a nappe spreads
+into spray rather than staying a sharp sheet. Trapped gas is not part of this
+candidate. See the evidence record.
 
 ## Cumulative 010A launch fidelity (12 December 2026)
 

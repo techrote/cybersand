@@ -104,6 +104,25 @@ struct ProtectedMotionResponse {
     std::uint32_t solver_constraints{},solver_additions{};
     std::uint32_t quantization_candidates{},quantization_fallbacks{};
     double solver_residual{},solver_residual_bound{};
+    // M5-TOWER-CONTINUATION-006 opt-in contact arrest: the owner met a packed,
+    // supported jam with no admissible chain. Its accepted pose is its exact
+    // previous accepted pose; submitted is the actual solver pose to rewind.
+    bool pose_rewind{};
+    PoseSample submitted{};
+    MicrofragmentObservation compact_submitted{}, compact_origin{};
+    double arrest_impulse{}, arrest_energy_before{}, arrest_energy_after{};
+    std::int64_t arrest_source_x{}, arrest_source_y{};
+};
+// One bounded contact arrest of the last accepted motion segment.
+struct ContactArrest {
+    std::uint32_t compact_slot{UINT32_MAX};
+    Handle shard{};
+    PoseSample submitted{}, arrested{};
+    MicrofragmentObservation compact_submitted{}, compact_arrested{}, compact_origin{};
+    double mass{}, inertia{}, normal_x{}, normal_y{}, contact_x{}, contact_y{};
+    double impulse{}, energy_before{}, energy_after{};
+    std::int64_t source_x{}, source_y{};
+    bool persistent{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
@@ -131,6 +150,39 @@ struct MotionDiagnostic {
     std::uint32_t destination_outside{}, destination_occupied{}, destination_structural{};
     std::uint32_t destination_immutable{}, destination_reserved{}, destination_ingress{};
     std::int32_t composition_outcome{-1};
+    // Protected-contact chain trace (M5-TOWER-CONTINUATION-006). Read-only
+    // evidence of why each push direction of the last planned debris chain
+    // closed; it never authorizes a plan. Reasons: 0 untried, 1 not resident,
+    // 2 immutable, 3 foreign mask, 4 foreign shape, 5 reserved, 6 unmovable
+    // claim, 7 chain capacity, 8 solid native material, 9 no free run, 10 no
+    // claim, 11 not beyond contact, 12 member destination inside rigid
+    // occupancy, 13 selected, 14 member destination reserved or ingress,
+    // 15 soft (powder/liquid/gas) native material. Support is proven when at
+    // least one admissible direction ends in 1, 2, 3, 4, 8 or 12 and every
+    // other one does too, or cannot separate even at the eight-cell cap (11).
+    bool chain_traced{}, chain_support_proven{};
+    std::uint32_t chain_owner_compact_slot{UINT32_MAX};
+    std::int32_t chain_maximum_translation{};
+    double chain_normal_x{}, chain_normal_y{}, chain_fraction{}, chain_outward_support{}, chain_corner_motion{};
+    std::array<std::int8_t,4> chain_direction_dx{}, chain_direction_dy{};
+    std::array<std::uint8_t,4> chain_direction_reason{}, chain_direction_members{}, chain_direction_stop{};
+    std::array<double,4> chain_direction_margin{};
+    // Inspect-stage evidence: most negative SAT gap of the starting pose for
+    // an initially penetrated claim, and the last conservative-advancement
+    // gap/fraction/iterations of an exhausted sweep.
+    double chain_penetration_gap{}, chain_sweep_gap{}, chain_sweep_fraction{};
+    std::uint32_t chain_sweep_iterations{};
+    std::uint64_t chain_owner_id{};
+    std::uint32_t chain_reorders{};
+    // Last induced-overlap evaluation of an arrest: depth at the rewound pose,
+    // with the submitted and previous configurations, and the other owner.
+    double arrest_overlap_depth{}, arrest_overlap_submitted{}, arrest_overlap_previous{};
+    std::uint64_t arrest_overlap_owner{};
+    std::uint32_t contact_arrests{};
+    // 11 x 11 cells centred on the source, row-major: '.' Empty, 'c' movable
+    // claim, 'k' unmovable claim, 'm' native material, 'o' contact owner mask,
+    // 'f' foreign mask, 'i' immutable, 'x' outside, 'r' reserved destination.
+    std::array<char,121> chain_neighbourhood{};
 };
 struct TerrainReceipt {
     std::uint32_t id{};
@@ -266,7 +318,9 @@ struct Metrics {
     std::uint64_t chemistry_cells{}, products_created{}, output_blocked{}, sand_ingested{};
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
-    std::uint64_t relocation_probes{}, relocation_probe_limit_hits{};
+    std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
+        contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
+        contact_cascade_arrests{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
@@ -405,6 +459,17 @@ public:
         return {protected_motion_responses_.data(),protected_motion_response_count_};
     }
     [[nodiscard]] bool protected_motion_response_pending() const noexcept { return protected_motion_response_pending_; }
+    // Opt-in jam response (default off). A packed contact with no admissible
+    // native chain arrests the owner at its exact previous accepted pose with a
+    // finite inelastic impulse (restitution in [0,1]) instead of refusing the
+    // cohort; at most limit (<= kContactArrestLimit) owners per segment.
+    [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
+    [[nodiscard]] bool contact_arrest_enabled() const noexcept { return contact_arrest_enabled_; }
+    [[nodiscard]] double contact_arrest_restitution() const noexcept { return contact_arrest_restitution_; }
+    [[nodiscard]] std::uint32_t contact_arrest_limit() const noexcept { return contact_arrest_limit_; }
+    [[nodiscard]] std::span<const ContactArrest> contact_arrests() const noexcept {
+        return {contact_arrests_.data(),contact_arrest_count_};
+    }
     // Same completed solver frontier, velocity-only reciprocal contact response.
     // No pose rollback, additional solver step, or material mutation is permitted.
     [[nodiscard]] Result acknowledge_protected_motion_response(std::span<const PoseSample> poses,
@@ -591,6 +656,23 @@ public:
     static constexpr int kStandaloneRelocationRadius = 8;
     static constexpr int kAttachedRelocationRadius = 64;
     static constexpr std::uint32_t kMaximumRelocationProbes = 1'048'576;
+    static constexpr std::uint32_t kContactReorderLimit = 2;
+    static constexpr std::uint32_t kContactArrestLimit = 4;
+    // Opt-in (with contact arrest) discretization admissions, in cells. The
+    // exhaustion skin applies only after conservative advancement has proved
+    // separation up to its last fraction, so a contact there is conservative.
+    static constexpr double kContactTouchTolerance = 0.05;
+    static constexpr double kContactEmbedAdmission = 0.5;
+    static constexpr double kContactArrestFriction = 0.6;
+    // Additional rigid overlap depth (cells) a rewind may leave between two
+    // owners before it counts as induced: resting bodies in the selected
+    // backend already overlap by its contact tolerance (about 0.05 cell in the
+    // Tower), and a rewind can deepen that by a few 1e-4 cell, which its
+    // solver resolves. Larger induced overlap cascades the arrest or refuses.
+    static constexpr double kContactInducedOverlapSlack = 1.0/64.0;
+    // Opt-in per-rectangle conservative-advancement cap for grazing sweeps
+    // (reference 128); the shared relocation probe budget is unchanged.
+    static constexpr unsigned kContactGrazingIterations = 1024;
 private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_;
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
@@ -835,6 +917,31 @@ private:
         std::span<const ProtectedContactOwner> owners,ProtectedContactSweep& sweep);
     [[nodiscard]] Outcome plan_protected_contact(const ProtectedContactSweep& sweep,std::uint32_t& probes,
         std::span<const ProtectedContactOwner> owners);
+    void describe_chain_neighbourhood(std::int64_t x,std::int64_t y,const ProtectedContactOwner& owner) noexcept;
+    struct ArrestCandidate {
+        bool valid{};
+        std::uint32_t compact_slot{UINT32_MAX};
+        Handle shard{};
+        double normal_x{},normal_y{},contact_x{},contact_y{};
+        std::int64_t source_x{},source_y{};
+    };
+    ArrestCandidate arrest_candidate_{};
+    std::array<ContactArrest,kContactArrestLimit> contact_arrests_{};
+    std::uint32_t contact_arrest_count_{};
+    bool contact_arrest_enabled_{};
+    double contact_arrest_restitution_{};
+    std::uint32_t contact_arrest_limit_{kContactArrestLimit};
+    // Owners arrested at the previous accepted motion call. A repeat arrest is
+    // a persistent jam: the owner is brought fully to rest instead of keeping
+    // velocity it cannot realise (which would otherwise grow under gravity).
+    std::uint64_t arrest_epoch_{};
+    std::array<std::uint64_t,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_{},arrest_current_{};
+    std::uint32_t arrest_previous_count_{},arrest_current_count_{};
+    [[nodiscard]] Outcome arrest_jammed_owner() noexcept;
+    [[nodiscard]] Outcome arrest_owner(const ArrestCandidate& candidate) noexcept;
+    [[nodiscard]] Outcome close_arrest_overlaps() noexcept;
+    void publish_contact_arrests() noexcept;
+    void restore_contact_arrests() noexcept;
     void automatic_ingress(bool transfer = true);
     void refresh_ingress_fences();
     [[nodiscard]] bool pocket_fenced(Handle shard,std::uint32_t cell) const noexcept;

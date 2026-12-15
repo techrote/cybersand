@@ -29,6 +29,7 @@ const FlightProfile = preload("res://scripts/physical_flight_profile.gd")
 const FlightController = preload("res://scripts/physical_flight_controller.gd")
 const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
 const BoatController = preload("res://scripts/pixelboat_controller.gd")
 const BoatRuntime = preload("res://scripts/pixelboat_runtime.gd")
 
@@ -309,9 +310,12 @@ static func valid_action(action: Dictionary) -> bool:
 
 static func valid_review_options(options: Dictionary) -> bool:
 	if options.is_empty(): return true # Retained RFT reference authoring.
-	if options.size()<4 or options.size()>9: return false
+	if options.size()<4 or options.size()>11: return false
 	for key: Variant in options:
-		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier","boat","hydromechanics"]: return false
+		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier","boat","hydromechanics",
+				"flotation_damping","flotation_pitch_damping"]: return false
+	for key: String in ["flotation_damping","flotation_pitch_damping"]:
+		if options.has(key) and not FlotationDamping.valid_tau(options[key]): return false
 	if options.has("boat") and not BoatProfile.validate_boat(options.boat).is_empty(): return false
 	if options.has("hydromechanics") and not BoatProfile.validate_hydro(options.hydromechanics).is_empty(): return false
 	if not options.get("response") is String or options.response not in ["LA","LA-EVENT-OFF","LA-SELECTIVE","RFT"]: return false

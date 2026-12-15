@@ -25,6 +25,35 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 The [Web post976 retrieval questions](retrieval-questions-web-post976.json) are
 an additive development population. Original frozen questions remain unchanged.
 
+## Post-#976 current-answer routes
+
+| Question | Canonical route |
+| --- | --- |
+| Which mainline is admitted, and how was composite qualification established? | [Completed admission](../operations/final-repository-admission-013.md#completed-composite-admission--13-december-2026) |
+| Where do I start the current desktop evaluator or an ordinary Workbench? | [Getting started](../operations/getting-started-and-advanced-features.md#start-the-desktop-application) |
+| Where are the actual Water solver, profile and tuning controls? | [Water Lab](../operations/workbench-water-lab.md), [operator route](../operations/getting-started-and-advanced-features.md#water-and-liquid-experimentation) |
+| Can I reach destruction from the ordinary launcher, and are vehicles physically accepted? | [Mechanics and vehicles](../operations/getting-started-and-advanced-features.md#mechanics-vehicles-and-destructible-matter), [owner backlog](https://github.com/techrote/cybersand/issues/983) |
+| Does Save start capture evolved simulation or full replay? | [Save and restore](../operations/getting-started-and-advanced-features.md#save-restore-and-leave-a-world), [persistence contracts](level-saves-and-replay.md) |
+| What is current native architecture, catalogue size and host boundary? | [Architecture overview](../architecture/overview.md), [implementation boundaries](../operations/getting-started-and-advanced-features.md#implementation-boundaries-and-evidence) |
+| Which former branches must I continue today? | [Post-merge status](status-and-roadmap.md), [development handover](../operations/cybersand-codex-development-handover.md) |
+| Which post-976 feature PRs are actually admitted, and which are pending? | [Dated admission snapshot](status-and-roadmap.md#independent-admission-snapshot--13-december-2026), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
+| Where are current material identities and Materials Lab controls? | [Materials Lab guide](../operations/materials-lab-authoring.md), [operator route](../operations/getting-started-and-advanced-features.md#materials-lab-and-palette-navigation) |
+| Why is curved Taper Line erase preview distinct? | [Shape contract](../systems/paint-editor-bounded-shapes.md), [operator route](../operations/getting-started-and-advanced-features.md#taper-line-preview-and-application) |
+| How does transactional recording differ from authored save and replay? | [Recording contract](../operations/gameplay-recording.md), [save scope](level-saves-and-replay.md) |
+| How do I read completed native Hz, FPS and worker participation? | [Performance route](../operations/getting-started-and-advanced-features.md#read-performance-without-confusing-fps-and-simulation-rate) |
+| How do I retrieve current contracts and pin exact evidence? | [Knowledge tools](../../tools/docs/README.md), [retained mixed evaluation](../../tools/docs/qualification/post976-ultima-001/README.md) |
+| What is incremental admission and scoped qualification policy? | [Repository workflow](../operations/github-development-and-release.md), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
+
+Earlier questions below retain their original programme/source context. Their
+expected facts describe that checkpoint, not the present main head. The
+[additive post-merge question set](retrieval-questions-post-megamerge-001.json)
+tests the distinction without changing the frozen original questions.
+
+[Wave Hybrid admission](../operations/wave-hybrid-phase4-admission.md)
+tracks the independent #1027 runtime qualification. The
+[Windows pacing comparison](../operations/megaflora/performance-001/mature-response-reliability.md)
+covers the integrated refinement candidate and its limits.
+
 ## Cumulative feature reconciliation 009
 
 | Question | Canonical route |
