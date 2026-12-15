@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for DISCHARGE-005; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "WD5-001",
+      "query": "Why does Wave Hybrid throw an upward jet and fans at a plughole?",
+      "canonical": ["operations/wave-discharge-005.md"],
+      "facts": [
+        "Both sides of a drain are brinks, so the falling column inherits opposite sideways speeds that cross below the hole and leave as diverging sheets.",
+        "Throughflow credit overfills falling receivers; when that Water lands it joins a supported stack and the excess is carried up through the hole as a jet."
+      ],
+      "sources": ["../native/src/world_wave.inc"]
+    },
+    {
+      "id": "WD5-002",
+      "query": "How do I make Wave Hybrid plugholes smooth without losing the wide pour?",
+      "canonical": ["operations/wave-discharge-005.md", "architecture/wave-flow-v1.md"],
+      "facts": [
+        "Stage profile 13, Wave Hybrid smooth drains, or set the Drain slot (workbench_wave_hybrid_slot) on any Hybrid selection; 8 cells is the chosen value.",
+        "Slot 0 is the #1015 law byte for byte and is hashed only when nonzero."
+      ],
+      "sources": ["../native/include/cybersand/wave_flow.hpp", "../godot/scripts/workbench_water_spray_panel.gd"]
+    },
+    {
+      "id": "WD5-003",
+      "query": "What does the Wave Hybrid drain slot cost and what does it trade away?",
+      "canonical": ["operations/wave-discharge-005.md"],
+      "facts": [
+        "It cuts the owner canvas tick by 32-36% and the plughole fixture by 14-19%; the tank and showcase are unchanged within noise.",
+        "Plugholes drain at about Raw Wave speed instead of the faster but jet-producing Hybrid rate."
+      ],
+      "sources": ["../native/bench/wave_hybrid.cpp"]
+    }
+  ]
+}

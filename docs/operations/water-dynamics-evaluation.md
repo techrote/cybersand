@@ -4,7 +4,7 @@ status: Planned
 document-kind: guide
 scope: Draft Windows Water Lab evaluation, profile comparisons and physical acceptance boundaries
 canonical-for: []
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-15
 related-documents: [workbench-water-lab.md, ../audits/water-dynamics-006/campaign-47511385100.md]
 ---
 
@@ -48,6 +48,19 @@ the stream (free waterfall). Compare against **Gameplay Wave**, **Wave Fast Lip
 · reference** and **PF bulk + inertia · owner reference** on the same start.
 The [evidence record](../audits/2026-12-13-waveflow-hybrid-004.md) lists the
 matched native measurements and the defects still visible.
+
+## Wave Hybrid · smooth drains (DISCHARGE-005)
+
+Draft/HOLD. Profile **Wave Hybrid · smooth drains (DISCHARGE-005)** is profile
+12 plus the opt-in [drain slot](wave-discharge-005.md) of 8 cells. On the
+showcase, compare it with profile 12 and **Raw Wave · reference (spill off)**:
+
+- **Kept:** the wide curtain and the reservoir drawdown.
+- **Gone:** the jet above the plughole, the fans below it and the spike at the lip.
+- **Changed:** the plughole drains at about Raw Wave speed.
+
+The **Drain slot** spin in Wave tuning sets the same control on any Hybrid
+selection; 0 is the #1015 law exactly.
 
 ## Cumulative 010A historical comparison
 

@@ -187,6 +187,16 @@ struct WaveHybridConfig {
     // first cell of depth throws nothing, 0..64 (0: no cap).
     // A thin film then drops almost straight down; a deep pour still arcs out.
     std::int32_t carry_depth = 6;
+    // DISCHARGE-005 drain slot, 0..32 (0: the #1015 law exactly). Water poured
+    // from a resting face into open air inherits the brink's sideways speed
+    // only if that open run stays clear for `slot` cells. A pour into a
+    // confined slot (the run ends at resting Water or a solid sooner), such as
+    // a plughole, keeps no sideways speed. Its two sides then no longer cross
+    // and fan out below the hole or stack overfill into upward jets; the open
+    // brink of a ledge still throws its pour outward. Not in
+    // WAVE_HYBRID_FIELDS: hashed only when nonzero, so slot 0 keeps every
+    // existing hybrid hash.
+    std::int32_t slot = 0;
     [[nodiscard]] bool operator==(const WaveHybridConfig&) const = default;
 };
 #define WAVE_HYBRID_FIELDS(X) X(coast) X(face_shift) X(gravity) X(launch) X(vmax) X(carry) X(drag) X(receive_shift) X(compress) X(compress_deep) X(share_shift) X(deep_flow) X(carry_depth)

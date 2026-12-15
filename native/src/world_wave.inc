@@ -347,7 +347,8 @@ void World::validate_wave_flow_config() const {
             h.launch < 0 || h.launch > 255 || h.vmax < 16 || h.vmax > 255 || h.carry < 0 || h.carry > 512 ||
             h.drag < 0 || h.drag > 256 || h.receive_shift < 0 || h.receive_shift > 2 ||
             h.compress < 1 || h.compress > 65535 || h.compress_deep < 1 || h.compress_deep > 65535 ||
-            h.deep_flow < 0 || h.deep_flow > 64 || h.carry_depth < 0 || h.carry_depth > 64 || h.share_shift < 0 || h.share_shift > 2)
+            h.deep_flow < 0 || h.deep_flow > 64 || h.carry_depth < 0 || h.carry_depth > 64 || h.share_shift < 0 || h.share_shift > 2 ||
+            h.slot < 0 || h.slot > 32)
             throw std::invalid_argument("wave_flow hybrid tuning outside native bounds");
     }
     if (config_.backend != SimulationBackend::PhasedInPlace)
@@ -541,6 +542,11 @@ void World::hash_wave_state(std::uint64_t& hash) const {
 #define CYBERSAND_HASH_HYBRID(F) hash_integer(hash, tune.hybrid.F);
         WAVE_HYBRID_FIELDS(CYBERSAND_HASH_HYBRID)
 #undef CYBERSAND_HASH_HYBRID
+        // DISCHARGE-005: appended only when used, so slot 0 keeps the #1015 hash.
+        if (tune.hybrid.slot != 0) {
+            for (const char c : std::string_view{"wave-hybrid-slot-v1"}) hash_byte(hash, static_cast<std::uint8_t>(c));
+            hash_integer(hash, tune.hybrid.slot);
+        }
     }
     hash_integer(hash, wave_->round);
     std::vector<ChunkCoord> coordinates;
@@ -1857,6 +1863,10 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                             const auto cap = std::max<std::int64_t>(0, root - 16) * hyb.carry_depth;
                             carried = std::clamp<std::int64_t>(carried, -cap, cap);
                         }
+                        if (!donor_falling && hyb.slot != 0 && carried != 0 &&
+                            wave_hybrid_slot_confined(rightward ? *other : chunk,
+                                                      rightward ? static_cast<std::int32_t>(j - row) : lx, ly, rightward))
+                            carried = 0; // DISCHARGE-005: a drain, not a brink over open air
                     }
                     wave.fv[i] = static_cast<std::int16_t>(std::clamp<std::int64_t>(carried, -1024, 1024));
                 }
@@ -2063,6 +2073,29 @@ void World::wave_reconcile_task(std::size_t task_index) noexcept {
             }
         }
     }
+}
+
+// DISCHARGE-005 drain slot. Walks at most `slot` cells along the receiver's
+// row, beyond the receiver, in the pour direction. Reads only start-of-round
+// meta written by the column pass (no cell of this flux pass), so every face
+// sees the same answer whatever the task order. A missing, paused or excluded
+// neighbour counts as a wall: unknown space never earns outward speed.
+bool World::wave_hybrid_slot_confined(const Chunk& receiver, std::int32_t x, std::int32_t ly,
+                                      bool rightward) const noexcept {
+    const auto size = config_.chunk_size;
+    const auto row = static_cast<std::size_t>(ly) * static_cast<std::size_t>(size);
+    const Chunk* owner = &receiver;
+    const int step = rightward ? 1 : -1;
+    for (std::int32_t k = 0; k < config_.wave_flow.hybrid.slot; ++k) {
+        x += step;
+        if (x < 0) { owner = owner->wave->left; x = size - 1; }
+        else if (x == size) { owner = owner->wave->right; x = 0; }
+        if (owner == nullptr || !owner->wave->solve || !owner->wave->included(x, ly)) return true;
+        const auto meta = owner->wave->meta[row + static_cast<std::size_t>(x)];
+        if ((meta & WaveChunk::kSolid) != 0U) return true;
+        if ((meta & WaveChunk::kWet) != 0U && (meta >> WaveChunk::kDepthShift) != WaveChunk::kFalling) return true;
+    }
+    return false;
 }
 
 // The hybrid apply of one row: scaled transfers, and the horizontal velocity

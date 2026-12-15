@@ -3796,6 +3796,7 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
         hybrid["enabled"] = config.wave_flow.hybrid.enabled;
         WAVE_HYBRID_FIELDS(CYBERSAND_HYBRID_READBACK)
 #undef CYBERSAND_HYBRID_READBACK
+        hybrid["slot"] = config.wave_flow.hybrid.slot; // DISCHARGE-005 drain slot
         out["hybrid"] = hybrid;
     }
     // WAVE-WATERWALL-001: applied spill configuration and copied counters.
