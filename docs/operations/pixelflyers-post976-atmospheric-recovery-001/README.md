@@ -4,11 +4,49 @@ status: Current
 document-kind: guide
 scope: Integrated experimental aircraft recovery, exact donor selection, shared ownership, qualification and delivery status
 canonical-for: [pixelflyers-post976-recovery]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-15
 related-documents: [../pixelflyers-post976-owner-guide.md, atmosphere.md, delivery.md, ../../research/pixelflyers/post976-recovery-intake.md, ../../architecture/workbench-mechanical-material.md, ../../architecture/data-ownership-and-lifetimes.md]
 ---
 
 # PixelFlyers post-976 atmospheric and aircraft recovery
+
+## Integrated Pelican check on 15 December 2026
+
+The earlier #1013 measurements below describe the original donor. On the
+integrated branch the Pelican requests maritime-v2. This excludes legacy Water
+contact support so that the displaced-volume response carries the aircraft.
+The model field is optional for floatplanes. Other aircraft and global Water
+defaults are unchanged. Earlier experimental setups containing the old Pelican
+definition fail the existing definition-hash check. Retain the original evaluator
+and save for those setups. No migration is attempted.
+
+The first integration runs 49626561012 and 49631350869 retained the original
+damage failure. Windows checkout then licence download failed in successive runs.
+Linux lacked native Flight Lab focus on bare Xvfb. The hosted workflow now prepares
+long paths, fetches the current mirrors under the existing licence hashes and starts
+Openbox on the private Xvfb display for the live test. Manual integration workflows
+recognize codex/recover-air. Qualification and owner acceptance are separate.
+
+Local Windows 11 headless check of ab5e6a0b60fdc5daad93bc7a0059fa950eebbb34,
+including the Pelican code and witness from d172cc7c6fbb56fba9004a049692abb37653dba7.
+From a clean Godot project archive with Windows native artifact 16925329574
+(run 49637249840, source 3d7ee19f367cd910e6692cf7493157ce7fcc0ad5),
+the retained Rapier 0.35.2 DLL and Godot 4.7 stable console, run the headless
+editor import and then `godot --headless --path godot --script res://tests/pixelflyers/<case>.gd`
+in an isolated profile. No explicit local timeout. SHA-256 in native, Rapier and console order:
+
+- 94d1823fbb3c2744873bf36cdf9532565138dfe8322e2d9e6048b5003cf872de
+- 8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22
+- d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c
+
+`test_aircraft_hydromechanics` passed 31,732 checks. Intact and damaged
+attitudes at 600 steps were 0.1230 and 0.6658 radians. The difference exceeds
+the original 0.2 requirement. Depth increased by 12.14 cells.
+`test_aircraft_hydrostatic_witness` passed 7,282 checks with zero legacy
+contact contribution in both cases. `test_catalogue_flight` passed 55,364
+assertions. These measurements do not establish graphical performance or pilot feel.
+
+## Historical donor status
 
 **Delivered for assessment; Experimental / Draft / HOLD. Do not merge.**
 

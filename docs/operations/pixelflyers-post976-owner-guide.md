@@ -4,11 +4,16 @@ status: Current
 document-kind: guide
 scope: Recovered integrated aircraft, Flight and Wind Lab controls, bounded environments and source-specific evaluation limits
 canonical-for: [pixelflyers-post976-owner-operation]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-15
 related-documents: [../research/pixelflyers/post976-recovery-intake.md, cumulative-vehicle-integration-010c.md, workbench-water-lab.md]
 ---
 
 # PixelFlyers post-976 owner operation
+
+**Pelican save compatibility.** The integrated Pelican uses maritime-v2.
+Keep the earlier evaluator alongside any experimental setups containing its older
+Pelican. The new evaluator refuses those setups with a definition-change message.
+See the [Windows comparison](pixelflyers-post976-atmospheric-recovery-001/README.md#integrated-pelican-check-on-15-december-2026).
 
 **Experimental / Draft / HOLD.** This recovery adds the historical atmospheric
 aircraft system to current admitted CyberSand. It is part of the same material
