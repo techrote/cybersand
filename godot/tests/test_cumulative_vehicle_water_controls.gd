@@ -213,7 +213,7 @@ func run() -> void:
 		if check(file != null,"save-refusal fixture file opens"):
 			file.store_buffer(sentinel)
 			file.close()
-			var saved_generation := host.last_uploaded_world_generation
+			var saved_generation: int = host.last_uploaded_world_generation
 			var saved_tick := int(host.latest_snapshot.tick_index)
 			var saved_pause: bool = host.paused
 			check(not bench.pixelboats.persistence.request_save(refusal_path) and str(bench.pixelboats.persistence.last_report.get("reason","")).contains("Hybrid"),"ordinary Hybrid voyage save returns its explicit unsupported-state refusal")
