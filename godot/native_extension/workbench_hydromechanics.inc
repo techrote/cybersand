@@ -370,7 +370,9 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         // subcell quadrature at its top/bottom. They never add volume samples.
         if (!(left<right)) continue;
         auto& value=rows[row];
-        value.left=std::floor(left)-1.; value.right=std::ceil(right)+1.; value.valid=true;
+        // HYDROMECHANICS-004 lab: gauge distance from the silhouette (default 1).
+        const double gauge=static_cast<double>(diagnostic_hydro_gauge_offset_);
+        value.left=std::floor(left)-gauge; value.right=std::ceil(right)+gauge; value.valid=true;
         observe(value,y);
     }
     for (int row=0;row<row_count;++row) if (!rows[row].valid) {

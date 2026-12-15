@@ -295,6 +295,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
     ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes", "full_evidence"), &CyberNativeCellWorld::object_shard_m5_action, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
+    ClassDB::bind_method(D_METHOD("diagnostic_set_hydro_gauge_offset","offset"), &CyberNativeCellWorld::diagnostic_set_hydro_gauge_offset);
     ClassDB::bind_method(D_METHOD("diagnostic_water_moment", "region"), &CyberNativeCellWorld::diagnostic_water_moment);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
@@ -4187,6 +4188,12 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "object_shard_m5_adapter.inc"
 #include "object_shard_m5_native_boundary.inc"
 
+
+bool CyberNativeCellWorld::diagnostic_set_hydro_gauge_offset(std::int64_t offset) {
+    if (offset<1 || offset>6) return false;
+    diagnostic_hydro_gauge_offset_=static_cast<std::int32_t>(offset);
+    return true;
+}
 
 Dictionary CyberNativeCellWorld::diagnostic_water_moment(const Rect2i& region) const {
     Dictionary result;result["ok"]=false;

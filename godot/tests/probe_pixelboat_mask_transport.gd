@@ -1,6 +1,7 @@
 extends "res://tests/observe_owner_playthrough_flotation.gd"
 
-# HYDROMECHANICS-003 probe (observation only; never a qualification).
+# HYDROMECHANICS-003/-004 lab probe (observation and diagnostic counterfactuals;
+# never a qualification or a product behaviour).
 # Same authored Mechanical Basin, real native World + Rapier owner and Wave Flow
 # as the official flotation observer. One case per process. Per tick it logs
 # hull state, the native response wrench split into buoyancy / resistance /
@@ -20,6 +21,23 @@ extends "res://tests/observe_owner_playthrough_flotation.gd"
 #   HYDRO3_OPT_<key>=<value>  native Water option override (e.g. hybrid)
 #   HYDRO3_CALM, HYDRO3_CALM_PITCH, HYDRO3_THRUST_PITCH  existing opt-in assists
 #   HYDRO3_OUTPUT  JSON path
+# HYDROMECHANICS-004 diagnostic counterfactuals (lab only; each is identified in
+# the output and none is a product behaviour):
+#   HYDRO4_FORCE   "amp:period:start" prescribed vertical motion of every rig part
+#                  from tick start: y=y0+amp*sin(2*pi*(t-start)/period), x and
+#                  rotation held. A controlled input that opens the feedback loop.
+#   HYDRO4_RELOCATE=0  pass resolve_overlaps=false (no mask relocation; also skips
+#                  contact sampling, which hydro Water owners do not use)
+#   HYDRO4_CANCEL  g: lab-only adaptive pump canceller. Recursive least squares
+#                  fits the buoyancy deviation to heave offset and heave velocity
+#                  (forgetting 0.995, ~3 s); when the velocity coefficient b is
+#                  positive (buoyancy feeding heave energy) it applies -g*b*vy,
+#                  capped at half the heave momentum per step. Never applied for
+#                  b<=0, so it removes only the measured anti-damping.
+#   HYDRO4_GAUGE   n: lab native build only; Water gauge n cells beside each hull
+#                  row instead of 1 (coherent-footprint sampling counterfactual)
+#   HYDRO4_DELAY   k: replace each applied coupling wrench by the one applied k
+#                  steps earlier (data-age counterfactual; bridge MAX_AGE is 1)
 #
 # Units: cells, seconds, Rapier mass units. Water mass per full cell is the hull
 # hydro density (0.02); g is the coupled gravity. Spray launch speed is in
@@ -30,6 +48,14 @@ const GAUGES := [24, 96, 256, 416, 488]
 const WATER_MATERIAL := 3
 var probe_rows: Array = []
 var probe_stage := {}
+var force_spec := PackedFloat64Array()
+var force_ref: Array = []
+var delay_queue: Array = []
+var cancel_theta := Vector2.ZERO
+var cancel_p := [10.0,0.0,0.0,10.0]
+var cancel_mean := Vector2.ZERO
+var cancel_steps := 0
+var cancel_last := 0.0
 
 
 func _env(key: String, fallback: String) -> String:
@@ -92,10 +118,11 @@ func _timed_step(action: Dictionary) -> bool:
 		check(false,"human control lease accepted")
 		return false
 	session.advance(DT)
+	_force_pose()
 	var t1 := Time.get_ticks_usec()
 	var sample:=session.pack_workbench_sample()
 	var t2 := Time.get_ticks_usec()
-	if not world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,sample.session,sample.epoch,true):
+	if not world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,sample.session,sample.epoch,_env("HYDRO4_RELOCATE","1")!="0"):
 		check(false,"native coupling accepted at step %d" % session.tick)
 		return false
 	var t3 := Time.get_ticks_usec()
@@ -105,6 +132,22 @@ func _timed_step(action: Dictionary) -> bool:
 		return false
 	var t4 := Time.get_ticks_usec()
 	session.apply_workbench_results(session.tick,world.workbench_coupling_results())
+	var delay := int(_env("HYDRO4_DELAY","0"))
+	if delay > 0 and session.bridge.last_application.accepted:
+		# Diagnostic data-age counterfactual. The bridge refuses packets older
+		# than one sample, so the probe replaces each applied wrench by the one
+		# applied k steps earlier: apply (old - current) to the same body.
+		var applied := {}
+		for done: Dictionary in session.bridge.last_application.bodies:
+			if not done.has("refusal"): applied[int(done.id)] = [Vector2(done.impulse),float(done.torque)]
+		delay_queue.append(applied)
+		if delay_queue.size() > delay:
+			var old: Dictionary = delay_queue.pop_front()
+			for id: int in applied.keys():
+				if not old.has(id): continue
+				var rid: RID = session.bridge._body_rids[id-1]
+				PhysicsServer2D.body_apply_central_impulse(rid,Vector2(old[id][0])-Vector2(applied[id][0]))
+				PhysicsServer2D.body_apply_torque_impulse(rid,float(old[id][1])-float(applied[id][1]))
 	if not session.bridge.last_application.accepted:
 		check(false,"response consumed / "+str(session.bridge.last_application))
 		return false
@@ -115,6 +158,41 @@ func _timed_step(action: Dictionary) -> bool:
 	probe_stage = {"rapier_controller":t1-t0,"pack":t2-t1,"coupling_prepare":t3-t2,"native_tick":t4-t3,
 		"apply_response":t5-t4,"bridge_complete":t6-t5,"total":t6-t0}
 	return true
+
+
+func _cancel_update(y: float, vy: float, force: float) -> void:
+	# Two-parameter RLS on de-meaned buoyancy: F' = a*y' + b*vy.
+	cancel_steps += 1
+	cancel_mean += (Vector2(y,force)-cancel_mean)/120.0 if cancel_steps > 1 else Vector2(y,force)-cancel_mean
+	var x := Vector2(y-cancel_mean.x,vy)
+	var e := force-cancel_mean.y-cancel_theta.dot(x)
+	var px := Vector2(cancel_p[0]*x.x+cancel_p[1]*x.y,cancel_p[2]*x.x+cancel_p[3]*x.y)
+	var lam := 0.995
+	var gain := px/(lam+x.dot(px))
+	cancel_theta += gain*e
+	var p00: float = (cancel_p[0]-gain.x*px.x)/lam
+	var p01: float = (cancel_p[1]-gain.x*px.y)/lam
+	var p10: float = (cancel_p[2]-gain.y*px.x)/lam
+	var p11: float = (cancel_p[3]-gain.y*px.y)/lam
+	cancel_p = [p00,p01,p10,p11]
+
+
+func _force_pose() -> void:
+	if force_spec.size() != 3 or session.tick < int(force_spec[2]): return
+	var parts: Array = session._rigs[0]._parts
+	if force_ref.is_empty():
+		for part: RigidBody2D in parts:
+			force_ref.append(PhysicsServer2D.body_get_state(part.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM))
+	var omega := TAU/force_spec[1]
+	var phase := omega*float(session.tick-int(force_spec[2]))
+	var offset := Vector2(0.0,force_spec[0]*sin(phase))
+	var velocity := Vector2(0.0,force_spec[0]*omega*cos(phase)/DT)
+	for index: int in parts.size():
+		var rid: RID = parts[index].get_rid()
+		var pose: Transform2D = force_ref[index]
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(pose.get_rotation(),pose.origin+offset))
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,velocity)
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,0.0)
 
 
 func run() -> void:
@@ -134,10 +212,16 @@ func run() -> void:
 	var trim := float(_env("HYDRO3_TRIM","0.0"))
 	var drive := _env("HYDRO3_DRIVE","").split(":")
 	var kick := _env("HYDRO3_KICK","").split(":")
+	var forced := _env("HYDRO4_FORCE","").split(":")
+	if forced.size() == 3: force_spec = PackedFloat64Array([float(forced[0]),float(forced[1]),float(forced[2])])
 	var density := 0.02
 	if not start_boat(mass,start):
 		quit(1)
 		return
+	if not _env("HYDRO4_GAUGE","").is_empty():
+		if not check(world.has_method("diagnostic_set_hydro_gauge_offset") and world.diagnostic_set_hydro_gauge_offset(int(_env("HYDRO4_GAUGE","1"))),"lab gauge offset accepted"):
+			quit(1)
+			return
 	var start_water: String = world.get_wave_flow_status().water_quantity
 	var hull: RigidBody2D = session._rigs[0]._parts[0]
 	var gravity := 156.0
@@ -184,6 +268,17 @@ func run() -> void:
 			spray_p += Vector2(mt.get("spray_momentum",Vector2.ZERO))
 			disp_applied += Vector2(mt.get("displacement_applied",Vector2.ZERO))
 			disp_excluded += Vector2(mt.get("displacement_excluded",Vector2.ZERO))
+		var cancel_gain := float(_env("HYDRO4_CANCEL","0"))
+		if cancel_gain > 0.0:
+			_cancel_update(Vector2(o.position).y,v.y,j_buoy.y/DT)
+			cancel_last = 0.0
+			if cancel_steps > 120 and cancel_theta.y > 0.0:
+				var rig_mass := 0.0
+				for row: Dictionary in packet.rows: rig_mass += float(row.mass)
+				var impulse := -cancel_gain*cancel_theta.y*v.y*DT
+				impulse = clampf(impulse,-0.5*rig_mass*absf(v.y),0.5*rig_mass*absf(v.y))
+				PhysicsServer2D.body_apply_central_impulse(hull.get_rid(),Vector2(0.0,impulse))
+				cancel_last = impulse
 		var inertia := float(PhysicsServer2D.body_get_param(hull.get_rid(),PhysicsServer2D.BODY_PARAM_INERTIA))
 		var hull_mass := float(PhysicsServer2D.body_get_param(hull.get_rid(),PhysicsServer2D.BODY_PARAM_MASS))
 		var pos := Vector2(o.position)
@@ -212,7 +307,7 @@ func run() -> void:
 		"hull_energy","hull_mass","inertia","us_rapier_controller","us_pack","us_coupling_prepare","us_native_tick","us_apply_response","us_bridge_complete","us_total","gauges","water_quantity","water_y_moment"]
 	var result := {"schema":"hydromechanics-003-mask-transport-probe-v1","vessel":str(selected_vessel),"model":selected_model,
 		"ticks":session.tick,"start":[start.x,start.y],"mass":mass,"trim":trim,"drive":_env("HYDRO3_DRIVE",""),"kick":_env("HYDRO3_KICK",""),
-		"calm":_env("HYDRO3_CALM",""),"calm_pitch":_env("HYDRO3_CALM_PITCH",""),"thrust_pitch":_env("HYDRO3_THRUST_PITCH",""),
+		"calm":_env("HYDRO3_CALM",""),"force":_env("HYDRO4_FORCE",""),"relocate":_env("HYDRO4_RELOCATE","1"),"delay":_env("HYDRO4_DELAY","0"),"cancel":_env("HYDRO4_CANCEL","0"),"gauge":_env("HYDRO4_GAUGE","1"),"calm_pitch":_env("HYDRO3_CALM_PITCH",""),"thrust_pitch":_env("HYDRO3_THRUST_PITCH",""),
 		"water_start":start_water,"water_end":world.get_wave_flow_status().water_quantity,"water_status":world.get_wave_flow_status(),
 		"elapsed_usec":Time.get_ticks_usec()-started,"physical_hash":world.get_physical_state_hash() if world.has_method("get_physical_state_hash") else "",
 		"density":density,"gravity":gravity,"columns":columns,"rows":probe_rows,"checks":checks,"failures":failures,

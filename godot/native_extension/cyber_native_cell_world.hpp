@@ -118,6 +118,8 @@ public:
     // HYDROMECHANICS-003 read-only evidence: stored Water quantity in a region
     // and its first moment about y (cell centres), for a potential-energy ledger.
     [[nodiscard]] Dictionary diagnostic_water_moment(const Rect2i& region) const;
+    // HYDROMECHANICS-004 lab only: Water gauge distance (cells) beside a hull row.
+    bool diagnostic_set_hydro_gauge_offset(std::int64_t offset);
     [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
@@ -394,6 +396,7 @@ private:
         std::array<BodyDiagnostic, cybersand::World::kMaximumTransientBodies + 1U>;
     std::unique_ptr<BodyDiagnostics> body_diagnostics_;
     bool diagnostic_fixture_ = false;
+    std::int32_t diagnostic_hydro_gauge_offset_ = 1;
     bool default_demo_recipe_active_ = false;
     double displacement_gain_ = 0.18;
     double boundary_gain_ = 0.19;
