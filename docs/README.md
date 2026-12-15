@@ -17,6 +17,11 @@ tracks the independent #1027 runtime qualification. The
 [Windows pacing comparison](operations/megaflora/performance-001/mature-response-reliability.md)
 covers the integrated refinement candidate and its limits.
 
+[Repeated Split FRAGMENT-CONTINUITY-005](operations/fragment-continuity-005.md) (Draft/HOLD,
+2026-12-15) explains why repeated Split on one Structures body reported accepted with
+0 cells. It cut the carrier's already-empty centre column. Split now cuts the body's
+occupied cells, reports whether it separated and refuses honestly when too small.
+
 [Timber and Acid FRAGMENT-CONTACT-004](operations/fragment-contact-004.md) (Draft/HOLD,
 2026-12-15) explains the TIMBER-337 hold. A one-cell Wood split child was sent to sleep
 in the same step it became rigid, never touched the floor it rested on, and fell out of

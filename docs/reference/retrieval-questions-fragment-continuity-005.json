@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for FRAGMENT-CONTINUITY-005; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "FCN5-001",
+      "query": "Why did pressing Split again on the same Structures body report accepted with zero committed cells?",
+      "canonical": [
+        "operations/fragment-continuity-005.md"
+      ],
+      "facts": [
+        "Split always erased the carrier frame's centre column width / 2, and a parent keeps its carrier after a split, so that column was already empty.",
+        "The empty loop was followed by population synchronisation reporting material_population_current as accepted; it was a no-op reported as success, not a native recut failure."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_mechanical_material.gd"
+      ]
+    },
+    {
+      "id": "FCN5-002",
+      "query": "How does the Workbench choose where Split cuts a body?",
+      "canonical": [
+        "operations/fragment-continuity-005.md",
+        "architecture/workbench-mechanical-material.md"
+      ],
+      "facts": [
+        "It cuts a full line of occupied structural cells along the longer occupied axis, choosing the interior line that best balances structural cells on both sides, with ties to the old carrier centre.",
+        "Bodies under three occupied cells in both directions refuse with material_split_too_small; a line with no erasable cell refuses with material_split_empty."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_mechanical_material.gd"
+      ]
+    },
+    {
+      "id": "FCN5-003",
+      "query": "Is the Fragmentation Tower stall the same problem as repeated Split?",
+      "canonical": [
+        "operations/fragment-continuity-005.md"
+      ],
+      "facts": [
+        "No. The M5 destruction workshop does not use the Workbench Split; its tower holds at native tick 83 to 85 with protected-motion chain refusals such as contact_chain_destination_unavailable.",
+        "That native motion-custody refusal is unchanged by FRAGMENT-CONTINUITY-005."
+      ],
+      "sources": [
+        "../native/src/object_shard_coordinator.cpp"
+      ]
+    }
+  ]
+}
