@@ -25,8 +25,8 @@
         "operations/owner-playthrough-m5.md"
       ],
       "facts": [
-        "Off is the unassisted reference and keeps every refusal; Arrest stops a jammed body at its exact previous accepted pose with a finite inelastic frictional impulse; Bounce adds restitution 0.35.",
-        "With it on, the Tower completes all 360 continuation intervals at 1, 2, 4, 8 and 16 segments; Off is bit-identical to the base."
+        "Off is the unassisted reference and keeps every refusal; Arrest stops a jammed body at its exact previous accepted pose with a finite inelastic frictional impulse, only when support is proven; Bounce adds restitution 0.35.",
+        "With it on, the Tower completes 360 continuation intervals at 2, 8 and 16 segments; 4 segments keeps a contact_quantization_adds_energy refusal and 1 segment a reservation refusal."
       ],
       "sources": [
         "../godot/scripts/object_shard_m5_destruction_lab.gd",
@@ -40,11 +40,25 @@
         "operations/m5-tower-continuation-006.md"
       ],
       "facts": [
-        "No: no matter is deleted or relocated by an arrest, the arrested pose is the previously accepted non-penetrating pose, and stored velocities are rounded so kinetic energy never increases.",
-        "Momentum is not conserved locally: the supported jam absorbs the impulse; persistent jams are brought to rest."
+        "No matter is deleted or relocated by an arrest; the arrested pose is the previously accepted pose, a rewind that would deepen rigid overlap with another owner cascades the arrest or refuses the cohort, and each arrested owner's stored kinetic energy never exceeds its submitted energy.",
+        "Capacity, reservation, stale claims, soft matter, short reach and lattice refusals are not support evidence and keep the explicit refusal."
       ],
       "sources": [
         "../native/src/object_shard_coordinator.cpp"
+      ]
+    },
+    {
+      "id": "MT6-004",
+      "query": "When can the Jam response mode be changed?",
+      "canonical": [
+        "operations/m5-tower-continuation-006.md"
+      ],
+      "facts": [
+        "Only at a segment boundary: the owner refuses while stepping, dispatching, prepared or awaiting native, and native refuses in Prepared or Constraint, with a pending response or during compact dispatch."
+      ],
+      "sources": [
+        "../godot/scripts/object_shard_owned_session.gd",
+        "../godot/native_extension/cyber_native_cell_world.cpp"
       ]
     }
   ]

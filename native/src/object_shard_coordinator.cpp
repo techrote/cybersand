@@ -2415,19 +2415,15 @@ Outcome Coordinator::inspect_protected_contact(std::size_t claim_index,std::uint
         // zero along its minimum-overlap normal; the ordinary chain plan must
         // still eject it beyond the support or the cohort is refused.
         if (contact_arrest_enabled_ && !current.valid && current.initial_penetration) {
-            const auto frame=contact::frame(contact_pose(candidate.before));
-            double deepest=0;std::uint32_t deepest_shape=UINT32_MAX;contact::Vec deepest_normal{};
-            for (std::uint32_t shape=0;shape<candidate.shapes.size();++shape) {
-                const auto overlap=native_contact::separation(frame,candidate.shapes[shape],native_center);
-                if (std::isfinite(overlap.gap) && overlap.gap<deepest) {
-                    deepest=overlap.gap;deepest_shape=shape;deepest_normal=overlap.normal;
-                }
-            }
-            if (deepest_shape!=UINT32_MAX && -deepest<=kContactEmbedAdmission &&
-                std::isfinite(deepest_normal.x) && std::isfinite(deepest_normal.y) &&
-                (deepest_normal.x!=0 || deepest_normal.y!=0)) {
+            auto remaining_embed=config_.relocation_probe_budget-probes;
+            const auto embedded=native_contact::embedded_contact(contact::frame(contact_pose(candidate.before)),
+                candidate.shapes,native_center,kContactEmbedAdmission,remaining_embed);
+            metrics_.relocation_probes+=(config_.relocation_probe_budget-probes)-remaining_embed;
+            probes=config_.relocation_probe_budget-remaining_embed;
+            if (embedded.exhausted) {selected_owner=&candidate;return refuse(Outcome::Capacity,"contact_embed_probe_budget");}
+            if (embedded.admitted) {
                 current={};current.valid=true;current.hit=true;current.fraction=0;current.fraction_lower=0;
-                current.normal=deepest_normal;current.shape_index=deepest_shape;
+                current.normal=embedded.normal;current.shape_index=embedded.shape_index;
                 ++metrics_.contact_embed_admissions;
             }
         }
@@ -2496,6 +2492,10 @@ Result Coordinator::set_contact_arrest(bool enabled,double restitution,std::uint
 
 Outcome Coordinator::arrest_jammed_owner() noexcept {
     const auto candidate=arrest_candidate_;arrest_candidate_={};
+    return arrest_owner(candidate);
+}
+
+Outcome Coordinator::arrest_owner(const ArrestCandidate& candidate) noexcept {
     if (!candidate.valid) return Outcome::Invalid;
     for (std::uint32_t at=0;at<contact_arrest_count_;++at) {
         const auto& prior=contact_arrests_[at];
@@ -2560,7 +2560,6 @@ Outcome Coordinator::arrest_jammed_owner() noexcept {
     const bool persistent=std::find(arrest_previous_.begin(),
         arrest_previous_.begin()+arrest_previous_count_,owner_key)!=arrest_previous_.begin()+arrest_previous_count_;
     if (persistent) {ax=0;ay=0;aw=0;}
-    if (arrest_current_count_<arrest_current_.size()) arrest_current_[arrest_current_count_++]=owner_key;
     // The selected backend stores binary32 velocities. Round toward zero until
     // the stored state cannot exceed the submitted kinetic energy.
     const double before_energy=energy(vx,vy,w);
@@ -2590,8 +2589,117 @@ Outcome Coordinator::arrest_jammed_owner() noexcept {
         full->pose=pose;arrest.arrested=pose;
     }
     arrest.persistent=persistent;if (persistent) ++metrics_.contact_persistent_arrests;
+    if (arrest_current_count_<arrest_current_.size()) arrest_current_[arrest_current_count_++]=owner_key;
     contact_arrests_[contact_arrest_count_++]=arrest;++metrics_.contact_arrests;
     return Outcome::Accepted;
+}
+
+// A rewind must not create rigid overlap with any other full or compact owner.
+// For each arrested owner A at its previous pose and every other owner B at its
+// current (accepted or arrested) pose, the exact oriented-rectangle overlap
+// depth is compared with both its submitted configuration and the previous
+// accepted configuration. Larger overlap was created by the rewind: B was
+// stopped by A, so B is arrested too (bounded by the arrest limit), against A
+// as its support. Anything else refuses the complete cohort before commit.
+Outcome Coordinator::close_arrest_overlaps() noexcept {
+    struct Member {
+        std::uint32_t compact_slot{UINT32_MAX};Handle shard{};
+        contact::Pose now{},previous{},submitted{};
+        std::span<const Rect> shapes{};bool arrested{};
+    };
+    std::array<Member,OwnerReadback::kBodySlots+kMicrofragmentSlots> members{};
+    std::size_t member_count=0;
+    const auto refuse=[&](Outcome outcome,const char* predicate) {
+        auto& d=motion_diagnostic_;d.valid=true;d.stage="contact_arrest";d.predicate=predicate;
+        d.precommit_refusal=true;d.contact_rolled_back=true;d.contact_arrests=contact_arrest_count_;
+        return outcome;
+    };
+    const auto collect=[&]() {
+        member_count=0;
+        for (const auto& b:bodies_) {
+            if (!b.has_body || member_count==members.size()) continue;
+            const auto* shard=registry_.find(b.shard);
+            if (!shard) continue;
+            auto& m=members[member_count++];
+            m={UINT32_MAX,b.shard,contact_pose(b.pose),contact_pose(b.previous_pose),contact_pose(b.pose),
+                shard->geometry().shapes,false};
+            for (std::uint32_t at=0;at<contact_arrest_count_;++at)
+                if (contact_arrests_[at].compact_slot==UINT32_MAX && contact_arrests_[at].shard==b.shard) {
+                    m.arrested=true;m.submitted=contact_pose(contact_arrests_[at].submitted);
+                }
+        }
+        for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) {
+            const auto& micro=registry_.microfragments_[slot];
+            if (!micro.active || member_count==members.size()) continue;
+            const auto& now=micro.observation;
+            const auto& before=micro_cohort_dispatch_ ? micro_contact_origins_[slot] : micro.observation;
+            auto& m=members[member_count++];
+            m={slot,{},{now.x,now.y,now.rotation},{before.x,before.y,before.rotation},{now.x,now.y,now.rotation},
+                std::span<const Rect>(micro.installed.shapes.data(),micro.installed.shape_count),false};
+            for (std::uint32_t at=0;at<contact_arrest_count_;++at)
+                if (contact_arrests_[at].compact_slot==slot) {
+                    const auto& submitted=contact_arrests_[at].compact_submitted;
+                    m.arrested=true;m.submitted={submitted.x,submitted.y,submitted.rotation};
+                }
+        }
+    };
+    std::uint32_t work=0;
+    struct Overlap {double depth{};double nx{},ny{},cx{},cy{};};
+    const auto overlap=[&](contact::Pose pa,std::span<const Rect> sa,contact::Pose pb,std::span<const Rect> sb,Overlap& out) {
+        out={};
+        const auto fa=contact::frame(pa),fb=contact::frame(pb);
+        for (const auto ra:sa) for (const auto rb:sb) {
+            if (work==config_.relocation_probe_budget) return false;
+            ++work;++metrics_.relocation_probes;
+            const auto ca=contact::to_world(fa,{ra.x+ra.width*.5,ra.y+ra.height*.5});
+            const auto cb=contact::to_world(fb,{rb.x+rb.width*.5,rb.y+rb.height*.5});
+            const std::array<contact::Vec,4> axes{{{fa.cosine,fa.sine},{-fa.sine,fa.cosine},
+                {fb.cosine,fb.sine},{-fb.sine,fb.cosine}}};
+            double least=std::numeric_limits<double>::infinity();contact::Vec normal{};
+            for (const auto n:axes) {
+                const auto radius=[&](const contact::Frame& f,Rect r) {
+                    return r.width*.5*std::abs(f.cosine*n.x+f.sine*n.y)+r.height*.5*std::abs(-f.sine*n.x+f.cosine*n.y);
+                };
+                const double distance=(cb.x-ca.x)*n.x+(cb.y-ca.y)*n.y;
+                const double amount=radius(fa,ra)+radius(fb,rb)-std::abs(distance);
+                if (amount<least) {least=amount;normal=distance<0 ? contact::Vec{-n.x,-n.y} : n;}
+            }
+            if (least>out.depth) out={least,normal.x,normal.y,(ca.x+cb.x)*.5,(ca.y+cb.y)*.5};
+        }
+        return true;
+    };
+    for (;;) {
+        collect();
+        bool cascaded=false;
+        for (std::size_t i=0;i<member_count && !cascaded;++i) {
+            if (!members[i].arrested) continue;
+            for (std::size_t j=0;j<member_count && !cascaded;++j) {
+                if (j==i) continue;
+                Overlap now{},submitted{},previous{};
+                if (!overlap(members[i].now,members[i].shapes,members[j].now,members[j].shapes,now))
+                    return refuse(Outcome::Capacity,"contact_arrest_overlap_budget");
+                if (now.depth<=0) continue;
+                if (!overlap(members[i].submitted,members[i].shapes,members[j].now,members[j].shapes,submitted) ||
+                    !overlap(members[i].previous,members[i].shapes,members[j].previous,members[j].shapes,previous))
+                    return refuse(Outcome::Capacity,"contact_arrest_overlap_budget");
+                if (now.depth<=std::max(submitted.depth,previous.depth)+kContactInducedOverlapSlack) continue;
+                motion_diagnostic_.arrest_overlap_depth=now.depth;motion_diagnostic_.arrest_overlap_submitted=submitted.depth;
+                motion_diagnostic_.arrest_overlap_previous=previous.depth;
+                motion_diagnostic_.arrest_overlap_owner=members[j].compact_slot!=UINT32_MAX ?
+                    (std::uint64_t{1}<<63)|members[j].compact_slot : members[j].shard.id;
+                if (members[j].arrested) return refuse(Outcome::Unsupported,"contact_arrest_induced_overlap");
+                if (contact_arrest_count_>=contact_arrest_limit_)
+                    return refuse(Outcome::Capacity,"contact_arrest_overlap_capacity");
+                // B is stopped by A: its contact normal points from B to A.
+                const ArrestCandidate follower{true,members[j].compact_slot,members[j].shard,-now.nx,-now.ny,
+                    now.cx,now.cy,static_cast<std::int64_t>(std::floor(now.cx)),static_cast<std::int64_t>(std::floor(now.cy))};
+                if (arrest_owner(follower)!=Outcome::Accepted)
+                    return refuse(Outcome::Unsupported,"contact_arrest_induced_overlap");
+                ++metrics_.contact_cascade_arrests;cascaded=true;
+            }
+        }
+        if (!cascaded) return Outcome::Accepted;
+    }
 }
 
 void Coordinator::restore_contact_arrests() noexcept {
@@ -2723,7 +2831,11 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
         return std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
             [&](const auto& receipt){return receipt.claim.serial==serial;});
     };
-    const int maximum_translation=std::min(8,std::max(1,static_cast<int>(std::ceil(owner.corner_motion))+1));
+    // Opt-in reach: a supported contact may squeeze its chain out up to the
+    // law's existing eight-cell cap instead of the body's own one-segment
+    // reach; every destination, tunnelling and energy guard is unchanged.
+    const int maximum_translation=contact_arrest_enabled_ ? 8 :
+        std::min(8,std::max(1,static_cast<int>(std::ceil(owner.corner_motion))+1));
     auto& trace=motion_diagnostic_;
     trace.chain_traced=true;trace.chain_owner_compact_slot=owner.compact_slot;trace.chain_owner_id=owner.after.shard.id;
     trace.chain_maximum_translation=maximum_translation;
@@ -2780,7 +2892,13 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
                     if(count==maximum_chain) {reason=7;break;}
                     selected[count++]=static_cast<std::size_t>(found-protected_motion_claims_.begin());empty_run=0;
                 } else {
-                    if (world_->stored_material(x,y)!=Material::Empty) {reason=8;break;}
+                    if (const auto stored=world_->stored_material(x,y); stored!=Material::Empty) {
+                        // Diagnostic split only: solid matter is proven support,
+                        // powder/liquid/gas blocks the chain without proving it.
+                        reason=(MaterialRules::is_hard_surface(stored) ||
+                            material_definition(stored).state==MaterialState::Solid) ? 8 : 15;
+                        break;
+                    }
                     if (++empty_run>=distance) {complete=true;break;}
                 }
             }
@@ -2795,22 +2913,44 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
             if(!complete) {record(reason);continue;}
             if(!count) {record(10);continue;}
             if(!beyond_contact(initial.x+distance*dx,initial.y+distance*dy)) {record(11);continue;}
+            std::uint8_t member_block=13;
             for(std::size_t member=0;member<count && complete;++member) {
                 const auto& claim=protected_motion_claims_[selected[member]];
                 const auto x=claim.x+distance*dx,y=claim.y+distance*dy;
-                if(!resident(x,y) || immutable_occupied(x,y)) {complete=false;break;}
+                if(!resident(x,y) || immutable_occupied(x,y)) {complete=false;member_block=12;break;}
                 const auto index=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
-                complete=!proposed_mask_[index]&&!reserved_destinations_[index]&&!ingress_exclusion_[index];
+                if(proposed_mask_[index]) {complete=false;member_block=12;break;}
+                if(reserved_destinations_[index]||ingress_exclusion_[index]) {complete=false;member_block=14;break;}
             }
-            record(complete?13:12);
+            record(member_block);
             if(complete){selected_count=count;selected_dx=distance*dx;selected_dy=distance*dy;break;}
         }
     }
     if(!selected_count) {
         describe_chain_neighbourhood(initial.x,initial.y,owner);
-        // Evidence for the opt-in jam response; grants nothing by itself.
-        arrest_candidate_={true,owner.compact_slot,owner.after.shard,hit.normal.x,hit.normal.y,
-            static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5,initial.x,initial.y};
+        // Evidence for the opt-in jam response; grants nothing by itself. A
+        // jam is proven only when EVERY admissible direction, at its longest
+        // attempted translation, ended at physical support: the resident edge,
+        // immutable or foreign rigid occupancy, solid native matter, or a
+        // member destination inside that occupancy. Chain capacity, another
+        // plan's reservation, an unmovable/stale/unknown claim, soft matter, a
+        // too-short translation or an exhausted run prove nothing.
+        // A direction that cannot clear the support plane even at the law's
+        // full eight-cell reach (11 at the cap) cannot separate this contact;
+        // it neither proves nor disproves support, so at least one direction
+        // must still end at strict physical support.
+        bool strict=false,supported=true;
+        for(std::size_t d=0;d<directions.size();++d) {
+            if(directions[d].first*hit.normal.x+directions[d].second*hit.normal.y<=0) continue;
+            const auto why=trace.chain_direction_reason[d];
+            const bool proof=why==1||why==2||why==3||why==4||why==8||why==12;
+            strict=strict||proof;
+            supported=supported && (proof || (why==11 && maximum_translation==8));
+        }
+        trace.chain_support_proven=strict&&supported;
+        if(trace.chain_support_proven)
+            arrest_candidate_={true,owner.compact_slot,owner.after.shard,hit.normal.x,hit.normal.y,
+                static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5,initial.x,initial.y};
     }
     if(!selected_count) return refuse(Outcome::DestinationUnavailable,"contact_chain_destination_unavailable");
     const contact::Vec chain_axis{selected_dx?double(selected_dx>0?1:-1):0,
@@ -2846,21 +2986,11 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
     switch(quantized.outcome) {
         case Quantization::Accepted:break;
         case Quantization::Capacity:return refuse(Outcome::Unsupported,"contact_velocity_capacity");
-        // These pushes exist geometrically but cannot be represented on the
-        // native velocity lattice without tension or energy gain: the same
-        // evidence as a packed jam for the opt-in arrest.
-        case Quantization::ChainTension:
-            arrest_candidate_={true,owner.compact_slot,owner.after.shard,hit.normal.x,hit.normal.y,
-                center.x,center.y,initial.x,initial.y};
-            return refuse(Outcome::Unsupported,"contact_quantization_requires_tension");
-        case Quantization::BodyTension:
-            arrest_candidate_={true,owner.compact_slot,owner.after.shard,hit.normal.x,hit.normal.y,
-                center.x,center.y,initial.x,initial.y};
-            return refuse(Outcome::Unsupported,"contact_quantization_requires_tensile_body_impulse");
-        case Quantization::Energy:
-            arrest_candidate_={true,owner.compact_slot,owner.after.shard,hit.normal.x,hit.normal.y,
-                center.x,center.y,initial.x,initial.y};
-            return refuse(Outcome::Unsupported,"contact_quantization_adds_energy");
+        // A push that exists but cannot be represented on the velocity lattice
+        // is not evidence of support; it stays an explicit refusal.
+        case Quantization::ChainTension:return refuse(Outcome::Unsupported,"contact_quantization_requires_tension");
+        case Quantization::BodyTension:return refuse(Outcome::Unsupported,"contact_quantization_requires_tensile_body_impulse");
+        case Quantization::Energy:return refuse(Outcome::Unsupported,"contact_quantization_adds_energy");
         default:return refuse(Outcome::Unsupported,"contact_quantization_invalid");
     }
     const auto& next_velocities=quantized.encoded;
@@ -3400,15 +3530,15 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
     // its owner at the exact previous accepted pose, then the complete cohort
     // is planned again from scratch under unchanged rules. Bounded retries.
     const auto arrestable=[&]() {
-        const std::string_view predicate(motion_diagnostic_.predicate);
-        return (result==Outcome::DestinationUnavailable && predicate=="contact_chain_destination_unavailable") ||
-            (result==Outcome::Unsupported && (predicate=="contact_quantization_adds_energy" ||
-                predicate=="contact_quantization_requires_tension" ||
-                predicate=="contact_quantization_requires_tensile_body_impulse"));
+        return result==Outcome::DestinationUnavailable &&
+            std::string_view(motion_diagnostic_.predicate)=="contact_chain_destination_unavailable" &&
+            motion_diagnostic_.chain_support_proven;
     };
     while (contact_arrest_enabled_ && attached_ && arrestable() &&
            arrest_candidate_.valid && contact_arrest_count_<contact_arrest_limit_) {
         if (arrest_jammed_owner()!=Outcome::Accepted) break;
+        const auto closure=close_arrest_overlaps();
+        if (closure!=Outcome::Accepted) {result=closure;break;}
         const auto arrests=contact_arrest_count_;
         motion_diagnostic_={};motion_diagnostic_.contact_arrests=arrests;
         result=rebuild_mask(true);

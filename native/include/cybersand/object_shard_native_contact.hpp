@@ -196,6 +196,9 @@ struct TranslationInterval { bool possible{};double entry{},exit{}; };
             if (fraction<=lower) fraction=std::nextafter(lower,result.fraction);
         }
         if (!resolved) {
+            // The skin sample is bounded work like every other sample.
+            if (!budget) {result.valid=false;result.exhausted=true;return result;}
+            --budget;++result.probes;
             const auto last=separation(contact::frame(contact::interpolated_pose(before,after,fraction,com)),rect,native_center);
             if (touch_tolerance>0 && std::isfinite(last.gap) && last.gap>=-1.0e-12 && last.gap<=touch_tolerance) {
                 if (!result.hit || fraction<result.fraction) {
@@ -210,6 +213,34 @@ struct TranslationInterval { bool possible{};double entry{},exit{}; };
             return result;
         }
     }
+    return result;
+}
+
+// Opt-in admission of a native unit square already embedded in a rigid
+// owner's starting pose: the deepest overlapping shape's minimum-overlap
+// normal, admitted only when that depth is at most limit. Each shape costs
+// one unit of the caller's bounded budget.
+struct EmbeddedContact {
+    bool admitted{}, exhausted{};
+    double depth{};
+    Vec normal{};
+    std::uint32_t shape_index{UINT32_MAX};
+};
+[[nodiscard]] inline EmbeddedContact embedded_contact(const contact::Frame& frame,
+        std::span<const Rect> rectangles,Vec native_center,double limit,std::uint32_t& budget) noexcept {
+    EmbeddedContact result{};double deepest=0;
+    for (std::uint32_t shape=0;shape<rectangles.size();++shape) {
+        if (!budget) {result.exhausted=true;return result;}
+        --budget;
+        const auto overlap=separation(frame,rectangles[shape],native_center);
+        if (std::isfinite(overlap.gap) && overlap.gap<deepest) {
+            deepest=overlap.gap;result.shape_index=shape;result.normal=overlap.normal;
+        }
+    }
+    result.depth=-deepest;
+    result.admitted=result.shape_index!=UINT32_MAX && result.depth>0 && result.depth<=limit &&
+        std::isfinite(result.normal.x) && std::isfinite(result.normal.y) &&
+        (result.normal.x!=0 || result.normal.y!=0);
     return result;
 }
 

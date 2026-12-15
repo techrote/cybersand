@@ -175,6 +175,9 @@ Dictionary motion_diagnostic(const os::MotionDiagnostic& value) {
     MOTION_NUMBER(destination_outside);MOTION_NUMBER(destination_occupied);MOTION_NUMBER(destination_structural);
     MOTION_NUMBER(destination_immutable);MOTION_NUMBER(destination_reserved);MOTION_NUMBER(destination_ingress);
     MOTION_NUMBER(composition_outcome);MOTION_NUMBER(contact_arrests);
+    MOTION_NUMBER(chain_support_proven);MOTION_NUMBER(arrest_overlap_depth);
+    MOTION_NUMBER(arrest_overlap_submitted);MOTION_NUMBER(arrest_overlap_previous);
+    row["arrest_overlap_owner"]=static_cast<std::int64_t>(value.arrest_overlap_owner);
     if (value.chain_traced) {
         Dictionary chain;
         chain["owner_compact_slot"]=value.chain_owner_compact_slot==UINT32_MAX ? -1 : static_cast<std::int64_t>(value.chain_owner_compact_slot);
@@ -235,7 +238,7 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(batch_edits); COPY_METRIC(batch_requested_cells); COPY_METRIC(batch_changed_cells); COPY_METRIC(batch_geometry_rebuilds);
     COPY_METRIC(batch_target_ns); COPY_METRIC(batch_mutation_ns); COPY_METRIC(batch_geometry_ns);
     COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests);
-    COPY_METRIC(contact_touch_admissions); COPY_METRIC(contact_embed_admissions); COPY_METRIC(contact_persistent_arrests);
+    COPY_METRIC(contact_touch_admissions); COPY_METRIC(contact_embed_admissions); COPY_METRIC(contact_persistent_arrests); COPY_METRIC(contact_cascade_arrests);
     COPY_METRIC(relocated_cells); COPY_METRIC(relocated_water_cells); COPY_METRIC(relocated_sand_cells);
     COPY_METRIC(relocated_vacated_cells);
     COPY_METRIC(overlap_scratch_cleared_cells); COPY_METRIC(overlap_scratch_dense_fallbacks);

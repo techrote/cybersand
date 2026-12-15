@@ -154,9 +154,13 @@ struct MotionDiagnostic {
     // evidence of why each push direction of the last planned debris chain
     // closed; it never authorizes a plan. Reasons: 0 untried, 1 not resident,
     // 2 immutable, 3 foreign mask, 4 foreign shape, 5 reserved, 6 unmovable
-    // claim, 7 chain capacity, 8 native material, 9 no free run, 10 no claim,
-    // 11 not beyond contact, 12 member destination blocked, 13 selected.
-    bool chain_traced{};
+    // claim, 7 chain capacity, 8 solid native material, 9 no free run, 10 no
+    // claim, 11 not beyond contact, 12 member destination inside rigid
+    // occupancy, 13 selected, 14 member destination reserved or ingress,
+    // 15 soft (powder/liquid/gas) native material. Support is proven when at
+    // least one admissible direction ends in 1, 2, 3, 4, 8 or 12 and every
+    // other one does too, or cannot separate even at the eight-cell cap (11).
+    bool chain_traced{}, chain_support_proven{};
     std::uint32_t chain_owner_compact_slot{UINT32_MAX};
     std::int32_t chain_maximum_translation{};
     double chain_normal_x{}, chain_normal_y{}, chain_fraction{}, chain_outward_support{}, chain_corner_motion{};
@@ -170,6 +174,10 @@ struct MotionDiagnostic {
     std::uint32_t chain_sweep_iterations{};
     std::uint64_t chain_owner_id{};
     std::uint32_t chain_reorders{};
+    // Last induced-overlap evaluation of an arrest: depth at the rewound pose,
+    // with the submitted and previous configurations, and the other owner.
+    double arrest_overlap_depth{}, arrest_overlap_submitted{}, arrest_overlap_previous{};
+    std::uint64_t arrest_overlap_owner{};
     std::uint32_t contact_arrests{};
     // 11 x 11 cells centred on the source, row-major: '.' Empty, 'c' movable
     // claim, 'k' unmovable claim, 'm' native material, 'o' contact owner mask,
@@ -311,7 +319,8 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
-        contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{};
+        contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
+        contact_cascade_arrests{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
@@ -655,6 +664,12 @@ public:
     static constexpr double kContactTouchTolerance = 0.05;
     static constexpr double kContactEmbedAdmission = 0.5;
     static constexpr double kContactArrestFriction = 0.6;
+    // Additional rigid overlap depth (cells) a rewind may leave between two
+    // owners before it counts as induced: resting bodies in the selected
+    // backend already overlap by its contact tolerance (about 0.05 cell in the
+    // Tower), and a rewind can deepen that by a few 1e-4 cell, which its
+    // solver resolves. Larger induced overlap cascades the arrest or refuses.
+    static constexpr double kContactInducedOverlapSlack = 1.0/64.0;
     // Opt-in per-rectangle conservative-advancement cap for grazing sweeps
     // (reference 128); the shared relocation probe budget is unchanged.
     static constexpr unsigned kContactGrazingIterations = 1024;
@@ -923,6 +938,8 @@ private:
     std::array<std::uint64_t,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_{},arrest_current_{};
     std::uint32_t arrest_previous_count_{},arrest_current_count_{};
     [[nodiscard]] Outcome arrest_jammed_owner() noexcept;
+    [[nodiscard]] Outcome arrest_owner(const ArrestCandidate& candidate) noexcept;
+    [[nodiscard]] Outcome close_arrest_overlaps() noexcept;
     void publish_contact_arrests() noexcept;
     void restore_contact_arrests() noexcept;
     void automatic_ingress(bool transfer = true);

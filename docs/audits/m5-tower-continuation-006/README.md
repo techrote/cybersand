@@ -7,7 +7,130 @@ directory. The positive comparator used is #1038's audit, read from Git at
 `origin/claude/fragment-continuity-005` (`d5d0b9ef8`). Its Tower and Recut statements
 are the starting point below.
 
-## Identities
+## Admission-review correction (2026-12-15, second pass)
+
+**Review.** The independent review of `f0285768` (containing `e37351f6` on admitted `31eff9fb`)
+reproduced two defects with Arrest on. Both its motion and acknowledgement calls returned
+Accepted (complete roster serial 100):
+
+1. **Follower overlap.** Two 3×3 Wood owners both moved +2 into a six-grain Wall-ended chain.
+   Only the leader was rewound, leaving a one-cell rigid overlap.
+2. **Capacity treated as support.** A 65-grain chain with a free tail closed only by the
+   64-member cap (reason 7), yet was arrested.
+
+The review also asked to:
+- seed the compact frontier on installation, reuse and recut;
+- fence mode changes during stepping, dispatch and Prepared;
+- charge the skin and embed checks to bounded work;
+- narrow the energy and worker claims.
+
+The witness fixture `tower-review-f028/native/tests/test_object_shard_contact_arrest.inc`
+(sha256 prefix `ba765c09b2987f79`) was read only. It was rebuilt unchanged in a scratch copy
+against the corrected sources:
+
+| Case | Outcome |
+|---|---|
+| Follower | `arrests=2`; final origins (29, 29) and (25, 29), no overlap; acknowledgement Accepted |
+| 65-grain chain | refused with `contact_chain_destination_unavailable` (the fixture's old `Accepted` expectation now reports FAIL, as intended) |
+
+### Corrections
+
+- **Proven support.** An arrest is now allowed only with proven support (see the guide). These
+  keep the explicit refusal:
+  - capacity (7), reservation (5), an unmovable or stale claim (6);
+  - soft matter (new reason 15), a reserved or ingress member destination (new 14);
+  - an exhausted run (9) or short reach (11);
+  - the three `contact_quantization_*` refusals, which no longer trigger an arrest.
+- **Induced-overlap closure.** Exact oriented-rectangle depths are compared across every full
+  and compact owner. An induced overlap cascades the arrest (at most 4 owners), otherwise the
+  cohort refuses atomically before commit. The slack is 1/64 cell. The 1×10⁻⁹ first attempt
+  cascaded on resting backend contact: the depth was 0.0505 at the rewound pose, against 0.0502
+  submitted and 0.0502 previous. That hit the arrest limit at 8 segments, tick 96.
+- **Compact frontier.** It is recorded at every prepared segment while arrest is on, and seeded
+  on original and microfragment installation and on split children, and cleared on slot release.
+  The segment readback no longer copies a stale completed transform into the previous frontier.
+- **Fencing.** Mode changes are refused by:
+  - the owner while `_stepping`, `_interval_dispatch`, or in the phases `prepared`,
+    `dispatching` and `awaiting_native`;
+  - native code in Prepared or Constraint, or during an internal operation.
+- **Bounded work.** The skin sample and every embedded-shape test are charged to the probe budget
+  (`contact_embed_probe_budget`); overlap work is charged to the same budget.
+- **Opt-in reach and support for near-tangential directions.** These were added to keep
+  continuation where support is proven:
+  - a supported chain may use the law's 8-cell translation cap;
+  - a direction that cannot separate even at that cap neither proves nor disproves support.
+
+### Corrected Tower matrix
+
+Candidate native `f8a3ecffc019a63f…`, run with `tools/m5_tower_continuation/run_matrix.py`:
+3 concurrent processes on CPU sets 2-5, 6-9 and 10-11 (12-CPU host; the requested 10-13 lane resolves to 10-11), 360 intervals each.
+
+| Segments | Jam | End tick | Refusal | Arrests (cascade / persistent) | Reorders, embed, skin | p50 / p95 / p99 / max ms | Final hash |
+|---|---|---|---|---|---|---|---|
+| 1 | Off | 83 | `claim_already_penetrated` | 0 | 0, 0, 0 | 4.5 / 6.8 / 9.8 / 9.8 | `7fe0bec97170` |
+| 1 | Arrest | 83 | `contact_chain_destination_unavailable` (reservation) | 0 | 2, 2, 0 | 4.4 / 6.4 / 9.7 / 9.7 | `7fe0bec97170` |
+| 1 | Bounce | 83 | same | 0 | 2, 2, 0 | 4.4 / 6.3 / 6.9 / 6.9 | `7fe0bec97170` |
+| 2 | Off | 83 | `contact_sweep_budget` | 0 | 0, 0, 0 | 5.3 / 7.5 / 8.8 / 8.8 | `41cbdce8f5b1` |
+| 2 | Arrest | 361 | — | 507 (1 / 498) | 2, 0, 0 | 7.4 / 10.2 / 11.1 / 14.7 | `e7633b3708f9` |
+| 2 | Bounce | 361 | — | 8 (1 / 1) | 2, 1, 0 | 5.6 / 8.0 / 10.4 / 12.6 | `d3bdfd199b2f` |
+| 4 | Off | 85 | `contact_chain_destination_unavailable` | 0 | 0, 0, 0 | 7.5 / 11.5 / 16.4 / 16.4 | `338f92fb5da9` |
+| 4 | Arrest | 89 | `contact_quantization_adds_energy` | 1 | 1, 0, 0 | 7.5 / 12.0 / 14.7 / 14.7 | `8ed2ebb4f65d` |
+| 4 | Bounce | 89 | same | 1 | 1, 0, 0 | 7.6 / 12.1 / 15.8 / 15.8 | `e38ef4f81694` |
+| 8 | Off | 84 | `contact_chain_destination_unavailable` | 0 | 0, 0, 0 | 12.3 / 18.9 / 22.6 / 22.6 | `76b3bed79b44` |
+| 8 | Arrest | 361 | — | 4,248 (0 / 4,227) | 1, 0, 4 | 22.0 / 26.5 / 30.1 / 48.0 | `fd7b8b385e99` |
+| 8 | Bounce | 361 | — | 2,057 (0 / 2,045) | 1, 0, 0 | 19.0 / 22.5 / 24.5 / 31.3 | `b9a6e66d8360` |
+| 16 | Off | 83 | `contact_chain_destination_unavailable` | 0 | 0, 0, 0 | 21.6 / 25.5 / 28.2 / 28.2 | `0b7a7b8c3ef4` |
+| 16 | Arrest | 361 | — | 2,605 (0 / 2,598) | 2, 0, 0 | 24.6 / 37.3 / 42.1 / 53.3 | `775ab9654f6b` |
+| 16 | Bounce | 361 | — | 119 (0 / 95) | 2, 0, 0 | 19.2 / 25.8 / 34.3 / 37.9 | `121f6dc0c41c` |
+
+What these runs measured:
+- **Reference hashes.** The Off hashes equal those of the committed base binary and of the
+  locally built base (pre-correction reference table below).
+- **Reference prefix.** Every opt-in run has the same World physical-state hash as Off at every
+  interval before Off's hold.
+- **Determinism.** 1 vs 4 workers, and a repeat 1-worker matrix, give identical per-interval
+  World hash traces and final hashes for all 15 combinations.
+- **Settlement.** For completed runs, the maximum full-body kinetic energy (translational plus
+  rotational, Rapier bodies only) over the last 10 intervals is:
+  - Arrest: 0.011, 0.040, 0.115 (2, 8, 16 segments);
+  - Bounce: 1.836, 0.024, 0.153.
+- **Unchanged by the correction.** The 8- and 16-segment hashes equal the pre-correction build's,
+  so those runs never relied on a path the correction removed.
+
+### Corrected tests (Linux, final sources)
+
+| Suite | Result |
+|---|---|
+| Native `objectshard-test` | coordinator 563,783 checks, 0 failures; every other object-shard suite 0 failures |
+| Native `objectshard-sanitize` (ASan, UBSan) | all object-shard suites, 0 failures (`san_rc=0`) |
+| New native regressions (`test_object_shard_contact_arrest.inc`) | see the list below the table |
+| Reviewer witness rebuilt unchanged | follower: 2 arrests, no overlap, acknowledgement Accepted; 65-grain chain: refused |
+| 72 existing M5 GDScript suites + Timber/Acid 337, cumulative workbench, mechanical material, activation-sleep, owner playthrough (base vs candidate) | all pass. Check counts are identical except the scene gallery (+10 layout checks for the Jam response picker). `graphical_lifecycle` varies between runs on both trees (base 541/542, candidate 541/543 across four runs each), so it is timing-dependent, not a code difference. |
+| `test_object_shard_m5_tower_jam_response.gd` | 31 checks, 0 failures |
+| Recut (delays 1–600, Off and Arrest), Footing, Acid | both receipts committed in all 14 Recut runs; Footing and Acid hashes identical Off and Arrest (`8bdf10a51d74`, `176c26385324`) |
+| Python `unittest`: native admission, compiled coverage, botanical optimisations, build custody, water fidelity | OK |
+| `check_docs`, `check_m11_consistency`, `git diff --check`, retrieval (20 / 31 / 0.733; MT6-001…004 at rank 1) | pass. `check_repository` still reports native provenance drift until runtime publication. |
+
+The new native regressions in `test_object_shard_contact_arrest.inc`:
+- the follower cascade without overlap, including the repeat contact;
+- a capacity-limited cascade with atomic rollback;
+- proven support (65-grain free tail, reason 7; Sand blocker, reason 15);
+- a compact-owner rewind;
+- exact embed and skin thresholds with their budgets;
+- the original packed-jam regression (restitution 0 and 0.5).
+
+The Godot Tower regression checks:
+- Off holds at tick 85 (4 segments) and 84 (8 segments);
+- Arrest and Bounce at 8 segments complete 160 intervals, with the reference World hash at all
+  83 pre-jam intervals, settled energy and determinism;
+- the opt-in keeps its lattice refusal at 4 segments (tick 89);
+- mode changes are refused in a prepared segment by both Godot and native code.
+
+## Pre-correction evidence (build `98468514…`, superseded; retained)
+
+Everything below this heading describes the first submission (`e37351f6`). Its opt-in completions at 1 and 4 segments depended on arrests the review showed to be unsafe.
+
+### Identities
 
 | Item | Value |
 |---|---|
@@ -25,7 +148,7 @@ perturbation. It records the refusal's motion diagnostic, an occupancy map and p
 timings: wall time, cumulative arrests, full-body kinetic energy and positions. The original
 test is unchanged.
 
-## Reference and first failing interval
+### Reference and first failing interval
 
 | Segments | Hold tick | Predicate | Owner | Diagnosis |
 |---|---|---|---|---|
@@ -45,7 +168,7 @@ the candidate with Off give identical final physical-state hashes at all five se
 |---|---|---|---|---|---|
 | Hash | `7fe0bec97170…` | `41cbdce8f5b1…` | `338f92fb5da9…` | `76b3bed79b44…` | `0b7a7b8c3ef4…` |
 
-## Mechanisms uncovered while continuing (opt-in on)
+### Mechanisms uncovered while continuing (opt-in on)
 
 Each mechanism was traced from its refusal, in order of appearance:
 
@@ -63,7 +186,7 @@ Each mechanism was traced from its refusal, in order of appearance:
 9. Velocity accumulating on a body held by repeated arrests (kinetic energy rising to 7.7×10⁵) →
    Coulomb friction, then full rest for persistent jams.
 
-## Final matrix (candidate native `98468514…`, 360 continuation intervals)
+### Final matrix (candidate native `98468514…`, 360 continuation intervals)
 
 | Mode | Segments | End tick | Arrests | Grain arrests | Reorders | Embed / skin admissions | Interval p50 / p95 / p99 / max (ms) | Final hash |
 |---|---|---|---|---|---|---|---|---|
@@ -93,7 +216,7 @@ Each mechanism was traced from its refusal, in order of appearance:
 - **Determinism.** Repeat runs give identical hashes, and 4 native workers give the same hashes
   as 1. Checked: Arrest at 4 and 16 segments, Bounce at 8.
 
-## Comparators and perturbations
+### Comparators and perturbations
 
 - **Recut** (`--recut-delay` 1, 10, 30, 60, 120, 300, 600 at 4 segments, Off and Arrest): both
   receipts accepted, material committed, phase Complete, with no hold in all 14 runs.
@@ -105,7 +228,7 @@ Each mechanism was traced from its refusal, in order of appearance:
   identical hashes (2: `63bcfa4c9066…`, 4: `70be46039cf8…`, 8: `de3046e02981…`,
   16: `e9dedbc2cb0b…`).
 
-## Tests
+### Tests
 
 | Suite | Base (built) | Candidate |
 |---|---|---|
@@ -124,7 +247,7 @@ The new tests cover:
   Arrest and Bounce complete 160 intervals, keep the reference prefix, settle, and are
   deterministic.
 
-## Gaps
+### Gaps
 
 - Windows/MSVC native build, GUI or desktop runs, and hosted CI were not run. No binary is
   published.

@@ -277,6 +277,10 @@ func set_contact_arrest(enabled: bool, restitution: float = 0.0) -> Dictionary:
 		return {"accepted": false, "reason": "owner_thread"}
 	if _native_world == null or not _native_world.has_method("object_shard_set_contact_arrest"):
 		return {"accepted": false, "reason": "contact_arrest_unavailable"}
+	# Only between segments: a stepping, dispatching or prepared segment has no
+	# pre-step rewind frontier recorded for a newly enabled arrest.
+	if _stepping or _interval_dispatch or _interval_phase in ["prepared", "dispatching", "awaiting_native"]:
+		return {"accepted": false, "reason": "between_segments_required"}
 	var result: Dictionary = _native_world.call("object_shard_set_contact_arrest", enabled, restitution)
 	if result.get("accepted", false):
 		_contact_arrest_enabled = bool(result.get("enabled", false))
