@@ -17,6 +17,8 @@ The owner has accepted the cumulative development baseline with defects;
 see [#983](https://github.com/techrote/cybersand/issues/983) and the [completed admission record](final-repository-admission-013.md).
 Do not infer Web parity or universal physical correctness.
 
+On 15 December 2026 the linked Windows package (application `47187adfda189c94a53bbb0fba375190cb158ca5`) displayed both M5 entry points. In **Persistent expedition**, a Wood mark in Industrial fire, a channel in Waterworks and a breached hopper with deposited sand in Mountain quarry survived **Save all areas**, **Save & Menu**, exit and relaunch. Simulation resumed on reopening. These checks apply to this package.
+
 ## Start the desktop application
 
 Extract the complete inner archive of the linked Windows package into a
@@ -125,7 +127,7 @@ Open **Materials Lab…** in Workbench, or the standalone launcher entry. Search
 
 Source: [palette construction](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/shared_workbench.gd#L448-L461), [Lab tabs](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/material_lab_panel.gd#L153-L203), [audition controls](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/material_lab_audition_panel.gd#L71-L110). See [Materials Lab guide](materials-lab-authoring.md).
 
-For playable environments, open **Gameplay lab** inside Workbench. Select
+The standalone Materials Lab shows the gallery with **Load environment…** disabled. For playable environments, use **Development workbench → Tools & settings → Materials Lab… → Gameplay lab**. Select
 an environment and choose **Load environment…**. Confirm only after saving
 any changes. **Back to World** returns to the canvas. **Reload / reset
 environment…** reconstructs the initial geometry. See the
@@ -164,17 +166,21 @@ See [STRATA authoring](../systems/strata-authoring.md),
 [STRATA Worldgen guide](strata-worldgen-renaissance-004.md) and
 [panel implementation](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/depth/workbench_strata_panel.gd#L50-L178).
 
+### Try a staged Water comparison
+
+In **Water Lab… → Solvers & scenes**, choose **Wave Hybrid · native discharge (#1015)** under **Water solver** and click **Stage Water profile**. Return to **Solvers & scenes** if tuning opens. Under **Water comparison** select **Wave Hybrid showcase · 1024²**, then **Load / reset scene** and confirm replacement. Check **APPLIED** before closing Water Lab. Use **Play / Pause [P]** to compare the lip and plughole at matching tick counts.
+
 ## Mechanics, vehicles and destructible matter
 
-The ordinary Structures panel is distinct from the standalone Physics Workshop and experimental M5 Destruction Workshop. Open **Structures / Mechanics…**, choose a specimen and **Load scene · Structures off**, then deliberately **Enable Structures in this World**. Use Play / Pause, Single native interval and Inspect first body. **Ownership / timing details** exposes diagnostics. **End mechanics / Restore start…** requests a guarded transition. The standalone mechanical-consumer workshop has a **Physics Workshop** button opening the Rapier synthesis scene; no ordinary launcher entry for that workshop or M5 is asserted here. Source: [Structures panel](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/workbench_mechanical_controller.gd#L91-L158), [consumer workshop](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/mechanical_consumer_workshop.gd#L127-L147).
+The ordinary Structures panel is distinct from the standalone Physics Workshop and experimental M5 Destruction Workshop. Open **Structures / Mechanics…**, choose a specimen and **Load scene · Structures off**, then deliberately **Enable Structures in this World**. Use Play / Pause, Single native interval and Inspect first body. **Ownership / timing details** exposes diagnostics. **End mechanics / Restore start…** requests a guarded transition. The standalone mechanical-consumer workshop has a **Physics Workshop** button opening the Rapier synthesis scene; for M5 use **Tools & settings → Destruction Workshop (Experimental)…** or the second feature launcher entry, **Destruction Workshop (Experimental)**. Save your work before switching. See [launcher registration](../../godot/scripts/feature_launcher.gd) and [Workbench controls](../../godot/scripts/shared_workbench.gd). Source: [Structures panel](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/workbench_mechanical_controller.gd#L91-L158), [consumer workshop](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/mechanical_consumer_workshop.gd#L127-L147).
 
 
 | Feature | Route and present limitation |
 | --- | --- |
 | Shared mechanics | Workbench **Structures / Mechanics…**; use the [mechanical guide](cumulative-mechanical-owner-evaluation.md) for the selected Mechanical authoring canvas and scenario controls. Source admission is not physical qualification for every assembly. |
-| PixelTanks | Launcher **PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain**. Owner found stair contact, granular climbing, rear-wheel catching and loaded stability defects. Amphibious travel was a useful positive comparison. The requested equipment-mode latching brake and support-foot improvements are not asserted delivered. |
+| PixelTanks | Launcher **PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain**. Owner found stair contact, granular climbing, rear-wheel catching and loaded stability defects. Amphibious travel was a useful positive comparison. The [vehicle workshop](../../godot/scripts/pixeltanks/pixeltanks_workshop.gd) includes brake latches and foot friction. Loaded stability still needs separate assessment. |
 | Pixelboats | Launcher **Pixelboats — pilot Inlet Runner through simulated waves in the Workbench**, or a named adjacent expedition. **Boating…**, **Water Lab…**, **World / vessel…**, **Physics Lab**, **Save voyage** and **Open voyage** are described in the [maritime guide](pixelboats-cumulative-010c.md). Owner found unsatisfactory neutral flotation; downstream flooding, towing and salvage were deferred, not individually passed or failed. |
-| ObjectShard M5 | The opt-in destruction, synthesis and workshop scenes exist, including `res://object_shard_m5_destruction.tscn`. No M5 destruction destination is registered in the ordinary feature launcher at this source. Owner could not reach it through normal navigation. Do not promise a GUI launcher route or require command-line use for ordinary play; fixing discoverability remains backlog. Loaded footing removal, Acid Undercut presentation, Fragmentation Tower continuation and repeated recut remain adverse observations. |
+| ObjectShard M5 | The opt-in destruction, synthesis and workshop scenes exist, including `res://object_shard_m5_destruction.tscn`. The launcher now provides the destination missing from the historical owner playthrough. Access does not establish physical acceptance. Loaded footing removal, Acid Undercut presentation, Fragmentation Tower continuation and repeated recut remain adverse observations. |
 
 In boating, choose the intended vessel before pilot/follow, flooding or towing
 operations. Do not turn a successful material transfer, actuator response or
