@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-15",
+  "purpose": "Independent development questions for TRACKED-GROUND-002; reported separately from the frozen evaluation set.",
+  "questions": [
+    {
+      "id": "TG2-001",
+      "query": "Do PixelTanks track runs load the native soil, and how do they fit the six-station terrain seam?",
+      "canonical": ["operations/pixeltanks-tracked-ground-002.md"],
+      "facts": [
+        "A loaded run on native soil folds into its end station's terrain row pair: it replaces the patch if the station is off soil, or one patch spans both contacts with summed load and load-weighted slip.",
+        "Rows never exceed stations x 2; vehicle.raycast_contact_rows returns these terrain rows."
+      ],
+      "sources": ["../godot/track_lab/models/raycast_track.gd"]
+    },
+    {
+      "id": "TG2-002",
+      "query": "What does PixelTanks traction control do and how do I turn it on?",
+      "canonical": ["operations/pixeltanks-tracked-ground-002.md"],
+      "facts": [
+        "Each belt spins only as fast as the slip that already delivers its available traction, so pulling force is unchanged but surplus spin that digs soil is removed.",
+        "Use the Workshop Traction control button, vehicle.set_traction_control or the raycast definition key traction_control; off is the default."
+      ],
+      "sources": ["../godot/scripts/pixeltanks/pixeltanks_vehicle.gd", "../godot/scripts/pixeltanks/pixeltanks_workshop.gd"]
+    },
+    {
+      "id": "TG2-003",
+      "query": "Why can't a sampled or linked PixelTanks definition author approach_run?",
+      "canonical": ["operations/pixeltanks-tracked-ground-002.md"],
+      "facts": [
+        "Track runs and traction control exist only in the raycast model; other architectures would hold the live value at zero and capture a differing value that restore refuses.",
+        "Validation refuses approach_run, approach_angle, approach_reach, approach_terrain and traction_control unless the architecture is raycast_virtual."
+      ],
+      "sources": ["../godot/scripts/pixeltanks/pixeltanks_vehicle_definition.gd"]
+    }
+  ]
+}

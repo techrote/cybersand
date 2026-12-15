@@ -47,6 +47,8 @@ var _slow: bool = false
 var _precision_drive: bool = false
 var _precision_button: Button
 var _terrain_assist_button: Button
+var _track_runs_button: Button
+var _traction_control_button: Button
 var _consolidated_soil_button: CheckButton
 var _bearing_soil_button: CheckButton
 var _terrain_assist: bool = false
@@ -207,6 +209,24 @@ func _launcher_disconnect() -> void:
 	if RenderingServer.frame_post_draw.is_connected(_launcher_frame_returned):
 		RenderingServer.frame_post_draw.disconnect(_launcher_frame_returned)
 
+func _toggle_track_runs() -> void:
+	if runtime == null or not runtime.active(): return
+	var requested: bool = _track_runs_button.button_pressed
+	if not runtime.vehicle.set_approach_run(1.0 if requested else 0.0):
+		_track_runs_button.set_pressed_no_signal(false)
+		_message = "Track runs need the selected virtual-track crawler."
+		return
+	_message = "Track runs on: banks and steps load the inclined track ends; loose soil carries their load." if requested else "Track runs off: original station contacts."
+
+func _toggle_traction_control() -> void:
+	if runtime == null or not runtime.active(): return
+	var requested: bool = _traction_control_button.button_pressed
+	if not runtime.vehicle.set_traction_control(1.0 if requested else 0.0):
+		_traction_control_button.set_pressed_no_signal(false)
+		_message = "Traction control needs the selected virtual-track crawler."
+		return
+	_message = "Traction control on: belts spin only as fast as their grip can use, so loose soil is dug less." if requested else "Traction control off: original belt demand."
+
 func _button(parent: Node, caption: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = caption
@@ -288,6 +308,12 @@ func _build_ui() -> void:
 		_terrain_assist_button=_button(row,"Terrain assist",func() -> void: _terrain_assist=_terrain_assist_button.button_pressed)
 		_terrain_assist_button.toggle_mode=true
 		_terrain_assist_button.tooltip_text="Experimental load/slip belt demand governor; rated braking retained. Unavailable for articulation."
+		_track_runs_button=_button(row,"Track runs",_toggle_track_runs)
+		_track_runs_button.toggle_mode=true
+		_track_runs_button.tooltip_text="Optional inclined front/rear track runs: banks and steps ahead or behind carry load and traction within the same motor and friction budget. On loose soil their load and shear reach the native terrain. Orange overlay marks loaded runs. Off is the original contact model."
+		_traction_control_button=_button(row,"Traction control",_toggle_traction_control)
+		_traction_control_button.toggle_mode=true
+		_traction_control_button.tooltip_text="Optional: each belt spins only as fast as the slip that already delivers its available grip. Same pulling force; less surplus spin, so loose soil is dug and churned less. Off is the original drive demand."
 		_consolidated_soil_button=CheckButton.new()
 		_consolidated_soil_button.text="Consolidated soil (next build)"
 		_consolidated_soil_button.tooltip_text="Experimental native compaction-dependent shear excavation. Applied only when building a new world; retained in continuation."
@@ -1202,6 +1228,14 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 		if int(runtime.config.definition.get("section_count",1))>1: details.append("Terrain assist unavailable for articulation")
 		elif bool(vehicle_state.get("terrain_assist_active",false)): details.append("Terrain assist · %.0f%% demand" % (100.0*float(vehicle_state.get("terrain_assist_scale",1.0))))
 		else: details.append("Terrain assist selected")
+	if _track_runs_button != null:
+		var runs_on: bool = float(vehicle_state.get("approach_run",0.0)) > 0.0
+		_track_runs_button.set_pressed_no_signal(runs_on)
+		if runs_on: details.append("Track runs · load %.0f" % float(vehicle_state.get("track_lab",{}).get("approach_load",0.0)))
+	if _traction_control_button != null:
+		var control_on: bool = float(vehicle_state.get("traction_control",0.0)) > 0.0
+		_traction_control_button.set_pressed_no_signal(control_on)
+		if control_on: details.append("Traction control · slip %.0f%%" % (100.0*float(vehicle_state.get("track_lab",{}).get("maximum_slip",0.0))))
 	if not _equipment_pose.is_empty(): details.append(_equipment_pose.capitalize()+" target advancing")
 	var feet: Array=equipment_state.get("outriggers",[])
 	_support_friction.visible = not feet.is_empty()
