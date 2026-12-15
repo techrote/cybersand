@@ -17,6 +17,9 @@ STRATA and Threaded transfer failures keep product admission and hosting on HOLD
 The [#1044 recovery apparatus](../operations/web-cumulative-qualification-004.md#selected-chooser-setup-and-terminal-custody--15-december-2026)
 retains complete 26/44 and 24/44 negative campaigns, bounded chooser setup and
 raw failure custody. These harness corrections do not qualify either profile.
+The [bounded Threaded loader correction](../operations/web-cumulative-qualification-004.md#threaded-loader-batching-source-join--15-december-2026)
+is now integrated for fresh source-built qualification; local transformed-package
+readiness is not hosted acceptance.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

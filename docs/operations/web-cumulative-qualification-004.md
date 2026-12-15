@@ -529,6 +529,54 @@ witness. Rendering, compositor/driver and uninstrumented engine work remain
 unresolved; no GPU hotspot, owner-hardware performance or lossless rendering
 correction is established. The original 900-second case and product HOLD remain.
 
+## Threaded loader batching source join — 15 December 2026
+
+The recovery branch integrates fix
+`1e7c781df35dd97cb12a67e0172a704896fedbb0` from Claude's independent
+`claude/web-firefox-oom-001` lane, based on the same c4f application. The original
+[dated diagnosis and evidence](https://github.com/techrote/cybersand/blob/e0ca7fe8cd38076779ddf6defcb43343e0bd81a8/docs/audits/2026-12-15-web-firefox-threaded-loader-oom.md)
+remain bound to `e0ca7fe8cd38076779ddf6defcb43343e0bd81a8`. Raw server logs/lab
+records remain on that recoverable evidence branch; they are not copied into
+this source checkpoint. No historical record is rewritten.
+
+**Current build behavior:** `tools/build_web.py::batch_undefined_symbol_wrappers`
+replaces exactly one pinned `reportUndefinedSymbols` body in the emitted Threaded
+`index.js`. An unexpected source shape refuses the build. Instead of compiling
+one tiny WebAssembly wrapper module for every unresolved JavaScript import in
+every context, it builds one typed import/re-export module per context. It
+reserves table slots in the original order, reuses a slot for aliased JavaScript
+functions, keeps direct WebAssembly function entries and preserves GOT values.
+The build receipt records the transform ID plus exported and transformed loader
+SHA256 values; the complete transformed payload is sealed normally. This is a
+modified emitted runtime, not an unmodified official `index.js` claim.
+
+The toolchain/template pins, native source, native worker policy, Emscripten pool
+of 32, Godot pool of 2, assertions, startup watchdog/admission rules, case budgets
+and user controls are unchanged. `browser_startup.js` is unchanged: the earlier
+pagehide/worker-retirement hypothesis was measured and rejected in the independent
+lane, not shipped. Aircraft source is deliberately excluded from this join;
+`.gdignore`, `extension_list.cfg` and `global_script_class_cache.cfg` retain all
+three portable bootstrap inputs including `CyberWebPlatform`.
+
+The local diagnosis counts about 357 JavaScript import wrappers across 33 contexts
+per Threaded document, near a measured per-content-process Firefox wrapper-module
+capacity. The roughly 2 GiB budget explanation is an inference; it is not process
+RSS or an accepted platform limit. Exact transformed-package local probes change
+owner-close/contender reload from exhaustion to readiness (three retained
+probe-shaped successes), with original 4 running/28 unused pthread observations.
+These are local headless diagnosis on a modified predecessor package, not a new
+source-built evaluator or the hosted original gate. The independent raw evidence
+retains corrected/withdrawn hypotheses and failed intermediate alias handling.
+
+Review compared the replacement with the actual pinned loader from the retained
+Threaded package. The added two Node-backed Python controls compare exact GOT
+values, table slots, alias reuse, direct functions, void/int/double/i64 calls and
+cache contents; five wrapper modules become one. Both controls and all 17 existing
+build controls pass locally. Complete source-built Firefox and Chromium Threaded
+runtime/persistence/STRATA execution remains mandatory. The original two-live-VM
+adversarial requirement is not reclassified by an improved memory outcome or by
+the existing pre-engine refusal. Product, Ready/merge and hosting remain HOLD.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

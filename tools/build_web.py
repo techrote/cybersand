@@ -55,7 +55,7 @@ def sha256(path: Path) -> str:
 # in every pthread worker: 357 imports x (1 + 32 pool workers) ~= 11,800 modules
 # per Threaded document. Firefox charges each about 128 KiB of a ~2 GiB per-process
 # executable budget (16,350 measured), leaving no margin, so an ordinary owner
-# transfer exhausted it (docs/audits/2026-12-15-web-firefox-threaded-loader-oom.md).
+# transfer exhausted it (docs/operations/web-cumulative-qualification-004.md#threaded-loader-batching-source-join--15-december-2026).
 # This keeps the loader's semantics and exact table-slot order (pthreads need
 # identical function-pointer indices in every context; a JS function backing
 # several symbols keeps one slot) and builds ONE module per context. The toolchain pin is unchanged; an unexpected loader shape fails closed.

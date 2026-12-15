@@ -12,6 +12,13 @@ related-documents: [github-development-and-release.md, rapier-2d-migration-runbo
 
 **Post976 recovery:** the [current-source Web renaissance](web-desktop-post976-001.md) starts from admitted main `521cf16d94e16e49811fd4707556b96fcc642c36`. Its source-built Compatibility/Threaded evaluator uses the current launcher and Workbench with explicit browser adapters. Actual current-source qualification and feature restrictions belong to that record. The first evaluator excludes Rapier; the earlier Rapier-assisted controller and local workspace commands below are retained historical interface context, not evidence of current browser support.
 
+The [#1044 loader source join](web-cumulative-qualification-004.md#threaded-loader-batching-source-join--15-december-2026)
+adds fail-closed batching of emitted Threaded JavaScript-import wrappers without
+changing the 32/2 pool distinction or native worker policy. The transformed loader
+and source/package identities are recorded explicitly. Local predecessor-package
+diagnosis is separate from the required fresh hosted qualification; product HOLD
+and the original simultaneous-VM gate remain.
+
 **Historical controller reference:** compatibility Web uses one native cellular worker; optional threaded
 Web uses the existing phased pool. Both synchronously finish a cellular tick in
 Godot's `_physics_process`; Rapier stays on Godot main. Pthreads do not create
