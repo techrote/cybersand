@@ -20,6 +20,7 @@ import {returnToLauncher} from './workbench_navigation.mjs';
 import {downloadWithClick,fileChooserWithClick} from './download_click_diagnostics.mjs';
 import {prepareControlClick} from './control_click.mjs';
 import {installFileTransportObservation} from './file_transport_observation.mjs';
+import {installEarlyFileChooserSubscription} from './file_chooser_subscription.mjs';
 import {runCellularArtScenario,runCellularGeneratorScenario,runCellularMaterialsScenario} from './cellular_feature_scenarios.mjs';
 import {runCellularStrataScenario} from './cellular_strata_scenario.mjs';
 
@@ -59,7 +60,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','control_click.mjs','file_transport_observation.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','control_click.mjs','file_transport_observation.mjs','file_chooser_subscription.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -68,7 +69,7 @@ report.cold_startup_scope=scenario==='material-corpus'||nativeProbeRequested||ar
   ?'Observer plus explicitly requested private qualification probes; not ordinary owner startup'
   :'Read-only observer, with no private qualification Worlds';
 let closingBrowser=false;
-let browser, context, page, phase='startup';
+let browser, context, page, retireFileChooserSubscription, phase='startup';
 const deadline = () => Math.max(1,timeout-(performance.now()-started));
 const save = () => writeFileSync(output+'/report.json',JSON.stringify(report,null,2)+'\n');
 const check = (name,ok,detail={}) => { report.checks.push({...detail,name,ok:!!ok}); save(); if(!ok) throw new Error(name); };
@@ -218,6 +219,10 @@ try {
     save();
   });
   page=await context.newPage();
+  if(process.env.CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION==='1'){
+    retireFileChooserSubscription=installEarlyFileChooserSubscription(page,report);
+    report.qualification_scope+='; early chooser subscription diagnostic';
+  }
   for(const event of ['crash','close'])page.on(event,()=>{if(!closingBrowser){
     report.browser_process_events.push({event:'page-'+event,phase,elapsed_ms:performance.now()-started});save();
     // A dead renderer cannot satisfy another observer wait. Close only the
@@ -732,6 +737,7 @@ try {
 } finally {
   report.elapsed_ms=performance.now()-started;save();
   closingBrowser=true;
+  retireFileChooserSubscription?.();
   if(browser)await browser.close();
 }
 console.log(JSON.stringify({status:report.status,browser:browserName,checks:report.checks.map(x=>({name:x.name,ok:x.ok})),

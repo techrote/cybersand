@@ -365,6 +365,37 @@ policy, documentation and historical M11 checks pass. No new local browser or
 application runtime result is claimed by these synthetic tests.
 
 
+### Chooser subscription hypothesis and isolated arm
+
+The passive diagnostic harness `4891e9fbbb6e43afe4299c3ddb0cbf8beaa52d27`
+runs the unchanged sealed `c4fab7d096` Materials case in
+[campaign 49644262182](https://github.com/techrote/cybersand/actions/runs/49644262182).
+Its Firefox Compatibility arm passes 23 checks, including actual native profile
+reapplication. The Firefox Threaded arm fails at the original 30-second chooser
+wait after 18 checks. In that failed arm, a synthetic file-input click occurs
+with browser activation active, platform sequence 1, pending true and the input
+connected; the trusted canvas click is also observed. No chooser event or change
+arrives. This rules out a missing Godot button/file request for this witness;
+it does not establish whether browser interception or native chooser admission
+failed. The original one-click acknowledgement finishes in 926.37 ms.
+
+Inspection of the installed pinned Playwright 1.56.1 client shows its first
+`filechooser` listener initiates a subscription update without awaiting the
+browser interception acknowledgement (`ChannelOwner::_updateSubscription`). A
+prepared direct mouse click follows immediately. Interception readiness is a
+hypothesis, not an established cause: a separate local blank-page Firefox probe
+passes all eight original and eight early-subscription trials. That synthetic
+probe uses the existing installation, not an application runtime or new dependency.
+
+An optional `early_file_chooser_subscription` retained-workflow arm installs a
+public observer before the first navigation. It never accepts a chooser, clicks
+or retries. Every original action still requires its own bounded event wait,
+one real click and complete byte/runtime validation. The observer retains bounded
+counts and retires on teardown. The ordinary route keeps the arm disabled while
+its effect is investigated. Any successful diagnostic must remain separate from
+the original negative cases and from complete profile qualification. Source,
+manifest, native/runtime identities and all original case budgets remain pinned.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

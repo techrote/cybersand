@@ -19,6 +19,10 @@ on:
         description: Comma-separated ordinary UI cases; each runs independently
         required: true
         default: 'workbench,catalogue,browser-shell'
+      early_file_chooser_subscription:
+        type: boolean
+        description: Diagnostic public chooser subscription before navigation
+        default: false
       file_transport_observation:
         type: boolean
         description: Passive bounded file-input and browser activation diagnostic
@@ -63,6 +67,7 @@ jobs:
       PACKAGE_PROFILE: ${{ matrix.profile }}
       BROWSER: ${{ matrix.browser }}
       CYBERSAND_WEB_FILE_TRANSPORT_OBSERVATION: ${{ inputs.file_transport_observation && '1' || '0' }}
+      CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION: ${{ inputs.early_file_chooser_subscription && '1' || '0' }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
       CASE_NAMES: ${{ inputs.cases || 'workbench,catalogue,browser-shell' }}
     steps:
@@ -193,6 +198,7 @@ jobs:
       PACKAGE_PROFILE: ${{ matrix.profile }}
       BROWSER: ${{ matrix.browser }}
       CYBERSAND_WEB_FILE_TRANSPORT_OBSERVATION: ${{ inputs.file_transport_observation && '1' || '0' }}
+      CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION: ${{ inputs.early_file_chooser_subscription && '1' || '0' }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
       CASE_NAMES: ${{ inputs.cases || 'workbench,catalogue,browser-shell' }}
     steps:
