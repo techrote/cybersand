@@ -24,8 +24,10 @@ occupied cells, reports whether it separated and refuses honestly when too small
 
 [PixelBoats HYDROMECHANICS-003](operations/pixelboats-hydromechanics-003.md) (Draft/HOLD,
 2026-12-15) measures what pays when the hull mask relocates Water: nothing. It finds about
-3 cells of unpaid lift per relocated cell, no transported momentum, and a buoyancy response
-lagging 22–38 ticks. It adds read-only instrumentation and a replay probe; an opt-in energy
+3 cells of unpaid lift per relocated cell and no transported momentum. Relocation lift and
+buoyancy correlate at 22–38 ticks in closed loop, but that is not a delay; see
+[HYDROMECHANICS-004](audits/pixelboats-hydromechanics-004/README.md), which finds the heave
+driver is a free-surface phase lag of buoyancy. It adds read-only instrumentation and a replay probe; an opt-in energy
 exchange was rejected because flotation calm 0.8 alone does as well.
 
 [Timber and Acid FRAGMENT-CONTACT-004](operations/fragment-contact-004.md) (Draft/HOLD,

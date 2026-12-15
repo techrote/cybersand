@@ -76,8 +76,10 @@ motion-custody limit and is unchanged. GDScript only; no native or runtime chang
 
 [Mask transport](../operations/pixelboats-hydromechanics-003.md) is unpaid. Swept Water is
 relocated on average about 3 cells upward with no reaction and no momentum, and spray launch
-energy is also unpaid. The buoyancy response lags relocation by 22–38 ticks, which is the
-self-excited heave HYDROMECHANICS-002 found.
+energy is also unpaid. The 22–38 tick relocation→buoyancy correlation is a closed-loop
+statistic, not a measured delay. HYDROMECHANICS-004 found that pipeline data age is at most
+one step, and that the heave driver is a free-surface phase lag of buoyancy (see its
+[evidence](../audits/pixelboats-hydromechanics-004/README.md)).
 
 Added: read-only `mask_transport` packet fields, `diagnostic_water_moment` and an
 observation probe. Matched World hashes are unchanged.

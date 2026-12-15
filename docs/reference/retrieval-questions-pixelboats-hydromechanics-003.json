@@ -11,7 +11,7 @@
       ],
       "facts": [
         "Nothing: in the Workbench route the legacy displacement reaction is skipped for Water, relocated Water rises about three cells with no charge, and relocation carries no momentum.",
-        "Buoyancy already pays for displaced Water physically, so charging relocation lift would double-charge it; the defect is a 22-38 tick lag from relocation to buoyancy."
+        "Buoyancy already pays for displaced Water physically, so charging relocation lift would double-charge it; the 22-38 tick relocation-to-buoyancy correlation is a closed-loop statistic, not a pipeline delay (HYDROMECHANICS-004 measured data age of at most one step)."
       ],
       "sources": [
         "../godot/native_extension/cyber_native_cell_world.cpp"
@@ -41,6 +41,21 @@
         "Run godot/tests/probe_pixelboat_mask_transport.gd with HYDRO3_* environment inputs; it logs per-tick mask_transport packet fields, the response wrench split, work proxies, Water gauges and per-stage wall time."
       ],
       "sources": [
+        "../godot/tests/probe_pixelboat_mask_transport.gd"
+      ]
+    },
+    {
+      "id": "HM3-004",
+      "query": "What drives PixelBoats heave oscillation: pipeline delay, mask relocation or free-surface lag?",
+      "canonical": [
+        "operations/pixelboats-hydromechanics-003.md"
+      ],
+      "facts": [
+        "HYDROMECHANICS-004: coupling data age is at most one step and adding 1-4 steps barely changes heave; buoyancy lags forced displacement by 12-63 degrees and does positive work per cycle, a free-surface phase lag.",
+        "Removing relocation makes heave worse; a pump-only canceller confirms the cause but existing flotation calm 0.4 already matches it, so no new assist is proposed."
+      ],
+      "sources": [
+        "../godot/native_extension/workbench_hydromechanics.inc",
         "../godot/tests/probe_pixelboat_mask_transport.gd"
       ]
     }

@@ -1,0 +1,384 @@
+label	vessel	model	start	mass	drive	kick	calm	force	relocate	delay	cancel	gauge	ticks	native_sha256_16	physical_hash	water_equal
+C-dry	pixelboat_motor	wet-surface-v1	[40.0, 200.0]	1.0									1200	7d6cdd0158380599	4dedf17d7ebd59e5	True
+C-m1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	27c06a5607740cfb	True
+C-m1r	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	27c06a5607740cfb	True
+C-m2	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	fcc91eadacee9a0c	True
+C-mh	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	964a0c118be5b293	True
+C-p1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	83f4ac7cf552dcd5	True
+C-p2	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	d6ac02f3588e0f4b	True
+F-m1-A3-P110-g3	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:110:240	1	0	0	3	1010	f6540d9562ed533a	e200f5d938d71b9c	True
+F-m1-A3-P110-norel	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:110:240	0	0			1010	7d6cdd0158380599	c63e12a98399a8ed	True
+F-m1-A3-P110-x166	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0				3:110:240	1	0	0	1	1010	f6540d9562ed533a	50dc6bb1c68d80d4	True
+F-m1-A3-P110-x170	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0				3:110:240	1	0	0	1	1010	f6540d9562ed533a	89e13154e220dbfc	True
+F-m1-A3-P110	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:110:240	1	0			1010	7d6cdd0158380599	d80ae88cbed4fa56	True
+F-m1-A3-P150-g3	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:150:240	1	0	0	3	1290	f6540d9562ed533a	bc64fb73aa9da1a0	True
+F-m1-A3-P150-x166	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	7789e73aba6484aa	True
+F-m1-A3-P150-x170	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	ead9d26f75c9b6b1	True
+F-m1-A3-P150	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:150:240	1	0			1290	7d6cdd0158380599	81d16b3926fce2de	True
+F-m1-A3-P30	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:30:240	1	0			450	7d6cdd0158380599	29387b3a0090ecb4	True
+F-m1-A3-P60-g3	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:60:240	1	0	0	3	660	f6540d9562ed533a	44fd01856459bbbe	True
+F-m1-A3-P60-norel	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:60:240	0	0			660	7d6cdd0158380599	994413af81319865	True
+F-m1-A3-P60-x166	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0				3:60:240	1	0	0	1	660	f6540d9562ed533a	75ac189c0811151e	True
+F-m1-A3-P60-x170	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0				3:60:240	1	0	0	1	660	f6540d9562ed533a	0e4bdde0016310ed	True
+F-m1-A3-P60	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:60:240	1	0			660	7d6cdd0158380599	cb0e6828fea7280e	True
+F-m1-A3-P90	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:90:240	1	0			870	7d6cdd0158380599	907e1009c1d8bf8e	True
+F-m1-A6-P110	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				6:110:240	1	0			1010	7d6cdd0158380599	a947791702cda441	True
+F-m1-A6-P60	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				6:60:240	1	0			660	7d6cdd0158380599	01f069934726f4f3	True
+F-m1-hold-norel	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				0:110:240	0	0			1290	7d6cdd0158380599	3e9df1cda1e1f64f	True
+F-m1-hold-x166	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0				0:110:240	1	0	0	1	1290	f6540d9562ed533a	780915080fc47861	True
+F-m1-hold-x170	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0				0:110:240	1	0	0	1	1290	f6540d9562ed533a	e7f3d6bd27a5f776	True
+F-m1-hold	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				0:110:240	1	0			1290	7d6cdd0158380599	cc4375077ac83e44	True
+F-m2-A3-P110-g3	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:110:240	1	0	0	3	1010	f6540d9562ed533a	169a91351ae7b256	True
+F-m2-A3-P110-norel	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:110:240	0	0			1010	7d6cdd0158380599	b72c18fafa105923	True
+F-m2-A3-P110-x166	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0				3:110:240	1	0	0	1	1010	f6540d9562ed533a	c4bef10770dce9a1	True
+F-m2-A3-P110-x170	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0				3:110:240	1	0	0	1	1010	f6540d9562ed533a	e2e8b993d51eceec	True
+F-m2-A3-P110	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:110:240	1	0			1010	7d6cdd0158380599	9ba2031dad0ce22e	True
+F-m2-A3-P150-g3	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:150:240	1	0	0	3	1290	f6540d9562ed533a	c57ed860df04519a	True
+F-m2-A3-P150-x166	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	814eaed442d76444	True
+F-m2-A3-P150-x170	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	52dc1ca43f7daf0b	True
+F-m2-A3-P150	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	a2319fab0e9cc6fe	True
+F-m2-A3-P60-g3	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:60:240	1	0	0	3	660	f6540d9562ed533a	3dd9e6dbe20701d8	True
+F-m2-A3-P60-norel	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:60:240	0	0			660	7d6cdd0158380599	6bb171b3448480cf	True
+F-m2-A3-P60-x166	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0				3:60:240	1	0	0	1	660	f6540d9562ed533a	2c23fbc6a6521971	True
+F-m2-A3-P60-x170	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0				3:60:240	1	0	0	1	660	f6540d9562ed533a	47f0c666c9bc45d5	True
+F-m2-A3-P60	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:60:240	1	0			660	7d6cdd0158380599	1b5d1fbbc96d80a9	True
+F-m2-A3-P90	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				3:90:240	1	0	0	1	870	f6540d9562ed533a	773f668634c91be4	True
+F-m2-hold-norel	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				0:110:240	0	0			1290	7d6cdd0158380599	59559813955bdce3	True
+F-m2-hold-x166	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0				0:110:240	1	0	0	1	1290	f6540d9562ed533a	f624e36d35595c7a	True
+F-m2-hold-x170	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0				0:110:240	1	0	0	1	1290	f6540d9562ed533a	9cea91c61cea4b21	True
+F-m2-hold	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0				0:110:240	1	0			1290	7d6cdd0158380599	16893bb95293c1fe	True
+F-p1-A3-P110-g3	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:110:240	1	0	0	3	1010	f6540d9562ed533a	3e41dca5e2f52a46	True
+F-p1-A3-P110-norel	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:110:240	0	0			1010	7d6cdd0158380599	417a3992567f0c50	True
+F-p1-A3-P110-x166	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0				3:110:240	1	0	0	1	1010	f6540d9562ed533a	63fba822c48fa815	True
+F-p1-A3-P110-x170	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0				3:110:240	1	0	0	1	1010	f6540d9562ed533a	523d835e3ed503de	True
+F-p1-A3-P110	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:110:240	1	0			1010	7d6cdd0158380599	8fbb3950bf5e36f2	True
+F-p1-A3-P150-g3	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:150:240	1	0	0	3	1290	f6540d9562ed533a	2b812941f21d0f24	True
+F-p1-A3-P150-x166	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	9357f0aab885743d	True
+F-p1-A3-P150-x170	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	6aacde3a308da2b8	True
+F-p1-A3-P150	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:150:240	1	0	0	1	1290	f6540d9562ed533a	e381da9455e73827	True
+F-p1-A3-P60-g3	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:60:240	1	0	0	3	660	f6540d9562ed533a	c0dbae3a5f1460ee	True
+F-p1-A3-P60-norel	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:60:240	0	0			660	7d6cdd0158380599	aac40bf94e37e28c	True
+F-p1-A3-P60-x166	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0				3:60:240	1	0	0	1	660	f6540d9562ed533a	f1faabdce70588a4	True
+F-p1-A3-P60-x170	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0				3:60:240	1	0	0	1	660	f6540d9562ed533a	f69bfe391aa3a789	True
+F-p1-A3-P60	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:60:240	1	0			660	7d6cdd0158380599	28976429c63ffc4b	True
+F-p1-A3-P90	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				3:90:240	1	0	0	1	870	f6540d9562ed533a	ce9dae9093051dfa	True
+F-p1-hold-norel	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				0:110:240	0	0			1290	7d6cdd0158380599	42a14de02b9b6c1a	True
+F-p1-hold-x166	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0				0:110:240	1	0	0	1	1290	f6540d9562ed533a	f62a18e0edcd89b1	True
+F-p1-hold-x170	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0				0:110:240	1	0	0	1	1290	f6540d9562ed533a	6282c6731c05574b	True
+F-p1-hold	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0				0:110:240	1	0			1290	7d6cdd0158380599	6e3b6bf690367a3b	True
+F-t1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0				3:60:300	1	0			600	7d6cdd0158380599	a467eb07a4dd15fc	True
+F-t2	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					0	0			600	7d6cdd0158380599	d1f01244dcfe9971	True
+F-t3	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	2			300	7d6cdd0158380599	68d064a442d8cd9a	True
+F-t4	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0			300	7d6cdd0158380599	9d9a8453ef408fad	True
+F-t5	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0		300	7d6cdd0158380599	9d9a8453ef408fad	True
+F-t6	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	1	300	f6540d9562ed533a	9d9a8453ef408fad	True
+F-t7	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	1	300	f6540d9562ed533a	9d9a8453ef408fad	True
+M-m1-bow-both-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	cacb8a4cf9e3eb00	True
+M-m1-bow-both-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	1ec298c806191ba5	True
+M-m1-bow-both-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	d6de06577640e6ec	True
+M-m1-bow-calm-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	dcf2c2be47397976	True
+M-m1-bow-calm-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	06d706f0b77b7942	True
+M-m1-bow-calm-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	3314d2f1259558b0	True
+M-m1-bow-off-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	46cc9f724109c838	True
+M-m1-bow-off-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	cf16c74605f49613	True
+M-m1-bow-off-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	e1863f6da9bdc236	True
+M-m1-bow-x50-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	1f4adfdba0c48db2	True
+M-m1-bow-x50-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	5f400b77e00a33f8	True
+M-m1-bow-x50-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	102c2703a4ccd954	True
+M-m1-drv-both-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	0dc477e42ac7fdf1	True
+M-m1-drv-both-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	dbf530f4ee16a61b	True
+M-m1-drv-both-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	aa5a4b32ae0780de	True
+M-m1-drv-c60-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.6						1200	7d6cdd0158380599	6571ebf813ac580c	True
+M-m1-drv-c60-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.6						1200	7d6cdd0158380599	2adb0e8c6490b56c	True
+M-m1-drv-c60-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.6						1200	7d6cdd0158380599	f6b61191ed82dda0	True
+M-m1-drv-c80-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.8						1200	7d6cdd0158380599	d2b1846dc460cff5	True
+M-m1-drv-c80-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.8						1200	7d6cdd0158380599	4871d950d0f072e1	True
+M-m1-drv-c80-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.8						1200	7d6cdd0158380599	e7c7d924b0d341d0	True
+M-m1-drv-calm-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	e44ad1467a39d73a	True
+M-m1-drv-calm-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	3c1a631afef43570	True
+M-m1-drv-calm-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	62d9158ef53a2c3d	True
+M-m1-drv-cx-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	1		1200	7d6cdd0158380599	bd8b76b2b6fda3e8	True
+M-m1-drv-cx-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	1		1200	7d6cdd0158380599	6e014745539627d3	True
+M-m1-drv-cx-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	1		1200	7d6cdd0158380599	ea66a47619da1d84	True
+M-m1-drv-d1-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	1			1200	7d6cdd0158380599	ba203f046dbb07ff	True
+M-m1-drv-d1-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	1			1200	7d6cdd0158380599	cd97c9f07af91849	True
+M-m1-drv-d1-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	1			1200	7d6cdd0158380599	80d3bf71707a2c25	True
+M-m1-drv-d2-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	2			1200	7d6cdd0158380599	d80f7d4b54098d4f	True
+M-m1-drv-d2-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	2			1200	7d6cdd0158380599	32c7c469d1105c05	True
+M-m1-drv-d2-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	2			1200	7d6cdd0158380599	a9ad2e40bd8dcd14	True
+M-m1-drv-d4-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	4			1200	7d6cdd0158380599	b3d74c6df30bc242	True
+M-m1-drv-d4-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	4			1200	7d6cdd0158380599	aff93a14740ec37c	True
+M-m1-drv-d4-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	4			1200	7d6cdd0158380599	9c113a5efb1ee08d	True
+M-m1-drv-g2-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	0	2	1200	f6540d9562ed533a	f8019e756500f4fe	True
+M-m1-drv-g2-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	0	2	1200	f6540d9562ed533a	8e67f5c4c73e9445	True
+M-m1-drv-g2-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	0	2	1200	f6540d9562ed533a	2d683346687c92a0	True
+M-m1-drv-g3-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	0	3	1200	f6540d9562ed533a	7668dc9012631660	True
+M-m1-drv-g3-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	0	3	1200	f6540d9562ed533a	ddb737c1f6d3ffa0	True
+M-m1-drv-g3-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	0	3	1200	f6540d9562ed533a	c6bed48bbaddb7d3	True
+M-m1-drv-g5-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	0	5	1200	f6540d9562ed533a	f3ccc46fc2ff0b4d	True
+M-m1-drv-g5-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	0	5	1200	f6540d9562ed533a	6272b4d42e7c29b2	True
+M-m1-drv-g5-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	0	5	1200	f6540d9562ed533a	bca4e52f92205b30	True
+M-m1-drv-norel-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				0	0			1200	7d6cdd0158380599	6df54a925093613e	True
+M-m1-drv-norel-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				0	0			1200	7d6cdd0158380599	60c049d4247c08cb	True
+M-m1-drv-norel-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				0	0			1200	7d6cdd0158380599	2e7b01a1e1167452	True
+M-m1-drv-off-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	0cffd60cb3c4abff	True
+M-m1-drv-off-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	8e8f03987fc89248	True
+M-m1-drv-off-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	e31dcdb9fa169243	True
+M-m1-drv-x50-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	cebff76e7ec0c3b0	True
+M-m1-drv-x50-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	c0874d4c703201a8	True
+M-m1-drv-x50-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	4d6e2c858e09638d	True
+M-m1-hyb-both-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	ca746ea0ad2bd460	True
+M-m1-hyb-both-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	e02ce38b96d167c3	True
+M-m1-hyb-both-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	974dddd8dee456d1	True
+M-m1-hyb-calm-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	a513b9e91af78dda	True
+M-m1-hyb-calm-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	7e3b42841cdefc06	True
+M-m1-hyb-calm-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	a0a806c32d480e15	True
+M-m1-hyb-off-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	f8383b3c924a5bf7	True
+M-m1-hyb-off-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	964a0c118be5b293	True
+M-m1-hyb-off-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	c6940a80a9912dfe	True
+M-m1-hyb-x50-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	faf2404d2ff11ef0	True
+M-m1-hyb-x50-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	d83f3e368706fe83	True
+M-m1-hyb-x50-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	a12323b91d535293	True
+M-m1-kick-both-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0		600:0:60	0.4						1200	7d6cdd0158380599	4bf3930f0d58ffe3	True
+M-m1-kick-both-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0		600:0:60	0.4						1200	7d6cdd0158380599	2dd6d9c3b3c09e95	True
+M-m1-kick-both-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0		600:0:60	0.4						1200	7d6cdd0158380599	7b30c0987ebb4e55	True
+M-m1-kick-calm-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0		600:0:60	0.4						1200	7d6cdd0158380599	367a245700431117	True
+M-m1-kick-calm-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0		600:0:60	0.4						1200	7d6cdd0158380599	207a135c878d5ccc	True
+M-m1-kick-calm-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0		600:0:60	0.4						1200	7d6cdd0158380599	f795ff41853a4bcf	True
+M-m1-kick-cx-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0		600:0:60			1	0	1		1200	7d6cdd0158380599	62da2becc6a17023	True
+M-m1-kick-cx-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0		600:0:60			1	0	1		1200	7d6cdd0158380599	df31f7dc3b8d8a8c	True
+M-m1-kick-cx-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0		600:0:60			1	0	1		1200	7d6cdd0158380599	1d06edb595b61d3b	True
+M-m1-kick-off-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0		600:0:60							1200	7d6cdd0158380599	b8cd4bf0df389b18	True
+M-m1-kick-off-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0		600:0:60							1200	7d6cdd0158380599	91fa889c0948969e	True
+M-m1-kick-off-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0		600:0:60							1200	7d6cdd0158380599	0fa0a13ef40c8ebc	True
+M-m1-kick-x50-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0		600:0:60							1200	7d6cdd0158380599	48dd10556687cace	True
+M-m1-kick-x50-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0		600:0:60							1200	7d6cdd0158380599	a4dd00b5694e2d8e	True
+M-m1-kick-x50-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0		600:0:60							1200	7d6cdd0158380599	2c36440916e97ad5	True
+M-m1-load-both-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.6			0.4						1200	7d6cdd0158380599	0fd6eb096f130f0d	True
+M-m1-load-both-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.6			0.4						1200	7d6cdd0158380599	508d3909df2e0ca1	True
+M-m1-load-both-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.6			0.4						1200	7d6cdd0158380599	540f119bc7888d89	True
+M-m1-load-calm-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.6			0.4						1200	7d6cdd0158380599	32319812cd93a921	True
+M-m1-load-calm-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.6			0.4						1200	7d6cdd0158380599	f3f1aa3f2eb24049	True
+M-m1-load-calm-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.6			0.4						1200	7d6cdd0158380599	55b62c882352bb38	True
+M-m1-load-off-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.6									1200	7d6cdd0158380599	b26d7e7c073f4870	True
+M-m1-load-off-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.6									1200	7d6cdd0158380599	2eef9979d252ca27	True
+M-m1-load-off-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.6									1200	7d6cdd0158380599	13c5fb20453bbe48	True
+M-m1-load-x50-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.6									1200	7d6cdd0158380599	2f616e8aba0acb0f	True
+M-m1-load-x50-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.6									1200	7d6cdd0158380599	45554dea8478a147	True
+M-m1-load-x50-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.6									1200	7d6cdd0158380599	6c2dce26e6ee45b8	True
+M-m1-neu-both-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	dc2d5787ecf48d23	True
+M-m1-neu-both-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	8b6f6646b64fe173	True
+M-m1-neu-both-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	c5dbc3c3dcbde603	True
+M-m1-neu-c60-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	f5fae19a34a3b3b3	True
+M-m1-neu-c60-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	9824857a1e4ee036	True
+M-m1-neu-c60-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	a900d4148c7bd64d	True
+M-m1-neu-c80-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	f6404dd19426587a	True
+M-m1-neu-c80-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	ff69163169e0a72f	True
+M-m1-neu-c80-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	8f0af1bfaa4acbc6	True
+M-m1-neu-calm-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	7072d52201068685	True
+M-m1-neu-calm-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	01f8dd1741392da3	True
+M-m1-neu-calm-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	a57279d5c371af12	True
+M-m1-neu-cx-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	18aaad8d334cf2a4	True
+M-m1-neu-cx-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	5dad8be118959f03	True
+M-m1-neu-cx-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	3e2cbd15bfb09497	True
+M-m1-neu-d1-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	99d4f38175bd9d90	True
+M-m1-neu-d1-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	db5f64389c5093a3	True
+M-m1-neu-d1-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	3601e318fa8975e8	True
+M-m1-neu-d2-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	b4eabca94bb5367b	True
+M-m1-neu-d2-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	b562f0461a7f1e31	True
+M-m1-neu-d2-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	430e3b9114d0bae8	True
+M-m1-neu-d4-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	9f110a6b25c19e7a	True
+M-m1-neu-d4-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	424b4e46509dfbf0	True
+M-m1-neu-d4-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	a13dbcc28212be41	True
+M-m1-neu-g2-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	807045ba5a4f3c78	True
+M-m1-neu-g2-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	cb1100c9864cdd42	True
+M-m1-neu-g2-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	2b492b105253f3a5	True
+M-m1-neu-g3-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	3602e79c8b170531	True
+M-m1-neu-g3-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	22802ce5799b306a	True
+M-m1-neu-g3-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	6bce7619257556f1	True
+M-m1-neu-g5-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	3569a0daf1e3788c	True
+M-m1-neu-g5-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	0b3f6ae7b81898d4	True
+M-m1-neu-g5-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	864fb0ac035137b1	True
+M-m1-neu-norel-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	265dac754f53dc39	True
+M-m1-neu-norel-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	9ad8267486a87a3d	True
+M-m1-neu-norel-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	3e31aa4c7300a7b4	True
+M-m1-neu-off-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	44215f1e42037362	True
+M-m1-neu-off-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	27c06a5607740cfb	True
+M-m1-neu-off-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	e2d618bf26c0efa4	True
+M-m1-neu-x50-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	432cd43f30db8dc2	True
+M-m1-neu-x50-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	59f6ee5982183a28	True
+M-m1-neu-x50-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	2ab21c3f67aaf1ff	True
+M-m1-trim-both-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	1b43a08e324b7416	True
+M-m1-trim-both-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	ac781329e4931469	True
+M-m1-trim-both-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	8c76512d806ed308	True
+M-m1-trim-calm-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	c46ab31014c97529	True
+M-m1-trim-calm-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	d5a2889d0adc70aa	True
+M-m1-trim-calm-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	83953faa5e71c74f	True
+M-m1-trim-off-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	e41dccadd510983b	True
+M-m1-trim-off-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	4e413001b58b477d	True
+M-m1-trim-off-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	aaf4fac4949170b6	True
+M-m1-trim-x50-s0	pixelboat_motor	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	d3949739712085d2	True
+M-m1-trim-x50-s1	pixelboat_motor	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	cd92ec1bbe9e4c67	True
+M-m1-trim-x50-s2	pixelboat_motor	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	765736eeb8a7b86c	True
+M-m2-drv-both-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	b340ff8a393873eb	True
+M-m2-drv-both-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	c428f540a2b30f7e	True
+M-m2-drv-both-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	e23eff42dd56f903	True
+M-m2-drv-calm-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	399aeb80a16281d8	True
+M-m2-drv-calm-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	31872cc8709a38af	True
+M-m2-drv-calm-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	58c4197a39bbddce	True
+M-m2-drv-off-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	ab52aa04852a9bcf	True
+M-m2-drv-off-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	41eb5df5991ba6dd	True
+M-m2-drv-off-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	b004ce0ebd1a7852	True
+M-m2-drv-x50-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	170317750d2aed00	True
+M-m2-drv-x50-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	21a8f4f128749dff	True
+M-m2-drv-x50-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	e7b5108be9a821f1	True
+M-m2-neu-both-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	1efbfa5ca8eda45a	True
+M-m2-neu-both-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	6a84e64cdea47ccd	True
+M-m2-neu-both-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	538ee090016cc2a4	True
+M-m2-neu-c60-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	5712c388794f62f7	True
+M-m2-neu-c60-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	e9ac2d3cf88d2aad	True
+M-m2-neu-c60-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	737523913abd0926	True
+M-m2-neu-c80-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	e2a4ed90a2a5d114	True
+M-m2-neu-c80-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	a833485eee8755cb	True
+M-m2-neu-c80-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	121e3e71d88b8615	True
+M-m2-neu-calm-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	daf96f32a6d69768	True
+M-m2-neu-calm-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	1314361061207ea0	True
+M-m2-neu-calm-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	33be7a0e00148c19	True
+M-m2-neu-cx-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	51d7d60841bf0a32	True
+M-m2-neu-cx-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	729d3c32e9f1f20a	True
+M-m2-neu-cx-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	1218bdb7b2003f4b	True
+M-m2-neu-d1-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	8835ec894c41506c	True
+M-m2-neu-d1-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	efb48f02a5c1d616	True
+M-m2-neu-d1-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	039d835630023ea8	True
+M-m2-neu-d2-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	d876c774e9f1b4e7	True
+M-m2-neu-d2-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	f884c1557ff406dc	True
+M-m2-neu-d2-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	d9ab648c54ea188c	True
+M-m2-neu-d4-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	b15a4df7c2dc4be8	True
+M-m2-neu-d4-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	8ca32ec0de45d621	True
+M-m2-neu-d4-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	00cca2a42cd3e164	True
+M-m2-neu-g2-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	b2af72ce545fb192	True
+M-m2-neu-g2-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	e193e4c9cc05d173	True
+M-m2-neu-g2-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	2578620209e8519d	True
+M-m2-neu-g3-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	ad78745b8ac18b3c	True
+M-m2-neu-g3-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	e770f389d8d31ab9	True
+M-m2-neu-g3-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	614b1487d100753b	True
+M-m2-neu-g5-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	7d4f898408955ece	True
+M-m2-neu-g5-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	ccb0a3c0fb443889	True
+M-m2-neu-g5-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	33bbfa11e239e60f	True
+M-m2-neu-norel-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	7ba14d0bf2493a5e	True
+M-m2-neu-norel-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	e6ef4005a5a7d56f	True
+M-m2-neu-norel-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	3e69cec0963cbf0c	True
+M-m2-neu-off-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	8bda2308c102f5e6	True
+M-m2-neu-off-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	fcc91eadacee9a0c	True
+M-m2-neu-off-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	65ae9d332b1561cc	True
+M-m2-neu-x50-s0	pixelboat_motor	maritime-v2	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	de467be9abb4fb92	True
+M-m2-neu-x50-s1	pixelboat_motor	maritime-v2	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	4c04ad9211e0223a	True
+M-m2-neu-x50-s2	pixelboat_motor	maritime-v2	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	af2cbd6ef383ece8	True
+M-p1-drv-both-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	023c68a9d6910733	True
+M-p1-drv-both-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	b7b4ea7567265dd6	True
+M-p1-drv-both-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	5f25cacce8526388	True
+M-p1-drv-c60-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.6						1200	7d6cdd0158380599	5924c4bcaf31c529	True
+M-p1-drv-c60-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.6						1200	7d6cdd0158380599	85105c783dc9876a	True
+M-p1-drv-c60-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.6						1200	7d6cdd0158380599	a22009b3c262173f	True
+M-p1-drv-c80-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.8						1200	7d6cdd0158380599	9ca6bebb766e422d	True
+M-p1-drv-c80-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.8						1200	7d6cdd0158380599	53617a546e95d134	True
+M-p1-drv-c80-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.8						1200	7d6cdd0158380599	0ef350d49b29a403	True
+M-p1-drv-calm-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	7ca6487bcab48d42	True
+M-p1-drv-calm-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	215dce2a539eeecf	True
+M-p1-drv-calm-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	03111d30ecfaf081	True
+M-p1-drv-cx-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	1		1200	7d6cdd0158380599	75d9efb24f3db0cf	True
+M-p1-drv-cx-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	1		1200	7d6cdd0158380599	c1d48b798a17631e	True
+M-p1-drv-cx-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	1		1200	7d6cdd0158380599	fb2bccd079890faa	True
+M-p1-drv-d1-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	1			1200	7d6cdd0158380599	8197bda676493a58	True
+M-p1-drv-d1-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	1			1200	7d6cdd0158380599	104138904e6f8042	True
+M-p1-drv-d1-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	1			1200	7d6cdd0158380599	e547cf8506487b6b	True
+M-p1-drv-d2-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	2			1200	7d6cdd0158380599	8ef28379da848021	True
+M-p1-drv-d2-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	2			1200	7d6cdd0158380599	d7244a488f57f2c6	True
+M-p1-drv-d2-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	2			1200	7d6cdd0158380599	a2b0c4473ec45942	True
+M-p1-drv-d4-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	4			1200	7d6cdd0158380599	fcb2b863e6823cde	True
+M-p1-drv-d4-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	4			1200	7d6cdd0158380599	b0fa191097fb3bbc	True
+M-p1-drv-d4-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	4			1200	7d6cdd0158380599	e36f3de3cc10fcd2	True
+M-p1-drv-g2-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	0	2	1200	f6540d9562ed533a	dcb8dfe82474557e	True
+M-p1-drv-g2-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	0	2	1200	f6540d9562ed533a	02d9d7e7ed557d22	True
+M-p1-drv-g2-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	0	2	1200	f6540d9562ed533a	2412371d3d17866d	True
+M-p1-drv-g3-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	0	3	1200	f6540d9562ed533a	aa56fc35c3ad9303	True
+M-p1-drv-g3-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	0	3	1200	f6540d9562ed533a	8ae8fa01ea71286b	True
+M-p1-drv-g3-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	0	3	1200	f6540d9562ed533a	caa17d01bb9dd746	True
+M-p1-drv-g5-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				1	0	0	5	1200	f6540d9562ed533a	6f9bce06ae79d050	True
+M-p1-drv-g5-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				1	0	0	5	1200	f6540d9562ed533a	e02f5142a8ffcc02	True
+M-p1-drv-g5-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				1	0	0	5	1200	f6540d9562ed533a	ffdb2f0051509b28	True
+M-p1-drv-norel-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1				0	0			1200	7d6cdd0158380599	88aca21e83de7235	True
+M-p1-drv-norel-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1				0	0			1200	7d6cdd0158380599	7d928e0fb1a5c2a6	True
+M-p1-drv-norel-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1				0	0			1200	7d6cdd0158380599	b84768ee858acbdf	True
+M-p1-drv-off-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	d4793fe79da3a686	True
+M-p1-drv-off-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	dc9347d540e7994e	True
+M-p1-drv-off-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	22c640aa73d9ee53	True
+M-p1-drv-x50-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	b56dece44d56d2f3	True
+M-p1-drv-x50-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	53e31587f34603ce	True
+M-p1-drv-x50-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	e2555b5b97d7bcdb	True
+M-p1-neu-both-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	2e59724aaea1b990	True
+M-p1-neu-both-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	31a5d3b265ac4305	True
+M-p1-neu-both-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	27e31245900c9131	True
+M-p1-neu-c60-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	d4975aaeb5c7a4a3	True
+M-p1-neu-c60-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	7e915de708679f97	True
+M-p1-neu-c60-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0			0.6						1200	7d6cdd0158380599	0eafc7b225ca1312	True
+M-p1-neu-c80-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	cd76cee79d11cd13	True
+M-p1-neu-c80-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	58f06ee8cc913854	True
+M-p1-neu-c80-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0			0.8						1200	7d6cdd0158380599	cabf423949830d5c	True
+M-p1-neu-calm-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	8286e591ac875a01	True
+M-p1-neu-calm-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	f5a77ba6e2ad9a53	True
+M-p1-neu-calm-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	3a7a89fdd6e2b925	True
+M-p1-neu-cx-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	daefbdf7af2f501f	True
+M-p1-neu-cx-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	3de01ec7ab219cdc	True
+M-p1-neu-cx-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					1	0	1		1200	7d6cdd0158380599	43b05a1ab7d6bbf5	True
+M-p1-neu-d1-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	b5adbf7fde248836	True
+M-p1-neu-d1-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	c9cb0525c0262f11	True
+M-p1-neu-d1-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					1	1			1200	7d6cdd0158380599	a263d074239619e0	True
+M-p1-neu-d2-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	f100fedbaf11804c	True
+M-p1-neu-d2-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	4d490bf3ff1548b8	True
+M-p1-neu-d2-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					1	2			1200	7d6cdd0158380599	7f47de3bdd4db07a	True
+M-p1-neu-d4-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	472e42f4c593cb76	True
+M-p1-neu-d4-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	58eafb3fad800885	True
+M-p1-neu-d4-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					1	4			1200	7d6cdd0158380599	4f3dec0a2af4fbf7	True
+M-p1-neu-g2-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	9e8c5cb2d9c87efc	True
+M-p1-neu-g2-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	f744533cbd393d05	True
+M-p1-neu-g2-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					1	0	0	2	1200	f6540d9562ed533a	d008cfe99dee7a08	True
+M-p1-neu-g3-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	b56a783d325a7a74	True
+M-p1-neu-g3-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	bc5ed1dbbfbe4138	True
+M-p1-neu-g3-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					1	0	0	3	1200	f6540d9562ed533a	4cee3238ac9c5a71	True
+M-p1-neu-g5-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	45ab953e15356238	True
+M-p1-neu-g5-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	c33b448f76e43578	True
+M-p1-neu-g5-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					1	0	0	5	1200	f6540d9562ed533a	d8542f4ae1efe342	True
+M-p1-neu-norel-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	6de70a42cd7064aa	True
+M-p1-neu-norel-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	2959cf1a57b75da2	True
+M-p1-neu-norel-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0					0	0			1200	7d6cdd0158380599	d46b684532a0e494	True
+M-p1-neu-off-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	d12ab35266ffc362	True
+M-p1-neu-off-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	83f4ac7cf552dcd5	True
+M-p1-neu-off-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	a155c6a7f8232fc6	True
+M-p1-neu-x50-s0	pixelboat_platform	wet-surface-v1	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	f12d562c04dbe153	True
+M-p1-neu-x50-s1	pixelboat_platform	wet-surface-v1	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	0603cd0673e74f55	True
+M-p1-neu-x50-s2	pixelboat_platform	wet-surface-v1	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	2e2acf392c2299a4	True
+M-p2-drv-both-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	4f9267fb5bb8c54f	True
+M-p2-drv-both-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	12c754d7ed811a4a	True
+M-p2-drv-both-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	4c2f33541ad51fe5	True
+M-p2-drv-calm-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	54ca679adddfcf79	True
+M-p2-drv-calm-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	c3d18ab4dcd20661	True
+M-p2-drv-calm-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0	300:600:1		0.4						1200	7d6cdd0158380599	b2f2cd6afbf26282	True
+M-p2-drv-off-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	ae7cca40355a821d	True
+M-p2-drv-off-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	ec7a35d3c468ec7f	True
+M-p2-drv-off-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	62a6f20a443060eb	True
+M-p2-drv-x50-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	37ae7ddc7ff3a4f1	True
+M-p2-drv-x50-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	a694177d0edb586a	True
+M-p2-drv-x50-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0	300:600:1								1200	7d6cdd0158380599	9d55293d04ec81ba	True
+M-p2-neu-both-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	9f4d5dd4ec330037	True
+M-p2-neu-both-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	51cc8fbb05cfd6ec	True
+M-p2-neu-both-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	2148e947be29c20f	True
+M-p2-neu-calm-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	a3732690b5ed70d1	True
+M-p2-neu-calm-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	daf52a93d4e6555b	True
+M-p2-neu-calm-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0			0.4						1200	7d6cdd0158380599	818f5d035119cd59	True
+M-p2-neu-off-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	e49815ae8f90153a	True
+M-p2-neu-off-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	d6ac02f3588e0f4b	True
+M-p2-neu-off-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	733d717f6a360880	True
+M-p2-neu-x50-s0	pixelboat_platform	maritime-v2	[166.0, 287.0]	1.0									1200	7d6cdd0158380599	cfde4230d297d111	True
+M-p2-neu-x50-s1	pixelboat_platform	maritime-v2	[168.0, 287.0]	1.0									1200	7d6cdd0158380599	2c30c08826b42fa7	True
+M-p2-neu-x50-s2	pixelboat_platform	maritime-v2	[170.0, 287.0]	1.0									1200	7d6cdd0158380599	c3697cd5727aef57	True
