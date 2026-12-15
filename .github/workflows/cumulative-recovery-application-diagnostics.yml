@@ -80,6 +80,7 @@ jobs:
             if [[ "$leg" == B ]]; then sha=89549e29b4547a616c3bbc2b9cf93742e637a85e; fi
             dest="$RUNNER_TEMP/measure-$leg"
             git clone --quiet --local --no-checkout . "$dest"
+            git -C "$dest" lfs install --local --skip-smudge
             git -C "$dest" checkout --quiet --detach "$sha"
             for lib in godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll; do
               cp "$lib" "$dest/$lib"
