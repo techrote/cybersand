@@ -21,10 +21,6 @@ jobs:
       max-parallel: 3
       matrix:
         case:
-          - test_workbench_running_workshop
-          - test_workbench_water_composition_native
-          - test_workbench_presentation_submission
-          - test_megaflora002_app
           - test_megaflora_performance_app
     runs-on: windows-2022
     # Original 1,200-second import and up to 3,940-second case, plus bounded
@@ -71,12 +67,16 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
               stream.write('GODOT_BIN=' + str(engine) + '\n')
           PY
-      - name: Execute unchanged registered application case
+      - name: Execute instrumented mature response with registered deadlines
         timeout-minutes: 90
         run: |
           python tools/cumulative_mechanical/run_recovery_application_diagnostics.py \
             --godot "$GODOT_BIN" --case '${{ matrix.case }}' --expected-source "$GITHUB_SHA" \
             --output build/recovery-diagnostics/execution
+      - name: Observe Windows pacing after the instrumented case on the same machine
+        if: always() && env.GODOT_BIN != ''
+        timeout-minutes: 10
+        run: python tools/megaflora_performance/pacing_probe.py --godot "$GODOT_BIN" --output build/recovery-diagnostics/pacing.jsonl
       - name: Retain natural results, failures and censored frontiers
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
