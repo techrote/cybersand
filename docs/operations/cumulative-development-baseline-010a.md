@@ -4,21 +4,29 @@ status: Current
 document-kind: guide
 scope: One usable cumulative development product, explicit experimental boundaries, authentic Water comparison and source-matched Windows delivery
 canonical-for: [cumulative-development-baseline-010a]
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 related-documents: [cumulative-feature-reconciliation-009.md, workbench-water-lab.md, water-dynamics-evaluation.md, ../architecture/mechanical-consumers.md, ../reference/status-and-roadmap.md]
 ---
 
 # Cumulative development baseline 010A
 
+**Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
+
+The operational sections below preserve the original 12 December 010A delivery
+assignment and source-bound acceptance, not a request to continue or merge it
+again. The final Windows evaluator is [artifact 16650609385](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385);
+the [completed admission record](final-repository-admission-013.md) owns the
+final merge and qualification boundary. The owner feedback is [#983](https://github.com/techrote/cybersand/issues/983).
+
 ## Current owner mandate
 
-The 12 December owner instruction continues the **complete** #976 product on
-`integration/cumulative-feature-reconciliation-009`. 010A is the sole writer of
+The 12 December owner instruction continued the **complete** #976 product on
+`integration/cumulative-feature-reconciliation-009`. 010A was the sole writer of
 that cumulative branch and the principal Windows evaluator. 010B supplies shared
 mechanical/material compatibility and contained ObjectShard corrections; 010C
 supplies coupled PixelTanks/PixelBoats source and application evidence. Neither
-sibling is a competing cumulative product. Mainline merge still requires explicit
-owner authorization.
+sibling is a competing cumulative product. Mainline merge required explicit
+owner authorization; the later composite instruction and completed merge are recorded above.
 
 This mandate supersedes 009's delivery ordering: usable vehicles do not wait for
 definitive M5 completion. Genuine candidate runtime builds and source-matched

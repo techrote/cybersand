@@ -10,6 +10,11 @@ related-documents: [../architecture/wave-flow-v1.md, water-dynamics-evaluation.m
 
 # Wave Hybrid Phase 4 admission preparation
 
+**Admitted 15 December 2026** via [#1027](https://github.com/techrote/cybersand/pull/1027). Runtime verification 49459605267 and full Godot 49459770264 passed on cad689a1e. See the [operator guide](getting-started-and-advanced-features.md#optional-wave-hybrid) for the optional profile.
+
+The preparation notes below retain their original checkpoint scope.
+
+
 **Current source preparation; Draft/HOLD and unqualified runtime inputs.** The
 local `codex/admit-wave` checkout starts at refinement
 `a0b19ce5944ef4be9ab6a0dd04d975d7e0b21726` and merges, without committing,

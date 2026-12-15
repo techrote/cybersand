@@ -10,17 +10,55 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
-**Wave Hybrid Phase 4: source preparation, Draft/HOLD.** The
-[integration route](../operations/wave-hybrid-phase4-admission.md) preserves
-refinement and the Hybrid law, registers the actual canvas regression and keeps
-temporary unqualified runtimes. The three legacy spill cases now have local
-successor evidence. Fresh publication and hosted qualification remain required.
+## Integrated desktop checkpoint — 15 December 2026
 
-The [14 December separate creative and refinement producer](../operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
-registers `codex/admit-refinement` for the unchanged corrective workflow while
-retaining its actual branch identity and fresh-build requirement. This is an
-experimental source checkpoint; resulting-source runtime and final gates remain
-outstanding, with Tower 84/336 and 85/339 still open.
+[Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)
+landed at `1a0d4fb3ea6af66d9658907fccdb1582e8f13581` after shared readers
+and large authored-world persistence. It includes the Materials Lab gallery,
+STRATA hierarchy and persistent expedition.
+
+On 15 December 2026, [#1025](https://github.com/techrote/cybersand/pull/1025)
+admitted the owner refinement and bounded worker scheduling. [#1027](https://github.com/techrote/cybersand/pull/1027)
+then admitted optional Wave Hybrid at `01433319c1e34079f2d46ea3a27ea1d2f4bc7860`.
+The [Windows package](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172) opens directly into the Workbench.
+Aircraft recovery and cumulative Web remain separate. M5 Tower continuation,
+Timber and Acid interval 337, crawler climbing and idle flotation remain open.
+See the [operator guide](../operations/getting-started-and-advanced-features.md).
+
+**Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
+
+The headings immediately below retain the 009/010A/008/007 lineage and original
+qualification context. They do not instruct agents to resume those branches.
+The [final admission record](../operations/final-repository-admission-013.md)
+owns the completed qualification boundary. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md)
+is a source-bound input to independent salvage, not proof every donor is complete.
+The [current operator guide](../operations/getting-started-and-advanced-features.md)
+separates accessible features from deferred correctness and unverified routes.
+
+## Independent admission snapshot — 13 December 2026
+
+Main was inspected at [`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`](https://github.com/techrote/cybersand/commit/bd060b2c8da15a69c1f00b68fdb26e88c92591c5), after #976 and four independent merges. Refresh live GitHub before changing implementation or acceptance decisions.
+
+| Scope | Current disposition |
+| --- | --- |
+| [#1002](https://github.com/techrote/cybersand/pull/1002) | Admitted curved paused Taper Line eraser preview; no new paint semantics. |
+| [#1003](https://github.com/techrote/cybersand/pull/1003) | Admitted transactional recorder, MicroScenario capture and Tower observation safety; not complete replay. |
+| [#1008](https://github.com/techrote/cybersand/pull/1008) | Admitted retrieval, evidence custody and evaluation tools; unchanged lexical default, mixed independent holdout ranking. |
+| [#1010](https://github.com/techrote/cybersand/pull/1010) | Admitted optional evaluator ordinary-session ownership and teardown; not a new production executable. |
+| [#1009](https://github.com/techrote/cybersand/pull/1009) | Open Draft/HOLD CI consolidation; use admitted workflows until merged. |
+| [#1005](https://github.com/techrote/cybersand/pull/1005), [#1006](https://github.com/techrote/cybersand/pull/1006), [#1004](https://github.com/techrote/cybersand/pull/1004) | Owner assessment pending at inspection; no inferred acceptance of playthrough corrections, native STRATA hierarchy or seven-area expedition. |
+| Water, vehicles, M5 | Wave and PressureFlow profiles retained; bulk/PF gas limits and adverse controls remain. M5 opt-in experimental; vehicle inclusion does not establish physical correctness. [#983](https://github.com/techrote/cybersand/issues/983), [#975](https://github.com/techrote/cybersand/issues/975). |
+| Material catalogue | Schema 5, 198 slots including reserved ID 10; eight-byte Cell. Material capability and research admission are separate. |
+| Browser and flight | Existing controllers and flyer model; full Web/Desktop convergence and atmospheric recovery remain separate work. |
+
+The original #976 evaluator corresponds to head `5e974afa9631dfd48d84cf657226230af219c56d`, not this later source. Source merges alone do not establish new executable publication or owner acceptance.
+
+Use the [operator guide](../operations/getting-started-and-advanced-features.md), [repository workflow](../operations/github-development-and-release.md) and [knowledge tools](../../tools/docs/README.md). Original negative experiments and qualification history remain intact.
+
+[Wave Hybrid admission](../operations/wave-hybrid-phase4-admission.md)
+tracks the independent #1027 runtime qualification. The
+[Windows pacing comparison](../operations/megaflora/performance-001/mature-response-reliability.md)
+covers the integrated refinement candidate and its limits.
 
 ## Timber and Acid FRAGMENT-CONTACT-004 — 2026-12-15, Draft/HOLD
 
@@ -35,7 +73,7 @@ a separate native refusal. The 1-segment `translation_limit` hold is pre-existin
 
 ## Cumulative development baseline 010A — one usable development product
 
-[010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. Mainline merge remains unauthorized.
+[010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. The later #976 composite admission and normal merge completed; this paragraph records the pre-merge 010A mandate.
 
 ## PixelBoats HYDROMECHANICS-002 — 2026-12-15, Draft/HOLD
 
@@ -61,7 +99,7 @@ limits (still failed) are unchanged. Energy-consistent displacement is a separat
 **Current experimental selection; no accepted-main promotion:** the recommended
 standalone is `311da0ce`, described in the
 [canonical 007 route](../operations/performance-purge-007.md).
-Accepted main remains `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`.
+At the 007 checkpoint, accepted main was `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`; it is not the current main identity.
 The successor has genuine `7e7eb82` native bytes, passed ordinary portable
 controls and passed its focused owner, original pause/Step and four public Water
 cells. Eight original `8eed45fa` controls remain predecessor evidence. Sealed
@@ -71,9 +109,10 @@ acceptance remain distinct from these focused passes.
 
 The new native artifact does not rewrite the committed B runtime publication.
 Run the original repository checker and retain any input/provenance failure
-beside the separate candidate-custody result. The owner has **withheld merge
-authorization**, superseding earlier conditional grants for PR #966. Keep
-Draft/HOLD regardless of CI outcome.
+beside the separate candidate-custody result. The owner **withheld merge authorization** for standalone PR #966 at that
+checkpoint. The selected descendant contributions later entered #976; the old
+standalone instruction is not a prohibition on the admitted mainline or fresh
+owner-authorized independent work.
 ## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
 
 [Draft PR #971](https://github.com/techrote/cybersand/pull/971) contains provisional P5 source convergence across eight selected donors and three lanes. CI/input/window corrections, default-off primitives and Workbench/Art residuals are implemented. The [join guide](../operations/parallel-portfolio-convergence-001.md) requires the admitted foundation and completed relevant five-feature result before final exact-source qualification. No catalogue expansion, runtime publication, Ready promotion, merge, retirement or physical acceptance is authorized.
