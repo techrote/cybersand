@@ -364,29 +364,113 @@ func action(kind: String, id: int = 0, cell: int = -1, segments: int = 4) -> Dic
 	return _record(changed)
 
 
+# FRAGMENT-CONTINUITY-005: one Split request cuts the body's ACTUAL structural
+# cells, not its carrier frame. A child keeps its parent's carrier, so the old
+# fixed carrier column (width / 2) was empty after the first split and every
+# further request "succeeded" with zero cells. The cut is the full line, along
+# the occupied extent's longer axis, that best balances structural mass on
+# both sides (ties: the old centre column, then the occupied centre).
+# Nothing to cut is an honest refusal; a cut that does not disconnect the
+# body is reported as a notch, never as a split.
 func _split(id: int) -> Dictionary:
 	var original: Dictionary = _shard(id)
 	var width: int = int(original.get("width",0))
 	var height: int = int(original.get("height",0))
-	if width < 3 or height < 1 or height > MAX_EDIT_CELLS:
+	if width < 1 or height < 1 or width * height > MAX_EDIT_CELLS:
 		return _refuse("material_split_bounds")
+	var plan: Dictionary = _split_plan(original)
+	if plan.is_empty():
+		return _refuse("material_split_too_small",
+			"This body is under three cells across in both directions; erase single cells instead.")
+	var before_ids: Dictionary = {}
+	for shard: Dictionary in _frame.get("shards",[]):
+		before_ids[int(shard.id)] = true
+	var structural_before: int = int(original.get("structural",0))
 	var removed: int = 0
-	var cut: int = width / 2
-	for y: int in range(height):
+	for cell: int in plan.cells:
 		var fresh: Dictionary = _shard(id)
-		var cell: int = y * width + cut
 		if fresh.is_empty() or cell >= fresh.roles.size() or int(fresh.roles[cell]) != 1:
 			continue
 		var edited: Dictionary = action("erase",id,cell)
 		if not edited.get("accepted",false):
 			return _record({"accepted":false,"reason":"material_split_partial" if removed > 0 else "material_split_refused",
-				"committed_cells":removed,"detail":edited,
+				"committed_cells":removed,"cut":plan.cut,"detail":edited,
 				"requires_world_replacement":edited.get("requires_world_replacement",false)})
 		removed += 1
+	if removed == 0:
+		return _refuse("material_split_empty","The chosen cut held no erasable structural cells; nothing changed.")
 	var installed: Dictionary = synchronize(true)
 	installed["committed_cells"] = removed
 	installed["operation"] = "split"
+	installed["cut"] = plan.cut
+	var created: Array[int] = []
+	for shard: Dictionary in _frame.get("shards",[]):
+		if not before_ids.has(int(shard.id)): created.append(int(shard.id))
+	var parent: Dictionary = _shard(id)
+	var outcome: String = "notched"
+	if not created.is_empty(): outcome = "separated"
+	elif int(parent.get("islands",1)) > 1 or parent.get("fragment_deferred",false) or parent.get("split_pending",false):
+		outcome = "separated_deferred"
+	installed["split_outcome"] = outcome
+	installed["new_body_ids"] = created
+	installed["structural_before"] = structural_before
+	installed["structural_after"] = int(parent.get("structural",0))
 	return _record(installed)
+
+
+# The cut line for _split: {"cut": {axis, index, balance}, "cells": carrier
+# indices}. Empty when the occupied extent is under three cells on both axes.
+static func _split_plan(shard: Dictionary) -> Dictionary:
+	var width: int = int(shard.get("width",0))
+	var height: int = int(shard.get("height",0))
+	var roles: Variant = shard.get("roles",PackedByteArray())
+	var columns := PackedInt32Array(); columns.resize(width)
+	var rows := PackedInt32Array(); rows.resize(height)
+	var total: int = 0
+	for y: int in range(height):
+		for x: int in range(width):
+			var i: int = y * width + x
+			if i < roles.size() and int(roles[i]) == 1:
+				columns[x] += 1
+				rows[y] += 1
+				total += 1
+	var x_range: Vector2i = _occupied(columns)
+	var y_range: Vector2i = _occupied(rows)
+	var span_x: int = x_range.y - x_range.x + 1 if x_range.x >= 0 else 0
+	var span_y: int = y_range.y - y_range.x + 1 if y_range.x >= 0 else 0
+	if total == 0 or (span_x < 3 and span_y < 3): return {}
+	var vertical: bool = span_x >= span_y if span_x >= 3 and span_y >= 3 else span_x >= 3
+	var counts: PackedInt32Array = columns if vertical else rows
+	var occupied: Vector2i = x_range if vertical else y_range
+	var preferred: int = (width if vertical else height) / 2
+	var centre: float = float(occupied.x + occupied.y) * 0.5
+	var best: int = -1
+	var best_key := Vector3(INF, INF, INF)
+	var before: int = 0
+	for index: int in range(occupied.x, occupied.y + 1):
+		var after: int = total - before - counts[index]
+		if index > occupied.x and index < occupied.y and counts[index] > 0:
+			var key := Vector3(absi(before - after), absi(index - preferred), absf(float(index) - centre))
+			if key < best_key:
+				best_key = key
+				best = index
+		before += counts[index]
+	if best < 0: return {}
+	var cells := PackedInt32Array()
+	for k: int in range(height if vertical else width):
+		var i: int = k * width + best if vertical else best * width + k
+		if i < roles.size() and int(roles[i]) == 1: cells.append(i)
+	return {"cut":{"axis":"column" if vertical else "row","index":best,"cells":cells.size(),"balance":int(best_key.x)},"cells":cells}
+
+
+static func _occupied(counts: PackedInt32Array) -> Vector2i:
+	var first: int = -1
+	var last: int = -1
+	for i: int in range(counts.size()):
+		if counts[i] > 0:
+			if first < 0: first = i
+			last = i
+	return Vector2i(first, last)
 
 
 func capture() -> Dictionary:
