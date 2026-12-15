@@ -295,6 +295,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
     ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes", "full_evidence"), &CyberNativeCellWorld::object_shard_m5_action, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
+    ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
+        &CyberNativeCellWorld::object_shard_set_contact_arrest);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
     ClassDB::bind_method(D_METHOD("get_attempted_tick_index"),
@@ -852,6 +854,13 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     status["max_total_area"] = shard_lab_->coordinator_->config().limits.max_total_area;
     status["relocation_radius"] = cybersand::object_shard::Coordinator::kAttachedRelocationRadius;
     status["relocation_probe_budget"] = shard_lab_->coordinator_->config().relocation_probe_budget;
+    status["contact_arrest_enabled"] = shard_lab_->coordinator_->contact_arrest_enabled();
+    status["contact_arrest_restitution"] = shard_lab_->coordinator_->contact_arrest_restitution();
+    status["contact_arrests_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_arrests);
+    status["protected_contact_reorders_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().protected_contact_reorders);
+    status["contact_touch_admissions_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_touch_admissions);
+    status["contact_embed_admissions_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_embed_admissions);
+    status["contact_persistent_arrests_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_persistent_arrests);
     status["first_mutable_body_id"] = cybersand::object_shard::Coordinator::kFirstMutableBodyId;
     status["physical_fragmentation"] = true;
     status["settled_reabsorption"] = true;
@@ -998,6 +1007,20 @@ Dictionary CyberNativeCellWorld::object_shard_accept_motion(const Array& poses) 
     const auto before=shard_lab_->coordinator_->world_material_revision();
     auto result=shard_lab_->accept_motion(poses);
     if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
+    return result;
+}
+Dictionary CyberNativeCellWorld::object_shard_set_contact_arrest(bool enabled, double restitution) {
+    Dictionary result;result["accepted"]=false;
+    if (!shard_owner()) {result["reason"]="shard_owner_required";return result;}
+    if (mechanical_.internal_operation || mechanical_.phase==MechanicalPhase::Constraint) {
+        result["reason"]="between_segments_required";return result;
+    }
+    const auto applied=shard_lab_->coordinator_->set_contact_arrest(enabled,restitution);
+    result["accepted"]=applied.outcome==cybersand::object_shard::Outcome::Accepted;
+    result["reason"]=String(applied.detail ? applied.detail : "contact_arrest_configured");
+    auto& c=*shard_lab_->coordinator_;
+    result["enabled"]=c.contact_arrest_enabled();result["restitution"]=c.contact_arrest_restitution();
+    result["limit"]=static_cast<std::int64_t>(c.contact_arrest_limit());
     return result;
 }
 Dictionary CyberNativeCellWorld::object_shard_constrain_motion(const Array& poses, const String& policy,

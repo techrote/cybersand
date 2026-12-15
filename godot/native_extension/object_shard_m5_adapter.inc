@@ -225,7 +225,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
         M5_COUNT(prepared_support_contacts);
         M5_COUNT(owner_contacts);M5_COUNT(owner_contact_holds);M5_COUNT(owner_mask_misses);M5_COUNT(owner_commit_holds);
-        M5_COUNT(peer_projection_passes);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
+        M5_COUNT(peer_projection_passes);M5_COUNT(owner_tie_arrests);M5_COUNT(owner_absorbed_contacts);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
         M5_COUNT(peer_sweep_impulses);M5_COUNT(peer_position_corrections);M5_COUNT(peer_maximum_position_correction_q);
         M5_COUNT(peer_path_misses);M5_COUNT(peer_dependency_visits);M5_COUNT(peer_contact_holds);M5_COUNT(peer_sweep_holds);
 #undef M5_COUNT
@@ -817,6 +817,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_accept_motion(const Array& pose
         p.component_digest=micro.capture.component_digest;p.geometry_revision=os::kMicrofragmentGeometryRevision;
         p.completed_tick=world_->completed_tick_index();p.physics_step=mechanical_.physics_step;
         p.pose_serial=++s.micro_pose_serial;physical["slot"]=int(slot);physical_rows.push_back(physical);
+        s.micro_resources[slot].previous_transform=s.micro_resources[slot].completed_transform;
+        s.micro_resources[slot].previous_pose_serial=s.micro_resources[slot].completed_pose_serial;
         s.micro_resources[slot].completed_transform=PhysicsServer2D::get_singleton()->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
         s.micro_resources[slot].completed_pose_serial=p.pose_serial;
     }
@@ -852,22 +854,37 @@ bool CyberNativeCellWorld::object_shard_m5_contact_readback(const Array& rows,
         while(slot<slots.size() && (!slots[slot].active ||
             supplied.get("resource_id",Variant())!=Variant(number(slots[slot].observation.resource.resource_id))))++slot;
         if(slot==slots.size() || seen[slot])return false;seen[slot]=true;
-        const auto& micro=slots[slot];const auto& resource=state.micro_resources[slot];
+        const auto& micro=slots[slot];auto& resource=state.micro_resources[slot];
         if(micro.quarantined || resource.completed_pose_serial!=micro.observation.pose_serial ||
             resource.resource.get_id()!=micro.observation.resource.resource_id ||
             resource.transaction!=micro.observation.transaction ||
             resource.destination_generation!=micro.observation.resource.destination_generation)return false;
-        auto expected=micro.observation;
+        auto expected=micro.observation;bool rewind=false;
         for(const auto& response:coordinator.protected_motion_responses())
-            if(response.compact_slot==slot)expected=response.compact_after;
+            if(response.compact_slot==slot){expected=response.compact_after;rewind=response.pose_rewind;}
         if(supplied!=micro_observation(expected))return false;
+        // An opt-in arrest restores exactly the previous completed transform.
+        if(rewind && resource.previous_pose_serial==0)return false;
+        const Transform2D target=rewind ? resource.previous_transform : resource.completed_transform;
+        const Transform2D held=server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
+        // A restored transform keeps its exact origin; the backend re-derives
+        // its binary32 basis from the stored angle (<= 1e-5 per component).
+        constexpr real_t basis_tolerance=static_cast<real_t>(1.0e-5);
+        const bool pose_matches=rewind ?
+            (held.columns[2]==target.columns[2] &&
+             std::abs(held.columns[0].x-target.columns[0].x)<=basis_tolerance &&
+             std::abs(held.columns[0].y-target.columns[0].y)<=basis_tolerance &&
+             std::abs(held.columns[1].x-target.columns[1].x)<=basis_tolerance &&
+             std::abs(held.columns[1].y-target.columns[1].y)<=basis_tolerance) : held==target;
         os::MicrofragmentInstallation actual;Dictionary physical;
-        if(!micro_body(resource.resource,micro.capture,state.space,true,actual,physical) ||
-            Transform2D(server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM))!=resource.completed_transform ||
+        if(!micro_body(resource.resource,micro.capture,state.space,true,actual,physical) || !pose_matches ||
             actual.observation.x!=expected.x || actual.observation.y!=expected.y ||
             actual.observation.vx!=expected.vx || actual.observation.vy!=expected.vy ||
             actual.observation.angular_velocity!=expected.angular_velocity ||
             actual.observation.sleeping!=expected.sleeping)return false;
+        // The restored transform is now this resource's completed frontier: a
+        // later arrest must return to it, never to the discarded solver pose.
+        if(rewind)resource.completed_transform=held;
         output[count++]=expected;
     }
     return true;

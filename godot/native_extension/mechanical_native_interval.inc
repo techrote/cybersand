@@ -502,10 +502,12 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         ++mechanical_.committed_native_operations;
         auto& coordinator=*shard_lab_->coordinator_;
         if(coordinator.protected_motion_response_pending()) {
+            // An arrest-only response relocates no debris; the lane is unchanged.
             if(!object_shard_m5_ || !object_shard_m5_->debris ||
-                !object_shard_m5_->debris->accept_owner_relocations(coordinator.protected_motion_relocations()))
+                (!coordinator.protected_motion_relocations().empty() &&
+                 !object_shard_m5_->debris->accept_owner_relocations(coordinator.protected_motion_relocations())))
                 return mechanical_hold("native_contact_claim_commit_refused");
-            Array responses,relocations;
+            Array responses,relocations;bool any_rewind=false;
             for(const auto& response:coordinator.protected_motion_responses()) {
                 Dictionary row;const auto& pose=response.after;
                 row["representation"]=response.compact_slot==UINT32_MAX?"full":"compact";
@@ -513,6 +515,27 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
                     row["slot"]=static_cast<int64_t>(response.compact_slot);
                     row["compact_before"]=m5_bridge::micro_observation(response.compact_before);
                     row["compact_after"]=m5_bridge::micro_observation(response.compact_after);
+                }
+                row["pose_rewind"]=response.pose_rewind;
+                if(response.pose_rewind) {
+                    any_rewind=true;
+                    row["arrest_impulse"]=response.arrest_impulse;
+                    row["arrest_energy_before"]=response.arrest_energy_before;
+                    row["arrest_energy_after"]=response.arrest_energy_after;
+                    row["arrest_source_x"]=response.arrest_source_x;row["arrest_source_y"]=response.arrest_source_y;
+                    if(response.compact_slot!=UINT32_MAX) {
+                        const auto& resource=object_shard_m5_->micro_resources[response.compact_slot];
+                        if(resource.previous_pose_serial==0 ||
+                            resource.previous_pose_serial!=response.compact_origin.pose_serial)
+                            return mechanical_hold("native_contact_arrest_frontier");
+                        row["compact_submitted"]=m5_bridge::micro_observation(response.compact_submitted);
+                        row["rewind_transform"]=resource.previous_transform;
+                    } else {
+                        row["submitted_x"]=response.submitted.x;row["submitted_y"]=response.submitted.y;
+                        row["submitted_rotation"]=response.submitted.rotation;
+                        row["submitted_vx"]=response.submitted.vx;row["submitted_vy"]=response.submitted.vy;
+                        row["submitted_angular_velocity"]=response.submitted.angular_velocity;
+                    }
                 }
                 row["session"]=static_cast<std::int64_t>(pose.shard.session);
                 row["id"]=static_cast<std::int64_t>(pose.shard.id);
@@ -561,7 +584,8 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
             pending["native_result"]=native_result;pending["contact_responses"]=responses;
             pending["claim_relocations"]=relocations;
             pending["contact_law"]="finite-mass-inelastic-native-lattice-v1";
-            pending["pose_rewind"]=false;pending["additional_mechanical_time"]=0.0;
+            pending["pose_rewind"]=any_rewind;pending["additional_mechanical_time"]=0.0;
+            pending["contact_arrests"]=static_cast<int64_t>(coordinator.contact_arrests().size());
             return pending;
         }
         if(!object_shard_m5_publish_motion_claims()) return mechanical_hold("native_completed_claim_frontier");

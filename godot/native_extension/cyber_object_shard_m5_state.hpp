@@ -37,6 +37,10 @@ struct ObjectShardM5State {
         Dictionary installation, retirement;
         Transform2D completed_transform;
         std::uint64_t completed_pose_serial{};
+        // Previous completed readback: the exact target of an opt-in contact
+        // arrest (M5-TOWER-CONTINUATION-006). Never a solver rollback source.
+        Transform2D previous_transform;
+        std::uint64_t previous_pose_serial{};
     };
     std::array<MicroResource, cybersand::object_shard::kMicrofragmentSlots> micro_resources{};
     // A managed cut changes material before selected-backend geometry is rebuilt.

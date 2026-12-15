@@ -60,6 +60,27 @@ tracks the independent #1027 runtime qualification. The
 [Windows pacing comparison](../operations/megaflora/performance-001/mature-response-reliability.md)
 covers the integrated refinement candidate and its limits.
 
+## Fragmentation Tower M5-TOWER-CONTINUATION-006 — 2026-12-15, Draft/HOLD
+
+[The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85 for every
+segment count:
+- **4/8/16 segments:** a packed debris jam (`contact_chain_destination_unavailable`).
+- **2 segments:** a grazing sweep that exhausts conservative advancement.
+- **1 segment:** an embedded grain.
+
+An opt-in Jam response (default Off) covers these cases with:
+- a frictional contact arrest at the exact previous pose;
+- grain arrest and absorb in the native debris lane;
+- bounded discretization admissions and a reservation reorder.
+
+Results:
+- **Off** matches the base hashes exactly.
+- **Arrest and Bounce** complete all 360 continuation intervals at 1/2/4/8/16 segments,
+  deterministically across 1 and 4 workers, with Recut, Footing and Acid unchanged.
+- **Cost:** persistent jams cost one extra plan per segment while a body rests.
+
+Native core, debris-lane, extension and GDScript changes; nothing is published.
+
 ## Timber and Acid FRAGMENT-CONTACT-004 — 2026-12-15, Draft/HOLD
 
 [The TIMBER-337 hold](../operations/fragment-contact-004.md) was a contact defect, not a

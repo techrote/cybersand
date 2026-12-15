@@ -84,6 +84,23 @@ calculation are retained in `m5-tower-placement-rejected-local` evidence; none
 of that prototype is in the product. A coupled coherent/native/coherent response
 would need its own physical qualification.
 
+**Opt-in Jam response (M5-TOWER-CONTINUATION-006, Draft/HOLD).** The tick83–85 holds
+at every segment count (1/2/4/8/16) are traced in
+[M5-TOWER-CONTINUATION-006](m5-tower-continuation-006.md):
+- **4/8/16 segments:** a packed dead end. A falling compact body wedges RedBrick debris
+  against full body2, so no admissible chain direction exists.
+- **2 segments:** a grazing sweep that exhausts conservative advancement.
+- **1 segment:** a grain embedded 0.19 px in body2's starting pose.
+
+The workshop's **Jam response** setting offers three modes:
+- **Off** (default) is this reference and keeps every refusal above, bit-identically.
+- **Arrest** stops a jammed body at its exact previous accepted pose, with a finite inelastic,
+  frictional impulse, then replans under unchanged rules.
+- **Bounce** adds restitution 0.35.
+
+With either mode on, the route completes all 360 continuation intervals at all five segment
+counts, deterministically and with settled energy. Recut, Footing and Acid are unchanged.
+
 **Recut Workshop.** Choose Cut selected, then Release compact. Resume and pause
 while the released beam is falling, contacting the floor, or fully resting.
 Inspect its middle one-cell neck and choose Cut compact cell. Resume, pause,
@@ -116,7 +133,7 @@ claim.
 controls and selected Rapier backend. Select `--case=footing`, `acid`, `tower` or
 `recut`. Without `--require-corrected` it is an observation replay, not a passing
 qualification assertion. The explicit corrected gate covers footing, acid and
-recut; Tower with that flag still fails honestly. Recut accepts
+recut; Tower with that flag still fails honestly with Jam response Off (default). Recut accepts
 `--recut-delay=30`, `300` or `900` to select those moving/contacting/sleeping
 frontiers. Its visible cut handler advances at most one custody stage per
 process frame, while native and mechanical clocks stay unchanged.

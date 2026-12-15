@@ -115,6 +115,8 @@ public:
         const Dictionary& identity, Object* source_body, const Array& terrain_nodes,
         bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_m5_status() const;
+    // M5-TOWER-CONTINUATION-006: opt-in jam arrest (default off).
+    [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
     [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;

@@ -253,6 +253,52 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 	return completed
 
 
+# M5-TOWER-CONTINUATION-006 opt-in jam arrest (default off). Native decides
+# every arrest; this owner only restores the exact previous transform it
+# recorded before the step and applies the authenticated velocity.
+var _contact_arrest_enabled: bool = false
+var _contact_arrest_restitution: float = 0.0
+var _rewind_transforms: Array[Transform2D] = []
+var _rewind_rotations: Dictionary = {}
+# The selected backend re-derives a binary32 rotation basis from the stored
+# angle; a restored transform returns its exact origin and a basis within this
+# bound (1e-5 per component, about 1e-5 rad). Anything larger is refused.
+const REWIND_BASIS_TOLERANCE: float = 1.0e-5
+
+
+static func _rewind_matches(actual: Transform2D, target: Transform2D) -> bool:
+	return (actual.origin == target.origin
+		and absf(actual.x.x - target.x.x) <= REWIND_BASIS_TOLERANCE and absf(actual.x.y - target.x.y) <= REWIND_BASIS_TOLERANCE
+		and absf(actual.y.x - target.y.x) <= REWIND_BASIS_TOLERANCE and absf(actual.y.y - target.y.y) <= REWIND_BASIS_TOLERANCE)
+
+
+func set_contact_arrest(enabled: bool, restitution: float = 0.0) -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	if _native_world == null or not _native_world.has_method("object_shard_set_contact_arrest"):
+		return {"accepted": false, "reason": "contact_arrest_unavailable"}
+	var result: Dictionary = _native_world.call("object_shard_set_contact_arrest", enabled, restitution)
+	if result.get("accepted", false):
+		_contact_arrest_enabled = bool(result.get("enabled", false))
+		_contact_arrest_restitution = float(result.get("restitution", 0.0))
+	return result
+
+
+func contact_arrest_status() -> Dictionary:
+	return {"enabled": _contact_arrest_enabled, "restitution": _contact_arrest_restitution}
+
+
+func _before_mechanical_segment() -> void:
+	_rewind_transforms.clear()
+	_rewind_rotations.clear()
+	if not _contact_arrest_enabled:
+		return
+	_rewind_transforms.assign(_transforms)
+	for id: int in _material_bodies:
+		var body: Dictionary = _material_bodies[id]
+		_rewind_rotations[id] = [float(body.get("rotation", 0.0)), float(body.get("wrapped_rotation", 0.0))]
+
+
 func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 	# Read actual compact resources at this consumed segment without advancing
 	# collect_completed() or any helper/native interval clock.
@@ -283,6 +329,15 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 		physical_by_resource[resource] = physical
 	var rows: Array = cohort.duplicate(true)
 	var by_transaction: Dictionary = {}
+	var rewinds: Dictionary = {}
+	for response: Dictionary in receipt.get("contact_responses", []):
+		if response.get("representation", "") == "compact" and response.get("pose_rewind", false):
+			var submitted: Dictionary = response.get("compact_submitted", {})
+			var rewind_transaction: int = int(submitted.get("transaction", "0"))
+			if (rewind_transaction <= 0 or rewinds.has(rewind_transaction) or not _contact_arrest_enabled
+					or typeof(response.get("rewind_transform")) != TYPE_TRANSFORM2D):
+				return {"accepted": false, "reason": "contact_arrest_compact_response"}
+			rewinds[rewind_transaction] = response
 	for index: int in range(rows.size()):
 		var source: Dictionary = rows[index]
 		var transaction: int = int(source.get("transaction", "0"))
@@ -305,6 +360,14 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 			return {"accepted": false, "reason": "contact_response_compact_frontier"}
 		var physical: Dictionary = physical_by_resource[str(source.resource_id)]
 		var source_pose: Array = source.get("pose", [])
+		# An arrested compact's native row is already its previous pose; the
+		# solver still holds the submitted readback until this owner restores it.
+		if rewinds.has(transaction):
+			var submitted: Dictionary = rewinds[transaction].compact_submitted
+			for key: String in ["resource_id", "transaction", "pose_serial", "physics_step", "completed_tick"]:
+				if str(submitted.get(key, "")) != str(source.get(key, "")):
+					return {"accepted": false, "reason": "contact_arrest_compact_identity"}
+			source_pose = submitted.get("pose", [])
 		var transform: Transform2D = actual.transform
 		var velocity: Vector2 = actual.velocity
 		# Compare native continuous and actual principal angles separately.
@@ -317,6 +380,8 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 		by_transaction[transaction] = {"index": index, "source": source.duplicate(true),
 			"helper_slot": helper_slot, "slot": int(physical.get("slot", -1)),
 			"rid": helper_slot.rid, "transform": transform}
+		if rewinds.has(transaction):
+			by_transaction[transaction]["rewind_transform"] = rewinds[transaction].rewind_transform
 	var plans: Array[Dictionary] = []
 	var seen: Dictionary = {}
 	for response: Dictionary in receipt.get("contact_responses", []):
@@ -343,9 +408,23 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 		if (not target.is_finite() or not is_finite(target_angular)
 				or target.x != float(target_pose[3]) or target.y != float(target_pose[4])):
 			return {"accepted": false, "reason": "contact_response_compact_velocity"}
-		plans.append({"representation": "compact", "rid": compact.rid,
+		var plan: Dictionary = {"representation": "compact", "rid": compact.rid,
 			"transform": compact.transform, "linear": target, "angular": target_angular,
-			"compact_row": rows[int(compact.index)], "helper_slot": compact.helper_slot})
+			"compact_row": rows[int(compact.index)], "helper_slot": compact.helper_slot}
+		if compact.has("rewind_transform"):
+			if not response.get("pose_rewind", false):
+				return {"accepted": false, "reason": "contact_arrest_compact_plan"}
+			var rewind: Transform2D = compact.rewind_transform
+			if rewind.origin != Vector2(float(target_pose[0]), float(target_pose[1])):
+				return {"accepted": false, "reason": "contact_arrest_compact_target"}
+			plan["transform"] = rewind
+			plan["rewind"] = true
+		elif response.get("pose_rewind", false):
+			return {"accepted": false, "reason": "contact_arrest_compact_plan"}
+		plans.append(plan)
+	for transaction: int in rewinds:
+		if not seen.has(transaction):
+			return {"accepted": false, "reason": "contact_arrest_compact_owner"}
 	return {"accepted": true, "rows": rows, "plans": plans}
 
 
@@ -383,10 +462,22 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 			return {"accepted": false, "reason": "contact_response_owner"}
 		seen[id] = true
 		var pose: Dictionary = by_id[id]
-		for key: String in ["session", "id", "generation", "body_generation", "geometry_revision", "pose_serial", "x", "y", "rotation"]:
+		var rewind: bool = bool(response.get("pose_rewind", false))
+		var frontier_keys: Array[String] = ["session", "id", "generation", "body_generation", "geometry_revision", "pose_serial"]
+		if not rewind:
+			frontier_keys.append_array(["x", "y", "rotation"])
+		for key: String in frontier_keys:
 			if response.get(key) != pose.get(key):
 				return {"accepted": false, "reason": "contact_response_frontier"}
-		if (response.get("before_vx") != pose.get("vx") or response.get("before_vy") != pose.get("vy")
+		if rewind:
+			# Native accepted the exact previous pose; the solver still holds the
+			# submitted one. Restore only the transform recorded before the step.
+			if (not _contact_arrest_enabled or response.get("submitted_x") != pose.get("x")
+					or response.get("submitted_y") != pose.get("y") or response.get("submitted_rotation") != pose.get("rotation")
+					or response.get("submitted_vx") != pose.get("vx") or response.get("submitted_vy") != pose.get("vy")
+					or response.get("submitted_angular_velocity") != pose.get("angular_velocity")):
+				return {"accepted": false, "reason": "contact_arrest_submitted_frontier"}
+		elif (response.get("before_vx") != pose.get("vx") or response.get("before_vy") != pose.get("vy")
 				or response.get("before_angular_velocity") != pose.get("angular_velocity")):
 			return {"accepted": false, "reason": "contact_response_origin_velocity"}
 		var record: Dictionary = _material_bodies[id]
@@ -404,8 +495,21 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 				or linear != Vector2(float(pose.vx), float(pose.vy)) or angular != float(pose.angular_velocity)
 				or not target.is_finite() or not is_finite(target_angular) or response.get("sleeping", true)):
 			return {"accepted": false, "reason": "contact_response_actual_frontier"}
-		plans.append({"representation": "full", "id": id, "slot": slot, "rid": rid, "transform": transform,
-			"linear": target, "angular": target_angular})
+		var full_plan: Dictionary = {"representation": "full", "id": id, "slot": slot, "rid": rid, "transform": transform,
+			"linear": target, "angular": target_angular}
+		if rewind:
+			if slot >= _rewind_transforms.size() or not _rewind_rotations.has(id):
+				return {"accepted": false, "reason": "contact_arrest_snapshot"}
+			var previous: Transform2D = _rewind_transforms[slot]
+			var rotations: Array = _rewind_rotations[id]
+			if (previous.origin != Vector2(float(response.get("x", NAN)), float(response.get("y", NAN)))
+					or float(rotations[0]) != float(response.get("rotation", NAN))):
+				return {"accepted": false, "reason": "contact_arrest_previous_frontier"}
+			full_plan["transform"] = previous
+			full_plan["rewind"] = true
+			full_plan["rotations"] = rotations
+			full_plan["response"] = response
+		plans.append(full_plan)
 	# Native carriers have already moved under one bounded transaction. Install
 	# their authenticated terrain census before admitting another solver step.
 	if not _read_material_frame(false):
@@ -414,6 +518,8 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 	if not terrain.get("accepted", false):
 		return {"accepted": false, "reason": "contact_response_terrain"}
 	for plan: Dictionary in plans:
+		if plan.get("rewind", false):
+			PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_TRANSFORM, plan.transform)
 		PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, plan.linear)
 		PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, plan.angular)
 		PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
@@ -425,8 +531,13 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		var linear: Vector2 = PhysicsServer2D.body_get_state(plan.rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 		var angular: float = float(PhysicsServer2D.body_get_state(plan.rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
 		var sleeping: bool = bool(PhysicsServer2D.body_get_state(plan.rid, PhysicsServer2D.BODY_STATE_SLEEPING))
-		if actual != plan.transform or linear != plan.linear or angular != plan.angular or sleeping:
-			return {"accepted": false, "reason": "contact_response_selected_backend_readback"}
+		var pose_matches: bool = _rewind_matches(actual, plan.transform) if plan.get("rewind", false) else actual == plan.transform
+		if not pose_matches or linear != plan.linear or angular != plan.angular or sleeping:
+			return {"accepted": false, "reason": "contact_response_selected_backend_readback",
+				"detail": {"representation": plan.representation, "rewind": plan.get("rewind", false),
+					"transform_equal": actual == plan.transform, "origin_delta": [actual.origin.x - plan.transform.origin.x, actual.origin.y - plan.transform.origin.y],
+					"basis_delta": [actual.x.x - plan.transform.x.x, actual.x.y - plan.transform.x.y, actual.y.x - plan.transform.y.x, actual.y.y - plan.transform.y.y],
+					"linear_delta": [linear.x - plan.linear.x, linear.y - plan.linear.y], "angular_delta": angular - plan.angular, "sleeping": sleeping}}
 		if plan.representation == "compact":
 			var row: Dictionary = plan.compact_row
 			var values: Array = row.pose
@@ -439,6 +550,19 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 			plan.helper_slot.sleeping = false
 			continue
 		var pose: Dictionary = by_id[plan.id]
+		if plan.get("rewind", false):
+			var rewound: Dictionary = plan.response
+			pose["x"] = rewound.x
+			pose["y"] = rewound.y
+			pose["rotation"] = rewound.rotation
+			var body: Dictionary = _material_bodies[plan.id]
+			body.rotation = float(plan.rotations[0])
+			body.wrapped_rotation = actual.get_rotation()
+			_transforms[int(plan.slot)] = actual
+			var rewind_offset: int = int(plan.slot) * 10
+			states[rewind_offset] = actual.origin.x
+			states[rewind_offset + 1] = actual.origin.y
+			states[rewind_offset + 2] = actual.get_rotation()
 		pose["vx"] = linear.x
 		pose["vy"] = linear.y
 		pose["angular_velocity"] = angular
