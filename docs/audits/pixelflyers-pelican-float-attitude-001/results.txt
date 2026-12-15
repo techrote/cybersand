@@ -1,0 +1,28 @@
+A-committed no report: ERROR: Actual native aircraft geometry and pinned Rapier required
+A-ee90-r1 checks 31726 failures ['real float loss changes actual immersion and attitude'] native 8b2858b22a361babc9361a4dfb58531de44bcba59849f4391004d827d828833c
+A-ee90-r2 checks 31726 failures ['real float loss changes actual immersion and attitude'] native 8b2858b22a361babc9361a4dfb58531de44bcba59849f4391004d827d828833c
+D-base checks 31726 failures ['real float loss changes actual immersion and attitude'] native 8b2858b22a361babc9361a4dfb58531de44bcba59849f4391004d827d828833c
+L-off checks 31726 failures ['real float loss changes actual immersion and attitude'] native eb7987802de77660ea1f64db8b120997b05471ed6f968cb1de18c5966bf2f928
+L-excl checks 31729 failures [] native eb7987802de77660ea1f64db8b120997b05471ed6f968cb1de18c5966bf2f928
+D-v2 checks 31732 failures [] native 8b2858b22a361babc9361a4dfb58531de44bcba59849f4391004d827d828833c
+F-base checks 31732 failures [] native 8b2858b22a361babc9361a4dfb58531de44bcba59849f4391004d827d828833c
+
+## focused suites (exact src vs candidate fix)
+# src
+test_aircraft_hydromechanics 1 29s "checks":31726 errors=1 ERROR: PIXELFLYERS_HYDROMECHANICS: real float loss changes actual immersion and attitude|
+test_catalogue_flight 0 5s  errors=0
+test_sustained_expedition 1 3s "checks":1 errors=1 ERROR: PIXELFLYERS_WORKBENCH: Known sustained route or focused witness|
+test_pixelboats_maritime_hydrodynamics 0 44s 791 checks, 0 failures errors=0
+# fix
+test_aircraft_hydromechanics 0 29s "checks":31732 errors=0
+test_catalogue_flight 0 6s  errors=0
+test_sustained_expedition 1 2s "checks":1 errors=1 ERROR: PIXELFLYERS_WORKBENCH: Known sustained route or focused witness|
+test_pixelboats_maritime_hydrodynamics 0 44s 791 checks, 0 failures errors=0
+# rejected global v1 exclusion (fix1 native)
+test_aircraft_hydromechanics missing
+test_pixelboat_flotation_damping 0 0s "checks":100 fails=0
+test_pixelboats_hydromechanics 0 20s 143 checks, 0 failures fails=0
+test_pixelboats_maritime_hydrodynamics 1 2s 227 checks, 1 failures fails=1 ERROR: PIXELBOATS_HYDROMECHANICS: legacy v1 retains its original Water reaction as a matched control|
+test_pixelboats_hydro_geometry 0 1s 43 checks, 0 failures fails=0
+test_pixelboats_hydro_cavities 0 2s 565 checks, 0 failures fails=0
+test_owner_playthrough_flotation_readback 0 2s "checks":23 fails=0
