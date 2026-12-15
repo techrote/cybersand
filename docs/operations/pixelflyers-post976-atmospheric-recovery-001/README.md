@@ -46,6 +46,12 @@ the original 0.2 requirement. Depth increased by 12.14 cells.
 contact contribution in both cases. `test_catalogue_flight` passed 55,364
 assertions. These measurements do not establish graphical performance or pilot feel.
 
+Run 49637453167 passed the Linux gameplay suite and the live X11 receipt
+recorded 110 checks. Its verifier incorrectly demanded Windows even on Linux.
+The live runner now selects the expected display from the host. Replaying the
+archived log from artifact 16928440178 passed for X11 and failed for a Windows
+expectation. Headless is never an admissible display for this test.
+
 ## Historical donor status
 
 **Delivered for assessment; Experimental / Draft / HOLD. Do not merge.**

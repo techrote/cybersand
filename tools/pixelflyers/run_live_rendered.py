@@ -54,7 +54,7 @@ def main(args):
         raise ValueError("Live rendered Flight Lab failed; original log retained")
     reject_errors(text)
     receipt = json.loads((args.output/"receipt.json").read_text(encoding="utf-8"))
-    if live_rendered_result(text) != receipt:
+    if live_rendered_result(text, expected_display="Windows" if os.name == "nt" else "X11") != receipt:
         raise ValueError("Live rendered terminal record differs from its receipt")
     if receipt.get("schema") != SCHEMA or receipt.get("passed") is not True or receipt.get("failures") != []:
         raise ValueError("Live rendered semantic assertions did not pass")

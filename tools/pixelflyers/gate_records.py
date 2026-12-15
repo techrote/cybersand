@@ -303,8 +303,10 @@ def _live_publication(capture):
     return published
 
 
-def live_rendered_result(text: str) -> dict:
+def live_rendered_result(text: str, *, expected_display: str = "Windows") -> dict:
     """Read actual native-Window flight, measured history and reset evidence."""
+    if expected_display not in ("Windows", "X11"):
+        raise ValueError("Unsupported live Flight Lab display")
     reject_errors(text)
     result = json_record(text, LIVE_RENDERED_RECORD)
     successful_counts(result)
@@ -321,8 +323,8 @@ def live_rendered_result(text: str) -> dict:
     version = context.get("version", {}) if isinstance(context, dict) else {}
     need(isinstance(version, dict) and [version.get(key) for key in ("major", "minor", "patch")] == [4, 7, 0] and
          all(type(version.get(key)) is int for key in ("major", "minor", "patch")) and version.get("status") == "stable" and
-         context.get("display") == "Windows" and isinstance(context.get("adapter"), str) and bool(context["adapter"].strip()),
-         "Live Flight Lab requires actual Windows display and pinned Godot 4.7")
+         context.get("display") == expected_display and isinstance(context.get("adapter"), str) and bool(context["adapter"].strip()),
+         f"Live Flight Lab requires actual {expected_display} display and pinned Godot 4.7")
     captures = result.get("captures")
     need(isinstance(captures, list) and len(captures) == 3 and all(isinstance(row, dict) for row in captures) and
          {row.get("name") for row in captures} == LIVE_RENDERED_CAPTURES,
