@@ -168,8 +168,8 @@ jobs:
           }
           $RuntimeLicense = Join-Path $Notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
           $DeveloperLicense = Join-Path $Notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
-          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx' $RuntimeLicense
-          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx' $DeveloperLicense
+          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-C-Runtime-2015-2022-License-1-2-1.docx' $RuntimeLicense
+          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-Studio-2022-Enterprise-Professional-License-EN-2-1.docx' $DeveloperLicense
           ./tools/ci/stage_windows_vc_runtime.ps1 -Output (Join-Path $env:RUNNER_TEMP 'pixelflyers-vc') -License $RuntimeLicense -DeveloperLicense $DeveloperLicense
       - name: Package exact source and verify ordinary Windows extraction
         id: package

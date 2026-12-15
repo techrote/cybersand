@@ -58,13 +58,13 @@ if timeout 120 git fetch --no-tags origin b0acff0546d80acf076e965ea610720314e5f2
 else
   pxf_atmosphere_status=$?
 fi
-if ! command -v xvfb-run >/dev/null; then
+if ! command -v xvfb-run >/dev/null || ! command -v openbox >/dev/null || ! command -v xprop >/dev/null; then
   sudo apt-get update
-  sudo apt-get install -y xvfb
+  sudo apt-get install -y xvfb openbox x11-utils
 fi
 export LIBGL_ALWAYS_SOFTWARE=1
 xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/pixelflyers/run_rendered.py --godot "$engine" --project godot --output "$evidence/rendered" || pxf_rendered_status=$?
-xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/pixelflyers/run_live_rendered.py --godot "$engine" --project godot --output "$evidence/live-rendered" || pxf_live_status=$?
+xvfb-run -a -s '-screen 0 1920x1080x24' bash tools/pixelflyers/managed_lab.sh python3 tools/pixelflyers/run_live_rendered.py --godot "$engine" --project godot --output "$evidence/live-rendered" || pxf_live_status=$?
 xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/pixelflyers/run_post976_continuous.py --godot "$engine" --project godot --output "$evidence/continuous" || pxf_continuous_status=$?
 python3 - "$evidence/ci-gates.json" "$pxf_application_status" "$pxf_manifest_status" "$pxf_gallery_contract_status" "$pxf_native_status" "$pxf_atmosphere_status" "$pxf_takeoff_status" "$pxf_rendered_status" "$pxf_live_status" "$pxf_continuous_status" <<'PY'
 import json,pathlib,sys
