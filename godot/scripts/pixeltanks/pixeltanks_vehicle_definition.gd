@@ -219,7 +219,7 @@ static func validate(value: Variant) -> String:
 			return "positive initial ballast stock must exceed the release threshold"
 	var optional_bounds: Dictionary={"drive_response":Vector2(1,24),"brake_response":Vector2(1,30),
 		"drive_slew":Vector2(0,float(definition.target_speed)*8),"suspension_actuator_speed":Vector2(0,24),
-		"support_span_ratio":Vector2(0.6,1.0)}
+		"support_span_ratio":Vector2(0.6,1.0),"approach_run":Vector2(0,1),"approach_angle":Vector2(15,75),"approach_reach":Vector2(0.6,1.25)}
 	for key: String in optional_bounds:
 		if not definition.has(key): continue
 		var number: Variant=definition[key]

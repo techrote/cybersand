@@ -86,6 +86,15 @@ cuts late heave by 3–4× and keeps bow rise and pitch authority. An optional `
 gain strengthens bow rise. Defaults, saves, native runtime and the preregistered neutral
 limits (still failed) are unchanged. Energy-consistent displacement is a separate native task.
 
+## PixelTanks TRACKED-GROUND-003 — 2026-12-15, Draft/HOLD
+
+[Inclined track runs](../operations/pixeltanks-tracked-ground-003.md) add opt-in front/rear
+contacts to the raycast virtual-track model. The original front struts lose all support at
+a steep bank, so drive below the centre of mass pitches Scout over. With runs on, Scout
+crosses the Granular Laboratory (148.9 → 440.0, no overturn) and the Owner Workyard
+forward and back. Mammoth remains limited by its rated force (F/W ≈ 0.27). The behaviour
+is GDScript only and off by default; saves and native code are unchanged.
+
 ## Cumulative feature reconciliation 009 — source recovery, Draft/HOLD
 
 [009](../operations/cumulative-feature-reconciliation-009.md) joins the selected stability, five-feature and portfolio implementations into one cumulative branch. Resulting-source qualification remains distinct from donor evidence. ObjectShard M5 source is admitted as opt-in with three original mechanical reducer failures; 010B retains its remaining experimental acceptance while 010A/010C advance safely contained vehicles under the current owner mandate; PressureFlow redevelopment remains on HOLD.

@@ -25,6 +25,10 @@ var ride_offset: float = 0.0
 # A latched mechanical brake survives released input, mode changes and save/reopen.
 # It reuses the ordinary finite brake force, never a frozen body or pose clamp.
 var brake_latched: bool = false
+# TRACKED-GROUND-003 live track-run strength (0 = original contact model). The
+# definition's approach_run is only the authored default; continuation stores
+# this value explicitly so a rebuilt vehicle restores it.
+var _approach_run: float = 0.0
 var effective_gravity_multiplier: float = 1.0
 var _linked_track: RefCounted
 var _raycast_track: RefCounted
@@ -99,6 +103,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	trim = 0.0
 	ride_offset = 0.0
 	brake_latched = false
+	_approach_run = clampf(float(definition.get("approach_run", 0.0)), 0.0, 1.0) if str(definition.get("track_architecture","")) == "raycast_virtual" else 0.0
 	_previous_velocity = Vector2.ZERO
 	_previous_position = origin
 	_transport_velocity = Vector2.ZERO
@@ -374,6 +379,17 @@ func _advance_suspension_controls(input: Dictionary, pump: bool, unweight: bool,
 		_manoeuvre = "leading_strut_kick"
 	if _brace and _manoeuvre == "neutral": _manoeuvre = "brace_damping"
 
+# Live, bounded control for the optional approach/departure track runs. It is
+# stored in the vehicle definition so continuation/configuration carry it.
+func set_approach_run(value: float) -> bool:
+	if not is_finite(value) or value < 0.0 or value > 1.0 or str(definition.get("track_architecture","")) != "raycast_virtual": return false
+	_approach_run = value
+	if is_instance_valid(_chassis): PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
+	return true
+
+func approach_run() -> float:
+	return _approach_run
+
 func set_brake_latched(engaged: bool) -> void:
 	brake_latched = engaged
 	if is_instance_valid(_chassis):
@@ -588,6 +604,7 @@ func _configure_raycast_track() -> void:
 		"drive_slew": definition.get("drive_slew", float(definition.target_speed) * 2.0),
 		"active_suspension": true,
 		"terrain_mu": float(definition.traction),
+		"approach_angle": float(definition.get("approach_angle", 40.0)),
 		"track_width": 3.0})
 
 func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe: Callable) -> void:
@@ -613,7 +630,10 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 		"max_force": maximum_force,
 		"max_brake_force": definition.get("brake_force", maximum_force * 2.0),
 		"max_brake_power": definition.get("brake_power", maximum_force * float(definition.target_speed) * 2.0),
-		"max_power": maximum_force * float(definition.target_speed)}
+		"max_power": maximum_force * float(definition.target_speed),
+		# TRACKED-GROUND-003: optional inclined track runs; 0 is the unchanged model.
+		"approach_run": _approach_run,
+		"approach_reach": float(definition.get("approach_reach", 1.0))}
 	_raycast_rows = _raycast_track.step(delta, {"left": drive, "right": drive, "brake": 1.0 if brake else 0.0}, Callable(self, "_contact").bind(material_probe), operating)
 	var diagnostics: Dictionary = _raycast_track.diagnostics()
 	if not str(diagnostics.get("fault", "")).is_empty() or _raycast_rows.size() != _mounts.size() * 2:
@@ -850,6 +870,7 @@ func refresh_observation() -> Dictionary:
 		"motor_torque": _motor_torque, "kick_active": _kick_time > 0.0, "track_speed": _belt_omega * float(definition.wheel_radius),
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
 		"terrain_assist_active": _terrain_assist_active, "terrain_assist_scale": _terrain_assist_scale,
+		"approach_run": approach_run(),
 		"contact_count": contacts, "normal_load_estimate": load, "traction_force_model": _applied_traction,
 		# Reconstructed poses do not fabricate a controller contact sample.
 		# This describes the last completed turn, not a fresh paused-world ray.
@@ -947,6 +968,8 @@ func capture_state() -> Dictionary:
 		"ballast_mass": ballast_mass, "trim": trim, "ride_offset": ride_offset, "brake_latched": brake_latched,
 		"belt_omega": _belt_omega, "parts": parts}
 	if _raycast_track != null: result["raycast_actuation"] = _raycast_track.capture_actuation_state()
+	# Written only when it differs from the authored default: unchanged saves keep their bytes.
+	if not is_equal_approx(_approach_run, float(definition.get("approach_run", 0.0))): result["approach_run"] = _approach_run
 	return result
 
 func can_restore_state(value: Dictionary) -> bool:
@@ -954,6 +977,8 @@ func can_restore_state(value: Dictionary) -> bool:
 	if not value.get("definition") is Dictionary or Definitions.from_portable(value.definition) != definition: return false
 	if value.has("raycast_actuation") and (_raycast_track == null or not _raycast_track.can_restore_actuation_state(value.raycast_actuation)): return false
 	if value.has("brake_latched") and not value.brake_latched is bool: return false
+	if value.has("approach_run") and (typeof(value.approach_run) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value.approach_run)) \
+		or float(value.approach_run) < 0.0 or float(value.approach_run) > 1.0 or str(definition.get("track_architecture","")) != "raycast_virtual"): return false
 	var parts: Array = value.parts
 	var fixed_parts: int = _bodies.size() - _released.size()
 	# In-place restoration cannot remove live owned payloads; the runtime
@@ -1001,6 +1026,7 @@ func restore_state(value: Dictionary) -> bool:
 	trim = float(value.trim)
 	ride_offset = float(value.ride_offset)
 	brake_latched = bool(value.get("brake_latched", false))
+	_approach_run = float(value.get("approach_run", definition.get("approach_run", 0.0))) if str(definition.get("track_architecture","")) == "raycast_virtual" else 0.0
 	_belt_omega = float(value.belt_omega)
 	_set_mass_properties()
 	for index: int in range(parts.size()):
@@ -1122,6 +1148,14 @@ func _draw() -> void:
 				var point: Vector2 = local_from_world * Vector2(row.point)
 				draw_circle(point, 1.3, Color(0.96, 0.84, 0.26))
 				draw_line(point, point + Vector2(row.normal) * minf(18.0, float(row.normal_load) * 0.025), Color(0.45, 0.95, 0.58), 1.0)
+	# TRACKED-GROUND-003: loaded approach/departure runs, orange, scaled by load.
+	if show_overlay and _raycast_track != null and approach_run() > 0.0:
+		for row: Dictionary in _raycast_track.approach_rows():
+			if not bool(row.get("contact", false)) or str(row.get("track_side","")) != "left": continue
+			var hit: Vector2 = local_from_world * Vector2(row.position)
+			draw_circle(hit, 1.5, Color(1.0, 0.55, 0.15))
+			draw_line(hit, hit + Vector2(row.normal) * minf(18.0, float(row.normal_load) * 0.05), Color(1.0, 0.55, 0.15), 1.2)
+			draw_line(hit, hit + Vector2(row.tangent) * clampf(float(row.traction_applied) * 0.05, -10.0, 10.0), Color(1.0, 0.85, 0.3), 1.0)
 	if show_overlay and _observation.has("assembly_center_of_mass"):
 		var com: Vector2 = local_from_world * Vector2(_observation.assembly_center_of_mass)
 		draw_circle(com, 1.4, Color(0.3,0.9,1.0))
