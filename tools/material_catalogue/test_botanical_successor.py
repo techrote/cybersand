@@ -209,7 +209,7 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
     def test_real_wave_hybrid_source_retains_m5_reader_identity(self):
         self.optimization.update(mission=botanical_optimizations.WAVE_HYBRID_MISSION,
             source_commit="18acc5f91fa041535a58c5791b6ab36c5a58158e",
-            transitions=copy.deepcopy(list(botanical_optimizations.TRANSITIONS)))
+            transitions=copy.deepcopy(list(botanical_optimizations.TRANSITIONS[:90])))
         self.assertEqual(self.check()["source_commit"], "743d80e1392d35f6c55c4155daf37fc72afe3ce5")
         self.optimization["transitions"].pop()
         with self.assertRaises(guard.CompatibilityError):
@@ -236,6 +236,28 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
                     chain[-1]["source_commit"] = botanical_optimizations.BASE_SOURCE
                 with self.assertRaises(guard.CompatibilityError):
                     self.check()
+
+    def test_legacy_refusal_preserves_both_original_hybrid_and_m5_reader_identities(self):
+        self.optimization.update(mission=botanical_optimizations.WAVE_HYBRID_LEGACY_REFUSAL_MISSION,
+            source_commit="ebfa7a87e34dfce701e5ee6df2b6506d11cb4ed2",
+            transitions=copy.deepcopy(list(botanical_optimizations.TRANSITIONS)))
+        original = copy.deepcopy(self.optimization)
+        result = self.check()
+        self.assertEqual(self.optimization, original)
+        self.assertEqual(result["source_commit"], "743d80e1392d35f6c55c4155daf37fc72afe3ce5")
+        self.assertFalse(result["runtime_execution"])
+        for mutation in ("missing", "duplicate", "path", "source", "hash", "hybrid-source", "order"):
+            with self.subTest(mutation=mutation):
+                self.optimization = copy.deepcopy(original)
+                chain = self.optimization["transitions"]
+                if mutation == "missing": chain.pop()
+                elif mutation == "duplicate": chain.append(copy.deepcopy(chain[-1]))
+                elif mutation == "path": chain[-1]["path"] = "native/src/world_wave.inc"
+                elif mutation == "source": chain[-1]["source_commit"] = "18acc5f91fa041535a58c5791b6ab36c5a58158e"
+                elif mutation == "hash": chain[-1]["to_lf_sha256"] = "0" * 64
+                elif mutation == "hybrid-source": chain[87]["source_commit"] = original["source_commit"]
+                else: chain[87], chain[90] = chain[90], chain[87]
+                with self.assertRaises(guard.CompatibilityError): self.check()
 
     def test_new_or_edited_capability_reader_still_refuses_under_010a(self):
         for name in mechanical_consumers.PATHS:

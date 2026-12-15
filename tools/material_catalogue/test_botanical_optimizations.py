@@ -43,6 +43,7 @@ class OptimizationCustody(unittest.TestCase):
         self.shader = "godot/shaders/material_palette.gdshader"
         self.before = {self.path: b"original scheduling\n", self.header: b"original World metadata\n",
                        self.storage: b"eight-byte cell\n", self.catalogue: b"unchanged descriptor rows\n",
+                       "native/src/world_pressure.inc": b"original physical-state serialization\n",
                        self.wave: b"original Wave laws\n", self.shader: b"original material presentation\n"}
         for name, data in self.before.items():
             self.write(name, data)
@@ -630,10 +631,12 @@ class OptimizationCustody(unittest.TestCase):
         self.assertEqual(digest(sorted(optimization.ALLOWED_PATHS)),
                          "f231331733a7dd0e0d4ca11fd2bf46bda8fdc091efd1c69d944b8cfad54d291c")
         self.assertEqual(digest({k: sorted(v) for k, v in optimization.MISSION_PATHS.items()
-                                 if k not in (mission, optimization.WAVE_HYBRID_MISSION)}),
+                                 if k not in (mission, optimization.WAVE_HYBRID_MISSION,
+                                              optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION)}),
                          "cf61ae154c64b2ea61856feb1b9eed462cd94d1fce47c635211d1c23e2a0d12f")
         self.assertEqual(digest({k: v for k, v in optimization.MISSION_ORDER.items()
-                                 if k not in (mission, optimization.WAVE_HYBRID_MISSION)}),
+                                 if k not in (mission, optimization.WAVE_HYBRID_MISSION,
+                                              optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION)}),
                          "ddc6cdc7def392ad93a82a851ff84132c051e33931769cecfb77f4bfb0d590af")
         selected = optimization.TRANSITIONS[82:86]
         self.assertEqual(len(selected), 4)
@@ -654,7 +657,7 @@ class OptimizationCustody(unittest.TestCase):
         self.assertGreater(optimization.MISSION_ORDER[mission],
                            optimization.MISSION_ORDER[optimization.DEVELOPMENT_BASELINE_MISSION])
         rows = optimization.TRANSITIONS[87:90]
-        self.assertEqual(len(optimization.TRANSITIONS), 90)
+        self.assertEqual(len(optimization.TRANSITIONS[:90]), 90)
         self.assertEqual({row["path"] for row in rows}, optimization.MISSION_PATHS[mission])
         self.assertEqual({row["source_commit"] for row in rows}, {"18acc5f91fa041535a58c5791b6ab36c5a58158e"})
         self.assertEqual({row["mission"] for row in rows}, {mission})
@@ -675,6 +678,33 @@ class OptimizationCustody(unittest.TestCase):
             self.refuse([self.entry, {**entry, field: "0" * 64}])
         self.write(self.wave, b"unreviewed Wave drift\n")
         self.refuse([self.entry, entry])
+
+    def test_hybrid_legacy_refusal_has_separate_one_path_scope(self):
+        mission = optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION
+        pressure = "native/src/world_pressure.inc"
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((pressure,)))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.WAVE_HYBRID_MISSION])
+        entry = self.successor_entry(pressure, mission=mission)
+        result = self.check([self.entry, entry])
+        self.assertEqual(result["mission"], mission)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        for path in (self.path, self.header, self.wave, self.shader, self.catalogue, self.storage):
+            with self.subTest(path=path):
+                self.refuse([self.entry, {**entry, "path": path}])
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([self.entry, {**entry, field: "0" * 64}])
+        self.refuse([self.entry, {**entry, "record": "docs/audits/missing-refusal.md"}])
+        self.write(pressure, b"later unregistered serialization drift\n")
+        self.refuse([self.entry, entry])
+
+    def test_hybrid_cannot_resume_after_legacy_refusal(self):
+        entry = self.successor_entry("native/src/world_pressure.inc",
+            mission=optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION)
+        resumed = self.successor_entry(self.wave, mission=optimization.WAVE_HYBRID_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+            self.check([self.entry, entry, resumed])
 
     def test_development_baseline_has_exact_four_path_scope_and_cannot_reopen_m5(self):
         mission = optimization.DEVELOPMENT_BASELINE_MISSION

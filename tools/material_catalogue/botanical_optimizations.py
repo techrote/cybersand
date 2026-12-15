@@ -33,6 +33,7 @@ FEATURE_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009"
 OBJECTSHARD_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5"
 DEVELOPMENT_BASELINE_MISSION = "CUMULATIVE-DEVELOPMENT-BASELINE-010A"
 WAVE_HYBRID_MISSION = "WAVE-HYBRID-INDEPENDENT-ADMISSION-005"
+WAVE_HYBRID_LEGACY_REFUSAL_MISSION = "WAVE-HYBRID-LEGACY-SAVE-REFUSAL-006"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -133,6 +134,9 @@ MISSION_PATHS = {
     WAVE_HYBRID_MISSION: frozenset((
         "native/include/cybersand/world.hpp", "native/src/world.cpp",
         "native/src/world_wave.inc")),
+    # Exact refusal of the legacy save API for effective Hybrid Worlds only.
+    # The prior three-path Hybrid transport admission remains unchanged.
+    WAVE_HYBRID_LEGACY_REFUSAL_MISSION: frozenset(("native/src/world_pressure.inc",)),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -147,7 +151,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  FEATURE_RECONCILIATION_MISSION: 14,
                  OBJECTSHARD_RECONCILIATION_MISSION: 15,
                  DEVELOPMENT_BASELINE_MISSION: 16,
-                 WAVE_HYBRID_MISSION: 17}
+                 WAVE_HYBRID_MISSION: 17,
+                 WAVE_HYBRID_LEGACY_REFUSAL_MISSION: 18}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -541,6 +546,17 @@ TRANSITIONS += (
      "to_lf_sha256": "e21fa25a0a1e7fbe1005d6077e81a38711c24d5d64183544b792986f2b844746",
      "record": "docs/audits/2026-12-13-wave-hybrid-005-source-admission.md",
      "mission": WAVE_HYBRID_MISSION},
+)
+
+
+# Append-only: legacy continuation cannot silently omit the Hybrid sidecar.
+TRANSITIONS += (
+    {"path": "native/src/world_pressure.inc",
+     "source_commit": "ebfa7a87e34dfce701e5ee6df2b6506d11cb4ed2",
+     "from_lf_sha256": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5",
+     "to_lf_sha256": "c1218019f11f9529784a4d8691bcb921bfb922f652288347011169646108f3a5",
+     "record": "docs/audits/2026-12-15-wave-hybrid-legacy-save-refusal-source-admission.md",
+     "mission": WAVE_HYBRID_LEGACY_REFUSAL_MISSION},
 )
 
 

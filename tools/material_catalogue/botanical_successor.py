@@ -121,7 +121,8 @@ def retained_mechanical_context(optimization, repository, g):
         return None
     if optimization['mission'] == reviewed.OBJECTSHARD_RECONCILIATION_MISSION:
         return optimization
-    if optimization['mission'] not in (reviewed.DEVELOPMENT_BASELINE_MISSION, reviewed.WAVE_HYBRID_MISSION):
+    if optimization['mission'] not in (reviewed.DEVELOPMENT_BASELINE_MISSION,
+            reviewed.WAVE_HYBRID_MISSION, reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION):
         return None
     import mechanical_consumers
     def require(ok, why):
@@ -132,7 +133,7 @@ def retained_mechanical_context(optimization, repository, g):
              if row['mission'] == reviewed.OBJECTSHARD_RECONCILIATION_MISSION]
     current = [(index, row) for index, row in enumerate(chain)
                if row['mission'] == reviewed.DEVELOPMENT_BASELINE_MISSION]
-    if optimization['mission'] == reviewed.WAVE_HYBRID_MISSION:
+    if optimization['mission'] in (reviewed.WAVE_HYBRID_MISSION, reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION):
         hybrid = [(index, row) for index, row in enumerate(chain)
                   if row['mission'] == reviewed.WAVE_HYBRID_MISSION]
         require(len(hybrid) == 3 and {row['path'] for _, row in hybrid} ==
@@ -140,8 +141,22 @@ def retained_mechanical_context(optimization, repository, g):
                 'requires its exact three Wave Hybrid source records')
         require(current and max(index for index, _ in current) < min(index for index, _ in hybrid),
                 '010A must precede the Wave Hybrid source records')
-        require({row['source_commit'] for _, row in hybrid} == {optimization['source_commit']},
+        hybrid_source = (optimization['source_commit'] if optimization['mission'] == reviewed.WAVE_HYBRID_MISSION
+                         else "18acc5f91fa041535a58c5791b6ab36c5a58158e")
+        require({row['source_commit'] for _, row in hybrid} == {hybrid_source},
                 'requires the same Wave Hybrid source identity')
+        if optimization['mission'] == reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION:
+            refusal = [(index, row) for index, row in enumerate(chain)
+                       if row['mission'] == reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION]
+            registered_refusal = [row for row in reviewed.TRANSITIONS
+                                  if row['mission'] == reviewed.WAVE_HYBRID_LEGACY_REFUSAL_MISSION]
+            require(len(registered_refusal) == 1 and len(refusal) == 1
+                    and refusal[0][1] == registered_refusal[0]
+                    and refusal[0][1]['source_commit'] == optimization['source_commit'],
+                    'requires its exact single legacy-save refusal record')
+            require(max(index for index, _ in hybrid) < refusal[0][0]
+                    and g._is_ancestor(repository, hybrid_source, optimization['source_commit']),
+                    'Wave Hybrid must precede the legacy-save refusal')
     require(len(prior) == 2 and {row['path'] for _, row in prior} ==
             reviewed.MISSION_PATHS[reviewed.OBJECTSHARD_RECONCILIATION_MISSION],
             'requires its exact two World source records')

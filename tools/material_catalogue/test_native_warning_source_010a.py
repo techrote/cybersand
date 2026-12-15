@@ -13,7 +13,7 @@ import compatibility as guard
 
 class NativeWarningSource010ATests(unittest.TestCase):
     def test_all_86_prior_records_and_exact_single_successor_are_retained(self):
-        self.assertEqual(len(optimization.TRANSITIONS), 90)
+        self.assertEqual(len(optimization.TRANSITIONS[:90]), 90)
         prefix = json.dumps(optimization.TRANSITIONS[:86], sort_keys=True,
                             separators=(",", ":")).encode()
         self.assertEqual(hashlib.sha256(prefix).hexdigest(),
@@ -41,7 +41,7 @@ class NativeWarningSource010ATests(unittest.TestCase):
              "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
              "e21fa25a0a1e7fbe1005d6077e81a38711c24d5d64183544b792986f2b844746"),
         )
-        self.assertEqual(optimization.TRANSITIONS[87:], tuple(
+        self.assertEqual(optimization.TRANSITIONS[87:90], tuple(
             dict(path=path, source_commit=source_commit, from_lf_sha256=before,
                  to_lf_sha256=after, record=record, mission=mission)
             for path, before, after in expected))
@@ -70,8 +70,8 @@ class NativeWarningSource010ATests(unittest.TestCase):
         admitted = optimization.admitted(
             guard.ROOT, guard.ROOT, botanical_successor.SUCCESSOR, guard)
         self.assertEqual(admitted["source_commit"],
-                         "18acc5f91fa041535a58c5791b6ab36c5a58158e")
-        self.assertEqual(admitted["mission"], optimization.WAVE_HYBRID_MISSION)
+                         "ebfa7a87e34dfce701e5ee6df2b6506d11cb4ed2")
+        self.assertEqual(admitted["mission"], optimization.WAVE_HYBRID_LEGACY_REFUSAL_MISSION)
         successor = optimization.TRANSITIONS[88]
         self.assertEqual(successor["path"], path)
         self.assertEqual(successor["from_lf_sha256"], guard.sha(after))
