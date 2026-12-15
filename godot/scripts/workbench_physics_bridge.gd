@@ -5,6 +5,7 @@ extends "res://scripts/rapier_owned_session.gd"
 # only, never duplicate inertia, drive, history or impulse authority.
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
 # Delayed wrenches remain usable during smooth COM motion, but large loading
@@ -157,6 +158,14 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 					if not rig.has_method("pixelboat_flood_settings") or not rig.has_method("accept_pixelboat_flooding"): return ERR_INVALID_DATA
 					members[-1]["dynamic_mass"] = true
 				if not rig.has_method("accept_hydromechanical_observation"): return ERR_INVALID_DATA
+				# Explicit opt-in calm control; absent or zero is the unchanged response.
+				var calm: Variant = options.get("flotation_damping", 0.0)
+				var calm_pitch: Variant = options.get("flotation_pitch_damping", 0.0)
+				if not FlotationDamping.valid_tau(calm) or not FlotationDamping.valid_tau(calm_pitch): return ERR_INVALID_DATA
+				if float(calm) > 0.0 or float(calm_pitch) > 0.0:
+					members[-1]["flotation_damping"] = float(calm)
+					members[-1]["flotation_pitch_damping"] = float(calm_pitch)
+					members[-1]["waterline_length"] = FlotationDamping.waterline_length(rectangles)
 			hydro_rigs.append(rig if hydro != null else null)
 			rects.append(rectangles.duplicate(true))
 			for rect: Dictionary in rectangles:
@@ -425,8 +434,18 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		var torque: float = float(row.torque) + (row.com - pose * current_com - correction).cross(row.impulse)
 		var scale: float = properties_scale / (1.0 + float(age) * 0.25)
 		if not is_finite(torque) or not (Vector2(row.impulse) * scale).is_finite(): return _refuse("wrench")
+		var calm := {}
+		if member.has("waterline_length") and row.get("hydromechanics") is Dictionary:
+			# Uses the actual current Rapier state, not the pre-integration sample.
+			calm = FlotationDamping.response(row.hydromechanics, direct.linear_velocity, direct.angular_velocity,
+				current_mass, current_inertia, float(row.gravity), float(member.hydromechanics.density),
+				float(member.waterline_length), float(member.flotation_damping), 1.0/float(Engine.physics_ticks_per_second),
+				float(member.flotation_pitch_damping))
+		var calm_impulse: Vector2 = calm.get("impulse", Vector2.ZERO)
+		var calm_torque: float = float(calm.get("torque", 0.0))
 		actions.append({"id":row.id, "instance_id":member.instance_id, "sample":serial, "age":age,
-			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction, "dynamic_properties_scale":properties_scale,
+			"impulse":row.impulse * scale + calm_impulse, "torque":torque * scale + calm_torque, "flotation_damping":calm,
+			"correction":correction, "dynamic_properties_scale":properties_scale,
 			"hydromechanics":row.get("hydromechanics",{}).duplicate(true),"flooding":row.get("flooding",{}).duplicate(true)})
 	# Validate the complete batch before mutating any RID. A stale peer does
 	# not spend another body's independently retained sample authority.

@@ -20,6 +20,17 @@ outstanding, with Tower 84/336 and 85/339 still open.
 
 [010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. Mainline merge remains unauthorized.
 
+## PixelBoats HYDROMECHANICS-002 — 2026-12-15, Draft/HOLD
+
+[Neutral heave, drift and coupling](../operations/pixelboats-hydromechanics-002.md) records
+the causes for ordinary Wave Flow boats. On gameplay Wave, native buoyancy does net positive
+work on heave because the cellular hull boundary relocates or launches swept Water. The
+Mechanical Basin also settles and sloshes with no hull in the Water. v1 drift is a
+legacy Water-contact push. The opt-in, GDScript-only flotation calm (heave-only by default)
+cuts late heave by 3–4× and keeps bow rise and pitch authority. An optional `thrust_pitch`
+gain strengthens bow rise. Defaults, saves, native runtime and the preregistered neutral
+limits (still failed) are unchanged. Energy-consistent displacement is a separate native task.
+
 ## Cumulative feature reconciliation 009 — source recovery, Draft/HOLD
 
 [009](../operations/cumulative-feature-reconciliation-009.md) joins the selected stability, five-feature and portfolio implementations into one cumulative branch. Resulting-source qualification remains distinct from donor evidence. ObjectShard M5 source is admitted as opt-in with three original mechanical reducer failures; 010B retains its remaining experimental acceptance while 010A/010C advance safely contained vehicles under the current owner mandate; PressureFlow redevelopment remains on HOLD.
