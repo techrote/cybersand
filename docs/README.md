@@ -20,10 +20,9 @@ covers the integrated refinement candidate and its limits.
 [Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)
 landed at `1a0d4fb3ea6af66d9658907fccdb1582e8f13581` after shared readers
 and large authored-world persistence. It includes the Materials Lab gallery,
-STRATA hierarchy and persistent expedition. The
-[owner refinement candidate](operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
-has separate qualification. Tower continuation remains open at 84/336 and
-85/339. PixelFlyers, Wave Hybrid and cumulative Web remain independent.
+STRATA hierarchy and persistent expedition.
+
+See the [integrated desktop status](reference/status-and-roadmap.md) for refinement, Wave Hybrid and outstanding physical limitations.
 See the [operator guide](operations/getting-started-and-advanced-features.md).
 
 **Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.

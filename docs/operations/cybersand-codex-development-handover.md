@@ -10,6 +10,11 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+Refresh from the [15 December integrated desktop checkpoint](../reference/status-and-roadmap.md). The #976 baseline is historical.
+
+The preparation notes below retain their original checkpoint scope.
+
+
 **Current entry point:** refresh admitted main and the assigned independent PR. The [current status](../reference/status-and-roadmap.md), [repository workflow](github-development-and-release.md) and [knowledge tools](../../tools/docs/README.md) supersede old cumulative work-order assumptions. Use the [operator guide](getting-started-and-advanced-features.md) for present feature routes. Original records below retain evidence and conditional historical directions, not a new mandate to resume their branches.
 
 

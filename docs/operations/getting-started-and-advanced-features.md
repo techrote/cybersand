@@ -10,7 +10,7 @@ related-documents: [../reference/status-and-roadmap.md, final-repository-admissi
 
 # Getting started and advanced features
 
-This guide describes admitted desktop source at [`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`](https://github.com/techrote/cybersand/commit/bd060b2c8da15a69c1f00b68fdb26e88c92591c5) (13 December 2026). The linked #976 evaluator predates independent admissions #1002, #1003, #1008 and #1010. Instructions marked as later corrections describe main, not that older package.
+This guide covers [desktop source 01433319](https://github.com/techrote/cybersand/commit/01433319c1e34079f2d46ea3a27ea1d2f4bc7860) and the [qualified Windows package](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172).
 
 This guide combines source inspection with the limited Windows check described below. Historical source links identify the revisions inspected.
 The owner has accepted the cumulative development baseline with defects;
@@ -19,9 +19,13 @@ Do not infer Web parity or universal physical correctness.
 
 ## Start the desktop application
 
-Download the [qualified Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) while available.
-Extract the full inner archive to a writable directory and use the included
-launcher. Its application is the exact #976 head, not a new post-merge build.
+Extract the complete inner archive of the linked Windows package into a
+writable directory. Run **Open CyberSand Cumulative Workbench.cmd** for direct
+editing. The qualified application is `47187adfda189c94a53bbb0fba375190cb158ca5`
+with inner ZIP SHA-256 `8a069d1cda1c24552e6279a5883100b2466475514375bef837800caaea574d1f`.
+The [historical #976 evaluator](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385)
+predates later admissions. Keep the packages separate.
+
 For a matching source checkout use `launch-desktop.cmd`; materialize required
 LFS runtime assets and follow [local build and validation](local-build-and-validation.md).
 Do not substitute unrelated native DLLs or a different engine build.
@@ -102,9 +106,9 @@ Sources: [Water Lab tabs and save scope](https://github.com/techrote/cybersand/b
 [solver selector and profile controls](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L209-L252),
 [capacity and gas/transport tooltips](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L345-L385).
 
-### Wave Hybrid candidate
+### Optional Wave Hybrid
 
-In the [#1027](https://github.com/techrote/cybersand/pull/1027) candidate,
+In the [#1027](https://github.com/techrote/cybersand/pull/1027) build,
 look for **Wave Hybrid · native discharge (#1015)** in the Water controls.
 Use **Apply solver / tuning** to activate the staged profile. Choose **Wave
 Hybrid showcase · 1024²** and **Load / reset scene** to compare the same
@@ -256,6 +260,12 @@ work. Source inspection, executed fixtures, portable delivery, physical-owner
 assessment and planned features are different evidence classes.
 
 ## Remaining documentation verification
+
+On 15 December the Windows application `2ebc532dac1ae76de8545d847a6b2be6f3c6e848`
+confirmed a 1,981-cell Sand stroke in a paused 2048-square canvas. Save start,
+Play, pause and Load start restored the stroke. A new process opened a blank
+canvas and loaded the same stroke by its saved name. Moving the pointer off
+Save or Load cleared a tooltip that obscured the performance line.
 
 On 14 December 2026 the Windows cumulative evaluator built from
 `55f6c7661ceb6ae067ce319c4639cc7dbdf3bb0e` opened from **Open CyberSand

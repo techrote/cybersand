@@ -2,7 +2,7 @@
 
 CyberSand is a pixel-world sandbox for painting, simulating and exploring artificial worlds. Build a landscape out of materials, add water or machinery, then play inside it and see how it behaves. The Shared Workbench brings editing and simulation together: pause, change the world and resume without opening a separate editor.
 
-[Getting started](docs/operations/getting-started-and-advanced-features.md) · [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) · [Documentation](docs/README.md)
+[Getting started](docs/operations/getting-started-and-advanced-features.md) · [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172) · [Documentation](docs/README.md)
 
 ![Blacksite Nine — interconnected industrial districts](docs/images/blacksite-nine/blacksite-nine.png)
 
@@ -14,8 +14,10 @@ CyberSand is a pixel-world sandbox for painting, simulating and exploring artifi
 
 ## Run and create
 
-1. Download and extract the complete Windows evaluator into a writable folder; use its included launcher. The linked package is the qualified #976 application, not a build of later mainline changes.
-2. Choose **Development workbench**. Create a blank canvas or load a generated world. Choose a material and paint with Brush or Eraser.
+The [15 December integrated desktop](docs/reference/status-and-roadmap.md) includes owner refinement and optional Wave Hybrid. See [the operator guide](docs/operations/getting-started-and-advanced-features.md) for package identity and feature limits.
+
+1. Extract the outer download and then the complete inner ZIP to a writable directory. Run **Open CyberSand Cumulative Workbench.cmd**.
+2. In the Workbench, choose **Paint & save**. Create a blank canvas or load a generated world. Choose a material and paint with Brush or Eraser.
 3. Use **Play / Pause [P]** and **Step [.]** to inspect what happens. Pause for shapes and history edits. **Water Lab…** exposes liquid solver, profile and tuning controls.
 4. **Save start [Ctrl+S]** saves the authored setup, not a full live simulation or replay. F2 requests a guarded return to the launcher; complete any required confirmation or writeback.
 
@@ -55,7 +57,7 @@ CyberSand is an **admitted development baseline**, not a universally qualified p
 - The current native catalogue has 198 slots, including reserved ID 10. A slot count is not a count of fully supported paint materials or interchangeable physical capabilities.
 - PixelTanks and Pixelboats are included as reusable vehicle systems. The owner identified unresolved contact, loaded stability and flotation issues.
 - M5 destruction is experimental; its ordinary launcher access and continuing physical destruction remain incomplete. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) retains those observations.
-- Advanced aircraft recovery, modern browser convergence, native STRATA hierarchy and the seven-area persistent expedition are separate work, not features to assume present in the linked evaluator.
+- Native STRATA hierarchy and the seven-area expedition are in the integrated source. Use the feature launcher for expeditions. The direct Workbench shortcut and the feature launcher have different entry points.
 
 See the [portfolio register](https://github.com/techrote/cybersand/issues/997) for pending work. No historical evaluator, successful individual test or proposed feature is blanket qualification of main.
 
