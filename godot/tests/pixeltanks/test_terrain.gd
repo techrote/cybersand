@@ -181,7 +181,19 @@ func qualify_hydromechanics(options: Dictionary) -> void:
 	var ordinary_options: Dictionary = options.duplicate()
 	ordinary_options.erase("mechanical_world")
 	expect(ordinary.diagnostic_reset(ordinary_options),"ordinary hydro-refusal fixture constructed")
-	expect(not prepare(ordinary,hydro_sample(1)),"ordinary Workbench does not silently enable experimental hydro")
+	expect(prepare(ordinary,sample(1)),"ordinary Workbench admits a dry owner")
+	var dry_packet: Dictionary = ordinary.workbench_coupling_results()
+	expect(dry_packet.get("rows",[]).size()==1 and not dry_packet.rows[0].has("hydromechanics"),
+		"ordinary Workbench does not silently enable experimental hydro")
+	expect(ordinary.diagnostic_reset(ordinary_options),"reset for malformed hydro request")
+	var incomplete := hydro_sample(1)
+	incomplete.bodies[0].erase("hydromechanical_probe")
+	expect(not prepare(ordinary,incomplete),"explicit hydro without a probe refuses")
+	expect(ordinary.diagnostic_reset(ordinary_options),"reset for explicit hydro request")
+	expect(prepare(ordinary,hydro_sample(1)),"ordinary Workbench admits explicitly requested hydro")
+	var wet_packet: Dictionary = ordinary.workbench_coupling_results()
+	expect(wet_packet.get("rows",[]).size()==1 and wet_packet.rows[0].has("hydromechanics"),
+		"explicit hydro returns its own response")
 	print("PIXELTANKS_HYDRO_BINDING dry_area=",dry.hydro.wet_area," partial_area=",partial.hydro.wet_area,
 		" full_area=",wet.hydro.wet_area," full_buoyancy=",wet.hydro.buoyancy_impulse,
 		" pumped_buoyancy=",pumped.hydro.buoyancy_impulse," fluid_gravity=",wet.hydro.fluid_gravity)

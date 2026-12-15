@@ -62,13 +62,21 @@ func _run() -> void:
 	workshop._rearm = false
 	key(KEY_CTRL,true)
 	for i: int in range(8): await physics_frame
-	expect(float(runtime.observation().vehicle.get("effective_gravity_multiplier",0.0))>1.0,"physical Ctrl input operates Pump")
+	expect(runtime.observation().vehicle.manoeuvre == "pump_crouch" and runtime.vehicle._suspension_input_offset < 0.0,
+		"physical Ctrl input shortens the raycast struts")
 	key(KEY_SPACE,true)
 	for i: int in range(4): await physics_frame
-	expect(is_equal_approx(float(runtime.observation().vehicle.get("effective_gravity_multiplier",0.0)),1.0),"Ctrl plus Space input is neutral")
+	expect(runtime.observation().vehicle.manoeuvre == "neutral" and is_zero_approx(runtime.vehicle._suspension_input_offset)
+		and is_equal_approx(float(runtime.observation().vehicle.effective_gravity_multiplier),1.0),"Ctrl plus Space input is neutral")
 	key(KEY_CTRL,false)
 	for i: int in range(4): await physics_frame
-	expect(float(runtime.observation().vehicle.get("effective_gravity_multiplier",2.0))<1.0,"Space input operates Unweight")
+	expect(runtime.observation().vehicle.manoeuvre == "neutral","releasing Ctrl does not retrigger held Space")
+	key(KEY_SPACE,false)
+	for i: int in range(4): await physics_frame
+	key(KEY_SPACE,true)
+	for i: int in range(4): await physics_frame
+	expect(runtime.observation().vehicle.manoeuvre == "unweight_extend" and runtime.vehicle._suspension_input_offset > 0.0,
+		"fresh Space input extends the raycast struts")
 	workshop._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	expect(is_equal_approx(runtime.vehicle.chassis_body().gravity_scale,float(runtime.config.definition.gravity)/float(ProjectSettings.get_setting("physics/2d/default_gravity",980.0))),"focus loss clears assembly loading")
 	key(KEY_SPACE,false)
@@ -95,7 +103,7 @@ func _run() -> void:
 		var click := InputEventMouseButton.new()
 		click.button_index = MOUSE_BUTTON_LEFT
 		click.pressed = true
-		click.position = content.position+(Vector2(240,250)-Vector2(runtime.view.position))/Vector2(runtime.view.size)*content.size
+		click.position = content.position+Vector2(0.60,0.40)*content.size
 		workshop._canvas_input(click)
 		expect(runtime.objects.count()==1,"visible object placement creates actual physical cargo")
 		placement.pressed.emit()
@@ -114,7 +122,7 @@ func _run() -> void:
 	workshop._save_definition()
 	expect(FileAccess.file_exists("user://pixeltanks/definitions/custom.json"),"validated definition JSON saved")
 	workshop._apply_definition()
-	expect(runtime.active() and runtime.paused and is_equal_approx(runtime.vehicle.chassis_body().mass,6.0),"authored chassis mass reconstructs actual paused vehicle")
+	expect(runtime.active() and runtime.paused and is_equal_approx(runtime.vehicle.chassis_body().mass,6.0+float(authored.initial_ballast_mass)),"authored chassis mass reconstructs actual paused vehicle")
 	expect(is_equal_approx(float(workshop._tuning.chassis_mass.value),6.0),"parameter inspector reflects admitted authored mass")
 	runtime.refresh_render(true)
 	for i: int in range(3): await process_frame

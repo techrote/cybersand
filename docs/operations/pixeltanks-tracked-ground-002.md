@@ -202,3 +202,33 @@ coupled runs, with or without traction control.
 Tests: `res://tests/pixeltanks/test_track_runs_terrain.gd` (51 checks) and
 `test_track_approach_runs.gd` (28). Routes use a diagnostic observer kept outside the
 repository, with the protocol given in the record.
+
+## Windows integration witness, 15 December 2026
+
+Local source `eedaf2072e958c0065eb53f42c0d6a6bf1bf2cd0` plus the
+test changes recorded alongside this note. Godot 4.7 stable on Windows 11,
+TITAN RTX Compatibility. SHA-256 for the Windows executable
+`b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8`,
+native `d13e5f03338d3b390bfa152883d163adaa896e4d39190978183b26784191e458`,
+Rapier `8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22`.
+Run Godot with `--path godot --script res://tests/pixeltanks/TEST.gd`
+in a fresh user profile. No fixture timeout override. With `--headless`,
+test_track_runs_terrain passed 51 checks, test_track_approach_runs 28
+and test_terrain 129. With `--rendering-method gl_compatibility`,
+test_workshop passed 40. Manual qualification also allows the exact
+upstream codex/admit-tracks branch using the existing dispatch conditions.
+
+The original tests on both 43484537 and the #1033 delivery failed one
+terrain and five Workshop checks. Commit 4566404823 permits explicit
+hydro requests on ordinary owners. The regression now distinguishes
+absent, malformed and explicit components. The old placement point
+mapped to y = -732.53 outside the viewport. The replacement uses visible
+clear space. The authored mass of 6 carries 2 ballast. Mechanogenesis
+operates strut targets with gravity unchanged. Check crouch, neutral chord,
+release without retrigger and fresh Unweight extension separately.
+
+In a separate desktop pass on 43484537, the ordinary Workshop placed one
+crate on open ground and refused a duplicate at the same point. After Play,
+pause and Save continuation, a fresh process reopened the crate, excavator,
+Track runs and Traction control paused. Load readings resumed on Play.
+This verifies one route. Owner handling acceptance remains open.
