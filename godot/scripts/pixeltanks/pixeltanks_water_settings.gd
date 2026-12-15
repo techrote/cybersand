@@ -43,7 +43,9 @@ static func profile(index: int) -> Dictionary:
 			options["workbench_ballistic"]=true
 			for spec: Array in Shared.SPILL_SPINS: options[spec[0]]=int(gameplay.get(spec[0],spec[5]))
 			if index == 6: options.merge(Shared.FAST_LIP_DRAIN,true)
-			elif index == 12: options.merge(Shared.WAVE_HYBRID,true)
+			elif index == 12 or index == 13:
+				options.merge(Shared.WAVE_HYBRID,true)
+				if index == 13: options[Shared.HYBRID_SLOT_KEY]=Shared.HYBRID_SMOOTH_SLOT
 			elif index == 10:
 				options.merge({"workbench_wave_coast":128,"workbench_wave_substeps":2,
 					"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512},true)
@@ -60,12 +62,18 @@ static func native_options(request: Variant) -> Dictionary:
 	var allowed: Dictionary = {"workbench_wave_flow":"bool"}
 	for spec: Array in GENERAL_SWITCHES+PF_SWITCHES+Shared.SPILL_SWITCHES: allowed[spec[0]]="bool"
 	for spec: Array in PF_SPINS+FACE_SPINS+Shared.WAVE_SPINS+Shared.SPILL_SPINS: allowed[spec[0]]="int"
+	allowed[Shared.HYBRID_SLOT_KEY]="int"
 	for key: Variant in options:
 		if not key is String or not allowed.has(key):
 			return {"ok":false,"reason":"Unsupported Water setting: "+str(key)}
 		if (allowed[key]=="bool" and not options[key] is bool) or (allowed[key]=="int" and not options[key] is int):
 			return {"ok":false,"reason":"Wrong value type for Water setting: "+str(key)}
 	var wave: bool = bool(options.get("workbench_wave_flow",false))
+	if options.has(Shared.HYBRID_SLOT_KEY):
+		if not wave or not bool(options.get("workbench_wave_hybrid",false)) or not bool(options.get("workbench_wave_spill",false)):
+			return {"ok":false,"reason":"Drain slot requires enabled Wave Hybrid with Waterwall spill."}
+		if int(options[Shared.HYBRID_SLOT_KEY])<0 or int(options[Shared.HYBRID_SLOT_KEY])>32:
+			return {"ok":false,"reason":"Drain slot must be an integer from 0 to 32."}
 	var index: int = int(settings.profile)
 	if wave != bool(Shared.WATER_PROFILES[index][1]):
 		return {"ok":false,"reason":"The selected reference and staged solver disagree."}

@@ -834,7 +834,11 @@ the Water it pours, the flux pass walks at most `slot` cells along the
 receiver's row in the pour direction. It reads only the start-of-round meta,
 so the answer is deterministic. If the open run ends sooner at resting Water,
 a solid, or a missing or excluded neighbour, the pour is a drain and keeps no
-sideways speed.
+sideways speed. The lookahead does not wake excluded chunks. With small
+native chunks a long slot can extend past the one-chunk solve halo. Even
+resident air outside that halo counts as confined until included. For
+example, a 32-cell scan can cross four 8-cell chunks. This is a conservative
+boundary approximation, not a guarantee of chunk-size independence.
 
 Without it, a plughole's two sides inherit opposite sideways speeds. They cross
 below the hole and fan out as feather sprays. Overfill credited to the moving

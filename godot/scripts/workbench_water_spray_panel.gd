@@ -571,6 +571,8 @@ func stage_fast_lip_drain() -> void:
 	if not host.pending_microscenario_apply.is_empty():
 		_comparison_refused("Wait for the current solver application before staging Fast Lip.")
 		return
+	# A complete non-Hybrid profile must not inherit a previous Hybrid/slot.
+	_set_spill("workbench_wave_hybrid",false)
 	for index: int in WAVE_PRESETS.size():
 		if WAVE_PRESETS[index].get("gameplay",false): _select_wave_preset(index)
 	for key: String in FAST_LIP_DRAIN:
@@ -730,6 +732,14 @@ func _revert_wave() -> void:
 	if wave.is_empty():
 		_wave_notice.text = "No native configuration has been published yet."
 		return
+	# Validate the new readback BEFORE changing any requested setting. An older
+	# enabled-Hybrid runtime cannot truthfully report a missing slot as zero.
+	var hybrid: Variant = wave.get("hybrid",{})
+	if not hybrid is Dictionary or not hybrid.get("enabled") is int or int(hybrid.enabled) not in [0,1] \
+			or (hybrid.has("slot") and (not hybrid.slot is int or int(hybrid.slot)<0 or int(hybrid.slot)>32)) \
+			or (int(hybrid.enabled)==1 and not hybrid.has("slot")):
+		_wave_notice.text = "Native Hybrid readback is incomplete; requested values were not changed. Rebuild the source-matched runtime."
+		return
 	var values := {}
 	for spec: Array in WAVE_SPINS:
 		var value: Variant = _native_wave_value(wave,str(spec[0]))
@@ -769,7 +779,6 @@ func _revert_wave() -> void:
 		if spill.get(spec[6]) is int:
 			host.workbench_water_options[spec[0]] = int(spill[spec[6]])
 			_spill_fields[spec[0]].set_value_no_signal(int(spill[spec[6]]))
-	var hybrid: Dictionary = wave.get("hybrid",{})
 	host.workbench_water_options.erase(HYBRID_SLOT_KEY)
 	if int(hybrid.get("enabled",0)) == 1 and int(hybrid.get("slot",0)) > 0:
 		host.workbench_water_options[HYBRID_SLOT_KEY] = int(hybrid.slot)
@@ -1062,9 +1071,7 @@ func stage_water_profile(index: int) -> bool:
 				if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 		var overrides := {}
 		# Only the hybrid profiles request the #1015 transport.
-		host.workbench_water_options["workbench_wave_hybrid"] = false
-		host.workbench_water_options.erase(HYBRID_SLOT_KEY)
-		if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(0)
+		_set_spill("workbench_wave_hybrid",false)
 		if index == 12 or index == 13:
 			stage_wave_hybrid(HYBRID_SMOOTH_SLOT if index == 13 else 0)
 			return true
@@ -1078,6 +1085,7 @@ func stage_water_profile(index: int) -> bool:
 		var family := "freemass_v1" if index == 0 else "pressure_flow_v1"
 		var variant := "reference" if index == 0 else "cached_dormant"
 		if not _stage_solver(family,variant): return false
+		_set_spill("workbench_wave_hybrid",false)
 		_set_pf_bulk(bool(entry[2]))
 		_pf_bulk.set_pressed_no_signal(bool(entry[2]))
 		_set_pf_pour_rate(int(entry[3]))

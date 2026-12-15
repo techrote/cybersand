@@ -76,8 +76,10 @@ jets and fans disappear, while an open ledge still throws its pour outward.
 - **Cost:** one bounded row walk per brink face that pours. No allocation and no
   new pass.
 - **Persistence:** Wave tuning is session-only in authored saves, and Hybrid
-  remains format 0. PixelBoats voyage saves carry the new key only when it is
-  set.
+  remains format 0. Both Hybrid profiles refuse exact live voyage/continuation
+  saves; the new option does not make their velocity sidecars serializable.
+  Existing voyage files remain intact. Propagating a construction option is not
+  proof of a supported voyage format.
 
 ### How to use it
 
@@ -92,6 +94,65 @@ jets and fans disappear, while an open ledge still throws its pour outward.
 
 Slot 8 is the chosen value. The showcase plateaus from 6 to 32; 4 still leaves
 a wider stream. Slots wider than a real outlet's lip treat it as a brink again.
+
+### Integrated profile and save boundaries — 15 December 2026
+
+Current UI preparation starts at `codex/admit-drain`
+`76cd2ad747058091cce469d36d73ba3c72c64f9b`. The local GDScript delta changes no
+native source, extension, default law, save schema or existing deadline. The
+current population has 14 distinct profiles, with historical indices 0–12
+retained; the original headless profile tape remains 16 executions. The new
+transition controls live in the separate drain-slot test rather than replacing
+that tape. Graphical receipt/campaign registration is a separate integration
+change; historical profile populations and receipts keep their original scope.
+
+PixelTanks consumes the shared profile list. Its adapter now maps profile 13 to
+the same Hybrid bundle plus slot 8, with parcels and Ballistic release off. It
+admits only an integer slot 0–32 accompanying enabled Wave, Hybrid and Waterwall
+spill; unknown options and wrong types still refuse before native construction.
+Profile 12 retains its original absent-slot request. Actual applied Hybrid and
+slot readback, conservative ticks and unsupported-save flags are required by the
+extended PixelTanks configuration regression.
+
+Shared staging treats Fast Lip and non-Wave profiles as complete selections:
+they clear the Hybrid toggle and its dormant slot. A profile-13 request cannot
+revive when returning through FreeMass/PressureFlow to Fast Lip. Staging still
+does not replace the live World. Revert restores the applied slot, and refuses
+an enabled-Hybrid readback with a missing, malformed or out-of-range slot before
+changing any requested value; an older pinned runtime is not evidence that the
+slot is zero. **Reset Wave defaults** retains its original narrower scope: base
+Wave tuning only, with spill/Hybrid and its slot separately selected. Revert is
+the action that restores all applied values.
+
+The ordinary PixelBoats save action now names the unsupported applied Hybrid
+law before pausing, queuing a checkpoint or doing file I/O. It uses applied
+native readback, so an unapplied Hybrid draft cannot block a supported ordinary
+Wave voyage. The cumulative vehicle control regression requires a previously
+written fixture file to remain byte-identical after refusal, with owner
+generation, published tick and pause state unchanged. Native format-0 refusal
+remains authoritative; no serialization workaround or migration is added.
+
+Feasible local validation uses official Godot
+`4.7.stable.official.5b4e0cb0f` console SHA256
+`d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c`,
+headless in an external minimal project with isolated APPDATA/LOCALAPPDATA and
+no native or Rapier extension. Selected production staging/Revert/save methods
+and metadata are copied verbatim; native policy admission, gameplay-default
+lookup and presentation refresh are explicit stubs. Its 34 controls pass for
+profile cleanup, pending-Apply refusal, slot Revert/Reset, incomplete readback,
+adapter type/range/dependency refusal and early voyage refusal. This is a
+GDScript control check, not native solver, full application or owner acceptance.
+Two initial probe-construction failures (a missing stub method and incomplete
+stub Workbench) remain retained separately; neither is a product result.
+The probe and source-method custody are retained outside the checkout under
+`Consolidation-001/drain-ui-readers-20261215`.
+
+The new source-matched extension is not yet available for these local controls.
+`test_wave_hybrid_drain_slot`, `test_cumulative_water_configuration` and
+`test_cumulative_vehicle_water_controls` still require complete execution with
+it, including actual profile-13 native admission, Apply, conservation, Revert,
+Fast Lip recovery and file-preserving save refusal. Existing tests, scientific
+predicates, default settings and runtime/owner HOLD remain unchanged.
 
 ## Off/on comparison (showcase, 900 ticks, 6 workers)
 

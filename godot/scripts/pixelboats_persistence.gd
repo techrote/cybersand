@@ -99,6 +99,9 @@ func request_save(path: String) -> bool:
 	var wb: Control = owner.wb
 	if wb.busy() or owner.pending(): return _fail("Finish the current owner transaction before saving.")
 	if owner._first_boat() <= 0: return _fail("Select a Pixelboats vessel before saving a voyage.")
+	var applied_wave: Dictionary = wb.host.tower_context.get("wave_flow",{})
+	if bool(applied_wave.get("enabled",false)) and int(applied_wave.get("hybrid",{}).get("enabled",0))==1:
+		return _fail("Wave Hybrid voyage state is not serialized. Existing voyage files are retained.")
 	if not bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false)) \
 			and not bool(wb.host.microscenario_liquid_setup.get("workbench_pressure_voyages",false)):
 		return _fail("Live voyages require Wave or an explicitly selected maritime PressureFlow profile.")

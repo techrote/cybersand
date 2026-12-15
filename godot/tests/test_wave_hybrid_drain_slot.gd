@@ -43,6 +43,26 @@ func _run() -> void:
 		require(bool(applied_wave().get("healthy",false)) and str(applied_wave().get("water_quantity")) == quantity,"profile 13 conserves Water")
 		require(spray._hybrid_slot.value == ProfilePanel.HYBRID_SMOOTH_SLOT,"spin shows the staged slot")
 		await until(func() -> bool: return spray._hybrid_slot_applied.text == "native 8","spin readback shows native slot 8")
+		var stable_generation := generation()
+		var stable_tick := int(main.latest_snapshot.tick_index)
+		spray._hybrid_slot.value = 5
+		require(int(main.workbench_water_options.get(key,0)) == 5 and int(applied_wave().hybrid.slot) == 8,"slot edit remains staged until Apply")
+		spray._revert_wave()
+		require(int(main.workbench_water_options.get(key,0)) == 8 and spray._hybrid_slot.value == 8,"Revert restores the applied slot rather than zero")
+		# Reset Wave defaults affects base Wave tuning only, not spill/Hybrid.
+		spray._reset_wave_defaults()
+		require(int(main.workbench_water_options.get(key,0)) == 8,"Reset Wave defaults retains the separately selected drain slot")
+		spray._revert_wave()
+		require(generation() == stable_generation and int(main.latest_snapshot.tick_index) == stable_tick,"staging, Reset and Revert do not replace or tick the paused World")
+		# Presentation-only incomplete readback models an older enabled-Hybrid
+		# runtime. No native state is changed; Revert must refuse atomically.
+		var accepted_context: Dictionary = main.tower_context
+		main.tower_context = accepted_context.duplicate(true)
+		main.tower_context.wave_flow.hybrid.erase("slot")
+		var requested_before: Dictionary = main.workbench_water_options.duplicate(true)
+		spray._revert_wave()
+		require(main.workbench_water_options == requested_before and spray._wave_notice.text.contains("incomplete"),"missing slot readback refuses Revert without changing any request")
+		main.tower_context = accepted_context
 	# Profile 12 returns to slot 0.
 	require(spray.stage_water_profile(12),"stage 12")
 	require(not main.workbench_water_options.has(key) and spray._hybrid_slot.value == 0,"profile 12 removes the slot request")
@@ -60,6 +80,21 @@ func _run() -> void:
 	require(not main.workbench_water_options.has(key) and not bool(main.workbench_water_options.get("workbench_wave_hybrid",false)),"raw Wave clears hybrid and slot")
 	if await load_showcase("11"):
 		require(int(applied_wave().get("hybrid",{}).get("enabled",-1)) == 0,"raw Wave has the hybrid off")
+	# A complete Fast Lip profile must clear both Hybrid and its slot, including
+	# a detour through a non-Wave profile. Keep the original 16-profile test tape.
+	var before_fast := generation()
+	require(spray.stage_water_profile(13) and spray.stage_water_profile(6),"stage smooth Hybrid then Fast Lip")
+	require(not main.workbench_water_options.has(key) and not bool(main.workbench_water_options.get("workbench_wave_hybrid",true)) \
+		and not spray._spill_toggles.workbench_wave_hybrid.button_pressed and spray._hybrid_slot.value == 0,"Fast Lip clears Hybrid, slot and both visible controls")
+	if await load_showcase("6"):
+		require(matches_profile(6,before_fast),"Fast Lip actually applies its original non-Hybrid law")
+	for non_wave: int in [0,1]:
+		var before := generation()
+		require(spray.stage_water_profile(13) and spray.stage_water_profile(non_wave),"stage Hybrid then non-Wave "+str(non_wave))
+		require(not main.workbench_water_options.has(key) and not bool(main.workbench_water_options.get("workbench_wave_hybrid",true)),"non-Wave profile clears dormant Hybrid and slot")
+		require(spray.stage_water_profile(6),"Fast Lip after non-Wave "+str(non_wave))
+		require(not main.workbench_water_options.has(key) and not bool(main.workbench_water_options.get("workbench_wave_hybrid",true)) \
+			and generation() == before,"return to Fast Lip cannot revive a slot or replace the live World during staging")
 	main.queue_free()
 	await process_frame
 	await process_frame
