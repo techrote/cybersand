@@ -21,7 +21,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "research/material-interaction-gameplay-laboratory-001"
-MANUAL_BRANCHES = ("codex/admit-creative", "codex/admit-refinement", "codex/admit-web", "codex/admit-wave")
+MANUAL_BRANCHES = ("codex/admit-creative", "codex/admit-refinement", "codex/admit-web", "codex/admit-wave", "codex/admit-assists")
 WORKFLOW = ".github/workflows/material-gameplay-laboratory-windows.yml"
 REQUEST = ".github/material-gameplay-laboratory-windows-request.json"
 GUIDE = "docs/operations/material-interaction-gameplay-laboratory-001"
