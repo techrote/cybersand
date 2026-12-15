@@ -26,7 +26,7 @@ def synthetic_rows(scene):
 
 def synthetic_log(scene, rows=None, footer=None):
     rows = synthetic_rows(scene) if rows is None else rows
-    footer = {"scene": scene, "completed": 12, "required": 12, "failures": []} if footer is None else footer
+    footer = {"scene": scene, "completed": 14, "required": 14, "failures": []} if footer is None else footer
     return "\n".join(subject.contract.ROW_MARKER + json.dumps(row) for row in rows) + "\n" + (
         subject.contract.RESULT_MARKER + json.dumps(footer) + "\n")
 
@@ -51,7 +51,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(tuple(subject.ROUTES.values()), (
             "lip-006", "gorge-006", "reservoir-006", "spillway-006", "floodplain-006",
             "coast-006", "river-006", "cavern-006", "oil-006", "mountain-006", "canal-006"))
-        self.assertEqual(len(self.cases) * subject.contract.PROFILE_COUNT, 132)
+        self.assertEqual(len(self.cases) * subject.contract.PROFILE_COUNT, 154)
         self.assertEqual({case.name for case in self.cases}, subject.GRAPHICAL_CASES)
         self.assertNotIn(subject.SCRIPT, {case.name for case in runner.discover_cases()})
         retained = runner.Case("retained_fixture", ("--script", "res://retained.gd"), 17, 3.0)
@@ -233,7 +233,7 @@ class RegistrationTests(unittest.TestCase):
             result = subject.capture(name, process, output, runner.ROOT, before)
             receipt = json.loads(Path(result["receipt"]).read_text())
             self.assertEqual(receipt["rows"], synthetic_rows("river-006"))
-            self.assertEqual(len(result["captures"]), 12)
+            self.assertEqual(len(result["captures"]), 14)
             self.assertEqual(result["source_commit"], source["source_commit"])
             changed = deepcopy(source)
             changed["files_sha256"][before["native_path"]] = "d" * 64
@@ -260,11 +260,17 @@ class ReceiptTests(unittest.TestCase):
     def test_all_rows_preserved_including_adverse_quantity_observations(self):
         receipt = self.read(synthetic_log(self.scene))
         self.assertEqual(receipt["rows"], synthetic_rows(self.scene))
-        self.assertEqual(len(receipt["frames_sha256"]), 12)
+        self.assertEqual(len(receipt["frames_sha256"]), 14)
         self.assertEqual(receipt["rows"][0]["final"]["water_quantity"], "62722860")
 
+    def test_earlier_populations_cannot_qualify_the_current_profile_set(self):
+        for count in (12, 13, 15):
+            footer = {"scene": self.scene, "completed": count, "required": count, "failures": []}
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "footer"):
+                self.read(synthetic_log(self.scene, synthetic_rows(self.scene)[:count], footer))
+
     def test_wrong_scene_incomplete_repeated_or_failed_footer_rejected(self):
-        footer = {"scene": self.scene, "completed": 12, "required": 12, "failures": []}
+        footer = {"scene": self.scene, "completed": 14, "required": 14, "failures": []}
         for key, value in (("scene", "lip-006"), ("completed", 10), ("completed", 11), ("required", 10), ("required", 11), ("failures", ["negative control"])):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 self.read(synthetic_log(self.scene, footer=dict(footer, **{key: value})))
@@ -287,10 +293,10 @@ class ReceiptTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "frames omit"):
             self.read(synthetic_log(self.scene))
         synthetic_capture(self.frames / "10.png")
-        synthetic_capture(self.frames / "12.png")
+        synthetic_capture(self.frames / "14.png")
         with self.assertRaisesRegex(ValueError, "frames omit"):
             self.read(synthetic_log(self.scene))
-        (self.frames / "12.png").unlink()
+        (self.frames / "14.png").unlink()
         synthetic_capture(self.frames / "10.png", (1, 1))
         with self.assertRaisesRegex(ValueError, "1280×720"):
             self.read(synthetic_log(self.scene))
