@@ -56,7 +56,13 @@ static func valid_record(value: Variant) -> bool:
 	if not _integer(value.payload,0,Payload.MAX_CAPACITY) or not _integer(value.material,0,255) or int(value.material) not in Payload.MATERIALS: return false
 	if value.geometry=="glider" and float(value.thrust)!=0.0: return false
 	if value.has("hydromechanics"):
-		if value.geometry!="floatplane" or not value.hydromechanics is Dictionary or value.hydromechanics.size()!=3: return false
+		# Optional "model" selects an existing qualified Water force policy. A
+		# floatplane promising displaced-volume buoyancy uses "maritime-v2", which
+		# excludes the legacy per-cell Water contact reaction from support.
+		if value.geometry!="floatplane" or not value.hydromechanics is Dictionary: return false
+		var with_model: bool = value.hydromechanics.has("model")
+		if value.hydromechanics.size()!=3+(1 if with_model else 0): return false
+		if with_model and value.hydromechanics.model not in ["wet-surface-v1","maritime-v2"]: return false
 		var hydro_ranges := {"density":[0.002,0.08],"drag":[0.0,4.0],"slam":[0.0,4.0]}
 		for key: String in hydro_ranges:
 			if not value.hydromechanics.has(key) or not _number(value.hydromechanics[key]) or float(value.hydromechanics[key])<float(hydro_ranges[key][0]) or float(value.hydromechanics[key])>float(hydro_ranges[key][1]): return false

@@ -123,7 +123,8 @@
       "hydromechanics": {
         "density": 0.02,
         "drag": 1.0,
-        "slam": 1.0
+        "slam": 1.0,
+        "model": "maritime-v2"
       }
     },
     {
