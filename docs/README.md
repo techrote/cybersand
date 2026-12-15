@@ -17,6 +17,12 @@ The [separate creative and owner-refinement producer](operations/owner-playthrou
 registers the experimental source join without the aircraft recovery. Fresh
 joined-source runtime publication and qualification remain outstanding.
 
+[Wave Hybrid DISCHARGE-005](operations/wave-discharge-005.md) (Draft/HOLD, 2026-12-15)
+explains why Hybrid throws upward jets and fans at plugholes and brinks. Opposed
+brink carry crosses below a drain, and credited overfill climbs the stacks it
+lands on. An opt-in **drain slot** (profile 13) keeps the wide pour and makes
+plugholes calm. Slot 0 is the #1015 law exactly.
+
 Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
 
 Current repository admission: [final admission013](operations/final-repository-admission-013.md) preserves the original failed campaign and links the live exact-source qualification and merge register.
