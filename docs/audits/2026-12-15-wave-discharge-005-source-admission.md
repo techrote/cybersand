@@ -82,3 +82,63 @@ Missing/duplicate/wrong-path/wrong-source/wrong-hash records, predecessor
 relabeling and resuming an earlier mission still refuse. This appended audit
 section must itself be committed before the guard may qualify the new row.
 No compilation, runtime execution or scientific acceptance is supplied here.
+
+## Local source-custody verification
+
+On 15 December 2026, the recoverable checkpoint was
+`1c5158761bc9cd466728edcd8a68035de122960e` plus the six local registration,
+focused-test and audit deltas. The committed registration facts include audit
+checkpoint `814358d8c3`; the source identities and target hashes above remain
+the qualification inputs. The registration and focused tests were subsequently
+committed by the owner at `14e09baacd`. No new native artifact was produced or
+executed by this registration task.
+
+`python tools/material_catalogue/compatibility.py --check` passed the complete
+94-row chain. The optimization suite passed all 74 tests on Ubuntu 24.04 in a
+disposable archive of that checkpoint with the owned deltas copied in; the
+fixture used a separate Git directory and read-only access to retained objects.
+The invocation was `python3 -m unittest discover -s tools/material_catalogue -p
+test_botanical_optimizations.py`. Windows passed the 73 tests that do not create
+symlinks. Its unchanged symlink control initially failed with WinError 1314
+(missing creation privilege), and passed on Linux. An initial historical-scope
+digest assertion also failed because it included the two newly appended
+missions; excluding only those missions restored the original frozen expected
+hashes without changing any earlier scope or assertion.
+
+The initially started Windows successor suite also retained an older drain
+fixture that included the later physical-hash row while claiming the earlier
+source; it correctly refused with "must precede the authenticated current
+source". Pinning that historical fixture to its exact first 93 rows preserves
+the source distinction. All eight retained-reader boundary tests, including
+the drain and physical-hash adverse controls, then passed on both Linux and
+Windows. The initial broader Windows run also encountered the same WinError
+1314 in its two existing symlink fixtures (three subtest errors).
+
+The complete Linux successor suite subsequently passed all 25 tests, including
+the unchanged symlink controls, in 1606.120 seconds. The native-warning source
+suite passed all four tests on both Linux and Windows. Their commands used the
+same unittest discovery invocation with patterns `test_botanical_successor.py`
+and `test_native_warning_source_010a.py`. Together the three complete Linux
+suites passed 103 tests; no test predicates or symlink controls were skipped.
+
+`python tools/ci/check_docs.py`,
+`python tools/ci/check_m11_consistency.py` and `git diff --check` passed.
+`python tools/docs/retrieval_eval.py --output <local-output.json>` reported
+31/33 canonical hits within its top-k results; answer sufficiency remains a
+separate review. `python tools/ci/check_repository.py` refused only Windows and
+Linux production native provenance because compiled source coverage/hashes
+differ. Fresh native provenance and all applicable runtime gates remain required.
+The repository check at `72b21192e6` retained those same two published-production
+provenance refusals after the separate candidate runtime-selection update.
+
+## Publication and historical regression follow-up
+
+Published runtime commit `2c5cf61d5a1b6491e285dc8e103ddf394ab6e0a6`
+passed the Windows local repository check after selecting the two native
+artifacts from 49490651733 and validating application run 49492982687.
+Hosted consistency job 152379580156 then failed two legacy refusal tests.
+They expected the 91st row to remain last. The updated tests pin the exact
+historical change at index 90, the original 90-record digest, the three
+ordered successors and one retained refusal at the start of the current
+serializer. Windows `python -X utf8 tools/material_catalogue/test_wave_hybrid_legacy_refusal.py`
+passed both tests on this test and audit delta. No runtime inputs changed.
