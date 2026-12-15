@@ -53,9 +53,9 @@ def sha256(path: Path) -> str:
 # loader wraps every unresolved JS import in its own one-function wasm module.
 # reportUndefinedSymbols does this for each GOT.func entry in the main thread and
 # in every pthread worker: 357 imports x (1 + 32 pool workers) ~= 11,800 modules
-# per Threaded document. Firefox charges each about 128 KiB of a ~2 GiB per-process
-# executable budget (16,350 measured), leaving no margin, so an ordinary owner
-# transfer exhausted it (docs/operations/web-cumulative-qualification-004.md#threaded-loader-batching-source-join--15-december-2026).
+# per Threaded document. Local wrapper-capacity probes suggest about 128 KiB
+# per module against a roughly 2 GiB executable budget (an inference, not RSS
+# or a promised platform limit); an ordinary owner transfer exhausted it (docs/operations/web-cumulative-qualification-004.md#threaded-loader-batching-source-join--15-december-2026).
 # This keeps the loader's semantics and exact table-slot order (pthreads need
 # identical function-pointer indices in every context; a JS function backing
 # several symbols keeps one slot) and builds ONE module per context. The toolchain pin is unchanged; an unexpected loader shape fails closed.

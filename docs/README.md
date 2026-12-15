@@ -16,7 +16,9 @@ preserves creative/refinement controls and browser profile boundaries on
 explicit; no browser parity, mainline admission or hosting is implied.
 The [#1044 browser recovery](operations/web-cumulative-qualification-004.md#selected-chooser-setup-and-terminal-custody--15-december-2026)
 records complete adverse campaigns, selected chooser setup and separate diagnostic
-receipts while preserving the product HOLD.
+receipts while preserving the product HOLD. Its [source-built batching checkpoint](operations/web-cumulative-qualification-004.md#source-built-batching-checkpoint--15-december-2026)
+records the fresh Firefox Threaded startup/transfer pass alongside separate
+persistence and adversarial failures; it does not admit the complete browser product.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

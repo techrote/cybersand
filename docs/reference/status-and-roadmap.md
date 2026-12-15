@@ -18,8 +18,9 @@ The [#1044 recovery apparatus](../operations/web-cumulative-qualification-004.md
 retains complete 26/44 and 24/44 negative campaigns, bounded chooser setup and
 raw failure custody. These harness corrections do not qualify either profile.
 The [bounded Threaded loader correction](../operations/web-cumulative-qualification-004.md#threaded-loader-batching-source-join--15-december-2026)
-is now integrated for fresh source-built qualification; local transformed-package
-readiness is not hosted acceptance.
+has a [fresh source-built Firefox Threaded startup/transfer pass](../operations/web-cumulative-qualification-004.md#source-built-batching-checkpoint--15-december-2026).
+Separate ordinary persistence and two-live-VM adversarial failures retain product
+HOLD; local transformed-package diagnosis remains a different receipt.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

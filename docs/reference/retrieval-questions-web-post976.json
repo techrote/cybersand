@@ -138,6 +138,25 @@
         "../tools/web/retained_producer_identity.py",
         "../.github/workflows/web-retained-package-post976.yml"
       ]
+    },
+    {
+      "id": "WEBPOST009",
+      "query": "How does Firefox Threaded loader wrapper batching address owner-close reload OOM, and what does the fresh source-built startup receipt actually qualify?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md",
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "The pinned Threaded loader groups JavaScript import wrappers into one typed WebAssembly module per context, preserving table indices and alias reuse; unexpected loader shape fails closed.",
+        "Toolchain pins, the 32-worker Emscripten pool, two Godot workers, native policy, startup watchdog and admission semantics remain unchanged; emitted and transformed loader hashes are explicit.",
+        "Fresh source-built c6b2 Firefox Threaded startup passes all 13 original checks including immediate owner-close transfer and reload, while ordinary persistence and the original two-live-VM adversarial gate remain failed; no product or simultaneous-VM qualification follows."
+      ],
+      "sources": [
+        "../tools/build_web.py",
+        "../tools/web/test_loader_wrapper_batch.py",
+        "../tools/web/runtime_resilience_probe.mjs",
+        "../tools/web/browser_startup.js"
+      ]
     }
   ]
 }

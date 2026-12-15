@@ -12,7 +12,9 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 Refresh from the [15 December integrated desktop checkpoint](../reference/status-and-roadmap.md). The #976 baseline is historical.
 For Web #1044, use the [current recovery apparatus and exact negative campaigns](web-cumulative-qualification-004.md#selected-chooser-setup-and-terminal-custody--15-december-2026);
-source builds, partial harness corrections and product/browser acceptance remain separate.
+the [source-built batching checkpoint](web-cumulative-qualification-004.md#source-built-batching-checkpoint--15-december-2026)
+now records a Firefox Threaded startup/transfer pass. Separate persistence and
+adversarial failures keep product/browser acceptance on HOLD.
 
 The preparation notes below retain their original checkpoint scope.
 
