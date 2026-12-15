@@ -1,0 +1,68 @@
+{
+  "schema": "pixelflyers-new-aircraft-activation-diagnostic-v1",
+  "date": "2026-12-13",
+  "scope": "Actual pinned-engine lifecycle diagnostic before the activation correction; explicit sleep-state control after three unchanged neutral steps.",
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "native_sha256": "0cab82c02506e2f8626eb7f01ac0e86bfad59ba920c973138c3cc04d8f4814ba",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "probe_sha256": "4e31a1b7f4dc9bf381c98ad43da6c5a496f7103d2410a7df2fbdc1666fadf928",
+  "raw_log_sha256": "09a18939a028e369b47d83af292a34415b6c6fb689741d0666729701eee01561",
+  "raw_probe_local_path": "/tmp/pixelflyers-post976/local-runtime/probe_aircraft_sleep.gd",
+  "raw_log_local_path": "/tmp/pixelflyers-post976/local-runtime/probe_aircraft_sleep-stages.log",
+  "aircraft": "pxf_pelican",
+  "gravity": [
+    0.0,
+    156.0
+  ],
+  "after_rig_creation": {
+    "sleeping": true,
+    "velocity": [
+      170.0,
+      0.0
+    ],
+    "position": [
+      256.0,
+      108.0
+    ]
+  },
+  "after_current_shared_bridge_acquisition": {
+    "sleeping": true,
+    "velocity": [
+      0.0,
+      0.0
+    ],
+    "position": [
+      256.0,
+      108.0
+    ]
+  },
+  "after_retained_motion_adoption": {
+    "sleeping": true,
+    "velocity": [
+      0.0,
+      0.0
+    ],
+    "position": [
+      256.0,
+      108.0
+    ]
+  },
+  "neutral_steps": 3,
+  "neutral_state_unchanged": true,
+  "explicit_control": "PhysicsServer2D.body_set_state(rid, BODY_STATE_SLEEPING, false)",
+  "control_initial_velocity": [
+    0.0,
+    0.0
+  ],
+  "control_constant_force": [
+    0.0,
+    0.0
+  ],
+  "control_step_vertical_velocities": [
+    2.6,
+    5.2,
+    7.800001
+  ],
+  "correction": "AircraftRig.configure activates only the newly created body before shared-owner acquisition; no existing shared-body sleep policy changed.",
+  "disposition": "Original hydro failures and this probe remain retained; corrected ordinary application and physical Water results are separate witnesses."
+}

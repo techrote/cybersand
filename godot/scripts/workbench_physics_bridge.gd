@@ -6,6 +6,8 @@ extends "res://scripts/rapier_owned_session.gd"
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
+const MaterialAircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
+const AircraftCatalogue = preload("res://scripts/pixelflyers/catalogue.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
 # Delayed wrenches remain usable during smooth COM motion, but large loading
@@ -37,6 +39,7 @@ var _accepted_samples := PackedInt64Array()
 var _last_snapshot: int = -1
 var last_application: Dictionary = {}
 var _hydro_rigs: Array = []
+var _hydromechanical_observations: Array[Dictionary] = []
 var production_owned_requested: bool = false
 var _configuring_instances: bool = false
 
@@ -118,6 +121,7 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 		if not is_instance_valid(rig) or rig.is_queued_for_deletion() or not supplied_bodies is Array \
 			or supplied_bodies.is_empty() or supplied_bodies.size() > 8: return ERR_INVALID_DATA
 		var rig_bodies: Array = supplied_bodies.duplicate()
+		var material_geometry: bool = rig is MaterialAircraftRig
 		actor_offsets.append(body_index)
 		actor_counts.append(rig_bodies.size())
 		actor_ids.append(instance_id)
@@ -131,7 +135,7 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 			var rectangles: Variant = rig.collision_rects(part)
 			if not is_instance_valid(rig) or rig.is_queued_for_deletion() or not is_instance_valid(rig_bodies[part]) \
 				or rig_bodies[part].is_queued_for_deletion() or rig_bodies[part].get_rid() != _body_rids[body_index] \
-				or not rectangles is Array or rectangles.is_empty() or rectangles.size() > 8 \
+				or not rectangles is Array or rectangles.is_empty() or rectangles.size() > (128 if material_geometry else 8) \
 				or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
 			for rect: Variant in rectangles:
 				if not rect is Dictionary or not rect.get("center") is Vector2 or not rect.get("size") is Vector2 \
@@ -143,12 +147,13 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 				"actor_instance_id":instance_id, "actor_slot":actor_slot, "part_index":part,
 				"generation":epoch, "first_proxy":first, "count":rectangles.size(),
 				"budget":budget})
+			if material_geometry: members[-1]["material_geometry"] = true
 			# Keep the cumulative roster transactional: maritime metadata and rig
 			# callbacks become visible only with the fully validated successor.
 			var authored: Variant = rig.get("_definition")
 			if not is_instance_valid(rig) or rig.is_queued_for_deletion(): return ERR_INVALID_DATA
 			var physical_definition: Dictionary = authored if authored is Dictionary else {}
-			var hydro: Variant = options.get("hydromechanics",physical_definition.get("hydromechanics",null))
+			var hydro: Variant = AircraftCatalogue.record(str(physical_definition.get("id",""))).get("hydromechanics",null) if material_geometry else options.get("hydromechanics",physical_definition.get("hydromechanics",null))
 			if hydro != null:
 				if not BoatProfile.validate_hydro(hydro).is_empty(): return ERR_INVALID_DATA
 				members[-1]["hydromechanics"] = hydro.duplicate(true)
@@ -191,6 +196,7 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 	_history.resize(MAX_AGE + 1)
 	_accepted_samples.resize(_members.size())
 	_accepted_samples.fill(-1)
+	_hydromechanical_observations.resize(_members.size())
 	return OK
 
 
@@ -265,7 +271,8 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		# history. Never alter the authoritative PhysicsServer pose or momentum.
 		var pose:=Transform2D(actual_pose.get_rotation(),actual_pose.origin)
 		display_poses.append(pose)
-		var local_com: Vector2 = _bodies[slot].center_of_mass if bool(_members[slot].get("dynamic_mass",false)) and _bodies[slot].center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
+		var changing_mass: bool = bool(_members[slot].get("dynamic_mass",false)) or bool(_members[slot].get("material_geometry",false))
+		var local_com: Vector2 = _bodies[slot].center_of_mass if changing_mass and _bodies[slot].center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
 		var com: Vector2 = pose * local_com
 		# Frozen provisional bodies have zero inverse mass. Read the authored
 		# server properties directly, also for a hull with a custom COM.
@@ -358,6 +365,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		seen[slot] = true
 		var member: Dictionary = _members[slot]
 		if row.get("instance_id") != member.instance_id or row.get("generation") != member.generation or row.get("budget") != member.budget: return _refuse("identity")
+		if not row.get("material_geometry",false) is bool or row.get("material_geometry",false)!=member.get("material_geometry",false): return _refuse("material_identity")
 		if member.has("hydromechanics"):
 			var hydro: Variant=row.get("hydromechanics")
 			var model: String=str(member.hydromechanics.get("model","wet-surface-v1"))
@@ -404,7 +412,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if sample.com != row.com or sample.gravity != row.get("gravity") or sample.external_drive != row.get("external_drive") or not is_equal_approx(sample.mass, float(row.get("mass",-1))) or not is_equal_approx(sample.inertia,float(row.get("inertia",-1))): return _refuse("sample_properties")
 		var direct := PhysicsServer2D.body_get_direct_state(_body_rids[slot])
 		if direct == null: return _refuse("retired")
-		var dynamic_mass: bool = bool(member.get("dynamic_mass",false))
+		var dynamic_mass: bool = bool(member.get("dynamic_mass",false)) or bool(member.get("material_geometry",false))
 		var current_mass: float = float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_MASS))
 		var current_inertia: float = float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_INERTIA))
 		if (PhysicsServer2D.body_get_mode(_body_rids[slot]) != sample.mode
@@ -465,6 +473,9 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		_apply(slot, action)
 		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.hydromechanics.is_empty():
 			_hydro_rigs[slot].accept_hydromechanical_observation(action.hydromechanics,int(_members[slot].part_index))
+		_hydromechanical_observations[slot] = {"sample":action.sample,"snapshot":snapshot_serial,
+			"age":action.age,"response_scale":float(action.dynamic_properties_scale)/(1.0+float(action.age)*0.25),
+			"fixed_delta":fixed_delta(),"native":action.hydromechanics.duplicate(true)} if not action.hydromechanics.is_empty() else {}
 	last_application.bodies = actions
 	last_application.accepted = actions.any(func(row: Dictionary) -> bool: return not row.has("refusal"))
 	return _last_results_applied
@@ -514,6 +525,7 @@ func shutdown() -> void:
 	_history.clear()
 	_members.clear()
 	_hydro_rigs.clear()
+	_hydromechanical_observations.clear()
 	_rects.clear()
 	_geometry.clear()
 	_actor_body_offsets.clear()
@@ -523,3 +535,15 @@ func shutdown() -> void:
 		super.shutdown()
 	else:
 		shutdown_compatibility()
+
+
+func hydromechanical_observation(actor_slot: int) -> Dictionary:
+	var slot := actor_body_index(actor_slot)
+	return _hydromechanical_observations[slot].duplicate(true) if slot>=0 and slot<_hydromechanical_observations.size() else {}
+
+
+func collider_counts() -> Dictionary:
+	var count := 0
+	for rectangles: Array in _rects: count += rectangles.size()
+	return {"body_count":_body_rids.size(),"body_collider_count":count,
+		"terrain_collider_count":hard_surface_shape_count(),"collider_count":count+hard_surface_shape_count()}

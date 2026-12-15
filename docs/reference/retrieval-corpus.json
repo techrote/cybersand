@@ -3,6 +3,13 @@
   "reviewed": "2026-12-15",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "systems/pixelflyers-mass-properties.md",
+    "research/pixelflyers/post976-aircraft-recovery.md",
+    "operations/pixelflyers-post976-atmospheric-recovery-001/README.md",
+    "operations/pixelflyers-post976-atmospheric-recovery-001/atmosphere.md",
+    "operations/pixelflyers-post976-atmospheric-recovery-001/takeoff-landing.md",
+    "operations/pixelflyers-post976-owner-guide.md",
+    "research/pixelflyers/post976-recovery-intake.md",
     "operations/m5-tower-continuation-006.md",
     "operations/wave-discharge-005.md",
     "operations/wave-hybrid-phase4-admission.md",
@@ -313,6 +320,26 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "research/pixelflyers/evidence/post976-local-b/README.md",
+      "reason": "Dated local diagnostic GCC14 native and pinned-Godot component/compatibility evidence. Retrieve through the post-976 recovery contract; not hosted, graphical, owner-hardware or merge acceptance."
+    },
+    {
+      "path": "operations/pixelflyers-post976-atmospheric-recovery-001/delivery.md",
+      "reason": "Frozen source-bound post-976 recovery delivery or qualification evidence. Current operational authority and navigation are owned by operations/pixelflyers-post976-atmospheric-recovery-001/README.md; historical failures retain their original scope."
+    },
+    {
+      "path": "research/pixelflyers/post976-hosted-linux-qualification.md",
+      "reason": "Frozen source-bound post-976 recovery delivery or qualification evidence. Current operational authority and navigation are owned by operations/pixelflyers-post976-atmospheric-recovery-001/README.md; historical failures retain their original scope."
+    },
+    {
+      "path": "research/pixelflyers/post976-hosted-windows-qualification.md",
+      "reason": "Frozen source-bound post-976 recovery delivery or qualification evidence. Current operational authority and navigation are owned by operations/pixelflyers-post976-atmospheric-recovery-001/README.md; historical failures retain their original scope."
+    },
+    {
+      "path": "research/pixelflyers/post976-final-visual-review.md",
+      "reason": "Frozen source-bound post-976 recovery delivery or qualification evidence. Current operational authority and navigation are owned by operations/pixelflyers-post976-atmospheric-recovery-001/README.md; historical failures retain their original scope."
+    },
     {
       "path": "operations/gen006-post976-continuity-001/README.md",
       "reason": "Scoped source and executable custody for the independent GEN006 recovery. Current owner operation belongs to operations/persistent-expedition-evaluation.md and policy to systems/persistent-area-residency.md; historical donor evidence retains its original qualification boundaries."
@@ -903,39 +930,39 @@
     },
     {
       "path": "research/gentek-showcase-megatruss-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-showcase-cathedral-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-showcase-megablock-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-metabolist-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "operations/gentek-interlaced-viaduct.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "operations/gentek-rosework-showcase.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-interlock-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-suspended-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "operations/gentek-showcase-integration-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-80-integration-001.md",

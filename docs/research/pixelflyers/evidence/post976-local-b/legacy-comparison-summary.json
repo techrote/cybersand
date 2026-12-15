@@ -1,0 +1,13 @@
+{
+  "comparisons": 4500,
+  "engine": "4.7-stable (official)",
+  "mismatches": [],
+  "passed": true,
+  "scope": "same-process force receipts with legacy profiles and all assistance modes; excludes timing and newly exposed zero-default control scale",
+  "source_main_commit": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5",
+  "main_force_sha256": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+  "recovered_force_sha256": "21e275f6ffb7eb36f9e7d88ca5d549773de9a5869f7d859e529bb9ee5da30ce5",
+  "probe_sha256": "4068c19e9a7a710326bdfb788ba33910af325f3e715bbe1c1a6b918a3cddae42",
+  "raw_log_sha256": "b036bb2c00645eb85e64c16126c0681f335c98f3a6d73db0fbb3aea82a81f24e",
+  "raw_log_local_path": "/tmp/pixelflyers-post976/aircraft-legacy-pinned.log"
+}

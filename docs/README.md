@@ -10,6 +10,15 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+
+## PixelFlyers post-976 recovery — Draft/HOLD
+
+[Integrated source and qualification](operations/pixelflyers-post976-atmospheric-recovery-001/README.md),
+[owner controls and compact assessment](operations/pixelflyers-post976-owner-guide.md)
+and [exact historical donors and retained failures](research/pixelflyers/post976-recovery-intake.md)
+cover the independent atmospheric/aircraft recovery. Arcadelander, current Water
+controls and existing mechanical ownership remain retained; resulting-source
+execution and owner acceptance are separate from historical evidence.
 ## Integrated desktop checkpoint — 15 December 2026
 
 [Wave Hybrid admission](operations/wave-hybrid-phase4-admission.md)
