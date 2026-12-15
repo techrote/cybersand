@@ -225,6 +225,88 @@ questions score 5/6 at rank one, 6/6 within five, MRR 0.9167; new `WEBPOST006`
 retrieves this section first and its expected custody/failure facts are present.
 These lexical outcomes do not establish application or answer acceptance.
 
+## Recovery apparatus checkpoint — 15 December 2026
+
+Draft PR [#1044](https://github.com/techrote/cybersand/pull/1044), branch
+`codex/recover-web`, starts from clean source
+`ac8337883f220b21208066b37f82ac8a7aef23a5`, tree
+`0c8ff6b886c567b03a7b381e8b01d686bd7af400`. The current delta changes browser
+apparatus and its documentation only. Native/Godot implementation, runtime
+pins, ownership/lifetime, interfaces, capacities, ADRs, user controls and
+production defaults are unaffected. This existing canonical guide, its additive
+question set and retrieval index own the changed apparatus claim; the roadmap's
+product HOLD and the previous evidence remain applicable.
+
+The original [campaign 49626526053](https://github.com/techrote/cybersand/actions/runs/49626526053)
+is adverse evidence, still running at this checkpoint. Both profile builds,
+seals, staging and contracts pass. Five inspected browser evidence archives
+(artifacts `16924551620`, `16924432914`, `16924226074`, `16923182105`,
+`16922868916`) were downloaded into a separate local assessment directory and
+independently checked against their GitHub outer SHA256 digests. This is raw
+report inspection, not local browser execution or a new application pass.
+
+Chromium Compatibility Materials completes 15 original checks. Its 30-second
+download wait fails at 30,002.09 ms, while the ordinary click completes only at
+38,704.06 ms after one required scroll moves Save named profile from y=924 to
+y=728. The observed median RAF interval is 1,599.94 ms. This establishes that
+the event budget can expire during control preparation; it does not establish
+that a delivered activation failed to download. Compatibility Workbench also
+retains an expired filechooser wait; Catalogue's supervisor terminates with the
+last browser report still `running`. STRATA reaches exact canonical authored
+byte restoration before final screenshot deadline exhaustion. Persistence and
+adversarial opening exceed their existing readiness budgets; backup reaches its
+restored record checks before final capture exhaustion. Firefox Threaded
+transfer explicitly reports out of memory; its original simultaneous-VM
+adversarial launcher predicate also fails. These are separate retained failures.
+
+**Current apparatus correction:** `tools/web/control_click.mjs::prepareControlClick`
+extracts the existing bounded ordinary canvas discovery/scroll path and returns
+one activation action. At the affected authored-start, Materials, STRATA and
+checkpoint file boundaries, preparation finishes before registering the original
+30-second event wait (180 seconds for evolved checkpoint download), followed by
+that one real click. Preparation remains inside the original 900/1200-second
+route; event limits are recomputed from the remaining route budget. This is an
+explicit correction to the event timer's scope: preparation is reported separately,
+and the event wait covers activation and transport. It is not evidence that the
+original pre-preparation event bound passed. No retry, second click, synthetic
+application command, increased route deadline, reduced byte/identity predicate
+or omitted final capture is introduced. Modern-feature clicks retain their
+original subsequent-frame acknowledgement.
+
+`download_click_diagnostics.mjs` applies the same immediate two-promise custody
+to filechooser waits. A chooser/download and the click must both acknowledge;
+either original error wins without an unhandled later rejection. The supervisor
+now writes terminal failed status after its existing process deadline, retaining
+the original partial report separately as `report-before-supervisor-timeout.json`.
+Partial checks and identities remain unchanged. A killed case cannot remain a
+misleading running browser report or become a pass.
+
+Local Node controls require preparation before event registration, one real
+activation, remaining-route clipping, the original event options and refusal of
+fully clipped controls; earlier six rejection-custody controls remain unchanged.
+Python controls preserve partial checks/source identity and the original failure
+through supervisor termination, including an absent report. These synthetic
+apparatus tests do not qualify actual download delivery, rendering performance,
+Firefox transfer or either complete profile. Fresh exact-source hosted
+qualification remains required, with original failures and product HOLD retained.
+
+Validation on Windows x86-64, PowerShell 7.7.0, Python 3.13.16 and Node 24.20.0:
+`node --unhandled-rejections=strict --test` across the shell, material identity,
+contender, download custody and control preparation files passes 25 controls.
+The Python Web population runs 56 tests: 55 pass and the unchanged real-symlink
+fixture fails locally with Windows privilege error 1314. The two new supervisor
+custody controls pass. Changed JavaScript passes `node --check`; Python compiles.
+Documentation, current repository identity, historical M11 integrity, CI provider
+policy and `git diff --check` pass. The frozen lexical retrieval population
+retains 20/33 rank one, 31/33 within five and MRR 0.7333. The seven additive Web
+questions score 6/7 rank one, 7/7 within five and MRR 0.9286; the new recovery
+question retrieves this section first and its required scope/failure facts are
+present. No dependency installation or local browser/native runtime execution
+occurred. This local delta is recoverable from the named clean parent plus the
+committed apparatus paths; the pushed checkpoint and hosted run are recorded
+separately after creation.
+
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

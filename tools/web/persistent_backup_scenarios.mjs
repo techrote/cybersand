@@ -1,3 +1,4 @@
+import {downloadWithClick,fileChooserWithClick} from './download_click_diagnostics.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -53,9 +54,9 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
     return snapshot(label);
   }
   async function importFile(path) {
-    const pending=page.waitForEvent('filechooser',{timeout:Math.min(deadline(),30000)});
-    await clickControl(/^Open persistent checkpoint/);
-    await (await pending).setFiles(path);
+    const click=await clickControl.prepare(/^Open persistent checkpoint/);
+    const chooser=await fileChooserWithClick({page,report,options:{timeout:Math.min(deadline(),30000)},click,label:path});
+    await chooser.setFiles(path);
   }
 
   setPhase('portable-checkpoint-original-owner');
@@ -66,9 +67,9 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
     originalProfile.endsWith('-web-'+report.build_info.profile),{profile:originalProfile});
   await advance('backup-original-evolved');
   setPhase('portable-checkpoint-download');
-  const pending=page.waitForEvent('download',{timeout:Math.min(deadline(),180000)});
-  await clickControl(/^Save & download checkpoint$/);
-  const download=await pending,archivePath=join(output,'persistent-evolved.cyspbackup');
+  const click=await clickControl.prepare(/^Save & download checkpoint$/);
+  const download=await downloadWithClick({page,report,options:{timeout:Math.min(deadline(),180000)},click,
+    label:'persistent-evolved.cyspbackup'}),archivePath=join(output,'persistent-evolved.cyspbackup');
   await download.saveAs(archivePath);
   const bytes=readFileSync(archivePath),sha256=createHash('sha256').update(bytes).digest('hex');
   await page.waitForFunction(hash=>window.cybersand?.persistent_areas?.ready&&

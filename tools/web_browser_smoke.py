@@ -144,6 +144,26 @@ def serve_snapshot(served: Path, output: Path, without_isolation: bool, windows_
                 thread.join(timeout=5)
 
 
+def record_browser_timeout(output: Path, timeout_seconds: float) -> None:
+    """Retain a terminal failure when the supervisor kills an incomplete harness.
+
+    Existing observations/checks keep their original status and identity. This is
+    process custody, not another scenario result or a larger application budget.
+    """
+    report_path = output / "report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+    if report_path.is_file():
+        (output / "report-before-supervisor-timeout.json").write_bytes(report_path.read_bytes())
+    report["status"] = "failed"
+    if not report.get("failure"):
+        report["failure"] = "Browser harness exceeded its existing supervisor deadline"
+    report["supervisor_timeout"] = {
+        "timeout_seconds": timeout_seconds,
+        "scope": "Browser harness process deadline; retained checks are partial and do not qualify the case.",
+    }
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory',type=Path,required=True)
@@ -244,6 +264,9 @@ def main() -> int:
                     environment = os.environ.copy()
                     environment['CYBERSAND_BROWSER_PYTHON'] = sys.executable
                     result = subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,timeout=args.timeout_seconds+60,env=environment)
+            except subprocess.TimeoutExpired:
+                record_browser_timeout(output, args.timeout_seconds + 60)
+                return 124
             finally:
                 if args.windows_preview_script:
                     transport['external_script_unchanged'] = False

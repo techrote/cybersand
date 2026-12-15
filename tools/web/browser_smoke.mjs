@@ -17,6 +17,8 @@ import {runMaterialCatalogueScenario} from './material_catalogue_scenario.mjs';
 import {runInteractiveWorkloads} from './interactive_workload_scenarios.mjs';
 import {PRESENTATIONS,selectPresentation,requireMainPresentation} from './presentation_selection.mjs';
 import {returnToLauncher} from './workbench_navigation.mjs';
+import {downloadWithClick,fileChooserWithClick} from './download_click_diagnostics.mjs';
+import {prepareControlClick} from './control_click.mjs';
 import {runCellularArtScenario,runCellularGeneratorScenario,runCellularMaterialsScenario} from './cellular_feature_scenarios.mjs';
 import {runCellularStrataScenario} from './cellular_strata_scenario.mjs';
 
@@ -56,7 +58,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','control_click.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -148,55 +150,8 @@ const intersectRects = (a,b) => {
   const left=Math.max(a[0],b[0]),top=Math.max(a[1],b[1]);
   return [left,top,Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-left),Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-top)];
 };
-const clickControl = async (pattern,observedPage=page) => {
-  // Canvas UI has no DOM locator auto-wait. Allow the real input handler and
-  // bounded observer to publish newly opened panels before resolving a target.
-  await observedPage.waitForFunction(({source,flags})=>window.cybersand?.controls?.some(item=>
-    new RegExp(source,flags).test(item.text)&&!item.disabled&&item.rect?.[2]>0&&item.rect?.[3]>0),
-    {source:pattern.source,flags:pattern.flags},{timeout:Math.min(deadline(),20000),polling:250});
-  let state = await observedPage.evaluate(()=>window.cybersand);
-  let control = state.controls?.find(item=>pattern.test(item.text)&&!item.disabled);
-  if(!control) throw new Error('Visible enabled control not found: '+pattern);
-  let canvas = await observedPage.locator('canvas').boundingBox();
-  // The first recovery export used the explicit 1280x800 staged viewport.
-  // Current exports report the actual logical viewport to survive stretch/DPI.
-  let viewport = state.viewport || [1280,800];
-  // Browser wheel units are not Godot scroll pixels. Large fixed wheel steps
-  // can jump a whole page and oscillate across a short target indefinitely.
-  // Start with bounded input, then learn the observed displacement per wheel
-  // unit. This still uses the ordinary wheel path and read-only control bounds.
-  let wheelScaleX=2,wheelScaleY=2;
-  for(let attempt=0;attempt<16;attempt++){
-    const bounds=control.clip_rect||[0,0,...viewport],cx=control.rect[0]+control.rect[2]/2,cy=control.rect[1]+control.rect[3]/2;
-    if(cx>bounds[0]&&cx<bounds[0]+bounds[2]&&cy>bounds[1]&&cy<bounds[1]+bounds[3])break;
-    const scroll=intersectRects(control.scroll_rect||bounds,bounds);
-    if(scroll[2]<=0||scroll[3]<=0)throw new Error('Control has no visible scroll surface: '+control.text);
-    await observedPage.mouse.move(canvas.x+(scroll[0]+scroll[2]*.85)*canvas.width/viewport[0],
-      canvas.y+(scroll[1]+scroll[3]/2)*canvas.height/viewport[1]);
-    const delta=(center,start,size,scale)=>center>start&&center<start+size?0:
-      Math.sign(center-(start+size/2))*Math.min(80,Math.max(8,size*.3),
-        Math.max(8,Math.abs(center-(start+size/2))/scale));
-    const dx=delta(cx,bounds[0],bounds[2],wheelScaleX),dy=delta(cy,bounds[1],bounds[3],wheelScaleY);
-    const beforeRect=[...control.rect];
-    await observedPage.mouse.wheel(dx,dy);
-    const inputFrame=await observedPage.evaluate(()=>window.cybersand.process_frames);
-    await observedPage.waitForFunction(frame=>window.cybersand.process_frames>frame,inputFrame,
-      {timeout:Math.min(deadline(),15000)});
-    state=await observedPage.evaluate(()=>window.cybersand);viewport=state.viewport||[1280,800];
-    control=state.controls?.find(item=>pattern.test(item.text)&&!item.disabled);
-    if(!control)throw new Error('Control disappeared while scrolling: '+pattern);
-    const movedX=beforeRect[0]-control.rect[0],movedY=beforeRect[1]-control.rect[1];
-    if(dx&&movedX/dx>.05)wheelScaleX=Math.min(100,movedX/dx);
-    if(dy&&movedY/dy>.05)wheelScaleY=Math.min(100,movedY/dy);
-    report.control_scroll_actions||=[];
-    report.control_scroll_actions.push({text:control.text,delta:[dx,dy],before_rect:beforeRect,
-      after_rect:control.rect,clip_rect:control.clip_rect});
-  }
-  const [x,y,w,h]=intersectRects(control.rect,control.clip_rect||[0,0,...viewport]);
-  if(w<=0||h<=0) throw new Error('Control is clipped outside its actual visible viewport: '+control.text);
-  await observedPage.mouse.click(canvas.x+(x+w/2)*canvas.width/viewport[0],canvas.y+(y+h/2)*canvas.height/viewport[1]);
-  return control;
-};
+const clickControl = async (pattern,observedPage=page) => (await clickControl.prepare(pattern,observedPage))();
+clickControl.prepare = (pattern,observedPage=page) => prepareControlClick({pattern,page:observedPage,deadline,report});
 const selectLauncherPresentation = async (label,selectedPage=page) => selectPresentation({
   page:selectedPage,requested:presentation,deadline,report,save,label,
   clickControl:pattern=>clickControl(pattern,selectedPage),
@@ -624,9 +579,9 @@ try {
     report.world_paint_pixels=compareWorldPixels('02-workbench-paused','03-painted',
       intersectRects(clickBefore.world_view_rect,painted.world_view_rect),canvas,painted.viewport);
     check('native-paint-visible-in-world-pixels',report.world_paint_pixels.changed_pixels>=64,report.world_paint_pixels);
-    const downloadPending=page.waitForEvent('download',{timeout:Math.min(deadline(),30000)});
-    await clickControl(/^Download start/);
-    const download=await downloadPending;
+    const downloadClick=await clickControl.prepare(/^Download start/);
+    const download=await downloadWithClick({page,report,options:{timeout:Math.min(deadline(),30000)},
+      click:downloadClick,label:'authored-start.cybersand'});
     const authoredPath=output+'/authored-start.cybersand';
     await download.saveAs(authoredPath);
     const authoredBytes=readFileSync(authoredPath);
@@ -663,9 +618,10 @@ try {
     const malformedPath=output+'/malformed-authored-start.cybersand';
     const malformedBytes=Buffer.from(JSON.stringify(malformed));
     writeFileSync(malformedPath,malformedBytes);
-    const malformedChooserPending=page.waitForEvent('filechooser',{timeout:Math.min(deadline(),30000)});
-    await clickControl(/^Import start/);
-    await (await malformedChooserPending).setFiles(malformedPath);
+    const malformedClick=await clickControl.prepare(/^Import start/);
+    const malformedChooser=await fileChooserWithClick({page,report,options:{timeout:Math.min(deadline(),30000)},
+      click:malformedClick,label:'malformed-authored-start.cybersand'});
+    await malformedChooser.setFiles(malformedPath);
     await page.waitForFunction(frame=>window.cybersand.process_frames>frame&&
       /Import refused:/.test(window.cybersand.workbench?.message||''),beforeImport.process_frames,
       {timeout:Math.min(deadline(),30000)});
@@ -676,10 +632,11 @@ try {
       refusedImport.native.paused===true&&!refusedImport.native.failed&&refusedImport.workbench.ready,
       {before:beforeImport.native,after:refusedImport.native,extent:refusedImport.extent,refusal:refusedImport.workbench.message});
     await capture('04b-malformed-import-refused');
-    const retainedDownloadPending=page.waitForEvent('download',{timeout:Math.min(deadline(),30000)});
-    await clickControl(/^Download start/);
+    const retainedClick=await clickControl.prepare(/^Download start/);
+    const retainedDownload=await downloadWithClick({page,report,options:{timeout:Math.min(deadline(),30000)},
+      click:retainedClick,label:'authored-start-after-refusal.cybersand'});
     const retainedPath=output+'/authored-start-after-refusal.cybersand';
-    await (await retainedDownloadPending).saveAs(retainedPath);
+    await retainedDownload.saveAs(retainedPath);
     const retainedBytes=readFileSync(retainedPath);
     report.malformed_authored_import={file:'malformed-authored-start.cybersand',bytes:malformedBytes.length,
       sha256:createHash('sha256').update(malformedBytes).digest('hex'),refusal:refusedImport.workbench.message,
@@ -687,9 +644,10 @@ try {
       scope:'Real browser chooser and original-format validator; published native generation/tick/revisions/extent retained plus byte-identical authored re-download. No full evolved-World hash claim.'};
     check('ordinary-malformed-import-retains-original-authored-bytes',retainedBytes.equals(authoredBytes),report.malformed_authored_import);
     phase='ordinary-valid-authored-import';
-    const choosePending=page.waitForEvent('filechooser',{timeout:Math.min(deadline(),30000)});
-    await clickControl(/^Import start/);
-    const chooser=await choosePending;await chooser.setFiles(authoredPath);
+    const importClick=await clickControl.prepare(/^Import start/);
+    const chooser=await fileChooserWithClick({page,report,options:{timeout:Math.min(deadline(),30000)},
+      click:importClick,label:'authored-start.cybersand'});
+    await chooser.setFiles(authoredPath);
     await page.waitForFunction(generation=>window.cybersand?.workbench?.ready&&window.cybersand.native.generation>generation,
       beforeImport.native.generation,{timeout:Math.min(deadline(),90000)});
     const imported=await snapshot('after-authored-import');

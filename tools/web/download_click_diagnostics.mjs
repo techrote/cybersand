@@ -1,15 +1,15 @@
 // Harness-only custody. Start the original bounded event wait before the same
 // real UI click, and observe both promises immediately: either may fail while
 // the other is still pending. No retry, replacement input or added time budget.
-export async function downloadWithClick({page, report, options, click, label,
+async function eventWithClick({page, report, options, click, label, eventName,
   now = () => performance.now()}) {
   const begun = now();
-  const evidence = report.download_click_diagnostics ||= {
-    schema: 'cybersand-download-click-diagnostics-v1',
+  const evidence = report[eventName === 'download' ? 'download_click_diagnostics' : 'filechooser_click_diagnostics'] ||= {
+    schema: 'cybersand-' + eventName + '-click-diagnostics-v1',
     clock: 'Node performance.now; elapsed fields are relative to each attempt',
     attempts: [],
   };
-  // These are the finite scenario download calls, not a browser event stream.
+  // These are finite scenario file calls, not a browser event stream.
   const attempt = {label, started_ms: begun, timeout_ms: options.timeout,
     event_status: 'pending', click_status: 'not-started', outcome: 'pending'};
   evidence.attempts.push(attempt);
@@ -27,7 +27,7 @@ export async function downloadWithClick({page, report, options, click, label,
   try {
     let pending;
     try {
-      pending = page.waitForEvent('download', options);
+      pending = page.waitForEvent(eventName, options);
     } catch (error) {
       attempt.event_status = 'failed';
       attempt.event_finished_ms = elapsed();
@@ -51,3 +51,6 @@ export async function downloadWithClick({page, report, options, click, label,
     throw error;
   }
 }
+
+export const downloadWithClick = options => eventWithClick({...options,eventName:'download'});
+export const fileChooserWithClick = options => eventWithClick({...options,eventName:'filechooser'});

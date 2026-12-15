@@ -50,7 +50,7 @@ jobs:
           node --check tools/web/browser_smoke.mjs
           node --check tools/web/interactive_workload_scenarios.mjs
           python3 -m py_compile tools/web/hosting/stage_web_cumulative.py
-          node --test tools/web/test_browser_shell.mjs tools/web/test_material_catalogue_identity.mjs tools/web/test_contender_launch_diagnostics.mjs
+          node --unhandled-rejections=strict --test tools/web/test_browser_shell.mjs tools/web/test_material_catalogue_identity.mjs tools/web/test_contender_launch_diagnostics.mjs tools/web/test_download_click_diagnostics.mjs tools/web/test_control_click.mjs
 
   build:
     if: >-

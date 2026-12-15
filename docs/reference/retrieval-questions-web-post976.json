@@ -104,6 +104,23 @@
         "../tools/web/browser_smoke.mjs",
         "../tools/web/test_download_click_diagnostics.mjs"
       ]
+    },
+    {
+      "id": "WEBPOST007",
+      "query": "Why does Web recovery prepare a canvas file control before its download or chooser event timer, and can a supervisor timeout qualify partial checks?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Bounded ordinary discovery and scrolling finish before the single real click and the original event timeout; preparation stays inside the unchanged route deadline.",
+        "The event bound is recomputed from remaining route time; no retry, byte/identity shortcut or omitted capture turns prior failures into passes.",
+        "Supervisor termination writes a terminal failed report while retaining the raw partial report, checks and source identity; Firefox Threaded OOM and full browser qualification remain HOLD."
+      ],
+      "sources": [
+        "../tools/web/control_click.mjs",
+        "../tools/web/download_click_diagnostics.mjs",
+        "../tools/web_browser_smoke.py"
+      ]
     }
   ]
 }

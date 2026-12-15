@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {sourceBoundPickerReceipt,materialPickerNavigation} from './material_catalogue_identity.mjs';
-import {downloadWithClick} from './download_click_diagnostics.mjs';
+import {downloadWithClick,fileChooserWithClick} from './download_click_diagnostics.mjs';
 
 // Capture the scenario module when loaded, before an independent lane can
 // edit the working tree while a long browser run is already in flight.
@@ -34,16 +34,24 @@ function timedFeaturePhases(report,key,deadline,setPhase) {
 // requested control and one observed frame after its click, without adding a
 // hidden application command or a fixed timing assumption.
 function acknowledgedControlClick(page,deadline,click) {
-  return async pattern=>{
-    await page.waitForFunction(({source,flags})=>window.cybersand.controls?.some(
-      item=>!item.disabled&&new RegExp(source,flags).test(item.text)),
-      {source:pattern.source,flags:pattern.flags},{timeout:Math.min(deadline(),30000)});
-    const control=await click(pattern);
+  const acknowledge=async action=>{
+    const control=await action();
     const frame=await page.evaluate(()=>window.cybersand.process_frames);
     await page.waitForFunction(before=>window.cybersand.process_frames>before,frame,
       {timeout:Math.min(deadline(),30000)});
     return control;
   };
+  const acknowledged=async pattern=>{
+    await page.waitForFunction(({source,flags})=>window.cybersand.controls?.some(
+      item=>!item.disabled&&new RegExp(source,flags).test(item.text)),
+      {source:pattern.source,flags:pattern.flags},{timeout:Math.min(deadline(),30000)});
+    return acknowledge(()=>click(pattern));
+  };
+  acknowledged.prepare=async pattern=>{
+    const prepared=await click.prepare(pattern);
+    return ()=>acknowledge(prepared);
+  };
+  return acknowledged;
 }
 
 async function observedOption(page,deadline,predicate) {
@@ -160,8 +168,9 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
 
   async function downloadFrom(pattern,filename) {
     if(!output)throw new Error('Evidence output directory is required for portable downloads');
+    const click=await clickControl.prepare(pattern);
     const download=await downloadWithClick({page,report,options:limit(30000),
-      click:()=>clickControl(pattern),label:filename}),path=join(output,filename);
+      click,label:filename}),path=join(output,filename);
     await download.saveAs(path);
     const bytes=readFileSync(path);
     const artifact={file:filename,suggested_filename:download.suggestedFilename(),
@@ -173,9 +182,8 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   }
 
   async function importFrom(pattern,path) {
-    const pending=page.waitForEvent('filechooser',limit(30000));
-    await clickControl(pattern);
-    const chooser=await pending;
+    const click=await clickControl.prepare(pattern);
+    const chooser=await fileChooserWithClick({page,report,options:limit(30000),click,label:path});
     await chooser.setFiles(path);
   }
 
