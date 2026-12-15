@@ -295,8 +295,9 @@ try {
     },true);
   });
   if(process.env.CYBERSAND_WEB_STRATA_GL_CPU_TIMING==='1'){
-    if(scenario!=='cellular-strata'||report.build_info.profile!=='compat')throw new Error('WebGL CPU timing is a separate compatibility STRATA diagnostic only');
+    if(!['cellular-strata','cellular-materials'].includes(scenario)||report.build_info.profile!=='compat')throw new Error('WebGL CPU timing requires an isolated Compatibility STRATA or Materials diagnostic');
     report.webgl_cpu_timing_scope='Instrumented main-thread WebGL2 synchronous API wall times; no GPU fences or additional GL queries. Instrumentation overhead is not an ordinary qualification or hardware benchmark.';
+    report.qualification_scope+='; WebGL CPU timing diagnostic';
     await installStrataWebGlCpuTiming(context);
   }
   url.searchParams.set('web_test','1');

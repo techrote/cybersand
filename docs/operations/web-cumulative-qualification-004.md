@@ -406,6 +406,19 @@ Other cases, multiple cases and ambiguous separate early selection refuse this
 comparison. Fixed ordering and host/cache effects remain limitations. This is
 apparatus-only diagnosis; the original full campaigns remain adverse evidence.
 
+
+The optional `compatibility_gl_cpu_timing` retained-workflow route reuses the
+existing [bounded WebGL CPU diagnostic](web-shader-specialization-strata-003.md)
+for exactly one original Compatibility Materials or STRATA case. Other profiles
+and cases refuse this arm. It times existing WebGL calls without adding GPU
+queries or changing application/shader bytes, effects, resolution, case budgets
+or capture predicates. It is separate from ordinary performance/qualification.
+The unchanged Materials witnesses show paused native/process callbacks around
+1–2 ms and bounded observer inspection around 6–22 ms, while Chromium RAF medians
+grow to 2.2–4.1 seconds under hosted SwiftShader. Those sections have different
+ages and exclude rendering; they cannot be summed into a causal frame account.
+The new routing investigates that gap rather than extending the 900-second case.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

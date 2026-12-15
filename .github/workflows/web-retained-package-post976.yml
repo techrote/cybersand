@@ -19,6 +19,10 @@ on:
         description: Comma-separated ordinary UI cases; each runs independently
         required: true
         default: 'workbench,catalogue,browser-shell'
+      compatibility_gl_cpu_timing:
+        type: boolean
+        description: Isolated Compatibility Materials or STRATA WebGL CPU timing diagnostic
+        default: false
       compare_file_chooser_subscription:
         type: boolean
         description: Run original Materials control then early subscription on the same host
@@ -61,7 +65,7 @@ jobs:
       max-parallel: 4
       fail-fast: false
       matrix:
-        profile: [compat, threaded]
+        profile: ${{ fromJSON(inputs.compatibility_gl_cpu_timing && '["compat"]' || '["compat","threaded"]') }}
         browser: [chromium]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
@@ -73,6 +77,7 @@ jobs:
       CYBERSAND_WEB_FILE_TRANSPORT_OBSERVATION: ${{ inputs.file_transport_observation && '1' || '0' }}
       CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION: ${{ inputs.early_file_chooser_subscription && '1' || '0' }}
       COMPARE_FILE_CHOOSER_SUBSCRIPTION: ${{ inputs.compare_file_chooser_subscription && '1' || '0' }}
+      CYBERSAND_WEB_STRATA_GL_CPU_TIMING: ${{ inputs.compatibility_gl_cpu_timing && '1' || '0' }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
       CASE_NAMES: ${{ inputs.cases || 'workbench,catalogue,browser-shell' }}
     steps:
@@ -159,6 +164,8 @@ jobs:
           cases = os.environ['CASE_NAMES'].split(',')
           if not cases or len(cases) > 4 or len(set(cases)) != len(cases) or any(case not in allowed for case in cases):
               raise ValueError('Select at most four distinct named ordinary browser cases')
+          if os.environ['CYBERSAND_WEB_STRATA_GL_CPU_TIMING'] == '1' and cases not in (['cellular-materials'], ['cellular-strata']):
+              raise ValueError('WebGL CPU diagnostic requires exactly the original Compatibility Materials or STRATA case')
           variants = chooser_variants(cases, os.environ['CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION'],
                                       os.environ['COMPARE_FILE_CHOOSER_SUBSCRIPTION'] == '1')
           results = []
@@ -198,7 +205,7 @@ jobs:
       max-parallel: 4
       fail-fast: false
       matrix:
-        profile: [compat, threaded]
+        profile: ${{ fromJSON(inputs.compatibility_gl_cpu_timing && '["compat"]' || '["compat","threaded"]') }}
         browser: [firefox]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
@@ -210,6 +217,7 @@ jobs:
       CYBERSAND_WEB_FILE_TRANSPORT_OBSERVATION: ${{ inputs.file_transport_observation && '1' || '0' }}
       CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION: ${{ inputs.early_file_chooser_subscription && '1' || '0' }}
       COMPARE_FILE_CHOOSER_SUBSCRIPTION: ${{ inputs.compare_file_chooser_subscription && '1' || '0' }}
+      CYBERSAND_WEB_STRATA_GL_CPU_TIMING: ${{ inputs.compatibility_gl_cpu_timing && '1' || '0' }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
       CASE_NAMES: ${{ inputs.cases || 'workbench,catalogue,browser-shell' }}
     steps:
@@ -296,6 +304,8 @@ jobs:
           cases = os.environ['CASE_NAMES'].split(',')
           if not cases or len(cases) > 4 or len(set(cases)) != len(cases) or any(case not in allowed for case in cases):
               raise ValueError('Select at most four distinct named ordinary browser cases')
+          if os.environ['CYBERSAND_WEB_STRATA_GL_CPU_TIMING'] == '1' and cases not in (['cellular-materials'], ['cellular-strata']):
+              raise ValueError('WebGL CPU diagnostic requires exactly the original Compatibility Materials or STRATA case')
           variants = chooser_variants(cases, os.environ['CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION'],
                                       os.environ['COMPARE_FILE_CHOOSER_SUBSCRIPTION'] == '1')
           results = []
