@@ -64,7 +64,10 @@ func advance(action: Dictionary,angle: float,mount: Vector2,wetness: float,delta
 		var allowed: float=2.0*shaft_power_limit/(speed+root) if speed>=0.0 else (root-speed)/(2.0*finite_power)
 		amount=signf(amount)*minf(absf(amount),allowed)
 	var force:=Vector2(amount,0).rotated(angle)
-	var propulsion_torque: float=mount.rotated(angle).cross(force)
+	# Optional bow-rise gain on the thrust line's moment about the COM. Absent
+	# is the exact mounted moment; >1 behaves like a lower propeller line, so
+	# hard acceleration lifts the bow for the player to manage with pitch input.
+	var propulsion_torque: float=mount.rotated(angle).cross(force)*float(tuning.get("thrust_pitch",1.0))
 	var steering_torque: float=clampf(move.x,-1.0,1.0)*float(tuning.steering_torque)*effort
 	var brace_torque: float=0.0
 	if bool(buttons.brace):
