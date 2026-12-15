@@ -10,6 +10,35 @@ related-documents: [../pixelflyers-post976-owner-guide.md, atmosphere.md, delive
 
 # PixelFlyers post-976 atmospheric and aircraft recovery
 
+## Integrated Linux compatibility on 15 December 2026
+
+STRATA run 49657576997 on c496af2d94 failed its Linux runtime floor.
+The candidate extension (SHA-256
+`0772df296134ea09dedb295925a1e6f07fdbe7fa1da8a710a565c923392886b0`)
+imported `std::string::_M_replace_cold` at GLIBCXX_3.4.31. The required
+maximum remains 3.4.30. Candidate 0aeabfeeaf11fbff473bcc614339c03e572c22c4
+copies region identifiers one byte at a time up to the first excess byte.
+The native owner still refuses IDs over 64 bytes. The Godot structure
+regression exercises 64 and 65 bytes with multibyte characters.
+Run `bash tools/check_linux_runtime_floor.sh` on the installed Linux pair
+and `godot --headless --path godot --script res://tests/pixelflyers/test_aircraft_structure.gd`
+on an imported project with the selected runtime. Check the publication
+receipts for the actual selected source and platform results.
+
+The integrated launcher test scrolls the expedition and legacy controls
+into view at 1280 by 720 before pointer input. Earlier checks failed on a
+missing atmosphere cache entry (49647987701) and menu navigation (49649087339).
+Both platforms passed 49652478549 on 6722d09c5d. That result predates the
+Linux compatibility change.
+
+In the 6adb4984 Windows evaluator, use Flight & Wind Lab, Experiments,
+Water landing, Prepare preset, Start recording, then Run reproducible inputs.
+Stop recording before Export JSON log. Completing the preset alone does
+not start a recording despite the completion message. A TITAN RTX repeat
+recorded 76 observations over ticks 10 through 760. The 600-step preset
+left the Pelican pitched in a narrow basin. Open-water stability remains
+unverified.
+
 ## Integrated Pelican check on 15 December 2026
 
 The earlier #1013 measurements below describe the original donor. On the

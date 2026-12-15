@@ -40,6 +40,13 @@ func fixture() -> RefCounted:
 
 
 func test_value_lifecycle() -> void:
+	# IDs are bounded in UTF-8 bytes. Never truncate an invalid ID to a valid one.
+	var limit := "\u00e9".repeat(32)
+	for label: String in [limit, limit + "x"]:
+		var owner = Structure.new()
+		var configured: Dictionary = owner.configure(Vector2i(2, 2), PackedByteArray([7, 7, 7, 7]),
+			[{"id": label, "kind": "structure", "rect": Rect2i(0, 0, 2, 2)}], 0.00001)
+		expect(bool(configured.accepted) == (label == limit), "64-byte region ID accepted, 65 refused")
 	var structure: RefCounted = fixture()
 	var before: Dictionary = structure.snapshot()
 	var copied_mechanical: Dictionary = structure.mechanical_state()
