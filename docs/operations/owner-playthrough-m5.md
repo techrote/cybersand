@@ -98,8 +98,10 @@ The workshop's **Jam response** setting offers three modes:
   frictional impulse, then replans under unchanged rules.
 - **Bounce** adds restitution 0.35.
 
-With either mode on, the route completes all 360 continuation intervals at all five segment
-counts, deterministically and with settled energy. Recut, Footing and Acid are unchanged.
+After admission review, arrest requires proven support and never leaves an induced rigid
+overlap. With either mode on, the route completes all 360 continuation intervals at 2, 8 and 16
+segments. At 4 segments it keeps an explicit `contact_quantization_adds_energy` refusal at
+tick89, and at 1 segment a reservation refusal at tick83.
 
 **Recut Workshop.** Choose Cut selected, then Release compact. Resume and pause
 while the released beam is falling, contacting the floor, or fully resting.

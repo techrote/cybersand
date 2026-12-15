@@ -455,6 +455,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         auto& resource=s.micro_resources[s.reservation.micro_slot];
         resource.resource=s.micro_resource;resource.transaction=tx;
         resource.destination_generation=s.reservation.generation;resource.installation=physical;
+        object_shard_m5_seed_compact_frontier(s.reservation.micro_slot);
         s.micro_resource=RID();s.micro_installation=physical;s.physical_frozen=frozen;s.phase=Phase::Complete;++revision_;
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
         d["material_domain"]="inert_redbrick_structural_only";
@@ -592,6 +593,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         resource.resource=s.micro_resource;resource.transaction=s.reservation.transaction;
         resource.destination_generation=s.reservation.generation;
         resource.installation=physical;resource.retirement={};
+        object_shard_m5_seed_compact_frontier(s.reservation.micro_slot);
         s.micro_resource=RID();s.micro_installation=physical;s.phase=Phase::Complete;++revision_;
     }else if(operation=="frozen"||operation=="geometry"){
         const bool frozen=operation=="frozen";
@@ -817,8 +819,6 @@ Dictionary CyberNativeCellWorld::object_shard_m5_accept_motion(const Array& pose
         p.component_digest=micro.capture.component_digest;p.geometry_revision=os::kMicrofragmentGeometryRevision;
         p.completed_tick=world_->completed_tick_index();p.physics_step=mechanical_.physics_step;
         p.pose_serial=++s.micro_pose_serial;physical["slot"]=int(slot);physical_rows.push_back(physical);
-        s.micro_resources[slot].previous_transform=s.micro_resources[slot].completed_transform;
-        s.micro_resources[slot].previous_pose_serial=s.micro_resources[slot].completed_pose_serial;
         s.micro_resources[slot].completed_transform=PhysicsServer2D::get_singleton()->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
         s.micro_resources[slot].completed_pose_serial=p.pose_serial;
     }
@@ -888,4 +888,26 @@ bool CyberNativeCellWorld::object_shard_m5_contact_readback(const Array& rows,
         output[count++]=expected;
     }
     return true;
+}
+
+// M5-TOWER-CONTINUATION-006. Seeds (or clears) one compact slot's exact rewind
+// frontier from its actual resource and native observation. Called on every
+// installation (original, microfragment, split child), on slot release, and
+// before each prepared segment while contact arrest is enabled, so reuse,
+// recut and installation can never leave a previous occupant's frontier.
+void CyberNativeCellWorld::object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only) {
+    if(!object_shard_m5_ || slot>=object_shard_m5_->micro_resources.size()) return;
+    auto& resource=object_shard_m5_->micro_resources[slot];
+    std::uint64_t serial=0;Transform2D transform;
+    auto* server=PhysicsServer2D::get_singleton();
+    if(resource.resource.is_valid() && server && shard_owner()) {
+        const auto slots=shard_lab_->coordinator_->registry().microfragments();
+        if(slot<slots.size() && slots[slot].active &&
+            slots[slot].observation.resource.resource_id==resource.resource.get_id()) {
+            serial=slots[slot].observation.pose_serial;
+            transform=server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
+        }
+    }
+    resource.previous_transform=transform;resource.previous_pose_serial=serial;
+    if(!previous_only) {resource.completed_transform=transform;resource.completed_pose_serial=serial;}
 }

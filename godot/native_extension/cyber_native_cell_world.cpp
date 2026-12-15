@@ -861,6 +861,7 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     status["contact_touch_admissions_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_touch_admissions);
     status["contact_embed_admissions_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_embed_admissions);
     status["contact_persistent_arrests_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_persistent_arrests);
+    status["contact_cascade_arrests_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_cascade_arrests);
     status["first_mutable_body_id"] = cybersand::object_shard::Coordinator::kFirstMutableBodyId;
     status["physical_fragmentation"] = true;
     status["settled_reabsorption"] = true;
@@ -1012,7 +1013,10 @@ Dictionary CyberNativeCellWorld::object_shard_accept_motion(const Array& poses) 
 Dictionary CyberNativeCellWorld::object_shard_set_contact_arrest(bool enabled, double restitution) {
     Dictionary result;result["accepted"]=false;
     if (!shard_owner()) {result["reason"]="shard_owner_required";return result;}
-    if (mechanical_.internal_operation || mechanical_.phase==MechanicalPhase::Constraint) {
+    // Only at a segment boundary: a prepared, dispatched or constrained
+    // segment has no pre-step rewind frontier for a newly enabled arrest.
+    if (mechanical_.internal_operation || mechanical_.phase==MechanicalPhase::Prepared ||
+        mechanical_.phase==MechanicalPhase::Constraint) {
         result["reason"]="between_segments_required";return result;
     }
     const auto applied=shard_lab_->coordinator_->set_contact_arrest(enabled,restitution);
