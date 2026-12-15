@@ -114,8 +114,13 @@ Source: [CyberSimulationWorker `_worker_loop`](../../godot/scripts/simulation_wo
    On failure publish stopped status with the previous valid payload; see below.
 5. Advance the wall-clock deadline by `TICK_INTERVAL_USEC = 16667`. When lateness
    exceeds `MAX_BACKLOG_TICKS = 3` intervals, increment the overrun counter and
-   reset the deadline to now. This discards wall-clock backlog, not World tick
-   indices through an explicit skip operation.
+   ordinarily reset the deadline to now. A running Workbench canvas at
+   16,667 µs with no body sample serial or rigid states retains at most three
+   intervals of debt for lateness up to 200 ms after a successful native tick.
+   Pause, reset, failure, other rates and longer stalls retain no overrun debt.
+   Each subsequent turn samples input normally. No World tick is skipped or
+   granted by this rule. An overrun counts a threshold crossing even if debt
+   was retained. See the [paired Windows measurements](../operations/megaflora/performance-001/mature-response-reliability.md).
 
 The main thread renders the newest immutable snapshot while this work runs.
 Separately, its physics callback applies the newest unapplied cellular response,

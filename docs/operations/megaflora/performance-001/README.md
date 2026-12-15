@@ -21,6 +21,14 @@ entry point for source-specific results, plots, original raw evidence, retained
 failures, morphological comparisons and practical operating limits. Its
 underlying independent reports keep each execution identity separate.
 
+The [mature-world damage-response reliability analysis](mature-response-reliability.md)
+(MEGAFLORA-MATURE-RESPONSE-001, 2026-12-14) explains why the graphical
+`test_megaflora_performance_app` case intermittently exceeds its 1,200-second
+Windows watchdog. The cause is a cumulative overrun on GPU-less hosted Windows
+WARP, with the Workbench worker below 60 Hz, slow startup and frame-paced
+literal Steps; it is not blocked progress. It changes no product code, gate or
+horizon.
+
 ## Source and evidence custody
 
 The inherited hosted runtime is `e098bbf679189432328120f0b064029af3fe7bc0`.
