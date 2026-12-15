@@ -56,7 +56,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -760,6 +760,9 @@ try {
     instrumentation:window.__cybersandBrowser}));
 } catch(error){
   report.status='failed';report.failure=error.stack||String(error);
+  // A renderer/evaluation stall must not leave the last on-disk report running.
+  // Preserve the original error and click/event phases before fallible capture.
+  save();
   if(page){try{if(scenario==='material-corpus')report.material_corpus_progress=await page.evaluate(()=>window.cybersandMaterialCorpusProgress??null);await snapshot('failure');await capture('failure');}catch(captureError){report.failure_capture=String(captureError);}}
 } finally {
   report.elapsed_ms=performance.now()-started;save();

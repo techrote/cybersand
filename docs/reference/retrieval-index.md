@@ -20,6 +20,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | Does faster native-probe batching prove higher gameplay FPS or fix Firefox contention? | [Retained failures and measurement scope](../operations/web-desktop-post976-001.md#donor-disposition-and-retained-negative-evidence) |
 | Which post976 improvements have reached this Web source? | [Admitted-main coordination](../operations/web-desktop-post976-001.md#post976-coordination) |
 | Does the refinement/Web join qualify seven-area expedition or reuse earlier browser passes? | [Local source reconciliation and retained HOLD](../operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026) |
+| Does the Web download timeout custody correction qualify failed Materials or STRATA? | [Download failure custody and unchanged gates](../operations/web-cumulative-qualification-004.md#download-failure-custody-correction--15-december-2026) |
 
 The [Web post976 retrieval questions](retrieval-questions-web-post976.json) are
 an additive development population. Original frozen questions remain unchanged.

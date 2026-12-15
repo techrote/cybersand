@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {prepareCellular} from './cellular_feature_scenarios.mjs';
 import {sourceBoundPickerReceipt,materialPickerNavigation} from './material_catalogue_identity.mjs';
+import {downloadWithClick} from './download_click_diagnostics.mjs';
 const sha256=value=>createHash('sha256').update(value).digest('hex');
 const exact=value=>new RegExp('^'+value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$');
 const geometryBytes=readFileSync(new URL('./fixtures/strata-window-geometry-review.json',import.meta.url));
@@ -74,8 +75,8 @@ export async function runCellularStrataScenario(context){
     await wait(()=>window.cybersand.controls.some(row=>row.options?.includes('Rear architecture')),null,30000);
   }
   async function download(name){
-    const pending=page.waitForEvent('download',limit(30000));
-    await clickControl(/^Download start/);const event=await pending,path=join(output,name);await event.saveAs(path);
+    const event=await downloadWithClick({page,report,options:limit(30000),
+      click:()=>clickControl(/^Download start/),label:name}),path=join(output,name);await event.saveAs(path);
     const bytes=readFileSync(path),record={file:name,bytes:bytes.length,sha256:sha256(bytes),suggested_filename:event.suggestedFilename()};
     report.modern_downloads||=[];report.modern_downloads.push(record);
     check(name+'-original-strata-envelope',bytes.length>52&&bytes.length<=52+8*1024*1024+2048*2048*2&&

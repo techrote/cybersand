@@ -4,6 +4,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
 import {sourceBoundPickerReceipt,materialPickerNavigation} from './material_catalogue_identity.mjs';
+import {downloadWithClick} from './download_click_diagnostics.mjs';
 
 // Capture the scenario module when loaded, before an independent lane can
 // edit the working tree while a long browser run is already in flight.
@@ -159,9 +160,8 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
 
   async function downloadFrom(pattern,filename) {
     if(!output)throw new Error('Evidence output directory is required for portable downloads');
-    const pending=page.waitForEvent('download',limit(30000));
-    await clickControl(pattern);
-    const download=await pending,path=join(output,filename);
+    const download=await downloadWithClick({page,report,options:limit(30000),
+      click:()=>clickControl(pattern),label:filename}),path=join(output,filename);
     await download.saveAs(path);
     const bytes=readFileSync(path);
     const artifact={file:filename,suggested_filename:download.suggestedFilename(),

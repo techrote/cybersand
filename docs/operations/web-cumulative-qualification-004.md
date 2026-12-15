@@ -142,6 +142,89 @@ Fresh committed-source native/Web builds where applicable, full Ready execution,
 both browser matrices, admitted creative scoped checks and actual owner/hosting
 decisions remain separate. Existing failures are not waived by these local checks.
 
+## Download failure custody correction — 15 December 2026
+
+Current local harness-only delta is based on recoverable `codex/admit-web`
+checkpoint `4fd4bdab30e05c8d6b640226f5560fb7759e41a9`, tree
+`0c812324726d698a38764d5b2566d490a7747ca6`; no runtime, native source,
+workflow, package, dependency, presentation or user control changes. The
+uncommitted paths are the two scenario modules, new download diagnostic helper
+and its Node test, `browser_smoke.mjs` source/failure custody, this guide and its
+additive retrieval question/index route. The earlier retrieval questions remain
+unchanged.
+This is not a new browser result or an application publication.
+
+Exact-source [run 49429646199](https://github.com/techrote/cybersand/actions/runs/49429646199)
+completed failure on 2026-12-15 at 02:04:29 UTC, with 11 successful and 10 failed
+jobs. Both builds/seals/static staging and contracts pass. Original candidate
+cases pass 27/44: Firefox Compatibility 10/11, Firefox Threaded 8/11,
+Chromium Compatibility 4/11 and Chromium Threaded 5/11. Both browsers' paired
+predecessor/candidate workloads pass all 37 checks per execution; Firefox
+Compatibility's separate IDBFS scratch passes 14 checks. These partial results
+retain HOLD; no owner-GPU performance, complete profile qualification or hosting
+acceptance follows. All 18 browser evidence archives were independently checked
+against their GitHub outer SHA256 digests; 49 original report files and raw
+case/process logs remain under the external assessment's
+`Consolidation-001/1028-web-diagnosis` directory, with `receipt-index.json` and
+`final-findings.md`. Earlier failures above remain unchanged.
+
+Both Chromium Materials cases complete 15 checks, including active source-bound
+native density on the same World/generation, before their original 30-second
+named-profile download event wait expires. Threaded STRATA reaches its restored
+four-plane state and 25 checks at 891.691 seconds, then its re-download event
+expires with only 8.246 seconds left in the original 900-second route. Exact
+canonical restored-byte equality and final capture were not reached there.
+The event promise could reject unhandled while the awaited ordinary UI click
+was still discovering/scrolling/acknowledging its control. Node terminated before
+the outer failure handler, leaving those three original reports `running`;
+their nonzero process/case receipts remain failures, not passes.
+
+Current `tools/web/download_click_diagnostics.mjs::downloadWithClick` attaches
+handlers immediately to both promises, keeping the same bounded event wait
+before the same single real click. It requires both acknowledgements, preserves
+the actual first error object/stack and observes later rejection safely. Finite
+scenario attempts report the original timeout plus event/click elapsed phases,
+completion or pending status and bounded error strings. No browser evaluation,
+retry, replacement input, timer extension or byte-validation shortcut occurs in
+this helper. Both original scenario call sites retain their exact timeout
+options, `saveAs`, envelope/checksum/identity/import assertions and downstream
+canonical byte equality. `browser_smoke.mjs` hashes/copies the helper with its
+other harness sources and writes the original failed status/error before
+fallible snapshot/capture. Later diagnostics cannot convert failure to success;
+an in-flight click can remain pending at failure, with any observed settlement
+recorded separately.
+
+This corrects evidence custody only. Actual click delivery and the reason the
+download was not observed within the original budget remain unproved. Firefox
+Compatibility's distinct 60-second rear-edit timing failure, Threaded transfer
+exhaustion, original two-live-VM refusal failure and all incomplete Chromium
+readiness/capture routes remain open. Preserve every original deadline and
+predicate. Native ownership/lifetime, production interfaces, capacity, ADRs,
+roadmap and user controls are unaffected; this existing canonical guide and its
+retrieval route remain the sole owner of this narrow harness correction.
+
+Local verification uses synthetic deferred event/click promises with
+`node --unhandled-rejections=strict --test tools/web/test_download_click_diagnostics.mjs`.
+Six controls require unchanged event options/start order, both acknowledgements,
+original error identity, safe later rejection in either order, synchronous
+page-close refusal and durable failure before fallible browser diagnostics.
+These are Node harness controls, not real-browser execution; fresh source-bound
+browser qualification and the original product gates remain mandatory.
+
+Validation on Windows with Node 24.20.0 and Python 3.13.16: the six new controls
+and 15 existing shell/material-picker/contender Node controls pass under strict
+unhandled-rejection handling. `unittest discover -s tools/web` with
+`-p test_build_web.py` and `-p test_cumulative_static_staging.py` passes 17 and
+one tests respectively. All three changed existing JavaScript modules pass
+`node --check`; documentation, repository identity and historical M11 checks
+pass, and `git diff --check` is clean. An additional DOM suite cannot load
+because Playwright is absent in this checkout; no browser dependency was
+installed and no browser was launched. The original frozen retrieval population
+remains 20/33 at rank one, 31/33 within five, MRR 0.7333. The six additive Web
+questions score 5/6 at rank one, 6/6 within five, MRR 0.9167; new `WEBPOST006`
+retrieves this section first and its expected custody/failure facts are present.
+These lexical outcomes do not establish application or answer acceptance.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).
