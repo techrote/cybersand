@@ -113,3 +113,25 @@ The FRAGMENT-CONTINUITY-005 questions rank 1, 2 and 1.
   exactly.
 * No GUI run; status-line text is checked through the controller's `bench.message`.
 * No hosted CI dispatch.
+
+
+## Independent Windows follow-up
+
+On 15 December 2026, Windows 11, Godot 4.7 Compatibility, TITAN RTX,
+source d5d0b9ef8a57585e1b27d79670ce74518a87e4d5 with matching LFS
+native b6d87525 and Rapier 8643a317. The headless script
+`res://tests/test_workbench_mechanical_repeat_split.gd` passed 552 checks.
+The original diagnostic at interval 480 changed from 8,0,0 committed cells
+on the #1033 delivery to 8,8,8. No fixture timeout override.
+
+Desktop `--workbench` → Structures / Mechanics → Timber and Acid →
+Load scene with Structures off → enable → Play with one worker and four
+segments → pause at interval 740 → Inspect first body → Split selected.
+Six clicks reduced body 1 from 256 structural cells to 128, 64, 32,
+16, 8 and 4. Click seven refused with guidance to erase single cells.
+The selected body stayed at four cells and geometry revision 41 after
+resuming through interval 1204. This verifies the ordinary selected-body
+path only. Fragmentation Tower and the Recut Workshop remain separate.
+
+The combined candidate registers codex/admit-split for the existing
+manual upstream qualification workflows under their existing restrictions.
