@@ -4,11 +4,16 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+The [15 December Web source reconciliation](../operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026)
+joins the frozen Web candidate to refinement locally. Desktop expedition and
+browser three-area checkpoint support remain distinct; original persistence,
+STRATA and Threaded transfer failures keep product admission and hosting on HOLD.
 
 The [14 December separate creative and refinement producer](../operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
 registers `codex/admit-refinement` for the unchanged corrective workflow while

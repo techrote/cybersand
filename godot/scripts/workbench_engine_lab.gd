@@ -238,12 +238,30 @@ func mount(controller: Control,wb: Control) -> void:
 	_note(controls,"Uncheck both for independent clocks. Stale responses and uninstalled terrain remain refused; asynchronous material contact needs separate qualification.")
 
 	_section(controls,"NATIVE WORKER TOPOLOGY (NEXT WORKBENCH SESSION)")
-	_spin(controls,"workers","Native worker count (0 = automatic)",
-		0,32 if advanced_initial else 16,saved,func(_value: int) -> void: pass)
+	if OS.has_feature("web"):
+		var worker_row := _row(controls)
+		var worker_label := Label.new()
+		worker_label.text = "Native workers (next session)"
+		worker_row.add_child(worker_label)
+		var choice := OptionButton.new()
+		var allowed: Array[int] = preload("res://scripts/web_execution_policy.gd").allowed_worker_requests()
+		for count: int in allowed: choice.add_item("Automatic" if count == 0 else str(count),count)
+		if saved not in allowed:
+			choice.add_item("Unsupported saved request: %d" % saved,saved)
+			choice.set_item_disabled(choice.item_count-1,true)
+		choice.select(choice.get_item_index(saved))
+		choice.tooltip_text = "Worker request for each native World. Allowed counts do not qualify aggregate capacity across overlapping private owners. Unsupported imported requests are refused."
+		worker_row.add_child(choice)
+		_widgets["workers"] = choice
+		if OS.has_feature("threads"):
+			_note(controls,"Overlapping resident, Batch, Architecture and Materials Lab workloads still require browser qualification. Compatibility mode or a request of 1 uses serial native pools; Firefox contention remains under investigation.")
+	else:
+		_spin(controls,"workers","Native worker count (0 = automatic)",
+			0,32 if advanced_initial else 16,saved,func(_value: int) -> void: pass)
 	_button(controls,"Save worker request for next Workbench session",_save_workers)
 
 	_section(controls,"OVERRIDES / QUICK PRESETS")
-	_check(controls,"advanced","Advanced override — unlock up to 1000 Hz and 32 workers",
+	_check(controls,"advanced","Advanced target rates — up to 1000 Hz; browser worker limits remain" if OS.has_feature("web") else "Advanced override — unlock up to 1000 Hz and 32 workers",
 		advanced_initial,_set_advanced_limits)
 	var actions: HBoxContainer = _row(controls)
 	_button(actions,"Restore baseline",reset_baseline)
@@ -304,15 +322,23 @@ func _set_toggle(key: String,value: bool) -> void:
 func _set_advanced_limits(enabled: bool) -> void:
 	for key: String in ["fps","render","pixel","rapier"]:
 		(_widgets[key] as SpinBox).max_value = 1000 if enabled else 240
-	(_widgets["workers"] as SpinBox).max_value = 32 if enabled else 16
+	if not OS.has_feature("web"): (_widgets["workers"] as SpinBox).max_value = 32 if enabled else 16
 
 func _save_workers() -> void:
-	var saved := WorkerPreferences.save_request((_widgets["workers"] as SpinBox).value)
+	var requested: Variant = _requested_workers()
+	if OS.has_feature("web"):
+		var reason: String = preload("res://scripts/web_execution_policy.gd").worker_request_error(int(requested))
+		if not reason.is_empty(): _status.text = reason; return
+	var saved := WorkerPreferences.save_request(requested)
 	if not saved.get("ok",false):
 		_status.text = "Worker setting was not saved. " + str(saved.get("error",""))
 		return
 	_status.text = "Native workers saved. Return to the launcher and open a new Workbench to apply; the current worker is unchanged."
-	preload("res://scripts/export_path_actions.gd").show_for(_status,WORKER_PATH)
+	if OS.has_feature("web"):
+		preload("res://scripts/web_platform.gd").ensure(get_tree()).flush_user_storage()
+		_status.text += " Browser storage synchronization requested."
+	else:
+		preload("res://scripts/export_path_actions.gd").show_for(_status,WORKER_PATH)
 
 func reset_baseline() -> void:
 	# Restore may follow an explicit return to the ordinary range. Keep the
@@ -367,7 +393,7 @@ func configuration() -> Dictionary:
 		"material_publication":host.material_publication_status(),
 		"rapier_waits_for_native_sample":host.engine_lab_wait_native_sample,
 		"native_workers_current_request":int(ProjectSettings.get_setting("cybersand/native_worker_threads",0)),
-		"native_workers_next_launch":int((_widgets["workers"] as SpinBox).value)}
+		"native_workers_next_launch":int(_requested_workers())}
 
 func _session_identity() -> Dictionary:
 	if not is_instance_valid(host) or not is_instance_valid(workbench) \
@@ -618,3 +644,7 @@ func _refresh() -> void:
 			"%.1f ms" % (float(material_age)/1000.0) if material_age>=0 else "unknown",
 			float(timing.get("blend_duration_usec",0))/1000.0,
 			"%.1f ms" % (float(upload_interval)/1000.0) if upload_interval>0 else "unknown"]
+
+func _requested_workers() -> Variant:
+	if OS.has_feature("web"): return (_widgets["workers"] as OptionButton).get_selected_id()
+	return (_widgets["workers"] as SpinBox).value

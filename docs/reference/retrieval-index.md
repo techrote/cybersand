@@ -4,11 +4,25 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md, ../operations/owner-playthrough-m5.md, ../operations/owner-playthrough-refinement-001.md, ../operations/pixelboats-owner-playthrough-refinement-001.md]
 ---
 
 # Retrieval question index
+
+## Current-source Web recovery after post976
+
+| Question | Canonical route |
+| --- | --- |
+| Which source and runtime does the browser evaluator actually use? | [Architecture and source authority](../operations/web-desktop-post976-001.md#architecture-and-source-authority) |
+| How do Compatibility and Threaded Web differ from desktop? | [Supported feature register](../operations/web-desktop-post976-001.md#feature-support-register) |
+| How do I launch the Windows preview and prepare a proper Web host? | [Build and preview](../operations/web-desktop-post976-001.md#build-evaluate-and-prepare-a-host) |
+| Does faster native-probe batching prove higher gameplay FPS or fix Firefox contention? | [Retained failures and measurement scope](../operations/web-desktop-post976-001.md#donor-disposition-and-retained-negative-evidence) |
+| Which post976 improvements have reached this Web source? | [Admitted-main coordination](../operations/web-desktop-post976-001.md#post976-coordination) |
+| Does the refinement/Web join qualify seven-area expedition or reuse earlier browser passes? | [Local source reconciliation and retained HOLD](../operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026) |
+
+The [Web post976 retrieval questions](retrieval-questions-web-post976.json) are
+an additive development population. Original frozen questions remain unchanged.
 
 ## Cumulative feature reconciliation 009
 

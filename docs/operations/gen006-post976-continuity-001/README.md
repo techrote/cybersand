@@ -4,7 +4,7 @@ status: Current
 document-kind: evidence
 scope: Independent predictive residency and seven-area expedition projection, implementation custody and scoped qualification boundaries
 canonical-for: [gen006-post976-continuity-recovery]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 related-documents: [../persistent-expedition-evaluation.md, ../../systems/persistent-area-residency.md, ../../systems/persistent-authored-areas.md]
 ---
 
@@ -447,3 +447,13 @@ Bind each result to the selected source, runtime and run attempt.
 The broad Ready suite alone cannot establish this coverage. A successful
 donor run remains evidence for its original application. This registration
 does not promote a default or imply physical owner acceptance.
+
+## Web and refinement qualification registration — 15 December 2026
+
+The local `codex/admit-web` reconciliation registers that exact branch and
+`codex/admit-wave` as additional manual-only qualification options alongside the
+existing donor and admission branches. Actual
+source/ref/provenance guards and all original populations and limits remain. The
+[Web reconciliation](../web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026)
+records the source join and retained failures; no resulting-source pass or browser
+feature acceptance follows from registration.

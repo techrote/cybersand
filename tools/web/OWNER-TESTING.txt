@@ -1,0 +1,114 @@
+CYBERSAND WEB — POST976 OWNER EVALUATOR
+Profile: @PROFILE@
+Application source: @SOURCE@
+Disposition: Experimental / Draft / HOLD
+
+START
+Extract the entire ZIP into a writable local folder.
+On Windows, double-click "Open CyberSand.cmd". It starts the included localhost
+PowerShell preview and opens the application. Keep that preview window open.
+Python, Node, Godot and a compiler are not required for the Windows launcher.
+On Linux/macOS with Python 3.10 or newer, run: python3 serve_web.py --open
+Do not open index.html as a file:// page.
+
+PROFILES AND HOSTING
+Compatibility uses one native simulation worker and is the starting profile.
+Threaded can use native pthread workers. It needs HTTPS or localhost, WebAssembly,
+SharedArrayBuffer and cross-origin isolation (COOP same-origin; COEP require-corp).
+The supplied previews set the required headers. The application reports missing
+capabilities instead of silently pretending a threaded engine started.
+Compatibility is a separate complete evaluator; it is not a hidden runtime swap.
+
+EXPERIMENTAL STARTUP RESILIENCE
+The startup shell has a 180-second wall-clock deadline from Engine construction,
+checked when the browser can execute JavaScript. Download completion is not
+readiness. A ready launcher requires the engine start promise, native extension
+availability and live application process frames; it is not a save acknowledgement.
+Firefox Threaded conservatively admits only one guarded runtime per origin and
+browser storage partition, before startGame. This is an experimental restriction,
+not proof of the historical OOM root cause or a simultaneous-runtime pass.
+Save and close the working tab before reloading a refused tab. F2 releases
+application profile ownership, not the document-lifetime runtime lease.
+Independent browser profiles/origins and Compatibility are not covered by this
+lease. A failed engine may still hold resources until the document is closed.
+Download startup diagnostics, then explicitly reload the failed tab or open the
+separate Compatibility package. No site data is deleted. Back up profiles before
+changing origin. Browser event-loop hangs, pre-bootstrap script stalls and
+process termination cannot be guaranteed to display an in-page error.
+
+CURRENT APPLICATION
+For current evaluation, begin with the Compatibility profile. Before opening
+Workbench, explicitly select "Experimental · desktop ANGLE contract" under
+"Presentation for next Workbench". Reference remains the unchanged default and
+has separate retained software-rendering failures; record your chosen route.
+Use the ordinary launcher to open Workbench. Paint materials, pause/resume, Step,
+and clear or import a World using the normal application controls.
+The browser shell supplies loading, file transport, storage state and diagnostics.
+Current Water solver and parameter controls remain in Workbench / Water Lab.
+Glow and Vapour trails have separate visible presentation switches in Workbench;
+they do not change material laws, Water configuration or native tick size.
+The World side limit remains 2048; begin with the browser's smaller default canvas.
+The current 198-slot native material catalogue includes reserved identity 10;
+category separators and reserved entries are not paintable material IDs.
+
+These source-built evaluators use the admitted C++ cellular World and its Water,
+granular, chemical and botanical implementation. They do not ship a stale native
+or browser runtime. The first post976 evaluator deliberately excludes the Rapier
+browser plugin. Mechanical actors and tools requiring that backend are unavailable.
+Advanced authoring, living landscapes, STRATA and persistent areas have individual
+qualification boundaries; consult the source-bound support/evidence register.
+An available button is not proof that a whole historical programme is qualified.
+
+PRESENTATION COMPARISON
+The launcher has "Presentation for next Workbench". Reference is the unchanged
+default. "Experimental · desktop ANGLE contract" explicitly selects the existing
+desktop presentation contract for a separate browser comparison; it does not
+change the actual browser graphics driver. It applies to the next Workbench
+session, so press F2 and confirm "Return without saving" before changing it.
+Use "Stay" if you need to export or save first. Browser appearance and performance
+qualification are recorded per selected path. Record this choice in feedback.
+The first Reference runs stalled under hosted Chromium software rendering even
+with an empty paused World. This is not a TITAN RTX performance measurement.
+
+FILES AND RECOVERY
+Use the browser's authored-world import/export controls for portable files.
+An authored start is not a complete deterministic replay of all transient physics.
+Keep downloaded backups outside the browser before clearing site data or changing
+the host/origin. Browser storage belongs to its origin and user profile. Private
+browsing, quota refusal and browser data deletion can remove or deny persistence.
+Wait for the displayed successful synchronization/backup result before reload.
+Use the recovery controls when a previous write is unresolved; preserve the failed
+receipt rather than repeatedly starting a new owner against it.
+
+OWNER CHECKS
+1. Start from the extracted launcher, reach the ordinary Workbench and paint Sand,
+   Water and a mixed-material specimen. Check keyboard material selection.
+2. Open Water Lab. Confirm solver selection and advanced parameters remain usable.
+3. Pause, single-step, resume, edit and export an authored World. Reload and import
+   it; compare material placement and observe continued native progression.
+4. Save a persistent-area edit, wait for synchronization, close/reopen, and verify
+   the edit. Download a backup and test restoring it into a separate browser profile.
+5. Try a second tab only after an acknowledged durable save and external backup.
+   Firefox Threaded immediate transfer remains unqualified: the refused tab may
+   exhaust memory even after the original owner closes. Do not infer successful
+   transfer from safe refusal. If transfer fails, close the failed document,
+   preserve the backup and retry from a fresh browser process; do not delete
+   storage or assume the new runtime acquired the old checkpoint. Compatibility
+   is a separate explicit choice, never an automatic downgrade.
+6. Try the supported generation/STRATA/authoring routes within the 2048-side bound.
+   Record any refusal with the diagnostics report and exact source above.
+
+PERFORMANCE EVIDENCE
+Browser frame rate, native tick progression, callback waits, rendering, memory,
+startup and storage synchronization are separate measurements.
+Hosted software-renderer observations do not predict the owner's Windows 11 /
+TITAN RTX / 1920x1080 experience. Large PressureFlow/PF-gas stress cases are separate
+from ordinary painting and bounded Water play; no global Water rejection follows.
+
+SOURCE, INTEGRITY AND DEPLOYMENT
+build-info.json, web-application-source.json and SHA256SUMS bind this payload.
+The manifest beside the ZIP records its SHA-256 and source identity.
+The preview refuses damaged or mixed required payloads.
+See hosting/HOSTING.md and hosting/HOST-FILE-SIZES.json for a future static host.
+Public deployment or replacement of an existing hosted application requires a
+separate owner decision; this evaluator has not been publicly deployed.

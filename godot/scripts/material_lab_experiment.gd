@@ -129,6 +129,27 @@ func configuration() -> Dictionary:
 		"water_family_request":_water_family,"pair":_prepared_pair.duplicate(true)}
 
 func _current_source_identity() -> Dictionary:
+	if OS.has_feature("web"):
+		var paths: Array[String] = Identity.SOURCES.duplicate()
+		paths.append("scripts/material_lab_experiment.gd")
+		var declared: Dictionary = preload("res://scripts/web_capture_identity.gd").read_source_files(paths)
+		var sources: Dictionary = declared.get("script_sha256",{}).duplicate()
+		var lab_sha: String = str(sources.get("scripts/material_lab_experiment.gd","unavailable"))
+		sources.erase("scripts/material_lab_experiment.gd")
+		var application: Dictionary = declared.get("application",{})
+		var native: Dictionary = declared.get("native",{})
+		return {"source_revision":application.get("source_commit","unavailable"),
+			"revision_status":"packaged-manifest-declared" if declared.status == "manifest-declared" else "unavailable",
+			"script_sha256":sources,"script_set_sha256":JSON.stringify(sources).sha256_text(),
+			"source_scope":"Listed apparatus source fingerprints from the packaged Web input manifest.",
+			"native_path":"res://addons/cybersand_native/bin/libcybersand_native.web.%s.wasm" % ("threads" if OS.has_feature("threads") else "nothreads"),
+			"native_sha256":native.get("wasm_sha256","unavailable") if declared.status == "manifest-declared" else "unavailable",
+			"material_lab_experiment_sha256":lab_sha,
+			"material_lab_identity_scope":"Packaged source/runtime declarations rechecked around construction and before export/capture; compiled scripts and executing WASM are not independently rehashed.",
+			"web_capture_identity":declared,
+			"material_catalogue":{"count":Contract.MATERIAL_COUNT,"reserved_ids":[10],
+				"authority":"native artifact; cell_world.gd identifies the UI mirror"},
+			"platform":OS.get_name(),"godot":Engine.get_version_info().get("string","unknown")}
 	var identity: Dictionary = Identity.current()
 	identity["material_lab_experiment_sha256"] = FileAccess.get_sha256("res://scripts/material_lab_experiment.gd")
 	identity["material_lab_identity_scope"] = "File fingerprints observed around native construction and rechecked before export/capture; mapped-module identity is not independently measured."

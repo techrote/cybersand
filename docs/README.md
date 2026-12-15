@@ -4,11 +4,16 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+The [15 December local Web reconciliation](operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026)
+preserves creative/refinement controls and browser profile boundaries on
+`codex/admit-web`. Original Web failures and resulting-source qualification remain
+explicit; no browser parity, mainline admission or hosting is implied.
 
 The [separate creative and owner-refinement producer](operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
 registers the experimental source join without the aircraft recovery. Fresh
@@ -17,6 +22,8 @@ joined-source runtime publication and qualification remain outstanding.
 Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
 
 Current repository admission: [final admission013](operations/final-repository-admission-013.md) preserves the original failed campaign and links the live exact-source qualification and merge register.
+
+Current browser recovery: [Web/Desktop renaissance after post976](operations/web-desktop-post976-001.md) records the source-built compatibility/threaded evaluators, local preview instructions, supported-feature boundaries and actual Chromium/Firefox evidence. It remains Experimental / Draft / HOLD and has no public deployment.
 
 ## Cumulative feature reconciliation 009
 

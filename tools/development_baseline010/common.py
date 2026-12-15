@@ -24,7 +24,8 @@ BRANCH = "integration/cumulative-feature-reconciliation-009"
 WORKFLOW = ".github/workflows/cumulative-development-baseline010.yml"
 REQUEST = ".github/development-baseline010-request.json"
 OWNER_BRANCH = "renaissance/owner-playthrough-refinement-001"
-OWNER_BRANCHES = (OWNER_BRANCH, "codex/admit-refinement")
+OWNER_MANUAL_BRANCHES = ("codex/admit-web", "codex/admit-wave")
+OWNER_BRANCHES = (OWNER_BRANCH, "codex/admit-refinement", *OWNER_MANUAL_BRANCHES)
 OWNER_WORKFLOW = ".github/workflows/owner-playthrough-refinement-001.yml"
 OWNER_REQUEST = ".github/owner-playthrough-refinement-request.json"
 SOURCE_DIRS = ("native/include", "native/src", "godot/native_extension",
@@ -133,6 +134,9 @@ def context() -> dict:
     require(os.environ.get("GITHUB_WORKFLOW_REF") == "techrote/cybersand/" + workflow + "@" + branch,
             "Unexpected source-bound producer workflow")
     require(os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch"), "Unsupported build trigger")
+    if branch.removeprefix("refs/heads/") in OWNER_MANUAL_BRANCHES:
+        require(os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch",
+                "Integrated Web/Wave corrective producers require explicit manual dispatch")
     run, attempt = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_ATTEMPT", "")
     require(run.isdecimal() and attempt.isdecimal() and int(attempt) > 0, "Missing actual run/attempt")
     return {"repository": "techrote/cybersand", "branch": branch.removeprefix("refs/heads/"), "workflow": workflow,

@@ -249,3 +249,23 @@ with one worker and four hot and warm samples each. The writer recorded
 are reader-542f7d95c/legacy1/write.log and reopen.log. This local diagnostic
 used the earlier archive's provenance metadata. Hosted resulting-source
 qualification remains independent.
+
+
+## Web and Wave producer registration — 15 December 2026
+
+The local `codex/admit-web` reconciliation registers exact `codex/admit-web` and
+`codex/admit-wave` refs for explicit manual owner-refinement qualification. All
+five workflow jobs and the shared custody context apply the same branch rules.
+Original owner and `codex/admit-refinement` support and the donor push trigger
+remain. The new refs retain the owner request, mandatory fresh pinned build,
+actual branch/workflow/ref/run/attempt, exact compiled inputs, all original
+observations and gameplay populations and unchanged acceptance predicates.
+
+`tools/development_baseline010/common.py` is itself part of the 241-input owner
+producer envelope. Updating its guarded allowlist requires a fresh resulting-source
+producer and application/runtime join; the original `aca6e7e99` artifacts cannot
+be relabelled. Native C++ and published runtime bytes are unchanged. Five owner
+qualification tests pass, including real workflow guards and new-branch push
+refusals; custody remains 7/8 on Windows with the retained backslash-fixture
+failure described above. No build, dispatch, publication or physical acceptance
+occurs during this local registration. Tower and separate aircraft holds remain.

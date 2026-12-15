@@ -1,6 +1,7 @@
 """Reject misleading terminal and producer identities in corrective delivery."""
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -33,12 +34,16 @@ class QualificationBoundaries(unittest.TestCase):
 
     def test_producer_preserves_corrective_identity(self):
         c = qualify.c
-        for name, event in ((name, event) for name in (c.OWNER_BRANCH, 'codex/admit-refinement')
+        for name, event in ((name, event) for name in c.OWNER_BRANCHES
                             for event in ('push', 'workflow_dispatch')):
             branch = 'refs/heads/' + name
             values = {'GITHUB_REPOSITORY': 'techrote/cybersand', 'GITHUB_REF': branch,
                       'GITHUB_WORKFLOW_REF': 'techrote/cybersand/' + c.OWNER_WORKFLOW + '@' + branch,
                       'GITHUB_EVENT_NAME': event, 'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1'}
+            if name in c.OWNER_MANUAL_BRANCHES and event != 'workflow_dispatch':
+                with self.subTest(branch=name, event=event), patch.dict(os.environ, values, clear=True), self.assertRaisesRegex(ValueError, 'manual dispatch'):
+                    c.context()
+                continue
             with self.subTest(branch=name), patch.dict(os.environ, values, clear=True):
                 result = c.context()
                 self.assertEqual(result['branch'], name)
@@ -58,18 +63,40 @@ class QualificationBoundaries(unittest.TestCase):
             root = Path(temporary)
             path = root / c.OWNER_REQUEST
             path.parent.mkdir()
-            values = {'GITHUB_REF': 'refs/heads/codex/admit-refinement'}
             record = {'schema': 1, 'mission': 'OWNER-PLAYTHROUGH-REFINEMENT-001', 'mode': 'build'}
-            path.write_text(json.dumps(record), encoding='utf-8')
-            with patch.dict(os.environ, values, clear=True):
-                self.assertEqual(c.request(root), record)
-                for mode in ('reuse', 'disabled'):
-                    path.write_text(json.dumps({**record, 'mode': mode}), encoding='utf-8')
-                    with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, 'fresh pinned producer'):
+            for branch in c.OWNER_BRANCHES:
+                values = {'GITHUB_REF': 'refs/heads/' + branch}
+                path.write_text(json.dumps(record), encoding='utf-8')
+                with self.subTest(branch=branch), patch.dict(os.environ, values, clear=True):
+                    self.assertEqual(c.request(root), record)
+                    for mode in ('reuse', 'disabled'):
+                        path.write_text(json.dumps({**record, 'mode': mode}), encoding='utf-8')
+                        with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, 'fresh pinned producer'):
+                            c.request(root)
+                    path.write_text(json.dumps({**record, 'mission': 'CUMULATIVE-DEVELOPMENT-BASELINE-010A'}), encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, 'Invalid development-baseline request'):
                         c.request(root)
-                path.write_text(json.dumps({**record, 'mission': 'CUMULATIVE-DEVELOPMENT-BASELINE-010A'}), encoding='utf-8')
-                with self.assertRaisesRegex(ValueError, 'Invalid development-baseline request'):
-                    c.request(root)
+
+    def test_actual_workflow_guards_preserve_original_and_manual_only_routes(self):
+        c = qualify.c
+        text = (c.ROOT / c.OWNER_WORKFLOW).read_text(encoding='utf-8')
+        guards = re.findall(r'^    if: >-\n((?:      .*\n)+)', text, re.M)
+        self.assertEqual(len(guards), 5)
+        self.assertIn('branches: [renaissance/owner-playthrough-refinement-001]', text)
+        for expression in guards:
+            expression = ' '.join(expression.split()).replace('&&', ' and ').replace('||', ' or ')
+            for key, value in [('github.repository', 'repository'), ('github.ref', 'ref'), ('github.event_name', 'event')]:
+                expression = expression.replace(key, value)
+            code = compile(expression, '<owner-refinement guard>', 'eval')
+            for repository in ('techrote/cybersand', 'other/fork'):
+                for branch in (*c.OWNER_BRANCHES, 'main', 'codex/admit-web-other', 'codex/admit-wave-other'):
+                    for event in ('push', 'workflow_dispatch', 'pull_request'):
+                        values = dict(repository=repository, ref='refs/heads/' + branch, event=event)
+                        expected = repository == 'techrote/cybersand' and (
+                            (branch in (c.OWNER_BRANCH, 'codex/admit-refinement') and event in ('push', 'workflow_dispatch'))
+                            or (branch in c.OWNER_MANUAL_BRANCHES and event == 'workflow_dispatch'))
+                        with self.subTest(**values):
+                            self.assertEqual(bool(eval(code, {'__builtins__': {}}, values)), expected)
 
 
 if __name__ == '__main__':

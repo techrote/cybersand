@@ -1,0 +1,264 @@
+name: Web STRATA GL CPU diagnostic 002
+
+on:
+  push:
+    branches: [renaissance/web-rendering-strata-closure-002]
+    paths:
+      - .github/workflows/web-strata-gl-diagnostic-002.yml
+      - tools/web/strata_webgl_cpu_timing.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_WEB_STRATA_GL_CPU_TIMING: '1'
+
+jobs:
+  firefox:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-strata-diagnostic]')
+    runs-on: windows-2022
+    timeout-minutes: 65
+    env:
+      BROWSER: firefox
+    steps:
+      - name: Preserve source paths and bytes
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install pinned browser
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+          exit $LASTEXITCODE
+      - name: Download exact predecessor evaluator
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: '49102707135'
+          name: cybersand-web-post976-compat-7120160bed54bf41e5716b2df268cd0517e1c162
+          path: baseline
+      - name: Profile predecessor with the unchanged STRATA case
+        id: predecessor
+        continue-on-error: true
+        shell: python {0}
+        run: |
+          import os, subprocess, sys, zipfile
+          with zipfile.ZipFile('baseline/CyberSand-Web-compat.zip') as archive:
+              archive.extractall('baseline-app')
+          command = [sys.executable, 'tools/web/run_retained_package_case.py',
+                     '--directory', 'baseline-app/CyberSand-Web-compat',
+                     '--output', 'evidence/predecessor',
+                     '--expected-commit', '7120160bed54bf41e5716b2df268cd0517e1c162',
+                     '--expected-tree', '62c73458cf7658f56535520aa137ed5512c324c4',
+                     '--expected-profile', 'compat', '--browser', os.environ['BROWSER'],
+                     '--presentation', 'desktop-angle-experimental', '--scenario', 'cellular-strata',
+                     '--timeout-seconds', '900', '--skip-core-interaction']
+          if os.name == 'nt':
+              command += ['--headed', '--windows-preview']
+          raise SystemExit(subprocess.call(command))
+      - name: Wait for exact candidate build artifact
+        shell: python {0}
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, pathlib, time, urllib.request
+          base = 'https://api.github.com/repos/techrote/cybersand/actions/runs/49167975823'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_READ_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          expected = 'a88b7b18062135e12979887fb9cb937e4aab1728'
+          def read(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                  return json.load(response)
+          producer = read(base)
+          if producer['head_sha'] != expected or producer['repository']['full_name'] != 'techrote/cybersand':
+              raise ValueError('Candidate producer identity mismatch')
+          deadline = time.monotonic() + 1800
+          while True:
+              matched = [x for x in read(base+'/artifacts?per_page=100')['artifacts']
+                         if x['name'] == 'cybersand-web-post976-compat-'+expected and not x.get('expired')]
+              if matched:
+                  if len(matched) != 1 or matched[0]['workflow_run']['head_sha'] != expected:
+                      raise ValueError('Candidate artifact source mismatch')
+                  pathlib.Path('evidence').mkdir(exist_ok=True)
+                  pathlib.Path('evidence/candidate-producer-artifact.json').write_text(json.dumps(matched[0],indent=2)+'\n')
+                  break
+              if time.monotonic() >= deadline:
+                  raise TimeoutError('Exact candidate artifact not available')
+              time.sleep(15)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: '49167975823'
+          name: cybersand-web-post976-compat-a88b7b18062135e12979887fb9cb937e4aab1728
+          path: candidate
+      - name: Profile candidate with the unchanged STRATA case
+        shell: python {0}
+        run: |
+          import os, subprocess, sys, zipfile
+          with zipfile.ZipFile('candidate/CyberSand-Web-compat.zip') as archive:
+              archive.extractall('candidate-app')
+          command = [sys.executable, 'tools/web/run_retained_package_case.py',
+                     '--directory', 'candidate-app/CyberSand-Web-compat',
+                     '--output', 'evidence/candidate',
+                     '--expected-commit', 'a88b7b18062135e12979887fb9cb937e4aab1728',
+                     '--expected-tree', '9c757f1660c7f841f56e9077b5007b6b81d43ada',
+                     '--expected-profile', 'compat', '--browser', os.environ['BROWSER'],
+                     '--presentation', 'desktop-angle-experimental', '--scenario', 'cellular-strata',
+                     '--timeout-seconds', '900', '--skip-core-interaction']
+          if os.name == 'nt':
+              command += ['--headed', '--windows-preview']
+          raise SystemExit(subprocess.call(command))
+      - name: Preserve diagnostic scope and predecessor failure
+        if: always()
+        shell: python {0}
+        run: |
+          import json, pathlib
+          root = pathlib.Path('evidence')
+          root.mkdir(exist_ok=True)
+          (root/'scope.json').write_text(json.dumps({
+              'scope':'Separate instrumented compatibility STRATA case; original predicates retained; CPU API wall time is not GPU duration',
+              'order':'predecessor then candidate; separate fresh browser processes on same host',
+              'predecessor_outcome':'${{ steps.predecessor.outcome }}'},indent=2)+'\n')
+          if '${{ steps.predecessor.outcome }}' != 'success':
+              raise SystemExit(1)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strata-gl-cpu-timing-firefox-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: warn
+
+  chromium:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-strata-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      BROWSER: chromium
+    steps:
+      - name: Preserve source paths and bytes
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install pinned browser
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Download exact predecessor evaluator
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: '49102707135'
+          name: cybersand-web-post976-compat-7120160bed54bf41e5716b2df268cd0517e1c162
+          path: baseline
+      - name: Profile predecessor with the unchanged STRATA case
+        id: predecessor
+        continue-on-error: true
+        shell: python {0}
+        run: |
+          import os, subprocess, sys, zipfile
+          with zipfile.ZipFile('baseline/CyberSand-Web-compat.zip') as archive:
+              archive.extractall('baseline-app')
+          command = [sys.executable, 'tools/web/run_retained_package_case.py',
+                     '--directory', 'baseline-app/CyberSand-Web-compat',
+                     '--output', 'evidence/predecessor',
+                     '--expected-commit', '7120160bed54bf41e5716b2df268cd0517e1c162',
+                     '--expected-tree', '62c73458cf7658f56535520aa137ed5512c324c4',
+                     '--expected-profile', 'compat', '--browser', os.environ['BROWSER'],
+                     '--presentation', 'desktop-angle-experimental', '--scenario', 'cellular-strata',
+                     '--timeout-seconds', '900', '--skip-core-interaction']
+          if os.name == 'nt':
+              command += ['--headed', '--windows-preview']
+          raise SystemExit(subprocess.call(command))
+      - name: Wait for exact candidate build artifact
+        shell: python {0}
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, pathlib, time, urllib.request
+          base = 'https://api.github.com/repos/techrote/cybersand/actions/runs/49167975823'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_READ_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          expected = 'a88b7b18062135e12979887fb9cb937e4aab1728'
+          def read(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                  return json.load(response)
+          producer = read(base)
+          if producer['head_sha'] != expected or producer['repository']['full_name'] != 'techrote/cybersand':
+              raise ValueError('Candidate producer identity mismatch')
+          deadline = time.monotonic() + 1800
+          while True:
+              matched = [x for x in read(base+'/artifacts?per_page=100')['artifacts']
+                         if x['name'] == 'cybersand-web-post976-compat-'+expected and not x.get('expired')]
+              if matched:
+                  if len(matched) != 1 or matched[0]['workflow_run']['head_sha'] != expected:
+                      raise ValueError('Candidate artifact source mismatch')
+                  pathlib.Path('evidence').mkdir(exist_ok=True)
+                  pathlib.Path('evidence/candidate-producer-artifact.json').write_text(json.dumps(matched[0],indent=2)+'\n')
+                  break
+              if time.monotonic() >= deadline:
+                  raise TimeoutError('Exact candidate artifact not available')
+              time.sleep(15)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: '49167975823'
+          name: cybersand-web-post976-compat-a88b7b18062135e12979887fb9cb937e4aab1728
+          path: candidate
+      - name: Profile candidate with the unchanged STRATA case
+        shell: python {0}
+        run: |
+          import os, subprocess, sys, zipfile
+          with zipfile.ZipFile('candidate/CyberSand-Web-compat.zip') as archive:
+              archive.extractall('candidate-app')
+          command = [sys.executable, 'tools/web/run_retained_package_case.py',
+                     '--directory', 'candidate-app/CyberSand-Web-compat',
+                     '--output', 'evidence/candidate',
+                     '--expected-commit', 'a88b7b18062135e12979887fb9cb937e4aab1728',
+                     '--expected-tree', '9c757f1660c7f841f56e9077b5007b6b81d43ada',
+                     '--expected-profile', 'compat', '--browser', os.environ['BROWSER'],
+                     '--presentation', 'desktop-angle-experimental', '--scenario', 'cellular-strata',
+                     '--timeout-seconds', '900', '--skip-core-interaction']
+          if os.name == 'nt':
+              command += ['--headed', '--windows-preview']
+          raise SystemExit(subprocess.call(command))
+      - name: Preserve diagnostic scope and predecessor failure
+        if: always()
+        shell: python {0}
+        run: |
+          import json, pathlib
+          root = pathlib.Path('evidence')
+          root.mkdir(exist_ok=True)
+          (root/'scope.json').write_text(json.dumps({
+              'scope':'Separate instrumented compatibility STRATA case; original predicates retained; CPU API wall time is not GPU duration',
+              'order':'predecessor then candidate; separate fresh browser processes on same host',
+              'predecessor_outcome':'${{ steps.predecessor.outcome }}'},indent=2)+'\n')
+          if '${{ steps.predecessor.outcome }}' != 'success':
+              raise SystemExit(1)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strata-gl-cpu-timing-chromium-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: warn
