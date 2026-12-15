@@ -219,10 +219,10 @@ try {
     save();
   });
   page=await context.newPage();
-  if(process.env.CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION==='1'){
+  // File interception must already be installed when a prepared canvas action
+  // activates a dynamically created input. Explicit 0 is the retained control.
+  if(process.env.CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION!=='0')
     retireFileChooserSubscription=installEarlyFileChooserSubscription(page,report);
-    report.qualification_scope+='; early chooser subscription diagnostic';
-  }
   for(const event of ['crash','close'])page.on(event,()=>{if(!closingBrowser){
     report.browser_process_events.push({event:'page-'+event,phase,elapsed_ms:performance.now()-started});save();
     // A dead renderer cannot satisfy another observer wait. Close only the
@@ -736,9 +736,9 @@ try {
   save();
   if(page){try{if(scenario==='material-corpus')report.material_corpus_progress=await page.evaluate(()=>window.cybersandMaterialCorpusProgress??null);await snapshot('failure');await capture('failure');}catch(captureError){report.failure_capture=String(captureError);}}
 } finally {
-  report.elapsed_ms=performance.now()-started;save();
   closingBrowser=true;
   retireFileChooserSubscription?.();
+  report.elapsed_ms=performance.now()-started;save();
   if(browser)await browser.close();
 }
 console.log(JSON.stringify({status:report.status,browser:browserName,checks:report.checks.map(x=>({name:x.name,ok:x.ok})),

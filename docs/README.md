@@ -14,6 +14,9 @@ The [15 December local Web reconciliation](operations/web-cumulative-qualificati
 preserves creative/refinement controls and browser profile boundaries on
 `codex/admit-web`. Original Web failures and resulting-source qualification remain
 explicit; no browser parity, mainline admission or hosting is implied.
+The [#1044 browser recovery](operations/web-cumulative-qualification-004.md#selected-chooser-setup-and-terminal-custody--15-december-2026)
+records complete adverse campaigns, selected chooser setup and separate diagnostic
+receipts while preserving the product HOLD.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

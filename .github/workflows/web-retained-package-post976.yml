@@ -29,8 +29,8 @@ on:
         default: false
       early_file_chooser_subscription:
         type: boolean
-        description: Diagnostic public chooser subscription before navigation
-        default: false
+        description: Install public chooser interception before navigation; disable for the paired control
+        default: true
       file_transport_observation:
         type: boolean
         description: Passive bounded file-input and browser activation diagnostic

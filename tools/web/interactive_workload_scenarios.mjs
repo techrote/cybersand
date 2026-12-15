@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {summary} from './performance_scenarios.mjs';
 import {parseMaterialHeader} from './material_catalogue_identity.mjs';
+import {downloadWithClick,fileChooserWithClick} from './download_click_diagnostics.mjs';
 
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const sourceSha256=sha256(readFileSync(new URL(import.meta.url)));
@@ -103,9 +104,8 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
     scope:'Real rendered Workbench, ordinary authored-file imports, fixed 512-square extent, explicit full-extent Overview camera and inherited Water configuration. Native ticks, browser RAF and process callbacks are separate rates. Hosted software rendering is not owner hardware acceptance; no GPU completion or physical input-to-display latency claim.'};
   report.interactive_workloads=evidence;
   await setPaused(true);
-  const pending=page.waitForEvent('download',limit(30000));
-  await clickControl(/^Download start/);
-  const download=await pending;
+  const downloadClick=await clickControl.prepare(/^Download start/);
+  const download=await downloadWithClick({page,report,options:limit(30000),click:downloadClick,label:'workloads-original-start.cybersand'});
   const originalPath=join(output,'workloads-original-start.cybersand');
   await download.saveAs(originalPath);
   const originalBytes=readFileSync(originalPath);
@@ -121,9 +121,9 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
   async function importFile(path,expectedExtent) {
     await setPaused(true);
     const before=await current();
-    const chooserPending=page.waitForEvent('filechooser',limit(30000));
-    await clickControl(/^Import start/);
-    await (await chooserPending).setFiles(path);
+    const click=await clickControl.prepare(/^Import start/);
+    const chooser=await fileChooserWithClick({page,report,options:limit(30000),click,label:path});
+    await chooser.setFiles(path);
     await page.waitForFunction(({generation,extent})=>window.cybersand.workbench?.ready&&
       window.cybersand.native?.generation>generation&&window.cybersand.main_paused&&
       window.cybersand.native.paused&&!window.cybersand.native.failed&&

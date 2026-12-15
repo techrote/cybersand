@@ -419,6 +419,116 @@ grow to 2.2–4.1 seconds under hosted SwiftShader. Those sections have differen
 ages and exclude rendering; they cannot be summed into a causal frame account.
 The new routing investigates that gap rather than extending the 900-second case.
 
+## Selected chooser setup and terminal custody — 15 December 2026
+
+**Current apparatus:** the ordinary harness installs the public chooser observer
+before navigation. Explicit `CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION=0`
+retains the control for diagnosis; the retained workflow's setup toggle defaults
+on. For the paired comparison, select comparison and explicitly disable separate
+early selection. Each action still registers its own original event timeout
+immediately before one prepared real click and requires its own chooser and
+complete byte/native/runtime checks. No retry, direct input assignment, event
+substitution or case-budget change is introduced. Teardown is saved after listener
+retirement. This changes test setup, not the shipped application or its defaults.
+The earlier default-off descriptions above retain their investigation scope.
+
+In [same-host campaign 49647806027](https://github.com/techrote/cybersand/actions/runs/49647806027),
+Compatibility Chromium's control reaches 18 checks then expires its 30-second
+chooser wait at 30,002.20 ms, despite click acknowledgement at 8,837.32 ms. The
+early arm receives the chooser at 6,351.56 ms and click acknowledgement at
+8,469.83 ms, validates the original profile as a private draft (19 checks), then
+fails at Apply when its original 900-second route expires. Both Firefox profiles
+pass 23 checks in both control and early executions. Both Threaded Chromium arms
+fail the initial 60-second screenshot before file work. The overall paired run
+therefore remains failed, not a composite pass. Fixed ordering and host/cache
+variation limit causal inference; the exact browser internals are not proved.
+
+The selected setup follows the public [filechooser event API](https://playwright.dev/docs/api/class-filechooser)
+and addresses the unacknowledged subscription setup visible in the
+[pinned 1.56.1 client](https://github.com/microsoft/playwright/blob/v1.56.1/packages/playwright-core/src/client/channelOwner.ts).
+A listener does not accept files or bypass the real UI. The failed passive-only
+[49644262182](https://github.com/techrote/cybersand/actions/runs/49644262182)
+(1/4 cases) and early-only
+[49645854867](https://github.com/techrote/cybersand/actions/runs/49645854867)
+(2/4 cases) remain separate. Early-only Threaded Chromium receives the chooser in
+6,708.96 ms and reaches its private-draft predicate, then exhausts the same route
+before Apply; Compatibility Chromium exhausts the route before the file boundary.
+These partial observations do not establish a successful Chromium Materials case.
+
+### Complete campaigns and retained failures
+
+All 18 browser evidence archives per full campaign were independently read and
+verified against their GitHub outer SHA256 digests. Candidate counts below
+exclude the separately retained paired workloads and Compatibility IDBFS scratch.
+
+| Exact application source / campaign | Firefox Compatibility | Firefox Threaded | Chromium Compatibility | Chromium Threaded | Candidate total |
+| --- | --- | --- | --- | --- | --- |
+| `ac8337883f` / [49626526053](https://github.com/techrote/cybersand/actions/runs/49626526053) | 11/11 | 9/11 | 4/11 | 2/11 | 26/44 |
+| `c4fab7d096` / [49638464714](https://github.com/techrote/cybersand/actions/runs/49638464714) | 8/11 | 8/11 | 5/11 | 3/11 | 24/44 |
+
+Both full campaigns fail. Both source-built profile builds/seals and contracts
+pass in each. The predecessor full campaign's four paired workload executions
+pass 37 checks each. The c4f Firefox pair passes 37 each; its Chromium predecessor
+fails after 28, while the candidate exits after 31 with an unhandled filechooser
+rejection during original-start restoration. No matched performance win follows.
+Its nonzero case receipt remains failed even though the original browser report
+was left running. All original reports/logs remain retained.
+
+The workload download/restore boundary now uses the same bounded preparation and
+immediate two-promise custody as the authored-start route. The Python supervisor
+also records any nonzero browser-process exit as terminal failed status, retaining
+the exact previous bytes in `report-before-process-exit.json`. Existing failures,
+checks and source identity are preserved. An incomplete JSON report is retained
+raw and marked unreadable; no checks or source identity are invented. This is
+failure-record correction, not a new workload result or another process budget.
+
+Native/Godot source, runtime pins, lifetime/ownership, capacities, production
+controls/defaults and scientific gates are unchanged by this apparatus delta.
+Firefox transfer OOM, persistence readiness, STRATA activation and software-renderer
+capture/route failures remain separate HOLD gates. The three tracked portable
+Godot bootstrap files remain unchanged by this lane; source reconciliation must
+preserve them, including the Web platform registration. Fresh joined-source
+qualification is required after any later runtime/cache integration.
+
+This selected apparatus delta has recoverable clean parent `4114b13d2fa1fade3b523e59ea238745e47450fa`.
+Validation uses Windows x86-64, PowerShell 7.7.0, Python 3.13.16 and Node 24.20.0:
+27 strict Node controls pass. Python Web runs 61 tests: 60 pass and the unchanged
+real-symlink fixture retains local WinError 1314. The four terminal-report tests
+cover process exit, timeout, original error/identity retention and incomplete JSON.
+Changed JavaScript parses and Python compiles; workflow YAML/Python, CI provider
+and scheduling policy, documentation and historical M11 checks pass. The frozen
+retrieval set retains 20/33 rank one and 31/33 within five, MRR 0.7348 (Q15 moves
+from rank 5 to 4 after added documentation; questions are unchanged). The additive
+Web set is 7/8 rank one and 8/8 within five, MRR 0.9375. Retrieval is not answer or
+application acceptance. Local blank-page chooser probes use existing Playwright
+1.56.1 / Firefox 142.0.1 revision 1495, executable SHA256
+`0c4cd4c75fe248c58e642173d08705604cec8df8df5c0b0296474a986dd87668`;
+click and mouse-up probes each pass eight control and eight early trials. They
+do not reproduce the application failure. No dependency was installed and no
+local native/Godot application runtime was executed in this recovery lane.
+
+
+### Bounded GL observation outcome
+
+The Compatibility-only [GL diagnostic 49650419208](https://github.com/techrote/cybersand/actions/runs/49650419208)
+on harness `4114b13d2f` and the unchanged sealed c4f application completes failure:
+Firefox passes 23 checks in 190.309 seconds; Chromium reaches the original native
+profile reapplication at 859.405 seconds, then exhausts the original route on
+normal launcher return (19 checks). Its actual chooser is observed in 6,271.05 ms.
+The complete case remains failed. No final navigation/capture gate is omitted.
+
+Firefox's cold pre-reload observation contains 33,458 ms total synchronous
+`getProgramParameter` wall time, maximum 27,056 ms at LINK_STATUS. Chromium's
+corresponding program-query total is only 40.07 ms (maximum 5.67 ms), despite a
+roughly 2,017 ms median RAF interval later in the Materials panel. Chromium's
+largest timed calls are framebuffer-status checks: two later waits of 1,651.76
+and 1,839.71 ms; all captured draw submissions total 39.63 ms over 63,159 calls.
+This does not measure their GPU execution. Repeated program-link status waiting
+does not account for the continuing Chromium multi-second RAF intervals in this
+witness. Rendering, compositor/driver and uninstrumented engine work remain
+unresolved; no GPU hotspot, owner-hardware performance or lossless rendering
+correction is established. The original 900-second case and product HOLD remain.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

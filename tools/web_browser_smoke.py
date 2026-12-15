@@ -144,24 +144,40 @@ def serve_snapshot(served: Path, output: Path, without_isolation: bool, windows_
                 thread.join(timeout=5)
 
 
-def record_browser_timeout(output: Path, timeout_seconds: float) -> None:
-    """Retain a terminal failure when the supervisor kills an incomplete harness.
-
-    Existing observations/checks keep their original status and identity. This is
-    process custody, not another scenario result or a larger application budget.
-    """
+def _record_browser_failure(output: Path, field: str, metadata: dict, message: str, raw_name: str) -> None:
     report_path = output / "report.json"
-    report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+    report = {}
     if report_path.is_file():
-        (output / "report-before-supervisor-timeout.json").write_bytes(report_path.read_bytes())
+        raw = report_path.read_bytes()
+        (output / raw_name).write_bytes(raw)
+        try:
+            decoded = json.loads(raw)
+            if isinstance(decoded, dict):
+                report = decoded
+        except (ValueError, UnicodeDecodeError):
+            report["original_report_unreadable"] = True
     report["status"] = "failed"
     if not report.get("failure"):
-        report["failure"] = "Browser harness exceeded its existing supervisor deadline"
-    report["supervisor_timeout"] = {
+        report["failure"] = message
+    report[field] = metadata
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+def record_browser_timeout(output: Path, timeout_seconds: float) -> None:
+    """Retain the raw partial report and fail at the existing process deadline."""
+    _record_browser_failure(output, "supervisor_timeout", {
         "timeout_seconds": timeout_seconds,
         "scope": "Browser harness process deadline; retained checks are partial and do not qualify the case.",
-    }
-    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    }, "Browser harness exceeded its existing supervisor deadline", "report-before-supervisor-timeout.json")
+
+
+def record_browser_exit(output: Path, exit_code: int) -> None:
+    """A nonzero process exit is never an on-disk running or successful case."""
+    if exit_code:
+        _record_browser_failure(output, "process_failure", {
+            "exit_code": exit_code,
+            "scope": "Browser harness returned nonzero; see the retained process log for its original cause.",
+        }, "Browser harness returned a nonzero process exit", "report-before-process-exit.json")
 
 
 def main() -> int:
@@ -264,6 +280,7 @@ def main() -> int:
                     environment = os.environ.copy()
                     environment['CYBERSAND_BROWSER_PYTHON'] = sys.executable
                     result = subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,timeout=args.timeout_seconds+60,env=environment)
+                    record_browser_exit(output, result.returncode)
             except subprocess.TimeoutExpired:
                 record_browser_timeout(output, args.timeout_seconds + 60)
                 return 124
