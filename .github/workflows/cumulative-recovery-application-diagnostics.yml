@@ -20,6 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
+        order: [AB, BA]
         case:
           - test_megaflora_performance_app
     runs-on: windows-2022
@@ -70,9 +71,23 @@ jobs:
       - name: Execute instrumented mature response with registered deadlines
         timeout-minutes: 90
         run: |
-          python tools/cumulative_mechanical/run_recovery_application_diagnostics.py \
-            --godot "$GODOT_BIN" --case '${{ matrix.case }}' --expected-source "$GITHUB_SHA" \
-            --output build/recovery-diagnostics/execution
+          set -euo pipefail
+          root="$PWD"
+          order='${{ matrix.order }}'
+          failed=0
+          for leg in "${order:0:1}" "${order:1:1}"; do
+            sha=d72cb5afdbc6accf2bbae1773871482433ea95f0
+            if [[ "$leg" == B ]]; then sha=89549e29b4547a616c3bbc2b9cf93742e637a85e; fi
+            dest="$RUNNER_TEMP/measure-$leg"
+            git clone --quiet --local --no-checkout . "$dest"
+            git -C "$dest" checkout --quiet --detach "$sha"
+            for lib in godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll; do
+              cp "$lib" "$dest/$lib"
+            done
+            out="$(cygpath -w "$root/build/recovery-diagnostics/$leg")"
+            (cd "$dest" && python tools/cumulative_mechanical/run_recovery_application_diagnostics.py --godot "$GODOT_BIN" --case '${{ matrix.case }}' --expected-source "$sha" --output "$out") || failed=1
+          done
+          exit "$failed"
       - name: Observe Windows pacing after the instrumented case on the same machine
         if: always() && env.GODOT_BIN != ''
         timeout-minutes: 10
@@ -82,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         timeout-minutes: 5
         with:
-          name: cumulative-recovery-${{ matrix.case }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: cumulative-recovery-${{ matrix.order }}-${{ matrix.case }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/recovery-diagnostics/
           include-hidden-files: true
           if-no-files-found: error
