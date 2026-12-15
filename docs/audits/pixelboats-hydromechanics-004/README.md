@@ -16,8 +16,10 @@ safe causal lever beyond the existing opt-in flotation calm.
   that work exceeds wet-surface resistance at small amplitude. Resistance grows faster with
   amplitude (at 6 cells and P=110 the net work is −2,308 per cycle), so the motion settles
   into a self-sustained oscillation of a few cells.
-- **Not pipeline delay.** Data age is at most one step, which is 2–6° at these periods.
-  Adding 1–4 steps of delay changes heave by roughly −20% to +55%.
+- **Not pipeline delay, in the synchronous probe.** There, data age is at most one step,
+  which is 2–6° at these periods. Adding 1–4 steps of delay changes heave by roughly −20% to
+  +55%. The graphical Workbench orders the step differently and was not measured (see
+  [Scope](#scope-synchronous-probe-versus-graphical-workbench)).
 - **Not relocation.** Removing relocation makes heave *worse*.
 - **Not ambient waves.** With the hull held still, ambient basin waves project to much less
   work in most cases.
@@ -53,10 +55,41 @@ all 383 runs.**
 `diag3`, the 300-tick Inlet Runner v1 run reproduces the committed-base World hash
 `9d9a8453ef408fad` on both lab natives.
 
-## Step ordering and data age (traced in source)
+## Scope: synchronous probe versus graphical Workbench
 
-Each Workbench step does the following. The probe's `_timed_step` and the production worker
-(`simulation_worker.gd`) call the steps in the same order.
+**Every run here used the synchronous headless probe.** Its latency conclusions do not
+transfer to the graphical Workbench, which orders the step differently.
+
+**Graphical Workbench order** (traced in `godot/scripts/main.gd` at `31eff9fb`; not
+exercised in this experiment):
+1. Each physics callback first consumes the latest **worker snapshot** and applies its
+   Workbench response (`apply_latest_rigid_body_results`, about line 3327 →
+   `apply_workbench_results`, about line 4545).
+2. Only then does it call `physical_actor_session.advance`.
+3. The new pose is packed and handed to the simulation worker afterwards
+   (`_publish_physical_body_state`, about line 7293).
+4. The worker prepares coupling and ticks Water on its own, independently paced thread. Its
+   response therefore reaches Rapier on a later callback, before that callback's advance.
+
+**What that means for data age:**
+- In the graphical route, data age is at least one step and depends on worker pacing.
+- A response older than the bridge's `MAX_AGE = 1` is **refused**, not applied late. A slow
+  worker can therefore drop hydro force for a step, which is a different artifact from
+  delay.
+- The probe's `HYDRO4_DELAY` arm imposes late application, so it does not model refusal or
+  held responses.
+
+**What the experiment does show regardless of route:**
+- The forced-heave phase lag is measured against the prescribed pose, independently of how
+  the response is scheduled. That buoyancy lags displacement and does positive work is
+  therefore a property of the Water response.
+- How much graphical latency or response refusal adds on top was **not measured**. It would
+  need graphical/desktop evidence, which was out of scope.
+
+## Synchronous probe step ordering and data age (traced in source)
+
+Each synchronous probe step (`_timed_step`) does the following. This is not the graphical
+order above.
 
 1. **Rapier advance.** It integrates the impulses applied at the end of the previous step.
 2. **`pack_workbench_sample`.** It reads pose and velocity from `PhysicsServer2D` state,
@@ -74,8 +107,8 @@ Each Workbench step does the following. The probe's `_timed_step` and the produc
    (`MAX_AGE = 1`). It applies the impulse and torque to the Rapier bodies, and they act in
    the next advance.
 
-**Data age** is therefore at most one step (16.7 ms): the force uses this step's pose and
-this step's Water. At a 110-tick period that is 3.3° of phase. **Physical phase** is a
+**Data age in the probe** is therefore at most one step (16.7 ms): the force uses this
+step's pose and this step's Water. At a 110-tick period that is 3.3° of phase. **Physical phase** is a
 separate quantity: how the Water surface at the gauges answers the hull's motion. The
 experiments below measure it.
 
@@ -153,10 +186,12 @@ Full rows (peak |vy|, pitch, drift, step cost, late buoyancy work) are in
 
 ## Findings
 
-1. **Data age is not the driver.** Four extra steps (five times the current age) change
-   heave by −20% to +55%, with overlapping ranges. A one-step age explains 2–6° of a
-   measured 12–63° lag. The #1042 closed-loop correlation peaks (22–38 ticks) were therefore
-   *not* pipeline delay. That wording in #1042 is qualified.
+1. **In the synchronous probe, data age is not the driver.** Four extra steps change heave
+   by −20% to +55%, with overlapping ranges. A one-step age explains 2–6° of a measured
+   12–63° lag. The #1042 closed-loop correlation peaks (22–38 ticks), also measured in the
+   probe, were therefore *not* pipeline delay, and that wording in #1042 is qualified.
+   This says nothing about graphical Workbench latency or response refusal, which were not
+   measured.
 2. **The buoyancy phase lag is causal.**
    - *What the canceller does:* it fits the buoyancy deviation to heave offset and velocity
      by recursive least squares with forgetting factor 0.995. It removes only the fitted

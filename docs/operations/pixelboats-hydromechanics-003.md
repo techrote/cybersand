@@ -49,8 +49,8 @@ measure a pipeline delay or show that the hull owes a force. Lag in a feedback l
 from free-surface dynamics, periodic phase wrapping or shared excitation.
 [HYDROMECHANICS-004](../audits/pixelboats-hydromechanics-004/README.md) tested this
 directly:
-- the pipeline data age is at most one step;
-- adding 1–4 steps barely changes heave;
+- in the synchronous headless probe, data age is at most one step, and adding 1–4 steps
+  barely changes heave (graphical Workbench latency was not measured);
 - the driver is a buoyancy phase lag behind forced displacement;
 - removing relocation makes heave worse.
 
@@ -133,10 +133,15 @@ visible.
 [Evidence record](../audits/pixelboats-hydromechanics-004/README.md), from 383 matched lab
 runs. All conserved Water, and the default path is hash-identical to the base.
 
-- **Data age is at most one step.** Buoyancy is read from Water after this step's native
-  tick, at this step's pose, and applied before the next Rapier step; the bridge refuses
-  older packets. One step is 2–6° of phase at the heave periods. Adding 1–4 steps of
-  delay changes heave by only −20% to +55%.
+- **In the synchronous probe, data age is at most one step.** Buoyancy is read from Water
+  after this step's native tick, at this step's pose, and applied before the next Rapier
+  step. One step is 2–6° of phase at the heave periods. Adding 1–4 steps of delay changes
+  heave by only −20% to +55%.
+- **The graphical Workbench is outside these conclusions.** In `main.gd` it consumes a
+  worker snapshot and applies its response before `advance`, then publishes the new pose
+  to an independently paced worker. Its data age is at least one step and depends on
+  worker pacing, and responses older than one sample are refused rather than delayed.
+  That route was not measured here.
 - **The driver is a free-surface phase lag of buoyancy.** In a prescribed (forced) heave,
   the gauge-read buoyancy lags displacement by a median 12–63° at periods of 60–150 ticks.
   It does positive work on the hull in every run: +137 to +2,689 per cycle at 3 cells. At

@@ -11,7 +11,7 @@
       ],
       "facts": [
         "Nothing: in the Workbench route the legacy displacement reaction is skipped for Water, relocated Water rises about three cells with no charge, and relocation carries no momentum.",
-        "Buoyancy already pays for displaced Water physically, so charging relocation lift would double-charge it; the 22-38 tick relocation-to-buoyancy correlation is a closed-loop statistic, not a pipeline delay (HYDROMECHANICS-004 measured data age of at most one step)."
+        "Buoyancy already pays for displaced Water physically, so charging relocation lift would double-charge it; the 22-38 tick relocation-to-buoyancy correlation is a closed-loop statistic, not a pipeline delay (HYDROMECHANICS-004 measured data age of at most one step in the synchronous probe; graphical Workbench latency was not measured)."
       ],
       "sources": [
         "../godot/native_extension/cyber_native_cell_world.cpp"
@@ -51,7 +51,7 @@
         "operations/pixelboats-hydromechanics-003.md"
       ],
       "facts": [
-        "HYDROMECHANICS-004: coupling data age is at most one step and adding 1-4 steps barely changes heave; buoyancy lags forced displacement by 12-63 degrees and does positive work per cycle, a free-surface phase lag.",
+        "HYDROMECHANICS-004, synchronous probe only: coupling data age is at most one step and adding 1-4 steps barely changes heave (the graphical Workbench consumes worker snapshots before advance and was not measured); buoyancy lags forced displacement by 12-63 degrees and does positive work per cycle, a free-surface phase lag.",
         "Removing relocation makes heave worse; a pump-only canceller confirms the cause but existing flotation calm 0.4 already matches it, so no new assist is proposed."
       ],
       "sources": [
