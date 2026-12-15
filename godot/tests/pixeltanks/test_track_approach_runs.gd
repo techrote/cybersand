@@ -76,9 +76,20 @@ func _run() -> void:
 		and is_equal_approx(on.vehicle.approach_run(), 1.0), "restore returns the saved strength")
 	var climb: Dictionary = drive(on, 600, {"drive":0.65})
 	var maximum_force: float = float(on.vehicle.definition.drive_torque)/float(on.vehicle.definition.wheel_radius)
-	expect(not climb.failed and climb.x > 200.0 and climb.peak < 1.2, "Scout climbs the first bank without overturning (x=%.1f, peak=%.2f)" % [climb.x, climb.peak])
+	# TRACKED-GROUND-002: the loose bank now receives the runs' load and shear.
+	# Runs alone hold Scout upright past its original overturn point; the
+	# earlier x > 200 depended on a bank that never yielded under them.
+	expect(not climb.failed and climb.x > 160.0 and climb.peak < 1.2, "Scout passes its overturn point upright on the coupled bank (x=%.1f, peak=%.2f)" % [climb.x, climb.peak])
 	expect(climb.max_traction <= maximum_force * 1.001, "total traction stays within the rated track force (%.0f <= %.0f)" % [climb.max_traction, maximum_force])
 	close(on)
+	# With traction control the same coupled runs carry Scout over the bank.
+	var controlled: Node = make("scout","raycast_virtual","granular")
+	expect(controlled.vehicle.set_approach_run(1.0) and controlled.vehicle.set_traction_control(1.0), "runs and traction control enabled")
+	drive(controlled, 120, {"brake":true})
+	var controlled_climb: Dictionary = drive(controlled, 600, {"drive":0.65})
+	expect(not controlled_climb.failed and controlled_climb.x > 200.0 and controlled_climb.peak < 1.2, "Scout climbs the coupled bank with traction control (x=%.1f, peak=%.2f)" % [controlled_climb.x, controlled_climb.peak])
+	expect(controlled_climb.max_traction <= maximum_force * 1.001, "traction control stays within the rated track force (%.0f <= %.0f)" % [controlled_climb.max_traction, maximum_force])
+	close(controlled)
 
 	# A rebuilt vehicle (new runtime, authored definition) admits the saved state.
 	var rebuilt: Node = make("scout","raycast_virtual","granular")
