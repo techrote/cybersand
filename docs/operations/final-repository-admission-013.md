@@ -4,11 +4,47 @@ status: Current
 document-kind: guide
 scope: Bounded reconciliation, original failure custody and exact final admission register for PR976
 canonical-for: []
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 related-documents: [cumulative-development-baseline-010a.md, final-repository-admission-013-rendering.md]
 ---
 
 # Final repository admission 013
+
+## Completed composite admission — 13 December 2026
+
+[Final admission 017](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) records GitHub's normal history-preserving
+merge of #976 at **04:22:28 UTC**, commit `521cf16d94e16e49811fd4707556b96fcc642c36`, tree
+`d439bdd8d2e380bc6ef3feed17f3b437e688e8d8`, with parents `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`
+and `5e974afa9631dfd48d84cf657226230af219c56d`.
+
+- The complete applicable original Godot population was reconciled: Linux
+  **2,103/2,103** (132 shards), Windows **2,067/2,067** (130 shards).
+  260 successful published-head producers and two authenticated frozen
+  source-equivalent substitutions supplied the 262 shard records. The two
+  displaced published jobs failed in checkout before running a case: Linux
+  shard 122 (frozen job 150878461489 / artifact 16653168716) and Windows shard
+  90 (frozen job 150876391060 / artifact 16653180326), each 16/16 PASS.
+- The published-head [Godot run 49055298608](https://github.com/techrote/cybersand/actions/runs/49055298608)
+  remains failed. The latest exact-head workflow set recorded 15 successful,
+  30 scope-skipped and one failed workflow; no skipped or failed workflow was
+  relabelled green. Source-equivalent evidence, not a monolithic rerun,
+  satisfied the owner-authorized composite gate.
+- The [durable register](https://github.com/techrote/cybersand/blob/a0bc12b93db50bc1e69cbc3745b4709a8f519ff0/docs/audits/final-composite-admission-017/qualification-register.json)
+  records the precise source, runtime, case and artifact identities. The
+  frozen committed LFS pointers differed; the **actually installed/executed**
+  frozen runtime bytes matched the published runtime. Do not conflate these.
+- Final Windows [artifact 16650609385](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) is the qualified
+  `5e974afa9631dfd48d84cf657226230af219c56d` application from publisher
+  run 49049140728, 140,863,104 bytes, SHA-256
+  `b9c36ef1cf52824d3c0e0b2e97edda60a717a17209abedd4381102e0e375f3a5`,
+  expiry 2027-03-13T01:04:55Z. It is not a separately built merge-commit
+  artifact.
+
+These are the recorded admission results, not fresh post-merge CI or a
+repeat of the original experiments. The owner accepted the cumulative
+development baseline with outstanding defects ([#983](https://github.com/techrote/cybersand/issues/983)); M5 remains
+opt-in experimental and the general PressureFlow redevelopment remains on HOLD.
+The original 013 in-progress record follows for evidence custody.
 
 The owner-selected Q9 development baseline remains the product authority.
 This mission reconciles the four failed repository workflows inherited from
@@ -18,9 +54,9 @@ both vehicle systems, experimental ObjectShard M5 and existing capacities remain
 [Issue983](https://github.com/techrote/cybersand/issues/983) remains the subsequent
 development backlog.
 
-The [live admission register](https://github.com/techrote/cybersand/pull/976#issuecomment-7661601745)
+The [earlier 013 admission register](https://github.com/techrote/cybersand/pull/976#issuecomment-7661601745)
 records frozen candidate identities, actual final-source runs, runtime and
-package correspondence, outstanding failures and the guarded merge outcome.
+package correspondence and the outstanding failures at that checkpoint.
 It distinguishes qualification in progress from completed admission; this
 source document alone confers no PASS or merge authorization beyond the owner's
 existing conditional instruction.

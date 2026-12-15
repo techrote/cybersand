@@ -4,19 +4,45 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
 
-The [separate creative and owner-refinement producer](operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
-registers the experimental source join without the aircraft recovery. Fresh
-joined-source runtime publication and qualification remain outstanding.
+## Integrated desktop checkpoint — 15 December 2026
 
-Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
+[Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)
+landed at `1a0d4fb3ea6af66d9658907fccdb1582e8f13581` after shared readers
+and large authored-world persistence. It includes the Materials Lab gallery,
+STRATA hierarchy and persistent expedition. The
+[owner refinement candidate](operations/owner-playthrough-refinement-001.md#separate-creative-and-refinement-producer--14-december-2026)
+has separate qualification. Tower continuation remains open at 84/336 and
+85/339. PixelFlyers, Wave Hybrid and cumulative Web remain independent.
+See the [operator guide](operations/getting-started-and-advanced-features.md).
 
-Current repository admission: [final admission013](operations/final-repository-admission-013.md) preserves the original failed campaign and links the live exact-source qualification and merge register.
+**Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
+
+## Start with the current product
+
+| Need | Authoritative route |
+| --- | --- |
+| Run, create, play and configure | [Getting started and advanced features](operations/getting-started-and-advanced-features.md) |
+| Architecture and ownership | [Architecture overview](architecture/overview.md), [ownership and lifetimes](architecture/data-ownership-and-lifetimes.md) |
+| Water controls and defaults | [Water Lab](operations/workbench-water-lab.md), [configuration reference](reference/configuration-reference.md) |
+| Current implementation and limitations | [Status and roadmap](reference/status-and-roadmap.md), [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) |
+| Agent onboarding and retrieval | [AGENTS.md](../AGENTS.md), [handover](operations/cybersand-codex-development-handover.md), [retrieval index](reference/retrieval-index.md), [source-bound knowledge tools](../tools/docs/README.md) |
+| Independent development and admission | [Repository workflow](operations/github-development-and-release.md), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
+| Recording and transactional observations | [Gameplay recording](operations/gameplay-recording.md), [MicroScenarios](operations/microscenarios.md), [Experiment Tower](operations/experiment-tower.md) |
+| Exact admission and Windows delivery | [Final admission record](operations/final-repository-admission-013.md), [final Windows artifact](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) |
+| Historical research and donor evidence | [Engineering history](history/engineering/README.md), [010A overlay](operations/cumulative-development-baseline-010a/feature-register.md), [009 register](operations/cumulative-feature-reconciliation-009/feature-register.md) |
+
+The following programme-specific routes preserve their original checkpoint dates,
+source identities, restrictions and adverse evidence. A dated “current”, “continue”
+or “Draft/HOLD” instruction below is not a current branch assignment; the completed
+#976 admission supersedes that cumulative delivery mandate. Donor dispositions
+must still be checked against live GitHub and actual source. Do not use history as
+present-day agent authority.
 
 ## Cumulative feature reconciliation 009
 
@@ -28,7 +54,8 @@ The [vehicle integration guide](operations/cumulative-vehicle-integration-010c.m
 records selected tank/boat donors, shared physical interfaces, actual qualification
 and remaining limits for donor PR #982. The [maritime control guide](operations/pixelboats-cumulative-010c.md)
 provides ordinary routes, original scenarios and live Water configuration. Mission
-010A / #976 remains the sole cumulative product and Windows delivery authority.
+010A / #976 was the cumulative product and Windows delivery authority; the admitted
+mainline is now the development foundation.
 
 ## Cumulative stability and delivery 008
 

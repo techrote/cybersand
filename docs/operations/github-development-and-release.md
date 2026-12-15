@@ -4,15 +4,30 @@ status: Current
 document-kind: guide
 scope: Local repository policy and unresolved remote CI and release prerequisites
 canonical-for: [repository-policy, ci-contradictions, release-prerequisites]
-last-reviewed: 2026-11-06
+last-reviewed: 2026-12-13
 related-documents: [source-checkpoint-and-recovery.md, local-build-and-validation.md, documentation-maintenance.md, ../audits/2026-09-19-runner-routing-weekend-benchmark.md]
 ---
 
 # Repository development and release
 
+## Post-#976 independent development and admission
+
+Start from refreshed main, not a historical mergedown prompt. [#976](https://github.com/techrote/cybersand/pull/976) admitted the cumulative development baseline; the [portfolio register](https://github.com/techrote/cybersand/issues/997) owns independent remaining work. Source changes, qualified evaluators, runtime publication and owner physical acceptance are distinct.
+
+- Use one independently reviewable feature or correction per PR, with explicit dependencies, exact source identities and retained adverse controls. Draft during development. Passing donor tests are not proof of resulting source.
+- Run cheap source-specific checks first. Match native, Godot, platform, persistence and scientific gates to actual inputs. Documentation-only changes require documentation, authority and navigation checks, not agent-initiated full engine rebuilds. Existing Documentation and provenance CI still includes configured compiler/contract tests; Draft skips its full runtime-provenance step, not the entire workflow.
+- Pathological stress experiments identify bottlenecks and require their own apparatus and controls; ordinary owner gameplay is separate evidence. Preserve original failures and refusals.
+- Bind executable evidence to exact application source/tree, inputs and runtime payloads. Reuse only authenticated identical relevant inputs or explicitly justified source equivalence under applicable policy. See [final composite admission](final-repository-admission-013.md) for its exceptional reconciled population, not a universal replacement for fresh qualification.
+- Merge, Ready and default promotion remain subject to applicable owner authority. A narrow conditional merge authorization applies to its named PR and prerequisites, not the portfolio.
+
+At the 13 December inspection [#1009](https://github.com/techrote/cybersand/pull/1009) remained Draft/HOLD. Its producer consolidation, artifact acquisition, complete-ancestry checkout and log transport are not yet current workflow policy. Refresh actual status; historical case populations and runner counts are not permanent architectural requirements.
+
+Use [knowledge and custody tools](../../tools/docs/README.md) for current/historical retrieval and exact evidence. The [retained qualification](../../tools/docs/qualification/post976-ultima-001/README.md) preserves mixed ranking results and unavailable historical fixture bytes.
+
+
 ## Current checkout and repository policy
 
-The active source now has upstream-derived history and a local checkpoint branch.
+The earlier repository checkpoint established upstream-derived history and a local checkpoint branch; the following paragraph retains its original context.
 Use [source checkpoint and recovery](source-checkpoint-and-recovery.md) for exact
 identities, companion workspace scope and dirty-state inspection. No push or
 publication was performed by the documentation rewrite itself. The subsequent

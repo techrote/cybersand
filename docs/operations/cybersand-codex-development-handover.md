@@ -4,30 +4,46 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
 
-## Cumulative development baseline 010A — current owner mandate
+**Current entry point:** refresh admitted main and the assigned independent PR. The [current status](../reference/status-and-roadmap.md), [repository workflow](github-development-and-release.md) and [knowledge tools](../../tools/docs/README.md) supersede old cumulative work-order assumptions. Use the [operator guide](getting-started-and-advanced-features.md) for present feature routes. Original records below retain evidence and conditional historical directions, not a new mandate to resume their branches.
 
-Continue [010A](cumulative-development-baseline-010a.md) on the same authoritative #976 branch. Preserve the complete cumulative product; 010B and 010C publish donors for its sole integrator. Genuine resulting-source runtime builds and one Windows evaluator are authorized. Usable tank/boat integration proceeds with stable mechanics and explicit M5 containment rather than waiting for definitive M5 completion. Original mandatory admission gates, failures, physical-owner acceptance and mainline authorization remain distinct.
+
+**Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
+
+For new work, read the assigned current brief, inspect actual main/branch and
+source/runtime correspondence, then consult the relevant canonical subsystem.
+Use the original programme registers for evidence and delta recovery only.
+The historical mission descriptions below are not standing execution orders.
+
+<a id="cumulative-development-baseline-010a--current-owner-mandate"></a>
+
+## Cumulative development baseline 010A — historical owner mandate
+
+[010A](cumulative-development-baseline-010a.md) continued on the former authoritative #976 branch until the completed admission. Preserve the complete cumulative product; 010B and 010C publish donors for its sole integrator. Genuine resulting-source runtime builds and one Windows evaluator are authorized. Usable tank/boat integration proceeds with stable mechanics and explicit M5 containment rather than waiting for definitive M5 completion. Original mandatory admission gates, failures, physical-owner acceptance and mainline authorization remain distinct.
 
 ## Cumulative feature reconciliation 009 — retained source foundation
 
-[009](cumulative-feature-reconciliation-009.md) established the retained foundation on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and the recovered opt-in ObjectShard M5 source. Its 11 native fixtures pass; five of eight original engine populations qualify, with three retained mechanical failures for 010. Use the [feature register](cumulative-feature-reconciliation-009/feature-register.md) to continue from the current branch without repeating donor discovery. PressureFlow redevelopment is owner-deferred. The earlier 008 mandate below retains its historical source and delivery scope; future 010–014 work advances this same branch.
+[009](cumulative-feature-reconciliation-009.md) established the retained foundation on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and the recovered opt-in ObjectShard M5 source. Its 11 native fixtures pass; five of eight original engine populations qualify, with three retained mechanical failures for 010. Use the [feature register](cumulative-feature-reconciliation-009/feature-register.md) for source-bound donor discovery without repeating the census. PressureFlow redevelopment is owner-deferred. Stages 010–014 advanced the former cumulative branch; use admitted main for independent successor work.
 
-## Cumulative stability 008 — current owner mandate
+<a id="cumulative-stability-008--current-owner-mandate"></a>
 
-The 11 December owner instruction prioritises stability, functional preservation and delivery on `integration/cumulative-stability-and-merge-closure-008`. [Mission 008](cumulative-stability008.md) records the unchanged-law C2048 correction and independent benchmark recovery. Continue Draft PR #974, stacked on #966. Do not restart broad performance research, change ordinary C1024 defaults, mark Ready or merge. The earlier 007 mandate below retains its source/evidence scope.
+## Cumulative stability 008 — historical owner mandate
 
-## Performance purge 007 — superseding owner mandate
+The 11 December owner instruction prioritises stability, functional preservation and delivery on `integration/cumulative-stability-and-merge-closure-008`. [Mission 008](cumulative-stability008.md) records the unchanged-law C2048 correction and independent benchmark recovery. At that checkpoint, Draft PR #974 was stacked on #966, with broad performance research, ordinary C1024 default changes, Ready and merge withheld. The earlier 007 mandate below retains its source/evidence scope.
+
+<a id="performance-purge-007--superseding-owner-mandate"></a>
+
+## Performance purge 007 — historical superseding mandate
 
 The 10 December mandate expressly withdraws previous conditional merge
-authorization. Continue `integration/admission-003-performance-purge-007` under
-PR #966 as **Experimental / Draft / HOLD**. Do not mark Ready, merge or promote
-defaults from a successful gate. The earlier completion-through-merge wording
+authorization for the then-standalone `integration/admission-003-performance-purge-007`
+under PR #966 as **Experimental / Draft / HOLD**. At that point a successful gate
+was not authority to mark Ready, merge or promote defaults. The earlier completion-through-merge wording
 below records that earlier assignment and grants no present authority.
 
 Use the [007 owner route](performance-purge-007.md) for selected experimental
