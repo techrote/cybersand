@@ -16,3 +16,13 @@ def artifact_name(producer: dict, source_commit: str, profile: str) -> str:
     if prefix is None:
         raise ValueError('Producer workflow is not a supported source-built application producer')
     return prefix + profile + '-' + source_commit
+
+
+def chooser_variants(cases: list[str], early: str, compare: bool) -> list[tuple[str, str]]:
+    if early not in ('0', '1'):
+        raise ValueError('Unknown chooser subscription arm')
+    if compare:
+        if cases != ['cellular-materials'] or early != '0':
+            raise ValueError('Paired chooser diagnosis requires the one original Materials case and no separate early selection')
+        return [('control', '0'), ('early', '1')]
+    return [('', early)]

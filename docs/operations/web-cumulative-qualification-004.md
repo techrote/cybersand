@@ -396,6 +396,16 @@ its effect is investigated. Any successful diagnostic must remain separate from
 the original negative cases and from complete profile qualification. Source,
 manifest, native/runtime identities and all original case budgets remain pinned.
 
+
+The separately named `compare_file_chooser_subscription` arm runs only the exact
+original Materials case, control first and early subscription second, on the
+same hosted job/browser installation and same sealed application. Each execution
+keeps its original 900-second case budget, native/byte predicates and independent
+output/receipt. Any failed arm fails the paired job; no composite pass is created.
+Other cases, multiple cases and ambiguous separate early selection refuse this
+comparison. Fixed ordering and host/cache effects remain limitations. This is
+apparatus-only diagnosis; the original full campaigns remain adverse evidence.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

@@ -1,5 +1,5 @@
 import unittest
-from retained_producer_identity import artifact_name
+from retained_producer_identity import artifact_name, chooser_variants
 
 
 class RetainedProducerIdentityTests(unittest.TestCase):
@@ -23,6 +23,17 @@ class RetainedProducerIdentityTests(unittest.TestCase):
         for commit, profile in [('a' * 7, 'compat'), ('a' * 40, 'unknown')]:
             with self.assertRaises(ValueError):
                 artifact_name(original, commit, profile)
+
+    def test_paired_chooser_diagnostic_is_exactly_original_materials_then_early(self):
+        self.assertEqual(chooser_variants(['cellular-materials'], '0', True), [('control', '0'), ('early', '1')])
+        self.assertEqual(chooser_variants(['workbench', 'catalogue'], '0', False), [('', '0')])
+        self.assertEqual(chooser_variants(['cellular-materials'], '1', False), [('', '1')])
+        for cases, early, compare in [(['workbench'], '0', True),
+                                      (['cellular-materials'], '1', True),
+                                      (['cellular-materials', 'workbench'], '0', True),
+                                      (['cellular-materials'], 'invalid', False)]:
+            with self.assertRaises(ValueError):
+                chooser_variants(cases, early, compare)
 
 
 if __name__ == '__main__':
