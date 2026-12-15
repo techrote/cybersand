@@ -56,6 +56,8 @@ const WAVE_SPILL_TUNING := [
 	"workbench_wave_spill_stream_share","workbench_wave_spill_blobs","workbench_wave_spill_stream_draw",
 	# #1015 hybrid tuning: native refuses these unless the hybrid is enabled.
 	"workbench_wave_hybrid_coast","workbench_wave_hybrid_face_shift","workbench_wave_hybrid_gravity","workbench_wave_hybrid_launch","workbench_wave_hybrid_vmax","workbench_wave_hybrid_carry","workbench_wave_hybrid_drag","workbench_wave_hybrid_receive_shift","workbench_wave_hybrid_compress","workbench_wave_hybrid_compress_deep","workbench_wave_hybrid_share_shift","workbench_wave_hybrid_deep_flow","workbench_wave_hybrid_carry_depth",
+	# DISCHARGE-005 drain slot: staged only with the hybrid on.
+	"workbench_wave_hybrid_slot",
 ]
 const PlayableSessionPanel = preload("res://scripts/playable_session_panel.gd")
 const DEFAULT_PLAYABLE_OPTIONS: Dictionary = {"controls":"keyboard_gamepad", "rules":"lap", "camera":"follow"}

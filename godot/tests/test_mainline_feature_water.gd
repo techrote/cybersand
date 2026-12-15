@@ -150,7 +150,7 @@ func control_inventory() -> bool:
 	if not await open_lab(0): return false
 	var spray: RefCounted = bench.water_spray
 	expect(spray._scene_picker.item_count == 17,"eleven selected, four legacy, authentic owner and Wave Hybrid Water starts")
-	expect(spray._profile_picker.item_count == 13,"all eleven original profiles plus appended raw Wave and Wave Hybrid controls")
+	expect(spray._profile_picker.item_count == 14,"all eleven original profiles plus appended raw Wave, Wave Hybrid and smooth-drain Hybrid controls")
 	expect(spray._studio_solver.item_count == 7,"original law selector and advanced route retained")
 	for index: int in 5:
 		if not await choose_tab(index): return false

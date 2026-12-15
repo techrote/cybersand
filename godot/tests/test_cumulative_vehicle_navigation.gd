@@ -167,7 +167,7 @@ func water_access(label: String) -> void:
 	await frames(3)
 	check(bench.water_lab.window.visible,label+": boating Water Lab opens the existing controls")
 	check(native_tick() == tick and host.last_uploaded_world_generation == generation and host.microscenario_liquid_setup == accepted,label+": opening settings does not mutate the paused native World")
-	check(bench.water_spray._profile_picker.item_count == 13,label+": all historical Water profiles plus Wave Hybrid remain available")
+	check(bench.water_spray._profile_picker.item_count == 14,label+": all historical Water profiles plus Wave Hybrid and its smooth-drain profile remain available")
 	bench.water_lab.window.hide()
 	await frames(2)
 
