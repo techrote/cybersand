@@ -5,6 +5,21 @@
   const firefox = /Firefox\//.test(win.navigator.userAgent);
   const guarded = identity.profile === 'threaded' && firefox;
   const lockName = 'cybersand.threaded.firefox.runtime.v1';
+  // Opt-in prototype (default off): ?firefox_threaded_admission=shared admits up to
+  // SHARED_CAPACITY concurrent Firefox Threaded VMs per storage partition, and only
+  // with the batched loader (one wrapper module per context). Slot 0 is the
+  // exclusive lock, so a default (exclusive) tab still refuses while any shared
+  // tab holds it. Profile custody is unchanged: the native profile keeps its own
+  // single-writer lock and refusal UI. Unbatched loaders stay exclusive.
+  const SHARED_CAPACITY = 2;
+  const sharedRequested = guarded &&
+    new URLSearchParams(win.location.search).get('firefox_threaded_admission') === 'shared';
+  let sharedLoader = false;
+  try { sharedLoader = sharedRequested && typeof win.Godot === 'function' &&
+    Function.prototype.toString.call(win.Godot).includes('cybersandBatchWrap'); } catch { sharedLoader = false; }
+  const admission = {mode: sharedRequested && sharedLoader ? 'shared-opt-in' : 'exclusive',
+    requested: sharedRequested ? 'shared' : 'exclusive', batched_loader: sharedLoader,
+    capacity: sharedRequested && sharedLoader ? SHARED_CAPACITY : 1, slot: null};
   const events = [];
   let phase = 'checking', detail = '', terminal = false, invoked = false;
   let engineResolved = false, admitted = false, releaseLease = null;
@@ -61,6 +76,7 @@
       capabilities:{secure_context:win.isSecureContext,cross_origin_isolated:win.crossOriginIsolated,
         shared_array_buffer:typeof win.SharedArrayBuffer==='function',web_locks:!!win.navigator.locks,
         firefox,firefox_threaded_origin_admission:guarded},
+      admission:{...admission},
       admitted,engine_invoked:invoked,engine_start_promise_resolved:engineResolved,progress,
       observation_error:observedError,wasm_linear_capacity_bytes:linearBytes,pthread_metadata:pool,
       assets,events:events.map(e=>({...e})),
@@ -144,20 +160,24 @@
       return Promise.resolve(false);
     }
     move('admission','Checking this browser storage partition and origin before expensive WASM startup.');
-    return new Promise(resolve=>{
+    const names=[lockName];
+    for (let slot=1;slot<admission.capacity;slot++) names.push(lockName+'.shared.'+slot);
+    const refuse=()=>finish('busy',admission.capacity>1
+      ? 'All '+admission.capacity+' shared Firefox Threaded slots in this browser profile are in use. Save and close another CyberSand tab, then reload this tab.'
+      : 'Save and close the other Firefox Threaded CyberSand tab, then reload this tab. Independent browser profiles and origins are not locked by this tab.');
+    const tryslot=(index,resolve)=>{
+      if (index>=names.length) { refuse(); resolve(false); return; }
       try {
-        win.navigator.locks.request(lockName,{mode:'exclusive',ifAvailable:true},lock=>{
+        win.navigator.locks.request(names[index],{mode:'exclusive',ifAvailable:true},lock=>{
           if (terminal) { resolve(false); return; }
-          if (!lock) {
-            finish('busy','Save and close the other Firefox Threaded CyberSand tab, then reload this tab. Independent browser profiles and origins are not locked by this tab.');
-            resolve(false); return;
-          }
-          admitted=true;
+          if (!lock) { tryslot(index+1,resolve); return; }
+          admitted=true; admission.slot=index;
           const lifetime=new Promise(release=>{ releaseLease=release; });
           resolve(true); return lifetime;
         }).catch(error=>{fail(error);resolve(false);});
       } catch(error) { fail(error); resolve(false); }
-    });
+    };
+    return new Promise(resolve=>tryslot(0,resolve));
   }
   const startGame=engine.startGame;
   if (typeof startGame!=='function') { finish('failed','Pinned engine startGame interface unavailable.'); return; }
