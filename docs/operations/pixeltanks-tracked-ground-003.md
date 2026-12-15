@@ -17,6 +17,14 @@ written with it off, and every existing route are unchanged. The retained #983 S
 Mammoth failures are reproduced and kept as the off reference. Evidence:
 [record](../audits/pixeltanks-tracked-ground-003/README.md).
 
+> **Superseded in part by [TRACKED-GROUND-002](pixeltanks-tracked-ground-002.md)
+> (2026-12-15).** The runs described here applied force in Rapier but never reached the
+> native terrain adapter. A loose bank therefore held them without yielding. They also
+> skipped the support multiplier and bearing suppression.
+> TRACKED-GROUND-002 couples them to the soil within the six-station seam and corrects
+> the persistence defect. The results below are kept unchanged as the #1030 record. The
+> Scout bank gain here depends on that bypass.
+
 ## Measured cause
 
 On the original Granular Laboratory route (1024 × 512, raycast virtual tracks, brake 120,

@@ -73,6 +73,12 @@ self-excited by the cellular hull boundary, the basin has its own settling slosh
 drift comes from a Water-contact bias. It adds the opt-in flotation calm and bow-rise
 controls, with defaults unchanged.
 
+[PixelTanks TRACKED-GROUND-002](operations/pixeltanks-tracked-ground-002.md) (Draft/HOLD,
+2026-12-15) couples the TRACKED-GROUND-003 track runs to yielding native soil within the
+six-station seam and fixes their persistence. It adds optional **Traction control**: belts
+spin only as fast as their grip can use. Together they take Scout over the Granular bank
+(576) and the Workyard and back, with the soil really loaded.
+
 [PixelTanks TRACKED-GROUND-003](operations/pixeltanks-tracked-ground-003.md) (Draft/HOLD,
 2026-12-15) explains why raycast crawlers overturn or stall at banks: the front struts meet
 a face the model refuses. It adds opt-in inclined front/rear **Track runs** inside the
