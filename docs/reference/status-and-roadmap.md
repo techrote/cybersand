@@ -26,6 +26,9 @@ The [16 December offscreen frame-commit follow-up](../operations/web-cumulative-
 records Chromium query synchronization evidence, a bounded emitted-loader candidate
 and separate real WebGL pixel/state controls. Full browser qualification and
 product HOLD remain; no admission or shared-VM mode change follows.
+The separate [pointer-ready entry wait](../operations/web-cumulative-qualification-004.md#pointer-ready-launcher-acknowledgement--16-december-2026)
+adds UI acknowledgement within existing bounds; its focused controls do not
+reclassify prior hosted failures.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

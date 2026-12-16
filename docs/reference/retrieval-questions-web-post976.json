@@ -175,6 +175,24 @@
         "../tools/web/test_frame_commit_scissor_dom.mjs",
         "../.github/workflows/web-cumulative-qualification-004.yml"
       ]
+    },
+    {
+      "id": "WEBPOST011",
+      "query": "Can native launcher observations prove that the first browser click can reach Godot, and how does entry acknowledgement preserve the original waits?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Native scene/frames can appear before startup finishes and the engine splash disappears; a focused fast-polling witness sends real pointer input to status-splash.",
+        "The harness additionally requires existing startup ready acknowledgement and a pointer-reachable canvas inside the unchanged original 90/120/180-second waits and 250ms polling, without a retry or admission change.",
+        "Production-polling local controls were non-discriminating; focused observations do not reclassify prior hosted failures or qualify the full application."
+      ],
+      "sources": [
+        "../tools/web/browser_entry_readiness.mjs",
+        "../tools/web/test_browser_entry_readiness.mjs",
+        "../tools/web/browser_smoke.mjs",
+        "../tools/web/persistent_backup_scenarios.mjs"
+      ]
     }
   ]
 }

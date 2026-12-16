@@ -777,6 +777,69 @@ Product, Ready/merge and hosting remain HOLD. Initial persistent presentation is
 a separate source hypothesis under review; no bootstrap, clock, storage or native
 constructor shortcut has been selected here.
 
+## Pointer-ready launcher acknowledgement — 16 December 2026
+
+This is a separate harness correction on top of the committed offscreen-query
+candidate `b88d5d3df6e0b668a64c8224f57c922244f598a9` (tree
+`e1a10508e5ca58bc2c105ebbd3d55cd533a24c33`). Its
+[source-built full campaign](https://github.com/techrote/cybersand/actions/runs/49689880642)
+is still pending. Both builds and hosted contracts pass. Independent portable
+readback verifies the two outer/archive digests and all 29 payload members:
+Compatibility artifact `16950791832`, archive
+`8bd1227affe05f683cd2736f1e262a4f0e7fd58570a812c846ea3d6f5fe64a1e`,
+final loader `8a7f6d47ba70f899036d1a9cff9a65e7d9701dc91cd098dbda136fc5569558c3`;
+Threaded artifact `16950911594`, archive
+`78f3ffedffe9304d9bdd57507cdbb37088773a131629fffb80422d6e8f2018a8`,
+final loader `3033e1beafcbda9e8a9ce31e1a15840feec792172d388f3af31c268719c98639`.
+Every transform stage binds continuously to those actual bytes. The source-built
+Windows Firefox functional artifact `16951620787` passes both original cases
+and the separate six-case real GL control. No complete candidate count is claimed.
+
+A focused local Firefox 142.0.1 headless reproducer observes the original native
+launcher scene/frames condition becoming true while startup remains nonterminal
+`preparing`. Six fast-RAF trials each send the original single pointer action to
+Godot's `status-splash`, not the canvas, then expire the original 30-second
+presentation wait. Passive pointer records retain the actual target and startup
+phase. Six trials using explicit startup acknowledgement and a canvas hit test
+instead select the intended presentation with one pointer activation each.
+These reproduce a possible entry race; they are not full application cases.
+
+**Polling limitation:** the fast reproducer is not the production 250 ms wait.
+With production polling retained, three original-predicate and three strengthened
+trials all succeed locally. That control is non-discriminating. These results do
+not establish that this race caused the earlier hosted selector failures, and
+no such failures are reclassified. The local renderer reports NVIDIA GTX 980
+ANGLE, rather than the hosted Windows Basic Render Driver.
+
+`browser_entry_readiness.mjs::ordinaryBrowserEntryReady` now requires the same
+scene and more than four engine frames, the existing startup API's terminal
+`ready` acknowledgement when that API is present, and a pointer-reachable canvas.
+Legacy packages without that API still require the native scene and reachable
+canvas. It neither focuses the canvas programmatically nor retries a click.
+Cold entry, actual persistence/warm reloads, imported-profile bookmark reload,
+fresh adversarial contenders and the optional render diagnostic share the
+predicate. Each retains its original 90, 120 or 180-second bound, original
+250 ms polling and any existing outer wrapper. Ordinary scene returns and the
+runtime probe's deliberate busy/refusal checks remain unchanged. No product
+admission rule, startup watchdog, scenario assertion or byte check changes.
+
+Three Node controls cover early native publication, splash occlusion, ready
+acknowledgement, refusal states and legacy/source scene behavior. The helper is
+included in harness-source hashes, and render diagnostics record its separate
+hash. Cold/warm entry timing now includes the existing UI acknowledgement;
+older native-publication timings retain their original scope.
+
+Local verification passes all 30 strict Node controls, documentation, historical
+M11, repository identity and provider/scheduling policies. The frozen 33-query
+metrics remain 20/33 rank one, 31/33 within five (MRR 0.7348); the additive Web
+set has 11 questions, all within the first result. Retrieval is not application
+acceptance.
+
+The retained-package workflow can re-execute the unchanged b88 application with
+this separately identified committed harness. That neither rebuilds nor relabels
+the sealed application. Product qualification remains HOLD; original attempts,
+the 32/44 predecessor result and every failed diagnostic remain separate.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).

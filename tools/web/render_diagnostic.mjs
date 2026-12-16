@@ -8,6 +8,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 import {PRESENTATIONS,selectPresentation,requireMainPresentation} from './presentation_selection.mjs';
+import {ordinaryBrowserEntryReady} from './browser_entry_readiness.mjs';
 
 const require=createRequire(import.meta.url),args=new Map();
 for(let index=2;index<process.argv.length;index+=2)args.set(process.argv[index],process.argv[index+1]);
@@ -25,6 +26,7 @@ const report={schema:'cybersand-browser-render-diagnostic-v1',status:'running',q
   measurement_scope:'Observer and Main/native phase costs are subsamples, not GPU completion. RAF, process callbacks and native ticks have separate clocks. Workbench screenshots are deferred until every measurement and resize has finished, so capture cleanup cannot overlap a later viewport arm. Driver comparisons across hosted runners are not matched physical hardware.',
   driver_requested:driver,headed,effects_requested:effects,presentation_requested:presentation,harness_sha256:sha256(readFileSync(new URL(import.meta.url))),
   presentation_selector_sha256:sha256(readFileSync(new URL('presentation_selection.mjs',import.meta.url))),
+  entry_readiness_sha256:sha256(readFileSync(new URL('browser_entry_readiness.mjs',import.meta.url))),
   workbench_navigation_sha256:sha256(readFileSync(new URL('workbench_navigation.mjs',import.meta.url))),
   playwright_version:require('playwright/package.json').version,build_info:null,conditions:[],console:[],page_errors:[],request_failures:[],actions:[],screenshots:[]};
 const save=()=>writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n');
@@ -199,7 +201,7 @@ try{
   });
   url.searchParams.set('web_test','1');
   await bounded(page.goto(url.toString(),{waitUntil:'load',timeout:90000}),'load application',91000);
-  await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&window.cybersand.process_frames>4,null,90000);
+  await waitState(ordinaryBrowserEntryReady,'feature_launcher.tscn',90000);
   report.cold_launcher_ms=performance.now()-started;
   report.rendering=await bounded(page.evaluate(()=>{
     const canvas=document.querySelector('canvas'),gl=canvas?.getContext('webgl2'),ext=gl?.getExtension('WEBGL_debug_renderer_info');

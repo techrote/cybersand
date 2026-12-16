@@ -1,5 +1,6 @@
 import {performance} from 'node:perf_hooks';
 import {monitorContenderLaunch} from './contender_launch_diagnostics.mjs';
+import {ordinaryBrowserEntryReady} from './browser_entry_readiness.mjs';
 
 // Exercise real product entry, refusal, save and retry actions in two independent
 // WASM VMs that share one browser origin. Observation never writes application
@@ -14,10 +15,8 @@ export async function runPersistenceAdversarialScenarios({
     const state = window.cybersand?.persistent_areas;
     return state && (!state.busy || state.quarantined);
   }, null, {timeout: bound(), polling: 250});
-  const launcher = async target => target.waitForFunction(() =>
-    window.cybersand?.scene?.endsWith('feature_launcher.tscn') &&
-    window.cybersand.process_frames > 4,
-  null, {timeout: bound(), polling: 250});
+  const launcher = async target => target.waitForFunction(ordinaryBrowserEntryReady,
+    'feature_launcher.tscn', {timeout: bound(), polling: 250});
   const advance = async (target, label) => {
     await target.bringToFront();
     const before = await snapshot(label + '-before', target);

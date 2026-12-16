@@ -1,4 +1,5 @@
 import {downloadWithClick,fileChooserWithClick} from './download_click_diagnostics.mjs';
+import {ordinaryBrowserEntryReady} from './browser_entry_readiness.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -125,8 +126,7 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
   const reloaded=new URL(page.url());
   for(const key of ['web_native_test','web_residency_test','web_memory_test'])reloaded.searchParams.delete(key);
   await page.goto(reloaded.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
-  await page.waitForFunction(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&
-    window.cybersand.process_frames>4,null,limit());
+  await page.waitForFunction(ordinaryBrowserEntryReady,'feature_launcher.tscn',limit());
   setPhase('portable-checkpoint-reload-bookmark');
   await selectLauncherPresentation('backup-bookmark-fresh-vm-reopen',page);
   await clickControl(/^Continue imported profile/);

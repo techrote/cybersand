@@ -21,6 +21,7 @@ import {downloadWithClick,fileChooserWithClick} from './download_click_diagnosti
 import {prepareControlClick} from './control_click.mjs';
 import {installFileTransportObservation} from './file_transport_observation.mjs';
 import {installEarlyFileChooserSubscription} from './file_chooser_subscription.mjs';
+import {ordinaryBrowserEntryReady} from './browser_entry_readiness.mjs';
 import {runCellularArtScenario,runCellularGeneratorScenario,runCellularMaterialsScenario} from './cellular_feature_scenarios.mjs';
 import {runCellularStrataScenario} from './cellular_strata_scenario.mjs';
 
@@ -60,7 +61,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','control_click.mjs','file_transport_observation.mjs','file_chooser_subscription.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','download_click_diagnostics.mjs','control_click.mjs','browser_entry_readiness.mjs','file_transport_observation.mjs','file_chooser_subscription.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -68,6 +69,7 @@ report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu
 report.cold_startup_scope=scenario==='material-corpus'||nativeProbeRequested||args.get('--residency-probe')==='true'||args.get('--memory-probe')==='true'
   ?'Observer plus explicitly requested private qualification probes; not ordinary owner startup'
   :'Read-only observer, with no private qualification Worlds';
+report.entry_readiness_scope='Existing startup acknowledgement and pointer-reachable canvas are required inside the original launcher wait; native observations alone do not admit a click through the splash.';
 let closingBrowser=false;
 let browser, context, page, retireFileChooserSubscription, phase='startup';
 const deadline = () => Math.max(1,timeout-(performance.now()-started));
@@ -327,8 +329,9 @@ try {
     check('no-unhandled-browser-exception-on-expected-refusal',report.page_errors.length===0,{errors:report.page_errors});
     report.status='expected-refusal';
   }else{
-  if(scenario==='goblin')await waitState(()=>window.cybersand?.scene?.endsWith('goblin.tscn')&&window.cybersand.process_frames>4);
-  else await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.process_frames>4);
+  await page.waitForFunction(ordinaryBrowserEntryReady,
+    scenario==='goblin'?'goblin.tscn':'feature_launcher.tscn',
+    {timeout:Math.min(deadline(),90000),polling:250});
   report[scenario==='goblin'?'cold_goblin_ms':'cold_launcher_ms']=performance.now()-cold;
   const launcher=await snapshot(scenario==='goblin'?'cold-goblin':'cold-launcher');
   check('real-browser-native-extension-available',launcher.capabilities.native_available);
@@ -511,7 +514,8 @@ try {
     const reopenUrl=new URL(page.url());
     for(const key of ['web_native_test','web_residency_test','web_memory_test','web_performance_test'])reopenUrl.searchParams.delete(key);
     await page.goto(reopenUrl.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
-    await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&window.cybersand.process_frames>4);
+    await page.waitForFunction(ordinaryBrowserEntryReady,'feature_launcher.tscn',
+      {timeout:Math.min(deadline(),90000),polling:250});
     phase='persistent-reopen';
     await selectLauncherPresentation('persistent-fresh-vm-reopen');
     await clickControl(/^Persistent areas/);
@@ -706,7 +710,8 @@ try {
     const warmUrl=new URL(page.url());
     for(const key of ['web_native_test','web_residency_test','web_memory_test','web_performance_test'])warmUrl.searchParams.delete(key);
     await page.goto(warmUrl.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
-    await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.process_frames>4);
+    await page.waitForFunction(ordinaryBrowserEntryReady,'feature_launcher.tscn',
+      {timeout:Math.min(deadline(),90000),polling:250});
     report.warm_launcher_ms=performance.now()-warm;
     report.warm_startup_scope='Read-only observer, with no private qualification Worlds';
     await snapshot('warm-launcher');
