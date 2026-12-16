@@ -1580,6 +1580,10 @@ func _refresh_microscenario_controls() -> void:
 		for label: Label in tower_panel.labels: label.visible = false
 	var launcher: Node = get_node_or_null("Layout/ExperimentTowerLauncher")
 	if launcher != null: launcher.visible = not microscenario_hud_hidden
+	for path in ["Layout/DepthLabLauncher", "Layout/PhysicalFlightLabLauncher"]:
+		var auxiliary := get_node_or_null(path) as Control
+		if auxiliary != null:
+			auxiliary.visible = not microscenario_hud_hidden
 	var recording_launcher: Node = get_node_or_null("Layout/GameplayRecordingLauncher")
 	if recording_launcher != null:
 		recording_launcher.visible = not microscenario_hud_hidden
@@ -2848,7 +2852,10 @@ func _process(delta: float) -> void:
 		if shared_workbench != null:
 			_resolve_workbench_camera_mapping()
 	if shared_workbench == null:
-		tower_panel.refresh(tower_active,tower_floor,tower_context)
+		# Tower ownership also backs MicroScenarios. It does not imply that
+		# the ordinary experiment controls belong in that scene.
+		var show_tower := tower_active and not microscenario_hud_hidden and not bool(tower_context.get("micro_active",false))
+		tower_panel.refresh(show_tower,tower_floor,tower_context)
 	update_brush_preview()
 	handle_painting()
 	_present_playable_course_targets()

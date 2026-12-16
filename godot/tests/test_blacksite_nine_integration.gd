@@ -126,6 +126,16 @@ func _desktop() -> void:
 	var installed: bool = await _wait_installed(desktop, p, false)
 	expect(installed, "Desktop did not accept Blacksite at tick zero")
 	if installed:
+		desktop.microscenario_toggle_hud()
+		for frame in 5:
+			await process_frame
+		for control in ["ExperimentControls","DepthLabLauncher","PhysicalFlightLabLauncher","BlacksiteNineControls"]:
+			expect(not desktop.get_node("Layout/"+control).is_visible_in_tree(), "Blacksite HUD leak "+control)
+		desktop.microscenario_toggle_hud()
+		for frame in 5:
+			await process_frame
+		expect(not desktop.tower_panel.visible, "Tower controls visible in restored Blacksite")
+		expect(desktop.get_node("Layout/DepthLabLauncher").visible and desktop.get_node("Layout/PhysicalFlightLabLauncher").visible, "Auxiliary launchers not restored")
 		await _exercise(desktop, p, false, original_minimum)
 		p.show_map()
 		desktop.tower_reset()
@@ -134,6 +144,9 @@ func _desktop() -> void:
 			return desktop.pending_water_exit.is_empty() and not p.active()),
 			"Desktop could not leave the shared complex for Experiment Tower")
 		p.refresh()
+		await process_frame
+		await process_frame
+		expect(desktop.tower_panel.visible, "Tower controls missing after Blacksite exit")
 		_check_left(desktop, p, "desktop", original_minimum)
 	desktop.simulation_worker.stop_worker()
 	desktop.rapier_bridge.shutdown()
