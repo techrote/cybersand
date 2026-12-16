@@ -66,3 +66,11 @@ global class. It now preloads the recipe explicitly.
 - The interactive run exercised the overview, follow, district four,
   HUD hide and restore, switching to Blacksite Nine and returning.
   These observations do not imply owner acceptance.
+
+GEN006 run 49809039739 stopped on Linux and Windows after successful
+import. Godot generated an untracked UID for the shared shader include.
+The persistent-area source ledger and publication checks now hash the
+tracked .gdshaderinc file. Only newly generated .gdshaderinc.uid files
+with a tracked source receive the existing script and shader treatment.
+Unknown files, edits to the include and changed tracked UIDs still fail.
+Run python tools/ci/test_gen006_source_custody.py for the regression.

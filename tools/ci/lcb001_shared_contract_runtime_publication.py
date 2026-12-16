@@ -343,7 +343,7 @@ def input_ledgers(source: str) -> dict:
         }:
             tracked_native.add(path)
         build = path in BUILD_EXACT or path.startswith(("native/tests/", "examples/worldgen/", "godot/tests/fixtures/")) or (
-            path.startswith("godot/") and Path(path).suffix in {".gd", ".tscn", ".tres", ".gdshader"}
+            path.startswith("godot/") and Path(path).suffix in {".gd", ".tscn", ".tres", ".gdshader", ".gdshaderinc"}
         )
         if path in native or build:
             require(kind == b"blob" and mode in (b"100644", b"100755"), "Non-file build input: " + path)
