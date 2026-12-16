@@ -4,7 +4,7 @@ const Trial = preload("res://scripts/physical_actor_trial.gd")
 const BoatConfig = preload("res://scripts/pixelboats_config.gd")
 const FEATURE_SCENES := {
 	"shared_workbench":"res://main.tscn", "play_session":"res://main.tscn",
-	"blacksite":"res://main.tscn", "showcase":"res://main.tscn",
+	"grey_area_51":"res://main.tscn", "blacksite":"res://main.tscn", "showcase":"res://main.tscn",
 	"actors":"res://main.tscn", "sandbox":"res://main.tscn",
 	"liquid_comparison":"res://main.tscn", "materials_lab":"res://materials_lab.tscn",
 	"persistent_areas":"res://persistent_areas.tscn", "wave_flow":"res://wave_flow_evaluation.tscn",
@@ -87,7 +87,7 @@ func _ready() -> void:
 		get_tree().set_meta("cybersand_depth_lab_visited", true)
 		get_tree().change_scene_to_file.call_deferred("res://depth_lab.tscn")
 		return
-	if first_launch and ("--blacksite-nine" in OS.get_cmdline_user_args() or "--showcase" in OS.get_cmdline_user_args()):
+	if first_launch and ("--grey-area-51" in OS.get_cmdline_user_args() or "--blacksite-nine" in OS.get_cmdline_user_args() or "--showcase" in OS.get_cmdline_user_args()):
 		get_tree().change_scene_to_file.call_deferred("res://main.tscn")
 		return
 	_build_menu()
@@ -129,6 +129,7 @@ func _build_menu() -> void:
 	_button(column, "Play session — shared desktop course, five mechanical players and solver choices", "play_session")
 	_button(column, "Player playground — stunt buggy, trials bike, acrobat, spacecraft, material swarms and jet barrel", "player_playground")
 	_button(column, "Deepworks — 1024 × 1024 multilayer material exhibition", "deepworks")
+	_button(column, "Grey Area 51 — five-tile concrete bunker", "grey_area_51")
 	_button(column, "Blacksite Nine — connected industrial complex", "blacksite")
 	_button(column, "Neon Reliquary — four showcase districts", "showcase")
 	_button(column, "Actor sandbox — 46 articulated Rapier rigs / F5", "actors")
