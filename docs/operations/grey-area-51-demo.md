@@ -74,3 +74,10 @@ tracked .gdshaderinc file. Only newly generated .gdshaderinc.uid files
 with a tracked source receive the existing script and shader treatment.
 Unknown files, edits to the include and changed tracked UIDs still fail.
 Run python tools/ci/test_gen006_source_custody.py for the regression.
+
+The subsequent GEN006 49810926623 and GENTEK 49811234515 controls
+also detected a changed global class registry after import. Windows
+Godot 4.7 stable --headless --import reproduced exactly five missing
+Grey Area entries in the portable bootstrap. Explicit preloads alone
+passed gameplay tests but left a fresh import dirty. The tracked registry
+now includes those entries.
