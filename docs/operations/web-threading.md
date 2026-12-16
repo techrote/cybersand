@@ -39,6 +39,10 @@ product HOLD remain; no admission or shared-VM mode change follows.
 The separate [pointer-ready entry wait](web-cumulative-qualification-004.md#pointer-ready-launcher-acknowledgement--16-december-2026)
 adds UI acknowledgement within existing bounds; its focused controls do not
 reclassify prior hosted failures.
+The [Web save-receipt investigation](web-cumulative-qualification-004.md#browser-save-receipt-interception--16-december-2026)
+records an eight-case focused persistence pass and the confirmed transient
+filesystem-receipt interception of Play/Pause. Web omits that desktop path UI;
+the authored file/download, native owners and original resume gate remain.
 
 ## Current recovery delivery
 

@@ -1964,7 +1964,10 @@ func save_setup() -> bool:
 			GeneratedMaps.write_named(_name.text,applied,_generated_active)
 			if not _generated_active.is_empty() else Setup.write_named(_name.text,applied))
 		if not error.is_empty(): return refuse(error)
-	preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
+	# Web exports use a real browser download, not a host filesystem location.
+	# An unused path receipt also overlaps the toolbar before container sorting.
+	if not OS.has_feature("web"):
+		preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
 	if reciprocal_panel != null:
 		var evidence_error: String = reciprocal_panel.save_evidence(_name.text)
 		if not evidence_error.is_empty():

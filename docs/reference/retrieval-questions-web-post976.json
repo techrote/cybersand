@@ -193,6 +193,23 @@
         "../tools/web/browser_smoke.mjs",
         "../tools/web/persistent_backup_scenarios.mjs"
       ]
+    },
+    {
+      "id": "WEBPOST012",
+      "query": "Why can the first Chromium Play Pause click after an authored download hit Open containing folder instead, and how is the Web save receipt corrected without delaying the gate?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "A new desktop filesystem receipt temporarily occupies the toolbar before deferred container sorting; passive Godot input records the actual click hovering its disabled Open containing folder control.",
+        "Web authored saves omit the unusable host-path receipt while preserving the authored file, real browser download, single pointer activation, native pause acknowledgement and original timeout.",
+        "The focused eight-case persistence pass has separate immutable application and harness identities; diagnostic PCK deltas and full source-built qualification remain distinct."
+      ],
+      "sources": [
+        "../godot/scripts/shared_workbench.gd",
+        "../godot/scripts/export_path_actions.gd",
+        "../tools/web/browser_smoke.mjs"
+      ]
     }
   ]
 }

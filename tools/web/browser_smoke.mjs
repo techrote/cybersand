@@ -608,6 +608,9 @@ try {
     await setPaused(false);
     await page.evaluate(()=>{window.__cybersandBrowser.raf=[];});
     const running=await snapshot('running-start');
+    check('browser-authored-download-omits-host-path-actions',
+      !running.controls.some(control=>control.path?.includes('/ExportPathActions/')),
+      {scope:'The authored file remains a real browser download; desktop filesystem receipts have no browser host location.'});
     await page.waitForFunction(tick=>(window.cybersand?.native?.tick??-1)>tick+8,running.native.tick,{timeout:Math.min(deadline(),60000)});
     await page.waitForTimeout(Math.min(5000,deadline()));
     const progressed=await snapshot('running-progression');

@@ -27,6 +27,10 @@ product HOLD remain; no admission or shared-VM mode change follows.
 The separate [pointer-ready entry wait](operations/web-cumulative-qualification-004.md#pointer-ready-launcher-acknowledgement--16-december-2026)
 adds UI acknowledgement within existing bounds; its focused controls do not
 reclassify prior hosted failures.
+The [Web save-receipt investigation](operations/web-cumulative-qualification-004.md#browser-save-receipt-interception--16-december-2026)
+records the focused eight-case persistence pass and a separately reproduced
+toolbar interception by a desktop filesystem receipt before deferred layout.
+The Web correction preserves real downloads and the original resume gate.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

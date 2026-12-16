@@ -840,6 +840,90 @@ this separately identified committed harness. That neither rebuilds nor relabels
 the sealed application. Product qualification remains HOLD; original attempts,
 the 32/44 predecessor result and every failed diagnostic remain separate.
 
+## Browser save receipt interception — 16 December 2026
+
+The [focused retained campaign](https://github.com/techrote/cybersand/actions/runs/49693394053)
+passes all eight original persistence and persistent-backup cases across Firefox
+and Chromium, Compatibility and Threaded. Its application remains sealed source
+`b88d5d3df6e0b668a64c8224f57c922244f598a9`, tree
+`e1a10508e5ca58bc2c105ebbd3d55cd533a24c33`; its separately identified harness is
+`bd30d8c0aa646f0b1ec5e80cb97c0b02174aa829`. This is not the full 44-case matrix.
+Original 90/180-second opening bounds, real reload, native checkpoint identities,
+checksum refusal, independent imported copy and acknowledged durable saves remain.
+All four outer artifact digests were independently read back and verified:
+
+| Browser/profile | Artifact | Outer SHA-256 |
+| --- | --- | --- |
+| Firefox Compatibility | `16953035037` | `4392e7a987060fe0f9db5e64b4f1a2b426c770221d58d52ed841f36a970c8ac3` |
+| Firefox Threaded | `16951553414` | `55076e0a8b0926892ee9df89d319866f244c5e920f422696131b014382f3f3f2` |
+| Chromium Compatibility | `16952576453` | `9fe6f3de0b235bbec29f6280ccbf7ddd6081359c9e2f2b7ff3d4ceaae3239b37` |
+| Chromium Threaded | `16951564607` | `59a1deb46cc41b8a0fe3769c890d74f526d82cc91c4485e863c37aedb222dcd9` |
+
+The original b88 source-built matrix separately reaches a reproducible Chromium
+failure after the authored-start download: native paint and the real download
+pass, but the next Play/Pause activation leaves both owners paused until its
+unchanged 60-second wait expires. Process frames advance and the native World
+remains healthy. Compatibility and Threaded functional cases share that failure;
+their source-bound negative reports remain unchanged.
+
+A headless Chromium 141.0.7390.37 SwiftShader control using the sealed b88
+Compatibility package reproduces this first-click failure. A later identical
+pointer activation succeeds. Browser pointer down/up reach the focused canvas;
+there is no intervening browser blur. A separate frame-wait diagnostic succeeds,
+but no delay, retry or alternative activation was added to qualification.
+
+To identify the recipient, an explicitly modified local diagnostic PCK adds a
+bounded passive Godot input observer. Its builder verifies all 2,102 original PCK
+member MD5s and records the base/new SHA-256 plus each remap, class-cache and
+observer-source delta. This is not a sealed application or qualification result.
+The actual failing down/up at `(154,29)` in engine frame 92 hover
+`ExportPathActions/.../OpenContainingFolder`, not Play/Pause. The newly visible
+receipt occupies `(20,16,189,52)` before deferred container sorting. After sorting,
+it occupies `(20,278,1560,78)` and the same pointer reaches Play/Pause. The folder
+control is disabled in Web. This establishes a product layout/input interception,
+rather than a missing native progress acknowledgement or browser focus loss.
+Initial probe setup failures and a raw-script class-cache binding failure are
+retained and excluded from this causal witness.
+
+`shared_workbench.gd::save_setup` now retains the filesystem-location receipt for
+desktop saves and omits it for Web authored saves. Web keeps the same authored
+file write, success/refusal messages, browser download, bytes and event custody.
+The virtual `user://` location is not the user's downloaded host file. No generic
+receipt, persistent controller, native owner, shader, startup admission or timeout
+changes. The original ordinary download→single Play/Pause→native progress path
+remains the regression; an additional check after its acknowledgement requires
+the absence of desktop filesystem actions.
+
+The diagnostic candidate retains the same passive observer and routes the exact
+working `shared_workbench.gd` source through an explicit additional PCK remap.
+Its first Play down/up in frame 90 reach the actual Play button with no receipt
+present; both owners resume within 3.5 seconds of the real click. There is no
+inserted frame wait, extra click or engine/browser error. These modified-package
+results establish the narrow correction, not source-built application acceptance.
+The baseline PCK is
+`64e53df51ccb0fb4d0d8a321a5392a332f9505c92c0133aa6ba0cd98e7801aae`;
+observer control PCK
+`4c7c30960c245a0bd6f33fe86b10c2410a8bf22063c0bc2232a45f33f3fc03da`;
+observer-plus-candidate PCK
+`6ada92afa9d4dbb8bd896d986f76c41ad5ba78a51499fead9afef8c997b52361`.
+The tested working script is
+`fd1ff8e8fb6f93c85096ff7be9f81ff393f49773022ba1e989c0d53657417012`,
+on recoverable checkpoint `bd30d8c0aa646f0b1ec5e80cb97c0b02174aa829`.
+Local command is `node download-resume.mjs <output-label> diagnostic-candidate`,
+900-second route scope, original 60-second resume observation. Raw receipts and
+script copies remain under the owned `web1044-evidence/followup-20261216` directory;
+no diagnostic PCK, observer or raw log is a production import.
+Local verification passes 30 strict Node controls, browser-harness syntax,
+documentation, historical M11, repository and provider/scheduling policies.
+Python delivery controls pass 64/65 locally; the existing symlink-boundary case
+cannot create a symlink under this Windows account (`WinError 1314`). It remains
+unchanged and is required on hosted Linux. Frozen retrieval remains 20/33 rank
+one, 31/33 within five, MRR 0.7348; all 12 additive Web questions rank first.
+Manual source review retains the application/harness split, diagnostic deltas and
+original failure qualifiers. Neither retrieval nor identity checks grant runtime
+acceptance. All three tracked portable Godot bootstrap files remain unchanged.
+Product acceptance remains HOLD pending fresh complete source-built qualification.
+
 ## Source authority
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).
