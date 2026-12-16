@@ -96,13 +96,13 @@ def source_identity(root: Path, native_path: str, generated_import) -> dict:
     for name in filter(None, additions.decode().split("\0")):
         path = root / name
         regular(path)
-        uid = (name.endswith((".gd.uid", ".gdshader.uid", ".gdextension.uid"))
+        uid = (name.endswith((".gd.uid", ".gdshader.uid", ".gdshaderinc.uid", ".gdextension.uid"))
                and name[:-4] in tracked and path.stat().st_size <= 64
                and re.fullmatch(rb"uid://[a-z0-9]{1,20}\r?\n?", path.read_bytes()) is not None)
         require(uid or generated_import(root, name), "Untracked execution input: " + name)
         generated[name] = sha(path)
     # An ignore rule cannot hide additional executable Godot source.
-    for suffix in ("*.gd", "*.gdshader", "*.tscn", "*.tres", "*.gdextension"):
+    for suffix in ("*.gd", "*.gdshader", "*.gdshaderinc", "*.tscn", "*.tres", "*.gdextension"):
         for path in (root / "godot").rglob(suffix):
             relative = path.relative_to(root).as_posix()
             if not relative.startswith("godot/.godot/"):

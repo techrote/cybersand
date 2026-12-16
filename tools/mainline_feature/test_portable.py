@@ -222,6 +222,49 @@ class PortableControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unregistered execution"):
             qualify_portable.verify_import_delta(root, before)
 
+    def test_interaction_include_custody(self):
+        root = self.root.resolve()
+        for name in (*run_interactions.SCRIPTS.values(), "godot/mask.gdshaderinc"):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("// fixture")
+        (root / ".gitignore").write_text("hidden.gdshaderinc")
+        for args in (["init", "-q"], ["add", "."], ["-c", "user.name=fixture", "-c",
+                     "user.email=fixture@example.invalid", "commit", "-qm", "fixture"]):
+            subprocess.run(["git", *args], cwd=root, check=True)
+        def snapshot():
+            return run_interactions.source_identity(root, "", lambda *_: False)
+        uid = root / "godot/mask.gdshaderinc.uid"
+        uid.write_text("uid://abc123")
+        result = snapshot()
+        self.assertIn("godot/mask.gdshaderinc", result["files_sha256"])
+        self.assertIn("godot/mask.gdshaderinc.uid", result["generated_metadata_sha256"])
+        uid.write_text("malformed")
+        with self.assertRaisesRegex(RuntimeError, "Untracked execution input"):
+            snapshot()
+        uid.unlink()
+        (root / "godot/hidden.gdshaderinc").write_text("// ignored")
+        with self.assertRaisesRegex(RuntimeError, "Unrecorded Godot execution input"):
+            snapshot()
+
+    def test_shader_include_import_requires_known_source_and_valid_uid(self):
+        root, before = self.imported_fixture()
+        source = root / "godot/mask.gdshaderinc"
+        uid = source.with_suffix(".gdshaderinc.uid")
+        uid.write_text("uid://abc123")
+        with self.assertRaisesRegex(ValueError, "unregistered execution"):
+            qualify_portable.verify_import_delta(root, before)
+        uid.unlink()
+        source.write_text("float mask() { return 1.0; }")
+        with self.assertRaisesRegex(ValueError, "unregistered execution"):
+            qualify_portable.verify_import_delta(root, before)
+        before = package.files(root, omit_manifest=False)
+        uid.write_text("malformed")
+        with self.assertRaisesRegex(ValueError, "unregistered execution"):
+            qualify_portable.verify_import_delta(root, before)
+        uid.write_text("uid://abc123")
+        self.assertIn("godot/mask.gdshaderinc.uid", qualify_portable.verify_import_delta(root, before))
+
     def test_import_invalid_uid_refused(self):
         root, before = self.imported_fixture()
         (root / "godot/a.gd.uid").write_text("not a generated UID")

@@ -25,7 +25,7 @@ from run_windows_godot_regressions import (
 from check_repository import verify_rapier_overrides
 
 ROOT = Path(__file__).resolve().parents[2]
-SUFFIXES = {".gd", ".tscn", ".tres", ".gdshader"}
+SUFFIXES = {".gd", ".tscn", ".tres", ".gdshader", ".gdshaderinc"}
 RUNTIME_PATHS = {
     "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
     "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
@@ -105,7 +105,7 @@ def source_identity(project: Path) -> dict:
         # ignore a new sidecar for an existing tracked source; modifications to
         # tracked UIDs and new/untracked source remain source-custody failures.
         generated_uid = (line.startswith("?? ")
-                         and path.endswith((".gd.uid", ".gdshader.uid"))
+                         and path.endswith((".gd.uid", ".gdshader.uid", ".gdshaderinc.uid"))
                          and path[:-4] in tracked)
         # Windows imports re-save these four text files from CRLF to LF. A
         # porcelain M alone can survive that canonical no-op. Do not suppress

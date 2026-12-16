@@ -165,7 +165,7 @@ def verify_qualification(directory: Path, value: dict, platform: str, source: st
     expected = ledgers["source_inputs"] | ledgers["build_inputs"]
     required = set(ledgers["source_inputs"]) | {
         path for path in ledgers["build_inputs"] if path.startswith("godot/")
-        and Path(path).suffix in {".gd", ".tscn", ".tres", ".gdshader"}}
+        and Path(path).suffix in {".gd", ".tscn", ".tres", ".gdshader", ".gdshaderinc"}}
     required |= {"Makefile", "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
                  "tools/ci/run_persistent_areas_qualification.py"}
     required |= set(engine.windows.RAPIER_IMPORT_DESCRIPTORS)

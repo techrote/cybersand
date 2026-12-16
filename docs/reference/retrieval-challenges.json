@@ -814,6 +814,17 @@
       ]
     },
     {
+      "id": "SCENE-GREY-51",
+      "query": "How do I enter Grey Area 51 and explore its five bunker districts without losing edits when I change the camera?",
+      "canonical": ["operations/grey-area-51-demo.md"],
+      "facts": [
+        "Grey Area 51 opens from the feature launcher or Ctrl+F11.",
+        "Five districts share a single 960 by 192 rectangle. The tile map moves only the camera and F restores player follow.",
+        "Camera changes retain edits. Fresh reset rebuilds the entire bunker."
+      ],
+      "sources": ["../godot/scripts/grey_area_51.gd", "../godot/scripts/blacksite_nine_presentation.gd"]
+    },
+    {
       "id": "SCENE03",
       "query": "How do I explore Blacksite Nine's connected 3×3 map from the surface lab through the underground districts, and do tile views, boundary crossings and reset preserve edits?",
       "canonical": [

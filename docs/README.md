@@ -876,6 +876,8 @@ whole-map replay. `--deepworks` opens its separate scene from the desktop launch
 The [PR #185 completion record](audits/2026-10-20-deepworks-pr185-completion.md)
 owns the reaction-evidence correction and final hosted acceptance.
 
+For [Grey Area 51](operations/grey-area-51-demo.md), use Ctrl+F11 to explore five connected bunker districts.
+
 For **Blacksite Nine**, start with the
 [connected-complex guide](operations/blacksite-nine-demo.md): Shift+F11 entry,
 the 3Ã—3 camera map, twelve shared passages, player-follow exploration and the

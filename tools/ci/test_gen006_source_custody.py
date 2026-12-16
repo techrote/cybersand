@@ -7,7 +7,7 @@ runner=importlib.import_module("run_persistent_areas_qualification")
 class SourceCustody(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(); self.root=pathlib.Path(self.temp.name)
-        for name in ("Makefile","tools/build_native_extension.sh","tools/build_native_extension_windows.sh","tools/ci/run_persistent_areas_qualification.py","tools/ci/run_gen006_storage_recovery.py","godot/probe.gd","godot/probe.gdshader"):
+        for name in ("Makefile","tools/build_native_extension.sh","tools/build_native_extension_windows.sh","tools/ci/run_persistent_areas_qualification.py","tools/ci/run_gen006_storage_recovery.py","godot/probe.gd","godot/probe.gdshader","godot/probe.gdshaderinc"):
             p=self.root/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_text("# fixture\n")
         self.git("init","-q"); self.commit()
     def tearDown(self): self.temp.cleanup()
@@ -17,8 +17,23 @@ class SourceCustody(unittest.TestCase):
         self.git("add","."); self.git("-c","user.name=Independent review","-c","user.email=review@example.test","commit","-qm","fixture")
     def delta(self): return runner.source_identity(self.root/"godot")["local_delta"]
     def test_generated_script_and_shader_uids_are_not_source_drift(self):
-        for name in ("probe.gd.uid","probe.gdshader.uid"): (self.root/"godot"/name).write_text("uid://generated\n")
+        for name in ("probe.gd.uid","probe.gdshader.uid","probe.gdshaderinc.uid"): (self.root/"godot"/name).write_text("uid://generated\n")
         self.assertEqual(self.delta(),[])
+    def test_shader_include_custody(self):
+        name = "godot/probe.gdshaderinc"
+        before = runner.source_identity(self.root/"godot")
+        (self.root/name).write_text("// changed shader include")
+        after = runner.source_identity(self.root/"godot")
+        self.assertNotEqual(before["source_inputs_sha256"][name], after["source_inputs_sha256"][name])
+        self.assertTrue(any(name in row for row in after["local_delta"]))
+        unknown = self.root/"godot/unknown.gdshaderinc.uid"
+        unknown.write_text("uid://unknown")
+        self.assertTrue(any(unknown.name in row for row in self.delta()))
+        uid = self.root/(name+".uid")
+        uid.write_text("uid://original")
+        self.commit()
+        uid.write_text("uid://changed")
+        self.assertTrue(any(uid.name in row for row in self.delta()))
     def test_modified_tracked_uid_is_source_drift(self):
         p=self.root/"godot/probe.gd.uid";p.write_text("uid://original\n");self.commit();p.write_text("uid://changed\n")
         self.assertTrue(any("probe.gd.uid" in item for item in self.delta()))

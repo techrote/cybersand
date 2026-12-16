@@ -1854,6 +1854,10 @@ Theatre's 640 × 360 default. Native ABI and material rules are unchanged.
 Runtime and actual rendered acceptance remain separately scoped by the
 [dated exhibition audit](../audits/2026-10-20-deepworks-exhibition.md).
 
+**Grey Area 51, 2026-12-16**
+
+The [five-district bunker](../operations/grey-area-51-demo.md) adds a desktop showcase using one native world and the existing map controls. Browser delivery remains separately qualified.
+
 **Connected scene content, 2026-10-18:**
 [Blacksite Nine](../operations/blacksite-nine-demo.md) composes nine 320 × 320
 districts into one 960 × 960 native region: a surface laboratory between two

@@ -7,6 +7,7 @@ const Tower = preload("res://scripts/experiment_tower.gd")
 const ReferencePack = preload("res://scripts/microscenario_reference_pack.gd")
 const Showcase = preload("res://scripts/showcase_tiles.gd")
 const BlacksiteNine = preload("res://scripts/blacksite_nine.gd")
+const GreyArea51 = preload("res://scripts/grey_area_51.gd")
 const PhysicalTrial = preload("res://scripts/physical_actor_trial.gd")
 const PlayerCourse = preload("res://scripts/player_playground_course.gd")
 const PLAYER_COURSE_ID: String = "playground/player-course"
@@ -22,6 +23,7 @@ static func ids() -> Array[String]:
 	# PLAY-COMP-002: opt-in authored course in the existing MicroScenario picker.
 	# The playable mechanical controller is selected separately through F5 SetP.
 	result.append(PLAYER_COURSE_ID)
+	result.append(GreyArea51.SCENARIO_ID)
 	for arm: String in PhysicalTrial.ARMS: result.append(PhysicalTrial.PREFIX + arm)
 	return result
 
@@ -163,7 +165,7 @@ static func exploratory_actor_map(definition: Dictionary) -> bool:
 	var id: String = str(definition.get("id", ""))
 	return (definition.get("maturity", "") == "exploratory"
 		and definition.get("execution", {}).get("policy", "") == "owner"
-		and (id == CyberMicroScenarioContract.WORKBENCH_ID or id == PLAYER_COURSE_ID or id == BlacksiteNine.SCENARIO_ID
+		and (id == CyberMicroScenarioContract.WORKBENCH_ID or id == PLAYER_COURSE_ID or id in [BlacksiteNine.SCENARIO_ID, GreyArea51.SCENARIO_ID]
 			or Showcase.contains(id) or PhysicalTrial.contains(id)))
 
 static func player_configuration(scenario_id: String) -> Dictionary:
@@ -174,6 +176,7 @@ static func player_configuration(scenario_id: String) -> Dictionary:
 static func definition(scenario_id: String, seed: int = 0) -> Dictionary:
 	if scenario_id == PLAYER_COURSE_ID: return player_playground_definition(seed)
 	if PhysicalTrial.contains(scenario_id): return PhysicalTrial.definition(scenario_id, seed)
+	if scenario_id == GreyArea51.SCENARIO_ID: return GreyArea51.definition(seed)
 	if scenario_id == BlacksiteNine.SCENARIO_ID:
 		return BlacksiteNine.definition(seed)
 	if Showcase.contains(scenario_id):
