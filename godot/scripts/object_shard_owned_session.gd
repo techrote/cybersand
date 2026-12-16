@@ -1524,7 +1524,18 @@ func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
 	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size()>256:
 		return {"accepted":false,"reason":"world_support_completed_owner_boundary_required"}
 	if _m5_enabled and int(m5_status().get("microfragment_count",0))>0:
-		return {"accepted":false,"reason":"world_support_compact_contact_cohort_not_qualified"}
+		if cells.size() > 64:
+			return {"accepted":false,"reason":"Compact fragments limit a single support removal to 64 cells."}
+		var changes: Array = []
+		for cell in cells:
+			changes.append({"position":cell,"material":0})
+		var withdrawal := request_m5_native_edit(changes,"",true)
+		if withdrawal.get("ok",false):
+			withdrawal["removed_cells"] = cells.size()
+			withdrawal["committed"] = true
+			refresh_dynamic_states()
+			_publish()
+		return withdrawal
 	# A specific erasure operation retains ordinary edit protection. It only
 	# removes witnessed ambient World Wall; the native owner authenticates every
 	# cell before its first write, including fringe contact and foreign custody.
@@ -1560,13 +1571,13 @@ func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
 	return receipt
 
 
-func request_m5_native_edit(changes: Array, stop_after: String = "") -> Dictionary:
+func request_m5_native_edit(changes: Array, stop_after: String = "", withdraw_support: bool = false) -> Dictionary:
 	if not _material_boundary() or _m5_pending or not _m5_enabled or changes.is_empty() or changes.size() > 64:
 		return {"accepted":false,"reason":"m5_native_edit_owner_boundary"}
-	var inspected: Dictionary = _m5_operation("native_edit_inspect",null,{"changes":changes})
+	var inspected: Dictionary = _m5_operation("native_edit_inspect",null,{"changes":changes,"withdraw_support":withdraw_support})
 	if not inspected.get("ok",false) or inspected.get("noop",false):
 		return inspected
-	var committed: Dictionary = _m5_operation("native_edit_commit",null,{"capture":inspected.capture})
+	var committed: Dictionary = _m5_operation("native_edit_commit",null,{"capture":inspected.capture,"withdraw_support":withdraw_support})
 	_m5_native_edit_pending = bool(committed.get("native_edit",{}).get("pending",false))
 	if not committed.get("ok",false):
 		# An exceptional failure may have happened after a material write but

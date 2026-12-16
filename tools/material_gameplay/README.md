@@ -12,7 +12,7 @@ research/material-interaction-gameplay-laboratory-001. A push runs it only when
 .github/material-gameplay-laboratory-windows-request.json changes. Routine scene,
 evidence and documentation commits do not trigger another execution. Its explicit
 manual trigger also accepts the exact codex/admit-creative,
-codex/admit-refinement, codex/admit-web, codex/admit-wave, codex/admit-assists, codex/admit-drain, codex/admit-tracks, codex/admit-split, codex/admit-tower and codex/recover-air integration branches in techrote/cybersand. The request is bound to
+codex/admit-refinement, codex/admit-web, codex/admit-wave, codex/admit-assists, codex/admit-drain, codex/admit-tracks, codex/admit-split, codex/admit-tower, codex/recover-air and codex/m5-loaded-support integration branches in techrote/cybersand. The request is bound to
 the actual event SHA, repository, workflow ref and run/attempt.
 
 The job materializes three existing Windows LFS objects, validates the pinned

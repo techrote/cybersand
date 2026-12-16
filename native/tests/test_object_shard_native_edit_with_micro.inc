@@ -56,6 +56,7 @@ void m5_native_edit_with_completed_compact(int interruption) {
         CHECK(c.registry().microfragment().observation==micro[0]);
     };
     if (!interruption) {
+        CHECK(c.commit_native_edit_with_micro(frontier,targets,poses,micro,reservation,progress,true)==Outcome::Unsupported);unchanged();
         CHECK(commit({})==Outcome::Invalid);unchanged();
         auto bad=targets;bad[0].replacement={Material::Wood};
         CHECK(commit(bad)==Outcome::Unsupported);unchanged();

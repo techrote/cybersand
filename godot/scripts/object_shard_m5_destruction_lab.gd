@@ -1681,7 +1681,7 @@ func _pump_renaissance_authoring() -> void:
 				_notice.text = "Support removal readback did not confirm every World cell. Diagnostics retained."
 				return
 		_cleared_support_groups[int(request.group)] = true
-		_notice.text = "%d World support cells removed; terrain rebuilt and loaded structures woken. Resume to collapse." % int(receipt.get("removed_cells",0))
+		_notice.text = "%d World support cells removed; terrain rebuilt and loaded structures woken. Resume to see whether the remaining supports hold." % int(receipt.get("removed_cells",0))
 		_overlay.queue_redraw()
 		return
 	for request: Dictionary in _authoring_queue:

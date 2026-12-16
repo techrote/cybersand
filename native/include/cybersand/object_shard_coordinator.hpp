@@ -539,7 +539,7 @@ public:
     [[nodiscard]] Outcome commit_native_edit_with_micro(const NativeEditFrontier& frontier,
         std::span<const NativeEditTarget> targets, std::span<const PoseSample> full_poses,
         std::span<const MicrofragmentObservation> compact_observations,
-        NativeEditReservation& reservation, NativeEditProgress& progress);
+        NativeEditReservation& reservation, NativeEditProgress& progress, bool withdraw_support = false);
     [[nodiscard]] bool native_edit_pending() const noexcept;
     [[nodiscard]] const NativeEditProgress& native_edit_progress() const noexcept { return native_edit_.progress; }
     [[nodiscard]] std::span<const NativeEditTarget> native_edit_targets() const noexcept;
@@ -752,6 +752,7 @@ private:
     } micro_split_{};
     [[nodiscard]] bool microfragment_split_owners_current() const noexcept;
     struct NativeEditBarrier {
+        bool withdraw_support{};
         struct FullFence {
             PoseSample pose{};
             std::uint64_t payload_digest{}, material_revision{}, topology_revision{},

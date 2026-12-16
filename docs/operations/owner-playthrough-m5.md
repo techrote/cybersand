@@ -4,7 +4,7 @@ status: Experimental
 document-kind: guide
 scope: Issue983 practical ObjectShard correction; owner physical evaluation remains outstanding
 canonical-for: [owner-playthrough-m5]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-16
 related-documents: [cumulative-mechanical-owner-evaluation.md]
 ---
 
@@ -24,8 +24,20 @@ storeys should fall about ten cells onto the floor while Pier3 stays steady.
 The removed footing marker clears after actual native and terrain acknowledgement.
 The witnessed support operation removes only unchanged ambient World-owned Wall,
 rebuilds the actual terrain and wakes the bounded full-body cohort. Ordinary
-painting retains its existing physical-custody fence. Removal with active compact
-fragments remains explicitly refused pending qualification of that contact cohort.
+painting retains its existing physical-custody fence. The experimental loaded-support branch also admits
+up to 64 marked cells in one transaction with active compact fragments. Larger
+groups refuse as a unit. After terrain installation the main thread wakes the
+verified cohort of up to 16 full and four compact bodies without changing pose
+or velocity. The native owner mirrors the observed wake. Other owners, motion
+claims and occupied cell centres stay protected. Sleeping bodies can report no
+contacts, so this path does not rely on a nonempty contact list.
+
+**Fragmentation Tower.** Set two mechanical segments and Bounce, then reset.
+Cut module 14 and release compact. After settling, remove the second landing
+shelf. Compare with removing the first shelf in a fresh run. Module 2 provides
+an indirect load through the intervening bodies. Remaining posts can still
+carry part of a load. The marker confirms removal, not guaranteed collapse.
+The regression is `godot/tests/test_object_shard_m5_loaded_support.gd`.
 
 **Acid Undercut.** Resume briefly so the three counterweighted structures rest on
 their left foundations. Pause, choose Add marked reagent, then resume. Native
@@ -176,3 +188,21 @@ Local development uses pinned Godot4.7 and the foundation's exact Rapier runtime
 A locally rebuilt extension with a differing compiler is development evidence;
 it does not substitute for the pinned Linux/Windows build and portable evaluator
 qualification recorded by the parent delivery manifest.
+
+## 2026-12-16 loaded support candidate
+
+Local delta over ffb01837 in codex/m5-loaded-support. Linux x86_64 WSL,
+Godot 4.7 stable headless, Rapier2D 0.35.2, two mechanical segments, Bounce.
+The extension built with g++ 13.3.0 and tools/build_native_extension.sh
+had SHA-256 6807978dee73da529cc80c08cb3a552a92c13b632ec594f7de493739f17025f7.
+Run Godot with --headless --path godot --script res://tests/test_object_shard_m5_loaded_support.gd
+(150 s limit). Loaded support, native authoring and compact recut passed.
+An expanded 450 s probe tested each of 16 released modules against four
+shelves in separate sessions. After 240 intervals, withdraw one shelf and
+advance 120 intervals. All 64 reached the endpoint. Local vertical motion
+was about three cells, and all 48 distant controls moved less than 0.01 cell
+vertically. These are displacement measurements, not general stability bounds.
+Earlier controls refused all four loaded edits under ordinary two-cell
+clearance. Testing against the combined compact raster still refused direct
+support until external occupancy and compact cell centres were checked separately.
+Windows, graphical assessment and hosted qualification remain outstanding.

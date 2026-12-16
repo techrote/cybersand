@@ -109,6 +109,17 @@ struct SupportWakePlan {
 // Authenticate every neighbour while the source still has its ordinary
 // geometry-pending barrier. A stale peer must leave the source ACK retryable;
 // acknowledging the source first would strand the continuing transaction.
+const char* wake_verified_resources(PhysicsServer2D* server,const SupportWakePlan& plan) {
+    for(std::size_t i=0;i<plan.count;++i)
+        server->body_set_state(plan.rids[i],PhysicsServer2D::BODY_STATE_SLEEPING,false);
+    for(std::size_t i=0;i<plan.count;++i)
+        if(Transform2D(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_TRANSFORM))!=plan.transforms[i]||
+           Vector2(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY))!=plan.velocities[i]||
+           double(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY))!=plan.angular[i]||
+           bool(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_SLEEPING)))return "cut_support_actual_wake_changed_motion";
+    return nullptr;
+}
+
 const char* prepare_support_wake(const os::Coordinator& c,const ObjectShardM5State& state,
         const ObjectShardM5State::ContinuingGeometry& pending,SupportWakePlan& plan) {
     plan={};
@@ -164,13 +175,7 @@ const char* prepare_support_wake(const os::Coordinator& c,const ObjectShardM5Sta
 const char* apply_support_wake(os::Coordinator& c,
         const ObjectShardM5State::ContinuingGeometry& pending,const SupportWakePlan& plan) {
     auto* server=PhysicsServer2D::get_singleton();if(!server)return "cut_support_backend_missing";
-    for(std::size_t i=0;i<plan.count;++i)
-        server->body_set_state(plan.rids[i],PhysicsServer2D::BODY_STATE_SLEEPING,false);
-    for(std::size_t i=0;i<plan.count;++i)
-        if(Transform2D(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_TRANSFORM))!=plan.transforms[i]||
-           Vector2(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY))!=plan.velocities[i]||
-           double(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY))!=plan.angular[i]||
-           bool(server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_SLEEPING)))return "cut_support_actual_wake_changed_motion";
+    if(const auto* failure=wake_verified_resources(server,plan))return failure;
     const auto acknowledged=c.acknowledge_support_withdrawal(pending.acknowledgement,
         std::span(plan.full.data(),pending.full_wake_count),std::span(pending.compact_wakes.data(),pending.compact_wake_count));
     return acknowledged.outcome==os::Outcome::Accepted?nullptr:"cut_support_native_wake_acknowledgement";

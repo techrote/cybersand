@@ -4,6 +4,8 @@
 if(operation=="native_edit_inspect"||operation=="native_edit_commit"||operation=="native_edit_terrain") {
     if(!object_shard_m5_||!c.microfragment_active())return refuse("native_edit_active_compact_required");
     auto& state=*object_shard_m5_;auto& edit=state.native_edit;
+    const bool withdraw=identity.get("withdraw_support",false).get_type()==Variant::BOOL &&
+        static_cast<bool>(identity.get("withdraw_support",false));
     const bool acknowledging=operation=="native_edit_terrain";
     if((!acknowledging&&state.pending())||
         (acknowledging&&(!edit.pending||edit.quarantined||!c.native_edit_pending())))
@@ -54,6 +56,8 @@ if(operation=="native_edit_inspect"||operation=="native_edit_commit"||operation=
         if(!identity.has("capture")||identity["capture"].get_type()!=Variant::DICTIONARY)
             return refuse("native_edit_capture_required");
         captured=identity["capture"];
+        if (captured.get("withdraw_support",false)!=Variant(withdraw))
+            return refuse("native_edit_support_mode_changed");
         if(!captured.has("frontier")||captured["frontier"].get_type()!=Variant::DICTIONARY||
             !captured.has("targets")||captured["targets"].get_type()!=Variant::ARRAY||
             !captured.has("resources")||captured["resources"].get_type()!=Variant::ARRAY)
@@ -102,6 +106,31 @@ if(operation=="native_edit_inspect"||operation=="native_edit_commit"||operation=
         const auto required=c.native_edit_terrain();const auto& snapshot=c.snapshot(false);
         if(const auto* failure=required_terrain_readback(server,state.space,terrain_nodes,snapshot.terrain_chunks,required,installed,physical))
             return refuse(failure);
+        if(bool(edit.capture.get("withdraw_support",false))) {
+            SupportWakePlan plan{};
+            if(full.size()>16 || compact.size()>os::kMicrofragmentSlots ||
+               full.size()+compact.size()>plan.rids.size())return refuse("support_wake_capacity");
+            for(std::size_t i=0;i<full.size();++i) {
+                const Dictionary row=resources[static_cast<std::int64_t>(i)];
+                const auto id=static_cast<std::uint64_t>(String(row["instance_id"]).to_int());
+                auto* node=Object::cast_to<RigidBody2D>(ObjectDB::get_instance(id));
+                if(!node)return refuse("support_wake_missing_full");
+                plan.rids[plan.count++]=node->get_rid();
+            }
+            for(const auto& observation:compact) {
+                std::size_t index=0;
+                while(index<state.micro_resources.size() &&
+                      state.micro_resources[index].resource.get_id()!=observation.resource.resource_id)++index;
+                if(index==state.micro_resources.size())return refuse("support_wake_missing_compact");
+                plan.rids[plan.count++]=state.micro_resources[index].resource;
+            }
+            for(std::size_t i=0;i<plan.count;++i) {
+                plan.transforms[i]=server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_TRANSFORM);
+                plan.velocities[i]=server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY);
+                plan.angular[i]=server->body_get_state(plan.rids[i],PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY);
+            }
+            if(const auto* failure=wake_verified_resources(server,plan))return refuse(failure);
+        }
         const auto accepted=c.acknowledge_native_edit_terrain(edit.reservation,installed);
         if(accepted!=os::Outcome::Accepted)return outcome(accepted);
         edit.pending=false;edit.installed_terrain=physical;
@@ -114,6 +143,11 @@ if(operation=="native_edit_inspect"||operation=="native_edit_commit"||operation=
     if(state.debris&&!state.debris->before_managed_edit())return refuse("native_edit_motion_witness_boundary");
     for(const auto& target:targets) {
         if(state.debris&&state.debris->has_motion_claim({static_cast<int>(target.x),static_cast<int>(target.y)}))return refuse("native_edit_active_motion_claim");
+        if(withdraw) {
+            if(target.replacement.material!=cybersand::Material::Empty ||
+                c.inspect_world(target.x,target.y).material!=cybersand::Material::Wall)return refuse("support_requires_unoccupied_world_wall");
+            continue;
+        }
         for(std::int64_t y=target.y-2;y<=target.y+2;++y)
             for(std::int64_t x=target.x-2;x<=target.x+2;++x)
                 if(world_->transient_obstacle_at(x,y))return refuse("native_edit_protected_gap");
@@ -124,6 +158,7 @@ if(operation=="native_edit_inspect"||operation=="native_edit_commit"||operation=
             target.expected=c.inspect_world(target.x,target.y);target.witness=c.world_witness(target.x,target.y);
             if(target.expected!=target.replacement)values.push_back(native_edit_target_value(target));
         }
+        captured["withdraw_support"]=withdraw;
         captured["frontier"]=native_edit_frontier_value(c.native_edit_frontier());captured["targets"]=values;
         captured["resources"]=resources;captured["owns_material"]=false;
         Dictionary result;result["ok"]=true;result["accepted"]=true;result["noop"]=values.is_empty();
@@ -141,7 +176,7 @@ if(operation=="native_edit_inspect"||operation=="native_edit_commit"||operation=
     }
     edit.pending=true;
     os::NativeEditProgress progress;
-    const auto committed=c.commit_native_edit_with_micro(expected_frontier,targets,full,compact,edit.reservation,progress);
+    const auto committed=c.commit_native_edit_with_micro(expected_frontier,targets,full,compact,edit.reservation,progress,withdraw);
     edit.pending=c.native_edit_pending();
     if(progress.changed_cells)++revision_;
     const bool reconciled=!state.debris||state.debris->reconcile_owner_mutations();
