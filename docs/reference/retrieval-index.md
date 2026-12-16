@@ -10,6 +10,23 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Current-source Web recovery after post976
+
+| Question | Canonical route |
+| --- | --- |
+| Which source and runtime does the browser evaluator actually use? | [Architecture and source authority](../operations/web-desktop-post976-001.md#architecture-and-source-authority) |
+| How do Compatibility and Threaded Web differ from desktop? | [Supported feature register](../operations/web-desktop-post976-001.md#feature-support-register) |
+| How do I launch the Windows preview and prepare a proper Web host? | [Build and preview](../operations/web-desktop-post976-001.md#build-evaluate-and-prepare-a-host) |
+| Does faster native-probe batching prove higher gameplay FPS or fix Firefox contention? | [Retained failures and measurement scope](../operations/web-desktop-post976-001.md#donor-disposition-and-retained-negative-evidence) |
+| Which post976 improvements have reached this Web source? | [Admitted-main coordination](../operations/web-desktop-post976-001.md#post976-coordination) |
+| Does the refinement/Web join qualify seven-area expedition or reuse earlier browser passes? | [Local source reconciliation and retained HOLD](../operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026) |
+| Does the Web download timeout custody correction qualify failed Materials or STRATA? | [Download failure custody and unchanged gates](../operations/web-cumulative-qualification-004.md#download-failure-custody-correction--15-december-2026) |
+| Why prepare file controls before event registration, and what does supervisor termination mean? | [Recovery apparatus scope and retained failures](../operations/web-cumulative-qualification-004.md#recovery-apparatus-checkpoint--15-december-2026) |
+| What can the passive file-admission diagnostic prove when a prepared click produces no chooser? | [Focused browser file diagnosis](../operations/web-cumulative-qualification-004.md#focused-file-admission-diagnosis) |
+
+The [Web post976 retrieval questions](retrieval-questions-web-post976.json) are
+an additive development population. Original frozen questions remain unchanged.
+
 ## Post-#976 current-answer routes
 
 | Question | Canonical route |

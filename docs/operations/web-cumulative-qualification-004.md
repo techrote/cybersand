@@ -1,0 +1,873 @@
+---
+title: Cumulative Web qualification and local refinement reconciliation
+status: Current
+document-kind: guide
+scope: Experimental Web source integration, retained donor failures and resulting-source qualification and hosting gates
+canonical-for: [web-cumulative-admission]
+last-reviewed: 2026-12-16
+related-documents: [web-desktop-post976-001.md, web-threading.md, owner-playthrough-refinement-001.md, github-development-and-release.md]
+---
+
+# WEB-CUMULATIVE-QUALIFICATION-AND-PUBLICATION-004 — Draft/HOLD
+
+Source integration, not qualified product delivery. No mainline merge, public deployment or hosting PR.
+
+## Local refinement and Web reconciliation — 15 December 2026
+
+The uncommitted `codex/admit-web` preparation preserves refinement parent
+`a0b19ce5944ef4be9ab6a0dd04d975d7e0b21726` and merges frozen Web source
+`c2eca5ef0889b9ed1eb1d9f0bd1f1d01a919f1f9` with `--no-ff --no-commit`.
+The branch HEAD and `MERGE_HEAD`, together with its staged changes, are the
+recoverable local checkpoint. No commit, push, runtime publication or hosted
+qualification is implied. The parent retains the creative and owner-refinement
+lines; existing Tower 84/336 and 85/339 stops and the separate aircraft/Pelican
+HOLD remain unchanged. No native solver source or numerical threshold changes.
+
+Conflict resolutions preserve desktop file-location receipts alongside browser
+downloads, native material gameplay alongside exact Web WASM identity, and
+desktop seven-area expedition selection alongside browser three-area imported
+checkpoint and profile isolation. Explicit imported-profile selection cannot
+inherit a process-wide expedition flag. The browser launcher explicitly refuses
+the seven-area expedition; its three-area checkpoint archive has not been
+generalized. Desktop expedition remains available. The profile namespace
+regression checks original desktop and both Web defaults, expedition separation
+and explicit caller-selected paths; this pure adapter test is not browser
+qualification. Browser mechanics/Rapier and external-provider processes remain
+unavailable in the cellular evaluator.
+
+The tracked portable class cache gains only the source-declared
+`CyberWebPlatform`/`Node` entry. Both original Art jobs refused a modified cache;
+the source-custody guard remains unchanged. Pinned headless import exits zero,
+reports no script/compile errors and leaves that cache unchanged after this
+predictable declaration is added; neither a dirty-cache exemption
+nor a broad generated-source exclusion is introduced.
+
+All 21 missing Web matrix capacities receive an explicit `max-parallel: 4` under
+the existing 1–8 policy. Every original matrix member, assertion, process budget,
+failure and artifact path is retained. The cumulative workflow accepts the exact
+`codex/admit-web` ref only on manual dispatch, alongside its original marked
+candidate push/manual route. Both build profiles still compile and seal the
+actual checkout; source, tree, profile, native and archive identity gates remain.
+The existing GEN006, STRATA and Linux/Windows Material apparatus also register
+`codex/admit-web` and `codex/admit-wave` as additional exact manual-only refs. Material's evaluator
+allowlist matches its workflow guards and retains its donor request and actual
+source/ref/run/attempt checks. This enables fresh scoped qualification of the
+joined source, without claiming browser acceptance of the new Material gallery
+or optional native hierarchy from the original browser scenario population.
+The owner-refinement workflow and its shared custody helper register the same
+two manual-only refs. The original owner and `codex/admit-refinement` routes keep
+their prior support; donor push triggers remain unchanged. Its `mode=build`
+requirement, actual workflow/ref/run/attempt and compiled-input checks remain.
+The changed helper `tools/development_baseline010/common.py` belongs to that
+producer's 241-input custody envelope: a fresh owner producer/source join is
+required, even though native C++ and existing runtime bytes are unchanged. The
+retained `aca6e7e99` producer is not relabelled to this integration.
+After a reviewed commit, qualification uses the existing
+`web-cumulative-qualification-004.yml` workflow with `ref=codex/admit-web` and its
+exact committed head. This preparation does not dispatch it.
+
+The original source now has terminal evidence in
+[run 49186113163](https://github.com/techrote/cybersand/actions/runs/49186113163):
+contracts, both builds, staging and 24 staged-editor adapters pass. Both Firefox
+functional and creative groups, Firefox Compatibility paired ordinary workloads,
+and both Threaded STRATA groups pass. Compatibility persistence and STRATA,
+Threaded Firefox transfer/adversarial persistence, and further Chromium groups
+retain failures. Chromium Compatibility creative stopped before browser install
+on an unrelated Microsoft apt repository HTTP403; it is an infrastructure failure,
+not an application result. Raw Compatibility persistence shows unfinished
+checkpoint publication and a 37,064.78 ms main frame; raw Compatibility STRATA
+shows all three decorative owners ready after the original 30-second post-click
+frame-progress witness failed, with a 33,717 ms maximum frame. Neither observation
+justifies a timeout change, a lost-edit/data-loss conclusion or a product pass.
+
+Both sealed evaluators were independently read without launching: Compatibility
+artifact 16705639004 contains portable ZIP SHA256
+`70da0d91550a78e2327902e9321b443ae8bc5282965722815ad16d92fde6c3ef`;
+Threaded artifact 16706214308 contains ZIP SHA256
+`0a19e8b3ad107218ecd0235a4a9472a0ebf020e63ac814ea987550af3715658c`.
+All 29 sealed members per profile match their inventories and original
+commit/tree/profile. These intact predecessor evaluators do not qualify this
+reconciliation. Fresh resulting-source browser, repository/Ready and applicable
+scoped gates remain mandatory. Hosted software-renderer observations do not
+establish owner GPU performance. Product admission and hosting remain HOLD.
+
+### Local validation and remaining gate — 15 December 2026
+
+Validation uses PowerShell 7.7.0, Python 3.13.16, Node 24.20.0 and official Godot
+`4.7.stable.official.5b4e0cb0f` console SHA256
+`d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c`.
+`APPDATA` and `LOCALAPPDATA` are scoped to the separate local assessment directory;
+the engine's retained package is read only. The unchanged executed native DLL is
+SHA256 `de381ab130b45c82b7479b7bbf9fa5e21aaa23eb9372943294007d13bad8995f`,
+published from native source/build `aca6e7e9927d6b354353634f4ebdf5a278b2ebb6`.
+The repository audit validates its inputs against this source; Linux runtime
+identity is also checked, without Linux runtime execution. LFS files were already
+materialized on entry; no dependency hydration or native/Web build occurs here.
+
+- `python tools/ci/check_docs.py`, `check_repository.py`,
+  `check_m11_consistency.py` and `check_ci_provider_policy.py`: pass. M11 remains
+  the historical integrity gate, not current runtime acceptance.
+- Scheduling-policy and workflow-inventory suites: 16 and 11 pass. Parsed YAML
+  comparison retains every workflow value outside the 21 capacity additions and
+  exact cumulative entry registration; the two entry guards pass 96 combinations
+  of repository, ref, event and marked commit message.
+- Three original Node contract files: 15 pass. The Python Web suite has 53 passes
+  and one retained local environment error: Windows denies creation of the real
+  symlink used by `test_preview_headers_mime_and_path_boundary` (WinError1314).
+  Its assertion remains unchanged. An initial shell hash fixture failure used
+  Windows locale decoding for UTF-8 HTML/JavaScript; its two reads now explicitly
+  use UTF-8 and all five shell tests pass, preserving exact original hash checks.
+- Material evaluator/persistence contract suites: 14 pass, including actual
+  workflow/manual-source guards and adversarial request/ref/run identity cases.
+- Owner qualification suite: 5 pass, including all five actual workflow guards,
+  original routes, manual-only Web/Wave routing and mandatory fresh producer
+  requests. Baseline custody retains 7/8 passes; the existing Windows ZIP
+  backslash fixture fails because Python normalizes that member before the
+  extractor sees it. Its original predicate and failure remain unchanged.
+- `--headless --editor --path godot --quit` plus eight separate
+  `--headless --path godot --script res://tests/<case>.gd` processes: 323 checks,
+  zero failures. Cases are `test_persistent_profile_namespaces`,
+  `test_web_native_identity`, `test_web_persistent_storage`,
+  `test_web_authored_file_transport`, `test_web_profile_archive`,
+  `test_web_observer_coordinates`, `test_web_strata_presentation_contract` and
+  `test_feature_launcher`. Each retains its fixture inputs/worker controls. No
+  external timeout was added to these finite local checks; browser and campaign
+  deadlines are unchanged. Logs remain in the separate assessment directory.
+- Frozen lexical retrieval: 20/33 canonical hits at rank one, 31/33 within five,
+  MRR 0.7333. Additive Web questions: 4/5 at rank one, 5/5 within five, MRR 0.9.
+  Original four Web questions remain unchanged; retrieval is not answer or
+  application acceptance.
+
+Fresh committed-source native/Web builds where applicable, full Ready execution,
+both browser matrices, admitted creative scoped checks and actual owner/hosting
+decisions remain separate. Existing failures are not waived by these local checks.
+
+## Download failure custody correction — 15 December 2026
+
+Current local harness-only delta is based on recoverable `codex/admit-web`
+checkpoint `4fd4bdab30e05c8d6b640226f5560fb7759e41a9`, tree
+`0c812324726d698a38764d5b2566d490a7747ca6`; no runtime, native source,
+workflow, package, dependency, presentation or user control changes. The
+uncommitted paths are the two scenario modules, new download diagnostic helper
+and its Node test, `browser_smoke.mjs` source/failure custody, this guide and its
+additive retrieval question/index route. The earlier retrieval questions remain
+unchanged.
+This is not a new browser result or an application publication.
+
+Exact-source [run 49429646199](https://github.com/techrote/cybersand/actions/runs/49429646199)
+completed failure on 2026-12-15 at 02:04:29 UTC, with 11 successful and 10 failed
+jobs. Both builds/seals/static staging and contracts pass. Original candidate
+cases pass 27/44: Firefox Compatibility 10/11, Firefox Threaded 8/11,
+Chromium Compatibility 4/11 and Chromium Threaded 5/11. Both browsers' paired
+predecessor/candidate workloads pass all 37 checks per execution; Firefox
+Compatibility's separate IDBFS scratch passes 14 checks. These partial results
+retain HOLD; no owner-GPU performance, complete profile qualification or hosting
+acceptance follows. All 18 browser evidence archives were independently checked
+against their GitHub outer SHA256 digests; 49 original report files and raw
+case/process logs remain under the external assessment's
+`Consolidation-001/1028-web-diagnosis` directory, with `receipt-index.json` and
+`final-findings.md`. Earlier failures above remain unchanged.
+
+Both Chromium Materials cases complete 15 checks, including active source-bound
+native density on the same World/generation, before their original 30-second
+named-profile download event wait expires. Threaded STRATA reaches its restored
+four-plane state and 25 checks at 891.691 seconds, then its re-download event
+expires with only 8.246 seconds left in the original 900-second route. Exact
+canonical restored-byte equality and final capture were not reached there.
+The event promise could reject unhandled while the awaited ordinary UI click
+was still discovering/scrolling/acknowledging its control. Node terminated before
+the outer failure handler, leaving those three original reports `running`;
+their nonzero process/case receipts remain failures, not passes.
+
+Current `tools/web/download_click_diagnostics.mjs::downloadWithClick` attaches
+handlers immediately to both promises, keeping the same bounded event wait
+before the same single real click. It requires both acknowledgements, preserves
+the actual first error object/stack and observes later rejection safely. Finite
+scenario attempts report the original timeout plus event/click elapsed phases,
+completion or pending status and bounded error strings. No browser evaluation,
+retry, replacement input, timer extension or byte-validation shortcut occurs in
+this helper. Both original scenario call sites retain their exact timeout
+options, `saveAs`, envelope/checksum/identity/import assertions and downstream
+canonical byte equality. `browser_smoke.mjs` hashes/copies the helper with its
+other harness sources and writes the original failed status/error before
+fallible snapshot/capture. Later diagnostics cannot convert failure to success;
+an in-flight click can remain pending at failure, with any observed settlement
+recorded separately.
+
+This corrects evidence custody only. Actual click delivery and the reason the
+download was not observed within the original budget remain unproved. Firefox
+Compatibility's distinct 60-second rear-edit timing failure, Threaded transfer
+exhaustion, original two-live-VM refusal failure and all incomplete Chromium
+readiness/capture routes remain open. Preserve every original deadline and
+predicate. Native ownership/lifetime, production interfaces, capacity, ADRs,
+roadmap and user controls are unaffected; this existing canonical guide and its
+retrieval route remain the sole owner of this narrow harness correction.
+
+Local verification uses synthetic deferred event/click promises with
+`node --unhandled-rejections=strict --test tools/web/test_download_click_diagnostics.mjs`.
+Six controls require unchanged event options/start order, both acknowledgements,
+original error identity, safe later rejection in either order, synchronous
+page-close refusal and durable failure before fallible browser diagnostics.
+These are Node harness controls, not real-browser execution; fresh source-bound
+browser qualification and the original product gates remain mandatory.
+
+Validation on Windows with Node 24.20.0 and Python 3.13.16: the six new controls
+and 15 existing shell/material-picker/contender Node controls pass under strict
+unhandled-rejection handling. `unittest discover -s tools/web` with
+`-p test_build_web.py` and `-p test_cumulative_static_staging.py` passes 17 and
+one tests respectively. All three changed existing JavaScript modules pass
+`node --check`; documentation, repository identity and historical M11 checks
+pass, and `git diff --check` is clean. An additional DOM suite cannot load
+because Playwright is absent in this checkout; no browser dependency was
+installed and no browser was launched. The original frozen retrieval population
+remains 20/33 at rank one, 31/33 within five, MRR 0.7333. The six additive Web
+questions score 5/6 at rank one, 6/6 within five, MRR 0.9167; new `WEBPOST006`
+retrieves this section first and its expected custody/failure facts are present.
+These lexical outcomes do not establish application or answer acceptance.
+
+## Recovery apparatus checkpoint — 15 December 2026
+
+Draft PR [#1044](https://github.com/techrote/cybersand/pull/1044), branch
+`codex/recover-web`, starts from clean source
+`ac8337883f220b21208066b37f82ac8a7aef23a5`, tree
+`0c8ff6b886c567b03a7b381e8b01d686bd7af400`. The current delta changes browser
+apparatus and its documentation only. Native/Godot implementation, runtime
+pins, ownership/lifetime, interfaces, capacities, ADRs, user controls and
+production defaults are unaffected. This existing canonical guide, its additive
+question set and retrieval index own the changed apparatus claim; the roadmap's
+product HOLD and the previous evidence remain applicable.
+
+The original [campaign 49626526053](https://github.com/techrote/cybersand/actions/runs/49626526053)
+is adverse evidence, still running at this checkpoint. Both profile builds,
+seals, staging and contracts pass. Five inspected browser evidence archives
+(artifacts `16924551620`, `16924432914`, `16924226074`, `16923182105`,
+`16922868916`) were downloaded into a separate local assessment directory and
+independently checked against their GitHub outer SHA256 digests. This is raw
+report inspection, not local browser execution or a new application pass.
+
+Chromium Compatibility Materials completes 15 original checks. Its 30-second
+download wait fails at 30,002.09 ms, while the ordinary click completes only at
+38,704.06 ms after one required scroll moves Save named profile from y=924 to
+y=728. The observed median RAF interval is 1,599.94 ms. This establishes that
+the event budget can expire during control preparation; it does not establish
+that a delivered activation failed to download. Compatibility Workbench also
+retains an expired filechooser wait; Catalogue's supervisor terminates with the
+last browser report still `running`. STRATA reaches exact canonical authored
+byte restoration before final screenshot deadline exhaustion. Persistence and
+adversarial opening exceed their existing readiness budgets; backup reaches its
+restored record checks before final capture exhaustion. Firefox Threaded
+transfer explicitly reports out of memory; its original simultaneous-VM
+adversarial launcher predicate also fails. These are separate retained failures.
+
+**Current apparatus correction:** `tools/web/control_click.mjs::prepareControlClick`
+extracts the existing bounded ordinary canvas discovery/scroll path and returns
+one activation action. At the affected authored-start, Materials, STRATA and
+checkpoint file boundaries, preparation finishes before registering the original
+30-second event wait (180 seconds for evolved checkpoint download), followed by
+that one real click. Preparation remains inside the original 900/1200-second
+route; event limits are recomputed from the remaining route budget. This is an
+explicit correction to the event timer's scope: preparation is reported separately,
+and the event wait covers activation and transport. It is not evidence that the
+original pre-preparation event bound passed. No retry, second click, synthetic
+application command, increased route deadline, reduced byte/identity predicate
+or omitted final capture is introduced. Modern-feature clicks retain their
+original subsequent-frame acknowledgement.
+
+`download_click_diagnostics.mjs` applies the same immediate two-promise custody
+to filechooser waits. A chooser/download and the click must both acknowledge;
+either original error wins without an unhandled later rejection. The supervisor
+now writes terminal failed status after its existing process deadline, retaining
+the original partial report separately as `report-before-supervisor-timeout.json`.
+Partial checks and identities remain unchanged. A killed case cannot remain a
+misleading running browser report or become a pass.
+
+Local Node controls require preparation before event registration, one real
+activation, remaining-route clipping, the original event options and refusal of
+fully clipped controls; earlier six rejection-custody controls remain unchanged.
+Python controls preserve partial checks/source identity and the original failure
+through supervisor termination, including an absent report. These synthetic
+apparatus tests do not qualify actual download delivery, rendering performance,
+Firefox transfer or either complete profile. Fresh exact-source hosted
+qualification remains required, with original failures and product HOLD retained.
+
+Validation on Windows x86-64, PowerShell 7.7.0, Python 3.13.16 and Node 24.20.0:
+`node --unhandled-rejections=strict --test` across the shell, material identity,
+contender, download custody and control preparation files passes 25 controls.
+The Python Web population runs 56 tests: 55 pass and the unchanged real-symlink
+fixture fails locally with Windows privilege error 1314. The two new supervisor
+custody controls pass. Changed JavaScript passes `node --check`; Python compiles.
+Documentation, current repository identity, historical M11 integrity, CI provider
+policy and `git diff --check` pass. The frozen lexical retrieval population
+retains 20/33 rank one, 31/33 within five and MRR 0.7333. The seven additive Web
+questions score 6/7 rank one, 7/7 within five and MRR 0.9286; the new recovery
+question retrieves this section first and its required scope/failure facts are
+present. No dependency installation or local browser/native runtime execution
+occurred. This local delta is recoverable from the named clean parent plus the
+committed apparatus paths; the pushed checkpoint and hosted run are recorded
+separately after creation.
+
+
+### Focused file-admission diagnosis
+
+The clean recovery apparatus checkpoint is
+`c4fab7d0965cd31fbb77c942e94cbcc1eaa55f65`, tree
+`c2752a9af7a3c25dc6079a382de9f5a22fd388ae`; its fresh full campaign is
+[49638464714](https://github.com/techrote/cybersand/actions/runs/49638464714).
+Contracts and both builds/seals pass. Both resulting portable archives were
+independently read without execution: every one of the 30 sealed members per
+profile matches the package manifest. Compatibility artifact `16925403424`
+contains package SHA256 `b30bb3368defc75b235732e1488fabc18a22c37a32cd96b1a570cadaac8a0e04`;
+Threaded artifact `16926653590` contains package SHA256
+`18adb62bd1357d2b5dc08fb7a22ea4a8eb7c228d78987f680de71815d5a120a1`.
+Both identities match the exact clean commit/tree and compiled native source.
+The 2,250-entry Compatibility application-input comparison against `ac8337883f`
+differs only in its two generated native-provenance JSON inputs. This establishes
+unchanged Godot application inputs, not equivalent observed runtime outcomes.
+
+The fresh Firefox Compatibility Materials case completes its original download,
+runtime identity and reset predicates (18 checks), then its named-profile chooser
+wait fails after 30 seconds. Its prepared real click and subsequent-frame
+acknowledgement complete after 1,233.23 ms with roughly 749 seconds of route budget
+left. The original screenshot confirms the enabled Load named profile control is
+visible at the reported coordinates. No page or engine-console exception is
+recorded. This failure cannot be attributed to event preparation consuming its
+budget; neither a delivered native button signal nor browser chooser admission
+is established by the existing read-only observer.
+
+The optional `file_transport_observation` input on the existing retained-package
+workflow enables `file_transport_observation.mjs`. Passive capture listeners and
+a MutationObserver retain at most 128 records of trusted canvas clicks, file-input
+creation, synthetic file-input clicks, change/cancel, browser activation and the
+existing platform's pending/sequence/connectivity. They do not read file names,
+contents or input values; they issue no chooser, click, application command or
+state mutation. Listeners retire at capacity and report drops. The normal
+qualification route leaves this instrumentation disabled. Instrumented receipts
+identify its scope and source; its scheduling overhead is not ordinary performance
+evidence. A DOM input request still does not prove native validator acceptance.
+
+The retained-package workflow additionally accepts the exact cumulative producer
+workflow alongside its original exact post976 producer. Repository, full source,
+producer path, artifact name/head, sealed package/tree/profile and source-built
+editor/native identity checks remain enforced. The two producer families have
+distinct artifact prefixes; unknown workflows, wrong repositories/heads and
+unsupported profiles refuse. This allows focused original 900-second cases on
+already sealed cumulative bytes with a separately identified diagnostic harness.
+It does not rebuild, relabel or qualify the full cumulative product. The earlier
+full campaigns, original predicates and failures remain independent evidence.
+
+Diagnostic delta validation uses the same Windows/Python/Node identities above:
+26 strict Node controls pass, including passive event identity/capacity/privacy
+and existing event/click acknowledgement controls. Python Web runs 58 controls:
+57 pass and the unchanged real-symlink fixture retains local WinError 1314. Both
+supported producer families and forged repository/head/workflow/profile refusals
+pass. Both edited workflows parse and all embedded Python steps compile; provider
+policy, documentation and historical M11 checks pass. No new local browser or
+application runtime result is claimed by these synthetic tests.
+
+
+### Chooser subscription hypothesis and isolated arm
+
+The passive diagnostic harness `4891e9fbbb6e43afe4299c3ddb0cbf8beaa52d27`
+runs the unchanged sealed `c4fab7d096` Materials case in
+[campaign 49644262182](https://github.com/techrote/cybersand/actions/runs/49644262182).
+Its Firefox Compatibility arm passes 23 checks, including actual native profile
+reapplication. The Firefox Threaded arm fails at the original 30-second chooser
+wait after 18 checks. In that failed arm, a synthetic file-input click occurs
+with browser activation active, platform sequence 1, pending true and the input
+connected; the trusted canvas click is also observed. No chooser event or change
+arrives. This rules out a missing Godot button/file request for this witness;
+it does not establish whether browser interception or native chooser admission
+failed. The original one-click acknowledgement finishes in 926.37 ms.
+
+Inspection of the installed pinned Playwright 1.56.1 client shows its first
+`filechooser` listener initiates a subscription update without awaiting the
+browser interception acknowledgement (`ChannelOwner::_updateSubscription`). A
+prepared direct mouse click follows immediately. Interception readiness is a
+hypothesis, not an established cause: a separate local blank-page Firefox probe
+passes all eight original and eight early-subscription trials. That synthetic
+probe uses the existing installation, not an application runtime or new dependency.
+
+An optional `early_file_chooser_subscription` retained-workflow arm installs a
+public observer before the first navigation. It never accepts a chooser, clicks
+or retries. Every original action still requires its own bounded event wait,
+one real click and complete byte/runtime validation. The observer retains bounded
+counts and retires on teardown. The ordinary route keeps the arm disabled while
+its effect is investigated. Any successful diagnostic must remain separate from
+the original negative cases and from complete profile qualification. Source,
+manifest, native/runtime identities and all original case budgets remain pinned.
+
+
+The separately named `compare_file_chooser_subscription` arm runs only the exact
+original Materials case, control first and early subscription second, on the
+same hosted job/browser installation and same sealed application. Each execution
+keeps its original 900-second case budget, native/byte predicates and independent
+output/receipt. Any failed arm fails the paired job; no composite pass is created.
+Other cases, multiple cases and ambiguous separate early selection refuse this
+comparison. Fixed ordering and host/cache effects remain limitations. This is
+apparatus-only diagnosis; the original full campaigns remain adverse evidence.
+
+
+The optional `compatibility_gl_cpu_timing` retained-workflow route reuses the
+existing [bounded WebGL CPU diagnostic](web-shader-specialization-strata-003.md)
+for exactly one original Compatibility Materials or STRATA case. Other profiles
+and cases refuse this arm. It times existing WebGL calls without adding GPU
+queries or changing application/shader bytes, effects, resolution, case budgets
+or capture predicates. It is separate from ordinary performance/qualification.
+The unchanged Materials witnesses show paused native/process callbacks around
+1–2 ms and bounded observer inspection around 6–22 ms, while Chromium RAF medians
+grow to 2.2–4.1 seconds under hosted SwiftShader. Those sections have different
+ages and exclude rendering; they cannot be summed into a causal frame account.
+The new routing investigates that gap rather than extending the 900-second case.
+
+## Selected chooser setup and terminal custody — 15 December 2026
+
+**Current apparatus:** the ordinary harness installs the public chooser observer
+before navigation. Explicit `CYBERSAND_WEB_EARLY_FILE_CHOOSER_SUBSCRIPTION=0`
+retains the control for diagnosis; the retained workflow's setup toggle defaults
+on. For the paired comparison, select comparison and explicitly disable separate
+early selection. Each action still registers its own original event timeout
+immediately before one prepared real click and requires its own chooser and
+complete byte/native/runtime checks. No retry, direct input assignment, event
+substitution or case-budget change is introduced. Teardown is saved after listener
+retirement. This changes test setup, not the shipped application or its defaults.
+The earlier default-off descriptions above retain their investigation scope.
+
+In [same-host campaign 49647806027](https://github.com/techrote/cybersand/actions/runs/49647806027),
+Compatibility Chromium's control reaches 18 checks then expires its 30-second
+chooser wait at 30,002.20 ms, despite click acknowledgement at 8,837.32 ms. The
+early arm receives the chooser at 6,351.56 ms and click acknowledgement at
+8,469.83 ms, validates the original profile as a private draft (19 checks), then
+fails at Apply when its original 900-second route expires. Both Firefox profiles
+pass 23 checks in both control and early executions. Both Threaded Chromium arms
+fail the initial 60-second screenshot before file work. The overall paired run
+therefore remains failed, not a composite pass. Fixed ordering and host/cache
+variation limit causal inference; the exact browser internals are not proved.
+
+The selected setup follows the public [filechooser event API](https://playwright.dev/docs/api/class-filechooser)
+and addresses the unacknowledged subscription setup visible in the
+[pinned 1.56.1 client](https://github.com/microsoft/playwright/blob/v1.56.1/packages/playwright-core/src/client/channelOwner.ts).
+A listener does not accept files or bypass the real UI. The failed passive-only
+[49644262182](https://github.com/techrote/cybersand/actions/runs/49644262182)
+(1/4 cases) and early-only
+[49645854867](https://github.com/techrote/cybersand/actions/runs/49645854867)
+(2/4 cases) remain separate. Early-only Threaded Chromium receives the chooser in
+6,708.96 ms and reaches its private-draft predicate, then exhausts the same route
+before Apply; Compatibility Chromium exhausts the route before the file boundary.
+These partial observations do not establish a successful Chromium Materials case.
+
+### Complete campaigns and retained failures
+
+All 18 browser evidence archives per full campaign were independently read and
+verified against their GitHub outer SHA256 digests. Candidate counts below
+exclude the separately retained paired workloads and Compatibility IDBFS scratch.
+
+| Exact application source / campaign | Firefox Compatibility | Firefox Threaded | Chromium Compatibility | Chromium Threaded | Candidate total |
+| --- | --- | --- | --- | --- | --- |
+| `ac8337883f` / [49626526053](https://github.com/techrote/cybersand/actions/runs/49626526053) | 11/11 | 9/11 | 4/11 | 2/11 | 26/44 |
+| `c4fab7d096` / [49638464714](https://github.com/techrote/cybersand/actions/runs/49638464714) | 8/11 | 8/11 | 5/11 | 3/11 | 24/44 |
+
+Both full campaigns fail. Both source-built profile builds/seals and contracts
+pass in each. The predecessor full campaign's four paired workload executions
+pass 37 checks each. The c4f Firefox pair passes 37 each; its Chromium predecessor
+fails after 28, while the candidate exits after 31 with an unhandled filechooser
+rejection during original-start restoration. No matched performance win follows.
+Its nonzero case receipt remains failed even though the original browser report
+was left running. All original reports/logs remain retained.
+
+The workload download/restore boundary now uses the same bounded preparation and
+immediate two-promise custody as the authored-start route. The Python supervisor
+also records any nonzero browser-process exit as terminal failed status, retaining
+the exact previous bytes in `report-before-process-exit.json`. Existing failures,
+checks and source identity are preserved. An incomplete JSON report is retained
+raw and marked unreadable; no checks or source identity are invented. This is
+failure-record correction, not a new workload result or another process budget.
+
+Native/Godot source, runtime pins, lifetime/ownership, capacities, production
+controls/defaults and scientific gates are unchanged by this apparatus delta.
+Firefox transfer OOM, persistence readiness, STRATA activation and software-renderer
+capture/route failures remain separate HOLD gates. The three tracked portable
+Godot bootstrap files remain unchanged by this lane; source reconciliation must
+preserve them, including the Web platform registration. Fresh joined-source
+qualification is required after any later runtime/cache integration.
+
+This selected apparatus delta has recoverable clean parent `4114b13d2fa1fade3b523e59ea238745e47450fa`.
+Validation uses Windows x86-64, PowerShell 7.7.0, Python 3.13.16 and Node 24.20.0:
+27 strict Node controls pass. Python Web runs 61 tests: 60 pass and the unchanged
+real-symlink fixture retains local WinError 1314. The four terminal-report tests
+cover process exit, timeout, original error/identity retention and incomplete JSON.
+Changed JavaScript parses and Python compiles; workflow YAML/Python, CI provider
+and scheduling policy, documentation and historical M11 checks pass. The frozen
+retrieval set retains 20/33 rank one and 31/33 within five, MRR 0.7348 (Q15 moves
+from rank 5 to 4 after added documentation; questions are unchanged). The additive
+Web set is 7/8 rank one and 8/8 within five, MRR 0.9375. Retrieval is not answer or
+application acceptance. Local blank-page chooser probes use existing Playwright
+1.56.1 / Firefox 142.0.1 revision 1495, executable SHA256
+`0c4cd4c75fe248c58e642173d08705604cec8df8df5c0b0296474a986dd87668`;
+click and mouse-up probes each pass eight control and eight early trials. They
+do not reproduce the application failure. No dependency was installed and no
+local native/Godot application runtime was executed in this recovery lane.
+
+
+### Bounded GL observation outcome
+
+The Compatibility-only [GL diagnostic 49650419208](https://github.com/techrote/cybersand/actions/runs/49650419208)
+on harness `4114b13d2f` and the unchanged sealed c4f application completes failure:
+Firefox passes 23 checks in 190.309 seconds; Chromium reaches the original native
+profile reapplication at 859.405 seconds, then exhausts the original route on
+normal launcher return (19 checks). Its actual chooser is observed in 6,271.05 ms.
+The complete case remains failed. No final navigation/capture gate is omitted.
+
+Firefox's cold pre-reload observation contains 33,458 ms total synchronous
+`getProgramParameter` wall time, maximum 27,056 ms at LINK_STATUS. Chromium's
+corresponding program-query total is only 40.07 ms (maximum 5.67 ms), despite a
+roughly 2,017 ms median RAF interval later in the Materials panel. Chromium's
+largest timed calls are framebuffer-status checks: two later waits of 1,651.76
+and 1,839.71 ms; all captured draw submissions total 39.63 ms over 63,159 calls.
+This does not measure their GPU execution. Repeated program-link status waiting
+does not account for the continuing Chromium multi-second RAF intervals in this
+witness. Rendering, compositor/driver and uninstrumented engine work remain
+unresolved; no GPU hotspot, owner-hardware performance or lossless rendering
+correction is established. The original 900-second case and product HOLD remain.
+
+## Threaded loader batching source join — 15 December 2026
+
+The recovery branch integrates fix
+`1e7c781df35dd97cb12a67e0172a704896fedbb0` from Claude's independent
+`claude/web-firefox-oom-001` lane, based on the same c4f application. The original
+[dated diagnosis and evidence](https://github.com/techrote/cybersand/blob/e0ca7fe8cd38076779ddf6defcb43343e0bd81a8/docs/audits/2026-12-15-web-firefox-threaded-loader-oom.md)
+remain bound to `e0ca7fe8cd38076779ddf6defcb43343e0bd81a8`. Raw server logs/lab
+records remain on that recoverable evidence branch; they are not copied into
+this source checkpoint. No historical record is rewritten.
+
+**Current build behavior:** `tools/build_web.py::batch_undefined_symbol_wrappers`
+replaces exactly one pinned `reportUndefinedSymbols` body in the emitted Threaded
+`index.js`. An unexpected source shape refuses the build. Instead of compiling
+one tiny WebAssembly wrapper module for every unresolved JavaScript import in
+every context, it builds one typed import/re-export module per context. It
+reserves table slots in the original order, reuses a slot for aliased JavaScript
+functions, keeps direct WebAssembly function entries and preserves GOT values.
+The build receipt records the transform ID plus exported and transformed loader
+SHA256 values; the complete transformed payload is sealed normally. This is a
+modified emitted runtime, not an unmodified official `index.js` claim.
+
+The toolchain/template pins, native source, native worker policy, Emscripten pool
+of 32, Godot pool of 2, assertions, startup watchdog/admission rules, case budgets
+and user controls are unchanged. `browser_startup.js` is unchanged: the earlier
+pagehide/worker-retirement hypothesis was measured and rejected in the independent
+lane, not shipped. Aircraft source is deliberately excluded from this join;
+`.gdignore`, `extension_list.cfg` and `global_script_class_cache.cfg` retain all
+three portable bootstrap inputs including `CyberWebPlatform`.
+
+The local diagnosis counts about 357 JavaScript import wrappers across 33 contexts
+per Threaded document, near a measured per-content-process Firefox wrapper-module
+capacity. The roughly 2 GiB budget explanation is an inference; it is not process
+RSS or an accepted platform limit. Exact transformed-package local probes change
+owner-close/contender reload from exhaustion to readiness (three retained
+probe-shaped successes), with original 4 running/28 unused pthread observations.
+These are local headless diagnosis on a modified predecessor package, not a new
+source-built evaluator or the hosted original gate. The independent raw evidence
+retains corrected/withdrawn hypotheses and failed intermediate alias handling.
+
+Review compared the replacement with the actual pinned loader from the retained
+Threaded package. The added two Node-backed Python controls compare exact GOT
+values, table slots, alias reuse, direct functions, void/int/double/i64 calls and
+cache contents; five wrapper modules become one. Both controls and all 17 existing
+build controls pass locally. Complete source-built Firefox and Chromium Threaded
+runtime/persistence/STRATA execution remains mandatory. The original two-live-VM
+adversarial requirement is not reclassified by an improved memory outcome or by
+the existing pre-engine refusal. Product, Ready/merge and hosting remain HOLD.
+
+## Source-built batching checkpoint — 15 December 2026
+
+[Fresh full campaign 49657097978](https://github.com/techrote/cybersand/actions/runs/49657097978)
+executes clean source `c6b2c1e616407b3d5d8dfff7bbb7e4d947ec6e57`, tree
+`a9594bfaab3424e7d6e7292fb7359b1acebf8a8b`. Both builds and hosted Ubuntu
+contracts pass: 63 Python controls and 27 strict Node controls. The earlier local
+Windows symlink-creation privilege limitation does not occur on that CI host.
+The full campaign completes **failure: 32/44 original candidate cases**. All 18
+browser artifact outer digests are independently verified. All 44 candidate
+reports match that exact source/tree/profile and are terminal; the four separate
+matched workload reports are also terminal. No partial report is counted as a pass.
+
+| Browser | Compatibility | Threaded |
+|---|---:|---:|
+| Windows Firefox | 10/11 | 9/11 |
+| Linux Chromium | 8/11 | 5/11 |
+
+All 12 offline Art, Generator and Materials executions pass. Each Materials
+case retains all 23 original checks, including private import, native effective
+configuration and final ordinary launcher return/capture. Both predecessor and
+candidate ordinary workload executions pass all 37 checks on each browser
+(four executions, outside the 44-case census). This closes the retained late
+original-start restoration chooser failure in the tested workload execution;
+it does not transfer performance acceptance. The earlier 26/44 and 24/44
+campaigns and every focused negative remain retained.
+
+The pinned Playwright 1.56.1 apparatus executes Firefox 142.0.1 headed on
+Windows and Chromium 141.0.7390.37 headless on Linux, both at 1600 by 1000.
+Firefox observes Microsoft Basic Render Driver ANGLE; Chromium requests and
+observes hosted SwiftShader. These are software-rendered CI witnesses, not owner
+GPU acceptance. The ordinary Workbench worker predicates report one cellular
+worker for Compatibility and four for Threaded in both browsers. Original
+900/1200-second route budgets, per-operation bounds and frame/capture predicates
+remain.
+
+Both portable package downloads were independently checked against GitHub's
+outer artifact digest, the archive SHA256, every one of the 29 payload manifest
+members and all 29 `SHA256SUMS` entries. The digest-covered archive also contains
+`SHA256SUMS` as its thirtieth file. Compatibility artifact `16935895247` seals
+archive `362d632ae0b854f80906eba411e4bd8b5da36e78f09aa9911dfc813bfc78820d`
+and native `f20af86c93e370ed9c4d068831c202111756313c4fa903977c25dbbc850ec930`.
+Threaded artifact `16933929545` seals archive
+`39d1cb03e650892edec82f36f3ba6dd18258faaf2f702d76089a808e47e72835`
+and native `9bdf3872f49e1ef1008f5b74b970d23e3c97c1be9c92147f3c02c9fb2a82f487`.
+Its receipt and actual loader bytes agree on transformed `index.js`
+`83895ecc2a270b746dd6abf5528ede5b6d612f34bab426ba18701ece8667f6b6`,
+from exported `878c9ae7fb3c27ce886faea8da0670dc1a97fb93930fac4b433a1bb56e662d3a`.
+Compatibility records no loader transform. Comparing the 2,250 application
+inputs with the retained c4f source finds only the two generated runtime
+provenance files changed; no native or Godot application source was imported.
+
+The source-built Windows Firefox Threaded runtime probe in
+[artifact 16935614954](https://github.com/techrote/cybersand/actions/runs/49657097978/artifacts/16935614954)
+passes all 13 original checks in 290.151 seconds, with no page errors. Immediate
+transfer after closing the owner document reaches acknowledged ready in 19.329
+seconds; same-tab reload in 19.209 seconds; explicit recovery after the real
+withheld-engine watchdog in 19.370 seconds. Each retains the original 180-second
+startup watchdog and observes four running plus 28 unused pthread entries.
+The earlier exact-source OOM remains a negative historical witness. This new
+receipt establishes these startup transitions on this hosted source/profile;
+it does not establish simultaneous native profile ownership or hardware parity.
+
+Firefox Threaded's separate original two-live-VM adversarial case still fails:
+the contender reaches pre-engine `busy` in eight milliseconds, creates no worker
+and never reaches the required launcher within its unchanged 120-second wait.
+Both Firefox profiles separately fail ordinary persistence's initial 90-second
+open wait. Later ready state in failure diagnostics does not satisfy an expired
+gate. Their evolved checkpoint backup cases pass all 29 checks. Startup admission,
+persistent storage semantics and all these original gates remain unchanged.
+
+Chromium Compatibility's complete Art, Generator and Materials cases pass;
+Materials retains all 23 checks and completes in 591.452 seconds. Its STRATA case
+reaches exact native original-envelope integrity, then exhausts the original
+900-second route opening Layers. Its catalogue process exceeds the unchanged
+960-second supervisor bound after 24 partial checks. The exact raw report is
+retained separately as `report-before-supervisor-timeout.json` (status `running`);
+the authoritative report is terminal `failed`. No partial report is qualified.
+Chromium Threaded's [creative receipt](https://github.com/techrote/cybersand/actions/runs/49657097978/artifacts/16942555519)
+likewise passes all three cases; Materials completes in 799.327 seconds. Its
+[runtime group](https://github.com/techrote/cybersand/actions/runs/49657097978/artifacts/16939898722)
+passes the seven-check startup probe and 21-check Workbench case. Ordinary
+persistence expires its 90-second open wait. Evolved backup reaches 27 checks,
+then expires the original route returning to the launcher. The contender does
+not reach its required launcher within 120 seconds; the bounded terminal
+snapshot is unavailable and no runtime error is captured. Its cause remains
+unresolved and is not attributed to Firefox's separate admission restriction.
+Threaded [catalogue/shell](https://github.com/techrote/cybersand/actions/runs/49657097978/artifacts/16939395605)
+and [STRATA](https://github.com/techrote/cybersand/actions/runs/49657097978/artifacts/16939286821)
+all fail the initial 60-second Workbench screenshot before their scenario
+assertions. Compatibility's separate backup expires the original 30-second
+presentation acknowledgement on launcher return, rather than a file wait.
+These account for all 12 failed candidate cases. No file event/byte predicate,
+watchdog, route or screenshot bound is relaxed, and no failed return/capture is
+omitted. Single hosted outcomes are not a renderer or owner-hardware guarantee.
+
+**Disposition:** the emitted-loader correction is supported by the source-built
+Firefox startup transitions and all original startup controls. Complete product
+qualification remains HOLD for the distinct persistence, admission and hosted
+rendering/readiness negatives. No speculative lifecycle or shader change is
+selected from these receipts. Aircraft source is absent; all three portable
+bootstrap files remain unchanged. No Ready promotion, merge, deployment or
+hosting PR follows. This evidence follow-up changes documentation and an
+inferential build comment only; the tested runtime remains the exact c6b2 source.
+
+The follow-up documentation, historical M11 integrity, repository identity and
+CI-provider checks pass locally. The frozen 33 retrieval questions remain
+20/33 rank one and 31/33 within five, MRR 0.7348; the additive Web set now has nine
+questions (8/9 rank one, 9/9 within five, MRR 0.9444). The new batching question is
+additive and does not alter the frozen population. Retrieval is not answer
+correctness or runtime qualification.
+
+## Offscreen frame commit follow-up — 16 December 2026
+
+**Current candidate, not qualified delivery.** The next narrow campaign starts
+from `d6ee56320ff7aee03df296d879ee987a8b000100` on `codex/recover-web`.
+The c6b2 source-built 32/44 result above remains its own runtime receipt.
+No shared-VM prototype, admission/default change, Aircraft join or desktop
+application execution belongs to this follow-up. Original cases and bounds remain.
+
+### Chromium stall attribution
+
+Local headless Chromium 141.0.7390.37, Playwright 1.56.1, Windows x64 and hosted
+SwiftShader flags reproduce continuous roughly 1.3-second tasks on the unchanged
+sealed c6b2 Compatibility application. CDP CPU sampling locates the dominant wait
+in Emscripten's `GL.blitOffscreenFramebuffer` during explicit frame commit:
+`getParameter(3089)` queries `SCISSOR_TEST` before the blit. This is outside the
+Main tick/observer timings. The earlier bounded GL observer did not wrap
+`getParameter`, so its small program-query totals did not locate this stall.
+
+Two control executions reach initial persistence ready in 63.034 and 71.764
+seconds. Their CPU profiles attribute 83.242/98.118 and 90.477/109.254 sampled
+seconds respectively to `getParameter`; the latter control directly times 185
+SCISSOR_TEST queries at 115.396 seconds total over the complete diagnostic.
+The prototype between them answers that one query with `isEnabled`, reaches ready
+in 37.002 seconds and records 144 equivalent queries at 0.260 ms total. Its CPU
+sample is predominantly idle (49.504/67.420 seconds). The first prototype attempt
+fails the unchanged 30-second presentation selector before this feature; it is
+retained as a negative and does not count as a successful startup observation.
+
+These are instrumented diagnostic observations, not qualification or matched
+hardware benchmarks. GPU-bound frame cadence and long screenshot completion
+remain: removing the synchronous query does not prove faster GPU execution.
+The profile's reported durable operation time also includes await/process-frame
+pacing; it cannot be equated to IndexedDB transfer time. No storage acknowledgement
+or profile checkpoint work is skipped.
+
+The API values are equivalent boolean capability queries for live WebGL contexts:
+[MDN getParameter](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/getParameter)
+and [isEnabled](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/isEnabled).
+[Chromium 141 source](https://github.com/chromium/chromium/blob/141.0.7390.37/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc)
+routes the two queries through distinct underlying API paths. An independent
+[Godot/Emscripten diagnosis](https://zenn.dev/wa_rp_studio/articles/godot4-web-getparameter-scissor?locale=en)
+reports the same per-frame query location; the measurements above were collected
+from this application's pinned payload. No external timing transfers to this app.
+
+### Bounded emitted-loader correction
+
+`tools/build_web.py::transform_web_loader` changes exactly the pinned offscreen
+blitter's `getParameter(3089)` call to `isEnabled(3089)` in both profiles. It
+refuses missing, duplicate or already changed source shape. It does not wrap
+global WebGL methods, cache guessed state, omit a blit, alter scissor restoration,
+remove effects, lower resolution, change shader/native source or change pools.
+Threaded wrapper batching remains the first stage and is unchanged.
+
+Both profiles now record a `cybersand-pinned-loader-chain-v1` receipt: actual
+exported and final UTF-8 loader hashes plus each named stage's input/output
+hash. Compatibility has one scissor-query stage; Threaded has batching followed
+by that stage. The previous c6b2 single batching receipt remains historical.
+No intermediate hash is presented as the final emitted loader.
+
+Two new Python controls verify refusal and continuous byte identity across the
+profile-specific chain, including non-ASCII and CRLF input. The separate
+`test_frame_commit_scissor_dom.mjs` executes the actual emitted blitter and its
+original query form on real WebGL2. It compares all 1,024 pixel bytes, scissor
+enablement/box and framebuffer restoration for six state combinations. Local
+Chromium 141.0.7390.37 and Firefox 142.0.1 each pass all six. These are independent
+GL controls, not Godot case passes. The cumulative workflow runs them after the
+original Compatibility functional cases in each browser, including when those
+cases fail, and retains their separate receipt without changing the 44-case
+population or omitting original gates.
+
+Local diagnostic outputs remain outside Git under `web1044-evidence/followup-20261216`;
+the retained driver SHA256 is `58faa11887eaa3a322f94e8e3bb5aff92ce316d638bd2bac88046d2be8626843`. It uses the real
+control-preparation/presentation helpers, `Profiler.setSamplingInterval(1000)`,
+starts CPU sampling before the feature click, and stops after readiness plus
+30 seconds. The original 90-second open result is recorded separately; later
+observations cannot satisfy that expired gate. No raw logs/profiles are committed.
+
+Local documentation, historical M11, repository identity, provider/scheduling
+policy and YAML/embedded-Python checks pass. The full Python Web suite passes
+64/65, retaining the same Windows symlink-privilege error; all 27 strict Node
+controls pass. The frozen retrieval population remains 20/33 rank one, 31/33
+within five (MRR 0.7348); the separate additive Web set is 9/10 rank one and
+10/10 within five (MRR 0.9500). These checks do not supply browser acceptance.
+
+The unchanged original full browser matrix remains mandatory for the candidate.
+Product, Ready/merge and hosting remain HOLD. Initial persistent presentation is
+a separate source hypothesis under review; no bootstrap, clock, storage or native
+constructor shortcut has been selected here.
+
+## Pointer-ready launcher acknowledgement — 16 December 2026
+
+This is a separate harness correction on top of the committed offscreen-query
+candidate `b88d5d3df6e0b668a64c8224f57c922244f598a9` (tree
+`e1a10508e5ca58bc2c105ebbd3d55cd533a24c33`). Its
+[source-built full campaign](https://github.com/techrote/cybersand/actions/runs/49689880642)
+is still pending. Both builds and hosted contracts pass. Independent portable
+readback verifies the two outer/archive digests and all 29 payload members:
+Compatibility artifact `16950791832`, archive
+`8bd1227affe05f683cd2736f1e262a4f0e7fd58570a812c846ea3d6f5fe64a1e`,
+final loader `8a7f6d47ba70f899036d1a9cff9a65e7d9701dc91cd098dbda136fc5569558c3`;
+Threaded artifact `16950911594`, archive
+`78f3ffedffe9304d9bdd57507cdbb37088773a131629fffb80422d6e8f2018a8`,
+final loader `3033e1beafcbda9e8a9ce31e1a15840feec792172d388f3af31c268719c98639`.
+Every transform stage binds continuously to those actual bytes. The source-built
+Windows Firefox functional artifact `16951620787` passes both original cases
+and the separate six-case real GL control. No complete candidate count is claimed.
+
+A focused local Firefox 142.0.1 headless reproducer observes the original native
+launcher scene/frames condition becoming true while startup remains nonterminal
+`preparing`. Six fast-RAF trials each send the original single pointer action to
+Godot's `status-splash`, not the canvas, then expire the original 30-second
+presentation wait. Passive pointer records retain the actual target and startup
+phase. Six trials using explicit startup acknowledgement and a canvas hit test
+instead select the intended presentation with one pointer activation each.
+These reproduce a possible entry race; they are not full application cases.
+
+**Polling limitation:** the fast reproducer is not the production 250 ms wait.
+With production polling retained, three original-predicate and three strengthened
+trials all succeed locally. That control is non-discriminating. These results do
+not establish that this race caused the earlier hosted selector failures, and
+no such failures are reclassified. The local renderer reports NVIDIA GTX 980
+ANGLE, rather than the hosted Windows Basic Render Driver.
+
+`browser_entry_readiness.mjs::ordinaryBrowserEntryReady` now requires the same
+scene and more than four engine frames, the existing startup API's terminal
+`ready` acknowledgement when that API is present, and a pointer-reachable canvas.
+Legacy packages without that API still require the native scene and reachable
+canvas. It neither focuses the canvas programmatically nor retries a click.
+Cold entry, actual persistence/warm reloads, imported-profile bookmark reload,
+fresh adversarial contenders and the optional render diagnostic share the
+predicate. Each retains its original 90, 120 or 180-second bound, original
+250 ms polling and any existing outer wrapper. Ordinary scene returns and the
+runtime probe's deliberate busy/refusal checks remain unchanged. No product
+admission rule, startup watchdog, scenario assertion or byte check changes.
+
+Three Node controls cover early native publication, splash occlusion, ready
+acknowledgement, refusal states and legacy/source scene behavior. The helper is
+included in harness-source hashes, and render diagnostics record its separate
+hash. Cold/warm entry timing now includes the existing UI acknowledgement;
+older native-publication timings retain their original scope.
+
+Local verification passes all 30 strict Node controls, documentation, historical
+M11, repository identity and provider/scheduling policies. The frozen 33-query
+metrics remain 20/33 rank one, 31/33 within five (MRR 0.7348); the additive Web
+set has 11 questions, all within the first result. Retrieval is not application
+acceptance.
+
+The retained-package workflow can re-execute the unchanged b88 application with
+this separately identified committed harness. That neither rebuilds nor relabels
+the sealed application. Product qualification remains HOLD; original attempts,
+the 32/44 predecessor result and every failed diagnostic remain separate.
+
+## Source authority
+
+- Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).
+- #1011: `76de0ad7593b8326c0b4d45f146f2a355fbdd18d`; contains #1012 `48fccfa5875258a7e19b6197c4b7c7745da32c95` as ancestor. Do not duplicate reader changes.
+- #1021: `bbea3a3eb822540e161be1e9e4b174b2f3e675dc`; source-built application `80d5c55998736affcb6ccff377518d4c2e5294ae`, tree `fb9df895e411389392870c951caf220de2628c58`. Selected rendering tree base plus two review-only files.
+- #1022: `53c9eb7404eb46b0f5cd52efb48321f8ca660c65`; application `b0fb894f6191241d6168b9ce240874632bdc7b5e`. Select runtime shell/watchdog and corrected harness; retain refusal limitations.
+- #1018: `699278e3da9cf9ba3798dc0efcd7bb1d3090f920`; preserve original immutable staging and functional evidence. New staging tool verifies explicit current source/tree/profile, sealed package and readback.
+- Actual merge ancestry includes rendering, runtime and functional heads. Reader prerequisite is already ancestral. Deltas from #1011 overlap only browser_smoke.mjs: render timing instrumentation and runtime persistence scenario dispatch occupy distinct hunks. Preserve both. No additional native, material or desktop simulation donor.
+
+## Exact predecessor evidence (not cumulative qualification)
+
+Rendering [49181987406](https://github.com/techrote/cybersand/actions/runs/49181987406): both builds pass; Firefox compat Workbench passes, STRATA activation frame-progress fails; Firefox threaded original core passes; Chromium compat core passes (Workbench 360.196s, STRATA 801.657s hosted SwiftShader). Paired [49182307743](https://github.com/techrote/cybersand/actions/runs/49182307743): Firefox threaded later rear native revision predicate fails, Firefox compat fails. Firefox paired ordinary workload candidate passes (278.328s) but predecessor camera hash gate fails; no matched performance win.
+Retain [16705113456](https://github.com/techrote/cybersand/actions/runs/49181987406/artifacts/16705113456), [16705220988](https://github.com/techrote/cybersand/actions/runs/49181987406/artifacts/16705220988), [16704343656](https://github.com/techrote/cybersand/actions/runs/49182307743/artifacts/16704343656), [16705151245](https://github.com/techrote/cybersand/actions/runs/49182307743/artifacts/16705151245), [16705710184](https://github.com/techrote/cybersand/actions/runs/49181987406/artifacts/16705710184). Logs inspected; underlying ZIP JSON not independently read in this API-only session.
+Runtime [49168237528](https://github.com/techrote/cybersand/actions/runs/49168237528) and [49182242931](https://github.com/techrote/cybersand/actions/runs/49182242931): accumulated 18/20, Firefox compat 5/5, Firefox threaded 3/5, Chromium both 5/5. Orderly retirement [16705386198](https://github.com/techrote/cybersand/actions/runs/49182917973/artifacts/16705386198) fails no-engine-browser-console-errors. Root cause not established. Do not ship a new speculative lifecycle change.
+Readers [49182525825](https://github.com/techrote/cybersand/actions/runs/49182525825): exact #1012 134/134. Functional [49167925638](https://github.com/techrote/cybersand/actions/runs/49167925638): Firefox 12/12, Chromium 4/12.
+
+## Targeted apparatus correction and held product boundaries
+
+Paired ordinary workload failure is reproducible from the source hash predicate: it read candidate main.gd for predecessor. New explicitly selected historical source must equal sealed application commit and tree; hash Git blobs for material header, camera and geometry, retaining original manifest/native input predicates, original scenario and timeouts. Same-source cases keep existing working-tree binding. Both executions separately source-bound; no transfer of performance evidence.
+No production shader/lifecycle edit in this merge. 71–72-second LINK_STATUS observations are CPU wall time, not GPU timings; intermittent later rear edit failure is distinct from activation. STRATA remains experimental even where a case passes; do not certify repeatability. Firefox Threaded immediate transfer remains HOLD; safe refusal alone does not qualify transfer. Firefox Compatibility is the initial intended route, pending fresh cumulative results. Native mechanical/Rapier and external processes remain unavailable in cellular evaluator. No full Web/Desktop parity.
+
+## Fresh workflow and artifacts
+
+`.github/workflows/web-cumulative-qualification-004.yml` is branch-scoped, read-only, no deploy. Builds both profiles from the same exact clean checkout using pinned toolchain. Uploads portable archives and verified separate static staging; staging failure retains portable archives. Retains source-matched staged-editor adapter gates. Browser jobs retain original runtime five, catalogue/shell, offline Art/Gen007/Materials Lab, full STRATA and matched ordinary workloads on both browser families. Firefox Windows headed, Chromium hosted SwiftShader; per-case original 900/1200-second budgets. Original STRATA predicates unchanged. Source-bound report/attempt artifacts retained even when failing. No results claimed until jobs and evidence are terminal. Check exact commit/tree and package manifest before owner testing.
+
+## Owner evaluation / rollback
+
+Download complete Windows ZIP for selected profile, extract, double-click Open CyberSand.cmd; keep preview process open. No file://. Use Firefox Compatibility first and select Experimental desktop ANGLE contract, recording actual graphics renderer and presentation separately. Ordinary painting, catalogue, Taper Line, Water Lab solver and parameters, step/resume, authored roundtrip, persistent acknowledged save, fresh reload, exported backup, offline Art/Gen007/Materials Lab; STRATA separately marked experimental. Record actual renderer (Firefox about:support, browser details export), startup/RAF/ticks and visible ordinary/layered workloads on hardware. No hosted hardware inference. Preserve acknowledged saves and backups at exact origin/profile. Firefox Threaded: refusal is not transfer; close failed document, preserve backups, fresh process retry, explicit separate Compatibility if necessary, no data deletion.
+
+Previous exact package references: #1011 7120160 [compat 16672568243](https://github.com/techrote/cybersand/actions/runs/49102707135/artifacts/16672568243) and [threaded 16672192382](https://github.com/techrote/cybersand/actions/runs/49102707135/artifacts/16672192382); #1020 [compat 16699068293](https://github.com/techrote/cybersand/actions/runs/49168237528/artifacts/16699068293) / [threaded 16698932152](https://github.com/techrote/cybersand/actions/runs/49168237528/artifacts/16698932152); #1021 [producer](https://github.com/techrote/cybersand/actions/runs/49181987406).
+Hosting repo's [pages-preview.yml](https://github.com/techrote/techrote.github.io/blob/main/.github/workflows/pages-preview.yml) explicitly publishes trusted same-repo PR previews using pull_request_target. No hosting PR. Compatibility static staging under immutable cybersand/releases/<source>/compat/; Threaded under separate cybersand-threaded/releases/<source>/threaded/ on verified isolated host. Require actual COOP/COEP and crossOriginIsolated for Threaded, per-file decoded hashes, MIME, cache and browser gates before future publication. Rollback only scoped link to previous immutable version after authorization, never overwrite old payload or user backups. Paths alone do not isolate IndexedDB; preserve exact origin/profile and backup.

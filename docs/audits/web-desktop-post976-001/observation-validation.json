@@ -1,0 +1,83 @@
+{
+  "schema": "cybersand-web-application-observation-repair-v1",
+  "observed_at_utc": "2026-12-13T09:27:00Z",
+  "source_audit_commit": "ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6",
+  "application_repair_commit": "c564c0b73308b0b9e40f8c9d20c67726a9ffbb0e",
+  "application_repair_tree": "0e209df7a3105c4d89c647d39af5ad18948e0749",
+  "scope": "Source navigation audit, pinned-engine parser and actual control API evidence only; no WebAssembly/browser runtime, keyboard selection or feature/performance qualification.",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "platform": "Linux x86_64",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "parse_dependency_scope": "Read-only palette-review project: current native-input-equal c22 dependency stage with reviewed B13a presentation scripts. Candidate files were parsed without running Main/Workbench.",
+  "source_entries": [
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8c2c786c53bb0fb5bf64682da655acc98cbb940",
+      "sha256": "a353a294bd6eeed0d052b8047e723742654884aad78d26e45c893b9fb4ae24c2"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "184444752686e3c18137a7dcb5fdd0e6717da2b8",
+      "sha256": "63757c657469ffe0cf3729f9b61bfb6da3bca2ea5d82a30b267171a4d0381f5c"
+    }
+  ],
+  "exact_byte_identity": "Parsed files' git blob SHA-1 values were asserted equal to published source entries before parser execution.",
+  "parse_results": [
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "command": "Godot_v4.7-stable_linux.x86_64 --headless --path <reviewed-dependency-project> --check-only --script <exact-published-shared-workbench-copy>",
+      "exit_code": 0,
+      "elapsed_seconds": 4.817070917,
+      "stdout": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "command": "Godot_v4.7-stable_linux.x86_64 --headless --path <reviewed-dependency-project> --check-only --script <exact-published-main-copy>",
+      "exit_code": 0,
+      "elapsed_seconds": 2.690640453,
+      "stdout": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n"
+    }
+  ],
+  "separator_probe": {
+    "source": "extends SceneTree\nfunc _initialize() -> void:\n\tvar picker := OptionButton.new()\n\tpicker.add_item(\"Before · 131\", 131)\n\tpicker.add_separator(\"Industrial & energetic\")\n\tpicker.add_item(\"After · 132\", 132)\n\tvar rows: Array = []\n\tfor index: int in picker.item_count:\n\t\tvar separator := picker.get_popup().is_item_separator(index)\n\t\tvar disabled := picker.is_item_disabled(index)\n\t\trows.append({\"index\":index,\"id\":picker.get_item_id(index),\"separator\":separator,\"disabled\":disabled,\"selectable\":not separator and not disabled})\n\tprint(JSON.stringify({\"scope\":\"Actual pinned Godot OptionButton API; headless, not browser keyboard qualification\",\"rows\":rows}))\n\tpicker.free()\n\tquit()\n\n",
+    "source_sha256": "3c3a7db2813127551735243daa2f594e441a4b7445867c9c31405ae604370932",
+    "command": "Godot_v4.7-stable_linux.x86_64 --headless --path <reviewed-dependency-project> --script <probe.gd>",
+    "exit_code": 0,
+    "observed_rows": [
+      {
+        "index": 0,
+        "id": 131,
+        "separator": false,
+        "disabled": false,
+        "selectable": true
+      },
+      {
+        "index": 1,
+        "id": -1,
+        "separator": true,
+        "disabled": false,
+        "selectable": false
+      },
+      {
+        "index": 2,
+        "id": 132,
+        "separator": false,
+        "disabled": false,
+        "selectable": true
+      }
+    ],
+    "limitation": "Actual host engine OptionButton/PopupMenu roles; no browser event delivery, geometry or keyboard traversal claim."
+  },
+  "pending_qualification": [
+    "Actual Chromium and Firefox popup roles and keyboard selection",
+    "Current-source authored/native admission through ordinary browser controls",
+    "Current-source persistence durability and browser contention",
+    "Current-source interactive presentation and performance"
+  ]
+}

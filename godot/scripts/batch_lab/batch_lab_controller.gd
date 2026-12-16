@@ -35,12 +35,29 @@ var _sequence := 0
 var _runtime_identity: Dictionary = {}
 
 func _ready() -> void:
-	var native_name := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
-	_runtime_identity = {"runtime":Engine.get_version_info().string,"platform":OS.get_name(),
-		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
-		"native_binary_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_name),
-		"controller_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_controller.gd"),
-		"tile_host_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_tile_host.gd")}
+	if OS.has_feature("web"):
+		var paths: Array[String] = ["scripts/batch_lab/batch_lab_controller.gd","scripts/batch_lab/batch_lab_tile_host.gd"]
+		var declared: Dictionary = preload("res://scripts/web_capture_identity.gd").read_source_files(paths)
+		var admitted: bool = declared.status == "manifest-declared"
+		var application: Dictionary = declared.get("application",{})
+		var native: Dictionary = declared.get("native",{})
+		var sources: Dictionary = declared.get("script_sha256",{})
+		_runtime_identity = {"runtime":Engine.get_version_info().string,"platform":OS.get_name(),
+			"source_revision":application.get("source_commit","") if admitted else "",
+			"native_binary_sha256":native.get("wasm_sha256","") if admitted else "",
+			"controller_sha256":sources.get(paths[0],"") if admitted else "",
+			"tile_host_sha256":sources.get(paths[1],"") if admitted else "",
+			"identity_status":"manifest-declared" if admitted else "unavailable",
+			"identity_available":admitted,
+			"identity_scope":"Packaged source/runtime declarations; compiled scripts and executing WASM are not independently rehashed.",
+			"web_capture_identity":declared}
+	else:
+		var native_name := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
+		_runtime_identity = {"runtime":Engine.get_version_info().string,"platform":OS.get_name(),
+			"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+			"native_binary_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_name),
+			"controller_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_controller.gd"),
+			"tile_host_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_tile_host.gd")}
 	if tiles.is_empty(): configure_grid(2,2)
 
 static func _ok() -> Dictionary:
@@ -384,7 +401,7 @@ func stop(indices: Array = []) -> void:
 			_finish(index,"stopped","Stopped before inference or native execution.")
 		elif _active.has(index):
 			var work: Dictionary = _active[index]
-			if work.has("initializing"):
+			if work.has("initializing") or work.has("inline_initialization"):
 				work["stop_requested"] = true
 			elif work.has("provider"):
 				work.provider.cancel()
@@ -484,10 +501,15 @@ func _process(_delta: float) -> void:
 	# Native work is asynchronous; process a fixed number of active owners.
 	for index: int in _active.keys():
 		var work: Dictionary = _active[index]
-		if work.has("initializing"):
-			if work.initializing.is_alive(): continue
-			var admitted: Dictionary = work.initializing.wait_to_finish()
-			work.erase("initializing")
+		if work.has("initializing") or work.has("inline_initialization"):
+			var admitted: Dictionary
+			if work.has("inline_initialization"):
+				admitted = work.inline_initialization
+				work.erase("inline_initialization")
+			else:
+				if work.initializing.is_alive(): continue
+				admitted = work.initializing.wait_to_finish()
+				work.erase("initializing")
 			if not admitted.ok:
 				work.host.close()
 				work.host.queue_free()
@@ -495,9 +517,13 @@ func _process(_delta: float) -> void:
 				_finish(index,"refused",admitted.reason)
 				continue
 			if work.get("stop_requested",false): work.host.stop()
-		if work.has("analysis"):
-			if work.analysis.is_alive(): continue
-			var analysis: Dictionary = work.analysis.wait_to_finish()
+		if work.has("analysis") or work.has("inline_analysis"):
+			var analysis: Dictionary
+			if work.has("inline_analysis"):
+				analysis = work.inline_analysis
+			else:
+				if work.analysis.is_alive(): continue
+				analysis = work.analysis.wait_to_finish()
 			tiles[index].metrics["structure"] = analysis.metrics
 			tiles[index].image = analysis.image
 			tiles[index].timings["analysis_ms"] = analysis.elapsed_ms
@@ -529,6 +555,12 @@ func _process(_delta: float) -> void:
 		owner.queue_free()
 		_active.erase(index)
 		if not tile.material_cells.is_empty():
+			if preload("res://scripts/web_execution_policy.gd").inline_jobs():
+				# Copied analysis may run on this browser turn; publication still
+				# consumes the registered attempt on the following process turn.
+				var measured := _analyse(tile._frozen_config.duplicate(true),tile.source_materials.duplicate(),tile.material_cells.duplicate(),_extent(tile.result_extent))
+				_active[index] = {"inline_analysis":measured,"status":status,"reason":reason}
+				continue
 			var analysis := Thread.new()
 			var error := analysis.start(_analyse.bind(tile._frozen_config.duplicate(true),tile.source_materials.duplicate(),tile.material_cells.duplicate(),_extent(tile.result_extent)))
 			if error==OK: _active[index] = {"analysis":analysis,"status":status,"reason":reason}
@@ -650,6 +682,10 @@ func _begin_native(index: int, model_ms: float) -> void:
 	# World construction and its first immutable publication can be expensive.
 	# This private initializer touches copied values/RefCounted native adapters
 	# only; no scene-tree APIs run in it. Main begins polling after its join.
+	if preload("res://scripts/web_execution_policy.gd").inline_jobs():
+		var admitted: Dictionary = owner.begin(config.duplicate(true),tile.source_materials.duplicate(),bool(tile.get("_restore_only",false)))
+		_active[index] = {"inline_initialization":admitted,"host":owner,"attempt_id":tile.attempt_id,"model_ms":model_ms}
+		return
 	var initializing := Thread.new()
 	var error := initializing.start(owner.begin.bind(config.duplicate(true),tile.source_materials.duplicate(),bool(tile.get("_restore_only",false))))
 	if error!=OK:

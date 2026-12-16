@@ -1,0 +1,100 @@
+{
+  "schema": "cybersand-web-strata-window-geometry-review-v1",
+  "date": "2026-12-13",
+  "status": "passed-host-api-review-browser-pending",
+  "source_audit_commit": "ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6",
+  "fixture_context": "Actual production Strata panel and production ControlObservationGeometry, mounted under its Window/ScrollContainer topology with an inert Node mediator and current default Workbench font theme. No native World, Rapier owner or complete Workbench scene was constructed.",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "platform": "Linux x86_64 headless",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "primary_sources": [
+    {
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/scene/main/viewport.cpp#L3084-L3091",
+      "claim": "Embedded close hit rectangle uses client right minus actual close_h_offset, client top minus actual close_v_offset, with actual close icon size."
+    },
+    {
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/scene/theme/default_theme.cpp#L694-L700",
+      "claim": "Pinned default title/close offsets are36/18/24 times theme scale; these defaults alone do not prove runtime geometry."
+    }
+  ],
+  "production_inputs": [
+    {
+      "path": "godot/scripts/depth/workbench_strata_panel.gd",
+      "sha256": "990aa8e5433568c7292ab48cc376f9a3bf48c934f2f870382d8f387f01bc57d5"
+    },
+    {
+      "path": "godot/scripts/web_platform.gd",
+      "sha256": "2d04b2d60496f45042b464f422d9cf5b9a35f46a426390c2269b4f6525f81aeb"
+    }
+  ],
+  "source_identity": "Both probe dependency files were SHA-256 compared with the integrated checkout and match exactly.",
+  "command": "Godot_v4.7-stable_linux.x86_64 --headless --path <reviewed-dependency-project> --script <strata_close_geometry_probe.gd>",
+  "exit_code": 0,
+  "elapsed_seconds": 2.231620944,
+  "probe_source": "extends SceneTree\nconst StrataPanel = preload(\"res://scripts/depth/workbench_strata_panel.gd\")\nconst Observer = preload(\"res://scripts/web_platform.gd\")\nvar closed := false\n\nfunc _initialize() -> void:\n\tcall_deferred(\"_probe\")\n\nfunc _probe() -> void:\n\troot.gui_embed_subwindows = true\n\troot.content_scale_size = Vector2i.ZERO\n\troot.size = Vector2i(1600,1000)\n\tvar workbench := Control.new()\n\tvar compact := Theme.new()\n\tcompact.default_font_size = 13\n\tworkbench.theme = compact\n\troot.add_child(workbench)\n\tvar controller := Node.new()\n\tworkbench.add_child(controller)\n\tvar window := Window.new()\n\twindow.title = \"Strata Theatre · four-plane composition\"\n\twindow.min_size = Vector2i(560,420)\n\twindow.hide()\n\twindow.transient = true\n\tcontroller.add_child(window)\n\tvar scroll := ScrollContainer.new()\n\tscroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)\n\tscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED\n\twindow.add_child(scroll)\n\tvar panel := StrataPanel.new()\n\tpanel.size_flags_horizontal = Control.SIZE_EXPAND_FILL\n\tpanel.size_flags_vertical = Control.SIZE_EXPAND_FILL\n\tscroll.add_child(panel)\n\tpanel.mount(controller)\n\twindow.close_requested.connect(func() -> void:\n\t\tclosed = true\n\t\twindow.hide())\n\twindow.popup_centered_clamped(Vector2i(980,760),0.9)\n\tfor frame: int in 4:\n\t\tawait process_frame\n\tvar heading: Label\n\tfor label: Node in panel.find_children(\"*\",\"Label\",true,false):\n\t\tif label.text == \"STRATA THEATRE\":\n\t\t\theading = label\n\t\t\tbreak\n\tassert(heading != null)\n\tvar geometry = Observer.ControlObservationGeometry.new(root)\n\tvar observed: Rect2 = geometry.clip(heading)\n\tvar actual: Rect2 = geometry.viewport_mapping(window) * Rect2(Vector2.ZERO,window.get_visible_rect().size)\n\tvar icon: Texture2D = window.get_theme_icon(\"close\")\n\tvar offset := Vector2(window.get_theme_constant(\"close_h_offset\"),window.get_theme_constant(\"close_v_offset\"))\n\tvar native_center := Vector2(window.position) + Vector2(window.size.x,0) - offset + icon.get_size()*0.5\n\tvar root_center := observed.position + Vector2(observed.size.x,0) - offset + icon.get_size()*0.5\n\tvar before_count: int = root.get_embedded_subwindows().size()\n\tvar pressed := InputEventMouseButton.new()\n\tpressed.button_index = MOUSE_BUTTON_LEFT\n\tpressed.pressed = true\n\tpressed.button_mask = MOUSE_BUTTON_MASK_LEFT\n\tpressed.position = root_center\n\tpressed.global_position = root_center\n\troot.push_input(pressed)\n\tvar released := pressed.duplicate()\n\treleased.pressed = false\n\treleased.button_mask = 0\n\troot.push_input(released)\n\tawait process_frame\n\tvar result := {\"scope\":\"Pinned host Godot actual Strata panel/control geometry and native GUI hit-test; no browser execution or World construction.\",\n\t\t\"root_size\":[root.size.x,root.size.y],\"client_position\":[window.position.x,window.position.y],\n\t\t\"client_size\":[window.size.x,window.size.y],\"clip\":[observed.position.x,observed.position.y,observed.size.x,observed.size.y],\n\t\t\"actual\":[actual.position.x,actual.position.y,actual.size.x,actual.size.y],\n\t\t\"close_h_offset\":offset.x,\"close_v_offset\":offset.y,\"title_height\":window.get_theme_constant(\"title_height\"),\n\t\t\"close_icon\":[icon.get_width(),icon.get_height()],\"root_center\":[root_center.x,root_center.y],\n\t\t\"native_center\":[native_center.x,native_center.y],\"clip_equal\":observed.is_equal_approx(actual),\n\t\t\"center_equal\":root_center.is_equal_approx(native_center),\"close_requested\":closed,\n\t\t\"before_count\":before_count,\"after_count\":root.get_embedded_subwindows().size()}\n\tprint(JSON.stringify(result))\n\tassert(result.clip_equal and result.center_equal and result.close_requested)\n\tquit()\n",
+  "probe_source_sha256": "d7627b64a81c392cbde92ceb8ef3f2d5a49c63357fa7219b875514338aadae38",
+  "observation": {
+    "actual": [
+      310,
+      120,
+      560,
+      420
+    ],
+    "after_count": 0,
+    "before_count": 1,
+    "center_equal": true,
+    "client_position": [
+      310,
+      120
+    ],
+    "client_size": [
+      560,
+      420
+    ],
+    "clip": [
+      310,
+      120,
+      560,
+      420
+    ],
+    "clip_equal": true,
+    "close_h_offset": 18,
+    "close_icon": [
+      16,
+      16
+    ],
+    "close_requested": true,
+    "close_v_offset": 24,
+    "native_center": [
+      860,
+      104
+    ],
+    "root_center": [
+      860,
+      104
+    ],
+    "root_size": [
+      1600,
+      1000
+    ],
+    "scope": "Pinned host Godot actual Strata panel/control geometry and native GUI hit-test; no browser execution or World construction.",
+    "title_height": 36
+  },
+  "derived_point": "For this current unscaled embedded Window theme: root_x = client_clip.x + client_clip.width - 10; root_y = client_clip.y - 16. Convert those root coordinates using the observed canvas/viewport mapping.",
+  "required_browser_witness": [
+    "Capture actual visible Strata panel before the click",
+    "Derive coordinates from that observation, not a fixed viewport point",
+    "Use ordinary pointer press/release",
+    "Require a fresh observer sample with heading absent and embedded window count decreased",
+    "Require unchanged paused Play owner generation/tick/revisions",
+    "Do not classify this host probe as browser execution or pixel acceptance"
+  ],
+  "limitations": [
+    "Default theme scale and current plain Strata Window only; not the compensated Materials Lab Window policy",
+    "Dummy UI mediator; no native World or full Workbench scene",
+    "Headless engine input delivery does not establish browser canvas event delivery"
+  ]
+}

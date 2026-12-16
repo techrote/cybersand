@@ -4,13 +4,17 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-16
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
 
 Refresh from the [15 December integrated desktop checkpoint](../reference/status-and-roadmap.md). The #976 baseline is historical.
+For Web #1044, use the [current recovery apparatus and exact negative campaigns](web-cumulative-qualification-004.md#selected-chooser-setup-and-terminal-custody--15-december-2026);
+the [source-built batching checkpoint](web-cumulative-qualification-004.md#source-built-batching-checkpoint--15-december-2026)
+now records a Firefox Threaded startup/transfer pass. Separate persistence and
+adversarial failures keep product/browser acceptance on HOLD.
 
 The preparation notes below retain their original checkpoint scope.
 
@@ -26,6 +30,14 @@ Use the original programme registers for evidence and delta recovery only.
 The historical mission descriptions below are not standing execution orders.
 
 <a id="cumulative-development-baseline-010a--current-owner-mandate"></a>
+
+The [16 December offscreen frame-commit follow-up](web-cumulative-qualification-004.md#offscreen-frame-commit-follow-up--16-december-2026)
+records Chromium query synchronization evidence, a bounded emitted-loader candidate
+and separate real WebGL pixel/state controls. Full browser qualification and
+product HOLD remain; no admission or shared-VM mode change follows.
+The separate [pointer-ready entry wait](web-cumulative-qualification-004.md#pointer-ready-launcher-acknowledgement--16-december-2026)
+adds UI acknowledgement within existing bounds; its focused controls do not
+reclassify prior hosted failures.
 
 ## Cumulative development baseline 010A — historical owner mandate
 

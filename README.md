@@ -2,9 +2,9 @@
 
 CyberSand is a pixel-world sandbox for painting, simulating and exploring artificial worlds. Build a landscape out of materials, add water or machinery, then play inside it and see how it behaves. The Shared Workbench brings editing and simulation together: pause, change the world and resume without opening a separate editor.
 
-[Getting started](docs/operations/getting-started-and-advanced-features.md) · [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172) · [Documentation](docs/README.md)
+[Getting started](docs/operations/getting-started-and-advanced-features.md) Â· [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172) Â· [Documentation](docs/README.md)
 
-![Blacksite Nine — interconnected industrial districts](docs/images/blacksite-nine/blacksite-nine.png)
+![Blacksite Nine â€” interconnected industrial districts](docs/images/blacksite-nine/blacksite-nine.png)
 
 *Existing showcase image, not a screenshot of the December 13 source revision.*
 
@@ -18,7 +18,7 @@ The [15 December integrated desktop](docs/reference/status-and-roadmap.md) inclu
 
 1. Extract the outer download and then the complete inner ZIP to a writable directory. Run **Open CyberSand Cumulative Workbench.cmd**.
 2. In the Workbench, choose **Paint & save**. Create a blank canvas or load a generated world. Choose a material and paint with Brush or Eraser.
-3. Use **Play / Pause [P]** and **Step [.]** to inspect what happens. Pause for shapes and history edits. **Water Lab…** exposes liquid solver, profile and tuning controls.
+3. Use **Play / Pause [P]** and **Step [.]** to inspect what happens. Pause for shapes and history edits. **Water Labâ€¦** exposes liquid solver, profile and tuning controls.
 4. **Save start [Ctrl+S]** saves the authored setup, not a full live simulation or replay. F2 requests a guarded return to the launcher; complete any required confirmation or writeback.
 
 For a source checkout, the Windows entry point is `launch-desktop.cmd`. Use matching Godot, native and Rapier inputs as described in [local build and validation](docs/operations/local-build-and-validation.md). A Git LFS pointer is not a usable runtime. Linux and Web have separate setup and qualification boundaries.
@@ -41,9 +41,9 @@ For a source checkout, the Windows entry point is `launch-desktop.cmd`. Use matc
 
 The launcher includes Blacksite Nine, Neon Reliquary, Deepworks, Player Playground, Thunderbowl, Semantic Depth, PixelTanks, Pixelboats, Materials Lab and other experiments. These are creative specimens and laboratories, not claims that every physical system is complete.
 
-![Neon Reliquary — machine cathedral](docs/images/neon-reliquary/overview.png)
+![Neon Reliquary â€” machine cathedral](docs/images/neon-reliquary/overview.png)
 
-![Deepworks — material and architectural exhibition](docs/images/deepworks/deepworks-atlas.png)
+![Deepworks â€” material and architectural exhibition](docs/images/deepworks/deepworks-atlas.png)
 
 *Previously published showcase images; see their dated guides for exact scope.*
 
@@ -80,6 +80,10 @@ Use the [engineering knowledge tools](tools/docs/README.md) to retrieve current 
 The [documentation index](docs/README.md) retains subsystem guides, programme history and experimental evidence. [Final cumulative admission](docs/operations/final-repository-admission-013.md) records the original source/runtime qualification and separate evaluator identity; [validation evidence](docs/reference/validation-evidence.md) retains dated results, including failures. See [product intent](docs/reference/product-intent-and-priorities.md) for the wider creative direction.
 
 <a id="design-principles"></a>
+
+The [post976 Web recovery](docs/operations/web-desktop-post976-001.md) builds the current native simulation and Workbench for compatibility and threaded browsers. Its experimental evaluator includes local preview launchers, authored-file transport and browser persistence adapters. The support register records actual browser results and restrictions; build success does not qualify interactive performance. Desktop and Web retain different execution and compatibility boundaries.
+
+The [15 December local Web/refinement reconciliation](docs/operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026) preserves those boundaries and original failures. Seven-area expedition remains desktop-only; fresh joined-source browser qualification and hosting approval remain outstanding.
 
 Creation is intended to be part of play: runtime-native editing, physical emergence, reusable components and progressive access to technical controls. The broader integrated self-development game environment is a direction, not a finished general-purpose logic editor.
 

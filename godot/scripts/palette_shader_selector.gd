@@ -187,3 +187,63 @@ static func provenance(palette: Shader) -> Dictionary:
 	}
 	if domain.has("construction"): result["program_construction"] = domain.construction
 	return result
+
+# STRATA wrappers retain the exact selected base resource and validated opacity seam.
+const STRATA_PLAY_SOURCE_META: StringName = &"strata_play_palette_source"
+const PLAY_OPACITY_UNIFORM: StringName = &"strata_play_opacity"
+static var _strata_opacity_variants: Dictionary = {}
+const MAX_STRATA_OPACITY_VARIANTS := 36
+
+static func strata_opacity_code(source: Shader) -> String:
+	if source == null: return ""
+	var output := "COLOR = colour;"
+	var replacement := "COLOR = vec4(colour.rgb, colour.a * strata_play_opacity);"
+	var code: String = source.code
+	if not code.contains("#ifdef CYBER_RGBA_CACHE_WRITE"):
+		return _opacity_variant_code(source, output, replacement)
+	# The retained 008 shader also writes raw RGBA to an offscreen cache. That
+	# transport output must stay untouched. Admit its exact known writer and
+	# terminal display branch, rather than treating both outputs as display.
+	var writer := "#ifdef CYBER_RGBA_CACHE_WRITE\n" \
+		+ "\t\t// No framebuffer blend premultiplies RGB: one RGBA16F texel carries\n" \
+		+ "\t\t// the same four half-float components as the literal opaque pair.\n" \
+		+ "\t\tCOLOR = colour;\n#else\n" \
+		+ "\t\tCOLOR = int(cache_storage_pixel.x) % 2 == 0\n" \
+		+ "\t\t\t? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);\n#endif\n"
+	var display := "\t} else {\n\t\tCOLOR = colour;\n\t}\n\t}\n}\n"
+	if code.count(output) != 2 or code.count(writer) != 1 or not code.ends_with(display):
+		return ""
+	return _opacity_variant_code(source, display, display.replace(output, replacement))
+
+static func _opacity_variant_code(source: Shader, output: String, replacement: String) -> String:
+	if source == null: return ""
+	var code: String = source.code
+	# This adapter deliberately refuses an unknown future palette seam instead
+	# of editing a global shader or guessing where its final colour is produced.
+	if code.count("shader_type canvas_item;") != 1 or code.count(output) != 1 \
+			or code.contains(String(PLAY_OPACITY_UNIFORM)):
+		return ""
+	return code.replace("shader_type canvas_item;", "shader_type canvas_item;\nuniform float strata_play_opacity : hint_range(0.0, 1.0) = 1.0;").replace(
+		output, replacement)
+
+static func strata_opacity_base(palette: Shader) -> Shader:
+	if palette == null or not palette.has_meta(STRATA_PLAY_SOURCE_META): return null
+	var source: Variant = palette.get_meta(STRATA_PLAY_SOURCE_META)
+	if not source is Shader or source == palette or palette.code != strata_opacity_code(source): return null
+	return source as Shader
+
+
+static func strata_opacity_for_shader(source: Shader) -> Shader:
+	var code := strata_opacity_code(source)
+	if code.is_empty(): return null
+	var key := source.get_instance_id()
+	var selected: Shader = _strata_opacity_variants.get(key) as Shader
+	if selected != null and strata_opacity_base(selected) == source and selected.code == code: return selected
+	# Bound the cache; live materials retain their own reference on eviction.
+	if not _strata_opacity_variants.has(key) and _strata_opacity_variants.size() >= MAX_STRATA_OPACITY_VARIANTS:
+		_strata_opacity_variants.erase(_strata_opacity_variants.keys()[0])
+	selected = Shader.new()
+	selected.code = code
+	selected.set_meta(STRATA_PLAY_SOURCE_META, source)
+	_strata_opacity_variants[key] = selected
+	return selected

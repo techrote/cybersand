@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-13",
+  "purpose": "Post976 current-source browser recovery development questions; separate from original frozen retrieval populations.",
+  "questions": [
+    {
+      "id": "WEBPOST001",
+      "query": "What current source and native runtime does the post976 CyberSand browser evaluator actually use?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md"
+      ],
+      "facts": [
+        "The Web branch recovers browser adapters onto admitted main rather than importing historical native World source.",
+        "Both profiles compile all current native inputs and carry source/byte manifests plus a freshly built export editor extension.",
+        "A successful build or matching commit label alone does not prove actual browser execution."
+      ],
+      "sources": [
+        "../tools/build_web.py",
+        "../tools/web/payload_integrity.py"
+      ]
+    },
+    {
+      "id": "WEBPOST002",
+      "query": "Can I use mechanical actors in the first post976 Compatibility or Threaded Web evaluator?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md"
+      ],
+      "facts": [
+        "The first source-built evaluator excludes the Rapier browser plugin; mechanical consumers requiring it are explicitly unavailable.",
+        "It still uses the current native material and Water implementation.",
+        "Desktop asynchronous World ownership is not supplied by Web pthread support."
+      ],
+      "sources": [
+        "../godot/scripts/web_execution_policy.gd",
+        "../godot/scripts/main.gd"
+      ]
+    },
+    {
+      "id": "WEBPOST003",
+      "query": "How do I start the portable CyberSand Web application on Windows and what isolation headers does threaded hosting require?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md",
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "Extract the complete package and run Open CyberSand.cmd to start its localhost PowerShell preview.",
+        "Threaded Web needs secure context and cross-origin isolation; file:// opening is unsupported.",
+        "Public deployment remains a separate owner decision."
+      ],
+      "sources": [
+        "../tools/package_web.py",
+        "../tools/web/Start-WebPreview.ps1",
+        "../tools/web/hosting/HOSTING.md"
+      ]
+    },
+    {
+      "id": "WEBPOST004",
+      "query": "Does fast bounded native probe execution prove interactive gameplay performance or resolved Firefox tab contention?",
+      "canonical": [
+        "operations/web-desktop-post976-001.md"
+      ],
+      "facts": [
+        "Private native-probe counts/hashes and callback waiting are distinct from ordinary browser frame rate and input responsiveness.",
+        "Historical Firefox second-instance executable-memory failures remain negative evidence until current-source execution establishes a correction.",
+        "Ordinary representative workloads remain separate from large PressureFlow/PF-gas stress cases."
+      ],
+      "sources": [
+        "../tools/web/performance_scenarios.mjs",
+        "../tools/web/contender_launch_diagnostics.mjs",
+        "../tools/web/run_post976_campaign.py"
+      ]
+    },
+    {
+      "id": "WEBPOST005",
+      "query": "Does the local Web and refinement source join qualify seven-area expedition or transfer earlier browser passes?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md",
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "The local codex/admit-web reconciliation preserves the frozen Web and refinement source lines; predecessor passes do not qualify the resulting source.",
+        "Seven-area expedition remains desktop-only, while browser checkpoints retain separate three-area Compatibility and Threaded namespaces and exact runtime identity.",
+        "Original persistence, STRATA and Threaded transfer failures remain visible; no timeout change, product admission or hosting follows from the source merge."
+      ],
+      "sources": [
+        "../godot/scripts/feature_launcher.gd",
+        "../godot/scripts/persistent_areas_controller.gd",
+        "../.github/workflows/web-cumulative-qualification-004.yml"
+      ]
+    },
+    {
+      "id": "WEBPOST006",
+      "query": "How does the Web download failure custody correction handle a timeout while the ordinary click is still pending, and does it qualify failed Materials or STRATA?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "The same bounded download event wait starts before the same real click; both promises receive immediate handlers and both acknowledgements remain required.",
+        "Event and click phases retain the original error, and the failed report is saved before fallible browser diagnostics without extending deadlines or changing byte checks.",
+        "This is a harness-only custody correction; original failed Materials and STRATA receipts and the separate Threaded transfer HOLD remain, with no new browser qualification."
+      ],
+      "sources": [
+        "../tools/web/download_click_diagnostics.mjs",
+        "../tools/web/browser_smoke.mjs",
+        "../tools/web/test_download_click_diagnostics.mjs"
+      ]
+    },
+    {
+      "id": "WEBPOST007",
+      "query": "Why does Web recovery prepare a canvas file control before its download or chooser event timer, and can a supervisor timeout qualify partial checks?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Bounded ordinary discovery and scrolling finish before the single real click and the original event timeout; preparation stays inside the unchanged route deadline.",
+        "The event bound is recomputed from remaining route time; no retry, byte/identity shortcut or omitted capture turns prior failures into passes.",
+        "Supervisor termination writes a terminal failed report while retaining the raw partial report, checks and source identity; Firefox Threaded OOM and full browser qualification remain HOLD."
+      ],
+      "sources": [
+        "../tools/web/control_click.mjs",
+        "../tools/web/download_click_diagnostics.mjs",
+        "../tools/web_browser_smoke.py"
+      ]
+    },
+    {
+      "id": "WEBPOST008",
+      "query": "What can the passive Web file-admission diagnostic prove when a prepared Materials Load named profile click produces no file chooser?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Passive capped observations distinguish trusted canvas clicks, file input creation and synthetic input activation; pending state does not establish byte validation.",
+        "File names, contents and input values are not read; no chooser, click or application mutation is issued by the observer.",
+        "The focused retained-package case authenticates the exact cumulative producer, immutable package and separate harness while preserving the original case budget and earlier failed campaigns."
+      ],
+      "sources": [
+        "../tools/web/file_transport_observation.mjs",
+        "../tools/web/retained_producer_identity.py",
+        "../.github/workflows/web-retained-package-post976.yml"
+      ]
+    },
+    {
+      "id": "WEBPOST009",
+      "query": "How does Firefox Threaded loader wrapper batching address owner-close reload OOM, and what does the fresh source-built startup receipt actually qualify?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md",
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "The pinned Threaded loader groups JavaScript import wrappers into one typed WebAssembly module per context, preserving table indices and alias reuse; unexpected loader shape fails closed.",
+        "Toolchain pins, the 32-worker Emscripten pool, two Godot workers, native policy, startup watchdog and admission semantics remain unchanged; emitted and transformed loader hashes are explicit.",
+        "Fresh source-built c6b2 Firefox Threaded startup passes all 13 original checks including immediate owner-close transfer and reload, while ordinary persistence and the original two-live-VM adversarial gate remain failed; no product or simultaneous-VM qualification follows."
+      ],
+      "sources": [
+        "../tools/build_web.py",
+        "../tools/web/test_loader_wrapper_batch.py",
+        "../tools/web/runtime_resilience_probe.mjs",
+        "../tools/web/browser_startup.js"
+      ]
+    },
+    {
+      "id": "WEBPOST010",
+      "query": "Why can Chromium stall in Emscripten offscreen frame commit even when native tick and shader program-query timings are small, and what does the scissor query correction preserve?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "CPU profiles attribute the reproduced long frame to getParameter(SCISSOR_TEST) in the explicit frame-commit blitter; Main process and earlier limited GL timings did not cover that wait.",
+        "A fail-closed pinned-loader transform uses the equivalent isEnabled capability query while preserving the blit, scissor restoration, shader/effect bytes, resolution, native state and all case budgets.",
+        "Receipts bind actual exported, stage and final loader bytes; real WebGL pixel/state controls are separate from unchanged full application qualification and do not prove GPU performance."
+      ],
+      "sources": [
+        "../tools/build_web.py",
+        "../tools/web/test_frame_commit_transform.py",
+        "../tools/web/test_frame_commit_scissor_dom.mjs",
+        "../.github/workflows/web-cumulative-qualification-004.yml"
+      ]
+    },
+    {
+      "id": "WEBPOST011",
+      "query": "Can native launcher observations prove that the first browser click can reach Godot, and how does entry acknowledgement preserve the original waits?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Native scene/frames can appear before startup finishes and the engine splash disappears; a focused fast-polling witness sends real pointer input to status-splash.",
+        "The harness additionally requires existing startup ready acknowledgement and a pointer-reachable canvas inside the unchanged original 90/120/180-second waits and 250ms polling, without a retry or admission change.",
+        "Production-polling local controls were non-discriminating; focused observations do not reclassify prior hosted failures or qualify the full application."
+      ],
+      "sources": [
+        "../tools/web/browser_entry_readiness.mjs",
+        "../tools/web/test_browser_entry_readiness.mjs",
+        "../tools/web/browser_smoke.mjs",
+        "../tools/web/persistent_backup_scenarios.mjs"
+      ]
+    }
+  ]
+}

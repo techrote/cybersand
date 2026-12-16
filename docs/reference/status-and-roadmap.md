@@ -4,11 +4,31 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+The [15 December Web source reconciliation](../operations/web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026)
+joins the frozen Web candidate to refinement locally. Desktop expedition and
+browser three-area checkpoint support remain distinct; original persistence,
+STRATA and Threaded transfer failures keep product admission and hosting on HOLD.
+The [#1044 recovery apparatus](../operations/web-cumulative-qualification-004.md#selected-chooser-setup-and-terminal-custody--15-december-2026)
+retains complete 26/44 and 24/44 negative campaigns, bounded chooser setup and
+raw failure custody. These harness corrections do not qualify either profile.
+The [bounded Threaded loader correction](../operations/web-cumulative-qualification-004.md#threaded-loader-batching-source-join--15-december-2026)
+has a [fresh source-built Firefox Threaded startup/transfer pass](../operations/web-cumulative-qualification-004.md#source-built-batching-checkpoint--15-december-2026).
+Separate ordinary persistence and two-live-VM adversarial failures retain product
+HOLD; local transformed-package diagnosis remains a different receipt.
+
+The [16 December offscreen frame-commit follow-up](../operations/web-cumulative-qualification-004.md#offscreen-frame-commit-follow-up--16-december-2026)
+records Chromium query synchronization evidence, a bounded emitted-loader candidate
+and separate real WebGL pixel/state controls. Full browser qualification and
+product HOLD remain; no admission or shared-VM mode change follows.
+The separate [pointer-ready entry wait](../operations/web-cumulative-qualification-004.md#pointer-ready-launcher-acknowledgement--16-december-2026)
+adds UI acknowledgement within existing bounds; its focused controls do not
+reclassify prior hosted failures.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

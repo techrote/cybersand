@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Six experimental authored environments, actual material observations and reproducible interventions on the admitted post-976 foundation; Draft and not owner-accepted
 canonical-for: [material-interaction-gameplay-laboratory-001]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 related-documents: [physical.md, reactive.md, living.md, ../../systems/materials-and-rule-kernels.md, ../../systems/material-behaviour-primitives.md]
 ---
 
@@ -352,3 +352,13 @@ copy, running the modified scripts with `--headless --path godot --script`
 passed material audition (4183), diagnostics (205), layout (23) and audition
 UI contract (127). The last two use a fake owner. These local checks do not
 qualify graphical interaction or the full source-dependent authoring suite.
+
+## Web and refinement qualification registration — 15 December 2026
+
+The local `codex/admit-web` reconciliation registers that exact branch and
+`codex/admit-wave` as additional manual-only qualification options alongside the
+existing donor and admission branches. Actual
+source/ref/provenance guards and all original populations and limits remain. The
+[Web reconciliation](../web-cumulative-qualification-004.md#local-refinement-and-web-reconciliation--15-december-2026)
+records the source join and retained failures; no resulting-source pass or browser
+feature acceptance follows from registration.
