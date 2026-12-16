@@ -104,7 +104,7 @@ def verify_import_delta(root, before):
                             "Import changed an immutable source/runtime file: " + name)
     for name in set(after) - set(before):
         path = root / name
-        uid = name.startswith("godot/") and name.endswith((".gd.uid", ".gdshader.uid", ".gdextension.uid")) and name[:-4] in before
+        uid = name.startswith("godot/") and name.endswith((".gd.uid", ".gdshader.uid", ".gdshaderinc.uid", ".gdextension.uid")) and name[:-4] in before
         if uid:
             uid = path.stat().st_size <= 64 and re.fullmatch(rb"uid://[a-z0-9]{1,20}\r?\n?", path.read_bytes()) is not None
         descriptor = name.endswith(".import") and generated_descriptor(root, name, before)

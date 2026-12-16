@@ -81,3 +81,9 @@ Godot 4.7 stable --headless --import reproduced exactly five missing
 Grey Area entries in the portable bootstrap. Explicit preloads alone
 passed gameplay tests but left a fresh import dirty. The tracked registry
 now includes those entries.
+
+STRATA 49816192567 rejected the same generated UID on both platforms
+in its independent interaction checker. The source and portable checks
+now recognize the sidecar only for an inventoried include with the same
+bounded UID syntax as shaders. Untracked includes are also checked when
+ignored by Git. Run python tools/mainline_feature/test_portable.py.
