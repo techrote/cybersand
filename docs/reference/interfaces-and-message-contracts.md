@@ -11,6 +11,11 @@ last-reviewed: 2026-12-11
 
 # Interfaces and message contracts
 
+## Web initial persistent presentation — 16 December 2026
+
+Current Web persistent-area status optionally includes `initial_presentation` (`cybersand-web-initial-presentation-v1`): `world_drawn`, `draw_generation` and a bounded one-shot `first_draw_receipt` with `submitted`/`returned` dictionaries (`world_generation`, `process_frame`, `time_usec`, `content_pending`). Main owns these values; the controller copies them through status. This observes CPU-side requested-world submission and global post-draw return, not GPU/display completion or durable save acknowledgement. Desktop status is unchanged. See the [dated Web first-draw correction](../operations/web-cumulative-qualification-004.md#command-query-retention-and-persistent-first-draw--16-december-2026).
+
+
 The opt-in [GEN-006 persistent-area interface](../systems/persistent-authored-areas.md) adds `capture_workbench_continuation`, private prepared continuation capture and bounded advance to `CyberDemoBridge`, plus `CyberPersistentAreaStorage` for locked immutable-file/manifest transactions. `simulation_worker.persistent_request/persistent_poll` admits one operation lease and copied result at a time. A nonzero-tick `workbench_continuation` receipt binds the source checkpoint, current full state, original construction definition and session/area/generation/operation identity. Ordinary `applied_run` and strict host evidence admission remain distinct. No C ABI, World capacity or native save-format version changes.
 
 The [AMBIENT-002 successor](../systems/ambient-living-inhabitants.md) adds strict

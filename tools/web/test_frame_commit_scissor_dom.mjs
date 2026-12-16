@@ -14,14 +14,17 @@ const loader=readFileSync(args.get('--loader'),'utf8');
 const prefix='blitOffscreenFramebuffer:',tail='if(prevScissorTest)gl.enable(3089)}';
 const first=loader.indexOf(prefix),last=loader.indexOf(tail,first);
 assert(first>=0&&last>first&&loader.indexOf(prefix,first+1)<0,'Unique pinned blitter required');
-const candidate=loader.slice(first+prefix.length,last+tail.length);
-const query='var prevScissorTest=gl.isEnabled(3089);';
-assert.equal(candidate.split(query).length,2,'Emitted scissor transform required');
-const original=candidate.replace(query,'var prevScissorTest=gl.getParameter(3089);');
+const actual=loader.slice(first+prefix.length,last+tail.length);
+const commandQuery='var prevScissorTest=gl.getParameter(3089);',cachedQuery='var prevScissorTest=gl.isEnabled(3089);';
+const emittedQuery=actual.includes(commandQuery)?'getParameter':'isEnabled';
+const selected=emittedQuery==='getParameter'?commandQuery:cachedQuery;
+assert.equal(actual.split(selected).length,2,'Unique emitted scissor query required');
+const original=emittedQuery==='getParameter'?actual:actual.replace(cachedQuery,commandQuery);
+const candidate=emittedQuery==='isEnabled'?actual:actual.replace(commandQuery,cachedQuery);
 const receipt={schema:'cybersand-frame-commit-scissor-gl-control-v1',status:'running',browser:family,
   host:{platform:process.platform,arch:process.arch,node:process.version},
   harness_sha256:createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex'),
-  loader_sha256:createHash('sha256').update(loader).digest('hex'),
+  loader_sha256:createHash('sha256').update(loader).digest('hex'),emitted_query:emittedQuery,
   scope:'Actual emitted WebGL2 fast blit, scissor state, framebuffer restoration and exact pixels; no application, GPU timing or owner-hardware acceptance.',cases:[]};
 let browser;
 try{
@@ -46,7 +49,7 @@ try{
       return fbo;
     };
     const source=makeFbo(),retained=makeFbo(),rows=[];
-    const versions=[['original',Function('return ('+original+')')()],['transformed',Function('return ('+candidate+')')()]];
+    const versions=[['command-query',Function('return ('+original+')')()],['cached-capability-query',Function('return ('+candidate+')')()]];
     for(const scissor of [false,true])for(const initial of [null,source,retained]){
       const results=[];
       for(const [name,blit]of versions){

@@ -96,7 +96,7 @@ def batch_undefined_symbol_wrappers(loader: str) -> str:
     return loader.replace(_UNDEFINED_SYMBOLS_ORIGINAL, _UNDEFINED_SYMBOLS_BATCHED)
 
 
-FRAME_COMMIT_SCISSOR_TRANSFORM = "offscreen-scissor-is-enabled-v1"
+FRAME_COMMIT_SCISSOR_TRANSFORM = "offscreen-scissor-command-query-preserved-v1"
 _FRAME_COMMIT_SCISSOR_ORIGINAL = (
     "blitOffscreenFramebuffer:context=>{var gl=context.GLctx;"
     "var prevScissorTest=gl.getParameter(3089);"
@@ -107,12 +107,12 @@ _FRAME_COMMIT_SCISSOR_ENABLED = _FRAME_COMMIT_SCISSOR_ORIGINAL.replace(
 
 
 def transform_web_loader(loader: str, profile: str) -> tuple[str, dict]:
-    """Patch pinned loader calls and bind every stage to its actual UTF-8 bytes.
+    """Bind wrapper batching and the original frame-commit synchronization.
 
-    SCISSOR_TEST is a boolean capability in both WebGL queries. Chromium's
-    getParameter path can synchronously drain queued graphics work each frame;
-    isEnabled preserves the enable/disable/restore decision without that query.
-    Only the pinned offscreen-commit call changes, not global WebGL methods.
+    The cached isEnabled query preserves pixels but regressed another context's
+    startup under concurrent software rendering. Keep the pinned command query;
+    its wait is command consumption, not a GPU-completion fence. The policy
+    stage deliberately preserves bytes and still refuses unexpected source.
     """
     if profile not in ("compat", "threaded"):
         raise ValueError("Unknown Web loader profile")
@@ -128,7 +128,6 @@ def transform_web_loader(loader: str, profile: str) -> tuple[str, dict]:
         raise RuntimeError("Pinned offscreen frame-commit scissor query not found exactly once; "
                            "refusing to emit an unidentified loader")
     before = digest(loader)
-    loader = loader.replace(_FRAME_COMMIT_SCISSOR_ORIGINAL, _FRAME_COMMIT_SCISSOR_ENABLED)
     stages.append({"name": FRAME_COMMIT_SCISSOR_TRANSFORM,
                    "input_sha256": before, "output_sha256": digest(loader)})
     return loader, {"name": "cybersand-pinned-loader-chain-v1",

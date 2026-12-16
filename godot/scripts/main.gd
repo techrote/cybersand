@@ -2827,6 +2827,7 @@ var _initial_workbench_draw_pending := false
 var _initial_workbench_world_drawn := false
 var _initial_workbench_draw_generation: int = -1
 var _initial_workbench_label: Label
+var _initial_workbench_first_draw_receipt: Dictionary = {}
 var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY_RECEIPT")
 var _launcher_ready_frames: int = 0
 var _launcher_ready_progress_count: int = 0
@@ -2970,8 +2971,21 @@ func _launcher_first_render_submission() -> void:
 	_launcher_ready_progress("first_render_submission",true)
 
 
+func _initial_workbench_content_pending() -> bool:
+	return false
+
+
+func web_initial_workbench_presentation_observation() -> Dictionary:
+	return {"schema":"cybersand-web-initial-presentation-v1",
+		"world_drawn":_initial_workbench_world_drawn,
+		"draw_generation":_initial_workbench_draw_generation,
+		"first_draw_receipt":_initial_workbench_first_draw_receipt.duplicate(true),
+		"scope":"First CPU-side requested-world submission and global post-draw return; not GPU/display completion."}
+
+
 func _advance_initial_workbench_presentation() -> void:
 	if not _initial_workbench_presentation_pending: return
+	if _initial_workbench_content_pending(): return
 	if not _initial_workbench_world_installed():
 		if is_instance_valid(_initial_workbench_label) and (simulation_worker.has_failed() \
 			or not microscenario_error.is_empty() or not _workbench_frame_error.is_empty() \
@@ -2996,6 +3010,10 @@ func _initial_workbench_frame_submitted() -> void:
 		and world_view.texture == texture and world_view.is_visible_in_tree() \
 		and world_view.size.x > 0.0 and world_view.size.y > 0.0:
 		_initial_workbench_draw_generation = last_uploaded_world_generation
+		if OS.has_feature("web") and _initial_workbench_first_draw_receipt.is_empty():
+			_initial_workbench_first_draw_receipt["submitted"] = {"world_generation":last_uploaded_world_generation,
+				"process_frame":Engine.get_process_frames(),"time_usec":Time.get_ticks_usec(),
+				"content_pending":_initial_workbench_content_pending()}
 		_launcher_ready_progress("first_requested_world_submission", true)
 
 
@@ -3006,6 +3024,11 @@ func _initial_workbench_frame_returned() -> void:
 		return
 	_initial_workbench_world_drawn = true
 	_initial_workbench_draw_pending = false
+	if OS.has_feature("web") and not _initial_workbench_first_draw_receipt.is_empty() \
+		and not _initial_workbench_first_draw_receipt.has("returned"):
+		_initial_workbench_first_draw_receipt["returned"] = {"world_generation":last_uploaded_world_generation,
+			"process_frame":Engine.get_process_frames(),"time_usec":Time.get_ticks_usec(),
+			"content_pending":_initial_workbench_content_pending()}
 	_launcher_ready_progress("first_requested_world_return", true)
 	RenderingServer.frame_pre_draw.disconnect(_initial_workbench_frame_submitted)
 	RenderingServer.frame_post_draw.disconnect(_initial_workbench_frame_returned)

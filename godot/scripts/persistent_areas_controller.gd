@@ -325,7 +325,7 @@ func status() -> Dictionary:
 			areas[id]["residency"] = "Active · uncached"
 			areas[id]["dirty"] = _uncached_authoring_dirty or _resident_clock_dirty
 			areas[id]["durability"] = "Changes not yet saved" if areas[id].dirty else "Durably saved"
-	return {"ready":active_ready,"busy":busy,"active_area":active_area,"state":lifecycle,"message":message,
+	var observed := {"ready":active_ready,"busy":busy,"active_area":active_area,"state":lifecycle,"message":message,
 		"profile":profile_path,"expedition":_expedition,"session_id":manifest.get("session_id",""),
 		"browser_profile":("threaded" if OS.has_feature("threads") else "compat") if OS.has_feature("web") else "",
 		"imported_profile":_requires_existing_profile,"checkpoint_download":_last_checkpoint_download.duplicate(true),
@@ -346,6 +346,9 @@ func status() -> Dictionary:
 		"cache":cache_status,"cache_configuration":_cache_configuration.duplicate(true),
 		"writeback":_writeback_state.duplicate(true),"prefetch":_prefetch_state.duplicate(true),
 		"resident_clock_dirty":_resident_clock_dirty,"prediction_selection":_prediction_selection.duplicate(true)}
+	if OS.has_feature("web") and host!=null and host.has_method("web_initial_workbench_presentation_observation"):
+		observed["initial_presentation"] = host.web_initial_workbench_presentation_observation()
+	return observed
 
 
 func _camera_stamp() -> Array:

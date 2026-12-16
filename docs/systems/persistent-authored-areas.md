@@ -11,6 +11,11 @@ last-reviewed: 2026-11-22
 
 # Persistent authored areas prototype
 
+## Web initial persistent presentation — 16 December 2026
+
+Current Web initial presentation uses `PersistentAreasMain::_initial_workbench_content_pending` to keep the initial world hidden while its controller is absent/busy. Native publications, installation acknowledgements and profile cleanup continue; this does not change storage durability or later area transitions. Desktop and ordinary Main keep the default-false hook. Web `PersistentAreasController::status` includes bounded `initial_presentation` submission/return receipts, with generation, process frame, monotonic time and content-pending status; these are CPU/post-draw observations, not GPU/display completion. The [dated correction and qualification limits](../operations/web-cumulative-qualification-004.md#command-query-retention-and-persistent-first-draw--16-december-2026) preserve the full 39/44 failure and require fresh source-built gates.
+
+
 This opt-in desktop candidate implements the first persistent authored-area
 milestone in [#591](https://github.com/techrote/cybersand/issues/591). It does not
 complete the general streaming and recipe-reconciliation programme in

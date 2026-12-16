@@ -481,6 +481,11 @@ try {
     await setPaused(true);
     await capture('02-persistent-open');
     const initial=await snapshot('persistent-before-brush');
+    const firstPresentation=initial.persistent_areas.initial_presentation;
+    check('persistent-first-draw-uses-ready-native-profile',firstPresentation?.world_drawn===true&&
+      ['submitted','returned'].every(phase=>firstPresentation.first_draw_receipt?.[phase]?.content_pending===false&&
+        firstPresentation.first_draw_receipt[phase].world_generation===initial.native.generation),
+      {first_presentation:firstPresentation,native_generation:initial.native.generation});
     const canvas=await page.locator('canvas').boundingBox(),view=initial.world_view_rect,viewport=initial.viewport;
     check('persistent-canvas-visible',view&&view[2]>100&&view[3]>100,{view});
     const x=canvas.x+(view[0]+view[2]*0.53)*canvas.width/viewport[0];

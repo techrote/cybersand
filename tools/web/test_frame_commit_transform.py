@@ -33,6 +33,9 @@ class FrameCommitTransformTest(unittest.TestCase):
                 self.assertEqual(stages[-1]["name"], build.FRAME_COMMIT_SCISSOR_TRANSFORM)
                 self.assertIn("// λ\r\n", transformed)
                 self.assertEqual("cybersandBatchWrap" in transformed, profile == "threaded")
+                self.assertIn(build._FRAME_COMMIT_SCISSOR_ORIGINAL, transformed)
+                self.assertNotIn(build._FRAME_COMMIT_SCISSOR_ENABLED, transformed)
+                self.assertEqual(stages[-1]["input_sha256"], stages[-1]["output_sha256"])
 
     def test_ambiguous_missing_or_already_modified_commit_shape_refuses(self):
         original = build._FRAME_COMMIT_SCISSOR_ORIGINAL

@@ -690,6 +690,11 @@ correctness or runtime qualification.
 
 ## Offscreen frame commit follow-up — 16 December 2026
 
+This retained candidate was subsequently **Rejected for default adoption** by
+the [native-identical competing-context investigation](#command-query-retention-and-persistent-first-draw--16-december-2026).
+Current source restores the command query. The evidence below remains scoped
+to its earlier candidate and does not establish current product qualification.
+
 **Current candidate, not qualified delivery.** The next narrow campaign starts
 from `d6ee56320ff7aee03df296d879ee987a8b000100` on `codex/recover-web`.
 The c6b2 source-built 32/44 result above remains its own runtime receipt.
@@ -697,6 +702,10 @@ No shared-VM prototype, admission/default change, Aircraft join or desktop
 application execution belongs to this follow-up. Original cases and bounds remain.
 
 ### Chromium stall attribution
+
+The later controlled counterevidence rejects this section's cached-query remedy
+for default adoption; command consumption is not guaranteed GPU completion.
+See the [current correction](#command-query-retention-and-persistent-first-draw--16-december-2026).
 
 Local headless Chromium 141.0.7390.37, Playwright 1.56.1, Windows x64 and hosted
 SwiftShader flags reproduce continuous roughly 1.3-second tasks on the unchanged
@@ -923,6 +932,124 @@ Manual source review retains the application/harness split, diagnostic deltas an
 original failure qualifiers. Neither retrieval nor identity checks grant runtime
 acceptance. All three tracked portable Godot bootstrap files remain unchanged.
 Product acceptance remains HOLD pending fresh complete source-built qualification.
+
+## Command-query retention and persistent first draw — 16 December 2026
+
+The complete source-built [cd687 campaign](https://github.com/techrote/cybersand/actions/runs/49696954284)
+is terminal **39/44**, not qualified: Firefox Compatibility 11/11, Firefox
+Threaded 9/11, Chromium Compatibility 9/11 and Chromium Threaded 10/11.
+All 18 browser artifact digests were verified and all 48 reports read, including
+four separate matched-workload executions (37/37 each). All four STRATA cases
+pass. The five ordinary failures remain: Firefox Threaded initial persistent
+open at 90 seconds and its two-live-VM adversarial admission at 120 seconds;
+both Chromium adversarial contenders at 120 seconds; Chromium Compatibility
+Gen007 at 180 seconds. The last case advances private Colour preview to
+39,936/262,144 cells while process frames advance; it is not a lost click.
+The save-receipt correction passes the original authored-download/resume path
+in both Chromium profiles. Both source builds, contracts and adapter witnesses
+pass. These results supersede the pending status above without rewriting earlier
+29/44, 32/44, focused 8/8 or predecessor failures.
+
+**Rejected for default adoption:** cached `isEnabled(SCISSOR_TEST)` preserves
+pixels but regresses competing-context startup. A local Chromium 141.0.7390.37
+SwiftShader B/A/B diagnostic changes only the owner's emitted scissor query:
+cached owners leave the contender at frame 1 beyond the original 120-second
+wait; the command-query owner permits readiness in 50.836 seconds. To remove
+native progress as a confound, both arms then use the same explicit diagnostic
+`--persistent-start-paused` configuration. Their three native capsule SHA-256
+and physical hashes are identical, tick zero, generation five. Cached fails
+(196.791 seconds actual overrun, independent real 180-second watchdog);
+command-query succeeds in 64.130 seconds. Both pages are visible/focused.
+Those modified-package/configuration controls are not ordinary qualification.
+Raw reports, CDP samples, harness copies and pinned Chromium source excerpts
+remain in the owned `web1044-evidence/followup-20261216` evidence directory.
+
+Pinned Chromium source routes this `getParameter` through GLES2 `GetBooleanv`
+and command-consumption waiting; `isEnabled` uses cached client context state.
+That is **not a guaranteed GPU-completion fence**. The contender spends wall
+time in context creation and shader/program status queries while the owner
+continues slowly; shader dispatch itself is short. This does not measure GPU
+execution or establish a native-lock or out-of-memory cause. No explicit
+application frames-in-flight limit was found in the inspected loader; browser
+command-ring/compositor bounds still exist. A new GPU-fence or shared-VM design
+is outside this correction.
+
+**Current source:** `tools/build_web.py::transform_web_loader` restores the
+original command query and preserves Threaded wrapper batching. Its fail-closed
+`offscreen-scissor-command-query-preserved-v1` stage deliberately has identical
+input/output bytes, in the continuous actual-export→stage→final SHA-256 chain.
+Missing, duplicate or previously changed query shapes refuse. Separate real
+WebGL controls compare six exact pixel/scissor/framebuffer cases for both
+queries, using the actual emitted blitter; they cannot qualify progress.
+
+Restoring the query also restores costly provisional rendering during persistent
+profile construction. `Main::_advance_initial_workbench_presentation` now waits
+on a default-false content hook. `PersistentAreasMain` overrides it only on Web
+while its controller is absent/busy. Initial seed/restore Worlds still consume
+and acknowledge every native installation; the first visible World waits until
+the existing controller finishes durable cleanup. Ordinary Main and desktop
+retain their old behavior, later operations do not re-arm initial hiding, and
+the existing failure UI remains. No native owner, I/O order, IDB acknowledgement,
+cleanup, worker capacity, shader/effect, viewport or timeout changes.
+
+A same-command-query control submits provisional generation two while busy;
+its held counterpart first submits final generation five after ready. Initial
+open is 70.530 versus 15.663 seconds; completed screenshot is 103.547 versus
+51.111 seconds. All three native capsules are identical: `a`
+`9e44d427fe3af0ab2b5aeba6c57c0ef755ca0e1e45b7144ddb4815178a6b6e55`,
+`b` `cd368d67105fe71d38c6d5d87a6c925896c245b879344de45d0a6c1ea9e6c128`,
+`c` `ab7c76221e0f189d8590afa0d5d4476a098e6f8f75d430592e259ba249c01026`.
+Both use the same 512-square world, 1600×1000 viewport, world rectangle
+`[20,353,1560,631]`, glow/vapour, measured experimental ANGLE route and exact
+palette/variant sources (`919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396`
+and `0bff04c9526366ccb766aea540e8d0211837a0c8903a18a07c6f32a08fb09a3a`).
+Control/held diagnostic PCK SHA-256 are
+`fc8c84f591b21ca470fbbb178939eb06779fc83391519e5232a52c257b7d8ef4` and
+`94a058f1dd218c3041db88f4524fecf4029f6392675fb00a9f248efb14f122f0`.
+Actual production-script diagnostic PCK
+`774a2ce119109db8e590c6969ef70844530176c5f6fc869b1c73737f75edf595`
+opens in 13.213 seconds and captures by 35.540 seconds with the same capsules;
+first submission/return are generation five, content pending false, frame 129.
+Commands are `node persistent_draw_probe.mjs <variant> chromium <label>`,
+original open bound 90 seconds and screenshot bound 60 seconds. These Windows
+headless modified-PCK tests use pinned Godot 4.7 and an explicit paused-start
+delta; raw remaps, source hashes and unsuccessful diagnostic setup attempts
+are retained. They establish the targeted mechanism, not source-built acceptance.
+
+`PersistentAreasController::status` adds Web-only `initial_presentation`, schema
+`cybersand-web-initial-presentation-v1`, with a bounded one-shot submitted/returned
+generation/frame/time/content-pending receipt. It describes CPU submission and
+global post-draw return, **not GPU/display completion**. The ordinary browser
+persistence regression, after its unchanged initial capture, additionally requires
+both receipts to name the ready native generation with no content pending.
+`web_platform.gd` and the STRATA geometry identity remain unchanged.
+
+Checkpoint source is `cd68772651c152fb106fd6e1843cfdabf4eb5be3` plus the named
+seven-file product/harness delta and this documentation reconciliation, then the
+recoverable commit containing this section. Native inputs and all three portable
+Godot bootstrap files are unchanged. Aircraft mainline merge `ffb01837bbdfad9dcc831dac25c786fd5ec13f94`
+is not joined; a future reconciliation must union its atmosphere and Web platform
+bootstrap classes and run fresh source-matched qualification. No evidence transfers.
+
+The documentation checklist maps this correction to the persistent-area subsystem,
+Web threading runbook, status interface, handover, index, roadmap and additive
+retrieval questions. ADR-015, native lifetime/storage contracts, configuration and
+user controls require no new rule or setting. No admission, shader, shared-VM,
+deadline or coverage relaxation is selected. Product remains **Draft/HOLD** pending
+a fresh complete unchanged matrix.
+
+Focused verification passes 30 strict Node controls, both pinned-loader identity
+tests, browser/Python syntax and six real WebGL pixel/state cases in each browser
+using restored loader SHA-256
+`631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154`.
+Documentation and historical M11 pass. Frozen retrieval remains 20/33 rank one,
+31/33 within five, MRR 0.7348; all 14 additive Web questions rank first.
+WEBPOST010 expected facts now explicitly distinguish the retained earlier
+candidate from its rejection; its question wording and the frozen 33 are unchanged.
+Manual review preserves platform, diagnostic/source-built and CPU/GPU qualifiers.
+The existing local Python symlink case remains blocked by Windows privilege
+(`WinError 1314`), with all other 64 delivery controls passing; hosted Linux must
+run the unmodified complete suite. These checks do not grant runtime acceptance.
 
 ## Source authority
 

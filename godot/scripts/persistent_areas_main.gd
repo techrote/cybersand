@@ -34,6 +34,12 @@ func _ready() -> void:
 	persistent_areas.setup(self,1 if expedition else 0)
 
 
+func _initial_workbench_content_pending() -> bool:
+	# Initial seed/restore Worlds are private bootstrap work until durable cleanup.
+	# Main still consumes native publications and acknowledges every installation.
+	return OS.has_feature("web") and (persistent_areas == null or persistent_areas.busy)
+
+
 func persistent_bootstrap_pending() -> bool:
 	return persistent_areas == null or not persistent_areas.active_ready
 

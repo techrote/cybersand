@@ -166,7 +166,7 @@
       ],
       "facts": [
         "CPU profiles attribute the reproduced long frame to getParameter(SCISSOR_TEST) in the explicit frame-commit blitter; Main process and earlier limited GL timings did not cover that wait.",
-        "A fail-closed pinned-loader transform uses the equivalent isEnabled capability query while preserving the blit, scissor restoration, shader/effect bytes, resolution, native state and all case budgets.",
+        "The earlier fail-closed isEnabled candidate preserved pixels but is now rejected for default adoption after competing-context startup regressions; Current source preserves the original command query and exact loader chain.",
         "Receipts bind actual exported, stage and final loader bytes; real WebGL pixel/state controls are separate from unchanged full application qualification and do not prove GPU performance."
       ],
       "sources": [
@@ -208,6 +208,41 @@
       "sources": [
         "../godot/scripts/shared_workbench.gd",
         "../godot/scripts/export_path_actions.gd",
+        "../tools/web/browser_smoke.mjs"
+      ]
+    },
+    {
+      "id": "WEBPOST013",
+      "query": "Why was the cached scissor capability query rejected despite exact WebGL pixels, and what synchronized command behavior does the retained Web loader preserve?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Native-identical tick-zero owner/contender controls fail with cached isEnabled but reach readiness with the original getParameter command query.",
+        "Pinned Chromium waits for command consumption, not guaranteed GPU completion; browser command-ring bounds remain.",
+        "The fail-closed preserved-query stage has identical input/output hashes and keeps Threaded wrapper batching; source-built 39/44 remains failed and a fresh full matrix is required."
+      ],
+      "sources": [
+        "../tools/build_web.py",
+        "../tools/web/test_frame_commit_transform.py"
+      ]
+    },
+    {
+      "id": "WEBPOST014",
+      "query": "Why does the initial Web persistent world wait for controller cleanup before its first draw, and what does its generation receipt establish?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md",
+        "systems/persistent-authored-areas.md"
+      ],
+      "facts": [
+        "Main has a default-false content hook; only Web PersistentAreasMain waits while its initial controller is absent or busy, while native installations and acknowledgements continue.",
+        "Controlled runs avoid drawing provisional generation two and first draw final generation five with identical native capsules and shaders; local modified-PCK results do not qualify the source-built application.",
+        "Web persistent status adds a bounded submitted/returned initial_presentation receipt describing CPU submission and global post-draw return, not GPU/display completion; the ordinary regression retains original budgets and requires ready native generation."
+      ],
+      "sources": [
+        "../godot/scripts/main.gd",
+        "../godot/scripts/persistent_areas_main.gd",
+        "../godot/scripts/persistent_areas_controller.gd",
         "../tools/web/browser_smoke.mjs"
       ]
     }

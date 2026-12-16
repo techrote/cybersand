@@ -42,6 +42,10 @@ The [Web save-receipt investigation](web-cumulative-qualification-004.md#browser
 records an eight-case focused persistence pass and the confirmed transient
 filesystem-receipt interception of Play/Pause. Web omits that desktop path UI;
 fresh complete resulting-source qualification remains required.
+The [command-query and persistent first-draw correction](web-cumulative-qualification-004.md#command-query-retention-and-persistent-first-draw--16-december-2026)
+retains the 39/44 full-matrix failure, rejects the cached query after native-identical
+competing-context controls, and delays only initial Web persistent-world visibility
+until profile cleanup. Fresh complete qualification remains required.
 
 ## Cumulative development baseline 010A — historical owner mandate
 
