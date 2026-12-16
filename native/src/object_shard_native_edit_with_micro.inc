@@ -59,7 +59,7 @@ bool Coordinator::native_edit_owners_current() const noexcept {
 Outcome Coordinator::commit_native_edit_with_micro(const NativeEditFrontier& frontier,
         std::span<const NativeEditTarget> targets,std::span<const PoseSample> full_poses,
         std::span<const MicrofragmentObservation> compact_observations,
-        NativeEditReservation& reservation,NativeEditProgress& progress) {
+        NativeEditReservation& reservation,NativeEditProgress& progress,bool withdraw_support) {
     reservation={};progress={};
     if (!attached_ || !world_ || !microfragment_active()) return Outcome::Unsupported;
     if (quarantined_ || world_->has_failed()) return Outcome::Quarantined;
@@ -72,6 +72,7 @@ Outcome Coordinator::commit_native_edit_with_micro(const NativeEditFrontier& fro
     const auto domain=microfragment_domain();if (domain!=Outcome::Accepted) return domain;
     if (next_transaction_==UINT64_MAX) return Outcome::GenerationExhausted;
     NativeEditBarrier prepared;
+    prepared.withdraw_support=withdraw_support;
     prepared.progress.reservation={frontier,next_transaction_,static_cast<std::uint32_t>(targets.size())};
     prepared.composition=accepted_composition_;
     // Readbacks describe this already completed frontier. No new physical
@@ -130,6 +131,11 @@ Outcome Coordinator::commit_native_edit_with_micro(const NativeEditFrontier& fro
         if (!target.witness || world_witness(target.x,target.y)!=target.witness ||
             inspect_world(target.x,target.y)!=target.expected) return Outcome::Stale;
         if (pending_conflict({target.x,target.y,1,1})) return Outcome::PendingEvent;
+        // Only a witnessed inert Wall-to-Empty sink may touch a load.
+        // Match full-body support withdrawal: contact fringe may overlap a
+        // wall but neither its centre nor any protected claim may be erased.
+        if (withdraw_support && (target.expected.material!=Material::Wall ||
+            target.replacement.material!=Material::Empty)) return Outcome::Unsupported;
         // A two-cell clear gap protects current supports and contacts. Read
         // both composed and raw full-body masks so composition priority cannot
         // hide a foreign coherent corner. Targets near the domain edge refuse.
@@ -140,6 +146,31 @@ Outcome Coordinator::commit_native_edit_with_micro(const NativeEditFrontier& fro
             const auto x=target.x+dx,y=target.y+dy;
             if (!resident(x,y)) return Outcome::NotResident;
             const auto wi=static_cast<std::size_t>(y-bounds.y)*bounds.width+static_cast<std::size_t>(x-bounds.x);
+            if (withdraw_support) {
+                if (dx || dy) continue;
+                const auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+                    std::pair{y,x},[](const auto& item,const auto& key){return std::pair{item.y,item.x}<key;});
+                // The merged mask includes compact raster fringes. Keep all
+                // external occupancy, then test compact atom centres below.
+                const auto external=std::lower_bound(immutable_occupancy_.begin(),immutable_occupancy_.end(),
+                    std::pair{y,x},[](const auto& item,const auto& key){return std::pair{item.y,item.x}<key;});
+                if (owned_material_at(x,y) ||
+                    (external!=immutable_occupancy_.end() && external->x==x && external->y==y) ||
+                    (claim!=protected_motion_claims_.end() && claim->x==x && claim->y==y))
+                    return Outcome::DestinationUnavailable;
+                for (const auto& fragment:registry_.microfragments_) if (fragment.active) {
+                    const auto& pose=fragment.observation;
+                    const auto& box=fragment.capture.bounds;
+                    const double rx=static_cast<double>(x)+.5-pose.x,ry=static_cast<double>(y)+.5-pose.y;
+                    const double cs=std::cos(pose.rotation),sn=std::sin(pose.rotation);
+                    const double lx=cs*rx+sn*ry,ly=cs*ry-sn*rx;
+                    if (lx<0 || ly<0 || lx>=box.width || ly>=box.height) continue;
+                    const auto index=static_cast<std::uint32_t>(ly)*box.width+static_cast<std::uint32_t>(lx);
+                    for (const auto& atom:fragment.capture.atoms)
+                        if (atom.local_index==index) return Outcome::DestinationUnavailable;
+                }
+                continue;
+            }
             if (wi>=proposed_mask_.size() || proposed_mask_[wi] || world_->transient_obstacle_at(x,y) ||
                 owned_material_at(x,y)) return Outcome::DestinationUnavailable;
         }
@@ -225,6 +256,12 @@ Outcome Coordinator::acknowledge_native_edit_terrain(const NativeEditReservation
     }
     for (const auto& receipt:installed)
         if (receipt.id>=terrain_.size() || terrain_[receipt.id].identity!=receipt) return Outcome::Stale;
+    // The selected owner has verified the installed terrain and reported a
+    // velocity-preserving wake. Mirror only sleep bits at this same boundary.
+    if (native_edit_.withdraw_support) {
+        for (auto& physical:bodies_) if (physical.has_body) physical.pose.sleeping=false;
+        for (auto& fragment:registry_.microfragments_) if (fragment.active) fragment.observation.sleeping=false;
+    }
     native_edit_.progress.stage=NativeEditStage::TerrainInstalled;
     return Outcome::Accepted;
 }
