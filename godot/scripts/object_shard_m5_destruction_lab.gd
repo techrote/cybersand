@@ -516,7 +516,12 @@ func _present() -> void:
 		_observed_rate = float(int(_frame.tick)-_rate_started_tick)*1000000.0/float(elapsed)
 		_rate_started_usec = Time.get_ticks_usec()
 		_rate_started_tick = int(_frame.tick)
-	_status.text = "Full %d / 16   Compact %d / 4   Moving native %d   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),int(status.get("motion_active",0)),str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
+	var native_count := int(status.get("motion_active", 0))
+	var native_label := "Moving native %d" % native_count
+	if _debris_sleep:
+		var sleepers := int(status.get("debris", {}).get("asleep_now", 0))
+		native_label = "Native %d (%d asleep)" % [native_count, sleepers]
+	_status.text = "Full %d / 16   Compact %d / 4   %s   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),native_label,str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
 	if _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
 		var cut_phase: String = str(status.get("compact_split",{}).get("phase","unknown"))
 		_compact_pending_message = "Cut cleanup held. Retry Cancel pending cut." if cut_phase=="Cancelled" else "Cut pending at %s. Simulation and reset remain held." % cut_phase
