@@ -163,6 +163,10 @@ This does not claim that the pre-existing general input queue is now bounded.
 
 ## Play, Inspect and Benchmark controls
 
+The desktop status line shows whether playback is paused or running.
+A finished scenario keeps its outcome alongside the playback state.
+Pausing alone does not settle the scenario or change its outcome.
+
 The shared `CyberMicroScenarioPanel` is used by both controllers. Choose a catalogue
 entry, mode and seed, then **Load selected**. **Fresh reset** preserves the active
 scenario definition; R also resets a generic fixture instead of silently returning

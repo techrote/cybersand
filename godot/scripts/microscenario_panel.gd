@@ -148,12 +148,16 @@ func refresh(context: Dictionary) -> void:
 	var player_identity: String = "disabled"
 	if bool(data.get("player_enabled", false)) or host.player_uses_barrel():
 		player_identity = str(host.player_representation_identity())
+	var playback := "paused" if host.paused else "running"
+	var outcome := str(data.get("outcome", "running"))
+	if outcome != "running":
+		playback += " / " + outcome
 	status.text = "%s / %s / %s / tick %s / %s / player %s" % [
 		str(data.id),
 		str(data.mode),
 		str(data.maturity),
 		str(context.get("tick", 0)),
-		str(data.get("outcome", "running")),
+		playback,
 		player_identity,
 	]
 	if data.mode != "Play":

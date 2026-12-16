@@ -73,6 +73,10 @@ and resulting application receipts are recorded by the integration director.
 
 ## Ordinary application routes
 
+When a live voyage reopens, the shared Workbench status confirms the
+restore. The voyage starts paused with held manoeuvres cleared. Press
+Play and issue a fresh command to resume driving.
+
 From the ordinary feature launcher choose **Pixelboats — pilot Inlet Runner
 through simulated waves in the Workbench**. This opens the existing
 `res://main.tscn` Workbench with **Wavy Boats inlet** and the normal human pilot.
