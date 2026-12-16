@@ -19,6 +19,45 @@ and no Workbench Split file is touched.
 Evidence: [M5-TOWER-CONTINUATION-006 record](../audits/m5-tower-continuation-006/README.md).
 It retains both the pre-correction evidence and the correction.
 
+## Debris sleep (experimental, off by default)
+
+In Destruction Workshop, toggle **Debris sleep** beside Jam response. The
+setting applies to native ballistic debris and stays selected when replacing
+a scene within the workshop. Turn it off to wake all remaining sleeping
+grains. A refused change leaves the checkbox at its previous value. Switching
+off does not restore velocity already discarded.
+
+Use it for large piles on fixed structures. **Sleeping rubble stops loading
+its support.** For counterweights, floating platforms, machinery or subtle
+movement, leave sleep off. A support that moves within the same mask cells
+may not wake the pile. This approximation changes trajectories and is
+independent of Jam response.
+
+The session passes the setting to the native World between segments. After
+12 quiet interval counts in one cell, a live grain resting on an owner mask
+or another sleeper may sleep. Its World cell and motion claim remain owned.
+The lane clears velocity and its velocity residual, recording the removed
+components. A bottom-up support check before motion and after completion
+propagates wakes from changed support, nearby material or mask changes and
+impulses. Scratch space is reserved by lane capacity and height. Inspect
+`debris_stats` for `debris_sleep`, `asleep_now`, `sleeps`, `wakes`,
+`sleep_drop_x` and `sleep_drop_y15`. The last two accumulate signed x and
+vertical lattice velocity removed at entry, without a reciprocal impulse.
+
+On 16 December 2026 the isolated Linux build on main a2df60d7 plus this
+sleep change passed 46 headless Godot 4.7 checks in
+`res://tests/test_object_shard_m5_tower_jam_response.gd` (175 s limit,
+extension SHA-256 `51f0b84e481520de7046aec1254a6c6da871e811321f59f4f1eb5ed3b46064e6`).
+An earlier test compared decimal counter strings to integers and stopped
+early despite returning zero. The corrected assertions convert the counters.
+A separate one-worker WSL native lab with 16,384 grains on an immovable
+test shelf measured 69.83 ms off and 4.55 ms on for motion, tick and finish
+combined (median of three alternating run medians, intervals 300–399).
+13,312 grains slept. In a 4,096-grain split test at interval 400, withdrawing
+one shelf woke 1,808 grains, leaving 1,472 asleep on the other shelf.
+These exploratory numbers exclude rendering and dynamic Rapier coupling.
+No desktop speed or loaded-support accuracy claim follows from them.
+
 ## What holds and why
 
 Route: Destruction Workshop > Fragmentation Tower > cut source 2 and release compact, then

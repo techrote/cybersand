@@ -116,6 +116,7 @@ public:
         bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_m5_status() const;
     // M5-TOWER-CONTINUATION-006: opt-in jam arrest (default off).
+    [[nodiscard]] Dictionary object_shard_set_debris_sleep(bool enabled);
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.
@@ -399,6 +400,7 @@ private:
     std::int64_t mechanical_last_request_ = 0;
     bool mechanical_cargo_import_allowed_ = false;
     // Destroy before any World replacement. Never owns or ticks another World.
+    bool debris_sleep_requested_{};
     Ref<CyberObjectShardLab> shard_lab_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.

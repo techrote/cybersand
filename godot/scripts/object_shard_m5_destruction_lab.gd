@@ -26,6 +26,8 @@ const JAM_MODES: Array = ["Off","Arrest","Bounce"]
 const JAM_RESTITUTION: Array[float] = [0.0,0.0,0.35]
 var _jam_mode: int = 0
 var _jam_picker: OptionButton
+var _sleep_toggle: CheckButton
+var _debris_sleep: bool = false
 const RENAISSANCE_SCENARIOS: Array[String] = ["Capacity relief tower","Timber splinters","Steel frame","Blank authoring","Moving structure","Rubble basin","Compact lifecycle","Mixed destruction","Population challenge","Chemical destruction","Brick crumble"]
 var _renaissance_queue: RefCounted
 var _scenario: int = 0
@@ -217,6 +219,12 @@ func _make_ui() -> void:
 	_jam_picker.tooltip_text = "Off: a packed debris jam holds play (reference). Arrest: the jammed body stops at its previous pose. Bounce: it rebounds (restitution 0.35).\nTower: try 2 mechanical segments with Bounce, or 8 with either response. At 4 the Tower can still stop."
 	_jam_picker.item_selected.connect(_set_jam_mode)
 	settings.add_child(_jam_picker)
+	_sleep_toggle = CheckButton.new()
+	_sleep_toggle.text = "Debris sleep"
+	_sleep_toggle.tooltip_text = "Experimental. Resting native rubble skips motion and stops loading its support. Small support movements may not wake it. Switch off to wake all."
+	_sleep_toggle.button_pressed = _debris_sleep
+	_sleep_toggle.toggled.connect(_set_debris_sleep)
+	settings.add_child(_sleep_toggle)
 	var timing := CheckButton.new()
 	timing.text = "Timing diagnostics"
 	timing.toggled.connect(_renaissance_timing)
@@ -337,6 +345,11 @@ func _replace_world() -> void:
 	if not admitted.get("accepted",false):
 		_stop("The material owner refused initialization.")
 		return
+	if _debris_sleep:
+		var sleep_result: Dictionary = _owner.set_debris_sleep(true)
+		if not sleep_result.get("accepted", false):
+			_stop("Debris sleep refused: " + str(sleep_result.get("reason", "unknown")))
+			return
 	if _jam_mode != 0:
 		var jam: Dictionary = _owner.set_contact_arrest(true,JAM_RESTITUTION[_jam_mode])
 		if not jam.get("accepted",false):
@@ -1879,6 +1892,17 @@ func _pulse_selected() -> void:
 	_record_renaissance_event("owner-impulse",{"accepted":accepted,"commands":commands})
 	_notice.text = "One impulse consumed by the selected owner. Subsequent routing still requires valid motion and placement."
 	_present()
+
+
+func _set_debris_sleep(enabled: bool) -> void:
+	if _owner != null:
+		var applied: Dictionary = _owner.set_debris_sleep(enabled)
+		if not applied.get("accepted", false):
+			_sleep_toggle.set_pressed_no_signal(_debris_sleep)
+			_notice.text = "Debris sleep unchanged: " + str(applied.get("reason", "refused"))
+			return
+	_debris_sleep = enabled
+	_notice.text = "Debris sleep on. Sleeping rubble stops loading its support." if enabled else "Debris sleep off. All native rubble is awake."
 
 
 func _set_jam_mode(index: int) -> void:

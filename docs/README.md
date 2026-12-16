@@ -31,6 +31,9 @@ covers the integrated refinement candidate and its limits.
 0 cells. It cut the carrier's already-empty centre column. Split now cuts the body's
 occupied cells, reports whether it separated and refuses honestly when too small.
 
+[Debris sleep](operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default)
+trades load fidelity for less processing on resting native rubble. It starts off.
+
 [Fragmentation Tower M5-TOWER-CONTINUATION-006](operations/m5-tower-continuation-006.md)
 (Draft/HOLD, 2026-12-15) traces the Tower holds at native ticks 83–85 to a packed debris jam,
 a grazing sweep and an embedded grain. It adds an opt-in **Jam response** (Off / Arrest / Bounce) that arrests only on proven

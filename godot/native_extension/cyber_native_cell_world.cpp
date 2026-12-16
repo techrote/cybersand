@@ -295,6 +295,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
     ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes", "full_evidence"), &CyberNativeCellWorld::object_shard_m5_action, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
+    ClassDB::bind_method(D_METHOD("object_shard_set_debris_sleep", "enabled"),
+        &CyberNativeCellWorld::object_shard_set_debris_sleep);
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
@@ -816,6 +818,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
         Ref<CyberObjectShardLab> pending = Ref<CyberObjectShardLab>(memnew(CyberObjectShardLab));
         auto receipt = pending->attach_owner_world(*world_, config);
         if (!receipt.get("ok", false)) return receipt;
+        debris_sleep_requested_=false;
         shard_lab_ = pending;
         shard_owner_thread_ = std::this_thread::get_id();
         shard_quarantined_ = false;
@@ -1010,6 +1013,22 @@ Dictionary CyberNativeCellWorld::object_shard_accept_motion(const Array& poses) 
     if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
     return result;
 }
+Dictionary CyberNativeCellWorld::object_shard_set_debris_sleep(bool enabled) {
+    Dictionary result;
+    result["accepted"]=false;
+    if(!shard_owner()){result["reason"]="shard_owner_required";return result;}
+    if(mechanical_.internal_operation || mechanical_.phase==MechanicalPhase::Prepared ||
+       mechanical_.phase==MechanicalPhase::Constraint){
+        result["reason"]="between_segments_required";return result;
+    }
+    if(object_shard_m5_ && object_shard_m5_->debris && !object_shard_m5_->debris->set_debris_sleep(enabled)){
+        result["reason"]="debris_lane_busy_or_unsupported";return result;
+    }
+    debris_sleep_requested_=enabled;
+    result["enabled"]=enabled;result["accepted"]=true;
+    return result;
+}
+
 Dictionary CyberNativeCellWorld::object_shard_set_contact_arrest(bool enabled, double restitution) {
     Dictionary result;result["accepted"]=false;
     if (!shard_owner()) {result["reason"]="shard_owner_required";return result;}

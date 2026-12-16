@@ -272,6 +272,16 @@ static func _rewind_matches(actual: Transform2D, target: Transform2D) -> bool:
 		and absf(actual.y.x - target.y.x) <= REWIND_BASIS_TOLERANCE and absf(actual.y.y - target.y.y) <= REWIND_BASIS_TOLERANCE)
 
 
+func set_debris_sleep(enabled: bool) -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	if _native_world == null or not _native_world.has_method("object_shard_set_debris_sleep"):
+		return {"accepted": false, "reason": "debris_sleep_unavailable"}
+	if _stepping or _interval_dispatch or _interval_phase in ["prepared", "dispatching", "awaiting_native"]:
+		return {"accepted": false, "reason": "between_segments_required"}
+	return _native_world.call("object_shard_set_debris_sleep", enabled)
+
+
 func set_contact_arrest(enabled: bool, restitution: float = 0.0) -> Dictionary:
 	if not _on_owner_thread():
 		return {"accepted": false, "reason": "owner_thread"}

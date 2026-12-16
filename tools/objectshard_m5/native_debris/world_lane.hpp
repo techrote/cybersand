@@ -6,6 +6,7 @@
 #include "cybersand/material_rules.hpp"
 #include "owner_contact.hpp"
 #include "peer_contact.hpp"
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -85,6 +86,9 @@ struct Stats {
     std::uint64_t owner_tie_arrests{},owner_absorbed_contacts{};
     std::uint64_t peer_position_corrections{},peer_maximum_position_correction_q{};
     std::uint64_t peer_pair_queries{},peer_projection_cells{};
+    // Optional settlement sleep ledger: velocity removed on sleep entry (q256 x; 15*vy+residual units).
+    std::uint64_t sleeps{},wakes{},asleep_now{};
+    std::int64_t sleep_drop_x{},sleep_drop_y15{};
 };
 struct MotionClaim {
     std::uint64_t serial{};
@@ -154,6 +158,7 @@ class Lane {
     void* owner_contact_context_{};
     OwnerContactResolver owner_contact_resolver_{};
     bool owner_tie_arrest_{};
+    bool debris_sleep_{};
     OwnerContactCommitted owner_contact_committed_{};
     OwnerContactRequest pending_owner_contact_{};
     OwnerContactDecision pending_owner_decision_{};
@@ -178,7 +183,7 @@ class Lane {
         static_cast<std::uint8_t>(v.material),v.state_b};}
     void revoke_all() noexcept {
         for(const auto& p:live_)revoke_motion(p);
-        live_.clear();claims_.clear();published_.clear();
+        live_.clear();claims_.clear();published_.clear();stats_.asleep_now=0;
     }
     bool identity() noexcept {
         if(std::this_thread::get_id()!=owner_thread_)return false;
@@ -237,6 +242,8 @@ class Lane {
             else live_[out++]=p;
         }
         live_.resize(out);
+        if(debris_sleep_&&out!=previous_size)
+            stats_.asleep_now=std::count_if(live_.begin(),live_.end(),[](const Piece& p){return p.asleep;});
         if(out!=previous_size)for(std::size_t i=0;i<live_.size();++i)
             claims_.at(key(floor_cell(live_[i].q))).index=i;
     }
@@ -286,6 +293,8 @@ class Lane {
         prepared_pieces_.resize(live_.size());preparation_order_.resize(live_.size());
         for(std::size_t i=0;i<live_.size();++i){
             auto& step=prepared_pieces_[i];step={};step.proposal=live_[i];step.previous_y=live_[i].v.y;
+            // A sleeper (optional mode only) takes no gravity step; any contact impulse still reaches it below.
+            if(live_[i].asleep){step.accelerated=0;step.target=live_[i].q;preparation_order_[i]=i;step.order=i;continue;}
             const auto motion=rational_vertical_step(step.previous_y,speed_cap,step.proposal.residual);
             step.proposal.v.y=motion.velocity;step.accelerated=motion.accelerated;
             step.target={live_[i].q.x+live_[i].v.x,live_[i].q.y+motion.displacement};
@@ -417,6 +426,51 @@ class Lane {
             preparation_order_[i]=index;prepared_pieces_[index].order=i;
             prepared_pieces_[index].waiting_on=SIZE_MAX;
         }
+    }
+    static constexpr std::uint16_t settle_quiet_intervals=12;
+    std::vector<std::uint32_t> settle_bucket_;std::vector<std::size_t> settle_scratch_;
+    std::uint64_t settle_signature(Pos c)const{
+        std::uint64_t h=1469598103934665603ULL;
+        for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){
+            if(!dx&&!dy)continue;
+            const Pos n{c.x+dx,c.y+dy};
+            const std::uint64_t v=inside(n)?(std::uint64_t(w_.stored_material(n.x,n.y))<<16)|w_.transient_obstacle_at(n.x,n.y):0xFFFFFFFFULL;
+            h=(h^v)*1099511628211ULL;
+        }
+        return h;
+    }
+    bool settle_supported(Pos c,std::uint16_t& mask)const{
+        const Pos below{c.x,c.y+1};if(!inside(below))return false;
+        mask=w_.transient_obstacle_at(below.x,below.y);if(mask)return true;
+        const auto found=claims_.find(key(below));
+        return found!=claims_.end()&&found->second.index<live_.size()&&live_[found->second.index].asleep;
+    }
+    // Completed-frontier pass, lowest row first, so a support's state is final before what rests on it.
+    void settle_sleep_update(bool wake_only){
+        const auto n=live_.size();std::uint64_t asleep=0;if(!n){stats_.asleep_now=0;return;}
+        auto row=[&](std::size_t i){return std::size_t(height_-1-std::clamp(floor_cell(live_[i].q).y,0,height_-1));};
+        settle_bucket_.assign(std::size_t(height_)+1,0);settle_scratch_.resize(n);
+        for(std::size_t i=0;i<n;++i)++settle_bucket_[row(i)];
+        std::uint32_t run=0;for(auto& b:settle_bucket_){const auto c=b;b=run;run+=c;}
+        for(std::size_t i=0;i<n;++i)settle_scratch_[settle_bucket_[row(i)]++]=i;
+        for(const auto i:settle_scratch_){
+            auto& p=live_[i];const auto c=floor_cell(p.q);std::uint16_t mask=0;
+            if(p.asleep){
+                const bool still=p.v.x==0&&p.v.y==0&&p.residual.velocity==0&&c==p.rest_cell;
+                if(!still||!settle_supported(c,mask)||mask!=p.support_mask||settle_signature(c)!=p.sleep_sig){
+                    p.asleep=false;p.quiet=0;p.rest_cell=c;++stats_.wakes;
+                }else ++asleep;
+                continue;
+            }
+            if(wake_only)continue;
+            if(c!=p.rest_cell){p.rest_cell=c;p.quiet=0;continue;}
+            if(p.quiet<settle_quiet_intervals){++p.quiet;continue;}
+            if(!settle_supported(c,mask))continue;
+            stats_.sleep_drop_x+=p.v.x;stats_.sleep_drop_y15+=15LL*p.v.y+p.residual.velocity;
+            p.v={};p.residual.velocity=0;p.asleep=true;p.support_mask=mask;p.sleep_sig=settle_signature(c);
+            ++stats_.sleeps;++asleep;
+        }
+        stats_.asleep_now=asleep;
     }
     #include "peer_sweep_chain.inc"
     bool project_swept_pair(std::size_t first,std::size_t second,const MaskSweepContact& contact,
@@ -631,6 +685,7 @@ public:
         live_.reserve(cap);published_.reserve(cap);claims_.reserve(cap);
         relocated_claim_nodes_.reserve(cap);relocated_piece_indices_.reserve(cap);
         if(uses_peer_mechanics()){
+            settle_bucket_.reserve(std::size_t(height_)+1);settle_scratch_.reserve(cap);
             prepared_pieces_.reserve(cap);preparation_order_.reserve(cap);peer_chain_.reserve(cap);
             peer_incoming_.reserve(cap);peer_outgoing_.reserve(cap);peer_blocks_.reserve(cap);peer_events_.reserve(cap);
         }
@@ -728,6 +783,8 @@ public:
                 // Integer carrier translation preserves its exact subcell
                 // phase, including the independent position residual.
                 piece.parked=false;++stats_.contacts;++stats_.contact_events;++stats_.relocations;
+                if(piece.asleep){piece.asleep=false;++stats_.wakes;--stats_.asleep_now;}
+                piece.quiet=0;piece.rest_cell={-1,-1};
             }
             revision_=w_.hard_surface_revision();mutation_frontier_=w_.stored_mutation_frontier();
             publish();return true;
@@ -751,6 +808,22 @@ public:
         owner_tie_arrest_=enabled;return true;
     }
     bool owner_tie_arrest()const noexcept{return owner_tie_arrest_;}
+    bool debris_sleep()const noexcept{return debris_sleep_;}
+    bool set_debris_sleep(bool enabled) noexcept {
+        if(std::this_thread::get_id()!=owner_thread_||held_||interval_open_||interval_preparing_||
+           owner_commit_pending_||(enabled&&!uses_peer_mechanics()))return false;
+        if(enabled==debris_sleep_)return true;
+        if(!enabled){
+            for(auto& p:live_){
+                if(p.asleep)++stats_.wakes;
+                p.asleep=false;p.quiet=0;p.rest_cell={-1,-1};
+            }
+            stats_.asleep_now=0;
+            publish();
+        }
+        debris_sleep_=enabled;
+        return true;
+    }
     bool set_owner_contact_resolver(void* context,OwnerContactResolver resolver,
             OwnerContactCommitted committed)noexcept {
         if(std::this_thread::get_id()!=owner_thread_||interval_open_||interval_preparing_||
@@ -771,7 +844,8 @@ public:
             relocated_claim_nodes_.capacity()*sizeof(ClaimNode)+relocated_piece_indices_.capacity()*sizeof(std::size_t)+
             prepared_pieces_.capacity()*sizeof(PreparedPiece)+(preparation_order_.capacity()+peer_chain_.capacity())*sizeof(std::size_t)+
             (peer_incoming_.capacity()+peer_outgoing_.capacity())*sizeof(std::int64_t)+peer_blocks_.capacity()*sizeof(PeerVelocityBlock)+
-            peer_events_.capacity()*sizeof(SweptPeerEvent);
+            peer_events_.capacity()*sizeof(SweptPeerEvent)+
+            settle_bucket_.capacity()*sizeof(std::uint32_t)+settle_scratch_.capacity()*sizeof(std::size_t);
     }
     // Explicit historical revoke-all control. Owner-mediated edits use the
     // watched boundary below. Standalone unwatched Worlds retain only the
@@ -900,7 +974,10 @@ public:
             auto defer=[&](){stats_.motion_ns+=ns(start);return false;};
             if(!interval_preparing_){
                 if(stats_.updates+live_.size()>1'000'000'000ULL){held_=true;revoke_all();return false;}
-                prune(false);preparing_gravity_delta_=gravity;
+                prune(false);
+                // Revalidate support after external edits, before skipping gravity.
+                if(debris_sleep_&&stats_.asleep_now)settle_sleep_update(true);
+                preparing_gravity_delta_=gravity;
                 if(gravity_law_==GravityLaw::original_60_residual){
                     const unsigned accumulated=unsigned(gravity_residual_)+64U;
                     preparing_gravity_delta_=static_cast<int>(accumulated/15U);
@@ -1162,7 +1239,10 @@ public:
             if(replaced || (!mutation.available()&&w_.hard_surface_revision()!=revision_)){
                 if(replaced&&mutation_frontier_.available())held_=true;
                 revoke_all();
-            }else prune(true);
+            }else{
+                prune(true);
+                if(debris_sleep_)settle_sleep_update(false);
+            }
             revision_=w_.hard_surface_revision();mutation_frontier_=mutation;
             publish();
             stats_.publication_ns=ns(start);

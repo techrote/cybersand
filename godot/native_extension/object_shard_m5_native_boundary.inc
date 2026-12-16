@@ -44,6 +44,7 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
     if(!lane.active()) {boundary.receipts.clear();boundary.prepared=false;return true;}
     if(!Thread::is_main_thread() || !mechanical_owner() || !shard_owner() || boundary.held) return false;
     if(lane.preparation_pending()) return boundary.prepared&&!boundary.applied;
+    if(lane.debris_sleep()!=debris_sleep_requested_ && !lane.set_debris_sleep(debris_sleep_requested_))return false;
     if(lane.owner_tie_arrest()!=shard_lab_->coordinator_->contact_arrest_enabled() &&
         !lane.set_owner_tie_arrest(shard_lab_->coordinator_->contact_arrest_enabled())) return false;
     const auto proof=shard_lab_->coordinator_->m4_owner_readback();auto& coordinator=*shard_lab_->coordinator_;
