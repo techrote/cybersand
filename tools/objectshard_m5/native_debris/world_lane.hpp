@@ -90,6 +90,7 @@ struct Stats {
     // Optional settlement sleep ledger: velocity removed on sleep entry (q256 x; 15*vy+residual units).
     std::uint64_t sleeps{},wakes{},asleep_now{};
     std::int64_t sleep_drop_x{},sleep_drop_y15{};
+    std::uint64_t settle_predicted{},settle_chain_reused{};
 };
 struct MotionClaim {
     std::uint64_t serial{};
@@ -218,6 +219,15 @@ class Lane {
         }
         return true;
     }
+    bool settle_predict_enabled_{true},settle_chain_enabled_{true};
+    // Set only by a complete prune(false) at a fresh interval start; cleared by any foreign mutation observed at a
+    // lane relocation, by a frontier/revision mismatch at use, and when preparation ends. While trusted, a chain
+    // member still gets the owner-mask check; payload, claim and witness are guaranteed by the unchanged frontier.
+    bool settle_chain_trust_{};
+    bool settle_chain_trusted()const noexcept{
+        return settle_chain_trust_&&interval_preparing_&&w_.hard_surface_revision()==revision_&&
+            w_.stored_mutation_frontier()==mutation_frontier_;
+    }
     bool current(const Piece& p)const {
         const auto c=floor_cell(p.q);
         if(!inside(c)||masked(c)||read(c)!=p.cell)return false;
@@ -274,6 +284,7 @@ class Lane {
         return cybersand::MaterialRules::is_hard_surface(w_.stored_material(below.x,below.y));
     }
     bool relocate(Pos a,Pos b,const Cell& expected) {
+        if(w_.hard_surface_revision()!=revision_||w_.stored_mutation_frontier()!=mutation_frontier_)settle_chain_trust_=false;
         if(!inside(a)||!inside(b)||masked(a)||masked(b)||read(a)!=expected||w_.stored_material(b.x,b.y)!=cybersand::Material::Empty||
             !claims_.contains(key(a))||claims_.contains(key(b)))return false;
         if(!w_.relocate_stored_cell(a.x,a.y,b.x,b.y))return false;
@@ -638,7 +649,11 @@ class Lane {
         while(inside(cell)){
             const auto found=claims_.find(key(cell));if(found==claims_.end())break;
             const auto peer=found->second.index;
-            if(peer==index||peer>=live_.size()||peer_chain_.size()==cap_||!current(live_[peer]))return false;
+            if(peer==index||peer>=live_.size()||peer_chain_.size()==cap_)return false;
+            if(settle_chain_trusted()){
+                if(masked(floor_cell(live_[peer].q)))return false;
+                ++stats_.settle_chain_reused;
+            }else if(!current(live_[peer]))return false;
             peer_chain_.push_back(peer);cell.x+=dx;cell.y+=dy;
         }
         if(peer_chain_.size()<2)return false;
@@ -820,6 +835,11 @@ public:
         return true;
     }
     bool debris_sleep()const noexcept{return debris_sleep_;}
+    // Differential control for native qualification. Production uses both exact paths.
+    bool set_settlement_shortcuts(bool predict,bool reuse) noexcept {
+        if(interval_preparing_||interval_open_||!live_.empty())return false;
+        settle_predict_enabled_=predict;settle_chain_enabled_=reuse;return true;
+    }
     bool set_debris_sleep(bool enabled) noexcept {
         if(std::this_thread::get_id()!=owner_thread_||held_||interval_open_||interval_preparing_||
            owner_commit_pending_||(enabled&&!uses_peer_mechanics()))return false;
@@ -982,12 +1002,13 @@ public:
         }else if(!fence())return false;
         try{
             const auto start=Clock::now();
-            auto defer=[&](){stats_.motion_ns+=ns(start);return false;};
+            auto defer=[&](){stats_.motion_ns+=ns(start);settle_chain_trust_=false;return false;};
             if(!interval_preparing_){
                 if(stats_.updates+live_.size()>1'000'000'000ULL){held_=true;revoke_all();return false;}
                 prune(false);
                 // Revalidate support after external edits, before skipping gravity.
                 if(debris_sleep_&&stats_.asleep_now)settle_sleep_update(true);
+                settle_chain_trust_=settle_chain_enabled_&&mutation_frontier_.available();
                 preparing_gravity_delta_=gravity;
                 if(gravity_law_==GravityLaw::original_60_residual){
                     const unsigned accumulated=unsigned(gravity_residual_)+64U;
@@ -1036,6 +1057,24 @@ public:
                     const auto step=rational_vertical_step(previous_v,speed_cap,p.residual);
                     accelerated=step.accelerated;p.v.y=step.velocity;displacement_y=step.displacement;
                 }else p.v.y=displacement_y;
+                if(settle_predict_enabled_&&uses_peer_mechanics()&&contact_==Contact::finite){
+                    // Straight-down lattice path: the full finite sweep's only possible earliest blocker is the first
+                    // non-free cell of this column. If it is an unmasked, witnessed, uncommitted live claim, the
+                    // original attempt ends in exactly this schedule_peer_first call and continue (no other effects).
+                    const auto tc=floor_cell(prepared_pieces_[piece_index].target);
+                    if(tc.x==source.x&&tc.y>source.y&&inside(tc)){
+                        std::size_t predicted=SIZE_MAX;
+                        // Adjacent cell only (stacked columns); anything else takes the full unchanged path.
+                        const Pos c{source.x,source.y+1};
+                        if(!masked(c)&&w_.stored_material(c.x,c.y)!=cybersand::Material::Empty&&
+                            (!mutation_frontier_.available()||w_.stored_mutation_witness(c.x,c.y).available())){
+                            const auto f=claims_.find(key(c));
+                            if(f!=claims_.end()&&f->second.index!=piece_index&&f->second.index<prepared_pieces_.size()&&
+                                !prepared_pieces_[f->second.index].committed)predicted=f->second.index;
+                        }
+                        if(predicted!=SIZE_MAX&&schedule_peer_first(piece_index,predicted)){++stats_.settle_predicted;continue;}
+                    }
+                }
                 Pos dest=source;bool hit=false,active_peer=false,owner_resolved=false,peer_resolved=false;
                 MaskSweepContact peer_contact{};
                 OwnerContactRequest owner_request{};OwnerContactDecision owner_decision{};
@@ -1226,7 +1265,7 @@ public:
                     owner_commit_pending_=false;
                 }
             }
-            stats_.motion_ns+=ns(start);interval_preparing_=false;interval_open_=true;
+            stats_.motion_ns+=ns(start);interval_preparing_=false;interval_open_=true;settle_chain_trust_=false;
             return true;
         }catch(...){held_=true;w_.quarantine_external_coupling();revoke_all();return false;}
     }
