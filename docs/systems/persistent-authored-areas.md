@@ -2,19 +2,14 @@
 title: Persistent authored areas prototype
 document-kind: contract
 status: Current
-scope: Opt-in GEN-006 three-area desktop vertical slice, native CYPS2 continuation, durable profiles and bounded accounted game time; broader streaming remains planned
+scope: Opt-in GEN-006 three-area desktop vertical slice, native CYPS2 continuation, durable profiles and bounded accounted game time, plus Web initial presentation; broader streaming remains planned
 canonical-for: [persistent-authored-areas-prototype]
 keywords: [GEN-006, persistent areas, game time, catch-up, CYPS, durable checkpoint, Simulate Ahead]
 related-documents: [../reference/level-saves-and-replay.md, ../architecture/data-ownership-and-lifetimes.md, ../reference/interfaces-and-message-contracts.md, ../decisions/ADR-015-persistent-authored-areas.md, ../operations/persistent-areas-evaluation.md, ../audits/2026-11-21-gen006-persistent-areas.md]
-last-reviewed: 2026-11-22
+last-reviewed: 2026-12-16
 ---
 
 # Persistent authored areas prototype
-
-## Web initial persistent presentation — 16 December 2026
-
-Current Web initial presentation uses `PersistentAreasMain::_initial_workbench_content_pending` to keep the initial world hidden while its controller is absent/busy. Native publications, installation acknowledgements and profile cleanup continue; this does not change storage durability or later area transitions. Desktop and ordinary Main keep the default-false hook. Web `PersistentAreasController::status` includes bounded `initial_presentation` submission/return receipts, with generation, process frame, monotonic time and content-pending status; these are CPU/post-draw observations, not GPU/display completion. The [dated correction and qualification limits](../operations/web-cumulative-qualification-004.md#command-query-retention-and-persistent-first-draw--16-december-2026) preserve the full 39/44 failure and require fresh source-built gates.
-
 
 This opt-in desktop candidate implements the first persistent authored-area
 milestone in [#591](https://github.com/techrote/cybersand/issues/591). It does not
@@ -46,6 +41,21 @@ authored 512 × 512 areas: an industrial Wood/Oil/Coal fire, Water/Sand terraces
 with an erasable wooden gate, and a recognisable metal/glass gallery with a Sand
 chute. They use actual supported native materials and reactions. The editor and
 camera travel; this prototype has no persistent traveller actor.
+
+## Web initial persistent presentation — 16 December 2026
+
+Current Web initial presentation uses
+`PersistentAreasMain::_initial_workbench_content_pending` to keep the initial world
+hidden while its controller is absent/busy. Native publications, installation
+acknowledgements and profile cleanup continue; this does not change storage durability
+or later area transitions. Desktop and ordinary Main keep the default-false hook. Web
+`PersistentAreasController::status` includes bounded `initial_presentation`
+submission/return receipts, with generation, process frame, monotonic time and
+content-pending status; these are CPU/post-draw observations, not GPU/display
+completion. The [dated correction and qualification
+limits](../operations/web-cumulative-qualification-004.md#command-query-retention-and-persistent-first-draw--16-december-2026)
+record the passing initial-draw correction and failed cumulative qualification; all original gates remain required.
+
 
 ## Authority and supported domain
 

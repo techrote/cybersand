@@ -33,10 +33,10 @@ The [Web save-receipt investigation](../operations/web-cumulative-qualification-
 records an eight-case focused persistence pass and the confirmed transient
 filesystem-receipt interception of Play/Pause. Web omits that desktop path UI;
 fresh complete resulting-source qualification remains required.
-The [command-query and persistent first-draw correction](../operations/web-cumulative-qualification-004.md#command-query-retention-and-persistent-first-draw--16-december-2026)
-retains the 39/44 full-matrix failure, rejects the cached query after native-identical
-competing-context controls, and delays only initial Web persistent-world visibility
-until profile cleanup. Fresh complete qualification remains required.
+The [source-built first-draw checkpoint](../operations/web-cumulative-qualification-004.md#source-built-first-draw-checkpoint--16-december-2026)
+passes ordinary persistence on all four browser/profile combinations. Extended
+Chromium rendering/capture failures keep cumulative Web Draft/HOLD. The loader
+query tradeoff remains unqualified; original admission and deadlines are unchanged.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

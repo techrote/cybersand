@@ -935,6 +935,15 @@ Product acceptance remains HOLD pending fresh complete source-built qualificatio
 
 ## Command-query retention and persistent first draw — 16 December 2026
 
+Current [source-built eb532 first-draw evidence](#source-built-first-draw-checkpoint--16-december-2026)
+passes all four persistence profiles with receipts for ready generation five and
+both Chromium profiles' real two-tab runtime gates. The restored command query
+still misses extended throughput/capture limits: **31/44, full Web HOLD**. Explicitly
+modified local controls using the cached query with an explicit flush or with the
+initial-draw guard still fail competing startup with identical tick-zero capsules.
+These are separate identities and scopes. Original admission, all 44 cases, deadlines and coverage
+remain unchanged; no shared VM, Ready, merge or deployment is selected.
+
 The complete source-built [cd687 campaign](https://github.com/techrote/cybersand/actions/runs/49696954284)
 is terminal **39/44**, not qualified: Firefox Compatibility 11/11, Firefox
 Threaded 9/11, Chromium Compatibility 9/11 and Chromium Threaded 10/11.
@@ -1026,8 +1035,10 @@ both receipts to name the ready native generation with no content pending.
 
 Checkpoint source is `cd68772651c152fb106fd6e1843cfdabf4eb5be3` plus the named
 seven-file product/harness delta and this documentation reconciliation, then the
-recoverable commit containing this section. Native inputs and all three portable
-Godot bootstrap files are unchanged. Aircraft mainline merge `ffb01837bbdfad9dcc831dac25c786fd5ec13f94`
+recoverable commit containing this section. Native C++ source inputs and all three
+portable Godot bootstrap files are unchanged. Build provenance also tracks
+`tools/build_web.py`, whose expected hash changes with the loader policy; the
+source-built readback below distinguishes that builder input from C++ source. Aircraft mainline merge `ffb01837bbdfad9dcc831dac25c786fd5ec13f94`
 is not joined; a future reconciliation must union its atmosphere and Web platform
 bootstrap classes and run fresh source-matched qualification. No evidence transfers.
 
@@ -1051,7 +1062,195 @@ The existing local Python symlink case remains blocked by Windows privilege
 (`WinError 1314`), with all other 64 delivery controls passing; hosted Linux must
 run the unmodified complete suite. These checks do not grant runtime acceptance.
 
+## Source-built first-draw checkpoint — 16 December 2026
+
+Application `eb532dfc745b8227b4e01b889d4d316147f81e50`, tree
+`0d8faf099cd166ceaf070a21be96472046f1d527`, is independently source-built in
+[49709803360](https://github.com/techrote/cybersand/actions/runs/49709803360).
+Both builds, all hosted delivery contracts (including the local Windows symlink
+exception), and source-matched editor adapters pass. The full run is terminal
+**FAILURE, 31/44 ordinary cases**. All 18 browser artifact digests and all 48
+reports are independently read back. The four separately identified matched
+workload executions each pass 37/37 (baseline `a88b7b18062135e12979887fb9cb937e4aab1728`
+and candidate eb532, both browsers); no performance win is inferred. Both actual
+Compatibility loader WebGL controls separately pass six pixel/state cases each.
+No deployment, Ready or merge follows these results.
+
+| Browser/profile | Ordinary cases passed | Retained ordinary failures |
+|---|---:|---|
+| Firefox Compatibility | 11/11 | None |
+| Firefox Threaded | 9/11 | Layered-presentation frame acknowledgement; original two-live-VM admission |
+| Chromium Compatibility | 5/11 | Catalogue, shell, Art, Gen007, Materials Lab and STRATA throughput/capture limits |
+| Chromium Threaded | 6/11 | Catalogue and STRATA route exhaustion; Art/Gen007/Materials initial screenshot limits |
+
+Runtime cases pass 19/20: every Workbench, persistence and backup case passes,
+as do all startup probes and all three runtime-admitted profile exclusion/transfer
+cases. The remaining original Firefox Threaded adversarial gate is not replaced
+by its separate safe-refusal witness. Extended functional cases pass 5/8, creative
+6/12 and STRATA 1/4. These populations sum to the unchanged 44 ordinary gates.
+
+<details>
+<summary>Verified browser artifact digests (18 archives)</summary>
+
+The archives retain original reports, attempts, process logs and controls; no raw
+runtime log is committed here. Each report names its application and harness inputs.
+
+| Browser / profile / group | Artifact | SHA-256 |
+|---|---|---|
+| Chromium / compat / creative | `16962686531` | `c530c9d0e8c29056659eacbeec7bc50866f9b7fb726ffdeddb938a3aff1c4a14` |
+| Chromium / compat / functional | `16960234732` | `41b33e74659eabd06f17df92536262e6da8a6e1afe87ed5ae59e9846a42c7b93` |
+| Chromium / compat / paired-workloads | `16962679232` | `c9c1ec0f54342b1ab1eefd3a4d4837d5dda141c9665b9d155e54d8aab0e6eab9` |
+| Chromium / compat / runtime | `16960149951` | `7211fea9dd9e3da98843894e940d62f19f1e570776793a33c2f4eafad3c1c7d5` |
+| Chromium / compat / strata | `16960007863` | `165b56f2521431e7441360dd9265fd071a845803e643b2a97ee16ea87ea3f089` |
+| Chromium / threaded / creative | `16962754382` | `d4b00ca3b9ca65ac4915a8b93b8725d9ec0a90d69ea85961c82f833c8457d8f5` |
+| Chromium / threaded / functional | `16963033286` | `674ffe7cb1afabbf560d0650345a230876f3a4db5747f0b4d0d9cb5e31efbf89` |
+| Chromium / threaded / runtime | `16963268582` | `6a9a6518c11ade2efa8c1944cc264fc37de2b8baf499632cc3686d62fca4c94e` |
+| Chromium / threaded / strata | `16964145563` | `010817e3425f1804bda38658713ac0967b920d4bf691e358b47dea5767b6e9c3` |
+| Firefox / compat / creative | `16960475219` | `9892fd3858e11036f9843a6fa6fffdc33836dd3a52825aab1808b3960c0f0193` |
+| Firefox / compat / functional | `16959662119` | `c0826d8fd4c8dc442da176c39bdc570749d8c5563b9e9efd591c8eb4cecbaa0b` |
+| Firefox / compat / paired-workloads | `16959723245` | `3c7981e1984e80d217d50d35da196bbefcc07a4abcfe0997bfd04e65bbc9c0e4` |
+| Firefox / compat / runtime | `16960812165` | `46c30e7d7f9620879506dd5a1be93602b975525a94f69730f23fc3fa24adc481` |
+| Firefox / compat / strata | `16960720250` | `4fee694dfdd34173acd3a1bfd1f3bc294bed11c4d3d5cfc1468617b13cf70a37` |
+| Firefox / threaded / creative | `16961152458` | `15eedd0ba510d2ae1912950fbb9ab74c9a1b1cdb1b6fea05c7d203b52b5b1e47` |
+| Firefox / threaded / functional | `16959972932` | `ac1e43bfc912276cff2b4bc893a034b2c14dc8c9b22d8909612467b0286fff8d` |
+| Firefox / threaded / runtime | `16959914568` | `25d08f064771c282b56ea89fb793f338e0a23730f18096adf1914e5dc1171577` |
+| Firefox / threaded / strata | `16961490028` | `0e5864f1fa0616d531afba44f3c7da2259d36c0d2d59b1e9ab61dcc11a9b72c4` |
+
+</details>
+
+| Sealed profile | Artifact | Outer artifact SHA-256 | Inner portable archive SHA-256 |
+|---|---|---|---|
+| Compatibility | `16959745940` | `59d8ba75915b0dfe75195f5baffb51b8ed8bb8bd56860f36f101d7d6ca41bd4e` | `a149187854964d33d05b7a969fa862c2721e9ef85712b716f62437d153eedc8c` |
+| Threaded | `16958544091` | `24cc8e9f9e44fc30d47e824c323c53cd4b496d552a2283e0a81fe83c063c8cf9` | `bb8f3a5a86c155332dd80ece41e2cc6b7524e95040386b306bc8095642d78680` |
+
+Readback verifies every one of 29 payloads and `SHA256SUMS` per archive, clean
+source/tree/application identities, and inverse-replays every actual loader stage.
+Compatibility final loader SHA-256 is
+`631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154`;
+Threaded is `83895ecc2a270b746dd6abf5528ede5b6d612f34bab426ba18701ece8667f6b6`.
+Both retain the original query; the final preserved-query stage is byte-identical.
+Threaded batching remains the preceding stage. Compared with b88, application
+inputs differ only in `main.gd`, `persistent_areas_main.gd`,
+`persistent_areas_controller.gd`, the retained `shared_workbench.gd` save fix and
+two generated native provenance files.
+
+**Identity correction:** an initial readback assertion expected the complete
+`native_inputs` map to remain unchanged. That map also tracks `tools/build_web.py`.
+The sole changed native-build input is this builder, verified against the exact
+eb532 Git blob SHA-256
+`8f5484fdac4b1ff6cfc748314be417cb051808fd1437eacd3d3705c484912ade`.
+All C++ source inputs remain unchanged. Earlier shorthand about unchanged native
+inputs must not erase this builder difference. Raw correction/readback receipts
+remain with the verified archives; no source label or gate was substituted.
+
+All four browser/profile combinations pass ordinary initial persistence,
+acknowledged reload and independent backup restore. Firefox Threaded
+startup/transfer is 13/13, ordinary Workbench
+22/22, persistence 17/17 and backup 29/29. Its first-draw submission and return
+are final generation five, content pending false, frame 187; the corresponding
+Compatibility receipt is frame 215; Chromium Compatibility/Threaded receipts
+are frames 133/138 respectively, also final generation five with no content pending.
+These are actual source-built receipts,
+within the original open/capture limits, rather than the earlier remapped-PCK
+mechanism tests. Chromium Compatibility and Threaded each pass all five original runtime
+cases, including the real profile exclusion and owner transfer scenario. This
+does not replace extended UI, creative, STRATA or paired-workload gates.
+The three stored initial capsule SHA-256/physical hashes in all four browser/profile
+combinations exactly match the local tick-zero fixtures above.
+This compares stored construction capsules, not later evolved live Worlds.
+
+The retained Firefox Threaded adversarial negative is the original two-live-VM
+gate: the second document reaches existing policy `busy`, engine invocation false,
+zero observed workers. Its separate startup-refusal test cannot replace that gate.
+The Threaded STRATA negative is the unchanged 30-second frame acknowledgement
+after the real Layered presentation activation. No cause is assigned from that
+timeout alone. Chromium Compatibility STRATA passes 25 checks and restores its
+original scene at 899.903 seconds, then exhausts the 900-second route before the
+later export. Catalogue reaches real native keyboard IDs; shell reaches healthy
+F9 refusal. Both extended cases exhaust their original route/supervisor bounds.
+Those progressing cases are distinct from a lost pointer event or native failure.
+
+Compatibility creative cases also fail: Art reaches its late return-to-launcher
+with the route exhausted; Gen007 verifies and installs the native 512-square map,
+then its existing 60-second generated-world screenshot times out; Materials Lab
+reaches profile import/reapply before route exhaustion. The Gen007 failure is
+therefore distinct from cd687's unfinished private Colour preview. Faster private
+packing does not establish a correction for this screenshot failure.
+All three Threaded creative cases fail their existing 60-second initial Workbench
+screenshot, before creative actions. Threaded catalogue reaches real native ID
+132 before route exhaustion; its shell passes all 40 checks. Threaded STRATA
+passes 24 checks including independent Play progression before its route expires
+while restoring the original scene.
+
+Two additional local controls reject cheap substitutes without a production edit.
+Cached-query owner plus explicit nonblocking `gl.flush()` after the unchanged blit
+still leaves its contender at frame one: the original 120-second wait fails,
+returning at 194.098 seconds, and the existing 180-second startup watchdog expires.
+The production first-draw guard, routed through its previously verified explicit
+raw-script aliases in the b88 package, also cannot cure cached-query contention:
+its owner first draws generation five with no content pending, yet the contender
+times out at 195.046 seconds and remains at frame one. The latter is explicitly a
+mixed diagnostic PCK, not the eb532 sealed application. Both owners retain exactly
+the three tick-zero capsule SHA-256/physical hashes recorded above. Neither result
+is a GPU timing, full-matrix result or permission to introduce shared-VM admission.
+The frozen drivers/reports are `contender-startup-flush.mjs` and
+`contender-startup-final-profile.mjs` under the owned evidence directory.
+
+**Deferred research:** private preview packing remains outside production.
+An explicitly modified PCK pair using the ordinary generator UI and native
+Gen007 proposal completes within the original 180-second preview bound in
+135.884 and 112.853 seconds. Source cells, all material counts and actual RGBA
+pixels are identical: cell SHA-256
+`5dc2667ec29775ad93c5bf5a90445d565c7fd931599259a89c5b437549be9fd2`,
+pixel SHA-256 `4cac73b532f3662bc952cec792bb786a0147b4cdf62574a15c54227e3b4b8d45`.
+Colour callbacks fall from 23 to nine; Native-plane callbacks remain 55 versus 54.
+Most elapsed time lies between callbacks; measured body wall time is not GPU time.
+Both proposals install into a healthy paused native owner, but this observer has
+no installed full-state checksum, so full native-state equivalence is not claimed.
+PCK SHA-256 are
+`3dd1fc969bc1125dff32bad1329dfd3c4198f298d6ae9bdd57cfa67f3a937c8b` and
+`d5427ec5b14ee7fee9d3e9e39fe016f43339e6d74f1fa0443952f739e1af8478`.
+Both use the same explicit b88/native and cd687 script/remap deltas; their common
+SharedWorkbench also contains the already committed save-receipt correction.
+No claim of an otherwise untouched b88 application follows.
+
+The helper passes exhaustive valid pair/chunk/odd-span byte controls and 14 actual
+WASM microcases, but a rare all-pairs microcase is slower (0.87×). It retains
+526,336 bytes of fixed caches and introduces bounded temporary counting arrays;
+allocation outcomes and private counters after invalid-prefix refusal need further
+coverage. No runtime allocation failure was demonstrated. The end-to-end gain is
+useful research evidence, not a universal win or a selected recovery fix. Budgets,
+shader/effect bytes, native generation and acceptance coverage remain unchanged.
+
+**Decision: Draft/HOLD.** The initial persistent-draw guard is a verified narrow
+presentation correction. Restoring the stock command query passes runtime
+exclusion/transfer but does not qualify the cumulative application; it remains a
+failed integration checkpoint, not an accepted release policy. Cached querying,
+an explicit flush, and the initial-draw guard with cached querying do not supply
+a complete competing-context correction either. Further work needs a separately
+reviewed GPU dispatch/backpressure design, context-loss/teardown coverage and
+source-matched single/two-context tests. None is selected here. Native authority,
+file-event custody, admission, pool sizes, original deadlines and shader fidelity
+remain fixed. The original Firefox Threaded two-live-VM acceptance conflict also
+remains explicit. No shared-VM prototype, Aircraft join, merge, Ready or deployment.
+
+Closure changes after eb532 are documentation and retrieval fixtures only; the
+runtime identity remains the clean eb532 application, not the later documentation
+commit. Documentation, historical M11 integrity, repository identity and diff
+checks pass. Frozen retrieval remains 20/33 rank one, 31/33 within five, MRR 0.7348.
+The 15 additive Web questions reach 14/15 rank one and 15/15 within five, MRR 0.9667;
+WEBPOST014's first hit is the receipt interface and its canonical lifecycle answer
+is second. Manual review verifies platform, native/CPU/GPU, modified-package versus
+source-built, and Current versus retained-evidence qualifiers. WEBPOST015 adds the
+newly discovered distinction between passing initial draw and failed cumulative
+qualification; the frozen 33 questions are unchanged. Retrieval and identity do
+not grant runtime or owner-hardware acceptance. Any future Aircraft reconciliation
+requires its own source-matched builds and full gates.
+
 ## Source authority
+
+These are retained source-join inputs, not a statement of current mainline HEAD.
+The newer Aircraft mainline checkpoint is identified above and is not joined here.
 
 - Main: `bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (verified exact).
 - #1011: `76de0ad7593b8326c0b4d45f146f2a355fbdd18d`; contains #1012 `48fccfa5875258a7e19b6197c4b7c7745da32c95` as ancestor. Do not duplicate reader changes.

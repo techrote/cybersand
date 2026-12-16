@@ -245,6 +245,25 @@
         "../godot/scripts/persistent_areas_controller.gd",
         "../tools/web/browser_smoke.mjs"
       ]
+    },
+    {
+      "id": "WEBPOST015",
+      "query": "Does restoring the command query qualify the full Web application, and why is the successful persistent first-draw correction still on hold?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "Fresh source-built eb532 passes both Firefox persistence profiles with final-generation first-draw receipts and passes Chromium Compatibility original runtime exclusion and transfer, but extended Chromium cases fail unchanged throughput or capture limits.",
+        "Cached query with explicit flush and cached query with the first-draw guard both still fail competing-context readiness with identical tick-zero native capsules; these remain explicitly modified local diagnostics, not full application qualification.",
+        "The complete original matrix and source-bound evidence remain mandatory; no admission, shared-VM, deadline, coverage, merge or deployment change follows partial passes."
+      ],
+      "sources": [
+        "../godot/scripts/main.gd",
+        "../godot/scripts/persistent_areas_main.gd",
+        "../tools/build_web.py",
+        "../tools/web/browser_smoke.mjs",
+        "../.github/workflows/web-cumulative-qualification-004.yml"
+      ]
     }
   ]
 }
