@@ -113,8 +113,9 @@ The workshop's **Jam response** setting offers three modes:
 After admission review, arrest requires proven support and never leaves an induced rigid
 overlap. For this route try **Mechanical segments** 2 and **Bounce** before starting,
 or 8 for either mode. Both modes complete 360 intervals at 8 and 16 segments. At 2 segments
-Arrest completes on Linux but holds at tick 108 on Windows. At 4 segments it keeps an explicit `contact_quantization_adds_energy` refusal at
-tick89, and at 1 segment a reservation refusal at tick83.
+Arrest completes on Linux but holds at tick 108 on Windows. At 4 segments the opt-in modes now continue past the historical tick 89
+energy refusal in the Linux 150-interval comparison. At 1 segment the
+reservation refusal at tick 83 remains.
 
 **Recut Workshop.** Choose Cut selected, then Release compact. Resume and pause
 while the released beam is falling, contacting the floor, or fully resting.
