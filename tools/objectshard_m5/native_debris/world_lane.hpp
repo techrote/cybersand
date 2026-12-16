@@ -8,6 +8,7 @@
 #include "peer_contact.hpp"
 #include <algorithm>
 #include <array>
+#include <bitset>
 #include <atomic>
 #include <chrono>
 #include <span>
@@ -159,6 +160,8 @@ class Lane {
     OwnerContactResolver owner_contact_resolver_{};
     bool owner_tie_arrest_{};
     bool debris_sleep_{};
+    // Mask IDs are uint16_t. Rebuilt once per owner interval, never per grain.
+    std::bitset<65536> moving_supports_{};
     OwnerContactCommitted owner_contact_committed_{};
     OwnerContactRequest pending_owner_contact_{};
     OwnerContactDecision pending_owner_decision_{};
@@ -441,7 +444,8 @@ class Lane {
     }
     bool settle_supported(Pos c,std::uint16_t& mask)const{
         const Pos below{c.x,c.y+1};if(!inside(below))return false;
-        mask=w_.transient_obstacle_at(below.x,below.y);if(mask)return true;
+        mask=w_.transient_obstacle_at(below.x,below.y);
+        if(mask)return !moving_supports_[mask];
         const auto found=claims_.find(key(below));
         return found!=claims_.end()&&found->second.index<live_.size()&&live_[found->second.index].asleep;
     }
@@ -808,6 +812,13 @@ public:
         owner_tie_arrest_=enabled;return true;
     }
     bool owner_tie_arrest()const noexcept{return owner_tie_arrest_;}
+    bool set_moving_supports(std::span<const std::uint16_t> masks) noexcept {
+        if(std::this_thread::get_id()!=owner_thread_||held_||interval_open_||interval_preparing_||
+           owner_commit_pending_)return false;
+        moving_supports_.reset();
+        for(auto mask:masks)moving_supports_.set(mask);
+        return true;
+    }
     bool debris_sleep()const noexcept{return debris_sleep_;}
     bool set_debris_sleep(bool enabled) noexcept {
         if(std::this_thread::get_id()!=owner_thread_||held_||interval_open_||interval_preparing_||

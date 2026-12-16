@@ -183,7 +183,31 @@ void owner_contact_moving_support(){
     check(lane.active()==1&&floor_cell(lane.completed(true).motion[0].q).y>9&&lane.stats().revoked==0,
         "moving support withdrawal continues same claim");
 }
+void owner_contact_sleep_control(){
+    World world;setup(world);world.set(8,8,Material::Wood);os::Coordinator coordinator(world,configuration());
+    Lane lane(world,1006,64,64,1,Contact::finite,PeerSupport::provisional,
+        RestSupport::completed_hard_below,GravityLaw::original_60_ballistic);
+    check(!lane.debris_sleep()&&lane.set_debris_sleep(true),"sleep explicitly enabled");
+    check(lane.admit({8,8},{0,256})==Admission::accepted&&world.set_transient_obstacle(8,10,100),"sleep shelf");
+    OwnerContactControl c{&world};c.disposition=OwnerContactDisposition::resolve;c.zero_velocity=true;
+    check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"sleep resolver");
+    for(unsigned i=0;i<30;++i)interval(world,lane);
+    check(lane.stats().asleep_now==1,"quiet grain sleeps");
+    const std::array<std::uint16_t,1> moving{100};
+    check(lane.set_moving_supports(moving),"moving shelf with unchanged occupancy");
+    interval(world,lane);
+    check(lane.stats().asleep_now==0&&lane.stats().wakes==1,"same-mask motion wakes");
+    for(unsigned i=0;i<20;++i)interval(world,lane);
+    check(lane.stats().asleep_now==0&&lane.set_moving_supports({}),"cannot sleep on a moving shelf");
+    for(unsigned i=0;i<20;++i)interval(world,lane);
+    check(lane.stats().asleep_now==1,"stationary shelf permits sleep again");
+    world.clear_transient_obstacles();
+    for(unsigned i=0;i<30;++i)interval(world,lane);
+    check(lane.stats().wakes==2&&lane.active()==1&&floor_cell(lane.completed(true).motion[0].q).y>9,
+          "withdrawal wakes and releases without losing the claim");
+}
 void owner_contact_protocol_contract(){
+    owner_contact_sleep_control();
     for(int dx=-8;dx<=8;++dx)for(int dy=-8;dy<=8;++dy)
         for(int x=-2;x<=10;++x)for(int y=-2;y<=10;++y){
             const Pos from{128,128},to{128+dx*256,128+dy*256};

@@ -29,8 +29,9 @@ off does not restore velocity already discarded.
 
 Use it for large piles on fixed structures. **Sleeping rubble stops loading
 its support.** For counterweights, floating platforms, machinery or subtle
-movement, leave sleep off. A support that moves within the same mask cells
-may not wake the pile. This approximation changes trajectories and is
+movement, leave sleep off. At interval start, a support moving faster than 0.5 cell/s or rotating
+faster than 0.01 rad/s wakes the pile even when the occupied cells remain
+the same. Slower motion without local raster changes can go unnoticed. This approximation changes trajectories and is
 independent of Jam response.
 
 The session passes the setting to the native World between segments. After
@@ -57,6 +58,16 @@ combined (median of three alternating run medians, intervals 300–399).
 one shelf woke 1,808 grains, leaving 1,472 asleep on the other shelf.
 These exploratory numbers exclude rendering and dynamic Rapier coupling.
 No desktop speed or loaded-support accuracy claim follows from them.
+
+The subsequent motion guard on 16 December passed the same 46 checks
+(extension SHA-256 `64167b56d423bb772ebfb26c5fc4385de44e2ed03d157e0d202655e8156f4431`).
+The initial zero tolerance kept all grains awake on the Tower due to small
+residual velocities. The native owner-contact control now exercises unchanged
+occupancy with a moving support, continued movement, rest and withdrawal.
+The WSL native Renaissance probe passed 2,472,534 checks. A split-shelf lab
+marked one mask moving at interval 300 without changing any cells. All 1,824
+sleepers on it woke and the 1,472 on the separate support stayed asleep.
+The fixed-shelf timing above predates this guard.
 
 ## What holds and why
 

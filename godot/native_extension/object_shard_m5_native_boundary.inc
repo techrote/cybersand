@@ -131,6 +131,20 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
         owner.shape_count=actual.shape_count;std::copy_n(actual.shapes.begin(),owner.shape_count,owner.shapes.begin());
         if(!effective(owner,micro.capture.mass))return false;
     }
+    if(lane.debris_sleep()){
+        // Translation parallel to a wide support can leave its raster unchanged.
+        std::array<std::uint16_t,std::tuple_size_v<decltype(boundary.owners)>> moving{};
+        std::size_t count=0;
+        for(std::size_t i=0;i<boundary.owner_count;++i){
+            const auto& owner=boundary.owners[i];
+            const auto& v=owner.velocity;
+            // Over the 12-interval quiet window allow 0.1 cell or 0.002 radian
+            // of residual motion. An exact zero test prevents resting stacks sleeping.
+            if(v.x*v.x+v.y*v.y>0.25 || std::abs(v.angular)>0.01)
+                moving[count++]=owner.mask;
+        }
+        if(!lane.set_moving_supports(std::span(moving.data(),count)))return false;
+    }
     if(!lane.set_owner_contact_resolver(this,
         [](void* context,const m5_debris::world_v2::OwnerContactRequest& request) noexcept {
             return static_cast<CyberNativeCellWorld*>(context)->object_shard_m5_resolve_native_contact(request);
