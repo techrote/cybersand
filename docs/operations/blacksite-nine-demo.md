@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Nine authored districts in one bounded native world; entry, routes, camera map, reset, presentation and reproducible captures; no broad physics qualification
 canonical-for: [blacksite-nine-demo, blacksite-nine-continuity, blacksite-nine-scene-authoring, blacksite-nine-presentation]
-last-reviewed: 2026-10-18
+last-reviewed: 2026-12-16
 related-documents: [neon-reliquary-demo.md, microscenarios.md, ../systems/material-appearance-and-rendering.md, ../systems/world-storage-and-interest-region.md, ../audits/2026-10-18-blacksite-nine.md]
 ---
 
@@ -54,7 +54,7 @@ and its connecting passages.
 | Arrow keys | Pan the camera |
 | P | Resume or pause the ordinary simulation and player motion |
 | R / Fresh reset | Restore all nine districts and the starting player, paused in the overview |
-| F8 | Hide or restore controls and the brush outline for a clean view |
+| F8 | Hide or restore controls, lab launchers and the brush outline for a clean view |
 | Depth & haze | Toggle distant scenery, haze, wall exposure and recess shading |
 | G | Toggle the existing material glow |
 | Mouse paint/erase | Edit the native material cells in the current view |

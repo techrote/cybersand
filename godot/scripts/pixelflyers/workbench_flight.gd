@@ -33,6 +33,12 @@ var damage_history: Array = []
 var _impact_damage_times := {}
 var _sky: ColorRect
 var _sky_shader: ShaderMaterial
+# Low-flow Water presentation (2026-12-16 audit). The sky follows the world
+# shader's displayed Water coverage instead of stored identity, so a little
+# Water over the sky shows sky, not opaque Empty; the last partial quarter fades
+# by its fill. false restores the original masks exactly.
+var sky_water_projection := true
+var sky_water_partial_fade := true
 
 func mount(owner: Control) -> void:
 	workbench = owner
@@ -202,6 +208,11 @@ func _present_sky() -> void:
 	_sky_shader.set_shader_parameter("view_size_px",Vector2(host.current_view_size))
 	_sky_shader.set_shader_parameter("camera_origin_px",host.presentation_camera_origin())
 	_sky_shader.set_shader_parameter("snapshot_blend",host.world_shader.get_shader_parameter("snapshot_blend"))
+	_sky_shader.set_shader_parameter("water_projection_mask",sky_water_projection)
+	_sky_shader.set_shader_parameter("water_partial_fade",sky_water_projection and sky_water_partial_fade)
+	for key: String in ["condition_projection_enabled","water_presentation_mode"]:
+		var value: Variant = host.world_shader.get_shader_parameter(key)
+		_sky_shader.set_shader_parameter(key,0.0 if value==null else float(value))
 	host.configure_pixel_camera(_sky_shader)
 
 func cancel_experiment() -> void:
