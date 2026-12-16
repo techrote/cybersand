@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Recovered integrated aircraft, Flight and Wind Lab controls, bounded environments and source-specific evaluation limits
 canonical-for: [pixelflyers-post976-owner-operation]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [../research/pixelflyers/post976-recovery-intake.md, cumulative-vehicle-integration-010c.md, workbench-water-lab.md]
 ---
 
@@ -115,6 +115,12 @@ switches. Damage updates surviving geometry, mass properties and aerodynamic
 authority. Impact damage is a bounded game-scale failure model. Removed material
 may await a safe transfer; a refused transfer must remain in its owner rather
 than disappear. Replace a damaged aircraft to begin an independent fresh trial.
+
+When flying over thin streams, the sky now appears through the gaps in
+partially filled Water. The ordinary view uses the same coverage pattern
+as the world. Quarter-sample views also fade the last partly filled quarter.
+These display choices leave Water quantities and drainage unchanged.
+See the [low-flow measurements](../audits/2026-12-16-water-low-flow.md).
 
 ## Save, reopen and retire
 
