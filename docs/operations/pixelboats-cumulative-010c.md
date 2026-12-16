@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Selected maritime consumer source, ordinary controls and retained qualification limits for the cumulative 010C donor
 canonical-for: []
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-16
 related-documents: [workbench-water-lab.md, cumulative-feature-reconciliation-009.md]
 ---
 
@@ -294,6 +294,41 @@ changes mass, centre of mass and inertia independently of whether a delayed
 force remains safe. A tow retains both original bodies, equal/opposite force
 and moment, finite winch work and breakaway limits. Actor retirement and wet
 owner replacement retain their custody checks.
+
+### First Water driver command after restoring a voyage
+
+A voyage saved before the first driver command must still start at phase zero
+when that command arrives, even after additional simulation ticks. A driver
+explicitly configured and then disabled keeps its existing clock. Requesting
+restart on enable resets the phase in either case.
+
+The adapter records a boolean `driver_configured` in the voyage capsule.
+Only a configured driver adopts the new session generation. A false marker
+requires default settings, no prior tick and zero phase and counters.
+Contradictory or malformed markers refuse before replacing the live World.
+Old capsules omit the marker and keep the former configured interpretation.
+Their original unconfigured state cannot be inferred. This changes no
+native Water format, physics law or authored-start save.
+
+On 16 December 2026 a Windows Godot 4.7 headless control on application
+`7e54919d54d1fdb017186e44aeec59a6493547fa` (native
+`e620cfd11b087911b832560cb8bca957dcedcd5986e01309507e05951e84f395`)
+captured the 512² dam at tick 96 and waited 24 ticks. Without restart,
+the uninterrupted and restored drivers started at phases 0 and 24.
+The physical hashes diverged on the first tick. Explicit restart kept them
+equal. The isolated correction from `548b1b373c472589f55d7ceca92ff6e1e54e3388`
+applied to the same native sources under WSL (GCC, Godot 4.7 stable, library
+`e7b5fdf1973ab3e6ab24a21562b57ff999b4e4427cb25bb9a598af554a12b0fb`)
+preserved equality. The expanded `test_pixelboats_checkpoint.gd` additionally
+uses tick 12 plus 24 ticks and checks both prior configuration states.
+The original donor test expects retired format 8 for bulk pressure and
+failed on both builds. Use the registered cumulative format 4 tests.
+
+Run `godot --headless --path godot --script res://tests/<name>.gd` with
+a 240-second limit per case. The lab passed 650 checkpoint checks,
+663 cumulative pressure checkpoint checks, and both `test_pixelboats_voyage`
+and `test_pixelboats_cumulative_pressure_voyage`. These tests concern exact
+continuation of the paired inputs, independent of handling or flotation quality.
 
 ## Qualification and retained limits
 

@@ -65,6 +65,8 @@ func run() -> void:
 		return
 	bridge=ClassDB.instantiate(&"CyberDemoBridge")
 	checked=Contract.validate(Contract.parse(FileAccess.get_file_as_string(DAM)).definition)
+	check_delayed_driver(false)
+	check_delayed_driver(true)
 	var source: Variant=ClassDB.instantiate(&"CyberNativeCellWorld")
 	var target: Variant=ClassDB.instantiate(&"CyberNativeCellWorld")
 	if not check(source.has_method(&"capture_pixelboats_checkpoint"),"exact checkpoint API available"):
@@ -216,3 +218,52 @@ func run() -> void:
 		" exact_native_state=true driver_phase_retained=true",
 		" paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true")
 	quit(0 if failures.is_empty() else 1)
+
+
+# A never-configured driver starts its clock on the first command. A disabled
+# driver that has already been configured retains its phase across restoration.
+func check_delayed_driver(configured: bool) -> void:
+	var source: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+	var target: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+	var token := prepare(source, options())
+	if not check(token > 0 and bridge.commit_liquid_world(source, token), "delayed source prepared"): return
+	if configured:
+		check(source.set_water_driver({"enabled":false}).accepted, "explicit disabled driver accepted")
+	for i in 12:
+		if not check(source.simulation_tick(), "pre-save tick"): return
+	var saved: Dictionary = source.capture_pixelboats_checkpoint()
+	if not check(saved.get("ok", false), "capture before first enable"): return
+	var restore := options()
+	restore.workbench_checkpoint = saved.capsule
+	check(saved.capsule.get("driver_configured") == configured, "driver configuration marker")
+	token = prepare(target, restore)
+	if not check(token > 0 and bridge.commit_liquid_world(target, token), "delayed restore committed"): return
+	var generation: int = target.get_liquid_policy_session_generation()
+	for malformed in [0, "false", null]:
+		var bad := restore.duplicate(true)
+		bad.workbench_checkpoint.driver_configured = malformed
+		check(prepare(target, bad) == 0, "non-boolean configuration marker refused")
+	var inconsistent := restore.duplicate(true)
+	inconsistent.workbench_checkpoint.driver_configured = false
+	inconsistent.workbench_checkpoint.water_driver.settings.enabled = true
+	check(prepare(target, inconsistent) == 0, "unconfigured marker cannot erase settings")
+	check(target.get_liquid_policy_session_generation() == generation, "failed adoption preserves generation")
+	for i in 24:
+		if not check(source.simulation_tick() and target.simulation_tick(), "delay before enable"): return
+	check(source.get_physical_state_hash() == target.get_physical_state_hash(), "same world before enable")
+	var command := {"enabled":true, "region":Rect2i(416,256,8,96), "period_ticks":96, "amplitude":6.0, "current":0.25}
+	check(source.set_water_driver(command).accepted and target.set_water_driver(command).accepted, "enable without restart")
+	var expected := 36 if configured else 0
+	check(source.get_water_driver().phase_ticks == expected and target.get_water_driver().phase_ticks == expected,
+		"first enable respects previous configuration")
+	for i in 12:
+		source.water_driver_before_tick()
+		target.water_driver_before_tick()
+		if not check(source.simulation_tick() and target.simulation_tick(), "after enable"): return
+		if not check(source.get_physical_state_hash() == target.get_physical_state_hash(), "delayed driver continuation"): return
+	var legacy := restore.duplicate(true)
+	legacy.workbench_checkpoint.erase("driver_configured")
+	token = prepare(target, legacy)
+	if not check(token > 0 and bridge.commit_liquid_world(target, token), "legacy capsule admitted"): return
+	check(target.simulation_tick() and target.get_water_driver().phase_ticks == (13 if configured else 1),
+		"legacy capsule preserves historical configured interpretation")
