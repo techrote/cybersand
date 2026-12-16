@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Experimental Web source integration, retained donor failures and resulting-source qualification and hosting gates
 canonical-for: [web-cumulative-admission]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [web-desktop-post976-001.md, web-threading.md, owner-playthrough-refinement-001.md, github-development-and-release.md]
 ---
 
@@ -687,6 +687,95 @@ CI-provider checks pass locally. The frozen 33 retrieval questions remain
 questions (8/9 rank one, 9/9 within five, MRR 0.9444). The new batching question is
 additive and does not alter the frozen population. Retrieval is not answer
 correctness or runtime qualification.
+
+## Offscreen frame commit follow-up — 16 December 2026
+
+**Current candidate, not qualified delivery.** The next narrow campaign starts
+from `d6ee56320ff7aee03df296d879ee987a8b000100` on `codex/recover-web`.
+The c6b2 source-built 32/44 result above remains its own runtime receipt.
+No shared-VM prototype, admission/default change, Aircraft join or desktop
+application execution belongs to this follow-up. Original cases and bounds remain.
+
+### Chromium stall attribution
+
+Local headless Chromium 141.0.7390.37, Playwright 1.56.1, Windows x64 and hosted
+SwiftShader flags reproduce continuous roughly 1.3-second tasks on the unchanged
+sealed c6b2 Compatibility application. CDP CPU sampling locates the dominant wait
+in Emscripten's `GL.blitOffscreenFramebuffer` during explicit frame commit:
+`getParameter(3089)` queries `SCISSOR_TEST` before the blit. This is outside the
+Main tick/observer timings. The earlier bounded GL observer did not wrap
+`getParameter`, so its small program-query totals did not locate this stall.
+
+Two control executions reach initial persistence ready in 63.034 and 71.764
+seconds. Their CPU profiles attribute 83.242/98.118 and 90.477/109.254 sampled
+seconds respectively to `getParameter`; the latter control directly times 185
+SCISSOR_TEST queries at 115.396 seconds total over the complete diagnostic.
+The prototype between them answers that one query with `isEnabled`, reaches ready
+in 37.002 seconds and records 144 equivalent queries at 0.260 ms total. Its CPU
+sample is predominantly idle (49.504/67.420 seconds). The first prototype attempt
+fails the unchanged 30-second presentation selector before this feature; it is
+retained as a negative and does not count as a successful startup observation.
+
+These are instrumented diagnostic observations, not qualification or matched
+hardware benchmarks. GPU-bound frame cadence and long screenshot completion
+remain: removing the synchronous query does not prove faster GPU execution.
+The profile's reported durable operation time also includes await/process-frame
+pacing; it cannot be equated to IndexedDB transfer time. No storage acknowledgement
+or profile checkpoint work is skipped.
+
+The API values are equivalent boolean capability queries for live WebGL contexts:
+[MDN getParameter](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/getParameter)
+and [isEnabled](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/isEnabled).
+[Chromium 141 source](https://github.com/chromium/chromium/blob/141.0.7390.37/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc)
+routes the two queries through distinct underlying API paths. An independent
+[Godot/Emscripten diagnosis](https://zenn.dev/wa_rp_studio/articles/godot4-web-getparameter-scissor?locale=en)
+reports the same per-frame query location; the measurements above were collected
+from this application's pinned payload. No external timing transfers to this app.
+
+### Bounded emitted-loader correction
+
+`tools/build_web.py::transform_web_loader` changes exactly the pinned offscreen
+blitter's `getParameter(3089)` call to `isEnabled(3089)` in both profiles. It
+refuses missing, duplicate or already changed source shape. It does not wrap
+global WebGL methods, cache guessed state, omit a blit, alter scissor restoration,
+remove effects, lower resolution, change shader/native source or change pools.
+Threaded wrapper batching remains the first stage and is unchanged.
+
+Both profiles now record a `cybersand-pinned-loader-chain-v1` receipt: actual
+exported and final UTF-8 loader hashes plus each named stage's input/output
+hash. Compatibility has one scissor-query stage; Threaded has batching followed
+by that stage. The previous c6b2 single batching receipt remains historical.
+No intermediate hash is presented as the final emitted loader.
+
+Two new Python controls verify refusal and continuous byte identity across the
+profile-specific chain, including non-ASCII and CRLF input. The separate
+`test_frame_commit_scissor_dom.mjs` executes the actual emitted blitter and its
+original query form on real WebGL2. It compares all 1,024 pixel bytes, scissor
+enablement/box and framebuffer restoration for six state combinations. Local
+Chromium 141.0.7390.37 and Firefox 142.0.1 each pass all six. These are independent
+GL controls, not Godot case passes. The cumulative workflow runs them after the
+original Compatibility functional cases in each browser, including when those
+cases fail, and retains their separate receipt without changing the 44-case
+population or omitting original gates.
+
+Local diagnostic outputs remain outside Git under `web1044-evidence/followup-20261216`;
+the retained driver SHA256 is `58faa11887eaa3a322f94e8e3bb5aff92ce316d638bd2bac88046d2be8626843`. It uses the real
+control-preparation/presentation helpers, `Profiler.setSamplingInterval(1000)`,
+starts CPU sampling before the feature click, and stops after readiness plus
+30 seconds. The original 90-second open result is recorded separately; later
+observations cannot satisfy that expired gate. No raw logs/profiles are committed.
+
+Local documentation, historical M11, repository identity, provider/scheduling
+policy and YAML/embedded-Python checks pass. The full Python Web suite passes
+64/65, retaining the same Windows symlink-privilege error; all 27 strict Node
+controls pass. The frozen retrieval population remains 20/33 rank one, 31/33
+within five (MRR 0.7348); the separate additive Web set is 9/10 rank one and
+10/10 within five (MRR 0.9500). These checks do not supply browser acceptance.
+
+The unchanged original full browser matrix remains mandatory for the candidate.
+Product, Ready/merge and hosting remain HOLD. Initial persistent presentation is
+a separate source hypothesis under review; no bootstrap, clock, storage or native
+constructor shortcut has been selected here.
 
 ## Source authority
 

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -30,6 +30,11 @@ Use the original programme registers for evidence and delta recovery only.
 The historical mission descriptions below are not standing execution orders.
 
 <a id="cumulative-development-baseline-010a--current-owner-mandate"></a>
+
+The [16 December offscreen frame-commit follow-up](web-cumulative-qualification-004.md#offscreen-frame-commit-follow-up--16-december-2026)
+records Chromium query synchronization evidence, a bounded emitted-loader candidate
+and separate real WebGL pixel/state controls. Full browser qualification and
+product HOLD remain; no admission or shared-VM mode change follows.
 
 ## Cumulative development baseline 010A — historical owner mandate
 

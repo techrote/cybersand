@@ -157,6 +157,24 @@
         "../tools/web/runtime_resilience_probe.mjs",
         "../tools/web/browser_startup.js"
       ]
+    },
+    {
+      "id": "WEBPOST010",
+      "query": "Why can Chromium stall in Emscripten offscreen frame commit even when native tick and shader program-query timings are small, and what does the scissor query correction preserve?",
+      "canonical": [
+        "operations/web-cumulative-qualification-004.md"
+      ],
+      "facts": [
+        "CPU profiles attribute the reproduced long frame to getParameter(SCISSOR_TEST) in the explicit frame-commit blitter; Main process and earlier limited GL timings did not cover that wait.",
+        "A fail-closed pinned-loader transform uses the equivalent isEnabled capability query while preserving the blit, scissor restoration, shader/effect bytes, resolution, native state and all case budgets.",
+        "Receipts bind actual exported, stage and final loader bytes; real WebGL pixel/state controls are separate from unchanged full application qualification and do not prove GPU performance."
+      ],
+      "sources": [
+        "../tools/build_web.py",
+        "../tools/web/test_frame_commit_transform.py",
+        "../tools/web/test_frame_commit_scissor_dom.mjs",
+        "../.github/workflows/web-cumulative-qualification-004.yml"
+      ]
     }
   ]
 }

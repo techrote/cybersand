@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -19,6 +19,11 @@ records complete adverse campaigns, selected chooser setup and separate diagnost
 receipts while preserving the product HOLD. Its [source-built batching checkpoint](operations/web-cumulative-qualification-004.md#source-built-batching-checkpoint--15-december-2026)
 records the fresh Firefox Threaded startup/transfer pass alongside separate
 persistence and adversarial failures; it does not admit the complete browser product.
+
+The [16 December offscreen frame-commit follow-up](operations/web-cumulative-qualification-004.md#offscreen-frame-commit-follow-up--16-december-2026)
+records Chromium query synchronization evidence, a bounded emitted-loader candidate
+and separate real WebGL pixel/state controls. Full browser qualification and
+product HOLD remain; no admission or shared-VM mode change follows.
 
 ## Integrated desktop checkpoint — 15 December 2026
 

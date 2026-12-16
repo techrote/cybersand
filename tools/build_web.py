@@ -96,6 +96,46 @@ def batch_undefined_symbol_wrappers(loader: str) -> str:
     return loader.replace(_UNDEFINED_SYMBOLS_ORIGINAL, _UNDEFINED_SYMBOLS_BATCHED)
 
 
+FRAME_COMMIT_SCISSOR_TRANSFORM = "offscreen-scissor-is-enabled-v1"
+_FRAME_COMMIT_SCISSOR_ORIGINAL = (
+    "blitOffscreenFramebuffer:context=>{var gl=context.GLctx;"
+    "var prevScissorTest=gl.getParameter(3089);"
+)
+_FRAME_COMMIT_SCISSOR_ENABLED = _FRAME_COMMIT_SCISSOR_ORIGINAL.replace(
+    "gl.getParameter(3089)", "gl.isEnabled(3089)"
+)
+
+
+def transform_web_loader(loader: str, profile: str) -> tuple[str, dict]:
+    """Patch pinned loader calls and bind every stage to its actual UTF-8 bytes.
+
+    SCISSOR_TEST is a boolean capability in both WebGL queries. Chromium's
+    getParameter path can synchronously drain queued graphics work each frame;
+    isEnabled preserves the enable/disable/restore decision without that query.
+    Only the pinned offscreen-commit call changes, not global WebGL methods.
+    """
+    if profile not in ("compat", "threaded"):
+        raise ValueError("Unknown Web loader profile")
+    digest = lambda value: hashlib.sha256(value.encode("utf-8")).hexdigest()
+    exported = digest(loader)
+    stages = []
+    if profile == "threaded":
+        before = digest(loader)
+        loader = batch_undefined_symbol_wrappers(loader)
+        stages.append({"name": THREADED_LOADER_TRANSFORM,
+                       "input_sha256": before, "output_sha256": digest(loader)})
+    if loader.count(_FRAME_COMMIT_SCISSOR_ORIGINAL) != 1:
+        raise RuntimeError("Pinned offscreen frame-commit scissor query not found exactly once; "
+                           "refusing to emit an unidentified loader")
+    before = digest(loader)
+    loader = loader.replace(_FRAME_COMMIT_SCISSOR_ORIGINAL, _FRAME_COMMIT_SCISSOR_ENABLED)
+    stages.append({"name": FRAME_COMMIT_SCISSOR_TRANSFORM,
+                   "input_sha256": before, "output_sha256": digest(loader)})
+    return loader, {"name": "cybersand-pinned-loader-chain-v1",
+                    "index_js_exported_sha256": exported,
+                    "index_js_sha256": digest(loader), "stages": stages}
+
+
 def verify_source_commit(source_commit: str | None) -> str | None:
     """Refuse a Git label that does not describe this checkout before mutation."""
     head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"],
@@ -616,14 +656,10 @@ def main() -> None:
     exported_native = output_dir / library.name
     if not exported_native.is_file() or sha256(exported_native) != sha256(library):
         raise RuntimeError("Export omitted or selected the wrong native Web side module")
-    loader_transform = None
-    if threaded:
-        loader = output_dir / "index.js"
-        before = sha256(loader)
-        loader.write_text(batch_undefined_symbol_wrappers(loader.read_text(encoding="utf-8")),
-                          encoding="utf-8", newline="")
-        loader_transform = {"name": THREADED_LOADER_TRANSFORM, "index_js_exported_sha256": before,
-                            "index_js_sha256": sha256(loader)}
+    loader = output_dir / "index.js"
+    transformed_loader, loader_transform = transform_web_loader(
+        loader.read_bytes().decode("utf-8"), "threaded" if threaded else "compat")
+    loader.write_bytes(transformed_loader.encode("utf-8"))
     shutil.copy2(stage / "web-application-source.json", output_dir / "web-application-source.json")
     for name in ("THIRD_PARTY_NOTICES.md", "LICENSE_STATUS.md"):
         shutil.copy2(ROOT / name, output_dir / name)

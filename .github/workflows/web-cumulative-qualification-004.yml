@@ -353,6 +353,13 @@ jobs:
               pathlib.Path('evidence').mkdir(exist_ok=True)
               pathlib.Path('evidence/attempts.json').write_text(json.dumps(results, indent=2) + '\n')
           raise SystemExit(1 if any(item['exit_code'] for item in results) else 0)
+      - name: Compare emitted frame-commit pixels and state
+        if: always() && matrix.profile == 'compat' && matrix.group == 'functional'
+        timeout-minutes: 3
+        run: >-
+          node tools/web/test_frame_commit_scissor_dom.mjs
+          --loader extracted/CyberSand-Web-compat/index.js
+          --browser firefox --headed true --output evidence/frame-commit-control
       - name: Require the isolated filesystem witness
         if: always() && matrix.profile == 'compat' && matrix.group == 'runtime' && steps.idbfs.outcome != 'success'
         shell: python {0}
@@ -526,6 +533,13 @@ jobs:
               pathlib.Path('evidence').mkdir(exist_ok=True)
               pathlib.Path('evidence/attempts.json').write_text(json.dumps(results, indent=2) + '\n')
           raise SystemExit(1 if any(item['exit_code'] for item in results) else 0)
+      - name: Compare emitted frame-commit pixels and state
+        if: always() && matrix.profile == 'compat' && matrix.group == 'functional'
+        timeout-minutes: 3
+        run: >-
+          node tools/web/test_frame_commit_scissor_dom.mjs
+          --loader extracted/CyberSand-Web-compat/index.js
+          --browser chromium --output evidence/frame-commit-control
       - name: Retain a failed or incomplete predecessor workload gate
         if: always() && matrix.group == 'paired-workloads' && steps.baseline.outcome != 'success'
         shell: python {0}

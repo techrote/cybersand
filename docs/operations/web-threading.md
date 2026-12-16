@@ -4,7 +4,7 @@ document-kind: runbook
 canonical-for: [web-worker-profiles, worker-reference-benchmark]
 status: Current
 scope: Current Web recovery delivery routing and historical controller worker, hosting, and reference-test records
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [github-development-and-release.md, rapier-2d-migration-runbook.md, ../architecture/simulation-tick-and-threading.md, ../reference/configuration-reference.md, ../reference/validation-evidence.md]
 ---
 
@@ -31,6 +31,11 @@ Source identity is in the [checkpoint](source-checkpoint-and-recovery.md), dated
 native/browser evidence in the [validation ledger](../reference/validation-evidence.md),
 and historical timing/failure records in the
 [performance archive](../audits/2026-09-08-performance-history.md).
+
+The [16 December offscreen frame-commit follow-up](web-cumulative-qualification-004.md#offscreen-frame-commit-follow-up--16-december-2026)
+records Chromium query synchronization evidence, a bounded emitted-loader candidate
+and separate real WebGL pixel/state controls. Full browser qualification and
+product HOLD remain; no admission or shared-VM mode change follows.
 
 ## Current recovery delivery
 

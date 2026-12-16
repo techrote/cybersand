@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -21,6 +21,11 @@ The [bounded Threaded loader correction](../operations/web-cumulative-qualificat
 has a [fresh source-built Firefox Threaded startup/transfer pass](../operations/web-cumulative-qualification-004.md#source-built-batching-checkpoint--15-december-2026).
 Separate ordinary persistence and two-live-VM adversarial failures retain product
 HOLD; local transformed-package diagnosis remains a different receipt.
+
+The [16 December offscreen frame-commit follow-up](../operations/web-cumulative-qualification-004.md#offscreen-frame-commit-follow-up--16-december-2026)
+records Chromium query synchronization evidence, a bounded emitted-loader candidate
+and separate real WebGL pixel/state controls. Full browser qualification and
+product HOLD remain; no admission or shared-VM mode change follows.
 
 ## Integrated desktop checkpoint — 15 December 2026
 
