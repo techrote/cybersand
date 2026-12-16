@@ -21,7 +21,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "research/material-interaction-gameplay-laboratory-001"
-MANUAL_BRANCHES = ("codex/admit-creative", "codex/admit-refinement", "codex/admit-web", "codex/admit-wave", "codex/admit-assists", "codex/admit-drain", "codex/admit-tracks", "codex/admit-split", "codex/admit-tower", "codex/recover-air", "codex/m5-loaded-support", "codex/m5-tower-tie", "codex/workbench-sky-hud", "codex/boat-driver-phase", "codex/grey-area-recovery", "codex/m5-debris-sleep")
+MANUAL_BRANCHES = ("codex/admit-creative", "codex/admit-refinement", "codex/admit-web", "codex/admit-wave", "codex/admit-assists", "codex/admit-drain", "codex/admit-tracks", "codex/admit-split", "codex/admit-tower", "codex/recover-air", "codex/m5-loaded-support", "codex/m5-tower-tie", "codex/workbench-sky-hud", "codex/boat-driver-phase", "codex/grey-area-recovery", "codex/m5-debris-sleep", "codex/m5-exact-settle")
 WORKFLOW = ".github/workflows/material-gameplay-laboratory-windows.yml"
 REQUEST = ".github/material-gameplay-laboratory-windows-request.json"
 GUIDE = "docs/operations/material-interaction-gameplay-laboratory-001"
