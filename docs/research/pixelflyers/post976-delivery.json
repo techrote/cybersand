@@ -1,0 +1,130 @@
+{
+  "schema": "pixelflyers-post976-frozen-delivery-v1",
+  "date": "2026-12-13",
+  "disposition": "Experimental / Draft / HOLD",
+  "implementation_pr": 1013,
+  "prerequisite_pr": 1014,
+  "branch": "renaissance/pixelflyers-post976-atmospheric-recovery-001",
+  "foundation": {
+    "commit": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5",
+    "tree": "2ee4cac36d80d55e6b7292f6ae6b0187cdc51da3"
+  },
+  "application": {
+    "commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+    "tree": "6043923cec7a0a11595ce01b38688612365bf2dd"
+  },
+  "package": {
+    "filename": "CyberSand-PixelFlyers-ae8e0fe99842-Windows.zip",
+    "bytes": 103218986,
+    "sha256": "b499d40b60762cfd8f60b85a2a255afcf0415d92754481084827d570b2db87ba",
+    "members": 2540,
+    "expanded_bytes": 244454971,
+    "manifest_files": 2539,
+    "source_map_entries": 2520,
+    "native_input_files": 230,
+    "builder_input_files": 3,
+    "artifact_id": 16674462019,
+    "run_id": 49109616496,
+    "url": "https://github.com/techrote/cybersand/actions/runs/49109616496/artifacts/16674462019",
+    "native_sha256": "301f179a6ac90282115ce3ef919bca4240b0a47a236e1a063b40e8a1553fb78f",
+    "outer_artifact_bytes": 103219628,
+    "outer_artifact_sha256": "9c5e896ad98f195e01f4e08d3b476f707b5ecf661fbe83c509d90862233abcc4"
+  },
+  "audit": {
+    "run_id": 49111131016,
+    "job_id": 151070921884,
+    "checks": 47,
+    "passed": true,
+    "artifact_id": 16674702439,
+    "artifact_sha256": "271e7e993d8821431e6bd0f0b4b24d09173cc50658deaf995138c6d5add6c87f",
+    "receipt_sha256": "7f29522c0bc3155b5c95826da9dac73845d11f322cc0b08bbbc5639007f50601",
+    "independent_followup_checks": 19,
+    "independent_followup_sha256": "70217fc11a966bea46f0128772aacb044cecd2b9ff4553cecc086dd94544aacb"
+  },
+  "windows": {
+    "run_id": 49109616496,
+    "job_id": 151066140158,
+    "application_passed": 36,
+    "application_total": 37,
+    "aggregate_conclusion": "failure",
+    "sole_application_failure": "pixelflyers/test_aircraft_hydromechanics.gd: Pelican damage-attitude delta",
+    "native_pad_landing_checks": 7127,
+    "live_lab_checks": 100,
+    "continuous_checks": 373,
+    "frames": 163,
+    "engine_rss_qualified": false,
+    "engine_rss_reason": "Sampler observes official console wrapper; GUI engine is a separate process."
+  },
+  "linux": {
+    "run_id": 49104838650,
+    "job_id": 151051046836,
+    "application_passed": 36,
+    "application_total": 37,
+    "native_passed": 10,
+    "native_total": 10,
+    "aggregate_conclusion": "failure",
+    "native_pad_landing_checks": 7127,
+    "atmosphere_checks": 20032,
+    "continuous_checks": 427,
+    "frames": 199,
+    "original_live_lab_passed": false
+  },
+  "linux_focus_followup": {
+    "run_id": 49111130962,
+    "application_live_passed": true,
+    "application_live_checks": 108,
+    "formal_observer_passed": false,
+    "formal_observer_reason": "Windows-only display contract rejects X11 after successful actual native Lab input and focus.",
+    "frames": 196,
+    "source_native_immutable": true
+  },
+  "media": {
+    "windows": {
+      "filename": "CyberSand-PixelFlyers-ae8e0fe99842-Windows-Gameplay.mp4",
+      "bytes": 1062428,
+      "sha256": "e0693fed1fe7dbb15e5ba791fef53c34231e8147d26a557368cda9aac2de17a2",
+      "duration_seconds": 25.44,
+      "original_frames": 163,
+      "black_frames_preserved": [
+        41,
+        118
+      ]
+    },
+    "linux": {
+      "filename": "CyberSand-PixelFlyers-ae8e0fe99842-Linux-Gameplay.mp4",
+      "bytes": 1005372,
+      "sha256": "8c3df980fd43567c3606e1b8ac0ccc293acbf85740df9a668ef013d8309f81b2",
+      "duration_seconds": 25.4,
+      "original_frames": 199,
+      "black_frames_preserved": [
+        45
+      ]
+    }
+  },
+  "preservation": {
+    "arcadelander_default": true,
+    "water_controls_accessible": true,
+    "cell_bytes": 8,
+    "global_rectangle_capacity": 32768,
+    "canvas_cell_limit": 8388608,
+    "godot": "4.7",
+    "rapier_addon": "0.35.2",
+    "rapier_crate": "0.35.1",
+    "owner_machine_used": false,
+    "merged": false
+  },
+  "remaining": [
+    "Pelican angular response",
+    "Child-window capture readiness and platform observer contracts",
+    "Actual Windows engine/process-tree RSS",
+    "Controlled fixed-wing, crosswind and damaged-aircraft landings",
+    "Severe-storm and sustained-route endurance",
+    "Owner assessment and independent admission"
+  ],
+  "deferred": [
+    "Conserved global gas/heat coupling",
+    "Aircraft wakes",
+    "Terrain-derived meteorology",
+    "Autonomous navigation programme"
+  ]
+}

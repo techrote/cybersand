@@ -508,6 +508,9 @@ private:
     // Configured authored actors can own multiple real parts, including released
     // equipment. Each physical body retains its own response and mask budget.
     static constexpr std::size_t kWorkbenchBodies = cybersand::World::kMaximumTransientBodies;
+    static constexpr std::size_t kWorkbenchMaterialRectangles = 128;
+    static constexpr double kWorkbenchMaterialSweepExtent = 128.0;
+    static constexpr double kWorkbenchMaterialSweepSpacing = 0.5;
     struct PixelboatFloodConfig {
         bool enabled = false, bilge = false;
         std::int32_t valve_mask = 0;
@@ -547,6 +550,8 @@ private:
         Vector2 hydro_probe{}, hydro_com_offset{};
         bool dynamic_mass = false;
         PixelboatFloodConfig flood{};
+        // Aircraft cargo/COM changes are separate from boat-owned flooding.
+        bool material_geometry = false;
     };
     struct WorkbenchSample {
         BodyStates proxies{};

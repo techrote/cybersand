@@ -1,0 +1,1882 @@
+{
+  "schema": "pixelflyers-independent-visual-review-windows-managed-linux-v1",
+  "reviewed_utc": "2026-12-13T12:57:19.687645+00:00",
+  "reviewer": "Specialist C",
+  "application_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+  "application_tree": "6043923cec7a0a11595ce01b38688612365bf2dd",
+  "disposition": "Experimental / Draft / HOLD",
+  "scope": "Read-only review of actual hosted receipts, OS observations and PNGs. Local artifact-only Windows MP4 encoding. No engine execution, CI dispatch, application, fixture or qualification predicate modification.",
+  "artifacts": [
+    {
+      "path": "/tmp/pixelflyers-post976/pixelflyers-ae8e0fe99842-windows-evidence.zip",
+      "bytes": 18017240,
+      "sha256": "dbb7a4ff5bf1cf69793d18a602f14d8efef850317403cb7bd2d8c1117eccf6ee",
+      "archive_entries": 257,
+      "crc_bad_entry": null,
+      "artifact_id": 16675695239,
+      "expected_bytes": 18017240,
+      "expected_sha256": "dbb7a4ff5bf1cf69793d18a602f14d8efef850317403cb7bd2d8c1117eccf6ee",
+      "identity_matches": true
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/pixelflyers-ae8e0fe99842-linux-focus-evidence.zip",
+      "bytes": 17016684,
+      "sha256": "524c199f528e9a337cae5e01d29ebdf3b50da9529c9b1dad46bdf550e3b91826",
+      "archive_entries": 231,
+      "crc_bad_entry": null,
+      "artifact_id": 16675101570,
+      "expected_bytes": 17016684,
+      "expected_sha256": "524c199f528e9a337cae5e01d29ebdf3b50da9529c9b1dad46bdf550e3b91826",
+      "identity_matches": true
+    }
+  ],
+  "windows": {
+    "workflow_run": 49109616496,
+    "workflow_commit": "af2615ab6c06413e4301cb3f63ee406d27b72d00",
+    "live_lab": {
+      "receipt": {
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/live-rendered/receipt.json",
+        "bytes": 44235,
+        "sha256": "cd2703e03a3c9f7835e40191a8da916790c44077132dac208b144ad06038cd61"
+      },
+      "log": {
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/live-rendered/live-rendered.log",
+        "bytes": 34047,
+        "sha256": "25ff7af8d3e469b71edfc4a9132c3847a8ab31ee804478edb0f5d1513a991589"
+      },
+      "terminal_record_count": 1,
+      "terminal_record_equals_receipt": true,
+      "application_checks": 100,
+      "application_passed": true,
+      "failures": [],
+      "context": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "display": "Windows",
+        "engine": "4.7-stable (official)",
+        "vendor": "Google Inc. (Microsoft)",
+        "version": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+      "native_sha256": "301f179a6ac90282115ce3ef919bca4240b0a47a236e1a063b40e8a1553fb78f",
+      "native_unchanged": true,
+      "captures": [
+        {
+          "name": "live-telemetry",
+          "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/live-rendered/live-telemetry.png",
+          "bytes": 136784,
+          "sha256": "f22820eabc5d96a7c2eefab3f107cf1f50a07c02cbcedcc9bad7987817d840a1",
+          "expected_sha256": "f22820eabc5d96a7c2eefab3f107cf1f50a07c02cbcedcc9bad7987817d840a1",
+          "hash_matches": true,
+          "dimensions": [
+            972,
+            728
+          ],
+          "all_black": false
+        },
+        {
+          "name": "live-history",
+          "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/live-rendered/live-history.png",
+          "bytes": 97912,
+          "sha256": "0ba0b2a58aec89a29be5de49810c21bb87551fc6428d65f2124a9c59eadfb85a",
+          "expected_sha256": "0ba0b2a58aec89a29be5de49810c21bb87551fc6428d65f2124a9c59eadfb85a",
+          "hash_matches": true,
+          "dimensions": [
+            972,
+            728
+          ],
+          "all_black": false
+        },
+        {
+          "name": "reset-telemetry",
+          "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/live-rendered/reset-telemetry.png",
+          "bytes": 135125,
+          "sha256": "f835a192fae1e5ecfa294fa3348c0d84b77aa0e51db0c306f915268d89fe6923",
+          "expected_sha256": "f835a192fae1e5ecfa294fa3348c0d84b77aa0e51db0c306f915268d89fe6923",
+          "hash_matches": true,
+          "dimensions": [
+            972,
+            728
+          ],
+          "all_black": false
+        }
+      ],
+      "observations": [
+        {
+          "assistance_force": [
+            0.0,
+            0.0
+          ],
+          "boost_active": null,
+          "epoch": 2,
+          "experiment_running": false,
+          "force_valid": false,
+          "gravity_multiplier": null,
+          "input_rearm": true,
+          "lab_embedded": false,
+          "lab_focus": true,
+          "main_focus": false,
+          "mass": 2.0,
+          "native_tick": 0,
+          "phase": "prepared",
+          "physical_tick": 0,
+          "position": [
+            61.439998626709,
+            179.199996948242
+          ],
+          "thrust": [
+            0.0,
+            0.0
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            -102.311470031738
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": true,
+          "force_valid": true,
+          "gravity_multiplier": 1.0,
+          "input_rearm": false,
+          "lab_embedded": false,
+          "lab_focus": true,
+          "main_focus": false,
+          "mass": 2.0,
+          "native_tick": 15,
+          "phase": "scripted_ctrl",
+          "physical_tick": 18,
+          "position": [
+            61.439998626709,
+            170.265777587891
+          ],
+          "thrust": [
+            0.0,
+            -657.688537597656
+          ],
+          "velocity": [
+            0.0,
+            -62.2605934143066
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            102.413635253906
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": true,
+          "force_valid": true,
+          "gravity_multiplier": 1.0,
+          "input_rearm": false,
+          "lab_embedded": false,
+          "lab_focus": true,
+          "main_focus": false,
+          "mass": 2.0,
+          "native_tick": 35,
+          "phase": "scripted_space",
+          "physical_tick": 38,
+          "position": [
+            61.439998626709,
+            137.905883789063
+          ],
+          "thrust": [
+            0.0,
+            -759.910583496094
+          ],
+          "velocity": [
+            0.0,
+            -126.789276123047
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            0.0
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": false,
+          "force_valid": true,
+          "gravity_multiplier": 1.0,
+          "input_rearm": true,
+          "lab_embedded": false,
+          "lab_focus": false,
+          "main_focus": true,
+          "mass": 2.0,
+          "native_tick": 42,
+          "phase": "manual_held_after_stop",
+          "physical_tick": 44,
+          "position": [
+            61.439998626709,
+            126.164199829102
+          ],
+          "thrust": [
+            0.0,
+            0.0
+          ],
+          "velocity": [
+            0.0,
+            -108.902557373047
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            -322.499664306641
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": false,
+          "force_valid": true,
+          "gravity_multiplier": 2.0,
+          "input_rearm": false,
+          "lab_embedded": false,
+          "lab_focus": false,
+          "main_focus": true,
+          "mass": 2.0,
+          "native_tick": 48,
+          "phase": "fresh_manual_pump",
+          "physical_tick": 51,
+          "position": [
+            61.439998626709,
+            114.78621673584
+          ],
+          "thrust": [
+            0.0,
+            0.0
+          ],
+          "velocity": [
+            0.0,
+            -87.7197570800781
+          ]
+        }
+      ],
+      "wall_seconds": 17.146587,
+      "formal_wrapper_passed": true
+    },
+    "continuous": {
+      "receipt": {
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/continuous/receipt.json",
+        "bytes": 622555,
+        "sha256": "af75c37952ae7ba28ea0f2335d695dbe800681f9ccf197d59680c33c9b957564"
+      },
+      "verified": {
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/continuous/verified.json",
+        "bytes": 55254,
+        "sha256": "89433890212f3f757def94c3245573ee753d2a6063d8d1d5b14225cd0e6f17e3"
+      },
+      "application_checks": 373,
+      "application_passed": true,
+      "frame_count": 163,
+      "all_frame_hashes_match": true,
+      "frame_dimensions": {
+        "(1280, 720)": 157,
+        "(972, 728)": 6
+      },
+      "black_frames": [
+        {
+          "index": 41,
+          "phase": "weather_configuration",
+          "seconds": 16.874244,
+          "viewport": "flight_lab",
+          "file": "frames/000041.png",
+          "sha256": "e61929490ad68e024cbceafe178bdcf9a0ab54f3b0ef4343f467d2e19733df93",
+          "width": 972,
+          "height": 728,
+          "hold_until_next_capture_seconds": 0.16859699999999833
+        },
+        {
+          "index": 118,
+          "phase": "laboratory_damage",
+          "seconds": 28.814518,
+          "viewport": "flight_lab",
+          "file": "frames/000118.png",
+          "sha256": "e61929490ad68e024cbceafe178bdcf9a0ab54f3b0ef4343f467d2e19733df93",
+          "width": 972,
+          "height": 728,
+          "hold_until_next_capture_seconds": 0.19874599999999987
+        }
+      ],
+      "source_span_seconds": 25.336338999999995,
+      "native_sha256": "301f179a6ac90282115ce3ef919bca4240b0a47a236e1a063b40e8a1553fb78f",
+      "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+      "context": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "display": "Windows",
+        "vendor": "Google Inc. (Microsoft)",
+        "version": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "uncaptured_measurement": {
+        "scope": "Ten measured wall seconds of the same compact ordinary NIMBUS flight before recording. No GPU readback or PNG encoding; bounded telemetry/RSS observers remain. Explicit bounded hover assistance.",
+        "wall_seconds": 10.080039,
+        "observed_native_ticks_per_second": 28.3729060968911,
+        "observed_physical_ticks_per_second": 28.0752882007699,
+        "observed_render_frames_per_second": 10.0198025027483,
+        "metrics": {
+          "render_fps": {
+            "available": true,
+            "count": 67,
+            "minimum": 2.0,
+            "median": 10.0,
+            "p95": 11.0,
+            "maximum": 11.0,
+            "mean": 9.417910447761194
+          },
+          "mechanical_step_usec": {
+            "available": true,
+            "count": 67,
+            "minimum": 77.0,
+            "median": 88.0,
+            "p95": 127.0,
+            "maximum": 2355.0,
+            "mean": 128.4179104477612
+          },
+          "mechanical_flush_usec": {
+            "available": true,
+            "count": 67,
+            "minimum": 7.0,
+            "median": 10.0,
+            "p95": 18.0,
+            "maximum": 23.0,
+            "mean": 11.388059701492537
+          },
+          "collider_update_usec": {
+            "available": true,
+            "count": 67,
+            "minimum": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "maximum": 0.0,
+            "mean": 0.0
+          },
+          "native_step_usec": {
+            "available": true,
+            "count": 67,
+            "minimum": 3193.6,
+            "median": 3917.4,
+            "p95": 8795.9,
+            "maximum": 10349.6,
+            "mean": 5451.455223880597
+          },
+          "worker_step_usec": {
+            "available": true,
+            "count": 67,
+            "minimum": 214.0,
+            "median": 4289.0,
+            "p95": 8789.0,
+            "maximum": 9503.0,
+            "mean": 4728.238805970149
+          },
+          "snapshot_copy_usec": {
+            "available": true,
+            "count": 67,
+            "minimum": 6.0,
+            "median": 8.0,
+            "p95": 207.0,
+            "maximum": 229.0,
+            "mean": 33.11940298507463
+          },
+          "weather_update_usec": {
+            "available": true,
+            "count": 67,
+            "minimum": 1.0,
+            "median": 6.0,
+            "p95": 8.0,
+            "maximum": 19.0,
+            "mean": 4.656716417910448
+          },
+          "godot_tracked_static_bytes": {
+            "available": true,
+            "count": 67,
+            "minimum": 182665365.0,
+            "median": 183526105.0,
+            "p95": 185232821.0,
+            "maximum": 185586609.0,
+            "mean": 183736848.11940297
+          },
+          "render_video_memory_bytes": {
+            "available": true,
+            "count": 67,
+            "minimum": 38372949.0,
+            "median": 38372949.0,
+            "p95": 40106949.0,
+            "maximum": 40106949.0,
+            "mean": 38683516.1641791
+          }
+        }
+      },
+      "captured_metrics": {
+        "render_fps": {
+          "available": true,
+          "count": 155,
+          "minimum": 6.0,
+          "median": 6.0,
+          "p95": 10.0,
+          "maximum": 10.0,
+          "mean": 6.612903225806452
+        },
+        "mechanical_step_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 59.0,
+          "median": 101.0,
+          "p95": 182.0,
+          "maximum": 362.0,
+          "mean": 113.81290322580645
+        },
+        "mechanical_flush_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 7.0,
+          "median": 11.0,
+          "p95": 26.0,
+          "maximum": 57.0,
+          "mean": 14.148387096774194
+        },
+        "collider_update_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 614.0,
+          "maximum": 614.0,
+          "mean": 154.14193548387098
+        },
+        "native_step_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 0.0,
+          "median": 4837.9,
+          "p95": 15482.0,
+          "maximum": 48902.9,
+          "mean": 6714.11935483871
+        },
+        "worker_step_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 140.0,
+          "median": 174.0,
+          "p95": 223.0,
+          "maximum": 4233.0,
+          "mean": 203.76129032258063
+        },
+        "snapshot_copy_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 5.0,
+          "median": 6.0,
+          "p95": 8.0,
+          "maximum": 11.0,
+          "mean": 6.193548387096774
+        },
+        "weather_update_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 0.0,
+          "median": 2.0,
+          "p95": 8.0,
+          "maximum": 37.0,
+          "mean": 4.103225806451613
+        },
+        "godot_tracked_static_bytes": {
+          "available": true,
+          "count": 155,
+          "minimum": 196914070.0,
+          "median": 199307321.0,
+          "p95": 199933791.0,
+          "maximum": 200048864.0,
+          "mean": 199273587.05806452
+        },
+        "render_video_memory_bytes": {
+          "available": true,
+          "count": 155,
+          "minimum": 42225525.0,
+          "median": 42241965.0,
+          "p95": 42243741.0,
+          "maximum": 42243741.0,
+          "mean": 42239095.21935484
+        },
+        "capture_and_png_usec": {
+          "available": true,
+          "count": 155,
+          "minimum": 53589.0,
+          "median": 105038.0,
+          "p95": 110091.0,
+          "maximum": 134832.0,
+          "mean": 90158.07741935484
+        }
+      },
+      "memory_summary_as_recorded": {
+        "available": true,
+        "count": 178,
+        "minimum": 2494464.0,
+        "median": 4939776.0,
+        "p95": 4939776.0,
+        "maximum": 4939776.0,
+        "mean": 4908365.662921349
+      },
+      "memory_scope_correction": "Windows console-launcher PID working set only; engine and process-tree RSS are NOT QUALIFIED.",
+      "before_payload": {
+        "mass": 5.2480001449585,
+        "inertia": 550.859619140625,
+        "occupied_cells": 258,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 0,
+          "revision": 1,
+          "stock": 256,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 2
+      },
+      "after_payload": {
+        "mass": 4.28800010681152,
+        "inertia": 525.278015136719,
+        "occupied_cells": 258,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 120,
+          "revision": 31,
+          "stock": 136,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 2
+      },
+      "before_damage": {
+        "mass": 4.28800010681152,
+        "inertia": 525.278015136719,
+        "occupied_cells": 258,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 120,
+          "revision": 31,
+          "stock": 136,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 2
+      },
+      "after_damage": {
+        "mass": 3.84219670295715,
+        "inertia": 516.389892578125,
+        "occupied_cells": 222,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 120,
+          "revision": 31,
+          "stock": 136,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 3
+      },
+      "original_video_record": {
+        "encoded": false,
+        "reason": "ffmpeg unavailable; verified PNG timeline retained for lossless later encoding"
+      }
+    },
+    "gallery_captures": [
+      {
+        "name": "flight-depot",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/flight-depot.png",
+        "bytes": 129859,
+        "sha256": "651c643aa2c4ab093f238cf0ed93314415ec2eb9f1370ea9156c99743dad5337",
+        "expected_sha256": "651c643aa2c4ab093f238cf0ed93314415ec2eb9f1370ea9156c99743dad5337",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "lab-0",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/lab-0.png",
+        "bytes": 101721,
+        "sha256": "47658f1896874b01f023a28e4790a61e240bc156b8beb0865cc82fb7b3f231f9",
+        "expected_sha256": "47658f1896874b01f023a28e4790a61e240bc156b8beb0865cc82fb7b3f231f9",
+        "hash_matches": true,
+        "dimensions": [
+          972,
+          728
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "lab-1",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/lab-1.png",
+        "bytes": 78047,
+        "sha256": "c3e38818c16e0032359fbeb1b1de3c8bcc4a463a25521f5f0a8f46151ecf3815",
+        "expected_sha256": "c3e38818c16e0032359fbeb1b1de3c8bcc4a463a25521f5f0a8f46151ecf3815",
+        "hash_matches": true,
+        "dimensions": [
+          972,
+          728
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "lab-2",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/lab-2.png",
+        "bytes": 125986,
+        "sha256": "93652421a78fc88b64e670875f0728e4efdb35c1ddbe04014a5814c0ee44bba9",
+        "expected_sha256": "93652421a78fc88b64e670875f0728e4efdb35c1ddbe04014a5814c0ee44bba9",
+        "hash_matches": true,
+        "dimensions": [
+          972,
+          728
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "lab-3",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/lab-3.png",
+        "bytes": 89013,
+        "sha256": "815618d8ba55bfcb8cdf7e57cba62f617fd85075d8cd4e69538babbc9756eb34",
+        "expected_sha256": "815618d8ba55bfcb8cdf7e57cba62f617fd85075d8cd4e69538babbc9756eb34",
+        "hash_matches": true,
+        "dimensions": [
+          972,
+          728
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "lab-4",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/lab-4.png",
+        "bytes": 129919,
+        "sha256": "889f7051985efcecf77184084abe262e08a9acd90f04e0793f8a438f25922efd",
+        "expected_sha256": "889f7051985efcecf77184084abe262e08a9acd90f04e0793f8a438f25922efd",
+        "hash_matches": true,
+        "dimensions": [
+          972,
+          728
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "skyline-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/skyline-principal.png",
+        "bytes": 381480,
+        "sha256": "e8df337b0a3d0280fa12a9d40ddc6c04d0c0c049d753d102236e58522d336609",
+        "expected_sha256": "e8df337b0a3d0280fa12a9d40ddc6c04d0c0c049d753d102236e58522d336609",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "stratos-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/stratos-principal.png",
+        "bytes": 245140,
+        "sha256": "33f971b90fc958cbff15bf361c03d503810a3c92e07b17c9eedb5a87ce198f3e",
+        "expected_sha256": "33f971b90fc958cbff15bf361c03d503810a3c92e07b17c9eedb5a87ce198f3e",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "rendered"
+      },
+      {
+        "name": "alpine_soaring-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/alpine_soaring-principal.png",
+        "bytes": 177778,
+        "sha256": "06db3d18b04d430884a276e6b955001e2a2fe043702a4f292247ebecfa216ead",
+        "expected_sha256": "06db3d18b04d430884a276e6b955001e2a2fe043702a4f292247ebecfa216ead",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "renaissance-gallery"
+      },
+      {
+        "name": "canyon_descent-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/canyon_descent-principal.png",
+        "bytes": 563431,
+        "sha256": "47638eaa8a6734bf0030f06b703288c7fa2267e805440e694af1404cd7fe396f",
+        "expected_sha256": "47638eaa8a6734bf0030f06b703288c7fa2267e805440e694af1404cd7fe396f",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "renaissance-gallery"
+      },
+      {
+        "name": "thermal_archipelago-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/thermal_archipelago-principal.png",
+        "bytes": 119397,
+        "sha256": "2df5dff93f975ebc22cca4e5859059c641a52e9d44de04210b6421e77744b997",
+        "expected_sha256": "2df5dff93f975ebc22cca4e5859059c641a52e9d44de04210b6421e77744b997",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "renaissance-gallery"
+      },
+      {
+        "name": "storm_corridor-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/storm_corridor-principal.png",
+        "bytes": 115957,
+        "sha256": "ca06d49fd340ec0d9728fcee7fc3ca9095fd895e9423b71e03ac6f97ae4e6aef",
+        "expected_sha256": "ca06d49fd340ec0d9728fcee7fc3ca9095fd895e9423b71e03ac6f97ae4e6aef",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "renaissance-gallery"
+      },
+      {
+        "name": "industrial_airlift-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/industrial_airlift-principal.png",
+        "bytes": 87823,
+        "sha256": "65bf3ddf82b9790a63a8474669e0bdbf8fd13f8a5a7f2626ea4c27e18f63abbf",
+        "expected_sha256": "65bf3ddf82b9790a63a8474669e0bdbf8fd13f8a5a7f2626ea4c27e18f63abbf",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "renaissance-gallery"
+      },
+      {
+        "name": "mountain_wave-principal",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/mountain_wave-principal.png",
+        "bytes": 198773,
+        "sha256": "b2212cd64e4cd80fa4e7d0d00301eb70bc0174387350e14ef9f39a7edf3cbaca",
+        "expected_sha256": "b2212cd64e4cd80fa4e7d0d00301eb70bc0174387350e14ef9f39a7edf3cbaca",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "renaissance-gallery"
+      },
+      {
+        "name": "pelican-native-water-contact",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/water/pelican-native-water-contact.png",
+        "bytes": 145746,
+        "sha256": "7ef056f3bddb136db6c932438f52859c85b6b21cd7ad92a9d3109ed7f287b9c3",
+        "expected_sha256": "7ef056f3bddb136db6c932438f52859c85b6b21cd7ad92a9d3109ed7f287b9c3",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "aerogenesis-gallery/water"
+      },
+      {
+        "name": "nimbus-actual-water-delivery",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/water/nimbus-actual-water-delivery.png",
+        "bytes": 110107,
+        "sha256": "d1b4286fb10a7efb53e0f5653d3804834e5bc7255b739f7498c5c8f863ca0943",
+        "expected_sha256": "d1b4286fb10a7efb53e0f5653d3804834e5bc7255b739f7498c5c8f863ca0943",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "aerogenesis-gallery/water"
+      },
+      {
+        "name": "coherent-engine-separation",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/destruction/coherent-engine-separation.png",
+        "bytes": 112892,
+        "sha256": "8966731ced5e92137360216ed8d8c66a511a94b8ce1610b4e36eeda647937a44",
+        "expected_sha256": "8966731ced5e92137360216ed8d8c66a511a94b8ce1610b4e36eeda647937a44",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "aerogenesis-gallery/destruction"
+      },
+      {
+        "name": "fragment-after-second-impact",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/destruction/fragment-after-second-impact.png",
+        "bytes": 101402,
+        "sha256": "e7afc4270041115aa3ca059b63d514dc53fbd409ae1f24b3c52b678a354d3c6d",
+        "expected_sha256": "e7afc4270041115aa3ca059b63d514dc53fbd409ae1f24b3c52b678a354d3c6d",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "aerogenesis-gallery/destruction"
+      },
+      {
+        "name": "skyline-cloud-bank",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/atmosphere/skyline-cloud-bank.png",
+        "bytes": 372222,
+        "sha256": "8d68bc99d127c5be6d5d61d53ead6a1327b3b15656e0ce0c6c6a36a661563f5a",
+        "expected_sha256": "8d68bc99d127c5be6d5d61d53ead6a1327b3b15656e0ce0c6c6a36a661563f5a",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "aerogenesis-gallery/atmosphere"
+      },
+      {
+        "name": "thermal-frontier-glide",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/atmosphere/thermal-frontier-glide.png",
+        "bytes": 240407,
+        "sha256": "b1b9ec767b3e63e34f40787d0c09880534d46881394d43d131a4766abd9c05d7",
+        "expected_sha256": "b1b9ec767b3e63e34f40787d0c09880534d46881394d43d131a4766abd9c05d7",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "aerogenesis-gallery/atmosphere"
+      },
+      {
+        "name": "canyon-air-corridor",
+        "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/atmosphere/canyon-air-corridor.png",
+        "bytes": 222535,
+        "sha256": "c1f68e6dab9192e6e80e7db843b46de31e6fb857280187b5ed43d3936edc8ff4",
+        "expected_sha256": "c1f68e6dab9192e6e80e7db843b46de31e6fb857280187b5ed43d3936edc8ff4",
+        "hash_matches": true,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "all_black": false,
+        "population": "aerogenesis-gallery/atmosphere"
+      }
+    ],
+    "console_wrapper_memory_source": {
+      "file": "platform/windows/console_wrapper_windows.cpp",
+      "godot_commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "blob": "68641d9fb64084e88dba1b76a09edd37930962a9",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/platform/windows/console_wrapper_windows.cpp",
+      "audit": "Specialist B independently confirmed that the console wrapper spawns the GUI engine with CreateProcessW and waits. The frozen runner samples only process.pid. Its 4,939,776-byte peak is the wrapper, not the engine.",
+      "b_review": "/tmp/pixelflyers-post976/hosted-49109616496/windows-physical-qualification-review.json"
+    }
+  },
+  "managed_linux": {
+    "workflow_run": 49111130962,
+    "workflow_commit": "f87937f7f48ca3a6e14b793181b5d3a241e6d923",
+    "live_lab": {
+      "receipt": {
+        "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/live_input/receipt.json",
+        "bytes": 52991,
+        "sha256": "f57272bade3f03604533020bfb982e4ea688bcd9f8d46099b81313950b6d2c0c"
+      },
+      "log": {
+        "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/live_input/live-rendered.log",
+        "bytes": 40742,
+        "sha256": "03dec093c43c427a76b96f73c28f274785f794e8f64cc15ffe8b5b2caaf1cc73"
+      },
+      "terminal_record_count": 1,
+      "terminal_record_equals_receipt": true,
+      "application_checks": 108,
+      "application_passed": true,
+      "failures": [],
+      "context": {
+        "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "display": "X11",
+        "engine": "4.7-stable (official)",
+        "vendor": "Mesa",
+        "version": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+      "native_sha256": "25b08986683cc7744b813dcaefb84abb41ffe408c3696a2d9b76163ea2ce3e75",
+      "native_unchanged": true,
+      "captures": [
+        {
+          "name": "live-telemetry",
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/live_input/live-telemetry.png",
+          "bytes": 139463,
+          "sha256": "a3fc774d5e5a7231f83979b83bf7e890f75b449b558e254bfd726a28f1a305b8",
+          "expected_sha256": "a3fc774d5e5a7231f83979b83bf7e890f75b449b558e254bfd726a28f1a305b8",
+          "hash_matches": true,
+          "dimensions": [
+            1040,
+            760
+          ],
+          "all_black": false
+        },
+        {
+          "name": "live-history",
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/live_input/live-history.png",
+          "bytes": 107327,
+          "sha256": "91d02fba220292600bad2d0d7b62f4bcc90a92604a4a3d35d8c61c68f7872156",
+          "expected_sha256": "91d02fba220292600bad2d0d7b62f4bcc90a92604a4a3d35d8c61c68f7872156",
+          "hash_matches": true,
+          "dimensions": [
+            1040,
+            760
+          ],
+          "all_black": false
+        },
+        {
+          "name": "reset-telemetry",
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/live_input/reset-telemetry.png",
+          "bytes": 136094,
+          "sha256": "0e3c4db1a3811cb525971cc937377165ca9d4362ff72db46d8873c6e5f5a4d76",
+          "expected_sha256": "0e3c4db1a3811cb525971cc937377165ca9d4362ff72db46d8873c6e5f5a4d76",
+          "hash_matches": true,
+          "dimensions": [
+            1040,
+            760
+          ],
+          "all_black": false
+        }
+      ],
+      "observations": [
+        {
+          "assistance_force": [
+            0.0,
+            0.0
+          ],
+          "boost_active": null,
+          "epoch": 2,
+          "experiment_running": false,
+          "force_valid": false,
+          "gravity_multiplier": null,
+          "input_rearm": true,
+          "lab_embedded": false,
+          "lab_focus": true,
+          "main_focus": false,
+          "mass": 2.0,
+          "native_tick": 0,
+          "phase": "prepared",
+          "physical_tick": 0,
+          "position": [
+            61.439998626709,
+            179.199996948242
+          ],
+          "thrust": [
+            0.0,
+            0.0
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            -92.7251434326172
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": true,
+          "force_valid": true,
+          "gravity_multiplier": 1.0,
+          "input_rearm": false,
+          "lab_embedded": false,
+          "lab_focus": true,
+          "main_focus": false,
+          "mass": 2.0,
+          "native_tick": 17,
+          "phase": "scripted_ctrl",
+          "physical_tick": 19,
+          "position": [
+            61.439998626709,
+            169.190307617188
+          ],
+          "thrust": [
+            0.0,
+            -667.27490234375
+          ],
+          "velocity": [
+            0.0,
+            -65.8893432617188
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            93.9053344726562
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": true,
+          "force_valid": true,
+          "gravity_multiplier": 1.0,
+          "input_rearm": false,
+          "lab_embedded": false,
+          "lab_focus": true,
+          "main_focus": false,
+          "mass": 2.0,
+          "native_tick": 35,
+          "phase": "scripted_space",
+          "physical_tick": 37,
+          "position": [
+            61.439998626709,
+            140.003631591797
+          ],
+          "thrust": [
+            0.0,
+            -759.886535644531
+          ],
+          "velocity": [
+            0.0,
+            -124.324096679688
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            0.0
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": false,
+          "force_valid": true,
+          "gravity_multiplier": 1.0,
+          "input_rearm": true,
+          "lab_embedded": false,
+          "lab_focus": false,
+          "main_focus": true,
+          "mass": 2.0,
+          "native_tick": 41,
+          "phase": "manual_held_after_stop",
+          "physical_tick": 41,
+          "position": [
+            61.439998626709,
+            132.139785766602
+          ],
+          "thrust": [
+            0.0,
+            0.0
+          ],
+          "velocity": [
+            0.0,
+            -112.385864257812
+          ]
+        },
+        {
+          "assistance_force": [
+            0.0,
+            -322.439636230469
+          ],
+          "boost_active": false,
+          "epoch": 2,
+          "experiment_running": false,
+          "force_valid": true,
+          "gravity_multiplier": 2.0,
+          "input_rearm": false,
+          "lab_embedded": false,
+          "lab_focus": false,
+          "main_focus": true,
+          "mass": 2.0,
+          "native_tick": 48,
+          "phase": "fresh_manual_pump",
+          "physical_tick": 49,
+          "position": [
+            61.439998626709,
+            118.92236328125
+          ],
+          "thrust": [
+            0.0,
+            0.0
+          ],
+          "velocity": [
+            0.0,
+            -87.7369384765625
+          ]
+        }
+      ],
+      "wall_seconds": 34.638114
+    },
+    "continuous": {
+      "receipt": {
+        "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/continuous_input/receipt.json",
+        "bytes": 768044,
+        "sha256": "3d772bce9d03ad478986d60d8b5e6d44352d9f81de525893a9c0d966424c54b9"
+      },
+      "verified": {
+        "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/continuous_input/verified.json",
+        "bytes": 63406,
+        "sha256": "fa07b17d4c670477c5e60efb352e12e7d9f01d38678f5168ab63a06ffe64dbab"
+      },
+      "application_checks": 439,
+      "application_passed": true,
+      "frame_count": 196,
+      "all_frame_hashes_match": true,
+      "frame_dimensions": {
+        "(1280, 720)": 191,
+        "(1040, 760)": 5
+      },
+      "black_frames": [
+        {
+          "index": 44,
+          "phase": "weather_configuration",
+          "seconds": 16.802321,
+          "viewport": "flight_lab",
+          "file": "frames/000044.png",
+          "sha256": "85c0dc27ccdcc66d2f29aa5cb3a2fa7b55b61f694a1bb8544a64be267f9c09c6",
+          "width": 1040,
+          "height": 760,
+          "hold_until_next_capture_seconds": 0.17862600000000128
+        },
+        {
+          "index": 124,
+          "phase": "laboratory_damage",
+          "seconds": 28.6388,
+          "viewport": "flight_lab",
+          "file": "frames/000124.png",
+          "sha256": "85c0dc27ccdcc66d2f29aa5cb3a2fa7b55b61f694a1bb8544a64be267f9c09c6",
+          "width": 1040,
+          "height": 760,
+          "hold_until_next_capture_seconds": 0.25075199999999853
+        }
+      ],
+      "source_span_seconds": 25.517038000000003,
+      "native_sha256": "25b08986683cc7744b813dcaefb84abb41ffe408c3696a2d9b76163ea2ce3e75",
+      "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+      "context": {
+        "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "display": "X11",
+        "vendor": "Mesa",
+        "version": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "uncaptured_measurement": {
+        "scope": "Ten measured wall seconds of the same compact ordinary NIMBUS flight before recording. No GPU readback or PNG encoding; bounded telemetry/RSS observers remain. Explicit bounded hover assistance.",
+        "wall_seconds": 10.061748,
+        "observed_native_ticks_per_second": 19.4797166456564,
+        "observed_physical_ticks_per_second": 19.3803303362398,
+        "observed_render_frames_per_second": 19.3803303362398,
+        "metrics": {
+          "render_fps": {
+            "available": true,
+            "count": 94,
+            "minimum": 13.0,
+            "median": 19.0,
+            "p95": 20.0,
+            "maximum": 20.0,
+            "mean": 18.73404255319149
+          },
+          "mechanical_step_usec": {
+            "available": true,
+            "count": 94,
+            "minimum": 77.0,
+            "median": 96.0,
+            "p95": 203.0,
+            "maximum": 857.0,
+            "mean": 125.76595744680851
+          },
+          "mechanical_flush_usec": {
+            "available": true,
+            "count": 94,
+            "minimum": 9.0,
+            "median": 11.0,
+            "p95": 15.0,
+            "maximum": 30.0,
+            "mean": 11.872340425531915
+          },
+          "collider_update_usec": {
+            "available": true,
+            "count": 94,
+            "minimum": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "maximum": 0.0,
+            "mean": 0.0
+          },
+          "native_step_usec": {
+            "available": true,
+            "count": 94,
+            "minimum": 2612.261,
+            "median": 4945.951,
+            "p95": 7536.579,
+            "maximum": 10280.781,
+            "mean": 4806.207723404255
+          },
+          "worker_step_usec": {
+            "available": true,
+            "count": 94,
+            "minimum": 202.0,
+            "median": 294.0,
+            "p95": 333.0,
+            "maximum": 342.0,
+            "mean": 286.13829787234044
+          },
+          "snapshot_copy_usec": {
+            "available": true,
+            "count": 94,
+            "minimum": 6.0,
+            "median": 8.0,
+            "p95": 10.0,
+            "maximum": 18.0,
+            "mean": 8.24468085106383
+          },
+          "weather_update_usec": {
+            "available": true,
+            "count": 94,
+            "minimum": 0.0,
+            "median": 4.0,
+            "p95": 6.0,
+            "maximum": 9.0,
+            "mean": 3.148936170212766
+          },
+          "godot_tracked_static_bytes": {
+            "available": true,
+            "count": 94,
+            "minimum": 177288874.0,
+            "median": 178208876.0,
+            "p95": 179172929.0,
+            "maximum": 179743898.0,
+            "mean": 178195208.39361703
+          },
+          "render_video_memory_bytes": {
+            "available": true,
+            "count": 94,
+            "minimum": 34119165.0,
+            "median": 34119165.0,
+            "p95": 34119165.0,
+            "maximum": 34119165.0,
+            "mean": 34119165.0
+          }
+        }
+      },
+      "captured_metrics": {
+        "render_fps": {
+          "available": true,
+          "count": 188,
+          "minimum": 10.0,
+          "median": 13.0,
+          "p95": 14.0,
+          "maximum": 20.0,
+          "mean": 12.622340425531915
+        },
+        "mechanical_step_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 0.0,
+          "median": 105.0,
+          "p95": 175.0,
+          "maximum": 1299.0,
+          "mean": 124.33510638297872
+        },
+        "mechanical_flush_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 0.0,
+          "median": 12.0,
+          "p95": 19.0,
+          "maximum": 49.0,
+          "mean": 13.175531914893616
+        },
+        "collider_update_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 307.0,
+          "maximum": 328.0,
+          "mean": 104.52127659574468
+        },
+        "native_step_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 0.0,
+          "median": 4740.072,
+          "p95": 7343.469,
+          "maximum": 13702.991,
+          "mean": 4979.397276595744
+        },
+        "worker_step_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 128.0,
+          "median": 259.0,
+          "p95": 340.0,
+          "maximum": 3898.0,
+          "mean": 368.3776595744681
+        },
+        "snapshot_copy_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 4.0,
+          "median": 10.0,
+          "p95": 12.0,
+          "maximum": 206.0,
+          "mean": 14.25531914893617
+        },
+        "weather_update_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 0.0,
+          "median": 4.0,
+          "p95": 6.0,
+          "maximum": 25.0,
+          "mean": 3.7925531914893615
+        },
+        "godot_tracked_static_bytes": {
+          "available": true,
+          "count": 188,
+          "minimum": 206578120.0,
+          "median": 209027742.0,
+          "p95": 209472152.0,
+          "maximum": 209638480.0,
+          "mean": 208952484.85638297
+        },
+        "render_video_memory_bytes": {
+          "available": true,
+          "count": 188,
+          "minimum": 34119165.0,
+          "median": 35853165.0,
+          "p95": 35853165.0,
+          "maximum": 35853165.0,
+          "mean": 35658850.02127659
+        },
+        "capture_and_png_usec": {
+          "available": true,
+          "count": 188,
+          "minimum": 41574.0,
+          "median": 43180.0,
+          "p95": 45341.0,
+          "maximum": 47793.0,
+          "mean": 43352.42021276596
+        }
+      },
+      "memory_summary_as_recorded": {
+        "available": true,
+        "count": 280,
+        "minimum": 208896.0,
+        "median": 999247872.0,
+        "p95": 1039101952.0,
+        "maximum": 1039114240.0,
+        "mean": 920925374.1714286
+      },
+      "memory_scope_correction": "Direct Linux engine RSS sampled from launch through shutdown, including startup. Separate from Godot tracked-static and video-memory counters.",
+      "before_payload": {
+        "mass": 5.2480001449585,
+        "inertia": 550.859619140625,
+        "occupied_cells": 258,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 0,
+          "revision": 1,
+          "stock": 256,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 2
+      },
+      "after_payload": {
+        "mass": 4.7039999961853,
+        "inertia": 537.637329101562,
+        "occupied_cells": 258,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 68,
+          "revision": 18,
+          "stock": 188,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 2
+      },
+      "before_damage": {
+        "mass": 4.7039999961853,
+        "inertia": 537.637329101562,
+        "occupied_cells": 258,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 68,
+          "revision": 18,
+          "stock": 188,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 2
+      },
+      "after_damage": {
+        "mass": 4.25819683074951,
+        "inertia": 527.802795410156,
+        "occupied_cells": 222,
+        "payload": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0.0,
+            2.0
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 68,
+          "revision": 18,
+          "stock": 188,
+          "supplied": 256,
+          "version": 1
+        },
+        "control_authority": 1.0,
+        "propulsion_fraction": 1.0,
+        "epoch": 3
+      },
+      "original_video_record": {
+        "encoded": true,
+        "exit_code": 0,
+        "sha256": "c11796724d80b645bc18265ea6587876ae72013932ddceef3215859a51a7d805",
+        "scope": "Variable-frame-rate video from the continuous measured frame timestamps; Lab windows are letterboxed."
+      }
+    },
+    "formal_gui_result": {
+      "exit_codes": {
+        "live_input": 1,
+        "continuous_input": 0
+      },
+      "passed": false,
+      "disposition": "Experimental / Draft / HOLD"
+    },
+    "window_manager_readiness": {
+      "ready": true,
+      "attempts": [
+        {
+          "root": {
+            "command": [
+              "xprop",
+              "-root",
+              "_NET_SUPPORTING_WM_CHECK"
+            ],
+            "exit_code": 0,
+            "output": "_NET_SUPPORTING_WM_CHECK:  no such atom on any window.\n"
+          }
+        },
+        {
+          "root": {
+            "command": [
+              "xprop",
+              "-root",
+              "_NET_SUPPORTING_WM_CHECK"
+            ],
+            "exit_code": 0,
+            "output": "_NET_SUPPORTING_WM_CHECK(WINDOW): window id # 0x20011f\n"
+          },
+          "owner": {
+            "command": [
+              "xprop",
+              "-id",
+              "0x20011f",
+              "_NET_SUPPORTING_WM_CHECK",
+              "_NET_WM_NAME"
+            ],
+            "exit_code": 0,
+            "output": "_NET_SUPPORTING_WM_CHECK(WINDOW): window id # 0x20011f\n_NET_WM_NAME(UTF8_STRING) = \"Openbox\"\n"
+          }
+        }
+      ]
+    },
+    "window_manager_version": "Openbox 3.6.1",
+    "package_versions": "ffmpeg\t7:6.1.1-3ubuntu5\nopenbox\t3.6.1-12build5\npython3-pil:amd64\t10.2.0-1ubuntu1.5\nx11-utils\t7.7+6build2\nxauth\t1:1.1.2-1build1\nxvfb\t2:21.1.12-1ubuntu1.9\n",
+    "focus_observation_file": {
+      "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/x11-focus-observations.jsonl",
+      "bytes": 982734,
+      "sha256": "165e94eae653a2ab9e67103decf766e5002ac2ad42e154beeb384d2399b72baf"
+    },
+    "os_focus": {
+      "live_phase_observation_count": 156,
+      "active_lab_observations": 19,
+      "first_active_lab": {
+        "seconds": 33.88515428799997,
+        "phase": "live_input",
+        "utc": "2026-12-13T12:47:21.582120+00:00",
+        "active": {
+          "command": [
+            "xprop",
+            "-root",
+            "_NET_ACTIVE_WINDOW"
+          ],
+          "exit_code": 0,
+          "output": "_NET_ACTIVE_WINDOW(WINDOW): window id # 0x40004b\n"
+        },
+        "window": {
+          "command": [
+            "xprop",
+            "-id",
+            "0x40004b",
+            "_NET_WM_NAME",
+            "WM_NAME",
+            "WM_CLASS",
+            "_NET_WM_PID"
+          ],
+          "exit_code": 0,
+          "output": "_NET_WM_NAME(UTF8_STRING) = \"CyberSand / PixelFlyers / Flight & Wind Lab\"\nWM_NAME(STRING) = \"CyberSand / PixelFlyers / Flight & Wind Lab\"\nWM_CLASS(STRING) = \"Godot_Engine\", \"Cyber Sand Reference Sandbox\"\n_NET_WM_PID(CARDINAL) = 4453\n"
+        }
+      },
+      "last_active_lab": {
+        "seconds": 39.93591327199999,
+        "phase": "live_input",
+        "utc": "2026-12-13T12:47:27.632879+00:00",
+        "active": {
+          "command": [
+            "xprop",
+            "-root",
+            "_NET_ACTIVE_WINDOW"
+          ],
+          "exit_code": 0,
+          "output": "_NET_ACTIVE_WINDOW(WINDOW): window id # 0x4000c6\n"
+        },
+        "window": {
+          "command": [
+            "xprop",
+            "-id",
+            "0x4000c6",
+            "_NET_WM_NAME",
+            "WM_NAME",
+            "WM_CLASS",
+            "_NET_WM_PID"
+          ],
+          "exit_code": 0,
+          "output": "_NET_WM_NAME(UTF8_STRING) = \"CyberSand / PixelFlyers / Flight & Wind Lab\"\nWM_NAME(STRING) = \"CyberSand / PixelFlyers / Flight & Wind Lab\"\nWM_CLASS(STRING) = \"Godot_Engine\", \"Cyber Sand Reference Sandbox\"\n_NET_WM_PID(CARDINAL) = 4453\n"
+        }
+      },
+      "scope": "Read-only xprop active-window identity, title, class and PID. Native Lab received real OS focus. No external focus actuator or predicate override."
+    },
+    "custody": {
+      "execution_inputs_identical": true,
+      "tracked_execution_inputs": 1833,
+      "native_manifest_identical": true,
+      "native_source_inputs": 230,
+      "builder_inputs": 3,
+      "files": [
+        {
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/execution-inputs-before.json",
+          "bytes": 221974,
+          "sha256": "f71fba18f7befbca484c104d57ac423c765bd70c3672bd5308088926a350a949"
+        },
+        {
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/execution-inputs-after.json",
+          "bytes": 221974,
+          "sha256": "f71fba18f7befbca484c104d57ac423c765bd70c3672bd5308088926a350a949"
+        },
+        {
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/verified-native-manifest.json",
+          "bytes": 88755,
+          "sha256": "082dc5508bb2324770dc524d3a246d2a98bb9b48de6b954424adf401491bf3f9"
+        },
+        {
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/verified-native-manifest-after.json",
+          "bytes": 88755,
+          "sha256": "082dc5508bb2324770dc524d3a246d2a98bb9b48de6b954424adf401491bf3f9"
+        },
+        {
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/live_input-wrapper.log",
+          "bytes": 797,
+          "sha256": "9c086f2f04b1fe745a804d45ed1861142b6ebe386b45cbbaa9e40dcb18dbbdf8"
+        },
+        {
+          "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/gui-exit-codes.json",
+          "bytes": 140,
+          "sha256": "3d5ac9ccc68aa4fb95d4ea8a82c3c91d6d266b3443efa0f4d22d399e844d64db"
+        }
+      ]
+    },
+    "failure_classification": {
+      "application_native_lab": "PASS 108 checks; complete receipt, terminal record and three genuine framebuffer captures.",
+      "formal_wrapper": "FAIL retained: unchanged live_rendered_result explicitly requires context.display == Windows. Actual Linux receipt reports X11.",
+      "exact_exception": "ValueError: Live Flight Lab requires actual Windows display and pinned Godot 4.7",
+      "frozen_gate_records_sha256": "64a433837aa77c15b76be95a55b46b398454521b51a4d701b9a8f757fa9f7a9a",
+      "frozen_gate_records_blob": "d70c26f5e7933481ca5498887f41e03691cdab04",
+      "conclusion": "The managed-run failure is the observer platform contract after successful native Lab operation. It is not a remaining native-focus failure.",
+      "original_no_wm_attempt": "Retain run49104838650 live Lab timeout at five checks with no observations/captures. Managed Openbox success supports environment-dependent focus behavior; it does not retrospectively prove every causal detail of the original timeout.",
+      "unchanged_predicate": true
+    }
+  },
+  "windows_video": {
+    "file": {
+      "path": "/tmp/pixelflyers-post976/visual-review-final-windows-linux/windows-continuous-gameplay.mp4",
+      "bytes": 1062428,
+      "sha256": "e0693fed1fe7dbb15e5ba791fef53c34231e8147d26a557368cda9aac2de17a2"
+    },
+    "encoding": {
+      "schema": "pixelflyers-authentic-local-video-encoding-v1",
+      "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+      "native_sha256": "301f179a6ac90282115ce3ef919bca4240b0a47a236e1a063b40e8a1553fb78f",
+      "original_receipts": {
+        "receipt.json": "af75c37952ae7ba28ea0f2335d695dbe800681f9ccf197d59680c33c9b957564",
+        "verified.json": "89433890212f3f757def94c3245573ee753d2a6063d8d1d5b14225cd0e6f17e3",
+        "timeline.ffconcat": "a77595bc55eb27906e5adb879e213ef3b5f09a5a2e2a0ce8db04718f50045caf"
+      },
+      "all_frame_hashes_verified": true,
+      "input_frames": 163,
+      "first_capture_seconds": 10.561112,
+      "last_capture_seconds": 35.897451,
+      "command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostdin",
+        "-y",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "timeline.ffconcat",
+        "-vf",
+        "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2",
+        "-vsync",
+        "vfr",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "1",
+        "-preset",
+        "ultrafast",
+        "-tune",
+        "zerolatency",
+        "-x264-params",
+        "rc-lookahead=0:sync-lookahead=0",
+        "-crf",
+        "22",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/tmp/pixelflyers-post976/visual-review-final-windows-linux/windows-continuous-gameplay.mp4"
+      ],
+      "cwd": "/tmp/pixelflyers-post976/hosted-49109616496/windows/continuous",
+      "exit_code": 0,
+      "wall_seconds": 1.6740510930030723,
+      "encoder_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "scope": "Original hosted Windows ordered PNGs and measured concat durations. No engine run, interpolation, reordered or replaced frames, or intentional speed change. Black frames41 and118 retained. Final PNG repeated only for the original concat terminal hold. Encoding timebase quantization is separate from recorded timestamps. All processing threads bounded to1.",
+      "mp4_sha256": "e0693fed1fe7dbb15e5ba791fef53c34231e8147d26a557368cda9aac2de17a2",
+      "mp4_bytes": 1062428,
+      "ffprobe_command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-count_frames",
+        "-show_entries",
+        "stream=codec_name,width,height,avg_frame_rate,r_frame_rate,nb_frames,nb_read_frames,time_base,duration:format=duration,size",
+        "-of",
+        "json",
+        "/tmp/pixelflyers-post976/visual-review-final-windows-linux/windows-continuous-gameplay.mp4"
+      ],
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "25/1",
+            "avg_frame_rate": "1025/159",
+            "time_base": "1/12800",
+            "duration": "25.440000",
+            "nb_frames": "164",
+            "nb_read_frames": "164"
+          }
+        ],
+        "format": {
+          "duration": "25.440000",
+          "size": "1062428"
+        }
+      },
+      "original_receipts_unchanged": true
+    },
+    "ffprobe_file": {
+      "path": "/tmp/pixelflyers-post976/visual-review-final-windows-linux/windows-ffprobe.json",
+      "bytes": 399,
+      "sha256": "3e328ef41c5a88d0cb54b0c20c11fd6fb9bf7b115e55ffefb23e2204ae3d9be3"
+    },
+    "manually_inspected_video_timestamps_seconds": [
+      0.0,
+      10.0,
+      15.12,
+      25.04
+    ],
+    "visual_observations": [
+      "At 0 s the intact NIMBUS is visible in calm conditions; Water Lab, Boating, Flight & Wind Lab, play/pause and follow/focus controls remain visible.",
+      "At 10 s the aircraft has moved and its wind, airspeed and pitch HUD values changed.",
+      "At 15.12 s an actual blue material trail is visible beneath the aircraft; cargo reads136/256, mass4.29 and structure258cells.",
+      "At25.04 s the visibly smaller airframe reads222cells and mass3.84; remainingcargo136, control100% and engine100%."
+    ],
+    "scope": "Sparse manual video inspection plus exhaustive original-PNG hash and all-black pixel checks. No claim to have manually watched every frame."
+  },
+  "manual_image_review": [
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/rendered/flight-depot.png",
+      "finding": "Clear Wisp, native landing structures and Water reservoir. Water Lab, Boating, ordinary pause/step, Structures, Follow/Focus, Workspace, Commands and Flight & Wind Lab remain visible."
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/live-rendered/live-telemetry.png",
+      "finding": "Native Lab telemetry, assistance vectors, experiment controls and force values are readable."
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/live-rendered/live-history.png",
+      "finding": "Real retained force-history chart and experiment controls are readable; sample count is small and is not a long-duration flight claim."
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/water/nimbus-actual-water-delivery.png",
+      "finding": "Close visible NIMBUS with blue released Water below; this separate apparatus has cargo180/256, distinct from continuous-flight120cellrelease."
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/aerogenesis-gallery/destruction/coherent-engine-separation.png",
+      "finding": "Aircraft and detached passive fragment are visible together. This rendered apparatus does not establish controlled powered recovery."
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/canyon_descent-principal.png",
+      "finding": "Kestrel, terrain slope, platform structure, route minimap and full ordinary toolbar are visible. A paused bounded route snapshot, not a completed route."
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49109616496/windows/renaissance-gallery/thermal_archipelago-principal.png",
+      "finding": "Larger Pelican and route minimap are readable; framing is dominated by empty sky and does not itself show the islands or Water. This is weaker environment evidence than the depot or canyon image."
+    },
+    {
+      "path": "/tmp/pixelflyers-post976/hosted-49111130962/linux-focus/live_input/live-telemetry.png",
+      "finding": "Readably rendered genuine native Linux Lab with force vectors and active telemetry; corroborates the semantic and OS-focus receipts."
+    }
+  ],
+  "limitations": [
+    "The original bare-Xvfb focus timeout, managed Linux formal wrapper failure and both-platform black captures remain adverse results. No result or predicate was rewritten.",
+    "Black captures are from the newly opened native Lab child viewport: Windows frames41/118 and managed Linux44/124. Subsequent recorded child/primary frames are readable. Pixel evidence alone does not decide whether blanking was user-visible display behavior or viewport-readback readiness; no claim that Openbox repaired black captures.",
+    "Continuous flight uses explicitly enabled bounded hover assistance. The damage action is the ordinary Lab structural cut, removing36cells; control and propulsion fractions remain1.0. This proves live mass/inertia/geometry change and continuation, not collision-caused damage or controlled powered emergency recovery.",
+    "Separate structural physical fixtures cover native-wall contact and reconstruction; their rendered views do not extend them into powered post-impact flight qualification.",
+    "Ten uncaptured calm seconds separate practical observer-bearing performance from PNG readback/encoding overhead. Captured performance remains a different workload. Software renderer results do not predict owner GPU performance.",
+    "Weather update timing covers the shared weather update, not the total per-aircraft spatial field-query cost. Native copied timing may repeat; it is separate from observed tickrate and mechanical processing.",
+    "Windows raw process memory field measures the console wrapper only; engine/process-tree RSS is unqualified. Godot tracked-static bytes and render-memory counters are separate counters, not total process memory.",
+    "Managed Linux includes real Openbox and read-only xprop observations; its performance population is separate from the original bare-Xvfb run.",
+    "Selected screenshots establish visible implementation and material publication, not completed long-route gameplay or a polished environment at every camera position."
+  ]
+}

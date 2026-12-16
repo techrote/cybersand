@@ -1,0 +1,517 @@
+{
+  "schema": "pixelflyers-post976-hosted-linux-qualification-summary-v1",
+  "date": "2026-12-13",
+  "disposition": "Experimental / Draft / HOLD",
+  "qualification_passed": false,
+  "record_scope": "Published summary reconstructed from the three specialists' completed independent reviews after the scratch executor went offline. Original complete execution evidence remains in the exact hosted artifact. This is not a byte-identical substitute for unpublished local documentation commit c3b5547ea01d85c40ca0113c89d0fcc44c4ef5df.",
+  "identity": {
+    "application_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+    "application_tree": "6043923cec7a0a11595ce01b38688612365bf2dd",
+    "native_sha256": "25b08986683cc7744b813dcaefb84abb41ffe408c3696a2d9b76163ea2ce3e75",
+    "native_bytes": 9606984,
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "compiler": "Ubuntu GCC 13.3.0"
+  },
+  "artifact": {
+    "run_id": 49104838650,
+    "job_id": 151051046836,
+    "artifact_id": 16673907486,
+    "bytes": 21623657,
+    "sha256": "ae84d24bc8e371f6540decb2e2fa7ceae5e4435160fa407c693a2525ba813ba9",
+    "members": 290,
+    "all_crc_and_extracted_bytes_verified": true,
+    "url": "https://github.com/techrote/cybersand/actions/runs/49104838650/artifacts/16673907486"
+  },
+  "independent_audit": {
+    "passed": true,
+    "native_inputs": 230,
+    "builder_inputs": 3,
+    "distinct_git_paths": 297,
+    "evidence_hashes": 63,
+    "audit_sha256": "1c3d662019693e65dae375c38f7cafc9b3ad4b9d81f12f0eaebd3be8d2a343e1",
+    "visual_review_sha256": "31482595711aaeb816da6ed5a8623f81bd7722a43ed063b7d1edf7c4d52efe5a",
+    "scope": "Post-download source/archive/receipt review; not another engine execution or original artifact member."
+  },
+  "gate_exit_codes": {
+    "application": 1,
+    "manifest": 0,
+    "gallery_contract": 0,
+    "native": 0,
+    "atmosphere": 0,
+    "takeoff_landing": 0,
+    "rendered": 0,
+    "live_input": 1,
+    "continuous_input": 0
+  },
+  "native": {
+    "passed": 10,
+    "total": 10,
+    "modes": [
+      "normal",
+      "ASan/UBSan"
+    ],
+    "checks_per_mode": {
+      "aircraft_structure": 5735730,
+      "aircraft_compound_capacity": 10,
+      "flight_world_admission": 24,
+      "hydromechanics": 6019,
+      "material_baseline": 262196
+    },
+    "scope": "Standalone suites. Not complete Godot/shared-library sanitizer qualification."
+  },
+  "application": {
+    "passed": 36,
+    "total": 37,
+    "failed_suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+    "workbench_checks": 277,
+    "principal_material_reopens": [
+      {
+        "extent": [
+          8192,
+          1024
+        ],
+        "payload_bytes": 16777216,
+        "bytes_and_hash_match": true,
+        "plane_sha256": "e5bd3cc54edd3f178a727056618756d6fb94dd45e5fb32362c7d6529e8bc05c1"
+      },
+      {
+        "extent": [
+          4096,
+          2048
+        ],
+        "payload_bytes": 16777216,
+        "bytes_and_hash_match": true,
+        "plane_sha256": "a27a32e1886fd46592292b1ac9203eb88479d6fe9b32d559dc65bfdec3fda548"
+      }
+    ],
+    "persistence_scope": "Actual full-world material snapshot and represented geometry/cargo/weather/motion; not full solver-history replay.",
+    "routes": [
+      {
+        "case": "skyline_horizontal",
+        "aircraft": "pxf_kestrel",
+        "extent": [
+          8192,
+          1024
+        ],
+        "assistance": "manual",
+        "maximum_thrust": 210,
+        "trim": 0.2,
+        "physical_steps": 1812,
+        "wall_seconds": 41.683809,
+        "physical_steps_per_second": 43.4701156988796,
+        "reached": true
+      },
+      {
+        "case": "skyline_stock_high_speed",
+        "aircraft": "pxf_kestrel",
+        "extent": [
+          8192,
+          1024
+        ],
+        "assistance": "altitude",
+        "maximum_thrust": 2100,
+        "trim": 0.74,
+        "physical_steps": 561,
+        "wall_seconds": 12.044575,
+        "physical_steps_per_second": 46.5769859044425,
+        "reached": true
+      },
+      {
+        "case": "stratos_vertical",
+        "aircraft": "pxf_helix",
+        "extent": [
+          4096,
+          2048
+        ],
+        "assistance": "attitude",
+        "maximum_thrust": 1450,
+        "trim": 0,
+        "physical_steps": 270,
+        "wall_seconds": 5.718425,
+        "physical_steps_per_second": 47.215798056283,
+        "reached": true
+      }
+    ],
+    "route_scope": "Force-driven headless Main/worker/Rapier traversals with authored initial conditions; not render FPS or runway/landing qualification.",
+    "mixed_operation": {
+      "physical_steps": 6000,
+      "native_steps": 6001,
+      "simulated_seconds": 100,
+      "wall_seconds": 100.057247,
+      "body_count": 5,
+      "finite": true,
+      "ownership_stable": true,
+      "missing_pose_observations": 0,
+      "scope": "Mixed continuity; not 100 seconds of stable airborne flight."
+    },
+    "preservation": {
+      "suites_passed": 7,
+      "arcadelander_checks": 103,
+      "pixelboats_hydromechanics_checks": 143
+    },
+    "ordinary_rigid_contact_checks": 1302,
+    "collision_damage": {
+      "checks": 90,
+      "stages": 4,
+      "authored_initial_speed_cells_per_second": 240,
+      "gravity_and_aerodynamics": false,
+      "observations": "Actual native-wall impact, material removal, mass/inertia change, reconstruction and material-return ledger. Separate Wisp/barrel witness retains gravity/aerodynamics but disables impact erosion. Neither is controlled damaged-aircraft landing."
+    }
+  },
+  "takeoff_landing": {
+    "passed": true,
+    "checks": 7127,
+    "samples": 790,
+    "unobserved_steps": 0,
+    "initial_support_samples": 60,
+    "stable_airborne_hold_samples": 90,
+    "settled_landing_samples": 60,
+    "maximum_clearance_cells": 88.56610107421875,
+    "touchdown_tick": 734,
+    "touchdown_impulse_solver_units": 4.781717240810394,
+    "preceding_speed_cells_per_second": 6.15696382522583,
+    "speed_limit": 16,
+    "scope": "Calm stock manual Wisp, native pad, ordinary P/W input after authored placement. No in-flight pose/velocity writes or hover assistance. Does not qualify fixed-wing, crosswind or damaged landing."
+  },
+  "atmosphere": {
+    "passed": true,
+    "checks": 20032,
+    "exact_reference_queries": 8192,
+    "reference_commit": "b0acff0546d80acf076e965ea610720314e5f2bc",
+    "reference_blob": "f9bfefdf64f0074eea6cb1c4a156fcb4c63dcaab",
+    "warmup_steps": 60,
+    "measured_steps": 300,
+    "queries_per_consumer": 9,
+    "host_delta_seconds": 0.016666666666666666,
+    "packed_buffer_bytes": 45192,
+    "native_material_writes": 0,
+    "cost_columns": [
+      "preset",
+      "consumers",
+      "coarse_transport",
+      "query_p50_ms",
+      "query_p99_ms",
+      "update_p50_ms",
+      "update_p99_ms"
+    ],
+    "cost_rows": [
+      [
+        "clear",
+        1,
+        false,
+        0.052,
+        0.067,
+        0.004,
+        0.005
+      ],
+      [
+        "clear",
+        4,
+        false,
+        0.204,
+        0.23,
+        0.004,
+        0.007
+      ],
+      [
+        "clear",
+        16,
+        false,
+        0.816,
+        0.93,
+        0.004,
+        0.007
+      ],
+      [
+        "gusts",
+        1,
+        false,
+        0.052,
+        0.063,
+        0.004,
+        0.006
+      ],
+      [
+        "gusts",
+        4,
+        false,
+        0.205,
+        0.232,
+        0.004,
+        0.006
+      ],
+      [
+        "gusts",
+        16,
+        false,
+        0.818,
+        0.895,
+        0.004,
+        0.011
+      ],
+      [
+        "storm_corridor",
+        1,
+        false,
+        0.421,
+        0.466,
+        0.005,
+        0.012
+      ],
+      [
+        "storm_corridor",
+        4,
+        false,
+        1.669,
+        1.782,
+        0.006,
+        0.014
+      ],
+      [
+        "storm_corridor",
+        16,
+        false,
+        6.58,
+        7.472,
+        0.006,
+        0.015
+      ],
+      [
+        "storm_corridor",
+        4,
+        true,
+        2.143,
+        2.395,
+        0.014,
+        9.728
+      ]
+    ],
+    "scope": "Prescribed bounded weather/cloud/plume model. No conserved native gas/thermal solver or material wind transport. Query/update percentiles are separate distributions and exclude aircraft forces/native/rendering/RSS. Packed buffers exclude dictionaries. Integrated weather_update_usec excludes per-aircraft sampling."
+  },
+  "continuous": {
+    "automated_passed": true,
+    "checks": 427,
+    "original_png_frames": 199,
+    "active_captured_samples": 193,
+    "renderer": "X11 / Mesa llvmpipe LLVM20.1.2 software rendering",
+    "original_hosted_video_encoded": false,
+    "scope": "Nimbus with explicit bounded hover assistance; ordinary input, actual 68-cell Water release, then Lab wing cut. Pause/reconstruction changes ownership epoch; not continuous single-owner physics or collision/emergency landing.",
+    "payload": {
+      "released_cells": 68,
+      "stock_before": 256,
+      "stock_after": 188,
+      "mass_before": 5.248000145,
+      "mass_after": 4.703999996
+    },
+    "lab_cut": {
+      "cells_before": 258,
+      "cells_after": 222,
+      "mass_before": 4.703999996,
+      "mass_after": 4.258196831,
+      "inertia_before": 537.637329,
+      "inertia_after": 527.802795,
+      "control_authority_before": 1,
+      "control_authority_after": 1
+    },
+    "uncaptured": {
+      "wall_seconds": 10.033337,
+      "observations": 80,
+      "render_frames_per_second": 20.2325507455795,
+      "native_ticks_per_second": 20.3322184832424,
+      "physical_steps_per_second": 20.2325507455795,
+      "p50_p95": {
+        "render_fps": [
+          20,
+          21
+        ],
+        "native_step_usec": [
+          5232.846,
+          6774.564
+        ],
+        "mechanical_step_usec": [
+          92,
+          108
+        ],
+        "mechanical_flush_usec": [
+          11,
+          13
+        ],
+        "weather_update_usec": [
+          5,
+          6
+        ]
+      },
+      "scope": "No PNG/readback; telemetry observers remain."
+    },
+    "captured_p50_p95": {
+      "render_fps": [
+        14,
+        15
+      ],
+      "native_step_usec": [
+        4705.651,
+        7135.204
+      ],
+      "mechanical_step_usec": [
+        97,
+        146
+      ],
+      "mechanical_flush_usec": [
+        12,
+        18
+      ],
+      "weather_update_usec": [
+        5,
+        6
+      ],
+      "capture_png_usec": [
+        42774,
+        44951
+      ]
+    },
+    "rate_columns": [
+      "phase",
+      "native_ticks_per_second",
+      "physical_steps_per_second"
+    ],
+    "rate_rows": [
+      [
+        "calm",
+        14.0589495022151,
+        14.0589495022151
+      ],
+      [
+        "gusts",
+        14.650302279021,
+        14.650302279021
+      ],
+      [
+        "payload_release",
+        14.3088436494216,
+        13.9168205357388
+      ],
+      [
+        "damaged_flight",
+        10.6835517188273,
+        10.5191893846915
+      ]
+    ],
+    "memory": {
+      "whole_process_samples": 266,
+      "whole_process_rss_median_bytes": 996556800,
+      "whole_process_rss_peak_bytes": 1047539712,
+      "active_capture_godot_tracked_static_peak_bytes": 209470256,
+      "active_capture_reported_render_memory_peak_bytes": 35872125,
+      "scope": "RSS includes startup; static/render peaks concern active captured samples. Separate counters, not owner-machine requirements."
+    },
+    "locally_encoded_mp4": {
+      "bytes": 1005372,
+      "sha256": "8c3df980fd43567c3606e1b8ac0ccc293acbf85740df9a668ef013d8309f81b2",
+      "duration_seconds": 25.4,
+      "encoded_frames": 200,
+      "input_frames": 199,
+      "original_capture_span_seconds": 25.285453,
+      "final_hold_seconds": 0.08,
+      "library_file_id": "libfile_760f8d84b6708191afa768e076648924",
+      "scope": "Original ordered PNGs/timestamps; no interpolation or intentional speed change. Final repeated PNG supplies terminal hold; timebase quantization retained. Original hosted receipts unchanged. First external -9 encode attempt retained locally."
+    }
+  },
+  "adverse_results": {
+    "pelican": {
+      "checks": 31726,
+      "depth_delta_cells": 8.619621276855,
+      "required_depth_greater_than": 5,
+      "angle_delta_radians": 0.17250970751047118,
+      "required_angle_greater_than": 0.2,
+      "threshold_unchanged": true
+    },
+    "native_lab_focus": {
+      "passed": false,
+      "checks": 5,
+      "captures": 0,
+      "observations": 0,
+      "wall_seconds": 34.05112,
+      "scope": "Failed before pilot/control/history observations. No logged native/script error. Missing window manager is an unproven hypothesis; product/harness classification unresolved."
+    },
+    "black_child_viewport": {
+      "index": 45,
+      "path": "continuous/frames/000045.png",
+      "phase": "weather_configuration",
+      "seconds": 16.747808,
+      "duration_to_next_seconds": 0.177983,
+      "dimensions": [
+        1040,
+        760
+      ],
+      "sha256": "85c0dc27ccdcc66d2f29aa5cb3a2fa7b55b61f694a1bb8544a64be267f9c09c6",
+      "retained_in_mp4": true,
+      "scope": "Only all-black frame among199. Later Lab frames127–130 render. Automated pass does not erase this independent visual adverse."
+    }
+  },
+  "prior_local": {
+    "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+    "passed": 33,
+    "total": 37,
+    "original_passed": 26,
+    "original_total": 29,
+    "preservation_passed": 7,
+    "preservation_total": 7,
+    "additional_rigid_completed": 0,
+    "native_sha256": "12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1",
+    "compiler": "GCC14.2 diagnostic build",
+    "receipt_sha256": "95f9343c31c21295a204ce9233ea103acd992e95c9764d4b1106decc28d0cc4b",
+    "archive_sha256": "74868b944048aa0047e661979ba658dd8ea2b5ad6f4bf1ea49ebc13750149ac1",
+    "external_sigkill_cases": [
+      "glider_launch",
+      "flight_workbench",
+      "post976_rigid_actor_contact"
+    ],
+    "scope": "Three interrupted cases complete on hosted Linux; old failures remain separate. Pelican angular failure persists."
+  },
+  "raw_receipt_sha256": {
+    "evidence/qualification.json": "8d5e62626902feacd7c0058ae1f52f01be34d3f6678c8a93209a531fdcad0c91",
+    "evidence/native-qualification.json": "2fd60145562a4fbb8dd7ee57e3b85f693fff20349914ea6afc160c6f290ba728",
+    "atmosphere/atmosphere-probe.json": "7bf0a907d6edaa8c105322b4f3f6db777291d2d3edd8cc6fc5ab52c621ec9f9d",
+    "takeoff-landing/verified.json": "48d6a40ee7a84510e467e8d2f0bd17de8e0b87c14edd2b5b2862526857c7957d",
+    "continuous/receipt.json": "ab77a820f17ffeb5f7cad3ffdd712a40533576e82c9066f7a9b05bd6208e1bc6",
+    "continuous/verified.json": "a8e928c5afd8e833573b13aeef002c6266a3eb12323f1fe82be655fefefe73cf",
+    "live-rendered/receipt.json": "47b78c43b6d1bc269eeb556aecdfc6f3540f4572ca8cd675d60c25de3c08ce27",
+    "rendered/verified.json": "b87a57211c2223a64cac62e5427710b7d5961545c6332070a847132d551fc2f7"
+  },
+  "remaining": [
+    "Pelican damage-attitude response",
+    "Brief black child-window captures and platform-specific observer contract",
+    "Controlled fixed-wing, crosswind and actual damaged-aircraft landings",
+    "Severe-storm and long-route endurance",
+    "Conserved gas/heat coupling, aircraft wakes and autonomous navigation deferred",
+    "Separate Windows qualification and portable audit now completed; see companion records",
+    "Owner evaluation and admission; do not merge"
+  ],
+  "recovery_audit": {
+    "path": "post976-recovery-audit.json",
+    "checks": 231,
+    "passed": true,
+    "sha256": "39d1fa09585fbd57638b61fbd0326799ca2030d113fffce7a5b7edabc5358305",
+    "scope": "Fresh archive/source/receipt custody audit after scratch reset, not another engine execution or recreation of the original audit bytes."
+  },
+  "later_followup": {
+    "run_id": 49111130962,
+    "artifact_id": 16675101570,
+    "application_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+    "unchanged_native": true,
+    "actual_live_application_checks": 108,
+    "actual_live_application_passed": true,
+    "observer_passed": false,
+    "observer_reason": "Unchanged gate_records.py requires actual Windows display and pinned Godot4.7; X11 rejected after actual Lab application input/focus checks passed.",
+    "frames": 196,
+    "black_frames": [
+      44,
+      124
+    ],
+    "source_immutable_postcheck": true,
+    "original_campaign_unchanged": true,
+    "details": "post976-final-visual-review.md"
+  }
+}

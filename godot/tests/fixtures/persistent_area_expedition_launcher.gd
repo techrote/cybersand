@@ -25,7 +25,14 @@ func click_label(prefix: String) -> bool:
 		var button: Button=node
 		if not button.text.begins_with(prefix): continue
 		if not check(button.is_visible_in_tree() and not button.disabled,"discoverable enabled menu button: "+prefix): return false
+		# The launcher may extend below a 720p viewport as feature rows are added.
+		var scroll := button.get_parent().get_parent() as ScrollContainer
+		if not check(scroll != null, "feature list scroll container"): return false
+		scroll.ensure_control_visible(button)
+		await process_frame
 		var point := button.get_global_rect().get_center()
+		if not check(scroll.get_global_rect().has_point(point) and root.get_visible_rect().has_point(point),
+			"menu button center visible after scrolling: "+prefix): return false
 		if DisplayServer.get_name()=="headless":
 			button.pressed.emit()
 		else:

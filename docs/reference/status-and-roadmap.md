@@ -10,6 +10,16 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+
+## PixelFlyers post-976 atmospheric recovery — 2026-12-13
+
+**Current experimental source / Draft / HOLD:** the [independent recovery](../operations/pixelflyers-post976-atmospheric-recovery-001/README.md)
+restores advanced aircraft, bounded atmosphere, Wind Lab, payload and material
+structure on admitted `bd060b2c8d`. Ten aircraft and seventeen authored
+environments are explicitly selectable. Arcadelander retains its existing
+ordinary STRATA default; seven current canvases retain the 8M-cell ceiling.
+Hosted source-matched gameplay, recordings, portable delivery and owner assessment
+remain separate gates. Historical sustained-route failures remain open.
 ## Integrated desktop checkpoint — 15 December 2026
 
 [Creative integration #1024](https://github.com/techrote/cybersand/pull/1024)

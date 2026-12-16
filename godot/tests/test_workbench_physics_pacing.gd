@@ -693,8 +693,11 @@ func live_erasing_flight() -> void:
 	ui.set_camera(0)
 	# A supported closer Free view gives every target cell at least one pixel;
 	# a 1024-cell overview can legitimately skip cells on a smaller display.
-	ui._set_view(Vector2(320,320),Vector2i(512,512))
+	# The 1280x800 Linux layout leaves 503 physical pixels after the toolbar.
+	ui._set_view(Vector2(384,384),Vector2i(448,448))
 	await process_frame
+	var scale_xy: Vector2 = host.presentation_camera_screen_transform().get_scale().abs()
+	if not check(minf(scale_xy.x, scale_xy.y) >= 1.0, "live erase targets have at least one pixel per cell"): return
 	var bridge = host.physical_actor_session.bridge
 	var initial_position: Vector2 = bridge.body_transform(0).origin
 	live_erasing = {"first_step":host.physical_actor_session.tick,"maximum_steps":90,"limit_reached":false,

@@ -581,6 +581,10 @@ var _completed_workbench_step_publication: bool = false # Worker-exclusive, cons
 var _workbench_completed_sample: int = -1
 var _workbench_result: Dictionary = {}
 var _workbench_consumed_sample: Dictionary = {}
+# Payload inventories remain with the same exclusive native World owner.
+var _pixelflyers_payloads := preload("res://scripts/pixelflyers/payload_owner.gd").new()
+var _pixelflyers_payload_cancelled := false
+var _pixelflyers_cancelled_instances: Dictionary = {}
 var _workbench_display: Dictionary = {}
 var _workbench_retired_response: Dictionary = {}
 var _workbench_refusal: String = ""
@@ -1034,6 +1038,9 @@ func _retire_workbench_world_locked() -> void:
 	# commands queued for the previous World are discarded here.
 	_workbench_equipment_commands.clear()
 	_workbench_equipment.reset()
+	_pixelflyers_payloads.reset()
+	_pixelflyers_payload_cancelled = false
+	_pixelflyers_cancelled_instances.clear()
 	_water_driver_requests.clear()
 	_water_driver_receipt = {}
 	_published_physics_snapshot = null
@@ -2239,6 +2246,9 @@ func start_worker(spawn_position: Vector2) -> Error:
 
 func stop_worker() -> void:
 	_mutex.lock()
+	# A stopped owner may later resume the same World. Retain compartment stock,
+	# but require a fresh admitted frame before another held payload operation.
+	_pixelflyers_payload_cancelled = true
 	_paused_step_completion_ready = {}
 	_cancel_queued_paused_step_locked("owner_stopped")
 	_material_primitives.stop(_world_generation)
@@ -2609,6 +2619,8 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 	else:
 		result = {"status":"no_requests","reason":""}
 	_workbench_sample = value.duplicate(true)
+	_pixelflyers_payload_cancelled = false
+	_pixelflyers_cancelled_instances.clear()
 	# Requests belong to their bounded queues, never to repeatedly reused body
 	# samples. Their generation is checked again at the native consume boundary.
 	_workbench_sample.erase("equipment_requests")
@@ -2671,6 +2683,7 @@ func cancel_workbench_emission() -> void:
 
 func _cancel_workbench_emission_locked() -> void:
 	if _persistent_lease: return
+	_pixelflyers_payload_cancelled = true
 	_workbench_emitters.clear()
 	_workbench_source_commands = _workbench_source_commands.filter(func(v: Dictionary) -> bool: return v.command == "configure")
 	if _workbench_extent != Vector2i.ZERO:
@@ -2739,7 +2752,8 @@ func queue_workbench_equipment(request: Dictionary) -> bool:
 
 # A body entering unsimulated space stops the session. The arriving pose is
 # retained for inspection and a prepared reposition/reset starts a new epoch.
-static func _workbench_sample_inside(states: PackedFloat64Array, extent: Vector2i) -> bool:
+static func _workbench_sample_inside(states: PackedFloat64Array, extent: Vector2i,
+		members: Array = []) -> bool:
 	for offset: int in range(0,states.size(),CyberRigidBodyCoupling.GCR_INPUT_STRIDE):
 		if offset + CyberRigidBodyCoupling.GCR_INPUT_STRIDE > states.size(): return false
 		var center := Vector2(states[offset+1],states[offset+2])
@@ -2747,7 +2761,22 @@ static func _workbench_sample_inside(states: PackedFloat64Array, extent: Vector2
 		var half := Vector2(states[offset+4],states[offset+5])*0.5
 		var projected := Vector2(absf(cos(angle))*half.x+absf(sin(angle))*half.y,
 			absf(sin(angle))*half.x+absf(cos(angle))*half.y)
-		if not Rect2(Vector2.ZERO,Vector2(extent)).encloses(Rect2(center-projected,2.0*projected)): return false
+		if Rect2(Vector2.ZERO,Vector2(extent)).encloses(Rect2(center-projected,2.0*projected)): continue
+		# Only the production bridge's material-geometry roster can opt in.
+		# Do not admit malformed/non-finite samples or change ordinary proxies.
+		if not center.is_finite() or not projected.is_finite() or not is_finite(angle) \
+				or absf(center.x)>1000000.0 or absf(center.y)>1000000.0 \
+				or half.x<=0.0 or half.y<=0.0: return false
+		var id: float = states[offset]
+		if not is_finite(id) or id<1.0 or id>32768.0 or id!=floorf(id): return false
+		var aircraft := false
+		for member: Dictionary in members:
+			var first: int = int(member.get("first_proxy",0))
+			var count: int = int(member.get("count",0))
+			if first>0 and count>0 and id>=first and id<first+count:
+				aircraft = member.get("material_geometry",false)==true
+				break
+		if not aircraft: return false
 	return true
 
 # Private owner builds immutable display poses from the *consumed* mask
@@ -2819,7 +2848,8 @@ func _interstitial_workbench_response(sample: int) -> bool:
 	_mutex.lock()
 	var clear: bool = _workbench_emitters.is_empty() and _workbench_source_commands.is_empty() \
 		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty() \
-		and _water_driver_requests.is_empty()
+		and _water_driver_requests.is_empty() \
+		and not _pixelflyers_payloads.pending(_workbench_consumed_sample,not _pixelflyers_payload_cancelled)
 	_mutex.unlock()
 	return clear
 
@@ -2835,6 +2865,16 @@ func _consume_workbench_emissions(paused: bool, sample: Dictionary) -> void:
 	for request: Dictionary in _workbench_equipment_commands:
 		_workbench_equipment.command(_world,request,_workbench_extent)
 	_workbench_equipment_commands.clear()
+	var payload_sample: Dictionary = sample
+	if not _pixelflyers_cancelled_instances.is_empty():
+		payload_sample = sample.duplicate(true)
+		for entry: Dictionary in payload_sample.get("pixelflyers",[]):
+			if _pixelflyers_cancelled_instances.has(int(entry.get("instance_id",-1))): entry["operation"] = ""
+	var payload_receipt: Dictionary = _pixelflyers_payloads.consume(_world,_workbench_extent,payload_sample,
+		not paused and not _paused and not _pixelflyers_payload_cancelled,not paused and not _paused)
+	if payload_receipt.get("halt_required",false):
+		_simulation_failed = true
+		_workbench_refusal = "PixelFlyers material transfer requires quarantine."
 	if _world.has_method(&"set_water_spray"):
 		for request: Dictionary in _water_spray_requests:
 			_water_spray_receipt = _world.set_water_spray(request)
@@ -3233,6 +3273,11 @@ func cancel_physical_actor_effects(epoch: int, actor_id: int = -1) -> bool:
 	for actor: int in range(PhysicalEffects.MAX_ACTORS):
 		if actor_id == -1 or actor_id == actor:
 			_physical_effect_generations[actor] += 1
+	# Cancel already-copied payload requests at the same fence as equipment.
+	# Other aircraft retain their own material/control authority.
+	for body: Dictionary in _workbench_sample.get("bodies",[]):
+		if actor_id == -1 or int(body.get("actor_slot",-1)) == actor_id:
+			_pixelflyers_cancelled_instances[int(body.get("actor_instance_id",body.get("instance_id",-1)))] = true
 	_workbench_emitters = _workbench_emitters.filter(func(intent: Dictionary) -> bool:
 		return actor_id != -1 and int(intent.actor_slot) != actor_id)
 	_pending_physical_effects = _pending_physical_effects.filter(func(packet: Dictionary) -> bool:
@@ -5060,7 +5105,7 @@ func _worker_loop() -> void:
 						and (_workbench_result.is_empty() or not local_paused):
 					var prepare_started_usec: int = Time.get_ticks_usec() if trace_physics else 0
 					var pre_coupling_revision: int = int(_world.revision) if _independent_coupling else -1
-					if not _workbench_sample_inside(sample.states,_workbench_extent):
+					if not _workbench_sample_inside(sample.states,_workbench_extent,sample.get("bodies",[])):
 						_workbench_refusal = "A body reached the finite canvas edge. Move, reset or remove it while paused."
 					elif not _world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,
 						sample.session,sample.epoch,not local_paused):
@@ -5433,6 +5478,7 @@ func _publish_workbench_physics_snapshot(source: CyberSimulationSnapshot,
 		snapshot.last_native_tick_lateness_usec = _last_native_tick_lateness_usec
 	snapshot.lab_context = {
 		"workbench_gcr":_workbench_result.duplicate(true),
+		"pixelflyers_payload":_pixelflyers_payloads.receipt(),
 		"coupling_only_completions":_coupling_only_count,
 		"coupling_response_usec":_coupling_response_time(snapshot),
 		"workbench_hard_surface_revision":source.lab_context.workbench_hard_surface_revision,
@@ -5862,6 +5908,7 @@ func _publish_snapshot(
 			snapshot.lab_context["workbench_retired_response"] = _workbench_retired_response.duplicate()
 		snapshot.lab_context["coupling_response_usec"] = response_usec
 		snapshot.lab_context["workbench_gcr"] = _workbench_result
+		snapshot.lab_context["pixelflyers_payload"] = _pixelflyers_payloads.receipt()
 		snapshot.lab_context["workbench_display"] = _workbench_display
 		# The immutable geometry packet is throttled; this revision identifies
 		# edits already present at the same completion as the body response.

@@ -1,0 +1,62 @@
+{
+  "build_log_sha256": "131321f9101fedeb665c79f51da5c1df7d478e85287e6338a911a11e876a5227",
+  "command": "Linux GDExtension build command: /tmp/pixelflyers-post976/local-runtime/gcc14-memory-bounded -std=c++20 -O3 -DNDEBUG -fPIC -shared -pthread -fno-math-errno -ffile-prefix-map=/tmp/pixelflyers-post976/cybersand=. -ffile-prefix-map=/workspace/scratch/b5ff5c354306/toolchain/godot-cpp=godot-cpp -I/tmp/pixelflyers-post976/cybersand/native/include -I/workspace/scratch/b5ff5c354306/toolchain/godot-cpp/include -I/workspace/scratch/b5ff5c354306/toolchain/godot-cpp/gen/include -I/workspace/scratch/b5ff5c354306/toolchain/godot-cpp/gdextension /tmp/pixelflyers-post976/cybersand/godot/native_extension/cyber_native_cell_world.cpp /tmp/pixelflyers-post976/cybersand/godot/native_extension/cyber_world_generator.cpp /tmp/pixelflyers-post976/cybersand/godot/native_extension/cyber_object_shard_lab.cpp /tmp/pixelflyers-post976/cybersand/godot/native_extension/material_baseline_file.cpp /tmp/pixelflyers-post976/cybersand/godot/native_extension/persistent_area_storage.cpp /tmp/pixelflyers-post976/cybersand/godot/native_extension/register_types.cpp /tmp/pixelflyers-post976/cybersand/native/experiments/terramechanics/lab.cpp /tmp/pixelflyers-post976/cybersand/native/src/world.cpp /tmp/pixelflyers-post976/cybersand/native/src/world_generation.cpp /tmp/pixelflyers-post976/cybersand/native/src/generation_fields.cpp /tmp/pixelflyers-post976/cybersand/native/src/generation_typed_fields.cpp /tmp/pixelflyers-post976/cybersand/native/src/generation_spatial.cpp /tmp/pixelflyers-post976/cybersand/native/src/generation_grammar.cpp /tmp/pixelflyers-post976/cybersand/native/src/generation_planes.cpp /tmp/pixelflyers-post976/cybersand/native/src/render_snapshot.cpp /tmp/pixelflyers-post976/cybersand/native/src/settled_world_discovery.cpp /tmp/pixelflyers-post976/cybersand/native/src/object_shard.cpp /tmp/pixelflyers-post976/cybersand/native/src/object_shard_coordinator.cpp /tmp/pixelflyers-post976/cybersand/native/src/material_rules.cpp /tmp/pixelflyers-post976/cybersand/native/src/scheduler_geometry.cpp /workspace/scratch/b5ff5c354306/toolchain/godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a -Wl\\,--build-id=sha1 -o /tmp/pixelflyers-post976/local-runtime/persistence-rebuild/.libcybersand_native.linux.x86_64.so.partial.P7j1Ti",
+  "compiler": "g++-14 (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags_unchanged_in_repository": true,
+  "compiler_wrapper_sha256": "04e68760d6f2ae1db358bdac28836d3593fbe405da19e1927e2fb6b92dd85cb9",
+  "complete_input_inventory": {
+    "builder_input_count": 3,
+    "capture_timing": "Post-build complete input inventory. Native and builder inputs verified identical to the finish source commit. This is not a hosted pre-build custody record.",
+    "file": "diagnostic-runtime-persistence-inputs.json",
+    "native_input_count": 230,
+    "sha256": "cd391d32267a55f52b253a33e687a1e6977ee1db52a6d871a22bd13d8ac84ca4",
+    "source_tree": "080de1dfae38a65a48eb72ad13eb159636e728a4"
+  },
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "exit_code": 0,
+  "failed_attempts": [
+    {
+      "compiler_gc": "default",
+      "error": "compiler reported Killed signal during memory pressure",
+      "exit_code": 1,
+      "jobs": 1,
+      "log": "build.log",
+      "log_sha256": "9c7c112f437e35879a5c65c0c6cdbf57fed169a936b0bfc2441614cbad7e1e49",
+      "optimization": "O3"
+    },
+    {
+      "compiler_gc": "ggc-min-expand=10 ggc-min-heapsize=16384",
+      "error": "compiler reported Killed signal during memory pressure",
+      "exit_code": 1,
+      "jobs": 1,
+      "log": "build-gcc-gc.log",
+      "log_sha256": "410b577a5220e63364b36ef45bbb0e8c4c81b023108a6a22d19e043cb1a89cec",
+      "optimization": "O3"
+    }
+  ],
+  "flags": "original -O3 -DNDEBUG -fPIC -shared -pthread -fno-math-errno; GCC compiler memory parameters --param ggc-min-expand=5 --param ggc-min-heapsize=8192",
+  "godot_cpp_revision": "101ae38034304346a46ea9ea84ae156d3e860496",
+  "godot_cpp_static_library_sha256": "007a8e0048aca9b1680390e12f7fa0c34e1ee96ae6baf512526cad55910e486a",
+  "jobs": 1,
+  "log": "build-gcc-gc5.log",
+  "native_sha256": "12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1",
+  "preserved_previous_runtime_sha256": "0cab82c02506e2f8626eb7f01ac0e86bfad59ba920c973138c3cc04d8f4814ba",
+  "qualification_claimed_by_identity_record": false,
+  "root_commit_at_finish": "398de0f1db71cd62d5923b038d8252f3b190a871",
+  "scope": "LOCAL DIAGNOSTIC runtime: original O3, exact godot-cpp source101ae, GCC14.2 drift; compiler garbage collection tuned to available memory; no hosted pinned release claim",
+  "size": 9354120,
+  "source_sha256": {
+    "godot/native_extension/cyber_aircraft_structure.hpp": "0b59a4961dec07642effc9ef3dce6b673272e53f676bf0bc8c7a887888feb452",
+    "godot/native_extension/cyber_native_cell_world.cpp": "9b09d21426ae2f637febffbe8253879c097f8d852dfb424538263a3735352f03",
+    "godot/native_extension/cyber_native_cell_world.hpp": "470bffb35898eb7fe60f5a70961e5b4f56bc1f14aa68150452f7b24bcd33d490",
+    "godot/native_extension/register_types.cpp": "b34b6c093a38d6ff5e2d8c2011e7e0a12da5b77137e148c3c0af4dfe68276949",
+    "godot/native_extension/workbench_granular_coupling.inc": "49109d5c2c49c91de4ffe385d82f23d68f2bef9b321368f654be61ef8c439122",
+    "native/include/cybersand/aircraft_structure.hpp": "0b3edc912ea4555b00ca214af5718bbb5f2388a0eab83092816e3b5aba781cd4",
+    "native/include/cybersand/granular_contact_response.hpp": "f98e57e526e00233cb322e209f8ed9cb7d2e1fa1228141aa51c64976308b19c8",
+    "native/include/cybersand/material_baseline.hpp": "208ff8617f59c46d6edb335de7fa797268c9291c0cab150e8d620e0ff75ed013"
+  },
+  "utc": "2026-12-13T11:23:18.071672+00:00"
+}
