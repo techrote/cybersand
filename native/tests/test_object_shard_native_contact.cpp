@@ -329,6 +329,30 @@ int main() {
     fixed_angle_relative_sweeps_use_linear_intervals();
     same_owner_raster_corner_has_one_physical_contact();
     owner_tower_contact_rounding_uses_an_admissible_neighbor();
+    // Tick 89 of the four-segment Tower. Preserve the failed five-candidate
+    // certificate and check both orientations of the equal-mass half step.
+    for (double sign:{1.,-1.}) {
+        const MassProperties tower_mass{49,4.5,4.5,0x1.902aaap+8};
+        const native_contact::Velocity v{sign*0x1.422f18p+4,0x1.1adaacp+5,sign*0x1.d85c26p+2};
+        const contact::Vec com{sign*0x1.6b13d08ab1a13p+7,0x1.64ef2dec3d903p+7};
+        const contact::Vec hit{sign*0x1.75p+7,0x1.69p+7},axis{sign,0};
+        const contact::Vec normal{sign*0x1.e977ef53e43f6p-2,0x1.c1b89fd9d48fep-1};
+        const std::array<contact::Vec,3> cells{{{sign*0x1.d88p+3,0x1.686p+6},
+            {sign*0x1.d1p+3,0x1.bcbp+6},{sign*0x1.464p+4,0x1.1e6p+7}}};
+        const auto response=native_contact::chain_response_axes(tower_mass,v,com,hit,normal,axis,cells);
+        check(response.valid,"tick 89 response is valid");
+        const auto desired=std::span(response.native_velocities.data(),cells.size());
+        const auto ref=native_contact::quantize_chain_response(tower_mass,v,com,hit,normal,axis,cells,desired);
+        check(ref.outcome==native_contact::QuantizationOutcome::Energy&&ref.candidates==5,
+              "default rounding retains tick 89 energy refusal");
+        const auto split=native_contact::quantize_chain_response(tower_mass,v,com,hit,normal,axis,cells,desired,true);
+        check(split.outcome==native_contact::QuantizationOutcome::Accepted&&split.selected_candidate==5&&
+              split.encoded[0].x==sign*62&&split.encoded[1].x==sign*63&&split.encoded[2].x==sign*87,
+              "tie split separates in chain direction");
+        check(split.energy.admissible&&split.impulse.x==0&&split.impulse.y==0&&split.torque==0,
+              "tick 89 split retains energy certificate and zero net impulse");
+    }
+
     std::printf("ObjectShard native contact: %d checks, %d failures; case0291 entry %.17g lower %.17g probes %u normal %.17g,%.17g\n",
         checks,failures,historical.fraction,historical.fraction_lower,historical.probes,historical.normal.x,historical.normal.y);
     return failures?1:0;

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Why the ObjectShard M5 Fragmentation Tower holds at native tick 83-85, the opt-in Jam response (proven-support contact arrest with cascade, grain arrest, bounded discretization admissions), the unchanged reference, controls, measured results, adverse cases and remaining limits
 canonical-for: [m5-tower-continuation-006, tower-jam-response, contact-arrest]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-16
 related-documents: [owner-playthrough-m5.md, ../audits/m5-tower-continuation-006/README.md]
 ---
 
@@ -103,6 +103,25 @@ Constraint, while a reciprocal response is pending, and during a compact cohort 
    - **Reorder:** a contact blocked only by a reservation may be planned first, with 2 full
      replans at most.
 
+## Four-segment continuation (16 December 2026)
+
+At tick 89 the first two equal-mass grains share an exact axial half step.
+The original five whole-chain rounding choices missed a valid response.
+With Arrest or Bounce enabled, only after those choices fail with an energy
+refusal, try one additional encoding. Split each even run of identical axial
+half steps between the two nearest integers in chain order, separating the
+leading grains from the trailing grains. This preserves each split run's axial
+sum. Round the transverse component to nearest. Check capacity, every suffix
+impulse, body tension and stored energy again. Failure preserves the original
+refusal. Off keeps the original five choices. The candidate adds one bounded
+pass over at most 64 grains and changes no support or ownership rules.
+
+In the Linux Godot 4.7 headless comparison against #1045 (108 paired cases,
+150 intervals), only the four-segment zero-gap Arrest and Bounce routes
+changed. Both continued past tick 89 and completed the sample. This establishes
+continued stepping. Repeated arrests can still cost time at apparent rest.
+The following earlier measurements describe the pre-split implementation.
+
 ## Windows integration (15 December 2026)
 
 In the measured Tower route try **Mechanical segments** 2 and **Jam response** Bounce
@@ -140,8 +159,8 @@ What these runs measured:
 ## Adverse evidence and limits
 
 - **4 segments (both modes): tick 89, `contact_quantization_adds_energy`.** A chain push exists,
-  but no quantized velocity on the lattice is non-energetic. It is not support evidence. The
-  smallest next fix is an energy-safe quantization fallback for the chain response.
+  but the five original choices missed the split described above. The refusal alone
+  provides no evidence of support.
 - **1 segment (both modes): tick 83.** The single admissible direction is blocked by another
   chain's reservation, even after reordering (4 replans also fail). The smallest next fix is
   joint planning of the two conflicting chains.

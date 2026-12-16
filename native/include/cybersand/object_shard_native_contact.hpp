@@ -481,13 +481,14 @@ struct QuantizedChainResponse {
 // projection. A weak oblique contact can lose less energy than that rounding
 // adds. Inspect the four corners of the same containing velocity cells before
 // refusing: use one common floor/ceil direction per world axis across the
-// chain, rather than independent per-particle corners. This is at most five bounded
-// candidates, not an enlarged speed cap or a relaxation of energy/tension.
+// chain, rather than independent per-particle corners. These five candidates remain the default.
+// Opt-in jam response may additionally split even runs at exact axial half
+// steps. Equal-mass neighbours separate by one quantum and retain their sum.
 // Every accepted candidate exchanges its actual lattice impulse reciprocally
 // with the rigid body and passes the unchanged binary32/energy certificate.
 [[nodiscard]] inline QuantizedChainResponse quantize_chain_response(MassProperties mass,Velocity body,
         Vec rigid_com,Vec contact_center,Vec normal,Vec chain_axis,
-        std::span<const Vec> before,std::span<const Vec> desired) noexcept {
+        std::span<const Vec> before,std::span<const Vec> desired,bool allow_split=false) noexcept {
     QuantizedChainResponse result;
     if(before.empty()||before.size()>64||before.size()!=desired.size()||
         !(mass.mass>0)||!(mass.inertia>0)||!std::isfinite(mass.mass)||!std::isfinite(mass.inertia)||
@@ -507,13 +508,13 @@ struct QuantizedChainResponse {
             result.outcome=QuantizationOutcome::Capacity;return result;
         }
     }
-    auto evaluate=[&](unsigned candidate) {
+    auto evaluate=[&](unsigned candidate, const std::int32_t* split=nullptr) {
         QuantizedChainResponse q;q.selected_candidate=static_cast<std::uint8_t>(candidate);
         for(std::size_t i=0;i<before.size();++i) {
             const auto s=scaled[i];
-            const auto x=candidate==0?std::llround(s.x):
+            const auto x=split && chain_axis.x!=0 ? split[i] : (split || candidate==0)?std::llround(s.x):
                 static_cast<long long>(candidate<=2?std::floor(s.x):std::ceil(s.x));
-            const auto y=candidate==0?std::llround(s.y):
+            const auto y=split && chain_axis.y!=0 ? split[i] : (split || candidate==0)?std::llround(s.y):
                 static_cast<long long>(candidate==1||candidate==3?std::floor(s.y):std::ceil(s.y));
             if(x < -2048||x>2048||y < -30720||y>30720) {
                 q.outcome=QuantizationOutcome::Capacity;return q;
@@ -558,6 +559,28 @@ struct QuantizedChainResponse {
             (result.outcome!=QuantizationOutcome::Accepted||q.squared_error<result.squared_error))result=q;
     }
     result.candidates=5;result.nearest_energy=nearest_energy;
+    if(allow_split && result.outcome==QuantizationOutcome::Energy && before.size()>=2) {
+        const auto axis=[&](std::size_t i){return chain_axis.x!=0?scaled[i].x:scaled[i].y;};
+        const bool positive=chain_axis.x+chain_axis.y>0;
+        std::array<std::int32_t,64> split;
+        bool changed=false;
+        for(std::size_t start=0,end;start<before.size();start=end) {
+            const double v=axis(start);
+            end=start+1;
+            while(end<before.size() && axis(end)==v) ++end;
+            const bool exact=(end-start)%2==0 && v-std::floor(v)==0.5;
+            changed|=exact;
+            for(auto i=start;i<end;++i) {
+                const bool leading=i>=start+(end-start)/2;
+                split[i]=static_cast<std::int32_t>(exact?std::floor(v)+(leading==positive):std::round(v));
+            }
+        }
+        if(changed) {
+            auto q=evaluate(5,split.data());
+            if(q.outcome==QuantizationOutcome::Accepted) result=q;
+            result.candidates=6;result.nearest_energy=nearest_energy;
+        }
+    }
     return result;
 }
 } // namespace cybersand::object_shard::native_contact

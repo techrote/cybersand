@@ -6,11 +6,8 @@ extends "res://tests/test_owner_playthrough_m5.gd"
 # Off is the unassisted reference and keeps its explicit native refusal at the
 # first packed debris jam. With the opt-in Jam response (Arrest, Bounce) the
 # eight-segment route continues through further breakup, collision and
-# settlement. At four segments the opt-in still refuses explicitly at tick 89
-# (`contact_quantization_adds_energy`): a push the velocity lattice cannot
-# represent without energy gain is not evidence of support. That adverse case is
-# asserted here so a later fix changes it deliberately.
-#
+# settlement. The four-segment case previously refused energy at tick 89.
+# Exercise the exact half-step split with both opt-in modes.
 # Measured: per-interval World physical-state hashes (pre-jam prefix identity),
 # final hash (determinism), arrest counts, and full-body kinetic energy
 # (translational plus rotational, Rapier bodies only; compact bodies excluded).
@@ -124,10 +121,11 @@ func run() -> void:
 		var repeat: Dictionary = await _mode_run(mode, 8)
 		check(repeat.hash == on.hash and repeat.arrests == on.arrests and repeat.trace == on.trace, "jam response %d is deterministic" % mode)
 		rows.append({"mode":mode,"segments":8,"tick":on.tick,"arrests":on.arrests,"hash":on.hash,"prefix":prefix})
-	var adverse: Dictionary = await _mode_run(1, 4)
-	check(adverse.stopped and int(adverse.held_tick) == 89 and adverse.predicate == "contact_quantization_adds_energy",
-		"opt-in keeps the explicit lattice-energy refusal at four segments (tick %d, %s)" % [int(adverse.held_tick), str(adverse.predicate)])
-	rows.append({"mode":1,"segments":4,"held":adverse.held_tick,"predicate":adverse.predicate})
+	for mode: int in [1, 2]:
+		var four: Dictionary = await _mode_run(mode, 4)
+		check(not four.stopped and four.trace.size() == INTERVALS, "four segments continue past historical tick 89 with mode %d" % mode)
+		check(four.trace.slice(0, off4.trace.size()) == off4.trace, "four-segment prefix matches Off before first jam")
+		rows.append({"mode":mode,"segments":4,"tick":four.tick,"arrests":four.arrests,"hash":four.hash})
 	await _fencing()
 	rows.append({"mode":0,"segments":4,"held":off4.held_tick,"predicate":off4.predicate})
 	print("M5_TOWER_JAM_RESPONSE ", JSON.stringify({"checks":checks,"failures":failures,"runs":rows}))
