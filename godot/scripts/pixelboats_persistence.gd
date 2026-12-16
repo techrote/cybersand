@@ -263,6 +263,7 @@ func on_installed() -> bool:
 		"actors":restoring.bodies.size(),"extent":restoring.extent}
 	restoring.clear()
 	owner._status = "Live voyage reopened paused. Held manoeuvres are neutral; Play resumes the saved vessel and Water."
+	owner.wb.message = "Live voyage restored. Held manoeuvres were cleared on reopen."
 	print("PIXELBOATS_VOYAGE_RESTORED ",JSON.stringify(last_report))
 	return true
 

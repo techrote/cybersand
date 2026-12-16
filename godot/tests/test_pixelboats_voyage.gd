@@ -331,6 +331,7 @@ func reopen() -> void:
 	rig=ui.pixelboats.selected_rig()
 	if not check(rig!=null,"restored physical rig"): return
 	check(host.paused,"reopened voyage starts paused")
+	check(ui.message.begins_with("Live voyage restored."),"shared status confirms voyage restore")
 	check(ui.applied==packet.setup,"authored canvas, material recipe and vessel configuration preserved")
 	var state: Dictionary = rig.pixelboat_state()
 	for field: String in ["hull_mass","inertia","attached_mass"]:

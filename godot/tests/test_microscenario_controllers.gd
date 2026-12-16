@@ -90,6 +90,17 @@ func _run() -> void:
 		and int(desktop.microscenario_panel.seed_input.value) == 2, "launcher selection did not match the installed fixture")
 	expect(desktop.tower_context.microscenario.definition_hash == wanted, "desktop definition identity mismatch")
 	expect(desktop.tower_context.tick == 0 and desktop.paused, "desktop reset did not start paused at tick zero")
+	var panel = desktop.microscenario_panel
+	expect(panel.status.text.contains("tick 0 / paused /"), "paused scenario reported running")
+	panel._toggle_pause()
+	desktop._refresh_microscenario_controls()
+	expect(panel.status.text.contains("tick 0 / running /"), "resume kept paused status")
+	panel._toggle_pause()
+	var finished: Dictionary = desktop.tower_context.duplicate(true)
+	finished.microscenario.outcome = "pass"
+	panel.refresh(finished)
+	expect(panel.status.text.contains("paused / pass /"), "pause hid terminal result")
+	desktop._refresh_microscenario_controls()
 	expect(not desktop.set_cadence_lod(true) and not desktop.set_liquid_surface_adhesion(false), "fixed desktop fixture accepted a live semantic override")
 	expect(desktop.rigid_bodies.is_empty(), "body-disabled generic fixture retained bodies")
 	expect(not desktop.queue_brush_mutation(70,190,0,3), "undeclared generic brush accepted")
