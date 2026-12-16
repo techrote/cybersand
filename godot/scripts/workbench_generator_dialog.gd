@@ -72,6 +72,9 @@ var _restore_button := Button.new()
 # or cancelled replacement. A dirty form cannot silently install old bytes.
 var _accepted_proposal: Dictionary = {}
 var _attempt_serial := 0
+var _pace_attempt := -1
+var _pace_end_usec := -1
+var _slow_gaps := 0
 
 func _reload_profiles() -> void:
 	_profile.clear()
@@ -651,12 +654,28 @@ func _process(_delta: float) -> void:
 # least 160 callbacks for a 512 proposal regardless of unit cost. Repeat the
 # existing private units under both elapsed-time and hard work limits. Native
 # calls and final digest/texture creation remain atomic: the time limit is a
-# scheduling budget, not a promise to preempt a native call at eight milliseconds.
+# scheduling budget, not a promise to preempt a native call at the deadline.
+# Count time outside the callback so expensive native units cannot trigger
+# a larger budget by themselves. Ignore long suspensions and stale attempts.
+func _choose_preview_usec(now: int, attempt: int) -> int:
+	var gap := now - _pace_end_usec
+	if _pace_attempt != attempt or _pace_end_usec < 0 or gap < 100_000 or gap > 5_000_000:
+		_slow_gaps = 0
+	else:
+		_slow_gaps = mini(2, _slow_gaps + 1)
+	_pace_attempt = attempt
+	return 24_000 if _slow_gaps == 2 else WEB_PREVIEW_BUDGET_USEC
+
 func _advance_browser_preview() -> void:
+	var budget := _choose_preview_usec(Time.get_ticks_usec(), _attempt_serial)
+	_advance_paced_units(budget)
+	_pace_end_usec = Time.get_ticks_usec()
+
+func _advance_paced_units(budget: int) -> void:
 	var phase_at_start := _phase
 	if phase_at_start not in ["plane", "chunks", "render"]: return
 	var attempt_at_start := _attempt_serial
-	var deadline_usec := Time.get_ticks_usec() + WEB_PREVIEW_BUDGET_USEC
+	var deadline_usec := Time.get_ticks_usec() + budget
 	var requested_cells := 0
 	for iteration: int in WEB_PREVIEW_MAX_STEPS:
 		if not visible or _generator == null or _attempt_serial != attempt_at_start or _phase != phase_at_start:

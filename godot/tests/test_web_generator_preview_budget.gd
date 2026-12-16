@@ -129,6 +129,23 @@ func exercise() -> void:
 		and dialog._status.text.contains("browser preview work unit"),
 		"oversized unit after admission fails closed instead of starving")
 
+func pacing() -> void:
+	check(dialog._choose_preview_usec(200_000, 7) == 8000, "initial budget")
+	dialog._pace_end_usec = 200_000
+	check(dialog._choose_preview_usec(300_000, 7) == 8000, "one slow gap")
+	dialog._pace_end_usec = 325_000
+	check(dialog._choose_preview_usec(425_000, 7) == 24000, "sustained slow callbacks")
+	dialog._pace_end_usec = 450_000
+	check(dialog._choose_preview_usec(549_999, 7) == 8000, "prompt recovery excludes own work")
+	dialog._pace_end_usec = 600_000
+	check(dialog._choose_preview_usec(800_000, 7) == 8000, "recovery cleared streak")
+	dialog._pace_end_usec = 810_000
+	check(dialog._choose_preview_usec(960_000, 8) == 8000, "new attempt clears streak")
+	dialog._pace_end_usec = 970_000
+	check(dialog._choose_preview_usec(1_080_000, 8) == 8000, "first gap after restart")
+	dialog._pace_end_usec = 1_090_000
+	check(dialog._choose_preview_usec(7_000_000, 8) == 8000, "suspension clears streak")
+
 func run() -> void:
 	var owner := Control.new()
 	root.add_child(owner)
@@ -137,6 +154,7 @@ func run() -> void:
 	dialog.mount(owner)
 	dialog.set_process(false)
 	await process_frame
+	pacing()
 	exercise()
 	ProjectSettings.set_setting("cybersand/web_force_inline_jobs", false)
 	owner.queue_free()

@@ -10,6 +10,29 @@ related-documents: [web-desktop-post976-001.md, web-threading.md, owner-playthro
 
 # WEB-CUMULATIVE-QUALIFICATION-AND-PUBLICATION-004 — Draft/HOLD
 
+## Browser generator preview scheduling (2026-12-16, Draft/HOLD)
+
+The browser starts with an 8 ms callback budget. Two consecutive gaps of
+100 ms through 5 s from callback end to the next start allow 24 ms. A faster
+frame, longer suspension or new attempt resets the streak. Existing cell,
+step, phase and cancellation limits still apply. Atomic work can overrun.
+Desktop scheduling, generated content, ownership and save formats are unchanged.
+There is no new user control.
+
+Exploratory Windows headless Chromium 141 SwiftShader Compatibility runs
+used a diagnostic package overlay, separate from qualification. With the
+original query and 512² preview, reverse-order pairs took 113.12/120.74 s
+at 8 ms and 58.43/57.11 s at 24 ms. Adaptive runs took 60.88/59.29 s
+before the suspension guard was added. All ten diagnostic reports including
+query variants agreed on cells, raster and material counts. Input latency
+and the unmodified browser matrix still need independent verification.
+
+Windows Godot 4.7 stable headless, cfe3d46228c9 plus dialog and test
+delta, comparison DLL artifact 16995937360, --quit-after 3600 --script
+res://tests/test_web_generator_preview_budget.gd passed 73 checks. This
+checks proposal equivalence, pacing and cancellation only. Keep the earlier
+31/44 result and all original deadlines until a fresh source build runs.
+
 Source integration, not qualified product delivery. No mainline merge, public deployment or hosting PR.
 
 ## Local refinement and Web reconciliation — 15 December 2026
