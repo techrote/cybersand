@@ -320,7 +320,7 @@ struct Metrics {
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
-        contact_cascade_arrests{};
+        contact_cascade_arrests{}, chain_split_roundings{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
@@ -464,6 +464,8 @@ public:
     // finite inelastic impulse (restitution in [0,1]) instead of refusing the
     // cohort; at most limit (<= kContactArrestLimit) owners per segment.
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
+    void set_chain_split_rounding(bool enabled) noexcept {chain_split_rounding_=enabled;}
+    [[nodiscard]] bool chain_split_rounding() const noexcept {return chain_split_rounding_;}
     [[nodiscard]] bool contact_arrest_enabled() const noexcept { return contact_arrest_enabled_; }
     [[nodiscard]] double contact_arrest_restitution() const noexcept { return contact_arrest_restitution_; }
     [[nodiscard]] std::uint32_t contact_arrest_limit() const noexcept { return contact_arrest_limit_; }
@@ -930,6 +932,9 @@ private:
     std::array<ContactArrest,kContactArrestLimit> contact_arrests_{};
     std::uint32_t contact_arrest_count_{};
     bool contact_arrest_enabled_{};
+    // OBJECTSHARD-SPLIT-ROUNDING-001: momentum-exact split fallback after every
+    // incumbent chain quantization candidate refuses (default on).
+    bool chain_split_rounding_{true};
     double contact_arrest_restitution_{};
     std::uint32_t contact_arrest_limit_{kContactArrestLimit};
     // Owners arrested at the previous accepted motion call. A repeat arrest is

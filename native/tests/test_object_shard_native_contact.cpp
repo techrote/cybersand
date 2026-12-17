@@ -1,6 +1,9 @@
 #include "cybersand/object_shard_native_contact.hpp"
 #include "../../tools/objectshard_m5/native_debris/owner_contact.hpp"
 #include <cstdio>
+#include <vector>
+#include <cmath>
+#include <limits>
 
 using namespace cybersand::object_shard;
 namespace {
@@ -261,6 +264,142 @@ void owner_tower_contact_rounding_uses_an_admissible_neighbor() {
     check(capacity.outcome==native_contact::QuantizationOutcome::Capacity&&capacity.candidates==0,
         "adjacent search retains the original persistent speed capacity");
 }
+
+// OBJECTSHARD-SPLIT-ROUNDING-001: momentum-exact split fallback.
+struct SplitCase {
+    MassProperties mass{};native_contact::Velocity body{};contact::Vec com{},center{},normal{},axis{};
+    std::vector<contact::Vec> v;
+};
+struct SplitRun {
+    native_contact::ChainAxesResponse response{};
+    native_contact::QuantizedChainResponse incumbent{},fallback{};
+};
+SplitRun split_run(const SplitCase& c) {
+    SplitRun r;
+    r.response=native_contact::chain_response_axes(c.mass,c.body,c.com,c.center,c.normal,c.axis,c.v);
+    if(!r.response.valid)return r;
+    const auto desired=std::span<const contact::Vec>(r.response.native_velocities.data(),c.v.size());
+    r.incumbent=native_contact::quantize_chain_response(c.mass,c.body,c.com,c.center,c.normal,c.axis,c.v,desired);
+    r.fallback=native_contact::quantize_chain_response(c.mass,c.body,c.com,c.center,c.normal,c.axis,c.v,desired,false,
+        std::span<const double>(r.response.impulses.data(),c.v.size()));
+    return r;
+}
+bool same_quantization(const native_contact::QuantizedChainResponse& a,const native_contact::QuantizedChainResponse& b,std::size_t n) {
+    if(a.outcome!=b.outcome||a.selected_candidate!=b.selected_candidate||a.candidates!=b.candidates)return false;
+    for(std::size_t i=0;i<n;++i)
+        if(a.encoded[i].x!=b.encoded[i].x||a.encoded[i].y!=b.encoded[i].y||a.encoded[i].residual!=b.encoded[i].residual)return false;
+    return a.rigid.x==b.rigid.x&&a.rigid.y==b.rigid.y&&a.rigid.angular==b.rigid.angular;
+}
+// Exact axial momentum: internal blocks keep their quanta; the body's block
+// exchanges exactly what the body receives (its reciprocal is computed from
+// the same impulse). Check the integer bookkeeping along the chain axis.
+int split_violation(const SplitCase& c,const SplitRun& r) {
+    const auto& q=r.fallback;const bool x_axis=c.axis.x!=0;const double scale=x_axis?256.0/60.0:64.0;
+    long long before_sum=0,after_sum=0;
+    for(std::size_t i=0;i<c.v.size();++i){
+        before_sum+=std::llround((x_axis?c.v[i].x:c.v[i].y)*scale);
+        after_sum+=x_axis?q.encoded[i].x:15LL*q.encoded[i].y+q.encoded[i].residual;
+        // Perpendicular components are untouched, except the first carrier's
+        // when the body pushes along its oblique normal (nearest lattice value).
+        const double perpendicular=x_axis?q.velocities[i].y-c.v[i].y:q.velocities[i].x-c.v[i].x;
+        const double desired_perpendicular=x_axis?r.response.native_velocities[i].y:r.response.native_velocities[i].x;
+        const double encoded_perpendicular=x_axis?q.velocities[i].y:q.velocities[i].x;
+        if(i==0&&r.response.impulses[0]>0){
+            if(std::abs((encoded_perpendicular-desired_perpendicular)*(x_axis?64.0:256.0/60.0))>.5)return 1;
+        }else if(perpendicular!=0)return 2;
+    }
+    if(r.response.impulses[0]==0&&before_sum!=after_sum)return 3;
+    // Neighbours never close in the chain direction within a block.
+    const double sign=c.axis.x+c.axis.y;
+    for(std::size_t i=1;i<c.v.size();++i)
+        if(r.response.impulses[i]>0){
+            const double rear=(x_axis?q.velocities[i-1].x:q.velocities[i-1].y)*sign;
+            const double front=(x_axis?q.velocities[i].x:q.velocities[i].y)*sign;
+            if(front<rear)return 4;
+        }
+    return q.energy.admissible&&q.selected_candidate==6?0:5;
+}
+bool split_invariants(const SplitCase& c,const SplitRun& r){return split_violation(c,r)==0;}
+void split_rounding_fallback_contract() {
+    // W1: Loaded Levers, two segments, native tick 203. A 56-unit body touches
+    // the rear of an eight-carrier -x chain without pushing (impulse 0); the
+    // rear carrier (-28 q) catches six at -22 q; the front one separates.
+    SplitCase w;
+    w.mass={56,12.5,5,527.33331298828125};w.body={-1.9088273048400879,0.54378104209899902,-0.24819536507129669};
+    w.com={254.95513312994245,150.04250076593175};w.center={251.5,153.5};
+    w.normal={-0.9795691253830171,0.20110775369525369};w.axis={-1,0};
+    const int qx[8]{-28,-22,-22,-22,-22,-22,-22,-26};const int y15[8]{176,651,784,979,702,900,1229,1229};
+    for(int i=0;i<8;++i)w.v.push_back({qx[i]*(60.0/256.0),y15[i]/64.0});
+    const auto lever=split_run(w);
+    check(lever.response.valid&&lever.response.impulses[0]==0,"W1 continuous chain: body not pushing");
+    check(lever.incumbent.outcome==native_contact::QuantizationOutcome::Energy&&lever.incumbent.candidates==5,
+        "W1 incumbent candidates refuse with Energy (contact_quantization_adds_energy)");
+    const auto& f=lever.fallback;
+    check(f.outcome==native_contact::QuantizationOutcome::Accepted&&f.selected_candidate==6&&f.candidates==6&&
+        f.encoded[0].x==-22&&f.encoded[1].x==-23&&f.encoded[6].x==-23&&f.encoded[7].x==-26,
+        "W1 split fallback: -22, -23 x6, -26");
+    check(f.impulse.x==0&&f.impulse.y==0&&f.torque==0&&f.rigid.x==static_cast<float>(w.body.x)&&
+        f.rigid.y==static_cast<float>(w.body.y),"W1 internal merge leaves the body exactly unchanged");
+    check(f.energy.admissible&&f.energy.after<f.energy.before&&split_invariants(w,lever),"W1 dissipative and momentum exact");
+    // W2: fallback absent without impulses (all incumbent callers unchanged).
+    const auto desired=std::span<const contact::Vec>(lever.response.native_velocities.data(),8);
+    const auto legacy=native_contact::quantize_chain_response(w.mass,w.body,w.com,w.center,w.normal,w.axis,w.v,desired,true);
+    check(legacy.outcome==native_contact::QuantizationOutcome::Energy,"W2 no impulses: jam split alone still refuses");
+    // W3: malformed impulses (negative, NaN, wrong length) never engage it.
+    std::array<double,8> bad{};bad.fill(1.0);bad[3]=-1;
+    check(native_contact::quantize_chain_response(w.mass,w.body,w.com,w.center,w.normal,w.axis,w.v,desired,false,bad).outcome!=
+        native_contact::QuantizationOutcome::Accepted,"W3 negative impulse refuses fallback");
+    bad[3]=std::numeric_limits<double>::quiet_NaN();
+    check(native_contact::quantize_chain_response(w.mass,w.body,w.com,w.center,w.normal,w.axis,w.v,desired,false,bad).outcome!=
+        native_contact::QuantizationOutcome::Accepted,"W3 NaN impulse refuses fallback");
+    check(native_contact::quantize_chain_response(w.mass,w.body,w.com,w.center,w.normal,w.axis,w.v,desired,false,
+        std::span<const double>(lever.response.impulses.data(),7)).outcome!=native_contact::QuantizationOutcome::Accepted,
+        "W3 wrong-length impulses refuse fallback");
+    // W4: an impulse claiming all members are one block must still pass the
+    // unchanged energy gate; forging membership cannot invent energy.
+    std::array<double,8> all{};all.fill(1.0);all[0]=0;
+    const auto forged=native_contact::quantize_chain_response(w.mass,w.body,w.com,w.center,w.normal,w.axis,w.v,desired,false,all);
+    check(forged.outcome!=native_contact::QuantizationOutcome::Accepted||forged.energy.admissible,"W4 forged block keeps energy gate");
+    // W5: capacity refusals are untouched.
+    const std::array<contact::Vec,1> zero{{{0,0}}},outside{{{481,0}}};const std::array<double,1> one{{0}};
+    check(native_contact::quantize_chain_response({1,0,0,1},{1000,0,0},{0,0},{0,0},{1,0},{1,0},zero,outside,false,one).outcome==
+        native_contact::QuantizationOutcome::Capacity,"W5 capacity refusal unchanged");
+    // W6: no valid lattice response still refuses explicitly. An invented
+    // perpendicular velocity has no momentum-exact, non-energy-adding form.
+    const std::array<contact::Vec,1> invented{{{.1,.1}}};const std::array<double,1> none{{0}};
+    const auto injection=native_contact::quantize_chain_response({1,0,0,1},{0,0,0},{0,0},{0,0},{1,0},{1,0},zero,invented,false,none);
+    check(injection.outcome==native_contact::QuantizationOutcome::Energy,"W6 energy-adding target still refuses with Energy");
+    // Deterministic fuzz: moving/spinning bodies, n 1-64, every axis.
+    std::uint64_t state=20261217;
+    const auto next=[&]{state^=state<<13;state^=state>>7;state^=state<<17;return state;};
+    const auto unit=[&]{return static_cast<double>(next()>>11)*(2.0/9007199254740992.0)-1.0;};
+    long cases=0,incumbent=0,rescued=0,changed=0,violations=0,refused=0;
+    for(int k=0;k<100000;++k) {
+        SplitCase c;const int pick=static_cast<int>(next()%4);
+        c.axis=pick==0?contact::Vec{1,0}:pick==1?contact::Vec{-1,0}:pick==2?contact::Vec{0,1}:contact::Vec{0,-1};
+        const double angle=std::atan2(c.axis.y,c.axis.x)+1.2*unit();c.normal={std::cos(angle),std::sin(angle)};
+        c.mass={4+396*std::abs(unit()),0,0,0};c.mass.inertia=c.mass.mass*(4+60*std::abs(unit()));
+        c.com={100+10*unit(),100+10*unit()};c.center={100+8*unit(),100+8*unit()};
+        c.body={6*unit(),6*unit(),.6*unit()};
+        const int n=1+static_cast<int>(next()%(k%10==0?64:24));
+        const int dx=static_cast<int>(48*unit()),dy=static_cast<int>(1200*unit());
+        for(int i=0;i<n;++i)c.v.push_back({(dx+static_cast<int>(6*unit()))*(60.0/256.0),(dy+static_cast<int>(90*unit()))/64.0});
+        const auto r=split_run(c);if(!r.response.valid)continue;++cases;
+        const bool before_ok=r.incumbent.outcome==native_contact::QuantizationOutcome::Accepted;
+        incumbent+=before_ok;
+        if(before_ok){changed+=!same_quantization(r.incumbent,r.fallback,c.v.size());continue;}
+        if(r.fallback.outcome==native_contact::QuantizationOutcome::Accepted){
+            ++rescued;const int why=split_violation(c,r);
+            if(why){++violations;if(violations<=3)std::printf("{\"split_violation\":%d,\"n\":%zu,\"lambda0\":%.6g}\n",why,c.v.size(),r.response.impulses[0]);}
+        }
+        else ++refused;
+    }
+    check(changed==0,"fuzz: every incumbent acceptance is byte-identical with the fallback available");
+    check(violations==0,"fuzz: every fallback acceptance is momentum exact, separating and energy admissible");
+    check(rescued>0,"fuzz: fallback rescues incumbent refusals");
+    std::printf("{\"split_rounding_fuzz\":{\"cases\":%ld,\"incumbent_accepted\":%ld,\"fallback_rescued\":%ld,"
+        "\"still_refused\":%ld,\"changed_acceptances\":%ld,\"violations\":%ld}}\n",cases,incumbent,rescued,refused,changed,violations);
+}
 }
 int main() {
     // Tower compact slot 1. Four segments at tick 1182, two at tick 922.
@@ -379,6 +518,7 @@ int main() {
               "tick 89 split retains energy certificate and zero net impulse");
     }
 
+    split_rounding_fallback_contract();
     std::printf("ObjectShard native contact: %d checks, %d failures; case0291 entry %.17g lower %.17g probes %u normal %.17g,%.17g\n",
         checks,failures,historical.fraction,historical.fraction_lower,historical.probes,historical.normal.x,historical.normal.y);
     return failures?1:0;

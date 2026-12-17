@@ -38,6 +38,8 @@ Its optional [Sleeping weight](operations/objectshard-sleep-load-001.md) (Draft,
 2026-12-17) keeps sleeping rubble's weight and moment on the body holding it.
 [Rocking lever holds](operations/objectshard-lever-holds-001.md) (Draft, 2026-12-17)
 attributes and resolves the awake-rubble hold on tipping levers.
+[Split rounding](operations/objectshard-split-rounding-001.md) (Draft, 2026-12-17) gives rubble chains a
+momentum-exact lattice response when every incumbent rounding refuses.
 
 [Late Tower recuts](operations/m5-tower-continuation-006.md#rotating-grazing-contacts) cover the strict rotating sweep and residual holds.
 

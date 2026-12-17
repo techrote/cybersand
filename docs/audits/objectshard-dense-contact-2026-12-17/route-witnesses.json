@@ -1,0 +1,482 @@
+{
+ "levers_2seg_scratch_witness_build": {
+  "tick": 203,
+  "stopped": true,
+  "reason": "native_commit_native_material_motion_refused",
+  "runtime_sha256": "b30b29bdb251a5fb855d02de9474d885cd609b2633ba623376928d8f6d39db97",
+  "predicate": "contact_quantization_adds_energy",
+  "stage": "protected_motion_claim",
+  "source": [
+   251,
+   153
+  ],
+  "before": {
+   "angular_velocity": -0.25026366114616394,
+   "body_generation": 1,
+   "generation": 1,
+   "geometry_revision": 3,
+   "id": 2,
+   "pose_serial": 424,
+   "rotation": -0.2017454355955124,
+   "session": 2,
+   "sleeping": false,
+   "vx": -1.9104180335998535,
+   "vy": 0.04423420503735542,
+   "x": 241.72259521484375,
+   "y": 147.6457061767578
+  },
+  "chain": {
+   "corner_motion": 0.027390030187863165,
+   "directions": [
+    {
+     "dx": -1,
+     "dy": 0,
+     "margin": 0.9635906258392541,
+     "members": 8,
+     "reason": 13,
+     "stop": 8
+    },
+    {
+     "dx": 0,
+     "dy": 1,
+     "margin": 0.0,
+     "members": 0,
+     "reason": 0,
+     "stop": 0
+    },
+    {
+     "dx": 0,
+     "dy": -1,
+     "margin": 0.0,
+     "members": 0,
+     "reason": 0,
+     "stop": 0
+    },
+    {
+     "dx": 1,
+     "dy": 0,
+     "margin": 0.0,
+     "members": 0,
+     "reason": 0,
+     "stop": 0
+    }
+   ],
+   "fraction": 0.3502463688475244,
+   "maximum_translation": 2,
+   "normal": [
+    -0.9795691253830171,
+    0.2011077536952537
+   ],
+   "outward_support": 4.095850142089905,
+   "owner_compact_slot": -1,
+   "owner_id": 2,
+   "penetration_gap": 0.0,
+   "reorders": 0,
+   "sweep_fraction": 0.0,
+   "sweep_gap": 0.0,
+   "sweep_probes": 0
+  },
+  "contact_hold": "",
+  "last_refusal": null,
+  "orthogonal_owner_ties": "12",
+  "owner_tie_arrests": "0",
+  "options": {
+   "route": "levers",
+   "segments": 2.0
+  }
+ },
+ "levers_2seg_535530b5_source": {
+  "tick": 203,
+  "stopped": true,
+  "reason": "native_commit_native_material_motion_refused",
+  "runtime_sha256": "75e7667592814f565954c3d9e7cd39598e6819c646024782c0382f69a0e4f31c",
+  "predicate": "contact_quantization_adds_energy",
+  "stage": "protected_motion_claim",
+  "source": [
+   251,
+   153
+  ],
+  "before": {
+   "angular_velocity": -0.25026366114616394,
+   "body_generation": 1,
+   "generation": 1,
+   "geometry_revision": 3,
+   "id": 2,
+   "pose_serial": 424,
+   "rotation": -0.2017454355955124,
+   "session": 2,
+   "sleeping": false,
+   "vx": -1.9104180335998535,
+   "vy": 0.04423420503735542,
+   "x": 241.72259521484375,
+   "y": 147.6457061767578
+  },
+  "chain": {
+   "corner_motion": 0.027390030187863165,
+   "directions": [
+    {
+     "dx": -1,
+     "dy": 0,
+     "margin": 0.9635906258392541,
+     "members": 8,
+     "reason": 13,
+     "stop": 8
+    },
+    {
+     "dx": 0,
+     "dy": 1,
+     "margin": 0.0,
+     "members": 0,
+     "reason": 0,
+     "stop": 0
+    },
+    {
+     "dx": 0,
+     "dy": -1,
+     "margin": 0.0,
+     "members": 0,
+     "reason": 0,
+     "stop": 0
+    },
+    {
+     "dx": 1,
+     "dy": 0,
+     "margin": 0.0,
+     "members": 0,
+     "reason": 0,
+     "stop": 0
+    }
+   ],
+   "fraction": 0.3502463688475244,
+   "maximum_translation": 2,
+   "normal": [
+    -0.9795691253830171,
+    0.2011077536952537
+   ],
+   "outward_support": 4.095850142089905,
+   "owner_compact_slot": -1,
+   "owner_id": 2,
+   "penetration_gap": 0.0,
+   "reorders": 0,
+   "sweep_fraction": 0.0,
+   "sweep_gap": 0.0,
+   "sweep_probes": 0
+  },
+  "contact_hold": "",
+  "last_refusal": null,
+  "orthogonal_owner_ties": "12",
+  "owner_tie_arrests": "0",
+  "options": {
+   "route": "levers",
+   "segments": 2.0
+  }
+ },
+ "tower_late693_535530b5_source": {
+  "tick": 1801,
+  "stopped": false,
+  "reason": "",
+  "runtime_sha256": "75e7667592814f565954c3d9e7cd39598e6819c646024782c0382f69a0e4f31c",
+  "predicate": null,
+  "stage": null,
+  "source": [
+   null,
+   null
+  ],
+  "before": null,
+  "chain": null,
+  "contact_hold": "",
+  "last_refusal": null,
+  "orthogonal_owner_ties": "1",
+  "owner_tie_arrests": "0",
+  "options": {
+   "late": 693.0,
+   "route": "tower"
+  }
+ },
+ "tower_late694_535530b5_source": {
+  "tick": 1801,
+  "stopped": false,
+  "reason": "",
+  "runtime_sha256": "75e7667592814f565954c3d9e7cd39598e6819c646024782c0382f69a0e4f31c",
+  "predicate": null,
+  "stage": null,
+  "source": [
+   null,
+   null
+  ],
+  "before": null,
+  "chain": null,
+  "contact_hold": "",
+  "last_refusal": null,
+  "orthogonal_owner_ties": "0",
+  "owner_tie_arrests": "0",
+  "options": {
+   "late": 694.0,
+   "route": "tower"
+  }
+ },
+ "tower_late701_535530b5_source": {
+  "tick": 1801,
+  "stopped": false,
+  "reason": "",
+  "runtime_sha256": "75e7667592814f565954c3d9e7cd39598e6819c646024782c0382f69a0e4f31c",
+  "predicate": null,
+  "stage": null,
+  "source": [
+   null,
+   null
+  ],
+  "before": null,
+  "chain": null,
+  "contact_hold": "",
+  "last_refusal": null,
+  "orthogonal_owner_ties": "2",
+  "owner_tie_arrests": "0",
+  "options": {
+   "late": 701.0,
+   "route": "tower"
+  }
+ },
+ "tower_late693_6f60f4f4_instrumentation": {
+  "tick": 928,
+  "stopped": true,
+  "reason": "native_semantic_completion",
+  "runtime_sha256": "8717187edcb9c0e4dba4c55201fdf2c4bc3c1f65e944b9b8ff21027cb4714ae6",
+  "predicate": null,
+  "stage": null,
+  "source": [
+   null,
+   null
+  ],
+  "before": null,
+  "chain": null,
+  "contact_hold": "native_contact_incompatible_tie",
+  "last_refusal": {
+   "blocker": [
+    182.0,
+    180.0
+   ],
+   "destination": [
+    183.0,
+    180.0
+   ],
+   "entry_fraction": 0.0,
+   "incompatible_tie": true,
+   "mask_id": 4082,
+   "native_tick": "928",
+   "normal": [
+    1.0,
+    0.0
+   ],
+   "origin_q": [
+    46966.0,
+    46304.0
+   ],
+   "point": [
+    183.0,
+    180.5
+   ],
+   "reason": "native_contact_incompatible_tie",
+   "serial": "37",
+   "single_owner_raster": false,
+   "source": [
+    183.0,
+    180.0
+   ],
+   "sweep_from_q": [
+    46976.0,
+    46208.0
+   ],
+   "sweep_to_q": [
+    46720.0,
+    46464.0
+   ],
+   "swept_blockers": [
+    {
+     "axis_tie": false,
+     "cell": [
+      182.0,
+      180.0
+     ],
+     "entry": 0.0,
+     "live_claim": false,
+     "mask_id": 4082,
+     "material": 0,
+     "normal": [
+      1.0,
+      0.0
+     ],
+     "tied_with_request": true
+    },
+    {
+     "axis_tie": true,
+     "cell": [
+      182.0,
+      181.0
+     ],
+     "entry": 0.0,
+     "live_claim": false,
+     "mask_id": 4082,
+     "material": 0,
+     "normal": [
+      1.0,
+      0.0
+     ],
+     "tied_with_request": true
+    },
+    {
+     "axis_tie": false,
+     "cell": [
+      183.0,
+      181.0
+     ],
+     "entry": 0.0,
+     "live_claim": true,
+     "mask_id": 0,
+     "material": 43,
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "tied_with_request": true
+    }
+   ],
+   "target_q": [
+    46833.0,
+    46347.0
+   ],
+   "velocity_q": [
+    -5.0,
+    45.0,
+    -4.0
+   ]
+  },
+  "orthogonal_owner_ties": null,
+  "owner_tie_arrests": "0",
+  "options": {
+   "late": 693.0,
+   "route": "tower"
+  }
+ },
+ "tower_late701_6f60f4f4_instrumentation": {
+  "tick": 1423,
+  "stopped": true,
+  "reason": "native_semantic_completion",
+  "runtime_sha256": "8717187edcb9c0e4dba4c55201fdf2c4bc3c1f65e944b9b8ff21027cb4714ae6",
+  "predicate": null,
+  "stage": null,
+  "source": [
+   null,
+   null
+  ],
+  "before": null,
+  "chain": null,
+  "contact_hold": "native_contact_incompatible_tie",
+  "last_refusal": {
+   "blocker": [
+    182.0,
+    180.0
+   ],
+   "destination": [
+    183.0,
+    180.0
+   ],
+   "entry_fraction": 0.0,
+   "incompatible_tie": true,
+   "mask_id": 4082,
+   "native_tick": "1423",
+   "normal": [
+    1.0,
+    0.0
+   ],
+   "origin_q": [
+    46968.0,
+    46271.0
+   ],
+   "point": [
+    183.0,
+    180.5
+   ],
+   "reason": "native_contact_incompatible_tie",
+   "serial": "37",
+   "single_owner_raster": false,
+   "source": [
+    183.0,
+    180.0
+   ],
+   "sweep_from_q": [
+    46976.0,
+    46208.0
+   ],
+   "sweep_to_q": [
+    46720.0,
+    46464.0
+   ],
+   "swept_blockers": [
+    {
+     "axis_tie": false,
+     "cell": [
+      182.0,
+      180.0
+     ],
+     "entry": 0.0,
+     "live_claim": false,
+     "mask_id": 4082,
+     "material": 0,
+     "normal": [
+      1.0,
+      0.0
+     ],
+     "tied_with_request": true
+    },
+    {
+     "axis_tie": true,
+     "cell": [
+      182.0,
+      181.0
+     ],
+     "entry": 0.0,
+     "live_claim": false,
+     "mask_id": 4082,
+     "material": 0,
+     "normal": [
+      1.0,
+      0.0
+     ],
+     "tied_with_request": true
+    },
+    {
+     "axis_tie": false,
+     "cell": [
+      183.0,
+      181.0
+     ],
+     "entry": 0.0,
+     "live_claim": true,
+     "mask_id": 0,
+     "material": 43,
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "tied_with_request": true
+    }
+   ],
+   "target_q": [
+    46832.0,
+    46337.0
+   ],
+   "velocity_q": [
+    -8.0,
+    69.0,
+    0.0
+   ]
+  },
+  "orthogonal_owner_ties": null,
+  "owner_tie_arrests": "0",
+  "options": {
+   "late": 701.0,
+   "route": "tower"
+  }
+ }
+}

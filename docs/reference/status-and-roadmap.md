@@ -99,6 +99,9 @@ resolves it through the owner narrowphase; a 2-segment `contact_quantization_add
 A [trusted adjacent walk](../operations/m5-tower-continuation-006.md#adjacent-dependency-walk) reduces repeat work in the native scheduler with both shortcuts enabled. Local timing is workload dependent.
 
 The [two-owner raster check](../operations/objectshard-lever-holds-001.md#two-masked-owners-at-one-raster-entry) recovers six late recuts locally. Actual simultaneous impacts still refuse.
+Draft [OBJECTSHARD-SPLIT-ROUNDING-001](../operations/objectshard-split-rounding-001.md) (2026-12-17) adds a
+default-on momentum-exact split fallback for rubble-chain lattice rounding; the two-segment Loaded Levers
+route moves past tick 203 and next refuses at 296 in the single-carrier owner exchange.
 
 [The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
 - **4/8/16 segments:** a packed debris jam.
