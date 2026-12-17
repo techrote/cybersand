@@ -222,6 +222,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(asleep_now);M5_COUNT(sleeps);M5_COUNT(wakes);
         stats["sleep_drop_x"]=static_cast<std::int64_t>(t.sleep_drop_x);
         stats["sleep_drop_y15"]=static_cast<std::int64_t>(t.sleep_drop_y15);
+        M5_COUNT(settle_predicted);M5_COUNT(settle_chain_reused);
         M5_COUNT(admitted);M5_COUNT(deposited);M5_COUNT(revoked);M5_COUNT(contacts);M5_COUNT(contact_events);
         M5_COUNT(queries);M5_COUNT(relocations);M5_COUNT(intervals);M5_COUNT(updates);
         M5_COUNT(peer_contacts);M5_COUNT(motion_ns);M5_COUNT(native_ns);M5_COUNT(publication_ns);

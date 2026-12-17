@@ -84,6 +84,7 @@ motion-custody limit and is unchanged. GDScript only; no native or runtime chang
 
 ## Fragmentation Tower M5-TOWER-CONTINUATION-006 — 2026-12-15, Draft/HOLD (corrected after review)
 
+Native debris uses [exact settlement shortcuts](../operations/m5-tower-continuation-006.md#exact-settlement-shortcuts-default-on) by default.
 The Workshop also offers experimental [Debris sleep](../operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default).
 It starts off. Sleeping native rubble retains custody but stops transmitting weight.
 Dynamic support fidelity and cross-platform performance remain open.

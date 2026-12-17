@@ -183,6 +183,42 @@ void owner_contact_moving_support(){
     check(lane.active()==1&&floor_cell(lane.completed(true).motion[0].q).y>9&&lane.stats().revoked==0,
         "moving support withdrawal continues same claim");
 }
+void owner_contact_settlement_control(){
+    for(bool sleep:{false,true}){
+        std::vector<std::uint64_t> reference;
+        for(int arm=0;arm<4;++arm){
+            World world;setup(world);
+            for(int y=6;y<10;++y)world.set(8,y,Material::Wood);
+            os::Coordinator coordinator(world,configuration());
+            Lane lane(world,1007,64,64,4,Contact::finite,PeerSupport::provisional,
+                RestSupport::completed_hard_below,GravityLaw::original_60_ballistic);
+            if(arm!=3)check(lane.set_settlement_shortcuts(arm&1,arm&2),"select settlement control");
+            check(!lane.debris_sleep()&&lane.set_debris_sleep(sleep),"select sleep independently");
+            for(int y=6;y<10;++y)check(lane.admit({8,y},{0,256})==Admission::accepted,"column admission");
+            check(world.set_transient_obstacle(8,10,100),"column support");
+            OwnerContactControl c{&world};c.disposition=OwnerContactDisposition::resolve;c.zero_velocity=true;
+            check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"column resolver");
+            std::vector<std::uint64_t> trace;
+            for(int step=0;step<40;++step){
+                if(step==30)world.set(8,14,Material::Wall);
+                interval(world,lane);
+                trace.push_back(world.physical_state_hash());
+                trace.push_back(c.proposals);trace.push_back(c.commits);
+                trace.push_back(lane.stats().asleep_now);
+                const auto frame=lane.completed(true);
+                for(const auto& piece:frame.motion){
+                    trace.push_back(piece.id);trace.push_back(piece.q.x);trace.push_back(piece.q.y);
+                    trace.push_back(piece.v.x);trace.push_back(piece.v.y);
+                    trace.push_back(piece.residual.velocity);trace.push_back(piece.residual.position);
+                }
+            }
+            check(bool(lane.stats().settle_predicted)==bool(arm&1),"prediction activation");
+            check(bool(lane.stats().settle_chain_reused)==bool(arm&2),"chain activation");
+            if(!arm)reference=trace;
+            else check(trace==reference,"exact column motion, custody, sleep and owner counts");
+        }
+    }
+}
 void owner_contact_sleep_control(){
     World world;setup(world);world.set(8,8,Material::Wood);os::Coordinator coordinator(world,configuration());
     Lane lane(world,1006,64,64,1,Contact::finite,PeerSupport::provisional,
@@ -207,6 +243,7 @@ void owner_contact_sleep_control(){
           "withdrawal wakes and releases without losing the claim");
 }
 void owner_contact_protocol_contract(){
+    owner_contact_settlement_control();
     owner_contact_sleep_control();
     for(int dx=-8;dx<=8;++dx)for(int dy=-8;dy<=8;++dy)
         for(int x=-2;x<=10;++x)for(int y=-2;y<=10;++y){

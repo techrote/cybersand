@@ -31,6 +31,7 @@ covers the integrated refinement candidate and its limits.
 0 cells. It cut the carrier's already-empty centre column. Split now cuts the body's
 occupied cells, reports whether it separated and refuses honestly when too small.
 
+Native debris uses [exact settlement shortcuts](operations/m5-tower-continuation-006.md#exact-settlement-shortcuts-default-on) by default.
 [Debris sleep](operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default)
 trades load fidelity for less processing on resting native rubble. It starts off.
 

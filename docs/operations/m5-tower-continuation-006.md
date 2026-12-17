@@ -19,6 +19,29 @@ and no Workbench Split file is touched.
 Evidence: [M5-TOWER-CONTINUATION-006 record](../audits/m5-tower-continuation-006/README.md).
 It retains both the pre-correction evidence and the correction.
 
+## Exact settlement shortcuts (default on)
+
+Native finite peer motion predicts an immediately adjacent, uncommitted
+grain directly below a grain moving down within its column. Only a successful
+dependency reorder skips the sweep. Other paths retain the full sweep.
+Peer chains can reuse validation after pruning within a watched preparation
+while the hard revision and mutation frontier match. Masks are checked for
+each member. A deferred attempt resumes with full checks. Neither shortcut
+puts material to sleep or changes the owner response contract.
+
+The native qualification control selects either shortcut before admission.
+The Workshop uses both. Diagnostics expose cumulative `settle_predicted`
+and `settle_chain_reused` in `debris_stats`. Sleep remains independently
+selectable and initially disabled.
+
+On 16 December 2026 the WSL2 Linux x86-64 GCC 13.3 -O2 native
+`world_renaissance_probe.cpp` at 7291f2bd69 plus this integration delta
+passed 2,473,898 checks. The four-grain column compares per-step motion,
+World hash, sleep and owner counts across four arms with sleep off and on,
+including a terrain edit. Earlier Godot 4.7 / Rapier 0.35.2 headless testing
+on a2df60d7 plus the isolated exact patch retained Tower holds at ticks 928
+and 1423 for late cuts 693 and 701. These shortcuts do not resolve them.
+
 ## Debris sleep (experimental, off by default)
 
 In Destruction Workshop, toggle **Debris sleep** beside Jam response. The
