@@ -94,6 +94,10 @@ var _last_compact_cut_receipt: Dictionary = {}
 var _world_clip: Control
 var _world_content: Node2D
 var _world_view_rect := Rect2()
+# The fixed 60 Hz solver clock is independent of this presentation limit.
+const MOTION_RATES: Array[int] = [10,20,30,60]
+var _motion_rate := 30
+var _motion_picker: OptionButton
 var _view_zoom: int = 1
 var _view_focus_world := Vector2(256,128)
 var _view_picker: OptionButton
@@ -747,9 +751,21 @@ func _process(delta: float) -> void:
 			if not _step():
 				break
 	_presentation_clock += delta
-	if _presentation_clock >= 0.1:
-		_presentation_clock = 0.0
-		_present()
+	if _paused or _motion_rate == 10:
+		# Paused edits and owner operations may change the same tick.
+		if _presentation_clock >= 0.1:
+			_presentation_clock = 0.0
+			_present()
+	elif _presentation_clock >= 1.0 / _motion_rate:
+		# Carry fractional frame time without replaying missed frames.
+		if _world.get_tick_index() != int(_frame.get("tick",-1)):
+			_presentation_clock = fmod(_presentation_clock,1.0 / _motion_rate)
+			_present()
+
+
+func _set_motion_rate(index: int) -> void:
+	_motion_rate = MOTION_RATES[index]
+	_presentation_clock = 0.0
 
 
 func _run_lab_smoke() -> void:
@@ -1018,6 +1034,8 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	_view_picker.item_selected.connect(func(index: int) -> void: _set_renaissance_view([1,2,4][index]))
 	gallery_row.add_child(_view_picker)
 	_button(gallery_row,"Focus selection",_focus_renaissance_selection)
+	_motion_picker = _selector(gallery_row,"View Hz",MOTION_RATES,MOTION_RATES.find(_motion_rate),_set_motion_rate)
+	_motion_picker.tooltip_text = "Target for visible updates during play. Higher rates cost more CPU. Use 10 for the original cadence. Simulation time is unchanged."
 	_scene_help = Label.new()
 	_scene_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_scene_help.add_theme_color_override("font_color",Color("#a8c6ce"))
@@ -1325,7 +1343,7 @@ func _export_renaissance_diagnostics() -> void:
 		"cell_inspection":_cell_inspection,"compact_cut_target":_compact_cut_target,"compact_cut_receipt":_last_compact_cut_receipt,
 		"compact_cut_pipeline":{"pumping":_compact_cut_pumping,"operations":_compact_cut_pipeline,
 			"scope":"At most one bounded owner call per process frame; monotonic main-thread wall time includes scheduling and publication separately"},
-		"presentation_view":{"zoom":_view_zoom,"focus_world":[_view_focus_world.x,_view_focus_world.y],
+		"presentation_view":{"motion_target_hz":_motion_rate,"zoom":_view_zoom,"focus_world":[_view_focus_world.x,_view_focus_world.y],
 			"clip":[_world_view_rect.position.x,_world_view_rect.position.y,_world_view_rect.size.x,_world_view_rect.size.y]},
 		"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
 	report["representation_policy"] = _representation_policy.status()
