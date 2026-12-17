@@ -34,6 +34,35 @@ The Workshop uses both. Diagnostics expose cumulative `settle_predicted`
 and `settle_chain_reused` in `debris_stats`. Sleep remains independently
 selectable and initially disabled.
 
+Prediction also reuses an unchanged waiting edge during preparation.
+The uncommitted graph starts empty. Every edge change still checks for
+a path back to the waiting piece. Committing a piece removes it from
+that graph. Repeating an existing edge therefore needs no cycle walk.
+The scheduler still checks the peer, swaps positions and commits in the
+original order. This saves repeated scans even though dependency visits
+remain high. `settle_edge_reused` counts those avoided checks. Disabling
+prediction in the native differential control restores the full walk.
+
+### Dependency validation evidence, 17 December 2026
+
+Base 08645f629162f1afb1097e2129d95464939d403c with this lane and owner
+qualification delta. WSL2 Linux x86-64, GCC 13, C++20 -O3 -DNDEBUG,
+no local timeout. Run world_renaissance_probe.cpp with the ObjectShard
+objects. All 2,473,906 checks passed including activation controls.
+The external fixed_shelf_smoke.cpp at ffdcc42f72 (side 64, one repetition)
+matched eight traces between builds across both shortcuts and one/four
+requested workers. Traces include motion, World hashes and selected
+ordered owner fields, 5,632 commits per run. The timed one-worker awake
+arm with both shortcuts went from 10.33 to 6.73 ms median.
+
+An earlier scratch variant with unconditional unchanged-edge reuse
+and no diagnostic increment measured 121.95/124.39 ms control versus
+46.51/45.16 ms candidate on side 128, one worker, four segments, sleep
+off, both shortcuts on, 24 warmup and 32 measured intervals in ABBA
+order. These scripted native shelf timings do not measure gameplay FPS.
+
+### Earlier qualification
+
 On 16 December 2026 the WSL2 Linux x86-64 GCC 13.3 -O2 native
 `world_renaissance_probe.cpp` at 7291f2bd69 plus this integration delta
 passed 2,473,898 checks. The four-grain column compares per-step motion,

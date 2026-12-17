@@ -90,7 +90,7 @@ struct Stats {
     // Optional settlement sleep ledger: velocity removed on sleep entry (q256 x; 15*vy+residual units).
     std::uint64_t sleeps{},wakes{},asleep_now{};
     std::int64_t sleep_drop_x{},sleep_drop_y15{};
-    std::uint64_t settle_predicted{},settle_chain_reused{};
+    std::uint64_t settle_predicted{},settle_chain_reused{},settle_edge_reused{};
 };
 struct MotionClaim {
     std::uint64_t serial{};
@@ -621,13 +621,20 @@ class Lane {
     }
     bool schedule_peer_first(std::size_t index,std::size_t peer) {
         if(prepared_pieces_[peer].committed)return false;
-        auto cursor=peer;
-        for(std::size_t visited=0;visited<prepared_pieces_.size();++visited){
-            if(cursor==index)return false;
-            if(cursor>=prepared_pieces_.size()||prepared_pieces_[cursor].committed)break;
-            cursor=prepared_pieces_[cursor].waiting_on;
-        }
-        prepared_pieces_[index].waiting_on=peer;
+        // waiting_on starts empty. Every new edge rejects a path back to
+        // index, so the uncommitted graph stays acyclic. Reusing the same
+        // edge cannot create a cycle, even if a downstream edge changed.
+        // The scheduler still performs each swap in its original order.
+        auto& dependency=prepared_pieces_[index].waiting_on;
+        if(!settle_predict_enabled_||dependency!=peer){
+            auto cursor=peer;
+            for(std::size_t visited=0;visited<prepared_pieces_.size();++visited){
+                if(cursor==index)return false;
+                if(cursor>=prepared_pieces_.size()||prepared_pieces_[cursor].committed)break;
+                cursor=prepared_pieces_[cursor].waiting_on;
+            }
+            dependency=peer;
+        }else ++stats_.settle_edge_reused;
         const auto position=prepared_pieces_[peer].order;
         if(position<=preparing_index_)return false;
         std::swap(preparation_order_[preparing_index_],preparation_order_[position]);
