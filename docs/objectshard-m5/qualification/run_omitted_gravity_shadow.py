@@ -26,9 +26,9 @@ def main():
     if hashlib.sha256(original).hexdigest() != HEADER_SHA256:
         raise ValueError("unreviewed World lane header")
     src = once(original.decode("utf-8"), "class Lane {", 
-               "void shadow_gravity_skipped(std::uint64_t piece) noexcept;\nclass Lane {")
+               "void shadow_gravity_skipped(const Piece& piece) noexcept;\nclass Lane {")
     src = once(src, "if(live_[i].asleep){step.accelerated=0;",
-               "if(live_[i].asleep){shadow_gravity_skipped(live_[i].id);step.accelerated=0;")
+               "if(live_[i].asleep){shadow_gravity_skipped(live_[i]);step.accelerated=0;")
     units = ("world", "material_rules", "scheduler_geometry", "settled_world_discovery",
              "object_shard", "object_shard_coordinator")
     with tempfile.TemporaryDirectory(prefix="objectshard-shadow-") as p:
