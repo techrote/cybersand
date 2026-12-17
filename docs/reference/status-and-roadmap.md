@@ -96,7 +96,12 @@ Draft [OBJECTSHARD-LEVER-HOLDS-001](../operations/objectshard-lever-holds-001.md
 attributes the awake-rubble hold on tipping levers to a touching orthogonal peer/owner tie and
 resolves it through the owner narrowphase; a 2-segment `contact_quantization_adds_energy` hold remains.
 
+A [trusted adjacent walk](../operations/m5-tower-continuation-006.md#adjacent-dependency-walk) reduces repeat work in the native scheduler with both shortcuts enabled. Local timing is workload dependent.
+
 The [two-owner raster check](../operations/objectshard-lever-holds-001.md#two-masked-owners-at-one-raster-entry) recovers six late recuts locally. Actual simultaneous impacts still refuse.
+Draft [OBJECTSHARD-SPLIT-ROUNDING-001](../operations/objectshard-split-rounding-001.md) (2026-12-17) adds a
+default-on momentum-exact split fallback for rubble-chain lattice rounding; the two-segment Loaded Levers
+route moves past tick 203 and next refuses at 296 in the single-carrier owner exchange.
 
 [The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
 - **4/8/16 segments:** a packed debris jam.
@@ -2918,3 +2923,7 @@ The [edge-conversion and desktop pacing follow-up](../audits/2026-11-04-workbenc
 The [PR #394 cleanup](../audits/2026-11-04-workbench394-cleanup.md) retains tuning across missing-model pilot replacement and repairs the fleet registry shutdown lifetime. Its [three-consumer MAT source transition](../audits/2026-11-04-workbench394-material-source-transition.md) reuses the approved #396 mechanism and preserves the frozen lock. Technical admission, owner adoption and merge are separately recorded; #394 remains Draft and unmerged.
 
 The owner accepted the playable workbench and authorized [current-main reconciliation and Ready qualification](../audits/2026-11-04-workbench394-ready-validation.md). Accepted main now includes #396 and #382 at `ee92dc45`; the combined native source requires rebuilt desktop runtimes and its own complete gates. The earlier Draft checkpoints remain historical; merge remains held.
+
+## M5 Tower impulse continuation
+
+The experimental Tower single-carrier velocity fallback and small-pile sweep extension have a bounded Linux impulse replay. See [Tower continuation](../operations/m5-tower-continuation-006.md) for remaining holds and capacity limits.

@@ -4,7 +4,7 @@ status: Experimental
 document-kind: guide
 scope: Issue983 practical ObjectShard correction; owner physical evaluation remains outstanding
 canonical-for: [owner-playthrough-m5]
-last-reviewed: 2026-12-16
+last-reviewed: 2026-12-17
 related-documents: [cumulative-mechanical-owner-evaluation.md]
 ---
 
@@ -95,6 +95,34 @@ therefore remained incomplete. Its exact patch, first interval and geometry
 calculation are retained in `m5-tower-placement-rejected-local` evidence; none
 of that prototype is in the product. A coupled coherent/native/coherent response
 would need its own physical qualification.
+
+### Inspecting a held frame
+
+When a mechanical interval fails, the Workshop disables playback and
+single stepping. **Held** identifies the last published tick. Export
+diagnostics before resetting. Zoom, focus and the export path can resize
+the view. Terrain, material overlays and body sprites use the same layout
+and retain the last published snapshot. Reset selected scenario starts
+a fresh session. A current native contact refusal can explain a generic
+completion failure, including an impulse that would add energy after
+rounding. This display change cannot resume a failed interval.
+
+Windows 11, 17 December 2026. Evaluator 17152663401 from 50128318130,
+application 535530b529e6b2c82154cf80df6bb834d7f84c84 plus the local
+Workshop script delta. Godot 4.7 stable, Rapier2D 0.35.2, TITAN RTX,
+ANGLE D3D11, 1440 × 900 window. The original view separated terrain
+from body sprites after exporting a held interval. With the fix, the
+short Tower route held at tick 85 and remained aligned through export
+and 2× focus. The headless regression also checks 4×, whole World,
+failure retention and reset. Run
+`godot --headless --path godot --script res://tests/test_object_shard_held_frame.gd`
+in an isolated profile because the test writes diagnostics. Add
+`-- --pulse` to replay the longer failure with one worker, four segments,
+Jam and sleep off. Remove shelves at ticks 319 and 713, recut body 6 at
+713 and push it right at speed 60 at tick 2144. The original interactive
+run and local replay both held at 2148 with `native_contact_quantized_energy`.
+The replay now reports the reason and also accepts 2,200 as the final
+tick if the route completes. No runtime publication claim.
 
 **Opt-in Jam response (M5-TOWER-CONTINUATION-006, Draft/HOLD).** The tick83–85 holds
 at every segment count (1/2/4/8/16) are traced in
@@ -207,3 +235,7 @@ Earlier controls refused all four loaded edits under ordinary two-cell
 clearance. Testing against the combined compact raster still refused direct
 support until external occupancy and compact cell centres were checked separately.
 Windows, graphical assessment and hosted qualification remain outstanding.
+
+## M5 Tower impulse continuation
+
+On a held interval, inspect the last valid frame and the named refusal. Zoom and refocus reuse that frame. The stopped controls cannot advance the held World. Restart the scenario for another attempt.

@@ -83,7 +83,7 @@ struct Stats {
     std::uint64_t prepared_support_contacts{};
     std::uint64_t owner_contacts{},owner_contact_holds{},owner_mask_misses{},owner_commit_holds{};
     std::uint64_t peer_dependency_visits{},peer_impulse_events{},peer_impulse_cells{},peer_contact_holds{},peer_sweep_holds{};
-    std::uint64_t peer_sweep_impulses{},peer_path_misses{},peer_projection_passes{};
+    std::uint64_t peer_sweep_impulses{},peer_path_misses{},peer_projection_passes{},peer_extra_passes{};
     // Opt-in jam response (M5-TOWER-CONTINUATION-006): grains stopped at a
     // simultaneous multi-owner seam instead of holding the native tick.
     std::uint64_t owner_tie_arrests{},owner_absorbed_contacts{};
@@ -94,7 +94,7 @@ struct Stats {
     // Optional settlement sleep ledger: velocity removed on sleep entry (q256 x; 15*vy+residual units).
     std::uint64_t sleeps{},wakes{},asleep_now{};
     std::int64_t sleep_drop_x{},sleep_drop_y15{};
-    std::uint64_t settle_predicted{},settle_chain_reused{},settle_edge_reused{};
+    std::uint64_t settle_predicted{},settle_chain_reused{},settle_edge_reused{},settle_adjacent_visits{};
 };
 struct MotionClaim {
     std::uint64_t serial{};
@@ -141,7 +141,7 @@ class Lane {
         int previous_y{},accelerated{},contact_x{},contact_y{};
         unsigned contacts{},peer_contacts{};
         std::size_t order{},waiting_on{std::numeric_limits<std::size_t>::max()};
-        bool committed{};
+        bool committed{},adjacent_prediction{};
     };
     struct SweptPeerEvent {
         std::size_t first{SIZE_MAX},second{SIZE_MAX};
@@ -619,7 +619,12 @@ class Lane {
             const auto af=key(floor_cell(live_[a.first].q)),bf=key(floor_cell(live_[b.first].q));
             return af!=bf?af<bf:key(floor_cell(live_[a.second].q))<key(floor_cell(live_[b.second].q));
         };
-        for(unsigned pass=0;pass<=16;++pass){
+        // A 49-grain Tower release needs 21 passes after a lateral push.
+        // Bound extra work to small populations, then perform the same
+        // read-only conflict check. Larger piles retain the 16-pass cap.
+        const unsigned limit=live_.size()<=64 ? 32U : 16U;
+        for(unsigned pass=0;pass<=limit;++pass){
+        if(pass>16)++stats_.peer_extra_passes;
         bool changed=false,unresolved=false;++stats_.peer_projection_passes;
         int min_x=std::numeric_limits<int>::max(),max_x=std::numeric_limits<int>::min();
         int min_y=min_x,max_y=max_x;
@@ -651,7 +656,7 @@ class Lane {
                 const auto first=canonical?i:j,second=canonical?j:i;
                 Pos from{},to{};const auto contact=contact_for(first,second,from,to);
                 if(!contact.intersects)continue;
-                if(pass==16){unresolved=true;continue;}
+                if(pass==limit){unresolved=true;continue;}
                 const SweptPeerEvent event{first,second,contact.entry};
                 if(earlier(event,peer_events_[i]))peer_events_[i]=event;
                 if(earlier(event,peer_events_[j]))peer_events_[j]=event;
@@ -693,6 +698,7 @@ class Lane {
                 if(cursor>=prepared_pieces_.size()||prepared_pieces_[cursor].committed)break;
                 cursor=prepared_pieces_[cursor].waiting_on;
             }
+            prepared_pieces_[index].adjacent_prediction=false;
             dependency=peer;
         }else ++stats_.settle_edge_reused;
         const auto position=prepared_pieces_[peer].order;
@@ -1125,6 +1131,23 @@ public:
                 peer_sweep_ready_=true;
             }
             while(preparing_index_<live_.size()){
+                // No callback or World write occurs within this walk. A fresh
+                // prediction proved the next claim was one row below. Until
+                // either piece commits, both source cells and prepared targets
+                // are fixed. Frontier trust covers the material and witness,
+                // but transient masks must still be checked at every edge.
+                if(settle_predict_enabled_&&uses_peer_mechanics()&&settle_chain_trusted()){
+                    for(;;){
+                        const auto index=preparation_order_[preparing_index_];
+                        const auto& step=prepared_pieces_[index];
+                        if(!step.adjacent_prediction)break;
+                        const auto peer=step.waiting_on;
+                        if(peer>=prepared_pieces_.size()||prepared_pieces_[peer].committed||
+                           masked(floor_cell(live_[peer].q))||!schedule_peer_first(index,peer))break;
+                        ++stats_.settle_predicted;
+                        ++stats_.settle_adjacent_visits;
+                    }
+                }
                 // Stage this piece. Refusing a candidate keeps its original q,
                 // rational phase, material and authenticated claim unchanged.
                 const auto piece_index=uses_peer_mechanics()?preparation_order_[preparing_index_]:preparing_index_;
@@ -1155,7 +1178,10 @@ public:
                             if(f!=claims_.end()&&f->second.index!=piece_index&&f->second.index<prepared_pieces_.size()&&
                                 !prepared_pieces_[f->second.index].committed)predicted=f->second.index;
                         }
-                        if(predicted!=SIZE_MAX&&schedule_peer_first(piece_index,predicted)){++stats_.settle_predicted;continue;}
+                        if(predicted!=SIZE_MAX&&schedule_peer_first(piece_index,predicted)){
+                            prepared_pieces_[piece_index].adjacent_prediction=true;
+                            ++stats_.settle_predicted;continue;
+                        }
                     }
                 }
                 Pos dest=source;bool hit=false,active_peer=false,owner_resolved=false,peer_resolved=false;

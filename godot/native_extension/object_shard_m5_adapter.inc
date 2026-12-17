@@ -222,7 +222,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(asleep_now);M5_COUNT(sleeps);M5_COUNT(wakes);M5_COUNT(orthogonal_owner_ties);
         stats["sleep_drop_x"]=static_cast<std::int64_t>(t.sleep_drop_x);
         stats["sleep_drop_y15"]=static_cast<std::int64_t>(t.sleep_drop_y15);
-        M5_COUNT(settle_predicted);M5_COUNT(settle_chain_reused);M5_COUNT(settle_edge_reused);
+        M5_COUNT(settle_predicted);M5_COUNT(settle_chain_reused);M5_COUNT(settle_edge_reused);M5_COUNT(settle_adjacent_visits);
         M5_COUNT(admitted);M5_COUNT(deposited);M5_COUNT(revoked);M5_COUNT(contacts);M5_COUNT(contact_events);
         M5_COUNT(queries);M5_COUNT(relocations);M5_COUNT(intervals);M5_COUNT(updates);
         M5_COUNT(peer_contacts);M5_COUNT(motion_ns);M5_COUNT(native_ns);M5_COUNT(publication_ns);
@@ -230,7 +230,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
         M5_COUNT(prepared_support_contacts);
         M5_COUNT(owner_contacts);M5_COUNT(owner_contact_holds);M5_COUNT(owner_mask_misses);M5_COUNT(owner_commit_holds);
-        M5_COUNT(peer_projection_passes);M5_COUNT(owner_tie_arrests);M5_COUNT(owner_absorbed_contacts);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
+        M5_COUNT(peer_projection_passes);M5_COUNT(peer_extra_passes);M5_COUNT(owner_tie_arrests);M5_COUNT(owner_absorbed_contacts);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
         M5_COUNT(peer_sweep_impulses);M5_COUNT(peer_position_corrections);M5_COUNT(peer_maximum_position_correction_q);
         M5_COUNT(peer_path_misses);M5_COUNT(peer_dependency_visits);M5_COUNT(peer_contact_holds);M5_COUNT(peer_sweep_holds);
 #undef M5_COUNT

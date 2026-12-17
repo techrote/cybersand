@@ -43,6 +43,35 @@ original order. This saves repeated scans even though dependency visits
 remain high. `settle_edge_reused` counts those avoided checks. Disabling
 prediction in the native differential control restores the full walk.
 
+### Adjacent dependency walk
+
+With both settlement shortcuts enabled, a successful adjacent prediction
+marks that edge for the rest of preparation. An edge change clears its mark.
+The proposal and live source are fixed until commitment. While the stored
+mutation frontier and hard revision remain trusted, the scheduler follows
+these marked edges without reconstructing a proposal or looking up the
+same claim again. No World writes or owner callbacks occur inside the walk.
+Each visit rechecks the peer mask and commitment and performs the original
+swap. A changed dependency, new interval or deferred preparation cannot
+reuse the old proof. `settle_adjacent_visits` counts visits through this path.
+
+Local WSL test on 409e81e77e31ac27b0a5d3e80f23146c33b07953 plus this
+change on 17 December 2026. The native World probe passed 2,476,435
+checks under a 240 s limit. The 4,096-carrier scripted support trace matched
+across one and four workers and all four combinations of shortcuts.
+An uninstrumented 16,384-grain fixed shelf, four segments, one worker,
+24 warmup and 32 measured steps, sleep off, gave ABBA medians of
+55.60 / 41.68 / 41.92 / 57.28 ms (A is the base). These local harnesses
+linked reused simulation objects while the lane was rebuilt. Other tests
+were active on the host. Treat these as preliminary timings only.
+
+Rebuilt Linux extension SHA-256
+dd6538931f6094688338adee5084419405b754ff7b6958845c279e21ace3d553
+with the same [late recut setup](../audits/m5-grazing-continuity-001/README.md).
+Four-worker Tower cuts at 1169 (four segments) and 695 (two segments)
+matched the base World hashes every interval through 2,200 steps for
+both initial source sets, 180 s limit per process. Windows checks pending.
+
 ### Dependency validation evidence, 17 December 2026
 
 Base 08645f629162f1afb1097e2129d95464939d403c with this lane and owner
@@ -316,3 +345,17 @@ What these runs measured:
   - `godot/tests/test_object_shard_m5_tower_jam_response.gd`
   - `godot/tests/probe_object_shard_m5_tower_jam.gd`
   - `tools/m5_tower_continuation/run_matrix.py`
+
+## M5 Tower impulse continuation
+
+With arrest disabled, a single native carrier whose nearest encoded velocity fails reciprocal energy admission may try the four corners of the same velocity cell. Each candidate uses the original mass, centre, normal and contact point, a recomputed reciprocal body impulse and torque, and the existing energy and capacity checks. The accepted receipt reports velocity_corner and the boundary counts lifetime_corner_contacts. No additional carrier is allocated. With arrest enabled the previous absorption route remains available.
+
+For at most 64 live grains the bounded peer sweep may use up to 32 correction passes before the final read-only conflict check. Larger populations retain 16. The peer_extra_passes count includes checks beyond pass index 16. An unresolved conflict still holds.
+
+On 17 December 2026 the Linux Godot 4.7 headless run of res://tests/test_object_shard_held_frame.gd with script argument --pulse used the local changes over 4eb10472db (extension SHA-256 8dc7110674d29b84d5eb9fa50882a6d96b1659fbdd398856bff0882161b0b670). The Tower shelf removals at 319 and 713, compact recut of 6 and right push at 2144 reached 2200 within the 180 second limit. Both counters fired. The earlier energy hold at 2148 and corner-only sweep hold at 2183 remain adverse controls. The short route still held at 85. Other routes and platforms require independent checks.
+
+### Combined contact checks on 17 December 2026
+
+Local integration over b4628bef8a adds a bound on the incoming velocity before integer conversion in the final split fallback. The native contact test (GCC C++20 -O2, Linux) passed 1,529 checks including 100,000 generated cases with 86,600 unchanged acceptances and 13,400 fallback acceptances. These generated cases do not estimate an in-game success rate.
+
+Godot 4.7 Linux headless with extension 3207d1315f2bcc77748214dc1ea812277373bdd1b170b8b60cc51e397f669112 ran the impulse and short routes above and res://tests/probe_object_shard_dense_contact.gd with route levers and 2, 4 and 8 segments (180 second limit each). The pulse reached 2200, the short route held at 85 and the levers ran from 121 to 321. This covers the combined adjacent walk, chain splitting, single-carrier corners and small-pile projection. It does not establish general jam resolution.

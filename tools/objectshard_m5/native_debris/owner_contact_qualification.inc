@@ -218,6 +218,7 @@ void owner_contact_settlement_control(){
             }
             check(bool(lane.stats().settle_predicted)==bool(arm&1),"prediction activation");
             check(bool(lane.stats().settle_edge_reused)==bool(arm&1),"repeat dependency activation");
+            check(bool(lane.stats().settle_adjacent_visits)==(arm==3),"trusted adjacent walk needs both shortcuts");
             check(bool(lane.stats().settle_chain_reused)==bool(arm&2),"chain activation");
             if(!arm)reference=trace;
             else check(trace==reference,"exact column motion, custody, sleep and owner counts");

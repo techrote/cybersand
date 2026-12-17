@@ -283,21 +283,35 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         const os::contact::Vec desired{native_before.x+amount*hit.normal.x,native_before.y+amount*hit.normal.y};
         if(!os::contact::finite(desired) || std::abs(desired.x)>480.0 || std::abs(desired.y)>480.0)
             return refuse("native_contact_unrepresentable_velocity");
-        const auto qx=std::llround(desired.x*(256.0/60.0));
+        auto qx=std::llround(desired.x*(256.0/60.0));
         const auto vy15=std::llround(desired.y*64.0);
-        const auto qy=std::llround(double(vy15)/15.0);
-        const auto residual=static_cast<std::int8_t>(vy15-qy*15);
+        auto qy=std::llround(double(vy15)/15.0);
+        auto residual=static_cast<std::int8_t>(vy15-qy*15);
         if(qx < -m5_debris::speed_cap || qx>m5_debris::speed_cap ||
             std::abs(vy15)>m5_debris::speed_cap*15LL || std::abs(int(residual))>7)
             return refuse("native_contact_velocity_capacity");
-        const os::contact::Vec native_after{double(qx)*(60.0/256.0),double(15*qy+residual)/64.0};
-        const os::contact::Vec impulse{native_after.x-native_before.x,native_after.y-native_before.y};
-        const double torque=(center.x-owner.world_com.x)*impulse.y-(center.y-owner.world_com.y)*impulse.x;
-        const nc::Velocity unrounded{owner.velocity.x-impulse.x/owner.mass.mass,
+        os::contact::Vec native_after{double(qx)*(60.0/256.0),double(15*qy+residual)/64.0};
+        os::contact::Vec impulse{native_after.x-native_before.x,native_after.y-native_before.y};
+        double torque=(center.x-owner.world_com.x)*impulse.y-(center.y-owner.world_com.y)*impulse.x;
+        nc::Velocity unrounded{owner.velocity.x-impulse.x/owner.mass.mass,
             owner.velocity.y-impulse.y/owner.mass.mass,owner.velocity.angular-torque/owner.mass.inertia};
-        const nc::Velocity actual{static_cast<float>(unrounded.x),static_cast<float>(unrounded.y),static_cast<float>(unrounded.angular)};
+        nc::Velocity actual{static_cast<float>(unrounded.x),static_cast<float>(unrounded.y),static_cast<float>(unrounded.angular)};
         const std::array<os::contact::Vec,1> outgoing{{native_after}};
-        const auto energy=nc::energy_check(owner.mass,owner.velocity,unrounded,actual,velocities,outgoing);
+        auto energy=nc::energy_check(owner.mass,owner.velocity,unrounded,actual,velocities,outgoing);
+        std::uint8_t corner=0;
+        if(!energy.admissible && !shard_lab_->coordinator_->contact_arrest_enabled()) {
+            // Single carrier: no inter-grain constraint. The physical normal
+            // still gates body tension. Preserve the nearest successful path.
+            const std::array<os::contact::Vec,1> targets{{desired}};
+            const auto q=nc::quantize_chain_response(owner.mass,owner.velocity,owner.world_com,
+                center,hit.normal,{1.,0.},velocities,targets);
+            if(q.outcome==nc::QuantizationOutcome::Accepted) {
+                corner=q.selected_candidate;
+                qx=q.encoded[0].x;qy=q.encoded[0].y;residual=q.encoded[0].residual;
+                native_after=q.velocities[0];impulse=q.impulse;torque=q.torque;
+                unrounded=q.unrounded;actual=q.rigid;energy=q.energy;
+            }
+        }
         if(!energy.admissible) {
             // Opt-in jam response: the lattice cannot represent this reciprocal
             // impulse without energy gain; stop the grain instead (no impulse).
@@ -317,6 +331,7 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         receipt.normal=hit.normal;receipt.fraction=hit.fraction;receipt.fraction_lower=hit.fraction_lower;receipt.probes=65536-budget;
         receipt.native_before=native_before;receipt.native_after=native_after;receipt.impulse=impulse;
         receipt.body_before=owner.velocity;receipt.body_after=actual;receipt.energy=energy;receipt.angular_impulse=torque;
+        receipt.velocity_corner=corner;
         receipt.quantization_error=os::contact::magnitude(native_after.x-desired.x,native_after.y-desired.y);
         receipt.lattice_angular_change=(retained->x-request.source.x)*native_before.y-
             (retained->y-request.source.y)*native_before.x;
@@ -354,6 +369,7 @@ bool CyberNativeCellWorld::object_shard_m5_commit_native_contact(
         auto& owner=boundary.owners[receipt.owner];owner.velocity=receipt.body_after;owner.changed=true;
         boundary.receipts.push_back(receipt);boundary.acknowledged_receipt=receipt.id;
         boundary.pending=false;++boundary.lifetime_contacts;
+        if(receipt.velocity_corner)++boundary.lifetime_corner_contacts;
         if(receipt.destination!=receipt.raster_destination)++boundary.lifetime_placement_clamps;
         // Acknowledge retained reciprocal custody. Actual backend/native owner
         // ACK follows after World::tick; refusal retains this complete ledger.
@@ -448,6 +464,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
     result["owners"]=int(boundary.owner_count);result["contacts"]=int(boundary.receipts.size());
     result["lifetime_contacts"]=number(boundary.lifetime_contacts);result["lifetime_holds"]=number(boundary.lifetime_holds);
     result["lifetime_mask_misses"]=number(boundary.lifetime_mask_misses);
+    result["lifetime_corner_contacts"]=number(boundary.lifetime_corner_contacts);
     result["lifetime_placement_clamps"]=number(boundary.lifetime_placement_clamps);
     result["receipt_capacity"]=int(boundary.receipts.capacity());
     result["lifetime_refusals"]=number(boundary.lifetime_refusals);
@@ -512,6 +529,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
             row["native_impulse"]=values({r.impulse.x,r.impulse.y});row["angular_impulse"]=r.angular_impulse;
             row["energy_before"]=r.energy.before;row["energy_after"]=r.energy.after;
             row["unrounded_energy_after"]=r.energy.unrounded_after;row["backend_rounding_bound"]=r.energy.backend_rounding_bound;
+            row["velocity_corner"]=int(r.velocity_corner);
             row["energy_numerical_bound"]=r.energy.numerical_bound;row["quantization_error"]=r.quantization_error;
             row["lattice_projection_angular_change"]=r.lattice_angular_change;
             row["claim_write_revision_before"]=number(r.before_witness.revision);

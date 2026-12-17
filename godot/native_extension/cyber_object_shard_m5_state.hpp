@@ -158,13 +158,14 @@ struct ObjectShardM5State {
             cybersand::object_shard::native_contact::EnergyCheck energy{};
             double fraction{}, fraction_lower{}, angular_impulse{}, quantization_error{}, lattice_angular_change{};
             std::uint32_t probes{};
+            std::uint8_t velocity_corner{};
         };
         std::array<Binding,cybersand::object_shard::OwnerReadback::kBodySlots> bindings{};
         std::array<Owner,maximum_owners> owners{};
         std::size_t binding_count{}, owner_count{};
         RID space;
         std::uint64_t generation{}, native_generation{}, world_incarnation{}, session{}, lane_generation{}, bound_tick{}, tick{}, next_receipt{1};
-        std::uint64_t acknowledged_receipt{}, applied_tick{}, lifetime_contacts{}, lifetime_holds{}, lifetime_mask_misses{}, lifetime_placement_clamps{};
+        std::uint64_t acknowledged_receipt{}, applied_tick{}, lifetime_contacts{}, lifetime_holds{}, lifetime_mask_misses{}, lifetime_placement_clamps{}, lifetime_corner_contacts{};
         bool bound{}, prepared{}, applied{}, held{}, pending{};
         const char* hold_reason{};
         // OBJECTSHARD-LEVER-HOLDS-001: read-only witness of the last owner-
