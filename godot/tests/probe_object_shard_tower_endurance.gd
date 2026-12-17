@@ -7,7 +7,7 @@ func fail_route(why:String) -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var parsed: Variant = JSON.parse_string(args[0]) if args.size() == 1 else null
-	if not parsed is Dictionary or parsed.get("jam",-1) not in [0,1,2]:
+	if not parsed is Dictionary or parsed.get("jam",-1) not in [0.0,1.0,2.0]:
 		push_error("Pass a JSON object with jam set to 0, 1 or 2.")
 		quit(2)
 		return
