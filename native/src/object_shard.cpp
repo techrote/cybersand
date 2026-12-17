@@ -29,7 +29,8 @@ void set_bit(std::vector<std::uint64_t>& words, std::size_t index, bool value) n
     else words[index / 64U] &= ~mask;
 }
 bool valid_limits(const Limits& limits) noexcept {
-    return limits.max_shards != 0 && limits.max_shards <= kMaximumShards &&
+    return (limits.compact_slots==4 || limits.compact_slots==8 || limits.compact_slots==16) &&
+        limits.max_shards != 0 && limits.max_shards <= kMaximumShards &&
         limits.max_area != 0 && limits.max_area <= kMaximumArea &&
         limits.max_total_area != 0 &&
         limits.max_total_area <= kMaximumShards * kMaximumArea &&
@@ -714,14 +715,14 @@ Outcome Registry::reserve_fragment_hold(FragmentCapture&& capture,std::uint64_t 
         return Outcome::Unsupported;
     std::uint32_t micro_slot=UINT32_MAX;
     if (destination==FragmentDestination::Microfragment) {
-        for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot)
+        for (std::uint32_t slot=0;slot<limits_.compact_slots;++slot)
             if (!microfragments_[slot].active) {micro_slot=slot;break;}
         if (micro_slot==UINT32_MAX || capture.atoms.size()>kMicrofragmentAtoms) return Outcome::Capacity;
         std::size_t atoms=capture.atoms.size(),shapes=0;
         for (const auto& slot:microfragments_) if (slot.active) {
             atoms+=slot.capture.atoms.size();shapes+=slot.installed.shape_count;
         }
-        if (atoms>kMicrofragmentTotalAtoms || shapes>=kMicrofragmentTotalShapes) return Outcome::Capacity;
+        if (atoms>limits_.compact_slots*kMicrofragmentAtoms || shapes>=limits_.compact_slots*kMicrofragmentShapes) return Outcome::Capacity;
     }
     if (!transaction || !occupancy_revision || !occupancy_world_token || capture.atoms.empty())
         return Outcome::Invalid;

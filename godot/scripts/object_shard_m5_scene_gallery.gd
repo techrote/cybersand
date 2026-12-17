@@ -197,7 +197,7 @@ static func _industrial(value: Dictionary) -> void:
 
 static func _tower(value: Dictionary) -> void:
 	value.instructions = "Sixteen joined modules fill the ordinary body roster. Cut the narrow middle bridge of a module, then choose native or compact release. Resume and repeat on another moving parent."
-	value.domain = "Dry RedBrick; each side contains 49 material cells. Four compact slots and sixteen full bodies keep their existing limits."
+	value.domain = "Dry RedBrick; each side contains 49 material cells. Four compact slots by default, adjustable on reset. Up to sixteen full bodies."
 	for column: int in range(4):
 		var x: int = 64 + column * 110
 		for level: int in range(4):

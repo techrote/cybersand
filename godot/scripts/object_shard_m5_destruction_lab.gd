@@ -38,6 +38,8 @@ var _renaissance_queue: RefCounted
 var _scenario: int = 0
 var _tool: int = 0
 var _compact_slot: int = 0
+var _capacity_choice: OptionButton
+var _active_compact_limit: int = 4
 var _authoring_queue: Array[Dictionary] = []
 var _batch_selection: Array[int] = []
 var _rectangle_start := Vector2i(-1,-1)
@@ -353,9 +355,14 @@ func _replace_world() -> void:
 		_stop("Native terrain setup was refused.")
 		return
 	_owner = MaterialOwner.new()
+	_active_compact_limit = _capacity_choice.get_selected_id()
+	_compact_slot = 0
+	_compact_picker.clear()
+	for slot: int in range(_active_compact_limit):
+		_compact_picker.add_item("Compact slot %d" % slot)
 	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),
 		float(_gallery_recipe.get("gravity",60.0 if _shared_acceleration_scene else 156.0)),
-		"shared_uniform60" if _shared_acceleration_scene else "diagnostic_fixed60")
+		"shared_uniform60" if _shared_acceleration_scene else "diagnostic_fixed60",_active_compact_limit)
 	if not admitted.get("accepted",false):
 		_stop("The material owner refused initialization.")
 		return
@@ -571,7 +578,7 @@ func _present() -> void:
 			var carried: Dictionary = _owner.debris_sleep_load_status()
 			native_label += ", weight on %d bodies" % int(carried.get("charged_owners", 0)) if _sleep_load_mode == 2 \
 				else ", %d carried" % int(carried.get("last_skipped", 0))
-	_status.text = "Full %d / 16   Compact %d / 4   %s   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),native_label,str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
+	_status.text = "Full %d / 16   Compact %d / %d   %s   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),_active_compact_limit,native_label,str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
 	if _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
 		var cut_phase: String = str(status.get("compact_split",{}).get("phase","unknown"))
 		_compact_pending_message = "Cut cleanup held. Retry Cancel pending cut." if cut_phase=="Cancelled" else "Cut pending at %s. Simulation and reset remain held." % cut_phase
@@ -635,9 +642,9 @@ func _present_compact_cut_target() -> void:
 		elif int(compact.slot)==int(_compact_cut_target.slot) and compact.observation==_compact_cut_target.observation:
 			matching = true
 	var selection_state: String = "Source retired by completed cut; select a child cell." if _compact_cut_target.get("retired",false) else ("Completed source observation still matches." if matching else "Observation changed. Reselect a compact cell before cutting.")
-	_detail.text = "Slot %d · generation %s\nSelected local cell (%d, %d) · index %d\n%s\n\nCut compact cell removes exactly this cell and creates two compact children. It requires ambient zero-state RedBrick, two disconnected children, two already-free slots and unchanged source geometry. Verified World supports and owned-body contact are allowed; foreign contact is refused.\n\nFree slots now: %d / 4. Refusals retain existing material and report the actual owner reason." % [
+	_detail.text = "Slot %d · generation %s\nSelected local cell (%d, %d) · index %d\n%s\n\nCut compact cell removes exactly this cell and creates two compact children. It requires ambient zero-state RedBrick, two disconnected children, two already-free slots and unchanged source geometry. Verified World supports and owned-body contact are allowed; foreign contact is refused.\n\nFree slots now: %d / %d. Refusals retain existing material and report the actual owner reason." % [
 		int(_compact_cut_target.slot),str(_compact_cut_target.generation),int(_compact_cut_target.local.x),int(_compact_cut_target.local.y),
-		int(_compact_cut_target.atom.local_index),selection_state,free_slots]
+		int(_compact_cut_target.atom.local_index),selection_state,free_slots,_active_compact_limit]
 	if not _last_compact_cut_receipt.is_empty():
 		_detail.text += "\n\nLast compact cut: %s · %s" % [str(_last_compact_cut_receipt.get("phase","refused")),str(_last_compact_cut_receipt.get("reason",""))]
 		if _last_compact_cut_receipt.get("pending",false):
@@ -995,9 +1002,12 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	column.add_child(_advanced_controls)
 	var compact_row := HFlowContainer.new()
 	_advanced_controls.add_child(compact_row)
+	_capacity_choice = OptionButton.new()
+	for limit: int in [4,8,16]:
+		_capacity_choice.add_item("%d slots on reset" % limit,limit)
+	_capacity_choice.tooltip_text = "Compact fragment capacity for the next scene. More slots allow more recuts and can increase contact cost. The current scene is unchanged."
+	compact_row.add_child(_capacity_choice)
 	_compact_picker = OptionButton.new()
-	for slot: int in range(4):
-		_compact_picker.add_item("Compact slot %d" % slot)
 	_compact_picker.item_selected.connect(func(index: int) -> void: _compact_slot = index)
 	compact_row.add_child(_compact_picker)
 	_button(compact_row,"Retire if eligible",_retire_renaissance_compact)
@@ -2048,7 +2058,7 @@ func _inspect_renaissance_component() -> Dictionary:
 	if not compact_material: compact_reasons.append("ambient RedBrick required")
 	if captured.atoms.size()>64: compact_reasons.append("64-atom slot budget")
 	if rectangles.size()/4>16: compact_reasons.append("16 exact rectangles")
-	if int(status.get("microfragment_count",0))>=4: compact_reasons.append("all four slots retained")
+	if int(status.get("microfragment_count",0))>=_active_compact_limit: compact_reasons.append("all compact slots retained")
 	var summary: String = "%d occupied cells / %d×%d / %d exact rectangles\nMaterials %s\nNative: %s\nCompact: %s\nActual reservation and physical eligibility remain required." % [captured.atoms.size(),width,height,rectangles.size()/4,str(materials),"candidate" if native_reasons.is_empty() else ", ".join(native_reasons),"candidate" if compact_reasons.is_empty() else ", ".join(compact_reasons)]
 	_component_inspection = {"source_id":str(source.id),"material_revision":str(source.material_revision),
 		"capture":captured.duplicate(true),"actual_source":inspected.physical.duplicate(true),"materials":materials,

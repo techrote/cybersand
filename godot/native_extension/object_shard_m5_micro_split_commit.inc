@@ -150,7 +150,7 @@ if(operation=="micro_split_complete") {
         auto* node=Object::cast_to<RigidBody2D>(ObjectDB::get_instance(static_cast<std::uint64_t>(String(resource["instance_id"]).to_int())));
         if(!node||!capture_wake(node->get_rid()))return refuse("micro_split_full_wake_identity");
     }
-    for(std::size_t i=0;i<s.micro_resources.size();++i)if(c.registry().microfragments()[i].active)
+    for(std::size_t i=0;i<c.registry().microfragments().size();++i)if(c.registry().microfragments()[i].active)
         if(!capture_wake(s.micro_resources[i].resource))return refuse("micro_split_compact_wake_identity");
     for(std::size_t i=0;i<wake_count;++i)server->body_set_state(wakes[i],PhysicsServer2D::BODY_STATE_SLEEPING,false);
     for(std::size_t i=0;i<wake_count;++i)

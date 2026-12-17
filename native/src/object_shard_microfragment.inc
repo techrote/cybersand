@@ -121,10 +121,10 @@ Outcome Coordinator::microfragment_domain() const {
 
 Outcome Coordinator::prepare_microfragment_hold(Handle parent_handle,FragmentReservation& result) {
     result={};
-    if (registry_.microfragment_count()==kMicrofragmentSlots ||
+    if (registry_.microfragment_count()>=config_.limits.compact_slots ||
         registry_.fragment_hold_.stage!=FragmentHoldStage::Empty) return Outcome::Capacity;
     std::uint32_t slot=0;
-    while (slot<kMicrofragmentSlots && registry_.microfragments_[slot].active) ++slot;
+    while (slot<config_.limits.compact_slots && registry_.microfragments_[slot].active) ++slot;
     if (next_transaction_==std::numeric_limits<std::uint64_t>::max())
         return Outcome::GenerationExhausted;
     FragmentCandidate candidate;

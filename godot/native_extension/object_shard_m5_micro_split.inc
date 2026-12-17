@@ -29,7 +29,7 @@ if(operation.begins_with("micro_split_")) {
     if(operation=="micro_split_prepare") {
         if(s.pending())return refuse("micro_split_other_custody_pending");
         std::uint64_t slot{},cell{};
-        if(!mechanical_interval_detail::integer(identity,"micro_slot",slot)||slot>=os::kMicrofragmentSlots||
+        if(!mechanical_interval_detail::integer(identity,"micro_slot",slot)||slot>=c.registry().microfragments().size()||
             !mechanical_interval_detail::integer(identity,"local_index",cell)||cell>UINT32_MAX||
             !identity.has("source")||identity["source"].get_type()!=Variant::DICTIONARY||
             !identity.has("atom")||identity["atom"].get_type()!=Variant::DICTIONARY)
