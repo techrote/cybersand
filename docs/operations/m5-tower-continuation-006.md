@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Why the ObjectShard M5 Fragmentation Tower holds at native tick 83-85, the opt-in Jam response (proven-support contact arrest with cascade, grain arrest, bounded discretization admissions), the unchanged reference, controls, measured results, adverse cases and remaining limits
 canonical-for: [m5-tower-continuation-006, tower-jam-response, contact-arrest]
-last-reviewed: 2026-12-16
+last-reviewed: 2026-12-17
 related-documents: [owner-playthrough-m5.md, ../audits/m5-tower-continuation-006/README.md]
 ---
 
@@ -124,6 +124,21 @@ marked one mask moving at interval 300 without changing any cells. All 1,824
 sleepers on it woke and the 1,472 on the separate support stayed asleep.
 The fixed-shelf timing above predates this guard.
 
+## Rotating grazing contacts
+
+On 17 December 2026 the strict coordinator increased the per-rectangle
+advancement limit from 128 to 512 for changing angles only. Translation
+keeps 128. The shared relocation probe budget still covers every probe,
+including refinement. Jam Off still requires a nonpositive sampled gap.
+No new tolerance, owner, work queue, storage, setting or recovery action
+is involved. Existing successes follow the same path. A previously
+exhausted sweep can now find contact or expose a later refusal.
+
+The following table describes the historical short route. Retesting it
+with this change gave a destination refusal at tick 83 with two segments,
+at 85 with four and at 84 with eight. See the [late recut controls](../audits/m5-grazing-continuity-001/README.md)
+for the different route where additional advancement restores progress.
+
 ## What holds and why
 
 Route: Destruction Workshop > Fragmentation Tower > cut source 2 and release compact, then
@@ -200,7 +215,7 @@ Constraint, while a reciprocal response is pending, and during a compact cohort 
    - its reciprocal impulse would gain energy on the lattice.
 6. **Bounded discretization admissions.** All of the following work is charged to the shared
    relocation probe budget:
-   - **Grazing sweep:** advancement may continue to 1,024 steps (reference 128). If it still
+   - **Grazing sweep:** advancement may continue to 1,024 steps (strict rotation 512, translation 128). If it still
      exhausts within 0.05 cell, contact is placed at its proven-separated frontier.
    - **Embedded grain:** a grain embedded ≤ 0.5 cell in a starting pose is a time-zero contact
      that the ordinary chain must still eject.

@@ -263,6 +263,32 @@ void owner_tower_contact_rounding_uses_an_admissible_neighbor() {
 }
 }
 int main() {
+    // Tower compact slot 1. Four segments at tick 1182, two at tick 922.
+    const auto graze_case=[](contact::Pose a,contact::Pose b,contact::Vec center) {
+        const contact::Vec com{4.5,4.5};
+        const std::array<Rect,1> shapes{{{1,1,7,7}}};
+        const auto run=[&](unsigned limit,std::uint32_t allowance) {
+            auto budget=allowance;
+            auto hit=native_contact::sweep(a,b,com,shapes,center,budget,0.,limit);
+            check(allowance-budget==hit.probes,"every grazing probe is charged");
+            return hit;
+        };
+        const auto old=run(128,2048);
+        check(!old.valid&&old.exhausted&&old.last_gap>0,"old cap stops while separated");
+        const auto limit=native_contact::strict_iterations(a.angle,b.angle);
+        const auto exact=run(limit,2048),control=run(1024,2048);
+        check(exact.valid&&exact.hit&&!exact.exhausted&&!exact.touch_admissions,
+            "rotating graze reaches actual contact without a skin");
+        check(control.valid&&control.hit&&control.fraction==exact.fraction&&
+            control.fraction_lower==exact.fraction_lower&&control.probes==exact.probes,
+            "identical first contact to higher cap");
+        const auto short_run=run(limit,128);
+        check(!short_run.valid&&short_run.exhausted,"shared cap still refuses");
+    };
+    graze_case({181.36912536621094,181.00074768066406,-7.2203212766908109e-05},
+        {181.35256958007812,181.00151062011719,-0.00070308602880686522},{183.5,181.5});
+    graze_case({174.46235656738281,173.84857177734375,0.020253246650099754},
+        {174.35787963867188,173.96360778808594,0.0046057482250034809},{182.5,174.5});
     using native_contact::sweep;
     const std::array<Rect,1> square{{{0,0,1,1}}};
     std::uint32_t budget=10000;

@@ -39,6 +39,8 @@ Its optional [Sleeping weight](operations/objectshard-sleep-load-001.md) (Draft,
 [Rocking lever holds](operations/objectshard-lever-holds-001.md) (Draft, 2026-12-17)
 attributes and resolves the awake-rubble hold on tipping levers.
 
+[Late Tower recuts](operations/m5-tower-continuation-006.md#rotating-grazing-contacts) cover the strict rotating sweep and residual holds.
+
 [Fragmentation Tower M5-TOWER-CONTINUATION-006](operations/m5-tower-continuation-006.md)
 (Draft/HOLD, 2026-12-15) traces the Tower holds at native ticks 83–85 to a packed debris jam,
 a grazing sweep and an embedded grain. It adds an opt-in **Jam response** (Off / Arrest / Bounce) that arrests only on proven

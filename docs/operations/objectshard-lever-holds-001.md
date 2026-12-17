@@ -38,13 +38,30 @@ face (derived from the cells, not scan order): the owner receives its
 reciprocal impulse, the carrier keeps its cell, and its remaining velocity is
 left to the ordinary peer path. Static terrain, a second owner, owner faces
 with two normals, a peer face along the owner normal, or any later entry keep
-the incumbent refusal. `Lane::set_orthogonal_owner_ties(false)` restores the
-incumbent rule exactly; debris stats report `orthogonal_owner_ties`.
+the peer rule out of the decision. `Lane::set_orthogonal_owner_ties(false)`
+disables this peer rule. Debris stats report `orthogonal_owner_ties`.
 
 The extension's native-contact status now carries `last_refusal`: the refused
 request (source, sweep, velocity, entry, normal, mask, tick) and every swept
 blocker of the held World with its owner, material, claim and tie flags. It is
 read-only and changes no decision.
+
+## Two masked owners at one raster entry
+
+A separate rule applies when the entire earliest set contains exactly
+two different nonzero masks. The lane records both IDs in the request.
+A static cell or third ID invalidates the pair for that entry, regardless
+of traversal order. The Godot adapter requires both owners to be bound,
+sweeps the complete prepared cohort and accepts only a uniquely earliest
+physical hit on one member of the pair. Overlapping contact intervals,
+unbound masks, unrelated hits and physical misses still refuse. The
+ordinary energy, storage prefix and reciprocal impulse checks apply.
+The decision must echo the verified second ID at both resolution and
+acknowledgement. No extra impulses, per-cell objects or new settings.
+
+This rule leaves the orthogonal peer switch independent. With opt-in
+Jam response, pre-existing raster arrests still take priority. See the
+[repeated cut evidence](../audits/m5-grazing-continuity-001/README.md#two-owner-follow-up).
 
 ## Result (Loaded Levers, awake rubble, Jam response Off)
 

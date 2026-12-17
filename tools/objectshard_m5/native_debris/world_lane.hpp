@@ -1237,6 +1237,7 @@ public:
                             owner_request.velocity=p.v;owner_request.velocity_residual=p.residual.velocity;
                             owner_request.position_residual=p.residual.position;owner_request.incompatible_tie=contact.incompatible_tie;
                             owner_request.single_owner_raster=contact.single_owner_raster;
+                            owner_request.second_mask=contact.second_mask;
                             owner_decision=owner_contact_resolver_(owner_contact_context_,owner_request);
                             pending_owner_contact_=owner_request;pending_owner_decision_=owner_decision;
                             if(w_.hard_surface_revision()!=revision_||w_.stored_mutation_frontier()!=mutation_frontier_||
@@ -1255,7 +1256,8 @@ public:
                                 ++stats_.owner_mask_misses;continue;
                             }
                             const auto v=owner_decision.velocity;
-                            if((contact.incompatible_tie&&!contact.single_owner_raster)||
+                            if((contact.incompatible_tie&&!contact.single_owner_raster&&!contact.second_mask)||
+                                owner_decision.verified_second_mask!=contact.second_mask||
                                 owner_decision.disposition!=OwnerContactDisposition::resolve||
                                 !owner_decision.receipt||v.x < -speed_cap||v.x>speed_cap||v.y < -speed_cap||v.y>speed_cap||
                                 std::abs(int(owner_decision.velocity_residual))>7||

@@ -10,6 +10,12 @@
 namespace cybersand::object_shard::native_contact {
 using contact::Vec;
 
+// The coordinator may spend more of the existing shared probe budget on
+// rotating contacts. Translation retains its historical advancement limit.
+constexpr unsigned strict_iterations(double start_angle, double end_angle) noexcept {
+    return start_angle == end_angle ? 128U : 512U;
+}
+
 struct Separation {
     double gap{}; // positive: separated; zero: touching; negative: penetration
     Vec normal{}; // from rigid rectangle towards the native unit square

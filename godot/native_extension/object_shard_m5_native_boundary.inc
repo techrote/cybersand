@@ -190,7 +190,7 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         // admitted set and every refusal are unchanged.
         if(!Thread::is_main_thread() || !boundary.prepared || boundary.applied || boundary.held || boundary.pending)
             return refuse("native_contact_identity_or_tied_boundary");
-        if(request.incompatible_tie&&!request.single_owner_raster)
+        if(request.incompatible_tie&&!request.single_owner_raster&&!request.second_mask)
             return refuse("native_contact_incompatible_tie");
         if(request.world!=world_->material_audition_world_id() ||
             request.session!=boundary.session || request.completed_tick!=boundary.tick ||
@@ -201,17 +201,22 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
             return refuse("native_contact_source_witness");
         if(world_->transient_obstacle_at(request.blocker.x,request.blocker.y)!=request.mask_id)
             return refuse("native_contact_blocker_mask");
-        bool bound_mask=false;
-        for(std::size_t i=0;i<boundary.owner_count;++i)
+        if(request.second_mask && (request.second_mask==request.mask_id ||
+            !request.incompatible_tie || request.single_owner_raster))
+            return refuse("native_contact_invalid_mask_pair");
+        bool bound_mask=false,second_bound=!request.second_mask;
+        for(std::size_t i=0;i<boundary.owner_count;++i) {
             bound_mask=bound_mask||boundary.owners[i].mask==request.mask_id;
-        if(!bound_mask)return refuse("native_contact_unbound_owner");
+            second_bound=second_bound||boundary.owners[i].mask==request.second_mask;
+        }
+        if(!bound_mask||!second_bound)return refuse("native_contact_unbound_owner");
         const os::contact::Vec start{request.sweep_from_q.x/double(m5_debris::Q),request.sweep_from_q.y/double(m5_debris::Q)};
         const os::contact::Vec delta{(request.sweep_to_q.x-request.sweep_from_q.x)/double(m5_debris::Q),
             (request.sweep_to_q.y-request.sweep_from_q.y)/double(m5_debris::Q)};
         std::uint32_t budget=65536;
         std::size_t index=boundary.owner_count;nc::SweptContact hit{};
         double other_contact_lower=std::numeric_limits<double>::infinity();
-        // Different normals from raster cells of the same owner do not prove
+        // Different normals from one or two bound raster owners do not prove
         // simultaneous physical contacts. The exact bounded owner cohort below
         // still has to prove one earliest contact; static/mixed raster ties
         // remain refused above and physical ties remain refused below.
@@ -237,6 +242,9 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         }
         if(index==boundary.owner_count){++boundary.lifetime_mask_misses;return {OwnerContactDisposition::broad_phase_only,{},{},0};}
         if(!(hit.fraction<other_contact_lower))return refuse("native_contact_simultaneous_owners_require_coupled_response");
+        if(request.second_mask && boundary.owners[index].mask!=request.mask_id &&
+            boundary.owners[index].mask!=request.second_mask)
+            return refuse("native_contact_unrelated_mask_pair");
         // The raster's last-clear cell is only a storage proposal. A rotating
         // owner's exact boundary can contact the unit carrier before that cell
         // centre (issue983 tower serial37 at tick82). Certify the retained
@@ -313,7 +321,7 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         receipt.lattice_angular_change=(retained->x-request.source.x)*native_before.y-
             (retained->y-request.source.y)*native_before.x;
         boundary.pending_receipt=receipt;
-        boundary.pending_decision={OwnerContactDisposition::resolve,{static_cast<int>(qx),static_cast<int>(qy)},residual,receipt.id,*retained,true};
+        boundary.pending_decision={OwnerContactDisposition::resolve,{static_cast<int>(qx),static_cast<int>(qy)},residual,receipt.id,*retained,true,request.second_mask};
         boundary.pending=true;return boundary.pending_decision;
     }catch(...){if(object_shard_m5_){object_shard_m5_->native_boundary.held=true;object_shard_m5_->native_boundary.hold_reason="native_contact_exception";}return {};}
 }
@@ -327,7 +335,8 @@ bool CyberNativeCellWorld::object_shard_m5_commit_native_contact(
         if(!boundary.prepared || boundary.held || boundary.applied || decision.receipt==0)return false;
         if(decision.receipt==boundary.acknowledged_receipt)return !boundary.pending;
         const auto& staged=boundary.pending_decision;auto& receipt=boundary.pending_receipt;
-        if(!boundary.pending || decision.receipt!=staged.receipt || decision.velocity.x!=staged.velocity.x ||
+        if(!boundary.pending || decision.verified_second_mask!=staged.verified_second_mask ||
+            request.second_mask!=staged.verified_second_mask || decision.receipt!=staged.receipt || decision.velocity.x!=staged.velocity.x ||
             decision.velocity.y!=staged.velocity.y || decision.velocity_residual!=staged.velocity_residual ||
             !decision.destination_override || decision.destination!=staged.destination ||
             request.serial!=receipt.native_serial || request.mask_id!=receipt.broad_phase_mask ||
@@ -458,7 +467,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
         w["entry_fraction"]=r.mask_entry_fraction;w["normal"]=values({r.normal_x,r.normal_y});
         w["point"]=values({r.point_x,r.point_y});
         w["velocity_q"]=values({double(r.velocity.x),double(r.velocity.y),double(r.velocity_residual)});
-        w["incompatible_tie"]=r.incompatible_tie;w["single_owner_raster"]=r.single_owner_raster;
+        w["incompatible_tie"]=r.incompatible_tie;w["single_owner_raster"]=r.single_owner_raster;w["second_mask"]=int(r.second_mask);
         Array tied;
         auto floor_q=[](int q){return q>=0?q/m5_debris::Q:-((-q+m5_debris::Q-1)/m5_debris::Q);};
         const auto b=r.sweep_from_q,e=r.sweep_to_q;
