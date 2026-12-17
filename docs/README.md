@@ -36,6 +36,8 @@ Native debris uses [exact settlement shortcuts](operations/m5-tower-continuation
 trades load fidelity for less processing on resting native rubble. It starts off.
 Its optional [Sleeping weight](operations/objectshard-sleep-load-001.md) (Draft,
 2026-12-17) keeps sleeping rubble's weight and moment on the body holding it.
+[Rocking lever holds](operations/objectshard-lever-holds-001.md) (Draft, 2026-12-17)
+attributes and resolves the awake-rubble hold on tipping levers.
 
 [Fragmentation Tower M5-TOWER-CONTINUATION-006](operations/m5-tower-continuation-006.md)
 (Draft/HOLD, 2026-12-15) traces the Tower holds at native ticks 83–85 to a packed debris jam,
