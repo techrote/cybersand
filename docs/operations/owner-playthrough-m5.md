@@ -259,3 +259,34 @@ The first native build exposed unconfigured slots and failed ten coordinator che
 The green compact selection follows the exposed edges of occupied cells. The white square marks the selected cell. The optional representation overlay can still display the inherited frame. Edge calculation happens on inspection and reuses the local contour under subsequent movement. Reselect the material after motion before requesting another cut.
 
 Windows 11, Godot 4.7, TITAN RTX ANGLE D3D11, 1440×900, 17 December 2026. On the unmodified 17164214061 evaluator, Recut Workshop at 4× with one worker and four segments accepted the moving cuts at 20 and 42. With three of four slots occupied the next cut refused. The outline enclosed empty frame area and a neighbour. After resuming, the fragments settled and diagnostics exported at 531. A separate copy with only the contour edit from b1320fdbea (script SHA-256 369fb6fa60a024e4ac9cbea8180e2c0a63cc7f6dfed787ed9e1e9482c399a81c) showed the selected child alone at 45 after equivalent cuts at 22 and 45. Both used Jam and sleep off. These were live interventions at different ticks. The local combined Linux replay also checked 24 exposed edges on a 19-cell child at all three capacities.
+
+## Rubble Press and fresh motion
+
+In Destruction Workshop choose **Rubble Press**. The scene starts paused. Select the left feeder, use **Cut selected**, then **Release native**. Repeat on the right before resuming. Each releases 49 RedBrick cells into the shaft. Leave the centre plate intact. Let the load settle, pause, choose **Press catches** and use **Remove marked supports**. Resume and watch the plate land. Pause and repeat with **Discharge floor**.
+
+- The native grains become World masonry once deposited. Opening the floor alone can leave a solid bridge.
+- To release that bridge, choose **Arrest** or **Bounce** under **Jam response**. With the floor gone, choose **Wake RedBrick** and drag across the settled bricks. Resume. This grants fresh motion to eligible World RedBrick within a rectangle up to 256 cells in area. It skips other materials and body-owned cells. An already claimed or ineligible selected brick can refuse the batch. A successful wake advances no time and cannot guarantee future collision resolution. Use **Reset selected scenario** if the simulation holds.
+- On a fresh reset compare **Release compact** on both feeders. The two blocks remain mobile under the plate. Alternatively remove both supports before the native grains settle. Try releasing just one side to tilt the plate.
+
+The press uses the existing owner, shared gravity 60 and a 512 × 256 World. The tool uses the existing native wake validation and gives no persistent exemption from deposition. It can also mobilise ordinary eligible World bricks in other scenes. The 256-cell bound includes empty space.
+
+### 17 December 2026 local controls
+
+Source 1b672eedfd5ded8153732bd68f05bf1a01798ab4. Linux Godot 4.7 headless, Rapier2D 0.35.2, native extension SHA-256 ae467e83727b13c4ff006faf1fd4d23bf08f81146a81d931f66e68f3380a0702. Four workers, four segments, sleep disabled, 60 seconds per process. Run `--headless --path godot --script res://tests/test_object_shard_m5_rubble_press.gd` with the following arguments after `--`. Y is the plate transform origin in cells.
+
+| Arguments | Jam response | Final tick | Final Y |
+| --- | --- | --- | --- |
+| none | Off | 601 | 150 |
+| --compact | Off | 601 | 208 |
+| --early | Off | 243 | 208 |
+| --early --compact | Off | 243 | 208 |
+| --wake | Arrest | 601 | 208 |
+| --wake --bounce | Bounce | 601 | 208 |
+
+All six completed. The wake controls rejected an oversized and an empty selection, admitted 98 cells without changing World hash or time and rejected a duplicate. The 196 deposit events count the same 98 bricks twice. Prior direct owner probes with Jam Off held at tick 446 after the paired wake and 361 on a one-sided load with initial penetration. A scratch experiment retaining every parked claim held at 275 and is excluded. The original Wood plate was incompatible with the dry compact domain. The final plate is RedBrick.
+
+### Extended Tower control
+
+Use `--headless --path godot --script res://tests/probe_object_shard_tower_endurance.gd -- '{"jam":1}'` with integer 0 for Off, 1 for Arrest, 2 for Bounce. The probe uses actual workshop operations with fixed simulation intervals. It releases a compact and native debris, removes two shelves, cuts a further module and applies an impulse every 600 intervals from tick 2144.
+
+Local Linux engine and extension as above at efc0783666960f4564fc5bd4a1c8d15177847da8. Four workers, four segments, sleep off, 2200 seconds per process. Off held at 2341 on incompatible contact after one impulse. Arrest and Bounce reached tick 72001 after 117 impulses each. Physical state hashes at 72000 were `96c13a4d4da12680` and `7120c4f237f22c37` respectively. Headless elapsed times of 735 and 732 seconds include differing host loads. Twenty minutes of simulated activity establishes continuation on this sequence only. Render pacing and owner acceptance remain separate.
