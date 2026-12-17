@@ -578,7 +578,7 @@ func _present() -> void:
 			var carried: Dictionary = _owner.debris_sleep_load_status()
 			native_label += ", weight on %d bodies" % int(carried.get("charged_owners", 0)) if _sleep_load_mode == 2 \
 				else ", %d carried" % int(carried.get("last_skipped", 0))
-	_status.text = "Full %d / 16   Compact %d / %d   %s   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),_active_compact_limit,native_label,str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
+	_status.text = "Full %d / 16   Compact %d / %d   %s   Deposit events %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),_active_compact_limit,native_label,str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
 	if _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
 		var cut_phase: String = str(status.get("compact_split",{}).get("phase","unknown"))
 		_compact_pending_message = "Cut cleanup held. Retry Cancel pending cut." if cut_phase=="Cancelled" else "Cut pending at %s. Simulation and reset remain held." % cut_phase
@@ -2069,12 +2069,19 @@ func _set_sleep_load_mode(index: int) -> void:
 
 
 func _set_jam_mode(index: int) -> void:
-	_jam_mode = clampi(index,0,JAM_MODES.size()-1)
-	if _owner == null or not _owner.has_method("set_contact_arrest"):
+	var requested := clampi(index,0,JAM_MODES.size()-1)
+	if _stopped or _owner == null:
+		# A held interval has no safe live configuration boundary.
+		_jam_mode = requested
+		_notice.text = "Jam response %s staged. Use Reset selected scenario to start a new World." % JAM_MODES[requested]
 		return
-	var applied: Dictionary = _owner.set_contact_arrest(_jam_mode != 0,JAM_RESTITUTION[_jam_mode])
+	var applied: Dictionary = _owner.set_contact_arrest(requested != 0,JAM_RESTITUTION[requested])
 	if not applied.get("accepted",false):
-		_notice.text = "Jam response applies between segments: " + str(applied.get("reason","refused"))
+		_jam_picker.select(_jam_mode)
+		_notice.text = "Jam response unchanged. " + str(applied.get("reason","refused"))
+		return
+	_jam_mode = requested
+	_notice.text = "Jam response applied. " + str(JAM_MODES[requested])
 
 
 func _renaissance_timing(enabled: bool) -> void:
