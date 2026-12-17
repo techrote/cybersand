@@ -25,8 +25,11 @@ using cybersand::Material;
 using cybersand::World;
 namespace {
 void require(bool ok, const char* msg) { if (!ok) throw std::runtime_error(msg); }
+bool hold_partial{};
 OwnerContactDecision propose(void*, const OwnerContactRequest& r) noexcept {
-    OwnerContactDecision d; d.disposition=OwnerContactDisposition::resolve; d.receipt=r.serial; return d;
+    OwnerContactDecision d;
+    d.disposition=hold_partial&&r.mask_id==102?OwnerContactDisposition::hold:OwnerContactDisposition::resolve;
+    d.receipt=r.serial;return d;
 }
 bool ack(void*, const OwnerContactRequest&, const OwnerContactDecision&) noexcept { return true; }
 std::vector<std::uint64_t> snapshot(Lane& lane,int x) {
@@ -89,7 +92,7 @@ int main() try {
     cybersand::object_shard::Config cfg; cfg.scenario=0; cfg.world_bounds={0,0,64,64};
     cfg.limits.max_area=4096;cfg.limits.max_total_area=4096;
     cybersand::object_shard::Coordinator coordinator(w,cfg);
-    Lane lane(w,42,64,64,8,Contact::finite,PeerSupport::provisional,RestSupport::completed_hard_below,
+    Lane lane(w,42,64,64,9,Contact::finite,PeerSupport::provisional,RestSupport::completed_hard_below,
               GravityLaw::original_60_ballistic);
     require(!lane.debris_sleep() && lane.set_debris_sleep(true),"opt-in disabled or unavailable");
     require(lane.set_owner_contact_resolver(nullptr,propose,ack),"register scripted owner");
@@ -98,7 +101,7 @@ int main() try {
         require(w.set_transient_obstacle(x,12,x==8?100:101),"two separate shelves");
         for (int y=8;y<12;++y) require(lane.admit({x,y},{0,256})==Admission::accepted,"claim admission");
     }
-    const auto inventory=w.quantity_ledger().material_cells;
+    auto inventory=w.quantity_ledger().material_cells;
     auto advance=[&]() {
         reset(); const auto start=w.completed_tick_index();
         const auto sleeps=lane.stats().asleep_now;
@@ -145,6 +148,23 @@ int main() try {
     refused=false;
     try { (void)reduce(changed,w); } catch(const std::runtime_error&) { refused=true; }
     require(refused,"stale terminal mask must be refused");
+    // The skip branch runs in preparation, before a later independent contact can refuse.
+    w.set(24,8,Material::Wood);
+    require(w.set_transient_obstacle(24,10,102),"third support for forward-hold control");
+    require(lane.admit({24,8},{0,768})==Admission::accepted,"awake control admission");
+    inventory=w.quantity_ledger().material_cells;
+    hold_partial=true;
+    reset();
+    const auto held_tick=w.completed_tick_index();
+    require(!lane.begin_interval(4)&&lane.preparation_pending()&&!lane.held()&&actual()==both,
+            "later contact refusal exposes an uncommitted shadow, never a charge");
+    require(w.completed_tick_index()==held_tick&&!lane.finish_interval(),"partial preparation cannot publish a completed interval");
+    require(!lane.begin_interval(4)&&actual()==both,"retry of same held interval must not recapture skip serials");
+    hold_partial=false;
+    require(lane.begin_interval(4)&&actual()==both,"resume same prepared cohort only once");
+    (void)w.tick();
+    require(lane.finish_interval()&&w.completed_tick_index()==held_tick+1&&
+            w.quantity_ledger().material_cells==inventory,"one completed boundary after forward continuation");
     constexpr std::array<std::uint16_t,1> moving{100};
     require(lane.set_moving_supports(moving),"mask 100 moving");
     require(advance().second==right && lane.stats().asleep_now==4,"moving root excluded before gravity skip");
@@ -157,6 +177,7 @@ int main() try {
              <<"\"after_root100_moves\":4,\"sleep_off_skips\":0,\"new_sleep_excluded\":true,"
              <<"\"virtual_owner_impulses\":[4,4],\"virtual_owner_moments\":[-8,8],"
              <<"\"invalid_and_repeated_begin_refused\":true,\"missing_and_stale_root_refused\":true,"
+             <<"\"hold_retry_captures_once\":true,"
              <<"\"scope\":\"native_observer_no_load_application\"}\n";
 } catch(const std::exception& e) {
     std::cerr<<"OMITTED_GRAVITY_SHADOW_FAILURE: "<<e.what()<<'\n';return 1;

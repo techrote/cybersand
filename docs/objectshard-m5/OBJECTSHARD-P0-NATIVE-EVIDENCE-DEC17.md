@@ -42,6 +42,20 @@ With sleep off all compared arms made 3,072 owner proposals in each measured win
 
 The optimized, sleep-off arm still records 6,193,152 predictions and the same number of reuse visits in 48 intervals, i.e. 129,024 per interval, exactly `64 × (64×63/2)` for this fixture. The feature speeds repeated visits rather than removing them. At four times the population in the earlier one-shelf exploratory 128×128 run, the counted dependency visits tracked `128 × (128×127/2)`. This is direct evidence of height-sensitive repetition on this constructed case, not universal scaling. If a second lane is available, examine a **masked-column exactness** fast path: current bottom-up preordering explicitly falls back when any touched candidate is masked, to preserve owner callback order. A proposed batch scheduler needs an ordered owner-callback and receipt equivalence oracle, plus mixed-height interleaving, contact seams and mid-prepare hold/retry controls. Do not just remove the conservative mask guard.
 
+### 16,384-grain check: same bottleneck, larger tail
+
+One timing repetition at the largest scripted shelf, not a statistically matched cross-host or game/FPS benchmark. The separate eight-arm sleep-off trace check passed. Native preparation remained the bottleneck:
+
+| One requested worker | Whole p50 / p95, ms | Prepare p50, ms |
+| --- | ---: | ---: |
+| Both shortcuts off | 261.985 / 291.472 | 261.422 |
+| Prediction only | 173.598 / 205.580 | 173.046 |
+| Reuse only | 243.020 / 288.327 | 242.492 |
+| Both on, sleep off | 160.875 / 177.047 | 160.330 |
+| Both on, experimental sleep | 5.058 / 5.702 | 3.781 |
+
+All sleep-off arms retained 6,144 sampled owner calls; sleep ON made zero calls in the settled window and therefore cannot stand in for load-sensitive gameplay. A moving root woke exactly 8,192 and left the other 8,192 asleep. The optimized awake arm still traversed 49,938,432 dependencies in the measured 48 intervals (1,040,384 per interval). Exact rows digest `71551ef93a2284f0ba343ebf5903ca2af178e75ca50c958a2c853dae38b09d68`. [Machine-readable evidence](qualification/objectshard-native-dec17-results.json) includes both shelf scales, native receipts, the Tower verdict and all application rows.
+
 ## Re-run from this branch
 
 Hydrate the two Linux library paths from their LFS objects and verify the above SHA-256s. Use the pinned Godot executable and an isolated import/cache, not a modified running checkout. Worktree build products can remain outside the repository:
@@ -58,6 +72,7 @@ done
 "$OUT/world_renaissance_probe"
 "$OUT/fixed_shelf_smoke" 16 1
 "$OUT/fixed_shelf_smoke" 64 3
+"$OUT/fixed_shelf_smoke" 128 1
 "$GODOT_BIN" --headless --audio-driver Dummy --path godot --editor --import
 "$GODOT_BIN" --headless --audio-driver Dummy --path godot \
   --script res://tests/test_object_shard_incumbent_load.gd -- --rapier-production-owned
@@ -77,4 +92,4 @@ The earlier `g=10, m=1` example and the 10-unit application-fixture force are **
 
 ### Actual omitted-gravity payer cohort, scratch-only
 
-`python3 docs/objectshard-m5/qualification/run_omitted_gravity_shadow.py` creates an ephemeral header overlay only after verifying the exact baseline header SHA-256. One non-mutating test callback records the native piece serial at the production branch that actually skips gravity; no GDExtension, production header, owner callback policy or solver is changed. The small linked native fixture passed: **8 actual serials skipped when settled; only the 4 rooted on untouched shelf 101 skipped after marking shelf 100 moving; sleep-off skipped 0**. Newly sleeping pieces are excluded until they actually reach the next skip; invalid segment count and a second begin on an open interval emitted no duplicate. The scratch reducer credits observed rows through actual sampled chains only. On mirrored fictional COMs it reports impulses [4,4] and moments [-8,+8]; after one mask moves, only the unaffected shelf keeps a shadow contribution. A missing sampled support or stale terminal mask refuses the reduction. Exact final stdout SHA-256 `533a0dfcbdc3178a2dd91451e8ad3deba9831c23ce4f37b287952f13cf04c14e`. This makes the intended receipt frontier and sign convention executable. It does not use material density, transform a mask into an authenticated Rapier owner, or apply a load.
+`python3 docs/objectshard-m5/qualification/run_omitted_gravity_shadow.py` creates an ephemeral header overlay only after verifying the exact baseline header SHA-256. One non-mutating test callback records the native piece serial at the production branch that actually skips gravity; no GDExtension, production header, owner callback policy or solver is changed. The small linked native fixture passed: **8 actual serials skipped when settled; only the 4 rooted on untouched shelf 101 skipped after marking shelf 100 moving; sleep-off skipped 0**. Newly sleeping pieces are excluded until they actually reach the next skip; invalid segment count and a second begin on an open interval emitted no duplicate. The scratch reducer credits observed rows through actual sampled chains only. On mirrored fictional COMs it reports impulses [4,4] and moments [-8,+8]; after one mask moves, only the unaffected shelf keeps a shadow contribution. A missing sampled support or stale terminal mask refuses the reduction. An additional real forward-hold control admits an awake grain hitting a third mask: the actual skip rows already exist when the subsequent owner contact refuses. A retry does not recapture them, no completed frontier or time is published during the hold, and one eventual continuation completes one boundary. This is why prepared shadow rows can never directly authorize delivery. Exact final stdout SHA-256 `4b0855f0ed1208f81f9b25c347ff2559826b3c613fed1300e29dbcef8b541e42`. This makes the intended receipt frontier and sign convention executable. It does not use material density, transform a mask into an authenticated Rapier owner, or apply a load.
