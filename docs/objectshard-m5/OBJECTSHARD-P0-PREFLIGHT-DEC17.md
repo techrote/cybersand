@@ -20,3 +20,16 @@ Baseline: `08645f629162f1afb1097e2129d95464939d403c`. Prep only; no runtime or d
 ## Handoff
 
 Do not start a full campaign until the smallest native fixture runs and the exact owner/support and interval phases are attributed. Match toolchain, runtime provenance and job artifacts before admitting measurements. No tests from a different source or synthetic oracle substitute for native integration. This branch is a staging handoff, not a request to merge.
+
+### Executable checks added
+
+From the repository root:
+
+    node docs/objectshard-m5/qualification/load-ledger-oracle.mjs
+    node docs/objectshard-m5/qualification/matched-dense-timing.mjs
+
+The two scripts passed 17 analytical assertions and 15 synthetic timing/receipt assertions, respectively, in Node on the DevRig using the exact checked-in file bytes. The load check caught a review error: for a 1 kg grain and a 3 kg owner at 10 m/s², the 1/60 s total weight impulse is 1/6 N·s, not 1/2 N·s. The owner mass only enters Δv. The dry-run phases mark the difference between a retryable refusal before any commit and a terminal HOLD after possible partial application. These scripts do not apply anything to Rapier.
+
+First solver gate: use a controlled restrained support (and separate freely responding/mirrored cases) to distinguish transient forces inside each solver segment from a post-solver velocity kick, with sleep OFF and legacy ON controls. Compare normal reactions, sleep/wake transition, linear/angular drift, and custody. For a friction challenge the analytical threshold is only a fixture design aid; contact solver/mixing settings, applied force, weight, stepping and initial state must be verified. Do not report static friction preservation from arithmetic alone.
+
+The timing checker will refuse incomplete/invalid tick ranges, physics hashes or aggregate owner-call mismatches, different hosts or incompatible settings. It is for a matched exact-equivalence comparison only, not for across-sleep comparisons where outcomes may legitimately change. Exact build identities, identical workload/receipt order and actual bench logs must still be verified before invoking it. No native speed result or runtime change is included here.
