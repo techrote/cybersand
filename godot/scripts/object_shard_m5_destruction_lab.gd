@@ -655,6 +655,34 @@ func _present_compact_cut_target() -> void:
 			_compact_cut_pipeline.size(),float(last.owner_elapsed_usec)/1000.0,float(last.whole_elapsed_usec)/1000.0,float(last.elapsed_since_request_usec)/1000.0]
 
 
+# Children keep their parent's coordinate frame. Cache only exposed edges
+# at selection time so sibling cells and padding are never highlighted.
+var _compact_outline := PackedVector2Array()
+
+
+static func _inventory_outline(inventory: Array, width: int) -> PackedVector2Array:
+	var occupied: Dictionary = {}
+	for atom: Dictionary in inventory:
+		var index := int(atom.local_index)
+		occupied[Vector2i(index % width,index / width)] = true
+	var lines := PackedVector2Array()
+	for cell: Vector2i in occupied:
+		var p := Vector2(cell)
+		if not occupied.has(cell + Vector2i.UP):
+			lines.append(p)
+			lines.append(p + Vector2.RIGHT)
+		if not occupied.has(cell + Vector2i.RIGHT):
+			lines.append(p + Vector2.RIGHT)
+			lines.append(p + Vector2.ONE)
+		if not occupied.has(cell + Vector2i.DOWN):
+			lines.append(p + Vector2.ONE)
+			lines.append(p + Vector2.DOWN)
+		if not occupied.has(cell + Vector2i.LEFT):
+			lines.append(p + Vector2.DOWN)
+			lines.append(p)
+	return lines
+
+
 func _draw_selection() -> void:
 	if _compact_cut_target.is_empty():
 		super._draw_selection()
@@ -691,7 +719,8 @@ func _draw_selection() -> void:
 		if _representation_overlay:
 			_overlay.draw_rect(Rect2(Vector2.ZERO,Vector2(compact.bounds[2],compact.bounds[3])),Color("#f0d77a"),false,0.35)
 		if not _compact_cut_target.is_empty() and int(compact.slot)==int(_compact_cut_target.slot) and str(compact.observation.destination_generation)==str(_compact_cut_target.generation):
-			_overlay.draw_rect(Rect2(Vector2.ZERO,Vector2(compact.bounds[2],compact.bounds[3])),Color("#86e2ca"),false,0.35)
+			if not _compact_outline.is_empty():
+				_overlay.draw_multiline(_compact_outline,Color("#86e2ca"),clampf(1.5 / _scale,0.12,0.45))
 			_overlay.draw_rect(Rect2(Vector2(_compact_cut_target.local),Vector2.ONE),Color("#ffffff"),false,0.25)
 		_overlay.draw_set_transform(Vector2.ZERO)
 	if not _representation_overlay:
@@ -1470,6 +1499,7 @@ func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
 		if not compact.is_empty():
 			_pause_renaissance_edit()
 			_compact_cut_target = compact.duplicate(true)
+			_compact_outline = _inventory_outline(compact.inventory,int(compact.bounds[2]))
 			_compact_cut_target["tick"] = int(_frame.tick)
 			var compact_image: Image = Image.create(int(compact.bounds[2]),int(compact.bounds[3]),false,Image.FORMAT_RGBA8)
 			compact_image.fill(Color.TRANSPARENT)
