@@ -864,6 +864,8 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     status["relocation_radius"] = cybersand::object_shard::Coordinator::kAttachedRelocationRadius;
     status["relocation_probe_budget"] = shard_lab_->coordinator_->config().relocation_probe_budget;
     status["contact_arrest_enabled"] = shard_lab_->coordinator_->contact_arrest_enabled();
+    status["proven_wedge_arrest"] = shard_lab_->coordinator_->proven_wedge_arrest();
+    status["contact_reservation_replans"] = shard_lab_->coordinator_->contact_reservation_replans();
     status["contact_arrest_restitution"] = shard_lab_->coordinator_->contact_arrest_restitution();
     status["contact_arrests_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_arrests);
     status["protected_contact_reorders_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().protected_contact_reorders);

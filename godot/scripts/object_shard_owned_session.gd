@@ -73,6 +73,9 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 	_material_gravity = gravity
 	_m5_motion_contract = native_motion_contract
 	_material_session = int(status.session)
+	# OBJECTSHARD-COMPACT-DENSE-CONTACT-001: the optional native proven-wedge
+	# arrest needs the same pre-step rewind frontier as Jam response.
+	_proven_wedge_arrest = bool(status.get("proven_wedge_arrest", false))
 	_material_incarnation = int(status.world_incarnation)
 	var bound: Dictionary = bind_native_world(world)
 	if not bound.get("accepted",false):
@@ -257,6 +260,7 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 # every arrest; this owner only restores the exact previous transform it
 # recorded before the step and applies the authenticated velocity.
 var _contact_arrest_enabled: bool = false
+var _proven_wedge_arrest: bool = false
 var _contact_arrest_restitution: float = 0.0
 var _rewind_transforms: Array[Transform2D] = []
 var _rewind_rotations: Dictionary = {}
@@ -324,7 +328,7 @@ func contact_arrest_status() -> Dictionary:
 func _before_mechanical_segment() -> void:
 	_rewind_transforms.clear()
 	_rewind_rotations.clear()
-	if not _contact_arrest_enabled:
+	if not _contact_arrest_enabled and not _proven_wedge_arrest:
 		return
 	_rewind_transforms.assign(_transforms)
 	for id: int in _material_bodies:
@@ -367,7 +371,7 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 		if response.get("representation", "") == "compact" and response.get("pose_rewind", false):
 			var submitted: Dictionary = response.get("compact_submitted", {})
 			var rewind_transaction: int = int(submitted.get("transaction", "0"))
-			if (rewind_transaction <= 0 or rewinds.has(rewind_transaction) or not _contact_arrest_enabled
+			if (rewind_transaction <= 0 or rewinds.has(rewind_transaction) or not (_contact_arrest_enabled or _proven_wedge_arrest)
 					or typeof(response.get("rewind_transform")) != TYPE_TRANSFORM2D):
 				return {"accepted": false, "reason": "contact_arrest_compact_response"}
 			rewinds[rewind_transaction] = response
@@ -505,7 +509,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		if rewind:
 			# Native accepted the exact previous pose; the solver still holds the
 			# submitted one. Restore only the transform recorded before the step.
-			if (not _contact_arrest_enabled or response.get("submitted_x") != pose.get("x")
+			if (not (_contact_arrest_enabled or _proven_wedge_arrest) or response.get("submitted_x") != pose.get("x")
 					or response.get("submitted_y") != pose.get("y") or response.get("submitted_rotation") != pose.get("rotation")
 					or response.get("submitted_vx") != pose.get("vx") or response.get("submitted_vy") != pose.get("vy")
 					or response.get("submitted_angular_velocity") != pose.get("angular_velocity")):

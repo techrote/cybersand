@@ -466,6 +466,10 @@ public:
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
     void set_chain_split_rounding(bool enabled) noexcept {chain_split_rounding_=enabled;}
     [[nodiscard]] bool chain_split_rounding() const noexcept {return chain_split_rounding_;}
+    void set_contact_reservation_replans(bool enabled) noexcept {contact_reservation_replans_=enabled;}
+    [[nodiscard]] bool contact_reservation_replans() const noexcept {return contact_reservation_replans_;}
+    void set_proven_wedge_arrest(bool enabled) noexcept {proven_wedge_arrest_=enabled;}
+    [[nodiscard]] bool proven_wedge_arrest() const noexcept {return proven_wedge_arrest_;}
     [[nodiscard]] bool contact_arrest_enabled() const noexcept { return contact_arrest_enabled_; }
     [[nodiscard]] double contact_arrest_restitution() const noexcept { return contact_arrest_restitution_; }
     [[nodiscard]] std::uint32_t contact_arrest_limit() const noexcept { return contact_arrest_limit_; }
@@ -938,6 +942,12 @@ private:
     // OBJECTSHARD-SPLIT-ROUNDING-001: momentum-exact split fallback after every
     // incumbent chain quantization candidate refuses (default on).
     bool chain_split_rounding_{true};
+    // OBJECTSHARD-COMPACT-DENSE-CONTACT-001: bounded reservation replans
+    // without Jam response (default off: it moves the strict Tower reference
+    // hold 83/84 -> 85 without letting the route continue).
+    bool contact_reservation_replans_{false};
+    // Optional proven-wedge arrest without Jam response (default off).
+    bool proven_wedge_arrest_{false};
     double contact_arrest_restitution_{};
     std::uint32_t contact_arrest_limit_{kContactArrestLimit};
     // Owners arrested at the previous accepted motion call. A repeat arrest is

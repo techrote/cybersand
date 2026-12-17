@@ -1,0 +1,4821 @@
+{
+ "builds": {
+  "appC": "base 0cd381b8 (67bb40a3)",
+  "appD": "reservation replans on (af89c760, pre-sidecar)",
+  "appE": "replans + proven-wedge arrest on (ff85ae0c)",
+  "appF": "this branch defaults (dc1b6dff; c70718dc = replans default-on interim for L/T/G/J rows)"
+ },
+ "runs": {
+  "appC-G0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    182,
+    170
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4290352311515823,
+    0.903287756161185
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.368
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.42
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    ".....oooooo",
+    ".....oooooo",
+    "....ooooooo",
+    "....ooooooo",
+    "..ckooooooo",
+    "...kccooooo",
+    ".ffrccccooo",
+    ".ffffccc.co",
+    "ffffffccccc",
+    "ffffffffccc",
+    "ffffffff..."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.4513120949268341,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 339,
+    "rotation": 0.4430401623249054,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.2692062854766846,
+    "vy": 145.7573699951172,
+    "x": 183.43643188476562,
+    "y": 161.2295379638672
+   },
+   "physical_hash": "338f92fb5da9b474",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 84,
+    "max": 16639,
+    "p50": 9174,
+    "p95": 13347
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-G1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ae2c7dbb58dd6cd0",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 9877,
+    "p50": 7362,
+    "p95": 8948
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-G2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "37913926cf41d813",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 15197,
+    "p50": 7758,
+    "p95": 11065
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-J1": {
+   "options": {
+    "jam": 1.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "93a80219190482de",
+   "contact_arrests": 466,
+   "lifetime_arrests": 466,
+   "reorders": 1,
+   "step_usec": {
+    "count": 300,
+    "max": 27645,
+    "p50": 11379,
+    "p95": 20400
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-J2": {
+   "options": {
+    "jam": 2.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ed6f24e9e2158a3a",
+   "contact_arrests": 811,
+   "lifetime_arrests": 811,
+   "reorders": 2,
+   "step_usec": {
+    "count": 300,
+    "max": 28090,
+    "p50": 13302,
+    "p95": 16742
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-L2": {
+   "options": {
+    "route": "levers",
+    "segments": 2.0,
+    "steps": 600.0
+   },
+   "tick": 721,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ba34f18e9385c1ee",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-L4": {
+   "options": {
+    "route": "levers",
+    "segments": 4.0,
+    "steps": 600.0
+   },
+   "tick": 721,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "31f275363f6cd8c4",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-L8": {
+   "options": {
+    "route": "levers",
+    "segments": 8.0,
+    "steps": 600.0
+   },
+   "tick": 721,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "3fb817300a6f2af4",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-S2": {
+   "options": {
+    "route": "short",
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "tick": 83,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    166
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4224092050574067,
+    0.9064052424179649
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     7,
+     2.046
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.594
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..okooooooo",
+    "...rccooooo",
+    "....cccoooc",
+    "....ccc.ooc",
+    "....ccccccc",
+    "....cccccc.",
+    ".ff.cccccc."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.02769390493631363,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 166,
+    "rotation": 0.4360085427761078,
+    "session": 0,
+    "sleeping": false,
+    "vx": 0.34621286392211914,
+    "vy": 148.58041381835938,
+    "x": 183.3511199951172,
+    "y": 156.37037658691406
+   },
+   "physical_hash": "ade6679006bc5951",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 82,
+    "max": 10178,
+    "p50": 5991,
+    "p95": 8716
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-S4": {
+   "options": {
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    182,
+    170
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4290352311515823,
+    0.903287756161185
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.368
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.42
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    ".....oooooo",
+    ".....oooooo",
+    "....ooooooo",
+    "....ooooooo",
+    "..ckooooooo",
+    "...kccooooo",
+    ".ffrccccooo",
+    ".ffffccc.co",
+    "ffffffccccc",
+    "ffffffffccc",
+    "ffffffff..."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.4513120949268341,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 339,
+    "rotation": 0.4430401623249054,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.2692062854766846,
+    "vy": 145.7573699951172,
+    "x": 183.43643188476562,
+    "y": 161.2295379638672
+   },
+   "physical_hash": "338f92fb5da9b474",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 84,
+    "max": 20764,
+    "p50": 8169,
+    "p95": 12115
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-S8": {
+   "options": {
+    "route": "short",
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "tick": 84,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    169
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4294755979129541,
+    0.9030784632562724
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     4,
+     1.769
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.822
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..ooooooooo",
+    ".cckooooooo",
+    "ccckccooooc",
+    "f..rccccooc",
+    "fff.ccccccc",
+    "fffffccccc.",
+    "fffffffccc.",
+    "fffffff.c.c"
+   ],
+   "owner_before": {
+    "angular_velocity": 0.36916106939315796,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 672,
+    "rotation": 0.44324731826782227,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.504544734954834,
+    "vy": 144.67710876464844,
+    "x": 183.42901611328125,
+    "y": 159.61534118652344
+   },
+   "physical_hash": "76b3bed79b4477ce",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 83,
+    "max": 31644,
+    "p50": 13878,
+    "p95": 20905
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-T693": {
+   "options": {
+    "late": 693.0,
+    "route": "tower"
+   },
+   "tick": 1801,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "f2e1df6d56aedbbf",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-T694": {
+   "options": {
+    "late": 694.0,
+    "route": "tower"
+   },
+   "tick": 1801,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "6647f243175cdf90",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-T701": {
+   "options": {
+    "late": 701.0,
+    "route": "tower"
+   },
+   "tick": 1801,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "67b749111f6a58cd",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g2x0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 83,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    166
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4224092050574067,
+    0.9064052424179649
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     7,
+     2.046
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.594
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..okooooooo",
+    "...rccooooo",
+    "....cccoooc",
+    "....ccc.ooc",
+    "....ccccccc",
+    "....cccccc.",
+    ".ff.cccccc."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.02769390493631363,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 166,
+    "rotation": 0.4360085427761078,
+    "session": 0,
+    "sleeping": false,
+    "vx": 0.34621286392211914,
+    "vy": 148.58041381835938,
+    "x": 183.3511199951172,
+    "y": 156.37037658691406
+   },
+   "physical_hash": "ade6679006bc5951",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 82,
+    "max": 24543,
+    "p50": 5970,
+    "p95": 18293
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g2x1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "0459d2916668ee93",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 6343,
+    "p50": 3860,
+    "p95": 5185
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g2x2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "594b338b8e22ce38",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 6427,
+    "p50": 3773,
+    "p95": 4979
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g2x3": {
+   "options": {
+    "gap": 3.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 404,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "665c70e88598fc51",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 5952,
+    "p50": 3805,
+    "p95": 4960
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g2x4": {
+   "options": {
+    "gap": 4.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 405,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "bbba7b7818997d6e",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 8968,
+    "p50": 4095,
+    "p95": 5576
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g4x0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    182,
+    170
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4290352311515823,
+    0.903287756161185
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.368
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.42
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    ".....oooooo",
+    ".....oooooo",
+    "....ooooooo",
+    "....ooooooo",
+    "..ckooooooo",
+    "...kccooooo",
+    ".ffrccccooo",
+    ".ffffccc.co",
+    "ffffffccccc",
+    "ffffffffccc",
+    "ffffffff..."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.4513120949268341,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 339,
+    "rotation": 0.4430401623249054,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.2692062854766846,
+    "vy": 145.7573699951172,
+    "x": 183.43643188476562,
+    "y": 161.2295379638672
+   },
+   "physical_hash": "338f92fb5da9b474",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 84,
+    "max": 17699,
+    "p50": 8120,
+    "p95": 12439
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g4x1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ae2c7dbb58dd6cd0",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 14906,
+    "p50": 5892,
+    "p95": 8213
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g4x2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "37913926cf41d813",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 8304,
+    "p50": 5968,
+    "p95": 7420
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g4x3": {
+   "options": {
+    "gap": 3.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 404,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "a64c07c68e100c76",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 9239,
+    "p50": 5753,
+    "p95": 6984
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g4x4": {
+   "options": {
+    "gap": 4.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 405,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "0186d149fa354811",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 9307,
+    "p50": 5649,
+    "p95": 6931
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g8x0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 84,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    169
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4294755979129541,
+    0.9030784632562724
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     4,
+     1.769
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.822
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..ooooooooo",
+    ".cckooooooo",
+    "ccckccooooc",
+    "f..rccccooc",
+    "fff.ccccccc",
+    "fffffccccc.",
+    "fffffffccc.",
+    "fffffff.c.c"
+   ],
+   "owner_before": {
+    "angular_velocity": 0.36916106939315796,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 672,
+    "rotation": 0.44324731826782227,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.504544734954834,
+    "vy": 144.67710876464844,
+    "x": 183.42901611328125,
+    "y": 159.61534118652344
+   },
+   "physical_hash": "76b3bed79b4477ce",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 83,
+    "max": 20911,
+    "p50": 11505,
+    "p95": 15774
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g8x1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "400aff395765fe08",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 24024,
+    "p50": 9684,
+    "p95": 11639
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g8x2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "bacb57203087c99b",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 17822,
+    "p50": 10522,
+    "p95": 13092
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g8x3": {
+   "options": {
+    "gap": 3.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 404,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "56308ba65fca21e4",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 14740,
+    "p50": 10702,
+    "p95": 12306
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-g8x4": {
+   "options": {
+    "gap": 4.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 405,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ce4a942178b242e7",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 14317,
+    "p50": 10562,
+    "p95": 12389
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s2j0": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "tick": 83,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    166
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4224092050574067,
+    0.9064052424179649
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     7,
+     2.046
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.594
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..okooooooo",
+    "...rccooooo",
+    "....cccoooc",
+    "....ccc.ooc",
+    "....ccccccc",
+    "....cccccc.",
+    ".ff.cccccc."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.02769390493631363,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 166,
+    "rotation": 0.4360085427761078,
+    "session": 0,
+    "sleeping": false,
+    "vx": 0.34621286392211914,
+    "vy": 148.58041381835938,
+    "x": 183.3511199951172,
+    "y": 156.37037658691406
+   },
+   "physical_hash": "ade6679006bc5951",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 82,
+    "max": 16122,
+    "p50": 9136,
+    "p95": 12600
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s2j1": {
+   "options": {
+    "jam": 1.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "43817f9d56d90a65",
+   "contact_arrests": 5,
+   "lifetime_arrests": 5,
+   "reorders": 3,
+   "step_usec": {
+    "count": 300,
+    "max": 20594,
+    "p50": 8687,
+    "p95": 13926
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s2j2": {
+   "options": {
+    "jam": 2.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "6bd6212bcb49a66d",
+   "contact_arrests": 3,
+   "lifetime_arrests": 3,
+   "reorders": 1,
+   "step_usec": {
+    "count": 300,
+    "max": 16948,
+    "p50": 8139,
+    "p95": 12695
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s4j0": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    182,
+    170
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4290352311515823,
+    0.903287756161185
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.368
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.42
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    ".....oooooo",
+    ".....oooooo",
+    "....ooooooo",
+    "....ooooooo",
+    "..ckooooooo",
+    "...kccooooo",
+    ".ffrccccooo",
+    ".ffffccc.co",
+    "ffffffccccc",
+    "ffffffffccc",
+    "ffffffff..."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.4513120949268341,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 339,
+    "rotation": 0.4430401623249054,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.2692062854766846,
+    "vy": 145.7573699951172,
+    "x": 183.43643188476562,
+    "y": 161.2295379638672
+   },
+   "physical_hash": "338f92fb5da9b474",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 84,
+    "max": 22060,
+    "p50": 9914,
+    "p95": 15836
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s4j1": {
+   "options": {
+    "jam": 1.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "93a80219190482de",
+   "contact_arrests": 466,
+   "lifetime_arrests": 466,
+   "reorders": 1,
+   "step_usec": {
+    "count": 300,
+    "max": 46958,
+    "p50": 11952,
+    "p95": 17179
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s4j2": {
+   "options": {
+    "jam": 2.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ed6f24e9e2158a3a",
+   "contact_arrests": 811,
+   "lifetime_arrests": 811,
+   "reorders": 2,
+   "step_usec": {
+    "count": 300,
+    "max": 31419,
+    "p50": 12790,
+    "p95": 20450
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s8j0": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "tick": 84,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    169
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4294755979129541,
+    0.9030784632562724
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     4,
+     1.769
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.822
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..ooooooooo",
+    ".cckooooooo",
+    "ccckccooooc",
+    "f..rccccooc",
+    "fff.ccccccc",
+    "fffffccccc.",
+    "fffffffccc.",
+    "fffffff.c.c"
+   ],
+   "owner_before": {
+    "angular_velocity": 0.36916106939315796,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 672,
+    "rotation": 0.44324731826782227,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.504544734954834,
+    "vy": 144.67710876464844,
+    "x": 183.42901611328125,
+    "y": 159.61534118652344
+   },
+   "physical_hash": "76b3bed79b4477ce",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 83,
+    "max": 24165,
+    "p50": 13466,
+    "p95": 18145
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s8j1": {
+   "options": {
+    "jam": 1.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "cfb927571be3af30",
+   "contact_arrests": 72,
+   "lifetime_arrests": 72,
+   "reorders": 1,
+   "step_usec": {
+    "count": 300,
+    "max": 30205,
+    "p50": 13696,
+    "p95": 22237
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appC-s8j2": {
+   "options": {
+    "jam": 2.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "69986542770011ce",
+   "contact_arrests": 1629,
+   "lifetime_arrests": 1629,
+   "reorders": 1,
+   "step_usec": {
+    "count": 300,
+    "max": 27894,
+    "p50": 21480,
+    "p95": 25637
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "67bb40a3f6fb6c794e4b29902524159220795d9c1828bbf06a9c06ac4bb785d1"
+  },
+  "appD-g2x0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    182,
+    171
+   ],
+   "chain_support_proven": true,
+   "owner": [
+    2,
+    -1
+   ],
+   "normal": [
+    0.766095919740445,
+    -0.642726257248793
+   ],
+   "directions": [
+    [
+     1,
+     0,
+     2,
+     3,
+     1.253
+    ],
+    [
+     0,
+     -1,
+     2,
+     1,
+     1.006
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0.0
+    ],
+    [
+     -1,
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....iiiiiii",
+    "....iiiiiii",
+    "k..kiiiiiii",
+    "rkrkkkiiiii",
+    "cccccccciii",
+    "..c.oCcccii",
+    "...oooCccc.",
+    "..oooooccc.",
+    "ooooooooccc",
+    "ooooooooocc",
+    "ooooooooo.."
+   ],
+   "owner_before": {
+    "angular_velocity": 11.122693061828613,
+    "body_generation": 1,
+    "generation": 1,
+    "geometry_revision": 3,
+    "id": 2,
+    "pose_serial": 181,
+    "rotation": 0.8527038097381592,
+    "session": 2,
+    "sleeping": false,
+    "vx": 31.50602149963379,
+    "vy": 28.72160530090332,
+    "x": 181.56167602539062,
+    "y": 170.07818603515625
+   },
+   "physical_hash": "fb27e1cf8ccae15e",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 1,
+   "step_usec": {
+    "count": 84,
+    "max": 14333,
+    "p50": 6671,
+    "p95": 11423
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g2x1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "0459d2916668ee93",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 7111,
+    "p50": 3983,
+    "p95": 5431
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g2x2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "594b338b8e22ce38",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 7479,
+    "p50": 3884,
+    "p95": 5196
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g2x3": {
+   "options": {
+    "gap": 3.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 404,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "665c70e88598fc51",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 14327,
+    "p50": 4009,
+    "p95": 6050
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g2x4": {
+   "options": {
+    "gap": 4.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 400.0
+   },
+   "tick": 405,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "bbba7b7818997d6e",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 6553,
+    "p50": 3921,
+    "p95": 5097
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g4x0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    171
+   ],
+   "chain_support_proven": true,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4305589100106343,
+    0.9025624770676292
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.299
+    ],
+    [
+     -1,
+     0,
+     3,
+     4,
+     0.355
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "c.ooooooooo",
+    "cccoooooooo",
+    ".fccccooooo",
+    "ffffcccoooc",
+    "fffffcccccc",
+    "fffffffccc.",
+    "ffffffffc.c",
+    "fffffffccc."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.5994452834129333,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 340,
+    "rotation": 0.4449206292629242,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.947054147720337,
+    "vy": 144.92295837402344,
+    "x": 183.46131896972656,
+    "y": 161.8345489501953
+   },
+   "physical_hash": "6d738deb7a6d54a0",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 1,
+   "step_usec": {
+    "count": 84,
+    "max": 17904,
+    "p50": 8300,
+    "p95": 11128
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g4x1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ae2c7dbb58dd6cd0",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 19490,
+    "p50": 7091,
+    "p95": 11228
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g4x2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "37913926cf41d813",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 9929,
+    "p50": 6774,
+    "p95": 8386
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g4x3": {
+   "options": {
+    "gap": 3.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 404,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "a64c07c68e100c76",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 12143,
+    "p50": 6845,
+    "p95": 8896
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g4x4": {
+   "options": {
+    "gap": 4.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 405,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "0186d149fa354811",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 11387,
+    "p50": 7389,
+    "p95": 9292
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g8x0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    184,
+    171
+   ],
+   "chain_support_proven": true,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.43366644460698206,
+    0.9010734791469225
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     2,
+     1.794
+    ],
+    [
+     -1,
+     0,
+     3,
+     4,
+     0.859
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "..ooooooooo",
+    "..ooooooooo",
+    "coooooooooo",
+    "kkoooooooo.",
+    "kkkkoooooo.",
+    "ffccccooocc",
+    "ffffccc.oc.",
+    "ffffffcccc.",
+    "fffffffccc.",
+    "ffffffCkrc.",
+    "ffffff.c..c"
+   ],
+   "owner_before": {
+    "angular_velocity": 0.4980365037918091,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 677,
+    "rotation": 0.44755035638809204,
+    "session": 0,
+    "sleeping": false,
+    "vx": 4.399792194366455,
+    "vy": 144.2417755126953,
+    "x": 183.4947509765625,
+    "y": 161.1143798828125
+   },
+   "physical_hash": "d8b1548415db27e8",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 1,
+   "step_usec": {
+    "count": 84,
+    "max": 31840,
+    "p50": 15230,
+    "p95": 24810
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g8x1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "400aff395765fe08",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 21801,
+    "p50": 11865,
+    "p95": 14099
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g8x2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "bacb57203087c99b",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 25051,
+    "p50": 10875,
+    "p95": 14349
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g8x3": {
+   "options": {
+    "gap": 3.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 404,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "56308ba65fca21e4",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 15258,
+    "p50": 11316,
+    "p95": 13323
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-g8x4": {
+   "options": {
+    "gap": 4.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 400.0
+   },
+   "tick": 405,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ce4a942178b242e7",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 15596,
+    "p50": 11097,
+    "p95": 12981
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-r2": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 600.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    182,
+    171
+   ],
+   "chain_support_proven": true,
+   "owner": [
+    2,
+    -1
+   ],
+   "normal": [
+    0.766095919740445,
+    -0.642726257248793
+   ],
+   "directions": [
+    [
+     1,
+     0,
+     2,
+     3,
+     1.253
+    ],
+    [
+     0,
+     -1,
+     2,
+     1,
+     1.006
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0.0
+    ],
+    [
+     -1,
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....iiiiiii",
+    "....iiiiiii",
+    "k..kiiiiiii",
+    "rkrkkkiiiii",
+    "cccccccciii",
+    "..c.oCcccii",
+    "...oooCccc.",
+    "..oooooccc.",
+    "ooooooooccc",
+    "ooooooooocc",
+    "ooooooooo.."
+   ],
+   "owner_before": {
+    "angular_velocity": 11.122693061828613,
+    "body_generation": 1,
+    "generation": 1,
+    "geometry_revision": 3,
+    "id": 2,
+    "pose_serial": 181,
+    "rotation": 0.8527038097381592,
+    "session": 2,
+    "sleeping": false,
+    "vx": 31.50602149963379,
+    "vy": 28.72160530090332,
+    "x": 181.56167602539062,
+    "y": 170.07818603515625
+   },
+   "physical_hash": "fb27e1cf8ccae15e",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 1,
+   "step_usec": {
+    "count": 84,
+    "max": 11354,
+    "p50": 6354,
+    "p95": 9253
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-r4": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 600.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    171
+   ],
+   "chain_support_proven": true,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4305589100106343,
+    0.9025624770676292
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.299
+    ],
+    [
+     -1,
+     0,
+     3,
+     4,
+     0.355
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "c.ooooooooo",
+    "cccoooooooo",
+    ".fccccooooo",
+    "ffffcccoooc",
+    "fffffcccccc",
+    "fffffffccc.",
+    "ffffffffc.c",
+    "fffffffccc."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.5994452834129333,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 340,
+    "rotation": 0.4449206292629242,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.947054147720337,
+    "vy": 144.92295837402344,
+    "x": 183.46131896972656,
+    "y": 161.8345489501953
+   },
+   "physical_hash": "6d738deb7a6d54a0",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 1,
+   "step_usec": {
+    "count": 84,
+    "max": 24110,
+    "p50": 8668,
+    "p95": 16501
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appD-r8": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 600.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    184,
+    171
+   ],
+   "chain_support_proven": true,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.43366644460698206,
+    0.9010734791469225
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     2,
+     1.794
+    ],
+    [
+     -1,
+     0,
+     3,
+     4,
+     0.859
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "..ooooooooo",
+    "..ooooooooo",
+    "coooooooooo",
+    "kkoooooooo.",
+    "kkkkoooooo.",
+    "ffccccooocc",
+    "ffffccc.oc.",
+    "ffffffcccc.",
+    "fffffffccc.",
+    "ffffffCkrc.",
+    "ffffff.c..c"
+   ],
+   "owner_before": {
+    "angular_velocity": 0.4980365037918091,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 677,
+    "rotation": 0.44755035638809204,
+    "session": 0,
+    "sleeping": false,
+    "vx": 4.399792194366455,
+    "vy": 144.2417755126953,
+    "x": 183.4947509765625,
+    "y": 161.1143798828125
+   },
+   "physical_hash": "d8b1548415db27e8",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 1,
+   "step_usec": {
+    "count": 84,
+    "max": 24970,
+    "p50": 13452,
+    "p95": 19159
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "af89c7602aea958fc0ec9d4915e8e464fb8be3cbf6425146db25172b3509fc62"
+  },
+  "appE-w2": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 2.0,
+    "steps": 1200.0
+   },
+   "tick": 88,
+   "stopped": true,
+   "reason": "native_semantic_completion",
+   "predicate": "native_contact_incompatible_tie",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "10edcef8efcc0073",
+   "contact_arrests": 5,
+   "lifetime_arrests": 5,
+   "reorders": 2,
+   "step_usec": {
+    "count": 87,
+    "max": 11444,
+    "p50": 6256,
+    "p95": 10199
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "ff85ae0c7fa0da9d15b7e5e794fbdf4312e2664440812bb6790add7bd9d45d80"
+  },
+  "appE-w4": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 1200.0
+   },
+   "tick": 87,
+   "stopped": true,
+   "reason": "native_semantic_completion",
+   "predicate": "native_contact_incompatible_tie",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "55e3f39f9ac3ce02",
+   "contact_arrests": 1,
+   "lifetime_arrests": 1,
+   "reorders": 1,
+   "step_usec": {
+    "count": 86,
+    "max": 18520,
+    "p50": 8321,
+    "p95": 12412
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "ff85ae0c7fa0da9d15b7e5e794fbdf4312e2664440812bb6790add7bd9d45d80"
+  },
+  "appE-w8": {
+   "options": {
+    "jam": 0.0,
+    "route": "short",
+    "segments": 8.0,
+    "steps": 1200.0
+   },
+   "tick": 87,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_sweep_budget",
+   "source": [
+    184,
+    171
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    0.0,
+    0.0
+   ],
+   "directions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "...oooooooo",
+    "..ooooooooo",
+    "..ooooooooo",
+    ".c.oooooooo",
+    "ccccoooooo.",
+    "cffcccoooo.",
+    "ffffcccoo..",
+    "fffffcc....",
+    "ffffff.....",
+    "ffffffff...",
+    "ffffffffccc"
+   ],
+   "owner_before": {
+    "angular_velocity": 6.892478942871094,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 691,
+    "rotation": 0.6208443641662598,
+    "session": 0,
+    "sleeping": false,
+    "vx": 27.526348114013672,
+    "vy": 13.077515602111816,
+    "x": 185.19151306152344,
+    "y": 161.29913330078125
+   },
+   "physical_hash": "3085b4e2a8e92df4",
+   "contact_arrests": 2,
+   "lifetime_arrests": 2,
+   "reorders": 1,
+   "step_usec": {
+    "count": 86,
+    "max": 27824,
+    "p50": 13307,
+    "p95": 19078
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "ff85ae0c7fa0da9d15b7e5e794fbdf4312e2664440812bb6790add7bd9d45d80"
+  },
+  "appF-G0": {
+   "options": {
+    "gap": 0.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    171
+   ],
+   "chain_support_proven": true,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4305589100106343,
+    0.9025624770676292
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.299
+    ],
+    [
+     -1,
+     0,
+     3,
+     4,
+     0.355
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "c.ooooooooo",
+    "cccoooooooo",
+    ".fccccooooo",
+    "ffffcccoooc",
+    "fffffcccccc",
+    "fffffffccc.",
+    "ffffffffc.c",
+    "fffffffccc."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.5994452834129333,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 340,
+    "rotation": 0.4449206292629242,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.947054147720337,
+    "vy": 144.92295837402344,
+    "x": 183.46131896972656,
+    "y": 161.8345489501953
+   },
+   "physical_hash": "6d738deb7a6d54a0",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 1,
+   "step_usec": {
+    "count": 84,
+    "max": 19855,
+    "p50": 8509,
+    "p95": 12404
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-G1": {
+   "options": {
+    "gap": 1.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 402,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ae2c7dbb58dd6cd0",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 10030,
+    "p50": 7017,
+    "p95": 8786
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-G2": {
+   "options": {
+    "gap": 2.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 400.0
+   },
+   "tick": 403,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "37913926cf41d813",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 400,
+    "max": 10222,
+    "p50": 6951,
+    "p95": 8423
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 0,
+     "notice": "Batch completed: 0 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-J1": {
+   "options": {
+    "jam": 1.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "93a80219190482de",
+   "contact_arrests": 466,
+   "lifetime_arrests": 466,
+   "reorders": 1,
+   "step_usec": {
+    "count": 300,
+    "max": 24010,
+    "p50": 11041,
+    "p95": 16526
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-J2": {
+   "options": {
+    "jam": 2.0,
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 301,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ed6f24e9e2158a3a",
+   "contact_arrests": 811,
+   "lifetime_arrests": 811,
+   "reorders": 2,
+   "step_usec": {
+    "count": 300,
+    "max": 24845,
+    "p50": 12674,
+    "p95": 16795
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-L2": {
+   "options": {
+    "route": "levers",
+    "segments": 2.0,
+    "steps": 600.0
+   },
+   "tick": 721,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "ba34f18e9385c1ee",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-L4": {
+   "options": {
+    "route": "levers",
+    "segments": 4.0,
+    "steps": 600.0
+   },
+   "tick": 721,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "31f275363f6cd8c4",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-L8": {
+   "options": {
+    "route": "levers",
+    "segments": 8.0,
+    "steps": 600.0
+   },
+   "tick": 721,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "3fb817300a6f2af4",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-S2": {
+   "options": {
+    "route": "short",
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "tick": 83,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    166
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4224092050574067,
+    0.9064052424179649
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     7,
+     2.046
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.594
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..okooooooo",
+    "...rccooooo",
+    "....cccoooc",
+    "....ccc.ooc",
+    "....ccccccc",
+    "....cccccc.",
+    ".ff.cccccc."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.02769390493631363,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 166,
+    "rotation": 0.4360085427761078,
+    "session": 0,
+    "sleeping": false,
+    "vx": 0.34621286392211914,
+    "vy": 148.58041381835938,
+    "x": 183.3511199951172,
+    "y": 156.37037658691406
+   },
+   "physical_hash": "ade6679006bc5951",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 82,
+    "max": 13121,
+    "p50": 7416,
+    "p95": 10051
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "dc1b6dff5c57e40dc908be0d2c60536aeda0d5229998e718ea8ea7cfe5d78d71"
+  },
+  "appF-S4": {
+   "options": {
+    "route": "short",
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "tick": 85,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    182,
+    170
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4290352311515823,
+    0.903287756161185
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     3,
+     1.368
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.42
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    ".....oooooo",
+    ".....oooooo",
+    "....ooooooo",
+    "....ooooooo",
+    "..ckooooooo",
+    "...kccooooo",
+    ".ffrccccooo",
+    ".ffffccc.co",
+    "ffffffccccc",
+    "ffffffffccc",
+    "ffffffff..."
+   ],
+   "owner_before": {
+    "angular_velocity": 0.4513120949268341,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 339,
+    "rotation": 0.4430401623249054,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.2692062854766846,
+    "vy": 145.7573699951172,
+    "x": 183.43643188476562,
+    "y": 161.2295379638672
+   },
+   "physical_hash": "338f92fb5da9b474",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 84,
+    "max": 21712,
+    "p50": 8195,
+    "p95": 13672
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "dc1b6dff5c57e40dc908be0d2c60536aeda0d5229998e718ea8ea7cfe5d78d71"
+  },
+  "appF-S8": {
+   "options": {
+    "route": "short",
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "tick": 84,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_chain_destination_unavailable",
+   "source": [
+    183,
+    169
+   ],
+   "chain_support_proven": false,
+   "owner": [
+    0,
+    0
+   ],
+   "normal": [
+    -0.4294755979129541,
+    0.9030784632562724
+   ],
+   "directions": [
+    [
+     0,
+     1,
+     3,
+     4,
+     1.769
+    ],
+    [
+     -1,
+     0,
+     5,
+     2,
+     0.822
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "neighbourhood": [
+    "....ooooooo",
+    "...oooooooo",
+    "...oooooooo",
+    "..ooooooooo",
+    ".cckooooooo",
+    "ccckccooooc",
+    "f..rccccooc",
+    "fff.ccccccc",
+    "fffffccccc.",
+    "fffffffccc.",
+    "fffffff.c.c"
+   ],
+   "owner_before": {
+    "angular_velocity": 0.36916106939315796,
+    "body_generation": 0,
+    "generation": 0,
+    "geometry_revision": 1,
+    "id": 0,
+    "pose_serial": 672,
+    "rotation": 0.44324731826782227,
+    "session": 0,
+    "sleeping": false,
+    "vx": 3.504544734954834,
+    "vy": 144.67710876464844,
+    "x": 183.42901611328125,
+    "y": 159.61534118652344
+   },
+   "physical_hash": "76b3bed79b4477ce",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": {
+    "count": 83,
+    "max": 23787,
+    "p50": 13001,
+    "p95": 17533
+   },
+   "transitions": [
+    {
+     "compacts_after": 1,
+     "compacts_before": 0,
+     "native_after": 0,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "2->compact"
+    },
+    {
+     "compacts_after": 1,
+     "native_after": 49,
+     "notice": "Batch completed: 1 admitted / 1 requested.",
+     "queue_and_drain": true,
+     "route": "6->native"
+    }
+   ],
+   "runtime_sha256": "dc1b6dff5c57e40dc908be0d2c60536aeda0d5229998e718ea8ea7cfe5d78d71"
+  },
+  "appF-T693": {
+   "options": {
+    "late": 693.0,
+    "route": "tower"
+   },
+   "tick": 1801,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "f2e1df6d56aedbbf",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-T694": {
+   "options": {
+    "late": 694.0,
+    "route": "tower"
+   },
+   "tick": 1801,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "6647f243175cdf90",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  },
+  "appF-T701": {
+   "options": {
+    "late": 701.0,
+    "route": "tower"
+   },
+   "tick": 1801,
+   "stopped": false,
+   "reason": "",
+   "predicate": "",
+   "source": [
+    null,
+    null
+   ],
+   "chain_support_proven": null,
+   "owner": [
+    null,
+    null
+   ],
+   "normal": null,
+   "directions": [],
+   "neighbourhood": null,
+   "owner_before": null,
+   "physical_hash": "67b749111f6a58cd",
+   "contact_arrests": 0,
+   "lifetime_arrests": 0,
+   "reorders": 0,
+   "step_usec": null,
+   "transitions": null,
+   "runtime_sha256": "c70718dcf79b6d99b91dd6f7849778792c41fc7f2b5cec02929882071b3877db"
+  }
+ }
+}

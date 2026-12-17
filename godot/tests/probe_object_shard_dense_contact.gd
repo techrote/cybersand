@@ -101,6 +101,42 @@ func _tower() -> Dictionary:
 	return _witness("tower-late-%d" % late, late)
 
 
+# Short Fragmentation Tower route (held-frame order): body 2 to compact, then
+# body 6 to moving native, Jam per options, run to the first hold. Each release
+# is verified after draining (compact count / native carriers actually changed).
+func _short() -> Dictionary:
+	workshop._scenario = Gallery.scenario_for_key("fragmentation-tower")
+	workshop._replace_world()
+	workshop._segments = int(opt.get("segments", 4))
+	await process_frame
+	await process_frame
+	var transitions: Array = []
+	var before_compacts: int = int(workshop._owner.m5_status().get("microfragment_count", 0))
+	var ok_compact: bool = await cut_and_release(2, true)
+	transitions.append({"route":"2->compact","queue_and_drain":ok_compact,
+		"compacts_before":before_compacts,"compacts_after":int(workshop._owner.m5_status().get("microfragment_count", 0)),
+		"native_after":int(workshop._owner.m5_status().get("motion_active", 0)),"notice":workshop._notice.text})
+	for g: int in range(int(opt.get("gap", 0))):
+		workshop._step()
+	var ok_native: bool = await cut_and_release(6, false)
+	transitions.append({"route":"6->native","queue_and_drain":ok_native,
+		"compacts_after":int(workshop._owner.m5_status().get("microfragment_count", 0)),
+		"native_after":int(workshop._owner.m5_status().get("motion_active", 0)),"notice":workshop._notice.text})
+	var started: int = workshop._world.get_tick_index()
+	var costs: Array = []
+	for i: int in range(int(opt.get("steps", 200))):
+		var t0: int = Time.get_ticks_usec()
+		if not workshop._step():
+			break
+		costs.append(Time.get_ticks_usec() - t0)
+	costs.sort()
+	var result: Dictionary = _witness("short-tower", started)
+	result["transitions"] = transitions
+	result["step_usec"] = {"count":costs.size(),"p50":costs[costs.size() / 2] if costs.size() > 0 else -1,
+		"p95":costs[int(costs.size() * 0.95)] if costs.size() > 0 else -1,"max":costs[-1] if costs.size() > 0 else -1}
+	return result
+
+
 func run() -> void:
 	opt = JSON.parse_string(OS.get_cmdline_user_args()[-1])
 	workshop = Workshop.instantiate()
@@ -112,6 +148,8 @@ func run() -> void:
 	var result: Dictionary = {}
 	if str(opt.get("route", "levers")) == "levers":
 		result = await _levers()
+	elif str(opt.get("route", "")) == "short":
+		result = await _short()
 	else:
 		result = await _tower()
 	result["options"] = opt

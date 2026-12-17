@@ -3220,7 +3220,13 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 const auto result=plan_protected_contact(sweep,probes,owners);
                 if(result==Outcome::Accepted)continue;
                 const auto& d=motion_diagnostic_;
-                const bool reservation_blocked=contact_arrest_enabled_ && at>0 && reorders<kContactReorderLimit &&
+                // OBJECTSHARD-COMPACT-DENSE-CONTACT-001: a refusal caused only by
+                // an earlier same-interval plan's reservation is an ordering
+                // artefact, not confinement; the bounded replan also serves the
+                // default (Jam Off) path when set_contact_reservation_replans(true)
+                // (default off, research switch).
+                const bool reservation_blocked=(contact_arrest_enabled_||contact_reservation_replans_) && at>0 &&
+                    reorders<kContactReorderLimit &&
                     std::string_view(d.predicate)=="contact_chain_destination_unavailable" &&
                     std::find(d.chain_direction_reason.begin(),d.chain_direction_reason.end(),std::uint8_t{5})!=d.chain_direction_reason.end();
                 if(!reservation_blocked)return result;
@@ -3537,7 +3543,12 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
             std::string_view(motion_diagnostic_.predicate)=="contact_chain_destination_unavailable" &&
             motion_diagnostic_.chain_support_proven;
     };
-    while (contact_arrest_enabled_ && attached_ && arrestable() &&
+    // OBJECTSHARD-COMPACT-DENSE-CONTACT-001: optional proven-wedge sidecar
+    // (default off). Applies the same inelastic arrest only when every
+    // admissible chain direction is proven to end at physical support; none of
+    // the Jam response's other relaxations (reach, touch tolerance, embedding)
+    // are enabled by it.
+    while ((contact_arrest_enabled_ || proven_wedge_arrest_) && attached_ && arrestable() &&
            arrest_candidate_.valid && contact_arrest_count_<contact_arrest_limit_) {
         if (arrest_jammed_owner()!=Outcome::Accepted) break;
         const auto closure=close_arrest_overlaps();

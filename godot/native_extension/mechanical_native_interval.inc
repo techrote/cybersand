@@ -436,7 +436,8 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
         : mechanical_.interval_delta / static_cast<double>(mechanical_.segment_count);
     // Opt-in contact arrest: the exact pre-step compact frontier (no effect on
     // state; the full-body frontier is recorded by the Main owner itself).
-    if (shard_owner() && object_shard_m5_ && shard_lab_->coordinator_->contact_arrest_enabled())
+    if (shard_owner() && object_shard_m5_ && (shard_lab_->coordinator_->contact_arrest_enabled() ||
+        shard_lab_->coordinator_->proven_wedge_arrest()))
         for (std::size_t slot=0;slot<object_shard_m5_->micro_resources.size();++slot)
             object_shard_m5_seed_compact_frontier(slot,true);
     mechanical_.phase = MechanicalPhase::Prepared;
