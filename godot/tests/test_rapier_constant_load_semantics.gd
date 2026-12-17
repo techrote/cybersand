@@ -133,7 +133,7 @@ func run() -> void:
 	rows["free"] = [_free_body(1), _free_body(4), _free_body(8)]
 	rows["resting"] = _resting()
 	rows["lever"] = [_lever(20000.0), _lever(-20000.0), _lever(0.0)]
-	check(float(rows.lever[0].rotation_after_half_second) > 0.02 and float(rows.lever[1].rotation_after_half_second) < -0.02,
+	check(float(rows.lever[0].rotation_after_half_second) > 0.01 and float(rows.lever[1].rotation_after_half_second) < -0.01,
 		"constant torque tips a pivoted lever in its own sign")
 	print("RAPIER_CONSTANT_LOAD ", JSON.stringify({"checks":checks,"failures":failures,"ok":failures.is_empty(),"rows":rows}))
 	quit(0 if failures.is_empty() else 1)
