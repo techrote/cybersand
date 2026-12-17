@@ -87,6 +87,8 @@ struct Stats {
     // Opt-in jam response (M5-TOWER-CONTINUATION-006): grains stopped at a
     // simultaneous multi-owner seam instead of holding the native tick.
     std::uint64_t owner_tie_arrests{},owner_absorbed_contacts{};
+    // OBJECTSHARD-LEVER-HOLDS-001: touching orthogonal peer/owner ties resolved.
+    std::uint64_t orthogonal_owner_ties{};
     std::uint64_t peer_position_corrections{},peer_maximum_position_correction_q{};
     std::uint64_t peer_pair_queries{},peer_projection_cells{};
     // Optional settlement sleep ledger: velocity removed on sleep entry (q256 x; 15*vy+residual units).
@@ -162,6 +164,50 @@ class Lane {
     void* owner_contact_context_{};
     OwnerContactResolver owner_contact_resolver_{};
     bool owner_tie_arrest_{};
+    bool orthogonal_owner_ties_{true};
+    // OBJECTSHARD-LEVER-HOLDS-001. A carrier already touching (entry 0) one
+    // owner through faces sharing a single normal, plus only live peer claims
+    // that touch it through orthogonal faces or diagonal corners, has
+    // independent frictionless contacts and no vacancy along its sweep. The
+    // owner face is resolved by the authenticated owner narrowphase (the
+    // carrier keeps its cell); the peer component stays with the peer path.
+    // The face is derived from the cells, never from lattice scan order.
+    // Static terrain, a second owner, owner faces with two normals, a peer
+    // face along the owner normal or any later entry keeps the tie refusal.
+    struct OrthogonalTie {bool admitted{};Pos face{};int normal_x{},normal_y{};};
+    OrthogonalTie orthogonal_peer_owner_tie(const ObservedFiniteHit& observed,Pos source)const{
+        const auto& contact=observed.contact;OrthogonalTie result;
+        if(!orthogonal_owner_ties_||!contact.incompatible_tie||contact.single_owner_raster||!contact.mask_id||
+           !(contact.entry==ContactFraction{0,1}))return result;
+        struct Touch{Pos cell;MaskSweepContact c;std::uint16_t mask;bool diagonal;};
+        std::array<Touch,8> touches{};std::size_t count=0;
+        bool owner_face=false;int nx=0,ny=0;Pos face{};
+        for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){
+            const Pos n{source.x+dx,source.y+dy};
+            if((!dx&&!dy)||!inside(n))continue;
+            const auto c=unit_square_contact(observed.sweep_from_q,observed.sweep_to_q,n);
+            if(!c.intersects||!(c.entry==ContactFraction{0,1}))continue;
+            const auto mask=w_.transient_obstacle_at(n.x,n.y);
+            if(!mask&&w_.stored_material(n.x,n.y)==cybersand::Material::Empty)continue;
+            touches[count++]={n,c,mask,dx!=0&&dy!=0};
+            if(mask&&mask==contact.mask_id&&!c.incompatible_tie&&(c.normal_x!=0)!=(c.normal_y!=0)){
+                if(owner_face&&(c.normal_x!=nx||c.normal_y!=ny))return result;
+                owner_face=true;nx=c.normal_x;ny=c.normal_y;face=n;
+            }
+        }
+        if(!owner_face)return result;
+        bool peer=false;
+        for(std::size_t i=0;i<count;++i){
+            const auto& t=touches[i];
+            if(t.mask){if(t.mask!=contact.mask_id)return result;continue;}
+            if(!claims_.contains(key(t.cell)))return result;
+            if(t.c.incompatible_tie){if(!t.diagonal)return result;}
+            else if(t.c.normal_x*nx+t.c.normal_y*ny!=0)return result;
+            peer=true;
+        }
+        if(!peer)return result;
+        result.admitted=true;result.face=face;result.normal_x=nx;result.normal_y=ny;return result;
+    }
     bool debris_sleep_{};
     // Optional omitted-gravity ledger (OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001).
     std::unique_ptr<SleepLoadLedger> sleep_load_{};
@@ -848,6 +894,11 @@ public:
         owner_tie_arrest_=enabled;return true;
     }
     bool owner_tie_arrest()const noexcept{return owner_tie_arrest_;}
+    bool set_orthogonal_owner_ties(bool enabled) noexcept {
+        if(std::this_thread::get_id()!=owner_thread_||held_||interval_open_||interval_preparing_||owner_commit_pending_)return false;
+        orthogonal_owner_ties_=enabled;return true;
+    }
+    bool orthogonal_owner_ties()const noexcept{return orthogonal_owner_ties_;}
     bool set_moving_supports(std::span<const std::uint16_t> masks) noexcept {
         if(std::this_thread::get_id()!=owner_thread_||held_||interval_open_||interval_preparing_||
            owner_commit_pending_)return false;
@@ -1161,10 +1212,17 @@ public:
                             result=observed.hit;
                             peer_contact=observed.contact;
                             if(!result.blocked||!observed.contact.mask_id||!owner_contact_resolver_)break;
-                            if(owner_tie_arrest_&&observed.contact.incompatible_tie&&!observed.contact.single_owner_raster){
+                            const auto orthogonal=orthogonal_peer_owner_tie(observed,source);
+                            const bool orthogonal_tie=orthogonal.admitted;
+                            if(owner_tie_arrest_&&observed.contact.incompatible_tie&&!observed.contact.single_owner_raster&&!orthogonal_tie){
                                 ++stats_.owner_tie_arrests;break;
                             }
-                            const auto& contact=observed.contact;const double t=contact.entry.value();
+                            auto contact=observed.contact;const double t=contact.entry.value();
+                            if(orthogonal_tie){
+                                contact.incompatible_tie=false;contact.single_owner_raster=true;
+                                contact.normal_x=orthogonal.normal_x;contact.normal_y=orthogonal.normal_y;contact.blocker=orthogonal.face;
+                                ++stats_.orthogonal_owner_ties;
+                            }
                             const auto witness=claims_.find(key(source));
                             owner_request={};owner_request.world=world_;owner_request.session=session_;
                             owner_request.lane_generation=generation_;owner_request.completed_tick=tick_;owner_request.serial=p.id;

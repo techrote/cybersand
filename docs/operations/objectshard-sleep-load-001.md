@@ -156,11 +156,13 @@ only a fraction of the sleep saving.
 - After a displacement wake the woken rubble restarts from rest and needs a
   few intervals to re-establish lattice contact, so a carried lever settles
   at about 0.045 rad where awake rubble tips it to 0.12 rad.
-- A lever rocking on a narrow **terrain** pivot is refused by the native
-  raster coupling (`contact_sweep_budget`, `native_material_motion_refused`)
-  with or without rubble; Loaded Levers uses body fulcrums for that reason.
-  Rotating loaded levers still reach the existing native contact hold after
-  roughly 50 intervals with awake rubble.
+- Rotating loaded levers with awake rubble held after roughly 50 intervals
+  (`native_contact_incompatible_tie`). That hold is attributed and resolved in
+  [OBJECTSHARD-LEVER-HOLDS-001](objectshard-lever-holds-001.md). An earlier
+  statement here that a lever rocking on a narrow *terrain* pivot is refused
+  by raster coupling was a misattribution: on 2026-12-17 a lever on a 2-cell
+  terrain pivot rocked 0.23 rad onto its post, unloaded and with rubble,
+  without a hold; the refusals came from rubble on the other levers.
 - Machinery Lab (excavator, crane) carries granular cargo through its own
   mechanical cargo path, not ObjectShard native rubble; sleeping weight does
   not apply there and no machinery claim is made.

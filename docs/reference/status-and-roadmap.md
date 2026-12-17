@@ -92,6 +92,9 @@ The Draft [Sleeping weight](../operations/objectshard-sleep-load-001.md) option 
 OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001, opt-in) restores weight and moment through a
 native omitted-gravity ledger, delivered as the awake contact impulse (Wake) or a held
 Rapier force (Rest). Payload inertia, Windows runtime and larger integrated populations remain open.
+Draft [OBJECTSHARD-LEVER-HOLDS-001](../operations/objectshard-lever-holds-001.md) (2026-12-17)
+attributes the awake-rubble hold on tipping levers to a touching orthogonal peer/owner tie and
+resolves it through the owner narrowphase; a 2-segment `contact_quantization_adds_energy` hold remains.
 
 [The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
 - **4/8/16 segments:** a packed debris jam.

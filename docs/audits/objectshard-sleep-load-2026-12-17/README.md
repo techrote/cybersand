@@ -132,6 +132,11 @@ four segments.
    the native raster coupling (`contact_sweep_budget`,
    `native_material_motion_refused`) even under a 40,000-unit applied torque
    and with no sleep. Body fulcrums avoid it.
+   **Correction (2026-12-17, OBJECTSHARD-LEVER-HOLDS-001):** not reproduced.
+   An authored lever on a 2-cell terrain pivot rocks 0.23 rad onto its post,
+   unloaded and with rubble, for 200 intervals on `6f60f4f4`. The refusals in
+   that probe came from rubble on the other two levers, not from the
+   terrain pivot. See the [lever-hold record](../objectshard-lever-holds-2026-12-17/README.md).
 5. **Awake rubble delivers its weight in bursts.** Measured owner-contact
    impulse 53–88 units per interval for 84–98 carriers.
 6. **Native release from a resting parent.** Cutting an already settled
