@@ -16,6 +16,8 @@ const ENTRIES: Array[Dictionary] = [
 	{"key":"impact-cascade","title":"Impact Cascade"},
 	{"key":"timber-workshop","title":"Timber Workshop"},
 	{"key":"recut-workshop","title":"Recut Workshop"},
+	{"key":"loaded-levers","title":"Loaded Levers"},
+	{"key":"loaded-compact","title":"Loaded Compact"},
 ]
 
 
@@ -46,6 +48,8 @@ static func recipe(scenario: int) -> Dictionary:
 		7: _impact(value)
 		8: _timber(value)
 		9: _recut(value)
+		10: _levers(value)
+		11: _loaded_compact(value)
 	value["expected_bodies"] = value.parts.size()
 	return value
 
@@ -70,6 +74,71 @@ static func _recut(value: Dictionary) -> void:
 	_terrain(value,Rect2i(80,44,15,180))
 	value["recut_recipe"] = {"initial_atoms":79,"first_full_cut":39,"first_compact_children":[19,19],
 		"second_compact_children":[9,9],"maximum_active_compacts":3,"spin_direction":4,"spin_strength":60}
+
+
+# OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: does settled native rubble still
+# weigh on what holds it? Each Wood lever rests on a RedBrick fulcrum body (a
+# body-to-body contact; a lever rocking on a narrow terrain pivot is refused by
+# the native raster coupling) and on two removable terrain end caps. A RedBrick
+# module on levers 1 and 2 has a 7x8 block centred over the fulcrum and a
+# smaller 7x7 block over one arm; cutting its bridge routes the smaller (arm)
+# island as moving native rubble (49 carriers) onto that arm. Lever 3 is the unloaded
+# control. Removing the cap under a loaded arm lets carried rubble tip the
+# lever onto its lower post; weightless rubble leaves it level.
+static func _levers(value: Dictionary) -> void:
+	value.gravity = 60.0
+	value.instructions = "Turn on Debris sleep and pick a Sleeping weight. Select a brick module, Cut selected, then Release moving native; let the rubble settle and fall asleep. Remove the cap under the loaded arm: carried rubble tips the lever onto its lower post, weightless rubble leaves it level."
+	value.domain = "Shared acceleration 60 cells/s² for bodies and native rubble. Wood levers rest on RedBrick fulcrum bodies; caps are ordinary removable terrain. Native rubble keeps its existing lattice motion law."
+	# One cell of air separates every authored part from terrain and from each
+	# other so discovery admits each as its own coherent body.
+	for station: int in range(3):
+		var x: int = 96 + station * 160
+		# Each lever is offset towards the side that keeps its cap, so an
+		# unloaded lever rests on that cap when the opposite cap is removed.
+		# Full arm rubble (49 x 60 at 7.5 cells from the far fulcrum edge) beats
+		# that bias (100 x 60 at 2 cells) by about 1.8x. Lever 2 is the mirror.
+		var lever_left: int = x - 23 if station == 1 else x - 26
+		_part(value,"Lever %d" % (station+1),7,[Rect2i(lever_left,152,50,2)])
+		# One-cell fulcrum top at x: the lever's centre of mass sits one cell
+		# beyond the fulcrum edge on its capped side (margin 100 x 60 x 1).
+		_part(value,"Fulcrum %d" % (station+1),43,[Rect2i(x,155,1,1),Rect2i(x-1,156,3,1),
+			Rect2i(x-2,157,5,1),Rect2i(x-3,158,7,3)])
+		_terrain(value,Rect2i(x-6,162,12,62))
+		var left_cap: int = lever_left + 1
+		var right_cap: int = lever_left + 46
+		# The fulcrum settles one cell onto its pedestal (top 156); cap tops
+		# match it so the lever rests on fulcrum and caps together.
+		_terrain(value,Rect2i(left_cap,162,3,62))
+		_terrain(value,Rect2i(right_cap,162,3,62))
+		_support(value,"Lever %d left cap" % (station+1),[Rect2i(left_cap,156,3,6)])
+		_support(value,"Lever %d right cap" % (station+1),[Rect2i(right_cap,156,3,6)])
+		# Cut selected erases the module's middle column, which is the bridge;
+		# the smaller island (the 7x7 arm block) is the one routed as rubble.
+		if station == 0:
+			_part(value,"Lever 1 load (right arm)",43,[Rect2i(x-3,143,7,8),Rect2i(x+5,144,7,7),Rect2i(x+4,147,1,1)])
+		elif station == 1:
+			_part(value,"Lever 2 load (left arm)",43,[Rect2i(x-11,144,7,7),Rect2i(x-3,143,7,8),Rect2i(x-4,147,1,1)])
+
+
+# OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: sleeping rubble on a compact
+# fragment. The lower module's 7x7 arm is released as a compact on a removable
+# cap; the upper module's 7x7 arm, on a ledge above it, is released as moving
+# native rubble and lands on the compact. Both cuts are made on the fresh
+# authored parents, compact first. A second, unloaded lower module is the
+# control on its own cap.
+static func _loaded_compact(value: Dictionary) -> void:
+	value.gravity = 60.0
+	value.instructions = "Turn on Debris sleep and pick a Sleeping weight. Cut the lower module and Release compact, then cut the upper module and Release moving native; its rubble settles on the compact. Remove the compact's cap to drop it with its load."
+	value.domain = "Shared acceleration 60 cells/s². RedBrick compact receiver; native rubble keeps its lattice law."
+	for station: int in range(2):
+		var x: int = 96 + station * 200
+		_terrain(value,Rect2i(x-12,140,4,84))
+		_terrain(value,Rect2i(x-8,177,16,47))
+		_part(value,"Lower module %d" % (station+1),43,[Rect2i(x,168,7,8),Rect2i(x+8,169,7,7),Rect2i(x+7,171,1,1)])
+		_support(value,"Compact %d cap" % (station+1),[Rect2i(x+8,177,7,4)])
+		if station == 0:
+			_terrain(value,Rect2i(x-8,159,15,3))
+			_part(value,"Upper module",43,[Rect2i(x,150,7,8),Rect2i(x+8,151,7,7),Rect2i(x+7,153,1,1)])
 
 
 static func _terrain(value: Dictionary, rectangle: Rect2i, material: int = 1,

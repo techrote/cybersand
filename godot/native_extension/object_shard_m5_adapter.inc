@@ -380,6 +380,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         staged->reservation.world_incarnation=proof.world_incarnation;
         staged->owner_generation=generation;staged->native_generation=liquid_policy_session_generation_;
         staged->motion_admitted=static_cast<std::uint32_t>(requests.size());
+        object_shard_m5_release_sleep_load();
         object_shard_m5_=std::move(staged);
         if(!object_shard_m5_publish_motion_claims())
             return refuse("original_debris_claim_census_pending");
@@ -423,6 +424,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         staged->source_object=node->get_instance_id();staged->source_resource=node->get_rid().get_id();
         staged->native_generation=liquid_policy_session_generation_;staged->owner_generation=generation;
         staged->space=space;staged->source_before=inventory(*source);staged->physical_before=physical;
+        object_shard_m5_release_sleep_load();
         object_shard_m5_=std::move(staged);
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
         d["material_domain"]="inert_redbrick_structural_only";

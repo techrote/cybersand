@@ -282,6 +282,25 @@ func set_debris_sleep(enabled: bool) -> Dictionary:
 	return _native_world.call("object_shard_set_debris_sleep", enabled)
 
 
+# OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: 0 Off (legacy sleep, no load),
+# 1 Wake (sleepers' weight reaches the support like awake rubble; keeps it awake),
+# 2 Rest (same weight and moment held as a solver force; a settled support may sleep).
+func set_debris_sleep_load(mode: int) -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	if _native_world == null or not _native_world.has_method("object_shard_set_debris_sleep_load"):
+		return {"accepted": false, "reason": "debris_sleep_load_unavailable"}
+	if _stepping or _interval_dispatch or _interval_phase in ["prepared", "dispatching", "awaiting_native"]:
+		return {"accepted": false, "reason": "between_segments_required"}
+	return _native_world.call("object_shard_set_debris_sleep_load", mode)
+
+
+func debris_sleep_load_status(full: bool = false) -> Dictionary:
+	if not _on_owner_thread() or _native_world == null or not _native_world.has_method("object_shard_debris_sleep_load_status"):
+		return {}
+	return _native_world.call("object_shard_debris_sleep_load_status", full)
+
+
 func set_contact_arrest(enabled: bool, restitution: float = 0.0) -> Dictionary:
 	if not _on_owner_thread():
 		return {"accepted": false, "reason": "owner_thread"}

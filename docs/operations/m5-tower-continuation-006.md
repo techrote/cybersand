@@ -79,8 +79,11 @@ a scene within the workshop. Turn it off to wake all remaining sleeping
 grains. A refused change leaves the checkbox at its previous value. Switching
 off does not restore velocity already discarded.
 
-Use it for large piles on fixed structures. **Sleeping rubble stops loading
-its support.** For counterweights, floating platforms, machinery or subtle
+Use it for large piles on fixed structures. **With Sleeping weight
+Weightless (default), sleeping rubble stops loading its support.** The
+optional Carried (wake) and Carried (rest) choices keep its weight and moment
+on the supporting body; see
+[Sleeping weight](objectshard-sleep-load-001.md). For counterweights, floating platforms, machinery or subtle
 movement, leave sleep off. At interval start, a support moving faster than 0.5 cell/s or rotating
 faster than 0.01 rad/s wakes the pile even when the occupied cells remain
 the same. Slower motion without local raster changes can go unnoticed. This approximation changes trajectories and is
