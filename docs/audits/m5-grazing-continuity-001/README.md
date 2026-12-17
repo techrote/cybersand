@@ -39,3 +39,35 @@ Both four-segment 702 cuts still refused initial penetration at 737.
 No claim of general jam resolution or speedup. The separate short-route
 test_object_shard_m5_tower_jam_response.gd passed 46 checks (180 s limit).
 Windows candidate qualification and graphical assessment remain open.
+
+## Two-owner follow-up
+
+Base 0b241f8ea4ead32e172044a01c8f6503939f6428 plus the separate mask-pair
+change in this checkpoint. Same WSL toolchain and Godot/Rapier as above.
+Linux extension SHA-256
+9bf37f352dddc4c8abc9120276b9d97b6b088827a3ea63bd67d41a513d367075.
+No Windows candidate, hosted or graphical claim here.
+
+At eight segments the 693 cut stopped at tick 786 with a zero-entry
+tie on masks 4082 and 4079 around (181,181). The raster refusal came
+before physical owner selection. A scratch trial allowed all mask-only
+ties through narrowphase. The candidate instead certifies exactly two
+bound masks and a uniquely first physical hit. Both initial source sets
+completed 2,200 intervals with Jam and sleep off, four workers.
+
+| Recut | Base stop | Sources 1–2 | Sources 1–4 |
+|---|---:|---|---|
+| 693 | 786 | 4d433557c05288c9 | 30e880825d26a78e |
+| 699 | 757 | ecfdfaaf23b19538 | 75f8739b3fb255e3 |
+| 702 | 796 | f0cb60a4b6852974 | 5639e3be5b07c2af |
+
+For the first source set run the regression above with
+`-- --pair-693`, `-- --pair-699` or `-- --pair-702`.
+The extended observation additionally released 3 compact and 4 native
+before stepping. Run the native world_renaissance_probe.cpp with GCC 13.3,
+C++20 -O3 -DNDEBUG -pthread and the World, material_rules, scheduler_geometry,
+settled_world_discovery, object_shard and object_shard_coordinator sources.
+The 240 s run passed 2,476,427 checks. Earlier test drafts wrongly required
+a wall to halt even without a mixed tie and required a two-mask fixture to
+report no second ID. The corrected tests compare the wall control and
+require the separate mixed corner to refuse without committing.

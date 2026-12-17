@@ -7,6 +7,7 @@ struct OwnerContactControl {
     unsigned proposals{},commit_calls{},commits{};
     std::uint64_t last_committed{};
     OwnerContactRequest last{};
+    int pair_certificate{};
     static OwnerContactDecision propose(void* opaque,const OwnerContactRequest& request)noexcept {
         auto& c=*static_cast<OwnerContactControl*>(opaque);++c.proposals;c.last=request;
         c.valid_request=c.valid_request&&request.world==c.world->material_audition_world_id()&&
@@ -14,6 +15,8 @@ struct OwnerContactControl {
             request.mask_id==c.world->transient_obstacle_at(request.blocker.x,request.blocker.y)&&
             request.serial>0&&request.mask_entry_fraction>=0&&request.mask_entry_fraction<1;
         OwnerContactDecision response;response.disposition=c.disposition;
+        if(c.pair_certificate==1)response.verified_second_mask=request.second_mask;
+        if(c.pair_certificate==2)response.verified_second_mask=request.mask_id;
         response.velocity=c.zero_velocity?Velocity{}:Velocity{request.velocity.x/2,request.velocity.y};
         response.velocity_residual=c.zero_velocity?0:request.velocity_residual;
         if(c.invalid_velocity)response.velocity.x=std::numeric_limits<int>::min();
@@ -125,7 +128,7 @@ void owner_contact_incompatible_tie(){
         world.set_transient_obstacle(10,11,101),"two owner tie fixture");
     OwnerContactControl c{&world};c.disposition=OwnerContactDisposition::resolve;
     check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"tie resolver");
-    check(!lane.begin_interval()&&c.last.incompatible_tie&&!c.last.single_owner_raster&&
+    check(!lane.begin_interval()&&c.last.incompatible_tie&&!c.last.single_owner_raster&&c.last.second_mask&&
         lane.preparation_pending()&&lane.stats().updates==0&&
         lane.stats().revoked==0&&c.commits==0&&world.stored_material(8,8)==Material::SteelPlate,
         "incompatible simultaneous contacts hold custody despite permissive callback");
@@ -162,8 +165,9 @@ void owner_contact_static_owner_tie(){
             "mixed static-owner corner fixture");
         const auto census=inventory(world);const auto tick=world.completed_tick_index();
         OwnerContactControl c{&world};c.disposition=OwnerContactDisposition::resolve;
+        c.pair_certificate=1;
         check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"mixed corner resolver");
-        check(!lane.begin_interval()&&c.last.incompatible_tie&&!c.last.single_owner_raster&&
+        check(!lane.begin_interval()&&c.last.incompatible_tie&&!c.last.single_owner_raster&&!c.last.second_mask&&
             lane.preparation_pending()&&lane.stats().updates==0&&lane.stats().revoked==0&&c.commits==0&&
             world.completed_tick_index()==tick&&inventory(world)==census,
             "mixed static-owner tie holds exact custody despite permissive owner callback");

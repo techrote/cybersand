@@ -26,6 +26,9 @@ struct OwnerContactRequest {
     // This permits its authenticated physical narrowphase, never an impulse
     // inferred from the raster corner or a mixed static/owner boundary.
     bool single_owner_raster{};
+    // Nonzero only when the entire earliest set contains exactly two
+    // different masks. Static or third-owner ties permanently invalidate it.
+    std::uint16_t second_mask{};
 };
 struct OwnerContactDecision {
     OwnerContactDisposition disposition{OwnerContactDisposition::hold};
@@ -37,6 +40,8 @@ struct OwnerContactDecision {
     // lattice prefix. Native storage independently rechecks its whole path.
     Pos destination{};
     bool destination_override{};
+    // Only the physical resolver may certify a unique hit across both masks.
+    std::uint16_t verified_second_mask{};
 };
 
 template<class Clear>
@@ -76,6 +81,9 @@ struct MaskSweepContact {
     Pos blocker{};
     std::uint16_t mask_id{};
     bool single_owner_raster{};
+    // Nonzero only when the entire earliest set contains exactly two
+    // different masks. Static or third-owner ties permanently invalidate it.
+    std::uint16_t second_mask{};
 };
 // Exact slab comparisons for a moving unit square and one occupied unit cell.
 // Bounds are the lane's existing <=4096-cell coordinates and <=8-cell motion,
@@ -162,6 +170,12 @@ ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&
                 else if(contact.entry==first.entry){
                     const bool single_owner=first.single_owner_raster&&contact.single_owner_raster&&
                         first.mask_id==contact.mask_id;
+                    // A poisoned set has neither single_owner_raster nor
+                    // second_mask. Later equal-time faces cannot restore it.
+                    auto second=first.second_mask;
+                    if(!contact.mask_id)second=0;
+                    else if(first.single_owner_raster&&!single_owner)second=contact.mask_id;
+                    else if(contact.mask_id!=first.mask_id&&contact.mask_id!=second)second=0;
                     const bool incompatible=first.incompatible_tie||contact.incompatible_tie||
                         first.mask_id!=contact.mask_id||first.normal_x!=contact.normal_x||first.normal_y!=contact.normal_y;
                     // A tied moving/static boundary must reach the owner's HOLD
@@ -169,6 +183,7 @@ ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&
                     if(!first.mask_id&&contact.mask_id)first=contact;
                     first.incompatible_tie=incompatible;
                     first.single_owner_raster=single_owner;
+                    first.second_mask=second;
                 }
             }
         if(found)return {{last,true},first,begin,end};

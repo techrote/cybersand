@@ -96,6 +96,8 @@ Draft [OBJECTSHARD-LEVER-HOLDS-001](../operations/objectshard-lever-holds-001.md
 attributes the awake-rubble hold on tipping levers to a touching orthogonal peer/owner tie and
 resolves it through the owner narrowphase; a 2-segment `contact_quantization_adds_energy` hold remains.
 
+The [two-owner raster check](../operations/objectshard-lever-holds-001.md#two-masked-owners-at-one-raster-entry) recovers six late recuts locally. Actual simultaneous impacts still refuse.
+
 [The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
 - **4/8/16 segments:** a packed debris jam.
 - **2 segments:** historically a grazing sweep. The [strict rotation change](../operations/m5-tower-continuation-006.md#rotating-grazing-contacts) exposes a packed destination refusal at the same tick. Separate late recuts now complete in local Linux tests.

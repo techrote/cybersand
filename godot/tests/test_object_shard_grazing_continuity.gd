@@ -10,6 +10,9 @@ var all_sources: bool = false
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		match arg:
+			"--pair-693", "--pair-699", "--pair-702":
+				segments = 8
+				cut_tick = int(arg.trim_prefix("--pair-"))
 			"--two":
 				segments = 2
 				cut_tick = 900
