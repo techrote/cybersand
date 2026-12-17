@@ -328,3 +328,35 @@ Order ABBA BAAB with A as baseline, 90-second timeout per fresh process. Each sc
 | Rubble Press | 2282 | 891.5 | 3414 | 1493 |
 
 The measured operation is the workshop presentation call. It excludes digest work and GPU scanout. A separate Windows Tower sweep ran concurrently. No solver speedup is claimed.
+
+## Dense relocation grid
+
+Experimental native M5. The coordinator tracks planned movement by sorted
+claim index in a 4,096-bit local map. The lane validates authenticated source
+slots with a reusable bit set and sorts only destination keys, preserving
+delivery order. It checks wide coordinates before narrowing. Scratch costs
+16,896 bytes for 4,096 slots in the lane. Rejected batches leave ownership
+unchanged. No new control, save field or change to contact laws.
+
+On 2026-12-17 the Linux WSL x86-64 comparison of a491a6951 and the native
+delta in f67a01b20 used one pinned CPU, 24 alternating pairs, 120 seconds
+maximum per process and a dry 128 by 96 region. Build the probe below
+against each checkout using the same probe file. Repeat the eight-run sequence ABBA BAAB
+six times (48 executions overall).
+
+```sh
+g++ -std=c++20 -pthread -DNDEBUG -O3 -Inative/include \
+  tools/objectshard_m5/native_debris/contact_grid_bench.cpp \
+  native/src/{world,object_shard,material_rules,scheduler_geometry,settled_world_discovery,object_shard_coordinator}.cpp -o grid
+timeout 120 taskset -c 5 ./grid > grid.log
+grep -Ev '^(CHAIN|LANE)' grid.log | sha256sum
+```
+
+Sum CHAIN and LANE microseconds per grid per run before taking medians.
+At 64 by 64 grains this fell from 20,520.5 to 4,902 microseconds,
+including lane handoff from 12,334 to 307.5. Small cases varied in either
+direction. The ordered recorded move and reaction fields matched across
+all runs (SHA-256 d721ba7c54b21cca4e629c3cf9dbfd8f68bd5c27f63bfec9f6f475230789bc29).
+This isolates planning and handoff. Full frame costs, complete callback
+equivalence and general collision-chain scaling remain separate questions.
+The coordinator suite also checks failed batches followed by valid retries.
