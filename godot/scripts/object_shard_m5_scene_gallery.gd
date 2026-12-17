@@ -18,6 +18,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"key":"recut-workshop","title":"Recut Workshop"},
 	{"key":"loaded-levers","title":"Loaded Levers"},
 	{"key":"loaded-compact","title":"Loaded Compact"},
+	{"key":"rubble-press","title":"Rubble Press"},
 ]
 
 
@@ -50,6 +51,7 @@ static func recipe(scenario: int) -> Dictionary:
 		9: _recut(value)
 		10: _levers(value)
 		11: _loaded_compact(value)
+		12: _rubble_press(value)
 	value["expected_bodies"] = value.parts.size()
 	return value
 
@@ -193,6 +195,28 @@ static func _industrial(value: Dictionary) -> void:
 		_terrain(value,Rect2i(x-3,184,4,40))
 		_terrain(value,Rect2i(x+35,184,4,40))
 		_support(value,"Bay %d service ledge" % (bay+1),[Rect2i(x-3,179,42,5)])
+
+
+static func _rubble_press(value: Dictionary) -> void:
+	value.gravity = 60.0
+	value.instructions = "Cut each side feeder at its neck and Release moving native. Resume to fill the chamber. Remove the press catches, then open the floor. Reset to try compact loads, an empty drop or an early release."
+	value.domain = "Dry gravity press. The RedBrick plate falls freely between guides. Jam response Off may hold on confinement. Arrest and Bounce are optional."
+	# The feeder necks span side openings. Only the smaller island
+	# crosses into the shaft. Leave a discovery gap above each ledge.
+	_part(value,"Left feeder",43,[Rect2i(238,104,7,8),Rect2i(245,107,1,1),Rect2i(246,105,7,7)])
+	_part(value,"Right feeder",43,[Rect2i(267,104,7,8),Rect2i(266,107,1,1),Rect2i(259,105,7,7)])
+	_part(value,"Press plate",43,[Rect2i(248,79,16,8)])
+	for x: int in [240,268]:
+		_terrain(value,Rect2i(x,62,4,40))
+		_terrain(value,Rect2i(x,113,4,111))
+	for x: int in [226,282]:
+		_terrain(value,Rect2i(x,62,4,162))
+	_terrain(value,Rect2i(230,62,10,4))
+	_terrain(value,Rect2i(272,62,10,4))
+	_terrain(value,Rect2i(230,113,10,4))
+	_terrain(value,Rect2i(272,113,10,4))
+	_support(value,"Press catches",[Rect2i(244,88,7,2),Rect2i(261,88,7,2)])
+	_support(value,"Discharge floor",[Rect2i(244,166,24,2)])
 
 
 static func _tower(value: Dictionary) -> void:
