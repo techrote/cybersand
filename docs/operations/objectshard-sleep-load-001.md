@@ -174,3 +174,18 @@ only a fraction of the sleep saving.
   about a hundred carriers in the integrated application, a real failed
   interval while Rest load is held, same-world compact-slot reuse, and a
   split-off child body receiving rubble.
+
+## Integration checks on 17 December 2026
+
+Combined with #1055, application 6a32d69cd1 and Windows artifact 17146640598
+passed 114 lifecycle, 11 Rapier, 46 Tower and 75 Loaded Levers checks at
+each of four and eight segments. Windows 11, Godot 4.7, Rapier2D 0.35.2.
+The graphical control variant also passed at one, two and four steps per
+frame. Inserting just one frame wait before cap removal changed Wake's left
+tip from −0.0451 to −0.0079 rad at four segments, failing the mirrored tip
+check twice. Presentation alone passed. Timing sensitivity remains open.
+
+Linux job 154530941911 identified hypot@GLIBC_2.35 above the required
+2.34 floor. The correction uses the largest squared corner distance and
+one square root per owner. The sleep toggle now reports the selected
+weight mode. These measurements precede both corrections.

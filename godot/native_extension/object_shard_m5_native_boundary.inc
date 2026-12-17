@@ -145,12 +145,18 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
             // of residual motion. An exact zero test prevents resting stacks sleeping.
             const bool legacy_moving=v.x*v.x+v.y*v.y>0.25 || std::abs(v.angular)>0.01;
             // Carried sleeping load replaces the speed rule with displacement hysteresis.
-            double reach=0.0;
+            // Bounded local rectangle coordinates and a validated local COM.
+            // Compare squared radii and take one root per owner. The newer
+            // libm hypot symbol would raise the Linux bundle ABI floor.
+            double reach_squared=0.0;
             for(std::size_t k=0;k<owner.shape_count;++k){
                 const auto& r=owner.shapes[k];
-                for(const double x:{double(r.x),double(r.x)+r.width})for(const double y:{double(r.y),double(r.y)+r.height})
-                    reach=std::max(reach,std::hypot(x-owner.mass.com_x,y-owner.mass.com_y));
+                for(const double x:{double(r.x),double(r.x)+r.width})for(const double y:{double(r.y),double(r.y)+r.height}){
+                    const double dx=x-owner.mass.com_x,dy=y-owner.mass.com_y;
+                    reach_squared=std::max(reach_squared,dx*dx+dy*dy);
+                }
             }
+            const double reach=std::sqrt(reach_squared);
             if(object_shard_m5_sleep_load_support_moving(owner.mask,owner.resource,owner.transform,
                 v.x,v.y,v.angular,reach,legacy_moving))
                 moving[count++]=owner.mask;

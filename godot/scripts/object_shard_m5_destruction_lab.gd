@@ -225,7 +225,7 @@ func _make_ui() -> void:
 	settings.add_child(_jam_picker)
 	_sleep_toggle = CheckButton.new()
 	_sleep_toggle.text = "Debris sleep"
-	_sleep_toggle.tooltip_text = "Experimental. Resting native rubble skips motion and stops loading its support. Small support movements may not wake it. Switch off to wake all."
+	_sleep_toggle.tooltip_text = "Experimental. Resting native rubble skips motion. Sleeping weight controls its load on supports. Small support movements may not wake it. Switch off to wake all."
 	_sleep_toggle.button_pressed = _debris_sleep
 	_sleep_toggle.toggled.connect(_set_debris_sleep)
 	settings.add_child(_sleep_toggle)
@@ -1927,7 +1927,7 @@ func _set_debris_sleep(enabled: bool) -> void:
 			_notice.text = "Debris sleep unchanged: " + str(applied.get("reason", "refused"))
 			return
 	_debris_sleep = enabled
-	_notice.text = "Debris sleep on. Sleeping rubble stops loading its support." if enabled else "Debris sleep off. All native rubble is awake."
+	_notice.text = ("Debris sleep on. Sleeping weight: " + SLEEP_LOAD_MODES[_sleep_load_mode]) if enabled else "Debris sleep off. All native rubble is awake."
 
 
 func _set_sleep_load_mode(index: int) -> void:
