@@ -25,6 +25,7 @@ const SceneGallery = preload("res://scripts/object_shard_m5_scene_gallery.gd")
 const JAM_MODES: Array = ["Off","Arrest","Bounce"]
 const JAM_RESTITUTION: Array[float] = [0.0,0.0,0.35]
 var _jam_mode: int = 0
+var _interval_button: Button
 var _jam_picker: OptionButton
 var _sleep_toggle: CheckButton
 var _debris_sleep: bool = false
@@ -203,7 +204,7 @@ func _make_ui() -> void:
 	column.add_child(controls)
 	_button(controls,"Reset selected scenario",func() -> void: _mixed_mode = false; _replace_world())
 	_pause_button = _button(controls,"Resume",_toggle_pause)
-	_button(controls,"Single interval",_single_interval)
+	_interval_button = _button(controls,"Single interval",_single_interval)
 	_cut_action = _button(controls,"Cut selected",_request_selected_cut)
 	_static_release = _button(controls,"Promote painted structures",_promote_renaissance_structures)
 	_moving_release = _button(controls,"Release native",func() -> void: _queue_renaissance_route(false))
@@ -296,6 +297,8 @@ func _make_ui() -> void:
 func _replace_world() -> void:
 	if not _retire_world():
 		return
+	_pause_button.disabled = false
+	_interval_button.disabled = false
 	_active_scenario = _scenario
 	_compact_cut_target.clear()
 	_compact_cut_texture = null
@@ -504,6 +507,33 @@ func _complete_pending() -> void:
 		_notice.text = "Forward completion: "+str(receipt.get("phase",receipt.get("reason","held")))
 	else:
 		_notice.text = "No pending material transition."
+
+
+func _stop(message: String) -> void:
+	super._stop(message)
+	if is_instance_valid(_status):
+		_status.text = "Held   Last published tick %d   Reset selected scenario to continue" % int(_frame.get("tick", -1))
+	if is_instance_valid(_pause_button):
+		_pause_button.text = "Held"
+		_pause_button.disabled = true
+	if is_instance_valid(_interval_button):
+		_interval_button.disabled = true
+
+
+func _interval_refusal_detail(result: Dictionary) -> String:
+	var detail := super._interval_refusal_detail(result)
+	if detail not in ["native_semantic_completion", "native_semantic_completion_failed"] or _world == null:
+		return detail
+	var contact: Dictionary = _world.object_shard_m5_status().get("native_contact", {})
+	if not contact.get("held", false):
+		return detail
+	var reason := str(contact.get("hold_reason", ""))
+	match reason:
+		"native_contact_quantized_energy":
+			return "rounding the debris impulse would add energy [" + reason + "]"
+		"native_contact_incompatible_tie":
+			return "debris met conflicting blockers at the same time [" + reason + "]"
+	return reason if not reason.is_empty() else detail
 
 
 func _present() -> void:
@@ -1008,7 +1038,17 @@ func _layout() -> void:
 	# clamped by its previous child minimum during a wrapping-header resize.
 	_detail_panel.custom_minimum_size = Vector2(maxf(280.0,detail_width-22.0),0)
 	_detail_scroll.size = Vector2(detail_width,maxf(160.0,size.y-_world_view_rect.position.y-24.0))
-	_present()
+	if _stopped:
+		# Export, zoom and resize can change the projection after a failed
+		# interval. Only reproject the last published frame, never resample.
+		for shard: Dictionary in _frame.get("shards", []):
+			var sprite: Sprite2D = _sprites.get(int(shard.id))
+			if shard.has_body and is_instance_valid(sprite):
+				sprite.position = _origin + Vector2(shard.position_x, shard.position_y) * _scale
+				sprite.scale = Vector2.ONE * _scale
+		_overlay.queue_redraw()
+	else:
+		_present()
 	queue_redraw()
 
 
@@ -1044,6 +1084,9 @@ func _set_renaissance_view(zoom: int) -> void:
 	_view_zoom = zoom
 	_view_picker.select([1,2,4].find(zoom))
 	_layout()
+	if _stopped:
+		_notice.text = "Held at the last published frame. Reset selected scenario to continue."
+		return
 	_notice.text = "Whole World view restored." if zoom==1 else "View %d× focused on the selected material. Focus selection recentres it; material outside this clipped view remains simulated." % zoom
 
 
@@ -1915,7 +1958,8 @@ func _pulse_selected() -> void:
 		"impulse":direction*speed*float(shard.mass),"torque":angular*float(shard.inertia)}]
 	var accepted: bool = _step(commands)
 	_record_renaissance_event("owner-impulse",{"accepted":accepted,"commands":commands})
-	_notice.text = "One impulse consumed by the selected owner. Subsequent routing still requires valid motion and placement."
+	if accepted:
+		_notice.text = "One impulse consumed by the selected owner. Subsequent routing still requires valid motion and placement."
 	_present()
 
 
