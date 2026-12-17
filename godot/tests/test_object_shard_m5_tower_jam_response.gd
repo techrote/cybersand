@@ -91,6 +91,10 @@ func _fencing() -> void:
 	check(owner.prepare_segment().get("accepted",false), "fencing control prepares a segment")
 	check(not owner.set_contact_arrest(true,0.0).get("accepted",true), "owner refuses a mode change in a prepared segment")
 	check(not workshop._world.object_shard_set_contact_arrest(true,0.0).get("accepted",true), "native refuses a mode change in a prepared segment")
+	check(not owner.set_debris_sleep(true).get("accepted",true), "owner refuses sleep while prepared")
+	check(not workshop._world.object_shard_set_debris_sleep(true).get("accepted",true), "native refuses sleep while prepared")
+	workshop._sleep_toggle.button_pressed = true
+	check(not workshop._sleep_toggle.button_pressed and not workshop._debris_sleep, "refused sleep keeps the visible state")
 	check(not owner.contact_arrest_status().enabled, "refused change leaves the reference mode")
 	check(owner.cancel_interval().get("accepted",false), "fencing control cancels the prepared interval")
 	check(owner.set_contact_arrest(true,0.0).get("accepted",false), "mode changes at a segment boundary")
@@ -98,7 +102,31 @@ func _fencing() -> void:
 	await _close()
 
 
+func _sleep_control() -> void:
+	if not await _open(1, 4):
+		await _close()
+		return
+	check(not workshop._sleep_toggle.button_pressed, "sleep starts off")
+	workshop._sleep_toggle.button_pressed = true
+	check(workshop._debris_sleep, "sleep enabled via workshop")
+	for i in range(300):
+		if not workshop._step():
+			check(false, "sleep route stopped at interval %d" % i)
+			break
+	var before: Dictionary = workshop._world.object_shard_m5_status().get("debris_stats", {})
+	var sleeping := int(before.get("asleep_now", 0))
+	check(before.get("debris_sleep", false) and sleeping > 0, "resting tower debris sleeps")
+	workshop._sleep_toggle.button_pressed = false
+	var after: Dictionary = workshop._world.object_shard_m5_status().get("debris_stats", {})
+	check(not after.get("debris_sleep", true) and int(after.get("asleep_now", -1)) == 0, "disable wakes every sleeper")
+	check(int(after.get("wakes", -1)) == int(before.get("wakes", 0)) + sleeping, "wake ledger matches live sleepers")
+	check(int(after.get("active", -1)) == int(before.get("active", 0)), "waking retains live debris")
+	check(workshop._step(), "awake population continues")
+	await _close()
+
+
 func run() -> void:
+	await _sleep_control()
 	var off4: Dictionary = await _mode_run(0, 4)
 	check(off4.stopped and int(off4.held_tick) == 85, "reference holds at the first packed jam at four segments (tick %d)" % int(off4.held_tick))
 	check(off4.predicate == "contact_chain_destination_unavailable", "reference keeps its explicit native refusal: " + str(off4.predicate))

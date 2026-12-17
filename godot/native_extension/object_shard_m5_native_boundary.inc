@@ -44,6 +44,7 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
     if(!lane.active()) {boundary.receipts.clear();boundary.prepared=false;return true;}
     if(!Thread::is_main_thread() || !mechanical_owner() || !shard_owner() || boundary.held) return false;
     if(lane.preparation_pending()) return boundary.prepared&&!boundary.applied;
+    if(lane.debris_sleep()!=debris_sleep_requested_ && !lane.set_debris_sleep(debris_sleep_requested_))return false;
     if(lane.owner_tie_arrest()!=shard_lab_->coordinator_->contact_arrest_enabled() &&
         !lane.set_owner_tie_arrest(shard_lab_->coordinator_->contact_arrest_enabled())) return false;
     const auto proof=shard_lab_->coordinator_->m4_owner_readback();auto& coordinator=*shard_lab_->coordinator_;
@@ -129,6 +130,20 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
         owner.velocity={micro.observation.vx,micro.observation.vy,micro.observation.angular_velocity};
         owner.shape_count=actual.shape_count;std::copy_n(actual.shapes.begin(),owner.shape_count,owner.shapes.begin());
         if(!effective(owner,micro.capture.mass))return false;
+    }
+    if(lane.debris_sleep()){
+        // Translation parallel to a wide support can leave its raster unchanged.
+        std::array<std::uint16_t,std::tuple_size_v<decltype(boundary.owners)>> moving{};
+        std::size_t count=0;
+        for(std::size_t i=0;i<boundary.owner_count;++i){
+            const auto& owner=boundary.owners[i];
+            const auto& v=owner.velocity;
+            // Over the 12-interval quiet window allow 0.1 cell or 0.002 radian
+            // of residual motion. An exact zero test prevents resting stacks sleeping.
+            if(v.x*v.x+v.y*v.y>0.25 || std::abs(v.angular)>0.01)
+                moving[count++]=owner.mask;
+        }
+        if(!lane.set_moving_supports(std::span(moving.data(),count)))return false;
     }
     if(!lane.set_owner_contact_resolver(this,
         [](void* context,const m5_debris::world_v2::OwnerContactRequest& request) noexcept {

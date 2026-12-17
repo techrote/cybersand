@@ -84,6 +84,10 @@ motion-custody limit and is unchanged. GDScript only; no native or runtime chang
 
 ## Fragmentation Tower M5-TOWER-CONTINUATION-006 — 2026-12-15, Draft/HOLD (corrected after review)
 
+The Workshop also offers experimental [Debris sleep](../operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default).
+It starts off. Sleeping native rubble retains custody but stops transmitting weight.
+Dynamic support fidelity and cross-platform performance remain open.
+
 [The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
 - **4/8/16 segments:** a packed debris jam.
 - **2 segments:** a grazing sweep.

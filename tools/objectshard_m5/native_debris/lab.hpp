@@ -29,7 +29,9 @@ inline bool inherited_velocity(double x,double y,double cx,double cy,double vx,d
     if(!std::isfinite(qx)||!std::isfinite(qy)||std::abs(qx)>speed_cap||std::abs(qy)>speed_cap)return false;
     out={int(std::lround(qx)),int(std::lround(qy))};return true;
 }
-struct Piece {std::uint64_t id=0; Cell cell{}; Pos q{}; Velocity v{}; bool parked=false; RationalMotionResidual residual{};};
+struct Piece {std::uint64_t id=0; Cell cell{}; Pos q{}; Velocity v{}; bool parked=false; RationalMotionResidual residual{};
+    // Optional settlement sleep state (optional M5 mode; inert otherwise).
+    Pos rest_cell{-1,-1}; std::uint64_t sleep_sig=0; std::uint16_t quiet=0; std::uint16_t support_mask=0; bool asleep=false;};
 enum class Mode {lattice,ballistic};
 enum class Admission {accepted,capacity,invalid,occupied,unsupported,held};
 struct Ledger {
