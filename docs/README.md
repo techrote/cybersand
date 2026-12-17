@@ -98,8 +98,8 @@ provides ordinary routes, original scenarios and live Water configuration. Missi
 010A / #976 was the cumulative product and Windows delivery authority; the admitted
 mainline is now the development foundation.
 
-[PixelBoats HYDROMECHANICS-002](operations/pixelboats-hydromechanics-002.md) (Draft/HOLD,
-2026-12-15) explains neutral heave and drift on gameplay Wave Water. Heave is
+[PixelBoats HYDROMECHANICS-002](operations/pixelboats-hydromechanics-002.md) (2026-12-17) covers the
+per-hull controls and whole-World Harbour calm preset and explains neutral heave and drift on gameplay Wave Water. Heave is
 self-excited by the cellular hull boundary, the basin has its own settling slosh, and v1
 drift comes from a Water-contact bias. It adds the opt-in flotation calm and bow-rise
 controls, with defaults unchanged.

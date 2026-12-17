@@ -66,4 +66,54 @@ func run() -> void:
 	await process_frame
 	scroll.scroll_vertical = 760
 	await capture("flotation-measurements",lab.window)
+	lab.close()
+	await check_harbour_controls()
 	await finish()
+
+func check_harbour_controls() -> void:
+	var boats = ui.pixelboats
+	var water = ui.water_spray
+	if not check(boats.load_scene("flotation",{},Vector2i(768,512),Boat.ID),"create Still-water harbour"): return
+	if not await until(installed,"harbour ready"): return
+	boats.open()
+	check(boats.heave_calm.value == 0.0 and boats.pitch_calm.value == 0.0 and boats.bow_rise.value == 1.0,"original hull control defaults")
+	boats.heave_calm.value = 0.8
+	boats.pitch_calm.value = 0.2
+	boats.bow_rise.value = 1.5
+	var options: Dictionary = ui.actor(ui.applied,boats._first_boat()).options
+	check(not options.has("flotation_damping") and not options.has("flotation_pitch_damping"),"hull controls stage edits")
+	if not check(boats.apply_hull_fields(),"apply hull controls"): return
+	if not await until(installed,"hull controls acknowledged"): return
+	boats.close()
+	boats.open()
+	check(is_equal_approx(boats.heave_calm.value,0.8) and is_equal_approx(boats.pitch_calm.value,0.2) and boats.bow_rise.value == 1.5,"reopened controls reflect applied hull")
+	var box: ScrollContainer = boats.window.find_children("*","ScrollContainer",true,false)[0]
+	await process_frame
+	box.ensure_control_visible(boats.response)
+	await capture("harbour-controls",boats.window)
+	boats.close()
+	if not check(boats.change_feel("loaded"),"switch to Loaded / deliberate"): return
+	if not await until(installed,"loaded hull acknowledged"): return
+	options = ui.actor(ui.applied,boats._first_boat()).options
+	check(is_equal_approx(options.mass_multiplier,1.6) and is_equal_approx(options.get("flotation_damping",0.0),0.8) and is_equal_approx(options.get("flotation_pitch_damping",0.0),0.2) and options.boat.get("thrust_pitch",1.0) == 1.5,"loaded profile preserves optional response")
+	var preset := -1
+	for index: int in water._wave_preset.item_count:
+		if water._wave_preset.get_item_text(index) == "Harbour calm · whole World": preset = index
+	if not check(preset >= 0,"Harbour calm available in Wave tuning"): return
+	var before: Dictionary = host.tower_context.wave_flow.parameters.duplicate()
+	water._wave_preset.select(preset)
+	water._wave_preset.item_selected.emit(preset)
+	check(host.tower_context.wave_flow.parameters == before and water._wave_fields["workbench_wave_body_push_by_mass"].value == 0,"harbour settings staged only")
+	if not check(water._apply_wave(),"apply harbour settings"): return
+	if not await until(installed,"harbour settings acknowledged"): return
+	var applied: Dictionary = host.tower_context.wave_flow.parameters
+	check(applied.body_push_by_mass == 0 and applied.calm == 512 and applied.stick == 512 and applied.sleep_after == 30 and applied.coast == 16 and applied.damp_shift == 7 and applied.deep_gain == 0 and applied.floor_gain == 0 and applied.flux_smoothing == 0 and applied.calm_damp_shift == 3,"native harbour settings")
+	boats.open()
+	boats.heave_calm.value = 0.0
+	boats.pitch_calm.value = 0.0
+	boats.bow_rise.value = 1.0
+	if not check(boats.apply_hull_fields(),"restore hull defaults"): return
+	if not await until(installed,"original hull response acknowledged"): return
+	options = ui.actor(ui.applied,boats._first_boat()).options
+	check(not options.has("flotation_damping") and not options.has("flotation_pitch_damping") and not options.boat.has("thrust_pitch"),"default fields absent again")
+	boats.close()

@@ -89,7 +89,7 @@ class QualificationBoundaries(unittest.TestCase):
                 expression = expression.replace(key, value)
             code = compile(expression, '<owner-refinement guard>', 'eval')
             for repository in ('techrote/cybersand', 'other/fork'):
-                for branch in (*c.OWNER_BRANCHES, 'main', 'codex/admit-web-other', 'codex/admit-wave-other', 'codex/admit-assists-other', 'codex/admit-drain-other', 'codex/admit-tracks-other', 'codex/admit-split-other', 'codex/admit-tower-other', 'codex/recover-air-other', 'codex/m5-loaded-support-other', 'codex/m5-tower-tie-other', 'codex/workbench-sky-hud-other', 'codex/boat-driver-phase-other', 'codex/grey-area-recovery-other', 'codex/m5-debris-sleep-other', 'codex/m5-exact-settle-other', 'codex/track-coupling-004-other'):
+                for branch in (*c.OWNER_BRANCHES, 'main', 'codex/admit-web-other', 'codex/admit-wave-other', 'codex/admit-assists-other', 'codex/admit-drain-other', 'codex/admit-tracks-other', 'codex/admit-split-other', 'codex/admit-tower-other', 'codex/recover-air-other', 'codex/m5-loaded-support-other', 'codex/m5-tower-tie-other', 'codex/workbench-sky-hud-other', 'codex/boat-driver-phase-other', 'codex/grey-area-recovery-other', 'codex/m5-debris-sleep-other', 'codex/m5-exact-settle-other', 'codex/track-coupling-004-other', 'codex/harbour-controls-004-other'):
                     for event in ('push', 'workflow_dispatch', 'pull_request'):
                         values = dict(repository=repository, ref='refs/heads/' + branch, event=event)
                         expected = repository == 'techrote/cybersand' and (

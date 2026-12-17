@@ -30,6 +30,9 @@ var current := SpinBox.new()
 var mass := SpinBox.new()
 var inertia := SpinBox.new()
 var flotation := SpinBox.new()
+var heave_calm := SpinBox.new()
+var pitch_calm := SpinBox.new()
+var bow_rise := SpinBox.new()
 var drag := SpinBox.new()
 var slam := SpinBox.new()
 var thrust := SpinBox.new()
@@ -202,6 +205,13 @@ func _build_window() -> void:
 	wb._spin(row,"Water drag ×",drag,0,4,0.05,1)
 	wb._spin(row,"Entry resistance ×",slam,0,4,0.05,1)
 	row = wb._row(body)
+	wb._spin(row,"Heave calm (s)",heave_calm,0,1,0.05,0)
+	wb._spin(row,"Pitch calm (s)",pitch_calm,0,1,0.05,0)
+	wb._spin(row,"Bow rise ×",bow_rise,0,4,0.05,1)
+	heave_calm.tooltip_text = "Reduce vertical motion relative to Water at the surface. Zero keeps the original response. Does not hold position."
+	pitch_calm.tooltip_text = "Damp rocking at the surface. Higher settings also resist piloting input. Zero keeps the original response."
+	bow_rise.tooltip_text = "Scale the turning effect of thrust about the hull. 1 uses the original lever arm. No added propulsion."
+	row = wb._row(body)
 	wb._spin(row,"Thrust ×",thrust,0,3,0.05,1)
 	wb._spin(row,"Throttle response",response,0.25,10,0.05,2.4)
 	wb._button(row,"Apply hull tuning",apply_hull_fields)
@@ -274,7 +284,7 @@ func shutdown() -> void:
 	# The detailed Window is lazy. Its not-yet-parented controls are Nodes,
 	# not reference-counted resources, and must be retired on ordinary exit.
 	for node: Node in [status,scenario,solver,wave_enabled,amplitude,period,current,
-			mass,inertia,flotation,drag,slam,thrust,response,hydro_model,canvas,vessel,canvas_description,
+			mass,inertia,flotation,heave_calm,pitch_calm,bow_rise,drag,slam,thrust,response,hydro_model,canvas,vessel,canvas_description,
 			vessel_description,operation_description]:
 		if is_instance_valid(node) and node.get_parent() == null: node.free()
 	_pending_config.clear()
@@ -489,7 +499,10 @@ func change_feel(id: String) -> bool:
 	if Config.item(Config.FEELS,id).is_empty(): return wb.refuse("Unknown physical-feel profile.")
 	var model := StringName(str(wb.actor(wb.applied,_first_boat()).get("model",Boat.ID)))
 	var options := _profile_options(id,model)
-	var prior: Dictionary = wb.actor(wb.applied,_first_boat()).get("options",{}).get("hydromechanics",{})
+	var applied: Dictionary = wb.actor(wb.applied,_first_boat()).get("options",{})
+	for key: String in ["flotation_damping","flotation_pitch_damping"]:
+		if applied.has(key): options[key] = applied[key]
+	var prior: Dictionary = applied.get("hydromechanics",{})
 	if prior.get("model","") == "maritime-v2":
 		var chosen := prior.duplicate(true)
 		chosen.drag = options.hydromechanics.drag
@@ -504,6 +517,8 @@ func change_feel(id: String) -> bool:
 		var thrust_multiplier: float = options.boat.thrust_multiplier
 		options.boat.merge(retained,true)
 		options.boat.thrust_multiplier = thrust_multiplier
+	var prior_boat: Dictionary = applied.get("boat",{})
+	if prior_boat.has("thrust_pitch"): options.boat.thrust_pitch = prior_boat.thrust_pitch
 	return _apply_options(options,id)
 
 func apply_hull_fields() -> bool:
@@ -522,6 +537,13 @@ func apply_hull_fields() -> bool:
 	options["boat"] = rig.pixelboat_state().get("parameters",options.get("boat",Boat.boat_defaults())).duplicate(true) if rig != null else options.get("boat",Boat.boat_defaults()).duplicate(true)
 	options.boat.thrust_multiplier = thrust.value
 	options.boat.throttle_slew = response.value
+	# Keep optional fields absent for stock settings and old voyages.
+	if heave_calm.value > 0.0: options.flotation_damping = heave_calm.value
+	else: options.erase("flotation_damping")
+	if pitch_calm.value > 0.0: options.flotation_pitch_damping = pitch_calm.value
+	else: options.erase("flotation_pitch_damping")
+	if not is_equal_approx(bow_rise.value,1.0): options.boat.thrust_pitch = bow_rise.value
+	else: options.boat.erase("thrust_pitch")
 	return _apply_options(options,str(_settings().feel))
 
 func _apply_options(options: Dictionary, profile_id: String) -> bool:
@@ -557,6 +579,9 @@ func _sync_fields() -> void:
 	mass.set_value_no_signal(float(options.mass_multiplier))
 	inertia.set_value_no_signal(float(options.inertia_multiplier))
 	flotation.set_value_no_signal(float(hydro.density)/float(Boat.hydro_defaults().density))
+	heave_calm.set_value_no_signal(float(options.get("flotation_damping",0.0)))
+	pitch_calm.set_value_no_signal(float(options.get("flotation_pitch_damping",0.0)))
+	bow_rise.set_value_no_signal(float(engine.get("thrust_pitch",1.0)))
 	drag.set_value_no_signal(float(hydro.drag))
 	slam.set_value_no_signal(float(hydro.slam))
 	thrust.set_value_no_signal(float(engine.thrust_multiplier))

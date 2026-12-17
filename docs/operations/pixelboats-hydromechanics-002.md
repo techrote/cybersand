@@ -198,3 +198,73 @@ hydromechanics, checkpoint, hydro geometry, maritime hydrodynamics and mechanica
 boat boundary fixtures also passed with those controller and damping scripts.
 No local per-test timeout was set. Neutral heave and drift still require
 independent assessment. The optional authoring controls leave defaults intact.
+
+## Harbour tuning on the Workbench — 17 December 2026
+
+In PixelBoats → Hull and propulsion, stage **Heave calm (s)** and
+**Pitch calm (s)** independently (0–1 s, stock 0). Try 0.8 and 0.2 in
+Still-water harbour. Leave **Bow rise ×** at 1 initially. Use **Apply hull
+tuning** and wait for the owner replacement. Terrain and pose survive,
+controller state restarts. Pitch calm resists pilot input too. Restore
+0, 0, 1 and apply to remove the three optional keys. The existing voyage
+format carries these settings. This does not anchor the boat.
+
+For a separate Wave Flow experiment, open Water Lab → Wave tuning.
+Set **Push by amount** to 0 and apply with **Apply solver / tuning**.
+This changes Water reaction for the **whole World**. A thin wet cell can
+then push as strongly as a full one, including against other actors.
+Use a separate voyage for experiments. For a quieter surface too, stage
+**Harbour calm · whole World** and apply. It sets body_push_by_mass 0,
+calm 512, calm_damp_shift 3, stick 512, coast 16, damp_shift 7, deep_gain 0,
+floor_gain 0, flux_smoothing 0 and sleep_after 30. Other staged values
+including spill remain yours. **Gameplay default** also resets spill.
+Keep a copy of custom values before replacing them.
+
+### Windows observations
+
+Local scratch delta on integrated main 3cf317b34831f457bc486a61361f20b41e7a6f6b
+with the PixelBoats panel, Water spray panel and flotation UI test changes.
+Windows evaluator 17064547600 from application f8f6e9dde3c2425fd7deb76d4ed286982b5bb8f0,
+Godot 4.7, Rapier2D 0.35.2. The graphical test
+`Godot --rendering-method gl_compatibility --path godot --script res://tests/test_owner_playthrough_flotation_ui.gd`
+passed 34 checks on TITAN RTX 581.80, including a loaded profile switch, staged and acknowledged
+changes and restore. Separate fresh-process voyage readback retained
+0.8, 0.2, 1.5 and the Wave preset.
+
+An external headless Workbench probe started each vessel fresh at x=354
+in Still-water harbour, 768×512, Balanced, Wave Flow, six workers, driver
+off, original wet-surface forces. Sample the first hull every 30 physics
+steps through 2,400 (2,399–2,400 native ticks). Signed horizontal change
+and sampled vertical range in cells over steps 1,200–2,400 follow.
+Stock, Off plus calm hull and Harbour calm plus calm hull were repeated
+in an isolated profile. All six repeats agreed to the precision shown.
+Other rows are single trials per hull. Calm hull means 0.8/0.2/1.
+
+| Setup | Runner Δx | Runner y range | Platform Δx | Platform y range |
+|---|---:|---:|---:|---:|
+| Stock | −171.93 | 10.02 | −93.88 | 8.54 |
+| Calm hull only | −124.52 | 2.03 | −122.40 | 2.47 |
+| Push by amount off | −3.04 | 6.02 | +1.11 | 6.57 |
+| Off plus calm hull | +0.02 | 1.23 | +0.14 | 1.35 |
+| Harbour calm plus calm hull | −0.13 | 0.58 | −1.04 | 0.81 |
+
+Selecting maritime forces in the same panel, keeping stock Wave settings
+and retaining the displayed density, drag and slam, yielded +17.81 and
++4.41 cells of late drift respectively. With calm hull those became
++38.31 and +40.59 even as vertical ranges fell to 1.10 and 1.58.
+Changing the contact model alone does not guarantee station keeping.
+
+With push by amount off and calm hull, the Runner pitched from 6.9°
+to 15.0° during D (steps 90–150), then 9.9° to 3.0° during A (180–240).
+W (300–540) moved x from 354.4 to 411.0 and S (720–1,020) from 419.2
+to 378.2. This checks response in one basin. It leaves current-following,
+loaded voyages, mixed actors and owner handling acceptance open. The
+original neutral qualification remains failed. Defaults are unchanged.
+
+The Loaded / deliberate profile (1.6× mass, 1.4× inertia, 1.15× drag)
+gave late Δx of −42.05 and −58.29, vertical ranges 13.41 and 13.09
+for Runner and Platform. With Push by amount 0 plus calm hull, those
+became −0.73 and +0.62, ranges 0.49 and 1.90. Harbour calm plus calm
+hull gave −0.51 and −0.11, ranges 0.47 and 0.59. Each loaded case ran
+once. The profile changes several parameters together and does not test
+cargo pickup, shifting payloads or unloading.
