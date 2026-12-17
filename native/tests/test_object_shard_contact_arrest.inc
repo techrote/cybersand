@@ -314,6 +314,19 @@ void m5_contact_admission_thresholds_are_bounded() {
         CHECK(e.admitted==admitted&&!e.exhausted&&budget==7);
         if(admitted)CHECK(std::abs(e.depth-depth)<1e-12&&e.normal.x==1&&e.normal.y==0);
     }
+    constexpr auto shallow=Coordinator::kShallowContactDepth;
+    for(const auto [depth,admitted]:{std::pair{0.,false},std::pair{shallow/2,true},
+            std::pair{shallow,true},std::pair{shallow+1./65536,false}}) {
+        std::uint32_t budget=1;
+        const auto e=nc::embedded_contact(frame,body,{4.5-depth,2},shallow,budget);
+        CHECK(e.admitted==admitted&&!e.exhausted&&budget==0);
+    }
+    const std::array<Rect,2> competing{{{0,0,4,4},{1,0,4,4}}};
+    for(std::uint32_t probes:{1U,2U}) {
+        auto budget=probes;
+        const auto e=nc::embedded_contact(frame,competing,{4.5-shallow,2},shallow,budget);
+        CHECK(!e.admitted&&e.exhausted==(probes==1)&&budget==0);
+    }
     std::uint32_t none=0;
     CHECK(nc::embedded_contact(frame,body,{4.2,2},Coordinator::kContactEmbedAdmission,none).exhausted);
     // A sweep capped at one advancement step that ends inside the skin is a

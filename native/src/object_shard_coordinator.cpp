@@ -2411,14 +2411,14 @@ Outcome Coordinator::inspect_protected_contact(std::size_t claim_index,std::uint
                 native_contact::strict_iterations(candidate.before.rotation,candidate.after.rotation));
         probes=config_.relocation_probe_budget-remaining;metrics_.relocation_probes+=current.probes;
         metrics_.contact_touch_admissions+=current.touch_admissions;
-        // Opt-in contact admission: a grain already embedded in the owner's
-        // starting pose by at most kContactEmbedAdmission is a contact at time
-        // zero along its minimum-overlap normal; the ordinary chain plan must
-        // still eject it beyond the support or the cohort is refused.
-        if (contact_arrest_enabled_ && !current.valid && current.initial_penetration) {
+        // A shallow starting overlap is a contact at time zero. Test every
+        // shape against the same depth bound. The separating exit or the
+        // ordinary chain plan still has to clear the owner.
+        if (!current.valid && current.initial_penetration) {
+            const double depth_limit=contact_arrest_enabled_?kContactEmbedAdmission:kShallowContactDepth;
             auto remaining_embed=config_.relocation_probe_budget-probes;
             const auto embedded=native_contact::embedded_contact(contact::frame(contact_pose(candidate.before)),
-                candidate.shapes,native_center,kContactEmbedAdmission,remaining_embed);
+                candidate.shapes,native_center,depth_limit,remaining_embed);
             metrics_.relocation_probes+=(config_.relocation_probe_budget-probes)-remaining_embed;
             probes=config_.relocation_probe_budget-remaining_embed;
             if (embedded.exhausted) {selected_owner=&candidate;return refuse(Outcome::Capacity,"contact_embed_probe_budget");}
