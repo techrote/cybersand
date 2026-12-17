@@ -212,6 +212,17 @@ func refresh_observation() -> Dictionary:
 	_observation = result
 	return _observation.duplicate(true)
 
+# Both sections must accept the same live command. Restoration still
+# honours each section separately for older asymmetric continuations.
+func accepts_track_strength(value: float) -> bool:
+	return super.accepts_track_strength(value) and is_instance_valid(_rear) and _rear.accepts_track_strength(value)
+
+func set_approach_run(value: float) -> bool:
+	return super.set_approach_run(value) and _rear.set_approach_run(value)
+
+func set_traction_control(value: float) -> bool:
+	return super.set_traction_control(value) and _rear.set_traction_control(value)
+
 func capture_state() -> Dictionary:
 	var result: Dictionary = super.capture_state()
 	result["articulation_schema"] = 1

@@ -4,13 +4,13 @@ status: Current
 document-kind: guide
 scope: How inclined track runs load native soil within the six-station seam, the support, bearing, riser and rigid-only rules, soft engagement, the optional traction control, persistence across architectures, and measured results including adverse ones
 canonical-for: [pixeltanks-tracked-ground-002, pixeltanks-traction-control]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-17
 related-documents: [pixeltanks-tracked-ground-003.md, ../audits/pixeltanks-tracked-ground-002/README.md]
 ---
 
 # Track runs on yielding soil (TRACKED-GROUND-002)
 
-**Draft/HOLD.** Source: #1033 `639534a29a1b676f4e016c15cf17098c2556405f` with #1030
+The original controls were integrated in #1037. Historical source: #1033 `639534a29a1b676f4e016c15cf17098c2556405f` with #1030
 `c2cfa764a478ec2487f0e2781d4459c83ea56010` merged (`d766ec5c`), then this change. GDScript
 only. Native runtime `61ecbc46…` and Rapier `e2be5d38…` are unchanged, so no new runtime
 delivery is needed. Runs and traction control are both **off by default**; stock handling
@@ -104,17 +104,23 @@ On soil, physics traction is Coulomb (µ·load) and does not depend on slip spee
 excavation does: dose ∝ pressure × slip speed × time. A stuck track spinning at
 30 cells/s digs itself in.
 
-`traction_control` (0–1, raycast only) lets each belt run only as fast as the slip that
-already delivers its available traction (×1.25, plus 1 cell/s). Requested force still
-saturates, so pulling force is unchanged; only surplus spin is removed. There is no
-injected force and no torque increase.
+`traction_control` (0–1, raycast only) limits surplus spin using the slip
+needed for the available traction (×1.25, plus 1 cell/s). On a grade or during
+rollback this target can cross zero. The limiter now stays between zero and the
+slewed belt demand, including on the rear run. The chassis can still slide.
+Torque, power and grip limits remain in force. Actual pulling force can change.
+
+Workshop commands for **Track runs** and **Traction control** apply to both
+sections of an articulated crawler. Continuation preserves each section's own
+saved strength, including older asymmetric saves. The next live command for
+that control sets both sections together.
 
 It is available as:
 - a Workshop **Traction control** button beside **Track runs**;
 - `vehicle.set_traction_control`;
 - the definition key `traction_control`.
 
-## 6. Results (one worker, 1024 × 512)
+## 6. Historical results (one worker, 1024 × 512)
 
 **Original routes, max x (final):**
 
@@ -232,3 +238,38 @@ crate on open ground and refused a duplicate at the same point. After Play,
 pause and Save continuation, a fresh process reopened the crate, excavator,
 Track runs and Traction control paused. Load readings resumed on Play.
 This verifies one route. Owner handling acceptance remains open.
+
+## Direction and articulated controls, 17 December 2026
+
+Windows 11, Godot 4.7 stable, Rapier2D 0.35.2, Compatibility OpenGL
+3.3 NVIDIA TITAN RTX 581.80. Source 3cf317b348 plus the GDScript and
+test changes in this checkpoint. The Windows evaluator from 49937526805
+supplied the runtime (artifact 17064547600, inner ZIP SHA-256
+3804be3421696946f3f6493790876dbdc2c3df2a200c970b865d6a69f3a59ea1).
+Run the following scripts under res://tests/pixeltanks with --script.
+No per-test local timeout was set.
+
+- Headless test_track_approach_runs.gd failed three assertions before the
+  correction. After 120 braking turns and 600 turns at +0.65 on Granular
+  (1024 × 512, one worker, both assists), Mammoth reported negative belt
+  speed on 1,194 of 4,390 loaded side samples. Centipede omitted the live
+  controls on its rear section and consequently on fresh restore.
+  The corrected suite passed 40 checks, with 0 of 4,418 negative samples.
+  test_track_runs_terrain.gd passed 51, test_tracks.gd 406 and
+  test_owner_brake_water.gd nine.
+- In an external forward/reverse check with both assists, Scout, Mammoth,
+  Excavator and Centipede drove Granular and Owner Workyard for 120 braking,
+  800 forward and 400 reverse steps (±0.65). No loaded main belt opposed
+  steady demand after allowing 60 forward and 110 reverse steps for slew.
+  Power stayed within the rating per driven section. Mammoth and Excavator
+  still stalled on Granular. A separate fixed-power gearing comparison
+  helped some heavy vehicles but hurt Scout. Stock ratings are unchanged.
+- A scratch variant of test_owner_loaded_work.gd enabled both controls.
+  Before and after, it captured 129 cells in 4,054 turns at 0.1401 rad
+  peak pitch. The graphical test_workshop.gd passed 34 checks and
+  test_owner_workshop_work.gd passed 12 with 128 cells in 5,497 turns.
+  The first Workshop invocation used headless mode and was stopped at the
+  draw wait. The first work test refused missing scenario arguments. Use
+  graphical compatibility and pass the work test
+  `-- --pixeltanks-world=owner_workyard --pixeltanks-canvas=1024x512 --pixeltanks-vehicle=excavator`.
+  Manual owner handling acceptance is outstanding.

@@ -313,7 +313,7 @@ func _build_ui() -> void:
 		_track_runs_button.tooltip_text="Optional inclined front/rear track runs: banks and steps ahead or behind carry load and traction within the same motor and friction budget. On loose soil their load and shear reach the native terrain. Orange overlay marks loaded runs. Off is the original contact model."
 		_traction_control_button=_button(row,"Traction control",_toggle_traction_control)
 		_traction_control_button.toggle_mode=true
-		_traction_control_button.tooltip_text="Optional: each belt spins only as fast as the slip that already delivers its available grip. Same pulling force; less surplus spin, so loose soil is dug and churned less. Off is the original drive demand."
+		_traction_control_button.tooltip_text="Reduce surplus belt spin on loose ground. Both sections of an articulated crawler respond. A rolling vehicle can still slide downhill."
 		_consolidated_soil_button=CheckButton.new()
 		_consolidated_soil_button.text="Consolidated soil (next build)"
 		_consolidated_soil_button.tooltip_text="Experimental native compaction-dependent shear excavation. Applied only when building a new world; retained in continuation."
