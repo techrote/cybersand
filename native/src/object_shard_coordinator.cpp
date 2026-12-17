@@ -2542,7 +2542,7 @@ Outcome Coordinator::arrest_owner(const ArrestCandidate& candidate) noexcept {
     const double approach=(vx-w*ry)*nx+(vy+w*rx)*ny;
     const double rn=rx*ny-ry*nx;
     const double denominator=1/m+rn*rn/inertia;
-    const double impulse=approach>0 ? (1+contact_arrest_restitution_)*approach/denominator : 0;
+    double impulse=approach>0 ? (1+contact_arrest_restitution_)*approach/denominator : 0;
     double ax=vx-impulse*nx/m,ay=vy-impulse*ny/m,aw=w-rn*impulse/inertia;
     // Coulomb friction at the same contact, bounded by kContactArrestFriction
     // times the normal impulse: purely dissipative, so an arrested resting
@@ -2561,12 +2561,55 @@ Outcome Coordinator::arrest_owner(const ArrestCandidate& candidate) noexcept {
     const bool persistent=std::find(arrest_previous_.begin(),
         arrest_previous_.begin()+arrest_previous_count_,owner_key)!=arrest_previous_.begin()+arrest_previous_count_;
     if (persistent) {ax=0;ay=0;aw=0;}
+    const double ax0=ax,ay0=ay,aw0=aw,impulse0=impulse;
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001 (default off). Shadow mode records the
+    // reaction a movable proven support would receive; deliver mode replaces
+    // the one-sided arrest impulse with the two-body inelastic impulse and
+    // queues its exact reciprocal for the support (published only on accept).
+    if (support_reaction_mode_) {
+        auto reaction=propose_support_reaction(candidate,current,origin,mass,impulse,persistent);
+        if (reaction.outcome==SupportReactionOutcome::Delivered) {
+            if (pending_support_reaction_count_==pending_support_reactions_.size()) {
+                reaction.outcome=SupportReactionOutcome::Capacity;
+            } else {
+                const double j=reaction.impulse;
+                if (!persistent) {
+                    ax=vx-j*nx/m;ay=vy-j*ny/m;aw=w-rn*j/inertia;
+                    const double tx=-ny,ty=nx;
+                    const double slip=(ax-aw*ry)*tx+(ay+aw*rx)*ty;
+                    const double rt=rx*ty-ry*tx;
+                    const double tangent_denominator=1/m+rt*rt/inertia;
+                    friction=std::clamp(-slip/tangent_denominator,-kContactArrestFriction*j,kContactArrestFriction*j);
+                    ax+=friction*tx/m;ay+=friction*ty/m;aw+=rt*friction/inertia;
+                }
+                impulse=j;
+                auto& pending=pending_support_reactions_[pending_support_reaction_count_++];
+                pending={};pending.kind=reaction.kind;pending.shard=reaction.support_shard;
+                pending.compact_slot=reaction.support_compact_slot;pending.dvx=reaction.support_dvx;
+                pending.dvy=reaction.support_dvy;pending.dw=reaction.support_dw;pending.impulse_x=j*nx;pending.impulse_y=j*ny;
+                pending.angular_impulse=reaction.support_angular_impulse;pending.reaction_index=support_reaction_total_+1;
+            }
+        }
+        record_support_reaction(reaction);
+    }
     // The selected backend stores binary32 velocities. Round toward zero until
     // the stored state cannot exceed the submitted kinetic energy.
     const double before_energy=energy(vx,vy,w);
     float fx=static_cast<float>(ax),fy=static_cast<float>(ay),fw=static_cast<float>(aw);
     for (int attempt=0;attempt<8 && energy(fx,fy,fw)>before_energy;++attempt) {
         fx=std::nextafter(fx,0.0f);fy=std::nextafter(fy,0.0f);fw=std::nextafter(fw,0.0f);
+    }
+    if (support_reaction_mode_==2 && pending_support_reaction_count_ &&
+        pending_support_reactions_[pending_support_reaction_count_-1].reaction_index==support_reaction_total_) {
+        auto& pending=pending_support_reactions_[pending_support_reaction_count_-1];
+        float gx=static_cast<float>(ax0),gy=static_cast<float>(ay0),gw=static_cast<float>(aw0);
+        for (int attempt=0;attempt<8 && energy(gx,gy,gw)>before_energy;++attempt) {
+            gx=std::nextafter(gx,0.0f);gy=std::nextafter(gy,0.0f);gw=std::nextafter(gw,0.0f);
+        }
+        if (!std::isfinite(gx)||!std::isfinite(gy)||!std::isfinite(gw)||energy(gx,gy,gw)>before_energy) return Outcome::Unsupported;
+        pending.owner_compact_slot=candidate.compact_slot;pending.owner=candidate.shard;
+        pending.fallback_vx=gx;pending.fallback_vy=gy;pending.fallback_w=gw;
+        pending.fallback_impulse=impulse0;pending.fallback_energy=energy(gx,gy,gw);
     }
     if (!std::isfinite(fx) || !std::isfinite(fy) || !std::isfinite(fw) || energy(fx,fy,fw)>before_energy ||
         !std::isfinite(impulse) || !std::isfinite(friction)) return Outcome::Unsupported;
@@ -2704,6 +2747,7 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
 }
 
 void Coordinator::restore_contact_arrests() noexcept {
+    pending_support_reaction_count_=0;
     // Full poses are restored with body_backup_; compact observations here.
     for (std::uint32_t at=contact_arrest_count_;at>0;--at) {
         const auto& arrest=contact_arrests_[at-1];
@@ -2715,7 +2759,181 @@ void Coordinator::restore_contact_arrests() noexcept {
     contact_arrest_count_=0;
 }
 
+void Coordinator::record_support_reaction(const SupportReaction& reaction) noexcept {
+    support_reactions_[support_reaction_total_%support_reactions_.size()]=reaction;++support_reaction_total_;
+}
+
+// OBJECTSHARD-RECIPROCAL-SUPPORT-001. The jammed rubble is a rigid spacer:
+// the owner's contact and the best-aligned proven support exchange one
+// frictionless inelastic impulse along the contact normal (restitution as the
+// arrest; zero for a persistent, resting arrest, which carries weight).
+// Immovable, ambiguous, stale, separating or self supports keep the arrest.
+SupportReaction Coordinator::propose_support_reaction(const ArrestCandidate& candidate,const PoseSample& now,
+        const PoseSample& origin,const MassProperties& owner_mass,double arrest_impulse,bool persistent) noexcept {
+    SupportReaction r;
+    r.tick=world_?world_->completed_tick_index():0;r.owner_compact_slot=candidate.compact_slot;r.owner_id=candidate.shard.id;
+    r.persistent=persistent;r.normal_x=candidate.normal_x;r.normal_y=candidate.normal_y;r.arrest_impulse=arrest_impulse;
+    const SupportProof* best=nullptr;bool tie=false;
+    const auto same=[](const SupportProof& a,const SupportProof& b) {
+        return a.kind==b.kind&&a.shard==b.shard&&a.compact_slot==b.compact_slot;
+    };
+    for(const auto& proof:candidate.supports) {
+        if(proof.kind==SupportKind::None)continue;
+        if(!best||proof.alignment>best->alignment){best=&proof;tie=false;}
+        else if(proof.alignment==best->alignment&&!same(proof,*best))tie=true;
+    }
+    if(!best){r.outcome=SupportReactionOutcome::NoSupport;return r;}
+    r.kind=best->kind;r.alignment=best->alignment;
+    r.support_x=static_cast<double>(best->x)+.5;r.support_y=static_cast<double>(best->y)+.5;
+    r.support_compact_slot=best->compact_slot;r.support_id=best->shard.id;r.support_shard=best->shard;
+    if(tie){r.outcome=SupportReactionOutcome::Ambiguous;return r;}
+    if(best->kind!=SupportKind::FullBody&&best->kind!=SupportKind::Compact){r.outcome=SupportReactionOutcome::Immovable;return r;}
+    PoseSample support{};MassProperties support_mass{};
+    if(best->kind==SupportKind::FullBody) {
+        const auto* b=body(best->shard);const auto* shard=registry_.find(best->shard);
+        if(!b||!b->has_body||b->geometry_pending||!shard||
+           (candidate.compact_slot==UINT32_MAX&&best->shard==candidate.shard)){r.outcome=SupportReactionOutcome::Stale;return r;}
+        support=b->pose;support_mass=shard->geometry().mass;
+    } else {
+        if(best->compact_slot>=kMicrofragmentSlots||best->compact_slot==candidate.compact_slot){r.outcome=SupportReactionOutcome::Stale;return r;}
+        const auto& micro=registry_.microfragments_[best->compact_slot];
+        if(!micro.active||micro.quarantined){r.outcome=SupportReactionOutcome::Stale;return r;}
+        const auto& o=micro.observation;
+        support.x=o.x;support.y=o.y;support.rotation=o.rotation;support.vx=o.vx;support.vy=o.vy;support.angular_velocity=o.angular_velocity;
+        support_mass=micro.capture.mass;
+    }
+    // A support already arrested in this cohort, or wedged (arrested) at the
+    // previous call, would rewind its reaction at once: keep the arrest.
+    const std::uint64_t support_key=best->kind==SupportKind::Compact ?
+        (std::uint64_t{1}<<63)|best->compact_slot : best->shard.id;
+    if(support_arrested(best->kind,best->shard,best->compact_slot)||
+       std::find(arrest_previous_.begin(),arrest_previous_.begin()+arrest_previous_count_,support_key)!=
+           arrest_previous_.begin()+arrest_previous_count_) {
+        r.outcome=SupportReactionOutcome::SupportArrested;return r;
+    }
+    const double ma=static_cast<float>(owner_mass.mass),ia=static_cast<float>(owner_mass.inertia);
+    const double mb=static_cast<float>(support_mass.mass),ib=static_cast<float>(support_mass.inertia);
+    if(!(ma>0)||!(ia>0)||!(mb>0)||!(ib>0)||!std::isfinite(ma+ia+mb+ib)){r.outcome=SupportReactionOutcome::Stale;return r;}
+    const double nx=candidate.normal_x,ny=candidate.normal_y;
+    const auto ca=contact::to_world(contact::frame({origin.x,origin.y,origin.rotation}),
+        {static_cast<float>(owner_mass.com_x),static_cast<float>(owner_mass.com_y)});
+    const auto cb=contact::to_world(contact::frame({support.x,support.y,support.rotation}),
+        {static_cast<float>(support_mass.com_x),static_cast<float>(support_mass.com_y)});
+    const double rax=candidate.contact_x-ca.x,ray=candidate.contact_y-ca.y;
+    const double rbx=r.support_x-cb.x,rby=r.support_y-cb.y;
+    const double rna=rax*ny-ray*nx,rnb=rbx*ny-rby*nx;
+    const double ka=1/ma+rna*rna/ia,kb=1/mb+rnb*rnb/ib;
+    const double va=(now.vx-now.angular_velocity*ray)*nx+(now.vy+now.angular_velocity*rax)*ny;
+    const double vb=(support.vx-support.angular_velocity*rby)*nx+(support.vy+support.angular_velocity*rbx)*ny;
+    r.owner_approach=va;r.support_approach=vb;r.owner_inverse_mass=ka;r.support_inverse_mass=kb;
+    const double approach=va-vb;
+    if(!(approach>0)||!std::isfinite(approach)){r.outcome=SupportReactionOutcome::Separating;return r;}
+    const double restitution=persistent?0:contact_arrest_restitution_;
+    // Capped by the owner's own one-sided arrest impulse: the support can
+    // soften the stop but never push the owner back harder than the incumbent
+    // arrest (so the owner's energy guard holds), and a support moving into a
+    // non-approaching owner is left to its own contacts.
+    const double j=std::min((1+restitution)*approach/(ka+kb),arrest_impulse);
+    if(!(j>0)){r.outcome=SupportReactionOutcome::Separating;return r;}
+    const auto kinetic=[](double m,double i,double x,double y,double w){return .5*m*(x*x+y*y)+.5*i*w*w;};
+    r.energy_before=kinetic(ma,ia,now.vx,now.vy,now.angular_velocity)+
+        kinetic(mb,ib,support.vx,support.vy,support.angular_velocity);
+    const double oax=persistent?0:now.vx-j*nx/ma,oay=persistent?0:now.vy-j*ny/ma,
+        oaw=persistent?0:now.angular_velocity-rna*j/ia;
+    r.support_dvx=static_cast<float>(support.vx+j*nx/mb)-support.vx;
+    r.support_dvy=static_cast<float>(support.vy+j*ny/mb)-support.vy;
+    r.support_dw=static_cast<float>(support.angular_velocity+rnb*j/ib)-support.angular_velocity;
+    r.support_angular_impulse=rnb*j;
+    r.energy_after=kinetic(ma,ia,oax,oay,oaw)+kinetic(mb,ib,support.vx+r.support_dvx,support.vy+r.support_dvy,
+        support.angular_velocity+r.support_dw);
+    r.impulse=j;
+    if(!std::isfinite(j)||!(j>=0)||!std::isfinite(r.energy_after)||r.energy_after>r.energy_before){
+        r.outcome=SupportReactionOutcome::Energy;return r;
+    }
+    r.outcome=support_reaction_mode_==2?SupportReactionOutcome::Delivered:SupportReactionOutcome::Shadow;
+    return r;
+}
+
+bool Coordinator::support_arrested(SupportKind kind,const Handle& shard,std::uint32_t compact_slot) const noexcept {
+    for(std::uint32_t k=0;k<contact_arrest_count_;++k) {
+        const auto& prior=contact_arrests_[k];
+        if((kind==SupportKind::Compact&&prior.compact_slot==compact_slot)||
+           (kind==SupportKind::FullBody&&prior.compact_slot==UINT32_MAX&&prior.shard==shard))return true;
+    }
+    return false;
+}
+
+// Before publication: a support that was itself arrested in this cohort
+// (later in the pass or by a cascade) cannot take its reciprocal, so its owner
+// returns to the exact incumbent one-sided arrest (velocity only; the pose,
+// mask and claims are unchanged).
+void Coordinator::revert_unpaired_support_reactions() noexcept {
+    for(std::uint32_t at=0;at<pending_support_reaction_count_;++at) {
+        const auto& p=pending_support_reactions_[at];
+        if(!support_arrested(p.kind,p.shard,p.compact_slot))continue;
+        for(std::uint32_t k=0;k<contact_arrest_count_;++k) {
+            auto& arrest=contact_arrests_[k];
+            if(arrest.compact_slot!=p.owner_compact_slot||(p.owner_compact_slot==UINT32_MAX&&arrest.shard!=p.owner))continue;
+            arrest.arrested.vx=p.fallback_vx;arrest.arrested.vy=p.fallback_vy;arrest.arrested.angular_velocity=p.fallback_w;
+            arrest.impulse=p.fallback_impulse;arrest.energy_after=p.fallback_energy;
+            if(p.owner_compact_slot!=UINT32_MAX) {
+                arrest.compact_arrested.vx=p.fallback_vx;arrest.compact_arrested.vy=p.fallback_vy;
+                arrest.compact_arrested.angular_velocity=p.fallback_w;
+                auto& observation=registry_.microfragments_[p.owner_compact_slot].observation;
+                observation.vx=p.fallback_vx;observation.vy=p.fallback_vy;observation.angular_velocity=p.fallback_w;
+            } else if(auto* full=body(p.owner)) {
+                full->pose.vx=p.fallback_vx;full->pose.vy=p.fallback_vy;full->pose.angular_velocity=p.fallback_w;
+            }
+            ++metrics_.support_reactions_reverted;
+            break;
+        }
+    }
+}
+
+// Accepted cohort only: each queued reaction becomes one velocity-only
+// response of its support, composed with any chain response it already has.
+void Coordinator::deliver_support_reactions() noexcept {
+    for(std::uint32_t at=0;at<pending_support_reaction_count_;++at) {
+        const auto& p=pending_support_reactions_[at];
+        if(support_arrested(p.kind,p.shard,p.compact_slot))continue;
+        const std::uint32_t slot=p.kind==SupportKind::Compact?p.compact_slot:UINT32_MAX;
+        std::size_t index=0;
+        while(index<protected_motion_response_count_&&(protected_motion_responses_[index].compact_slot!=slot||
+            (slot==UINT32_MAX&&protected_motion_responses_[index].before.shard!=p.shard)))++index;
+        if(index==protected_motion_response_count_) {
+            if(index==protected_motion_responses_.size())continue;
+            auto& created=protected_motion_responses_[protected_motion_response_count_++];created={};
+            created.compact_slot=slot;
+            if(slot==UINT32_MAX) {
+                const auto* b=body(p.shard);const auto* shard=registry_.find(p.shard);
+                if(!b||!shard){--protected_motion_response_count_;continue;}
+                created.before=b->pose;created.after=b->pose;
+                created.mass=shard->geometry().mass.mass;created.inertia=shard->geometry().mass.inertia;
+            } else {
+                const auto& micro=registry_.microfragments_[slot];
+                created.compact_before=micro.observation;created.compact_after=micro.observation;
+                created.mass=micro.capture.mass.mass;created.inertia=micro.capture.mass.inertia;
+                created.before.vx=micro.observation.vx;created.before.vy=micro.observation.vy;
+                created.before.angular_velocity=micro.observation.angular_velocity;created.after=created.before;
+            }
+        }
+        auto& response=protected_motion_responses_[index];
+        response.after.vx=static_cast<float>(response.after.vx+p.dvx);
+        response.after.vy=static_cast<float>(response.after.vy+p.dvy);
+        response.after.angular_velocity=static_cast<float>(response.after.angular_velocity+p.dw);
+        response.after.sleeping=false;
+        if(slot!=UINT32_MAX) {
+            response.compact_after.vx=response.after.vx;response.compact_after.vy=response.after.vy;
+            response.compact_after.angular_velocity=response.after.angular_velocity;response.compact_after.sleeping=false;
+        }
+        response.impulse_x+=p.impulse_x;response.impulse_y+=p.impulse_y;response.angular_impulse+=p.angular_impulse;
+        ++metrics_.support_reactions_delivered;
+    }
+    pending_support_reaction_count_=0;
+}
+
 void Coordinator::publish_contact_arrests() noexcept {
+    revert_unpaired_support_reactions();
     for (std::uint32_t at=0;at<contact_arrest_count_;++at) {
         const auto& arrest=contact_arrests_[at];
         std::size_t index=0;
@@ -2739,6 +2957,7 @@ void Coordinator::publish_contact_arrests() noexcept {
         response.arrest_energy_before=arrest.energy_before;response.arrest_energy_after=arrest.energy_after;
         response.arrest_source_x=arrest.source_x;response.arrest_source_y=arrest.source_y;
     }
+    deliver_support_reactions();
 }
 
 void Coordinator::describe_chain_neighbourhood(std::int64_t cx,std::int64_t cy,
@@ -2848,28 +3067,48 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
         trace.chain_direction_reason[d]=0;trace.chain_direction_members[d]=0;trace.chain_direction_stop[d]=0;
         trace.chain_direction_margin[d]=0;
     }
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001: what ended each direction (evidence
+    // only; no admissibility decision reads it).
+    std::array<SupportProof,4> proofs{};
+    const auto immutable_body=[&](std::int64_t x,std::int64_t y)->std::uint16_t {
+        const auto cells=effective_immutable_occupancy();
+        const auto found=std::lower_bound(cells.begin(),cells.end(),std::pair{y,x},
+            [](const auto& cell,const auto& key){return std::pair{cell.y,cell.x}<key;});
+        return found!=cells.end()&&found->x==x&&found->y==y?found->body_id:std::uint16_t{0};
+    };
     for (int distance=1;distance<=maximum_translation && !selected_count;++distance) {
         for (std::size_t direction=0;direction<directions.size();++direction) {
             const auto [dx,dy]=directions[direction];
             if (dx*hit.normal.x+dy*hit.normal.y<=0) continue;
             std::size_t count=0;int empty_run=0;bool complete=false;std::uint8_t reason=9;std::size_t stop=0;
+            SupportProof proof{};
             for (std::size_t position=0;position<maximum_chain+static_cast<std::size_t>(distance);++position) {
                 if(probes==config_.relocation_probe_budget) return refuse(Outcome::Capacity,"contact_chain_probe_budget");
                 ++probes;++metrics_.relocation_probes;stop=position;
                 const auto x=initial.x+static_cast<std::int64_t>(position)*dx;
                 const auto y=initial.y+static_cast<std::int64_t>(position)*dy;
-                if (!resident(x,y)) {reason=1;break;}
-                if (foreign_immutable(x,y)) {reason=2;break;}
+                if (!resident(x,y)) {proof={SupportKind::Edge,{},UINT32_MAX,x,y};reason=1;break;}
+                if (foreign_immutable(x,y)) {
+                    const auto id=immutable_body(x,y);
+                    const bool compact=id<=kMicrofragmentBodyId && id>kMicrofragmentBodyId-kMicrofragmentSlots;
+                    proof={compact?SupportKind::Compact:SupportKind::Solid,{},
+                        compact?static_cast<std::uint32_t>(kMicrofragmentBodyId-id):UINT32_MAX,x,y};
+                    reason=2;break;
+                }
                 const auto index=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
                 const auto full_mask=proposed_mask_[index];
                 if(position && full_mask && (owner.compact_slot!=UINT32_MAX || full_mask>bodies_.size() ||
-                    bodies_[full_mask-1].shard!=owner.after.shard)) {reason=3;break;}
+                    bodies_[full_mask-1].shard!=owner.after.shard)) {
+                    proof=full_mask<=bodies_.size()?SupportProof{SupportKind::FullBody,bodies_[full_mask-1].shard,UINT32_MAX,x,y}:
+                        SupportProof{SupportKind::Destination,{},UINT32_MAX,x,y};
+                    reason=3;break;
+                }
                 // A minimum-ID raster can hide another full or compact owner
                 // in a different part of this same carrier. Intermediate
                 // relocation cells must clear every foreign exact shape too.
                 // The initial carrier's overlap is the swept contact already
                 // adjudicated above; every newly traversed carrier is fenced.
-                bool foreign_shape=false;
+                bool foreign_shape=false;const ProtectedContactOwner* shape_owner=nullptr;
                 const contact::Vec carrier_center{static_cast<double>(x)+.5,static_cast<double>(y)+.5};
                 for(const auto& other:owners) {
                     if(!position || &other==selected_owner || carrier_center.x<other.min_x || carrier_center.x>other.max_x ||
@@ -2878,11 +3117,15 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
                     for(const auto rect:other.shapes) {
                         if(probes==config_.relocation_probe_budget)return refuse(Outcome::Capacity,"contact_foreign_owner_probe_budget");
                         ++probes;++metrics_.relocation_probes;
-                        if(native_contact::separation(frame,rect,carrier_center).gap<0){foreign_shape=true;break;}
+                        if(native_contact::separation(frame,rect,carrier_center).gap<0){foreign_shape=true;shape_owner=&other;break;}
                     }
                     if(foreign_shape)break;
                 }
-                if(foreign_shape){reason=4;break;}
+                if(foreign_shape){
+                    proof={shape_owner->compact_slot!=UINT32_MAX?SupportKind::Compact:SupportKind::FullBody,
+                        shape_owner->after.shard,shape_owner->compact_slot,x,y};
+                    reason=4;break;
+                }
                 if (reserved_destinations_[index]) {reason=5;break;}
                 const auto found=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),std::pair{y,x},
                     [](const ProtectedMotionClaim& claim,const auto& key){return std::pair{claim.y,claim.x}<key;});
@@ -2898,12 +3141,15 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
                         // powder/liquid/gas blocks the chain without proving it.
                         reason=(MaterialRules::is_hard_surface(stored) ||
                             material_definition(stored).state==MaterialState::Solid) ? 8 : 15;
+                        if(reason==8)proof={SupportKind::Solid,{},UINT32_MAX,x,y};
                         break;
                     }
                     if (++empty_run>=distance) {complete=true;break;}
                 }
             }
             const auto record=[&](std::uint8_t why) {
+                if(why==12)proof={SupportKind::Destination,{},UINT32_MAX,0,0};
+                proofs[direction]=proof;proofs[direction].alignment=dx*hit.normal.x+dy*hit.normal.y;
                 trace.chain_direction_reason[direction]=why;
                 trace.chain_direction_members[direction]=static_cast<std::uint8_t>(std::min<std::size_t>(count,255));
                 trace.chain_direction_stop[direction]=static_cast<std::uint8_t>(std::min<std::size_t>(stop,255));
@@ -2949,9 +3195,14 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
             supported=supported && (proof || (why==11 && maximum_translation==8));
         }
         trace.chain_support_proven=strict&&supported;
-        if(trace.chain_support_proven)
+        if(trace.chain_support_proven) {
             arrest_candidate_={true,owner.compact_slot,owner.after.shard,hit.normal.x,hit.normal.y,
-                static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5,initial.x,initial.y};
+                static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5,initial.x,initial.y,{}};
+            for(std::size_t d=0;d<directions.size();++d) {
+                const auto why=trace.chain_direction_reason[d];
+                if(why==1||why==2||why==3||why==4||why==8||why==12)arrest_candidate_.supports[d]=proofs[d];
+            }
+        }
     }
     if(!selected_count) return refuse(Outcome::DestinationUnavailable,"contact_chain_destination_unavailable");
     const contact::Vec chain_axis{selected_dx?double(selected_dx>0?1:-1):0,
@@ -3527,7 +3778,7 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
     }
     std::copy(bodies_.begin(),bodies_.end(),body_backup_.begin());
     for (const auto& p:poses) {auto* b=body(p.shard);b->previous_pose=b->pose;b->pose=p;}
-    contact_arrest_count_=0;arrest_candidate_={};arrest_current_count_=0;
+    contact_arrest_count_=0;arrest_candidate_={};arrest_current_count_=0;pending_support_reaction_count_=0;
     auto result=rebuild_mask(true);
     // Opt-in jam response: a packed contact with no admissible chain arrests
     // its owner at the exact previous accepted pose, then the complete cohort

@@ -123,6 +123,9 @@ public:
     [[nodiscard]] Dictionary object_shard_set_debris_sleep_load(int mode);
     [[nodiscard]] Dictionary object_shard_debris_sleep_load_status(bool full = false) const;
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow, 2 deliver (default 0).
+    [[nodiscard]] Dictionary object_shard_set_support_reaction(int mode);
+    [[nodiscard]] Dictionary object_shard_support_reaction_status(bool full = false) const;
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.
     void object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only = false);

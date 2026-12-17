@@ -1,0 +1,4722 @@
+{
+ "base_extension": "ae467e83727b13c4ff006faf1fd4d23bf08f81146a81d931f66e68f3380a0702",
+ "branch_extension": "5b799bf3fe50d75f0d24ddc5e709cfddc54b9ddac99c373ef5a15bb6053065d4",
+ "rubble_press": {
+  "pb0": [
+   "SUPPORT_PRESS press stage 0 ok=true tick=181 usec=638280 arrests=0 hash=1bdd604dad72493d status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":0,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 1 ok=true tick=361 usec=517230 arrests=0 hash=1639248355eaa186 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":0,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 2 ok=true tick=601 usec=856125 arrests=2 hash=c213142a77742d02 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":0,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "PRESS PASS [\"--wake\", \"--bounce\", \"--support-mode=0\"]"
+  ],
+  "pb2": [
+   "SUPPORT_PRESS press stage 0 ok=true tick=181 usec=610226 arrests=0 hash=1bdd604dad72493d status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 1 ok=true tick=361 usec=536185 arrests=0 hash=1639248355eaa186 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 2 ok=true tick=601 usec=867666 arrests=2 hash=c213142a77742d02 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{\"immovable\":2},\"reverted\":0,\"total\":2}",
+   "PRESS PASS [\"--wake\", \"--bounce\", \"--support-mode=2\"]"
+  ],
+  "pc2": [
+   "SUPPORT_PRESS press stage 0 ok=true tick=181 usec=609345 arrests=0 hash=9616c491ca148da7 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 1 ok=true tick=361 usec=606748 arrests=0 hash=b55f61a82f459098 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 2 ok=true tick=601 usec=820673 arrests=0 hash=d21307435d30fdbd status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "PRESS PASS [\"--compact\", \"--support-mode=2\"]"
+  ],
+  "pw0": [
+   "SUPPORT_PRESS press stage 0 ok=true tick=181 usec=621888 arrests=0 hash=1bdd604dad72493d status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":0,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 1 ok=true tick=361 usec=539211 arrests=0 hash=1639248355eaa186 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":0,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 2 ok=true tick=601 usec=881753 arrests=2 hash=c213142a77742d02 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":0,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "PRESS PASS [\"--wake\", \"--support-mode=0\"]"
+  ],
+  "pw1": [
+   "SUPPORT_PRESS press stage 0 ok=true tick=181 usec=636871 arrests=0 hash=1bdd604dad72493d status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":1,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 1 ok=true tick=361 usec=517006 arrests=0 hash=1639248355eaa186 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":1,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 2 ok=true tick=601 usec=866166 arrests=2 hash=c213142a77742d02 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":1,\"recent_outcomes\":{\"immovable\":2},\"reverted\":0,\"total\":2}",
+   "PRESS PASS [\"--wake\", \"--support-mode=1\"]"
+  ],
+  "pw2": [
+   "SUPPORT_PRESS press stage 0 ok=true tick=181 usec=625478 arrests=0 hash=1bdd604dad72493d status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 1 ok=true tick=361 usec=536170 arrests=0 hash=1639248355eaa186 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{},\"reverted\":0,\"total\":0}",
+   "SUPPORT_PRESS press stage 2 ok=true tick=601 usec=871919 arrests=2 hash=c213142a77742d02 status={\"contract\":\"cybersand.m5.support-reaction.v1\",\"delivered\":0,\"mode\":2,\"recent_outcomes\":{\"immovable\":2},\"reverted\":0,\"total\":2}",
+   "PRESS PASS [\"--wake\", \"--support-mode=2\"]"
+  ]
+ },
+ "schema": "objectshard-reciprocal-support-runs-v1",
+ "tower_short": {
+  "B_j0s2": {
+   "arrests": 0,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 0.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 5,
+   "physical_hash": "ade6679006bc5951",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 10259,
+    "p50": 5676,
+    "p95": 8153
+   },
+   "steps": 82,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 83
+  },
+  "B_j0s4": {
+   "arrests": 0,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 0.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 9,
+   "physical_hash": "338f92fb5da9b474",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 16249,
+    "p50": 8014,
+    "p95": 11865
+   },
+   "steps": 84,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 85
+  },
+  "B_j0s8": {
+   "arrests": 0,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 0.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 6,
+   "physical_hash": "76b3bed79b4477ce",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 22687,
+    "p50": 13389,
+    "p95": 18583
+   },
+   "steps": 83,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 84
+  },
+  "B_j1s2": {
+   "arrests": 5,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 1.0,
+    "mode": 0.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 228,
+   "physical_hash": "43817f9d56d90a65",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 11408,
+    "p50": 6374,
+    "p95": 8977
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "B_j1s4": {
+   "arrests": 466,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 1.0,
+    "mode": 0.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 189,
+   "physical_hash": "93a80219190482de",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 23458,
+    "p50": 12557,
+    "p95": 21208
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "B_j1s8": {
+   "arrests": 72,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 1.0,
+    "mode": 0.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 135,
+   "physical_hash": "cfb927571be3af30",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 33213,
+    "p50": 14938,
+    "p95": 23128
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "B_j2s2": {
+   "arrests": 3,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 2.0,
+    "mode": 0.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 190,
+   "physical_hash": "6bd6212bcb49a66d",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 12817,
+    "p50": 7332,
+    "p95": 10244
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "B_j2s4": {
+   "arrests": 811,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 2.0,
+    "mode": 0.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 212,
+   "physical_hash": "ed6f24e9e2158a3a",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 19540,
+    "p50": 13004,
+    "p95": 16487
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "B_j2s8": {
+   "arrests": 1629,
+   "build": "base",
+   "delivered": null,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 2.0,
+    "mode": 0.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 296,
+   "physical_hash": "69986542770011ce",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": null,
+   "step_usec": {
+    "max": 32365,
+    "p50": 23202,
+    "p95": 29631
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "j0s2m0": {
+   "arrests": 0,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 0.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 5,
+   "physical_hash": "ade6679006bc5951",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 9748,
+    "p50": 5618,
+    "p95": 8186
+   },
+   "steps": 82,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 83
+  },
+  "j0s2m2": {
+   "arrests": 0,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 2.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 5,
+   "physical_hash": "ade6679006bc5951",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 12760,
+    "p50": 7800,
+    "p95": 10140
+   },
+   "steps": 82,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 83
+  },
+  "j0s4m0": {
+   "arrests": 0,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 0.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 9,
+   "physical_hash": "338f92fb5da9b474",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 15957,
+    "p50": 8167,
+    "p95": 11526
+   },
+   "steps": 84,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 85
+  },
+  "j0s4m2": {
+   "arrests": 0,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 2.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 9,
+   "physical_hash": "338f92fb5da9b474",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 18921,
+    "p50": 10121,
+    "p95": 14569
+   },
+   "steps": 84,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 85
+  },
+  "j0s8m0": {
+   "arrests": 0,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 0.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 6,
+   "physical_hash": "76b3bed79b4477ce",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 23346,
+    "p50": 13441,
+    "p95": 17781
+   },
+   "steps": 83,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 84
+  },
+  "j0s8m2": {
+   "arrests": 0,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 0.0,
+    "mode": 2.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 6,
+   "physical_hash": "76b3bed79b4477ce",
+   "predicate": "contact_chain_destination_unavailable",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 29607,
+    "p50": 15127,
+    "p95": 22900
+   },
+   "steps": 83,
+   "stopped": true,
+   "sum_impulse": 0.0,
+   "tick": 84
+  },
+  "j1s2m0": {
+   "arrests": 5,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 1.0,
+    "mode": 0.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 228,
+   "physical_hash": "43817f9d56d90a65",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 11703,
+    "p50": 6441,
+    "p95": 9464
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "j1s2m1": {
+   "arrests": 5,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.7661,
+     "arrest_impulse": 889.1331,
+     "energy_after": 537776.8508,
+     "energy_before": 620360.8528,
+     "impulse": 889.1331,
+     "kind": "compact",
+     "normal": [
+      0.7661,
+      -0.6427
+     ],
+     "outcome": "shadow",
+     "owner_approach": 36.7924,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0414,
+     "persistent": false,
+     "support_angular_impulse": -2804.6237,
+     "support_approach": -94.6118,
+     "support_compact_slot": 0,
+     "support_dv": [
+      13.9013,
+      -11.6626,
+      -7.0086
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0453,
+     "support_point": [
+      185.5,
+      171.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.0,
+     "arrest_impulse": 181.7189,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "none",
+     "normal": [
+      0.7531,
+      -0.6579
+     ],
+     "outcome": "no_support",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 6,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      0.0,
+      0.0
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.9072,
+     "arrest_impulse": 4102.6973,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.4208,
+      0.9072
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      185.5,
+      175.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.885,
+     "arrest_impulse": 1839.3184,
+     "energy_after": 95398.4698,
+     "energy_before": 104011.7076,
+     "impulse": 472.1446,
+     "kind": "full_body",
+     "normal": [
+      -0.4656,
+      0.885
+     ],
+     "outcome": "shadow",
+     "owner_approach": 61.6384,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0335,
+     "persistent": false,
+     "support_angular_impulse": 1443.4454,
+     "support_approach": 25.1528,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -4.4868,
+      8.5272,
+      3.6071
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0438,
+     "support_point": [
+      185.5,
+      175.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.7772,
+     "arrest_impulse": 268.8746,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.7772,
+      -0.6293
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      186.5,
+      171.5
+     ],
+     "tick": 86
+    }
+   ],
+   "movable_reactions": 2,
+   "options": {
+    "jam": 1.0,
+    "mode": 1.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 228,
+   "physical_hash": "43817f9d56d90a65",
+   "predicate": "",
+   "reaction_counts": {
+    "no_support": 1,
+    "shadow": 2,
+    "support_arrested": 2
+   },
+   "reactions_recorded": 5,
+   "reverted": 0,
+   "step_usec": {
+    "max": 15918,
+    "p50": 7057,
+    "p95": 10951
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 1361.278,
+   "tick": 301
+  },
+  "j1s2m2": {
+   "arrests": 5,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.7661,
+     "arrest_impulse": 889.1331,
+     "energy_after": 537776.8508,
+     "energy_before": 620360.8528,
+     "impulse": 889.1331,
+     "kind": "compact",
+     "normal": [
+      0.7661,
+      -0.6427
+     ],
+     "outcome": "delivered",
+     "owner_approach": 36.7924,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0414,
+     "persistent": false,
+     "support_angular_impulse": -2804.6237,
+     "support_approach": -94.6118,
+     "support_compact_slot": 0,
+     "support_dv": [
+      13.9013,
+      -11.6626,
+      -7.0086
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0453,
+     "support_point": [
+      185.5,
+      171.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.0,
+     "arrest_impulse": 181.7189,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "none",
+     "normal": [
+      0.7531,
+      -0.6579
+     ],
+     "outcome": "no_support",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 6,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      0.0,
+      0.0
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.9072,
+     "arrest_impulse": 4102.6973,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.4208,
+      0.9072
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      185.5,
+      175.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.885,
+     "arrest_impulse": 1839.3184,
+     "energy_after": 95398.4698,
+     "energy_before": 104011.7076,
+     "impulse": 472.1446,
+     "kind": "full_body",
+     "normal": [
+      -0.4656,
+      0.885
+     ],
+     "outcome": "delivered",
+     "owner_approach": 61.6384,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0335,
+     "persistent": false,
+     "support_angular_impulse": 1443.4454,
+     "support_approach": 25.1528,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -4.4868,
+      8.5272,
+      3.6071
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0438,
+     "support_point": [
+      185.5,
+      175.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.7772,
+     "arrest_impulse": 268.8746,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.7772,
+      -0.6293
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      186.5,
+      171.5
+     ],
+     "tick": 86
+    }
+   ],
+   "movable_reactions": 2,
+   "options": {
+    "jam": 1.0,
+    "mode": 2.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 228,
+   "physical_hash": "43817f9d56d90a65",
+   "predicate": "",
+   "reaction_counts": {
+    "delivered": 2,
+    "no_support": 1,
+    "support_arrested": 2
+   },
+   "reactions_recorded": 5,
+   "reverted": 2,
+   "step_usec": {
+    "max": 11554,
+    "p50": 6355,
+    "p95": 9013
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 1361.278,
+   "tick": 301
+  },
+  "j1s4m0": {
+   "arrests": 466,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 1.0,
+    "mode": 0.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 189,
+   "physical_hash": "93a80219190482de",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 24705,
+    "p50": 12285,
+    "p95": 20586
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "j1s4m1": {
+   "arrests": 466,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.9026,
+     "arrest_impulse": 6272.0596,
+     "energy_after": 446487.8191,
+     "energy_before": 554448.6104,
+     "impulse": 2057.9857,
+     "kind": "full_body",
+     "normal": [
+      -0.4306,
+      0.9026
+     ],
+     "outcome": "shadow",
+     "owner_approach": 129.4535,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0206,
+     "persistent": false,
+     "support_angular_impulse": 4103.1107,
+     "support_approach": 24.5347,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -18.0833,
+      37.9074,
+      10.2535
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0303,
+     "support_point": [
+      183.5,
+      174.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.9925,
+     "arrest_impulse": 1946.7966,
+     "energy_after": 38733.7515,
+     "energy_before": 63963.9394,
+     "impulse": 1266.8106,
+     "kind": "full_body",
+     "normal": [
+      -0.1219,
+      0.9925
+     ],
+     "outcome": "shadow",
+     "owner_approach": 39.739,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0204,
+     "persistent": false,
+     "support_angular_impulse": 1879.847,
+     "support_approach": -0.0936,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -1.5605,
+      12.7006,
+      0.7937
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.011,
+     "support_point": [
+      182.5,
+      186.5
+     ],
+     "tick": 94
+    },
+    {
+     "alignment": 0.9996,
+     "arrest_impulse": 6066.7022,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0275,
+      0.9996
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      218.5,
+      224.5
+     ],
+     "tick": 127
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 2801.2823,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      209.5,
+      224.5
+     ],
+     "tick": 178
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 903.8528,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      209.5,
+      224.5
+     ],
+     "tick": 178
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 108.2875,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      209.5,
+      224.5
+     ],
+     "tick": 180
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 71.2108,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      209.5,
+      224.5
+     ],
+     "tick": 180
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 38.5968,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      209.5,
+      224.5
+     ],
+     "tick": 181
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 36.0825,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      209.5,
+      224.5
+     ],
+     "tick": 181
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 29.7662,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      209.5,
+      224.5
+     ],
+     "tick": 181
+    },
+    {
+     "alignment": 0.9479,
+     "arrest_impulse": 354.5219,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      -0.3187,
+      0.9479
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      207.5,
+      224.5
+     ],
+     "tick": 186
+    },
+    {
+     "alignment": 0.9477,
+     "arrest_impulse": 156.3247,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "solid",
+     "normal": [
+      -0.3191,
+      0.9477
+     ],
+     "outcome": "immovable",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      207.5,
+      224.5
+     ],
+     "tick": 186
+    }
+   ],
+   "movable_reactions": 2,
+   "options": {
+    "jam": 1.0,
+    "mode": 1.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 189,
+   "physical_hash": "93a80219190482de",
+   "predicate": "",
+   "reaction_counts": {
+    "immovable": 464,
+    "shadow": 2
+   },
+   "reactions_recorded": 466,
+   "reverted": 0,
+   "step_usec": {
+    "max": 25330,
+    "p50": 11500,
+    "p95": 16664
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 3324.796,
+   "tick": 301
+  },
+  "j1s4m2": {
+   "arrests": 656,
+   "build": "branch",
+   "delivered": 646,
+   "first_reactions": [
+    {
+     "alignment": 0.9026,
+     "arrest_impulse": 6272.0596,
+     "energy_after": 446487.8191,
+     "energy_before": 554448.6104,
+     "impulse": 2057.9857,
+     "kind": "full_body",
+     "normal": [
+      -0.4306,
+      0.9026
+     ],
+     "outcome": "delivered",
+     "owner_approach": 129.4535,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0206,
+     "persistent": false,
+     "support_angular_impulse": 4103.1107,
+     "support_approach": 24.5347,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -18.0833,
+      37.9074,
+      10.2535
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0303,
+     "support_point": [
+      183.5,
+      174.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.9003,
+     "arrest_impulse": 4110.6934,
+     "energy_after": 144949.1332,
+     "energy_before": 375587.8116,
+     "impulse": 735.4759,
+     "kind": "full_body",
+     "normal": [
+      -0.4353,
+      0.9003
+     ],
+     "outcome": "delivered",
+     "owner_approach": 84.7106,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0206,
+     "persistent": true,
+     "support_angular_impulse": 1335.248,
+     "support_approach": 48.4869,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -6.5335,
+      13.5131,
+      3.3367
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0286,
+     "support_point": [
+      183.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.7656,
+     "arrest_impulse": 1035.673,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.6433,
+      -0.7656
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      180.5,
+      169.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.452,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0202,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": -73.5486,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0606,
+     "support_point": [
+      185.5,
+      184.5
+     ],
+     "tick": 92
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 44.0011,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0087,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": 0.9002,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0205,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 3.0427,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0668,
+     "support_point": [
+      181.5,
+      177.5
+     ],
+     "tick": 106
+    },
+    {
+     "alignment": 0.9996,
+     "arrest_impulse": 1472.9128,
+     "energy_after": 25731.5271,
+     "energy_before": 34718.865,
+     "impulse": 561.0543,
+     "kind": "full_body",
+     "normal": [
+      -0.0279,
+      0.9996
+     ],
+     "outcome": "delivered",
+     "owner_approach": 32.0633,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0218,
+     "persistent": false,
+     "support_angular_impulse": 4337.3068,
+     "support_approach": 0.026,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.1579,
+      5.665,
+      1.8312
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0353,
+     "support_point": [
+      188.5,
+      185.5
+     ],
+     "tick": 132
+    },
+    {
+     "alignment": 0.9996,
+     "arrest_impulse": 980.4778,
+     "energy_after": 2407.96,
+     "energy_before": 20526.2536,
+     "impulse": 384.5597,
+     "kind": "full_body",
+     "normal": [
+      -0.0284,
+      0.9996
+     ],
+     "outcome": "delivered",
+     "owner_approach": 21.3363,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0218,
+     "persistent": true,
+     "support_angular_impulse": 2971.1646,
+     "support_approach": -0.6087,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.1102,
+      3.8829,
+      1.2544
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0353,
+     "support_point": [
+      188.5,
+      185.5
+     ],
+     "tick": 132
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.1747,
+     "energy_after": 1245.0747,
+     "energy_before": 1246.3211,
+     "impulse": 0.1747,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "delivered",
+     "owner_approach": 0.0063,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": false,
+     "support_angular_impulse": 0.1485,
+     "support_approach": -7.1322,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      -0.0036,
+      0.0004
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0222,
+     "support_point": [
+      188.5,
+      184.5
+     ],
+     "tick": 135
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.0425,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": -7.775,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0222,
+     "support_point": [
+      188.5,
+      184.5
+     ],
+     "tick": 135
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.0374,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": -8.4215,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0222,
+     "support_point": [
+      188.5,
+      184.5
+     ],
+     "tick": 135
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.0397,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": -9.0678,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0222,
+     "support_point": [
+      188.5,
+      184.5
+     ],
+     "tick": 135
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.0374,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": -9.7137,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0222,
+     "support_point": [
+      188.5,
+      184.5
+     ],
+     "tick": 136
+    }
+   ],
+   "movable_reactions": 646,
+   "options": {
+    "jam": 1.0,
+    "mode": 2.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 156,
+   "physical_hash": "eaca7d4cf0ad36c4",
+   "predicate": "",
+   "reaction_counts": {
+    "delivered": 646,
+    "separating": 9,
+    "support_arrested": 1
+   },
+   "reactions_recorded": 656,
+   "reverted": 0,
+   "step_usec": {
+    "max": 19351,
+    "p50": 12281,
+    "p95": 15129
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 9807.777,
+   "tick": 301
+  },
+  "j1s8m0": {
+   "arrests": 72,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 1.0,
+    "mode": 0.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 135,
+   "physical_hash": "cfb927571be3af30",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 32951,
+    "p50": 14973,
+    "p95": 22126
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "j1s8m1": {
+   "arrests": 72,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.9011,
+     "arrest_impulse": 5734.882,
+     "energy_after": 443335.4206,
+     "energy_before": 543707.5919,
+     "impulse": 1837.6782,
+     "kind": "full_body",
+     "normal": [
+      -0.4337,
+      0.9011
+     ],
+     "outcome": "shadow",
+     "owner_approach": 128.7804,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0225,
+     "persistent": false,
+     "support_angular_impulse": 4733.4567,
+     "support_approach": 19.5424,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -16.2641,
+      33.7935,
+      11.8287
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.037,
+     "support_point": [
+      184.5,
+      173.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.8547,
+     "arrest_impulse": 733.1659,
+     "energy_after": 65920.6751,
+     "energy_before": 65977.6186,
+     "impulse": 45.013,
+     "kind": "full_body",
+     "normal": [
+      -0.5191,
+      0.8547
+     ],
+     "outcome": "shadow",
+     "owner_approach": 16.5384,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0226,
+     "persistent": false,
+     "support_angular_impulse": 103.6168,
+     "support_approach": 14.0084,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.4769,
+      0.7852,
+      0.2589
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0336,
+     "support_point": [
+      184.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8078,
+     "arrest_impulse": 38.7954,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.5895,
+      0.8078
+     ],
+     "outcome": "separating",
+     "owner_approach": 0.8724,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0225,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 10.9839,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0269,
+     "support_point": [
+      184.5,
+      174.5
+     ],
+     "tick": 87
+    },
+    {
+     "alignment": 0.8048,
+     "arrest_impulse": 20.8416,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.5935,
+      0.8048
+     ],
+     "outcome": "separating",
+     "owner_approach": 0.4706,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0226,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 10.5834,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0262,
+     "support_point": [
+      184.5,
+      174.5
+     ],
+     "tick": 87
+    },
+    {
+     "alignment": 0.8134,
+     "arrest_impulse": 35.5437,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.5817,
+      0.8134
+     ],
+     "outcome": "separating",
+     "owner_approach": 0.7927,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0223,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 10.8873,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0252,
+     "support_point": [
+      184.5,
+      174.5
+     ],
+     "tick": 87
+    },
+    {
+     "alignment": 0.7394,
+     "arrest_impulse": 646.2551,
+     "energy_after": 29218.1936,
+     "energy_before": 31357.3479,
+     "impulse": 225.2262,
+     "kind": "compact",
+     "normal": [
+      0.7394,
+      -0.6733
+     ],
+     "outcome": "shadow",
+     "owner_approach": 17.8585,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0276,
+     "persistent": false,
+     "support_angular_impulse": -858.3845,
+     "support_approach": -1.1371,
+     "support_compact_slot": 0,
+     "support_dv": [
+      3.3987,
+      -3.0946,
+      -2.1451
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0567,
+     "support_point": [
+      186.5,
+      172.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.7412,
+     "arrest_impulse": 332.4571,
+     "energy_after": 7204.0818,
+     "energy_before": 7904.3878,
+     "impulse": 128.5124,
+     "kind": "compact",
+     "normal": [
+      0.7412,
+      -0.6713
+     ],
+     "outcome": "shadow",
+     "owner_approach": 9.33,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0281,
+     "persistent": false,
+     "support_angular_impulse": -490.0323,
+     "support_approach": -1.5687,
+     "support_compact_slot": 0,
+     "support_dv": [
+      1.944,
+      -1.7606,
+      -1.2246
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0567,
+     "support_point": [
+      186.5,
+      172.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.7411,
+     "arrest_impulse": 194.5435,
+     "energy_after": 208.5003,
+     "energy_before": 2313.1487,
+     "impulse": 85.517,
+     "kind": "compact",
+     "normal": [
+      0.7411,
+      -0.6714
+     ],
+     "outcome": "shadow",
+     "owner_approach": 5.4581,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0281,
+     "persistent": true,
+     "support_angular_impulse": -325.6918,
+     "support_approach": -1.7861,
+     "support_compact_slot": 0,
+     "support_dv": [
+      1.2933,
+      -1.1718,
+      -0.8139
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0567,
+     "support_point": [
+      186.5,
+      172.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.7409,
+     "arrest_impulse": 104.5525,
+     "energy_after": 175.6527,
+     "energy_before": 603.7189,
+     "impulse": 58.3412,
+     "kind": "compact",
+     "normal": [
+      0.7409,
+      -0.6716
+     ],
+     "outcome": "shadow",
+     "owner_approach": 2.9326,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.028,
+     "persistent": true,
+     "support_angular_impulse": -221.8981,
+     "support_approach": -2.0035,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.8822,
+      -0.7996,
+      -0.5545
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0566,
+     "support_point": [
+      186.5,
+      172.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.741,
+     "arrest_impulse": 105.8615,
+     "energy_after": 213.7628,
+     "energy_before": 495.2985,
+     "impulse": 61.4029,
+     "kind": "compact",
+     "normal": [
+      0.741,
+      -0.6715
+     ],
+     "outcome": "shadow",
+     "owner_approach": 2.9697,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0281,
+     "persistent": true,
+     "support_angular_impulse": -233.2592,
+     "support_approach": -2.2203,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.9286,
+      -0.8415,
+      -0.5829
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0565,
+     "support_point": [
+      186.5,
+      172.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.7411,
+     "arrest_impulse": 157.2477,
+     "energy_after": 283.938,
+     "energy_before": 680.3523,
+     "impulse": 81.1152,
+     "kind": "compact",
+     "normal": [
+      0.7411,
+      -0.6714
+     ],
+     "outcome": "shadow",
+     "owner_approach": 4.412,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0281,
+     "persistent": true,
+     "support_angular_impulse": -307.7371,
+     "support_approach": -2.4368,
+     "support_compact_slot": 0,
+     "support_dv": [
+      1.2268,
+      -1.1114,
+      -0.769
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0564,
+     "support_point": [
+      186.5,
+      172.5
+     ],
+     "tick": 89
+    },
+    {
+     "alignment": 0.7411,
+     "arrest_impulse": 116.6806,
+     "energy_after": 306.228,
+     "energy_before": 582.263,
+     "impulse": 70.2999,
+     "kind": "compact",
+     "normal": [
+      0.7411,
+      -0.6714
+     ],
+     "outcome": "shadow",
+     "owner_approach": 3.2735,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0281,
+     "persistent": true,
+     "support_angular_impulse": -266.2731,
+     "support_approach": -2.6538,
+     "support_compact_slot": 0,
+     "support_dv": [
+      1.0632,
+      -0.9633,
+      -0.6654
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0563,
+     "support_point": [
+      186.5,
+      172.5
+     ],
+     "tick": 89
+    }
+   ],
+   "movable_reactions": 18,
+   "options": {
+    "jam": 1.0,
+    "mode": 1.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 135,
+   "physical_hash": "cfb927571be3af30",
+   "predicate": "",
+   "reaction_counts": {
+    "separating": 52,
+    "shadow": 18,
+    "support_arrested": 2
+   },
+   "reactions_recorded": 72,
+   "reverted": 0,
+   "step_usec": {
+    "max": 30715,
+    "p50": 13946,
+    "p95": 24266
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 3457.062,
+   "tick": 301
+  },
+  "j1s8m2": {
+   "arrests": 3269,
+   "build": "branch",
+   "delivered": 28,
+   "first_reactions": [
+    {
+     "alignment": 0.9011,
+     "arrest_impulse": 5734.882,
+     "energy_after": 443335.4206,
+     "energy_before": 543707.5919,
+     "impulse": 1837.6782,
+     "kind": "full_body",
+     "normal": [
+      -0.4337,
+      0.9011
+     ],
+     "outcome": "delivered",
+     "owner_approach": 128.7804,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0225,
+     "persistent": false,
+     "support_angular_impulse": 4733.4567,
+     "support_approach": 19.5424,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -16.2641,
+      33.7935,
+      11.8287
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.037,
+     "support_point": [
+      184.5,
+      173.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.8231,
+     "arrest_impulse": 1100.3491,
+     "energy_after": 281666.5913,
+     "energy_before": 347551.7248,
+     "impulse": 1100.3491,
+     "kind": "compact",
+     "normal": [
+      0.5679,
+      -0.8231
+     ],
+     "outcome": "delivered",
+     "owner_approach": 31.6181,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0287,
+     "persistent": false,
+     "support_angular_impulse": 2627.1904,
+     "support_approach": -63.1331,
+     "support_compact_slot": 0,
+     "support_dv": [
+      12.7539,
+      -18.4828,
+      6.5652
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0347,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.8746,
+     "arrest_impulse": 3053.1362,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.4849,
+      0.8746
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      185.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8145,
+     "arrest_impulse": 364.331,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.5802,
+      -0.8145
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.871,
+     "arrest_impulse": 661.614,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.4912,
+      0.871
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      185.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8118,
+     "arrest_impulse": 221.9484,
+     "energy_after": 4225.3791,
+     "energy_before": 4631.4563,
+     "impulse": 112.7714,
+     "kind": "compact",
+     "normal": [
+      0.584,
+      -0.8118
+     ],
+     "outcome": "delivered",
+     "owner_approach": 6.6743,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0301,
+     "persistent": false,
+     "support_angular_impulse": 260.9658,
+     "support_approach": -0.5275,
+     "support_compact_slot": 0,
+     "support_dv": [
+      1.344,
+      -1.8683,
+      0.6521
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0338,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8104,
+     "arrest_impulse": 172.614,
+     "energy_after": 2834.0487,
+     "energy_before": 2882.2754,
+     "impulse": 38.8141,
+     "kind": "compact",
+     "normal": [
+      0.5858,
+      -0.8104
+     ],
+     "outcome": "delivered",
+     "owner_approach": 5.2312,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0303,
+     "persistent": false,
+     "support_angular_impulse": 89.5745,
+     "support_approach": 2.7462,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.4641,
+      -0.642,
+      0.2238
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0337,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8102,
+     "arrest_impulse": 116.8643,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.5861,
+      -0.8102
+     ],
+     "outcome": "separating",
+     "owner_approach": 3.5435,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0303,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 3.7877,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0337,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8076,
+     "arrest_impulse": 54.7136,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.5898,
+      -0.8076
+     ],
+     "outcome": "separating",
+     "owner_approach": 1.674,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0306,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 2.193,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0337,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 87
+    },
+    {
+     "alignment": 0.8068,
+     "arrest_impulse": 32.4995,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.5908,
+      -0.8068
+     ],
+     "outcome": "separating",
+     "owner_approach": 0.9965,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0307,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 1.4054,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0339,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 87
+    },
+    {
+     "alignment": 0.8067,
+     "arrest_impulse": 36.6136,
+     "energy_after": 450.9529,
+     "energy_before": 451.3997,
+     "impulse": 3.7169,
+     "kind": "compact",
+     "normal": [
+      0.591,
+      -0.8067
+     ],
+     "outcome": "delivered",
+     "owner_approach": 1.1238,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0307,
+     "persistent": false,
+     "support_angular_impulse": 8.6655,
+     "support_approach": 0.8833,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0448,
+      -0.0612,
+      0.0217
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.034,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.8067,
+     "arrest_impulse": 31.1947,
+     "energy_after": 451.5249,
+     "energy_before": 499.4518,
+     "impulse": 3.2141,
+     "kind": "compact",
+     "normal": [
+      0.591,
+      -0.8067
+     ],
+     "outcome": "delivered",
+     "owner_approach": 0.9574,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0307,
+     "persistent": true,
+     "support_angular_impulse": 7.5144,
+     "support_approach": 0.7493,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0388,
+      -0.0529,
+      0.0188
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0341,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 88
+    }
+   ],
+   "movable_reactions": 34,
+   "options": {
+    "jam": 1.0,
+    "mode": 2.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 557,
+   "physical_hash": "298ca4c8802a0e48",
+   "predicate": "",
+   "reaction_counts": {
+    "delivered": 34,
+    "separating": 35,
+    "support_arrested": 3200
+   },
+   "reactions_recorded": 3269,
+   "reverted": 6,
+   "step_usec": {
+    "max": 30764,
+    "p50": 22627,
+    "p95": 25191
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 3718.732,
+   "tick": 301
+  },
+  "j2s2m0": {
+   "arrests": 3,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 2.0,
+    "mode": 0.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 190,
+   "physical_hash": "6bd6212bcb49a66d",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 12912,
+    "p50": 7442,
+    "p95": 10144
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "j2s2m1": {
+   "arrests": 3,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.7661,
+     "arrest_impulse": 1200.3297,
+     "energy_after": 525056.5821,
+     "energy_before": 620360.8528,
+     "impulse": 1200.3297,
+     "kind": "compact",
+     "normal": [
+      0.7661,
+      -0.6427
+     ],
+     "outcome": "shadow",
+     "owner_approach": 36.7924,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0414,
+     "persistent": false,
+     "support_angular_impulse": -3786.242,
+     "support_approach": -94.6118,
+     "support_compact_slot": 0,
+     "support_dv": [
+      18.7667,
+      -15.7446,
+      -9.4617
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0453,
+     "support_point": [
+      185.5,
+      171.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.0,
+     "arrest_impulse": 245.3205,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "none",
+     "normal": [
+      0.7531,
+      -0.6579
+     ],
+     "outcome": "no_support",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 6,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      0.0,
+      0.0
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.9072,
+     "arrest_impulse": 5538.6414,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.4208,
+      0.9072
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      185.5,
+      175.5
+     ],
+     "tick": 85
+    }
+   ],
+   "movable_reactions": 1,
+   "options": {
+    "jam": 2.0,
+    "mode": 1.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 190,
+   "physical_hash": "6bd6212bcb49a66d",
+   "predicate": "",
+   "reaction_counts": {
+    "no_support": 1,
+    "shadow": 1,
+    "support_arrested": 1
+   },
+   "reactions_recorded": 3,
+   "reverted": 0,
+   "step_usec": {
+    "max": 12931,
+    "p50": 7341,
+    "p95": 10020
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 1200.33,
+   "tick": 301
+  },
+  "j2s2m2": {
+   "arrests": 3,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.7661,
+     "arrest_impulse": 1200.3297,
+     "energy_after": 525056.5821,
+     "energy_before": 620360.8528,
+     "impulse": 1200.3297,
+     "kind": "compact",
+     "normal": [
+      0.7661,
+      -0.6427
+     ],
+     "outcome": "delivered",
+     "owner_approach": 36.7924,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0414,
+     "persistent": false,
+     "support_angular_impulse": -3786.242,
+     "support_approach": -94.6118,
+     "support_compact_slot": 0,
+     "support_dv": [
+      18.7667,
+      -15.7446,
+      -9.4617
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0453,
+     "support_point": [
+      185.5,
+      171.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.0,
+     "arrest_impulse": 245.3205,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "none",
+     "normal": [
+      0.7531,
+      -0.6579
+     ],
+     "outcome": "no_support",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 6,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      0.0,
+      0.0
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.9072,
+     "arrest_impulse": 5538.6414,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.4208,
+      0.9072
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      185.5,
+      175.5
+     ],
+     "tick": 85
+    }
+   ],
+   "movable_reactions": 1,
+   "options": {
+    "jam": 2.0,
+    "mode": 2.0,
+    "segments": 2.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 190,
+   "physical_hash": "6bd6212bcb49a66d",
+   "predicate": "",
+   "reaction_counts": {
+    "delivered": 1,
+    "no_support": 1,
+    "support_arrested": 1
+   },
+   "reactions_recorded": 3,
+   "reverted": 1,
+   "step_usec": {
+    "max": 12731,
+    "p50": 7201,
+    "p95": 9785
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 1200.33,
+   "tick": 301
+  },
+  "j2s4m0": {
+   "arrests": 811,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 2.0,
+    "mode": 0.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 212,
+   "physical_hash": "ed6f24e9e2158a3a",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 19288,
+    "p50": 12766,
+    "p95": 16221
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "j2s4m1": {
+   "arrests": 811,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.9026,
+     "arrest_impulse": 8467.2804,
+     "energy_after": 459713.0192,
+     "energy_before": 554448.6104,
+     "impulse": 2778.2807,
+     "kind": "full_body",
+     "normal": [
+      -0.4306,
+      0.9026
+     ],
+     "outcome": "shadow",
+     "owner_approach": 129.4535,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0206,
+     "persistent": false,
+     "support_angular_impulse": 5539.1994,
+     "support_approach": 24.5347,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -24.4125,
+      51.1749,
+      13.8422
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0303,
+     "support_point": [
+      183.5,
+      174.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.9961,
+     "arrest_impulse": 2069.8646,
+     "energy_after": 38667.4602,
+     "energy_before": 67983.6124,
+     "impulse": 1419.9887,
+     "kind": "full_body",
+     "normal": [
+      -0.088,
+      0.9961
+     ],
+     "outcome": "shadow",
+     "owner_approach": 63.527,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0414,
+     "persistent": false,
+     "support_angular_impulse": 6504.404,
+     "support_approach": 0.0029,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -1.262,
+      14.2877,
+      2.7462
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.019,
+     "support_point": [
+      185.5,
+      186.5
+     ],
+     "tick": 94
+    },
+    {
+     "alignment": 0.9903,
+     "arrest_impulse": 569.9503,
+     "energy_after": 2153.9481,
+     "energy_before": 3296.3938,
+     "impulse": 367.7721,
+     "kind": "full_body",
+     "normal": [
+      -0.1389,
+      0.9903
+     ],
+     "outcome": "shadow",
+     "owner_approach": 9.5026,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0225,
+     "persistent": false,
+     "support_angular_impulse": 890.6959,
+     "support_approach": -0.0555,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.5158,
+      3.6789,
+      0.3761
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0126,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 96
+    },
+    {
+     "alignment": 0.9849,
+     "arrest_impulse": 217.6209,
+     "energy_after": 1224.9825,
+     "energy_before": 1393.5736,
+     "impulse": 141.9454,
+     "kind": "full_body",
+     "normal": [
+      -0.1733,
+      0.9849
+     ],
+     "outcome": "shadow",
+     "owner_approach": 3.6133,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": false,
+     "support_angular_impulse": 327.0239,
+     "support_approach": -0.0412,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.2485,
+      1.4121,
+      0.1381
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 98
+    },
+    {
+     "alignment": 0.9825,
+     "arrest_impulse": 96.0624,
+     "energy_after": 1059.0438,
+     "energy_before": 1092.9666,
+     "impulse": 63.8032,
+     "kind": "full_body",
+     "normal": [
+      -0.1864,
+      0.9825
+     ],
+     "outcome": "shadow",
+     "owner_approach": 1.591,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": false,
+     "support_angular_impulse": 144.106,
+     "support_approach": -0.0449,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.1202,
+      0.6332,
+      0.0608
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 99
+    },
+    {
+     "alignment": 0.9823,
+     "arrest_impulse": 16.9263,
+     "energy_after": 2.0726,
+     "energy_before": 1019.6783,
+     "impulse": 9.6232,
+     "kind": "full_body",
+     "normal": [
+      -0.1876,
+      0.9823
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.2806,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": true,
+     "support_angular_impulse": 21.6975,
+     "support_approach": -0.0526,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0182,
+      0.0955,
+      0.0092
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0122,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 99
+    },
+    {
+     "alignment": 0.9826,
+     "arrest_impulse": 38.5585,
+     "energy_after": 3.3532,
+     "energy_before": 12.2403,
+     "impulse": 19.8392,
+     "kind": "full_body",
+     "normal": [
+      -0.186,
+      0.9826
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.6384,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": true,
+     "support_angular_impulse": 44.8443,
+     "support_approach": -0.0482,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0373,
+      0.1969,
+      0.0189
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 99
+    },
+    {
+     "alignment": 0.9826,
+     "arrest_impulse": 38.5585,
+     "energy_after": 3.5802,
+     "energy_before": 12.5964,
+     "impulse": 20.0979,
+     "kind": "full_body",
+     "normal": [
+      -0.186,
+      0.9826
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.6384,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": true,
+     "support_angular_impulse": 45.4273,
+     "support_approach": -0.0572,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0378,
+      0.1995,
+      0.0192
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 100
+    },
+    {
+     "alignment": 0.9826,
+     "arrest_impulse": 38.5585,
+     "energy_after": 3.3652,
+     "energy_before": 12.1844,
+     "impulse": 19.7,
+     "kind": "full_body",
+     "normal": [
+      -0.186,
+      0.9826
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.6384,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": true,
+     "support_angular_impulse": 44.5268,
+     "support_approach": -0.0434,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.037,
+      0.1955,
+      0.0188
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 100
+    },
+    {
+     "alignment": 0.9826,
+     "arrest_impulse": 38.5585,
+     "energy_after": 3.1216,
+     "energy_before": 12.0072,
+     "impulse": 19.8363,
+     "kind": "full_body",
+     "normal": [
+      -0.186,
+      0.9826
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.6384,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": true,
+     "support_angular_impulse": 44.8368,
+     "support_approach": -0.0481,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0373,
+      0.1969,
+      0.0189
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 100
+    },
+    {
+     "alignment": 0.9826,
+     "arrest_impulse": 38.5585,
+     "energy_after": 2.9802,
+     "energy_before": 11.8917,
+     "impulse": 19.8886,
+     "kind": "full_body",
+     "normal": [
+      -0.186,
+      0.9826
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.6384,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": true,
+     "support_angular_impulse": 44.9573,
+     "support_approach": -0.0499,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0374,
+      0.1974,
+      0.019
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 100
+    },
+    {
+     "alignment": 0.9826,
+     "arrest_impulse": 51.5958,
+     "energy_after": 4.3938,
+     "energy_before": 19.5391,
+     "impulse": 26.0909,
+     "kind": "full_body",
+     "normal": [
+      -0.186,
+      0.9826
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.8542,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0224,
+     "persistent": true,
+     "support_angular_impulse": 58.9792,
+     "support_approach": -0.0488,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.049,
+      0.2589,
+      0.0249
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0123,
+     "support_point": [
+      183.5,
+      186.5
+     ],
+     "tick": 101
+    }
+   ],
+   "movable_reactions": 811,
+   "options": {
+    "jam": 2.0,
+    "mode": 1.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 212,
+   "physical_hash": "ed6f24e9e2158a3a",
+   "predicate": "",
+   "reaction_counts": {
+    "shadow": 811
+   },
+   "reactions_recorded": 811,
+   "reverted": 0,
+   "step_usec": {
+    "max": 20982,
+    "p50": 12368,
+    "p95": 17519
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 19769.552,
+   "tick": 301
+  },
+  "j2s4m2": {
+   "arrests": 27,
+   "build": "branch",
+   "delivered": 6,
+   "first_reactions": [
+    {
+     "alignment": 0.9026,
+     "arrest_impulse": 8467.2804,
+     "energy_after": 459713.0192,
+     "energy_before": 554448.6104,
+     "impulse": 2778.2807,
+     "kind": "full_body",
+     "normal": [
+      -0.4306,
+      0.9026
+     ],
+     "outcome": "delivered",
+     "owner_approach": 129.4535,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0206,
+     "persistent": false,
+     "support_angular_impulse": 5539.1994,
+     "support_approach": 24.5347,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -24.4125,
+      51.1749,
+      13.8422
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0303,
+     "support_point": [
+      183.5,
+      174.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.8998,
+     "arrest_impulse": 4584.9282,
+     "energy_after": 151228.644,
+     "energy_before": 352158.0752,
+     "impulse": 291.7406,
+     "kind": "full_body",
+     "normal": [
+      -0.4364,
+      0.8998
+     ],
+     "outcome": "delivered",
+     "owner_approach": 69.9635,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0206,
+     "persistent": true,
+     "support_angular_impulse": 524.38,
+     "support_approach": 55.6444,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -2.5981,
+      5.3571,
+      1.3104
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0285,
+     "support_point": [
+      183.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.7658,
+     "arrest_impulse": 1576.8357,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.6431,
+      -0.7658
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      180.5,
+      169.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 36.406,
+     "energy_after": 18889.854,
+     "energy_before": 19562.964,
+     "impulse": 36.406,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "delivered",
+     "owner_approach": 0.9721,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.036,
+     "persistent": false,
+     "support_angular_impulse": 4.4188,
+     "support_approach": -18.5452,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      -0.743,
+      0.011
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0204,
+     "support_point": [
+      188.5,
+      182.5
+     ],
+     "tick": 115
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 8.7267,
+     "energy_after": 19250.8703,
+     "energy_before": 19420.2126,
+     "impulse": 8.7267,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "delivered",
+     "owner_approach": 0.233,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.036,
+     "persistent": true,
+     "support_angular_impulse": 1.7132,
+     "support_approach": -18.1676,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      -0.1781,
+      0.0043
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0205,
+     "support_point": [
+      188.5,
+      182.5
+     ],
+     "tick": 115
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.7559,
+     "energy_after": 19806.472,
+     "energy_before": 19822.9372,
+     "impulse": 0.7559,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "delivered",
+     "owner_approach": 0.0202,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.036,
+     "persistent": true,
+     "support_angular_impulse": 0.2051,
+     "support_approach": -18.3572,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      -0.0154,
+      0.0005
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0206,
+     "support_point": [
+      188.5,
+      182.5
+     ],
+     "tick": 115
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.0064,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": -19.0851,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0209,
+     "support_point": [
+      188.5,
+      182.5
+     ],
+     "tick": 116
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.0973,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": -19.4601,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.021,
+     "support_point": [
+      188.5,
+      182.5
+     ],
+     "tick": 116
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 3.3746,
+     "energy_after": 22216.5758,
+     "energy_before": 22286.3864,
+     "impulse": 3.3746,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "delivered",
+     "owner_approach": 0.0901,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": true,
+     "support_angular_impulse": 1.9259,
+     "support_approach": -19.837,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      -0.0689,
+      0.0048
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0212,
+     "support_point": [
+      188.5,
+      182.5
+     ],
+     "tick": 116
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "separating",
+     "owner_approach": -0.0491,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0361,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": -20.1441,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0214,
+     "support_point": [
+      188.5,
+      183.5
+     ],
+     "tick": 116
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 1298.6308,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      188.5,
+      186.5
+     ],
+     "tick": 116
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 0.0,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      188.5,
+      182.5
+     ],
+     "tick": 117
+    }
+   ],
+   "movable_reactions": 6,
+   "options": {
+    "jam": 2.0,
+    "mode": 2.0,
+    "segments": 4.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 139,
+   "physical_hash": "8692dcb2513c21c0",
+   "predicate": "",
+   "reaction_counts": {
+    "delivered": 6,
+    "immovable": 1,
+    "separating": 17,
+    "support_arrested": 3
+   },
+   "reactions_recorded": 27,
+   "reverted": 0,
+   "step_usec": {
+    "max": 18622,
+    "p50": 9665,
+    "p95": 14184
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 3119.285,
+   "tick": 301
+  },
+  "j2s8m0": {
+   "arrests": 1629,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [],
+   "movable_reactions": 0,
+   "options": {
+    "jam": 2.0,
+    "mode": 0.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 296,
+   "physical_hash": "69986542770011ce",
+   "predicate": "",
+   "reaction_counts": {},
+   "reactions_recorded": 0,
+   "reverted": 0,
+   "step_usec": {
+    "max": 32918,
+    "p50": 23146,
+    "p95": 29327
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 0.0,
+   "tick": 301
+  },
+  "j2s8m1": {
+   "arrests": 1629,
+   "build": "branch",
+   "delivered": 0,
+   "first_reactions": [
+    {
+     "alignment": 0.9011,
+     "arrest_impulse": 7742.0908,
+     "energy_after": 455631.0044,
+     "energy_before": 543707.5919,
+     "impulse": 2480.8655,
+     "kind": "full_body",
+     "normal": [
+      -0.4337,
+      0.9011
+     ],
+     "outcome": "shadow",
+     "owner_approach": 128.7804,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0225,
+     "persistent": false,
+     "support_angular_impulse": 6390.1666,
+     "support_approach": 19.5424,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -21.9565,
+      45.6213,
+      15.9688
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.037,
+     "support_point": [
+      184.5,
+      173.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 80.7057,
+     "energy_after": 48459.3683,
+     "energy_before": 51784.7431,
+     "impulse": 80.7057,
+     "kind": "full_body",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "outcome": "shadow",
+     "owner_approach": 1.286,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0215,
+     "persistent": false,
+     "support_angular_impulse": -137.1797,
+     "support_approach": -41.9007,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0001,
+      -1.6471,
+      -0.3428
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0276,
+     "support_point": [
+      186.5,
+      183.5
+     ],
+     "tick": 95
+    },
+    {
+     "alignment": 0.9749,
+     "arrest_impulse": 1526.3768,
+     "energy_after": 45323.5507,
+     "energy_before": 59332.6041,
+     "impulse": 972.5455,
+     "kind": "full_body",
+     "normal": [
+      -0.2224,
+      0.9749
+     ],
+     "outcome": "shadow",
+     "owner_approach": 44.3478,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0392,
+     "persistent": false,
+     "support_angular_impulse": 5227.6632,
+     "support_approach": 0.0262,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -2.1851,
+      9.5776,
+      2.2072
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0223,
+     "support_point": [
+      187.5,
+      186.5
+     ],
+     "tick": 97
+    },
+    {
+     "alignment": 0.9726,
+     "arrest_impulse": 372.2493,
+     "energy_after": 9846.094,
+     "energy_before": 10681.8445,
+     "impulse": 237.7614,
+     "kind": "full_body",
+     "normal": [
+      -0.2325,
+      0.9726
+     ],
+     "outcome": "shadow",
+     "owner_approach": 10.8402,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0393,
+     "persistent": false,
+     "support_angular_impulse": 1267.3815,
+     "support_approach": 0.0246,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.5583,
+      2.3358,
+      0.5351
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0221,
+     "support_point": [
+      187.5,
+      186.5
+     ],
+     "tick": 97
+    },
+    {
+     "alignment": 0.9685,
+     "arrest_impulse": 73.8259,
+     "energy_after": 8049.7121,
+     "energy_before": 8081.9605,
+     "impulse": 46.9173,
+     "kind": "full_body",
+     "normal": [
+      -0.249,
+      0.9685
+     ],
+     "outcome": "shadow",
+     "owner_approach": 2.1378,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0391,
+     "persistent": false,
+     "support_angular_impulse": 246.5646,
+     "support_approach": 0.0229,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.118,
+      0.459,
+      0.1041
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0218,
+     "support_point": [
+      187.5,
+      186.5
+     ],
+     "tick": 98
+    },
+    {
+     "alignment": 0.9678,
+     "arrest_impulse": 20.8825,
+     "energy_after": 44.1129,
+     "energy_before": 7949.497,
+     "impulse": 18.157,
+     "kind": "full_body",
+     "normal": [
+      -0.2518,
+      0.9678
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.6072,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0393,
+     "persistent": true,
+     "support_angular_impulse": 95.2084,
+     "support_approach": -0.4997,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0462,
+      0.1775,
+      0.0402
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0217,
+     "support_point": [
+      187.5,
+      186.5
+     ],
+     "tick": 98
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 29.172,
+     "energy_after": 12.0288,
+     "energy_before": 24.8841,
+     "impulse": 29.172,
+     "kind": "full_body",
+     "normal": [
+      -0.0001,
+      -1.0
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.5691,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0263,
+     "persistent": false,
+     "support_angular_impulse": -47.4415,
+     "support_approach": -0.6498,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0001,
+      -0.5953,
+      -0.1186
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.027,
+     "support_point": [
+      187.5,
+      184.5
+     ],
+     "tick": 98
+    },
+    {
+     "alignment": 0.9693,
+     "arrest_impulse": 32.7709,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.246,
+      0.9693
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      187.5,
+      186.5
+     ],
+     "tick": 98
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 3.7119,
+     "energy_after": 16.887,
+     "energy_before": 19.635,
+     "impulse": 3.7119,
+     "kind": "full_body",
+     "normal": [
+      -0.0002,
+      -1.0
+     ],
+     "outcome": "shadow",
+     "owner_approach": 0.0724,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0263,
+     "persistent": false,
+     "support_angular_impulse": -6.0391,
+     "support_approach": -0.7669,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0,
+      -0.0758,
+      -0.0151
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.027,
+     "support_point": [
+      187.5,
+      184.5
+     ],
+     "tick": 99
+    },
+    {
+     "alignment": 0.9693,
+     "arrest_impulse": 25.5697,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.2459,
+      0.9693
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      187.5,
+      186.5
+     ],
+     "tick": 99
+    },
+    {
+     "alignment": 1.0,
+     "arrest_impulse": 1.1565,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.0002,
+      -1.0
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 10,
+     "owner_inverse_mass": 0.0,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      187.5,
+      184.5
+     ],
+     "tick": 99
+    },
+    {
+     "alignment": 0.9693,
+     "arrest_impulse": 27.2989,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.2458,
+      0.9693
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 10,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      187.5,
+      186.5
+     ],
+     "tick": 99
+    }
+   ],
+   "movable_reactions": 1617,
+   "options": {
+    "jam": 2.0,
+    "mode": 1.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 296,
+   "physical_hash": "69986542770011ce",
+   "predicate": "",
+   "reaction_counts": {
+    "shadow": 1617,
+    "support_arrested": 12
+   },
+   "reactions_recorded": 1629,
+   "reverted": 0,
+   "step_usec": {
+    "max": 35045,
+    "p50": 21523,
+    "p95": 26798
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 12085.014,
+   "tick": 301
+  },
+  "j2s8m2": {
+   "arrests": 3273,
+   "build": "branch",
+   "delivered": 10,
+   "first_reactions": [
+    {
+     "alignment": 0.9011,
+     "arrest_impulse": 7742.0908,
+     "energy_after": 455631.0044,
+     "energy_before": 543707.5919,
+     "impulse": 2480.8655,
+     "kind": "full_body",
+     "normal": [
+      -0.4337,
+      0.9011
+     ],
+     "outcome": "delivered",
+     "owner_approach": 128.7804,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0225,
+     "persistent": false,
+     "support_angular_impulse": 6390.1666,
+     "support_approach": 19.5424,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -21.9565,
+      45.6213,
+      15.9688
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.037,
+     "support_point": [
+      184.5,
+      173.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.8209,
+     "arrest_impulse": 1707.8029,
+     "energy_after": 251913.8775,
+     "energy_before": 310277.1838,
+     "impulse": 1707.8029,
+     "kind": "compact",
+     "normal": [
+      0.5711,
+      -0.8209
+     ],
+     "outcome": "delivered",
+     "owner_approach": 35.7025,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0282,
+     "persistent": false,
+     "support_angular_impulse": 3803.6713,
+     "support_approach": -50.5829,
+     "support_compact_slot": 0,
+     "support_dv": [
+      19.9053,
+      -28.6098,
+      9.5052
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0328,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 85
+    },
+    {
+     "alignment": 0.8512,
+     "arrest_impulse": 3223.1772,
+     "energy_after": 151611.2429,
+     "energy_before": 173014.0921,
+     "impulse": 1025.1793,
+     "kind": "full_body",
+     "normal": [
+      -0.5248,
+      0.8512
+     ],
+     "outcome": "delivered",
+     "owner_approach": 83.9113,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0351,
+     "persistent": false,
+     "support_angular_impulse": 3494.5867,
+     "support_approach": 19.6739,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -10.9802,
+      17.8092,
+      8.7328
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0494,
+     "support_point": [
+      185.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8491,
+     "arrest_impulse": 1843.951,
+     "energy_after": 126257.169,
+     "energy_before": 126758.7856,
+     "impulse": 159.1312,
+     "kind": "full_body",
+     "normal": [
+      -0.5282,
+      0.8491
+     ],
+     "outcome": "delivered",
+     "owner_approach": 46.5573,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0341,
+     "persistent": false,
+     "support_angular_impulse": 530.661,
+     "support_approach": 36.8581,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -1.7154,
+      2.7576,
+      1.3261
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0482,
+     "support_point": [
+      185.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.7998,
+     "arrest_impulse": 892.6036,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "compact",
+     "normal": [
+      0.6002,
+      -0.7998
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.8489,
+     "arrest_impulse": 1713.1868,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.5286,
+      0.8489
+     ],
+     "outcome": "support_arrested",
+     "owner_approach": 0.0,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0,
+     "persistent": true,
+     "support_angular_impulse": 0.0,
+     "support_approach": 0.0,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0,
+     "support_point": [
+      185.5,
+      174.5
+     ],
+     "tick": 86
+    },
+    {
+     "alignment": 0.7737,
+     "arrest_impulse": 133.7632,
+     "energy_after": 3498.0852,
+     "energy_before": 3666.696,
+     "impulse": 104.3583,
+     "kind": "compact",
+     "normal": [
+      0.6336,
+      -0.7737
+     ],
+     "outcome": "delivered",
+     "owner_approach": 3.2128,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0324,
+     "persistent": false,
+     "support_angular_impulse": 223.6523,
+     "support_approach": -1.7586,
+     "support_compact_slot": 0,
+     "support_dv": [
+      1.3494,
+      -1.6477,
+      0.5589
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0319,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 87
+    },
+    {
+     "alignment": 0.7545,
+     "arrest_impulse": 170.0879,
+     "energy_after": 3187.4951,
+     "energy_before": 3306.1653,
+     "impulse": 87.3126,
+     "kind": "compact",
+     "normal": [
+      0.6563,
+      -0.7545
+     ],
+     "outcome": "delivered",
+     "owner_approach": 4.2553,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0338,
+     "persistent": false,
+     "support_angular_impulse": 178.7835,
+     "support_approach": 0.0733,
+     "support_compact_slot": 0,
+     "support_dv": [
+      1.1695,
+      -1.3444,
+      0.4468
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0309,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.7344,
+     "arrest_impulse": 85.0438,
+     "energy_after": 2670.7102,
+     "energy_before": 2679.5346,
+     "impulse": 23.6611,
+     "kind": "compact",
+     "normal": [
+      0.6787,
+      -0.7344
+     ],
+     "outcome": "delivered",
+     "owner_approach": 2.2256,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "owner_inverse_mass": 0.0353,
+     "persistent": false,
+     "support_angular_impulse": 46.7027,
+     "support_approach": 1.0781,
+     "support_compact_slot": 0,
+     "support_dv": [
+      0.3277,
+      -0.3546,
+      0.1167
+     ],
+     "support_id": 0,
+     "support_inverse_mass": 0.0301,
+     "support_point": [
+      181.5,
+      169.5
+     ],
+     "tick": 88
+    },
+    {
+     "alignment": 0.7644,
+     "arrest_impulse": 937.473,
+     "energy_after": 17876.1853,
+     "energy_before": 19653.0697,
+     "impulse": 423.7003,
+     "kind": "full_body",
+     "normal": [
+      -0.6448,
+      0.7644
+     ],
+     "outcome": "delivered",
+     "owner_approach": 14.1887,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0204,
+     "persistent": false,
+     "support_angular_impulse": -140.2462,
+     "support_approach": 1.2849,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -5.5753,
+      6.6096,
+      -0.3505
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0207,
+     "support_point": [
+      183.5,
+      173.5
+     ],
+     "tick": 96
+    },
+    {
+     "alignment": 0.7642,
+     "arrest_impulse": 394.085,
+     "energy_after": 10190.5404,
+     "energy_before": 16682.2189,
+     "impulse": 3.4123,
+     "kind": "full_body",
+     "normal": [
+      -0.645,
+      0.7642
+     ],
+     "outcome": "delivered",
+     "owner_approach": 5.9646,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0204,
+     "persistent": true,
+     "support_angular_impulse": -1.2342,
+     "support_approach": 5.8242,
+     "support_compact_slot": -1,
+     "support_dv": [
+      -0.0449,
+      0.0532,
+      -0.0031
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0207,
+     "support_point": [
+      183.5,
+      173.5
+     ],
+     "tick": 96
+    },
+    {
+     "alignment": 0.7644,
+     "arrest_impulse": 32.8194,
+     "energy_after": 0.0,
+     "energy_before": 0.0,
+     "impulse": 0.0,
+     "kind": "full_body",
+     "normal": [
+      -0.6447,
+      0.7644
+     ],
+     "outcome": "separating",
+     "owner_approach": 0.4967,
+     "owner_compact_slot": 0,
+     "owner_id": 0,
+     "owner_inverse_mass": 0.0204,
+     "persistent": false,
+     "support_angular_impulse": 0.0,
+     "support_approach": 2.5874,
+     "support_compact_slot": -1,
+     "support_dv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "support_id": 2,
+     "support_inverse_mass": 0.0209,
+     "support_point": [
+      183.5,
+      173.5
+     ],
+     "tick": 96
+    }
+   ],
+   "movable_reactions": 12,
+   "options": {
+    "jam": 2.0,
+    "mode": 2.0,
+    "segments": 8.0,
+    "steps": 300.0
+   },
+   "owner_contacts": 338,
+   "physical_hash": "417de8e1940825ee",
+   "predicate": "",
+   "reaction_counts": {
+    "delivered": 12,
+    "separating": 1,
+    "support_arrested": 3260
+   },
+   "reactions_recorded": 3273,
+   "reverted": 2,
+   "step_usec": {
+    "max": 80822,
+    "p50": 25890,
+    "p95": 45134
+   },
+   "steps": 300,
+   "stopped": false,
+   "sum_impulse": 6087.117,
+   "tick": 301
+  }
+ }
+}

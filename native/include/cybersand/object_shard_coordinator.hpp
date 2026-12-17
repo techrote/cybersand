@@ -113,6 +113,34 @@ struct ProtectedMotionResponse {
     double arrest_impulse{}, arrest_energy_before{}, arrest_energy_after{};
     std::int64_t arrest_source_x{}, arrest_source_y{};
 };
+// OBJECTSHARD-RECIPROCAL-SUPPORT-001: what ended a proven chain direction and,
+// for each arrest, the reaction a movable support would receive through the
+// jammed rubble (treated as a rigid spacer along the contact normal).
+enum class SupportKind : std::uint8_t { None, Edge, Solid, FullBody, Compact, Shape, Destination };
+struct SupportProof {
+    SupportKind kind{SupportKind::None};
+    Handle shard{};
+    std::uint32_t compact_slot{UINT32_MAX};
+    std::int64_t x{},y{};
+    double alignment{};
+};
+enum class SupportReactionOutcome : std::uint8_t {
+    Delivered, Shadow, Immovable, Ambiguous, Stale, Separating, SupportArrested, Energy, Capacity, NoSupport };
+struct SupportReaction {
+    std::uint64_t tick{};
+    std::uint32_t owner_compact_slot{UINT32_MAX};
+    std::uint64_t owner_id{};
+    SupportReactionOutcome outcome{SupportReactionOutcome::NoSupport};
+    SupportKind kind{SupportKind::None};
+    std::uint32_t support_compact_slot{UINT32_MAX};
+    std::uint64_t support_id{};
+    Handle support_shard{};
+    bool persistent{};
+    double normal_x{},normal_y{},alignment{},support_x{},support_y{};
+    double owner_approach{},support_approach{},owner_inverse_mass{},support_inverse_mass{};
+    double arrest_impulse{},impulse{},support_dvx{},support_dvy{},support_dw{},support_angular_impulse{};
+    double energy_before{},energy_after{},arrest_energy_after{};
+};
 // One bounded contact arrest of the last accepted motion segment.
 struct ContactArrest {
     std::uint32_t compact_slot{UINT32_MAX};
@@ -320,7 +348,7 @@ struct Metrics {
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
-        contact_cascade_arrests{}, chain_split_roundings{};
+        contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
@@ -454,6 +482,13 @@ public:
     [[nodiscard]] std::uint16_t body_occupancy_id(Handle handle) const noexcept;
     [[nodiscard]] std::span<const ProtectedMotionRelocation> protected_motion_relocations() const noexcept {
         return protected_motion_relocations_;
+    }
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow (record only), 2 deliver.
+    void set_support_reaction_mode(std::uint8_t mode) noexcept {support_reaction_mode_=mode<=2?mode:0;}
+    [[nodiscard]] std::uint8_t support_reaction_mode() const noexcept {return support_reaction_mode_;}
+    [[nodiscard]] std::uint64_t support_reaction_total() const noexcept {return support_reaction_total_;}
+    [[nodiscard]] std::span<const SupportReaction> support_reactions() const noexcept {
+        return {support_reactions_.data(),static_cast<std::size_t>(std::min<std::uint64_t>(support_reaction_total_,support_reactions_.size()))};
     }
     [[nodiscard]] std::span<const ProtectedMotionResponse> protected_motion_responses() const noexcept {
         return {protected_motion_responses_.data(),protected_motion_response_count_};
@@ -930,7 +965,28 @@ private:
         Handle shard{};
         double normal_x{},normal_y{},contact_x{},contact_y{};
         std::int64_t source_x{},source_y{};
+        std::array<SupportProof,4> supports{};
     };
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001 sidecar (default off).
+    std::uint8_t support_reaction_mode_{0};
+    std::array<SupportReaction,64> support_reactions_{};
+    std::uint64_t support_reaction_total_{};
+    struct PendingSupportReaction {
+        SupportKind kind{};Handle shard{};std::uint32_t compact_slot{UINT32_MAX};
+        double dvx{},dvy{},dw{},impulse_x{},impulse_y{},angular_impulse{};
+        // The owner's incumbent one-sided arrest, restored exactly when the
+        // support is itself arrested in the same cohort (no half exchange).
+        std::uint32_t owner_compact_slot{UINT32_MAX};Handle owner{};std::uint64_t reaction_index{};
+        float fallback_vx{},fallback_vy{},fallback_w{};double fallback_impulse{},fallback_energy{};
+    };
+    std::array<PendingSupportReaction,OwnerReadback::kBodySlots+kMicrofragmentSlots> pending_support_reactions_{};
+    std::uint32_t pending_support_reaction_count_{};
+    void record_support_reaction(const SupportReaction& reaction) noexcept;
+    [[nodiscard]] SupportReaction propose_support_reaction(const ArrestCandidate& candidate,const PoseSample& owner_now,
+        const PoseSample& owner_origin,const MassProperties& owner_mass,double arrest_impulse,bool persistent) noexcept;
+    void deliver_support_reactions() noexcept;
+    [[nodiscard]] bool support_arrested(SupportKind kind,const Handle& shard,std::uint32_t compact_slot) const noexcept;
+    void revert_unpaired_support_reactions() noexcept;
     ArrestCandidate arrest_candidate_{};
     std::array<ContactArrest,kContactArrestLimit> contact_arrests_{};
     std::uint32_t contact_arrest_count_{};
