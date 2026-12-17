@@ -163,6 +163,13 @@ const WAVE_PRESETS := [
 		"workbench_wave_damp_shift":16,"workbench_wave_calm_damp_shift":8,
 		"workbench_wave_calm":128,"workbench_wave_stick":128}},
 	{"label":"Gameplay default","values":{},"gameplay":true},
+	# Stage only the measured Water tuning. Retain separate spill controls.
+	{"label":"Harbour calm · whole World","harbour":true,"values":{
+		"workbench_wave_body_push_by_mass":0,"workbench_wave_calm":512,
+		"workbench_wave_calm_damp_shift":3,"workbench_wave_stick":512,
+		"workbench_wave_coast":16,"workbench_wave_damp_shift":7,
+		"workbench_wave_deep_gain":0,"workbench_wave_floor_gain":0,
+		"workbench_wave_flux_smoothing":0,"workbench_wave_sleep_after":30}},
 ]
 # Claude #922 / #929: shared exact reference for the profile and direct button.
 const FAST_LIP_DRAIN := {
@@ -707,7 +714,9 @@ func _qualified_wave_values() -> Dictionary:
 func _select_wave_preset(index: int) -> void:
 	if index < 0 or index >= WAVE_PRESETS.size(): return
 	var values := _qualified_wave_values()
-	if WAVE_PRESETS[index].get("gameplay",false):
+	if WAVE_PRESETS[index].get("harbour",false):
+		values = WAVE_PRESETS[index].values.duplicate()
+	elif WAVE_PRESETS[index].get("gameplay",false):
 		var defaults: Dictionary = ClassDB.class_call_static(&"CyberNativeCellWorld",&"gameplay_water_options")
 		_stage_spill_bundle(defaults)
 		for key: String in values: values[key] = defaults.get(key,values[key])
@@ -717,6 +726,8 @@ func _select_wave_preset(index: int) -> void:
 		host.workbench_water_options[key] = int(values[key])
 		if _wave_fields.has(key): _wave_fields[key].set_value_no_signal(int(values[key]))
 	_fallback_message = "Wave preset '%s' staged; Apply solver / tuning to use it. Native World unchanged." % WAVE_PRESETS[index].label
+	if WAVE_PRESETS[index].get("harbour",false):
+		_fallback_message = "Harbour calm staged for all Wave bodies. Even thin Water pushes at full strength. Apply solver / tuning to install. Gameplay default also resets spill."
 	_wave_notice.text = _fallback_message
 
 func _reset_wave_defaults() -> void:

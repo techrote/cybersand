@@ -21,9 +21,10 @@
       "facts": [
         "Set workbench_options.flotation_damping (seconds 0-1); it is heave-only by default and keeps bow rise, speed and pitch-key response.",
         "flotation_pitch_damping is a separate optional pitch calm that reduces pitch authority.",
-        "boat.thrust_pitch (0-4) scales the thrust-line moment to strengthen bow rise."
+        "boat.thrust_pitch (0-4) scales the thrust-line moment to strengthen bow rise.",
+        "Apply hull tuning installs Heave calm, Pitch calm and Bow rise on the selected hull. Harbour calm in Water Lab Wave tuning affects the whole World including thin Water contacts."
       ],
-      "sources": ["../godot/scripts/workbench_physics_bridge.gd", "../godot/scripts/pixelboat_controller.gd"]
+      "sources": ["../godot/scripts/workbench_physics_bridge.gd", "../godot/scripts/pixelboat_controller.gd", "../godot/scripts/pixelboats_panel.gd", "../godot/scripts/workbench_water_spray_panel.gd"]
     }
   ]
 }

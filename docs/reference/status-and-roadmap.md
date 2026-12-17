@@ -148,6 +148,9 @@ legacy Water-contact push. The opt-in, GDScript-only flotation calm (heave-only 
 cuts late heave by 3–4× and keeps bow rise and pitch authority. An optional `thrust_pitch`
 gain strengthens bow rise. Defaults, saves, native runtime and the preregistered neutral
 limits (still failed) are unchanged. Energy-consistent displacement is a separate native task.
+PixelBoats exposes Heave calm, Pitch calm and Bow rise in Hull and propulsion.
+Water Lab → Wave tuning also offers Harbour calm as a staged whole-World
+experiment. Its full push from thin wet cells can affect other actors.
 
 ## PixelTanks TRACKED-GROUND-002 — 2026-12-17
 
