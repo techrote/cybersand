@@ -54,6 +54,22 @@ func run() -> void:
 		var after: Dictionary = owner.material_snapshot()
 		check(after.world_material_counts == snapshot.world_material_counts,"refusals preserve native census")
 		check(after.accounting == snapshot.accounting,"refusals preserve accounting")
+		# Equal material IDs can change colour without changing the World
+		# material plane. Burn state must remain fresh on every full read.
+		var wood := Vector2i(53,27)
+		var pixel := (wood.x+128*wood.y)*4
+		check(world.object_shard_edit_cell(wood,7,71,0,200).get("ok",false),"unlit Wood")
+		var first: Dictionary = owner.material_snapshot(true)
+		var original: PackedByteArray = first.world_rgba.slice(pixel,pixel+4)
+		check(original.size()==4 and original[3]==255,"opaque Wood")
+		check(world.object_shard_edit_cell(wood,7,71,24,200).get("ok",false),"burning Wood")
+		var lit: Dictionary = owner.material_snapshot(true)
+		check(first.world_materials == lit.world_materials,"same World material IDs")
+		check(lit.world_rgba.slice(pixel,pixel+4)==PackedByteArray([192,82,35,255]),"visible burn colour")
+		check(first.world_rgba.slice(pixel,pixel+4)==original and lit.world_rgba!=first.world_rgba,"older publication intact")
+		check(owner.material_snapshot().world_rgba.is_empty(),"no colour plane in synchronization read")
+		check(world.object_shard_edit_cell(wood,7,71,0,200).get("ok",false),"extinguished Wood")
+		check(first.world_rgba == owner.material_snapshot(true).world_rgba,"exact colour restoration")
 	owner.shutdown()
 	check(not world.simulation_tick(),"retirement fences continuation")
 	check(world.diagnostic_reset({"extent":Vector2i(128,128),"workbench":true}),"generation replacement")
