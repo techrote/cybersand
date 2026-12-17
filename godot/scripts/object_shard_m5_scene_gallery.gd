@@ -199,8 +199,8 @@ static func _industrial(value: Dictionary) -> void:
 
 static func _rubble_press(value: Dictionary) -> void:
 	value.gravity = 60.0
-	value.instructions = "Cut each side feeder at its neck and Release moving native. Resume to fill the chamber. Remove the press catches, then open the floor. Reset to try compact loads, an empty drop or an early release."
-	value.domain = "Dry gravity press. The RedBrick plate falls freely between guides. Jam response Off may hold on confinement. Arrest and Bounce are optional."
+	value.instructions = "Select each feeder, Cut selected, then Release native. Resume to fill. Remove the press catches, then the floor. Try Arrest and drag Wake RedBrick over the settled load. Reset to compare Release compact."
+	value.domain = "Dry gravity press. Deposited bricks stay solid when the floor opens. Wake RedBrick gives them fresh motion. Jam Off may hold under the plate."
 	# The feeder necks span side openings. Only the smaller island
 	# crosses into the shaft. Leave a discovery gap above each ledge.
 	_part(value,"Left feeder",43,[Rect2i(238,104,7,8),Rect2i(245,107,1,1),Rect2i(246,105,7,7)])

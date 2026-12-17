@@ -960,7 +960,7 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 		_notice.text = "Selected " + _scene_picker.get_item_text(index) + ". Reset selected scenario to load its authored start.")
 	row.add_child(_scene_picker)
 	_tool_picker = OptionButton.new()
-	for label: String in ["Select / inspect","Cut coherent cell","Erase native cell","Paint RedBrick","Paint Wood","Paint SteelPlate","Rectangle material","Place Acid","Wake native cell","Place Wall support","Paint Water","Paint Sand","Place Lava","Ignite coherent Wood","Stamp recut module"]:
+	for label: String in ["Select / inspect","Cut coherent cell","Erase native cell","Paint RedBrick","Paint Wood","Paint SteelPlate","Rectangle material","Place Acid","Wake native cell","Place Wall support","Paint Water","Paint Sand","Place Lava","Ignite coherent Wood","Stamp recut module","Wake RedBrick"]:
 		_tool_picker.add_item(label)
 	_tool_picker.item_selected.connect(func(index: int) -> void:
 		if _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
@@ -968,11 +968,11 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 			_notice.text = "The compact cut keeps its tool and source until custody completes."
 			return
 		_tool = index
-		if index in [1,13]:
+		if index in [1,13,15]:
 			_compact_cut_target.clear()
 		_rectangle_start = Vector2i(-1,-1)
 		_last_painted = Vector2i(-1,-1)
-		_notice.text = "Tool: " + _tool_picker.get_item_text(index) + (". Drag a region; maximum 256 cells." if index == 6 else ". Click or drag inside the World."))
+		_notice.text = "Tool: " + _tool_picker.get_item_text(index) + (". Drag a region; maximum 256 cells." if index in [6,15] else ". Click or drag inside the World."))
 	row.add_child(_tool_picker)
 	var rectangle_material := OptionButton.new()
 	for material: Dictionary in [{"label":"Region: RedBrick","id":43},{"label":"Region: Wood","id":7},
@@ -1375,12 +1375,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif event.pressed:
 				_batch_selection.clear()
 				_inspect_renaissance_cell(event.position)
-		elif _tool == 6:
+		elif _tool in [6,15]:
 			if event.pressed:
 				_rectangle_start = at
 				_cursor_cell = at
 			elif _rectangle_start.x>=0:
-				_queue_renaissance_rectangle(_rectangle_start,at)
+				if _tool == 15:
+					_wake_brick_region(_rectangle_start,at)
+				else:
+					_queue_renaissance_rectangle(_rectangle_start,at)
+				_overlay.queue_redraw()
 				_rectangle_start = Vector2i(-1,-1)
 		elif event.pressed:
 			_apply_renaissance_tool(at,event.position)
@@ -1530,6 +1534,42 @@ func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
 	_notice.text = "Paused on compact material. Cut compact cell targets this exact slot, generation and occupied cell; it needs two already-free slots." if observation.representation == "compact" else "%s inspected. Payload snapshot is shown above the coherent-body controls." % observation.owner_label
 	_present()
 	return observation.duplicate(true)
+
+
+# Inspect a bounded selection. The native owner rechecks every claim
+# and current payload together before granting fresh motion.
+func _wake_brick_region(first: Vector2i, last: Vector2i) -> Dictionary:
+	if _renaissance_busy():
+		_notice.text = "Wake unavailable until the current operation finishes. Reset a held scene."
+		return {"accepted":false,"reason":"busy"}
+	_pause_renaissance_edit()
+	var bounds := Rect2i(Vector2i.ZERO,_extent)
+	if not bounds.has_point(first) or not bounds.has_point(last):
+		_notice.text = "Drag inside the World."
+		return {"accepted":false,"reason":"outside"}
+	var origin := Vector2i(mini(first.x,last.x),mini(first.y,last.y))
+	var size := Vector2i(absi(first.x-last.x)+1,absi(first.y-last.y)+1)
+	if size.x*size.y > 256:
+		_notice.text = "Wake refused. Select a smaller rectangle of up to 256 cells."
+		return {"accepted":false,"reason":"area"}
+	var cells: Array[Vector2i] = []
+	for y: int in range(size.y):
+		for x: int in range(size.x):
+			var point := origin+Vector2i(x,y)
+			var actual: Dictionary = _world.object_shard_inspect_cell(point)
+			if actual.get("owner","") == "World" and int(actual.get("material",-1)) == 43:
+				cells.append(point)
+	if cells.is_empty():
+		_notice.text = "Select settled World RedBrick. The tool skips other materials and owned bodies."
+		return {"accepted":false,"reason":"empty"}
+	var receipt: Dictionary = _owner.request_m5_native_wake(cells)
+	_record_renaissance_event("native-region-wake",receipt)
+	_present()
+	if receipt.get("accepted",false):
+		_notice.text = "%d RedBrick cells admitted. Resume to move them. Jam Off may hold under load." % cells.size()
+	else:
+		_notice.text = "Wake refused. Select unclaimed ambient World bricks. " + str(receipt.get("reason","unknown"))
+	return receipt
 
 
 func _queue_renaissance_rectangle(first: Vector2i, last: Vector2i) -> void:
