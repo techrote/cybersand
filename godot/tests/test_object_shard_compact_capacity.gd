@@ -102,6 +102,15 @@ func run() -> void:
 		if workshop._compact_cut_target.is_empty() or workshop._compact_cut_target.observation != chosen.observation:
 			fail_at("selection")
 			return
+		# Two 3x3 squares joined by one cell have 24 exposed unit edges.
+		var outline: PackedVector2Array = workshop._compact_outline
+		if outline.size() != 48:
+			fail_at("compact outline perimeter")
+			return
+		for j in range(0,outline.size(),2):
+			if outline[j].distance_to(outline[j+1]) != 1.0:
+				fail_at("compact outline edge")
+				return
 		var before: Array = workshop._owner.m5_status().microfragments.duplicate(true)
 		workshop._request_selected_cut()
 		if not await drain():
