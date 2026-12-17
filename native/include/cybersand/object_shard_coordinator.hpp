@@ -671,7 +671,7 @@ public:
     // solver resolves. Larger induced overlap cascades the arrest or refuses.
     static constexpr double kContactInducedOverlapSlack = 1.0/64.0;
     // Opt-in per-rectangle conservative-advancement cap for grazing sweeps
-    // (reference 128); the shared relocation probe budget is unchanged.
+    // (strict rotation 512, translation 128); the shared relocation probe budget is unchanged.
     static constexpr unsigned kContactGrazingIterations = 1024;
 private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_;

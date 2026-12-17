@@ -98,7 +98,7 @@ resolves it through the owner narrowphase; a 2-segment `contact_quantization_add
 
 [The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
 - **4/8/16 segments:** a packed debris jam.
-- **2 segments:** a grazing sweep.
+- **2 segments:** historically a grazing sweep. The [strict rotation change](../operations/m5-tower-continuation-006.md#rotating-grazing-contacts) exposes a packed destination refusal at the same tick. Separate late recuts now complete in local Linux tests.
 - **1 segment:** an embedded grain.
 
 An opt-in Jam response (default Off):

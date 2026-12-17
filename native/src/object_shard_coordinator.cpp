@@ -2407,7 +2407,8 @@ Outcome Coordinator::inspect_protected_contact(std::size_t claim_index,std::uint
         auto remaining=config_.relocation_probe_budget-probes;
         auto current=native_contact::sweep(contact_pose(candidate.before),contact_pose(candidate.after),
             local_com,candidate.shapes,native_center,remaining,contact_arrest_enabled_ ? kContactTouchTolerance : 0.0,
-            contact_arrest_enabled_ ? kContactGrazingIterations : 128U);
+            contact_arrest_enabled_ ? kContactGrazingIterations :
+                native_contact::strict_iterations(candidate.before.rotation,candidate.after.rotation));
         probes=config_.relocation_probe_budget-remaining;metrics_.relocation_probes+=current.probes;
         metrics_.contact_touch_admissions+=current.touch_admissions;
         // Opt-in contact admission: a grain already embedded in the owner's
