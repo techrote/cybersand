@@ -45,6 +45,8 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
     if(!Thread::is_main_thread() || !mechanical_owner() || !shard_owner() || boundary.held) return false;
     if(lane.preparation_pending()) return boundary.prepared&&!boundary.applied;
     if(lane.debris_sleep()!=debris_sleep_requested_ && !lane.set_debris_sleep(debris_sleep_requested_))return false;
+    if(lane.sleep_load_record()!=(sleep_load_mode_!=SleepLoadMode::Off) &&
+        !lane.set_sleep_load_record(sleep_load_mode_!=SleepLoadMode::Off))return false;
     if(lane.owner_tie_arrest()!=shard_lab_->coordinator_->contact_arrest_enabled() &&
         !lane.set_owner_tie_arrest(shard_lab_->coordinator_->contact_arrest_enabled())) return false;
     const auto proof=shard_lab_->coordinator_->m4_owner_readback();auto& coordinator=*shard_lab_->coordinator_;
@@ -140,7 +142,16 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
             const auto& v=owner.velocity;
             // Over the 12-interval quiet window allow 0.1 cell or 0.002 radian
             // of residual motion. An exact zero test prevents resting stacks sleeping.
-            if(v.x*v.x+v.y*v.y>0.25 || std::abs(v.angular)>0.01)
+            const bool legacy_moving=v.x*v.x+v.y*v.y>0.25 || std::abs(v.angular)>0.01;
+            // Carried sleeping load replaces the speed rule with displacement hysteresis.
+            double reach=0.0;
+            for(std::size_t k=0;k<owner.shape_count;++k){
+                const auto& r=owner.shapes[k];
+                for(const double x:{double(r.x),double(r.x)+r.width})for(const double y:{double(r.y),double(r.y)+r.height})
+                    reach=std::max(reach,std::hypot(x-owner.mass.com_x,y-owner.mass.com_y));
+            }
+            if(object_shard_m5_sleep_load_support_moving(owner.mask,owner.resource,owner.transform,
+                v.x,v.y,v.angular,reach,legacy_moving))
                 moving[count++]=owner.mask;
         }
         if(!lane.set_moving_supports(std::span(moving.data(),count)))return false;
@@ -339,6 +350,8 @@ bool CyberNativeCellWorld::object_shard_m5_apply_native_contacts() {
         boundary.applied || world_->completed_tick_index()!=boundary.tick+1 || world_->is_tick_in_progress())
         return refuse("native_contact_completion_frontier");
     auto* server=PhysicsServer2D::get_singleton();if(!server)return refuse("native_contact_backend_missing");
+    // Optional Wake sleeping load joins this same validated cohort write.
+    object_shard_m5_stage_sleep_load_impulses();
     const auto proof=shard_lab_->coordinator_->m4_owner_readback();
     std::array<os::PoseSample,os::OwnerReadback::kBodySlots> before{},after{};
     std::array<os::MicrofragmentObservation,os::kMicrofragmentSlots> micro_before{},micro_after{};

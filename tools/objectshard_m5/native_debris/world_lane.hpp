@@ -6,11 +6,13 @@
 #include "cybersand/material_rules.hpp"
 #include "owner_contact.hpp"
 #include "peer_contact.hpp"
+#include "sleep_load.hpp"
 #include <algorithm>
 #include <array>
 #include <bitset>
 #include <atomic>
 #include <chrono>
+#include <memory>
 #include <span>
 #include <thread>
 #include <unordered_map>
@@ -161,6 +163,8 @@ class Lane {
     OwnerContactResolver owner_contact_resolver_{};
     bool owner_tie_arrest_{};
     bool debris_sleep_{};
+    // Optional omitted-gravity ledger (OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001).
+    std::unique_ptr<SleepLoadLedger> sleep_load_{};
     // Mask IDs are uint16_t. Rebuilt once per owner interval, never per grain.
     std::bitset<65536> moving_supports_{};
     OwnerContactCommitted owner_contact_committed_{};
@@ -188,6 +192,7 @@ class Lane {
     void revoke_all() noexcept {
         for(const auto& p:live_)revoke_motion(p);
         live_.clear();claims_.clear();published_.clear();stats_.asleep_now=0;
+        if(sleep_load_)sleep_load_->discard();
     }
     bool identity() noexcept {
         if(std::this_thread::get_id()!=owner_thread_)return false;
@@ -305,10 +310,16 @@ class Lane {
     }
     void prepare_ballistic_population() {
         prepared_pieces_.resize(live_.size());preparation_order_.resize(live_.size());
+        if(sleep_load_)sleep_load_->begin_stage();
         for(std::size_t i=0;i<live_.size();++i){
             auto& step=prepared_pieces_[i];step={};step.proposal=live_[i];step.previous_y=live_[i].v.y;
             // A sleeper (optional mode only) takes no gravity step; any contact impulse still reaches it below.
-            if(live_[i].asleep){step.accelerated=0;step.target=live_[i].q;preparation_order_[i]=i;step.order=i;continue;}
+            if(live_[i].asleep){
+                step.accelerated=0;step.target=live_[i].q;preparation_order_[i]=i;step.order=i;
+                // Actual omitted-gravity payer: recorded at the skip itself, published only at completion.
+                if(sleep_load_){const auto c=floor_cell(live_[i].q);sleep_load_->stage(live_[i].terminal_mask,c.x,c.y);}
+                continue;
+            }
             const auto motion=rational_vertical_step(step.previous_y,speed_cap,step.proposal.residual);
             step.proposal.v.y=motion.velocity;step.accelerated=motion.accelerated;
             step.target={live_[i].q.x+live_[i].v.x,live_[i].q.y+motion.displacement};
@@ -453,12 +464,15 @@ class Lane {
         }
         return h;
     }
-    bool settle_supported(Pos c,std::uint16_t& mask)const{
+    bool settle_supported(Pos c,std::uint16_t& mask,std::uint16_t* terminal=nullptr)const{
         const Pos below{c.x,c.y+1};if(!inside(below))return false;
         mask=w_.transient_obstacle_at(below.x,below.y);
-        if(mask)return !moving_supports_[mask];
+        if(mask){if(terminal)*terminal=mask;return !moving_supports_[mask];}
         const auto found=claims_.find(key(below));
-        return found!=claims_.end()&&found->second.index<live_.size()&&live_[found->second.index].asleep;
+        if(found==claims_.end()||found->second.index>=live_.size()||!live_[found->second.index].asleep)return false;
+        // Bottom-up order: the supporting sleeper's terminal is already final.
+        if(terminal)*terminal=live_[found->second.index].terminal_mask;
+        return true;
     }
     // Completed-frontier pass, lowest row first, so a support's state is final before what rests on it.
     void settle_sleep_update(bool wake_only){
@@ -472,7 +486,7 @@ class Lane {
             auto& p=live_[i];const auto c=floor_cell(p.q);std::uint16_t mask=0;
             if(p.asleep){
                 const bool still=p.v.x==0&&p.v.y==0&&p.residual.velocity==0&&c==p.rest_cell;
-                if(!still||!settle_supported(c,mask)||mask!=p.support_mask||settle_signature(c)!=p.sleep_sig){
+                if(!still||!settle_supported(c,mask,&p.terminal_mask)||mask!=p.support_mask||settle_signature(c)!=p.sleep_sig){
                     p.asleep=false;p.quiet=0;p.rest_cell=c;++stats_.wakes;
                 }else ++asleep;
                 continue;
@@ -480,7 +494,7 @@ class Lane {
             if(wake_only)continue;
             if(c!=p.rest_cell){p.rest_cell=c;p.quiet=0;continue;}
             if(p.quiet<settle_quiet_intervals){++p.quiet;continue;}
-            if(!settle_supported(c,mask))continue;
+            if(!settle_supported(c,mask,&p.terminal_mask))continue;
             stats_.sleep_drop_x+=p.v.x;stats_.sleep_drop_y15+=15LL*p.v.y+p.residual.velocity;
             p.v={};p.residual.velocity=0;p.asleep=true;p.support_mask=mask;p.sleep_sig=settle_signature(c);
             ++stats_.sleeps;++asleep;
@@ -835,6 +849,17 @@ public:
         return true;
     }
     bool debris_sleep()const noexcept{return debris_sleep_;}
+    // Configuration-time only: the ledger allocates here, never during a tick.
+    bool set_sleep_load_record(bool enabled) {
+        if(std::this_thread::get_id()!=owner_thread_||held_||interval_open_||interval_preparing_||
+           owner_commit_pending_||(enabled&&!uses_peer_mechanics()))return false;
+        if(enabled&&!sleep_load_)sleep_load_=std::make_unique<SleepLoadLedger>();
+        else if(!enabled)sleep_load_.reset();
+        return true;
+    }
+    bool sleep_load_record()const noexcept{return sleep_load_!=nullptr;}
+    SleepLoadReceipt sleep_load_receipt()const noexcept{return sleep_load_?sleep_load_->receipt():SleepLoadReceipt{};}
+    std::size_t sleep_load_memory_bytes()const noexcept{return sleep_load_?sleep_load_->memory_bytes():0;}
     // Differential control for native qualification. Production uses both exact paths.
     bool set_settlement_shortcuts(bool predict,bool reuse) noexcept {
         if(interval_preparing_||interval_open_||!live_.empty())return false;
@@ -1292,6 +1317,11 @@ public:
             }else{
                 prune(true);
                 if(debris_sleep_)settle_sleep_update(false);
+            }
+            // This interval's actual omitted gravity becomes deliverable only now.
+            if(sleep_load_){
+                if(held_)sleep_load_->discard();
+                else sleep_load_->commit(session_,generation_,tick_,preparing_segments_);
             }
             revision_=w_.hard_surface_revision();mutation_frontier_=mutation;
             publish();

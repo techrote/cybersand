@@ -297,6 +297,10 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
     ClassDB::bind_method(D_METHOD("object_shard_set_debris_sleep", "enabled"),
         &CyberNativeCellWorld::object_shard_set_debris_sleep);
+    ClassDB::bind_method(D_METHOD("object_shard_set_debris_sleep_load", "mode"),
+        &CyberNativeCellWorld::object_shard_set_debris_sleep_load);
+    ClassDB::bind_method(D_METHOD("object_shard_debris_sleep_load_status", "full"),
+        &CyberNativeCellWorld::object_shard_debris_sleep_load_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
@@ -732,6 +736,7 @@ const char* CyberNativeCellWorld::mechanical_world_replacement_refusal() const n
 
 void CyberNativeCellWorld::retire_shard_for_world_replacement() noexcept {
     // Must happen before World pointer swap or owner destruction.
+    object_shard_m5_release_sleep_load();
     object_shard_m5_.reset();
     if (mechanical_.bound || mechanical_.phase != MechanicalPhase::Idle) mechanical_.phase = MechanicalPhase::Retired;
     mechanical_.bound = false;
@@ -819,6 +824,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
         auto receipt = pending->attach_owner_world(*world_, config);
         if (!receipt.get("ok", false)) return receipt;
         debris_sleep_requested_=false;
+        object_shard_m5_release_sleep_load();sleep_load_mode_=SleepLoadMode::Off;sleep_load_stats_={};
         shard_lab_ = pending;
         shard_owner_thread_ = std::this_thread::get_id();
         shard_quarantined_ = false;
@@ -906,10 +912,30 @@ Dictionary CyberNativeCellWorld::object_shard_workbench_action(const Dictionary&
     receipt["world_revision"]=static_cast<std::int64_t>(revision_);
     return receipt;
 }
+// OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: live moving-native rubble on its
+// own fences every ordinary edit, which left no way to withdraw a Gallery
+// support under (or near) rubble, nor to publish the resulting body wake.
+// Support removal only erases witnessed ambient Wall, never a rubble claim, so
+// it is admitted at the lane's managed-edit boundary: unaffected claims survive
+// the witnessed frontier refresh, and rubble whose support changes wakes at the
+// completed-frontier recheck. Compact custody, pending transfers and every
+// open or held mechanical interval remain fenced.
+bool CyberNativeCellWorld::object_shard_m5_debris_edit_boundary() {
+    return object_shard_m5_ && object_shard_m5_->debris && !object_shard_m5_->pending() &&
+        mechanical_.bound && mechanical_owner() && shard_owner() && world_ && !world_->has_failed() &&
+        !shard_lab_->coordinator_->microfragment_active() && !mechanical_.internal_operation &&
+        !mechanical_.committing_tick &&
+        mechanical_.phase!=MechanicalPhase::Prepared && mechanical_.phase!=MechanicalPhase::Constraint &&
+        mechanical_.phase!=MechanicalPhase::AwaitingNativeTick && mechanical_.phase!=MechanicalPhase::Partial &&
+        mechanical_.phase!=MechanicalPhase::Held && object_shard_m5_->debris->before_managed_edit();
+}
+
 Dictionary CyberNativeCellWorld::object_shard_remove_supports(const Dictionary& request) {
     Dictionary refused;refused["ok"]=false;refused["accepted"]=false;
     refused["reason"]="world_support_owner_frontier";
-    if (mechanical_mutation_fenced() || !shard_owner() || !mechanical_.bound || !world_ || world_->has_failed())
+    // OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: see object_shard_m5_debris_edit_boundary.
+    const bool fenced=mechanical_mutation_fenced() && !object_shard_m5_debris_edit_boundary();
+    if (fenced || !shard_owner() || !mechanical_.bound || !world_ || world_->has_failed())
         return refused;
     auto& coordinator=*shard_lab_->coordinator_;
     const auto frontier=coordinator.m4_owner_readback();
@@ -1006,7 +1032,8 @@ Dictionary CyberNativeCellWorld::object_shard_acknowledge(const Dictionary& rece
     return result;
 }
 Dictionary CyberNativeCellWorld::object_shard_accept_motion(const Array& poses) {
-    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    if (mechanical_mutation_fenced() && !object_shard_m5_debris_edit_boundary())
+        return mechanical_result(false, "native_interval_prepared");
     if (!shard_owner()) return {};
     const auto before=shard_lab_->coordinator_->world_material_revision();
     auto result=shard_lab_->accept_motion(poses);
@@ -1160,6 +1187,7 @@ bool CyberNativeCellWorld::simulation_tick() {
             return false;
         }
         if (!object_shard_m5_apply_native_contacts()) return false;
+        object_shard_m5_apply_sleep_load();
         if (shard_owner()) {
             const auto advanced = shard_lab_->after_owner_tick();
             if (!advanced.get("ok", false)) {
@@ -4233,5 +4261,6 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "mechanical_native_interval.inc"
 #include "object_shard_m5_adapter.inc"
 #include "object_shard_m5_native_boundary.inc"
+#include "object_shard_m5_sleep_load.inc"
 
 }  // namespace godot

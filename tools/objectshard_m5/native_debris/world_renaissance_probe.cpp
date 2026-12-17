@@ -443,10 +443,12 @@ void completed_support_withdrawal(){
 
 #include "world_ballistic_qualification.inc"
 #include "owner_contact_qualification.inc"
+#include "sleep_load_qualification.inc"
 }
 int main(){
     try{
         owner_contact_protocol_contract();
+        sleep_load_ledger_contract();
         targeted_mutation_and_aba();watch_lifetime_and_foreign_thread();completed_watch_replacement();explicit_support_wake();bounded_batch_wake();
         for(const auto contact:{Contact::point,Contact::finite})for(unsigned workers:{1U,2U,4U,6U})simultaneous_materials(workers,contact);
         simultaneous_population(64);simultaneous_population(256);simultaneous_population(1024);

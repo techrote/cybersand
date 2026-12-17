@@ -28,6 +28,10 @@ var _jam_mode: int = 0
 var _jam_picker: OptionButton
 var _sleep_toggle: CheckButton
 var _debris_sleep: bool = false
+# OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: what sleeping rubble does with its weight.
+const SLEEP_LOAD_MODES: Array = ["Weightless","Carried (wake)","Carried (rest)"]
+var _sleep_load_mode: int = 0
+var _sleep_load_picker: OptionButton
 const RENAISSANCE_SCENARIOS: Array[String] = ["Capacity relief tower","Timber splinters","Steel frame","Blank authoring","Moving structure","Rubble basin","Compact lifecycle","Mixed destruction","Population challenge","Chemical destruction","Brick crumble"]
 var _renaissance_queue: RefCounted
 var _scenario: int = 0
@@ -225,6 +229,13 @@ func _make_ui() -> void:
 	_sleep_toggle.button_pressed = _debris_sleep
 	_sleep_toggle.toggled.connect(_set_debris_sleep)
 	settings.add_child(_sleep_toggle)
+	_sleep_load_picker = OptionButton.new()
+	for label: String in SLEEP_LOAD_MODES:
+		_sleep_load_picker.add_item("Sleeping weight: " + label)
+	_sleep_load_picker.select(_sleep_load_mode)
+	_sleep_load_picker.tooltip_text = "What sleeping rubble does with its weight (only while Debris sleep is on).\nWeightless: the original sleep; resting rubble stops pressing on what holds it.\nCarried (wake): its weight and turning effect still reach the supporting body every step, as awake rubble's would. Loaded supports stay awake.\nCarried (rest): the same weight is held as a steady force on the support, so a settled support can sleep and still carries it the moment it is disturbed."
+	_sleep_load_picker.item_selected.connect(_set_sleep_load_mode)
+	settings.add_child(_sleep_load_picker)
 	var timing := CheckButton.new()
 	timing.text = "Timing diagnostics"
 	timing.toggled.connect(_renaissance_timing)
@@ -349,6 +360,11 @@ func _replace_world() -> void:
 		var sleep_result: Dictionary = _owner.set_debris_sleep(true)
 		if not sleep_result.get("accepted", false):
 			_stop("Debris sleep refused: " + str(sleep_result.get("reason", "unknown")))
+			return
+	if _sleep_load_mode != 0 and _owner.has_method("set_debris_sleep_load"):
+		var load_result: Dictionary = _owner.set_debris_sleep_load(_sleep_load_mode)
+		if not load_result.get("accepted", false):
+			_stop("Sleeping weight refused: " + str(load_result.get("reason", "unknown")))
 			return
 	if _jam_mode != 0:
 		var jam: Dictionary = _owner.set_contact_arrest(true,JAM_RESTITUTION[_jam_mode])
@@ -521,6 +537,10 @@ func _present() -> void:
 	if _debris_sleep:
 		var sleepers := int(status.get("debris", {}).get("asleep_now", 0))
 		native_label = "Native %d (%d asleep)" % [native_count, sleepers]
+		if _sleep_load_mode != 0 and _owner.has_method("debris_sleep_load_status"):
+			var carried: Dictionary = _owner.debris_sleep_load_status()
+			native_label += ", weight on %d bodies" % int(carried.get("charged_owners", 0)) if _sleep_load_mode == 2 \
+				else ", %d carried" % int(carried.get("last_skipped", 0))
 	_status.text = "Full %d / 16   Compact %d / 4   %s   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),native_label,str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
 	if _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
 		var cut_phase: String = str(status.get("compact_split",{}).get("phase","unknown"))
@@ -1908,6 +1928,20 @@ func _set_debris_sleep(enabled: bool) -> void:
 			return
 	_debris_sleep = enabled
 	_notice.text = "Debris sleep on. Sleeping rubble stops loading its support." if enabled else "Debris sleep off. All native rubble is awake."
+
+
+func _set_sleep_load_mode(index: int) -> void:
+	var mode: int = clampi(index, 0, SLEEP_LOAD_MODES.size() - 1)
+	if _owner != null and _owner.has_method("set_debris_sleep_load"):
+		var applied: Dictionary = _owner.set_debris_sleep_load(mode)
+		if not applied.get("accepted", false):
+			_sleep_load_picker.select(_sleep_load_mode)
+			_notice.text = "Sleeping weight unchanged: " + str(applied.get("reason", "refused"))
+			return
+	_sleep_load_mode = mode
+	_notice.text = ["Sleeping rubble is weightless (original sleep).",
+		"Sleeping rubble keeps pressing on its support; loaded supports stay awake.",
+		"Sleeping rubble keeps its weight as a steady force; a settled support may rest."][mode]
 
 
 func _set_jam_mode(index: int) -> void:
