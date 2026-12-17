@@ -26,6 +26,22 @@ This replaces a hypothesis with an observed causal control: the incumbent durati
 
 [Executable C++ source](https://github.com/techrote/cybersand/blob/e12c3dd4995841da8fa52c652c047764cdb1c804/tools/objectshard_m5/native_debris/fixed_shelf_smoke.cpp). The fixture runs real native World with a **scripted fixed shelf**, not a dynamic Rapier body. Sleep stays off in all four exact shortcut arms (0=off, 1=prediction, 2=reuse, 3=both), with 1 or 4 requested World workers. It compares every interval's reduced World/claim/owner trace digest before the separately timed runs; no trace construction in measured windows. Timed output includes total and stage p50/p95, 40 warmup and 48 samples per arm; sleep ON is a behavior-changing comparator only. A two-root audit runs **after timing**, with a post-completion sleeper inventory and controlled moving mask; it is not a receipt of which grains skipped gravity, a published impulse, or actual support load. The 256-grain published-source execution proved a balanced 128/128 inventory, then 128 wake and 128 remain asleep. The 4-worker setting is a parity arm; do not claim worker scaling when `workers_observed` stays 1.
 
+### 4,096-grain result: cost sits in native preparation
+
+Three rotated repetitions, 48 measured intervals per arm (values are medians of per-run percentiles). Sleep-off trace digests matched across all eight requested-worker/shortcut combinations. A scripted shelf and sparse native world kept the observed native-World worker count at one; this is not a test of scheduler scaling.
+
+| One requested worker | Whole p50 / p95, ms | Prepare p50, ms |
+| --- | ---: | ---: |
+| Both shortcuts off | 25.910 / 30.013 | 25.784 |
+| Prediction only | 14.807 / 18.418 | 14.715 |
+| Reuse only | 24.229 / 26.900 | 24.082 |
+| Both on, sleep off | 12.848 / 13.913 | 12.755 |
+| Both on, experimental sleep | 1.202 / 1.326 | 0.894 |
+
+With sleep off all compared arms made 3,072 owner proposals in each measured window. With sleep on there were zero in those settled windows, and the audit rooted 2,048 carriers to each shelf. Making mask 100 moving woke those 2,048 only. Timings and owner calls are not interchangeable across the sleep switch. Exact rows digest `4f1e22c5251fa67878bf9f4a7a05bb8952ad5e7ea3adccfed65f5569376f7d15`.
+
+The optimized, sleep-off arm still records 6,193,152 predictions and the same number of reuse visits in 48 intervals, i.e. 129,024 per interval, exactly `64 × (64×63/2)` for this fixture. The feature speeds repeated visits rather than removing them. At four times the population in the earlier one-shelf exploratory 128×128 run, the counted dependency visits tracked `128 × (128×127/2)`. This is direct evidence of height-sensitive repetition on this constructed case, not universal scaling. If a second lane is available, examine a **masked-column exactness** fast path: current bottom-up preordering explicitly falls back when any touched candidate is masked, to preserve owner callback order. A proposed batch scheduler needs an ordered owner-callback and receipt equivalence oracle, plus mixed-height interleaving, contact seams and mid-prepare hold/retry controls. Do not just remove the conservative mask guard.
+
 ## Re-run from this branch
 
 Hydrate the two Linux library paths from their LFS objects and verify the above SHA-256s. Use the pinned Godot executable and an isolated import/cache, not a modified running checkout. Worktree build products can remain outside the repository:
@@ -48,6 +64,10 @@ done
 ```
 
 Check decisive JSON verdicts, not just text or return codes. Larger square fixtures can be slow in the old shortcut-off arm; use a hard wall-time budget and do not interpret censored output as a completion.
+
+## Units that the production baseline actually uses
+
+The earlier `g=10, m=1` example and the 10-unit application-fixture force are **controls**, not native grain calibration. The selected `original_60_ballistic` law is **60 cells/s² at 60 Hz**: from rest the omitted vertical increment is 64 in its `15*q256 + residual` representation, exactly **1 cell/s** over one interval. The current native↔owner contact boundary explicitly converts that vertical representation by dividing by 64 and applies the opposite velocity delta divided by the **owner** effective mass. That path uses a unit-inertia carrier, not the lab's arbitrary density-proxy values (e.g. 720 for Wood). A first matched load hypothesis is therefore **1 impulse unit per skipped unit carrier per interval**, partitioned across actual segments (for four equal segments, 1/4 each), before any future mass-model change. Use the current stable COM and force line when forming a candidate moment. This arithmetic is not evidence that dormant contacts carry the same forces or work as a live, colliding stack.
 
 ## Next Codex implementation cut
 
