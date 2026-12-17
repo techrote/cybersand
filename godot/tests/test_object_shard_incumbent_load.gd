@@ -113,6 +113,51 @@ func withdrawal_control() -> Dictionary:
 	close(value)
 	return row
 
+func isolated_recipient() -> Dictionary:
+	var label: String = "two_settled_recipients_one_load"
+	var row: Dictionary = {"case":label}
+	var value: Dictionary = fixture()
+	var owner: RefCounted = value.owner
+	if not check(value.admission.get("accepted",false),label + ":owner admitted"):
+		close(value)
+		return row
+	author(value,Vector2i(50,160),Vector2i(9,3))
+	author(value,Vector2i(122,160),Vector2i(9,3))
+	if not check(owner.synchronize_population().get("accepted",false),label + ":two bodies admitted"):
+		close(value)
+		return row
+	for i: int in range(SETTLE_INTERVALS):
+		if not check(owner.run_material_interval(4).get("accepted",false),label + ":settling interval"):
+			close(value)
+			return row
+	var snapshot: Dictionary = owner.material_snapshot()
+	if not check(snapshot.shards.size() == 2 and wood_census(snapshot) == 54,label + ":separate native inventories"):
+		close(value)
+		return row
+	var a: Dictionary = snapshot.shards[0]
+	var b: Dictionary = snapshot.shards[1]
+	if float(a.position_x) > float(b.position_x):
+		var previous: Dictionary = a
+		a = b
+		b = previous
+	var selected: RID = owner._material_bodies[int(a.id)].node.get_rid()
+	var unrelated: RID = owner._material_bodies[int(b.id)].node.get_rid()
+	row["selected_before"] = observe_rid(selected)
+	row["unrelated_before"] = observe_rid(unrelated)
+	check(row.selected_before.sleeping and row.unrelated_before.sleeping,
+		label + ":both distinct owners naturally asleep")
+	var commands: Array[Dictionary] = [{"kind":"force","body_id":int(a.id),"force":LOAD,"torque":0.0}]
+	var answer: Dictionary = owner.run_material_interval(4,commands)
+	row["accepted"] = answer.get("accepted",false)
+	row["selected_after"] = observe_rid(selected)
+	row["unrelated_after"] = observe_rid(unrelated)
+	check(row.accepted and not row.selected_after.sleeping and row.unrelated_after.sleeping,
+		label + ":command wakes selected body only")
+	check(row.unrelated_after == row.unrelated_before and wood_census(owner.material_snapshot()) == 54,
+		label + ":unrelated pose, velocity and shared material census unchanged")
+	close(value)
+	return row
+
 func run() -> void:
 	var settled_zero: Dictionary = load_arm("settled_parked_zero",4,true,true,Vector2.ZERO)
 	var settled_load: Dictionary = load_arm("settled_parked_load",4,true,true,LOAD)
@@ -134,6 +179,7 @@ func run() -> void:
 			check(is_finite(dv) and is_finite(expected) and absf(dv-expected) <= 0.003 * expected,
 				"free body: measured differential matches one 60 Hz impulse within 0.3%")
 	records.append(withdrawal_control())
+	records.append(isolated_recipient())
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),
 		"all owned material sessions retired")
 	print("OBJECT_SHARD_INCUMBENT_LOAD ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,
