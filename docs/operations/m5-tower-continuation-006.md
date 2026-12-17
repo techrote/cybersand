@@ -353,3 +353,9 @@ With arrest disabled, a single native carrier whose nearest encoded velocity fai
 For at most 64 live grains the bounded peer sweep may use up to 32 correction passes before the final read-only conflict check. Larger populations retain 16. The peer_extra_passes count includes checks beyond pass index 16. An unresolved conflict still holds.
 
 On 17 December 2026 the Linux Godot 4.7 headless run of res://tests/test_object_shard_held_frame.gd with script argument --pulse used the local changes over 4eb10472db (extension SHA-256 8dc7110674d29b84d5eb9fa50882a6d96b1659fbdd398856bff0882161b0b670). The Tower shelf removals at 319 and 713, compact recut of 6 and right push at 2144 reached 2200 within the 180 second limit. Both counters fired. The earlier energy hold at 2148 and corner-only sweep hold at 2183 remain adverse controls. The short route still held at 85. Other routes and platforms require independent checks.
+
+### Combined contact checks on 17 December 2026
+
+Local integration over b4628bef8a adds a bound on the incoming velocity before integer conversion in the final split fallback. The native contact test (GCC C++20 -O2, Linux) passed 1,529 checks including 100,000 generated cases with 86,600 unchanged acceptances and 13,400 fallback acceptances. These generated cases do not estimate an in-game success rate.
+
+Godot 4.7 Linux headless with extension 3207d1315f2bcc77748214dc1ea812277373bdd1b170b8b60cc51e397f669112 ran the impulse and short routes above and res://tests/probe_object_shard_dense_contact.gd with route levers and 2, 4 and 8 segments (180 second limit each). The pulse reached 2200, the short route held at 85 and the levers ran from 121 to 321. This covers the combined adjacent walk, chain splitting, single-carrier corners and small-pile projection. It does not establish general jam resolution.

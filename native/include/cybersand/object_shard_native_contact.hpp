@@ -610,6 +610,8 @@ struct QuantizedChainResponse {
         const bool body_block=constraint_impulses[0]>0;
         std::array<std::int32_t,64> split{};
         bool finite=true;
+        // Bound conversion and the sum of up to 64 input lattice values.
+        for(auto v:before)finite=finite&&std::abs(v.x)<=480.&&std::abs(v.y)<=480.;
         for(double impulse:constraint_impulses)finite=finite&&std::isfinite(impulse)&&impulse>=0;
         for(int rounding:{0,-1,1}) {
             if(!finite||(!body_block&&rounding!=0))break;
