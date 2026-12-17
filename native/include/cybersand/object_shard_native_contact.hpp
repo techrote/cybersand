@@ -494,7 +494,8 @@ struct QuantizedChainResponse {
 // with the rigid body and passes the unchanged binary32/energy certificate.
 [[nodiscard]] inline QuantizedChainResponse quantize_chain_response(MassProperties mass,Velocity body,
         Vec rigid_com,Vec contact_center,Vec normal,Vec chain_axis,
-        std::span<const Vec> before,std::span<const Vec> desired,bool allow_split=false) noexcept {
+        std::span<const Vec> before,std::span<const Vec> desired,bool allow_split=false,
+        std::span<const double> constraint_impulses={}) noexcept {
     QuantizedChainResponse result;
     if(before.empty()||before.size()>64||before.size()!=desired.size()||
         !(mass.mass>0)||!(mass.inertia>0)||!std::isfinite(mass.mass)||!std::isfinite(mass.inertia)||
@@ -585,6 +586,66 @@ struct QuantizedChainResponse {
             auto q=evaluate(5,split.data());
             if(q.outcome==QuantizationOutcome::Accepted) result=q;
             result.candidates=6;result.nearest_energy=nearest_energy;
+        }
+    }
+    // OBJECTSHARD-SPLIT-ROUNDING-001: momentum-exact split fallback. Runs only
+    // after every candidate above refused for a lattice reason, and only when
+    // the caller supplies the continuous solver's constraint impulses
+    // (chain_response_axes: [0] body->first carrier, [i] carrier i-1 -> i).
+    // A block of carriers joined by positive impulses shares one continuous
+    // velocity; its impulse is internal unless the body pushes its first
+    // member. Each block keeps an exact integer sum of axial lattice quanta:
+    // the before sum (internal) or, for the body's block, the nearest, floor
+    // or ceiling of the desired sum (the body takes the exact reciprocal).
+    // Floor values go to every member and one extra quantum to the front-most
+    // members, so neighbours only separate. Block membership comes from the
+    // solver's active constraints, never from comparing velocities. O(n),
+    // fixed storage, at most three extra candidates, unchanged gates.
+    if(result.outcome!=QuantizationOutcome::Accepted && constraint_impulses.size()==before.size() &&
+       (result.outcome==QuantizationOutcome::Energy||result.outcome==QuantizationOutcome::BodyTension||
+        result.outcome==QuantizationOutcome::ChainTension)) {
+        const bool x_axis=chain_axis.x!=0;
+        const long long sign=chain_axis.x+chain_axis.y>0?1:-1;
+        const double lattice_scale=x_axis?256.0/60.0:64.0;
+        const bool body_block=constraint_impulses[0]>0;
+        std::array<std::int32_t,64> split{};
+        bool finite=true;
+        for(double impulse:constraint_impulses)finite=finite&&std::isfinite(impulse)&&impulse>=0;
+        for(int rounding:{0,-1,1}) {
+            if(!finite||(!body_block&&rounding!=0))break;
+            bool representable=true;
+            for(std::size_t first=0,last;first<before.size()&&representable;first=last+1) {
+                last=first;
+                while(last+1<before.size()&&constraint_impulses[last+1]>0)++last;
+                const auto count=static_cast<long long>(last-first+1);
+                long long total=0;double desired_total=0;
+                for(auto i=first;i<=last;++i) {
+                    // Before velocities are lattice values: recover their exact quanta.
+                    total+=std::llround((x_axis?before[i].x:before[i].y)*lattice_scale);
+                    desired_total+=x_axis?scaled[i].x:scaled[i].y;
+                }
+                if(first==0&&body_block) {
+                    if(!std::isfinite(desired_total)){representable=false;break;}
+                    total=rounding<0?static_cast<long long>(std::floor(desired_total)):
+                        rounding>0?static_cast<long long>(std::ceil(desired_total)):std::llround(desired_total);
+                }
+                const long long signed_total=sign*total;
+                long long base=signed_total/count;
+                if(signed_total%count<0)--base;  // floor division
+                long long extra=signed_total-base*count;
+                for(auto i=last+1;i-->first;) {
+                    const long long value=sign*(base+(extra>0?1:0));
+                    if(extra>0)--extra;
+                    if(value<-(x_axis?2048:30720)||value>(x_axis?2048:30720)){representable=false;break;}
+                    split[i]=static_cast<std::int32_t>(value);
+                }
+            }
+            if(!representable)continue;
+            auto q=evaluate(6,split.data());
+            ++result.candidates;
+            if(q.outcome==QuantizationOutcome::Accepted){
+                q.candidates=result.candidates;q.nearest_energy=nearest_energy;return q;
+            }
         }
     }
     return result;

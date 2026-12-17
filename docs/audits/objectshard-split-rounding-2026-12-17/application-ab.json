@@ -1,0 +1,452 @@
+{
+ "lev2": {
+  "fallback_off_control": {
+   "tick": 203,
+   "disturbed_tick": 121,
+   "stopped": true,
+   "reason": "native_commit_native_material_motion_refused",
+   "predicate": "contact_quantization_adds_energy",
+   "contact_hold": "",
+   "physical_hash": "53cdfacbbc3adc24",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "12",
+   "runtime_sha256": "9dbf47c5b8450120beedac69e0c7bd37cfbbf0e19b341e5138c4008c70e04580",
+   "options": {
+    "route": "levers",
+    "segments": 2.0,
+    "steps": 600.0
+   },
+   "last_refusal": null,
+   "motion_diagnostic": {
+    "arrest_overlap_depth": 0.0,
+    "arrest_overlap_owner": 0,
+    "arrest_overlap_previous": 0.0,
+    "arrest_overlap_submitted": 0.0,
+    "attempted": {
+     "angular_velocity": -0.2481953650712967,
+     "body_generation": 1,
+     "generation": 1,
+     "geometry_revision": 3,
+     "id": 2,
+     "pose_serial": 425,
+     "rotation": -0.20386740565299988,
+     "session": 2,
+     "sleeping": false,
+     "vx": -1.908827304840088,
+     "vy": 0.543781042098999,
+     "x": 241.7017059326172,
+     "y": 147.67677307128906
+    },
+    "available_samples": 0,
+    "before": {
+     "angular_velocity": -0.25026366114616394,
+     "body_generation": 1,
+     "generation": 1,
+     "geometry_revision": 3,
+     "id": 2,
+     "pose_serial": 424,
+     "rotation": -0.2017454355955124,
+     "session": 2,
+     "sleeping": false,
+     "vx": -1.9104180335998535,
+     "vy": 0.04423420503735542,
+     "x": 241.72259521484375,
+     "y": 147.6457061767578
+    },
+    "chain": {
+     "corner_motion": 0.027390030187863165,
+     "directions": [
+      {
+       "dx": -1,
+       "dy": 0,
+       "margin": 0.9635906258392541,
+       "members": 8,
+       "reason": 13,
+       "stop": 8
+      },
+      {
+       "dx": 0,
+       "dy": 1,
+       "margin": 0.0,
+       "members": 0,
+       "reason": 0,
+       "stop": 0
+      },
+      {
+       "dx": 0,
+       "dy": -1,
+       "margin": 0.0,
+       "members": 0,
+       "reason": 0,
+       "stop": 0
+      },
+      {
+       "dx": 1,
+       "dy": 0,
+       "margin": 0.0,
+       "members": 0,
+       "reason": 0,
+       "stop": 0
+      }
+     ],
+     "fraction": 0.3502463688475244,
+     "maximum_translation": 2,
+     "normal": [
+      -0.9795691253830171,
+      0.2011077536952537
+     ],
+     "outward_support": 4.095850142089905,
+     "owner_compact_slot": -1,
+     "owner_id": 2,
+     "penetration_gap": 0.0,
+     "reorders": 0,
+     "sweep_fraction": 0.0,
+     "sweep_gap": 0.0,
+     "sweep_probes": 0
+    },
+    "chain_support_proven": false,
+    "composition_attempted": false,
+    "composition_outcome": -1,
+    "contact_arrests": 0,
+    "contact_history_blocked": false,
+    "contact_history_committed": false,
+    "contact_history_constrained_owners": [],
+    "contact_history_exposures": 0,
+    "contact_history_fences": 0,
+    "contact_history_origin_pose_serial": 0,
+    "contact_history_pending": false,
+    "contact_history_segments": 0,
+    "contact_rolled_back": true,
+    "corner_limit": 0.0,
+    "corner_travel": 0.0,
+    "destination_immutable": 0,
+    "destination_ingress": 0,
+    "destination_occupied": 0,
+    "destination_outside": 0,
+    "destination_reserved": 0,
+    "destination_structural": 0,
+    "material_committed": false,
+    "material_revision_after": 137156,
+    "material_revision_before": 137156,
+    "occupancy_committed": false,
+    "occupancy_unchanged": false,
+    "planned_relocations": 0,
+    "poses_restored": true,
+    "precommit_refusal": true,
+    "predicate": "contact_quantization_adds_energy",
+    "recoverable": false,
+    "relocation_probes": 991,
+    "requested_samples": 0,
+    "rotation": 0.0,
+    "rotation_limit": 0.0,
+    "schema": "objectshard-motion-rejection-v1",
+    "scope": "last_native_motion_call; physical interval and actor effects are Main-owned",
+    "semantic_tick_after": 203,
+    "semantic_tick_before": 203,
+    "source_x": 251,
+    "source_y": 153,
+    "stage": "protected_motion_claim",
+    "translation": 0.0,
+    "translation_limit": 0.0,
+    "valid": true
+   }
+  },
+  "fallback_on": {
+   "tick": 296,
+   "disturbed_tick": 121,
+   "stopped": true,
+   "reason": "native_semantic_completion",
+   "predicate": null,
+   "contact_hold": "native_contact_quantized_energy",
+   "physical_hash": "f75c6846afc35f49",
+   "chain_split_roundings": 1,
+   "orthogonal_owner_ties": "107",
+   "runtime_sha256": "ce83c29c2dc9ff04032e6fa24b7bc3a5605bc9e1c8c86eb7d0a7f9f3c3893392",
+   "options": {
+    "route": "levers",
+    "segments": 2.0,
+    "steps": 600.0
+   },
+   "last_refusal": {
+    "blocker": [
+     233.0,
+     159.0
+    ],
+    "destination": [
+     234.0,
+     158.0
+    ],
+    "entry_fraction": 0.0,
+    "incompatible_tie": true,
+    "mask_id": 4084,
+    "native_tick": "296",
+    "normal": [
+     1.0,
+     0.0
+    ],
+    "origin_q": [
+     60024.0,
+     40657.0
+    ],
+    "point": [
+     234.0,
+     158.5
+    ],
+    "reason": "native_contact_quantized_energy",
+    "second_mask": 0,
+    "serial": "95",
+    "single_owner_raster": true,
+    "source": [
+     234.0,
+     158.0
+    ],
+    "sweep_from_q": [
+     60032.0,
+     40576.0
+    ],
+    "sweep_to_q": [
+     59776.0,
+     40832.0
+    ],
+    "swept_blockers": [
+     {
+      "axis_tie": true,
+      "cell": [
+       233.0,
+       159.0
+      ],
+      "entry": 0.0,
+      "live_claim": false,
+      "mask_id": 4084,
+      "material": 0,
+      "normal": [
+       1.0,
+       0.0
+      ],
+      "tied_with_request": true
+     },
+     {
+      "axis_tie": false,
+      "cell": [
+       234.0,
+       159.0
+      ],
+      "entry": 0.0,
+      "live_claim": false,
+      "mask_id": 4084,
+      "material": 0,
+      "normal": [
+       0.0,
+       -1.0
+      ],
+      "tied_with_request": true
+     }
+    ],
+    "target_q": [
+     59892.0,
+     40704.0
+    ],
+    "velocity_q": [
+     -132.0,
+     49.0,
+     1.0
+    ]
+   },
+   "motion_diagnostic": {}
+  }
+ },
+ "lev4": {
+  "fallback_off_control": {
+   "tick": 721,
+   "disturbed_tick": 121,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "31f275363f6cd8c4",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "91",
+   "runtime_sha256": "9dbf47c5b8450120beedac69e0c7bd37cfbbf0e19b341e5138c4008c70e04580",
+   "options": {
+    "route": "levers",
+    "segments": 4.0,
+    "steps": 600.0
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  },
+  "fallback_on": {
+   "tick": 721,
+   "disturbed_tick": 121,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "31f275363f6cd8c4",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "91",
+   "runtime_sha256": "ce83c29c2dc9ff04032e6fa24b7bc3a5605bc9e1c8c86eb7d0a7f9f3c3893392",
+   "options": {
+    "route": "levers",
+    "segments": 4.0,
+    "steps": 600.0
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  }
+ },
+ "lev8": {
+  "fallback_off_control": {
+   "tick": 721,
+   "disturbed_tick": 121,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "3fb817300a6f2af4",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "92",
+   "runtime_sha256": "9dbf47c5b8450120beedac69e0c7bd37cfbbf0e19b341e5138c4008c70e04580",
+   "options": {
+    "route": "levers",
+    "segments": 8.0,
+    "steps": 600.0
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  },
+  "fallback_on": {
+   "tick": 721,
+   "disturbed_tick": 121,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "3fb817300a6f2af4",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "92",
+   "runtime_sha256": "ce83c29c2dc9ff04032e6fa24b7bc3a5605bc9e1c8c86eb7d0a7f9f3c3893392",
+   "options": {
+    "route": "levers",
+    "segments": 8.0,
+    "steps": 600.0
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  }
+ },
+ "tow693": {
+  "fallback_off_control": {
+   "tick": 1801,
+   "disturbed_tick": 693,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "f2e1df6d56aedbbf",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "1",
+   "runtime_sha256": "9dbf47c5b8450120beedac69e0c7bd37cfbbf0e19b341e5138c4008c70e04580",
+   "options": {
+    "late": 693.0,
+    "route": "tower"
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  },
+  "fallback_on": {
+   "tick": 1801,
+   "disturbed_tick": 693,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "f2e1df6d56aedbbf",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "1",
+   "runtime_sha256": "ce83c29c2dc9ff04032e6fa24b7bc3a5605bc9e1c8c86eb7d0a7f9f3c3893392",
+   "options": {
+    "late": 693.0,
+    "route": "tower"
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  }
+ },
+ "tow694": {
+  "fallback_off_control": {
+   "tick": 1801,
+   "disturbed_tick": 694,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "6647f243175cdf90",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "0",
+   "runtime_sha256": "9dbf47c5b8450120beedac69e0c7bd37cfbbf0e19b341e5138c4008c70e04580",
+   "options": {
+    "late": 694.0,
+    "route": "tower"
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  },
+  "fallback_on": {
+   "tick": 1801,
+   "disturbed_tick": 694,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "6647f243175cdf90",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "0",
+   "runtime_sha256": "ce83c29c2dc9ff04032e6fa24b7bc3a5605bc9e1c8c86eb7d0a7f9f3c3893392",
+   "options": {
+    "late": 694.0,
+    "route": "tower"
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  }
+ },
+ "tow701": {
+  "fallback_off_control": {
+   "tick": 1801,
+   "disturbed_tick": 701,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "67b749111f6a58cd",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "2",
+   "runtime_sha256": "9dbf47c5b8450120beedac69e0c7bd37cfbbf0e19b341e5138c4008c70e04580",
+   "options": {
+    "late": 701.0,
+    "route": "tower"
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  },
+  "fallback_on": {
+   "tick": 1801,
+   "disturbed_tick": 701,
+   "stopped": false,
+   "reason": "",
+   "predicate": null,
+   "contact_hold": "",
+   "physical_hash": "67b749111f6a58cd",
+   "chain_split_roundings": 0,
+   "orthogonal_owner_ties": "2",
+   "runtime_sha256": "ce83c29c2dc9ff04032e6fa24b7bc3a5605bc9e1c8c86eb7d0a7f9f3c3893392",
+   "options": {
+    "late": 701.0,
+    "route": "tower"
+   },
+   "last_refusal": null,
+   "motion_diagnostic": null
+  }
+ }
+}

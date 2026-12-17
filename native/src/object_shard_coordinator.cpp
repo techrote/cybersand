@@ -2982,7 +2982,9 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
     if(!response.valid) return refuse(Outcome::Unsupported,"contact_unilateral_chain_response_invalid");
     const auto quantized=native_contact::quantize_chain_response(mass,
         {before.vx,before.vy,before.angular_velocity},com,center,hit.normal,chain_axis,
-        std::span(velocities.data(),selected_count),std::span(response.native_velocities.data(),selected_count),contact_arrest_enabled_);
+        std::span(velocities.data(),selected_count),std::span(response.native_velocities.data(),selected_count),contact_arrest_enabled_,
+        chain_split_rounding_ ? std::span<const double>(response.impulses.data(),selected_count) : std::span<const double>{});
+    if(quantized.outcome==native_contact::QuantizationOutcome::Accepted&&quantized.selected_candidate==6)++metrics_.chain_split_roundings;
     using Quantization=native_contact::QuantizationOutcome;
     switch(quantized.outcome) {
         case Quantization::Accepted:break;
