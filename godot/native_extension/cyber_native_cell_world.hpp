@@ -37,6 +37,7 @@
 namespace m5_debris::world_v2 {
 struct OwnerContactRequest;
 struct OwnerContactDecision;
+struct SleepLoadReceipt;
 }
 
 namespace godot {
@@ -117,6 +118,10 @@ public:
     [[nodiscard]] Dictionary object_shard_m5_status() const;
     // M5-TOWER-CONTINUATION-006: opt-in jam arrest (default off).
     [[nodiscard]] Dictionary object_shard_set_debris_sleep(bool enabled);
+    // OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: what sleeping rubble does with
+    // the gravity it skips. 0 off (legacy #1051), 1 wake support, 2 rest-aware.
+    [[nodiscard]] Dictionary object_shard_set_debris_sleep_load(int mode);
+    [[nodiscard]] Dictionary object_shard_debris_sleep_load_status(bool full = false) const;
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.
@@ -401,6 +406,50 @@ private:
     bool mechanical_cargo_import_allowed_ = false;
     // Destroy before any World replacement. Never owns or ticks another World.
     bool debris_sleep_requested_{};
+    // Optional sleeping-load delivery (default off; see object_shard_m5_sleep_load.inc).
+    enum class SleepLoadMode : int { Off = 0, Wake = 1, Rest = 2 };
+    SleepLoadMode sleep_load_mode_{SleepLoadMode::Off};
+    struct SleepLoadApplied {
+        RID resource;
+        std::uint64_t object{};
+        std::uint32_t compact_slot{UINT32_MAX};
+        std::uint16_t mask{};
+        // Inputs of the delivered contribution; re-set only when these change.
+        std::uint32_t count{};
+        std::int64_t sum_x2{};
+        double com_x{}, interval_delta{};
+        double force{}, torque{};
+        // Backend constant load before this contribution and the exact value
+        // written with it. Single precision would otherwise leave a residue
+        // after add/subtract cycles; another writer is detected and composed.
+        Vector2 base_force, written_force;
+        real_t base_torque{}, written_torque{};
+    };
+    struct SleepLoadStats {
+        std::uint64_t receipts{}, stale_receipts{}, delivered_rows{}, delivered_carriers{}, unattributed_carriers{};
+        std::uint64_t static_carriers{}, wake_impulses{}, force_updates{}, force_releases{}, dropped_records{};
+        std::uint64_t last_tick{}, last_skipped{}, last_unresolved{}, last_refused_rows{}, last_ns{}, total_ns{};
+        std::uint64_t displacement_wakes{}, tolerated_motion{};
+        std::uint64_t fast_first_wakes{}, anchor_prunes{}, anchor_overflows{}, anchor_peak{}, failure_releases{};
+        std::uint64_t foreign_rebases{}, fall_wakes{};
+        double last_impulse{}, last_moment{};
+    } sleep_load_stats_{};
+    // Covers NativeBoundary::maximum_owners (static_assert in object_shard_m5_sleep_load.inc).
+    std::array<SleepLoadApplied, 64> sleep_load_applied_{};
+    std::size_t sleep_load_applied_count_{};
+    struct SleepLoadAnchor { RID resource; std::uint16_t mask{}; Transform2D transform; };
+    std::array<SleepLoadAnchor, 64> sleep_load_anchors_{};
+    std::size_t sleep_load_anchor_count_{};
+    [[nodiscard]] bool object_shard_m5_debris_edit_boundary();
+    void object_shard_m5_stage_sleep_load_impulses();
+    void object_shard_m5_sleep_load_prune_anchors();
+    [[nodiscard]] bool object_shard_m5_sleep_load_support_moving(std::uint16_t mask, const RID& resource,
+        const Transform2D& transform, double vx, double vy, double angular, double reach, bool legacy_moving);
+    void object_shard_m5_apply_sleep_load();
+    void object_shard_m5_release_sleep_load() noexcept;
+    bool object_shard_m5_release_sleep_load_record(const SleepLoadApplied& record) noexcept;
+    [[nodiscard]] bool object_shard_m5_sleep_load_receipt_current(
+        const m5_debris::world_v2::SleepLoadReceipt& receipt) const;
     Ref<CyberObjectShardLab> shard_lab_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.

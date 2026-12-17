@@ -87,8 +87,11 @@ motion-custody limit and is unchanged. GDScript only; no native or runtime chang
 Native debris uses [exact settlement shortcuts](../operations/m5-tower-continuation-006.md#exact-settlement-shortcuts-default-on) by default.
 Repeated waits on the same peer skip cycle scans while retaining commit order.
 The Workshop also offers experimental [Debris sleep](../operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default).
-It starts off. Sleeping native rubble retains custody but stops transmitting weight.
-Dynamic support fidelity and cross-platform performance remain open.
+It starts off. Sleeping native rubble retains custody but, by default, stops transmitting weight.
+The Draft [Sleeping weight](../operations/objectshard-sleep-load-001.md) option (2026-12-17,
+OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001, opt-in) restores weight and moment through a
+native omitted-gravity ledger, delivered as the awake contact impulse (Wake) or a held
+Rapier force (Rest). Payload inertia, Windows runtime and larger integrated populations remain open.
 
 [The Tower holds](../operations/m5-tower-continuation-006.md) at native ticks 83–85:
 - **4/8/16 segments:** a packed debris jam.
