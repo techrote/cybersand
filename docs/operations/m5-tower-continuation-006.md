@@ -43,6 +43,35 @@ original order. This saves repeated scans even though dependency visits
 remain high. `settle_edge_reused` counts those avoided checks. Disabling
 prediction in the native differential control restores the full walk.
 
+### Adjacent dependency walk
+
+With both settlement shortcuts enabled, a successful adjacent prediction
+marks that edge for the rest of preparation. An edge change clears its mark.
+The proposal and live source are fixed until commitment. While the stored
+mutation frontier and hard revision remain trusted, the scheduler follows
+these marked edges without reconstructing a proposal or looking up the
+same claim again. No World writes or owner callbacks occur inside the walk.
+Each visit rechecks the peer mask and commitment and performs the original
+swap. A changed dependency, new interval or deferred preparation cannot
+reuse the old proof. `settle_adjacent_visits` counts visits through this path.
+
+Local WSL test on 409e81e77e31ac27b0a5d3e80f23146c33b07953 plus this
+change on 17 December 2026. The native World probe passed 2,476,435
+checks under a 240 s limit. The 4,096-carrier scripted support trace matched
+across one and four workers and all four combinations of shortcuts.
+An uninstrumented 16,384-grain fixed shelf, four segments, one worker,
+24 warmup and 32 measured steps, sleep off, gave ABBA medians of
+55.60 / 41.68 / 41.92 / 57.28 ms (A is the base). These local harnesses
+linked reused simulation objects while the lane was rebuilt. Other tests
+were active on the host. Treat these as preliminary timings only.
+
+Rebuilt Linux extension SHA-256
+dd6538931f6094688338adee5084419405b754ff7b6958845c279e21ace3d553
+with the same [late recut setup](../audits/m5-grazing-continuity-001/README.md).
+Four-worker Tower cuts at 1169 (four segments) and 695 (two segments)
+matched the base World hashes every interval through 2,200 steps for
+both initial source sets, 180 s limit per process. Windows checks pending.
+
 ### Dependency validation evidence, 17 December 2026
 
 Base 08645f629162f1afb1097e2129d95464939d403c with this lane and owner
