@@ -32,6 +32,10 @@ constexpr double kSleepLoadComTolerance = 0.25;
 // 4 cells/s.
 constexpr double kSleepLoadWakeDisplacement = 0.5;
 constexpr double kSleepLoadFastSpeed = 4.0;
+// A payload on a falling support exerts no weight. A carrying support whose
+// downward speed exceeds this wakes its cohort at once instead of being driven
+// down by its own load (measured: Wake on a compact that lost its cap).
+constexpr double kSleepLoadFallSpeed = 1.0;
 }
 
 Dictionary CyberNativeCellWorld::object_shard_set_debris_sleep_load(int mode) {
@@ -114,10 +118,14 @@ bool CyberNativeCellWorld::object_shard_m5_release_sleep_load_record(const Sleep
     }
     // A retired or replaced body took its forces with it; never touch a reused RID.
     if(!live || !server){++sleep_load_stats_.dropped_records;return false;}
-    server->body_set_constant_force(record.resource,
-        server->body_get_constant_force(record.resource)-Vector2(0.0,record.force));
-    server->body_set_constant_torque(record.resource,
-        server->body_get_constant_torque(record.resource)-record.torque);
+    const Vector2 force=server->body_get_constant_force(record.resource);
+    const real_t torque=server->body_get_constant_torque(record.resource);
+    // Untouched since our write: restore the exact prior value. Otherwise
+    // another writer changed it; remove only our contribution.
+    if(force==record.written_force)server->body_set_constant_force(record.resource,record.base_force);
+    else{server->body_set_constant_force(record.resource,force-Vector2(0.0,record.force));++sleep_load_stats_.foreign_rebases;}
+    if(torque==record.written_torque)server->body_set_constant_torque(record.resource,record.base_torque);
+    else{server->body_set_constant_torque(record.resource,torque-record.torque);++sleep_load_stats_.foreign_rebases;}
     ++sleep_load_stats_.force_releases;return true;
 }
 
@@ -168,6 +176,8 @@ void CyberNativeCellWorld::object_shard_m5_apply_sleep_load() {
             if(slot==sleep_load_applied_.size()){stats.unattributed_carriers+=row.count;continue;}
             auto& fresh=sleep_load_applied_[sleep_load_applied_count_++];fresh={};
             fresh.resource=owner.resource;fresh.object=owner.object;fresh.compact_slot=owner.compact_slot;fresh.mask=row.mask;
+            fresh.base_force=fresh.written_force=server->body_get_constant_force(owner.resource);
+            fresh.base_torque=fresh.written_torque=server->body_get_constant_torque(owner.resource);
         }
         auto& record=sleep_load_applied_[slot];seen[slot]=true;
         const double impulse=double(row.count)*kSleepLoadImpulsePerCarrier;
@@ -179,10 +189,18 @@ void CyberNativeCellWorld::object_shard_m5_apply_sleep_load() {
         // Re-express the unchanged rate only when its inputs change. Compose
         // with any other constant force the owner already carries.
         const double force=impulse/delta,torque=moment/delta;
-        server->body_set_constant_force(owner.resource,
-            server->body_get_constant_force(owner.resource)+Vector2(0.0,force-record.force));
-        server->body_set_constant_torque(owner.resource,
-            server->body_get_constant_torque(owner.resource)+(torque-record.torque));
+        // Compose from the exact prior value; rebase if another writer changed it.
+        const Vector2 current=server->body_get_constant_force(owner.resource);
+        const real_t current_torque=server->body_get_constant_torque(owner.resource);
+        if(current!=record.written_force){record.base_force=current-Vector2(0.0,record.force);++stats.foreign_rebases;}
+        if(current_torque!=record.written_torque){record.base_torque=current_torque-record.torque;++stats.foreign_rebases;}
+        record.written_force=record.base_force+Vector2(0.0,force);
+        record.written_torque=record.base_torque+static_cast<real_t>(torque);
+        server->body_set_constant_force(owner.resource,record.written_force);
+        server->body_set_constant_torque(owner.resource,record.written_torque);
+        // Store what the backend actually holds (single precision).
+        record.written_force=server->body_get_constant_force(owner.resource);
+        record.written_torque=server->body_get_constant_torque(owner.resource);
         record.count=row.count;record.sum_x2=row.sum_x2;record.com_x=owner.world_com.x;record.interval_delta=delta;
         record.force=force;record.torque=torque;++stats.force_updates;
     }
@@ -221,9 +239,18 @@ bool CyberNativeCellWorld::object_shard_m5_sleep_load_support_moving(std::uint16
         if(slot<sleep_load_anchor_count_)sleep_load_anchors_[slot]=sleep_load_anchors_[--sleep_load_anchor_count_];
         return legacy_moving;
     }
+    // A support already moving fast in the first carrying interval wakes its
+    // cohort at once; it is never anchored in motion.
+    const bool falling=vy>kSleepLoadFallSpeed;
+    const bool fast=falling || vx*vx+vy*vy>kSleepLoadFastSpeed*kSleepLoadFastSpeed || std::abs(angular)*reach>kSleepLoadFastSpeed;
+    if(falling)++sleep_load_stats_.fall_wakes;
     if(slot==sleep_load_anchor_count_) {
-        if(slot==sleep_load_anchors_.size())return legacy_moving;
+        if(fast){++sleep_load_stats_.displacement_wakes;++sleep_load_stats_.fast_first_wakes;return true;}
+        // Capacity is bounded by authenticated owners (pruned every boundary);
+        // overflow keeps the #1051 speed rule for that support.
+        if(slot==sleep_load_anchors_.size()){++sleep_load_stats_.anchor_overflows;return legacy_moving;}
         sleep_load_anchors_[sleep_load_anchor_count_++]={resource,mask,transform};
+        sleep_load_stats_.anchor_peak=std::max<std::uint64_t>(sleep_load_stats_.anchor_peak,sleep_load_anchor_count_);
         return false;
     }
     const auto& anchor=sleep_load_anchors_[slot];
@@ -231,7 +258,6 @@ bool CyberNativeCellWorld::object_shard_m5_sleep_load_support_moving(std::uint16
     const Vector2 now=transform.xform(anchor.transform.affine_inverse().xform(centre));
     const double turn=std::abs(std::remainder(transform.get_rotation()-anchor.transform.get_rotation(),6.283185307179586));
     const double displacement=double((now-centre).length())+turn*reach;
-    const bool fast=vx*vx+vy*vy>kSleepLoadFastSpeed*kSleepLoadFastSpeed || std::abs(angular)*reach>kSleepLoadFastSpeed;
     if(displacement>kSleepLoadWakeDisplacement || fast) {
         ++sleep_load_stats_.displacement_wakes;
         sleep_load_anchors_[slot]=sleep_load_anchors_[--sleep_load_anchor_count_];
@@ -239,6 +265,23 @@ bool CyberNativeCellWorld::object_shard_m5_sleep_load_support_moving(std::uint16
     }
     if(legacy_moving)++sleep_load_stats_.tolerated_motion;
     return false;
+}
+
+// Anchors of supports that left the authenticated cohort (retired, replaced,
+// recut into a new RID, compact slot reused) are dropped at every boundary,
+// so a reused mask or slot can never inherit another body's anchor.
+void CyberNativeCellWorld::object_shard_m5_sleep_load_prune_anchors() {
+    if(!object_shard_m5_){sleep_load_anchor_count_=0;return;}
+    const auto& boundary=object_shard_m5_->native_boundary;
+    std::size_t kept=0;
+    for(std::size_t i=0;i<sleep_load_anchor_count_;++i) {
+        bool present=false;
+        for(std::size_t j=0;j<boundary.owner_count&&!present;++j)
+            present=boundary.owners[j].mask==sleep_load_anchors_[i].mask && boundary.owners[j].resource==sleep_load_anchors_[i].resource;
+        if(present)sleep_load_anchors_[kept++]=sleep_load_anchors_[i];
+        else ++sleep_load_stats_.anchor_prunes;
+    }
+    sleep_load_anchor_count_=kept;
 }
 
 Dictionary CyberNativeCellWorld::object_shard_debris_sleep_load_status(bool full) const {
@@ -263,6 +306,10 @@ Dictionary CyberNativeCellWorld::object_shard_debris_sleep_load_status(bool full
     d["charged_owners"]=static_cast<int>(sleep_load_applied_count_);
     d["anchored_supports"]=static_cast<int>(sleep_load_anchor_count_);
     d["displacement_wakes"]=number(s.displacement_wakes);d["tolerated_motion"]=number(s.tolerated_motion);
+    d["fast_first_wakes"]=number(s.fast_first_wakes);d["anchor_prunes"]=number(s.anchor_prunes);
+    d["anchor_overflows"]=number(s.anchor_overflows);d["anchor_peak"]=number(s.anchor_peak);
+    d["failure_releases"]=number(s.failure_releases);d["fall_wakes"]=number(s.fall_wakes);
+    d["wake_fall_speed"]=kSleepLoadFallSpeed;d["foreign_rebases"]=number(s.foreign_rebases);
     d["wake_displacement"]=kSleepLoadWakeDisplacement;d["wake_fast_speed"]=kSleepLoadFastSpeed;
     if(full) {
         Array rows;

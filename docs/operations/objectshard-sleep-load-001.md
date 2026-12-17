@@ -88,6 +88,18 @@ support's reach) exceeds 0.5 cell, or the support moves faster than
 without sleepers keeps the #1051 speed rule, so rubble cannot newly fall
 asleep on a moving support. Weightless keeps #1051 exactly.
 
+**Lifecycle safeguards (second pass).** A support already moving fast or
+falling faster than 1 cell/s in carried modes wakes its cohort at once — also
+in the first carrying interval, before any anchor exists — because a payload
+on a falling support carries no weight. Anchors are pruned every boundary to
+the authenticated owners, so a retired, replaced or reused mask/RID/compact
+slot never inherits one. A Rest release restores the exact prior constant
+force/torque when nothing else wrote it (single precision otherwise left a
+residue), and otherwise removes only its own contribution. A native interval
+that does not complete releases every Rest load; switching Debris sleep off
+releases immediately. Compact fragments are full receivers: the Gallery
+**Loaded Compact** scene drops native rubble onto a live compact.
+
 **Support removal under native rubble.** With any live native rubble,
 `mechanical_mutation_fenced()` refused every ordinary edit, so Gallery
 support removal reported `world_support_owner_frontier` and the follow-up
@@ -159,4 +171,6 @@ only a fraction of the sleep saving.
   contact receipts), so a support that loses its footing carries at most one
   extra interval of load.
 - Not yet measured: Windows runtime, graphical capture, populations above
-  about a hundred carriers in the integrated application.
+  about a hundred carriers in the integrated application, a real failed
+  interval while Rest load is held, same-world compact-slot reuse, and a
+  split-off child body receiving rubble.

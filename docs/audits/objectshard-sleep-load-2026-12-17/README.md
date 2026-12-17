@@ -139,9 +139,39 @@ four segments.
    moving native refuses `Unsupported`; the experiment cuts at authoring
    time, as the Tower route does.
 
+## Lifecycle hardening (second pass, 2026-12-17)
+
+Prompted by Codex's review of `07a5545b2f`. Codex independently combined that
+checkpoint with #1055 and reported 2,475,312 native checks and a 16,384-grain
+median of 44.28 ms awake, 4.21 ms sleep, 4.20 ms sleep + ledger (Codex's
+measurement, not re-run here). Extension under test SHA-256
+`2999c5ae8eafc715cb5141c138f7d8df72d09b5bad0fdfffe0004149725b709c`.
+
+Hypotheses and outcomes:
+
+| Hypothesis | Outcome |
+| --- | --- |
+| First carrying interval: an anchor is created and `false` returned before the fast-motion check | **Confirmed by code review; fixed.** Fast (or falling) supports now wake before anchoring. Real test: an impulse in the first carrying interval wakes all 49 (`fast_first_wakes` 1). |
+| Rest release leaves a residue | **Confirmed defect; fixed.** Single-precision constant torque left −0.00095 after add/subtract. Release now restores the exact prior value when nothing else wrote it; otherwise it removes only its own contribution. Residue is now exactly 0. |
+| A foreign constant force/torque is lost or double-counted | Not reproduced. A foreign write while load is held is detected (`foreign_rebases` 2) and preserved exactly through release. |
+| Support loss under Wake injects energy | **Confirmed defect; fixed.** On a compact that lost its cap, Wake kicked the falling compact by about 1 cell/s per interval for several intervals; the woken rubble then met it with a `native_contact_quantized_energy` hold. A carried support falling faster than 1 cell/s now wakes its cohort at once (`fall_wakes`). The compact now falls (7.8 cells in 40 intervals; legacy 6.9; Rest 13.7 with a different landing — fall distances depend on what each compact lands on). |
+| Stale anchors across retirement, RID or compact-slot reuse; anchor capacity churn | Anchors are now pruned at every boundary to the authenticated owner cohort (`anchor_prunes`, `anchor_peak`, `anchor_overflows` reported), so capacity is bounded by owners (≤ 20 of 64). World replacement leaves no record and no constant load on any replacement body. Same-world compact-slot reuse is not exercised. |
+| Rest load outlives a failed interval | Code path added: any `simulation_tick` that does not complete releases Rest loads (`failure_releases`); a forward continuation re-applies from its own completed receipt. Not exercised by a real failed interval in this pass. |
+| Mode changes leave load | Not reproduced. Rest → Wake → Off → Rest and Debris sleep off each leave exactly the unrelated load at once; returning to Rest re-applies 2,940 once. Sleep off now also releases immediately. |
+| Geometry/COM change with retained RID | Cutting a loaded lever's middle column kept its RID (revision 1 → 3, COM 26.00 → 25.99) and it still held exactly its recorded load. The cut parent was not split into a new body within 30 intervals in this scene, so a new child receiver is not observed. COM shifts below 0.25 cell are not re-applied (≤ 29 moment units here). |
+| Abrupt translation and rotation | A 30 cells/s impulse (translation or spin) on a Rest-loaded lever wakes its 49 carriers, releases the load exactly and leaves the other lever loaded. |
+
+[lifecycle.json](lifecycle.json): `godot/tests/test_object_shard_sleep_load_lifecycle.gd`,
+114/114 (Loaded Compact Rest and Wake receivers with an unloaded compact
+control, mode switching, World replacement, translate, rotate, first carrying
+interval, recut). Re-run after these changes: Loaded Levers 75/75 at 4 and 8
+segments with identical tip values, Rapier semantics 11/11, Tower 46/46,
+native Renaissance 2,475,304.
+
 ## Gaps
 
 No Windows build or run, no graphical capture, no integrated populations above
-98 carriers, no machinery claim (Machinery Lab uses its own cargo path), no
+98 carriers, no real failed interval with a Rest load held, no same-world
+compact-slot reuse, no split-off child receiver, no machinery claim (Machinery Lab uses its own cargo path), no
 hosted CI. Payload inertia is not modelled (moving supports wake their
 rubble).

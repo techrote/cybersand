@@ -133,6 +133,7 @@ bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
         owner.shape_count=actual.shape_count;std::copy_n(actual.shapes.begin(),owner.shape_count,owner.shapes.begin());
         if(!effective(owner,micro.capture.mass))return false;
     }
+    object_shard_m5_sleep_load_prune_anchors();
     if(lane.debris_sleep()){
         // Translation parallel to a wide support can leave its raster unchanged.
         std::array<std::uint16_t,std::tuple_size_v<decltype(boundary.owners)>> moving{};

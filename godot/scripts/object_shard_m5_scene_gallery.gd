@@ -17,6 +17,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"key":"timber-workshop","title":"Timber Workshop"},
 	{"key":"recut-workshop","title":"Recut Workshop"},
 	{"key":"loaded-levers","title":"Loaded Levers"},
+	{"key":"loaded-compact","title":"Loaded Compact"},
 ]
 
 
@@ -48,6 +49,7 @@ static func recipe(scenario: int) -> Dictionary:
 		8: _timber(value)
 		9: _recut(value)
 		10: _levers(value)
+		11: _loaded_compact(value)
 	value["expected_bodies"] = value.parts.size()
 	return value
 
@@ -116,6 +118,27 @@ static func _levers(value: Dictionary) -> void:
 			_part(value,"Lever 1 load (right arm)",43,[Rect2i(x-3,143,7,8),Rect2i(x+5,144,7,7),Rect2i(x+4,147,1,1)])
 		elif station == 1:
 			_part(value,"Lever 2 load (left arm)",43,[Rect2i(x-11,144,7,7),Rect2i(x-3,143,7,8),Rect2i(x-4,147,1,1)])
+
+
+# OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: sleeping rubble on a compact
+# fragment. The lower module's 7x7 arm is released as a compact on a removable
+# cap; the upper module's 7x7 arm, on a ledge above it, is released as moving
+# native rubble and lands on the compact. Both cuts are made on the fresh
+# authored parents, compact first. A second, unloaded lower module is the
+# control on its own cap.
+static func _loaded_compact(value: Dictionary) -> void:
+	value.gravity = 60.0
+	value.instructions = "Turn on Debris sleep and pick a Sleeping weight. Cut the lower module and Release compact, then cut the upper module and Release moving native; its rubble settles on the compact. Remove the compact's cap to drop it with its load."
+	value.domain = "Shared acceleration 60 cells/s². RedBrick compact receiver; native rubble keeps its lattice law."
+	for station: int in range(2):
+		var x: int = 96 + station * 200
+		_terrain(value,Rect2i(x-12,140,4,84))
+		_terrain(value,Rect2i(x-8,177,16,47))
+		_part(value,"Lower module %d" % (station+1),43,[Rect2i(x,168,7,8),Rect2i(x+8,169,7,7),Rect2i(x+7,171,1,1)])
+		_support(value,"Compact %d cap" % (station+1),[Rect2i(x+8,177,7,4)])
+		if station == 0:
+			_terrain(value,Rect2i(x-8,159,15,3))
+			_part(value,"Upper module",43,[Rect2i(x,150,7,8),Rect2i(x+8,151,7,7),Rect2i(x+7,153,1,1)])
 
 
 static func _terrain(value: Dictionary, rectangle: Rect2i, material: int = 1,

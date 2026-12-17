@@ -1051,6 +1051,8 @@ Dictionary CyberNativeCellWorld::object_shard_set_debris_sleep(bool enabled) {
     if(object_shard_m5_ && object_shard_m5_->debris && !object_shard_m5_->debris->set_debris_sleep(enabled)){
         result["reason"]="debris_lane_busy_or_unsupported";return result;
     }
+    // Switching sleep off wakes every sleeper now; withdraw any held load now too.
+    if(!enabled)object_shard_m5_release_sleep_load();
     debris_sleep_requested_=enabled;
     result["enabled"]=enabled;result["accepted"]=true;
     return result;
@@ -1143,6 +1145,16 @@ bool CyberNativeCellWorld::simulation_tick() {
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
     const auto shard_before=shard_owner() ? shard_lab_->coordinator_->world_material_revision() : 0;
+    // OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001: a native interval that does
+    // not complete publishes no new receipt, so no Rest load may outlive it.
+    // A forward continuation re-applies from its own completed receipt.
+    struct SleepLoadFailureRelease {
+        CyberNativeCellWorld* world; const bool* succeeded;
+        ~SleepLoadFailureRelease() {
+            if(*succeeded || !world->sleep_load_applied_count_)return;
+            ++world->sleep_load_stats_.failure_releases;world->object_shard_m5_release_sleep_load();
+        }
+    } sleep_load_failure_release{this,&succeeded};
     try {
         if (shard_owner()) {
             const auto admission = shard_lab_->coordinator_->begin_owner_world_tick();

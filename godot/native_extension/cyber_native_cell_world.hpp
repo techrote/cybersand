@@ -419,12 +419,19 @@ private:
         std::int64_t sum_x2{};
         double com_x{}, interval_delta{};
         double force{}, torque{};
+        // Backend constant load before this contribution and the exact value
+        // written with it. Single precision would otherwise leave a residue
+        // after add/subtract cycles; another writer is detected and composed.
+        Vector2 base_force, written_force;
+        real_t base_torque{}, written_torque{};
     };
     struct SleepLoadStats {
         std::uint64_t receipts{}, stale_receipts{}, delivered_rows{}, delivered_carriers{}, unattributed_carriers{};
         std::uint64_t static_carriers{}, wake_impulses{}, force_updates{}, force_releases{}, dropped_records{};
         std::uint64_t last_tick{}, last_skipped{}, last_unresolved{}, last_refused_rows{}, last_ns{}, total_ns{};
         std::uint64_t displacement_wakes{}, tolerated_motion{};
+        std::uint64_t fast_first_wakes{}, anchor_prunes{}, anchor_overflows{}, anchor_peak{}, failure_releases{};
+        std::uint64_t foreign_rebases{}, fall_wakes{};
         double last_impulse{}, last_moment{};
     } sleep_load_stats_{};
     // Covers NativeBoundary::maximum_owners (static_assert in object_shard_m5_sleep_load.inc).
@@ -435,6 +442,7 @@ private:
     std::size_t sleep_load_anchor_count_{};
     [[nodiscard]] bool object_shard_m5_debris_edit_boundary();
     void object_shard_m5_stage_sleep_load_impulses();
+    void object_shard_m5_sleep_load_prune_anchors();
     [[nodiscard]] bool object_shard_m5_sleep_load_support_moving(std::uint16_t mask, const RID& resource,
         const Transform2D& transform, double vx, double vy, double angular, double reach, bool legacy_moving);
     void object_shard_m5_apply_sleep_load();
