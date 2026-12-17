@@ -2781,7 +2781,7 @@ void Coordinator::describe_chain_neighbourhood(std::int64_t cx,std::int64_t cy,
 }
 
 Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,std::uint32_t& probes,
-        std::span<const ProtectedContactOwner> owners) {
+        std::span<const ProtectedContactOwner> owners, std::bitset<kProtectedMotionClaimCapacity>& planned_claims) {
     const auto& initial=protected_motion_claims_[sweep.claim_index];
     const auto wb=config_.world_bounds;
     const auto* selected_owner=&owners[sweep.owner_index];
@@ -2828,10 +2828,6 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
         }
         directions[index]=value;
     }
-    const auto already_planned=[&](std::uint64_t serial) {
-        return std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
-            [&](const auto& receipt){return receipt.claim.serial==serial;});
-    };
     // Opt-in reach: a supported contact may squeeze its chain out up to the
     // law's existing eight-cell cap instead of the body's own one-segment
     // reach; every destination, tunnelling and energy guard is unchanged.
@@ -2887,7 +2883,7 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
                 const auto found=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),std::pair{y,x},
                     [](const ProtectedMotionClaim& claim,const auto& key){return std::pair{claim.y,claim.x}<key;});
                 if(found!=protected_motion_claims_.end() && found->x==x && found->y==y) {
-                    if(!found->relocatable || already_planned(found->serial) ||
+                    if(!found->relocatable || planned_claims[static_cast<std::size_t>(found-protected_motion_claims_.begin())] ||
                         !found->witness.available() || world_->stored_mutation_witness(x,y)!=found->witness ||
                         inspect_world(x,y)!=found->payload) {reason=6;break;}
                     if(count==maximum_chain) {reason=7;break;}
@@ -3047,6 +3043,7 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
         protected_motion_relocations_.push_back({claim,tx,ty,qx,qy,residual,{},owner.after.shard,hit.normal.x,hit.normal.y,
             hit.fraction,hit.fraction_lower,qx*(60.0/256.0)-velocities[i].x,(15*qy+residual)*(1.0/64.0)-velocities[i].y,owner.compact_slot});
         relocations_.push_back({claim.x,claim.y,tx,ty,claim.payload,contact_index});
+        planned_claims[selected[i]]=true;
     }
     return Outcome::Accepted;
 }
@@ -3110,6 +3107,10 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);
     relocations_.clear();
     protected_motion_relocations_.clear();
+    // Claims have distinct serials and keep their validated coordinate order
+    // throughout planning. Only the sweep list rotates on a retry. Use claim
+    // indices for membership without changing the ordered receipt stream.
+    std::bitset<kProtectedMotionClaimCapacity> planned_claims;
     protected_contact_sweeps_.clear();
     protected_motion_response_count_=0;
     // Mechanical displacement is not a lodging authority. Never move World
@@ -3214,10 +3215,8 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             restart=false;
             for(std::size_t at=0;at<protected_contact_sweeps_.size();++at) {
                 const auto& sweep=protected_contact_sweeps_[at];
-                const auto serial=protected_motion_claims_[sweep.claim_index].serial;
-                if(std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
-                    [&](const auto& move){return move.claim.serial==serial;}))continue;
-                const auto result=plan_protected_contact(sweep,probes,owners);
+                if(planned_claims[sweep.claim_index])continue;
+                const auto result=plan_protected_contact(sweep,probes,owners,planned_claims);
                 if(result==Outcome::Accepted)continue;
                 const auto& d=motion_diagnostic_;
                 const bool reservation_blocked=contact_arrest_enabled_ && at>0 && reorders<kContactReorderLimit &&
@@ -3228,6 +3227,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                     protected_contact_sweeps_.begin()+static_cast<std::ptrdiff_t>(at)+1);
                 clear_marks(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_);
                 relocations_.clear();protected_motion_relocations_.clear();protected_motion_response_count_=0;
+                planned_claims.reset();
                 ++reorders;++metrics_.protected_contact_reorders;
                 motion_diagnostic_.valid=false;motion_diagnostic_.stage="none";motion_diagnostic_.predicate="none";
                 motion_diagnostic_.precommit_refusal=false;motion_diagnostic_.chain_reorders=reorders;
@@ -3248,8 +3248,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 return std::pair{a.y,a.x}<key;
             });
         if (claim!=protected_motion_claims_.end() && claim->x==x && claim->y==y) {
-            const bool planned=std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
-                [&](const auto& move){return move.claim.serial==claim->serial;});
+            const bool planned=planned_claims[static_cast<std::size_t>(claim-protected_motion_claims_.begin())];
             // Every protected carrier was inspected above against this exact
             // cohort. A remaining masked claim cannot acquire a second sweep or
             // a storage-only relocation after the physical plan was ordered.
