@@ -230,7 +230,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
         M5_COUNT(prepared_support_contacts);
         M5_COUNT(owner_contacts);M5_COUNT(owner_contact_holds);M5_COUNT(owner_mask_misses);M5_COUNT(owner_commit_holds);
-        M5_COUNT(peer_projection_passes);M5_COUNT(owner_tie_arrests);M5_COUNT(owner_absorbed_contacts);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
+        M5_COUNT(peer_projection_passes);M5_COUNT(peer_extra_passes);M5_COUNT(owner_tie_arrests);M5_COUNT(owner_absorbed_contacts);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
         M5_COUNT(peer_sweep_impulses);M5_COUNT(peer_position_corrections);M5_COUNT(peer_maximum_position_correction_q);
         M5_COUNT(peer_path_misses);M5_COUNT(peer_dependency_visits);M5_COUNT(peer_contact_holds);M5_COUNT(peer_sweep_holds);
 #undef M5_COUNT

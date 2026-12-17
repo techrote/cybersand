@@ -235,3 +235,7 @@ Earlier controls refused all four loaded edits under ordinary two-cell
 clearance. Testing against the combined compact raster still refused direct
 support until external occupancy and compact cell centres were checked separately.
 Windows, graphical assessment and hosted qualification remain outstanding.
+
+## M5 Tower impulse continuation
+
+On a held interval, inspect the last valid frame and the named refusal. Zoom and refocus reuse that frame. The stopped controls cannot advance the held World. Restart the scenario for another attempt.

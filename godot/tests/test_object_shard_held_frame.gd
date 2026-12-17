@@ -37,11 +37,11 @@ func impulse_route() -> void:
 		if not workshop._step():
 			break
 		workshop._present()
-	if workshop._stopped:
-		expect(workshop._world.get_tick_index() == 2148, "first refusal")
-		expect(workshop._notice.text.contains("native_contact_quantized_energy"), "specific energy refusal")
-	else:
-		expect(workshop._world.get_tick_index() == 2200, "continued past prior hold")
+	var stats: Dictionary = workshop._world.object_shard_m5_status()
+	expect(not workshop._stopped and workshop._world.get_tick_index() == 2200, "continued past both prior holds")
+	expect(int(stats.native_contact.get("lifetime_corner_contacts", 0)) > 0, "energy-safe corner used")
+	expect(int(stats.debris_stats.get("peer_extra_passes", 0)) > 0, "small population continuation used")
+	expect(int(stats.debris_stats.owner_contact_holds) == 0 and int(stats.debris_stats.peer_sweep_holds) == 0, "no contact holds")
 	print("M5_IMPULSE_ROUTE ", workshop._world.get_tick_index(), " ", errors)
 	quit(0 if errors.is_empty() else 1)
 

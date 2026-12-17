@@ -83,7 +83,7 @@ struct Stats {
     std::uint64_t prepared_support_contacts{};
     std::uint64_t owner_contacts{},owner_contact_holds{},owner_mask_misses{},owner_commit_holds{};
     std::uint64_t peer_dependency_visits{},peer_impulse_events{},peer_impulse_cells{},peer_contact_holds{},peer_sweep_holds{};
-    std::uint64_t peer_sweep_impulses{},peer_path_misses{},peer_projection_passes{};
+    std::uint64_t peer_sweep_impulses{},peer_path_misses{},peer_projection_passes{},peer_extra_passes{};
     // Opt-in jam response (M5-TOWER-CONTINUATION-006): grains stopped at a
     // simultaneous multi-owner seam instead of holding the native tick.
     std::uint64_t owner_tie_arrests{},owner_absorbed_contacts{};
@@ -619,7 +619,12 @@ class Lane {
             const auto af=key(floor_cell(live_[a.first].q)),bf=key(floor_cell(live_[b.first].q));
             return af!=bf?af<bf:key(floor_cell(live_[a.second].q))<key(floor_cell(live_[b.second].q));
         };
-        for(unsigned pass=0;pass<=16;++pass){
+        // A 49-grain Tower release needs 21 passes after a lateral push.
+        // Bound extra work to small populations, then perform the same
+        // read-only conflict check. Larger piles retain the 16-pass cap.
+        const unsigned limit=live_.size()<=64 ? 32U : 16U;
+        for(unsigned pass=0;pass<=limit;++pass){
+        if(pass>16)++stats_.peer_extra_passes;
         bool changed=false,unresolved=false;++stats_.peer_projection_passes;
         int min_x=std::numeric_limits<int>::max(),max_x=std::numeric_limits<int>::min();
         int min_y=min_x,max_y=max_x;
@@ -651,7 +656,7 @@ class Lane {
                 const auto first=canonical?i:j,second=canonical?j:i;
                 Pos from{},to{};const auto contact=contact_for(first,second,from,to);
                 if(!contact.intersects)continue;
-                if(pass==16){unresolved=true;continue;}
+                if(pass==limit){unresolved=true;continue;}
                 const SweptPeerEvent event{first,second,contact.entry};
                 if(earlier(event,peer_events_[i]))peer_events_[i]=event;
                 if(earlier(event,peer_events_[j]))peer_events_[j]=event;

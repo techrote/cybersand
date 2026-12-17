@@ -2918,3 +2918,7 @@ The [edge-conversion and desktop pacing follow-up](../audits/2026-11-04-workbenc
 The [PR #394 cleanup](../audits/2026-11-04-workbench394-cleanup.md) retains tuning across missing-model pilot replacement and repairs the fleet registry shutdown lifetime. Its [three-consumer MAT source transition](../audits/2026-11-04-workbench394-material-source-transition.md) reuses the approved #396 mechanism and preserves the frozen lock. Technical admission, owner adoption and merge are separately recorded; #394 remains Draft and unmerged.
 
 The owner accepted the playable workbench and authorized [current-main reconciliation and Ready qualification](../audits/2026-11-04-workbench394-ready-validation.md). Accepted main now includes #396 and #382 at `ee92dc45`; the combined native source requires rebuilt desktop runtimes and its own complete gates. The earlier Draft checkpoints remain historical; merge remains held.
+
+## M5 Tower impulse continuation
+
+The experimental Tower single-carrier velocity fallback and small-pile sweep extension have a bounded Linux impulse replay. See [Tower continuation](../operations/m5-tower-continuation-006.md) for remaining holds and capacity limits.

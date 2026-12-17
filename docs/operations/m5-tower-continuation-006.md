@@ -316,3 +316,11 @@ What these runs measured:
   - `godot/tests/test_object_shard_m5_tower_jam_response.gd`
   - `godot/tests/probe_object_shard_m5_tower_jam.gd`
   - `tools/m5_tower_continuation/run_matrix.py`
+
+## M5 Tower impulse continuation
+
+With arrest disabled, a single native carrier whose nearest encoded velocity fails reciprocal energy admission may try the four corners of the same velocity cell. Each candidate uses the original mass, centre, normal and contact point, a recomputed reciprocal body impulse and torque, and the existing energy and capacity checks. The accepted receipt reports velocity_corner and the boundary counts lifetime_corner_contacts. No additional carrier is allocated. With arrest enabled the previous absorption route remains available.
+
+For at most 64 live grains the bounded peer sweep may use up to 32 correction passes before the final read-only conflict check. Larger populations retain 16. The peer_extra_passes count includes checks beyond pass index 16. An unresolved conflict still holds.
+
+On 17 December 2026 the Linux Godot 4.7 headless run of res://tests/test_object_shard_held_frame.gd with script argument --pulse used the local changes over 4eb10472db (extension SHA-256 8dc7110674d29b84d5eb9fa50882a6d96b1659fbdd398856bff0882161b0b670). The Tower shelf removals at 319 and 713, compact recut of 6 and right push at 2144 reached 2200 within the 180 second limit. Both counters fired. The earlier energy hold at 2148 and corner-only sweep hold at 2183 remain adverse controls. The short route still held at 85. Other routes and platforms require independent checks.
