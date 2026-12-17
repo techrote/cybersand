@@ -2927,3 +2927,7 @@ The owner accepted the playable workbench and authorized [current-main reconcili
 ## M5 Tower impulse continuation
 
 The experimental Tower single-carrier velocity fallback and small-pile sweep extension have a bounded Linux impulse replay. See [Tower continuation](../operations/m5-tower-continuation-006.md) for remaining holds and capacity limits.
+
+## Shallow Tower contact experiment
+
+A [bounded starting overlap experiment](../operations/m5-tower-continuation-006.md) exercises ordinary reciprocal response with Jam off at up to 1/256 cell. Two four-segment Linux Tower controls now complete. Broader continuity remains experimental.
