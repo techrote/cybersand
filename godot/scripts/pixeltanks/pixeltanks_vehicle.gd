@@ -384,10 +384,13 @@ func _advance_suspension_controls(input: Dictionary, pump: bool, unweight: bool,
 		_manoeuvre = "leading_strut_kick"
 	if _brace and _manoeuvre == "neutral": _manoeuvre = "brace_damping"
 
+func accepts_track_strength(value: float) -> bool:
+	return is_finite(value) and value >= 0.0 and value <= 1.0 and str(definition.get("track_architecture","")) == "raycast_virtual"
+
 # Live, bounded control for the optional approach/departure track runs. It is
 # stored in the vehicle definition so continuation/configuration carry it.
 func set_approach_run(value: float) -> bool:
-	if not is_finite(value) or value < 0.0 or value > 1.0 or str(definition.get("track_architecture","")) != "raycast_virtual": return false
+	if not accepts_track_strength(value): return false
 	_approach_run = value
 	if is_instance_valid(_chassis): PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
 	return true
@@ -399,7 +402,7 @@ func approach_run() -> float:
 # 0 is the unchanged drive law. Stored like the track runs: explicit state,
 # written to continuation only when it differs from the authored default.
 func set_traction_control(value: float) -> bool:
-	if not is_finite(value) or value < 0.0 or value > 1.0 or str(definition.get("track_architecture","")) != "raycast_virtual": return false
+	if not accepts_track_strength(value): return false
 	_traction_control = value
 	if is_instance_valid(_chassis): PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
 	return true

@@ -18,10 +18,10 @@
       "query": "What does PixelTanks traction control do and how do I turn it on?",
       "canonical": ["operations/pixeltanks-tracked-ground-002.md"],
       "facts": [
-        "Each belt spins only as fast as the slip that already delivers its available traction, so pulling force is unchanged but surplus spin that digs soil is removed.",
+        "Traction control limits surplus spin between zero and slewed belt demand. Both articulated sections receive live settings. Older split continuations retain their individual strengths.",
         "Use the Workshop Traction control button, vehicle.set_traction_control or the raycast definition key traction_control; off is the default."
       ],
-      "sources": ["../godot/scripts/pixeltanks/pixeltanks_vehicle.gd", "../godot/scripts/pixeltanks/pixeltanks_workshop.gd"]
+      "sources": ["../godot/scripts/pixeltanks/pixeltanks_vehicle.gd", "../godot/scripts/pixeltanks/pixeltanks_workshop.gd", "../godot/scripts/pixeltanks/pixeltanks_articulated_vehicle.gd", "../godot/track_lab/models/raycast_track.gd"]
     },
     {
       "id": "TG2-003",

@@ -100,5 +100,42 @@ func _run() -> void:
 	bad.approach_run = 3.0
 	expect(not rebuilt.vehicle.can_restore_state(bad), "malformed saved strength refused")
 	close(rebuilt)
+	# A Workshop toggle acts on the entire articulated vehicle, including
+	# the section that leads on a reverse climb. Preserve old split saves.
+	var train: Node = make("centipede","raycast_virtual","granular")
+	expect(train.vehicle.set_approach_run(0.75) and train.vehicle.set_traction_control(0.5), "articulated controls accepted")
+	var both: Dictionary = train.vehicle.capture_state()
+	expect(both.rear_section.get("approach_run",0.0) == 0.75 and both.rear_section.get("traction_control",0.0) == 0.5, "rear section receives both strengths")
+	expect(not train.vehicle.set_traction_control(NAN) and not train.vehicle.set_approach_run(-1.0) and train.vehicle.capture_state() == both, "refusal leaves both sections unchanged")
+	close(train)
+	var restored: Node = make("centipede","raycast_virtual","granular")
+	expect(restored.vehicle.restore_state(both) and restored.vehicle._rear.approach_run() == 0.75 and restored.vehicle._rear.traction_control() == 0.5, "rear strengths survive fresh runtime")
+	both.rear_section.erase("approach_run")
+	both.rear_section.erase("traction_control")
+	expect(restored.vehicle.restore_state(both) and restored.vehicle._rear.approach_run() == 0.0 and restored.vehicle.approach_run() == 0.75, "legacy split state loads without rewriting")
+	expect(restored.vehicle.set_approach_run(0.0) and restored.vehicle.set_traction_control(0.0) and not restored.vehicle.capture_state().rear_section.has("traction_control"), "disabling restores stock control")
+	close(restored)
+
+	# Full forward demand on yielding ground must not command reverse
+	# belt motion even when a loaded crawler rolls back down a bank.
+	var heavy: Node = make("mammoth","raycast_virtual","granular")
+	expect(heavy.vehicle.set_approach_run(1.0) and heavy.vehicle.set_traction_control(1.0), "Mammoth assists enabled")
+	drive(heavy,120,{"brake":true})
+	var loaded := 0
+	var wrong_way := 0
+	var peak_power := 0.0
+	var spec: Dictionary = heavy.vehicle.definition
+	var rated: float = float(spec.drive_torque) * float(spec.target_speed) / float(spec.wheel_radius)
+	for tick: int in range(600):
+		heavy.step({"drive":0.65},true)
+		if heavy.failed: break
+		peak_power = maxf(peak_power,float(heavy.observation(false).vehicle.track_lab.drive_power_bound_used))
+		for row: Dictionary in heavy.vehicle._raycast_rows:
+			if float(row.normal_load) > 0.01:
+				loaded += 1
+				if float(row.belt_speed) < -0.0001: wrong_way += 1
+	expect(not heavy.failed and loaded > 600 and wrong_way == 0, "traction control never reverses a loaded forward belt (%d/%d)" % [wrong_way,loaded])
+	expect(peak_power > 0.0 and peak_power <= rated * 1.001, "Mammoth respects rated power")
+	close(heavy)
 	print("TRACK_APPROACH_RESULT ", JSON.stringify({"checks":checks,"failures":failures}))
 	quit(1 if failures else 0)

@@ -332,8 +332,8 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 				force_limit = minf(force_limit, maximum_power * share / maxf(1.0, maxf(absf(belt), absf(speed))))
 				# TRACKED-GROUND-002 traction control (optional, 0..1): a belt never
 				# spins faster than the slip that already delivers this contact's
-				# available traction (x1.25, +1 cell/s). Delivered force is unchanged;
-				# only surplus spin, which shears and digs native soil, is removed.
+				# available traction (x1.25, +1 cell/s) where that target lies
+				# between the slewed demand and zero. Keep the force and power limits.
 				var control: float = clampf(_number("traction_control", 0.0, 0.0, 1.0), 0.0, 1.0)
 				if control > 0.0 and share > 0.0 and regulated:
 					var available: float = minf(force_limit, maxf(0.0, float(sample.material_mu)) * _grip_scale * load * 0.5)
@@ -341,7 +341,9 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 					var needed: float = (direction * available / (mass * share) + grade) / response
 					var cap: float = controlled_speed + needed * 1.25 + direction
 					if (belt - cap) * direction > 0.0:
-						belt = lerpf(belt, cap, control)
+						# Grade feedforward or rollback can put the slip cap past zero.
+						# Reduce the slewed demand without reversing or amplifying it.
+						belt = lerpf(belt, clampf(cap, minf(0.0, belt), maxf(0.0, belt)), control)
 				requested = ((belt - controlled_speed) * response - grade) * mass * share
 			else:
 				# Neutral coasts: no hidden target-velocity drag.

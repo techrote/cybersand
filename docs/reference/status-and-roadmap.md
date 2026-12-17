@@ -149,7 +149,7 @@ cuts late heave by 3–4× and keeps bow rise and pitch authority. An optional `
 gain strengthens bow rise. Defaults, saves, native runtime and the preregistered neutral
 limits (still failed) are unchanged. Energy-consistent displacement is a separate native task.
 
-## PixelTanks TRACKED-GROUND-002 — 2026-12-15, Draft/HOLD
+## PixelTanks TRACKED-GROUND-002 — 2026-12-17
 
 [Track runs on yielding soil](../operations/pixeltanks-tracked-ground-002.md) fold run load
 and shear on native soil into the end station's terrain row, keeping at most 12 rows. The
@@ -160,14 +160,15 @@ same rules now apply to the run:
 
 Sampled and linked definitions refuse the run keys.
 
-Optional **traction control** removes surplus belt spin without changing force. Results:
+Optional **traction control** can reduce a slewed belt command to zero without
+reversing it. Live settings reach both sections of articulated crawlers.
+Historical results before the direction correction:
 - Scout with runs and traction control reaches 576 on Granular (honest coupling) and 794
   on the Workyard, returning home.
 - Mammoth crosses hard 37° both ways.
 - Mammoth overturns on hard 45° with runs on (adverse).
 
-It is GDScript only, both controls are off by default, and the native step cost rises
-under 3%.
+Both controls remain off by default. Earlier native cost measurements apply to their recorded builds.
 
 ## PixelTanks TRACKED-GROUND-003 — 2026-12-15, Draft/HOLD
 
