@@ -167,6 +167,12 @@ struct ObjectShardM5State {
         std::uint64_t acknowledged_receipt{}, applied_tick{}, lifetime_contacts{}, lifetime_holds{}, lifetime_mask_misses{}, lifetime_placement_clamps{};
         bool bound{}, prepared{}, applied{}, held{}, pending{};
         const char* hold_reason{};
+        // OBJECTSHARD-LEVER-HOLDS-001: read-only witness of the last owner-
+        // contact request this boundary refused (no effect on any decision).
+        m5_debris::world_v2::OwnerContactRequest last_refused{};
+        const char* last_refused_reason{};
+        std::uint64_t last_refused_tick{}, lifetime_refusals{};
+        bool has_last_refused{};
         Receipt pending_receipt{};
         m5_debris::world_v2::OwnerContactDecision pending_decision{};
         // At most one contact per existing native claim per native interval.

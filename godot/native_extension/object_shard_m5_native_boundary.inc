@@ -180,7 +180,12 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
     try {
         if(!object_shard_m5_ || !object_shard_m5_->debris || !world_ || !shard_owner())return {};
         auto& boundary=object_shard_m5_->native_boundary;
-        auto refuse=[&](const char* reason) {boundary.hold_reason=reason;++boundary.lifetime_holds;return OwnerContactDecision{};};
+        auto refuse=[&](const char* reason) {
+            boundary.hold_reason=reason;++boundary.lifetime_holds;
+            boundary.last_refused=request;boundary.last_refused_reason=reason;boundary.has_last_refused=true;
+            boundary.last_refused_tick=request.completed_tick;++boundary.lifetime_refusals;
+            return OwnerContactDecision{};
+        };
         // Distinct literal predicates (M5-TOWER-CONTINUATION-006 evidence); the
         // admitted set and every refusal are unchanged.
         if(!Thread::is_main_thread() || !boundary.prepared || boundary.applied || boundary.held || boundary.pending)
@@ -436,6 +441,45 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
     result["lifetime_mask_misses"]=number(boundary.lifetime_mask_misses);
     result["lifetime_placement_clamps"]=number(boundary.lifetime_placement_clamps);
     result["receipt_capacity"]=int(boundary.receipts.capacity());
+    result["lifetime_refusals"]=number(boundary.lifetime_refusals);
+    if(boundary.has_last_refused && world_) {
+        // Recover the tied contact set of the refused sweep from the held
+        // (unchanged) World: every blocking cell whose exact unit-square entry
+        // equals the request's entry fraction.
+        const auto& r=boundary.last_refused;Dictionary w;
+        w["reason"]=boundary.last_refused_reason?boundary.last_refused_reason:"";
+        w["native_tick"]=number(boundary.last_refused_tick);w["serial"]=number(r.serial);
+        w["source"]=values({double(r.source.x),double(r.source.y)});
+        w["destination"]=values({double(r.destination.x),double(r.destination.y)});
+        w["blocker"]=values({double(r.blocker.x),double(r.blocker.y)});w["mask_id"]=int(r.mask_id);
+        w["sweep_from_q"]=values({double(r.sweep_from_q.x),double(r.sweep_from_q.y)});
+        w["sweep_to_q"]=values({double(r.sweep_to_q.x),double(r.sweep_to_q.y)});
+        w["origin_q"]=values({double(r.origin_q.x),double(r.origin_q.y)});w["target_q"]=values({double(r.target_q.x),double(r.target_q.y)});
+        w["entry_fraction"]=r.mask_entry_fraction;w["normal"]=values({r.normal_x,r.normal_y});
+        w["point"]=values({r.point_x,r.point_y});
+        w["velocity_q"]=values({double(r.velocity.x),double(r.velocity.y),double(r.velocity_residual)});
+        w["incompatible_tie"]=r.incompatible_tie;w["single_owner_raster"]=r.single_owner_raster;
+        Array tied;
+        auto floor_q=[](int q){return q>=0?q/m5_debris::Q:-((-q+m5_debris::Q-1)/m5_debris::Q);};
+        const auto b=r.sweep_from_q,e=r.sweep_to_q;
+        for(int y=floor_q(std::min(b.y,e.y)-m5_debris::Q/2);y<=floor_q(std::max(b.y,e.y)+m5_debris::Q/2);++y)
+            for(int x=floor_q(std::min(b.x,e.x)-m5_debris::Q/2);x<=floor_q(std::max(b.x,e.x)+m5_debris::Q/2);++x) {
+                if(m5_debris::Pos{x,y}==r.source)continue;
+                const auto mask=world_->transient_obstacle_at(x,y);
+                const auto material=world_->stored_material(x,y);
+                if(!mask && material==cybersand::Material::Empty)continue;
+                const auto c=m5_debris::world_v2::unit_square_contact(b,e,{x,y});
+                if(!c.intersects)continue;
+                Dictionary cell;cell["cell"]=values({double(x),double(y)});cell["mask_id"]=int(mask);
+                cell["material"]=int(material);cell["entry"]=c.entry.value();
+                cell["normal"]=values({double(c.normal_x),double(c.normal_y)});cell["axis_tie"]=c.incompatible_tie;
+                cell["tied_with_request"]=std::abs(c.entry.value()-r.mask_entry_fraction)<1e-12;
+                cell["live_claim"]=object_shard_m5_->debris && object_shard_m5_->debris->has_motion_claim({x,y});
+                tied.push_back(cell);
+            }
+        w["swept_blockers"]=tied;
+        result["last_refusal"]=w;
+    }
     result["receipt_memory_bytes"]=number(boundary.receipts.capacity()*sizeof(ObjectShardM5State::NativeBoundary::Receipt));
     result["fixed_state_bytes"]=number(sizeof(ObjectShardM5State::NativeBoundary));
     result["mass_contract"]="one structural unit per native cell, matching coherent unit-square mass";

@@ -219,7 +219,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         Dictionary stats;const auto& t=s.debris->stats();
 #define M5_COUNT(name) stats[#name]=number(t.name)
         stats["debris_sleep"]=s.debris->debris_sleep();
-        M5_COUNT(asleep_now);M5_COUNT(sleeps);M5_COUNT(wakes);
+        M5_COUNT(asleep_now);M5_COUNT(sleeps);M5_COUNT(wakes);M5_COUNT(orthogonal_owner_ties);
         stats["sleep_drop_x"]=static_cast<std::int64_t>(t.sleep_drop_x);
         stats["sleep_drop_y15"]=static_cast<std::int64_t>(t.sleep_drop_y15);
         M5_COUNT(settle_predicted);M5_COUNT(settle_chain_reused);M5_COUNT(settle_edge_reused);
