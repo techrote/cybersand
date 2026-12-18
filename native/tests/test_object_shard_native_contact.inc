@@ -1,3 +1,79 @@
+// Multiple simultaneous rows, admitted in reverse coordinate order. Serial
+// numbers are labels, never indices into the validated claim population.
+void m5_ordered_dense_claim_membership() {
+    using namespace m5_debris::world_v2;
+    for (const int side : {4,64}) {
+        World world;const RectI64 region{0,0,128,96};
+        world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+        world.set_simulation_region(region);world.configure_transient_obstacles(region,true);(void)world.tick();
+        Coordinator c(world,small_config());
+        const Payload brick{Material::RedBrick,0,0,200};
+        for(int y=10;y<10+side;++y) for(int x=30;x<33;++x)
+            CHECK(c.edit(x,y,brick).outcome==Outcome::Accepted);
+        const auto prepared=discover(c);
+        CHECK(prepared.outcome==Outcome::Accepted);
+        if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard))return;
+        const std::size_t count=static_cast<std::size_t>(side*side);
+        for(int y=10;y<10+side;++y) for(int x=34;x<34+side;++x)
+            CHECK(c.edit(x,y,brick).outcome==Outcome::Accepted);
+        const auto census=world.quantity_ledger().material_cells;
+        Lane lane(world,313,128,96,count,Contact::finite);
+        for(int y=9+side;y>=10;--y) for(int x=33+side;x>=34;--x)
+            CHECK(lane.admit({x,y},{0,18})==m5_debris::Admission::accepted);
+        std::vector<MotionClaim> raw(count);
+        CHECK(lane.copy_motion_claims(raw)==count);
+        std::vector<ProtectedMotionClaim> claims;
+        for(const auto& p:raw) claims.push_back({p.position.x,p.position.y,brick,p.serial,
+            p.velocity.x,p.velocity.y,p.residual.velocity,p.witness,true});
+        std::sort(claims.begin(),claims.end(),[](const auto& a,const auto& b){
+            return std::pair{a.y,a.x}<std::pair{b.y,b.x};
+        });
+        CHECK(claims.front().serial>claims.back().serial);
+        CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+        auto moved=next_poses(c);moved[0].x+=2;moved[0].vx=60;moved[0].sleeping=false;
+        CHECK(c.accept_motion(moved).outcome==Outcome::Accepted);
+        const auto receipts=c.protected_motion_relocations();
+        CHECK(receipts.size()==count);
+        CHECK(c.protected_motion_responses().size()==1);
+        std::vector<int> next(side,33+side);
+        for(const auto& r:receipts) {
+            const auto row=r.claim.y-10;
+            CHECK(row>=0 && row<side);
+            if(row<0 || row>=side)return;
+            const auto x=next[row]--;
+            CHECK(x>=34 && r.claim.x==x);
+            if(x<34)return;
+            CHECK(r.claim==claims[row*side+x-34]);
+            CHECK(r.to_x==x+1 && r.to_y==r.claim.y);
+        }
+        for(const auto x:next)CHECK(x==33);
+        if(receipts.size()!=count)return;
+        // Each rejected handoff must leave every old claim intact for retry.
+        // The second source can reach the first destination in two cells.
+        const auto refuse=[&](std::span<const ProtectedMotionRelocation> bad) {
+            CHECK(!lane.accept_owner_relocations(bad));
+            for(const auto& p:raw)CHECK(lane.has_motion_claim(p.position));
+        };
+        refuse(receipts.subspan(1));
+        auto bad=std::vector<ProtectedMotionRelocation>(receipts.begin(),receipts.end());
+        bad.back()=bad.front();
+        refuse(bad);
+        bad.back()=receipts.back();
+        bad[1].to_x=bad[0].to_x;
+        bad[1].destination_witness=bad[0].destination_witness;
+        refuse(bad);
+        bad[1]=receipts[1];
+        bad.back().to_x+=std::int64_t{1}<<32;
+        refuse(bad);
+        bad.back()=receipts.back();
+        bad.back().claim.y+=std::int64_t{1}<<32;
+        refuse(bad);
+        CHECK(lane.accept_owner_relocations(receipts));
+        CHECK(lane.completed().motion.size()==count && lane.stats().revoked==0);
+        CHECK(world.quantity_ledger().material_cells==census);
+    }
+}
+
 void m5_live_claim_chain_contact_preserves_custody_and_reciprocal_response() {
     using namespace m5_debris::world_v2;
     for(const std::size_t chain_count:{6U,64U}) for(const bool blocked:{false,true}) {

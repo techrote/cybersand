@@ -135,6 +135,8 @@ class Lane {
     using ClaimNode=typename std::unordered_map<std::uint64_t,ClaimEntry>::node_type;
     std::vector<ClaimNode> relocated_claim_nodes_;
     std::vector<std::size_t> relocated_piece_indices_;
+    std::vector<std::uint64_t> relocation_sources_;
+    std::vector<std::uint32_t> relocation_destinations_;
     struct PreparedPiece {
         Piece proposal{};
         Pos target{};
@@ -776,6 +778,7 @@ public:
             w.has_failed()||w.is_tick_in_progress())throw std::invalid_argument("World lane envelope");
         live_.reserve(cap);published_.reserve(cap);claims_.reserve(cap);
         relocated_claim_nodes_.reserve(cap);relocated_piece_indices_.reserve(cap);
+        relocation_sources_.resize((cap+63)/64);relocation_destinations_.reserve(cap);
         if(uses_peer_mechanics()){
             settle_bucket_.reserve(std::size_t(height_)+1);settle_scratch_.reserve(cap);
             prepared_pieces_.reserve(cap);preparation_order_.reserve(cap);peer_chain_.reserve(cap);
@@ -819,8 +822,13 @@ public:
             w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
             w_.completed_tick_index()!=tick_||receipts.empty()||receipts.size()>cap_)return false;
         relocated_piece_indices_.clear();relocated_claim_nodes_.clear();
+        relocation_destinations_.clear();
+        std::fill(relocation_sources_.begin(),relocation_sources_.end(),std::uint64_t{});
+        const auto bit=[](std::size_t index){return std::uint64_t{1}<<(index%64);};
         for(std::size_t index=0;index<receipts.size();++index) {
             const auto& receipt=receipts[index];const auto& claim=receipt.claim;
+            if(claim.x<0||claim.x>=width_||claim.y<0||claim.y>=height_||
+                receipt.to_x<0||receipt.to_x>=width_||receipt.to_y<0||receipt.to_y>=height_)return false;
             const Pos from{static_cast<int>(claim.x),static_cast<int>(claim.y)};
             const Pos to{static_cast<int>(receipt.to_x),static_cast<int>(receipt.to_y)};
             if(!inside(from)||!inside(to)||masked(to)||
@@ -843,14 +851,24 @@ public:
             const auto& piece=live_[piece_index];
             if(floor_cell(piece.q)!=from||piece.cell!=expected||piece.v.x!=claim.velocity_qx||
                 piece.v.y!=claim.velocity_qy||piece.residual.velocity!=claim.velocity_residual)return false;
-            for(std::size_t prior=0;prior<index;++prior) {
-                const auto& other=receipts[prior];
-                if(other.claim.serial==claim.serial||(other.to_x==receipt.to_x&&other.to_y==receipt.to_y))return false;
-            }
-            const auto destination_claim=claims_.find(key(to));
-            if(destination_claim!=claims_.end() && !std::any_of(receipts.begin(),receipts.end(),[&](const auto& other){
-                return other.claim.x==to.x&&other.claim.y==to.y;}))return false;
+            // The live index has been authenticated against both serial and
+            // source position. Each live piece has a unique non-reused ID.
+            auto& word=relocation_sources_[piece_index/64];
+            if(word&bit(piece_index))return false;
+            word|=bit(piece_index);
             relocated_piece_indices_.push_back(piece_index);
+            // At most 4096 x 4096 cells. Only scratch keys are reordered.
+            relocation_destinations_.push_back(static_cast<std::uint32_t>(key(to)));
+        }
+        std::sort(relocation_destinations_.begin(),relocation_destinations_.end());
+        for(std::size_t i=0;i<relocation_destinations_.size();++i) {
+            const auto destination=relocation_destinations_[i];
+            if(i && relocation_destinations_[i-1]==destination)return false;
+            const auto existing=claims_.find(destination);
+            if(existing==claims_.end())continue;
+            const auto source=existing->second.index;
+            if(source>=live_.size()||!(relocation_sources_[source/64]&bit(source))||
+                key(floor_cell(live_[source].q))!=destination)return false;
         }
         try {
             // Node handles and scratch vectors have reserved capacity. Extract
@@ -962,6 +980,7 @@ public:
         return (live_.capacity()+published_.capacity())*sizeof(Piece)+
             claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(ClaimEntry))+
             relocated_claim_nodes_.capacity()*sizeof(ClaimNode)+relocated_piece_indices_.capacity()*sizeof(std::size_t)+
+            relocation_sources_.capacity()*sizeof(std::uint64_t)+relocation_destinations_.capacity()*sizeof(std::uint32_t)+
             prepared_pieces_.capacity()*sizeof(PreparedPiece)+(preparation_order_.capacity()+peer_chain_.capacity())*sizeof(std::size_t)+
             (peer_incoming_.capacity()+peer_outgoing_.capacity())*sizeof(std::int64_t)+peer_blocks_.capacity()*sizeof(PeerVelocityBlock)+
             peer_events_.capacity()*sizeof(SweptPeerEvent)+

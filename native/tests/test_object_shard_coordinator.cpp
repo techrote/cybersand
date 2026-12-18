@@ -4686,6 +4686,7 @@ int main() {
     small_low_inertia_fragment_accepts_bounded_actual_segment();
     m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans();
     m5_protected_motion_claim_contact_is_recoverable_and_generation_safe();
+    m5_ordered_dense_claim_membership();
     m5_live_claim_chain_contact_preserves_custody_and_reciprocal_response();
     m5_contact_claim_order_follows_the_physical_sweep();
     m5_live_claim_swept_frontier_ignores_raster_id_order();

@@ -10,6 +10,11 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+Experimental M5 dense relocation now indexes planned claims and validates
+handoff destinations using bounded scratch storage. See the
+[matched grid probe](../operations/owner-playthrough-m5.md#dense-relocation-grid)
+for measurement scope and remaining contact costs.
+
 
 ## PixelFlyers post-976 atmospheric recovery — 2026-12-13
 
