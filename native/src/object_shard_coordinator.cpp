@@ -3135,6 +3135,12 @@ void Coordinator::certify_rest_and_publish_wakes() noexcept {
                 support_pose.rotation=micro.observation.rotation;}
         }
         if (!grounded) {++rest_status_.refused_support;continue;}
+        // With support reactions delivered, a resting owner's weight reaches a
+        // movable support through its arrests; a sealed owner would withhold
+        // it. Rest is limited to immovable supports there (no silent load loss).
+        if (support_reaction_mode_==2 && (support.kind==SupportKind::FullBody || support.kind==SupportKind::Compact)) {
+            ++rest_status_.refused_load;continue;
+        }
         PoseSample pose=arrest.arrested;
         if (arrest.compact_slot!=UINT32_MAX) {
             const auto& o=arrest.compact_arrested;pose.x=o.x;pose.y=o.y;pose.rotation=o.rotation;

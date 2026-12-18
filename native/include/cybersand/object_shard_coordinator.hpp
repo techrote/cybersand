@@ -197,7 +197,7 @@ struct RestCertificate {
 struct RestStatus {
     std::uint64_t issued{}, sealed{}, released{}, backend_wakes{}, chatter{}, native_wakes{}, wake_band{}, wake_support{}, wake_mode{},
         dropped_identity{}, dropped_moved{}, refused_band{}, refused_support{}, held_owner_calls{}, validations{},
-        absorbed_contacts{}, absorb_refused{}, absorbed_zero{};
+        absorbed_contacts{}, absorb_refused{}, absorbed_zero{}, refused_load{};
     double absorbed_impulse{};
     std::array<double,7> last_refused{}; // dvx, dvy, dw, normal x, normal y, support kind, reason
 

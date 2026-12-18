@@ -359,6 +359,8 @@ func supported_rest_status(full: bool = false) -> Dictionary:
 		return {}
 	var status: Dictionary = _native_world.call("object_shard_supported_rest_status", full)
 	status["session_enabled"] = _supported_rest_enabled
+	status["gravity_resets"] = _rest_gravity_resets
+	status["gravity_reset_impulse"] = _rest_gravity_impulse
 	if full:
 		status["wake_witness"] = _rest_wake_witness.duplicate(true)
 	return status
@@ -409,7 +411,7 @@ func _apply_rest_action(rid: RID, action: String) -> void:
 			PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, 0.0)
 		"seal", "release", "wake":
 			if action == "seal":
-				_rest_sealed[rid] = true
+				_rest_sealed[rid] = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
 			else:
 				_rest_sealed.erase(rid)
 			if _rest_armed.has(rid):
@@ -510,7 +512,54 @@ func _after_native_segment() -> void:
 	_trace_motion("native")
 
 
+# The selected backend integrates gravity into a sleeping body's velocity
+# without moving it. A sealed body still asleep at its exact sealed transform
+# is held by its certified support: that stored velocity is the support
+# reaction, removed here (counted, with the removed impulse) so it never
+# leaks out on wake. A moved or woken body is never touched.
+var _rest_gravity_resets: int = 0
+var _rest_gravity_impulse: float = 0.0
+
+
+func _reset_sealed_gravity() -> void:
+	for rid: Variant in _rest_sealed.keys():
+		if not (rid as RID).is_valid() or not bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING)):
+			continue
+		if Transform2D(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)) != _rest_sealed[rid]:
+			continue
+		var linear: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var angular: float = float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+		if linear == Vector2.ZERO and angular == 0.0:
+			continue
+		_rest_gravity_resets += 1
+		_rest_gravity_impulse += linear.length() * float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_MASS))
+		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2.ZERO)
+		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.0)
+		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, true)
+		var slot: int = _body_rids.find(rid)
+		if slot >= 0:
+			_linear_velocities[slot] = Vector2.ZERO
+			_angular_velocities[slot] = 0.0
+			_sleeping[slot] = true
+			# Keep the completed publication (native's readback) in step: the
+			# pending completed sample, or an already materialized one.
+			if _observation_pending and slot < _completed_linear.size():
+				_completed_linear[slot] = Vector2.ZERO
+				_completed_angular[slot] = 0.0
+				_completed_sleeping[slot] = true
+			var published: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
+			if published.size() >= (slot + 1) * 10:
+				published[slot * 10 + 3] = 0.0
+				published[slot * 10 + 4] = 0.0
+				published[slot * 10 + 5] = 0.0
+				published[slot * 10 + 9] = 1.0
+				_publication["states"] = published
+		_cost("rest_gravity_reset", 1)
+
+
 func _after_mechanical_step() -> void:
+	if not _rest_sealed.is_empty():
+		_reset_sealed_gravity()
 	_trace_motion("solver")
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("in_step")

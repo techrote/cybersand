@@ -111,6 +111,11 @@ func run() -> void:
 	if result.rest_runtime:
 		result["set_rest"] = session.set_supported_rest(int(opt.get("rest", 0)))
 	var has_cost: bool = session.has_method("segment_cost_status")
+	if opt.has("trace") and session.has_method("set_motion_trace"):
+		var traced: Array[int] = []
+		for id: Variant in opt.trace:
+			traced.append(int(id))
+		session.set_motion_trace(traced)
 	var ok: bool = await cut_and_release(2, true) and await cut_and_release(6, false)
 	result["released"] = ok
 	var track: Array = opt.get("track", [2])
@@ -160,10 +165,11 @@ func run() -> void:
 				reactions.append(row)
 		var arrests: int = int(w.object_shard_status().get("contact_arrests_total", 0))
 		var pair_status: Dictionary = w.object_shard_shared_wedge_status() if result.pair_runtime else {}
-		var rest_status: Dictionary = session.supported_rest_status() if result.rest_runtime else {}
+		var rest_status: Dictionary = session.supported_rest_status(bool(opt.get("cert_rows", false))) if result.rest_runtime else {}
 		steps_out.append({"step":i,"tick":w.get_tick_index(),"usec":costs[-1],"arrests":arrests - arrests_before,
 			"reactions":fresh.size(),"commands":commands.size(),"bodies":_bodies(track),"compacts":_compacts(),
-			"pair":pair_status,"cost":session.segment_cost_status(false) if has_cost else {},"rest":rest_status})
+			"pair":pair_status,"cost":session.segment_cost_status(false) if has_cost else {},"rest":rest_status,
+			"solver_steps":session._manual_step_count})
 		arrests_before = arrests
 		if not advanced:
 			break
@@ -184,6 +190,8 @@ func run() -> void:
 		"step_usec":{"p50":sorted_costs[sorted_costs.size() / 2],"p95":sorted_costs[int(sorted_costs.size() * 0.95)],
 			"max":sorted_costs[-1],"sum":costs.reduce(func(a, b): return a + b, 0)},
 		"final_status":w.object_shard_status(),"actions":action_log,
+		"contact_hold":str(w.object_shard_m5_status().get("native_contact", {}).get("hold_reason", "")),
+		"motion_trace":session.motion_trace() if opt.has("trace") and session.has_method("motion_trace") else [],
 		"final_bodies":_bodies([]),"final_compacts":_compacts(),
 		"debris":w.object_shard_m5_status().get("debris_stats", {}),
 		"steps_out":steps_out,"reactions":reactions})

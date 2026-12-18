@@ -213,3 +213,30 @@ void m5_supported_rest_post_validation_rollback() {
         refused.status.chatter==control.status.chatter&&refused.status.issued==control.status.issued&&
         refused.status.sealed==control.status.sealed&&refused.status.max_backoff==control.status.max_backoff);
 }
+
+// Deliver mode: an owner resting through its chain on a movable full body is
+// never certified (its weight must keep reaching that support); without
+// Deliver the same owner is certified (plain Jam carries no stacked load
+// through arrests either way).
+void m5_supported_rest_movable_support_with_delivery() {
+    using namespace supported_rest_test;
+    for(const std::uint8_t mode:{std::uint8_t{0},std::uint8_t{2}}) {
+        Setup s;build(s,true,29);if(!s.ready)return;auto& c=*s.c;
+        CHECK(c.set_contact_arrest(true,0).outcome==Outcome::Accepted);
+        c.set_supported_rest_mode(1);c.set_support_reaction_mode(mode);
+        bool armed=false;
+        for(int i=0;i<3*Coordinator::kRestCalls&&!armed;++i) {
+            auto moved=next_poses(c);moved[0].x+=2;moved[0].vx=i?0.3:60;moved[0].vy=0;moved[0].angular_velocity=0;moved[0].sleeping=false;
+            moved[1].vx=0;moved[1].vy=0;moved[1].angular_velocity=0;moved[1].sleeping=false;
+            if(c.accept_motion(moved).outcome!=Outcome::Accepted)break;
+            if(c.protected_motion_response_pending()) {
+                for(const auto& r:c.protected_motion_responses())armed=armed||r.rest==Rest::Arm;
+                CHECK(c.acknowledge_protected_motion_response(shared_wedge_test::ack(c,moved)).outcome==Outcome::Accepted);
+            }
+        }
+        if(mode==0)CHECK(armed&&c.supported_rest_status().refused_load==0);
+        else CHECK(!armed&&c.supported_rest_status().refused_load>0&&c.supported_rest_status().issued==0);
+        std::printf("M5_SUPPORTED_REST_MOVABLE {\"delivery\":%d,\"armed\":%d,\"refused_load\":%llu}\n",mode,armed,
+            (unsigned long long)c.supported_rest_status().refused_load);
+    }
+}

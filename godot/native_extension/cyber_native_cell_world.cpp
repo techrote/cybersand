@@ -1122,6 +1122,7 @@ Dictionary CyberNativeCellWorld::object_shard_supported_rest_status(bool full) c
     d["max_backoff"]=static_cast<int>(s.max_backoff);
     d["absorbed_contacts"]=static_cast<std::int64_t>(s.absorbed_contacts);d["absorb_refused"]=static_cast<std::int64_t>(s.absorb_refused);
     d["absorbed_zero"]=static_cast<std::int64_t>(s.absorbed_zero);
+    d["refused_load"]=static_cast<std::int64_t>(s.refused_load);
     d["absorbed_impulse"]=s.absorbed_impulse;
     {Array last;for(const double v:s.last_refused)last.push_back(v);d["last_absorb_refused"]=last;}
     if (full) {

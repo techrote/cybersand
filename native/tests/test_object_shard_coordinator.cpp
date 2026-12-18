@@ -4707,6 +4707,7 @@ int main() {
     m5_supported_rest_certificates();
     m5_supported_rest_identity();
     m5_supported_rest_post_validation_rollback();
+    m5_supported_rest_movable_support_with_delivery();
     m5_contact_admission_thresholds_are_bounded();
     m5_extreme_solver_velocity_refuses_before_quantization();
     m5_compact_swept_claim_response_retains_exact_frontier();
