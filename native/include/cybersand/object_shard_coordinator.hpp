@@ -4,6 +4,7 @@
 #include "cybersand/object_shard_discovery.hpp"
 #include "cybersand/world.hpp"
 #include <array>
+#include <bitset>
 #include <memory>
 #include <optional>
 #include <span>
@@ -922,7 +923,7 @@ private:
     [[nodiscard]] Outcome inspect_protected_contact(std::size_t claim_index,std::uint32_t& probes,
         std::span<const ProtectedContactOwner> owners,ProtectedContactSweep& sweep);
     [[nodiscard]] Outcome plan_protected_contact(const ProtectedContactSweep& sweep,std::uint32_t& probes,
-        std::span<const ProtectedContactOwner> owners);
+        std::span<const ProtectedContactOwner> owners, std::bitset<kProtectedMotionClaimCapacity>& planned_claims);
     void describe_chain_neighbourhood(std::int64_t x,std::int64_t y,const ProtectedContactOwner& owner) noexcept;
     struct ArrestCandidate {
         bool valid{};
