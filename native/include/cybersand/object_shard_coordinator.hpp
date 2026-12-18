@@ -1003,6 +1003,7 @@ private:
         // support is itself arrested in the same cohort (no half exchange).
         std::uint32_t owner_compact_slot{UINT32_MAX};Handle owner{};std::uint64_t reaction_index{};
         float fallback_vx{},fallback_vy{},fallback_w{};double fallback_impulse{},fallback_energy{};
+        float delivered_vx{},delivered_vy{},delivered_w{};
         bool composed{};
     };
     std::array<PendingSupportReaction,OwnerReadback::kBodySlots+kMicrofragmentSlots> pending_support_reactions_{};
@@ -1013,6 +1014,10 @@ private:
     void deliver_support_reactions() noexcept;
     [[nodiscard]] bool support_arrested(SupportKind kind,const Handle& shard,std::uint32_t compact_slot) const noexcept;
     void revert_unpaired_support_reactions() noexcept;
+    // Sets an arrested owner's velocity everywhere it is held: the arrest, the
+    // live pose or compact observation and, by the same delta, its published
+    // response (which may already carry a replanned chain response).
+    void apply_arrest_velocity(ContactArrest& arrest,double vx,double vy,double w) noexcept;
     ArrestCandidate arrest_candidate_{};
     std::array<ContactArrest,kContactArrestLimit> contact_arrests_{};
     std::uint32_t contact_arrest_count_{};

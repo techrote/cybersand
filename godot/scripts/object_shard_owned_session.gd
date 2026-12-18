@@ -482,7 +482,9 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		if id <= 0 or by_id.has(id):
 			return {"accepted": false, "reason": "contact_response_pose_identity"}
 		by_id[id] = pose
+	var cost_start: int = Time.get_ticks_usec()
 	var compacts: Dictionary = _contact_compact_response_preflight(receipt)
+	_cost("recovery_compact_preflight_usec", Time.get_ticks_usec() - cost_start)
 	if not compacts.get("accepted", false):
 		return compacts
 	var plans: Array[Dictionary] = compacts.plans
@@ -551,9 +553,15 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		plans.append(full_plan)
 	# Native carriers have already moved under one bounded transaction. Install
 	# their authenticated terrain census before admitting another solver step.
+	cost_start = Time.get_ticks_usec()
 	if not _read_material_frame(false):
 		return {"accepted": false, "reason": "contact_response_material_frame"}
+	_cost("recovery_frame_usec", Time.get_ticks_usec() - cost_start)
+	cost_start = Time.get_ticks_usec()
 	var terrain: Dictionary = _install_material_terrain()
+	_cost("recovery_terrain_usec", Time.get_ticks_usec() - cost_start)
+	if receipt.get("claim_relocations", []).is_empty():
+		_cost("responses_without_relocation", 1)
 	if not terrain.get("accepted", false):
 		return {"accepted": false, "reason": "contact_response_terrain"}
 	for plan: Dictionary in plans:
@@ -618,8 +626,10 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 	var corrected: Dictionary = observation.duplicate(true)
 	corrected["states"] = states
 	_publication["states"] = states.duplicate()
+	cost_start = Time.get_ticks_usec()
 	var constrained: Dictionary = _native_world.call("mechanical_segment_constrain",
 		receipt.get("identity", {}), poses, compacts.rows)
+	_cost("recovery_constrain_usec", Time.get_ticks_usec() - cost_start)
 	constrained["contact_responses"] = responses.duplicate(true)
 	constrained["claim_relocations"] = receipt.get("claim_relocations", []).duplicate(true)
 	constrained["terrain_receipts"] = terrain.get("receipts", []).duplicate(true)

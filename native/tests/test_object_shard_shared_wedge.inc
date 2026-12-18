@@ -74,3 +74,72 @@ void m5_shared_wedge_excitation() {
             speeds[2],speeds[3],speeds[4],speeds[5]);
     }
 }
+
+// Resting-partner composition. Owner A (30,30) and owner B (40,29) face each
+// other across a six-carrier RedBrick chain on row 30; each proves the other
+// as its support (circular). Call 1: A +2 at vx 60, B -2 at vx -60 (both
+// arrested, first arrest). Call 2: A kicked again (excited), B nudged -1 at
+// gravity scale (persistent rest). With Deliver + shared wedge, A's reaction
+// is composed into B's resting arrest (B leaves +x, away from the chain)
+// instead of being reverted; with the wedge off B stays at full rest.
+namespace shared_wedge_test {
+struct PairRun {
+    Outcome outcome{Outcome::Invalid};
+    PoseSample a{},b{};bool b_rewound{},a_rewound{};
+    std::uint64_t compositions{},refusals{};double energy_before{},energy_after{};
+    std::vector<SupportReaction> reactions;
+};
+inline PairRun pair_run(std::uint8_t wedge) {
+    PairRun out;Setup s;build(s,true,29);if(!s.ready)return out;auto& c=*s.c;
+    CHECK(c.set_contact_arrest(true,0).outcome==Outcome::Accepted);
+    c.set_support_reaction_mode(2);c.set_shared_wedge_mode(wedge);
+    auto first=next_poses(c);
+    first[0].x+=2;first[0].vx=60;first[0].sleeping=false;
+    first[1].x-=2;first[1].vx=-60;first[1].sleeping=false;
+    if(c.accept_motion(first).outcome!=Outcome::Accepted)return out;
+    CHECK(c.contact_arrests().size()==2);
+    CHECK(c.acknowledge_protected_motion_response(ack(c,first)).outcome==Outcome::Accepted);
+    auto second=next_poses(c);
+    second[0].x+=2;second[0].vx=second[0].vx+60;second[0].sleeping=false;
+    second[1].x-=1;second[1].vx=second[1].vx-0.3;second[1].sleeping=false;
+    const auto before=c.lifetime_metrics();
+    out.outcome=c.accept_motion(second).outcome;
+    if(out.outcome!=Outcome::Accepted)return out;
+    for(const auto& r:c.protected_motion_responses()) {
+        if(r.compact_slot!=UINT32_MAX)continue;
+        if(r.before.shard==second[0].shard){out.a=r.after;out.a_rewound=r.pose_rewind;}
+        if(r.before.shard==second[1].shard){out.b=r.after;out.b_rewound=r.pose_rewind;}
+    }
+    for(const auto& a:c.contact_arrests()){out.energy_before+=a.energy_before;out.energy_after+=a.energy_after;}
+    if(std::getenv("WEDGE_TRACE")) {
+        for(const auto& a:c.contact_arrests())std::fprintf(stderr,"PAIR arrest id %llu pers %d v (%g,%g,%g)\n",(unsigned long long)a.shard.id,a.persistent,a.arrested.vx,a.arrested.vy,a.arrested.angular_velocity);
+        for(const auto& r:c.protected_motion_responses())std::fprintf(stderr,"PAIR response id %llu rewind %d after (%g,%g,%g)\n",(unsigned long long)r.before.shard.id,r.pose_rewind,r.after.vx,r.after.vy,r.after.angular_velocity);
+        for(std::uint64_t k=0;k<std::min<std::uint64_t>(c.support_reaction_total(),4);++k){const auto& r=c.support_reactions()[(c.support_reaction_total()-1-k)%c.support_reactions().size()];
+            std::fprintf(stderr,"PAIR reaction owner %llu support %llu outcome %d pers %d J %g dv (%g,%g,%g) pub %d rev %d\n",(unsigned long long)r.owner_id,(unsigned long long)r.support_id,(int)r.outcome,r.persistent,r.impulse,r.support_dvx,r.support_dvy,r.support_dw,r.published,r.reverted);}
+    }
+    const auto after=c.lifetime_metrics();
+    out.compositions=after.shared_wedge_compositions-before.shared_wedge_compositions;
+    out.refusals=after.shared_wedge_energy_refusals-before.shared_wedge_energy_refusals;
+    for(std::uint64_t k=0;k<std::min<std::uint64_t>(c.support_reaction_total(),c.support_reactions().size());++k)
+        out.reactions.push_back(c.support_reactions()[(c.support_reaction_total()-1-k)%c.support_reactions().size()]);
+    return out;
+}
+}
+
+void m5_shared_wedge_resting_partner() {
+    using namespace shared_wedge_test;
+    const auto off=pair_run(0),on=pair_run(1);
+    CHECK(off.outcome==Outcome::Accepted&&on.outcome==Outcome::Accepted);
+    CHECK(off.a_rewound&&off.b_rewound&&on.a_rewound&&on.b_rewound);
+    // Off: both rest (persistent) and nothing is composed.
+    CHECK(off.compositions==0&&at_rest(off.b));
+    // On: B (at rest) takes A's reaction along +x inside its own arrest.
+    CHECK(on.compositions>=1&&on.refusals==0);
+    CHECK(on.b.vx>0&&on.energy_after<=on.energy_before);
+    bool composed_record=false;
+    for(const auto& r:on.reactions)composed_record=composed_record||(r.outcome==SupportReactionOutcome::Delivered&&r.published);
+    CHECK(composed_record);
+    std::printf("M5_SHARED_WEDGE_PARTNER {\"off_b\":[%.6g,%.6g,%.6g],\"on_a\":[%.6g,%.6g,%.6g],\"on_b\":[%.6g,%.6g,%.6g],"
+        "\"compositions\":%llu,\"energy\":[%.6g,%.6g]}\n",off.b.vx,off.b.vy,off.b.angular_velocity,on.a.vx,on.a.vy,on.a.angular_velocity,
+        on.b.vx,on.b.vy,on.b.angular_velocity,static_cast<unsigned long long>(on.compositions),on.energy_before,on.energy_after);
+}

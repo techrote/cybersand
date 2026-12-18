@@ -4701,6 +4701,7 @@ int main() {
     m5_contact_arrest_rewinds_a_compact_owner();
     m5_support_reaction_sidecar();
     m5_shared_wedge_excitation();
+    m5_shared_wedge_resting_partner();
     m5_contact_admission_thresholds_are_bounded();
     m5_extreme_solver_velocity_refuses_before_quantization();
     m5_compact_swept_claim_response_retains_exact_frontier();

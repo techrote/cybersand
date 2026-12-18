@@ -31,6 +31,20 @@ var _last_interval: Dictionary = {}
 var _last_native_receipt: Dictionary = {}
 var _native_retirement_pending: bool = false
 var _native_retirement_receipt: Dictionary = {}
+# OBJECTSHARD-SUPPORTED-REST-001 evidence: wall-clock microseconds spent in
+# each segment phase (read only; no decision reads it).
+var _segment_cost: Dictionary = {}
+
+
+func segment_cost_status(reset: bool = false) -> Dictionary:
+	var copy: Dictionary = _segment_cost.duplicate()
+	if reset:
+		_segment_cost = {}
+	return copy
+
+
+func _cost(key: String, usec: int) -> void:
+	_segment_cost[key] = int(_segment_cost.get(key, 0)) + usec
 
 
 func initialize_cohort(space: RID, bodies: Array[RigidBody2D], sizes: PackedVector2Array,
@@ -224,7 +238,10 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 			_apply_command(command)
 	_before_mechanical_segment()
 	var before: int = _manual_step_count
+	var cost_start: int = Time.get_ticks_usec()
 	var outcome: Dictionary = super.advance()
+	_cost("physics_usec", Time.get_ticks_usec() - cost_start)
+	_cost("segments", 1)
 	_interval_dispatch = false
 	var advanced_steps: int = _manual_step_count - before
 	if advanced_steps > 0:
@@ -245,8 +262,10 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 	_publication["interval_delta"] = _interval_delta
 	_publication["consumed_delta"] = _consumed_delta
 	_publication["native_tick_completed"] = false
+	cost_start = Time.get_ticks_usec()
 	var observation: Dictionary = super.observe()
 	var payload: Dictionary = _native_segment_payload(observation)
+	_cost("observe_usec", Time.get_ticks_usec() - cost_start)
 	# Consumer translation is an extension boundary. A host may retire or
 	# replace its World there; consumed time survives but its lease does not.
 	if not _initialized or not _native_is_current():
@@ -255,12 +274,17 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 			or typeof(payload.poses) != TYPE_ARRAY or typeof(payload.workbench_sample) != TYPE_DICTIONARY):
 		return _interval_quarantine("native_payload_after_consumption")
 	_interval_phase = "awaiting_native"
+	cost_start = Time.get_ticks_usec()
 	var receipt: Dictionary = _native_world.call("mechanical_segment_commit", _prepared_identity, payload.poses, payload.workbench_sample)
+	_cost("commit_usec", Time.get_ticks_usec() - cost_start)
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		var continuation: Dictionary = {}
 		if receipt.get("recoverable", false) and receipt.get("reason", "") == "native_motion_response_required":
+			cost_start = Time.get_ticks_usec()
 			continuation = _recover_native_motion_constraint(receipt, payload, observation)
+			_cost("recovery_usec", Time.get_ticks_usec() - cost_start)
+			_cost("responses", 1)
 		if not continuation.get("accepted", false):
 			if not continuation.is_empty():
 				# Diagnostic only: why the owner could not honour the response.

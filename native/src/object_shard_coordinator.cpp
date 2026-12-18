@@ -2645,6 +2645,7 @@ Outcome Coordinator::arrest_owner(const ArrestCandidate& candidate) noexcept {
         if (!std::isfinite(gx)||!std::isfinite(gy)||!std::isfinite(gw)||energy(gx,gy,gw)>before_energy) return Outcome::Unsupported;
         pending.owner_compact_slot=candidate.compact_slot;pending.owner=candidate.shard;
         pending.fallback_vx=gx;pending.fallback_vy=gy;pending.fallback_w=gw;
+        pending.delivered_vx=fx;pending.delivered_vy=fy;pending.delivered_w=fw;
         pending.fallback_impulse=impulse0;pending.fallback_energy=energy(gx,gy,gw);
     }
     if (!std::isfinite(fx) || !std::isfinite(fy) || !std::isfinite(fw) || energy(fx,fy,fw)>before_energy ||
@@ -2930,18 +2931,34 @@ void Coordinator::remember_arrest_velocity(std::uint64_t key,double vx,double vy
     for(std::uint32_t at=0;at<arrest_current_count_;++at) if(arrest_current_[at]==key) {arrest_current_memory_[at]={vx,vy,w,budget};return;}
 }
 
+void Coordinator::apply_arrest_velocity(ContactArrest& a,double vx,double vy,double w) noexcept {
+    const double dx=vx-a.arrested.vx,dy=vy-a.arrested.vy,dw=w-a.arrested.angular_velocity;
+    a.arrested.vx=vx;a.arrested.vy=vy;a.arrested.angular_velocity=w;
+    if(a.compact_slot!=UINT32_MAX) {
+        a.compact_arrested.vx=vx;a.compact_arrested.vy=vy;a.compact_arrested.angular_velocity=w;
+        auto& o=registry_.microfragments_[a.compact_slot].observation;o.vx=vx;o.vy=vy;o.angular_velocity=w;
+    } else if(auto* full=body(a.shard)) {full->pose.vx=vx;full->pose.vy=vy;full->pose.angular_velocity=w;}
+    for(std::size_t index=0;index<protected_motion_response_count_;++index) {
+        auto& r=protected_motion_responses_[index];
+        if(r.compact_slot!=a.compact_slot||(a.compact_slot==UINT32_MAX&&r.before.shard!=a.shard))continue;
+        r.after.vx=static_cast<float>(r.after.vx+dx);r.after.vy=static_cast<float>(r.after.vy+dy);
+        r.after.angular_velocity=static_cast<float>(r.after.angular_velocity+dw);
+        if(a.compact_slot!=UINT32_MAX) {
+            r.compact_after.vx=r.after.vx;r.compact_after.vy=r.after.vy;r.compact_after.angular_velocity=r.after.angular_velocity;
+            // A compact response's before is the live observation (its source).
+            r.compact_before.vx=vx;r.compact_before.vy=vy;r.compact_before.angular_velocity=w;
+        }
+        break;
+    }
+}
+
 void Coordinator::revert_unpaired_support_reactions() noexcept {
     // OBJECTSHARD-SHARED-WEDGE-001: compose into a support at persistent rest.
     struct Undo {ContactArrest* arrest{};PoseSample arrested{};MicrofragmentObservation compact{};double energy{};};
     std::array<Undo,OwnerReadback::kBodySlots+kMicrofragmentSlots> undo{};std::size_t undo_count=0;
     const auto key_of=[](const ContactArrest& a){return a.compact_slot!=UINT32_MAX?(std::uint64_t{1}<<63)|a.compact_slot:a.shard.id;};
     const auto set_velocity=[&](ContactArrest& a,double vx,double vy,double w) {
-        a.arrested.vx=vx;a.arrested.vy=vy;a.arrested.angular_velocity=w;
-        a.energy_after=.5*a.mass*(vx*vx+vy*vy)+.5*a.inertia*w*w;
-        if(a.compact_slot!=UINT32_MAX) {
-            a.compact_arrested.vx=vx;a.compact_arrested.vy=vy;a.compact_arrested.angular_velocity=w;
-            auto& o=registry_.microfragments_[a.compact_slot].observation;o.vx=vx;o.vy=vy;o.angular_velocity=w;
-        } else if(auto* full=body(a.shard)) {full->pose.vx=vx;full->pose.vy=vy;full->pose.angular_velocity=w;}
+        apply_arrest_velocity(a,vx,vy,w);a.energy_after=.5*a.mass*(vx*vx+vy*vy)+.5*a.inertia*w*w;
     };
     if(shared_wedge_mode_&&support_reaction_mode_==2) {
         for(std::uint32_t at=0;at<pending_support_reaction_count_;++at) {
@@ -2994,18 +3011,16 @@ void Coordinator::revert_unpaired_support_reactions() noexcept {
         for(std::uint32_t k=0;k<contact_arrest_count_;++k) {
             auto& arrest=contact_arrests_[k];
             if(arrest.compact_slot!=p.owner_compact_slot||(p.owner_compact_slot==UINT32_MAX&&arrest.shard!=p.owner))continue;
-            arrest.arrested.vx=p.fallback_vx;arrest.arrested.vy=p.fallback_vy;arrest.arrested.angular_velocity=p.fallback_w;
-            arrest.impulse=p.fallback_impulse;arrest.energy_after=p.fallback_energy;
+            // A delta from what this owner's own exchange gave it, so a
+            // reaction already composed into this owner is kept.
+            const double vx=static_cast<float>(arrest.arrested.vx+(double(p.fallback_vx)-p.delivered_vx));
+            const double vy=static_cast<float>(arrest.arrested.vy+(double(p.fallback_vy)-p.delivered_vy));
+            const double w=static_cast<float>(arrest.arrested.angular_velocity+(double(p.fallback_w)-p.delivered_w));
+            apply_arrest_velocity(arrest,vx,vy,w);
+            arrest.impulse=p.fallback_impulse;
+            arrest.energy_after=.5*arrest.mass*(vx*vx+vy*vy)+.5*arrest.inertia*w*w;
             remember_arrest_velocity(p.owner_compact_slot!=UINT32_MAX?(std::uint64_t{1}<<63)|p.owner_compact_slot:p.owner.id,
-                p.fallback_vx,p.fallback_vy,p.fallback_w,0);
-            if(p.owner_compact_slot!=UINT32_MAX) {
-                arrest.compact_arrested.vx=p.fallback_vx;arrest.compact_arrested.vy=p.fallback_vy;
-                arrest.compact_arrested.angular_velocity=p.fallback_w;
-                auto& observation=registry_.microfragments_[p.owner_compact_slot].observation;
-                observation.vx=p.fallback_vx;observation.vy=p.fallback_vy;observation.angular_velocity=p.fallback_w;
-            } else if(auto* full=body(p.owner)) {
-                full->pose.vx=p.fallback_vx;full->pose.vy=p.fallback_vy;full->pose.angular_velocity=p.fallback_w;
-            }
+                vx,vy,w,0);
             ++metrics_.support_reactions_reverted;
             if(support_reaction_total_-p.reaction_index<support_reactions_.size())
                 support_reactions_[(p.reaction_index-1)%support_reactions_.size()].reverted=true;
@@ -3059,7 +3074,6 @@ void Coordinator::deliver_support_reactions() noexcept {
 }
 
 void Coordinator::publish_contact_arrests() noexcept {
-    revert_unpaired_support_reactions();
     for (std::uint32_t at=0;at<contact_arrest_count_;++at) {
         const auto& arrest=contact_arrests_[at];
         std::size_t index=0;
@@ -3083,6 +3097,8 @@ void Coordinator::publish_contact_arrests() noexcept {
         response.arrest_energy_before=arrest.energy_before;response.arrest_energy_after=arrest.energy_after;
         response.arrest_source_x=arrest.source_x;response.arrest_source_y=arrest.source_y;
     }
+    // Pairing decisions see the complete cohort and adjust published responses.
+    revert_unpaired_support_reactions();
     deliver_support_reactions();
 }
 
