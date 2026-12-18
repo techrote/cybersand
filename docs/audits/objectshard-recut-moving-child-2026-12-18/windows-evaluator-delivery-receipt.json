@@ -1,0 +1,18 @@
+{
+  "schema": "cybersand.rapier-production.evaluator-delivery.v1",
+  "source": "c641a3b065cbe77e03f87c68db23adf7edd1cb1c",
+  "tree": "06db879aba604168550adb75ee7daf3fc7492db3",
+  "zip": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-c641a3b065cbe77e03f87c68db23adf7edd1cb1c.zip",
+  "bytes": 114934668,
+  "sha256": "f78ad233c9a8b07630b1f66501c85ad590cf8579e27256c7cb161bf07a160e51",
+  "manifest_sha256": "0d0901a6dd04fda8f07c0fe9b2fb2153cdd3f72eb9fd04b7113c3a7d6f599115",
+  "ok": true,
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "delivery_profile": "cumulative-mechanical",
+  "primary_launcher": "Open CyberSand Cumulative Workbench.cmd",
+  "fresh_artifact_review_sha256": "06987b6b0d57daa40e174eb836a766dece1071ccc2a739d0c700c1835e9a1993",
+  "graphical_smoke_qualified": true,
+  "default_owner_launch_qualified": true,
+  "graphical_scope": "Hosted graphical smoke and default owner launch qualified"
+}

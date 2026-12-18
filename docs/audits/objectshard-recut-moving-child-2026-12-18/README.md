@@ -84,3 +84,20 @@ side-effect-free refusal. There is no hold and nothing is committed.
 
 The smallest remaining question is how long the saturation persists across other gaps and
 fragment shapes. This bounded pass did not sweep it.
+
+## Windows evaluator smoke (matched bits)
+
+The same route was run headless on the Windows combined evaluator, scripted rather than human
+play. Owner route: [handoff](../../operations/objectshard-recut-owner-handoff-001.md).
+
+| Item | Value |
+| --- | --- |
+| Artifact | 17188242094 (run 50206906938) |
+| Zip | `f78ad233…`, matching its [delivery receipt](windows-evaluator-delivery-receipt.json) |
+| DLL | `7b140143…`, from `7adacc8c` with native trees identical to `c641a3b0` |
+
+- **Package gate at delay 30:** PASS
+  ([windows-evaluator-gate-delay30.json](windows-evaluator-gate-delay30.json)).
+- **Gap-1 probe:** PASS ([windows-evaluator-gap1.json](windows-evaluator-gap1.json)). Its
+  refusal, retry, receipts, continuity and observations are identical to the Linux
+  source-built run.
