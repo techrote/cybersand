@@ -190,6 +190,7 @@ func run() -> void:
 		"step_usec":{"p50":sorted_costs[sorted_costs.size() / 2],"p95":sorted_costs[int(sorted_costs.size() * 0.95)],
 			"max":sorted_costs[-1],"sum":costs.reduce(func(a, b): return a + b, 0)},
 		"final_status":w.object_shard_status(),"actions":action_log,
+		"effective_workers":{"requested":int(opt.get("workers",-1)),"workshop":workshop._active_workers,"native_threads":w.get_worker_threads()},
 		"contact_hold":str(w.object_shard_m5_status().get("native_contact", {}).get("hold_reason", "")),
 		"motion_trace":session.motion_trace() if opt.has("trace") and session.has_method("motion_trace") else [],
 		"final_bodies":_bodies([]),"final_compacts":_compacts(),

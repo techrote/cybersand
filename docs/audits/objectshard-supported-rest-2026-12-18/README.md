@@ -111,6 +111,29 @@ Native: `test_object_shard_coordinator` passes 565,646 checks with 0 failures, i
   Rest issued no certificate there.
 - **M4 correctness and timing.** See the guide table and [m4.json](m4.json).
 
+## Follow-up (2026-12-18): removable-support attempt and workers
+
+Raw receipts: [followup.json](followup.json).
+
+- **Sustained fall stays HOLD (blocker reproduced without rest).** The bounded attempt sealed
+  body 2 on its Tower support and withdrew the full 192-cell Wall span x190..237, rows
+  224..227, through the sanctioned path.
+  - The rest-off arm is the same, and the result is identical in both: the live rubble claims
+    in rows 221..223 under the body stay suspended with open air below row 227, and the body
+    ends where it started (drop 0.33 cells, then back to -0.01/-0.03).
+  - The gap is therefore not clear in either arm. No guard was weakened.
+- **Workers, Bounce 8, rest off/on.**
+
+  | Workers (effective native threads) | Rest | Arrests | p50 / p95 / max (ms) | Total (s) |
+  | --- | --- | --- | --- | --- |
+  | 1 | off | 1,629 | 20.1 / 21.3 / 24.6 | 5.37 |
+  | 1 | on | 328 | 12.7 / 21.0 / 24.7 | 4.12 |
+  | 8 | off | 1,629 | 20.5 / 21.6 / 24.8 | 5.44 |
+  | 8 | on | 328 | 13.7 / 23.7 / 45.0 | 4.62 |
+
+  - All four runs share the World hash `69986542770011ce`.
+  - The single 45 ms maximum (8 workers, rest on) is one run and unconfirmed.
+
 ## Adverse results and gaps
 
 - The shared-wedge or Deliver candidate gets no rest benefit (movable supports are refused).
