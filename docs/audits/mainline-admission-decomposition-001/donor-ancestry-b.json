@@ -1,0 +1,192 @@
+{
+  "comparisons": [
+    {
+      "pr": 783,
+      "head": "e38e8f3025dd9d37007450af9928af68f092345b",
+      "branch": "docs/docs-renaissance-ultima-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 1606,
+      "behind": 128,
+      "merge_base": "67c1413a2a84077b47fa542cf91d2bd6ba5520ee",
+      "ancestor": false
+    },
+    {
+      "pr": 784,
+      "head": "9ee2923a086464f81b27726c1849d5fd34e7b6a2",
+      "branch": "integration/mergedown-renaissance-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 1606,
+      "behind": 17,
+      "merge_base": "67c1413a2a84077b47fa542cf91d2bd6ba5520ee",
+      "ancestor": false
+    },
+    {
+      "pr": 813,
+      "head": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+      "branch": "integration/material-renaissance-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 825,
+      "behind": 0,
+      "merge_base": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+      "ancestor": true
+    },
+    {
+      "pr": 823,
+      "head": "6df788283e98d18387032015e60dbcfba8e381a3",
+      "branch": "integration/material-renaissance-002",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 811,
+      "behind": 0,
+      "merge_base": "6df788283e98d18387032015e60dbcfba8e381a3",
+      "ancestor": true
+    },
+    {
+      "pr": 824,
+      "head": "e0d87528017e79a7457cca60b883976281a433f0",
+      "branch": "integration/web-renaissance-002",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 836,
+      "behind": 57,
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ancestor": false
+    },
+    {
+      "pr": 827,
+      "head": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "branch": "research/megaflora-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 809,
+      "behind": 0,
+      "merge_base": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "ancestor": true
+    },
+    {
+      "pr": 843,
+      "head": "16a333b2544a03347e428602854a86bd004f97c3",
+      "branch": "integration/material-convergence-preflight-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 770,
+      "behind": 0,
+      "merge_base": "16a333b2544a03347e428602854a86bd004f97c3",
+      "ancestor": true
+    },
+    {
+      "pr": 853,
+      "head": "4bc71dfce50a696b3d88512ce6b575a79245baa4",
+      "branch": "fix/liquid-desktop-exit-lifetime-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 804,
+      "behind": 2,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "ancestor": false
+    },
+    {
+      "pr": 862,
+      "head": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "branch": "renaissance/megaflora-002",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 749,
+      "behind": 0,
+      "merge_base": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "ancestor": true
+    },
+    {
+      "pr": 864,
+      "head": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "branch": "research/megaflora-performance-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 688,
+      "behind": 0,
+      "merge_base": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "ancestor": true
+    },
+    {
+      "pr": 868,
+      "head": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "branch": "scouting/material-megaflora-convergence-002",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 686,
+      "behind": 0,
+      "merge_base": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "ancestor": true
+    },
+    {
+      "pr": 870,
+      "head": "4a6455c945aef1f832437ddc3ed5c09edee4d005",
+      "branch": "review/cumulative-runtime-lifecycle-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 804,
+      "behind": 2,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "ancestor": false
+    },
+    {
+      "pr": 875,
+      "head": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+      "branch": "scouting/web-desktop-compatibility-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 836,
+      "behind": 62,
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ancestor": false
+    },
+    {
+      "pr": 876,
+      "head": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "branch": "integration/material-renaissance-convergence-002",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 602,
+      "behind": 0,
+      "merge_base": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "ancestor": true
+    },
+    {
+      "pr": 890,
+      "head": "ff7198a0ce2fde7735164baea28e4dbf5fdb3b86",
+      "branch": "research/thermodynamics-renaissance-preflight-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 804,
+      "behind": 14,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "ancestor": false
+    },
+    {
+      "pr": 893,
+      "head": "d13cab99655798dae0a95be142a3885e9cd1b4ef",
+      "branch": "integration/salva-workbench-integration-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 550,
+      "behind": 8,
+      "merge_base": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+      "ancestor": false
+    },
+    {
+      "pr": 897,
+      "head": "97d1aa5e075f0433464bf4a108689bf82cbb1577",
+      "branch": "preflight/environmental-vehicle-convergence-completion-002",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 550,
+      "behind": 6,
+      "merge_base": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+      "ancestor": false
+    }
+  ],
+  "method": "Compare metadata only, frozen observed heads; not semantic equivalence."
+}

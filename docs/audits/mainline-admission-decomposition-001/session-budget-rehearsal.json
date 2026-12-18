@@ -1,0 +1,62 @@
+{
+  "sources": {
+    "budget": {
+      "sha": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+      "tree": "63f602c8e0341f8665e6662787661ef3d266956e",
+      "parents": [
+        "61fd27b2aa650ec7818c9b9202522ebd01f20120"
+      ]
+    },
+    "base": {
+      "sha": "acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+      "tree": "8394c0ba16108faefe856764ce3010b4f98384c2",
+      "parents": [
+        "cc27cc9926cf9129b7dca7b4d1038da07cc77be1"
+      ]
+    },
+    "session": {
+      "sha": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "tree": "25e35dba7d9323bd1add7e2a10c29a8ebd2f00dd",
+      "parents": [
+        "acf5cbfff1e1acf8712e54631f0ed1465c053e70"
+      ]
+    }
+  },
+  "session_changes": [
+    "docs/audits/workbench-session-reliability-001/A-cc27-linux-graphical-native-review.json",
+    "docs/audits/workbench-session-reliability-001/A-cc27-windows-graphical-native-review.json",
+    "docs/audits/workbench-session-reliability-001/A-final-issue-classification.json",
+    "docs/audits/workbench-session-reliability-001/B-review/hosted-linux-cc27-export-review.json",
+    "docs/audits/workbench-session-reliability-001/C/current-standard-ci-review.json",
+    "docs/audits/workbench-session-reliability-001/C/delivered-windows-cc27-review.json",
+    "docs/audits/workbench-session-reliability-001/C/hosted-linux-cc27-qualification.json",
+    "docs/audits/workbench-session-reliability-001/C/hosted-windows-cc27-qualification.json",
+    "docs/audits/workbench-session-reliability-001/INTEGRATION-HANDOVER.md",
+    "docs/audits/workbench-session-reliability-001/README.md",
+    "docs/audits/workbench-session-reliability-001/owner-evaluation.md",
+    "docs/audits/workbench-session-reliability-001/qualification-register.json",
+    "docs/audits/workbench-session-reliability-001/source-custody.json"
+  ],
+  "budget_changes": [
+    ".github/workflows/workbench-session-budget-qualification.yml",
+    ".github/workflows/workbench-session-reliability.yml",
+    "docs/audits/workbench-session-reliability-001/B-review/parent-budget-model-review.json",
+    "docs/audits/workbench-session-reliability-001/B-review/parent-budget-proposal.md",
+    "docs/audits/workbench-session-reliability-001/B-review/parent-budget-qualification.json",
+    "docs/operations/workbench-session-reliability.md",
+    "tools/ci/run_workbench_sessions.py",
+    "tools/ci/test_workbench_session_budget.py",
+    "tools/ci/test_workbench_sessions.py",
+    "tools/ci/workbench_session_budget.py"
+  ],
+  "overlap": [],
+  "merge_commit": "7cb82d770067b6d2995d2aebfd78248a102b9b19",
+  "tree": "4b7383a4f848a5f202c534bc56fd217a71a0525b",
+  "readback_leaves": 7587,
+  "mismatch": [],
+  "branch": "rehearsal/mainline-admission-session-budget-001",
+  "status": "SOURCE_REHEARSAL_VERIFIED",
+  "qualification": "NOT_RUN",
+  "runtime": "inherited; exact runtime provenance gates still required",
+  "limitations": "This is an isolated reconciliation of sibling descendants of a session base, not yet reconciled with #880 or #896. All changes included; no conflicts resolved or paths excluded."
+}

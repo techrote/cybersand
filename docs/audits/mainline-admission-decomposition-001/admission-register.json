@@ -1,0 +1,367 @@
+{
+  "schema": "cybersand-mainline-admission-decomposition-v1",
+  "disposition": "MAINLINE ADMISSION DECOMPOSITION PARTIAL — TARGETED RECONCILIATION REQUIRED",
+  "baseline": {
+    "sha": "7b991938a2b66e3d82e062873eac654eada02282",
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "tracking_ref": "refs/remotes/origin/main"
+  },
+  "selected_sources": {
+    "ci": {
+      "sha": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+      "tracking_ref": "refs/remotes/origin/integration/ci-qualification-renaissance-001",
+      "required_gates": [
+        "exact current head documentation and provenance",
+        "GitHub-hosted provider policy and actionlint",
+        "native normal and sanitizer matrix",
+        "full GDExtension original populations and independent reducers",
+        "palette and Art packaging/extraction",
+        "synthetic same-tree failed-job retry and artifact custody",
+        "owner explicit Ready/merge authorization"
+      ]
+    },
+    "wb": {
+      "sha": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "tree": "de6c5f9b68b389ebe9f488ddd98cfec533727d88",
+      "tracking_ref": "refs/remotes/origin/integration/workbench-production-completion-002",
+      "required_gates": [
+        "documentation and runtime build-input provenance",
+        "fresh applicable Native/GDExtension ordinary regression at union",
+        "all persistence, ergonomics, creative and retirement populations",
+        "portable Windows package and independent extraction",
+        "physical owner Windows acceptance",
+        "exact resulting-source gates and explicit Ready/merge authorization"
+      ]
+    },
+    "native": {
+      "sha": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "tree": "c06912202c8f03b495f446e6eec7f553a87fadd7",
+      "required_gates": [
+        "protected ancestry and literal transition inventory",
+        "Linux optimized ASan/UBSan and full-law TSan spill",
+        "MSVC and GDExtension",
+        "matched Mixed2048/Wave512/admission/worker performance and parity",
+        "source-matched LFS publication and independent archive",
+        "owner Windows acceptance"
+      ]
+    },
+    "material": {
+      "sha": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "tree": "baa6053d24f0122d42e41c987097c6cd8d16e65f",
+      "required_gates": [
+        "append-only catalogue and save compatibility",
+        "native Linux/MSVC normal/sanitizers and deterministic parity",
+        "ordinary AMD p99/median obligations and original forest/maturity/post-damage campaigns",
+        "botanical resource and support chain accounting",
+        "exact runtime/catalogue and independent Windows package",
+        "owner Windows acceptance"
+      ]
+    },
+    "mechanical": {
+      "sha": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+      "tree": "8d1922dd773b4b186e9a24353213ab4118bd1f27",
+      "required_gates": [
+        "selected Godot 4.7/addon 0.35.2/Rapier2D 0.35.1 provenance",
+        "owned generation/revision and native interval/segment accounting",
+        "CCD, owned/legacy throughput, lifecycle, query and supported reconstruction obligations",
+        "ObjectShard chemistry/geometry/motion and same-World return",
+        "Structures off, 32768 rectangle cap and unsupported refusal",
+        "fresh applicable native/backend/application and independent archive",
+        "physical owner Windows acceptance"
+      ]
+    },
+    "session": {
+      "sha": "7cb82d770067b6d2995d2aebfd78248a102b9b19",
+      "tree": "4b7383a4f848a5f202c534bc56fd217a71a0525b",
+      "tracking_ref": "refs/remotes/origin/rehearsal/mainline-admission-session-budget-001",
+      "required_gates": [
+        "retain session-owned timer/worker preference and navigation/retirement contracts",
+        "reconcile all original S01-S10 populations and 45 per OS repetitions with unchanged assertion/deadline contracts",
+        "actual current-attempt 180-minute parent budget admission, 5380s largest-case reserve",
+        "source and installed archive evidence and process cleanup",
+        "full resulting-source applicable gates"
+      ]
+    },
+    "recovery": {
+      "sha": "8533389b30e1be8d79eacbe79998ca380c979e9f",
+      "tree": "b53ba08c9222e23957206565b36797ce10fd9b0b",
+      "tracking_ref": "refs/remotes/origin/integration/cumulative-production-admission-recovery-002",
+      "requires_ancestry": [
+        "ci",
+        "wb",
+        "native",
+        "material",
+        "mechanical"
+      ],
+      "required_gates": [
+        "protected ancestry and literal transition inventory",
+        "Linux optimized ASan/UBSan and full-law TSan spill",
+        "MSVC and GDExtension",
+        "matched Mixed2048/Wave512/admission/worker performance and parity",
+        "source-matched LFS publication and independent archive",
+        "owner Windows acceptance",
+        "append-only catalogue and save compatibility",
+        "native Linux/MSVC normal/sanitizers and deterministic parity",
+        "ordinary AMD p99/median obligations and original forest/maturity/post-damage campaigns",
+        "botanical resource and support chain accounting",
+        "exact runtime/catalogue and independent Windows package",
+        "owner Windows acceptance",
+        "selected Godot 4.7/addon 0.35.2/Rapier2D 0.35.1 provenance",
+        "owned generation/revision and native interval/segment accounting",
+        "CCD, owned/legacy throughput, lifecycle, query and supported reconstruction obligations",
+        "ObjectShard chemistry/geometry/motion and same-World return",
+        "Structures off, 32768 rectangle cap and unsupported refusal",
+        "fresh applicable native/backend/application and independent archive",
+        "physical owner Windows acceptance",
+        "documentation and runtime build-input provenance",
+        "fresh applicable Native/GDExtension ordinary regression at union",
+        "all persistence, ergonomics, creative and retirement populations",
+        "portable Windows package and independent extraction",
+        "physical owner Windows acceptance",
+        "exact resulting-source gates and explicit Ready/merge authorization",
+        "retain session-owned timer/worker preference and navigation/retirement contracts",
+        "reconcile all original S01-S10 populations and 45 per OS repetitions with unchanged assertion/deadline contracts",
+        "actual current-attempt 180-minute parent budget admission, 5380s largest-case reserve",
+        "source and installed archive evidence and process cleanup",
+        "full resulting-source applicable gates",
+        "source-bound helper publication, exact runtime inputs and LFS objects",
+        "all retained original cumulative regressions and Architecture routes; distinguish product from apparatus failure"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "A01",
+      "principal": {
+        "pr": 877,
+        "branch": "integration/ci-qualification-renaissance-001",
+        "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a"
+      },
+      "capabilities": "bounded fresh compilation, resource-admitted Linux dependency preparation, artifact custody, retry and qualification accounting",
+      "dependencies": [],
+      "superseded_donors": [
+        837
+      ],
+      "note": "845 already accepted; 837 historical donor only; do not merge again",
+      "conflicts": "zero overlap with #880; four divergent native #878 workflow/custody paths already reconciled in cumulative",
+      "runtime": "no observed addon runtime pointer/manifest delta; authenticate all build inputs and generated bytes",
+      "qualification": [
+        "exact current head documentation and provenance",
+        "GitHub-hosted provider policy and actionlint",
+        "native normal and sanitizer matrix",
+        "full GDExtension original populations and independent reducers",
+        "palette and Art packaging/extraction",
+        "synthetic same-tree failed-job retry and artifact custody",
+        "owner explicit Ready/merge authorization"
+      ],
+      "owner": "Explicit software-only review and admission; no new physical product feature asserted; confirm scope",
+      "risk": "CI resource oversubscription, missing coverage or evidence custody",
+      "rollback": "normal owner-approved revert preserving evidence; use final qualification rollback guide",
+      "recommendation": "PREPARE FIRST",
+      "execution": "Sol XHigh then owner-only"
+    },
+    {
+      "id": "A02",
+      "principal": {
+        "pr": 880,
+        "branch": "integration/workbench-production-completion-002",
+        "source": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "tested_source": "d22128df5ee785d6b08e5515467a26228d8b7da1"
+      },
+      "capabilities": "seven save writers, menu and response retirement, creative drift/callback correction, launcher custody",
+      "dependencies": [
+        "A01"
+      ],
+      "superseded_donors": [
+        848,
+        871,
+        872,
+        873,
+        874,
+        881,
+        883
+      ],
+      "conflicts": "No CI/WB path overlap; cumulative native/app adapters have divergent source. Session projected separately; no mandatory NetGraph dependency",
+      "runtime": "existing #880 runtime inputs/pointers; authenticate source equivalence; do not relabel original evaluator as new union",
+      "qualification": [
+        "documentation and runtime build-input provenance",
+        "fresh applicable Native/GDExtension ordinary regression at union",
+        "all persistence, ergonomics, creative and retirement populations",
+        "portable Windows package and independent extraction",
+        "physical owner Windows acceptance",
+        "exact resulting-source gates and explicit Ready/merge authorization"
+      ],
+      "owner": "Use Q5 original evaluator 47023753750/15682949186; verify save/reopen, workspace, Art and natural exit; fresh union package if applicable",
+      "risk": "save corruption, stale response, regression from source union",
+      "rollback": "owner-approved revert of isolated transaction and retain original package; do not infer saved-data rollback",
+      "recommendation": "PREPARE AFTER CI, OWNER EVALUATE NOW",
+      "execution": "Sol XHigh then owner-only"
+    },
+    {
+      "id": "A03",
+      "principal": {
+        "pr": 896,
+        "branch": "integration/cumulative-production-admission-recovery-002",
+        "source": "8533389b30e1be8d79eacbe79998ca380c979e9f",
+        "selection": "moving head; must refresh after recovery closure"
+      },
+      "capabilities": "native performance, complete material ecosystem/Megaflora, selected Rapier, coherent material, segmented native intervals, integrated ordinary Workbench",
+      "dependencies": [
+        "A01",
+        "A02"
+      ],
+      "superseded_donors": [
+        800,
+        815,
+        878,
+        813,
+        823,
+        827,
+        843,
+        862,
+        864,
+        868,
+        876,
+        887,
+        863,
+        886,
+        889,
+        892,
+        894,
+        895
+      ],
+      "conflicts": "13 missing session apparatus paths; selective ObjectShard residual audit; Claude native laws and CCD separate; retain cumulative navigation and protected transitions",
+      "runtime": "new exact-source native/extension/helper build where inputs changed; selected backend, LFS verification, leased publication, independent extraction, generated catalogue",
+      "qualification": [
+        "protected ancestry and literal transition inventory",
+        "Linux optimized ASan/UBSan and full-law TSan spill",
+        "MSVC and GDExtension",
+        "matched Mixed2048/Wave512/admission/worker performance and parity",
+        "source-matched LFS publication and independent archive",
+        "owner Windows acceptance",
+        "append-only catalogue and save compatibility",
+        "native Linux/MSVC normal/sanitizers and deterministic parity",
+        "ordinary AMD p99/median obligations and original forest/maturity/post-damage campaigns",
+        "botanical resource and support chain accounting",
+        "exact runtime/catalogue and independent Windows package",
+        "owner Windows acceptance",
+        "selected Godot 4.7/addon 0.35.2/Rapier2D 0.35.1 provenance",
+        "owned generation/revision and native interval/segment accounting",
+        "CCD, owned/legacy throughput, lifecycle, query and supported reconstruction obligations",
+        "ObjectShard chemistry/geometry/motion and same-World return",
+        "Structures off, 32768 rectangle cap and unsupported refusal",
+        "fresh applicable native/backend/application and independent archive",
+        "physical owner Windows acceptance",
+        "documentation and runtime build-input provenance",
+        "fresh applicable Native/GDExtension ordinary regression at union",
+        "all persistence, ergonomics, creative and retirement populations",
+        "portable Windows package and independent extraction",
+        "physical owner Windows acceptance",
+        "exact resulting-source gates and explicit Ready/merge authorization",
+        "retain session-owned timer/worker preference and navigation/retirement contracts",
+        "reconcile all original S01-S10 populations and 45 per OS repetitions with unchanged assertion/deadline contracts",
+        "actual current-attempt 180-minute parent budget admission, 5380s largest-case reserve",
+        "source and installed archive evidence and process cleanup",
+        "full resulting-source applicable gates",
+        "source-bound helper publication, exact runtime inputs and LFS objects",
+        "all retained original cumulative regressions and Architecture routes; distinguish product from apparatus failure"
+      ],
+      "owner": "Do not use candidate002 as successor acceptance. Evaluate fresh source-matched integrated candidate with Structures off and explicit opt-in; original evaluator remains available",
+      "risk": "scientific, performance, mechanical and application regressions; saved identity compatibility",
+      "rollback": "preserve previous accepted source and authenticated portable runtimes; owner-reviewed revert/reconstruction preserving compatible saves",
+      "recommendation": "HOLD UNTIL RECOVERY AND GATES COMPLETE",
+      "execution": "Astra+3 convergence/qualification then owner-only"
+    },
+    {
+      "id": "F01",
+      "principal": {
+        "prs": [
+          879,
+          884
+        ],
+        "branch": "rehearsal/mainline-admission-session-budget-001",
+        "source": "7cb82d770067b6d2995d2aebfd78248a102b9b19"
+      },
+      "capabilities": "session lifecycle and parent-budget apparatus",
+      "dependencies": [
+        "A01",
+        "A02"
+      ],
+      "superseded_donors": [],
+      "conflicts": "8 shared paths with #880 (3 product scripts + 5 docs); product behaviour mostly projected into recovery; 13 absent qualification paths",
+      "runtime": "inherited; confirm input provenance; independently build/install if separately selected",
+      "qualification": [
+        "retain session-owned timer/worker preference and navigation/retirement contracts",
+        "reconcile all original S01-S10 populations and 45 per OS repetitions with unchanged assertion/deadline contracts",
+        "actual current-attempt 180-minute parent budget admission, 5380s largest-case reserve",
+        "source and installed archive evidence and process cleanup",
+        "full resulting-source applicable gates"
+      ],
+      "owner": "Separate physical session evaluation only if standalone delivery becomes justified",
+      "risk": "stale navigation or timer, scope creep, duplicate product admission",
+      "rollback": "keep independent rehearsal; no branch deletion",
+      "recommendation": "PREFER RESTORE APPARATUS TO A03; FALLBACK STANDALONE AFTER RECONCILIATION",
+      "execution": "Sol XHigh"
+    }
+  ],
+  "optional_held": [
+    882
+  ],
+  "independent_downstream": {
+    "vehicles": {
+      "prs": [
+        816,
+        860,
+        861,
+        891,
+        897
+      ],
+      "after": "A03 selected mechanical/native boundary; independent preflight owner"
+    },
+    "hydrodynamics": {
+      "prs": [
+        888,
+        893
+      ],
+      "after": "Claude selects mature implementation; requalify native/Salva exchange and spills; no solver selection here"
+    },
+    "thermal": {
+      "prs": [
+        859,
+        890
+      ],
+      "after": "material/native ownership and conservation; not a prerequisite"
+    },
+    "web": {
+      "prs": [
+        824,
+        830,
+        834,
+        875
+      ],
+      "after": "source-compatible shared native/material/CI changes; separate WASM/graphics and unsupported desktop mechanics"
+    },
+    "ccd": {
+      "after": "active independent forensics; no backend selection or CCD waiver"
+    }
+  },
+  "historical_failures": [
+    "#878 47027779666 complete campaign failure, full-law TSan spill timeout >1200s; separate publication 47027779621 successful",
+    "#887 47229042816 failure; EPYC 9V45 ordinary p99, EPYC 9V74 0.9499123083002411 vs 0.95, original maturity/forest obligations",
+    "#886 12/50 CCD predicates failed and owned/legacy retention 93.30% Linux / 93.08% Windows per #892 retained record; unsupported reconstruction remains",
+    "#895 full regression Linux 678 pass/1 timeout, Windows 640 pass/4 fail/3 timeout per #896 original recovery record; candidate002 producer failed, independent corrected delivery passed",
+    "Windows Art startup and reciprocal helper qualification; fresh observed recovery head changed five helper publication paths, not a new app qualification pass"
+  ],
+  "economics": {
+    "historical": "#877 measured fresh-build stage reductions 45.29% Linux extension, 39.98% Windows-target extension, 23.02% Linux dependencies; selected runner cost 390.85 -> 368.1333 minutes, confounded; no whole-workflow speedup established. #880 Q5 85m10s; #879 campaign 54m18s; #878 full 73m14s, publication 35m05s; #887 final 250m30s; #895 candidate002 producer 37m20s and corrected independent review 11m23s; metadata timestamp spans, not summed runner cost.",
+    "estimate": "Three admission transactions avoids three separate native/material/mechanical rebuild+application+owner cycles; actual savings unmeasured. Reassess if A01/A02 are jointly ready; exact union can be a single owner transaction only with explicit authorization."
+  },
+  "limitations": [
+    "330 open PRs metadata inventory complete at non-atomic intake; not all 330 received full trees or semantic review",
+    "Complete selected Git trees and ancestry verified; no local repository clone or Git LFS/Godot/Rust/Windows; actual hosted fresh campaigns NOT RUN",
+    "Selected donor histories and blob differences are not proofs of all behaviors or qualification equivalence",
+    "No arbitrary artifact path retrieval or archive download; original package hashes and populations as reported by source records, historical workflow metadata reauthenticated",
+    "No actual mainline merge, Ready promotion, donor deletion, PR closure, runtime publication, default changes or physical acceptance."
+  ]
+}

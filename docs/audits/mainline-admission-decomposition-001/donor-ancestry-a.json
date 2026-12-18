@@ -1,0 +1,192 @@
+{
+  "comparisons": [
+    {
+      "pr": 797,
+      "head": "5b24b77d59fca3893a20defb04e50022a4dd036a",
+      "branch": "integration/objectshard-m4-convergence-20261129",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 836,
+      "behind": 265,
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ancestor": false
+    },
+    {
+      "pr": 800,
+      "head": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "branch": "perf/workbench-native-admission-phases",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 795,
+      "behind": 0,
+      "merge_base": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "ancestor": true
+    },
+    {
+      "pr": 815,
+      "head": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+      "branch": "integration/production-convergence-closeout-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 827,
+      "behind": 0,
+      "merge_base": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+      "ancestor": true
+    },
+    {
+      "pr": 848,
+      "head": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+      "branch": "maintenance/save-integrity-closure-001",
+      "target": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "status": "diverged",
+      "ahead": 47,
+      "behind": 3,
+      "merge_base": "164d58671994f3ef797cf9920a4490521cf1bf8f",
+      "ancestor": false
+    },
+    {
+      "pr": 850,
+      "head": "58fd48665d9af24c09a448087f8ab44a20047f3c",
+      "branch": "fix/objectshard-m4-chemistry-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 836,
+      "behind": 287,
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ancestor": false
+    },
+    {
+      "pr": 851,
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "branch": "integration/objectshard-m4-admission-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 804,
+      "behind": 364,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "ancestor": false
+    },
+    {
+      "pr": 852,
+      "head": "9698891ebf902cbacf8adff538f3752b347084d0",
+      "branch": "fix/objectshard-m4-dynamics-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 836,
+      "behind": 279,
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ancestor": false
+    },
+    {
+      "pr": 856,
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "branch": "fix/rapier-backend-repair-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 804,
+      "behind": 15,
+      "merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "ancestor": false
+    },
+    {
+      "pr": 857,
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "branch": "research/rapier-state-continuity-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 836,
+      "behind": 12,
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ancestor": false
+    },
+    {
+      "pr": 858,
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "branch": "research/rapier-joint-machinery-001",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "diverged",
+      "ahead": 836,
+      "behind": 61,
+      "merge_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "ancestor": false
+    },
+    {
+      "pr": 863,
+      "head": "44a31859e10d270505d17a78d099d6088328581c",
+      "branch": "integration/rapier-production-convergence-002",
+      "target": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "status": "ahead",
+      "ahead": 611,
+      "behind": 0,
+      "merge_base": "44a31859e10d270505d17a78d099d6088328581c",
+      "ancestor": true
+    },
+    {
+      "pr": 871,
+      "head": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "branch": "integration/workbench-maintenance-convergence-001",
+      "target": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "status": "diverged",
+      "ahead": 41,
+      "behind": 1,
+      "merge_base": "40784e1bd2086651d312ffad5cf56c6351ec679b",
+      "ancestor": false
+    },
+    {
+      "pr": 872,
+      "head": "9ff27f77ec79b737e53892b65569188dea961137",
+      "branch": "integration/workbench-maintenance-creative-001",
+      "target": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "status": "ahead",
+      "ahead": 41,
+      "behind": 0,
+      "merge_base": "9ff27f77ec79b737e53892b65569188dea961137",
+      "ancestor": true
+    },
+    {
+      "pr": 873,
+      "head": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "branch": "integration/workbench-maintenance-ergonomics-001",
+      "target": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "status": "ahead",
+      "ahead": 41,
+      "behind": 0,
+      "merge_base": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "ancestor": true
+    },
+    {
+      "pr": 874,
+      "head": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "branch": "integration/workbench-maintenance-cumulative-001",
+      "target": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "status": "ahead",
+      "ahead": 38,
+      "behind": 0,
+      "merge_base": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "ancestor": true
+    },
+    {
+      "pr": 881,
+      "head": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+      "branch": "integration/workbench-production-creative-002",
+      "target": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "status": "diverged",
+      "ahead": 41,
+      "behind": 1,
+      "merge_base": "9ff27f77ec79b737e53892b65569188dea961137",
+      "ancestor": false
+    },
+    {
+      "pr": 883,
+      "head": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+      "branch": "maintenance/workbench-ergonomics-production-002",
+      "target": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "status": "diverged",
+      "ahead": 41,
+      "behind": 6,
+      "merge_base": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "ancestor": false
+    }
+  ],
+  "method": "Compare metadata only, frozen observed heads; not semantic equivalence."
+}
