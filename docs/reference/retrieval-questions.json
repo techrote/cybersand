@@ -538,7 +538,7 @@
     },
     {
       "id": "Q31",
-      "query": "Why is the old consistency check red, and should I update its hashes to make the release pass?",
+      "query": "Is M11 still a release or current runtime validation gate, and how do I replay the historical M11 integrity check without rewriting hashes?",
       "canonical": [
         "operations/current-and-historical-validation.md",
         "operations/github-development-and-release.md",
@@ -547,12 +547,12 @@
       ],
       "facts": [
         "The old check compares current files to M11; strict comparison still reports drift, including unresolved payload pointers. Preserve previous failures.",
-        "M11 integrity now checks all 28 original source hashes against the audited Git revision and 18 retained records. Never rewrite historical hashes.",
+        "The archived M11 checker verified 28 original source hashes and 18 retained records. M11 is no longer a current gate; never rewrite historical hashes.",
         "Current checks independently validate documentation, dependency versions and source-bound runtime/LFS identity; identity does not prove execution.",
         "Web CI/toolchain/template/export provenance contradictions remain separate issue #3 obligations."
       ],
       "sources": [
-        "../tools/ci/check_m11_consistency.py",
+        "audits/m11/README.md",
         "../.github/workflows/web-demo.yml",
         "audits/2026-09-08-documentation-audit.md",
         "../tools/ci/check_repository.py"
