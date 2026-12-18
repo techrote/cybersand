@@ -348,7 +348,7 @@ func gallery_rendered_boundary() -> Dictionary:
 func gallery_rendered_timing(label: String) -> Dictionary:
 	# A fixed paused population isolates actual presentation and rendered-frame
 	# completion. Calling _present on every measured frame is explicit benchmark
-	# cadence; ordinary lab presentation remains throttled to 10 Hz. Independent
+	# cadence. Paused presentation keeps its 10 Hz limit. Independent
 	# material scans, image readbacks, PNG export and JSON serialization stay outside
 	# the complete warmup/sample interval. frame_post_draw is an engine boundary,
 	# not a GPU fence, display scanout measurement or owner-machine FPS claim.
@@ -381,7 +381,7 @@ func gallery_rendered_timing(label: String) -> Dictionary:
 	return {"schema":"cybersand.m5.gallery.rendered-frames.v1","case":label,
 		"warmup_frames":GALLERY_RENDER_WARMUP,"sample_frames":GALLERY_RENDER_SAMPLES,
 		"warmup_policy":"One anchor frame followed by all 30 fixed warmup frames; retain all 120 consecutive samples",
-		"presentation_cadence":"One explicit _present call per rendered frame; paused World; ordinary presentation remains 10 Hz",
+		"presentation_cadence":"One explicit _present call per rendered frame; paused World; paused automatic updates limited to 10 Hz",
 		"completion_boundary":"RenderingServer.frame_post_draw; no GPU fence or physical display scanout observation",
 		"clock_scope":"Monotonic wall elapsed around synchronous main-thread calls; scheduling/preemption included; CPU cycles unmeasured",
 		"screenshot_cost_included":false,"owner_fps_acceptance":false,

@@ -259,3 +259,52 @@ The first native build exposed unconfigured slots and failed ten coordinator che
 The green compact selection follows the exposed edges of occupied cells. The white square marks the selected cell. The optional representation overlay can still display the inherited frame. Edge calculation happens on inspection and reuses the local contour under subsequent movement. Reselect the material after motion before requesting another cut.
 
 Windows 11, Godot 4.7, TITAN RTX ANGLE D3D11, 1440×900, 17 December 2026. On the unmodified 17164214061 evaluator, Recut Workshop at 4× with one worker and four segments accepted the moving cuts at 20 and 42. With three of four slots occupied the next cut refused. The outline enclosed empty frame area and a neighbour. After resuming, the fragments settled and diagnostics exported at 531. A separate copy with only the contour edit from b1320fdbea (script SHA-256 369fb6fa60a024e4ac9cbea8180e2c0a63cc7f6dfed787ed9e1e9482c399a81c) showed the selected child alone at 45 after equivalent cuts at 22 and 45. Both used Jam and sleep off. These were live interventions at different ticks. The local combined Linux replay also checked 24 exposed edges on a 19-cell child at all three capacities.
+
+## Rubble Press and fresh motion
+
+In Destruction Workshop choose **Rubble Press**. The scene starts paused. Select the left feeder, use **Cut selected**, then **Release native**. Repeat on the right before resuming. Each releases 49 RedBrick cells into the shaft. Leave the centre plate intact. Let the load settle, pause, choose **Press catches** and use **Remove marked supports**. Resume and watch the plate land. Pause and repeat with **Discharge floor**.
+
+- The native grains become World masonry once deposited. Opening the floor alone can leave a solid bridge.
+- To release that bridge, choose **Arrest** or **Bounce** under **Jam response**. With the floor gone, choose **Wake RedBrick** and drag across the settled bricks. Resume. This grants fresh motion to eligible World RedBrick within a rectangle up to 256 cells in area. It skips other materials and body-owned cells. An already claimed or ineligible selected brick can refuse the batch. A successful wake advances no time and cannot guarantee future collision resolution. Use **Reset selected scenario** if the simulation holds.
+- On a fresh reset compare **Release compact** on both feeders. The two blocks remain mobile under the plate. Alternatively remove both supports before the native grains settle. Try releasing just one side to tilt the plate.
+
+The press uses the existing owner, shared gravity 60 and a 512 × 256 World. The tool uses the existing native wake validation and gives no persistent exemption from deposition. It can also mobilise ordinary eligible World bricks in other scenes. The 256-cell bound includes empty space.
+
+### 17 December 2026 local controls
+
+Source 1b672eedfd5ded8153732bd68f05bf1a01798ab4. Linux Godot 4.7 headless, Rapier2D 0.35.2, native extension SHA-256 ae467e83727b13c4ff006faf1fd4d23bf08f81146a81d931f66e68f3380a0702. Four workers, four segments, sleep disabled, 60 seconds per process. Run `--headless --path godot --script res://tests/test_object_shard_m5_rubble_press.gd` with the following arguments after `--`. Y is the plate transform origin in cells.
+
+| Arguments | Jam response | Final tick | Final Y |
+| --- | --- | --- | --- |
+| none | Off | 601 | 150 |
+| --compact | Off | 601 | 208 |
+| --early | Off | 243 | 208 |
+| --early --compact | Off | 243 | 208 |
+| --wake | Arrest | 601 | 208 |
+| --wake --bounce | Bounce | 601 | 208 |
+
+All six completed. The wake controls rejected an oversized and an empty selection, admitted 98 cells without changing World hash or time and rejected a duplicate. The 196 deposit events count the same 98 bricks twice. Prior direct owner probes with Jam Off held at tick 446 after the paired wake and 361 on a one-sided load with initial penetration. A scratch experiment retaining every parked claim held at 275 and is excluded. The original Wood plate was incompatible with the dry compact domain. The final plate is RedBrick.
+
+### Extended Tower control
+
+Use `--headless --path godot --script res://tests/probe_object_shard_tower_endurance.gd -- '{"jam":1}'` with integer 0 for Off, 1 for Arrest, 2 for Bounce. The probe uses actual workshop operations with fixed simulation intervals. It releases a compact and native debris, removes two shelves, cuts a further module and applies an impulse every 600 intervals from tick 2144.
+
+Local Linux engine and extension as above at efc0783666960f4564fc5bd4a1c8d15177847da8. Four workers, four segments, sleep off, 2200 seconds per process. Off held at 2341 on incompatible contact after one impulse. Arrest and Bounce reached tick 72001 after 117 impulses each. Physical state hashes at 72000 were `96c13a4d4da12680` and `7120c4f237f22c37` respectively. Headless elapsed times of 735 and 732 seconds include differing host loads. Twenty minutes of simulated activity establishes continuation on this sequence only. Render pacing and owner acceptance remain separate.
+
+### Windows and held-frame checks
+
+Windows 11, TITAN RTX, ANGLE D3D11 Compatibility, Godot 4.7 and Rapier2D 0.35.2, 17 December 2026. A separate copy of evaluator 17166734013 with Workshop and gallery scripts at 1b672eedfd5ded8153732bd68f05bf1a01798ab4 used extension SHA-256 19600366cadee978809a68894b427d40e81a8b30e493c609b8e717b9b965610a. At 1440 × 900, one worker and four segments with Arrest and no sleep, both feeder cuts released 98 grains total. The plate stayed on the deposited bridge after removal of the 28 catch cells and 48 floor cells. One drag at tick 620 admitted all 98 cells. The plate and both loads fell to the base. At export on tick 908 the display showed 196 deposit events and no active native grains. Coherent and native gravity were both reported as 60 in the launch configuration under the diagnostic fixed-60 contract.
+
+Source 244c6627e1f60256c8c67a74dd3403ea4b004b21 labels the counter **Deposit events**. A Jam response change while held is staged for reset. This leaves the failed interval available for export. Refused live changes restore the previous selection. All six press controls and the short held-frame test passed on Linux and Windows headless with the respective extensions above. The latter test also verifies staging at the 85 hold, reset and return to Off. The Windows copy passed moving recuts at eight slots and saturated refusal at sixteen. These focused tests do not establish general freedom from holds or a complete portable delivery of the changes.
+
+## Visible motion in Destruction Workshop
+
+**View Hz** beside **Focus selection** changes the target for scene updates during play. The experimental default is 30. Try 60 for fast cuts and rolling fragments, 20 to reduce presentation work, or 10 for the original timing. Paused automatic updates retain the 10 Hz limit because an edit can change material without advancing time. Explicit inspection, single steps and immediate redraws remain available. The setting survives a scene reset in this workshop session. The export field `presentation_view.motion_target_hz` records the target. The solver still requests fixed 60 Hz intervals. Either rate can fall behind under load.
+
+### 17 December 2026 motion checks
+
+Source a4915537affb9f184fe9fab78e8598ac283bc5e3. Run Godot 4.7 with `--headless --path godot --script res://tests/probe_object_shard_motion_cadence.gd -- 30`, substituting 10, 20, 30 and 60. Use a fresh process per rate. Fragmentation Tower, four workers and four segments, Arrest, sleep off, release modules 1 and 3 compact and 2 and 4 native. Linux Rapier2D 0.35.2 with the extension above, 90-second timeout. At 600 fixed 1/60 s callbacks the workshop published 85, 200, 300 and 600 distinct advancing ticks respectively. All ten sampled World hashes matched across rates. After pause each showed tick 601 with no further simulation. This is a bounded World check and does not compare every Rapier payload.
+
+For graphical observation omit `--headless` and append `--live` after the rate. Local Windows 11 TITAN RTX, 1440 × 900 ANGLE D3D11, extension 19600366cadee978809a68894b427d40e81a8b30e493c609b8e717b9b965610a in a separate copy of 17166734013 with updated scripts. The exploratory probe used the same motion code before packaging the command-line checks. Runs at 10, 30, 60, 20, 60, 30 and 10 observed 86, 277, 532, 190, 530, 278 and 86 distinct published ticks over 600 or 601 intervals in 9.64–9.82 s each. The paired median gaps were 115–116, 33–34 and 16–17 ms at 10, 30 and 60. A concurrent headless sweep was active. The observation counts changed scene states at process callbacks, without measuring display scanout or guaranteeing sustained FPS.
+
+In the graphical Recut Workshop at 4×, one worker, four segments and Jam and sleep off, **16 slots on reset** and **View Hz 60** persisted through reset. An initial column cut and compact release followed by three compact cuts at tick 31 left four active nine-cell children. Export at 355 recorded 75 RedBrick cells including the 39-cell source remainder. The four-slot control previously refused the third compact cut because it requires two free slots before retiring the parent.

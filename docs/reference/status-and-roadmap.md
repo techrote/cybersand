@@ -2935,3 +2935,7 @@ A [bounded starting overlap experiment](../operations/m5-tower-continuation-006.
 ## M5 compact capacity
 
 The experimental [workshop capacity control](../operations/owner-playthrough-m5.md) retains the four-slot default. Eight and sixteen slots are selectable for a new scene. Linux moving recuts and refusal controls cover each choice. Broader qualification is pending.
+
+## M5 Rubble Press
+
+The experimental [Rubble Press](../operations/owner-playthrough-m5.md#rubble-press-and-fresh-motion) compares deposited and mobile loads. Wake RedBrick uses existing witnessed native motion and can encounter the normal jam limits. The extended Tower probe separates strict holds from optional responses.
