@@ -126,6 +126,9 @@ public:
     // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow, 2 deliver (default 0).
     [[nodiscard]] Dictionary object_shard_set_support_reaction(int mode);
     [[nodiscard]] Dictionary object_shard_support_reaction_status(bool full = false) const;
+    // OBJECTSHARD-SHARED-WEDGE-001: 0 off (default), 1 on.
+    [[nodiscard]] Dictionary object_shard_set_shared_wedge(int mode);
+    [[nodiscard]] Dictionary object_shard_shared_wedge_status() const;
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.
     void object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only = false);

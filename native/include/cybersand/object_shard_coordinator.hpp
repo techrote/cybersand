@@ -123,6 +123,8 @@ struct SupportProof {
     std::uint32_t compact_slot{UINT32_MAX};
     std::int64_t x{},y{};
     double alignment{};
+    // Evidence: the chain that proved it (first carrier, step, carriers).
+    std::int64_t origin_x{},origin_y{};std::int8_t dx{},dy{};std::uint8_t members{};
 };
 enum class SupportReactionOutcome : std::uint8_t {
     Delivered, Shadow, Immovable, Ambiguous, Stale, Separating, SupportArrested, Energy, Capacity, NoSupport };
@@ -139,6 +141,13 @@ struct SupportReaction {
     double normal_x{},normal_y{},alignment{},support_x{},support_y{};
     double owner_approach{},support_approach{},owner_inverse_mass{},support_inverse_mass{};
     double arrest_impulse{},impulse{},support_dvx{},support_dvy{},support_dw{},support_angular_impulse{};
+    // Evidence only (OBJECTSHARD-SHARED-WEDGE-001): poses and velocities at
+    // the proposal, the proving chain and the cohort's final disposition.
+    double owner_x{},owner_y{},owner_rotation{},owner_vx{},owner_vy{},owner_w{};
+    double support_pose_x{},support_pose_y{},support_rotation{},support_vx{},support_vy{},support_w{};
+    double contact_x{},contact_y{};
+    std::int64_t chain_x{},chain_y{};std::int8_t chain_dx{},chain_dy{};std::uint8_t chain_members{};
+    bool published{},reverted{};
     double energy_before{},energy_after{},arrest_energy_after{};
 };
 // One bounded contact arrest of the last accepted motion segment.
@@ -348,7 +357,8 @@ struct Metrics {
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
-        contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{};
+        contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{},
+        shared_wedge_excitations{}, shared_wedge_retained{}, shared_wedge_compositions{}, shared_wedge_energy_refusals{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
@@ -485,6 +495,17 @@ public:
     }
     // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow (record only), 2 deliver.
     void set_support_reaction_mode(std::uint8_t mode) noexcept {support_reaction_mode_=mode<=2?mode:0;}
+    // OBJECTSHARD-SHARED-WEDGE-001 (research, default 0 off). 1: a persistent
+    // (resting) arrest keeps a genuine excitation, a velocity jump beyond
+    // kWedgeExcitation since the velocity it was last given, as an inelastic
+    // normal stop with bounded friction, under a budget that decays by
+    // kWedgeDecay per consecutive arrest (gravity alone never re-arms it); and,
+    // with support reaction delivery, a reaction to a support that is itself
+    // at persistent rest in the same cohort is composed into that support's
+    // arrest instead of being reverted, under a whole-cohort energy check.
+    static constexpr double kWedgeExcitation=2.0, kWedgeRest=0.5, kWedgeDecay=0.8;
+    void set_shared_wedge_mode(std::uint8_t mode) noexcept {shared_wedge_mode_=mode<=1?mode:0;}
+    [[nodiscard]] std::uint8_t shared_wedge_mode() const noexcept {return shared_wedge_mode_;}
     [[nodiscard]] std::uint8_t support_reaction_mode() const noexcept {return support_reaction_mode_;}
     [[nodiscard]] std::uint64_t support_reaction_total() const noexcept {return support_reaction_total_;}
     [[nodiscard]] std::span<const SupportReaction> support_reactions() const noexcept {
@@ -969,6 +990,10 @@ private:
     };
     // OBJECTSHARD-RECIPROCAL-SUPPORT-001 sidecar (default off).
     std::uint8_t support_reaction_mode_{0};
+    std::uint8_t shared_wedge_mode_{0};
+    struct WedgeMemory {double vx{},vy{},w{},budget{};};
+    std::array<WedgeMemory,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_memory_{},arrest_current_memory_{};
+    void remember_arrest_velocity(std::uint64_t key,double vx,double vy,double w,double budget) noexcept;
     std::array<SupportReaction,64> support_reactions_{};
     std::uint64_t support_reaction_total_{};
     struct PendingSupportReaction {
@@ -978,6 +1003,7 @@ private:
         // support is itself arrested in the same cohort (no half exchange).
         std::uint32_t owner_compact_slot{UINT32_MAX};Handle owner{};std::uint64_t reaction_index{};
         float fallback_vx{},fallback_vy{},fallback_w{};double fallback_impulse{},fallback_energy{};
+        bool composed{};
     };
     std::array<PendingSupportReaction,OwnerReadback::kBodySlots+kMicrofragmentSlots> pending_support_reactions_{};
     std::uint32_t pending_support_reaction_count_{};

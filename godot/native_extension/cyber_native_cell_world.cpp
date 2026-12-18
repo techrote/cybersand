@@ -301,6 +301,10 @@ void CyberNativeCellWorld::_bind_methods() {
         &CyberNativeCellWorld::object_shard_set_debris_sleep_load);
     ClassDB::bind_method(D_METHOD("object_shard_debris_sleep_load_status", "full"),
         &CyberNativeCellWorld::object_shard_debris_sleep_load_status, DEFVAL(false));
+    ClassDB::bind_method(D_METHOD("object_shard_set_shared_wedge", "mode"),
+        &CyberNativeCellWorld::object_shard_set_shared_wedge);
+    ClassDB::bind_method(D_METHOD("object_shard_shared_wedge_status"),
+        &CyberNativeCellWorld::object_shard_shared_wedge_status);
     ClassDB::bind_method(D_METHOD("object_shard_set_support_reaction", "mode"),
         &CyberNativeCellWorld::object_shard_set_support_reaction);
     ClassDB::bind_method(D_METHOD("object_shard_support_reaction_status", "full"),
@@ -1078,6 +1082,28 @@ Dictionary CyberNativeCellWorld::object_shard_set_support_reaction(int mode) {
     result["accepted"]=true;result["mode"]=mode;return result;
 }
 
+Dictionary CyberNativeCellWorld::object_shard_set_shared_wedge(int mode) {
+    Dictionary result;result["accepted"]=false;
+    if (!shard_owner()) {result["reason"]="shard_owner_required";return result;}
+    if (mode<0 || mode>1) {result["reason"]="invalid_mode";return result;}
+    if (mechanical_.internal_operation || mechanical_.phase==MechanicalPhase::Prepared ||
+        mechanical_.phase==MechanicalPhase::Constraint) {result["reason"]="between_segments_required";return result;}
+    shard_lab_->coordinator_->set_shared_wedge_mode(static_cast<std::uint8_t>(mode));
+    result["accepted"]=true;result["mode"]=mode;return result;
+}
+
+Dictionary CyberNativeCellWorld::object_shard_shared_wedge_status() const {
+    Dictionary d;
+    if (!shard_owner()) return d;
+    const auto& c=*shard_lab_->coordinator_;const auto m=c.lifetime_metrics();
+    d["contract"]="cybersand.m5.shared-wedge.v1";d["mode"]=static_cast<int>(c.shared_wedge_mode());
+    d["excitations"]=static_cast<std::int64_t>(m.shared_wedge_excitations);
+    d["retained"]=static_cast<std::int64_t>(m.shared_wedge_retained);
+    d["compositions"]=static_cast<std::int64_t>(m.shared_wedge_compositions);
+    d["energy_refusals"]=static_cast<std::int64_t>(m.shared_wedge_energy_refusals);
+    return d;
+}
+
 Dictionary CyberNativeCellWorld::object_shard_support_reaction_status(bool full) const {
     Dictionary d;
     if (!shard_owner()) return d;
@@ -1111,6 +1137,12 @@ Dictionary CyberNativeCellWorld::object_shard_support_reaction_status(bool full)
         Array dv;dv.push_back(r.support_dvx);dv.push_back(r.support_dvy);dv.push_back(r.support_dw);row["support_dv"]=dv;
         row["support_angular_impulse"]=r.support_angular_impulse;
         row["energy_before"]=r.energy_before;row["energy_after"]=r.energy_after;
+        Array owner_pose;for(const double v:{r.owner_x,r.owner_y,r.owner_rotation,r.owner_vx,r.owner_vy,r.owner_w})owner_pose.push_back(v);
+        Array support_pose;for(const double v:{r.support_pose_x,r.support_pose_y,r.support_rotation,r.support_vx,r.support_vy,r.support_w})support_pose.push_back(v);
+        Array contact;contact.push_back(r.contact_x);contact.push_back(r.contact_y);
+        Array chain;for(const std::int64_t v:{r.chain_x,r.chain_y,std::int64_t{r.chain_dx},std::int64_t{r.chain_dy},std::int64_t{r.chain_members}})chain.push_back(v);
+        row["owner_state"]=owner_pose;row["support_state"]=support_pose;row["contact"]=contact;row["chain"]=chain;
+        row["published"]=r.published;row["reverted"]=r.reverted;
         rows.push_back(row);
     }
     d["recent_outcomes"]=counts;
