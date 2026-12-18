@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "scope": "Read-only current API authentication; previous failures remain distinct from later delivery success.",
+  "records": [
+    {
+      "run_id": 47027779666,
+      "name": "Mainline convergence complete qualification",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47027779666",
+      "updated_at": "2026-12-03T04:40:36Z"
+    },
+    {
+      "run_id": 47229042816,
+      "name": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47229042816",
+      "updated_at": "2026-12-04T03:48:01Z"
+    },
+    {
+      "run_id": 47384441140,
+      "name": "Cumulative mechanical Workbench qualification and Windows evaluator",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47384441140",
+      "updated_at": "2026-12-04T17:52:34Z"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "schema": "workbench-corrected-source-original-readback/v1",
+  "observed_at": "2026-12-04T20:30:25.531747+00:00",
+  "source_commit": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "source_tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+  "run_id": 47413741395,
+  "run_attempt": 1,
+  "job_id": 145323860200,
+  "platform": "linux",
+  "scope": "complete original A+B+C source populations; headless and actual displayed creative lanes retain their own scopes",
+  "artifact": {
+    "id": 15883937697,
+    "bytes": 30068155,
+    "sha256": "404b5d70f5e8334773f67cd3df266161f4882d6cf785491cad167c4e0c634055",
+    "zip_crc_check": "passed",
+    "zip_unique_entries": 1033
+  },
+  "reader_source": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "components": [
+    {
+      "name": "persistence",
+      "passed": true,
+      "receipt_sha256": "e98c24089fbc4a69a31e365626c96691c7921f6646617d21b34cabef87144907",
+      "cases": 9
+    },
+    {
+      "name": "ergonomics",
+      "passed": true,
+      "receipt_sha256": "e52739bfe8281b6be7ac5fbb91d0806e10c068b50f6e69676c564d58f33ea90b",
+      "cases": 21
+    },
+    {
+      "name": "creative-headless",
+      "passed": true,
+      "receipt_sha256": "da0f07379ade461e072f682f504c5b6efed39bb9645038a2bd1bd0709245f8da",
+      "cases": 32
+    },
+    {
+      "name": "creative-displayed",
+      "passed": true,
+      "receipt_sha256": "e90805a06e2b19a3fb1462754293c2b2ceaa584f43e15ac393d812cdb32e8adb",
+      "cases": 11
+    }
+  ],
+  "retirement_original_replayed": true,
+  "retirement_original": {
+    "checks": 117,
+    "failures": [],
+    "headless": true,
+    "normal_cleanup": true,
+    "observations": {
+      "actions": {
+        "duplicate_revision": 33,
+        "effects": [
+          {
+            "actor_slot": 0,
+            "attempted_writes": 5,
+            "changed_cells": 5,
+            "consumed": true,
+            "epoch": 23,
+            "reads": 102,
+            "reason": "",
+            "sequence": 1,
+            "status": "applied"
+          }
+        ],
+        "equipment": [
+          {
+            "accepted": true,
+            "actor_id": 0,
+            "body_id": 6,
+            "changed_cells": 25,
+            "charge": 99.2,
+            "consumed": true,
+            "cooldown": 0.08,
+            "epoch": 23,
+            "equipment_epoch": 1,
+            "generation": 0,
+            "instance_id": "a28c7c44f1d6b91a7443b7c6205d84e6:23:0:equipment",
+            "operation": "use",
+            "power": 1.0,
+            "reason": "applied",
+            "request_id": "a28c7c44f1d6b91a7443b7c6205d84e6:23:0:equipment:1:1",
+            "run_id": "a28c7c44f1d6b91a7443b7c6205d84e6",
+            "sequence": 1,
+            "tick": 1,
+            "usable_index": 0,
+            "version": 1
+          }
+        ],
+        "original_revision": 33,
+        "sample_after": 4,
+        "sample_before": 3
+      },
+      "cancellation_consumption": {
+        "commands": [
+          {
+            "command": "stop",
+            "material": 0,
+            "origin": [
+              0,
+              0
+            ]
+          }
+        ],
+        "native_tick": 1,
+        "physical_tick": 0,
+        "remaining": [],
+        "revision": 34,
+        "sample": 6
+      },
+      "constructed_ordering": true,
+      "fresh_observation": {
+        "bridge_sample": 3,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "fresh_observation",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 3,
+        "pending_effects": 1,
+        "pending_equipment": 1,
+        "physical_tick": 0,
+        "prepared_sample": 2,
+        "result_valid": false,
+        "revision": 3,
+        "session": 1,
+        "waiting_sample": 3,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "pause_retirement": {
+        "bridge_sample": 5,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "pause_retirement",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 5,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 5,
+        "previous_revision": 33,
+        "response_usec": 3746092,
+        "result_valid": false,
+        "revision": 34,
+        "session": 1,
+        "waiting_sample": 5,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "receipt": {
+        "epoch": 23,
+        "prepared_revision": 2,
+        "retired_revision": 3,
+        "sample": 2,
+        "session": 1,
+        "status": "fresh_observation_required",
+        "world_generation": 1
+      },
+      "resumed": {
+        "bridge_sample": 6,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "resumed",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 6,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 5,
+        "result_valid": false,
+        "revision": 34,
+        "session": 1,
+        "waiting_sample": 6,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "retired": {
+        "bridge_sample": 2,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "retired",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 2,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 2,
+        "previous_revision": 2,
+        "response_usec": 3739748,
+        "result_valid": false,
+        "revision": 3,
+        "session": 1,
+        "waiting_sample": 2,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "same_native_sample_refused": true,
+      "single_step": {
+        "bridge_sample": 8,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "single_step",
+        "manual_steps": 1,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 8,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 1,
+        "prepared_sample": 7,
+        "result_valid": false,
+        "revision": 35,
+        "session": 1,
+        "waiting_sample": 8,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "step_retirement": {
+        "bridge_sample": 7,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "step_retirement",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 7,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 7,
+        "previous_revision": 34,
+        "response_usec": 3749639,
+        "result_valid": false,
+        "revision": 35,
+        "session": 1,
+        "waiting_sample": 7,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "threaded_reproduction": false
+    },
+    "schema": "workbench-response-retirement-v1"
+  },
+  "runtime": {
+    "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+      "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "bytes": 5633848,
+      "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "unchanged_source_inputs": 115
+    },
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "bytes": 117275416,
+      "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "unchanged_source_inputs": 4
+    }
+  },
+  "passed": true,
+  "limits": [
+    "Linux source proof does not establish selected Windows archive, actual owner launcher or physical acceptance.",
+    "Original3313 installed failure and new complete-GDE failures remain adverse evidence; later source changes require their own precise qualification disposition."
+  ],
+  "initial_readback_setup_failures": [
+    {
+      "name": "ergonomics",
+      "passed": false,
+      "readback_error": "[Errno 2] No such file or directory: '/dev/shm/backlog-workbench-current-c6/source-readback/.github/workflows/rapier-bvh-build.yml'",
+      "error_type": "FileNotFoundError"
+    }
+  ],
+  "hydrated_exact_retained_runtime_inputs": [
+    ".github/workflows/rapier-bvh-build.yml"
+  ]
+}

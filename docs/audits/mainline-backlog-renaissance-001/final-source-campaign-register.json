@@ -1,0 +1,83 @@
+{
+  "candidate": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+  "qualifier": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+  "tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+  "event": "push",
+  "run_attempt": 1,
+  "branch": "qualification/mainline-backlog-final-source-001",
+  "captured_at": "2026-12-04T20:44:10.736Z",
+  "runs": [
+    {
+      "id": 47421083276,
+      "name": "Palette shader actual backend qualification",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083276",
+      "status": "queued",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    },
+    {
+      "id": 47421083348,
+      "name": "Workbench production 002 source and independent Windows evaluator",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083348",
+      "status": "queued",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    },
+    {
+      "id": 47421083303,
+      "name": "Workbench session reliability qualification",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083303",
+      "status": "queued",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    },
+    {
+      "id": 47421083448,
+      "name": "GDExtension build and current Godot regression",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083448",
+      "status": "queued",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    },
+    {
+      "id": 47421083243,
+      "name": "Art Workbench collaborative qualification",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083243",
+      "status": "queued",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    },
+    {
+      "id": 47421083438,
+      "name": "Workbench session parent-budget apparatus qualification",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083438",
+      "status": "queued",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    },
+    {
+      "id": 47421083298,
+      "name": "Native C++ validation",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083298",
+      "status": "in_progress",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    },
+    {
+      "id": 47421083260,
+      "name": "Documentation and provenance",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47421083260",
+      "status": "in_progress",
+      "conclusion": null,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "event": "push"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "workflow_blob": "0dd620a4204c6c85a7e82898cc35a21d856e1f0d",
+  "candidate_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+  "original_workflow_recovered_exactly": true,
+  "changed_scope": "One explicit push allowlist entry and two additive focused-question execution/retention steps; original workflow bytes recover exactly when these are removed.",
+  "checks": [
+    "Original full materialized provenance condition and --require-materialized command unchanged.",
+    "Original frozen and supplementary retrieval commands unchanged.",
+    "Exact registered ten-question fixture hash and ordered MAPGUIDE01–10 roster required.",
+    "Current operation_seconds envelope used; existing job/runner/concurrency gates unchanged.",
+    "Both JSON and contexts.md plus source/tree/input hashes preserved in separate90-day artifact.",
+    "No score threshold, generated-answer truth, physical evaluation or broad population replacement claim."
+  ],
+  "limitation": "Source review only. Actual overlay execution and artifact readback remain required.",
+  "executed_overlay_source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+  "executed_overlay_tree": "524274b86054f5a906498751bebb9a9980c0528f",
+  "parent": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+  "remote_commit_diff_authenticated": true,
+  "additional_step_timeout": "No new fixed step deadline; original240-minute parent and existing operation_seconds envelope preserved.",
+  "superseded_prepared_workflow_blob": "dd198deadae6258f2e116040b907a3b43a1c9418"
+}

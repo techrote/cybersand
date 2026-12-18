@@ -1,0 +1,373 @@
+{
+  "schema_version": 2,
+  "scope": "Supplemental UI005 qualification apparatus; no full-gate waiver",
+  "candidate": {
+    "pr": 918,
+    "source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+    "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+    "disposition": "Draft/HOLD"
+  },
+  "original_driver_review": {
+    "source_path": "/workspace/scratch/3a93e8a33082/ci-admission/tools/ci/run_backlog_input_fixture.py",
+    "git_blob": "85f2fa7b24e7fc8c57970f912e9a2e8ebb39540d",
+    "sha256": "bd58aa6aa332883f9a2ce4fafd9d319dde1e10b58cc126ba4ac00c12a31a5d82",
+    "bytes": 55903,
+    "controls": {
+      "full_receipts": {
+        "negative_controls": 66,
+        "positive_controls": 6,
+        "rejected_controls": [
+          "linux:swapped_platform",
+          "linux:same_forged_input_before_after",
+          "linux:same_forged_runtime_before_after",
+          "linux:omitted_committed_input",
+          "linux:forged_engine_hash",
+          "linux:engine_changed_after_execution",
+          "linux:wrong_engine_version",
+          "linux:changed_policy",
+          "linux:changed_source",
+          "linux:changed_after_source",
+          "linux:runtime_drift",
+          "linux:omitted_process",
+          "linux:headless_substitution",
+          "linux:different_fixture",
+          "linux:different_engine_entrypoint",
+          "linux:shared_profile",
+          "linux:nonempty_profile",
+          "linux:missing_profile_variable",
+          "linux:short_case_watchdog",
+          "linux:short_import_watchdog",
+          "linux:different_process_policy",
+          "linux:restarted_parent_allowance",
+          "linux:changed_parent_api_hash",
+          "linux:changed_parent_receipt_hash",
+          "linux:wrong_run_attempt",
+          "linux:invented_full_child_admission",
+          "linux:exhausted_child_allowance",
+          "linux:exhausted_terminal_allowance",
+          "linux:long_child_zero_parent_consumption",
+          "linux:restarted_after_child_completion",
+          "linux:same_clock_duration_exceeds_parent_interval",
+          "linux:restarted_final_parent_clock",
+          "linux:altered_raw_descriptor",
+          "win32:swapped_platform",
+          "win32:same_forged_input_before_after",
+          "win32:same_forged_runtime_before_after",
+          "win32:omitted_committed_input",
+          "win32:forged_engine_hash",
+          "win32:engine_changed_after_execution",
+          "win32:wrong_engine_version",
+          "win32:changed_policy",
+          "win32:changed_source",
+          "win32:changed_after_source",
+          "win32:runtime_drift",
+          "win32:omitted_process",
+          "win32:headless_substitution",
+          "win32:different_fixture",
+          "win32:different_engine_entrypoint",
+          "win32:shared_profile",
+          "win32:nonempty_profile",
+          "win32:missing_profile_variable",
+          "win32:short_case_watchdog",
+          "win32:short_import_watchdog",
+          "win32:different_process_policy",
+          "win32:restarted_parent_allowance",
+          "win32:changed_parent_api_hash",
+          "win32:changed_parent_receipt_hash",
+          "win32:wrong_run_attempt",
+          "win32:invented_full_child_admission",
+          "win32:exhausted_child_allowance",
+          "win32:exhausted_terminal_allowance",
+          "win32:long_child_zero_parent_consumption",
+          "win32:restarted_after_child_completion",
+          "win32:same_clock_duration_exceeds_parent_interval",
+          "win32:restarted_final_parent_clock",
+          "win32:altered_raw_descriptor"
+        ]
+      },
+      "negative_controls": 22,
+      "positive_controls": 2,
+      "scope": "LF/CRLF raw logs and exact-source/platform/runtime/engine/parent/profile controls; no engine execution",
+      "status": "passed"
+    },
+    "bulk_source_validation": {
+      "source_files": 2218,
+      "committed_blob_bytes": 31840338,
+      "native_headers": 115,
+      "both_platform_provenance": "passed",
+      "elapsed_seconds": 119.615,
+      "source_identity_scope": "Initial HEAD bulk read did not separately record HEAD. Structural control only; final exact source contracts are independently recorded below."
+    },
+    "engine_execution": "none",
+    "qualification": "supplemental apparatus only; original graphical Linux/Windows population pending",
+    "preserved_original": {
+      "fixture_sha256": "1fbc609b3396c1d81691995de6dd0fd26b88dc8c776bab36900f63c0e0867ed7",
+      "case_watchdog_seconds": 3940,
+      "parent_minutes": 180,
+      "assertions": 95
+    },
+    "same_clock_ledger": "Original API job start and monotonic collector anchor; exact admission rounding brackets; separately sampled nested monotonic run_case and parent intervals; original perf_counter seconds remain finite diagnostics only, with explicit 6ms quantization positive controls. No restarted clock or tolerance widening.",
+    "retained_prior_development": "Earlier validator had same-before/after identity and platform gaps; A independent review identified and rejected it before any engine execution or publication.",
+    "independent_specialist_review": {
+      "reviewer": "Specialist A",
+      "status": "PASS source/control review only",
+      "source_contracts": {
+        "source": "b704efc754f414ed34ac860fbd842a66270421f1",
+        "tree": "b061fedde52641d81e6c69894415a3ee6a7447c9",
+        "candidate": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+        "candidate_tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+        "scope": "Read-only committed input/runtime/provenance reconstruction; no engine execution",
+        "platforms": {
+          "linux": {
+            "tracked_input_count": 2220,
+            "native_source_input_count": 115,
+            "runtime": {
+              "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+                "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+                "bytes": 5633848
+              },
+              "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+                "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+                "bytes": 117275416
+              }
+            },
+            "overlay_paths": [
+              ".github/workflows/mainline-backlog-input-qualification.yml",
+              "tools/ci/run_backlog_input_fixture.py",
+              "tools/ci/workbench_session_budget.py"
+            ],
+            "policy_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+          },
+          "win32": {
+            "tracked_input_count": 2220,
+            "native_source_input_count": 115,
+            "runtime": {
+              "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+                "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+                "bytes": 6901760
+              },
+              "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+                "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+                "bytes": 9987072
+              }
+            },
+            "overlay_paths": [
+              ".github/workflows/mainline-backlog-input-qualification.yml",
+              "tools/ci/run_backlog_input_fixture.py",
+              "tools/ci/workbench_session_budget.py"
+            ],
+            "policy_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+          }
+        }
+      },
+      "cross_clock_controls": {
+        "scope": "Independent receipt controls only; no engine execution",
+        "original_full_receipt_controls": {
+          "positive_controls": 6,
+          "negative_controls": 66
+        },
+        "valid_perf_counter_exceeds_parent_monotonic_by_6ms_controls": 6,
+        "cross_clock_comparison_removed": true
+      }
+    }
+  },
+  "original_hosted_refusal": {
+    "source": "f3afe037a2e9538a6b2c3bf76c6d8bfcf77a51ca",
+    "tree": "b061fedde52641d81e6c69894415a3ee6a7447c9",
+    "run": 47418325181,
+    "attempt": 1,
+    "jobs": {
+      "linux": 145339868976,
+      "windows": 145339869724,
+      "independent_readback": 145340502414
+    },
+    "terminal_job_results": "All three jobs failed; both producers refused during source_runtime_readback, before engine preparation/import/application execution.",
+    "executed_application_cases": 0,
+    "cause": "The first driver compared checkout text directly against Git blob hashes without applying committed .gitattributes. Both original immutable receipts establish exact text-representation mismatches.",
+    "linux": {
+      "artifact": 15885394999,
+      "bytes": 109147,
+      "sha256": "07b971f572c6b3f5663f6874f585b6394349eea0d5fc6994c17d7516fbc18469",
+      "mismatches": 5,
+      "disposition": "Exactly five explicit PowerShell eol=crlf transformations."
+    },
+    "windows": {
+      "artifact": 15883903712,
+      "bytes": 109225,
+      "sha256": "2e8d94c446bf097d1705fffea522db191f4bfada4ba5fe1612cbe9fcd450bc3f",
+      "mismatches": 119,
+      "disposition": "Same five explicit CRLF files plus114 text=auto paths converted by native Windows core.eol. Every observed mismatch equals the exact LF-to-CRLF checkout representation."
+    }
+  },
+  "corrected_driver": {
+    "git_blob": "3bad2929a8d986be0459b8748e05087d22242ccc",
+    "sha256": "0e1944765606b0b42897019ab9b9bd086dca3b1386227d350f02d1be5291cb98",
+    "bytes": 60409,
+    "source_state": "Frozen local corrected qualification overlay, exact three-file projection; publication and fresh terminal evidence remain separate.",
+    "controls": {
+      "full_receipts": {
+        "negative_controls": 70,
+        "positive_controls": 6,
+        "rejected_controls": [
+          "linux:swapped_platform",
+          "linux:same_forged_input_before_after",
+          "linux:wrong_explicit_CRLF_checkout",
+          "linux:changed_checkout_attribute_contract",
+          "linux:same_forged_runtime_before_after",
+          "linux:omitted_committed_input",
+          "linux:forged_engine_hash",
+          "linux:engine_changed_after_execution",
+          "linux:wrong_engine_version",
+          "linux:changed_policy",
+          "linux:changed_source",
+          "linux:changed_after_source",
+          "linux:runtime_drift",
+          "linux:omitted_process",
+          "linux:headless_substitution",
+          "linux:different_fixture",
+          "linux:different_engine_entrypoint",
+          "linux:shared_profile",
+          "linux:nonempty_profile",
+          "linux:missing_profile_variable",
+          "linux:short_case_watchdog",
+          "linux:short_import_watchdog",
+          "linux:different_process_policy",
+          "linux:restarted_parent_allowance",
+          "linux:changed_parent_api_hash",
+          "linux:changed_parent_receipt_hash",
+          "linux:wrong_run_attempt",
+          "linux:invented_full_child_admission",
+          "linux:exhausted_child_allowance",
+          "linux:exhausted_terminal_allowance",
+          "linux:long_child_zero_parent_consumption",
+          "linux:restarted_after_child_completion",
+          "linux:same_clock_duration_exceeds_parent_interval",
+          "linux:restarted_final_parent_clock",
+          "linux:altered_raw_descriptor",
+          "win32:swapped_platform",
+          "win32:same_forged_input_before_after",
+          "win32:wrong_explicit_CRLF_checkout",
+          "win32:changed_checkout_attribute_contract",
+          "win32:same_forged_runtime_before_after",
+          "win32:omitted_committed_input",
+          "win32:forged_engine_hash",
+          "win32:engine_changed_after_execution",
+          "win32:wrong_engine_version",
+          "win32:changed_policy",
+          "win32:changed_source",
+          "win32:changed_after_source",
+          "win32:runtime_drift",
+          "win32:omitted_process",
+          "win32:headless_substitution",
+          "win32:different_fixture",
+          "win32:different_engine_entrypoint",
+          "win32:shared_profile",
+          "win32:nonempty_profile",
+          "win32:missing_profile_variable",
+          "win32:short_case_watchdog",
+          "win32:short_import_watchdog",
+          "win32:different_process_policy",
+          "win32:restarted_parent_allowance",
+          "win32:changed_parent_api_hash",
+          "win32:changed_parent_receipt_hash",
+          "win32:wrong_run_attempt",
+          "win32:invented_full_child_admission",
+          "win32:exhausted_child_allowance",
+          "win32:exhausted_terminal_allowance",
+          "win32:long_child_zero_parent_consumption",
+          "win32:restarted_after_child_completion",
+          "win32:same_clock_duration_exceeds_parent_interval",
+          "win32:restarted_final_parent_clock",
+          "win32:altered_raw_descriptor"
+        ]
+      },
+      "negative_controls": 22,
+      "positive_controls": 2,
+      "scope": "LF/CRLF raw logs and exact-source/platform/runtime/engine/parent/profile controls; no engine execution",
+      "status": "passed"
+    },
+    "actual_git_checkout_control": {
+      "scope": "Actual Git checkout-index byte comparison; no engine execution",
+      "source": "b704efc754f414ed34ac860fbd842a66270421f1",
+      "tree": "b061fedde52641d81e6c69894415a3ee6a7447c9",
+      "input_count": 2221,
+      "all_exact": true,
+      "mismatches": [],
+      "checkout_identity": {
+        "core_autocrlf": "false",
+        "core_eol": "lf",
+        "attributes": {
+          ".gitattributes": "2f79196261f8f328519890fa1ee7c126d3a63253baeb52dac0cce2cbac0c985d",
+          "godot/batch_lab/prompts/.gitattributes": "3a780a40a48e2051cd6b67324a5f63d2c01a4986c5bbb0316ec5e179265afaa8"
+        },
+        "checkout_transforms": [
+          {
+            "path": "tools/ci/actor_results_collector.ps1",
+            "attributes": {
+              "text": "set",
+              "eol": "crlf",
+              "filter": "unspecified"
+            },
+            "committed_sha256": "f57902b03cab67ed29e8e4696ff9630dd90800256fde3d97e5bc5f9ba6cf2c71",
+            "checkout_sha256": "92e882fde97bb8dcdddda47fe7452b64c6c327692e1d889018308cdb37610983"
+          },
+          {
+            "path": "tools/ci/check_windows_package_modules.ps1",
+            "attributes": {
+              "text": "set",
+              "eol": "crlf",
+              "filter": "unspecified"
+            },
+            "committed_sha256": "a8085ba53a456b14fa08e6b10bbf1a3c03c6242f43525894ed9bffec264b39f7",
+            "checkout_sha256": "a7d88a2309c66a699114a51f99f9a6b2127eb727615ae3c0b121ca83d5f260ee"
+          },
+          {
+            "path": "tools/ci/stage_windows_vc_runtime.ps1",
+            "attributes": {
+              "text": "set",
+              "eol": "crlf",
+              "filter": "unspecified"
+            },
+            "committed_sha256": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef",
+            "checkout_sha256": "8b953e58bdd909a47c0f5ce9966c5843bfc0af2dc7b90436676d51c7062910d7"
+          },
+          {
+            "path": "tools/ci/test_gen006_packaged_smoke.ps1",
+            "attributes": {
+              "text": "set",
+              "eol": "crlf",
+              "filter": "unspecified"
+            },
+            "committed_sha256": "3e2888dd6c0c6851e8425313eefc5a62beab3a036a5eff35f9a3dbd71d314f40",
+            "checkout_sha256": "249cfb8e47e19b3ec61a982e5aa181a822030c9b414f849b9c398f5716f4c438"
+          },
+          {
+            "path": "tools/ci/test_gen006_ramcache_packaged_smoke.ps1",
+            "attributes": {
+              "text": "set",
+              "eol": "crlf",
+              "filter": "unspecified"
+            },
+            "committed_sha256": "100e3ca75c3e57607c87a82d09322b4d9d79f20c3130dcb42d1a130da25e8b3c",
+            "checkout_sha256": "67ead5824c52117ebcf01d4e92198e21ef3a40bb01d53356ee726fb630645a82"
+          }
+        ]
+      },
+      "wall_seconds": 0.592,
+      "bytes": 31913430,
+      "prior_setup_refusal": "First checkout-index call omitted --ignore-skip-worktree-bits in this sparse local workspace and exited1 before comparison; no engine and no pass claim."
+    },
+    "change": "Pin core.autocrlf=false/core.eol=lf and derive exact expected checkout bytes from committed blob identities and committed cached attributes. Include attribute files in source custody. Preserve exact actual before/after hashes and only the original four import descriptor exceptions.",
+    "unchanged_obligations": [
+      "Exact source/platform/native/Rapier/engine identity",
+      "Actual API-Date/job-start/run-attempt parent collection",
+      "Same-clock child admission/completion ledger; original perf seconds diagnostic only",
+      "Original95 assertions and3940-second case allowance",
+      "180-minute hosted parent and complete cleanup/terminal reserves",
+      "Independent immutable-artifact/readback job; no retry pass substitution"
+    ],
+    "local_source": "5852ffcc791333c5d5e88d86b1f7ead9a1dad72c",
+    "tree": "4591237b240d304dbc0d63b682688c582021fa01"
+  },
+  "required_remaining": "Actual corrected-source Linux/Windows graphical population and independent readback; original full admission obligations and owner software approval remain separate."
+}

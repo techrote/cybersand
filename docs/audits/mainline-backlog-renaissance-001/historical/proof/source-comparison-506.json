@@ -1,0 +1,152 @@
+{
+  "pr": 506,
+  "title": "[DRAFT] MAP-AUTO-01 #498: unattended Godot atlas capture (PNG + manifest)",
+  "head": "7b960b5eac5b7a4ed159ade97b1093a1b623ac19",
+  "ancestor": false,
+  "merge_base": "4c2c97323d862afdd3ec6730017127cc8e4ec05c",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "674bfb0b5fd12f3d73e815b3bfa2e0eb4ef2f9ce",
+  "changed_paths": [
+    {
+      "path": ".github/workflows/world-art-capture.yml",
+      "donor": "100644 blob cb9b1eac731a920d2f0fdbe3c6f4e26a750ead0b",
+      "main": "100644 blob f88d326273535182d44d7607b432e381d6a3d06a",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": ".github/workflows/world-art-preview.yml",
+      "donor": "100644 blob 30bf645563b8436540e2e0ba4f24ef67885f1652",
+      "main": "100644 blob 6cf2eb5d42fdab5b3656e4ab97ed9ca9bd617314",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "README.md",
+      "donor": "100644 blob 766a6ad6e277f066a027d0ef92eefe055f406a6b",
+      "main": "100644 blob 5e632b5b90515dd7f9eb86896c22b05112fc9be7",
+      "merge_base": "100644 blob 5c2899fe6e961b2a2a639205ecf5cbee858aae3a",
+      "state": "different"
+    },
+    {
+      "path": "docs/README.md",
+      "donor": "100644 blob 5a05ac5842f1019bb41623f832c62d4d77c995f1",
+      "main": "100644 blob e385c93652c7025dc52aaab2f2f926ab38eaab08",
+      "merge_base": "100644 blob ac52f9a23d5b2c6cfcf43d853f2d12431d1090db",
+      "state": "different"
+    },
+    {
+      "path": "docs/tools/world-art-capture.md",
+      "donor": "100644 blob b5649fe7039d697e2ec6926d628c46ac4c9a60ef",
+      "main": "100644 blob dd6f9ffe3dfd4bce1a6dbebfcf53a78abeb06029",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "docs/tools/world-art-preview.md",
+      "donor": "100644 blob 41c997894c744baad11552e8e45f19d4367c69c4",
+      "main": "100644 blob 8d175b74a19111da26da9d8387b47f586cf5b76d",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "examples/world-art-capture/capture_atlas.py",
+      "donor": "100644 blob 5273c920db6824e25aff1f0b85530b0a2b09d2a0",
+      "main": "100644 blob 5273c920db6824e25aff1f0b85530b0a2b09d2a0",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/world-art-capture/github-actions-example.yml",
+      "donor": "100644 blob bb8e564f9a87a1ff10c63db9bc22af1e485f0485",
+      "main": "100644 blob bb8e564f9a87a1ff10c63db9bc22af1e485f0485",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_world_design_pack_adapter.gd",
+      "donor": "100644 blob 89d4e737af54ec9845b5a149157ceb5b768d410a",
+      "main": "100644 blob 89d4e737af54ec9845b5a149157ceb5b768d410a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/world_art_preview_smoke.gd",
+      "donor": "100644 blob b068871a43ce10215cac3ead0ad14f8dd2d1bce0",
+      "main": "100644 blob b3abeb64fa1db725d7d2507718b72df685c90eac",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tools/world_art_capture.gd",
+      "donor": "100644 blob 5456fa851c1045873e99ce4e1afacdc2581f1856",
+      "main": "100644 blob 6de189cc2e2c7e2d13d62e3191a9140e5075212e",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tools/world_art_full_export.gd",
+      "donor": "100644 blob 12ee9be7e933447d2876b835a7944682464ca519",
+      "main": "100644 blob 5253c6b1d87a04330d02ba6fad0ae748047adbbb",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tools/world_art_grid.gd",
+      "donor": "100644 blob 02feee30127528a596b6394b9d0a44f51724b79b",
+      "main": "100644 blob 02feee30127528a596b6394b9d0a44f51724b79b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tools/world_art_preview.gd",
+      "donor": "100644 blob 4ee8699d6582a8ec5117c46602508e9e9ea9d1e1",
+      "main": "100644 blob 60624a57f323aaf9bd57c5f8f741c4d9b335866b",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tools/world_art_preview.tscn",
+      "donor": "100644 blob 1b8459f4198250d8d65beec9dfc600bb2f77361f",
+      "main": "100644 blob 1b8459f4198250d8d65beec9dfc600bb2f77361f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tools/world_art_render_rig.gd",
+      "donor": "100644 blob 08fca2325fa58dd1cfab6e189d036f00b1bdaf50",
+      "main": "100644 blob 243865e438d879fbdf528d07a50a1ff802dc98e6",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tools/world_design_pack_adapter.gd",
+      "donor": "100644 blob b089a4e2104a61e1f6745491a6bd6fb06fd63559",
+      "main": "100644 blob b089a4e2104a61e1f6745491a6bd6fb06fd63559",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/test_world_art_capture.py",
+      "donor": "100644 blob cf9d23a755a34221bf00887e5a6fcb68312df6ae",
+      "main": "100644 blob 52ff85dd7c2b4521a942fd31ca5d52309e6aef41",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "tools/world_art_capture_support.py",
+      "donor": "100644 blob b213c8376c4d366c48ea7d1dcc5e4509f963a056",
+      "main": "100644 blob 15faa5ad7a28e589aea88bec9b1805017328c058",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "tools/world_art_preview_launcher.py",
+      "donor": "100644 blob e12c05243d48c18641218a030fa53bcab0869452",
+      "main": "100644 blob 2769f9dfda930dd37f8a24fa6ba0640cf9ab13af",
+      "merge_base": null,
+      "state": "different"
+    }
+  ]
+}

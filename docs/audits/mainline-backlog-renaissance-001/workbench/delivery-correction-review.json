@@ -1,0 +1,316 @@
+{
+  "schema": "workbench-delivery-correction-review/v1",
+  "disposition": "DRAFT/HOLD; resulting hosted source and installed package qualification outstanding",
+  "published_original": {
+    "pr": 913,
+    "head": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+    "tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04"
+  },
+  "local_correction": {
+    "head": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+    "tree": "7b68bf994a0dac2a8141cc29296c6a8dc002fde1",
+    "parents": [
+      "7ec806b9e0f7c48097b2286dad2283254f83764d"
+    ],
+    "preserved_ref": "review/backlog-workbench-delivery-correction-001",
+    "published": false
+  },
+  "changed_inputs": [
+    {
+      "path": "docs/operations/workbench-production-002-evaluation.md",
+      "blob": "15a5221c00106dc58488b3bbf4735e6b14b6b6f7",
+      "kind": "owner guide"
+    },
+    {
+      "path": "godot/tests/run_art_owner_evaluator.gd",
+      "blob": "6fc69c5e54e3308a82897eedbbdd6cefcf3773d2",
+      "kind": "portable owner entry implementation"
+    },
+    {
+      "path": "godot/tests/test_art_owner_evaluator_early_close.gd",
+      "blob": "0888ff5b5e509efbb839bc5f1c90dff142cd6b6b",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_art_owner_evaluator_sessions.gd",
+      "blob": "2e0b73260989ad326e3ce566dc0e264e75f981bf",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_art_owner_evaluator_transition_close.gd",
+      "blob": "b1c255b0ba201dce720fa3254df5da1665252072",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_liquid_desktop_default_host.gd",
+      "blob": "e9bca3aeeda07d73ec3a2ad68fd6c9e8f3a20dd4",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_material_lab_ui.gd",
+      "blob": "277643bf7c7708852354e66ca7d441e8473ca4ae",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_paint_editor_workbench.gd",
+      "blob": "4acc31c90548ad0141a1a8c1d8c9a11a45f5b917",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_workbench_actor_composition.gd",
+      "blob": "9ff2076b8be24a9081338f2b75d851d931f5ccbb",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_workbench_combined_authoring.gd",
+      "blob": "109b3260fe3c456803a976a2fb8932a21a2112cb",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_workbench_pilot_ui.gd",
+      "blob": "d87fbafd8bf783b4ea7f60a056817a185a1b5e6b",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_workbench_water_composition_native.gd",
+      "blob": "375e274c79cf93b9bbdb569ce639cae2ad028e1d",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_workbench_wave.gd",
+      "blob": "97dbd948bc29883a144557969b2b611cd4c511d9",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "godot/tests/test_workbench_wave_render.gd",
+      "blob": "0d0c0fa1a08dcc39ec50974aee4815fc674efaad",
+      "kind": "qualification fixture"
+    },
+    {
+      "path": "tools/wb_production/owner_entry.py",
+      "blob": "c2c54e1b612ebc11d4b4d533edf36c998c14bfa1",
+      "kind": "installed qualification driver/control"
+    },
+    {
+      "path": "tools/wb_production/test_owner_entry.py",
+      "blob": "513975c4ba80a063a98dd259401eeeead8ab3114",
+      "kind": "installed qualification driver/control"
+    }
+  ],
+  "protected_input_comparison": {
+    "production_scripts": "",
+    "native": "",
+    "selected_dependencies": "",
+    "defaults_and_project": ""
+  },
+  "original_defect": {
+    "source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+    "wrapper_blob": "704b5f48ce6a8f5a63a682b240d918d0e04d6a62",
+    "observation": "Inherited portable observer installed Main as an unowned root child, without SceneTree.current_scene; confirmed launcher return could not replace it. Direct Main startup bypassed ordinary initial worker-preference admission.",
+    "negative_receipt": "/workspace/scratch/3a93e8a33082/evidence/workbench-evaluator-original-scene-owner-contract.log",
+    "negative_receipt_sha256": "b78bd0514f43244c5366099f7f74df478705c32bc8996483675feadd3e45877a",
+    "negative_scope": "Actual pinned engine and exact original observer/navigation scripts with a minimal nonnative host; not application qualification."
+  },
+  "implementation": [
+    "Start through the ordinary FeatureLauncher and retain its initial preference and feature-identity admission.",
+    "Follow actual current-scene identity through confirmed Workspace/F2 return and reopened Workbench; preserve local-only telemetry and no automatic model requests.",
+    "On close observe weak-reference retirement of current and deferred newly admitted owners before claiming teardown; cover close before startup and close during queued navigation.",
+    "Retain Q5 nested Paint ownership, exposed real tabs before UI input assertions, explicit Follow admission and actual Workbench canvas-reflow policy in seven original UI fixtures.",
+    "Root fixture corrections observe actual Main/worker retirement and stable selected-state framebuffer mapping; no simulation implementation changes."
+  ],
+  "peer_review": {
+    "historical_specialist": "Reviewed exact owner wrapper and three lifecycle fixtures; required fresh caller profiles; confirmed Q5 nested toolbar and explicit Follow expectations. Root Water fixture separately reviewed.",
+    "ci_specialist": "Owns positive completion receipt refusal, isolated caller profiles and complete source discovery; no watchdog reduction.",
+    "workbench_specialist": "Reviewed same-parent-clock intervals and original full-budget reducer obligations; independently replayed root liquid cleanup."
+  },
+  "actual_local_receipts": [
+    {
+      "receipt": "/workspace/scratch/3a93e8a33082/evidence/workbench-correction-local-001/focused-receipt.json",
+      "sha256": "2000f4efcd2e9d5abcc67543be4611d7d8227132f98a975d2193bd5d59602ec1",
+      "source": "13c811180d77ed9acd4fbed011094c93beefaa39",
+      "tree": "3cb3cde58e0c83ad05b8e350c9863ca1cb53f514",
+      "scope": "selected actual headless corrective processes; not graphical, Windows, original whole-population or physical qualification",
+      "complete": false,
+      "inputs_unchanged": true,
+      "processes": [
+        {
+          "name": "test_art_owner_evaluator_early_close",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 1.123,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "908e5e4696678846788391d17d7622376eb637a7ba22a511fe87786344eb73c4"
+        },
+        {
+          "name": "test_art_owner_evaluator_sessions",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 14.064,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "eb8824ac7fba37dda724ce6587cd3b8eafbfdeac78b57c57e8bbfda580401654"
+        },
+        {
+          "name": "test_art_owner_evaluator_transition_close",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 10.599,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "4079fe4f758ebd000160c28f6b5176c3126930e188cf8b6eb3bef5be9c40de55"
+        },
+        {
+          "name": "test_workbench_pilot_ui",
+          "status": "failed",
+          "returncode": 1,
+          "natural_completion": true,
+          "seconds": 33.007,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "8322c6a4737c835b7c0b3d9b37b4fc809c28b389686ff33284f1eb17df34c912"
+        }
+      ]
+    },
+    {
+      "receipt": "/workspace/scratch/3a93e8a33082/evidence/workbench-correction-local-002/focused-receipt.json",
+      "sha256": "1cb248b768198125e0e1135d7ec0b5247729e5f0bef44a9f54ec5abc643be60f",
+      "source": "0fed65eddc6fed64c06234290d888603ba78abb1",
+      "tree": "f6823032ac3ad320143f2d1066bb361049df7766",
+      "scope": "selected actual headless corrective processes; no graphical/Windows/whole-population/physical claim",
+      "complete": false,
+      "inputs_unchanged": true,
+      "processes": [
+        {
+          "name": "test_workbench_pilot_ui",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 36.545,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "7ea8197de1d3a2c9a0ebda480f3e654575908367f673dd5dba181169ede123ff"
+        },
+        {
+          "name": "test_paint_editor_workbench",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 14.315,
+          "timeout_seconds": 1200.0,
+          "log_sha256": "14c36121c968584514c2ae363e714fd5aead4d99f14aeac4f32740bbfa074bd8"
+        },
+        {
+          "name": "test_workbench_combined_authoring",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 23.452,
+          "timeout_seconds": 1200.0,
+          "log_sha256": "f547213c0d1443b94c5e4418fdfad37b97aae68f4f065d2220ca2a5abcfdbb30"
+        },
+        {
+          "name": "test_workbench_actor_composition",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 44.961,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "733f778e11b304a7b6e4e6622a138f7a1b765721ea643cb0353ad304f0b0fe22"
+        },
+        {
+          "name": "test_workbench_wave",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 40.475,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "40f53473af63246b068f5a187f75b8b53853105e3b1aaa5730ed25fd74c4bba8"
+        },
+        {
+          "name": "test_material_lab_ui",
+          "status": "failed",
+          "returncode": 1,
+          "natural_completion": true,
+          "seconds": 7.103,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "3d0ac04df00523344d09accbf5c87d3a622c2e52df3db0eaae6e895ec22e2232"
+        }
+      ]
+    },
+    {
+      "receipt": "/workspace/scratch/3a93e8a33082/evidence/workbench-correction-local-003/focused-receipt.json",
+      "sha256": "453070c46e5227e1500135a5e667a9a738e791b03c9b9a5707f2434d7960945e",
+      "source": "7ec806b9e0f7c48097b2286dad2283254f83764d",
+      "tree": "7c36c3b7dfcf905c887deb0812a5c0f8d43f638c",
+      "scope": "selected actual headless corrective processes; no graphical/Windows/whole-population/physical claim",
+      "complete": true,
+      "inputs_unchanged": true,
+      "processes": [
+        {
+          "name": "import",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 10.159,
+          "timeout_seconds": 1200.0,
+          "log_sha256": "aea1d5006be91d96dfa5cf5b17a48d71f29e40bbd0e46f187e1ae921be46576b"
+        },
+        {
+          "name": "test_liquid_desktop_default_host",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 20.177,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "6d01d375d8f9621393e97544708ee88b40b0602f37869e784d4434b07aa9556a"
+        },
+        {
+          "name": "test_material_lab_ui",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 235.615,
+          "timeout_seconds": 3940.0,
+          "log_sha256": "6de6daf450733d16dc5ddf238b8651c5ed6b59e373ab3b8cefa7eede78a598a7"
+        }
+      ]
+    }
+  ],
+  "required_fresh_qualification": [
+    "Full original resulting-source Linux/Windows GDExtension populations including all original cases and the three added lifecycle cases.",
+    "Complete original Workbench production and S01-S10 session populations with unchanged predicates/watchdogs and canonical180-minute parent budget.",
+    "Fresh source-matched Windows archive, immutable manifest extraction/readback and actual installed owner wrapper route including preferences, Workspace/F2 reopen, replacement and natural close.",
+    "Complete retained application/runtime/profile input equivalence before cross-package evidence transfer; source SHA alone is insufficient.",
+    "Independent physical owner acceptance on the stated Windows11 hardware after technical completion."
+  ],
+  "retained_adverse_evidence": [
+    "Original3313 owner-wrapper negative receipt; original Q5 and original3313 packages retain their exact identities and known limitation.",
+    "Full GDExtension run 47399721875 retained original Q5 UI assertion failures and Windows liquid-host 0xC0000005 despite 86 passing assertions; no Windows-cause claim from local cleanup success.",
+    "Session run 47396106532 Windows 45/45 natural application completions followed by independent parent-budget receipt refusal; package jobs skipped, gate failed.",
+    "Local source 13c pilot 185-assertion failure on distant Free-camera reveal;0fed explicitly selects real Follow before preserving the original automatic-reveal checks.",
+    "Local source 0fed MaterialLab failure from missing original sparse-stage vector oracle; retained, exact original oracle hydrated before the7ec replay."
+  ],
+  "installed_owner_driver": {
+    "source": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+    "actual_windows_execution": "pending",
+    "adverse_control_methods_passed": 8,
+    "scope": "Git-free immutable extracted package, existing actual CMD receipt prerequisite, original 3 full watchdogs, isolated profiles, positive footer and final raw-log replay, immutable before/after verification",
+    "peer_review": "A requested and reviewed final raw-log readback; applied without replacing original populations",
+    "production_control_methods_passed": 38,
+    "production_package_control_methods_passed": 10,
+    "original_control_receipt": "installed-owner-apparatus-controls.json",
+    "actual_log_parser_interface_readback": "installed-owner-original-log-interface-review.json"
+  },
+  "limits": [
+    "Local selected probes are headless; they do not establish graphical, Windows, whole-population, package or physical acceptance.",
+    "Original donor/source qualification remains bound to its original execution inputs.",
+    "No merge, Ready promotion, PR closure, branch deletion, paid model call or default change occurred."
+  ],
+  "original_windows_session_readback": "resulting-source-session-windows.json",
+  "published_corrective_source": {
+    "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+    "independent_readback": "published-correction-custody.json",
+    "same_b_owned_blobs": 16,
+    "total_corrective_paths": 29
+  }
+}

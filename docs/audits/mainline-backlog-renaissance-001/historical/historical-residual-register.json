@@ -1,0 +1,1588 @@
+{
+  "schema_version": 1,
+  "mission": "MAINLINE-BACKLOG-RENAISSANCE-001",
+  "observed_date": "2026-12-04",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "scope": "Specialist C selected historical families. Complete census is principal-owned. Deep semantic review differs from full tree comparison and metadata-only selection. No PR/branch state changed.",
+  "counts": {
+    "records": 42,
+    "semantic_and_obligation_review": 25,
+    "full_tree_source_comparison_only": 15,
+    "targeted_tree_presence_only": 2,
+    "verified_conditional_retirements": 18,
+    "already_accepted_scope_retirements": 16,
+    "future_documentation_acceptance_retirements": 2,
+    "closed_during_review": 0
+  },
+  "external_review_owners": [
+    {
+      "pr": 701,
+      "specialist": "A",
+      "disposition": "A owns correction/retention row; C does not duplicate its deep-review or retirement count."
+    }
+  ],
+  "records": [
+    {
+      "pr": 802,
+      "title": "docs: reframe CyberSand as an extensible pixel world engine and ISDGE",
+      "url": "https://github.com/techrote/cybersand/pull/802",
+      "head": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "branch": "docs/world-engine-readme-20261129",
+      "draft": false,
+      "head_tree": "aa6192e29564495e881004be00e3058a883a64bd",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ADMISSION READY",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "README-only product-identity revision preserves launch, navigation, license/attribution and accepted-versus-experimental distinctions; exact-head recorded required workflows succeeded.",
+      "proof_types": [
+        "complete_tree_diff_README_only",
+        "all_28_relative_links_exist",
+        "source_semantic_editorial_review",
+        "90_exact_head_check_records_87_success_3_skipped"
+      ],
+      "source_comparison": null,
+      "unique_residual_disposition": "No corrective implementation needed. Owner editorial/software admission remains; preserve frozen head.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Three checks were skipped (two ready-validation-scope contexts and physical stress); not counted as passes. PR body predates later successful exact-head runs.",
+      "retirement_recommended": false
+    },
+    {
+      "pr": 186,
+      "title": "Add RAG guides for producing polished multilayer maps",
+      "url": "https://github.com/techrote/cybersand/pull/186",
+      "head": "5f287b9af7bbe7af13778fd41515208d55b1b717",
+      "base": "fc015a77d3b851fef4ea7734923bcdb3762a19a5",
+      "branch": "docs/polished-map-production-guide",
+      "draft": false,
+      "head_tree": "001515e2a0d89bae02c49ab2d09b2518ecf0b218",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "topic_and_residual_mapping",
+        "current_Deepworks_contract_review",
+        "actual_source_documentation_repository_M11_retrieval_execution"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-186.json",
+        "sha256": "453f699d55328f2166e283f3d7c420045e3a658ba7757f07a313f92a45bf899b"
+      },
+      "unique_residual_disposition": "Current navigation retained with additive routes; old broad AGENTS/status/corpus rewrites deliberately not reapplied. Original captures and failed mechanisms remain historical.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original Deepworks helper false-pass, Stone outlet repair and platform-limited captures; guidance is not map/runtime qualification.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 914,
+        "head": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+        "branch": "admission/backlog-historical-recovery-001",
+        "url": "https://github.com/techrote/cybersand/pull/914",
+        "state": "Draft/HOLD",
+        "prior_qualified_local_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+        "qualification_status": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "classification": "ADMISSION READY",
+        "qualification_proof": "proof/map-corrected-terminal-qualification.json"
+      },
+      "manual_review": {
+        "path": "proof/map-manual-answer-review.json",
+        "git_blob": "bce513cabe7327ad64fd646044a856decd8cc2b0",
+        "correction_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "correction_tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+        "qualification": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "context_limit": "MAPGUIDE10 retrieves the canonical acceptance chapter at rank 3, but that returned chunk ends at the Windows runner introduction before the corrected complete platform paragraph. The source guide contains the reviewed qualifier; a complete answer must follow the linked source or retrieve its next section. Canonical top-five coverage is not complete standalone answer coverage."
+      }
+    },
+    {
+      "pr": 187,
+      "title": "docs: add a complete polished-map authoring guide for agents",
+      "url": "https://github.com/techrote/cybersand/pull/187",
+      "head": "fa05be4e8c0e492a500862c7ab91863ada3c90e4",
+      "base": "4f3685b71366218e82e7c2188e4ecdf27553f4cf",
+      "branch": "docs/map-authoring-guide-20261020",
+      "draft": false,
+      "head_tree": "5bd01a8645ea229fbc02fb765ab2d39fc04bcaad",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "topic_and_residual_mapping",
+        "current_Deepworks_contract_review",
+        "actual_source_documentation_repository_M11_retrieval_execution"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-187.json",
+        "sha256": "d8f9941bb5cc9e4008686e74df7152dc377fd0bfd91056a816377e1aaf0722bf"
+      },
+      "unique_residual_disposition": "Current navigation retained with additive routes; old broad AGENTS/status/corpus rewrites deliberately not reapplied. Original captures and failed mechanisms remain historical.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original Deepworks helper false-pass, Stone outlet repair and platform-limited captures; guidance is not map/runtime qualification.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 914,
+        "head": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+        "branch": "admission/backlog-historical-recovery-001",
+        "url": "https://github.com/techrote/cybersand/pull/914",
+        "state": "Draft/HOLD",
+        "prior_qualified_local_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+        "qualification_status": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "classification": "ADMISSION READY",
+        "qualification_proof": "proof/map-corrected-terminal-qualification.json"
+      },
+      "manual_review": {
+        "path": "proof/map-manual-answer-review.json",
+        "git_blob": "bce513cabe7327ad64fd646044a856decd8cc2b0",
+        "correction_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "correction_tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+        "qualification": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "context_limit": "MAPGUIDE10 retrieves the canonical acceptance chapter at rank 3, but that returned chunk ends at the Windows runner introduction before the corrected complete platform paragraph. The source guide contains the reviewed qualifier; a complete answer must follow the linked source or retrieve its next section. Canonical top-five coverage is not complete standalone answer coverage."
+      }
+    },
+    {
+      "pr": 327,
+      "title": "[DRAFT] Keep the desktop launch window entirely on one screen",
+      "url": "https://github.com/techrote/cybersand/pull/327",
+      "head": "c2ada0a8ce80871e2ce5c28bd9f039e1d1fd235a",
+      "base": "400ec4c6c365324ec7ddeee4aad38c600ce802b6",
+      "branch": "claude/window-placement",
+      "draft": true,
+      "head_tree": "027263516e438a14cfbfba6d4bdca52d16de1dd3",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INTEGRATION DONOR",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Startup placement utility and original pure fixture are absent from main/#880. Five-file current-main projection exists, with first-launch ownership reconciled and an explicit Web no-op correction identified by independent B review. Published as independent Draft #919 with exact complete-tree equality to the frozen local projection.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "byte_exact_original_fixture_with_disclosed_Web_guard_utility_delta",
+        "first_launch_hook_and_B_independent_ownership_review",
+        "actual_14_geometry_expectations_on_corrected_9590_source",
+        "prior_e69_actual_43_assertion_launcher_and_direct_return"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-327.json",
+        "sha256": "4cf52916a60a1368fca71be342bed1d35f16c3491c9ca71f3696ec3ee59d1a59"
+      },
+      "unique_residual_disposition": "Corrected projection 9590bb62d77a33fedc684f85298ed212c350d0cd has no new portable evaluator. Original14-expectation pure fixture passes. Prior e69 launcher/direct-return passes retain their source; corrected full application and Windows graphical, extraction and physical monitor/mixed-DPI/shrink acceptance remain. Preserve #880 independent admission.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Original multi-monitor Windows observations remain donor-specific; shrink and mixed-DPI unproven. Initial new stage omitted examples JSON and failed; original log retained with source-complete passing rerun.",
+      "retirement_recommended": false,
+      "latest_projection": {
+        "source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+        "tree": "71d8292d957c621428105fec091d9b39903602af",
+        "parent": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
+        "independent_review": "B confirmed launcher ownership compatibility and identified explicit Web boundary; guard adds no new first-launch or deferred-routing behavior."
+      },
+      "published_projection": {
+        "pr": 919,
+        "url": "https://github.com/techrote/cybersand/pull/919",
+        "source": "4c328d68c70376a3922236802ee685eb747ead95",
+        "tree": "71d8292d957c621428105fec091d9b39903602af",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+      }
+    },
+    {
+      "pr": 328,
+      "title": "[DRAFT][test-only][reference] PLAY_UI005: local mouse-input test flake, fix and evidence",
+      "url": "https://github.com/techrote/cybersand/pull/328",
+      "head": "6e30e42e496d80c5f71c595888c1e1237e7c07f6",
+      "base": "1afe20c0b2abbffaf3e41ac1e1588b862274c52c",
+      "branch": "claude/ui005-real-cursor-click",
+      "draft": true,
+      "head_tree": "37ac114d42ac2d2a8df7cd8a6b2039933e42795e",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INTEGRATION DONOR",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Exact original four-line input test repair projected alone onto main; press/release/assertion now share a frame and original assertions remain. Published as independent Draft #918 with exact complete-tree equality to the frozen local projection.",
+      "proof_types": [
+        "complete_single_file_patch",
+        "actual_headless_90_assertions_5_sessions_1_refusal",
+        "exact_native_Rapier_readback"
+      ],
+      "source_comparison": null,
+      "unique_residual_disposition": "Projection71fe29f94096f73640de4b1e71effb9a0be6535f requires actual resulting-source graphical95-assertion population. Test-only change requires software approval, no physical-owner tour.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Two displayed Linux attempts terminated with external SIGKILL before result (6.523s,9.140s); cause unproven. Preserve original Windows cold-ANGLE failure and recorded unexecuted repetition.",
+      "retirement_recommended": false,
+      "published_projection": {
+        "pr": 918,
+        "url": "https://github.com/techrote/cybersand/pull/918",
+        "source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+        "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+      },
+      "subsequent_qualification": "Source f3afe037/run47418325181 refused before any engine on both hosted platforms because the initial driver omitted exact committed checkout line-ending transforms. Original immutable receipts and corrected strict attribute reconstruction are retained; fresh graphical execution remains required.",
+      "selected_follow_on_proposal": {
+        "pr": 913,
+        "status": "Proposed next successor source; consume only by an authenticated normal merge of frozen #918",
+        "reason": "The unique original fixture correction can receive the complete upcoming Workbench population. Supplemental95 evidence does not waive full GDExtension.",
+        "retirement_dependency": "Actual successor inclusion, qualification, owner acceptance and original donor/evidence custody; no present closure recommended."
+      }
+    },
+    {
+      "pr": 454,
+      "title": "World design: consolidate 15 collections into one high-detail atlas refinement [design-only]",
+      "url": "https://github.com/techrote/cybersand/pull/454",
+      "head": "c4aab63eed538a25687c66d368b0801d2d2e04d0",
+      "base": "ba9cbc89029be88b812af59b19e5c59829bbcd90",
+      "branch": "design/world-atlas-015-refinement-20261105",
+      "draft": true,
+      "head_tree": "4fb06ff8f61f9ecc4bc7d650490a9c39881a1008",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "All77 original changed leaves retain identical mode/type/blob in main. Full world-design atlas subtree7f599357050472d0af7a31494c7b530bbc798073 is consumed by accepted#685.",
+      "proof_types": [
+        "complete_77_of_77_exact_write_set",
+        "exact_atlas_subtree",
+        "accepted_successor_and_current_scope"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-454.json",
+        "sha256": "9469852f8ef6db385dec0c3f03004749b763a22b60997978a34ae11057fe04f1"
+      },
+      "unique_residual_disposition": "No residual in reviewed atlas source. Authored source/art guidance does not acquire native gameplay qualification.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 624,
+      "title": "[DRAFT / HOLD] GENTEK-CLASSIC-001 \u2014 72 compact architectural samplers",
+      "url": "https://github.com/techrote/cybersand/pull/624",
+      "head": "e27ff75758ef51c7b7c8b4d8a7093343cc2ecede",
+      "base": "de109d0131641d6adc8d25bb9ced7ca3d4991105",
+      "branch": "experiment/gentek-classic-001-20261115",
+      "draft": true,
+      "head_tree": "e0c7087a05ab9da95322cf3cb93c3428a1c0d0e3",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 148, 'different': 8}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-624.json",
+        "sha256": "1c1d98d19d46ac67d0351e479eab687512730947435f4e92ac4176e18aa75021"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 664,
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-CATHEDRAL-001 \u2014 hierarchical Cathedral Megaframe",
+      "url": "https://github.com/techrote/cybersand/pull/664",
+      "head": "f99583cde1db2abd8384cc89eb7bda3151bbe726",
+      "base": "615828b28337f85e4663e03ba479616db4ddf764",
+      "branch": "experiment/gentek-showcase-cathedral-001",
+      "draft": true,
+      "head_tree": "ed103ba1bea1db74144c46cc5206bdf41bb305fa",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 172, 'different': 14}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-664.json",
+        "sha256": "2545773dc3eccca1f198cdb453f3a749ee883aee35099c654ef738089964cc18"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 666,
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-METABOLIST-001 \u2014 Metabolist Spine",
+      "url": "https://github.com/techrote/cybersand/pull/666",
+      "head": "ef42af3d2f4210b1b53cfdc0e7d7bf77ff863304",
+      "base": "615828b28337f85e4663e03ba479616db4ddf764",
+      "branch": "experiment/gentek-showcase-metabolist-001",
+      "draft": true,
+      "head_tree": "e2cf5be1d55fb804cd515ba8046314fdc812782f",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 226}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-666.json",
+        "sha256": "2fac7061180edd38925ebf0f3187fcba28188e124e63ed2c1f908613a8f44d12"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 667,
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTERLACED-001 \u2014 Interlaced Viaduct",
+      "url": "https://github.com/techrote/cybersand/pull/667",
+      "head": "965729b5b2773587d0c40e836b8f2848b1026e8b",
+      "base": "615828b28337f85e4663e03ba479616db4ddf764",
+      "branch": "experiment/gentek-showcase-interlaced-001",
+      "draft": true,
+      "head_tree": "ffadab050b93c75f097c00ad1535fa63aa0f18ca",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 18, 'exact_retained': 198}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-667.json",
+        "sha256": "4b9b03a401aba6091987c180027a2b016c52433f87ccfdf132d6f99066b752b1"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 668,
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-ROSEWORK-001 \u2014 Rosework Gatehouse",
+      "url": "https://github.com/techrote/cybersand/pull/668",
+      "head": "b01c300ac64993693e8b66f1b523e3f9dfa3baf1",
+      "base": "615828b28337f85e4663e03ba479616db4ddf764",
+      "branch": "experiment/gentek-showcase-rosework-001",
+      "draft": true,
+      "head_tree": "bdcea552df5a48525e2dbfe97e7276d7ec06bb3e",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 19, 'exact_retained': 197}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-668.json",
+        "sha256": "a58fe76bdddb90f5fb6e397d68e00d214aa7d7e461e61d5d5b75d5331da54e6b"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 669,
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTERLOCK-001 \u2014 Interlock Brutalism",
+      "url": "https://github.com/techrote/cybersand/pull/669",
+      "head": "ca8aba9c638d1c63d79bd3335a55f9ca55d81d49",
+      "base": "615828b28337f85e4663e03ba479616db4ddf764",
+      "branch": "experiment/gentek-showcase-interlock-001",
+      "draft": true,
+      "head_tree": "529bdb563fb6e7c6ad695bd2dd673eadb208bc75",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 235}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-669.json",
+        "sha256": "32a504b1fc25c09470228f8eb813466ab04d010d333ba717ec98c6ff8ef45fe4"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 670,
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-SUSPENDED-001 \u2014 Suspended Arcology",
+      "url": "https://github.com/techrote/cybersand/pull/670",
+      "head": "01425a9a1aab6e01b88266a58b8b738ded38a28e",
+      "base": "615828b28337f85e4663e03ba479616db4ddf764",
+      "branch": "experiment/gentek-showcase-suspended-001",
+      "draft": true,
+      "head_tree": "5ec1b4b9d5a73b29b81cbf747eb9efaaa6667c86",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 234}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-670.json",
+        "sha256": "8814438b96e7eac6c292d37f769aa44d8e3fa89092c521419c6e1e4f776dff15"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 671,
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTEGRATION-001 \u2014 eight advanced showcases, 80 Genteks",
+      "url": "https://github.com/techrote/cybersand/pull/671",
+      "head": "eb786d97a769f4fed9f5d52bb0b50dd60f0ee16f",
+      "base": "615828b28337f85e4663e03ba479616db4ddf764",
+      "branch": "integration/gentek-showcases-001",
+      "draft": true,
+      "head_tree": "2c1cc3854f4e2d7be8f110a2c98bab9c88e5c144",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 681, 'different': 32}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "proof_types": [
+        "complete_tree_and_changed_blobs",
+        "exact_advanced_implementation_retention",
+        "CLASSIC_class_body_inventory_and_repair_review",
+        "shared_catalogue_and_contract_review",
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-671.json",
+        "sha256": "d26706fb9ad423398fc44a669be1898c699cdc431d81e500fa49e4577452a80c"
+      },
+      "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 691,
+        "head": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+        "accepted_merge": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+        "merged_at": "2026-11-21T19:31:47Z",
+        "url": "https://github.com/techrote/cybersand/pull/691"
+      },
+      "second_review": {
+        "scope": "Direct current comparator, original-to-main native test and repaired-parent Megablock comparison review.",
+        "native_distinctness": "Original require(unique.size()==ids.size()) remains, expanded 72 to 80. Four-chunk incremental determinism, occupied/negative-space limits, schema 4 and v1 refusal predicates remain.",
+        "oracle_rules": "Unmodified modules require every snapshot byte equal. Exactly six accepted styles require equal recipe fingerprints, immutable independent pre/post cell SHA256, correct changed/unchanged native receipt behavior, complete original catalogue/profile lengths and authoritative e27 parent. No skip or candidate-as-parent fallback.",
+        "megablock": "All 148 full-map profile definitions remain. Correct-parent reconciliation changes only two Suspended Deck values (146 unchanged); six later accepted repairs change ten repaired-parent values (138 unchanged). Historical snapshots remain distinct.",
+        "fresh_execution_claim": false
+      }
+    },
+    {
+      "pr": 686,
+      "title": "[DRAFT / HOLD] GENTEK-SWARM-003 \u2014 reconstructed resilience and bounded contact retention",
+      "url": "https://github.com/techrote/cybersand/pull/686",
+      "head": "cd0de74b83a66b5408668f81c82d854db45479ce",
+      "base": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
+      "branch": "experiment/gentek-swarm-003-negotiation-resilience",
+      "draft": false,
+      "head_tree": "8692c87be00ecbfd5f422a1595529a526cb2891f",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "All20 original changed paths present:19 exact; sole changed mosaic.cpp adds one separate41-line receiver probe without changing any original line. Reconstructed resilience implementation, controls and evidence remain through accepted#729.",
+      "proof_types": [
+        "complete_20_path_comparison",
+        "19_exact_blobs",
+        "remaining_file_diff_additive_function_only",
+        "accepted_main_entrypoint_729"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-686.json",
+        "sha256": "c7cd085252b649c842624e20f153b83b886e91973f48229160023731f4c51197"
+      },
+      "unique_residual_disposition": "No missing reconstructed source. Preserve research controls and nonselection boundaries; no new production solver/default selection.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Original unpublished SWARM003 ffb9e85cc3baabda367adb0424f78e01eebb910d was unrecoverable; retain its old evidence separately. Do not conflate new reconstruction with lost original source.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 700,
+      "title": "SWARM-005 Draft/HOLD \u2014 register V3 owner guide in documentation corpus",
+      "url": "https://github.com/techrote/cybersand/pull/700",
+      "head": "580ff82f285b7aeda8fb4a2a0d034425f0d0401d",
+      "base": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+      "branch": "experiment/gentek-swarm-005-doc-gate",
+      "draft": true,
+      "head_tree": "458b9a9424e85aa670a0b6c43180c9ae77b20f72",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Sole original change registers operations/swarm005-workbench-playtest.md in active corpus. Current corpus retains route and guide; accepted#729 includes head.",
+      "proof_types": [
+        "original_single_path_intent",
+        "current_corpus_membership_and_document_presence",
+        "accepted_main_entrypoint_729"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-700.json",
+        "sha256": "288c1fdf58df83c648fd06ce4f2fecf4e7a39a79434ab7ea0ecd88251ab73004"
+      },
+      "unique_residual_disposition": "No residual registration work. Docs-only fix does not waive separate runtime publication.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 709,
+      "title": "SWARM-006 Draft/HOLD \u2014 exact same-crop OFF/ON comparison from owner saved setup",
+      "url": "https://github.com/techrote/cybersand/pull/709",
+      "head": "9daceee82b5f06b1c32867a1f274f4bebf9f91ff",
+      "base": "4e8ff0b01043d9e1bed336559b17e37283094add",
+      "branch": "experiment/gentek-swarm-006-exact-crop-compare",
+      "draft": true,
+      "head_tree": "d34679caa04714dfd6f3099d9563bfbdba2bb32c",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "All three original comparator/tool/test leaves are exact in accepted main through#729; read-only source-bound scope excludes private owner setup from repository.",
+      "proof_types": [
+        "complete_3_of_3_exact_write_set",
+        "comparison_and_private_input_scope",
+        "accepted_main_entrypoint_729"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-709.json",
+        "sha256": "d091b5ee43dc9907f44887412f182bf60a038aa759f1acd8024807657453ac3d"
+      },
+      "unique_residual_disposition": "No source residual. Original matched demonstration is not an independent scientific holdout.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 710,
+      "title": "SWARM-006 Draft/HOLD \u2014 restore Final composition Joints/Unresolved inspector layers",
+      "url": "https://github.com/techrote/cybersand/pull/710",
+      "head": "8fad90c78c7c0edb111a27fb21b69f94eadb629a",
+      "base": "4e8ff0b01043d9e1bed336559b17e37283094add",
+      "branch": "experiment/gentek-swarm-006-final-round-inspector-fix",
+      "draft": true,
+      "head_tree": "06595a3191e8c0d34ff9e16f2c7cb363fd3bb40f",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Round mapping function exact; current panel retains index0\u2192native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
+      "proof_types": [
+        "complete_original_write_set",
+        "exact_index_mapping_function",
+        "remaining_panel_diff_review",
+        "renamed_fixture_and_inspector_semantics",
+        "actual_runner_entrypoints",
+        "accepted_main_entrypoint_729"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-710.json",
+        "sha256": "63a7fd29c0320d44e51800fb260a7878a140a74cd1355da11207b411a138ba35"
+      },
+      "unique_residual_disposition": "No missing fix/test obligation: helper checks final/restored selection, every proposal index, layer enablement, actual pixels/native cell picks. Letterbox/mouse-button refusals are later accepted corrections.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Preserve original grey-layer owner finding and old#707 sealed evaluator lacking this fix; do not relabel old package.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 734,
+      "title": "GEN-006 RAM cache: native hot residency, asynchronous durability and predictive preparation [HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/734",
+      "head": "ececa31e4337571ab672a4818c28f9d7d0e4d3ec",
+      "base": "d0d043f4740ffed5f0dbb4120e437458d7a9bd57",
+      "branch": "exp/gen006-ramcache-001-20261122",
+      "draft": true,
+      "head_tree": "a27b3cbb0b76552406fa689820c08684fc6f766d",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted #745 preserves native HOT residency, bounded asynchronous durability and predictive preparation. Seven original cache/clock/connectivity/recovery/store/worker/writeback scripts and the native resident-owner header are exact. Both native resident-accounting function bodies are exact. Remaining wrappers and tests preserve original ownership, refusal and cleanup obligations.",
+      "proof_types": [
+        "complete_87_path_comparison_no_missing_paths",
+        "eight_exact_core_native_and_GDScript_files",
+        "two_byte_identical_native_resident_accounting_function_bodies",
+        "remaining_controller_native_wrapper_and_original_test_contract_semantic_review",
+        "accepted_main_entrypoint_745"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-734.json",
+        "sha256": "e106dbfd9aa6b2c1807392fcae8d4c223d4c84c2d9a114294a2929de50be9af8"
+      },
+      "unique_residual_disposition": "No independent pending capability in original #734 scope. Later controller changes preserve cache/durable transactions while adding busy authoring/refusal fences; native continuation tests retain original corruption, clock and boundary refusals. Broader #194/GEN006 actor and streaming ambitions remain unfinished and separate. No whole-World simulation invariance claim.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain candidate 4/5 path-spelling failures, candidate 6 final identity refusal after101 passing Windows rows, skipped publication and retirement-unproven process evidence.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 745,
+        "head": "af45bfb332f9822780db9304779ff0cdf55661df",
+        "accepted_merge": "9920e7a7369f24e2818313c007cc33616c1a6a83",
+        "merged_at": "2026-11-28T00:45:30Z",
+        "url": "https://github.com/techrote/cybersand/pull/745"
+      },
+      "additional_proof": {
+        "path": "proof/ramcache-semantic-retention.json",
+        "git_blob": "9e7871f15d3e5e6af619b803bad50335f1f0292b"
+      }
+    },
+    {
+      "pr": 755,
+      "title": "[Draft/HOLD] ACTOR-STACK-001: heap-bound World impulse lanes after Windows stack overflow",
+      "url": "https://github.com/techrote/cybersand/pull/755",
+      "head": "3bd0bc572e070103588e3dae49a8abc78cce4b40",
+      "base": "0bbff997cf47ae524f76d9a167d840c73b87e45f",
+      "branch": "fix/actor-world-stack-bound-20261122",
+      "draft": true,
+      "head_tree": "4b4657a7e0302975793485ea678db142a0f15d85",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Original three-path stack-footprint repair represented: ballistic reset and sizeof(World)<64KiB guard exact; heap-owned zero-initialized bounded vectors unchanged in world.hpp, with unrelated later declarations added. Accepted#762 includes head.",
+      "proof_types": [
+        "complete_3_path_comparison",
+        "two_exact_source_test_blobs",
+        "full_header_diff_no_impulse_lane_change",
+        "accepted_main_entrypoint_762"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-755.json",
+        "sha256": "c3748c093fb12a7f5b2d7f432174120a8a30586117deb5a4967bfb741a0bcbab"
+      },
+      "unique_residual_disposition": "No source residual. Heap ownership and integer/bounds semantics remain; archival adds no liquid physics.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain Windows STATUS_STACK_OVERFLOW run45066539567 and attribution limits; no fresh causal Windows A/B is claimed.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 762,
+        "head": "2e89da192b8595b9d004cf6d0d8d6d714db7b862",
+        "accepted_merge": "b1d33a18549adf03db7ae3b49a0c4180aa4e5382",
+        "merged_at": "2026-11-27T03:11:35Z",
+        "url": "https://github.com/techrote/cybersand/pull/762"
+      }
+    },
+    {
+      "pr": 760,
+      "title": "[Draft/HOLD] ACTOR-PILOT-759: restore keyboard drive with idle Grab/Place and preserve active manipulation",
+      "url": "https://github.com/techrote/cybersand/pull/760",
+      "head": "d5b2def695e64d8ab0c79fcc986a9d5ae250c75d",
+      "base": "a85b3a5655e7f711ce27fbfc8fee7819332006f0",
+      "branch": "fix/actor-compose-pilot-input-759",
+      "draft": true,
+      "head_tree": "8bd12afc00af89ebb1b11da4d67c2a053f19daaf",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Six original changed functions exact, including gesture blocking, pilot status and close/focus. Main retains gesture-neutralization branch; later additions are EngineLab routing and submitted-pointer aiming. Native displacement predicate remains.",
+      "proof_types": [
+        "complete_6_path_comparison",
+        "six_exact_changed_functions",
+        "remaining_120_line_function_diff_review",
+        "actual_Rapier_displacement_assertion_retained",
+        "accepted_main_entrypoint_762"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-760.json",
+        "sha256": "a358f0abfad2b4c663027fb53400c505f96993bfec1e6675a138c8be067e1cb1"
+      },
+      "unique_residual_disposition": "No identified missing corrective input/focus behavior. The accepted test moves its probe before autonomous terrain collision and observes 48 actual ticks instead of 24, preserving the positive-displacement threshold. This does not establish the former 24-tick timing outcome; retain original timing/failure evidence. Retirement is selective adoption, not exact test equivalence.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain ineffective-pilot owner finding, idle Grab/Place suppression, active-grab cancellation and later terrain-collision diagnosis.",
+      "retirement_recommended": true,
+      "successor": {
+        "pr": 762,
+        "head": "2e89da192b8595b9d004cf6d0d8d6d714db7b862",
+        "accepted_merge": "b1d33a18549adf03db7ae3b49a0c4180aa4e5382",
+        "merged_at": "2026-11-27T03:11:35Z",
+        "url": "https://github.com/techrote/cybersand/pull/762"
+      }
+    },
+    {
+      "pr": 662,
+      "title": "[DRAFT / HOLD] GENTEK-SWARM-002 \u2014 preplanned FRAMEWEAVER \u2194 MOSAIC boundaries",
+      "url": "https://github.com/techrote/cybersand/pull/662",
+      "head": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
+      "base": "345ecc3ef939523f247b3eb192aa7502bd4d83ca",
+      "branch": "experiment/gentek-swarm-002-negotiated-boundary",
+      "draft": true,
+      "head_tree": "b8e5cfff43b62d5e087bc7b0ffc889435e5d7823",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "proof_types": [
+        "complete_original_tree_delta",
+        "actual_first_parent_main_entrypoint",
+        "canonical_729_reconciliation_review"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-662.json",
+        "sha256": "72ec9a56bda5e49be4c210ef74505fec0104c5f94d31131008c8bab6acd0159a"
+      },
+      "unique_residual_disposition": "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 692,
+      "title": "GENTEK-SWARM-004: reciprocal native assembly \u2014 Draft/HOLD",
+      "url": "https://github.com/techrote/cybersand/pull/692",
+      "head": "2c4b8061ef5315de6a31df933e9f84c31865284e",
+      "base": "cd0de74b83a66b5408668f81c82d854db45479ce",
+      "branch": "experiment/gentek-swarm-004-reciprocal-assembly",
+      "draft": true,
+      "head_tree": "cb8988acb4f85a933eb526dda9c8315283d40d0d",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "proof_types": [
+        "complete_original_tree_delta",
+        "actual_first_parent_main_entrypoint",
+        "canonical_729_reconciliation_review"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-692.json",
+        "sha256": "f07c447373f1b2e59cec4a7161b4ebd571528b04f2df4fa53a81b08d6d5c9b86"
+      },
+      "unique_residual_disposition": "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 693,
+      "title": "[DRAFT/HOLD] GENTEK-SWARM-004 \u2014 experimental Workbench composition",
+      "url": "https://github.com/techrote/cybersand/pull/693",
+      "head": "16a11ef2d25f03d58b229f4bba3f88009ebe1154",
+      "base": "2c4b8061ef5315de6a31df933e9f84c31865284e",
+      "branch": "experiment/gentek-swarm-004-workbench",
+      "draft": true,
+      "head_tree": "bebc7010f1ef5e56d4eec44b037be1083c18f32b",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "proof_types": [
+        "complete_original_tree_delta",
+        "actual_first_parent_main_entrypoint",
+        "canonical_729_reconciliation_review"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-693.json",
+        "sha256": "154e4b4b890494a5ffe0fe00d4f339c75845f395697bca3af7cfb358c290ec9f"
+      },
+      "unique_residual_disposition": "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 696,
+      "title": "GENTEK-SWARM-005: bounded native connector closure and source feasibility (Draft/HOLD)",
+      "url": "https://github.com/techrote/cybersand/pull/696",
+      "head": "c178feeb39899fd155b7deb9d5bde3f50ee28548",
+      "base": "2c4b8061ef5315de6a31df933e9f84c31865284e",
+      "branch": "experiment/gentek-swarm-005-native-closure",
+      "draft": true,
+      "head_tree": "592ce4ff0dcd6359b05224cc23f1665a4c402a3c",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "proof_types": [
+        "complete_original_tree_delta",
+        "actual_first_parent_main_entrypoint",
+        "canonical_729_reconciliation_review"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-696.json",
+        "sha256": "a8bd18d5e0bc2703583ba617db387626ca6c9243956d23131ab499788583bb45"
+      },
+      "unique_residual_disposition": "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 697,
+      "title": "GENTEK-SWARM-005: experimental Workbench V3 native closure controls (Draft/HOLD)",
+      "url": "https://github.com/techrote/cybersand/pull/697",
+      "head": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+      "base": "16a11ef2d25f03d58b229f4bba3f88009ebe1154",
+      "branch": "experiment/gentek-swarm-005-workbench-closure",
+      "draft": true,
+      "head_tree": "9bc7047a9412d06c85c90601ffb2de36374cb5be",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "proof_types": [
+        "complete_original_tree_delta",
+        "actual_first_parent_main_entrypoint",
+        "canonical_729_reconciliation_review"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-697.json",
+        "sha256": "bcba57dc62aaf4928d4263fc0bf737dbb817679b6b7b837815fc468a8f991f84"
+      },
+      "unique_residual_disposition": "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 705,
+      "title": "GENTEK-SWARM-006: feasible native connectors and bounded reciprocal recovery [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/705",
+      "head": "a757ed4f0aa1c4ebfb1b235c657fbd3741c1c94d",
+      "base": "c178feeb39899fd155b7deb9d5bde3f50ee28548",
+      "branch": "experiment/gentek-swarm-006-native-recovery",
+      "draft": true,
+      "head_tree": "fe2c5509c45274c8a408e77b21cecc868db77201",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "proof_types": [
+        "complete_original_tree_delta",
+        "actual_first_parent_main_entrypoint",
+        "canonical_729_reconciliation_review"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-705.json",
+        "sha256": "2559e7353bb1a441e2e21d120f3c89d1c788c1e208376fdbe2fbbec00585cd55"
+      },
+      "unique_residual_disposition": "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 707,
+      "title": "GENTEK-SWARM-006: Workbench recovery and source-matched Windows evaluator [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/707",
+      "head": "4e8ff0b01043d9e1bed336559b17e37283094add",
+      "base": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+      "branch": "experiment/gentek-swarm-006-workbench-recovery",
+      "draft": true,
+      "head_tree": "60e6904b680bc941976a276935935d2d2330774c",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "proof_types": [
+        "complete_original_tree_delta",
+        "actual_first_parent_main_entrypoint",
+        "canonical_729_reconciliation_review"
+      ],
+      "source_comparison": {
+        "path": "proof/ancestor-scope-707.json",
+        "sha256": "02fcf6eaedcbaf6d90043c3ef65f76ff3b3279854fcb1af74995bf5084fbf4fa"
+      },
+      "unique_residual_disposition": "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 729,
+        "head": "a43b0a616c71c4de2113284b02c42611ba845635",
+        "accepted_merge": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+        "merged_at": "2026-11-27T03:45:28Z",
+        "url": "https://github.com/techrote/cybersand/pull/729"
+      }
+    },
+    {
+      "pr": 457,
+      "title": "Tooling: shared Godot world-design pack capture adapter (requires graphical qualification)",
+      "url": "https://github.com/techrote/cybersand/pull/457",
+      "head": "cff6c7f947147a250e5a5c3bb9d46b0df39b376c",
+      "base": "06522e300dcf91efbab0ac8f4f4370af72cf2029",
+      "branch": "tools/world-design-godot-capture-20261105",
+      "draft": true,
+      "head_tree": "7dd9de397dd6378671e9ed0d87c77174dfe91cab",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "PARTIALLY INCORPORATED",
+      "confidence": "medium",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted Art#685 retains atlas adapter and develops renderer/capture path; full comparison finds historical helpers/controls without exact equivalence.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "exact_shared_adapter_and_test",
+        "current_Art_pipeline_contract_review"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-457.json",
+        "sha256": "863722b6976b532d83d8f843ff36baebaef5f45cd4633790a880573f434a32b7"
+      },
+      "unique_residual_disposition": "Retain unique capture/oracle/process-control evidence; do not resurrect stale implementations or claim whole-scope supersession.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 487,
+      "title": "[DRAFT] Interactive Godot World Art Preview \u2014 production RG8 shaders, live reload and export",
+      "url": "https://github.com/techrote/cybersand/pull/487",
+      "head": "a3f469eb4d91bf3c0c41134f684d439e5e7fff2c",
+      "base": "4c2c97323d862afdd3ec6730017127cc8e4ec05c",
+      "branch": "tools/world-art-interactive-preview-20261107",
+      "draft": true,
+      "head_tree": "0ef268cb16cea53ed1638c39bf9105185f6dbf96",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "PARTIALLY INCORPORATED",
+      "confidence": "medium",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted Art#685 retains atlas adapter and develops renderer/capture path; full comparison finds historical helpers/controls without exact equivalence.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "exact_shared_adapter_and_test",
+        "current_Art_pipeline_contract_review"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-487.json",
+        "sha256": "a702a6d5327a418184c31897c5a50a8556a969fc61c23f59e57baf97693529af"
+      },
+      "unique_residual_disposition": "Retain unique capture/oracle/process-control evidence; do not resurrect stale implementations or claim whole-scope supersession.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 506,
+      "title": "[DRAFT] MAP-AUTO-01 #498: unattended Godot atlas capture (PNG + manifest)",
+      "url": "https://github.com/techrote/cybersand/pull/506",
+      "head": "7b960b5eac5b7a4ed159ade97b1093a1b623ac19",
+      "base": "a3f469eb4d91bf3c0c41134f684d439e5e7fff2c",
+      "branch": "claude/godot-atlas-unattended-render-af7b88",
+      "draft": true,
+      "head_tree": "674bfb0b5fd12f3d73e815b3bfa2e0eb4ef2f9ce",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "PARTIALLY INCORPORATED",
+      "confidence": "medium",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Accepted Art#685 retains atlas adapter and develops renderer/capture path; full comparison finds historical helpers/controls without exact equivalence.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "exact_shared_adapter_and_test",
+        "current_Art_pipeline_contract_review"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-506.json",
+        "sha256": "039f460fe4873eb3ee2f5959ab1fd29b33a83e285b7e350b1f79c229fc5b7d77"
+      },
+      "unique_residual_disposition": "Retain unique capture/oracle/process-control evidence; do not resurrect stale implementations or claim whole-scope supersession.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 462,
+      "title": "Repair: world-design capture R1\u2013R4, N1 and source provenance (dependent Draft)",
+      "url": "https://github.com/techrote/cybersand/pull/462",
+      "head": "282ed9dd13a9d17607650ca17d9ddb494ae62863",
+      "base": "cff6c7f947147a250e5a5c3bb9d46b0df39b376c",
+      "branch": "tools/world-design-capture-repair-r1-r5-20261106",
+      "draft": true,
+      "head_tree": "358f96d5d1c70ec09703a87f1219b715876d3f6f",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "current_Art_nonselection_boundary"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-462.json",
+        "sha256": "6e33adc5230202cde7f8b7b22abb2b9de45178492e8b9758093840a696484ed3"
+      },
+      "unique_residual_disposition": "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 467,
+      "title": "Repair: harden final capture claim release and alias containment",
+      "url": "https://github.com/techrote/cybersand/pull/467",
+      "head": "e9dc1da27ca18e8efa964209fcd2de4d9546a255",
+      "base": "282ed9dd13a9d17607650ca17d9ddb494ae62863",
+      "branch": "tools/world-design-capture-final-repair-independent-20261106",
+      "draft": true,
+      "head_tree": "bb97bd12257c60730080d16387e4f051277d72c9",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "current_Art_nonselection_boundary"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-467.json",
+        "sha256": "6ad084a98d68c1fca87bb5d25746283307f8ea033922e1184662c87b5263518f"
+      },
+      "unique_residual_disposition": "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 469,
+      "title": "[DRAFT] Repair R1-D: reject live-owner claim recovery and verify on both OSes",
+      "url": "https://github.com/techrote/cybersand/pull/469",
+      "head": "14d879ee9a300c659c0b8211a86921018c0e80c1",
+      "base": "e9dc1da27ca18e8efa964209fcd2de4d9546a255",
+      "branch": "tools/world-design-capture-live-owner-repair-20261106",
+      "draft": true,
+      "head_tree": "0f1998d8d6423ce53e7125633e72a377047c6d07",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "current_Art_nonselection_boundary"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-469.json",
+        "sha256": "c3d35756506075edd1bccf7ac4f7f67d8decf5dd25a579e856b66c0c98654aa9"
+      },
+      "unique_residual_disposition": "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 478,
+      "title": "[DRAFT] Capture R1-D recovery identity: PID namespace and process generation",
+      "url": "https://github.com/techrote/cybersand/pull/478",
+      "head": "8116c6245757c3dceb3b38af01da2e29c9c82448",
+      "base": "14d879ee9a300c659c0b8211a86921018c0e80c1",
+      "branch": "tools/world-design-capture-identity-fencing-20261106",
+      "draft": true,
+      "head_tree": "18177a7b5da7b1f0fce10b1b8ead53a5d6724cc0",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "current_Art_nonselection_boundary"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-478.json",
+        "sha256": "f9952eab63edaae3c26839751b15b7840f7762bad20a1ed2b1843dc0bf2fced0"
+      },
+      "unique_residual_disposition": "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 479,
+      "title": "fix(capture): R1-D Linux process visibility and reserved no-clobber claim archives",
+      "url": "https://github.com/techrote/cybersand/pull/479",
+      "head": "cae8333a49232aee84e06bf92893bf09c11f1e7d",
+      "base": "14d879ee9a300c659c0b8211a86921018c0e80c1",
+      "branch": "tools/world-design-capture-final-r1d-visibility-archive-repair-20261106",
+      "draft": true,
+      "head_tree": "24d0e6083306eca5bb90b5ef9e5dae8f3f823263",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "proof_types": [
+        "complete_donor_tree_comparison",
+        "current_Art_nonselection_boundary"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-479.json",
+        "sha256": "35b344007860a39a33a7e72e28fded8d7e34cd92f41143aeeb2f36e806189f08"
+      },
+      "unique_residual_disposition": "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false,
+      "successor": {
+        "pr": 685,
+        "head": "8bf94a8639249d447f42508b27d55fb4291d4610",
+        "accepted_merge": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+        "merged_at": "2026-11-21T00:41:20Z",
+        "url": "https://github.com/techrote/cybersand/pull/685"
+      }
+    },
+    {
+      "pr": 534,
+      "title": "docs: record owner physics convergence and gameplay-first product sequence",
+      "url": "https://github.com/techrote/cybersand/pull/534",
+      "head": "62422e83a40ab571c3b920accf2d0579d79a6c12",
+      "base": "1f82dac1cebc9b38a319153354e4bcc774289417",
+      "branch": "docs/owner-priority-reset-20261107",
+      "draft": false,
+      "head_tree": "994112dfb3501bbdbd2a2c1f46c4238858d7f4fe",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "semantic_and_obligation_review",
+      "reason": "Later explicit November14 owner record restates broad paint/play direction without adopting every older quota/sequence.",
+      "proof_types": [
+        "complete_6_document_tree_comparison",
+        "current_owner_intent_record_review"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-534.json",
+        "sha256": "d92cbda41601f4f1ccb5068e12ffd7be2853cde050481fd70a581657093ede54"
+      },
+      "unique_residual_disposition": "Retain dated intent evidence; do not reimport quotas, treat old status as current authority or infer editorial approval.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false
+    },
+    {
+      "pr": 602,
+      "title": "ENG-LAB-001 Phase A: passive clock telemetry and no-input Workbench benchmark [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/602",
+      "head": "4ae1f82a7ec5c156e3d931af14c543cd53deda6d",
+      "base": "278415ff517708b4387362b0d449331451f1476e",
+      "branch": "research/eng-lab-001-passive-benchmark",
+      "draft": true,
+      "head_tree": "6b67ed58647631cbe1385639e75eeefd6eccd053",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "EngineLab/passive-metrics evolution overlaps current source and later session qualification; complete comparison cannot alone prove original clock/scientific scopes.",
+      "proof_types": [
+        "complete_original_tree_and_blob_comparison"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-602.json",
+        "sha256": "e8afc591b6f4a0110bd58b387d006caddd3deee664892480e0ed53b92ace8e69"
+      },
+      "unique_residual_disposition": "Defer semantic clock/control reconciliation to session successor. Retain passive metrics, four-Water worker campaigns, failures and evidence; no duplicate old import.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false
+    },
+    {
+      "pr": 604,
+      "title": "ENG-LAB-001 Phase B: matched real Needle / four-Water-family clock campaign [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/604",
+      "head": "2e6d507148e2732affa64d09834091477c90ddf8",
+      "base": "4ae1f82a7ec5c156e3d931af14c543cd53deda6d",
+      "branch": "research/eng-lab-001-water-family-matched",
+      "draft": true,
+      "head_tree": "5859dc65e71d49a609e8769e1eeea69d5cbdd8ee",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "EngineLab/passive-metrics evolution overlaps current source and later session qualification; complete comparison cannot alone prove original clock/scientific scopes.",
+      "proof_types": [
+        "complete_original_tree_and_blob_comparison"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-604.json",
+        "sha256": "4f364aab4bd0f4157e7444e2a1c591093d2e3bd17317128b3953c92695634511"
+      },
+      "unique_residual_disposition": "Defer semantic clock/control reconciliation to session successor. Retain passive metrics, four-Water worker campaigns, failures and evidence; no duplicate old import.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false
+    },
+    {
+      "pr": 606,
+      "title": "ENGINE-LAB-001: live Pixel/Rapier/render/ACK/FPS tuning panel and actual-clock benchmarks",
+      "url": "https://github.com/techrote/cybersand/pull/606",
+      "head": "2632422aa67ee9acdc347089cd54c36e518c713a",
+      "base": "9628729af052b417aa8a64e56f7e7bcdf4f2e876",
+      "branch": "feature/engine-lab-controls-20261114",
+      "draft": true,
+      "head_tree": "073120f162a257f5aa4bc0227c6d7e4392696d16",
+      "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_depth": "full_tree_source_comparison",
+      "reason": "EngineLab/passive-metrics evolution overlaps current source and later session qualification; complete comparison cannot alone prove original clock/scientific scopes.",
+      "proof_types": [
+        "complete_original_tree_and_blob_comparison"
+      ],
+      "source_comparison": {
+        "path": "proof/source-comparison-606.json",
+        "sha256": "d3b4411b292af0fbd877bc7b7acfaed3a9573b8d80d4d6ca1f861622105b6ff9"
+      },
+      "unique_residual_disposition": "Defer semantic clock/control reconciliation to session successor. Retain passive metrics, four-Water worker campaigns, failures and evidence; no duplicate old import.",
+      "branch_custodian": "techrote",
+      "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
+      "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+      "retirement_recommended": false
+    },
+    {
+      "pr": 774,
+      "title": "DOCS-RENAISSANCE-001: completed documentation and qualification [Draft/HOLD]",
+      "url": "https://github.com/techrote/cybersand/pull/774",
+      "head": "20170bd6259498c3d2774ab274567febb043fc1d",
+      "base": "00cdb02f103265b6dc5224c68283e9a0c8cb449f",
+      "branch": "docs/docs-renaissance-001",
+      "draft": true,
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "low",
+      "review_depth": "targeted_tree_presence_only",
+      "reason": "Large documentation/retrieval programmes remain separate. Complete name inventory confirms four selected map guides absent; other hundreds of changes not semantically adjudicated.",
+      "retirement_recommended": false,
+      "unique_residual_disposition": "Retain programme ownership; no blanket supersession.",
+      "head_tree": "e25e36b3c34017ceead7d0eab265c5f823102b00"
+    },
+    {
+      "pr": 783,
+      "title": "DOCS-RENAISSANCE-ULTIMA-001: failure-safe authoring, trusted retrieval and compact knowledge custody",
+      "url": "https://github.com/techrote/cybersand/pull/783",
+      "head": "e38e8f3025dd9d37007450af9928af68f092345b",
+      "base": "67c1413a2a84077b47fa542cf91d2bd6ba5520ee",
+      "branch": "docs/docs-renaissance-ultima-001",
+      "draft": true,
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "low",
+      "review_depth": "targeted_tree_presence_only",
+      "reason": "Large documentation/retrieval programmes remain separate. Complete name inventory confirms four selected map guides absent; other hundreds of changes not semantically adjudicated.",
+      "retirement_recommended": false,
+      "unique_residual_disposition": "Retain programme ownership; no blanket supersession.",
+      "head_tree": "597497a1ca452af800a61284fdd6a43663b6a187"
+    }
+  ]
+}

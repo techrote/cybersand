@@ -1,0 +1,103 @@
+{
+  "pr": 478,
+  "title": "[DRAFT] Capture R1-D recovery identity: PID namespace and process generation",
+  "head": "8116c6245757c3dceb3b38af01da2e29c9c82448",
+  "ancestor": false,
+  "merge_base": "06522e300dcf91efbab0ac8f4f4370af72cf2029",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "18177a7b5da7b1f0fce10b1b8ead53a5d6724cc0",
+  "changed_paths": [
+    {
+      "path": ".github/workflows/world-design-capture-live-claim-probe.yml",
+      "donor": "100644 blob f7fae68c00e8da6942a9ee53fece77bc9cb7bc40",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": ".github/workflows/world-design-capture-pid-namespace.yml",
+      "donor": "100644 blob 8c65c70dc793399dcdc1a106a9c1a199afa58e08",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": ".github/workflows/world-design-capture-repair-qualification.yml",
+      "donor": "100644 blob 89958d9a5357e5d8e677974d9c4450eeac91e5a6",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/capture_world_design_pack_smoke.gd",
+      "donor": "100644 blob 65f3e5cc4f0af3eacab1c113b9254500f3710219",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/check_world_design_pack_oracle.gd",
+      "donor": "100644 blob 31660a54e735738fd4527da89f7f063bdc1848a8",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/test_world_design_pack_adapter.gd",
+      "donor": "100644 blob 9ff8b7118d0eec3f9d710e3611fe758ae4362527",
+      "main": "100644 blob 89d4e737af54ec9845b5a149157ceb5b768d410a",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/world_design_capture_live_claim_probe.py",
+      "donor": "100644 blob b574b030fcc12ab6e05168074218d52c4fb63514",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/world_design_capture_pid_namespace_probe.py",
+      "donor": "100644 blob e01b02e451ef7ff077dd21208d471e5516711084",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/world_design_capture_repair_campaign.py",
+      "donor": "100644 blob 55d3303ae3b4308633a170dd906bf20557281d58",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tools/WORLD_DESIGN_CAPTURE.md",
+      "donor": "100644 blob e3eccac2cd3fb74f3b48905d8c5917d016c83167",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tools/capture_world_design_pack.gd",
+      "donor": "100644 blob c88a6642216b10ea506f571a030aee3cf634e9b3",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tools/world_design_pack_adapter.gd",
+      "donor": "100644 blob b7498198544db3688c660fab37b60704ae2bfae9",
+      "main": "100644 blob b089a4e2104a61e1f6745491a6bd6fb06fd63559",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tools/world_design_pack_expected_rg8_20261105.json",
+      "donor": "100644 blob f96d50f113451a5a691958ca12189668f222e8fc",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    }
+  ]
+}

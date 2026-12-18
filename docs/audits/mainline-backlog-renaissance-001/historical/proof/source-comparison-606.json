@@ -1,0 +1,607 @@
+{
+  "pr": 606,
+  "title": "ENGINE-LAB-001: live Pixel/Rapier/render/ACK/FPS tuning panel and actual-clock benchmarks",
+  "head": "2632422aa67ee9acdc347089cd54c36e518c713a",
+  "ancestor": false,
+  "merge_base": "ac0d9fb944cb5a81369d03c0c3bc5eab50ab6742",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "073120f162a257f5aa4bc0227c6d7e4392696d16",
+  "changed_paths": [
+    {
+      "path": ".github/workflows/engine-lab-qualification.yml",
+      "donor": "100644 blob 4934e1b5b5ca79a7e8f633e7084f74b45fbaadc0",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": ".github/workflows/native-pixel-integrated-qualification.yml",
+      "donor": "100644 blob 4e4207725f02e288f54ae23f78d93af39120e686",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": ".github/workflows/pr566-mask-coherent-linux.yml",
+      "donor": "100644 blob d65fe7b238360034f9b1d033e8aea645402971a9",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": ".github/workflows/pr566-mask-coherent-render.yml",
+      "donor": "100644 blob c43ff78ccd3c93173f598ae6261b42da9dba49aa",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": ".github/workflows/wb-art-paint-qualification.yml",
+      "donor": "100644 blob ce42326c0b36be139ad2b8ae9b77269d48a8caf7",
+      "main": "100644 blob f71aff1440968e613289da1f35ed8fdf0ab1da64",
+      "merge_base": "100644 blob 08fdd8f9283fd851ff86cf59077b19debecfef2d",
+      "state": "different"
+    },
+    {
+      "path": "docs/README.md",
+      "donor": "100644 blob 39abee325fbf399865d1a1aa487fde130b45bdaf",
+      "main": "100644 blob e385c93652c7025dc52aaab2f2f926ab38eaab08",
+      "merge_base": "100644 blob 6a7bbca634b4682be39eeddcc6be209579bd0909",
+      "state": "different"
+    },
+    {
+      "path": "docs/audits/2026-11-13-native-pixel-final-integration.md",
+      "donor": "100644 blob 5d6a79cd865893739770cbe64360e8127bdcedc9",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/audits/2026-11-13-native-pixel-scrolling.md",
+      "donor": "100644 blob 7756b4c4d34c8e8966b291cb74d12e38f38b2dbe",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/audits/2026-11-14-pr566-mask-coherent-presentation-qualification.md",
+      "donor": "100644 blob 9a24b0e9da76df12ef3394e337df7051d546680e",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/operations/cybersand-codex-development-handover.md",
+      "donor": "100644 blob c807fa8fc675a2422328e7bd03c335554030dee0",
+      "main": "100644 blob 70b14f549a2aef01dbd87d62c31c90846e7c5421",
+      "merge_base": "100644 blob fa1117a45a8a9ca27a73a7d0e6087c45089d1a34",
+      "state": "different"
+    },
+    {
+      "path": "docs/operations/gameplay-recording.md",
+      "donor": "100644 blob cb3e6909ebf982093b29024040d5900ce574d873",
+      "main": "100644 blob 19d941e3680bc1e91fe2e2233697d748ede6d99f",
+      "merge_base": "100644 blob 19d941e3680bc1e91fe2e2233697d748ede6d99f",
+      "state": "different"
+    },
+    {
+      "path": "docs/operations/local-build-and-validation.md",
+      "donor": "100644 blob dec81a088691d71607a7ff29bdd19d72e5466dad",
+      "main": "100644 blob e7917adc973953cf442f044bdea9f731b53f1a73",
+      "merge_base": "100644 blob 805a76d63cfa5c06f02d1c865b0d6d4f94ee86c5",
+      "state": "different"
+    },
+    {
+      "path": "docs/operations/native-pixel-scrolling.md",
+      "donor": "100644 blob 4602daec56234a919b1bade1607409a8d1a8d4e2",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/reference/configuration-reference.md",
+      "donor": "100644 blob 0d04c32edf45b986499232091f322b9db95f13cf",
+      "main": "100644 blob 7fb00848cec71b5782413183bd11b98dcac745f9",
+      "merge_base": "100644 blob 95981a509f774b0fd82d3644dc473088a78b1d05",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/interfaces-and-message-contracts.md",
+      "donor": "100644 blob 361192cd5794908809d193f1de37397fdfce01db",
+      "main": "100644 blob f4b778cb1fd602ecb2f660d26b79acd55c460a10",
+      "merge_base": "100644 blob 6b5f373136de63317263be55b8e0447aba334db3",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/retrieval-corpus.json",
+      "donor": "100644 blob 38642a880bf77d10585b1d0d1a22f827853bad7c",
+      "main": "100644 blob c8df58ca0ccbd94530002253b3473959ca15d79c",
+      "merge_base": "100644 blob 3b44187e53712b7a9eec5ef0e1c82942e1bd38a7",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/retrieval-index.md",
+      "donor": "100644 blob eb44e9a5e0d7d9daaddbc5d59223c14725b3cfc5",
+      "main": "100644 blob 82b6f04789eaf111f4735d9a3167c81a94625224",
+      "merge_base": "100644 blob 6f4fc0499a5ac7d03725f6b00ab8293b021a5e8c",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/retrieval-questions-native-pixel-scrolling.json",
+      "donor": "100644 blob d1e334b621b9f623db57765dcd46c299a5c2d910",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "donor": "100644 blob 2ad178eb26176f864387f2a2c49f6a9661012774",
+      "main": "100644 blob 7146360a31a18b1034a851e3be8e73a8a179ebc7",
+      "merge_base": "100644 blob 4a3c0a02bdb90fa4c2c027d96cf270e000d8ba7e",
+      "state": "different"
+    },
+    {
+      "path": "docs/systems/material-appearance-and-rendering.md",
+      "donor": "100644 blob 201db9facb4ea0580e9892ce12a42a86d6d0b7c7",
+      "main": "100644 blob 531879ebdbb1636a73e8739ac1c7f5e9da775190",
+      "merge_base": "100644 blob 531879ebdbb1636a73e8739ac1c7f5e9da775190",
+      "state": "different"
+    },
+    {
+      "path": "godot/.godot/global_script_class_cache.cfg",
+      "donor": "100644 blob 626483bf3275520dd8c4bf1d6e6188aecf068645",
+      "main": "100644 blob 28fc395b2a4587b76edac5f4a350952920f85410",
+      "merge_base": "100644 blob bdafaf2823c83d2bf433f7d5a63e1a76fb2b33b8",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/actor_prototype_overlay.gd",
+      "donor": "100644 blob 9a777c98eb4092376bc975b11c5eeb73181933be",
+      "main": "100644 blob 89f2fb2eaac4631039673f3788c3705f884a4b4d",
+      "merge_base": "100644 blob 19b9bdd545b3894f2bf8f7ed0c3bc3189c6c388e",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/art_batch_panel.gd",
+      "donor": "100644 blob 7baae5ec0d898479537dde9a83bb8fa4d7d9588e",
+      "main": "100644 blob a7e42f1434ddd8081c2f44bfd226e16e6b2313b5",
+      "merge_base": "100644 blob 0135d81027f2f70d5668d971f7e04cd00213856a",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/blacksite_nine_presentation.gd",
+      "donor": "100644 blob c34de23994ca97ba343eb13aa69d9aae6dbc2dc8",
+      "main": "100644 blob c34de23994ca97ba343eb13aa69d9aae6dbc2dc8",
+      "merge_base": "100644 blob 7fba83ba5cc518e8398d8e155d67fde4499038ea",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/feature_launcher.gd",
+      "donor": "100644 blob 0c52a9d7d210ffb89a9ef6bfa22cfa29469697b6",
+      "main": "100644 blob 623a480041b04975ebe7e25f09de440d3c84a65d",
+      "merge_base": "100644 blob e39032a2790ec0c2f8cb23bd14b14236524626c8",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/gameplay_recorder.gd",
+      "donor": "100644 blob 7e60e26d9fe4ad01a1603cdfbe605aa6d463cf74",
+      "main": "100644 blob 7e60e26d9fe4ad01a1603cdfbe605aa6d463cf74",
+      "merge_base": "100644 blob e2d8d72361d38f48b15a8eba213a72ff7ca68c0d",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "donor": "100644 blob 6169b60a997e2aa84457db1fc6c235a7fc8178d5",
+      "main": "100644 blob 3c1d2afb6afc2585a36e8ba24c325f54051cbccd",
+      "merge_base": "100644 blob eed08cf795e2084a2c922f5da66303685be01c3a",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/microscenario_workbench.gd",
+      "donor": "100644 blob 9ddd5a139846406606cc552edcb6566522fdae1e",
+      "main": "100644 blob 9ddd5a139846406606cc552edcb6566522fdae1e",
+      "merge_base": "100644 blob 2014230bf06c12c6a084b359229cbd0682313dfb",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/physical_actor_overlay.gd",
+      "donor": "100644 blob 964c94a848f9f995e7b2e65cb54d139f49526300",
+      "main": "100644 blob 406e2b0a42dcbb50b944e28ffe8e8582c2e79b83",
+      "merge_base": "100644 blob 6e78ee6543746b4cc2745eaf51ebd8f9b80e9b6d",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "donor": "100644 blob af45a278adfb1ed8d5159eff4a1aa3a3a1e98460",
+      "main": "100644 blob 2925f8f7c50ac1f494f4877b094c6f4d1144ffab",
+      "merge_base": "100644 blob bde4503df99d7e317cfb0987004d525f72177316",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/pixel_camera_transform.gd",
+      "donor": "100644 blob 5e5ed5d327c5a768ff216865ab248f61705a663b",
+      "main": "100644 blob 5e5ed5d327c5a768ff216865ab248f61705a663b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/playable_course_overlay.gd",
+      "donor": "100644 blob 3a263324153a8256c49736127f0e351bd135c7df",
+      "main": "100644 blob 3a263324153a8256c49736127f0e351bd135c7df",
+      "merge_base": "100644 blob 31bc1a834d0e7f0c59ffd7c80146eba9791141a9",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "donor": "100644 blob b42a99e2dbcdaf9830a2cf8c783e426490c677b0",
+      "main": "100644 blob 02bfcaa2d13fd946088ae15f3ba29dc157f2f109",
+      "merge_base": "100644 blob 6aea03c092077673bac622be3544a8e872b91c28",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/showcase_presentation.gd",
+      "donor": "100644 blob c8e587b3f7efe7cd9c0ac851a80d7d510be31154",
+      "main": "100644 blob c8e587b3f7efe7cd9c0ac851a80d7d510be31154",
+      "merge_base": "100644 blob 7b7243d87484c87a71f10f41acc1a3027aa5d466",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "donor": "100644 blob 49e80b60044ebb0eb85ec8d76f30a1bbdf099660",
+      "main": "100644 blob 725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+      "merge_base": "100644 blob eef1b29cac8e930ea6c8900b27b1e2e780fab2d4",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/tower_panel.gd",
+      "donor": "100644 blob 94303d6a346c4b62c290685b2939ab457f6a7649",
+      "main": "100644 blob 94303d6a346c4b62c290685b2939ab457f6a7649",
+      "merge_base": "100644 blob 92a46e8230565d7f101d492d60c47fe335f25657",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/usable_overlay.gd",
+      "donor": "100644 blob 345a61ae0e6aa14ef896cc601c49409b288a1d1f",
+      "main": "100644 blob 345a61ae0e6aa14ef896cc601c49409b288a1d1f",
+      "merge_base": "100644 blob f7d699a74a0e5aa3a45526f3accc5cbb5c3d2723",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "donor": "100644 blob a4085f140d638bcf103f21d988152feb9adf58dc",
+      "main": "100644 blob 1266865316ae19d85806e036e8ea08ebd74f2a7a",
+      "merge_base": "100644 blob 14f320ad37ddcf9f4be91133f975abe0f93279ac",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "donor": "100644 blob 3f07383559a373cd52b92f11b9d45ae8dc7abbfc",
+      "main": "100644 blob 2650b54f2d28a0606c92293cb588762cd1d74387",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/workbench_paint_editor_controller.gd",
+      "donor": "100644 blob fc74555330bf05112d749b43be89cab5390694b5",
+      "main": "100644 blob 55086410780b80605ecfe35bbe9001222c40e410",
+      "merge_base": "100644 blob 6b2f459bf53e45649aad55182f831e29d9c8af0e",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/workbench_paint_editor_overlay.gd",
+      "donor": "100644 blob 7439e732df6ed72651504bb573752db56a00c2a3",
+      "main": "100644 blob d6f10b400e8de028190ab5f708287a24500cedf5",
+      "merge_base": "100644 blob 095763a8474220a1d6a3261902af7540ad7636b2",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/workbench_presentation_coherence.gd",
+      "donor": "100644 blob 380f6302f9187e6a9ad9b8b8563fab9ed002bfc8",
+      "main": "100644 blob b1ff6a83d16e26f58f05820902e17bb4feaa24c5",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/shaders/blacksite_nine_backdrop.gdshader",
+      "donor": "100644 blob a16df6fb78d842c4dbef16f854e81d15867db1ea",
+      "main": "100644 blob a16df6fb78d842c4dbef16f854e81d15867db1ea",
+      "merge_base": "100644 blob a146a13b3e46bec9368b091a6c2c78125328a789",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/shaders/blacksite_nine_grade.gdshader",
+      "donor": "100644 blob e54f5c86cd4d08a61743bac5f8442ed9b8a5a2f0",
+      "main": "100644 blob e54f5c86cd4d08a61743bac5f8442ed9b8a5a2f0",
+      "merge_base": "100644 blob a35cadb19a6b5407dbc7d5f2bcf594b1d901a8c0",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/shaders/glow_composite.gdshader",
+      "donor": "100644 blob 4ab5cca2248c6913d8cac070cdcafcf6392e10eb",
+      "main": "100644 blob 755feda42b4788d2818d7408c8a5971dd0ce0f80",
+      "merge_base": "100644 blob 9cbb5329bfaf590a94224508c546d43be4a9ce2c",
+      "state": "different"
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "donor": "100644 blob cd7674ae4c589d985fbb050474367950d8a92690",
+      "main": "100644 blob e6e44669ac248b103623d934497ab2a4756cb113",
+      "merge_base": "100644 blob 9f421c9130d2f03936bd07301befa5f426555418",
+      "state": "different"
+    },
+    {
+      "path": "godot/shaders/neon_reliquary_backdrop.gdshader",
+      "donor": "100644 blob 7da99dea7359f38e1ed8b07d4f94856816a2b866",
+      "main": "100644 blob 7da99dea7359f38e1ed8b07d4f94856816a2b866",
+      "merge_base": "100644 blob 125a0dc64abe3802924486f0a463fbd11e289579",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/play_ui007_presentation_case.gd",
+      "donor": "100644 blob 1a86b9a22d906ccf049093d95f9cd9afe117b034",
+      "main": "100644 blob 1a86b9a22d906ccf049093d95f9cd9afe117b034",
+      "merge_base": "100644 blob e9978f0c5b4e4c9b0948e5cf18427e655ece8ce3",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/run_integrated_camera_performance.gd",
+      "donor": "100644 blob 7fffb4dc837a6a12eeb072b39fbb733fc5957454",
+      "main": "100644 blob 7fffb4dc837a6a12eeb072b39fbb733fc5957454",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_actor_prototype_integration.gd",
+      "donor": "100644 blob 882892abd63120fcb1d58f28bb086208f145b65f",
+      "main": "100644 blob 882892abd63120fcb1d58f28bb086208f145b65f",
+      "merge_base": "100644 blob 99cfb4fb492ab30e351325ca5562a529e0453d36",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_actor_rig_integration.gd",
+      "donor": "100644 blob d364883226624834fd1f00522653f0c17f146c10",
+      "main": "100644 blob d364883226624834fd1f00522653f0c17f146c10",
+      "merge_base": "100644 blob d3e6fae0357ab6834709e1b1470cb448e101ed8d",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_art_panel_ui.gd",
+      "donor": "100644 blob bacdce9c66634d898bed83c0af452edc40144e69",
+      "main": "100644 blob 325e9b49d7872b7c1b477445b260806a551bcf10",
+      "merge_base": "100644 blob 28d1258ccf0551cd72aaf119f4ba3eb537db3e57",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_blacksite_nine_integration.gd",
+      "donor": "100644 blob 93e7c8ffac761079004ac14d5d6f13fe8953146c",
+      "main": "100644 blob 93e7c8ffac761079004ac14d5d6f13fe8953146c",
+      "merge_base": "100644 blob fe86375db0d3d4de57c2f51937d04d30476d90bf",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_gameplay_recorder.gd",
+      "donor": "100644 blob 178d2d376ac9363d74a62eb1fd580c75845f9ecb",
+      "main": "100644 blob 178d2d376ac9363d74a62eb1fd580c75845f9ecb",
+      "merge_base": "100644 blob 6399823d368eb93f4b43bb0e25ecf9defced92fa",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_material_vapour_pipeline_render.gd",
+      "donor": "100644 blob f81606d9bc76a59c5a21dc455c5235d2ee088563",
+      "main": "100644 blob f81606d9bc76a59c5a21dc455c5235d2ee088563",
+      "merge_base": "100644 blob f8817021d967f3122d0221bd518098206988595a",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_native_camera_effects_render.gd",
+      "donor": "100644 blob 0efcedb680437c7aa38151d5f20d8ac119ae4b45",
+      "main": "100644 blob a768984a17149db987481364eea91ef2006bdd5d",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_native_pixel_camera.gd",
+      "donor": "100644 blob 6e295260697a5df0d7fd16ed0728618ed3c122b0",
+      "main": "100644 blob 5d9c1ff001e1e9943c8e1865477099ffcfabea42",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_native_pixel_scrolling_render.gd",
+      "donor": "100644 blob c7572162f22abf960acc1ba3837c20299f52f6aa",
+      "main": "100644 blob 5f494afdd22930c0d78452b096bfa9484998bde5",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_paint_editor_generated_workbench.gd",
+      "donor": "100644 blob 1fbaefc67f9e743109c2aac4d721235ffaa4e9d5",
+      "main": "100644 blob 1fbaefc67f9e743109c2aac4d721235ffaa4e9d5",
+      "merge_base": "100644 blob 02cc05c553228629d9e2d9b5a3467bbaeda2a01d",
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_paint_editor_workbench.gd",
+      "donor": "100644 blob b04ef984c7507204ae4b7fce83f8ee76d6deada3",
+      "main": "100644 blob b1d6d231210732790d967f14affb5ae1a36ede6b",
+      "merge_base": "100644 blob 4e198e2e3bf0acd99400186c3b655ac6a3ce488f",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_play_ui007_acrobat_render.gd",
+      "donor": "100644 blob 2bcbf5280951c875eaefa41f754fd4d651b54e92",
+      "main": "100644 blob 2bcbf5280951c875eaefa41f754fd4d651b54e92",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_play_ui007_arcadelander_render.gd",
+      "donor": "100644 blob 1d789ea6c412ab218d62ab13db484afc56ca65f8",
+      "main": "100644 blob 1d789ea6c412ab218d62ab13db484afc56ca65f8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_play_ui007_jetbarrel_render.gd",
+      "donor": "100644 blob e8d2bf57924bb08e2a9e1a9a7bfce90a4011dd3e",
+      "main": "100644 blob e8d2bf57924bb08e2a9e1a9a7bfce90a4011dd3e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_play_ui007_stuntbuggy_render.gd",
+      "donor": "100644 blob 1a4c5aac39100cc66bac41120a93725c6e41a51d",
+      "main": "100644 blob 1a4c5aac39100cc66bac41120a93725c6e41a51d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_play_ui007_trialsbike_render.gd",
+      "donor": "100644 blob 8010534f160dff3f9f029043a9b83e3a8e88173b",
+      "main": "100644 blob 8010534f160dff3f9f029043a9b83e3a8e88173b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_pr566_mask_coherent_ab.gd",
+      "donor": "100644 blob 6586e3e5a0b850936ab13d72154b977c5a6904f2",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/test_pr566_mask_coherent_native_world.gd",
+      "donor": "100644 blob e55ae90afcfb1cd7673e46ece64372c980340103",
+      "main": "100644 blob e55ae90afcfb1cd7673e46ece64372c980340103",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_pr593_mask_coherent_dense_budget.gd",
+      "donor": "100644 blob dd890b3df567d84ab3460c632135c09210398668",
+      "main": "100644 blob dd890b3df567d84ab3460c632135c09210398668",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/tests/test_pr593_mask_coherent_edit_crossfade.gd",
+      "donor": "100644 blob b25de027feb5835a40d9c9fb3679efd13a1b6284",
+      "main": "100644 blob a8520ca792f274b61c685f8a2761b7d681eea0c6",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_pr593_mask_coherent_production.gd",
+      "donor": "100644 blob 4cb6b59462f68984658ef6c0f38a2d32b37ef0f4",
+      "main": "100644 blob 9b71b526896a96072705954ca804946b5f18ecfe",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_workbench_combined_authoring.gd",
+      "donor": "100644 blob 8d488b060bb948e05369479480e0ad266f77d741",
+      "main": "100644 blob 69a86dc4c2c1157839280f26f397b323c8ce9a67",
+      "merge_base": "100644 blob cdfc105111e41b78e0f83a4a2dc92268ae251644",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_workbench_engine_lab.gd",
+      "donor": "100644 blob 499663c59bca298470484e65b0a93c6ce75d9ddf",
+      "main": "100644 blob 6ca08ed7afaed942f255f3c912843ca0ca6c4789",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_workbench_liquid_edges.gd",
+      "donor": "100644 blob b7aebed8ef44c901d471ddc779ba52a2fba28616",
+      "main": "100644 blob 0a86ccc89763a2aed04fdce7e68c97779311c13b",
+      "merge_base": "100644 blob 2deb9e864f06471071f0acb97c2ab0a3baab8698",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_workbench_physics_play.gd",
+      "donor": "100644 blob 34fb1f732ab1a81f3c3221199292d6202e5a4eea",
+      "main": "100644 blob 870c551d6a511760c0011aefc28b1c450d9ca014",
+      "merge_base": "100644 blob 689f7d2cf599d4212e01265e48ab16c628848e41",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_workbench_presentation_coherence.gd",
+      "donor": "100644 blob 81ef06214b964137d4c5a7bb3bd6848a0ac8d3de",
+      "main": "100644 blob c09474094daf7cf18e3ef6687c2f4481c4389d11",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "tools/ci/check_windows_evaluation_zip.ps1",
+      "donor": "100644 blob 878740feaebb69fd5de63c1588fcf5e29faa4f13",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/ci/native_pixel_integrated_qualification.py",
+      "donor": "100644 blob 7fb865b381527e641a6f0fd58cc915b9b6a05eeb",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/ci/package_engine_lab_windows.py",
+      "donor": "100644 blob ca4e93ebb6e1ed087fb3ba637d0bcd23463626ea",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/ci/reduce_pr566_mask_coherent_ab.py",
+      "donor": "100644 blob 771d56c5d73d13c6c2d89ff9a49d64383a04d893",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/ci/run_integrated_camera_performance.py",
+      "donor": "100644 blob 670d360eca2b911725223c5aa2a4ed8590d1a54a",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/ci/run_pr566_mask_coherent_windows.py",
+      "donor": "100644 blob dee5dcf99243a0b0096af883ba5976f99c5fc870",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/ci/run_workbench_qualification.py",
+      "donor": "100644 blob e2db9a887adb5ccc2097679283a9c442a679a13f",
+      "main": "100644 blob d8ffaab1c519ba3c3c6a04628c90ad06f792e61c",
+      "merge_base": "100644 blob 2b3e009eab34dbec163e3eea417a48c73e6fea01",
+      "state": "different"
+    },
+    {
+      "path": "tools/ci/test_integrated_camera_performance.py",
+      "donor": "100644 blob c998d51ed2dfba1c3ada8a628396a8d44177bc0c",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/ci/test_native_pixel_integrated_qualification.py",
+      "donor": "100644 blob a374d9c913edd5e2c74da737ba019313d1238bbe",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/material_catalogue/compatibility.py",
+      "donor": "100644 blob 19e751561aac69f7482263fe1c206264d376547e",
+      "main": "100644 blob 1c24cfabeddbe15d61f5d80b1836f1b826dbc8da",
+      "merge_base": "100644 blob c182b44b61ba8f75315e984a4631448f8d0c4f79",
+      "state": "different"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "observed_at": "2026-12-04",
+  "runs": [
+    {
+      "id": 44903909709,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+      "attempt": 1,
+      "name": "CI-OPT-002 fast contract qualification"
+    },
+    {
+      "id": 44948729271,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+      "attempt": 1,
+      "name": "Native C++ validation"
+    },
+    {
+      "id": 44959131042,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "371b9aef07e75cf99e20417884402a22a9ad58da",
+      "attempt": 1,
+      "name": "CI-OPT-003 worldgen same-worker proof"
+    },
+    {
+      "id": 44974802645,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "attempt": 1,
+      "name": "GDExtension build and current Godot regression"
+    },
+    {
+      "id": 44974802604,
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "attempt": 1,
+      "name": "Documentation and provenance"
+    },
+    {
+      "id": 44977849960,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+      "attempt": 1,
+      "name": "GDExtension build and current Godot regression"
+    },
+    {
+      "id": 44977850017,
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+      "attempt": 1,
+      "name": "Documentation and provenance"
+    },
+    {
+      "id": 44984940287,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "attempt": 1,
+      "name": "GDExtension build and current Godot regression"
+    },
+    {
+      "id": 44984940236,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "attempt": 1,
+      "name": "Documentation and provenance"
+    },
+    {
+      "id": 44989006830,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "attempt": 1,
+      "name": "GDExtension build and current Godot regression"
+    },
+    {
+      "id": 44989006734,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "attempt": 1,
+      "name": "Documentation and provenance"
+    },
+    {
+      "id": 44976089046,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "attempt": 1,
+      "name": "CI-RAMDISK-001 four-shard Linux Godot controlled comparison"
+    },
+    {
+      "id": 44976706404,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "attempt": 1,
+      "name": "CI-RAMFIRST-002 direct-checkout SSD versus RAM from first runner step"
+    }
+  ]
+}

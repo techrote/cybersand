@@ -1,0 +1,19 @@
+{
+  "candidate_path": "godot/tests/test_workbench_water_composition_native.gd",
+  "original_sha256": "219c7a8a91e0abeadc3ceb5c69e4610b5da1f31ce034a74c5eb649caa1934407",
+  "proposed_sha256": "9770aa8973ea24e342e7f5e1d0e6b984c4f4a904a84daff5d5540830e44e6fba",
+  "only_changed_function": "settled_framebuffer_layout",
+  "all_original_framebuffer_and_scientific_assertions_byte_identical": true,
+  "observed_control_size_request": [
+    953.599975585938,
+    596.0
+  ],
+  "observed_control_size_readback": [
+    953.600036621094,
+    596.0
+  ],
+  "exact_observed_delta_pixels": 6.103515625e-05,
+  "bounded_readback_allowance_pixels": 0.000244140625,
+  "old21pixel_reflow_not_accepted_by_bound": true,
+  "required_qualification": "Fresh complete applicable graphical population; headless diagnosis is not graphical qualification."
+}

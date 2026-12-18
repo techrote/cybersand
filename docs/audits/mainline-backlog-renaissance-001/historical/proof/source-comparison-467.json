@@ -1,0 +1,75 @@
+{
+  "pr": 467,
+  "title": "Repair: harden final capture claim release and alias containment",
+  "head": "e9dc1da27ca18e8efa964209fcd2de4d9546a255",
+  "ancestor": false,
+  "merge_base": "06522e300dcf91efbab0ac8f4f4370af72cf2029",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "bb97bd12257c60730080d16387e4f051277d72c9",
+  "changed_paths": [
+    {
+      "path": ".github/workflows/world-design-capture-repair-qualification.yml",
+      "donor": "100644 blob 12798a295564f70f055df5fd15570ef9f73f8850",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/capture_world_design_pack_smoke.gd",
+      "donor": "100644 blob 65f3e5cc4f0af3eacab1c113b9254500f3710219",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/check_world_design_pack_oracle.gd",
+      "donor": "100644 blob 31660a54e735738fd4527da89f7f063bdc1848a8",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/test_world_design_pack_adapter.gd",
+      "donor": "100644 blob 9ff8b7118d0eec3f9d710e3611fe758ae4362527",
+      "main": "100644 blob 89d4e737af54ec9845b5a149157ceb5b768d410a",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/world_design_capture_repair_campaign.py",
+      "donor": "100644 blob 55d3303ae3b4308633a170dd906bf20557281d58",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tools/WORLD_DESIGN_CAPTURE.md",
+      "donor": "100644 blob 76a202d62f23367a33059b523fdd295e88c44d5a",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tools/capture_world_design_pack.gd",
+      "donor": "100644 blob c1c8f002ca3e4addcf7d28498f79d582e58a635d",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tools/world_design_pack_adapter.gd",
+      "donor": "100644 blob b7498198544db3688c660fab37b60704ae2bfae9",
+      "main": "100644 blob b089a4e2104a61e1f6745491a6bd6fb06fd63559",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "godot/tools/world_design_pack_expected_rg8_20261105.json",
+      "donor": "100644 blob f96d50f113451a5a691958ca12189668f222e8fc",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    }
+  ]
+}

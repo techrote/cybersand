@@ -1,0 +1,1524 @@
+{
+  "pr": 668,
+  "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-ROSEWORK-001 \u2014 Rosework Gatehouse",
+  "head": "b01c300ac64993693e8b66f1b523e3f9dfa3baf1",
+  "ancestor": false,
+  "merge_base": "018bd09503d7f079ddac52e225c2f7daf8d678bf",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "bdcea552df5a48525e2dbfe97e7276d7ec06bb3e",
+  "changed_paths": [
+    {
+      "path": ".github/workflows/gentek-classic-draft-gallery.yml",
+      "donor": "100644 blob de7442cf904cbafa5fefda39a58356d191ff8fc0",
+      "main": "100644 blob 3aff40f2ade1876ebfe8e5e13aebccc2b6f23267",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": ".github/workflows/gentek-rosework-draft.yml",
+      "donor": "100644 blob 8fc2f13b6f3ad9b274a1ad6967535def233e5d17",
+      "main": "100644 blob 8fc2f13b6f3ad9b274a1ad6967535def233e5d17",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "Makefile",
+      "donor": "100644 blob c5dc6402b96939ef59b8adff1651d62f9218dd2e",
+      "main": "100644 blob b41f560cd4727ccd8980f214c4291a7162081a25",
+      "merge_base": "100644 blob fc832c9ea288b231ba86b719012223c36a4fc2fc",
+      "state": "different"
+    },
+    {
+      "path": "docs/README.md",
+      "donor": "100644 blob 70644d9b2e5ffc3e9edc065903a41736f0d7462d",
+      "main": "100644 blob e385c93652c7025dc52aaab2f2f926ab38eaab08",
+      "merge_base": "100644 blob 1090354f7f96b9af65a1d04e0fa9044b880cb431",
+      "state": "different"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-a_frame_hall.png",
+      "donor": "100644 blob 77771069e2e258108e3be5618d0e6fa37cce454e",
+      "main": "100644 blob 77771069e2e258108e3be5618d0e6fa37cce454e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-barrel_arcade.png",
+      "donor": "100644 blob c855f502b4842cac9fad2326026d7f919651e6c9",
+      "main": "100644 blob c855f502b4842cac9fad2326026d7f919651e6c9",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-basilica.png",
+      "donor": "100644 blob 92f0c828a6cbc87e511f3a281586a16fe064f808",
+      "main": "100644 blob 92f0c828a6cbc87e511f3a281586a16fe064f808",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-bowstring_truss.png",
+      "donor": "100644 blob 455abcbecfe09ee87d47431db59f8fb2965df34d",
+      "main": "100644 blob 455abcbecfe09ee87d47431db59f8fb2965df34d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-bridgehouse.png",
+      "donor": "100644 blob 59525220ff274b5d81a02fcd546957a64aac221d",
+      "main": "100644 blob 59525220ff274b5d81a02fcd546957a64aac221d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-butterfly_hall.png",
+      "donor": "100644 blob 3a456145a9c892dd791997168a170522d497188d",
+      "main": "100644 blob 3a456145a9c892dd791997168a170522d497188d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-buttress_crown.png",
+      "donor": "100644 blob 10483d26043d467151afb742c00d6afd05dfb2e6",
+      "main": "100644 blob 10483d26043d467151afb742c00d6afd05dfb2e6",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-buttress_wall.png",
+      "donor": "100644 blob c183ac367f9dd18ab191fa003c07e7a388eadcfb",
+      "main": "100644 blob c183ac367f9dd18ab191fa003c07e7a388eadcfb",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-cable_gallery.png",
+      "donor": "100644 blob 628fb9fe62b6a1f5c7319fbb787be55f6e975b55",
+      "main": "100644 blob 628fb9fe62b6a1f5c7319fbb787be55f6e975b55",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-cantilever_spine.png",
+      "donor": "100644 blob 27f9fc36c2426e152ed3742fa68fd21495b4db47",
+      "main": "100644 blob 27f9fc36c2426e152ed3742fa68fd21495b4db47",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-cascade_terrace.png",
+      "donor": "100644 blob e84cc56e174cd053d3217e72f7791cd5da88a998",
+      "main": "100644 blob e84cc56e174cd053d3217e72f7791cd5da88a998",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-chain_vault.png",
+      "donor": "100644 blob 69bda72888ea4a3de27da89b132966e21a6b6332",
+      "main": "100644 blob 69bda72888ea4a3de27da89b132966e21a6b6332",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-chevron_hall.png",
+      "donor": "100644 blob 71a0ce58d38bd1a29fe7b5c520a3cd4c0dee6690",
+      "main": "100644 blob 71a0ce58d38bd1a29fe7b5c520a3cd4c0dee6690",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-clerestory_hall.png",
+      "donor": "100644 blob 08e43ce9c20e387abaaa6f5518dd5630a01a59c7",
+      "main": "100644 blob 08e43ce9c20e387abaaa6f5518dd5630a01a59c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-colonnade.png",
+      "donor": "100644 blob 0ed1509fe2c6abab0bce5544589d21f202f8a8bf",
+      "main": "100644 blob 0ed1509fe2c6abab0bce5544589d21f202f8a8bf",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-corbel_arcade.png",
+      "donor": "100644 blob cf0f6815ff845cfb0e1a467e0e23a323223f7aa4",
+      "main": "100644 blob cf0f6815ff845cfb0e1a467e0e23a323223f7aa4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-cranked_beam.png",
+      "donor": "100644 blob 12f2ce3afdcb1eba5a70c97ebc669bf0879f0905",
+      "main": "100644 blob 12f2ce3afdcb1eba5a70c97ebc669bf0879f0905",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-crenellated_bridge.png",
+      "donor": "100644 blob 25966da723df9d75bf646e607150442e59794b1c",
+      "main": "100644 blob 25966da723df9d75bf646e607150442e59794b1c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-crossbeam_stack.png",
+      "donor": "100644 blob e9713b3c86e7dd682bd09ddf5c95e3b3b3b998db",
+      "main": "100644 blob e9713b3c86e7dd682bd09ddf5c95e3b3b3b998db",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-crown_bridge.png",
+      "donor": "100644 blob 730e8fcf624f3cbd199e00bc2dfc9e8095438eb5",
+      "main": "100644 blob 730e8fcf624f3cbd199e00bc2dfc9e8095438eb5",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-diamond_truss.png",
+      "donor": "100644 blob bdc1c56673d91b0dea81874700acc13bec2fd86e",
+      "main": "100644 blob bdc1c56673d91b0dea81874700acc13bec2fd86e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-double_cantilever.png",
+      "donor": "100644 blob 401c1e86195ac772242b45ea1f9ccaddf104e1f6",
+      "main": "100644 blob 401c1e86195ac772242b45ea1f9ccaddf104e1f6",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-drum_vault.png",
+      "donor": "100644 blob fb36837425be51bb608df106ba4f4e412d9c7a1f",
+      "main": "100644 blob fb36837425be51bb608df106ba4f4e412d9c7a1f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-fan_truss.png",
+      "donor": "100644 blob 9f5a7ef58bc322da265b970f3185b7ca6c0b1063",
+      "main": "100644 blob 9f5a7ef58bc322da265b970f3185b7ca6c0b1063",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-flying_buttress.png",
+      "donor": "100644 blob 9c4e503a19da4153a0766854e51edf751ed250af",
+      "main": "100644 blob 9c4e503a19da4153a0766854e51edf751ed250af",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-folded_plate_hall.png",
+      "donor": "100644 blob 1bd50b5e5a93182b1d26a92ca11b68eaafab26ef",
+      "main": "100644 blob 1bd50b5e5a93182b1d26a92ca11b68eaafab26ef",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-forked_gantry.png",
+      "donor": "100644 blob 7784dfe62db86d10001acb400c84f52f53e4653d",
+      "main": "100644 blob 7784dfe62db86d10001acb400c84f52f53e4653d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-hanging_arcade.png",
+      "donor": "100644 blob 73964cc51c055e4adabf05aee4d01eb7e573c937",
+      "main": "100644 blob 73964cc51c055e4adabf05aee4d01eb7e573c937",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-harp_bridge.png",
+      "donor": "100644 blob 115b12077f408bd29430003cf5a769fd77d10cb2",
+      "main": "100644 blob 115b12077f408bd29430003cf5a769fd77d10cb2",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-hourglass_pier.png",
+      "donor": "100644 blob 04b854c5c84a99176ec5bdafddad645b1aae6b65",
+      "main": "100644 blob 04b854c5c84a99176ec5bdafddad645b1aae6b65",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-inverted_arch.png",
+      "donor": "100644 blob 1a0aead66d5effb4fbe6947121e818d5374cb26e",
+      "main": "100644 blob 1a0aead66d5effb4fbe6947121e818d5374cb26e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-inverted_trestle.png",
+      "donor": "100644 blob 5431b1178d80ce12efc6fcd9295500bc5fe4b193",
+      "main": "100644 blob 5431b1178d80ce12efc6fcd9295500bc5fe4b193",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-kingpost_frame.png",
+      "donor": "100644 blob b05a976124824ed6c7f1d972c0a3f9a3720bdf00",
+      "main": "100644 blob b05a976124824ed6c7f1d972c0a3f9a3720bdf00",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-ladder_bridge.png",
+      "donor": "100644 blob 5061d102a4780c7ffa389f5ec4cbbbc1048d0e25",
+      "main": "100644 blob 5061d102a4780c7ffa389f5ec4cbbbc1048d0e25",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-lantern_tower.png",
+      "donor": "100644 blob 252f58eb5ff8d6e11277cc5f817b612065ed4baa",
+      "main": "100644 blob 252f58eb5ff8d6e11277cc5f817b612065ed4baa",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-lattice_tower.png",
+      "donor": "100644 blob fc8f601dfd8bd1aed9db88cf3694f43d2fdc98c1",
+      "main": "100644 blob fc8f601dfd8bd1aed9db88cf3694f43d2fdc98c1",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-lenticular_bridge.png",
+      "donor": "100644 blob 83efa190f1c2c7634377ec3ebcdfd6722324b273",
+      "main": "100644 blob 83efa190f1c2c7634377ec3ebcdfd6722324b273",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-monopod_tower.png",
+      "donor": "100644 blob 5ffe2dc9143b1315216508e58bfc713fcf541036",
+      "main": "100644 blob 5ffe2dc9143b1315216508e58bfc713fcf541036",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-mushroom_deck.png",
+      "donor": "100644 blob 0a0b108a185d7b25809591dc2ad8b559abb8d745",
+      "main": "100644 blob 0a0b108a185d7b25809591dc2ad8b559abb8d745",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-nested_arcade.png",
+      "donor": "100644 blob 9e4b585e8a4ff48248a9d49626461dd18da32b4a",
+      "main": "100644 blob 9e4b585e8a4ff48248a9d49626461dd18da32b4a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-offset_arcade.png",
+      "donor": "100644 blob 7d795f82dc38da76454158120e40d04df75dcaae",
+      "main": "100644 blob 7d795f82dc38da76454158120e40d04df75dcaae",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-pointed_arcade.png",
+      "donor": "100644 blob 9923739217b1d18e625f88d2272fb6101402a9a6",
+      "main": "100644 blob 9923739217b1d18e625f88d2272fb6101402a9a6",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-portal_frame.png",
+      "donor": "100644 blob c7b00c9cff5e2a222a60ad6788892ad0ca7403f0",
+      "main": "100644 blob c7b00c9cff5e2a222a60ad6788892ad0ca7403f0",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-pratt_truss.png",
+      "donor": "100644 blob 733050ef9b8aaf134cb34a0576773b86f08baef4",
+      "main": "100644 blob 733050ef9b8aaf134cb34a0576773b86f08baef4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-pyramidal_frame.png",
+      "donor": "100644 blob da8b5274d3bb760b4a1e9a871ffe5ccf030dc32e",
+      "main": "100644 blob da8b5274d3bb760b4a1e9a871ffe5ccf030dc32e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-queenpost_frame.png",
+      "donor": "100644 blob 8d887f2dcf702bb4353ea92b9b31af16049c6255",
+      "main": "100644 blob 8d887f2dcf702bb4353ea92b9b31af16049c6255",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-radial_stay_bridge.png",
+      "donor": "100644 blob 2bf57b3568497e881e8aba5e260224f0948014d4",
+      "main": "100644 blob 2bf57b3568497e881e8aba5e260224f0948014d4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-rib_vault.png",
+      "donor": "100644 blob 272a95d50338b660f7128e549f82ecbd9502c733",
+      "main": "100644 blob 272a95d50338b660f7128e549f82ecbd9502c733",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-ring_pier.png",
+      "donor": "100644 blob 3b9833f616ec0f0e579ad0bc5fe79f4c2feee885",
+      "main": "100644 blob 3b9833f616ec0f0e579ad0bc5fe79f4c2feee885",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-sawtooth_gallery.png",
+      "donor": "100644 blob f53d141c534031de0f9097799436aa2b44784a3a",
+      "main": "100644 blob f53d141c534031de0f9097799436aa2b44784a3a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-scalloped_vault.png",
+      "donor": "100644 blob 09f6f3ead4781bfee856e6c90d1b365a44af0f4b",
+      "main": "100644 blob 09f6f3ead4781bfee856e6c90d1b365a44af0f4b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-shelf_stack.png",
+      "donor": "100644 blob 88b6e3927e6e67d19b690f39ae195caf247b04cb",
+      "main": "100644 blob 88b6e3927e6e67d19b690f39ae195caf247b04cb",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-space_frame.png",
+      "donor": "100644 blob 354e78ec04ceb4a5e0a816f2ebff004a366f0c2c",
+      "main": "100644 blob 354e78ec04ceb4a5e0a816f2ebff004a366f0c2c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-spine_arcade.png",
+      "donor": "100644 blob 76bae8dfb5d686220b6b42a0887931860cafb80b",
+      "main": "100644 blob 76bae8dfb5d686220b6b42a0887931860cafb80b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-split_pier.png",
+      "donor": "100644 blob 0e8a943a60133c982d7d841a9d34c087d2b0dccb",
+      "main": "100644 blob 0e8a943a60133c982d7d841a9d34c087d2b0dccb",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-stacked_arcade.png",
+      "donor": "100644 blob dd2c9200c1eebf8a7c5a2cac8be22586ff5be46f",
+      "main": "100644 blob dd2c9200c1eebf8a7c5a2cac8be22586ff5be46f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-staggered_balcony.png",
+      "donor": "100644 blob cd84e4bd433d731d33cc38f93d9103ec5cc1a678",
+      "main": "100644 blob cd84e4bd433d731d33cc38f93d9103ec5cc1a678",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-stepped_aqueduct.png",
+      "donor": "100644 blob 5d34596e3ac8ff6f6a99e5c27b529d9d865c79fe",
+      "main": "100644 blob 5d34596e3ac8ff6f6a99e5c27b529d9d865c79fe",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-stepped_buttress.png",
+      "donor": "100644 blob 59232d671bde8a23d881a43f7173d1be492951bb",
+      "main": "100644 blob 59232d671bde8a23d881a43f7173d1be492951bb",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-suspended_deck.png",
+      "donor": "100644 blob 8dec195a6164512cd3f323046ad4639b0607da65",
+      "main": "100644 blob 430b2ba37e3aee6f799e94dfa37bff97537d5b4c",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-suspension_pylon.png",
+      "donor": "100644 blob fa09ca30e51eeefdeb8bbee0ad4c7fe349a21f58",
+      "main": "100644 blob fa09ca30e51eeefdeb8bbee0ad4c7fe349a21f58",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-trestle.png",
+      "donor": "100644 blob ffe6b2b73bdb8b3e7171e1047460e4d1cf9970a8",
+      "main": "100644 blob ffe6b2b73bdb8b3e7171e1047460e4d1cf9970a8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-tripod_frame.png",
+      "donor": "100644 blob 0c059c7d2c0260e7d21e2a89287baed282a6c622",
+      "main": "100644 blob 0c059c7d2c0260e7d21e2a89287baed282a6c622",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-triptych_arcade.png",
+      "donor": "100644 blob c5f32d864c9051e975b0a7d7e55758bf3afab8bb",
+      "main": "100644 blob c5f32d864c9051e975b0a7d7e55758bf3afab8bb",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-twin_mast_bridge.png",
+      "donor": "100644 blob 6318517f0122bef5aced904a21968237d0b95404",
+      "main": "100644 blob 6318517f0122bef5aced904a21968237d0b95404",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-vierendeel_frame.png",
+      "donor": "100644 blob 38d97d9d8050a767715abaacc4032494e42d2568",
+      "main": "100644 blob 38d97d9d8050a767715abaacc4032494e42d2568",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-warren_truss.png",
+      "donor": "100644 blob 69e0fd09761889da36cdc85f44adab59e7d0c225",
+      "main": "100644 blob 69e0fd09761889da36cdc85f44adab59e7d0c225",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-wedge_gallery.png",
+      "donor": "100644 blob 7300f31a540b8d7316dd383deb86d589cdf37219",
+      "main": "100644 blob 7300f31a540b8d7316dd383deb86d589cdf37219",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-yoke_bridge.png",
+      "donor": "100644 blob 5832ca645efbbd6ecc951ddd7225273531856e21",
+      "main": "100644 blob 5832ca645efbbd6ecc951ddd7225273531856e21",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-ziggurat_arcade.png",
+      "donor": "100644 blob 365ebc5a25c99939dbaea288f828aeaa46279c5b",
+      "main": "100644 blob 365ebc5a25c99939dbaea288f828aeaa46279c5b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-zigzag_bridge.png",
+      "donor": "100644 blob 7f25f4ea401e404d79460c81421e78569a939abe",
+      "main": "100644 blob 7f25f4ea401e404d79460c81421e78569a939abe",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-classic/classic-gentek-zigzag_pier.png",
+      "donor": "100644 blob 9e7b9895a0e0887cfb74f978d0ce70a10c6eee10",
+      "main": "100644 blob 9e7b9895a0e0887cfb74f978d0ce70a10c6eee10",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/01-hero-512.png",
+      "donor": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "main": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/02-hero-landscape.png",
+      "donor": "100644 blob ef9ab32c1efa2e144d22622a198e304c0b2f6826",
+      "main": "100644 blob ef9ab32c1efa2e144d22622a198e304c0b2f6826",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/03-hero-large.png",
+      "donor": "100644 blob 44c590d20317e87e226509cf709c8d11b52e9547",
+      "main": "100644 blob 44c590d20317e87e226509cf709c8d11b52e9547",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/04-seed-1.png",
+      "donor": "100644 blob 03ceb96d14454d4a1739b81dd7906feedfe579e2",
+      "main": "100644 blob 03ceb96d14454d4a1739b81dd7906feedfe579e2",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/05-seed-7.png",
+      "donor": "100644 blob d15b56806c2e60cad948e507bca0d89d8172a040",
+      "main": "100644 blob d15b56806c2e60cad948e507bca0d89d8172a040",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/06-seed-19.png",
+      "donor": "100644 blob 39b72a5c30035db0cf05ef8d920200006e2c194c",
+      "main": "100644 blob 39b72a5c30035db0cf05ef8d920200006e2c194c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/07-seed-42.png",
+      "donor": "100644 blob 28382e24d4495d280db9e93f390a5be07eb5c81f",
+      "main": "100644 blob 28382e24d4495d280db9e93f390a5be07eb5c81f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/08-seed-271828.png",
+      "donor": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "main": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/09-seed-8675309.png",
+      "donor": "100644 blob 0aeaea8d5d6de1d230da002b6a80f38022c51049",
+      "main": "100644 blob 0aeaea8d5d6de1d230da002b6a80f38022c51049",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/10-small-rose.png",
+      "donor": "100644 blob c4fdc439a6b34cace419f438512a1f6119284155",
+      "main": "100644 blob c4fdc439a6b34cace419f438512a1f6119284155",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/11-large-rose.png",
+      "donor": "100644 blob 8c075d69cab6b8491e68e01329f479cd9bd31655",
+      "main": "100644 blob 8c075d69cab6b8491e68e01329f479cd9bd31655",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/12-short-towers.png",
+      "donor": "100644 blob cca542132d4c026aa1abd3cc3677bf7976ec8191",
+      "main": "100644 blob cca542132d4c026aa1abd3cc3677bf7976ec8191",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/13-tall-towers.png",
+      "donor": "100644 blob a3d768d87bea9a90c5713d0896440e421b2aa6c7",
+      "main": "100644 blob a3d768d87bea9a90c5713d0896440e421b2aa6c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/14-thin-tracery.png",
+      "donor": "100644 blob 87038ea080c8244d54bfdead3a62a29fb4e0740a",
+      "main": "100644 blob 87038ea080c8244d54bfdead3a62a29fb4e0740a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/15-heavy-tracery.png",
+      "donor": "100644 blob d3d4c0b208810de43a74fac7753a9969a407e510",
+      "main": "100644 blob d3d4c0b208810de43a74fac7753a9969a407e510",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/16-glazing-on.png",
+      "donor": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "main": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/17-glazing-off.png",
+      "donor": "100644 blob 20db49296aefd53a8879603895041b46e16d37f9",
+      "main": "100644 blob 20db49296aefd53a8879603895041b46e16d37f9",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/18-side-doors-off.png",
+      "donor": "100644 blob 731fe2893d7f5e1f21737fe3eaaafe0e103486c0",
+      "main": "100644 blob 731fe2893d7f5e1f21737fe3eaaafe0e103486c0",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/19-negative-origin.png",
+      "donor": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "main": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/20-pointed-arcade.png",
+      "donor": "100644 blob 59c7b263919bd71f55c7435953f1a53ea15d7ec7",
+      "main": "100644 blob 59c7b263919bd71f55c7435953f1a53ea15d7ec7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/21-drum-vault.png",
+      "donor": "100644 blob 9c51564f53bbc35c29a81348044a46f299f34090",
+      "main": "100644 blob 9c51564f53bbc35c29a81348044a46f299f34090",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/22-basilica.png",
+      "donor": "100644 blob 056d772a3bd40f3b2ae0d16f7f63b0cded516f31",
+      "main": "100644 blob 056d772a3bd40f3b2ae0d16f7f63b0cded516f31",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/23-side-doors-on.png",
+      "donor": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "main": "100644 blob 34581d06bedcf914da03b4ef66eecaef9aaa51c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/24-rose-detail.png",
+      "donor": "100644 blob 14795b0fda4fd51505b00ae2d5ca5375493394e1",
+      "main": "100644 blob 14795b0fda4fd51505b00ae2d5ca5375493394e1",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/25-gate-detail.png",
+      "donor": "100644 blob e77af4ab83cbe6307a34dd729c05b9350cbbdc45",
+      "main": "100644 blob e77af4ab83cbe6307a34dd729c05b9350cbbdc45",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/27-comparison.png",
+      "donor": "100644 blob b65d702bedcfd549805099f9b7abf0d613ae9845",
+      "main": "100644 blob b65d702bedcfd549805099f9b7abf0d613ae9845",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/28-contact-heroes-seeds.png",
+      "donor": "100644 blob 2889f8b9ef9dc999730a9a28df77c15a7025ed11",
+      "main": "100644 blob 2889f8b9ef9dc999730a9a28df77c15a7025ed11",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/29-contact-controls.png",
+      "donor": "100644 blob b975b9c7d7af8465300e1c3315aa8d3b946ae051",
+      "main": "100644 blob b975b9c7d7af8465300e1c3315aa8d3b946ae051",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/README.md",
+      "donor": "100644 blob a52327d5de0faea8fd1f0cc57df66bfc8cb40522",
+      "main": "100644 blob a52327d5de0faea8fd1f0cc57df66bfc8cb40522",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/architecture-native.json",
+      "donor": "100644 blob 4d6324497bf7ebc32fd07e9fae21f69dc985c055",
+      "main": "100644 blob 4d6324497bf7ebc32fd07e9fae21f69dc985c055",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/benchmark.json",
+      "donor": "100644 blob 37cac86ce4f0bc36672d83c98777c239c2c22862",
+      "main": "100644 blob 37cac86ce4f0bc36672d83c98777c239c2c22862",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/ci-benchmark.json",
+      "donor": "100644 blob 1f7cf5da34d2068f6283f1e3c62510ba8c6d352c",
+      "main": "100644 blob 1f7cf5da34d2068f6283f1e3c62510ba8c6d352c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/ci-qualification.json",
+      "donor": "100644 blob 3dd3af490e01c6e0a02dc931c18572e27066d86d",
+      "main": "100644 blob 3dd3af490e01c6e0a02dc931c18572e27066d86d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/ci-summary.json",
+      "donor": "100644 blob e43c9289f1523fad48ee4a80ef64458eef05fe52",
+      "main": "100644 blob e43c9289f1523fad48ee4a80ef64458eef05fe52",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/independent-review.md",
+      "donor": "100644 blob 47ff70327088d1df89fad286e849ea62b05dd0fe",
+      "main": "100644 blob 47ff70327088d1df89fad286e849ea62b05dd0fe",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/legacy-comparison.json",
+      "donor": "100644 blob e17098c92f283a783f8c6aece3cb602b995bbeb3",
+      "main": "100644 blob e17098c92f283a783f8c6aece3cb602b995bbeb3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/manifest.json",
+      "donor": "100644 blob 3748f151d201debf675fc5c872fd825360c0f714",
+      "main": "100644 blob 3748f151d201debf675fc5c872fd825360c0f714",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/native-tests.json",
+      "donor": "100644 blob af24a3ab772d08dc2a75fd29c6d163e1adacb1d1",
+      "main": "100644 blob af24a3ab772d08dc2a75fd29c6d163e1adacb1d1",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/performance-summary.json",
+      "donor": "100644 blob 9854a309f2f98fa4817a7281e73937c87a5d5959",
+      "main": "100644 blob 9854a309f2f98fa4817a7281e73937c87a5d5959",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/publication-attestation.json",
+      "donor": "100644 blob 754c3bb3edea232032c69d5469409db698ca1c85",
+      "main": "100644 blob 754c3bb3edea232032c69d5469409db698ca1c85",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/qualification.json",
+      "donor": "100644 blob 8a6365e7da6fe5645946d2f4fc1a7eab25e6c7f2",
+      "main": "100644 blob 8a6365e7da6fe5645946d2f4fc1a7eab25e6c7f2",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/review-rosework-final-attestation.json",
+      "donor": "100644 blob f293bd9fc29e2a27d7e7d5fd0ce08b090b0ffd1b",
+      "main": "100644 blob f293bd9fc29e2a27d7e7d5fd0ce08b090b0ffd1b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/runtime-identity.json",
+      "donor": "100644 blob 4070715c8544f878b1e8d5efbb741e1cfb45cf75",
+      "main": "100644 blob 4070715c8544f878b1e8d5efbb741e1cfb45cf75",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/source-identity.json",
+      "donor": "100644 blob faee33f1bb1be74b209c7303063e18c1f81cadc0",
+      "main": "100644 blob faee33f1bb1be74b209c7303063e18c1f81cadc0",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/source-inputs.json",
+      "donor": "100644 blob cac30279695df74a9166f453f6f8509654d97884",
+      "main": "100644 blob cac30279695df74a9166f453f6f8509654d97884",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/source-verification.json",
+      "donor": "100644 blob 037b4694ebbeaedd0af178c4bd14db1e4faa825f",
+      "main": "100644 blob 037b4694ebbeaedd0af178c4bd14db1e4faa825f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/images/gentek-rosework/viaduct-comparison.json",
+      "donor": "100644 blob eac2f5055b842a345160ccae31533b1ecf52ea71",
+      "main": "100644 blob eac2f5055b842a345160ccae31533b1ecf52ea71",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/operations/gentek-rosework-showcase.md",
+      "donor": "100644 blob 57318bd1c56a4ba213cecdea554a92fed17a1d60",
+      "main": "100644 blob 57318bd1c56a4ba213cecdea554a92fed17a1d60",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/reference/retrieval-corpus.json",
+      "donor": "100644 blob b4564dfe8449e88de43292e2a6d9ca32c8884448",
+      "main": "100644 blob c8df58ca0ccbd94530002253b3473959ca15d79c",
+      "merge_base": "100644 blob 62d1d7c64bea1b0ba48cbd511e309bc5609cd2e3",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/retrieval-index.md",
+      "donor": "100644 blob fac76571535777ebd3d5cdca7d94b345b0244b4f",
+      "main": "100644 blob 82b6f04789eaf111f4735d9a3167c81a94625224",
+      "merge_base": "100644 blob b24de02ed3af1b8e74baa0925bb162f17742b0dd",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "donor": "100644 blob 4e9a2aca4ef809ff76f976c366048ffa28e3f3c2",
+      "main": "100644 blob 7146360a31a18b1034a851e3be8e73a8a179ebc7",
+      "merge_base": "100644 blob 39a0b00acc8a68d3f6f5ea1bb134c096e664862e",
+      "state": "different"
+    },
+    {
+      "path": "docs/research/gentek-classic-001.md",
+      "donor": "100644 blob ccb1be1e63819d4784056812c96ee0edd5d21a92",
+      "main": "100644 blob f51a806f125e94678075997a0b58f59e666ee0e8",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "docs/systems/architectural-generator.md",
+      "donor": "100644 blob bb859e3db13fe80d258210af0446ea47858f1642",
+      "main": "100644 blob 376c62f138175a52c8de39ad5e1f3c61de05be87",
+      "merge_base": "100644 blob 1f15087b56a5f5ea47105633a166c62dc68012ff",
+      "state": "different"
+    },
+    {
+      "path": "examples/worldgen/architectural/a-frame-hall.style.json",
+      "donor": "100644 blob bda9a4cdfffebaa143d52690e8633abfc6de04f5",
+      "main": "100644 blob bda9a4cdfffebaa143d52690e8633abfc6de04f5",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/barrel-arcade.style.json",
+      "donor": "100644 blob 66a6982718730564f656fe5d2ebb32998ceecea0",
+      "main": "100644 blob 66a6982718730564f656fe5d2ebb32998ceecea0",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/basilica.style.json",
+      "donor": "100644 blob 6b2a6c080525e20efc827be577efc33e2063587d",
+      "main": "100644 blob 6b2a6c080525e20efc827be577efc33e2063587d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/bowstring-truss.style.json",
+      "donor": "100644 blob 19c4f26ed3ac30e4a44537243ccd32be4b3daf2b",
+      "main": "100644 blob 19c4f26ed3ac30e4a44537243ccd32be4b3daf2b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/bridgehouse.style.json",
+      "donor": "100644 blob 82b7c4a64751bc47ec2971047ebd3d6fd770f38d",
+      "main": "100644 blob 82b7c4a64751bc47ec2971047ebd3d6fd770f38d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/butterfly-hall.style.json",
+      "donor": "100644 blob 444bc8e3d11972055d0c368a30c5a4e63caca278",
+      "main": "100644 blob 444bc8e3d11972055d0c368a30c5a4e63caca278",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/buttress-crown.style.json",
+      "donor": "100644 blob 85a394fc57c1c4573d093c85bcb59f6e7b649851",
+      "main": "100644 blob 85a394fc57c1c4573d093c85bcb59f6e7b649851",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/buttress-wall.style.json",
+      "donor": "100644 blob 77da6d7ca99940226ce950d13d57493ee076b592",
+      "main": "100644 blob 77da6d7ca99940226ce950d13d57493ee076b592",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/cable-gallery.style.json",
+      "donor": "100644 blob 5d779f50596a4789f3445773ba0a582404a52abc",
+      "main": "100644 blob 5d779f50596a4789f3445773ba0a582404a52abc",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/cantilever-spine.style.json",
+      "donor": "100644 blob bb134f6890876901dbad7be6d2d9f59b42fdf2c9",
+      "main": "100644 blob bb134f6890876901dbad7be6d2d9f59b42fdf2c9",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/cascade-terrace.style.json",
+      "donor": "100644 blob 978960f0c532e386474f47cf01659b67ae03b3ff",
+      "main": "100644 blob 978960f0c532e386474f47cf01659b67ae03b3ff",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/chain-vault.style.json",
+      "donor": "100644 blob bbd31ede05babee2ad92d171129752ee84389433",
+      "main": "100644 blob bbd31ede05babee2ad92d171129752ee84389433",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/chevron-hall.style.json",
+      "donor": "100644 blob bdb7029ef6c07e2cb5ecb4df64113fde26c688a2",
+      "main": "100644 blob bdb7029ef6c07e2cb5ecb4df64113fde26c688a2",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/clerestory-hall.style.json",
+      "donor": "100644 blob b5dd9a988792df31833a16aa1ae4ae4d4fda950c",
+      "main": "100644 blob b5dd9a988792df31833a16aa1ae4ae4d4fda950c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/colonnade.style.json",
+      "donor": "100644 blob 666c5c3b83afa51a14ab6cd485fa55bfa9cebe47",
+      "main": "100644 blob 666c5c3b83afa51a14ab6cd485fa55bfa9cebe47",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/corbel-arcade.style.json",
+      "donor": "100644 blob 6e9ff2eb6d6834309009a4e8c96fa827c509424c",
+      "main": "100644 blob 6e9ff2eb6d6834309009a4e8c96fa827c509424c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/cranked-beam.style.json",
+      "donor": "100644 blob abbe0e611d03ff1fa2f77fcea0704bf48cffe518",
+      "main": "100644 blob abbe0e611d03ff1fa2f77fcea0704bf48cffe518",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/crenellated-bridge.style.json",
+      "donor": "100644 blob 232423666f93b2e2be8f00fd1a92e4d24f59b7cc",
+      "main": "100644 blob 232423666f93b2e2be8f00fd1a92e4d24f59b7cc",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/crossbeam-stack.style.json",
+      "donor": "100644 blob 8d97793d59bbc26294ae9100a0cdaacb0916bf60",
+      "main": "100644 blob 8d97793d59bbc26294ae9100a0cdaacb0916bf60",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/crown-bridge.style.json",
+      "donor": "100644 blob cb08c742edddf96673c0d3af4af9e8642c3610dc",
+      "main": "100644 blob cb08c742edddf96673c0d3af4af9e8642c3610dc",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/diamond-truss.style.json",
+      "donor": "100644 blob 565b7b02e03fdff9d76e28fedc8a4af392677457",
+      "main": "100644 blob 565b7b02e03fdff9d76e28fedc8a4af392677457",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/double-cantilever.style.json",
+      "donor": "100644 blob 6a400279efecce5475885fdac0775063a71e9056",
+      "main": "100644 blob 6a400279efecce5475885fdac0775063a71e9056",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/drum-vault.style.json",
+      "donor": "100644 blob 10f42b01a2ac1081975f0dd0577c412fb7241339",
+      "main": "100644 blob 10f42b01a2ac1081975f0dd0577c412fb7241339",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/fan-truss.style.json",
+      "donor": "100644 blob d49fd095817a78f593e592dadb9590af896377bc",
+      "main": "100644 blob d49fd095817a78f593e592dadb9590af896377bc",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/flying-buttress.style.json",
+      "donor": "100644 blob 74f2c11baf71fa6f06058439804c7a38811a859c",
+      "main": "100644 blob 74f2c11baf71fa6f06058439804c7a38811a859c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/folded-plate-hall.style.json",
+      "donor": "100644 blob 7bf5ad0984d801ede815b4f0420f19800f90d6bc",
+      "main": "100644 blob 7bf5ad0984d801ede815b4f0420f19800f90d6bc",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/forked-gantry.style.json",
+      "donor": "100644 blob 499aa79e713ec664706c0c71b30ba7c86b3ba799",
+      "main": "100644 blob 499aa79e713ec664706c0c71b30ba7c86b3ba799",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/hanging-arcade.style.json",
+      "donor": "100644 blob 3bb16a05adc570b57691618764b87f7a24b2197a",
+      "main": "100644 blob 3bb16a05adc570b57691618764b87f7a24b2197a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/harp-bridge.style.json",
+      "donor": "100644 blob d2d39d2e8abc9f8ca54e4d2626b8067e7fada839",
+      "main": "100644 blob d2d39d2e8abc9f8ca54e4d2626b8067e7fada839",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/hourglass-pier.style.json",
+      "donor": "100644 blob 20aec9d18fd254e7a5a23198568cb31f80798d32",
+      "main": "100644 blob 20aec9d18fd254e7a5a23198568cb31f80798d32",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/inverted-arch.style.json",
+      "donor": "100644 blob b477359272685d338e2b9b4db7028b2752d812fb",
+      "main": "100644 blob b477359272685d338e2b9b4db7028b2752d812fb",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/inverted-trestle.style.json",
+      "donor": "100644 blob d280877286970102ac853aafc9b9d7877256a945",
+      "main": "100644 blob d280877286970102ac853aafc9b9d7877256a945",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/kingpost-frame.style.json",
+      "donor": "100644 blob a94d36f59b9a3d9be84ee4b37866eca7eb2623f9",
+      "main": "100644 blob a94d36f59b9a3d9be84ee4b37866eca7eb2623f9",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/ladder-bridge.style.json",
+      "donor": "100644 blob b7c2316a3b93ed506bd77b7e54ae909c2160c8e7",
+      "main": "100644 blob b7c2316a3b93ed506bd77b7e54ae909c2160c8e7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/lantern-tower.style.json",
+      "donor": "100644 blob 8784c398dcd4f1db5cf06f2a8248591a9e9c0e83",
+      "main": "100644 blob 8784c398dcd4f1db5cf06f2a8248591a9e9c0e83",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/lattice-tower.style.json",
+      "donor": "100644 blob 8b2d8f9772287f4b0b79653d0da80f5070a1ac7f",
+      "main": "100644 blob 8b2d8f9772287f4b0b79653d0da80f5070a1ac7f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/lenticular-bridge.style.json",
+      "donor": "100644 blob 6b57e807fc05be9701782acee89208d2fbc5b1c5",
+      "main": "100644 blob 6b57e807fc05be9701782acee89208d2fbc5b1c5",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/monopod-tower.style.json",
+      "donor": "100644 blob 81b3636bee960b949a6e39895e26b60e8b177e76",
+      "main": "100644 blob 81b3636bee960b949a6e39895e26b60e8b177e76",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/mushroom-deck.style.json",
+      "donor": "100644 blob 1c83b3c77fcd750a4c906b2ef5f634b80495f924",
+      "main": "100644 blob 1c83b3c77fcd750a4c906b2ef5f634b80495f924",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/nested-arcade.style.json",
+      "donor": "100644 blob 9aec684e000700bd517e7859f32f69f703af5c27",
+      "main": "100644 blob 9aec684e000700bd517e7859f32f69f703af5c27",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/offset-arcade.style.json",
+      "donor": "100644 blob 459dae9d305cbcb89a7790a92e06cde6a63938b1",
+      "main": "100644 blob 459dae9d305cbcb89a7790a92e06cde6a63938b1",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/pointed-arcade.style.json",
+      "donor": "100644 blob 12c023a01a48217a215cce71c127b0fd15d5ec0d",
+      "main": "100644 blob 12c023a01a48217a215cce71c127b0fd15d5ec0d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/portal-frame.style.json",
+      "donor": "100644 blob dfcd25e92be0c101b562f26c7bdd499644731545",
+      "main": "100644 blob dfcd25e92be0c101b562f26c7bdd499644731545",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/pratt-truss.style.json",
+      "donor": "100644 blob 4286020e160f8c873250782bb7e8f3913e3a6f76",
+      "main": "100644 blob 4286020e160f8c873250782bb7e8f3913e3a6f76",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/pyramidal-frame.style.json",
+      "donor": "100644 blob 1be75bc47a53fb2b2c7d781b55e3d744d8ab102a",
+      "main": "100644 blob 1be75bc47a53fb2b2c7d781b55e3d744d8ab102a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/queenpost-frame.style.json",
+      "donor": "100644 blob ea5c4cb59076e8950556f42b38de68c8dac23dd8",
+      "main": "100644 blob ea5c4cb59076e8950556f42b38de68c8dac23dd8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/radial-stay-bridge.style.json",
+      "donor": "100644 blob f378041d69f884d25fc2d404865a67d602643958",
+      "main": "100644 blob f378041d69f884d25fc2d404865a67d602643958",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/rib-vault.style.json",
+      "donor": "100644 blob 8a8ef8515e37da5b8f1963814e300f1c9cc402d2",
+      "main": "100644 blob 8a8ef8515e37da5b8f1963814e300f1c9cc402d2",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/ring-pier.style.json",
+      "donor": "100644 blob f19fcdf89dd142e385f7928b1b9503fefe024de5",
+      "main": "100644 blob f19fcdf89dd142e385f7928b1b9503fefe024de5",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/rosework-gatehouse.style.json",
+      "donor": "100644 blob 76d85024c361e7b7c62d8664c9bd86059e11ec10",
+      "main": "100644 blob 76d85024c361e7b7c62d8664c9bd86059e11ec10",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/sawtooth-gallery.style.json",
+      "donor": "100644 blob 7849521ee54753744462dabd5d3008f435f719f9",
+      "main": "100644 blob 7849521ee54753744462dabd5d3008f435f719f9",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/scalloped-vault.style.json",
+      "donor": "100644 blob 274b1b0614c08e8a950eb65848ed26a3b84e374f",
+      "main": "100644 blob 274b1b0614c08e8a950eb65848ed26a3b84e374f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/shelf-stack.style.json",
+      "donor": "100644 blob b7218d3eea02f00dd7ca2770bd521cc2f2f16103",
+      "main": "100644 blob b7218d3eea02f00dd7ca2770bd521cc2f2f16103",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/space-frame.style.json",
+      "donor": "100644 blob 1d3e6a4d3c3b64cfe5f3f27b6b560d66a7542360",
+      "main": "100644 blob 1d3e6a4d3c3b64cfe5f3f27b6b560d66a7542360",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/spine-arcade.style.json",
+      "donor": "100644 blob 2d5e1579f7b01570d965e7639b83f56f2c45a9aa",
+      "main": "100644 blob 2d5e1579f7b01570d965e7639b83f56f2c45a9aa",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/split-pier.style.json",
+      "donor": "100644 blob a47f6664f814f0ff0b88323f0edca1d788a5c89f",
+      "main": "100644 blob a47f6664f814f0ff0b88323f0edca1d788a5c89f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/stacked-arcade.style.json",
+      "donor": "100644 blob 912902a4f2b5f116793734c76cfc78f96eab44cc",
+      "main": "100644 blob 912902a4f2b5f116793734c76cfc78f96eab44cc",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/staggered-balcony.style.json",
+      "donor": "100644 blob f3939aed5860312965926420218a8d3a88a80167",
+      "main": "100644 blob f3939aed5860312965926420218a8d3a88a80167",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/steel-trestle.style.json",
+      "donor": "100644 blob 4f4bd42f77704d64ae0fc888e7866d6acfd960e2",
+      "main": "100644 blob 4f4bd42f77704d64ae0fc888e7866d6acfd960e2",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/stepped-aqueduct.style.json",
+      "donor": "100644 blob 6b6607daaa8f61f7081524d18cdb8bac0eb8a46c",
+      "main": "100644 blob 6b6607daaa8f61f7081524d18cdb8bac0eb8a46c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/stepped-buttress.style.json",
+      "donor": "100644 blob e5630359495b8f0b47cbea5aad72cce78006bc1e",
+      "main": "100644 blob e5630359495b8f0b47cbea5aad72cce78006bc1e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/suspended-deck.style.json",
+      "donor": "100644 blob c86a9eb1380053bbe88fd3354f918b5325fb301f",
+      "main": "100644 blob c86a9eb1380053bbe88fd3354f918b5325fb301f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/suspension-pylon.style.json",
+      "donor": "100644 blob 193d2ba181b3a18c9b32df289c57343ad328d649",
+      "main": "100644 blob 193d2ba181b3a18c9b32df289c57343ad328d649",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/tripod-frame.style.json",
+      "donor": "100644 blob 247aee040e44afad91da72eebe46df58261cc325",
+      "main": "100644 blob 247aee040e44afad91da72eebe46df58261cc325",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/triptych-arcade.style.json",
+      "donor": "100644 blob b5af91d5ca194a09a1b9beefd1b2b2435807db5a",
+      "main": "100644 blob b5af91d5ca194a09a1b9beefd1b2b2435807db5a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/twin-mast-bridge.style.json",
+      "donor": "100644 blob 40ab3d76f9be8103a60a49c0a9fb1abf866f67e3",
+      "main": "100644 blob 40ab3d76f9be8103a60a49c0a9fb1abf866f67e3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/vierendeel-frame.style.json",
+      "donor": "100644 blob b1963e0890ee650beec2919a5d07b8be49999c35",
+      "main": "100644 blob b1963e0890ee650beec2919a5d07b8be49999c35",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/warren-truss.style.json",
+      "donor": "100644 blob 031964848016eb68fb52021e417cc48304aa53d5",
+      "main": "100644 blob 031964848016eb68fb52021e417cc48304aa53d5",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/wedge-gallery.style.json",
+      "donor": "100644 blob 61dc20af77a172b847a21f1e34e9ca855d59be9b",
+      "main": "100644 blob 61dc20af77a172b847a21f1e34e9ca855d59be9b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/yoke-bridge.style.json",
+      "donor": "100644 blob 924a263ad1bf0a3f0a0c150642cdfee57f043475",
+      "main": "100644 blob 924a263ad1bf0a3f0a0c150642cdfee57f043475",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/ziggurat-arcade.style.json",
+      "donor": "100644 blob de69ef1e637943944a185b4fe8b0c6d3095183ca",
+      "main": "100644 blob de69ef1e637943944a185b4fe8b0c6d3095183ca",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/zigzag-bridge.style.json",
+      "donor": "100644 blob fe26b4538d7b632457d9be9d6f8eef7d91c57571",
+      "main": "100644 blob fe26b4538d7b632457d9be9d6f8eef7d91c57571",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "examples/worldgen/architectural/zigzag-pier.style.json",
+      "donor": "100644 blob 672d530eebafdffcffda2fa7ec34d7074feef46a",
+      "main": "100644 blob 672d530eebafdffcffda2fa7ec34d7074feef46a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/native_extension/cyber_world_generator.cpp",
+      "donor": "100644 blob af8730455ac0211704ce71a31d27760d491b83a5",
+      "main": "100644 blob da3124a53feec1ec804dac30a30fe9e42389be9b",
+      "merge_base": "100644 blob 1fa4fdf2200540492536f1a4f0b46efb7e68850e",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/architectural_generator_project.gd",
+      "donor": "100644 blob febf5030078e20570ee508c8902e77043d6ccbed",
+      "main": "100644 blob aaebe1c361adad27cad7067cbeeeaa725f4ccb8c",
+      "merge_base": "100644 blob 9767fc741bc77b156f190c0bcef718f63fe0aa60",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_architectural_generator.gd",
+      "donor": "100644 blob d9966a6cbf9b0632bfc16b07abd935397d90a958",
+      "main": "100644 blob d650bd8a46565f21788750bba4d377e8f5df4483",
+      "merge_base": "100644 blob 838284db79d79581c0b2e8e9dc2a0f3fd6c488cb",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_architectural_project_contract.gd",
+      "donor": "100644 blob 839bce308463f23cf4230bc95f477b3e3c7f11a5",
+      "main": "100644 blob 4ad075c46b2af83188ba593a7c2c780df37c9820",
+      "merge_base": "100644 blob 8e1ddd388b730a92cdc274425a3b735d02533c83",
+      "state": "different"
+    },
+    {
+      "path": "native/src/generation_architecture_classic.inc",
+      "donor": "100644 blob 8a431557d0bb27bf2a9434e0782935c34e8ad8ba",
+      "main": "100644 blob 394d9175b55e95bc693f921eff680024b4f5e4e3",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "native/src/generation_architecture_rosework.inc",
+      "donor": "100644 blob 36bef469ce3bbac803b7e8e9490e168160cc7392",
+      "main": "100644 blob 36bef469ce3bbac803b7e8e9490e168160cc7392",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/src/world_generation.cpp",
+      "donor": "100644 blob 76a2c34f83f7411766f0f3bd4f9b8500808e7da0",
+      "main": "100644 blob 988151f280508c22747fafa5855cefe8137ecdbb",
+      "merge_base": "100644 blob a41beb3a593f695280254cec9e1445a875d8f7bc",
+      "state": "different"
+    },
+    {
+      "path": "native/tests/test_rosework_gatehouse.cpp",
+      "donor": "100644 blob c85e484be534986b8d93c04c382950c0628f360b",
+      "main": "100644 blob c85e484be534986b8d93c04c382950c0628f360b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/tests/test_world_generation.cpp",
+      "donor": "100644 blob 8c7f7bf5f5e723847087b398644c11595f6db9f6",
+      "main": "100644 blob 7ab60c31b9c0a2b8bfbc2ec131ea792eb7dade81",
+      "merge_base": "100644 blob e5b7717b089bc52af20980c0bef427440852371e",
+      "state": "different"
+    },
+    {
+      "path": "tools/architecture/qualify_rosework.py",
+      "donor": "100644 blob ee0e45b9995fcc3319cc240779981e956a5ea31c",
+      "main": "100644 blob 3d4d6c28e65455a6390ff872a4273f243bd74ef1",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "tools/architecture/render_rosework_gatehouse.py",
+      "donor": "100644 blob 8e1566560e9df68fe92fed938f6dc4b67f257507",
+      "main": "100644 blob 5cf70b41e1aafddd33aa9ef2b9232abc009fcb2a",
+      "merge_base": null,
+      "state": "different"
+    },
+    {
+      "path": "tools/architecture/requirements-render-linux.txt",
+      "donor": "100644 blob 22fc249cf9e480f9fd60a166196b96a624f8f175",
+      "main": "100644 blob 22fc249cf9e480f9fd60a166196b96a624f8f175",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/architecture/rosework_gatehouse_export.cpp",
+      "donor": "100644 blob e91b8b5f0b11b9944ac683f7097d69713b2fbc2c",
+      "main": "100644 blob e91b8b5f0b11b9944ac683f7097d69713b2fbc2c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/architecture/test_qualify_rosework.py",
+      "donor": "100644 blob da93048afaaf72b7759a15d4b2b1ac79844c50dd",
+      "main": "100644 blob d452e716d6d9eb35d5f231301176ab0ee592a05a",
+      "merge_base": null,
+      "state": "different"
+    }
+  ]
+}

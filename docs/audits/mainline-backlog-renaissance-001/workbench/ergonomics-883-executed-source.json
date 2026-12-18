@@ -1,0 +1,265 @@
+{
+  "schema": "cybersand-workbench-883-source-reconciliation-v1",
+  "pr": 883,
+  "head": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+  "later_complete_run": 47025680632,
+  "dispatcher_source": "771c2a3508ea887a4f90959accd2c60fb268a442",
+  "actual_application_source": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+  "independently_read_windows_job": 143978161345,
+  "original_job_text_characters": 183653,
+  "source_identity_log_lines": [
+    "2026-12-03T03:11:58.5371942Z   ref: 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:11:58.5382197Z   WB_SOURCE_COMMIT: 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:12:34.6639556Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" rev-parse --verify --quiet 4239af72e7cbd491e587bed1e407ac63727e4e91^{object}",
+    "2026-12-03T03:12:34.6640650Z 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:12:34.6803115Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" checkout --progress --force 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:12:39.0223624Z Note: switching to '4239af72e7cbd491e587bed1e407ac63727e4e91'.",
+    "2026-12-03T03:12:39.0230680Z HEAD is now at 4239af72e test(workbench): correct pose observation and detached fixture lifecycle",
+    "2026-12-03T03:12:39.4259295Z 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:12:40.4921431Z   WB_SOURCE_COMMIT: 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:12:40.6826532Z \u001b[36;1mexpected = os.environ[\"WB_SOURCE_COMMIT\"]\u001b[0m",
+    "2026-12-03T03:12:40.6829505Z \u001b[36;1m          \"dispatcher\": {\"commit\": os.environ[\"GITHUB_SHA\"], \"workflow_commit\": os.environ.get(\"GITHUB_WORKFLOW_SHA\"),\u001b[0m",
+    "2026-12-03T03:12:40.6959992Z   WB_SOURCE_COMMIT: 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:12:41.8692386Z     \"commit\": \"4239af72e7cbd491e587bed1e407ac63727e4e91\",",
+    "2026-12-03T03:12:41.8693434Z     \"commit\": \"771c2a3508ea887a4f90959accd2c60fb268a442\",",
+    "2026-12-03T03:12:41.8693797Z     \"workflow_commit\": \"771c2a3508ea887a4f90959accd2c60fb268a442\",",
+    "2026-12-03T03:12:41.9612211Z ##[group]Run python tools/ci/materialize_lfs.py --expected-source $env:WB_SOURCE_COMMIT --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output \"$env:RUNNER_TEMP/wb-windows-acquisition.json\" --allowance-seconds 600",
+    "2026-12-03T03:12:41.9616204Z \u001b[36;1mpython tools/ci/materialize_lfs.py --expected-source $env:WB_SOURCE_COMMIT --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output \"$env:RUNNER_TEMP/wb-windows-acquisition.json\" --allowance-seconds 600\u001b[0m",
+    "2026-12-03T03:12:41.9659705Z   WB_SOURCE_COMMIT: 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:12:45.9490084Z {\"allowance_seconds\": 600.0, \"backoff_seconds\": [], \"cleanup_reserve_seconds\": 10.0, \"commands\": [{\"allowance_seconds\": 589.891, \"command\": [\"git\", \"lfs\", \"install\", \"--local\"], \"joined\": true, \"label\": \"lfs-setup\", \"log\": \"lfs-setup.log\", \"log_bytes\": 40, \"log_sha256\": \"4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875\", \"pid\": 3280, \"returncode\": 0, \"seconds\": 0.3129999999999882, \"timed_out\": false}, {\"allowance_seconds\": 589.578, \"command\": [\"git\", \"lfs\", \"pull\", \"--include=godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe\", \"--exclude=\"], \"joined\": true, \"label\": \"lfs-pull-1\", \"log\": \"lfs-pull-1.log\", \"log_bytes\": 0, \"log_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"pid\": 4036, \"retryable_service_timeout\": false, \"returncode\": 0, \"seconds\": 2.7340000000000373, \"timed_out\": false}], \"max_attempts\": 3, \"objects\": [{\"actual_bytes\": 6901760, \"actual_sha256\": \"0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8\", \"bytes\": 6901760, \"path\": \"godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll\", \"sha256\": \"0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8\"}, {\"actual_bytes\": 9987072, \"actual_sha256\": \"b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7\", \"bytes\": 9987072, \"path\": \"godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll\", \"sha256\": \"b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7\"}, {\"actual_bytes\": 3283968, \"actual_sha256\": \"6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d\", \"bytes\": 3283968, \"path\": \"godot/tools/gentek_reciprocal.exe\", \"sha256\": \"6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d\"}], \"retry_scope\": \"observed Git LFS batch service timeout only\", \"schema\": \"cybersand-lfs-acquisition-v1\", \"seconds\": 3.2029999999999745, \"source_commit\": \"4239af72e7cbd491e587bed1e407ac63727e4e91\", \"status\": \"passed\"}",
+    "2026-12-03T03:12:49.2070644Z   WB_SOURCE_COMMIT: 4239af72e7cbd491e587bed1e407ac63727e4e91",
+    "2026-12-03T03:41:51.8956597Z   WB_SOURCE_COMMIT: 4239af72e7cbd491e587bed1e407ac63727e4e91"
+  ],
+  "jobs": [
+    {
+      "id": 143977868454,
+      "name": "admission",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47025680632,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact source and dispatcher custody",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check provider policy and isolated evidence verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 143978161175,
+      "name": "Linux independent ergonomics graphical interaction",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47025680632,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Record exact source and dispatcher custody",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Materialize retained Linux runtime and pinned official engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Execute the independent ergonomics regression population",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Publish original Linux graphical receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 143978161345,
+      "name": "Windows independent ergonomics graphical interaction",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47025680632,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Record exact source and dispatcher custody",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Materialize retained Windows runtime and pinned official engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Execute the independent ergonomics regression population",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Publish original Windows graphical receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15682871956,
+      "name": "wb-maintenance-ergonomics-windows-graphical-success-47025680632-1",
+      "size_in_bytes": 6053576,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682871956",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682871956/zip",
+      "expired": false,
+      "created_at": "2026-12-03T03:41:54Z",
+      "expires_at": "2027-03-03T03:11:12Z",
+      "updated_at": "2026-12-03T03:41:54Z",
+      "digest": "sha256:b14a861a98a83cebb38f48941485bb7c3f7e05fc14b74697708bf5652265739a",
+      "workflow_run": {
+        "id": 47025680632,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "qualification/workbench-ergonomics-production-002",
+        "head_sha": "771c2a3508ea887a4f90959accd2c60fb268a442"
+      }
+    },
+    {
+      "id": 15680319932,
+      "name": "wb-maintenance-ergonomics-linux-graphical-success-47025680632-1",
+      "size_in_bytes": 6002494,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680319932",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15680319932/zip",
+      "expired": false,
+      "created_at": "2026-12-03T03:21:07Z",
+      "expires_at": "2027-03-03T03:11:12Z",
+      "updated_at": "2026-12-03T03:21:07Z",
+      "digest": "sha256:8da2a1798659b77d0dd270b64951d111db0fd94e0c4c8ac1bde0211a6991dd23",
+      "workflow_run": {
+        "id": 47025680632,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "qualification/workbench-ergonomics-production-002",
+        "head_sha": "771c2a3508ea887a4f90959accd2c60fb268a442"
+      }
+    }
+  ],
+  "interpretation": "The later complete campaign passed on the stated application source. The workflow dispatcher is a separate identity. The PR body retains an older unresolved-failure statement. The earlier complete Linux actor failure and narrow nonreproduction remain adverse evidence.",
+  "original_failure_run": 47002691704,
+  "narrow_nonreproduction_run": 47011445999,
+  "physical_owner_acceptance": false
+}
