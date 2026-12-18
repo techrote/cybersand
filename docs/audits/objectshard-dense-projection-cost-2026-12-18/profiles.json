@@ -1,0 +1,634 @@
+{
+ "build": "c641prof4 a02aeadfcabb4b03ac0910025271f44f15dd13a8b4ceebc1c05e03957ad4d8ae (prof_patch 1..4 applied to a source copy; earlier prof builds c035e621..., 5045d009..., e3aeb229...)",
+ "options": {
+  "early": 700,
+  "jam": 0,
+  "route": "tower",
+  "segments": 4,
+  "sleep": false,
+  "steps": 2200,
+  "workers": 1
+ },
+ "runs": {
+  "p693": {
+   "hash": "0bed98da41be129d",
+   "late": 693.0,
+   "tick": 2201,
+   "timers_ns_calls": {
+    "coord_accept_motion": [
+     2564643806,
+     8800
+    ],
+    "coord_apply_poses": [
+     2561226118,
+     8800
+    ],
+    "coord_inspect_protected_contact": [
+     156637165,
+     863282
+    ],
+    "coord_plan_protected_contact": [
+     49471,
+     9
+    ],
+    "coord_rebuild_mask": [
+     2519071022,
+     8849
+    ],
+    "coord_reconcile_overlap": [
+     1821515604,
+     8849
+    ],
+    "lane_compatible_peer_sweeps": [
+     9815088,
+     2200
+    ],
+    "lane_grounded_columns": [
+     695073,
+     2256
+    ],
+    "lane_motion_prepare": [
+     0,
+     0
+    ],
+    "lane_peer_projection_pass": [
+     9711471,
+     2256
+    ],
+    "lane_prepare_initial_peer_contacts": [
+     17977011,
+     2256
+    ]
+   },
+   "witness_keys": [
+    "bodies",
+    "claims_near_source",
+    "compacts",
+    "contact_arrests",
+    "debris_stats",
+    "disturbed_tick",
+    "engine",
+    "label",
+    "lifetime_metrics",
+    "metrics",
+    "motion_diagnostic",
+    "native_contact",
+    "native_reason",
+    "notice",
+    "options",
+    "physical_hash",
+    "reason",
+    "runtime_sha256",
+    "stopped",
+    "tick"
+   ]
+  },
+  "p693b": {
+   "hash": "0bed98da41be129d",
+   "late": 693.0,
+   "tick": 2201,
+   "timers_ns_calls": {
+    "coord_accept_motion": [
+     2528850109,
+     8800
+    ],
+    "coord_apply_poses": [
+     2525473370,
+     8800
+    ],
+    "coord_inspect_protected_contact": [
+     156415961,
+     863282
+    ],
+    "coord_plan_protected_contact": [
+     38490,
+     9
+    ],
+    "coord_rebuild_mask": [
+     2483308456,
+     8849
+    ],
+    "coord_reconcile_overlap": [
+     1806672441,
+     8849
+    ],
+    "lane_compatible_peer_sweeps": [
+     10001812,
+     2200
+    ],
+    "lane_grounded_columns": [
+     717081,
+     2256
+    ],
+    "lane_motion_prepare": [
+     0,
+     0
+    ],
+    "lane_peer_projection_pass": [
+     9895537,
+     2256
+    ],
+    "lane_prepare_initial_peer_contacts": [
+     18097959,
+     2256
+    ],
+    "rebuild_after_raster": [
+     2093077469,
+     8849
+    ],
+    "rebuild_raster": [
+     345524544,
+     8849
+    ],
+    "reconcile_contacts": [
+     198748118,
+     8849
+    ],
+    "reconcile_ingress": [
+     92480293,
+     8849
+    ],
+    "reconcile_mask_scan": [
+     132521660,
+     8849
+    ]
+   },
+   "witness_keys": [
+    "bodies",
+    "claims_near_source",
+    "compacts",
+    "contact_arrests",
+    "debris_stats",
+    "disturbed_tick",
+    "engine",
+    "label",
+    "lifetime_metrics",
+    "metrics",
+    "motion_diagnostic",
+    "native_contact",
+    "native_reason",
+    "notice",
+    "options",
+    "physical_hash",
+    "reason",
+    "runtime_sha256",
+    "stopped",
+    "tick"
+   ]
+  },
+  "p693c": {
+   "hash": "0bed98da41be129d",
+   "late": 693.0,
+   "tick": 2201,
+   "timers_ns_calls": {
+    "coord_accept_motion": [
+     2447696262,
+     8800
+    ],
+    "coord_apply_poses": [
+     2444409506,
+     8800
+    ],
+    "coord_inspect_protected_contact": [
+     155756423,
+     863282
+    ],
+    "coord_plan_protected_contact": [
+     52431,
+     9
+    ],
+    "coord_rebuild_mask": [
+     2402324782,
+     8849
+    ],
+    "coord_reconcile_overlap": [
+     1720396796,
+     8849
+    ],
+    "lane_compatible_peer_sweeps": [
+     9741574,
+     2200
+    ],
+    "lane_grounded_columns": [
+     701488,
+     2256
+    ],
+    "lane_motion_prepare": [
+     0,
+     0
+    ],
+    "lane_peer_projection_pass": [
+     9642948,
+     2256
+    ],
+    "lane_prepare_initial_peer_contacts": [
+     17465868,
+     2256
+    ],
+    "rebuild_after_raster": [
+     2009869055,
+     8849
+    ],
+    "rebuild_raster": [
+     349466923,
+     8849
+    ],
+    "reconcile_compose_call": [
+     1077380987,
+     8849
+    ],
+    "reconcile_contacts": [
+     198808536,
+     8849
+    ],
+    "reconcile_ingress": [
+     104014059,
+     8849
+    ],
+    "reconcile_mask_scan": [
+     144886526,
+     8849
+    ],
+    "reconcile_occupancy_list": [
+     0,
+     0
+    ]
+   },
+   "witness_keys": [
+    "bodies",
+    "claims_near_source",
+    "compacts",
+    "contact_arrests",
+    "debris_stats",
+    "disturbed_tick",
+    "engine",
+    "label",
+    "lifetime_metrics",
+    "metrics",
+    "motion_diagnostic",
+    "native_contact",
+    "native_reason",
+    "notice",
+    "options",
+    "physical_hash",
+    "reason",
+    "runtime_sha256",
+    "stopped",
+    "tick"
+   ]
+  },
+  "p693d": {
+   "hash": "0bed98da41be129d",
+   "late": 693.0,
+   "tick": 2201,
+   "timers_ns_calls": {
+    "body_moved": [
+     0,
+     76186
+    ],
+    "body_static": [
+     0,
+     65158
+    ],
+    "cohort_all_static": [
+     0,
+     17
+    ],
+    "cohort_changed": [
+     0,
+     8832
+    ],
+    "coord_accept_motion": [
+     2459804784,
+     8800
+    ],
+    "coord_apply_poses": [
+     2456645069,
+     8800
+    ],
+    "coord_inspect_protected_contact": [
+     156543201,
+     863282
+    ],
+    "coord_plan_protected_contact": [
+     46392,
+     9
+    ],
+    "coord_rebuild_mask": [
+     2415063529,
+     8849
+    ],
+    "coord_reconcile_overlap": [
+     1729816282,
+     8849
+    ],
+    "lane_compatible_peer_sweeps": [
+     9456772,
+     2200
+    ],
+    "lane_grounded_columns": [
+     699060,
+     2256
+    ],
+    "lane_motion_prepare": [
+     0,
+     0
+    ],
+    "lane_peer_projection_pass": [
+     9344946,
+     2256
+    ],
+    "lane_prepare_initial_peer_contacts": [
+     17308393,
+     2256
+    ],
+    "rebuild_after_raster": [
+     2020338099,
+     8849
+    ],
+    "rebuild_raster": [
+     346272986,
+     8849
+    ],
+    "reconcile_compose_call": [
+     1083919595,
+     8849
+    ],
+    "reconcile_contacts": [
+     199317948,
+     8849
+    ],
+    "reconcile_ingress": [
+     104855640,
+     8849
+    ],
+    "reconcile_mask_scan": [
+     146168679,
+     8849
+    ],
+    "reconcile_occupancy_list": [
+     0,
+     0
+    ]
+   },
+   "witness_keys": [
+    "bodies",
+    "claims_near_source",
+    "compacts",
+    "contact_arrests",
+    "debris_stats",
+    "disturbed_tick",
+    "engine",
+    "label",
+    "lifetime_metrics",
+    "metrics",
+    "motion_diagnostic",
+    "native_contact",
+    "native_reason",
+    "notice",
+    "options",
+    "physical_hash",
+    "reason",
+    "runtime_sha256",
+    "stopped",
+    "tick"
+   ]
+  },
+  "p694d": {
+   "hash": "6ff3fc2b54810e84",
+   "late": 694.0,
+   "tick": 2201,
+   "timers_ns_calls": {
+    "body_moved": [
+     0,
+     76138
+    ],
+    "body_static": [
+     0,
+     65206
+    ],
+    "cohort_all_static": [
+     0,
+     17
+    ],
+    "cohort_changed": [
+     0,
+     8832
+    ],
+    "coord_accept_motion": [
+     2462582844,
+     8800
+    ],
+    "coord_apply_poses": [
+     2459103436,
+     8800
+    ],
+    "coord_inspect_protected_contact": [
+     154898438,
+     857826
+    ],
+    "coord_plan_protected_contact": [
+     61846,
+     16
+    ],
+    "coord_rebuild_mask": [
+     2416806827,
+     8849
+    ],
+    "coord_reconcile_overlap": [
+     1729997009,
+     8849
+    ],
+    "lane_compatible_peer_sweeps": [
+     13504132,
+     2200
+    ],
+    "lane_grounded_columns": [
+     690169,
+     2311
+    ],
+    "lane_motion_prepare": [
+     0,
+     0
+    ],
+    "lane_peer_projection_pass": [
+     13401087,
+     2311
+    ],
+    "lane_prepare_initial_peer_contacts": [
+     18251159,
+     2311
+    ],
+    "rebuild_after_raster": [
+     2023148210,
+     8849
+    ],
+    "rebuild_raster": [
+     346185234,
+     8849
+    ],
+    "reconcile_compose_call": [
+     1083736126,
+     8849
+    ],
+    "reconcile_contacts": [
+     197651625,
+     8849
+    ],
+    "reconcile_ingress": [
+     105257145,
+     8849
+    ],
+    "reconcile_mask_scan": [
+     143875379,
+     8849
+    ],
+    "reconcile_occupancy_list": [
+     0,
+     0
+    ]
+   },
+   "witness_keys": [
+    "bodies",
+    "claims_near_source",
+    "compacts",
+    "contact_arrests",
+    "debris_stats",
+    "disturbed_tick",
+    "engine",
+    "label",
+    "lifetime_metrics",
+    "metrics",
+    "motion_diagnostic",
+    "native_contact",
+    "native_reason",
+    "notice",
+    "options",
+    "physical_hash",
+    "reason",
+    "runtime_sha256",
+    "stopped",
+    "tick"
+   ]
+  },
+  "p701d": {
+   "hash": "f2d0d5bbf5c1d984",
+   "late": 701.0,
+   "tick": 2201,
+   "timers_ns_calls": {
+    "body_moved": [
+     0,
+     76062
+    ],
+    "body_static": [
+     0,
+     65282
+    ],
+    "cohort_all_static": [
+     0,
+     17
+    ],
+    "cohort_changed": [
+     0,
+     8832
+    ],
+    "coord_accept_motion": [
+     2469370206,
+     8800
+    ],
+    "coord_apply_poses": [
+     2466157489,
+     8800
+    ],
+    "coord_inspect_protected_contact": [
+     156155649,
+     863282
+    ],
+    "coord_plan_protected_contact": [
+     14730,
+     4
+    ],
+    "coord_rebuild_mask": [
+     2424314498,
+     8849
+    ],
+    "coord_reconcile_overlap": [
+     1738125691,
+     8849
+    ],
+    "lane_compatible_peer_sweeps": [
+     7516043,
+     2200
+    ],
+    "lane_grounded_columns": [
+     792762,
+     2210
+    ],
+    "lane_motion_prepare": [
+     0,
+     0
+    ],
+    "lane_peer_projection_pass": [
+     7418117,
+     2210
+    ],
+    "lane_prepare_initial_peer_contacts": [
+     15501863,
+     2210
+    ],
+    "rebuild_after_raster": [
+     2029494147,
+     8849
+    ],
+    "rebuild_raster": [
+     346511276,
+     8849
+    ],
+    "reconcile_compose_call": [
+     1087606509,
+     8849
+    ],
+    "reconcile_contacts": [
+     198545359,
+     8849
+    ],
+    "reconcile_ingress": [
+     105193181,
+     8849
+    ],
+    "reconcile_mask_scan": [
+     154354295,
+     8849
+    ],
+    "reconcile_occupancy_list": [
+     0,
+     0
+    ]
+   },
+   "witness_keys": [
+    "bodies",
+    "claims_near_source",
+    "compacts",
+    "contact_arrests",
+    "debris_stats",
+    "disturbed_tick",
+    "engine",
+    "label",
+    "lifetime_metrics",
+    "metrics",
+    "motion_diagnostic",
+    "native_contact",
+    "native_reason",
+    "notice",
+    "options",
+    "physical_hash",
+    "reason",
+    "runtime_sha256",
+    "stopped",
+    "tick"
+   ]
+  }
+ },
+ "schema": "objectshard-dense-projection-cost-v1",
+ "source": "c641a3b06 (origin/qualification/m5-1063-1064-combined-06db879), scratch timers only"
+}
