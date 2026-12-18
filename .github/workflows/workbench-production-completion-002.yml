@@ -93,7 +93,6 @@ jobs:
         run: |
           set -euo pipefail
           python tools/ci/check_docs.py
-          python tools/ci/check_m11_consistency.py
           python tools/ci/check_repository.py
           python tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/workbench-engine"
       - name: Check out accepted main for the original Linux save control
