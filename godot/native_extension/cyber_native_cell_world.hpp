@@ -128,6 +128,9 @@ public:
     [[nodiscard]] Dictionary object_shard_support_reaction_status(bool full = false) const;
     // OBJECTSHARD-SHARED-WEDGE-001: 0 off (default), 1 on.
     [[nodiscard]] Dictionary object_shard_set_shared_wedge(int mode);
+    // OBJECTSHARD-SUPPORTED-REST-001: 0 off (default), 1 rest certificates.
+    [[nodiscard]] Dictionary object_shard_set_supported_rest(int mode);
+    [[nodiscard]] Dictionary object_shard_supported_rest_status(bool full = false) const;
     [[nodiscard]] Dictionary object_shard_shared_wedge_status() const;
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.

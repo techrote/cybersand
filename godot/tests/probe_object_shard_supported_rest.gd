@@ -32,11 +32,44 @@ func _compacts() -> Array:
 func _bodies(ids: Array) -> Array:
 	var rows: Array = []
 	for shard: Dictionary in workshop._owner.material_snapshot().shards:
-		if shard.get("has_body", false) and (ids.is_empty() or ids.has(int(shard.id))):
+		if shard.get("has_body", false) and (ids.is_empty() or ids.has(int(shard.id)) or ids.has(float(shard.id))):
 			rows.append({"id":int(shard.id),"x":snappedf(float(shard.position_x),0.001),"y":snappedf(float(shard.position_y),0.001),
 				"rotation":snappedf(float(shard.rotation),0.00001),"v":[snappedf(float(shard.vx),0.001),snappedf(float(shard.vy),0.001),
 				snappedf(float(shard.angular_velocity),0.0001)],"mass":float(shard.mass),"sleeping":bool(shard.get("sleeping",false))})
 	return rows
+
+
+# Actions on a sealed owner (first step at or after "after" where the owner
+# holds a sealed certificate): kick = gameplay impulse command; remove =
+# erase non-Wall material within "radius" of the certified contact, on the
+# support side, through the ordinary authoring edit boundary.
+func _sealed_cert(session: Object, owner_id: int) -> Dictionary:
+	for cert: Dictionary in session.supported_rest_status(true).get("certificates", []):
+		if int(cert.owner_id) == owner_id and int(cert.compact_slot) == -1 and bool(cert.sealed):
+			return cert
+	return {}
+
+
+func _remove_support(cert: Dictionary, radius: int) -> Dictionary:
+	var c: Array = cert.contact
+	var centre := Vector2(float(c[0]) + float(c[2]) * 1.0, float(c[1]) + float(c[3]) * 1.0)
+	var erased: Array = []
+	for y: int in range(int(floor(centre.y)) - radius, int(floor(centre.y)) + radius + 1):
+		for x: int in range(int(floor(centre.x)) - radius, int(floor(centre.x)) + radius + 1):
+			var at := Vector2i(x, y)
+			var before: Dictionary = workshop._world.object_shard_inspect_cell(at)
+			var material: int = int(before.get("material", 0))
+			if material == 0 or material == 1:
+				continue
+			var boundary: Dictionary = workshop._owner._m5_operation("edit_barrier", null)
+			if not boundary.get("ok", false):
+				return {"accepted": false, "reason": "edit_barrier", "erased": erased}
+			var receipt: Dictionary = workshop._world.object_shard_edit_cell(at, 0, 0, 0, 200)
+			if not receipt.get("ok", false):
+				return {"accepted": false, "reason": "edit_refused", "erased": erased, "receipt": receipt}
+			erased.append([x, y, material])
+	var synchronized: Dictionary = workshop._owner.synchronize_population(false)
+	return {"accepted": synchronized.get("accepted", false), "erased": erased}
 
 
 func _new_rows(status: Dictionary, seen: int) -> Array:
@@ -89,8 +122,24 @@ func run() -> void:
 	var costs: Array = []
 	var arrests_before: int = 0
 	var steps: int = 0
+	var actions: Array = opt.get("actions", [])
+	var action_log: Array = []
 	for i: int in range(int(opt.get("steps", 300))):
 		var commands: Array[Dictionary] = []
+		for action: Dictionary in actions:
+			if action.get("done", false) or i < int(action.after) or not result.rest_runtime:
+				continue
+			var cert: Dictionary = _sealed_cert(session, int(action.owner))
+			if cert.is_empty() and not action.get("unconditional", false):
+				continue
+			action["done"] = true
+			var entry: Dictionary = {"step": i, "kind": action.kind, "cert": cert, "body_before": _bodies([int(action.owner)])}
+			if action.kind == "kick":
+				commands.append({"kind":"impulse","body_id":int(action.owner),
+					"impulse":Vector2(float(action.impulse[0]),float(action.impulse[1])),"torque":float(action.get("torque",0.0))})
+			elif action.kind == "remove":
+				entry["edit"] = _remove_support(cert, int(action.get("radius", 2)))
+			action_log.append(entry)
 		for p: Dictionary in perturb:
 			if int(p.step) == i:
 				commands.append({"kind":"impulse","body_id":int(p.body),
@@ -131,10 +180,10 @@ func run() -> void:
 		"persistent_arrests":int(w.object_shard_status().get("contact_persistent_arrests_total", -1)),
 		"status":w.object_shard_support_reaction_status(false) if result.sidecar else {},
 		"pair_status":w.object_shard_shared_wedge_status() if result.pair_runtime else {},
-		"rest_status":session.supported_rest_status() if result.rest_runtime else {},
+		"rest_status":session.supported_rest_status(true) if result.rest_runtime else {},
 		"step_usec":{"p50":sorted_costs[sorted_costs.size() / 2],"p95":sorted_costs[int(sorted_costs.size() * 0.95)],
 			"max":sorted_costs[-1],"sum":costs.reduce(func(a, b): return a + b, 0)},
-		"final_status":w.object_shard_status(),
+		"final_status":w.object_shard_status(),"actions":action_log,
 		"final_bodies":_bodies([]),"final_compacts":_compacts(),
 		"debris":w.object_shard_m5_status().get("debris_stats", {}),
 		"steps_out":steps_out,"reactions":reactions})

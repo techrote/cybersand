@@ -522,6 +522,10 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
                     row["compact_after"]=m5_bridge::micro_observation(response.compact_after);
                 }
                 row["pose_rewind"]=response.pose_rewind;
+                {
+                    static constexpr const char* rest_names[]{"","arm","seal","release","wake"};
+                    row["rest"]=rest_names[static_cast<int>(response.rest)];
+                }
                 if(response.pose_rewind) {
                     any_rewind=true;
                     row["arrest_impulse"]=response.arrest_impulse;

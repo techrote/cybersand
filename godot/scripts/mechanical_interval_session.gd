@@ -242,6 +242,7 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 	var outcome: Dictionary = super.advance()
 	_cost("physics_usec", Time.get_ticks_usec() - cost_start)
 	_cost("segments", 1)
+	_after_mechanical_step()
 	_interval_dispatch = false
 	var advanced_steps: int = _manual_step_count - before
 	if advanced_steps > 0:
@@ -326,6 +327,10 @@ func _recover_native_motion_constraint(_receipt: Dictionary, _payload: Dictionar
 
 # Consumer specialization may record the exact pre-step frontier it would need
 # to honour an opt-in native contact arrest (value snapshot only, no effects).
+func _after_mechanical_step() -> void:
+	pass
+
+
 func _before_mechanical_segment() -> void:
 	pass
 

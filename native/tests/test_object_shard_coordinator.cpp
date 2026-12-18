@@ -2796,6 +2796,7 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
 #include "test_object_shard_contact_arrest.inc"
 #include "test_object_shard_support_reaction.inc"
 #include "test_object_shard_shared_wedge.inc"
+#include "test_object_shard_supported_rest.inc"
 
 void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     World world;
@@ -4702,6 +4703,7 @@ int main() {
     m5_support_reaction_sidecar();
     m5_shared_wedge_excitation();
     m5_shared_wedge_resting_partner();
+    m5_supported_rest_certificates();
     m5_contact_admission_thresholds_are_bounded();
     m5_extreme_solver_velocity_refuses_before_quantization();
     m5_compact_swept_claim_response_retains_exact_frontier();

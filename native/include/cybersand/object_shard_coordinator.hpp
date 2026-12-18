@@ -112,6 +112,13 @@ struct ProtectedMotionResponse {
     MicrofragmentObservation compact_submitted{}, compact_origin{};
     double arrest_impulse{}, arrest_energy_before{}, arrest_energy_after{};
     std::int64_t arrest_source_x{}, arrest_source_y{};
+    // OBJECTSHARD-SUPPORTED-REST-001 (opt-in). The selected backend wakes a
+    // body whose transform changed since its last step, so rest is two-phase:
+    // Arm = this zero-velocity arrest rewind also holds gravity for one step
+    // (the proven support carries it); Seal = velocity-only, restore gravity
+    // and sleep; Release = restore gravity, stay awake; Wake = clear sleeping.
+    enum class Rest : std::uint8_t { None, Arm, Seal, Release, Wake };
+    Rest rest{Rest::None};
 };
 // OBJECTSHARD-RECIPROCAL-SUPPORT-001: what ended a proven chain direction and,
 // for each arrest, the reaction a movable support would receive through the
@@ -160,6 +167,38 @@ struct ContactArrest {
     double impulse{}, energy_before{}, energy_after{};
     std::int64_t source_x{}, source_y{};
     bool persistent{};
+    SupportProof support{}; // best-aligned proven support (evidence and rest)
+};
+// OBJECTSHARD-SUPPORTED-REST-001: a validated rest certificate. While it is
+// active its owner sleeps in the backend; it is checked at every motion call
+// against the owner's readback, the occupied material around its pose and its
+// supporting owner, and the owner is woken (or the certificate dropped) on any
+// change.
+struct RestCertificate {
+    bool active{};
+    bool sealed{};
+    std::uint64_t key{};
+    std::uint32_t compact_slot{UINT32_MAX};
+    Handle shard{};
+    double x{},y{},rotation{};
+    SupportProof support{};
+    double support_x{},support_y{},support_rotation{};
+    double normal_x{},normal_y{},contact_x{},contact_y{};
+    std::uint64_t digest{};
+    std::uint32_t cells{};
+    std::uint64_t since{};
+    // Deliver mode only: the reaction this owner gave its support per call
+    // while it was being certified (impulse units), held while it sleeps.
+    double load_x{},load_y{},load_angular{};std::uint32_t load_calls{};
+};
+struct RestStatus {
+    std::uint64_t issued{}, sealed{}, released{}, backend_wakes{}, chatter{}, native_wakes{}, wake_band{}, wake_support{}, wake_mode{},
+        dropped_identity{}, dropped_moved{}, refused_band{}, refused_support{}, held_owner_calls{}, validations{},
+        absorbed_contacts{}, absorb_refused{}, absorbed_zero{};
+    double absorbed_impulse{};
+    std::array<double,7> last_refused{}; // dvx, dvy, dw, normal x, normal y, support kind, reason
+
+    std::uint32_t active{}, max_backoff{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
@@ -505,6 +544,23 @@ public:
     // arrest instead of being reverted, under a whole-cohort energy check.
     static constexpr double kWedgeExcitation=2.0, kWedgeRest=0.5, kWedgeDecay=0.8;
     void set_shared_wedge_mode(std::uint8_t mode) noexcept {shared_wedge_mode_=mode<=1?mode:0;}
+    // OBJECTSHARD-SUPPORTED-REST-001 (research, default 0 off; needs contact
+    // arrest). After kRestCalls consecutive persistent arrests at one exact
+    // pose with zero arrested velocity, a gravity-scale submission and a
+    // grounded or static support, the arrest response also asks the backend
+    // to sleep the owner. Re-certification after a backend wake within
+    // kRestChatterCalls doubles the requirement (bounded backoff).
+    static constexpr std::uint32_t kRestCalls=6, kRestChatterCalls=24, kRestBandCells=1024, kRestMaxBackoff=4;
+    static constexpr double kRestSubmission=2.0, kRestPoseTolerance=1e-4, kRestSupportDrift=1e-2, kRestSupportStill=2e-3;
+    // A sealed owner on immovable matter absorbs a native debris contact that
+    // only presses it into that support (inside the friction cone, little
+    // turning): the support carries it and the owner stays asleep. Returns
+    // false (wake as usual) otherwise.
+    [[nodiscard]] bool absorb_rest_contact(std::uint32_t compact_slot,const Handle& shard,double dvx,double dvy,double dw) noexcept;
+    void set_supported_rest_mode(std::uint8_t mode) noexcept {supported_rest_mode_=mode<=1?mode:0;}
+    [[nodiscard]] std::uint8_t supported_rest_mode() const noexcept {return supported_rest_mode_;}
+    [[nodiscard]] const RestStatus& supported_rest_status() const noexcept {return rest_status_;}
+    [[nodiscard]] std::span<const RestCertificate> rest_certificates() const noexcept {return rest_certificates_;}
     [[nodiscard]] std::uint8_t shared_wedge_mode() const noexcept {return shared_wedge_mode_;}
     [[nodiscard]] std::uint8_t support_reaction_mode() const noexcept {return support_reaction_mode_;}
     [[nodiscard]] std::uint64_t support_reaction_total() const noexcept {return support_reaction_total_;}
@@ -991,6 +1047,22 @@ private:
     // OBJECTSHARD-RECIPROCAL-SUPPORT-001 sidecar (default off).
     std::uint8_t support_reaction_mode_{0};
     std::uint8_t shared_wedge_mode_{0};
+    std::uint8_t supported_rest_mode_{0};
+    std::array<RestCertificate,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_certificates_{};
+    struct RestMemory {double x{},y{},rotation{};std::uint32_t count{};};
+    std::array<RestMemory,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_rest_{},arrest_current_rest_{};
+    struct RestBackoff {std::uint64_t key{};std::uint32_t level{};std::uint64_t since{};};
+    std::array<RestBackoff,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_backoff_{};
+    struct RestWake {std::uint32_t compact_slot{UINT32_MAX};Handle shard{};ProtectedMotionResponse::Rest action{};};
+    std::array<RestWake,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_wakes_{};
+    std::uint32_t rest_wake_count_{};
+    RestStatus rest_status_{};
+    std::uint64_t rest_call_{};
+    void validate_rest_certificates() noexcept;
+    void certify_rest_and_publish_wakes() noexcept;
+    [[nodiscard]] bool rest_band_digest(std::uint32_t compact_slot,const Handle& shard,const PoseSample& pose,
+        std::uint64_t& digest,std::uint32_t& cells) const noexcept;
+    [[nodiscard]] RestBackoff& rest_backoff(std::uint64_t key) noexcept;
     struct WedgeMemory {double vx{},vy{},w{},budget{};};
     std::array<WedgeMemory,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_memory_{},arrest_current_memory_{};
     void remember_arrest_velocity(std::uint64_t key,double vx,double vy,double w,double budget) noexcept;

@@ -393,6 +393,21 @@ bool CyberNativeCellWorld::object_shard_m5_apply_native_contacts() {
     std::array<os::PoseSample,os::OwnerReadback::kBodySlots> before{},after{};
     std::array<os::MicrofragmentObservation,os::kMicrofragmentSlots> micro_before{},micro_after{};
     std::size_t full_count=0,micro_count=0;
+    // OBJECTSHARD-SUPPORTED-REST-001 (opt-in): a sealed owner on immovable
+    // matter absorbs a contact that only presses it into that support; it
+    // stays asleep and the support carries the reaction. Debris custody is
+    // unchanged; the receipt keeps its decided velocity as evidence.
+    if(shard_lab_->coordinator_->supported_rest_mode()) {
+        for(std::size_t i=0;i<boundary.owner_count;++i) {
+            auto& owner=boundary.owners[i];if(!owner.changed)continue;
+            const double bx=owner.compact_slot==UINT32_MAX?owner.full_before.vx:owner.compact_before.vx;
+            const double by=owner.compact_slot==UINT32_MAX?owner.full_before.vy:owner.compact_before.vy;
+            const double bw=owner.compact_slot==UINT32_MAX?owner.full_before.angular_velocity:owner.compact_before.angular_velocity;
+            const bool asleep=owner.compact_slot==UINT32_MAX?owner.full_before.sleeping:owner.compact_before.sleeping;
+            if(asleep && shard_lab_->coordinator_->absorb_rest_contact(owner.compact_slot,owner.full_before.shard,
+                owner.velocity.x-bx,owner.velocity.y-by,owner.velocity.angular-bw)) owner.changed=false;
+        }
+    }
     // Validate the whole response cohort before its first velocity mutation.
     for(std::size_t i=0;i<boundary.owner_count;++i) {
         auto& owner=boundary.owners[i];if(!owner.changed)continue;

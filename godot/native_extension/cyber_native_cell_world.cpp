@@ -301,6 +301,10 @@ void CyberNativeCellWorld::_bind_methods() {
         &CyberNativeCellWorld::object_shard_set_debris_sleep_load);
     ClassDB::bind_method(D_METHOD("object_shard_debris_sleep_load_status", "full"),
         &CyberNativeCellWorld::object_shard_debris_sleep_load_status, DEFVAL(false));
+    ClassDB::bind_method(D_METHOD("object_shard_set_supported_rest", "mode"),
+        &CyberNativeCellWorld::object_shard_set_supported_rest);
+    ClassDB::bind_method(D_METHOD("object_shard_supported_rest_status", "full"),
+        &CyberNativeCellWorld::object_shard_supported_rest_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("object_shard_set_shared_wedge", "mode"),
         &CyberNativeCellWorld::object_shard_set_shared_wedge);
     ClassDB::bind_method(D_METHOD("object_shard_shared_wedge_status"),
@@ -1090,6 +1094,56 @@ Dictionary CyberNativeCellWorld::object_shard_set_shared_wedge(int mode) {
         mechanical_.phase==MechanicalPhase::Constraint) {result["reason"]="between_segments_required";return result;}
     shard_lab_->coordinator_->set_shared_wedge_mode(static_cast<std::uint8_t>(mode));
     result["accepted"]=true;result["mode"]=mode;return result;
+}
+
+Dictionary CyberNativeCellWorld::object_shard_set_supported_rest(int mode) {
+    Dictionary result;result["accepted"]=false;
+    if (!shard_owner()) {result["reason"]="shard_owner_required";return result;}
+    if (mode<0 || mode>1) {result["reason"]="invalid_mode";return result;}
+    if (mechanical_.internal_operation || mechanical_.phase==MechanicalPhase::Prepared ||
+        mechanical_.phase==MechanicalPhase::Constraint) {result["reason"]="between_segments_required";return result;}
+    shard_lab_->coordinator_->set_supported_rest_mode(static_cast<std::uint8_t>(mode));
+    result["accepted"]=true;result["mode"]=mode;return result;
+}
+
+Dictionary CyberNativeCellWorld::object_shard_supported_rest_status(bool full) const {
+    Dictionary d;
+    if (!shard_owner()) return d;
+    const auto& c=*shard_lab_->coordinator_;const auto& s=c.supported_rest_status();
+    d["contract"]="cybersand.m5.supported-rest.v1";d["mode"]=static_cast<int>(c.supported_rest_mode());
+    d["active"]=static_cast<int>(s.active);d["issued"]=static_cast<std::int64_t>(s.issued);
+    d["sealed"]=static_cast<std::int64_t>(s.sealed);d["released"]=static_cast<std::int64_t>(s.released);
+    d["backend_wakes"]=static_cast<std::int64_t>(s.backend_wakes);d["chatter"]=static_cast<std::int64_t>(s.chatter);
+    d["native_wakes"]=static_cast<std::int64_t>(s.native_wakes);d["wake_band"]=static_cast<std::int64_t>(s.wake_band);
+    d["wake_support"]=static_cast<std::int64_t>(s.wake_support);d["wake_mode"]=static_cast<std::int64_t>(s.wake_mode);
+    d["dropped_identity"]=static_cast<std::int64_t>(s.dropped_identity);d["dropped_moved"]=static_cast<std::int64_t>(s.dropped_moved);
+    d["refused_band"]=static_cast<std::int64_t>(s.refused_band);d["refused_support"]=static_cast<std::int64_t>(s.refused_support);
+    d["held_owner_calls"]=static_cast<std::int64_t>(s.held_owner_calls);d["validations"]=static_cast<std::int64_t>(s.validations);
+    d["max_backoff"]=static_cast<int>(s.max_backoff);
+    d["absorbed_contacts"]=static_cast<std::int64_t>(s.absorbed_contacts);d["absorb_refused"]=static_cast<std::int64_t>(s.absorb_refused);
+    d["absorbed_zero"]=static_cast<std::int64_t>(s.absorbed_zero);
+    d["absorbed_impulse"]=s.absorbed_impulse;
+    {Array last;for(const double v:s.last_refused)last.push_back(v);d["last_absorb_refused"]=last;}
+    if (full) {
+        static constexpr const char* kinds[]{"none","edge","solid","full_body","compact","shape","destination"};
+        Array rows;
+        for (const auto& cert:c.rest_certificates()) {
+            if (!cert.active) continue;
+            Dictionary row;row["owner_id"]=static_cast<std::int64_t>(cert.shard.id);row["sealed"]=cert.sealed;
+            row["compact_slot"]=cert.compact_slot==UINT32_MAX?-1:static_cast<std::int64_t>(cert.compact_slot);
+            Array pose;pose.push_back(cert.x);pose.push_back(cert.y);pose.push_back(cert.rotation);row["pose"]=pose;
+            row["support_kind"]=kinds[static_cast<int>(cert.support.kind)];
+            row["support_id"]=static_cast<std::int64_t>(cert.support.shard.id);
+            row["support_compact_slot"]=cert.support.compact_slot==UINT32_MAX?-1:static_cast<std::int64_t>(cert.support.compact_slot);
+            row["cells"]=static_cast<int>(cert.cells);row["since"]=static_cast<std::int64_t>(cert.since);
+            Array contact;contact.push_back(cert.contact_x);contact.push_back(cert.contact_y);
+            contact.push_back(cert.normal_x);contact.push_back(cert.normal_y);row["contact"]=contact;
+            Array load;load.push_back(cert.load_x);load.push_back(cert.load_y);load.push_back(cert.load_angular);row["load_per_call"]=load;
+            rows.push_back(row);
+        }
+        d["certificates"]=rows;
+    }
+    return d;
 }
 
 Dictionary CyberNativeCellWorld::object_shard_shared_wedge_status() const {

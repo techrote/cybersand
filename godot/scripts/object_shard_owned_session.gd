@@ -236,7 +236,11 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 			"sequence":_accepted_sequence + 1,"target_step":_manual_step_count + 1,"commands":commands})
 		if not submitted.get("accepted",false):
 			return submitted
+	if not _rest_sealed.is_empty():
+		_rest_check_sealed("before_begin")
 	var admitted: Dictionary = begin_interval(segment_count)
+	if not _rest_sealed.is_empty():
+		_rest_check_sealed("begin_interval")
 	if not admitted.get("accepted",false):
 		return admitted
 	for index: int in range(segment_count):
@@ -249,6 +253,8 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 		if not advanced.get("accepted",false):
 			return advanced
 	var completed: Dictionary = complete_interval()
+	if not _rest_sealed.is_empty():
+		_rest_check_sealed("complete_interval")
 	if not completed.get("accepted",false):
 		return completed
 	var continued: Dictionary = synchronize_population()
@@ -327,7 +333,174 @@ func contact_arrest_status() -> Dictionary:
 	return {"enabled": _contact_arrest_enabled, "restitution": _contact_arrest_restitution}
 
 
+# OBJECTSHARD-SUPPORTED-REST-001 (research, default off). Native certifies an
+# owner that has rested at one exact pose under repeated arrests; this owner
+# then sleeps it in the solver at the rewound pose with zero velocity, and
+# clears sleeping again when native publishes a wake. The solver may also wake
+# it (contact, impulse); native then drops the certificate.
+var _supported_rest_enabled: bool = false
+
+
+func set_supported_rest(mode: int) -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	if _native_world == null or not _native_world.has_method("object_shard_set_supported_rest"):
+		return {"accepted": false, "reason": "supported_rest_unavailable"}
+	if _stepping or _interval_dispatch or _interval_phase in ["prepared", "dispatching", "awaiting_native"]:
+		return {"accepted": false, "reason": "between_segments_required"}
+	var result: Dictionary = _native_world.call("object_shard_set_supported_rest", mode)
+	if result.get("accepted", false):
+		_supported_rest_enabled = int(result.get("mode", 0)) != 0
+	return result
+
+
+func supported_rest_status(full: bool = false) -> Dictionary:
+	if not _on_owner_thread() or _native_world == null or not _native_world.has_method("object_shard_supported_rest_status"):
+		return {}
+	var status: Dictionary = _native_world.call("object_shard_supported_rest_status", full)
+	status["session_enabled"] = _supported_rest_enabled
+	if full:
+		status["wake_witness"] = _rest_wake_witness.duplicate(true)
+	return status
+
+
+# Rest instructions (two-phase because the selected backend wakes a body whose
+# transform changed since its last step): "arm" is a zero-velocity arrest
+# rewind that also holds this body's gravity for its next step; "seal" is
+# velocity-only on an armed body: restore its gravity and sleep it; "release"
+# restores gravity and stays awake; "wake" clears sleeping. Anything else, or
+# an instruction that does not match its exact form, is refused.
+var _rest_armed: Dictionary = {}
+# Evidence only: sealed bodies and where the first non-native wake was seen.
+var _rest_sealed: Dictionary = {}
+
+
+func _rest_check_sealed(point: String) -> void:
+	for rid: Variant in _rest_sealed.keys():
+		if not (rid as RID).is_valid() or not bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING)):
+			_rest_sealed.erase(rid)
+			_cost("rest_woken_" + point, 1)
+
+
+func _rest_action(response: Dictionary, rewind: bool, target: Vector2, target_angular: float, rid: RID) -> String:
+	var action: String = str(response.get("rest", ""))
+	if action == "":
+		return "" if not bool(response.get("sleeping", true)) else "invalid"
+	if not _supported_rest_enabled and action in ["arm", "seal"]:
+		return "invalid"
+	var zero: bool = target == Vector2.ZERO and target_angular == 0.0
+	match action:
+		"arm":
+			return action if rewind and zero and not bool(response.get("sleeping", true)) else "invalid"
+		"seal":
+			return action if (not rewind and zero and bool(response.get("sleeping", false))
+				and _rest_armed.has(rid)) else "invalid"
+		"release", "wake":
+			return action if not bool(response.get("sleeping", true)) else "invalid"
+	return "invalid"
+
+
+func _apply_rest_action(rid: RID, action: String) -> void:
+	match action:
+		"arm":
+			if not _rest_armed.has(rid):
+				_rest_armed[rid] = {"gravity_scale": float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE)),
+					"step": _manual_step_count}
+			PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, 0.0)
+		"seal", "release", "wake":
+			if action == "seal":
+				_rest_sealed[rid] = true
+			else:
+				_rest_sealed.erase(rid)
+			if _rest_armed.has(rid):
+				PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, float(_rest_armed[rid].gravity_scale))
+				_rest_armed.erase(rid)
+	if action != "":
+		_cost("rest_" + action, 1)
+
+
+# Safety: an armed body never stays weightless past one further step without
+# an instruction (a refused or missing seal restores its gravity here).
+func _expire_rest_arms() -> void:
+	for rid: Variant in _rest_armed.keys():
+		if _manual_step_count - int(_rest_armed[rid].step) > 1:
+			if (rid as RID).is_valid():
+				PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, float(_rest_armed[rid].gravity_scale))
+			_rest_armed.erase(rid)
+			_cost("rest_arm_expired", 1)
+
+
+func _rest_sleeping_count() -> int:
+	var count: int = 0
+	for rid: RID in _body_rids:
+		if rid.is_valid() and bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING)):
+			count += 1
+	return count
+
+
+var _rest_asleep_before: Array[int] = []
+var _rest_wake_witness: Array = []
+
+
+# Evidence only: which colliders touch a body the solver woke during a step.
+func _rest_touching(rid: RID, margin: float = 0.05) -> Array:
+	var touching: Array = []
+	var state: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(_space)
+	if state == null:
+		return touching
+	var body_transform: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+	for index: int in range(mini(PhysicsServer2D.body_get_shape_count(rid), 8)):
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape_rid = PhysicsServer2D.body_get_shape(rid, index)
+		query.transform = body_transform * PhysicsServer2D.body_get_shape_transform(rid, index)
+		query.margin = margin
+		query.exclude = [rid]
+		for hit: Dictionary in state.intersect_shape(query, 8):
+			var other: RID = hit.get("rid", RID())
+			var collider: Object = hit.get("collider", null)
+			var label: String = "other"
+			if collider is StaticBody2D:
+				label = "static:" + str((collider as Node).name).left(24)
+			elif _body_rids.has(other):
+				label = "material_body:" + ("asleep" if bool(PhysicsServer2D.body_get_state(other, PhysicsServer2D.BODY_STATE_SLEEPING)) else "awake")
+			elif other.is_valid() and PhysicsServer2D.body_get_mode(other) == PhysicsServer2D.BODY_MODE_RIGID:
+				label = "rigid:" + ("asleep" if bool(PhysicsServer2D.body_get_state(other, PhysicsServer2D.BODY_STATE_SLEEPING)) else "awake")
+			if not touching.has(label):
+				touching.append(label)
+	return touching
+
+
+func _after_mechanical_step() -> void:
+	if not _rest_sealed.is_empty():
+		_rest_check_sealed("in_step")
+	if not _rest_armed.is_empty():
+		_expire_rest_arms()
+	if _supported_rest_enabled:
+		_cost("sleeping_after_step", _rest_sleeping_count())
+		for slot: int in _rest_asleep_before:
+			var rid: RID = _body_rids[slot]
+			if rid.is_valid() and not bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING)):
+				_cost("solver_woke", 1)
+				if _rest_wake_witness.size() < 64:
+					var woken_id: int = -1
+					for id: Variant in _logical_slots:
+						if int(_logical_slots[id]) == slot:
+							woken_id = int(id)
+					_rest_wake_witness.append({"slot": slot, "id": woken_id, "step": _manual_step_count,
+						"linear": PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY),
+						"touching": _rest_touching(rid), "within_1": _rest_touching(rid, 1.0),
+						"within_3": _rest_touching(rid, 3.0)})
+
+
 func _before_mechanical_segment() -> void:
+	if not _rest_sealed.is_empty():
+		_rest_check_sealed("before_step")
+	if _supported_rest_enabled:
+		_cost("sleeping_before_step", _rest_sleeping_count())
+		_rest_asleep_before.clear()
+		for slot: int in range(_body_rids.size()):
+			if _body_rids[slot].is_valid() and bool(PhysicsServer2D.body_get_state(_body_rids[slot], PhysicsServer2D.BODY_STATE_SLEEPING)):
+				_rest_asleep_before.append(slot)
 	_rewind_transforms.clear()
 	_rewind_rotations.clear()
 	if not _contact_arrest_enabled:
@@ -439,17 +612,21 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 			if after.get(key) != before.get(key):
 				return {"accepted": false, "reason": "contact_response_compact_after_identity"}
 		var target_pose: Array = after.get("pose", [])
-		if (target_pose.size() != 6 or target_pose.slice(0, 3) != (before.pose as Array).slice(0, 3)
-				or after.get("sleeping", true)):
+		if target_pose.size() != 6 or target_pose.slice(0, 3) != (before.pose as Array).slice(0, 3):
 			return {"accepted": false, "reason": "contact_response_compact_after_pose"}
 		var target := Vector2(float(target_pose[3]), float(target_pose[4]))
 		var target_angular: float = float(target_pose[5])
+		var compact_action: String = _rest_action({"rest": response.get("rest", ""), "sleeping": after.get("sleeping", true)},
+			bool(response.get("pose_rewind", false)), target, target_angular, compact.rid)
+		if compact_action == "invalid":
+			return {"accepted": false, "reason": "contact_response_compact_after_pose"}
 		if (not target.is_finite() or not is_finite(target_angular)
 				or target.x != float(target_pose[3]) or target.y != float(target_pose[4])):
 			return {"accepted": false, "reason": "contact_response_compact_velocity"}
 		var plan: Dictionary = {"representation": "compact", "rid": compact.rid,
 			"transform": compact.transform, "linear": target, "angular": target_angular,
-			"compact_row": rows[int(compact.index)], "helper_slot": compact.helper_slot}
+			"compact_row": rows[int(compact.index)], "helper_slot": compact.helper_slot,
+			"sleep": compact_action == "seal", "rest": compact_action}
 		if compact.has("rewind_transform"):
 			if not response.get("pose_rewind", false):
 				return {"accepted": false, "reason": "contact_arrest_compact_plan"}
@@ -532,12 +709,13 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		var angular: float = float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
 		var target := Vector2(float(response.get("vx", NAN)), float(response.get("vy", NAN)))
 		var target_angular: float = float(response.get("angular_velocity", NAN))
+		var full_action: String = _rest_action(response, rewind, target, target_angular, rid)
 		if (transform != _transforms[slot] or transform.origin != Vector2(float(pose.x), float(pose.y))
 				or linear != Vector2(float(pose.vx), float(pose.vy)) or angular != float(pose.angular_velocity)
-				or not target.is_finite() or not is_finite(target_angular) or response.get("sleeping", true)):
+				or not target.is_finite() or not is_finite(target_angular) or full_action == "invalid"):
 			return {"accepted": false, "reason": "contact_response_actual_frontier"}
 		var full_plan: Dictionary = {"representation": "full", "id": id, "slot": slot, "rid": rid, "transform": transform,
-			"linear": target, "angular": target_angular}
+			"linear": target, "angular": target_angular, "sleep": full_action == "seal", "rest": full_action}
 		if rewind:
 			if slot >= _rewind_transforms.size() or not _rewind_rotations.has(id):
 				return {"accepted": false, "reason": "contact_arrest_snapshot"}
@@ -569,7 +747,8 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 			PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_TRANSFORM, plan.transform)
 		PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, plan.linear)
 		PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, plan.angular)
-		PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+		_apply_rest_action(plan.rid, str(plan.get("rest", "")))
+		PhysicsServer2D.body_set_state(plan.rid, PhysicsServer2D.BODY_STATE_SLEEPING, bool(plan.get("sleep", false)))
 	_material_pose_serial += 1
 	for pose: Dictionary in poses:
 		pose["pose_serial"] = _material_pose_serial
@@ -579,7 +758,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		var angular: float = float(PhysicsServer2D.body_get_state(plan.rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
 		var sleeping: bool = bool(PhysicsServer2D.body_get_state(plan.rid, PhysicsServer2D.BODY_STATE_SLEEPING))
 		var pose_matches: bool = _rewind_matches(actual, plan.transform) if plan.get("rewind", false) else actual == plan.transform
-		if not pose_matches or linear != plan.linear or angular != plan.angular or sleeping:
+		if not pose_matches or linear != plan.linear or angular != plan.angular or sleeping != bool(plan.get("sleep", false)):
 			return {"accepted": false, "reason": "contact_response_selected_backend_readback",
 				"detail": {"representation": plan.representation, "rewind": plan.get("rewind", false),
 					"transform_equal": actual == plan.transform, "origin_delta": [actual.origin.x - plan.transform.origin.x, actual.origin.y - plan.transform.origin.y],
@@ -591,10 +770,10 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 			values[3] = linear.x
 			values[4] = linear.y
 			values[5] = angular
-			row["sleeping"] = false
+			row["sleeping"] = sleeping
 			plan.helper_slot.velocity = linear
 			plan.helper_slot.angular_velocity = angular
-			plan.helper_slot.sleeping = false
+			plan.helper_slot.sleeping = sleeping
 			continue
 		var pose: Dictionary = by_id[plan.id]
 		if plan.get("rewind", false):
@@ -613,16 +792,16 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		pose["vx"] = linear.x
 		pose["vy"] = linear.y
 		pose["angular_velocity"] = angular
-		pose["sleeping"] = false
+		pose["sleeping"] = sleeping
 		var slot: int = int(plan.slot)
 		_linear_velocities[slot] = linear
 		_angular_velocities[slot] = angular
-		_sleeping[slot] = false
+		_sleeping[slot] = sleeping
 		var offset: int = slot * 10
 		states[offset + 3] = linear.x
 		states[offset + 4] = linear.y
 		states[offset + 5] = angular
-		states[offset + 9] = 0.0
+		states[offset + 9] = 1.0 if sleeping else 0.0
 	var corrected: Dictionary = observation.duplicate(true)
 	corrected["states"] = states
 	_publication["states"] = states.duplicate()
@@ -1011,6 +1190,15 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 
 
 func _install_material_terrain() -> Dictionary:
+	if not _rest_sealed.is_empty():
+		_rest_check_sealed("before_terrain")
+	var result: Dictionary = _install_material_terrain_inner()
+	if not _rest_sealed.is_empty():
+		_rest_check_sealed("terrain_install")
+	return result
+
+
+func _install_material_terrain_inner() -> Dictionary:
 	var started: int = Time.get_ticks_usec()
 	var chunks: Array = _material_frame.get("terrain_chunks",[])
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
@@ -1043,6 +1231,9 @@ func _install_material_terrain() -> Dictionary:
 			or (int(chunk.revision) == int(previous.revision) and str(chunk.digest) != str(previous.digest))):
 			return _material_hold("material_terrain_stale")
 		if previous.is_empty() or int(chunk.revision) != int(previous.revision):
+			_cost("terrain_rebuilt_chunks", 1)
+			if not previous.is_empty() and str(chunk.digest) == str(previous.digest):
+				_cost("terrain_rebuilt_same_digest", 1)
 			var node := StaticBody2D.new()
 			node.name = "NativeTerrain_%d" % id
 			node.collision_layer = 0

@@ -2670,8 +2670,24 @@ Outcome Coordinator::arrest_owner(const ArrestCandidate& candidate) noexcept {
         full->pose=pose;arrest.arrested=pose;
     }
     arrest.persistent=persistent;if (persistent) ++metrics_.contact_persistent_arrests;
+    for (const auto& proof:candidate.supports)
+        if (proof.kind!=SupportKind::None && (arrest.support.kind==SupportKind::None || proof.alignment>arrest.support.alignment))
+            arrest.support=proof;
     if (arrest_current_count_<arrest_current_.size()) {
         arrest_current_memory_[arrest_current_count_]={fx,fy,fw,wedge_budget>0?wedge_speed(fx,fy,fw):0.0};
+        // OBJECTSHARD-SUPPORTED-REST-001: consecutive resting arrests at one
+        // exact rewound pose with a gravity-scale submission.
+        RestMemory rest{origin.x,origin.y,origin.rotation,0};
+        if (persistent && fx==0 && fy==0 && fw==0 && std::sqrt(vx*vx+vy*vy+radius2*w*w)<=kRestSubmission) {
+            rest.count=1;
+            for (std::uint32_t at=0;at<arrest_previous_count_;++at) {
+                const auto& prior=arrest_previous_rest_[at];
+                if (arrest_previous_[at]==owner_key && prior.count && std::abs(prior.x-origin.x)<=kRestPoseTolerance &&
+                    std::abs(prior.y-origin.y)<=kRestPoseTolerance && std::abs(prior.rotation-origin.rotation)<=kRestPoseTolerance)
+                    rest.count=prior.count+1;
+            }
+        }
+        arrest_current_rest_[arrest_current_count_]=rest;
         arrest_current_[arrest_current_count_++]=owner_key;
     }
     contact_arrests_[contact_arrest_count_++]=arrest;++metrics_.contact_arrests;
@@ -2912,6 +2928,265 @@ SupportReaction Coordinator::propose_support_reaction(const ArrestCandidate& can
     }
     r.outcome=support_reaction_mode_==2?SupportReactionOutcome::Delivered:SupportReactionOutcome::Shadow;
     return r;
+}
+
+// ---- OBJECTSHARD-SUPPORTED-REST-001 -------------------------------------
+Coordinator::RestBackoff& Coordinator::rest_backoff(std::uint64_t key) noexcept {
+    RestBackoff* empty=nullptr;
+    for (auto& entry:rest_backoff_) {
+        if (entry.key==key) return entry;
+        if (!empty && (entry.key==0 || entry.level==0)) empty=&entry;
+    }
+    if (!empty) empty=&rest_backoff_[key%rest_backoff_.size()];
+    *empty={key,0,0};return *empty;
+}
+
+// Material occupancy (not temperature or timers) in the owner's world box
+// grown by one cell: any change there can change what holds the owner.
+bool Coordinator::rest_band_digest(std::uint32_t compact_slot,const Handle& shard,const PoseSample& pose,
+        std::uint64_t& digest,std::uint32_t& cells) const noexcept {
+    double min_x=1e300,min_y=1e300,max_x=-1e300,max_y=-1e300;
+    const double c=std::cos(pose.rotation),s=std::sin(pose.rotation);
+    const auto corner=[&](double lx,double ly) {
+        const double wx=pose.x+c*lx-s*ly,wy=pose.y+s*lx+c*ly;
+        min_x=std::min(min_x,wx);min_y=std::min(min_y,wy);max_x=std::max(max_x,wx);max_y=std::max(max_y,wy);
+    };
+    if (compact_slot!=UINT32_MAX) {
+        if (compact_slot>=kMicrofragmentSlots) return false;
+        const auto& b=registry_.microfragments_[compact_slot].capture.bounds;
+        if (!b.width || !b.height) return false;
+        corner(0,0);corner(b.width,0);corner(0,b.height);corner(b.width,b.height);
+    } else {
+        const auto* found=registry_.find(shard);
+        if (!found || found->geometry().shapes.empty()) return false;
+        for (const auto r:found->geometry().shapes) {
+            corner(r.x,r.y);corner(r.x+r.width,r.y);corner(r.x,r.y+r.height);corner(r.x+r.width,r.y+r.height);
+        }
+    }
+    if (!std::isfinite(min_x+min_y+max_x+max_y)) return false;
+    const auto x0=static_cast<std::int64_t>(std::floor(min_x))-1,x1=static_cast<std::int64_t>(std::floor(max_x))+1;
+    const auto y0=static_cast<std::int64_t>(std::floor(min_y))-1,y1=static_cast<std::int64_t>(std::floor(max_y))+1;
+    if ((x1-x0+1)*(y1-y0+1)>static_cast<std::int64_t>(kRestBandCells)) return false;
+    std::uint64_t h=1469598103934665603ull;cells=0;
+    for (auto y=y0;y<=y1;++y) for (auto x=x0;x<=x1;++x) {
+        const auto m=resident(x,y) ? static_cast<std::uint64_t>(world_->stored_material(x,y)) : 0xffull;
+        h=(h^(m+1+static_cast<std::uint64_t>(x-x0)*977+static_cast<std::uint64_t>(y-y0)*131071))*1099511628211ull;++cells;
+    }
+    digest=h;return true;
+}
+
+// Before planning, at every motion call. An armed owner that held still for
+// its weightless step is sealed (or released if anything changed); a sealed
+// owner the backend woke is dropped; one whose surroundings, support or mode
+// changed is woken. Actions are published with the accepted cohort only.
+void Coordinator::validate_rest_certificates() noexcept {
+    using Rest=ProtectedMotionResponse::Rest;
+    rest_status_.active=0;
+    const auto queue=[&](const RestCertificate& cert,Rest action) {
+        if (rest_wake_count_<rest_wakes_.size()) rest_wakes_[rest_wake_count_++]={cert.compact_slot,cert.shard,action};
+    };
+    for (auto& cert:rest_certificates_) {
+        if (!cert.active) continue;
+        ++rest_status_.validations;
+        PoseSample now{};bool present=false,sleeping=false;
+        if (cert.compact_slot!=UINT32_MAX) {
+            const auto& micro=registry_.microfragments_[cert.compact_slot];
+            if (micro.active && !micro.quarantined) {
+                present=true;sleeping=micro.observation.sleeping;
+                now.x=micro.observation.x;now.y=micro.observation.y;now.rotation=micro.observation.rotation;
+                now.vx=micro.observation.vx;now.vy=micro.observation.vy;now.angular_velocity=micro.observation.angular_velocity;
+            }
+        } else if (const auto* b=body(cert.shard); b && b->has_body && !b->geometry_pending) {
+            present=true;sleeping=b->pose.sleeping;now=b->pose;
+        }
+        if (!present) {cert.active=false;++rest_status_.dropped_identity;continue;}
+        const bool still=std::abs(now.x-cert.x)<=kRestPoseTolerance && std::abs(now.y-cert.y)<=kRestPoseTolerance &&
+            std::abs(now.rotation-cert.rotation)<=kRestPoseTolerance;
+        bool changed=!supported_rest_mode_ || !contact_arrest_enabled_;
+        if (changed) ++rest_status_.wake_mode;
+        std::uint64_t digest=0;std::uint32_t cells=0;
+        if (!changed && still && (!rest_band_digest(cert.compact_slot,cert.shard,now,digest,cells) || digest!=cert.digest)) {
+            changed=true;++rest_status_.wake_band;
+        }
+        if (!changed && still && (cert.support.kind==SupportKind::FullBody || cert.support.kind==SupportKind::Compact)) {
+            PoseSample support{};bool found=false;
+            if (cert.support.kind==SupportKind::FullBody) {
+                if (const auto* b=body(cert.support.shard); b && b->has_body && !b->geometry_pending) {found=true;support=b->pose;}
+            } else if (cert.support.compact_slot<kMicrofragmentSlots) {
+                const auto& micro=registry_.microfragments_[cert.support.compact_slot];
+                if (micro.active && !micro.quarantined) {
+                    found=true;support.x=micro.observation.x;support.y=micro.observation.y;support.rotation=micro.observation.rotation;
+                }
+            }
+            // Displacement of the support at the certified contact point.
+            bool drifted=!found;
+            if (found) {
+                const double c0=std::cos(cert.support_rotation),s0=std::sin(cert.support_rotation);
+                const double lx=c0*(cert.contact_x-cert.support_x)+s0*(cert.contact_y-cert.support_y);
+                const double ly=-s0*(cert.contact_x-cert.support_x)+c0*(cert.contact_y-cert.support_y);
+                const double c1=std::cos(support.rotation),s1=std::sin(support.rotation);
+                const double px=support.x+c1*lx-s1*ly,py=support.y+s1*lx+c1*ly;
+                drifted=std::hypot(px-cert.contact_x,py-cert.contact_y)>kRestSupportDrift;
+            }
+            if (drifted) {changed=true;++rest_status_.wake_support;}
+        }
+        if (!cert.sealed) {
+            // Armed: weightless for one step at zero velocity. Seal only an
+            // exactly still owner with unchanged evidence; otherwise release.
+            const bool zero=now.vx==0 && now.vy==0 && now.angular_velocity==0;
+            if (still && zero && !changed && !sleeping) queue(cert,Rest::Seal);
+            else queue(cert,Rest::Release);
+            continue;
+        }
+        if (!sleeping) {
+            // The backend woke it (contact, impulse or force). Chatter backs off.
+            cert.active=false;++rest_status_.backend_wakes;
+            auto& backoff=rest_backoff(cert.key);
+            if (rest_call_-cert.since<kRestChatterCalls) {
+                backoff.level=std::min(backoff.level+1,kRestMaxBackoff);++rest_status_.chatter;
+                rest_status_.max_backoff=std::max(rest_status_.max_backoff,backoff.level);
+            } else if (backoff.level) --backoff.level;
+            continue;
+        }
+        if (!still) {cert.active=false;++rest_status_.dropped_moved;continue;}
+        if (changed) {queue(cert,Rest::Wake);continue;}
+        ++rest_status_.active;++rest_status_.held_owner_calls;
+    }
+}
+
+// After an accepted cohort: publish the queued rest actions as velocity-only
+// responses (or on the owner's existing response) and arm owners that have
+// rested at one exact pose long enough.
+void Coordinator::certify_rest_and_publish_wakes() noexcept {
+    using Rest=ProtectedMotionResponse::Rest;
+    const auto find_response=[&](std::uint32_t slot,const Handle& shard)->ProtectedMotionResponse* {
+        for (std::size_t i=0;i<protected_motion_response_count_;++i) {
+            auto& r=protected_motion_responses_[i];
+            if (r.compact_slot==slot && (slot!=UINT32_MAX || r.before.shard==shard)) return &r;
+        }
+        return nullptr;
+    };
+    for (std::uint32_t at=0;at<rest_wake_count_;++at) {
+        const auto& w=rest_wakes_[at];
+        RestCertificate* cert=nullptr;
+        for (auto& c:rest_certificates_) if (c.active && c.compact_slot==w.compact_slot &&
+            (w.compact_slot!=UINT32_MAX || c.shard==w.shard)) cert=&c;
+        auto* response=find_response(w.compact_slot,w.shard);
+        if (w.action==Rest::Seal && response) {
+            // An owner that met a contact in this very call is released instead.
+            if (cert) cert->active=false;
+            response->rest=Rest::Release;++rest_status_.released;continue;
+        }
+        if (!response) {
+            if (protected_motion_response_count_==protected_motion_responses_.size()) continue;
+            auto& created=protected_motion_responses_[protected_motion_response_count_++];created={};
+            created.compact_slot=w.compact_slot;
+            if (w.compact_slot!=UINT32_MAX) {
+                const auto& micro=registry_.microfragments_[w.compact_slot];
+                created.compact_before=micro.observation;created.compact_after=micro.observation;
+                created.mass=micro.capture.mass.mass;created.inertia=micro.capture.mass.inertia;
+                created.before.vx=micro.observation.vx;created.before.vy=micro.observation.vy;
+                created.before.angular_velocity=micro.observation.angular_velocity;created.after=created.before;
+            } else {
+                const auto* b=body(w.shard);const auto* shard=registry_.find(w.shard);
+                if (!b || !shard) {--protected_motion_response_count_;continue;}
+                created.before=b->pose;created.after=b->pose;
+                created.mass=shard->geometry().mass.mass;created.inertia=shard->geometry().mass.inertia;
+            }
+            response=&created;
+        }
+        response->rest=w.action;
+        const bool asleep=w.action==Rest::Seal;
+        response->after.sleeping=asleep;response->compact_after.sleeping=asleep;
+        if (w.action==Rest::Seal) {if (cert) {cert->sealed=true;cert->since=rest_call_;}++rest_status_.sealed;++rest_status_.active;}
+        else {
+            if (cert) cert->active=false;
+            if (w.action==Rest::Release) ++rest_status_.released; else ++rest_status_.native_wakes;
+        }
+    }
+    if (!supported_rest_mode_ || !contact_arrest_enabled_) return;
+    for (std::uint32_t k=0;k<contact_arrest_count_;++k) {
+        const auto& arrest=contact_arrests_[k];
+        if (!arrest.persistent || arrest.arrested.vx!=0 || arrest.arrested.vy!=0 || arrest.arrested.angular_velocity!=0) continue;
+        const std::uint64_t key=arrest.compact_slot!=UINT32_MAX ? (std::uint64_t{1}<<63)|arrest.compact_slot : arrest.shard.id;
+        std::uint32_t count=0;
+        for (std::uint32_t at=0;at<arrest_current_count_;++at) if (arrest_current_[at]==key) count=arrest_current_rest_[at].count;
+        if (count<(kRestCalls<<rest_backoff(key).level)) continue;
+        // A support must be immovable matter or an owner that did not move.
+        const auto& support=arrest.support;
+        PoseSample support_pose{};bool grounded=false;
+        if (support.kind==SupportKind::Edge || support.kind==SupportKind::Solid || support.kind==SupportKind::Destination) grounded=true;
+        else if (support.kind==SupportKind::FullBody) {
+            if (const auto* b=body(support.shard); b && b->has_body && !b->geometry_pending &&
+                std::abs(b->pose.x-b->previous_pose.x)<=kRestSupportStill && std::abs(b->pose.y-b->previous_pose.y)<=kRestSupportStill &&
+                std::abs(b->pose.rotation-b->previous_pose.rotation)<=kRestSupportStill) {grounded=true;support_pose=b->pose;}
+        } else if (support.kind==SupportKind::Compact && support.compact_slot<kMicrofragmentSlots) {
+            const auto& micro=registry_.microfragments_[support.compact_slot];
+            bool still=micro.active && !micro.quarantined && micro.observation.sleeping;
+            for (std::uint32_t j=0;j<contact_arrest_count_ && !still;++j) {
+                const auto& other=contact_arrests_[j];
+                still=other.compact_slot==support.compact_slot && other.arrested.vx==0 && other.arrested.vy==0 &&
+                    other.arrested.angular_velocity==0;
+            }
+            if (still) {grounded=true;support_pose.x=micro.observation.x;support_pose.y=micro.observation.y;
+                support_pose.rotation=micro.observation.rotation;}
+        }
+        if (!grounded) {++rest_status_.refused_support;continue;}
+        PoseSample pose=arrest.arrested;
+        if (arrest.compact_slot!=UINT32_MAX) {
+            const auto& o=arrest.compact_arrested;pose.x=o.x;pose.y=o.y;pose.rotation=o.rotation;
+        }
+        std::uint64_t digest=0;std::uint32_t cells=0;
+        if (!rest_band_digest(arrest.compact_slot,arrest.shard,pose,digest,cells)) {++rest_status_.refused_band;continue;}
+        auto* response=find_response(arrest.compact_slot,arrest.shard);
+        if (!response || !response->pose_rewind || response->rest!=Rest::None || response->after.vx!=0 ||
+            response->after.vy!=0 || response->after.angular_velocity!=0) continue;
+        RestCertificate* slot=nullptr;
+        for (auto& cert:rest_certificates_) if (!cert.active) {slot=&cert;break;}
+        if (!slot) continue;
+        response->rest=Rest::Arm;
+        *slot={};slot->active=true;slot->key=key;slot->compact_slot=arrest.compact_slot;slot->shard=arrest.shard;
+        slot->x=pose.x;slot->y=pose.y;slot->rotation=pose.rotation;slot->support=support;
+        slot->support_x=support_pose.x;slot->support_y=support_pose.y;slot->support_rotation=support_pose.rotation;
+        slot->digest=digest;slot->cells=cells;slot->since=rest_call_;
+        slot->normal_x=arrest.normal_x;slot->normal_y=arrest.normal_y;slot->contact_x=arrest.contact_x;slot->contact_y=arrest.contact_y;
+        for (std::uint32_t at=0;at<pending_support_reaction_count_;++at) {
+            const auto& p=pending_support_reactions_[at];
+            if (p.owner_compact_slot==arrest.compact_slot && (arrest.compact_slot!=UINT32_MAX || p.owner==arrest.shard) &&
+                (p.composed || !support_arrested(p.kind,p.shard,p.compact_slot))) {
+                slot->load_x+=p.impulse_x;slot->load_y+=p.impulse_y;slot->load_angular+=p.angular_impulse;slot->load_calls=1;
+            }
+        }
+        rest_backoff(key).since=rest_call_;
+        for (std::uint32_t at=0;at<arrest_current_count_;++at) if (arrest_current_[at]==key) arrest_current_rest_[at].count=0;
+        ++rest_status_.issued;
+    }
+}
+
+bool Coordinator::absorb_rest_contact(std::uint32_t compact_slot,const Handle& shard,double dvx,double dvy,double dw) noexcept {
+    if (!supported_rest_mode_ || !contact_arrest_enabled_) return false;
+    for (const auto& cert:rest_certificates_) {
+        if (!cert.active || !cert.sealed || cert.compact_slot!=compact_slot || (compact_slot==UINT32_MAX && cert.shard!=shard)) continue;
+        // An exactly unchanged velocity changes nothing: it never wakes.
+        if (dvx==0 && dvy==0 && dw==0) {++rest_status_.absorbed_zero;return true;}
+        rest_status_.last_refused={dvx,dvy,dw,cert.normal_x,cert.normal_y,static_cast<double>(cert.support.kind),1};
+        if (cert.support.kind!=SupportKind::Edge && cert.support.kind!=SupportKind::Solid &&
+            cert.support.kind!=SupportKind::Destination) {++rest_status_.absorb_refused;return false;}
+        MassProperties mass{};
+        if (compact_slot!=UINT32_MAX) mass=registry_.microfragments_[compact_slot].capture.mass;
+        else if (const auto* found=registry_.find(shard)) mass=found->geometry().mass; else return false;
+        if (!(mass.mass>0) || !(mass.inertia>0) || !std::isfinite(dvx+dvy+dw)) return false;
+        const double pressing=dvx*cert.normal_x+dvy*cert.normal_y;
+        const double sliding=std::abs(-dvx*cert.normal_y+dvy*cert.normal_x);
+        const double turning=std::abs(dw)*std::sqrt(mass.inertia/mass.mass);
+        if (!(pressing>0) || sliding>kContactArrestFriction*pressing || turning>kContactArrestFriction*pressing) {
+            rest_status_.last_refused[6]=!(pressing>0)?2:(sliding>kContactArrestFriction*pressing?3:4);
+            ++rest_status_.absorb_refused;return false;
+        }
+        ++rest_status_.absorbed_contacts;rest_status_.absorbed_impulse+=mass.mass*std::hypot(dvx,dvy);
+        return true;
+    }
+    return false;
 }
 
 bool Coordinator::support_arrested(SupportKind kind,const Handle& shard,std::uint32_t compact_slot) const noexcept {
@@ -3924,6 +4199,9 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
     std::copy(bodies_.begin(),bodies_.end(),body_backup_.begin());
     for (const auto& p:poses) {auto* b=body(p.shard);b->previous_pose=b->pose;b->pose=p;}
     contact_arrest_count_=0;arrest_candidate_={};arrest_current_count_=0;pending_support_reaction_count_=0;
+    rest_wake_count_=0;++rest_call_;
+    if (supported_rest_mode_ || std::any_of(rest_certificates_.begin(),rest_certificates_.end(),
+        [](const RestCertificate& cert){return cert.active;})) validate_rest_certificates();
     auto result=rebuild_mask(true);
     // Opt-in jam response: a packed contact with no admissible chain arrests
     // its owner at the exact previous accepted pose, then the complete cohort
@@ -3948,10 +4226,12 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
         std::copy(body_backup_.begin(),body_backup_.end(),bodies_.begin());
         motion_diagnostic_.poses_restored=true;
     } else if (result==Outcome::Accepted) publish_contact_arrests();
+    if (result==Outcome::Accepted && (supported_rest_mode_ || rest_wake_count_)) certify_rest_and_publish_wakes();
+    else rest_wake_count_=0;
     if (result==Outcome::Accepted) {
         // Only an accepted call advances the persistent-jam history.
         arrest_previous_=arrest_current_;arrest_previous_count_=arrest_current_count_;
-        arrest_previous_memory_=arrest_current_memory_;
+        arrest_previous_memory_=arrest_current_memory_;arrest_previous_rest_=arrest_current_rest_;
     }
     return result;
 }
@@ -4019,7 +4299,7 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
     if (accepted != Outcome::Accepted) return finish({accepted, {}, 0, Phase::Suspended,
         motion_diagnostic_.valid ? motion_diagnostic_.predicate :
             "actual motion segment refused; no semantic tick advanced"});
-    protected_motion_response_pending_=!protected_motion_relocations_.empty() || contact_arrest_count_>0;
+    protected_motion_response_pending_=!protected_motion_relocations_.empty() || contact_arrest_count_>0 || rest_wake_count_>0;
     return finish({Outcome::Accepted, {}, 0, Phase::Active,
         "motion segment occupancy and contact applied; semantic tick unchanged"});
 }
@@ -4259,7 +4539,7 @@ Result Coordinator::acknowledge_protected_motion_response(std::span<const PoseSa
         std::span<const MicrofragmentObservation> compact) {
     const auto refuse=[&](const char* detail){return finish({Outcome::Stale,{},0,Phase::Suspended,detail});};
     if(!attached_ || !protected_motion_response_pending_ ||
-        (protected_motion_relocations_.empty() && !contact_arrest_count_) ||
+        (protected_motion_relocations_.empty() && !contact_arrest_count_ && !rest_wake_count_) ||
         quarantined_ || world_->has_failed() || world_->is_tick_in_progress() ||
         !world_->transient_composition_current(accepted_composition_))
         return refuse("current committed native contact required");
