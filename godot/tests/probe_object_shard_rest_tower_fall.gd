@@ -112,7 +112,10 @@ func _tower_floor(action: Dictionary, cert: Dictionary) -> Dictionary:
 		right = int(fixed[1])
 	elif cert.is_empty():
 		return {"accepted":false,"reason":"replay_requires_exact_sealed_arm_strip"}
-	if left<0 or right>511 or right-left+1>16:
+	if action.has("wide"):
+		left = int(action.wide[0])
+		right = int(action.wide[1])
+	if left<0 or right>511 or right-left+1>(48 if action.has("wide") else 16):
 		return {"accepted":false,"reason":"edit_outside_bounded_floor_strip","strip":[left,right]}
 	var cells: Array[Vector2i] = []
 	for y: int in range(224,228):
@@ -123,20 +126,70 @@ func _tower_floor(action: Dictionary, cert: Dictionary) -> Dictionary:
 				return {"accepted":false,"reason":"strip_not_unchanged_world_wall","xy":[x,y],"cell":p}
 			cells.append(xy)
 	var v: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
-	var row := {"accepted":true,"strip":[left,right],"count":cells.size(),"rid":str(rid.get_id()),
+	# Evidence: material map under the owner before the edit (rows 212..244).
+	var map: Array = []
+	for y: int in range(212,245):
+		var line := ""
+		for x: int in range(left-4,right+5):
+			var m: int = int(workshop._world.object_shard_inspect_cell(Vector2i(x,y)).get("material",-1))
+			line += "." if m==0 else ("W" if m==1 else ("r" if m==43 else str(m % 10)))
+		map.append("%d %s" % [y,line])
+	var row := {"accepted":true,"map_before":map,"map_x0":left-4,"strip":[left,right],"count":cells.size(),"rid":str(rid.get_id()),
 		"pre_transform":[tf.origin.x,tf.origin.y,tf.get_rotation()],"pre_velocity":[v.x,v.y],
 		"pre_omega":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),
 		"pre_sleep":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING),
 		"pre_solver_steps":workshop._owner._manual_step_count,"pre_world_tick":workshop._world.get_tick_index()}
+	# Optional: the rubble layer resting on that floor inside the same strip
+	# (rows 222..223), erased through the sanctioned native edit path so the
+	# owner is left with open air below it. Same cells in every arm.
+	var rubble: Array = []
+	if action.get("erase_rubble", false):
+		for y: int in range(222,224):
+			for x: int in range(left,right+1):
+				if int(workshop._world.object_shard_inspect_cell(Vector2i(x,y)).get("material",0))!=0:
+					rubble.append({"position":Vector2i(x,y),"material":0})
+		row["rubble_cells"] = rubble.size()
 	if action.get("sham",false):
 		row["sham"] = true
 		return row
-	var withdrawn: Dictionary = workshop._owner.request_world_support_removal(cells)
-	row["receipt"] = withdrawn
-	if not withdrawn.get("accepted",false) or not withdrawn.get("committed",false) or int(withdrawn.get("removed_cells",-1))!=cells.size():
-		row["accepted"] = false
-		row["reason"] = "withdrawal_not_committed"
-		return row
+	if not rubble.is_empty():
+		var erased: Dictionary = workshop._owner.request_m5_native_edit(rubble,"",false)
+		row["rubble_receipt"] = {"ok":erased.get("ok",false),"reason":str(erased.get("reason","")),"noop":erased.get("noop",false)}
+		if not erased.get("ok",false):
+			row["accepted"] = false
+			row["reason"] = "rubble_edit_refused"
+			return row
+	var batches: Array = []
+	var removed: int = 0
+	for start: int in range(0, cells.size(), 64):
+		var batch: Array[Vector2i] = []
+		for xy: Vector2i in cells.slice(start, mini(start + 64, cells.size())):
+			batch.append(xy)
+		var withdrawn: Dictionary = workshop._owner.request_world_support_removal(batch)
+		batches.append({"cells":batch.size(),"accepted":withdrawn.get("accepted",false),"committed":withdrawn.get("committed",false),
+			"removed":int(withdrawn.get("removed_cells",-1)),"reason":str(withdrawn.get("reason",""))})
+		if not withdrawn.get("accepted",false) or not withdrawn.get("committed",false) or int(withdrawn.get("removed_cells",-1))!=batch.size():
+			row["receipt"] = batches
+			row["accepted"] = false
+			row["reason"] = "withdrawal_not_committed"
+			return row
+		removed += batch.size()
+	row["receipt"] = {"batches":batches,"removed_cells":removed,"committed":true}
+	# Optional: wake the now-unsupported rubble shelf (rows 220..223) into
+	# moving native debris through the sanctioned fresh-wake path.
+	if action.get("wake_shelf", false):
+		var shelf: Array[Vector2i] = []
+		for y: int in range(220,224):
+			for x: int in range(left,right+1):
+				if int(workshop._world.object_shard_inspect_cell(Vector2i(x,y)).get("material",0))!=0:
+					shelf.append(Vector2i(x,y))
+		var woke: Dictionary = workshop._owner.request_m5_native_wake(shelf)
+		row["shelf_wake"] = {"cells":shelf.size(),"accepted":woke.get("accepted",false),"reason":str(woke.get("reason","")),
+			"admitted":woke.get("admitted",woke.get("woken",-1))}
+		if not woke.get("accepted",false):
+			row["accepted"] = false
+			row["reason"] = "shelf_wake_refused"
+			return row
 	for xy in cells:
 		if int(workshop._world.object_shard_inspect_cell(xy).get("material",-1))!=0:
 			row["accepted"] = false
@@ -151,6 +204,20 @@ func _tower_floor(action: Dictionary, cert: Dictionary) -> Dictionary:
 		row["accepted"] = false
 		row["reason"] = "edit_moved_target_or_time"
 	return row
+
+func _map_after(log: Array) -> Array:
+	var map: Array = []
+	if log.is_empty() or not log[0].has("edit") or not log[0].edit.has("map_x0"):
+		return map
+	var x0: int = int(log[0].edit.map_x0)
+	for y: int in range(212,245):
+		var line := ""
+		for x: int in range(x0,x0+22):
+			var m: int = int(workshop._world.object_shard_inspect_cell(Vector2i(x,y)).get("material",-1))
+			line += "." if m==0 else ("W" if m==1 else ("r" if m==43 else str(m % 10)))
+		map.append("%d %s" % [y,line])
+	return map
+
 
 func _new_rows(status: Dictionary, seen: int) -> Array:
 	var total: int = int(status.get("total", 0))
@@ -299,7 +366,8 @@ func run() -> void:
 		"final_bodies":_bodies([]),"final_compacts":_compacts(),
 		"debris":w.object_shard_m5_status().get("debris_stats", {}),
 		"steps_out":steps_out,"reactions":reactions,
-		"motion_trace":session.motion_trace() if session.has_method("motion_trace") else []})
+		"motion_trace":session.motion_trace() if session.has_method("motion_trace") else [],
+		"map_after":_map_after(action_log)})
 	var out: String = OS.get_environment("CYBERSAND_REST_OUT")
 	if out.is_empty():
 		print("SUPPORTED_REST_PROBE ", JSON.stringify(result))

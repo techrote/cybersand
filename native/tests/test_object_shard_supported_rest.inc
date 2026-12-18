@@ -119,3 +119,97 @@ void m5_supported_rest_identity() {
         c.supported_rest_status().native_wakes==wakes);
     std::printf("M5_SUPPORTED_REST_IDENTITY {\"dropped_identity\":%llu}\n",(unsigned long long)c.supported_rest_status().dropped_identity);
 }
+
+// Post-validation rollback. Sealed owner A (resting on its chain into Wall)
+// plus an isolated owner B at the world's right edge. An edit inside A's band
+// makes validation decide to wake A; in the same call B steps one cell beyond
+// its last resident pose, so planning refuses the whole cohort (NotResident)
+// after validation. The refused call must publish nothing, keep A's
+// certificate, pose, custody and the accepted tick, and the same-serial retry
+// (B back in place) must publish exactly the wake that a control which never
+// made the refused call publishes.
+namespace supported_rest_test {
+struct Rollback {
+    Outcome refused{Outcome::Invalid},retried{Outcome::Invalid};
+    Rest retry_rest{Rest::None};bool sealed_after_refusal{},sealed_after_retry{};
+    std::uint64_t tick_before{},tick_after_refusal{},census_before{},census_after_refusal{};
+    PoseSample a_before{},a_after_refusal{};RestStatus status{};std::uint64_t validations_in_refusal{};
+};
+inline Rollback rollback_run(bool refuse) {
+    Rollback out;Setup s;build(s,false,29);if(!s.ready)return out;auto& c=*s.c;
+    // B: isolated 3x3 Wood owner (x 124..126); +1 is its last resident pose, +2 crosses x=128.
+    make_supported(c,124,60);erase_support(c,124,60);
+    const auto second=discover(c);CHECK(second.outcome==Outcome::Accepted);
+    if(second.outcome!=Outcome::Accepted||!activate(c,second.shard))return out;
+    CHECK(c.set_contact_arrest(true,0).outcome==Outcome::Accepted);
+    c.set_supported_rest_mode(1);
+    const auto step=[&](double dx,double vx,bool sleeping,bool unchanged,double bdx,std::uint64_t serial_override=0) {
+        auto moved=next_poses(c);
+        auto& a=moved[0].shard==second.shard?moved[1]:moved[0];
+        auto& b=moved[0].shard==second.shard?moved[0]:moved[1];
+        if(!unchanged){a.x+=dx;a.vx=vx;a.vy=0;a.angular_velocity=0;}
+        a.sleeping=sleeping;b.vx=0;b.vy=0;b.angular_velocity=0;b.sleeping=true;b.x+=bdx;
+        if(serial_override)for(auto& p:moved)p.pose_serial=serial_override;
+        Call r;r.outcome=c.accept_motion(moved).outcome;
+        if(r.outcome==Outcome::Accepted&&c.protected_motion_response_pending()) {
+            r.responded=true;
+            for(const auto& x:c.protected_motion_responses())if(x.compact_slot==UINT32_MAX&&x.before.shard==a.shard){r.rest=x.rest;r.after=x.after;}
+            CHECK(c.acknowledge_protected_motion_response(shared_wedge_test::ack(c,moved)).outcome==Outcome::Accepted);
+        }
+        return r;
+    };
+    CHECK(step(2,60,false,false,0).outcome==Outcome::Accepted);
+    bool armed=false;
+    for(int i=0;i<Coordinator::kRestCalls+2&&!armed;++i)armed=step(2,0.3,false,false,0).rest==Rest::Arm;
+    CHECK(armed);
+    CHECK(step(0,0,false,true,0).rest==Rest::Seal);
+    CHECK(step(0,0,true,true,0).outcome==Outcome::Accepted);
+    CHECK(c.edit(31,33,{Material::RedBrick,0,0,200}).outcome==Outcome::Accepted); // inside A's band
+    const auto a_shard=next_poses(c)[0].shard==second.shard?next_poses(c)[1].shard:next_poses(c)[0].shard;
+    out.a_before=CoordinatorTestAccess::body(c,a_shard)->pose;
+    out.tick_before=CoordinatorTestAccess::world(c).completed_tick_index();
+    const auto census=[&]{std::uint64_t h=1469598103934665603ull;for(const auto v:CoordinatorTestAccess::world(c).quantity_ledger().material_cells)h=(h^v)*1099511628211ull;return h;};
+    out.census_before=census();
+    std::uint64_t serial=0;for(const auto& p:next_poses(c))serial=std::max(serial,p.pose_serial);
+    if(refuse) {
+        const auto validations=c.supported_rest_status().validations;
+        out.refused=step(0,0,true,true,2.0).outcome;
+        out.validations_in_refusal=c.supported_rest_status().validations-validations;
+        out.a_after_refusal=CoordinatorTestAccess::body(c,a_shard)->pose;
+        out.tick_after_refusal=CoordinatorTestAccess::world(c).completed_tick_index();
+        out.census_after_refusal=census();
+        for(const auto& cert:c.rest_certificates())out.sealed_after_refusal=out.sealed_after_refusal||(cert.active&&cert.sealed);
+    }
+    const auto retry=step(0,0,true,true,0,serial);
+    out.retried=retry.outcome;out.retry_rest=retry.rest;
+    for(const auto& cert:c.rest_certificates())out.sealed_after_retry=out.sealed_after_retry||(cert.active&&cert.sealed);
+    out.status=c.supported_rest_status();
+    return out;
+}
+}
+
+void m5_supported_rest_post_validation_rollback() {
+    using namespace supported_rest_test;
+    const auto refused=rollback_run(true),control=rollback_run(false);
+    std::printf("M5_SUPPORTED_REST_ROLLBACK {\"refused\":\"%s\",\"validations_in_refused_call\":%llu,\"retry\":\"%s\",\"retry_rest\":%d,\"control_retry_rest\":%d,"
+        "\"sealed_after_refusal\":%d,\"tick\":[%llu,%llu],\"census\":[%llu,%llu],\"native_wakes\":[%llu,%llu],\"wake_band\":[%llu,%llu],\"backend_wakes\":[%llu,%llu],\"chatter\":[%llu,%llu]}\n",
+        outcome_name(refused.refused),(unsigned long long)refused.validations_in_refusal,outcome_name(refused.retried),
+        static_cast<int>(refused.retry_rest),static_cast<int>(control.retry_rest),refused.sealed_after_refusal,
+        (unsigned long long)refused.tick_before,(unsigned long long)refused.tick_after_refusal,
+        (unsigned long long)refused.census_before,(unsigned long long)refused.census_after_refusal,
+        (unsigned long long)refused.status.native_wakes,(unsigned long long)control.status.native_wakes,
+        (unsigned long long)refused.status.wake_band,(unsigned long long)control.status.wake_band,
+        (unsigned long long)refused.status.backend_wakes,(unsigned long long)control.status.backend_wakes,
+        (unsigned long long)refused.status.chatter,(unsigned long long)control.status.chatter);
+    CHECK(refused.refused==Outcome::NotResident);
+    CHECK(refused.validations_in_refusal>0);           // validation ran before the refusal
+    CHECK(refused.sealed_after_refusal);                // certificate kept
+    CHECK(refused.a_after_refusal==refused.a_before);  // pose, velocity, sleep, serial unchanged
+    CHECK(refused.tick_after_refusal==refused.tick_before&&refused.census_after_refusal==refused.census_before);
+    CHECK(refused.retried==Outcome::Accepted&&control.retried==Outcome::Accepted);
+    CHECK(refused.retry_rest==Rest::Wake&&control.retry_rest==Rest::Wake);
+    CHECK(!refused.sealed_after_retry&&!control.sealed_after_retry);
+    CHECK(refused.status.native_wakes==control.status.native_wakes&&refused.status.backend_wakes==control.status.backend_wakes&&
+        refused.status.chatter==control.status.chatter&&refused.status.issued==control.status.issued&&
+        refused.status.sealed==control.status.sealed&&refused.status.max_backoff==control.status.max_backoff);
+}
