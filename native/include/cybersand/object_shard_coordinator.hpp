@@ -184,6 +184,9 @@ struct RestCertificate {
     SupportProof support{};
     double support_x{},support_y{},support_rotation{};
     double normal_x{},normal_y{},contact_x{},contact_y{};
+    // Owner identity at certification (full: body generation, geometry
+    // revision; compact: resource id, transaction, reservation generation).
+    std::uint64_t identity_a{},identity_b{},identity_c{};
     std::uint64_t digest{};
     std::uint32_t cells{};
     std::uint64_t since{};

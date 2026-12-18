@@ -36,6 +36,7 @@ struct CoordinatorTestAccess {
     static World& world(Coordinator& coordinator) { return *coordinator.world_; }
     static Registry& registry(Coordinator& coordinator) { return coordinator.registry_; }
     static BodyView* body(Coordinator& coordinator,Handle handle) { return coordinator.body(handle); }
+    static RestCertificate& rest_certificate(Coordinator& coordinator,std::size_t i) { return coordinator.rest_certificates_[i]; }
     static std::span<const Exposure> exposures(const Coordinator& coordinator) { return coordinator.exposures_; }
     static std::uint64_t next_exposure(const Coordinator& coordinator) { return coordinator.next_exposure_; }
     static auto remove_exposure_capacity(Coordinator& coordinator) {
@@ -4704,6 +4705,7 @@ int main() {
     m5_shared_wedge_excitation();
     m5_shared_wedge_resting_partner();
     m5_supported_rest_certificates();
+    m5_supported_rest_identity();
     m5_contact_admission_thresholds_are_bounded();
     m5_extreme_solver_velocity_refuses_before_quantization();
     m5_compact_swept_claim_response_retains_exact_frontier();

@@ -94,3 +94,28 @@ void m5_supported_rest_certificates() {
             (unsigned long long)c.supported_rest_status().native_wakes,(unsigned long long)c.supported_rest_status().backend_wakes,backoff_armed+1);
     }
 }
+
+// Recycled identity: after a seal, the same handle reporting a new body
+// generation (a replaced or recut owner) never inherits the certificate; it
+// is dropped without a wake. (Refusal AFTER validation is a recorded HOLD:
+// two fixture attempts produced accepted arrests rather than a cohort refusal.)
+void m5_supported_rest_identity() {
+    using namespace supported_rest_test;
+    Setup s;build(s,false,29);if(!s.ready)return;auto& c=*s.c;
+    CHECK(c.set_contact_arrest(true,0).outcome==Outcome::Accepted);
+    c.set_supported_rest_mode(1);
+    CHECK(call(c,2,60,false).outcome==Outcome::Accepted);
+    bool armed=false;
+    for(int i=0;i<Coordinator::kRestCalls+2&&!armed;++i)armed=call(c,2,0.3,false).rest==Rest::Arm;
+    CHECK(armed);
+    CHECK(call(c,0,0,false,true).rest==Rest::Seal);
+    CHECK(call(c,0,0,true,true).outcome==Outcome::Accepted&&c.supported_rest_status().active==1);
+    const auto shard=next_poses(c)[0].shard;
+    {auto* b=CoordinatorTestAccess::body(c,shard);b->body_generation+=1;b->pose.body_generation=b->body_generation;}
+    const auto wakes=c.supported_rest_status().native_wakes;
+    auto recycled=next_poses(c);recycled[0].sleeping=true;
+    (void)c.accept_motion(recycled);
+    CHECK(c.supported_rest_status().dropped_identity==1&&c.supported_rest_status().active==0&&
+        c.supported_rest_status().native_wakes==wakes);
+    std::printf("M5_SUPPORTED_REST_IDENTITY {\"dropped_identity\":%llu}\n",(unsigned long long)c.supported_rest_status().dropped_identity);
+}

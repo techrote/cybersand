@@ -470,7 +470,48 @@ func _rest_touching(rid: RID, margin: float = 0.05) -> Array:
 	return touching
 
 
+# Evidence only (OBJECTSHARD-SUPPORTED-REST-001): direct solver state of chosen
+# bodies right after each Rapier step ("solver") and after each accepted native
+# segment ("native"), bounded. No decision reads it.
+var _motion_trace_ids: Array[int] = []
+var _motion_trace: Array = []
+
+
+func set_motion_trace(ids: Array[int]) -> void:
+	_motion_trace_ids = ids.duplicate()
+	_motion_trace.clear()
+
+
+func motion_trace(clear: bool = false) -> Array:
+	var copy: Array = _motion_trace.duplicate(true)
+	if clear:
+		_motion_trace.clear()
+	return copy
+
+
+func _trace_motion(phase: String) -> void:
+	if _motion_trace_ids.is_empty() or _motion_trace.size() >= 8192:
+		return
+	for id: int in _motion_trace_ids:
+		if not _material_bodies.has(id) or not is_instance_valid(_material_bodies[id].node):
+			continue
+		var rid: RID = _material_bodies[id].node.get_rid()
+		var t: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var v: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		_motion_trace.append({"phase": phase, "id": id, "rid": str(rid.get_id()), "solver_step": _manual_step_count,
+			"segment": _completed_segments, "interval": _interval_id, "x": t.origin.x, "y": t.origin.y,
+			"rotation": t.get_rotation(), "vx": v.x, "vy": v.y,
+			"omega": float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),
+			"sleeping": bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING)),
+			"gravity_scale": float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE))})
+
+
+func _after_native_segment() -> void:
+	_trace_motion("native")
+
+
 func _after_mechanical_step() -> void:
+	_trace_motion("solver")
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("in_step")
 	if not _rest_armed.is_empty():

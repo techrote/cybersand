@@ -2991,14 +2991,17 @@ void Coordinator::validate_rest_certificates() noexcept {
         PoseSample now{};bool present=false,sleeping=false;
         if (cert.compact_slot!=UINT32_MAX) {
             const auto& micro=registry_.microfragments_[cert.compact_slot];
-            if (micro.active && !micro.quarantined) {
+            if (micro.active && !micro.quarantined && micro.observation.resource.resource_id==cert.identity_a &&
+                micro.observation.transaction==cert.identity_b && micro.observation.reservation_generation==cert.identity_c) {
                 present=true;sleeping=micro.observation.sleeping;
                 now.x=micro.observation.x;now.y=micro.observation.y;now.rotation=micro.observation.rotation;
                 now.vx=micro.observation.vx;now.vy=micro.observation.vy;now.angular_velocity=micro.observation.angular_velocity;
             }
-        } else if (const auto* b=body(cert.shard); b && b->has_body && !b->geometry_pending) {
+        } else if (const auto* b=body(cert.shard); b && b->has_body && !b->geometry_pending &&
+            b->pose.body_generation==cert.identity_a && b->pose.geometry_revision==cert.identity_b) {
             present=true;sleeping=b->pose.sleeping;now=b->pose;
         }
+        // A different (recycled or recut) owner never inherits a certificate.
         if (!present) {cert.active=false;++rest_status_.dropped_identity;continue;}
         const bool still=std::abs(now.x-cert.x)<=kRestPoseTolerance && std::abs(now.y-cert.y)<=kRestPoseTolerance &&
             std::abs(now.rotation-cert.rotation)<=kRestPoseTolerance;
@@ -3150,6 +3153,10 @@ void Coordinator::certify_rest_and_publish_wakes() noexcept {
         slot->support_x=support_pose.x;slot->support_y=support_pose.y;slot->support_rotation=support_pose.rotation;
         slot->digest=digest;slot->cells=cells;slot->since=rest_call_;
         slot->normal_x=arrest.normal_x;slot->normal_y=arrest.normal_y;slot->contact_x=arrest.contact_x;slot->contact_y=arrest.contact_y;
+        if (arrest.compact_slot!=UINT32_MAX) {
+            const auto& o=registry_.microfragments_[arrest.compact_slot].observation;
+            slot->identity_a=o.resource.resource_id;slot->identity_b=o.transaction;slot->identity_c=o.reservation_generation;
+        } else {slot->identity_a=arrest.arrested.body_generation;slot->identity_b=arrest.arrested.geometry_revision;}
         for (std::uint32_t at=0;at<pending_support_reaction_count_;++at) {
             const auto& p=pending_support_reactions_[at];
             if (p.owner_compact_slot==arrest.compact_slot && (arrest.compact_slot!=UINT32_MAX || p.owner==arrest.shard) &&

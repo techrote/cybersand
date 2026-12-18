@@ -310,6 +310,7 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 		return _interval_quarantine("native_commit_readback")
 	_native_completed_segments = _completed_segments
 	_native_consumed_delta = float(native_after.consumed_delta)
+	_after_native_segment()
 	_prepared_identity = {}
 	_interval_phase = "completion_pending" if _completed_segments == _segment_count else "ready"
 	if not full_evidence:
@@ -328,6 +329,10 @@ func _recover_native_motion_constraint(_receipt: Dictionary, _payload: Dictionar
 # Consumer specialization may record the exact pre-step frontier it would need
 # to honour an opt-in native contact arrest (value snapshot only, no effects).
 func _after_mechanical_step() -> void:
+	pass
+
+
+func _after_native_segment() -> void:
 	pass
 
 
