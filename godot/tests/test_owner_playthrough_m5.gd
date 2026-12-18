@@ -134,7 +134,16 @@ func cut_and_release(id: int, compact: bool) -> bool:
 	if not queued.get("accepted",false):
 		report["route_refusal"] = queued
 		return false
-	return await drain()
+	if not await drain():
+		report["route_refusal"] = {"reason":"route_not_drained","id":id}
+		return false
+	# Enqueue and a drained pump do not imply owner admission.
+	var completed: Array = workshop._renaissance_queue.results()
+	var destination := "compact" if compact else "native"
+	if completed.size() != 1 or int(completed[0].id) != id or completed[0].destination != destination or not completed[0].accepted:
+		report["route_refusal"] = {"reason":"route_not_admitted","id":id,"destination":destination,"results":completed}
+		return false
+	return true
 
 
 func compact_neck(compact: Dictionary) -> int:

@@ -273,7 +273,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_default_demo_identity"), &CyberNativeCellWorld::get_default_demo_identity);
     ClassDB::bind_method(D_METHOD("simulation_tick"),
                          &CyberNativeCellWorld::simulation_tick);
-    ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds"), &CyberNativeCellWorld::object_shard_attach);
+    ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds", "compact_slots"), &CyberNativeCellWorld::object_shard_attach, DEFVAL(4));
     ClassDB::bind_method(D_METHOD("object_shard_attach_original_fixture", "bounds", "origin", "cells", "material",
         "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
@@ -755,8 +755,8 @@ bool CyberNativeCellWorld::object_shard_retire() {
     return true;
 }
 
-Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
-    return object_shard_attach_impl(bounds,std::nullopt);
+Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds, std::int64_t compact_slots) {
+    return object_shard_attach_impl(bounds,std::nullopt,compact_slots);
 }
 
 Dictionary CyberNativeCellWorld::object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
@@ -782,10 +782,14 @@ Dictionary CyberNativeCellWorld::object_shard_attach_original_fixture(Rect2i bou
 }
 
 Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
-        std::optional<cybersand::object_shard::OriginalInitialFixture> original) {
+        std::optional<cybersand::object_shard::OriginalInitialFixture> original, std::int64_t compact_slots) {
     Dictionary refused;
     refused["ok"] = false;
     refused["outcome"] = "SameWorldAttachmentRefused";
+    if (compact_slots!=4 && compact_slots!=8 && compact_slots!=16) {
+        refused["detail"]="Compact capacity must be 4, 8 or 16";
+        return refused;
+    }
     if (mechanical_mutation_fenced() || mechanical_.phase == MechanicalPhase::Ready) return refused;
     if (active_resident_handle_ != 0) {
         refused["detail"] = "Persistent Areas requires a structural-body-free World";
@@ -814,6 +818,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
             static_cast<std::uint16_t>(bounds.size.x),
             static_cast<std::uint16_t>(bounds.size.y)};
         config.limits.max_shards=16;
+        config.limits.compact_slots=static_cast<std::uint32_t>(compact_slots);
         config.limits.max_area=16384;
         config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(65536,config.world_bounds.area()));
         config.limits.max_shapes=512;
@@ -871,6 +876,7 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     status["contact_embed_admissions_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_embed_admissions);
     status["contact_persistent_arrests_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_persistent_arrests);
     status["contact_cascade_arrests_total"] = static_cast<std::int64_t>(shard_lab_->coordinator_->metrics().contact_cascade_arrests);
+    status["compact_slots"] = static_cast<int>(shard_lab_->coordinator_->config().limits.compact_slots);
     status["first_mutable_body_id"] = cybersand::object_shard::Coordinator::kFirstMutableBodyId;
     status["physical_fragmentation"] = true;
     status["settled_reabsorption"] = true;

@@ -27,7 +27,7 @@ Dictionary micro_split_status(const os::Coordinator& c,const ObjectShardM5State&
     result["transaction"]=number(r.transaction);result["source_slot"]=int(r.source_slot);
     result["completed_native_tick"]=number(c.microfragment_split_plan().completed_native_tick);
     result["native_stage"]=int(c.microfragment_split_plan().stage);
-    result["scope"]="explicit one-cell compact severance into two exact connected children; existing four slots";
+    result["scope"]="explicit one-cell compact severance into two exact connected children; configured compact slot limit";
     result["contact_policy"]="verified native full/compact cohort or unchanged World terrain; foreign partners refused; bounded survivors actually woken";
     result["geometry_policy"]="exact source transform and local atom coordinates; monotone occupied subset";
     const auto stage=c.microfragment_split_plan().stage;

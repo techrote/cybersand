@@ -162,7 +162,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         Dictionary compact;Array atoms;
         for(const auto& a:micro.inventory())atoms.push_back(atom(a));
         compact["slot"]=int(slot);compact["active"]=micro.active;compact["quarantined"]=micro.quarantined;
-        compact["inventory"]=atoms;compact["capacity_slots"]=int(os::kMicrofragmentSlots);
+        compact["inventory"]=atoms;compact["capacity_slots"]=int(compact_slots.size());
         compact["bounds"]=values({double(micro.capture.bounds.x),double(micro.capture.bounds.y),
             double(micro.capture.bounds.width),double(micro.capture.bounds.height)});
         compact["capacity_atoms"]=int(os::kMicrofragmentAtoms);compact["capacity_shapes"]=int(os::kMicrofragmentShapes);
@@ -186,9 +186,9 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
     // New consumers use every row; no second material inventory is constructed.
     d["microfragment"]=first_compact;d["microfragments"]=compact_rows;
     d["microfragment_count"]=int(active_compacts);d["microfragment_atoms"]=int(compact_atoms);
-    d["microfragment_capacity_slots"]=int(os::kMicrofragmentSlots);
-    d["microfragment_capacity_atoms"]=int(os::kMicrofragmentSlots*os::kMicrofragmentAtoms);
-    d["microfragment_capacity_shapes"]=int(os::kMicrofragmentSlots*os::kMicrofragmentShapes);
+    d["microfragment_capacity_slots"]=int(compact_slots.size());
+    d["microfragment_capacity_atoms"]=int(compact_slots.size()*os::kMicrofragmentAtoms);
+    d["microfragment_capacity_shapes"]=int(compact_slots.size()*os::kMicrofragmentShapes);
     d["retirement"]=micro_retirement_status(s.micro_retirement,full);
     d["compact_split"]=micro_split_status(c,s,full);
     d["native_edit"]=native_edit_status(c,s,full);
@@ -564,7 +564,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         s.phase=Phase::Cancelled;
     }else if(operation=="micro_reserved"){
         if(s.phase!=Phase::Prepared||!s.micro_destination||s.micro_resource.is_valid()||
-            s.reservation.micro_slot>=s.micro_resources.size()||
+            s.reservation.micro_slot>=c.registry().microfragments().size()||
             s.micro_resources[s.reservation.micro_slot].resource.is_valid()||
             c.registry().microfragments()[s.reservation.micro_slot].active)
             return refuse("micro_reservation_order");
@@ -582,7 +582,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         s.micro_resource=rid;s.micro_installation=physical;
     }else if(operation=="micro_install"){
         if(s.phase!=Phase::Geometry||!s.micro_destination||!s.micro_resource.is_valid()||
-            s.reservation.micro_slot>=s.micro_resources.size()||
+            s.reservation.micro_slot>=c.registry().microfragments().size()||
             s.micro_resources[s.reservation.micro_slot].resource.is_valid())
             return refuse("micro_installation_order");
         os::MicrofragmentInstallation installed;Dictionary physical;

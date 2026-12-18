@@ -47,7 +47,7 @@ Outcome Coordinator::prepare_microfragment_split(std::uint32_t slot,
         return Outcome::GenerationExhausted;
     const auto domain=microfragment_domain();if (domain!=Outcome::Accepted) return domain;
     std::array<std::uint32_t,2> free_slots{};std::size_t free_count=0;
-    for (std::uint32_t i=0;i<kMicrofragmentSlots && free_count<2;++i)
+    for (std::uint32_t i=0;i<config_.limits.compact_slots && free_count<2;++i)
         if (!registry_.microfragments_[i].active && !registry_.microfragments_[i].retirement_pending)
             free_slots[free_count++]=i;
     if (free_count!=2) return Outcome::Capacity;

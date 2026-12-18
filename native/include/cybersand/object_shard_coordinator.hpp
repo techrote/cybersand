@@ -660,6 +660,9 @@ public:
     static constexpr std::uint32_t kMaximumRelocationProbes = 1'048'576;
     static constexpr std::uint32_t kContactReorderLimit = 2;
     static constexpr std::uint32_t kContactArrestLimit = 4;
+    // A subcell start overlap may enter the normal reciprocal response.
+    // No arrest, touch skin or relaxed destination test is implied.
+    static constexpr double kShallowContactDepth = 1.0/256.0;
     // Opt-in (with contact arrest) discretization admissions, in cells. The
     // exhaustion skin applies only after conservative advancement has proved
     // separation up to its last fraction, so a contact there is conservative.

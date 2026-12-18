@@ -40,8 +40,11 @@ var _m5_record_timings: bool = false
 var _m5_motion_contract: String = "shared_uniform60"
 
 
+var _compact_capacity: int = 4
+
+
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
-		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60") -> Dictionary:
+		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60", compact_capacity: int = 4) -> Dictionary:
 	if _material_lifetime_started or not _material_fault.is_empty():
 		return {"accepted":false,"reason":"material_owner_single_lifetime"}
 	if not _on_owner_thread() or not is_instance_valid(host) or not host.is_inside_tree():
@@ -56,10 +59,13 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 		return {"accepted":false,"reason":"native_motion_contract"}
 	var status: Dictionary = world.object_shard_status()
 	if not status.get("attached",false):
-		var attached: Dictionary = world.object_shard_attach(bounds)
+		var attached: Dictionary = world.object_shard_attach(bounds, compact_capacity)
 		if not attached.get("ok",false):
 			return {"accepted":false,"reason":"native_attachment","native_receipt":attached}
 		status = world.object_shard_status()
+	if compact_capacity not in [4,8,16] or int(status.get("compact_slots", -1)) != compact_capacity:
+		return {"accepted":false,"reason":"compact_capacity_mismatch"}
+	_compact_capacity = compact_capacity
 	if int(status.get("active_bodies",0)) != 0 or status.get("promotion_pending",false):
 		return {"accepted":false,"reason":"existing_material_population_requires_reconstruction"}
 	var no_bodies: Array[RigidBody2D] = []
@@ -338,7 +344,7 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 	var native_result: Dictionary = receipt.get("native_result", {})
 	var cohort: Array = native_result.get("microfragment_observation_cohort", [])
 	var physical_cohort: Array = native_result.get("microfragment_physical_cohort", [])
-	if cohort.size() > 4 or physical_cohort.size() != cohort.size():
+	if cohort.size() > _compact_capacity or physical_cohort.size() != cohort.size():
 		return {"accepted": false, "reason": "contact_response_compact_cohort"}
 	var helper_count: int = 0
 	if _m5_micro_destination != null:
@@ -355,7 +361,7 @@ func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
 		if resource.is_empty() or physical_by_resource.has(resource):
 			return {"accepted": false, "reason": "contact_response_compact_physical_identity"}
 		var physical_slot: int = int(physical.get("slot", -1))
-		if (physical_slot < 0 or physical_slot >= 4 or physical_slots.has(physical_slot)
+		if (physical_slot < 0 or physical_slot >= _compact_capacity or physical_slots.has(physical_slot)
 				or not physical.get("verified", false)):
 			return {"accepted": false, "reason": "contact_response_compact_physical_slot"}
 		physical_slots[physical_slot] = true

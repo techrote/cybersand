@@ -11,9 +11,10 @@ namespace mm=material_mechanical;
 
 static_assert(sizeof(Material)==1 && sizeof(detail::PrecisionStorage)==8);
 static_assert(alignof(detail::PrecisionStorage)==8);
-static_assert(os::OwnerReadback::kBodySlots==16 && os::kMicrofragmentSlots==4);
+static_assert(os::OwnerReadback::kBodySlots==16 && os::Limits{}.compact_slots==4);
 static_assert(os::kMicrofragmentAtoms==64 && os::kMicrofragmentShapes==16);
-static_assert(os::kMicrofragmentTotalAtoms==256);
+static_assert(os::Limits{}.compact_slots*os::kMicrofragmentAtoms==256);
+static_assert(os::kMicrofragmentSlots==16 && os::kMicrofragmentTotalAtoms==1024 && os::kMicrofragmentTotalShapes==256);
 
 struct FastWorld {
     mutable unsigned reads{};

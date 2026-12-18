@@ -50,7 +50,7 @@ if(operation.begins_with("micro_retire_")) {
         std::uint64_t slot{},destination_generation{};
         if(!mechanical_interval_detail::integer(identity,"micro_slot",slot)||
             !mechanical_interval_detail::integer(identity,"destination_generation",destination_generation,true)||
-            slot>=s.micro_resources.size())return refuse("micro_retirement_identity_required");
+            slot>=c.registry().microfragments().size())return refuse("micro_retirement_identity_required");
         const auto& micro=c.registry().microfragments()[slot];
         const auto& resource=s.micro_resources[slot];
         if(!micro.active||micro.quarantined||micro.retirement_pending||!resource.resource.is_valid()||
@@ -80,7 +80,7 @@ if(operation.begins_with("micro_retire_")) {
     }
     std::uint64_t transaction{};
     if(!mechanical_interval_detail::integer(identity,"retirement_transaction",transaction,true)||
-        transaction!=r.reservation.transaction||r.reservation.slot>=s.micro_resources.size()||
+        transaction!=r.reservation.transaction||r.reservation.slot>=c.registry().microfragments().size()||
         r.reservation.source.resource.owner_generation!=generation)
         return refuse("micro_retirement_stale_transaction");
     auto& resource=s.micro_resources[r.reservation.slot];

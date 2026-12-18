@@ -412,7 +412,9 @@ bool CyberNativeCellWorld::object_shard_m5_apply_native_contacts() {
                 return refuse("native_contact_full_owner_changed");
             vx=owner.full_before.vx;vy=owner.full_before.vy;omega=owner.full_before.angular_velocity;
         }else {
-            const auto& micro=shard_lab_->coordinator_->registry().microfragments()[owner.compact_slot];
+            const auto slots=shard_lab_->coordinator_->registry().microfragments();
+            if(owner.compact_slot>=slots.size())return refuse("native_contact_compact_slot");
+            const auto& micro=slots[owner.compact_slot];
             os::MicrofragmentInstallation actual;Dictionary observed;
             if(!micro.active || micro.observation!=owner.compact_before ||
                 !micro_body(rid,micro.capture,boundary.space,true,actual,observed))return refuse("native_contact_compact_owner_changed");

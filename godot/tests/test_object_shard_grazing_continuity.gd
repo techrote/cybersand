@@ -13,6 +13,9 @@ func _initialize() -> void:
 			"--pair-693", "--pair-699", "--pair-702":
 				segments = 8
 				cut_tick = int(arg.trim_prefix("--pair-"))
+			"--shallow", "--shallow-all":
+				cut_tick = 702
+				all_sources = arg == "--shallow-all"
 			"--two":
 				segments = 2
 				cut_tick = 900
@@ -64,7 +67,11 @@ func run() -> void:
 			fail_route("interval did not complete, " + workshop._notice.text)
 			return
 	var status: Dictionary = workshop._world.object_shard_status()
-	for key in ["contact_arrests_total", "contact_embed_admissions_total", "contact_touch_admissions_total"]:
+	var expected_embeds := 2 if segments == 4 and cut_tick == 702 else 0
+	if int(status.get("contact_embed_admissions_total", -1)) != expected_embeds:
+		fail_route("unexpected start overlap count")
+		return
+	for key in ["contact_arrests_total", "contact_touch_admissions_total"]:
 		if int(status.get(key, -1)) != 0:
 			fail_route("unexpected or missing counter " + key)
 			return

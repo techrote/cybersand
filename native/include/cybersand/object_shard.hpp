@@ -57,6 +57,7 @@ struct Rect {
     std::uint16_t x{}, y{}, width{}, height{};
     bool operator==(const Rect&) const = default;
 };
+inline constexpr std::uint32_t kDefaultMicrofragmentSlots = 4;
 struct Limits {
     std::uint32_t max_shards{3};
     std::uint32_t max_area{4'096};
@@ -64,6 +65,7 @@ struct Limits {
     std::uint32_t max_shapes{256};
     bool temperature_storage{true};
     std::int16_t ambient_temperature{200};
+    std::uint32_t compact_slots{kDefaultMicrofragmentSlots};
 };
 struct CellSchedule {
     std::uint64_t birth_tick{}, next_due_tick{};
@@ -127,7 +129,7 @@ struct FragmentHold {
 // Bounded experimental compact destinations inside this Registry. These are not
 // Shard slot and does not increase any ordinary coherent-body budget.
 // Physical resources and collision masks are derived and own zero atoms.
-inline constexpr std::uint32_t kMicrofragmentSlots = 4;
+inline constexpr std::uint32_t kMicrofragmentSlots = 16;
 inline constexpr std::uint32_t kMicrofragmentAtoms = 64;
 inline constexpr std::uint32_t kMicrofragmentShapes = 16;
 inline constexpr std::uint32_t kMicrofragmentTotalAtoms = kMicrofragmentSlots*kMicrofragmentAtoms;
@@ -349,7 +351,7 @@ public:
         for (const auto& slot:microfragments_) if (slot.active) return slot;
         return microfragments_[0];
     }
-    [[nodiscard]] std::span<const MicrofragmentCustody> microfragments() const noexcept { return microfragments_; }
+    [[nodiscard]] std::span<const MicrofragmentCustody> microfragments() const noexcept { return {microfragments_.data(),limits_.compact_slots}; }
     [[nodiscard]] std::uint32_t microfragment_count() const noexcept {
         std::uint32_t count=0;for (const auto& slot:microfragments_) count+=slot.active;return count;
     }

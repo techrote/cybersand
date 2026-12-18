@@ -93,7 +93,18 @@ void compare(const FragmentCapture& capture) {
 void m5_microfragment_alternate_cover_is_exact_and_compatible() {
     m5_microfragment_canonical_capacity_retains_source();
     using namespace micro_cover_test;
-    CHECK(kMicrofragmentSlots==4 && kMicrofragmentAtoms==64 && kMicrofragmentShapes==16);
+    for (auto slots:{0U,3U,4U,5U,8U,15U,16U,17U,UINT32_MAX}) {
+        Limits limits;
+        limits.compact_slots=slots;
+        const bool allowed=slots==4 || slots==8 || slots==16;
+        try {
+            Registry registry(limits,1,1);
+            CHECK(allowed && registry.microfragments().size()==slots && registry.microfragment_count()==0);
+        } catch (const std::invalid_argument&) {
+            CHECK(!allowed);
+        }
+    }
+    CHECK(Limits{}.compact_slots==4 && kMicrofragmentSlots==16 && kMicrofragmentAtoms==64 && kMicrofragmentShapes==16);
     for (std::uint32_t mask=1;mask<65536;++mask) {
         std::vector<std::uint32_t> cells;
         for (std::uint32_t at=0;at<16;++at) if (mask&(1U<<at)) cells.push_back(at);

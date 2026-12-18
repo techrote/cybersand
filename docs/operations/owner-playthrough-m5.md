@@ -27,7 +27,7 @@ rebuilds the actual terrain and wakes the bounded full-body cohort. Ordinary
 painting retains its existing physical-custody fence. The experimental loaded-support branch also admits
 up to 64 marked cells in one transaction with active compact fragments. Larger
 groups refuse as a unit. After terrain installation the main thread wakes the
-verified cohort of up to 16 full and four compact bodies without changing pose
+verified cohort of up to 16 full bodies and the configured compact roster without changing pose
 or velocity. The native owner mirrors the observed wake. Other owners, motion
 claims and occupied cell centres stay protected. Sleeping bodies can report no
 contacts, so this path does not rely on a nonempty contact list.
@@ -151,7 +151,7 @@ Inspect its middle one-cell neck and choose Cut compact cell. Resume, pause,
 and cut a remaining neck again. The material populations are39→19+19→19+9+9,
 plus the retained39-cell full body. The scene deliberately uses gravity24 for
 precise manual cutting; no source is frozen. The third attempted split needs two
-free slots and is still refused when three of the existing four slots are active.
+free slots and is still refused when three of the default four slots are active.
 
 Children now keep their source's exact transform and local occupied coordinates.
 Native custody verifies that each new mask is a subset of the old one before the
@@ -239,3 +239,23 @@ Windows, graphical assessment and hosted qualification remain outstanding.
 ## M5 Tower impulse continuation
 
 On a held interval, inspect the last valid frame and the named refusal. Zoom and refocus reuse that frame. The stopped controls cannot advance the held World. Restart the scenario for another attempt.
+
+## Compact capacity in the experimental workshop
+
+Open **Representation policies and compact retirement**. Choose **4 slots on reset**, **8 slots on reset** or **16 slots on reset**. Finish or export the current scene before **Reset selected scenario**, which replaces it. The status line and retirement picker show the current capacity. The choice applies to the next workshop World and does not resize a live roster. Four remains the default. More moving bodies can increase contact and presentation time.
+
+A full-body release needs a free slot. A compact recut reserves two free slots before the parent retires, gaining one live body on success. With 16 slots, seven independent released beams can each split once into 14 live children. Starting with eight beams, the eighth split would need two free slots when only one remains. The refusal preserves the parent. Workshop replay checks the final owner receipt after the queue drains.
+
+Native attachment accepts only 4, 8 or 16 compact slots and enforces that limit in both release and split allocation. Each slot still holds at most 64 atoms and 16 rectangles. The full-body limit remains 16. Physical resources remain subordinate to native inventory. Fixed backing storage allows 16 slots even when fewer are exposed. The status reports configured capacity. The four-request batch limit is independent.
+
+### 17 December 2026 experimental validation
+
+Source dba25a7be5d24cfc9303345d269adcf54de0de8c, local Linux Godot 4.7 headless with Rapier2D 0.35.2 and extension SHA-256 ae467e83727b13c4ff006faf1fd4d23bf08f81146a81d931f66e68f3380a0702. Run res://tests/test_object_shard_compact_capacity.gd with --four, --eight or --sixteen, each with and without --saturate. Six runs with four workers, four segments, Jam and sleep off passed within 90 seconds each. At each capacity the test checked moving cuts, unique physical resources, material custody and 360 further intervals. The saturated controls also compared the roster before and after refusal. No large-pile performance or owner acceptance claim.
+
+The first native build exposed unconfigured slots and failed ten coordinator checks. Restricting public readback to configured slots restored the original controls. GCC C++20 -O2 test_object_shard_coordinator.cpp passed 563,803 checks including capacity validation under 300 seconds. The current material boundary probe passed 25,350 checks.
+
+## Selecting a recut child
+
+The green compact selection follows the exposed edges of occupied cells. The white square marks the selected cell. The optional representation overlay can still display the inherited frame. Edge calculation happens on inspection and reuses the local contour under subsequent movement. Reselect the material after motion before requesting another cut.
+
+Windows 11, Godot 4.7, TITAN RTX ANGLE D3D11, 1440×900, 17 December 2026. On the unmodified 17164214061 evaluator, Recut Workshop at 4× with one worker and four segments accepted the moving cuts at 20 and 42. With three of four slots occupied the next cut refused. The outline enclosed empty frame area and a neighbour. After resuming, the fragments settled and diagnostics exported at 531. A separate copy with only the contour edit from b1320fdbea (script SHA-256 369fb6fa60a024e4ac9cbea8180e2c0a63cc7f6dfed787ed9e1e9482c399a81c) showed the selected child alone at 45 after equivalent cuts at 22 and 45. Both used Jam and sleep off. These were live interventions at different ticks. The local combined Linux replay also checked 24 exposed edges on a 19-cell child at all three capacities.
