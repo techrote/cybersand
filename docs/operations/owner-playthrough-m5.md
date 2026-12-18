@@ -308,3 +308,23 @@ Source a4915537affb9f184fe9fab78e8598ac283bc5e3. Run Godot 4.7 with `--headless 
 For graphical observation omit `--headless` and append `--live` after the rate. Local Windows 11 TITAN RTX, 1440 × 900 ANGLE D3D11, extension 19600366cadee978809a68894b427d40e81a8b30e493c609b8e717b9b965610a in a separate copy of 17166734013 with updated scripts. The exploratory probe used the same motion code before packaging the command-line checks. Runs at 10, 30, 60, 20, 60, 30 and 10 observed 86, 277, 532, 190, 530, 278 and 86 distinct published ticks over 600 or 601 intervals in 9.64–9.82 s each. The paired median gaps were 115–116, 33–34 and 16–17 ms at 10, 30 and 60. A concurrent headless sweep was active. The observation counts changed scene states at process callbacks, without measuring display scanout or guaranteeing sustained FPS.
 
 In the graphical Recut Workshop at 4×, one worker, four segments and Jam and sleep off, **16 slots on reset** and **View Hz 60** persisted through reset. An initial column cut and compact release followed by three compact cuts at tick 31 left four active nine-cell children. Export at 355 recorded 75 RedBrick cells including the 39-cell source remainder. The four-slot control previously refused the third compact cut because it requires two free slots before retiring the parent.
+
+## ObjectShard World colour publication
+
+The experimental mechanical workshop takes the fresh material IDs from the same native snapshot as the displayed World. Wood also reads current burn state to select its colour. Shard transparency and burn colours use the same colour function. The output arrays are private until publication and no World pointer survives the call. No previous-frame cache is used. If another material gains state-dependent laboratory colours, update both the state read and the colour test. This change is confined to the ObjectShard adapter.
+
+### 17 December 2026 comparison
+
+Baseline 887209e23763eaebf07825c9fc4a95027246d81e and candidate 2aeec29e6aa0f82bbf49f327ee628320d3ebac84. Linux Godot 4.7 headless with Rapier2D 0.35.2, four workers, 512 × 256, extension SHA-256 ae467e83727b13c4ff006faf1fd4d23bf08f81146a81d931f66e68f3380a0702 and 32d1fc9a7305bbec42a756ab724e6b00ddb1bead45fc58738d373c8d0ca5e392. The material compatibility test passed 148 checks per build including ignition, extinguishing and retained pixel buffers. Use `--headless --path godot --script res://tests/probe_object_shard_world_colour.gd` with the same probe on both builds. The recorded probe preceded the explicit exit on hold. No hold occurred.
+
+Order ABBA BAAB with A as baseline, 90-second timeout per fresh process. Each scene stepped 48 intervals with three explicit presentations per interval, discarding 16 warmup presentations. All runs agreed on the combined material and RGBA digest and final World hash per scene. Values below are medians across four runs per build of the 128-sample per-run statistics, in microseconds.
+
+| Scene | Median before | Median after | p95 before | p95 after |
+| --- | ---: | ---: | ---: | ---: |
+| Fragmentation Tower | 2758.5 | 1376 | 3875.5 | 1856.5 |
+| Flooded Foundations | 2504 | 1107.5 | 3474.5 | 1456.5 |
+| Timber Workshop | 3126.5 | 1760 | 4382 | 2307 |
+| Acid Undercut | 2325 | 933.5 | 3325.5 | 1456.5 |
+| Rubble Press | 2282 | 891.5 | 3414 | 1493 |
+
+The measured operation is the workshop presentation call. It excludes digest work and GPU scanout. A separate Windows Tower sweep ran concurrently. No solver speedup is claimed.

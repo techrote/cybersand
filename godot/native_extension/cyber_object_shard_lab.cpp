@@ -214,14 +214,13 @@ Dictionary motion_diagnostic(const os::MotionDiagnostic& value) {
     return row;
 }
 
-void rgba(PackedByteArray& output, std::size_t index, os::Payload cell, bool transparent_empty) {
-    const auto& color = cybersand::material_definition(cell.material).rgba;
-    auto* bytes = output.ptrw() + index * 4;
+void rgba(std::uint8_t* bytes, cybersand::Material material, std::uint8_t state_b, bool transparent_empty) {
+    const auto& color = cybersand::material_definition(material).rgba;
     for (std::size_t component = 0; component < 4; ++component) bytes[component] = color[component];
-    if (transparent_empty && cell.material == cybersand::Material::Empty) bytes[3] = 0;
+    if (transparent_empty && material == cybersand::Material::Empty) bytes[3] = 0;
     // This only visualizes the actual native burn countdown; no decorative
     // particle or unowned material is created by the presentation adapter.
-    if (cell.material == cybersand::Material::Wood && cell.state_b != 0) {
+    if (material == cybersand::Material::Wood && state_b != 0) {
         bytes[0] = 192; bytes[1] = 82; bytes[2] = 35;
     }
 }
@@ -838,10 +837,21 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
         output["admission"] = admission_value(source.admission);
         PackedByteArray materials, pixels;
         materials.resize(source.world_materials.size()); pixels.resize(source.world_materials.size() * 4);
-        for (std::size_t index = 0; index < source.world_materials.size(); ++index) {
-            materials.ptrw()[index] = source.world_materials[index];
-            rgba(pixels, index, coordinator_->inspect_world(source.bounds.x + static_cast<std::int64_t>(index % source.bounds.width),
-                source.bounds.y + static_cast<std::int64_t>(index / source.bounds.width)), false);
+        // The coordinator just read every stored material in this snapshot.
+        // Only Wood uses additional state for this lab's colour. Keep both
+        // packed buffers private and fixed-size until the copies are complete.
+        if (!source.world_materials.empty()) {
+            std::copy(source.world_materials.begin(), source.world_materials.end(), materials.ptrw());
+            auto* const dst = pixels.ptrw();
+            for (std::size_t index = 0; index < source.world_materials.size(); ++index) {
+                const auto material = static_cast<cybersand::Material>(source.world_materials[index]);
+                std::uint8_t burn = 0;
+                if (material == cybersand::Material::Wood) {
+                    burn = coordinator_->inspect_world(source.bounds.x + static_cast<std::int64_t>(index % source.bounds.width),
+                        source.bounds.y + static_cast<std::int64_t>(index / source.bounds.width)).state_b;
+                }
+                rgba(dst + index * 4, material, burn, false);
+            }
         }
         output["world_materials"] = materials; output["world_rgba"] = pixels;
         output["world_pixels_included"] = include_world;
@@ -983,7 +993,7 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
                     states_a.push_back(cell.state_a); states_b.push_back(cell.state_b);
                     temperature.push_back(cell.temperature); roles.push_back(static_cast<std::int32_t>(shard.role(index)));
                     incarnations.push_back(static_cast<std::int32_t>(shard.schedule(index).incarnation));
-                    rgba(cell_pixels, index, cell, true);
+                    rgba(cell_pixels.ptrw() + index * 4, cell.material, cell.state_b, true);
                 }
                 Dictionary carriers;
                 carriers["materials"] = cell_materials; carriers["rgba"] = cell_pixels;
