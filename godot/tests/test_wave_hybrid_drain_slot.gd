@@ -95,6 +95,41 @@ func _run() -> void:
 		require(spray.stage_water_profile(6),"Fast Lip after non-Wave "+str(non_wave))
 		require(not main.workbench_water_options.has(key) and not bool(main.workbench_water_options.get("workbench_wave_hybrid",true)) \
 			and generation() == before,"return to Fast Lip cannot revive a slot or replace the live World during staging")
+	# The optional anti-spike button leaves the existing profile list and live World alone until Apply.
+	var cap_key: String = ProfilePanel.HYBRID_DEEP_CAP_KEY
+	var trial_generation := generation()
+	var trial_tick := int(main.latest_snapshot.tick_index)
+	require(spray.stage_hybrid_anti_spike(),"stage the anti-spike trial")
+	require(int(main.workbench_water_options.get(cap_key,-1)) == 4,"stage cap4")
+	require(generation() == trial_generation and int(main.latest_snapshot.tick_index) == trial_tick,"staging does not replace or tick the World")
+	if await load_showcase("anti-spike"):
+		var trial := applied_wave()
+		require(int(trial.hybrid.enabled) == 1 and int(trial.hybrid.slot) == 8 and int(trial.hybrid.compress_deep) == 4,"native Hybrid slot8 and cap4")
+		require(bool(trial.spill.enabled) and not bool(trial.spill.parcels),"spill still uses grid, not parcels")
+		var water_before := str(trial.water_quantity)
+		main.paused = false
+		var start := int(main.latest_snapshot.tick_index)
+		await until(func() -> bool: return int(main.latest_snapshot.tick_index) >= start+120,"120 ticks on anti-spike")
+		main.paused = true
+		await process_frame
+		require(bool(applied_wave().healthy) and str(applied_wave().water_quantity) == water_before,"anti-spike conserves showcase Water")
+		require(spray.stage_water_profile(13) and not main.workbench_water_options.has(cap_key),"ordinary Smooth Drains stages stock cap")
+		spray._revert_wave()
+		require(int(main.workbench_water_options.get(cap_key,-1)) == 4,"Revert restores live trial cap")
+		var accepted: Dictionary = main.tower_context
+		main.tower_context = accepted.duplicate(true)
+		main.tower_context.wave_flow.hybrid.erase("compress_deep")
+		var before_options: Dictionary = main.workbench_water_options.duplicate(true)
+		spray._revert_wave()
+		require(main.workbench_water_options == before_options and spray._wave_notice.text.contains("incomplete"),"incomplete cap readback refuses Revert")
+		main.tower_context = accepted
+	if require(spray.stage_water_profile(13),"stage ordinary Smooth Drains after trial") and await load_showcase("stock after trial"):
+		require(int(applied_wave().hybrid.slot) == 8 and int(applied_wave().hybrid.compress_deep) == 65535,"native stock restored")
+	for index: int in [0,5,6,11,12,13]:
+		require(spray.stage_hybrid_anti_spike() and spray.stage_water_profile(index) and not main.workbench_water_options.has(cap_key),"profile %d clears the trial cap" % index)
+	require(spray.stage_hybrid_anti_spike(),"restage before disabling spill")
+	spray._set_spill("workbench_wave_spill",false)
+	require(not main.workbench_water_options.has(cap_key),"disabling spill clears trial cap")
 	main.queue_free()
 	await process_frame
 	await process_frame

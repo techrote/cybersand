@@ -325,6 +325,10 @@
   ],
   "excluded": [
     {
+      "path": "operations/wave-hybrid-anti-spike-trial.md",
+      "reason": "Opt-in Workbench trial with exploratory flooded-canvas evidence; use the Wave Flow and DISCHARGE-005 guides for canonical behavior."
+    },
+    {
       "path": "research/pixelflyers/evidence/post976-local-b/README.md",
       "reason": "Dated local diagnostic GCC14 native and pinned-Godot component/compatibility evidence. Retrieve through the post-976 recovery contract; not hosted, graphical, owner-hardware or merge acceptance."
     },
