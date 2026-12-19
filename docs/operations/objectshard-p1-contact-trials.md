@@ -1,106 +1,150 @@
 ---
-title: ObjectShard P1 Windows contact trials
+title: ObjectShard P1 contact trials
 status: Current
 document-kind: guide
-scope: Local opt-in Kick2 and inherited transit trials, accepted motion evidence and withdrawal limits
+scope: Experimental full-body carriage, reciprocal contacts and withdrawal in the P1 evaluator
 canonical-for: [objectshard-p1-contact-trials]
 last-reviewed: 2026-12-19
 related-documents: [objectshard-sleep-load-001.md]
 ---
 
-# ObjectShard P1 Windows contact trials
+# ObjectShard P1 contact trials
 
-Local review only. No change to the ordinary coupling default, runtime library in Git,
-production configuration or release policy. Windows 11, Godot 4.7 official 5b4e0cb0f,
-Rapier2D 0.35.2, Compatibility OpenGL on TITAN RTX. The qualification uses
-one process and a fresh profile per case. The physical fixtures subdivide the
-1/60 s interval into eight mechanical segments. Render time is independent.
+These are opt-in trials. The Workbench defaults stay unchanged. Each launcher
+starts Godot in an isolated profile. One World tick represents 1/60 s and
+contains eight mechanical segments. The player waits for your command after
+setup. Choose **Play** or **Next interval**. The default ¼ speed makes the
+short test easier to follow. **Restart** repeats a finished run. Close each
+trial before launching the next. Use the controls in the trial strip. The
+ordinary Workshop shortcuts are disabled while a test owns the session.
 
-## Two separate review lines
+| In the Windows evaluator | What to watch |
+| --- | --- |
+| 01 Stable lift and 02 Lift reference | A loose 4×3 load on a wooden tray above an eight-grain bed. Compare the angle after the same long wait before applying lift. |
+| 03 Offset J3 | The original cut leaves a rigid fragment on the left. Watch for tipping even as both body origins rise. |
+| 04 Straight original and 05 Straight clear | The same support removal and downward drive. Watch the middle of the brick row and the first clear step. |
+| Play Tilt and Recenter | Select the receiver, then arm, withdraw and tilt, recenter, and release the cargo. The temporary hold is an applied force. |
+| 07 Blocked exit | Obstruct the left exit. The last packing step must refuse on both sides. |
+| 08 Narrow payload and 09 Narrow reference | A centred incoming weight on the lifting tray. |
+| 10 Edge impact | An overload that can overturn the tray and lose the uninterrupted grain path. |
+| Open Workbench | Normal application controls. No trial switches. |
 
-* Clean Kick2 is based on main 08891b388a6d57b9e6a978945bfb0ba3180b2627.
-  Main lacks the referenced P1 interfaces. Review prerequisite 5737e534e6d91da49b87d222c162e6e1c880db35
-  separately before patch 8c69eaf77f218d855845707f6d2e5432eb7eb709.
-  The latter carries the isolated patch with input SHA-256
-  60585b2abaa5a518012a28472c95bdded564eb4763bf183dcbdd4ad60722c955.
-  The rebuilt DLL is 034bc3602ec08d22b0417d03db90e4f3680658a9cdff057a3a33885c538cfede.
-  With coupling and CYBERSAND_P1_TRIAL_STATIC_WALL_TANGENT=1, only a witnessed,
-  stationary single-cell Wall tangent may relocate. Original signed/sham/refusal
-  suite passed 22/22. Seven uncoupled controls matched their reference, and all
-  seven opt-outs retained the original refusal at consumed solver 57. The two
-  J3 and five straight controls retained their negative outcomes on this line.
-* Continuation starts at ef153cd5e05975caa32a97cb1cb3b4b69f784263, including T3 and
-  the T4 revert. No change to transit or its defaults. Windows package source
-  cf067d638753727600bdaccc597f5528d17af6c7 includes the coordinator and adapter
-  from 5e4b151d7c8b54a1b244cdea0bbc54c1dcd1a18a. DLL SHA-256
-  70e4de83a43a5d343e9b5e56d9b5136ea700a0360ce716389e76a1153055c4bd.
-  Built locally with LLVM-MinGW 20260826 release flags. The source tree's
-  retained library cannot run this experiment.
+**Rerun P1.cmd** requires Python 3. It verifies the package manifest before
+starting probes sequentially with a 160 s timeout per launch. Find the
+dated proof directory and play sessions under **CyberSand-P1-Runs** in the
+Windows profile. Use `python -B P1/check_tilt.py path/to/session.json` for
+a completed guided session. A time in the interactive strip includes trace
+collection. Inspect untraced owner costs separately.
 
-## Contact rule and evidence
+## What the switches own
 
-CYBERSAND_P1_COLUMN=1 is an additional process opt-in. The native coordinator
-requires actual full-body coupling. It checks reciprocal identities and revisions,
-a shared pose stamp, a current composition, opposed near-vertical normals, and
-one relocatable hard grain with a current mutation witness. Both submitted
-rectangles must intersect the same vertical line through opposite sides of that
-grain. Ambiguous or absent lines receive no new angular exchange. The bounded
-search uses sorted protected claims between accepted centres. No extra chip
-bodies, material swaps or change to compact shards. Transit and the column law
-are mutually excluded at the contact.
+Native World retains all material and custody. Godot owns commands, visible
+presentation and the read-only observation of installed Rapier poses. The
+test apparatus lives in `godot/tests` and the checks in `tools/objectshard_p1`.
+The movement laws are in `native/src/object_shard_coordinator.cpp`. All flags
+are process-local, default off, and used here with explicit full-body coupling.
+No compact delivery, split recovery, new sleep default or change to the T3
+transit experiment is implied.
 
-Impulse uses closing speed at the common line and both inverse masses and
-rotational terms. Moments use installed centres. On a rocking lower plate
-(edge speed at least half the vertical COM speed and 60/256 cells/s), the
-experimental restitution is 1/3. A conservative corner bound permits the
-submitted basis on a slide with the existing occupancy recheck and fallback.
-Slow rotation below the chip resolution receives no extra angular credit.
-This is a trial material response. Translation alone stays plastic.
-The adapter may reuse only an actual submitted basis on the matching slide.
-These thresholds were developed on these fixtures. General handling and
-performance elsewhere remain unqualified.
+- `CYBERSAND_P1_TRIAL_STATIC_WALL_TANGENT=1` enables the separate Kick2
+  correction only for a witnessed single-cell static Wall tangent. Start
+  from the P1 prerequisites. Bare main lacks the support and ownership APIs.
+- `CYBERSAND_P1_COLUMN=1` permits a moment only through a unique witnessed
+  grain on a common vertical line through both submitted faces. The paired
+  impulse includes rotational inertia at the installed centres. An ambiguous
+  or separated pair has no angular credit. The rocking lower plate may pivot
+  with one-third normal restitution, subject to the original occupancy
+  recheck. Translation alone remains plastic.
+- `CYBERSAND_P1_SEAT=1` treats a simultaneous centred landing on 4–16
+  contiguous carriers as a flat pressure patch. The usual planner must
+  first admit every move. One full-body vertical arrival, a nonrotating
+  rectangular face, identical contact fractions, one hard material and
+  bounded incoming speed spread are required. For body mass M, N unit grains,
+  downward body speed v and minimum incoming grain speed u, the common
+  increment is ceil(64 (v − u) / (1 + N/M)) / 64. Opposite lever arms
+  cancel. The body receives the opposite total impulse, keeping its
+  incoming spin. Reject the substitution if any carrier would still be
+  closing, speed bounds fail or the backend energy check refuses. All
+  other landings keep the original result.
+- `CYBERSAND_P1_DILATE=1` is a deliberately approximate unloading rule.
+  An arrested, nearly horizontal tray must be over a wider or equal plate
+  moving away. One even row of 4–12 hard grains must span the centred tray.
+  Each additional eighth-cell opening permits at most one bilateral packing
+  step. Each half shifts out one cell. The final step needs two free cells
+  per end to clear the corners. Both exits, intermediate cells, live claims,
+  geometry, foreign occupancy, and existing plan capacity must all admit
+  the move before the tail-first World commit. It declines competing
+  chains, transit, more than eight owners or more than 128 claims.
 
-The placement preflight in 2659777dcb and the observer in ce9a352e16 establish
-no committed motion here. The scorer joins accepted solver steps, body IDs and
-RIDs, before/after velocities and current cell identities. It checks the angular
-impulse about the grain centre against a float velocity rounding budget. That
-test concerns the paired impulse only. Gravity, drive, other constraints and
-position rewinds are outside that balance. No fracture credit is created.
+Dilation keeps each chip's height, subcell phase and velocity. This changes
+where its momentum is carried. It is neither a conservative model of
+lateral flight nor a torque delivered to a plate. The test joins the
+pre-move snapshot from the same solver segment because gravity can update
+velocities between World ticks. A placement preflight, a wake, or a
+rewound pose never earns displacement or launch credit.
 
-J3 moved the receiver up 6.802 cells and cargo up 7.930. The 1.128-cell
-difference meets the original 1.5 bound. All 17 tracked grains survived,
-with no direct contact. The paired impulse at step 236 crossed grain 59.
-The frozen mirrored apparatus P0/M0 and both T1/T2 pairs passed. The separate
-quarter-drive cases with separated lines received no angular credit.
-The centre-only grain pilot missed J3, unrestricted pivot drift failed torque
-and the rebound applied to the entire stack broke J3. The retained law limits
-the pivot to the lower rocking face.
+## Qualification boundary
 
-## Running the evaluator
+The previous review tip dfa82f19f48b and package cf067d638753 shared native
+implementation 5e4b151d7c8b. The original straight W3 and W4 failures remain
+required negative controls. The standalone corrected prerequisite
+d9958a88d05d and Kick2 b96c1b5e6da8 are independently reviewable on main
+08891b388a6d. The original prerequisite introduced a Linux GLIBC 2.35
+import. The bounded length calculation removes it. Use the corrected
+producer and verify the 2.34 bundle floor.
 
-Extract to a writable Windows folder. Run **Play Tilt and Recenter.cmd**.
-Use Select receiver, Arm tilt trial, Withdraw and tilt, Recenter and Release
-cargo in order. The guided Destruction Laboratory uses ordinary forces and a
-temporary cargo hold. It does not use the new column law. The selected plate
-tips and scatters eight RedBrick grains to the right. Its return precedes
-release. The receipt ends during descent, before landing. The final
-Windows playthrough and the headless judge found clearance at solver 673,
-668 consecutive clear aperture samples from 813 through 1480 and 48.302 cells
-of descent after solver 1096. The pair count remained 53. The ordinary
-**Open Workbench.cmd** path was exercised separately through Structures /
-Mechanics, Timber and Acid, Load scene, Enable Structures and Play.
+Windows and Linux native producer [50553119523](https://github.com/techrote/cybersand/actions/runs/50553119523)
+targets f5f4c519f793684a79935fece99f1db3359703de. The Windows trial uses
+Godot 4.7, Rapier2D and the extension with SHA-256
+`da9ebcc6c89403a07cdf45cfb893c13473ec6658af5b84ba35afbe29809e5e14`.
+The observer and score changes at c56cb526d1db leave the producer inputs
+unchanged. Check the specific package pin for the runnable tree.
 
-**Rerun P1.cmd** uses Python 3, checks the extracted file manifest and runs
-the packaged probes in sequence with a 160 s per-process limit. Keep
-the generated CyberSand-P1-Runs directory under the user profile. Inspect
-verdict.json and the arm JSON files. Exit 3 reports the straight-route HOLD.
-Use Python with P1/check_tilt.py and the guided session.json to judge manual
-play. Do not score an exit code, a wake, an attempted pose or a rewind as travel.
+The original J3 score uses accepted body origins. It retains 17 grain
+identities but has a real offset impact at step 209 and about 57° of tip.
+At the centred landing, the former sequential impulses at step 109 gave
+the tray 0.09291 rad/s of angular speed. Equal increments of 23.828125
+remove that bias. For the longer settled trial the peak tray angle fell
+from 8.53° to 0.68°. The extended score requires both tray and load to
+remain within 2°, both bodies to rise by at least one cell, and the rise
+difference to stay within 1.5 cells with no bypass.
 
-Straight withdrawal is unsupported. W0/W1/W2/W5 passed on the original
-eight-segment fixture. W3/W4 failed because the grains stayed between the
-bodies. Removing support and pulling down gives no lateral authority. A
-separate physical-distance witness found no added load after separation but
-84 rows with cargo lag. Neither witness changes the frozen result. A general
-sideways spreading rule needs a gameplay decision. No lateral impulse was
-invented to pass straight withdrawal.
+On the original downward pull, the first cargo arrest occurs at step 185.
+The old row stayed in the corridor even as the plate fell 9.41 cells and
+cargo fell 2.57. Dilation opened the path at step 206. The unchanged W3/W4
+score also requires no further paired load and continued acceleration.
+A narrower row or obstructed exit can still hold the path closed. The
+guided tilt route has a separate hold, recenter and release score. None
+of these fixtures establishes a general granular load coefficient,
+arbitrary-stack stability or whole-game performance.
+
+### Receipts and remaining limits
+
+On Windows, the 97-case matrix at application selection
+366ce5d89ba593afba73eac1ecdbf823f1299b66 retained the signed sleeper,
+both off paths, seven opt-out refusals, slide, 17-grain J3 and mirrored
+contact checks. The first scoring pass stopped when the torque reader
+found a settings list among the arm JSON files. Keeping that list in
+`enabled.flags` allowed the frozen reader to score the same records.
+The [selected application workflow](https://github.com/techrote/cybersand/actions/runs/50554316599)
+binds this tree to the two native producers. The Linux library SHA-256 is
+`7c168b4a4f133dc0e494fc2cdf58c22e7d8ce1735388f5ae85766bab5d6c4459`.
+
+All eleven centred cases met the level and custody criteria. Independent
+offset tray arms ended at +15.45° and −14.13°. Extreme edge impacts
+overturned the tray by more than 100° and lost the continuous grain
+corridor. In the straight trial, descent was 2.942 cells with 22 cargo
+rewinds, versus 2.570 and 30 originally. The pair counter stayed at 52.
+With the left stop the fourth split refused and three cells remained
+in the path at the end. Guided Tilt and Recenter cleared for 668 rows,
+with 48.30 cells of descent after the operator released the held cargo.
+
+The Windows 11 60 Hz timing sample used one worker, three rotating runs
+per arm, six fixtures, separately paced and unpaced, in headless Godot.
+A total of 3,888 intervals completed. Stock and opt-out agreed at both
+endpoints. The paced trial recorded 20 of 648 steps over 16.67 ms and
+48 late completions. Settled tray median and p95 were 9.39 and 18.02 ms,
+straight 7.11 and 10.71 ms, and offset J3 11.13 and 15.28 ms. These
+measure the owner call and exclude rendering, setup and support removal.
+Trajectories differ with coupling. This does not establish consistent
+60 Hz frame pacing or a speedup.

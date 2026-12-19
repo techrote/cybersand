@@ -93,6 +93,7 @@ Native debris uses [exact settlement shortcuts](../operations/m5-tower-continuat
 Repeated waits on the same peer skip cycle scans while retaining commit order.
 The Workshop also offers experimental [Debris sleep](../operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default).
 It starts off. Sleeping native rubble retains custody but, by default, stops transmitting weight.
+The [P1 contact trials](../operations/objectshard-p1-contact-trials.md) cover opt-in level carriage, signed kick, mirrored torque, guided withdrawal and the straight packing comparison. Ordinary coupling remains off.
 The Draft [Sleeping weight](../operations/objectshard-sleep-load-001.md) option (2026-12-17,
 OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001, opt-in) restores weight and moment through a
 native omitted-gravity ledger, delivered as the awake contact impulse (Wake) or a held
