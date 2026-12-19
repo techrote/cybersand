@@ -194,26 +194,21 @@ func _authority() -> Array:
 			PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)])
 	return state
 
-func _sync_visual(initial: Array) -> bool:
-	# Same visual sync as the guided tilt trial. Godot may otherwise replay a
-	# stale node transform on the next render. Only mirror the authoritative
-	# accepted state and refuse any change to the backend, even one ULP.
+func _isolate_render_nodes() -> bool:
+	# Flush pending Node2D transform notifications exactly once, BEFORE
+	# the setup steps. Even a same-pose visual write can round a rotated
+	# basis on the next process frame. The manually stepped space owns all
+	# transforms. The Workshop draws from its snapshots, not these nodes.
+	var initial := _authority()
 	for id in workshop._owner._material_bodies:
 		var node: RigidBody2D = workshop._owner._material_bodies[id].node
-		var pose: Transform2D = PhysicsServer2D.body_get_state(node.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
-		if node.global_transform != pose:
-			node.global_transform = pose
-			node.force_update_transform()
-	if _authority() != initial:
-		_finish("RENDER_SYNC_DRIFT")
-		return false
-	return true
+		node.force_update_transform()
+		node.set_notify_transform(false)
+	return _authority() == initial
 
 func _wait_for_input() -> bool:
 	var initial := _authority()
 	_present_interval(last_row)
-	if not _sync_visual(initial):
-		return false
 	while not closing:
 		await process_frame
 		if one_step or (run_live and Time.get_ticks_usec() >= deadline):
@@ -348,6 +343,9 @@ func run() -> void:
 	if not await _prepare_stack():
 		_finish("STACK_AUTHORING_REFUSED")
 		return
+	if not _isolate_render_nodes():
+		_finish("SETUP_AUTHORITY_DRIFT")
+		return
 	evidence["ids"] = {"receiver":receiver_id,"cargo":cargo_id}
 	var trace: Array[int] = [receiver_id,cargo_id]
 	workshop._owner.set_motion_trace(trace)
@@ -414,6 +412,7 @@ func run() -> void:
 	interactive = DisplayServer.get_name() != "headless" or OS.get_environment("CYBERSAND_P1_SMOKE") == "1"
 	ready_pose = evidence.fork_post_switch
 	last_row = ready_pose
+	tip_max = absf(rad_to_deg(ready_pose.cargo.rotation))
 	evidence["player"] = {"steps":costs,"label":OS.get_environment("CYBERSAND_P1_LABEL"),
 		"coupling_readback":int(w.object_shard_rubble_coupling_status(false).get("mode",-1)),
 		"display":DisplayServer.get_name(),"replay":replay_index}
@@ -465,8 +464,6 @@ func run() -> void:
 	if interactive:
 		var terminal := _authority()
 		_present_interval(last_row)
-		if not _sync_visual(terminal):
-			return
 		await process_frame
 		if _authority() != terminal:
 			_finish("RENDER_AUTHORITY_DRIFT")
