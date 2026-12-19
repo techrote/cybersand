@@ -1,0 +1,40 @@
+game_mixed 2048 6 0 90 --bodies 5 | base | column 19.812 flux 6.555 apply 3.891 "tick_p50_ms":31.170 
+game_mixed 2048 6 0 90 --bodies 5 | a1 | column 18.927 flux 5.647 apply 3.703 "tick_p50_ms":29.935 
+game_mixed 2048 6 0 90 --bodies 5 | a12 | column 16.873 flux 4.574 apply 3.979 "tick_p50_ms":26.246 
+game_mixed 2048 6 0 90 --bodies 5 | a123 | column 4.272 flux 3.847 apply 3.681 "tick_p50_ms":13.145 
+game_mixed 2048 6 0 90 --bodies 5 | v2 | column 4.400 flux 2.091 apply 1.122 "tick_p50_ms":9.000 
+game_mixed 2048 6 0 90 --bodies 5 | base | column 20.030 flux 6.851 apply 3.892 "tick_p50_ms":31.962 
+game_mixed 2048 6 0 90 --bodies 5 | a1 | column 22.899 flux 7.775 apply 4.626 "tick_p50_ms":36.362 
+game_mixed 2048 6 0 90 --bodies 5 | a12 | column 18.422 flux 5.350 apply 4.066 "tick_p50_ms":29.647 
+game_mixed 2048 6 0 90 --bodies 5 | a123 | column 5.458 flux 5.099 apply 4.028 "tick_p50_ms":16.350 
+game_mixed 2048 6 0 90 --bodies 5 | v2 | column 4.811 flux 2.248 apply 1.156 "tick_p50_ms":9.778 
+game_mixed 2048 6 0 90 | base | column 12.000 flux 2.135 apply 1.665 "tick_p50_ms":17.123 
+game_mixed 2048 6 0 90 | a1 | column 12.222 flux 2.179 apply 1.590 "tick_p50_ms":16.919 
+game_mixed 2048 6 0 90 | a12 | column 11.340 flux 1.917 apply 1.482 "tick_p50_ms":15.790 
+game_mixed 2048 6 0 90 | a123 | column 3.930 flux 1.740 apply 1.353 "tick_p50_ms":8.323 
+game_mixed 2048 6 0 90 | v2 | column 4.068 flux 1.736 apply 1.107 "tick_p50_ms":8.101 
+game_mixed 2048 6 0 90 | base | column 13.969 flux 2.599 apply 2.038 "tick_p50_ms":19.823 
+game_mixed 2048 6 0 90 | a1 | column 14.582 flux 2.594 apply 1.982 "tick_p50_ms":20.582 
+game_mixed 2048 6 0 90 | a12 | column 13.632 flux 2.504 apply 1.836 "tick_p50_ms":19.523 
+game_mixed 2048 6 0 90 | a123 | column 4.905 flux 2.262 apply 1.591 "tick_p50_ms":10.326 
+game_mixed 2048 6 0 90 | v2 | column 5.100 flux 2.178 apply 1.283 "tick_p50_ms":10.082 
+game_mixed 2048 6 200 90 --bodies 5 | base | column 3.046 flux 2.061 apply 1.028 "tick_p50_ms":7.729 
+game_mixed 2048 6 200 90 --bodies 5 | a1 | column 2.875 flux 1.676 apply 0.956 "tick_p50_ms":7.262 
+game_mixed 2048 6 200 90 --bodies 5 | a12 | column 3.149 flux 1.914 apply 1.121 "tick_p50_ms":7.886 
+game_mixed 2048 6 200 90 --bodies 5 | a123 | column 2.270 flux 1.525 apply 0.936 "tick_p50_ms":6.398 
+game_mixed 2048 6 200 90 --bodies 5 | v2 | column 2.355 flux 1.279 apply 0.694 "tick_p50_ms":5.980 
+game_mixed 2048 6 200 90 --bodies 5 | base | column 3.804 flux 2.684 apply 1.260 "tick_p50_ms":10.011 
+game_mixed 2048 6 200 90 --bodies 5 | a1 | column 3.722 flux 2.262 apply 1.231 "tick_p50_ms":9.684 
+game_mixed 2048 6 200 90 --bodies 5 | a12 | column 3.639 flux 2.260 apply 1.172 "tick_p50_ms":9.229 
+game_mixed 2048 6 200 90 --bodies 5 | a123 | column 3.297 flux 2.315 apply 1.318 "tick_p50_ms":9.467 
+game_mixed 2048 6 200 90 --bodies 5 | v2 | column 5.816 flux 4.688 apply 3.387 "tick_p50_ms":14.314 
+wave_dam 512 6 0 90 --bodies 2 | base | column 0.990 flux 0.528 apply 0.278 "tick_p50_ms":2.063 
+wave_dam 512 6 0 90 --bodies 2 | a1 | column 0.901 flux 0.468 apply 0.293 "tick_p50_ms":1.909 
+wave_dam 512 6 0 90 --bodies 2 | a12 | column 0.761 flux 0.384 apply 0.243 "tick_p50_ms":1.666 
+wave_dam 512 6 0 90 --bodies 2 | a123 | column 0.659 flux 0.442 apply 0.279 "tick_p50_ms":1.629 
+wave_dam 512 6 0 90 --bodies 2 | v2 | column 0.723 flux 0.431 apply 0.223 "tick_p50_ms":1.554 
+wave_dam 512 6 0 90 --bodies 2 | base | column 0.952 flux 0.504 apply 0.264 "tick_p50_ms":1.944 
+wave_dam 512 6 0 90 --bodies 2 | a1 | column 0.897 flux 0.481 apply 0.247 "tick_p50_ms":1.780 
+wave_dam 512 6 0 90 --bodies 2 | a12 | column 0.689 flux 0.362 apply 0.221 "tick_p50_ms":1.486 
+wave_dam 512 6 0 90 --bodies 2 | a123 | column 0.601 flux 0.343 apply 0.224 "tick_p50_ms":1.425 
+wave_dam 512 6 0 90 --bodies 2 | v2 | column 0.616 flux 0.365 apply 0.179 "tick_p50_ms":1.410 

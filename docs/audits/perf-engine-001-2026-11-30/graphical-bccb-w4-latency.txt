@@ -1,0 +1,20 @@
+B1 request 4 window 6.0-12.0s steps/s 36.7 holds/s 54.8
+B1   start lateness    n= 220 p50 2.666 p95 16.531 max 19.432 ms
+B1   tick              n= 220 p50 9.764 p95 10.972 max 12.545 ms
+B1   completion->step  n= 220 p50 9.935 p95 16.38 max 17.846 ms
+B1   step gap          n= 220 p50 32.845 p95 33.958 max 34.312 ms
+C1 request 4 window 6.0-12.0s steps/s 60.0 holds/s 60.0
+C1   start lateness    n= 360 p50 1.957 p95 3.309 max 4.06 ms
+C1   tick              n= 360 p50 6.317 p95 7.06 max 10.686 ms
+C1   completion->step  n= 360 p50 7.892 p95 9.029 max 9.742 ms
+C1   step gap          n= 360 p50 16.676 p95 17.32 max 18.406 ms
+C2 request 4 window 6.0-12.0s steps/s 41.3 holds/s 48.5
+C2   start lateness    n= 248 p50 3.272 p95 16.459 max 18.896 ms
+C2   tick              n= 248 p50 7.607 p95 8.401 max 10.753 ms
+C2   completion->step  n= 248 p50 6.706 p95 16.389 max 17.721 ms
+C2   step gap          n= 248 p50 17.759 p95 33.818 max 35.208 ms
+B2 request 4 window 6.0-12.0s steps/s 59.2 holds/s 35.0
+B2   start lateness    n= 355 p50 1.848 p95 3.095 max 3.728 ms
+B2   tick              n= 355 p50 9.8 p95 11.18 max 13.931 ms
+B2   completion->step  n= 355 p50 4.416 p95 6.225 max 18.159 ms
+B2   step gap          n= 355 p50 16.74 p95 17.662 max 32.817 ms
