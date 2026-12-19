@@ -4519,10 +4519,11 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             };
             const auto split=[&](const ProtectedContactOwner& top,const ProtectedContactOwner& base) {
                 const auto width=top.shapes.front().width;
-                if(width<2 || width>12 || width%2 || base.shapes.front().width<width ||
+                if(width<4 || width>12 || width%2 || base.shapes.front().width<width ||
+                   base.last_com_y-base.first_com_y<=top.last_com_y-top.first_com_y ||
                    std::abs(top.last_com_x-base.last_com_x)>.125 ||
                    base.after.vy<=top.after.vy || base.last_com_y<=base.first_com_y)return false;
-                const auto cx=std::llround(top.last_com_x);
+                const auto cx=static_cast<std::int64_t>(std::llround(top.last_com_x));
                 if(std::abs(top.last_com_x-cx)>.125)return false;
                 const auto y=static_cast<std::int64_t>(std::ceil(std::max(top.first_com_y,top.last_com_y)+reach(top)));
                 if(y-top.last_com_y-reach(top)>.125)return false;
@@ -4541,14 +4542,15 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 // When the last pair departs, leave the corner cells free
                 // as well. A rotating face can graze both of these cells.
                 // Sweep and reserve the entire run, including both exits.
-                if(!opening && std::none_of(contact_arrests_.begin(),contact_arrests_.begin()+contact_arrest_count_,
+                if(std::none_of(contact_arrests_.begin(),contact_arrests_.begin()+contact_arrest_count_,
                     [&](const auto& a){return a.compact_slot==UINT32_MAX && a.shard==top.after.shard &&
-                        a.source_y==y && a.source_x>=first->x && a.source_x<first->x+width;}))return false;
+                        a.source_y==y && a.source_x>=first->x && a.source_x<2*cx-first->x &&
+                        (a.source_x<cx-opening || a.source_x>=cx+opening);}))return false;
                 const int stride=opening+1==half?2:1;
                 const auto left=first->x-stride,right=2*cx-1-left;
                 if(!resident(left,y) || !resident(right,y) ||
                    protected_motion_relocations_.capacity()<width || relocations_.capacity()<width ||
-                   probes+2*width+4>config_.relocation_probe_budget)return false;
+                   std::uint64_t(probes)+2*width+4>config_.relocation_probe_budget)return false;
                 for(const auto& o:owners) if(&o!=&top && &o!=&base &&
                     o.min_y<y+1 && o.max_y>y && o.min_x<right+1 && o.max_x>left)return false;
                 const auto cells=effective_immutable_occupancy();
