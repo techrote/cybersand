@@ -1,6 +1,7 @@
 @echo off
 setlocal
-for /f "usebackq tokens=*" %%i in ('"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VSROOT=%%i"
+"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath > "%TEMP%\epic1-vsroot.txt"
+set /p VSROOT=<"%TEMP%\epic1-vsroot.txt"
 if not defined VSROOT exit /b 1
 call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
 set flags=/nologo /EHsc /bigobj /std:c++20 /O2 /DNDEBUG /Inative/include /Itools/objectshard_m5/native_debris
