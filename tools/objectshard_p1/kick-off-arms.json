@@ -1,0 +1,93 @@
+{
+  "sham_a": {
+    "scene": "minimal",
+    "rest": 1,
+    "prewake": 7,
+    "match_index": 7,
+    "bricks": 1,
+    "segments": 8,
+    "jam": 1,
+    "hold": 0,
+    "post": 8,
+    "dv": 30.0,
+    "arm": "sham"
+  },
+  "sham_b": {
+    "scene": "minimal",
+    "rest": 1,
+    "prewake": 7,
+    "match_index": 7,
+    "bricks": 1,
+    "segments": 8,
+    "jam": 1,
+    "hold": 0,
+    "post": 8,
+    "dv": 30.0,
+    "arm": "sham"
+  },
+  "zero": {
+    "scene": "minimal",
+    "rest": 1,
+    "prewake": 7,
+    "match_index": 7,
+    "bricks": 1,
+    "segments": 8,
+    "jam": 1,
+    "hold": 0,
+    "post": 8,
+    "dv": 30.0,
+    "arm": "zero"
+  },
+  "plus": {
+    "scene": "minimal",
+    "rest": 1,
+    "prewake": 7,
+    "match_index": 7,
+    "bricks": 1,
+    "segments": 8,
+    "jam": 1,
+    "hold": 0,
+    "post": 8,
+    "dv": 30.0,
+    "arm": "plus"
+  },
+  "minus": {
+    "scene": "minimal",
+    "rest": 1,
+    "prewake": 7,
+    "match_index": 7,
+    "bricks": 1,
+    "segments": 8,
+    "jam": 1,
+    "hold": 0,
+    "post": 8,
+    "dv": 30.0,
+    "arm": "minus"
+  },
+  "stale": {
+    "scene": "minimal",
+    "rest": 1,
+    "prewake": 7,
+    "match_index": 7,
+    "bricks": 1,
+    "segments": 8,
+    "jam": 1,
+    "hold": 0,
+    "post": 8,
+    "dv": 30.0,
+    "arm": "stale"
+  },
+  "wrong": {
+    "scene": "minimal",
+    "rest": 1,
+    "prewake": 7,
+    "match_index": 7,
+    "bricks": 1,
+    "segments": 8,
+    "jam": 1,
+    "hold": 0,
+    "post": 8,
+    "dv": 30.0,
+    "arm": "wrong"
+  }
+}

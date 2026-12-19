@@ -147,6 +147,9 @@ func _observe(phase: String) -> void:
 	var rs: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(r.rid)
 	row["c_v"] = [cs.linear_velocity.x,cs.linear_velocity.y,cs.angular_velocity]
 	row["r_v"] = [rs.linear_velocity.x,rs.linear_velocity.y,rs.angular_velocity]
+	# Opt-in (P1 transit prototype): committed transit footprints, read only.
+	if (config.has("transit") or config.has("transit_at_fork")) and w.has_method("object_shard_rubble_transit_status"):
+		row["transit"] = w.object_shard_rubble_transit_status(true)
 	# Manifold points within the prediction distance are reported even across
 	# a full rubble cell, so only a non-zero solved impulse counts as contact.
 	var direct: int = 0
@@ -304,6 +307,12 @@ func run() -> void:
 	elif config.has("coupling"):
 		_finish("COUPLING_UNAVAILABLE")
 		return
+	# Opt-in P1 in-transit custody prototype (default off; inert when absent).
+	if config.has("transit"):
+		if not w.has_method("object_shard_set_rubble_transit"):
+			_finish("TRANSIT_UNAVAILABLE")
+			return
+		evidence["set_transit"] = w.object_shard_set_rubble_transit(int(config.transit),1.0/(60.0*float(config.get("segments",8))))
 	if bool(config.get("rotation_slide",false)):
 		if not w.has_method("object_shard_set_rubble_rotation_slide"):
 			_finish("ROTATION_SLIDE_UNAVAILABLE")
@@ -356,6 +365,9 @@ func run() -> void:
 			rows.append(_row(0))
 			evidence["coupling_retry"] = w.object_shard_set_rubble_coupling(int(config.coupling_at_fork))
 			evidence["coupling_readback"] = int(w.object_shard_rubble_coupling_status(false).get("mode",-1))
+	# Opt-in P1 transit prototype switched on at the fork (fork state stays stock).
+	if config.has("transit_at_fork"):
+		evidence["transit_set"] = w.object_shard_set_rubble_transit(int(config.transit_at_fork),1.0/(60.0*float(config.get("segments",8))))
 	if config.has("post_segments"):
 		workshop._segments = int(config.post_segments)
 	evidence["post_segments"] = workshop._segments

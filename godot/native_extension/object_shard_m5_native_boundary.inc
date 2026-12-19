@@ -210,7 +210,13 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
             second_bound=second_bound||boundary.owners[i].mask==request.second_mask;
         }
         if(!bound_mask||!second_bound)return refuse("native_contact_unbound_owner");
-        const os::contact::Vec start{request.sweep_from_q.x/double(m5_debris::Q),request.sweep_from_q.y/double(m5_debris::Q)};
+        os::contact::Vec start{request.sweep_from_q.x/double(m5_debris::Q),request.sweep_from_q.y/double(m5_debris::Q)};
+        // P1 transit prototype (default off): a grain with a committed transit
+        // footprint is swept from that footprint, the box the coordinator tested.
+        bool transit_footprint=false;
+        {double fx=0,fy=0;
+         if(shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->rubble_transit_footprint(
+            request.serial,request.source.x,request.source.y,request.witness,fx,fy)){start={fx,fy};transit_footprint=true;}}
         const os::contact::Vec delta{(request.sweep_to_q.x-request.sweep_from_q.x)/double(m5_debris::Q),
             (request.sweep_to_q.y-request.sweep_from_q.y)/double(m5_debris::Q)};
         std::uint32_t budget=65536;
@@ -256,7 +262,11 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
                     world_->transient_obstacle_at(at.x,at.y)!=0);
             });
             if(native.blocked || native.last!=candidate)return false;
-            const os::contact::Vec advance{candidate.x+.5-start.x,candidate.y+.5-start.y};
+            // Transit custody: retained at the anchor means the physical carrier
+            // stays at its footprint (storage stays at the anchor); certify that box.
+            const bool hold_footprint=transit_footprint && candidate==request.source;
+            const os::contact::Vec advance=hold_footprint ? os::contact::Vec{0.0,0.0} :
+                os::contact::Vec{candidate.x+.5-start.x,candidate.y+.5-start.y};
             for(std::size_t i=0;i<boundary.owner_count;++i) {
                 const auto& peer=boundary.owners[i];const auto origin=peer.transform.get_origin();
                 const os::contact::Pose first{origin.x,origin.y,peer.transform.get_rotation()};
@@ -274,7 +284,8 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         // Native placement retains the actual last clear lattice carrier.
         // Exchange impulse at that retained centre and disclose the separate
         // discrete placement contribution to orbital angular momentum.
-        const os::contact::Vec center{retained->x+.5,retained->y+.5};
+        const os::contact::Vec center=transit_footprint && *retained==request.source ? start :
+            os::contact::Vec{retained->x+.5,retained->y+.5};
         const std::array<os::contact::Vec,1> velocities{{native_before}};
         const auto response=nc::chain_response(owner.mass,owner.velocity,owner.world_com,center,hit.normal,velocities);
         if(!response.valid)return refuse("native_contact_response_invalid");

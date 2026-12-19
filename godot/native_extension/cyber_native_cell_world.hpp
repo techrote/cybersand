@@ -136,6 +136,8 @@ public:
     // OBJECTSHARD-P1-RUBBLE-COUPLING-001: 0 off (default), 1 rubble pair exchange.
     [[nodiscard]] Dictionary object_shard_set_rubble_coupling(int mode);
     [[nodiscard]] Dictionary object_shard_rubble_coupling_status(bool full = false) const;
+    [[nodiscard]] Dictionary object_shard_set_rubble_transit(int mode, double segment_seconds);
+    [[nodiscard]] Dictionary object_shard_rubble_transit_status(bool full = false) const;
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.
     void object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only = false);

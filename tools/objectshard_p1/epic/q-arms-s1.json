@@ -1,0 +1,112 @@
+{
+ "wd_on": {
+  "jam": 1,
+  "segments": 1,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "drive": [
+   0.0,
+   14976.0
+  ],
+  "drive_from": 4,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ]
+ },
+ "wd_off": {
+  "jam": 1,
+  "segments": 1,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "drive": [
+   0.0,
+   14976.0
+  ],
+  "drive_from": 4,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ]
+ },
+ "wd_sham": {
+  "jam": 1,
+  "segments": 1,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "drive": [
+   0.0,
+   14976.0
+  ],
+  "drive_from": 4,
+  "withdraw_sham": true,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ]
+ },
+ "wd_free": {
+  "jam": 1,
+  "segments": 1,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ]
+ },
+ "wd_nograin": {
+  "jam": 1,
+  "segments": 1,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 0,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "drive": [
+   0.0,
+   14976.0
+  ],
+  "drive_from": 4,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ]
+ }
+}

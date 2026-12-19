@@ -591,6 +591,45 @@ public:
     // sin(pi/8). Off, the incumbent rule (any positive alignment) is unchanged.
     static constexpr double kCouplingChainAlignment=0.38268343236508984;
     [[nodiscard]] std::uint8_t rubble_coupling_mode() const noexcept {return rubble_coupling_mode_;}
+    // OBJECTSHARD-P1-TRANSIT-001 (prototype, default off). Anchored in-transit
+    // custody for a hard-surface native grain stalled between a rigid owner below
+    // whose raster covers the next row and anything above. Storage, serial and
+    // World payload stay at the lane's anchor cell; only the native contact
+    // footprint (a full-size unit box) drops below it, integrated at the lane's
+    // own 60 cells/s^2 and bounded by the support owner's before and after shapes.
+    // Staged per segment; committed only at an accepted frontier.
+    struct RubbleTransitRecord {
+        std::uint64_t serial{};
+        std::int64_t x{},y{};
+        Payload payload{};
+        World::StoredMutationWitness witness{};
+        Handle support{};
+        std::uint64_t support_body_generation{},support_geometry{};
+        double drop{},rate{};
+        bool supported{};
+    };
+    struct RubbleTransitMetrics {
+        std::uint64_t starts{},ends{},commits{},discards{},stale_commits{},guard_admissions{},footprint_hits{},staged{},resolver_footprints{};
+    };
+    static constexpr std::size_t kRubbleTransitCapacity=64;
+    static constexpr double kRubbleTransitGravity=60.0;
+    bool set_rubble_transit(bool enabled,double segment_seconds) noexcept;
+    [[nodiscard]] bool rubble_transit_enabled() const noexcept {return rubble_transit_;}
+    [[nodiscard]] std::span<const RubbleTransitRecord> rubble_transit_records() const noexcept {return rubble_transit_records_;}
+    [[nodiscard]] const RubbleTransitMetrics& rubble_transit_metrics() const noexcept {return rubble_transit_metrics_;}
+    // The committed footprint centre for the lane's own owner-contact sweep, so
+    // both consumers test the same box. Exact serial, anchor and witness only.
+    bool rubble_transit_footprint(std::uint64_t serial,std::int64_t x,std::int64_t y,
+        const World::StoredMutationWitness& witness,double& center_x,double& center_y) noexcept {
+        if (!rubble_transit_ || rubble_transit_await_ack_) return false;
+        for (const auto& r:rubble_transit_records_) if (r.serial==serial) {
+            if (r.x!=x || r.y!=y || !(r.witness==witness)) return false;
+            center_x=static_cast<double>(x)+.5;center_y=static_cast<double>(y)+.5+r.drop;
+            ++rubble_transit_metrics_.resolver_footprints;return true;
+        }
+        return false;
+    }
+
     [[nodiscard]] std::uint64_t rubble_pair_total() const noexcept {return rubble_pair_total_;}
     [[nodiscard]] std::span<const RubblePairRecord> rubble_pair_records() const noexcept {
         return {rubble_pairs_.data(),static_cast<std::size_t>(std::min<std::uint64_t>(rubble_pair_total_,rubble_pairs_.size()))};
@@ -1099,6 +1138,19 @@ private:
     std::uint8_t support_reaction_mode_{0};
     std::uint8_t shared_wedge_mode_{0};
     std::uint8_t rubble_coupling_mode_{0};
+    bool rubble_transit_{};
+    double rubble_transit_dt_{};
+    std::vector<RubbleTransitRecord> rubble_transit_records_,rubble_transit_staged_;
+    std::vector<double> rubble_transit_claim_drop_;
+    std::bitset<kProtectedMotionClaimCapacity> rubble_transit_admitted_{};
+    std::uint64_t rubble_transit_stage_nonce_{},rubble_transit_accepted_nonce_{};
+    bool rubble_transit_await_ack_{};
+    std::uint64_t rubble_transit_pose_serial_{},rubble_transit_staged_pose_serial_{};
+    std::uint64_t rubble_transit_staged_guard_{},rubble_transit_staged_hits_{};
+    RubbleTransitMetrics rubble_transit_metrics_{};
+    void stage_rubble_transit(std::span<const ProtectedContactOwner> owners);
+    void commit_rubble_transit() noexcept;
+    void discard_rubble_transit() noexcept;
     std::array<RubblePairRecord,64> rubble_pairs_{};
     struct PendingCoupling {
         Handle owner{}, support{};double dvx{},dvy{},jx{},jy{},j{},energy_before{},energy_after{};

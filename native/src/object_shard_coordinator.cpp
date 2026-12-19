@@ -23,6 +23,19 @@ std::uint64_t now_ns() noexcept {
     return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
         Clock::now().time_since_epoch()).count());
 }
+bool p1_column_trial() noexcept {
+    static const bool enabled=[] {
+        const auto* opt=std::getenv("CYBERSAND_P1_COLUMN");
+        return opt && std::string_view(opt)=="1";
+    }();
+    return enabled;
+}
+bool p1_rocking(const auto& pose, double width) noexcept {
+    // Rocking support: one edge sweeps at least half the normal COM
+    // speed and at least one chip position unit per 60 Hz reference frame.
+    const auto tip=std::abs(pose.angular_velocity)*width*.5;
+    return tip>=std::max(60./256,std::abs(double(pose.vy))*.5);
+}
 bool single_cell_wall_tangent_trial() noexcept {
     static const bool enabled=[] {
         const char* value=std::getenv("CYBERSAND_P1_TRIAL_STATIC_WALL_TANGENT");
@@ -2399,7 +2412,9 @@ Outcome Coordinator::inspect_protected_contact(std::size_t claim_index,std::uint
         if(selected_owner) {d.shard=selected_owner->after.shard;d.before=selected_owner->before;d.attempted=selected_owner->after;}
         return outcome;
     };
-    const contact::Vec native_center{static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5};
+    const double transit_drop=rubble_transit_ && claim_index<rubble_transit_claim_drop_.size() ?
+        rubble_transit_claim_drop_[claim_index] : 0.0;
+    const contact::Vec native_center{static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5+transit_drop};
     native_contact::SweptContact hit{};
     double other_contact_lower=std::numeric_limits<double>::infinity();
     for(const auto& candidate:owners) {
@@ -2478,10 +2493,19 @@ Outcome Coordinator::inspect_protected_contact(std::size_t claim_index,std::uint
         } else other_contact_lower=std::min(other_contact_lower,current.fraction_lower);
     }
     if(!selected_owner) {
-        if(proposed_mask_[at] || immutable_occupied(initial.x,initial.y))
+        if(proposed_mask_[at] || immutable_occupied(initial.x,initial.y)) {
+            // Transit footprint clear of every owner's whole sweep: the raster
+            // over the hard anchor is kept (not composed; World stays authority).
+            if(transit_drop>0 && !immutable_occupied(initial.x,initial.y) &&
+                MaterialRules::is_hard_surface(initial.payload.material)) {
+                rubble_transit_admitted_.set(claim_index);++rubble_transit_staged_guard_;
+                return Outcome::Accepted;
+            }
             return refuse(Outcome::DestinationUnavailable,"protected_claim_without_physical_contact");
+        }
         return Outcome::Accepted;
     }
+    if(transit_drop>0) ++rubble_transit_staged_hits_;
     if(!(hit.fraction<other_contact_lower))
         return refuse(Outcome::Unsupported,"simultaneous_contact_requires_coupled_response");
     result.owner_index=static_cast<std::uint32_t>(selected_owner-owners.data());
@@ -2752,6 +2776,31 @@ Outcome Coordinator::arrest_owner(const ArrestCandidate& candidate) noexcept {
                 const double sx=static_cast<float>(origin.x+dx),sy=static_cast<float>(origin.y+dy);
                 if (std::isfinite(sx) && std::isfinite(sy) && (sx!=origin.x || sy!=origin.y)) {
                     pose.x=sx;pose.y=sy;arrest.slid=true;++metrics_.coupled_slide_arrests;
+                    // Tangent to the previous support plane in configuration
+                    // space. Keep only the submitted spin; compensate the
+                    // most advancing corner before the usual cohort recheck.
+                    if(p1_column_trial() && axis_y<0 && !rubble_transit_ &&
+                        std::abs(current.rotation-origin.rotation)<.05) {
+                        const auto& shapes=registry_.find(candidate.shard)->geometry().shapes;
+                        if(shapes.size()==1) {
+                            const auto rect=shapes.front();
+                            const auto anchor=contact::frame({origin.x,origin.y,origin.rotation});
+                            const auto spin=contact::frame({0,0,current.rotation});
+                            const auto offset=contact::to_world(spin,local);
+                            const auto extent=[&](const auto& f){
+                                const auto c=contact::to_world(f,{rect.x+rect.width*.5,rect.y+rect.height*.5});
+                                return axis_y*c.y+.5*(rect.width*std::abs(f.sine)+rect.height*std::abs(f.cosine));
+                            };
+                            const double bound=extent(anchor)-extent(spin);
+                            const double py=axis_y*std::min(bound,axis_y*(from.y+dy-offset.y));
+                            if(std::isfinite(py) && std::abs(py-origin.y)<.5 &&
+                               p1_rocking(current,rect.width)){
+                                pose.x=static_cast<float>(from.x+dx-offset.x);
+                                pose.y=static_cast<float>(py);
+                                pose.rotation=current.rotation;
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -3048,6 +3097,97 @@ bool Coordinator::set_rubble_coupling_mode(std::uint8_t mode) noexcept {
     }
     rubble_coupling_mode_=mode;
     return true;
+}
+
+bool Coordinator::set_rubble_transit(bool enabled,double segment_seconds) noexcept {
+    if (protected_motion_response_pending_ || rubble_transit_await_ack_) return false;
+    if (enabled && !(std::isfinite(segment_seconds) && segment_seconds>0 && segment_seconds<1)) return false;
+    rubble_transit_=enabled;rubble_transit_dt_=enabled?segment_seconds:0.0;
+    rubble_transit_records_.clear();rubble_transit_staged_.clear();rubble_transit_claim_drop_.clear();
+    rubble_transit_admitted_.reset();rubble_transit_pose_serial_=0;
+    if (enabled) {rubble_transit_records_.reserve(kRubbleTransitCapacity);rubble_transit_staged_.reserve(kRubbleTransitCapacity);}
+    return true;
+}
+
+void Coordinator::stage_rubble_transit(std::span<const ProtectedContactOwner> owners) {
+    if (!rubble_transit_ || !(rubble_transit_dt_>0) || owners.empty()) return;
+    // One integration per new accepted pose serial; a repeated cohort keeps drops.
+    const auto pose_serial=owners.front().after.pose_serial;
+    rubble_transit_staged_pose_serial_=pose_serial;
+    const bool advance=pose_serial!=rubble_transit_pose_serial_;
+    constexpr double cap=1.0-1e-6;
+    const auto overlaps=[](const ProtectedContactOwner& o,const PoseSample& pose,double cx,double cy) {
+        const auto frame=contact::frame(contact_pose(pose));const contact::Vec c{cx,cy};
+        for (const auto rect:o.shapes) if (native_contact::separation(frame,rect,c).gap<0) return true;
+        return false;
+    };
+    const auto clear_of=[&](const ProtectedContactOwner& o,double cx,double cy) {
+        return !overlaps(o,o.before,cx,cy) && !overlaps(o,o.after,cx,cy);
+    };
+    for (std::size_t i=0;i<protected_motion_claims_.size();++i) {
+        const auto& claim=protected_motion_claims_[i];
+        if (!claim.relocatable || !claim.witness.available() ||
+            !MaterialRules::is_hard_surface(claim.payload.material) ||
+            claim.witness!=world_->stored_mutation_witness(claim.x,claim.y)) continue;
+        const RubbleTransitRecord* prior=nullptr;
+        for (const auto& r:rubble_transit_records_) if (r.serial==claim.serial) {prior=&r;break;}
+        if (prior && (prior->x!=claim.x || prior->y!=claim.y || !(prior->payload==claim.payload) ||
+            !(prior->witness==claim.witness))) prior=nullptr;
+        const double cx=static_cast<double>(claim.x)+.5,cy=static_cast<double>(claim.y)+.5;
+        // The support is the unique full-body owner whose proposed shapes cover
+        // this column one full row below, with its centre of mass below.
+        const ProtectedContactOwner* support=nullptr;std::size_t covering=0;
+        for (const auto& o:owners) if (overlaps(o,o.after,cx,cy+1.0)) {++covering;support=&o;}
+        if (covering>1 || (support && (support->compact_slot!=UINT32_MAX || !(support->last_com_y>cy)))) continue;
+        if (prior && support && !(prior->support==support->after.shard &&
+            prior->support_body_generation==support->after.body_generation &&
+            prior->support_geometry==support->after.geometry_revision)) continue;
+        if (!prior && !support) continue;
+        double bound=cap;
+        if (support && !clear_of(*support,cx,cy+cap)) {
+            double lo=0,hi=cap;
+            if (!clear_of(*support,cx,cy)) hi=0;
+            else for (int k=0;k<48;++k) {const double mid=.5*(lo+hi);(clear_of(*support,cx,cy+mid)?lo:hi)=mid;}
+            bound=lo;
+        }
+        const double d0=prior?prior->drop:0.0,v0=prior?prior->rate:0.0,dt=rubble_transit_dt_;
+        double d1=d0;
+        if (advance) d1=std::max(d0,std::min(d0+v0*dt+.5*kRubbleTransitGravity*dt*dt,bound));
+        if (!prior && !(d1>0)) continue;
+        if (rubble_transit_staged_.size()==kRubbleTransitCapacity) continue;
+        RubbleTransitRecord r{};
+        r.serial=claim.serial;r.x=claim.x;r.y=claim.y;r.payload=claim.payload;r.witness=claim.witness;
+        if (support) {r.support=support->after.shard;r.support_body_generation=support->after.body_generation;
+            r.support_geometry=support->after.geometry_revision;}
+        else if (prior) {r.support=prior->support;r.support_body_generation=prior->support_body_generation;
+            r.support_geometry=prior->support_geometry;}
+        r.drop=d1;r.rate=advance?(d1-d0)/dt:v0;r.supported=support && d1>=bound;
+        rubble_transit_staged_.push_back(r);rubble_transit_claim_drop_[i]=d1;
+    }
+}
+
+void Coordinator::commit_rubble_transit() noexcept {
+    auto& m=rubble_transit_metrics_;
+    for (const auto& r:rubble_transit_staged_) {
+        bool known=false;for (const auto& q:rubble_transit_records_) if (q.serial==r.serial) {known=true;break;}
+        if (!known) ++m.starts;
+    }
+    for (const auto& q:rubble_transit_records_) {
+        bool kept=false;for (const auto& r:rubble_transit_staged_) if (q.serial==r.serial) {kept=true;break;}
+        if (!kept) ++m.ends;
+    }
+    rubble_transit_records_.assign(rubble_transit_staged_.begin(),rubble_transit_staged_.end());
+    rubble_transit_pose_serial_=rubble_transit_staged_pose_serial_;
+    m.guard_admissions+=rubble_transit_staged_guard_;m.footprint_hits+=rubble_transit_staged_hits_;
+    m.staged+=rubble_transit_staged_.size();++m.commits;
+    rubble_transit_staged_.clear();rubble_transit_staged_guard_=rubble_transit_staged_hits_=0;
+    rubble_transit_await_ack_=false;
+}
+
+void Coordinator::discard_rubble_transit() noexcept {
+    if (!rubble_transit_staged_.empty() || rubble_transit_await_ack_) ++rubble_transit_metrics_.discards;
+    rubble_transit_staged_.clear();rubble_transit_staged_guard_=rubble_transit_staged_hits_=0;
+    rubble_transit_await_ack_=false;
 }
 
 bool Coordinator::set_support_reaction_mode(std::uint8_t mode) noexcept {
@@ -3478,6 +3618,9 @@ void Coordinator::revert_unpaired_support_reactions() noexcept {
 // speed through the spacer becomes zero, tangential motion is untouched and
 // kinetic energy cannot rise. Poses stay at the rewound arrest pose, so masks,
 // claims and custody are unchanged; only the published velocities differ.
+// The explicit column trial below can replace that central exchange with
+// a line through one hard grain and allow the lower plate to pivot. Its
+// pose has already passed the same cohort occupancy and fallback checks.
 // Called for an accepted cohort only, before support reactions are paired.
 void Coordinator::resolve_rubble_pairs() noexcept {
     const auto record=[&](const PendingCoupling& q,double j,double nx,double ny,double eb,double ea,std::uint8_t kind,
@@ -3507,27 +3650,115 @@ void Coordinator::resolve_rubble_pairs() noexcept {
             auto* a=find_arrest(qa.owner);auto* b=find_arrest(qb.owner);
             if (!a || !b) break;
             const double ma=a->mass,mb=b->mass;
-            const double nx=a->normal_x,ny=a->normal_y;
-            const double va=a->submitted.vx*nx+a->submitted.vy*ny,vb=b->submitted.vx*nx+b->submitted.vy*ny;
-            const double closing=va-vb;
-            const double j=closing>0 ? closing/(1/ma+1/mb) : 0;
+            double nx=a->normal_x,ny=a->normal_y;
+            double la=0,lb=0;
+            const auto* sa=p1_column_trial()?registry_.find(qa.owner):nullptr;
+            const auto* sb=p1_column_trial()?registry_.find(qb.owner):nullptr;
+            const ProtectedMotionClaim* line=nullptr;
+            // Only a single witnessed vertical through-contact. The two arrest
+            // witnesses alone do not establish a common line of action.
+            const bool rolling=p1_column_trial() && sa && sb &&
+                sa->geometry().shapes.size()==1 && sb->geometry().shapes.size()==1 &&
+                (ny<0 ? p1_rocking(a->submitted,sa->geometry().shapes.front().width) :
+                        p1_rocking(b->submitted,sb->geometry().shapes.front().width));
+            if (p1_column_trial() && sa && sb && world_ &&
+                !rubble_transit_ && ((!a->slid && !b->slid) || rolling) &&
+                a->submitted.pose_serial==b->submitted.pose_serial &&
+                a->submitted.body_generation==qa.owner_body_generation &&
+                b->submitted.body_generation==qa.support_body_generation &&
+                a->submitted.geometry_revision==qa.owner_geometry_revision &&
+                b->submitted.geometry_revision==qa.support_geometry_revision &&
+                qb.owner_body_generation==qa.support_body_generation &&
+                qb.support_body_generation==qa.owner_body_generation &&
+                qb.owner_geometry_revision==qa.support_geometry_revision &&
+                qb.support_geometry_revision==qa.owner_geometry_revision &&
+                std::abs(ny)>.999 && ny*b->normal_y<-.998 &&
+                world_->transient_composition_current(accepted_composition_)) {
+                const auto center=[](const auto& owner,const auto& shard) {
+                    const auto& m=shard.geometry().mass;
+                    return contact::to_world(contact::frame(contact_pose(owner.arrested)),{m.com_x,m.com_y});
+                };
+                const auto ca=center(*a,*sa),cb=center(*b,*sb);
+                // Clip the contact patch against both rigid faces in the
+                // submitted step. A single vertical line must pierce both
+                // rectangles and the same protected cell, not just its AABB.
+                const auto clip=[](const auto& owner,const auto& shard,double y,double& lo,double& hi) {
+                    const auto& shapes=shard.geometry().shapes;
+                    if(shapes.size()!=1)return false;
+                    const auto rect=shapes.front();
+                    const auto frame=contact::frame(contact_pose(owner.submitted));
+                    const auto p=contact::to_local(frame,{0.,y});
+                    const auto axis=[&](double v,double slope,double low,double high) {
+                        if(slope==0)return v>=low && v<=high;
+                        double x=(low-v)/slope,z=(high-v)/slope;
+                        lo=std::max(lo,std::min(x,z));hi=std::min(hi,std::max(x,z));
+                        return lo<hi;
+                    };
+                    return axis(p.x,frame.cosine,rect.x,rect.x+rect.width) &&
+                           axis(p.y,-frame.sine,rect.y,rect.y+rect.height);
+                };
+                double pivot=0;
+                // Claims are sorted by (row, column). Only scan the rows
+                // between the two accepted centres, never the World extent.
+                auto it=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+                    std::min(ca.y,cb.y),[](const auto& g,double y){return g.y+.5<y;});
+                for(;it!=protected_motion_claims_.end() && it->y+.5<std::max(ca.y,cb.y);++it) {
+                    const auto& g=*it;
+                    const contact::Vec pt{double(g.x)+.5,double(g.y)+.5};
+                    if(!g.relocatable || !g.witness.available() || !MaterialRules::is_hard_surface(g.payload.material) ||
+                       (pt.y-ca.y)*ny<=0 || (cb.y-pt.y)*ny<=0 ) continue;
+                    double left=g.x,right=g.x+1;
+                    if(!clip(*a,*sa,g.y+(ny<0),left,right) ||
+                       !clip(*b,*sb,g.y+(ny>0),left,right))continue;
+                    if(g.witness!=world_->stored_mutation_witness(g.x,g.y)){line=nullptr;break;}
+                    pivot=(left+right)*.5;
+                    if(line){line=nullptr;break;}
+                    line=&g;
+                }
+                if(line && !rolling &&
+                   std::max(std::abs(a->submitted.angular_velocity)*sa->geometry().shapes.front().width,
+                            std::abs(b->submitted.angular_velocity)*sb->geometry().shapes.front().width)*.5 < 60./256)
+                    line=nullptr;
+                if(line) {
+                    nx=0;ny=ny>0?1:-1;
+                    la=(pivot-ca.x)*ny;lb=(pivot-cb.x)*ny;
+                }
+            }
+            double wa=a->submitted.angular_velocity,wb=b->submitted.angular_velocity;
+            const double va=a->submitted.vx*nx+a->submitted.vy*ny;
+            const double vb=b->submitted.vx*nx+b->submitted.vy*ny;
+            const double closing=line ? (va+la*wa)-(vb+lb*wb) : va-vb;
+            double j=closing>0 ? closing/(1/ma+1/mb) : 0;
+            if(line && closing>0) {
+                // Trial material: a rocking lower face returns 1/9 of
+                // relative normal kinetic energy. Translation stays plastic.
+                const double rebound=rolling ? 1./3 : 0.;
+                j=(1+rebound)*closing/(1/ma+1/mb+la*la/a->inertia+lb*lb/b->inertia);
+                wa-=j*la/a->inertia;
+                wb+=j*lb/b->inertia;
+            }
             const double avx=a->submitted.vx-j*nx/ma,avy=a->submitted.vy-j*ny/ma;
             const double bvx=b->submitted.vx+j*nx/mb,bvy=b->submitted.vy+j*ny/mb;
             const auto ke=[](double mm,double ii,double x,double y,double ww){return .5*mm*(x*x+y*y)+.5*ii*ww*ww;};
             const double eb=ke(ma,a->inertia,a->submitted.vx,a->submitted.vy,a->submitted.angular_velocity)+
                 ke(mb,b->inertia,b->submitted.vx,b->submitted.vy,b->submitted.angular_velocity);
-            const double ea=ke(ma,a->inertia,avx,avy,a->submitted.angular_velocity)+
-                ke(mb,b->inertia,bvx,bvy,b->submitted.angular_velocity);
+            const double ea=ke(ma,a->inertia,avx,avy,wa)+
+                ke(mb,b->inertia,bvx,bvy,wb);
             qa.resolved=qb.resolved=true;
             if (!std::isfinite(j+ea) || ea>eb*(1+1e-9)) {++metrics_.rubble_pair_energy_refusals;break;}
             const double adx=avx-a->arrested.vx,ady=avy-a->arrested.vy,bdx=bvx-b->arrested.vx,bdy=bvy-b->arrested.vy;
-            apply_arrest_velocity(*a,static_cast<float>(avx),static_cast<float>(avy),a->submitted.angular_velocity);
-            apply_arrest_velocity(*b,static_cast<float>(bvx),static_cast<float>(bvy),b->submitted.angular_velocity);
-            a->impulse=b->impulse=j;a->energy_after=ke(ma,a->inertia,avx,avy,a->submitted.angular_velocity);
-            b->energy_after=ke(mb,b->inertia,bvx,bvy,b->submitted.angular_velocity);
-            remember_arrest_velocity(a->shard.id,avx,avy,a->submitted.angular_velocity,0);
-            remember_arrest_velocity(b->shard.id,bvx,bvy,b->submitted.angular_velocity,0);
+            apply_arrest_velocity(*a,static_cast<float>(avx),static_cast<float>(avy),wa);
+            apply_arrest_velocity(*b,static_cast<float>(bvx),static_cast<float>(bvy),wb);
+            a->impulse=b->impulse=j;a->energy_after=ke(ma,a->inertia,avx,avy,wa);
+            b->energy_after=ke(mb,b->inertia,bvx,bvy,wb);
+            remember_arrest_velocity(a->shard.id,avx,avy,wa,0);
+            remember_arrest_velocity(b->shard.id,bvx,bvy,wb,0);
             record(qa,j,nx,ny,eb,ea,2,adx,ady,bdx,bdy);
+            if(line && j>0){
+                auto& row=rubble_pairs_[(rubble_pair_total_-1)%rubble_pairs_.size()];
+                row.a_dw=wa-a->submitted.angular_velocity;row.b_dw=wb-b->submitted.angular_velocity;
+                row.chain_x=line->x;row.chain_y=line->y;
+            }
             break;
         }
     }
@@ -4181,6 +4412,12 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         owner.min_y=std::min(first.y,last.y)-radius;owner.max_y=std::max(first.y,last.y)+radius;
         return std::isfinite(owner.radius)&&std::isfinite(owner.corner_motion);
     };
+    if(rubble_transit_) {
+        rubble_transit_staged_.clear();rubble_transit_admitted_.reset();
+        rubble_transit_claim_drop_.assign(protected_motion_claims_.size(),0.0);
+        rubble_transit_staged_guard_=rubble_transit_staged_hits_=0;++rubble_transit_stage_nonce_;
+        rubble_transit_staged_pose_serial_=rubble_transit_pose_serial_;
+    }
     if(!protected_motion_claims_.empty()) {
         for(const auto& physical:bodies_) if(physical.has_body) {
             const auto* shard=registry_.find(physical.shard);
@@ -4208,6 +4445,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         // The cache is derived only from this immutable completed pose cohort;
         // it has the existing4096 claim ceiling and owns no material or time.
         const auto owners=std::span(contact_owners.data(),contact_owner_count);
+        stage_rubble_transit(owners);
         for(std::size_t index=0;index<protected_motion_claims_.size();++index) {
             ProtectedContactSweep sweep;
             const auto result=inspect_protected_contact(index,probes,owners,sweep);
@@ -4269,7 +4507,8 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             // Every protected carrier was inspected above against this exact
             // cohort. A remaining masked claim cannot acquire a second sweep or
             // a storage-only relocation after the physical plan was ordered.
-            if(!planned)return reject(Outcome::DestinationUnavailable,"protected_motion_claim",
+            if(!planned && !rubble_transit_admitted_[static_cast<std::size_t>(claim-protected_motion_claims_.begin())])
+                return reject(Outcome::DestinationUnavailable,"protected_motion_claim",
                 "protected_claim_without_physical_contact",at,true);
             continue;
         }
@@ -4624,6 +4863,7 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
     const auto composition_was_current=attached_ && world_->transient_composition_current(composition_before);
     motion_contacts_.staged=false;
     const auto accepted = apply_poses(poses);
+    const auto transit_nonce=rubble_transit_stage_nonce_;
     motion_diagnostic_.material_revision_before=revision_before;
     motion_diagnostic_.material_revision_after=world_material_revision();
     motion_diagnostic_.semantic_tick_before=tick_before;
@@ -4660,12 +4900,17 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
             motion_contacts_.staged && !motion_contacts_.blocked;
         describe_motion_contacts();
     }
+    if (rubble_transit_ && accepted != Outcome::Accepted) discard_rubble_transit();
     if (accepted == Outcome::Quarantined)
         return quarantine({}, "partial substep occupancy application; clocks held");
     if (accepted != Outcome::Accepted) return finish({accepted, {}, 0, Phase::Suspended,
         motion_diagnostic_.valid ? motion_diagnostic_.predicate :
             "actual motion segment refused; no semantic tick advanced"});
     protected_motion_response_pending_=!protected_motion_relocations_.empty() || contact_arrest_count_>0 || rest_wake_count_>0;
+    if (rubble_transit_) {
+        if (protected_motion_response_pending_) {rubble_transit_await_ack_=true;rubble_transit_accepted_nonce_=transit_nonce;}
+        else commit_rubble_transit();
+    }
     return finish({Outcome::Accepted, {}, 0, Phase::Active,
         "motion segment occupancy and contact applied; semantic tick unchanged"});
 }
@@ -4953,6 +5198,10 @@ Result Coordinator::acknowledge_protected_motion_response(std::span<const PoseSa
     for(const auto& pose:poses) body(pose.shard)->pose=pose;
     for(std::size_t index=0;index<compact.size();++index)registry_.microfragments_[compact_slots[index]].observation=compact[index];
     protected_motion_response_pending_=false;
+    if(rubble_transit_await_ack_) {
+        if(rubble_transit_accepted_nonce_==rubble_transit_stage_nonce_) commit_rubble_transit();
+        else {++rubble_transit_metrics_.stale_commits;discard_rubble_transit();}
+    }
     return finish({Outcome::Accepted,{},0,Phase::Active,"reciprocal contact response acknowledged at unchanged pose and time"});
 }
 

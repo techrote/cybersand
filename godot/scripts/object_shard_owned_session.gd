@@ -820,6 +820,11 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 			var previous: Transform2D = _rewind_transforms[slot]
 			var rotations: Array = _rewind_rotations[id]
 			var arrested := Vector2(float(response.get("x", NAN)), float(response.get("y", NAN)))
+			# A pivot reuses the exact submitted solver basis. Never construct
+			# a third orientation or accept a partially authenticated slide.
+			if OS.get_environment("CYBERSAND_P1_COLUMN") == "1" and bool(response.get("slide",false)) and float(pose.rotation) == float(response.get("rotation",NAN)):
+				previous = transform
+				rotations = [float(pose.rotation), transform.get_rotation()]
 			if float(rotations[0]) != float(response.get("rotation", NAN)):
 				return {"accepted": false, "reason": "contact_arrest_previous_frontier"}
 			if previous.origin != arrested:
