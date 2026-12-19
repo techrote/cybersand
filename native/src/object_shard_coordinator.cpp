@@ -23,6 +23,13 @@ std::uint64_t now_ns() noexcept {
     return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
         Clock::now().time_since_epoch()).count());
 }
+bool p1_dilation_trial() noexcept {
+    static const bool enabled=[] {
+        const auto* opt=std::getenv("CYBERSAND_P1_DILATE");
+        return opt && std::string_view(opt)=="1";
+    }();
+    return enabled;
+}
 bool p1_column_trial() noexcept {
     static const bool enabled=[] {
         const auto* opt=std::getenv("CYBERSAND_P1_COLUMN");
@@ -4490,6 +4497,95 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 motion_diagnostic_.precommit_refusal=false;motion_diagnostic_.chain_reorders=reorders;
                 restart=true;break;
             }
+        }
+        // Optional unload dilation. One bilateral, horizontal packing step per
+        // eighth of a cell of newly opened space. No change in height, velocity
+        // or rigid impulse. This is a discrete material rule, not a force.
+        // Use only a narrow, nearly flat, single-material bridge. No work on
+        // ordinary contact chains or competing plans. Validate both exits before
+        // reserving either, then use the existing witnessed tail-first commit.
+        if(capture_contact && attached_ && rubble_coupling_mode_ && !rubble_transit_ &&
+           p1_dilation_trial() && relocations_.empty() && protected_contact_sweeps_.empty() &&
+           owners.size()<=8 && protected_motion_claims_.size()<=128) {
+            const auto flat=[](const ProtectedContactOwner& o) {
+                return o.compact_slot==UINT32_MAX && o.shapes.size()==1 &&
+                    std::max(std::abs(o.before.rotation),std::abs(o.after.rotation))<=.01 &&
+                    std::abs(o.last_com_x-o.first_com_x)<.01;
+            };
+            const auto reach=[](const ProtectedContactOwner& o) {
+                const double angle=std::max(std::abs(o.before.rotation),std::abs(o.after.rotation));
+                const auto r=o.shapes.front();
+                return .5*(r.height+angle*r.width);
+            };
+            const auto split=[&](const ProtectedContactOwner& top,const ProtectedContactOwner& base) {
+                const auto width=top.shapes.front().width;
+                if(width<2 || width>12 || width%2 || base.shapes.front().width<width ||
+                   std::abs(top.last_com_x-base.last_com_x)>.125 ||
+                   base.after.vy<=top.after.vy || base.last_com_y<=base.first_com_y)return false;
+                const auto cx=std::llround(top.last_com_x);
+                if(std::abs(top.last_com_x-cx)>.125)return false;
+                const auto y=static_cast<std::int64_t>(std::ceil(std::max(top.first_com_y,top.last_com_y)+reach(top)));
+                if(y-top.last_com_y-reach(top)>.125)return false;
+                const auto old_space=base.first_com_y-reach(base)-y-1.;
+                const auto space=base.last_com_y-reach(base)-y-1.;
+                if(old_space<0 || space>=1 || std::floor(space*8)<=std::floor(old_space*8))return false;
+                // The conservative face bounds cover both bodies throughout
+                // the swept interval, including rotation between endpoints.
+                const auto half=static_cast<int>(width/2);
+                const auto first=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+                    std::pair{y,cx-width},[](const auto& g,const auto& p){return std::pair{g.y,g.x}<p;});
+                const auto end=protected_motion_claims_.end();
+                if(end-first<width || first->y!=y)return false;
+                const auto opening=cx-half-first->x;
+                if(opening<0 || opening>=half)return false;
+                // When the last pair departs, leave the corner cells free
+                // as well. A rotating face can graze both of these cells.
+                // Sweep and reserve the entire run, including both exits.
+                if(!opening && std::none_of(contact_arrests_.begin(),contact_arrests_.begin()+contact_arrest_count_,
+                    [&](const auto& a){return a.compact_slot==UINT32_MAX && a.shard==top.after.shard &&
+                        a.source_y==y && a.source_x>=first->x && a.source_x<first->x+width;}))return false;
+                const int stride=opening+1==half?2:1;
+                const auto left=first->x-stride,right=2*cx-1-left;
+                if(!resident(left,y) || !resident(right,y) ||
+                   protected_motion_relocations_.capacity()<width || relocations_.capacity()<width ||
+                   probes+2*width+4>config_.relocation_probe_budget)return false;
+                for(const auto& o:owners) if(&o!=&top && &o!=&base &&
+                    o.min_y<y+1 && o.max_y>y && o.min_x<right+1 && o.max_x>left)return false;
+                const auto cells=effective_immutable_occupancy();
+                const auto cell=std::lower_bound(cells.begin(),cells.end(),std::pair{y,left},
+                    [](const auto& a,const auto& p){return std::pair{a.y,a.x}<p;});
+                if(cell!=cells.end() && cell->y==y && cell->x<=right)return false;
+                const auto at=[&](std::int64_t x){return static_cast<std::size_t>(y-wb.y)*wb.width+
+                    static_cast<std::size_t>(x-wb.x);};
+                for(auto x=left;x<=right;++x) {
+                    ++probes;++metrics_.relocation_probes;
+                    if(proposed_mask_[at(x)] || ingress_exclusion_[at(x)] || reserved_destinations_[at(x)] ||
+                       world_->transient_obstacle_at(x,y))return false;
+                    const auto i=x<cx?x-left-stride:width-1-(right-stride-x);
+                    if(x<left+stride || x>right-stride || (x>=cx-opening && x<cx+opening)) {
+                        if(world_->stored_material(x,y)!=Material::Empty)return false;
+                        continue;
+                    }
+                    const auto& g=first[i];
+                    if(g.y!=y || g.x!=x || !g.serial || !g.relocatable || g.velocity_qx ||
+                       g.velocity_qy<0 || g.payload.material!=first->payload.material ||
+                       !MaterialRules::is_hard_surface(g.payload.material) || !g.witness.available() ||
+                       g.witness!=world_->stored_mutation_witness(x,y) || inspect_world(x,y)!=g.payload)
+                        return false;
+                }
+                const auto stage=[&](const ProtectedMotionClaim& g,int dx) {
+                    const auto tx=g.x+dx;
+                    mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,at(tx));
+                    const auto index=static_cast<std::uint32_t>(protected_motion_relocations_.size());
+                    protected_motion_relocations_.push_back({g,tx,y,g.velocity_qx,g.velocity_qy,g.velocity_residual,
+                        {},top.after.shard,0.,0.,0.,0.,0.,0.,UINT32_MAX});
+                    relocations_.push_back({g.x,y,tx,y,g.payload,index});
+                };
+                for(int i=0;i<half;++i) {stage(first[i],-stride);stage(first[width-1-i],stride);}
+                return true;
+            };
+            for(const auto& top:owners) if(flat(top) && relocations_.empty())
+                for(const auto& base:owners) if(&base!=&top && flat(base) && split(top,base))break;
         }
     }
     // Reserve every destination before moving the first World inventory cell.
