@@ -45,14 +45,17 @@ func _prepare_stack() -> bool:
 	# Opt-in joint test (P1 x fine rubble): a RedBrick source body resting on
 	# the cargo, later cut and released as native debris (chips when enabled).
 	# A cut needs a one-cell neck, as for the far dummy: rectangles list.
-	for cs: Array in config.get("chip_source",[]):
+	# Held-out, uncut test weight. Bind its actual RID, including after the J3 cut.
+	if config.has("chip_source") and config.has("ballast"):
+		return false
+	for cs: Array in config.get("chip_source",config.get("ballast",[])):
 		if not await _paint(43,_mx(Rect2i(int(cs[0]),int(cs[1]),int(cs[2]),int(cs[3])))):
 			return false
 	for r: Rect2i in [Rect2i(110,140,7,7),Rect2i(118,140,7,7),Rect2i(117,143,1,1)]:
 		if not await _paint(43,r):
 			return false
 	evidence["promotion"] = workshop._owner.synchronize_population()
-	var expected_bodies: int = 4 if config.has("chip_source") else 3
+	var expected_bodies: int = 4 if (config.has("chip_source") or config.has("ballast")) else 3
 	if not evidence.promotion.get("accepted",false) or workshop._owner._material_bodies.size()!=expected_bodies:
 		evidence["bodies"] = workshop._owner._material_bodies.size()
 		return false
@@ -64,7 +67,7 @@ func _prepare_stack() -> bool:
 			dummy = int(body.id)
 		elif int(body.mass) == 48:
 			receiver_id = int(body.id)
-		elif config.has("chip_source") and int(body.mass) != 32:
+		elif (config.has("chip_source") or config.has("ballast")) and int(body.mass) != 32:
 			chip_source_id = int(body.id)
 		else:
 			cargo_id = int(body.id)
@@ -170,6 +173,11 @@ func _observe(phase: String) -> void:
 	row["direct_impulse"] = [direct_impulse.x,direct_impulse.y]
 	row["near_manifold_points"] = near
 	row["cargo_other_contacts"] = other
+	if chip_source_id >= 0 and config.get("record_weight",false):
+		var weight := _bounds(chip_source_id)
+		if not weight.is_empty():
+			var tf: Transform2D = PhysicsServer2D.body_get_state(weight.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+			row["weight"] = [chip_source_id,str(weight.rid.get_id()),tf.origin.x,tf.origin.y,tf.get_rotation(),weight.lo.x,weight.hi.x,weight.hi.y]
 	if phase == "native":
 		var x0: int = floori(maxf(c.lo.x,r.lo.x))
 		var x1: int = ceili(minf(c.hi.x,r.hi.x))
