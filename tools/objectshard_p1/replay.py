@@ -26,7 +26,7 @@ def run(label,plan,probe="p1_stack_receipts",flags=ACTIVE):
     subprocess.run([sys.executable,"-B",here/"run_arms.py",ev,dest,
                     ev/"godot/tests"/(probe+".gd"),here/(plan+".json"),source,pin["native"],"160"],
                    check=True,env=env)
-    (dest/"enabled.json").write_text(json.dumps(flags))
+    (dest/"enabled.flags").write_text(json.dumps(flags))
     return dest
 
 def load(label):
@@ -45,6 +45,7 @@ def judge(script,*paths):
     p=subprocess.run([sys.executable,"-B",here/(script+".py"),*(out/x for x in paths)],
                      text=True,capture_output=True)
     if p.stderr: print(p.stderr)
+    if p.returncode and not p.stdout.strip():raise ValueError(script+' failed to produce a verdict')
     return json.loads(p.stdout)
 
 def score():
@@ -61,7 +62,7 @@ def score():
         args=read(here/(v+".json"))
         got=read(out/k/"run-summary.json")["arms"]
         require(args=={a:r["options"] for a,r in got.items()} and
-                read(out/k/"enabled.json")==expected_flags.get(k,list(ACTIVE)),"wrong population "+k)
+                read(out/k/"enabled.flags")==expected_flags.get(k,list(ACTIVE)),"wrong population "+k)
     for folder in out.iterdir():
         if (folder/"run-summary.json").exists(): load(folder.name)
     a=load("lift")
