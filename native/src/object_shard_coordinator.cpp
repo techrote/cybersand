@@ -3173,7 +3173,9 @@ void Coordinator::validate_rest_certificates(std::span<RestDrop> drops,std::size
                 const double ly=-s0*(cert.contact_x-cert.support_x)+c0*(cert.contact_y-cert.support_y);
                 const double c1=std::cos(support.rotation),s1=std::sin(support.rotation);
                 const double px=support.x+c1*lx-s1*ly,py=support.y+s1*lx+c1*ly;
-                drifted=std::hypot(px-cert.contact_x,py-cert.contact_y)>kRestSupportDrift;
+                // Bounded contact offsets. Avoid hypot@GLIBC_2.35 on the 2.34 bundle.
+                const double dx=px-cert.contact_x,dy=py-cert.contact_y;
+                drifted=std::sqrt(dx*dx+dy*dy)>kRestSupportDrift;
             }
             if (drifted) {changed=true;++rest_status_.wake_support;}
         }
@@ -3347,7 +3349,7 @@ bool Coordinator::absorb_rest_contact(std::uint32_t compact_slot,const Handle& s
             rest_status_.last_refused[6]=!(pressing>0)?2:(sliding>kContactArrestFriction*pressing?3:4);
             ++rest_status_.absorb_refused;return false;
         }
-        ++rest_status_.absorbed_contacts;rest_status_.absorbed_impulse+=mass.mass*std::hypot(dvx,dvy);
+        ++rest_status_.absorbed_contacts;rest_status_.absorbed_impulse+=mass.mass*std::sqrt(dvx*dvx+dvy*dvy);
         return true;
     }
     return false;
