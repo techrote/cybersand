@@ -152,6 +152,10 @@ class Lane {
     std::vector<PreparedPiece> prepared_pieces_;
     // At most one earliest incident event per carrier, reused each pass.
     std::vector<SweptPeerEvent> peer_events_;
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+    struct Watch {Pos end; bool scan,contact;};
+    std::vector<Watch> watch_;
+#endif
     std::vector<std::size_t> preparation_order_,peer_chain_;
     std::vector<std::int64_t> peer_incoming_,peer_outgoing_;
     std::vector<PeerVelocityBlock> peer_blocks_;
@@ -633,14 +637,25 @@ class Lane {
         for(std::size_t i=0;i<live_.size();++i){
             const auto a=floor_cell(live_[i].q),b=floor_cell(prepared_pieces_[i].target);
             min_x=std::min(min_x,b.x-a.x);max_x=std::max(max_x,b.x-a.x);
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+            if(pass!=0){auto& w=watch_[i];
+            w.scan=pass==0||pass==limit||w.contact||b.x!=w.end.x||b.y!=w.end.y;
+            w.end=b;w.contact=false;}
+#endif
             min_y=std::min(min_y,b.y-a.y);max_y=std::max(max_y,b.y-a.y);
         }
         if(min_x==max_x&&min_y==max_y)return true;
         peer_events_.assign(live_.size(),SweptPeerEvent{});
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+        bool any_contact=false;
+#endif
         // Discover without applying impulses. A later crossing must not
         // overtake an earlier contact just because its carrier was admitted first.
         for(std::size_t i=0;i<live_.size();++i){
             const auto a=floor_cell(live_[i].q),end=floor_cell(prepared_pieces_[i].target);
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+            if(pass!=0&&!watch_[i].scan)continue;
+#endif
             // Equal integer displacement on an axis keeps relative carrier
             // coordinates constant. Different lattice rows/columns then have
             // at most tangency, so cannot acquire positive-area overlap on
@@ -652,18 +667,40 @@ class Lane {
             const int y1=min_y==max_y?a.y:std::min(height_-1,std::max(a.y,end.y)-min_y+1);
             for(int y=y0;y<=y1;++y)for(int x=x0;x<=x1;++x){
                 ++stats_.peer_pair_queries;
-                const auto found=claims_.find(key({x,y}));if(found==claims_.end()||found->second.index<=i)continue;
+                const auto found=claims_.find(key({x,y}));
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+                if(found==claims_.end()||(found->second.index<=i&&(pass==0||watch_[found->second.index].scan)))continue;
+#else
+                if(found==claims_.end()||found->second.index<=i)continue;
+#endif
                 const auto j=found->second.index;
                 const bool canonical=key(a)<key(floor_cell(live_[j].q));
                 const auto first=canonical?i:j,second=canonical?j:i;
                 Pos from{},to{};const auto contact=contact_for(first,second,from,to);
                 if(!contact.intersects)continue;
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+                any_contact=true;
+#endif
                 if(pass==limit){unresolved=true;continue;}
                 const SweptPeerEvent event{first,second,contact.entry};
                 if(earlier(event,peer_events_[i]))peer_events_[i]=event;
                 if(earlier(event,peer_events_[j]))peer_events_[j]=event;
             }
         }
+
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+        if(!any_contact)return true;
+        if(pass<limit){
+            watch_.resize(live_.size());
+            std::size_t used=0;
+            for(std::size_t i=0;i<live_.size();++i){
+                const bool contact=peer_events_[i].first!=SIZE_MAX;
+                watch_[i]={floor_cell(prepared_pieces_[i].target),false,contact};
+                if(contact)peer_events_[used++]=peer_events_[i];
+            }
+            peer_events_.resize(used);
+        }
+#endif
         std::sort(peer_events_.begin(),peer_events_.end(),earlier);
         SweptPeerEvent previous{};
         for(const auto& event:peer_events_){
@@ -783,6 +820,9 @@ public:
             settle_bucket_.reserve(std::size_t(height_)+1);settle_scratch_.reserve(cap);
             prepared_pieces_.reserve(cap);preparation_order_.reserve(cap);peer_chain_.reserve(cap);
             peer_incoming_.reserve(cap);peer_outgoing_.reserve(cap);peer_blocks_.reserve(cap);peer_events_.reserve(cap);
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+            watch_.reserve(cap);
+#endif
         }
         mutation_frontier_=w.stored_mutation_frontier();
     }
@@ -984,6 +1024,9 @@ public:
             prepared_pieces_.capacity()*sizeof(PreparedPiece)+(preparation_order_.capacity()+peer_chain_.capacity())*sizeof(std::size_t)+
             (peer_incoming_.capacity()+peer_outgoing_.capacity())*sizeof(std::int64_t)+peer_blocks_.capacity()*sizeof(PeerVelocityBlock)+
             peer_events_.capacity()*sizeof(SweptPeerEvent)+
+#ifdef CYBERSAND_M5_EXPERIMENT_LOCAL_FRONT
+            watch_.capacity()*sizeof(Watch)+
+#endif
             settle_bucket_.capacity()*sizeof(std::uint32_t)+settle_scratch_.capacity()*sizeof(std::size_t);
     }
     // Explicit historical revoke-all control. Owner-mediated edits use the
