@@ -1,0 +1,53 @@
+name: Epic1 exact MSVC qualification race
+on:
+  push:
+    branches: [ci/epic1-msvc-race-20261219]
+permissions:
+  contents: read
+jobs:
+  exact-msvc:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Verify source and build stock plus opt-in V2
+        shell: pwsh
+        run: |
+          if ((git rev-parse 'HEAD^') -ne '29fec9b60badf153fe39b5dfd50eeb0be7e8b819') { throw 'wrong candidate' }
+          git diff --exit-code 'HEAD^' HEAD -- native godot tools/objectshard_m5
+          if ($LASTEXITCODE) { throw 'native source changed' }
+          cmd /d /c 'call tools\moving_release\stress16\hosted_build.cmd'
+          if ($LASTEXITCODE) { throw 'build failed' }
+      - name: Run exact fuzz and 19 fixtures
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory receipts
+          Get-FileHash *.exe | Out-File receipts/binaries-sha256.txt
+          cmd /d /c "sparse_fuzz-stock.exe 0 3000 120 > receipts\fuzz-stock.txt"
+          if ($LASTEXITCODE) { throw 'stock fuzz' }
+          cmd /d /c "sparse_fuzz-v2.exe 0 3000 120 > receipts\fuzz-v2.txt"
+          if ($LASTEXITCODE) { throw 'V2 fuzz' }
+          $a=(Get-FileHash receipts/fuzz-stock.txt).Hash
+          $b=(Get-FileHash receipts/fuzz-v2.txt).Hash
+          if ($a -ne $b) { throw "fuzz mismatch $a $b" }
+          "Stock and V2 fuzz SHA256: $a" | Tee-Object receipts/fuzz-hash.txt
+          python tools/moving_release/stress16/epic1_fixtures.py receipts/fixtures ./stress16-stock.exe V2=./stress16-v2.exe | Tee-Object receipts/fixtures.log
+          if ($LASTEXITCODE) { throw 'fixture parity failure' }
+      - name: Run hosted paired performance screen
+        shell: pwsh
+        run: |
+          python tools/moving_release/stress16/epic1_timing.py receipts/headroom ./stress16-stock.exe ./stress16-v2.exe g32,g128,g512,g1k,g4k,cg4k,s45 5 | Tee-Object receipts/headroom.log
+          if ($LASTEXITCODE) { throw 'headroom campaign failed' }
+          python tools/moving_release/stress16/epic1_timing.py receipts/spikes ./stress16-stock.exe ./stress16-v2.exe cg16k,ca16k 3 | Tee-Object receipts/spikes.log
+          if ($LASTEXITCODE) { throw 'spike campaign failed' }
+          foreach ($s in Get-Content receipts/headroom.log) { $r=$s|ConvertFrom-Json; if(!$r.identical -or $r.first120_p50_saving -lt -5){throw "Hosted headroom gate failed $($r.case)"} }
+          foreach ($s in Get-Content receipts/spikes.log) { $r=$s|ConvertFrom-Json; if(!$r.identical -or $r.all_p99_saving -lt 5 -or $r.all_worst_saving -lt 5){throw "Hosted spike gate failed $($r.case)"} }
+      - name: Preserve receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: epic1-msvc-race-receipts
+          path: receipts
