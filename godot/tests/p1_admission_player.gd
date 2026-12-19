@@ -104,7 +104,17 @@ func _restart() -> void:
 	report = {"schema":"cybersand.owner-playthrough-m5.v1", "inputs":[], "observations":[]}
 	run.call_deferred()
 
+# Layout and inspection can republish the ordinary shortcut hint after
+# presentation. Keep the trial's own controls authoritative on redraw.
+func _trial_inspector() -> void:
+	if is_instance_valid(workshop) and is_instance_valid(workshop._detail):
+		var panel: Label = workshop._detail
+		if panel.text.contains("Click a body in the world"):
+			panel.text = panel.text.get_slice("Click a body in the world", 0).strip_edges()
+
 func _mount() -> void:
+	if not process_frame.is_connected(_trial_inspector):
+		process_frame.connect(_trial_inspector)
 	var action := "Straight withdrawal" if config.has("withdraw_at") else "Lift"
 	var label := OS.get_environment("CYBERSAND_P1_LABEL").strip_edges().left(64)
 	root.title = "CyberSand Workbench | P1 | " + action

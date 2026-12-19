@@ -32,7 +32,17 @@ func _demo_present() -> void:
 	if demo_layer!=null:
 		workshop._detail.text=workshop._detail.text.get_slice("Click a body in the world",0).strip_edges()
 
+# Layout and inspection can republish the ordinary shortcut hint after
+# presentation. Keep the trial's own controls authoritative on redraw.
+func _trial_inspector() -> void:
+	if is_instance_valid(workshop) and is_instance_valid(workshop._detail):
+		var panel: Label = workshop._detail
+		if panel.text.contains("Click a body in the world"):
+			panel.text = panel.text.get_slice("Click a body in the world", 0).strip_edges()
+
 func _demo_mount() -> void:
+	if not process_frame.is_connected(_trial_inspector):
+		process_frame.connect(_trial_inspector)
 	demo_layer=CanvasLayer.new()
 	demo_layer.layer=99
 	root.add_child(demo_layer)
@@ -48,7 +58,7 @@ func _demo_mount() -> void:
 	for child in column.get_children():
 		child.visible=child.get_index()<2
 	column.get_child(0).text="CYBERSAND / TILT AND RECENTER"
-	column.get_child(1).text="Guided trial   /   8 segments   /   Coupling on   /   Straight withdrawal unsupported"
+	column.get_child(1).text="Guided trial   /   8 segments   /   Coupling on   /   Temporary cargo hold   /   Straight pull tested separately"
 	workshop._detail_scroll.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var stack:=VBoxContainer.new()
 	panel.add_child(stack)
