@@ -3,6 +3,14 @@ extends "res://tests/probe_object_shard_p1_rubble.gd"
 # Read only. Retain the complete release roster before and after each owner commit.
 func _observe(phase: String) -> void:
 	super._observe(phase)
+	# The first segment of a new tick follows a World update. Comparing
+	# against the last native receipt would attribute gravity to a packing step.
+	if witness_on and phase == "solver" and config.has("trace_rubble_region"):
+		var before: Array = []
+		for mc: Dictionary in workshop._owner.m5_presentation_status(true).get("motion",[]):
+			before.append([int(mc.position[0]),int(mc.position[1]),mc.velocity_q,
+				str(mc.serial),null,mc.subcell_position_q])
+		witness[-1]["before_motion"] = before
 	if not witness_on or phase != "native":
 		return
 	var all_cells: Array = []
