@@ -6,11 +6,17 @@ extends "res://tests/p1_stack_receipts.gd"
 # CYBERSAND_SOURCE, CYBERSAND_SUPPORT_OUT and optionally CYBERSAND_P1_LABEL.
 # CYBERSAND_P1_AUTOPLAY=1 starts at 1x. Headless runs straight through,
 # or CYBERSAND_P1_SMOKE=1 exercises the same frame waits and controls.
-# Each owner step includes the full witness. Its timing is a traced cost.
+# Normal steps include a full witness. Their timing is a traced cost.
+# For a separate, endpoint-only receipt run --headless with
+# CYBERSAND_P1_TIMING=paced (60 Hz) or unpaced. Give each process a
+# fresh path. Omit optional P1 settings on stock. No inference of sustained
+# clearance, direct contact or intermediate custody from these timings.
 #
 # Reuse the frozen rubble probe's authoring, command and witness methods.
 # Limit the operator to stepping, pacing and replay. No solver edits.
 const RATES := [0.125, 0.25, 0.5, 1.0]
+var timing_mode := OS.get_environment("CYBERSAND_P1_TIMING")
+var timing_origin := 0
 var toolbar: PanelContainer
 var play_button: Button
 var next_button: Button
@@ -245,7 +251,68 @@ func _summarize() -> void:
 			pairs_at_clear = x.pairs
 	observation_index = witness.size()
 
+
+func _timing_frontier() -> Dictionary:
+	# Outside the measured owner-step window. Include actual custody at
+	# both ends for comparison with the fully traced reference run.
+	var roster: Array = []
+	for item: Dictionary in workshop._owner.m5_presentation_status(true).get("motion", []):
+		var cell := Vector2i(item.position[0], item.position[1])
+		var inspected: Dictionary = workshop._world.object_shard_inspect_cell(cell)
+		roster.append([int(item.serial), cell.x, cell.y, int(item.material),
+			str(inspected.get("owner", "")), int(inspected.get("material", -1))])
+	return {"solver":workshop._owner._manual_step_count, "tick":workshop._world.get_tick_index(),
+		"receiver":_body(receiver_id), "cargo":_body(cargo_id), "custody":roster,
+		"interval":workshop._last_interval_observation.duplicate(true),
+		"stop":workshop._terminal_interval_failure.duplicate(true)}
+
+func _finish_timing(verdict: String) -> void:
+	# Stock main has no motion observer. Never synthesize a full probe receipt.
+	evidence["schema"] = "cybersand.p1-owner-time.v1"
+	evidence["classification"] = verdict
+	var path := OS.get_environment("CYBERSAND_SUPPORT_OUT")
+	var saved := false
+	if not path.is_empty() and not FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		if file:
+			file.store_string(JSON.stringify(evidence, "", true, true))
+			file.flush()
+			saved = file.get_error() == OK
+			file.close()
+	print("P1_TIMING ", timing_mode, " ", verdict, " ", path, " saved=", saved)
+	if is_instance_valid(workshop):
+		workshop._retire_world()
+		workshop.free()
+	quit(0 if saved and verdict == "RECORDED_NOT_ADJUDICATED" else 1)
+
+func _time_step(commands: Array[Dictionary], index: int) -> bool:
+	# The cadence is an absolute 60 Hz schedule. Do not skip or invent
+	# owner intervals if the host falls behind. No rendering or trace hooks.
+	var target := timing_origin + roundi(index * 1000000.0 / 60.0)
+	if timing_mode == "paced":
+		var wait := target - Time.get_ticks_usec()
+		if wait > 0:
+			OS.delay_usec(wait)
+	var started := Time.get_ticks_usec()
+	var ok: bool = workshop._step(commands)
+	var stop := Time.get_ticks_usec()
+	var info: Dictionary = workshop._last_interval_observation
+	var solver: int = workshop._owner._manual_step_count
+	var tick: int = workshop._world.get_tick_index()
+	var accepted: bool = ok and info.get("accepted", false) and info.get("reason") == "interval_completed" \
+		and info.get("physics_step_after") == solver and info.get("native_tick_after") == tick \
+		and solver == evidence.timing.start.solver + (index+1)*evidence.post_segments \
+		and tick == evidence.timing.start.tick + index+1 and info.get("consumed_delta") == 1.0 / 60.0 \
+		and info.get("native_consumed_delta") == 1.0 / 60.0
+	costs.append({"step_usec":stop-started, "started":started, "accepted":accepted, "tick":tick,
+		"solver":solver, "deadline_usec":target if timing_mode == "paced" else null,
+		"pace":1.0 if timing_mode == "paced" else 0.0, "commands":commands})
+	return accepted
+
 func _finish(verdict: String) -> void:
+	if not timing_mode.is_empty():
+		_finish_timing(verdict)
+		return
 	if not interactive or not is_instance_valid(toolbar) or DisplayServer.get_name() == "headless":
 		super._finish(verdict)
 		return
@@ -284,9 +351,18 @@ func _finish(verdict: String) -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var raw: Variant = JSON.parse_string(args[-1]) if not args.is_empty() else null
-	if not raw is Dictionary or not raw.get("trace_relocations", false) \
+	var timed := not timing_mode.is_empty()
+	if timed and (timing_mode not in ["paced", "unpaced"] or DisplayServer.get_name() != "headless"):
+		push_error("Choose paced or unpaced timing in a headless process.")
+		quit(1)
+		return
+	if not raw is Dictionary or (not timed and not raw.get("trace_relocations", false)) \
 			or raw.has("kick_cargo") or raw.has("fork_cargo_angular") or raw.has("fork_cargo_pose"):
 		push_error("Pass a traced lift or straight withdrawal fixture as the last JSON argument.")
+		quit(1)
+		return
+	if int(raw.get("post_intervals", 12)) < 1 or int(raw.get("fork_index", 18)) < 0:
+		push_error("A valid fork and at least one measurement interval are required.")
 		quit(1)
 		return
 	config = raw
@@ -298,6 +374,9 @@ func run() -> void:
 		"custody_probe_sha":FileAccess.get_sha256("res://tests/p1_stack_receipts.gd"),
 		"rubble_probe_sha":FileAccess.get_sha256("res://tests/probe_object_shard_p1_rubble.gd"),
 		"base_probe_sha":FileAccess.get_sha256("res://tests/probe_object_shard_p1_receiver.gd")}
+	if OS.get_name() == "Linux":
+		evidence.native_sha = FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so")
+		evidence.rapier_sha = FileAccess.get_sha256("res://addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so")
 	workshop = Workshop.instantiate()
 	root.add_child(workshop)
 	workshop.set_process(false)
@@ -311,35 +390,52 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var w: Object = workshop._world
-	if workshop._stopped or not workshop._owner.has_method("set_supported_rest") \
-			or not w.has_method("object_shard_set_support_reaction") or not ("diagnostic_step_observer" in workshop._owner):
+	if workshop._stopped or workshop._owner == null or w == null:
 		_finish("RUNTIME_OR_SCENE_REFUSED")
 		return
-	evidence["set_rest"] = workshop._owner.set_supported_rest(int(config.get("rest",0)))
-	evidence["set_mode_initial"] = w.object_shard_set_support_reaction(int(config.get("mode_initial",0)))
-	if config.has("pair"):
-		evidence["set_pair"] = w.object_shard_set_shared_wedge(int(config.pair))
-	if config.has("coupling") and w.has_method("object_shard_set_rubble_coupling"):
-		evidence["set_coupling"] = w.object_shard_set_rubble_coupling(int(config.coupling))
-	elif config.has("coupling"):
-		_finish("COUPLING_UNAVAILABLE")
+	var stock_owner: bool = not workshop._owner.has_method("set_supported_rest")
+	var stock_world: bool = not w.has_method("object_shard_set_support_reaction")
+	if stock_owner != stock_world:
+		_finish("RUNTIME_OR_SCENE_REFUSED")
 		return
-	# Opt-in P1 in-transit custody prototype (default off; inert when absent).
-	if config.has("transit"):
-		if not w.has_method("object_shard_set_rubble_transit"):
-			_finish("TRANSIT_UNAVAILABLE")
+	if stock_owner:
+		if not timed:
+			_finish("STOCK_REQUIRES_TIMING_MODE")
 			return
-		evidence["set_transit"] = w.object_shard_set_rubble_transit(int(config.transit),1.0/(60.0*float(config.get("segments",8))))
-	if bool(config.get("rotation_slide",false)):
-		if not w.has_method("object_shard_set_rubble_rotation_slide"):
-			_finish("ROTATION_SLIDE_UNAVAILABLE")
+		for key in ["rest", "mode", "mode_initial", "pair", "coupling", "coupling_at_fork", "transit",
+				"transit_at_fork", "rotation_slide", "subcell", "drain", "coupling_drain"]:
+			if config.has(key):
+				_finish("UNSUPPORTED_STOCK_MODE_" + key)
+				return
+	else:
+		if not ("diagnostic_step_observer" in workshop._owner):
+			_finish("RUNTIME_OR_SCENE_REFUSED")
 			return
-		evidence["set_rotation_slide"] = w.object_shard_set_rubble_rotation_slide(true)
-	if bool(config.get("subcell",false)):
-		if not w.has_method("object_shard_set_rubble_subcell"):
-			_finish("SUBCELL_UNAVAILABLE")
+		evidence["set_rest"] = workshop._owner.set_supported_rest(int(config.get("rest",0)))
+		evidence["set_mode_initial"] = w.object_shard_set_support_reaction(int(config.get("mode_initial",0)))
+		if config.has("pair"):
+			evidence["set_pair"] = w.object_shard_set_shared_wedge(int(config.pair))
+		if config.has("coupling") and w.has_method("object_shard_set_rubble_coupling"):
+			evidence["set_coupling"] = w.object_shard_set_rubble_coupling(int(config.coupling))
+		elif config.has("coupling"):
+			_finish("COUPLING_UNAVAILABLE")
 			return
-		evidence["set_subcell"] = w.object_shard_set_rubble_subcell(true)
+		# Opt-in P1 in-transit custody prototype (default off; inert when absent).
+		if config.has("transit"):
+			if not w.has_method("object_shard_set_rubble_transit"):
+				_finish("TRANSIT_UNAVAILABLE")
+				return
+			evidence["set_transit"] = w.object_shard_set_rubble_transit(int(config.transit),1.0/(60.0*float(config.get("segments",8))))
+		if bool(config.get("rotation_slide",false)):
+			if not w.has_method("object_shard_set_rubble_rotation_slide"):
+				_finish("ROTATION_SLIDE_UNAVAILABLE")
+				return
+			evidence["set_rotation_slide"] = w.object_shard_set_rubble_rotation_slide(true)
+		if bool(config.get("subcell",false)):
+			if not w.has_method("object_shard_set_rubble_subcell"):
+				_finish("SUBCELL_UNAVAILABLE")
+				return
+			evidence["set_subcell"] = w.object_shard_set_rubble_subcell(true)
 	if not await _prepare_stack():
 		_finish("STACK_AUTHORING_REFUSED")
 		return
@@ -347,9 +443,10 @@ func run() -> void:
 		_finish("SETUP_AUTHORITY_DRIFT")
 		return
 	evidence["ids"] = {"receiver":receiver_id,"cargo":cargo_id}
-	var trace: Array[int] = [receiver_id,cargo_id]
-	workshop._owner.set_motion_trace(trace)
-	workshop._owner.diagnostic_step_observer = _observe
+	if not timed:
+		var trace: Array[int] = [receiver_id,cargo_id]
+		workshop._owner.set_motion_trace(trace)
+		workshop._owner.diagnostic_step_observer = _observe
 	var rows: Array = []
 	evidence["rows"] = rows
 	var prewake := int(config.get("prewake",0))
@@ -358,40 +455,44 @@ func run() -> void:
 		if i == prewake:
 			evidence["prewake"] = workshop._wake_brick_region(Vector2i(248,160),Vector2i(263,166))
 		if not workshop._step(_none()):
-			rows.append(_row(0))
+			if not timed:
+				rows.append(_row(0))
 			_finish("SETUP_HELD")
 			return
-		rows.append(_row(0))
-	evidence["fork"] = rows[-1].duplicate(true)
+		if not timed:
+			rows.append(_row(0))
+	if not timed:
+		evidence["fork"] = rows[-1].duplicate(true)
 	if config.has("chip_source"):
 		evidence["census_fork"] = _census()
-	var mode: int = int(config.get("mode",0))
-	evidence["mode_set"] = w.object_shard_set_support_reaction(mode)
-	evidence["mode_readback"] = int(w.object_shard_support_reaction_status(false).get("mode",-1))
-	if bool(config.get("drain",false)) and not evidence.mode_set.get("accepted",false):
-		evidence["drain_rest_off"] = workshop._owner.set_supported_rest(0)
-		evidence["drain_step"] = workshop._step(_none())
-		rows.append(_row(0))
-		evidence["mode_retry"] = w.object_shard_set_support_reaction(mode)
+	if not stock_owner:
+		var mode: int = int(config.get("mode",0))
+		evidence["mode_set"] = w.object_shard_set_support_reaction(mode)
 		evidence["mode_readback"] = int(w.object_shard_support_reaction_status(false).get("mode",-1))
-	# Coupling switched on at the fork: refusal while a movable seal is live is
-	# evidence; with "drain", Rest off for one old-mode interval, then retry.
-	if config.has("coupling_at_fork"):
-		evidence["coupling_set"] = w.object_shard_set_rubble_coupling(int(config.coupling_at_fork))
-		evidence["coupling_readback"] = int(w.object_shard_rubble_coupling_status(false).get("mode",-1))
-		if bool(config.get("coupling_drain",false)) and not evidence.coupling_set.get("accepted",false):
-			evidence["coupling_drain_rest_off"] = workshop._owner.set_supported_rest(0)
-			evidence["coupling_drain_step"] = workshop._step(_none())
+		if bool(config.get("drain",false)) and not evidence.mode_set.get("accepted",false):
+			evidence["drain_rest_off"] = workshop._owner.set_supported_rest(0)
+			evidence["drain_step"] = workshop._step(_none())
 			rows.append(_row(0))
-			evidence["coupling_retry"] = w.object_shard_set_rubble_coupling(int(config.coupling_at_fork))
+			evidence["mode_retry"] = w.object_shard_set_support_reaction(mode)
+			evidence["mode_readback"] = int(w.object_shard_support_reaction_status(false).get("mode",-1))
+		# Coupling switched on at the fork: refusal while a movable seal is live is
+		# evidence; with "drain", Rest off for one old-mode interval, then retry.
+		if config.has("coupling_at_fork"):
+			evidence["coupling_set"] = w.object_shard_set_rubble_coupling(int(config.coupling_at_fork))
 			evidence["coupling_readback"] = int(w.object_shard_rubble_coupling_status(false).get("mode",-1))
-	# Opt-in P1 transit prototype switched on at the fork (fork state stays stock).
-	if config.has("transit_at_fork"):
-		evidence["transit_set"] = w.object_shard_set_rubble_transit(int(config.transit_at_fork),1.0/(60.0*float(config.get("segments",8))))
+			if bool(config.get("coupling_drain",false)) and not evidence.coupling_set.get("accepted",false):
+				evidence["coupling_drain_rest_off"] = workshop._owner.set_supported_rest(0)
+				evidence["coupling_drain_step"] = workshop._step(_none())
+				rows.append(_row(0))
+				evidence["coupling_retry"] = w.object_shard_set_rubble_coupling(int(config.coupling_at_fork))
+				evidence["coupling_readback"] = int(w.object_shard_rubble_coupling_status(false).get("mode",-1))
+		# Opt-in P1 transit prototype switched on at the fork (fork state stays stock).
+		if config.has("transit_at_fork"):
+			evidence["transit_set"] = w.object_shard_set_rubble_transit(int(config.transit_at_fork),1.0/(60.0*float(config.get("segments",8))))
 	if config.has("post_segments"):
 		workshop._segments = int(config.post_segments)
 	evidence["post_segments"] = workshop._segments
-	evidence["fork_post_switch"] = _row(0)
+	evidence["fork_post_switch"] = _timing_frontier() if timed else _row(0)
 	var gnode: RigidBody2D = workshop._owner._material_bodies[receiver_id].node
 	var gdirect: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(gnode.get_rid())
 	evidence["gravity"] = [gdirect.total_gravity.x,gdirect.total_gravity.y]
@@ -403,24 +504,29 @@ func run() -> void:
 	if offset != Vector2.ZERO:
 		offset += basis.basis_xform(com_local)
 	evidence["applied_offset"] = [offset.x,offset.y]
-	witness_on = true
-	_observe("fork")
+	witness_on = not timed
+	if not timed:
+		_observe("fork")
 	evidence["witness"] = witness
 	var post: Array = []
 	evidence["post"] = post
 	total_intervals = int(config.get("post_intervals",12))
-	interactive = DisplayServer.get_name() != "headless" or OS.get_environment("CYBERSAND_P1_SMOKE") == "1"
+	interactive = not timed and (DisplayServer.get_name() != "headless" or OS.get_environment("CYBERSAND_P1_SMOKE") == "1")
 	ready_pose = evidence.fork_post_switch
 	last_row = ready_pose
 	tip_max = absf(rad_to_deg(ready_pose.cargo.rotation))
 	evidence["player"] = {"steps":costs,"label":OS.get_environment("CYBERSAND_P1_LABEL"),
-		"coupling_readback":int(w.object_shard_rubble_coupling_status(false).get("mode",-1)),
+		"coupling_readback":int(w.object_shard_rubble_coupling_status(false).get("mode",-1)) if w.has_method("object_shard_rubble_coupling_status") else null,
 		"display":DisplayServer.get_name(),"replay":replay_index}
 	if interactive:
 		_mount()
 		if DisplayServer.get_name() == "headless" or OS.get_environment("CYBERSAND_P1_AUTOPLAY") == "1":
 			pace.select(3)
 			_toggle()
+	if timed:
+		evidence["timing"] = {"mode":timing_mode, "stock_owner":stock_owner,
+			"start":ready_pose, "expected":total_intervals, "scope":"owner step only"}
+		timing_origin = Time.get_ticks_usec()
 	for i: int in range(total_intervals):
 		if interactive and not await _wait_for_input():
 			return
@@ -448,6 +554,12 @@ func run() -> void:
 				commands = [{"kind":"force_at","body_id":receiver_id,"force":drive,"offset":offset}]
 		if i >= int(config.get("drive_until",1000000)):
 			commands = []
+		if timed:
+			if not _time_step(commands, i):
+				evidence.timing["end"] = _timing_frontier()
+				_finish("TIMING_INTERVAL_REFUSED")
+				return
+			continue
 		var started := Time.get_ticks_usec()
 		var ok: bool = workshop._step(commands)
 		costs.append({"step_usec":Time.get_ticks_usec()-started, "started":started, "accepted":ok,
@@ -461,6 +573,17 @@ func run() -> void:
 			return
 		last_row = post[-1]
 		_summarize()
+	if timed:
+		var last: Dictionary = costs[-1]
+		evidence.timing["first_start_to_last_start_usec"] = last.started - costs[0].started
+		evidence.timing["elapsed_usec"] = last.started + last.step_usec - timing_origin
+		evidence.timing["end"] = _timing_frontier()
+		if config.has("chip_source"):
+			evidence["census_end"] = _census()
+		if w.has_method("object_shard_rubble_coupling_status"):
+			evidence["coupling_final"] = w.object_shard_rubble_coupling_status(true)
+		_finish("RECORDED_NOT_ADJUDICATED")
+		return
 	if interactive:
 		var terminal := _authority()
 		_present_interval(last_row)
@@ -468,6 +591,9 @@ func run() -> void:
 		if _authority() != terminal:
 			_finish("RENDER_AUTHORITY_DRIFT")
 			return
+	# This roster follows the World tick and can differ from the last
+	# segment witness. Compare like frontiers with untraced timing.
+	evidence.player["end"] = _timing_frontier()
 	evidence.player["rewinds_in_window"] = rewind_count
 	evidence.player["peak_cargo_degrees"] = tip_max
 	evidence.player["first_clear_solver"] = first_clear
