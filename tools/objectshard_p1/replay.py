@@ -4,6 +4,9 @@ from pathlib import Path
 from score_lift_strict import score_lift
 from check_column import audit,require
 from check_tilt import evaluate
+from check_admission import assess
+
+ACTIVE=('COLUMN','SEAT','DILATE')
 
 here=Path(__file__).resolve().parent
 ev=here.parent
@@ -15,7 +18,7 @@ def verify():
     for p,expected in pin["files"].items():
         require(hashlib.sha256((ev/p).read_bytes()).hexdigest()==expected,"modified file "+p)
 
-def run(label,plan,probe="p1_stack_receipts",flags=("COLUMN",)):
+def run(label,plan,probe="p1_stack_receipts",flags=ACTIVE):
     env={k:v for k,v in os.environ.items() if not k.startswith("CYBERSAND_P1_")}
     for flag in flags:
         env["CYBERSAND_P1_"+flag]="1"
@@ -23,6 +26,7 @@ def run(label,plan,probe="p1_stack_receipts",flags=("COLUMN",)):
     subprocess.run([sys.executable,"-B",here/"run_arms.py",ev,dest,
                     ev/"godot/tests"/(probe+".gd"),here/(plan+".json"),source,pin["native"],"160"],
                    check=True,env=env)
+    (dest/"enabled.json").write_text(json.dumps(flags))
     return dest
 
 def load(label):
@@ -45,6 +49,19 @@ def judge(script,*paths):
 
 def score():
     result={"source":source,"native":pin["native"]}
+    plans={"lift":"lift","fixture":"apparatus-check-arms","torque":"torque-arms",
+           "separated":"separated","tilt":"tilt-validation","straight":"epic-q-s8",
+           "straight_original":"epic-q-s8","admission":"admission","reference":"reference",
+           "K":"arms","S":"slide-arms","original_off":"kick-off-arms","kick":"on-arms",
+           "off":"explicit-off","unset":"on-arms"}
+    expected_flags={"tilt":[],"unset":[],"straight_original":["COLUMN"],"reference":["COLUMN"],
+                    "original_off":["TRIAL_STATIC_WALL_TANGENT"],
+                    **{k:[*ACTIVE,"TRIAL_STATIC_WALL_TANGENT"] for k in ("kick","off")}}
+    for k,v in plans.items():
+        args=read(here/(v+".json"))
+        got=read(out/k/"run-summary.json")["arms"]
+        require(args=={a:r["options"] for a,r in got.items()} and
+                read(out/k/"enabled.json")==expected_flags.get(k,list(ACTIVE)),"wrong population "+k)
     for folder in out.iterdir():
         if (folder/"run-summary.json").exists(): load(folder.name)
     a=load("lift")
@@ -62,6 +79,10 @@ def score():
                 "unverified free moment "+k)
     result["tilt"]=evaluate(load("tilt")["tilt"])
     result["straight"]=judge("adjudicate_withdraw","straight")
+    old=judge("adjudicate_withdraw","straight_original")
+    result["old_straight"]=old
+    result["trial"]=assess(load("admission"),load("reference"),load("straight")["wd_on"],
+                           load("straight_original")["wd_on"])
     result["slide"]=judge("adjudicate_slide","K","S",str(here/"ref"))
     for label in ("kick","off"):
         result[label]=judge("adjudicate_kick",label)
@@ -87,11 +108,13 @@ def score():
     for k,v in result.items():
         if isinstance(v,dict):print(k,v.get("result",v.get("tilt","verified")),v.get("failed",""))
         else: print(k,v)
+    require(not result["trial"]["failed"] and set(old["failed"])==
+            {"W3_no_load_after_verified_gap","W4_cargo_not_held"},"control or extended gate failed")
     require(result["mirrored"] and result["lift"]["result"]=="PASS_J3" and result["lift_control"]=="FAIL_J3"
             and result["opt_out"] and all(not result[k]["failed"] for k in ("kick","off","slide"))
             and result["torque"]["result"]=="PASS","gate failed")
     if result["straight"]["failed"]:
-        print("Straight withdrawal unsupported. See verdict.json. Tilt assessed separately.")
+        print("Straight withdrawal failed. See verdict.json. Tilt assessed separately.")
         sys.exit(3)
 
 if __name__=="__main__":
@@ -106,9 +129,13 @@ if __name__=="__main__":
                            ("separated","separated")):
             run(label,plan)
         run("tilt","tilt-validation","p1_tilt_workbench",())
-        for label,plan in (("straight","epic-q-s8"),("K","arms"),("S","slide-arms")):
+        run("straight","epic-q-s8")
+        run("straight_original","epic-q-s8",flags=("COLUMN",))
+        run("admission","admission")
+        run("reference","reference",flags=("COLUMN",))
+        for label,plan in (("K","arms"),("S","slide-arms")):
             run(label,plan,"probe_object_shard_p1_rubble")
         run("original_off","kick-off-arms","probe_object_shard_p1_kick",("TRIAL_STATIC_WALL_TANGENT",))
         for label,plan in (("kick","on-arms"),("off","explicit-off"),("unset","on-arms")):
-            run(label,plan,"p1_kick_custody",() if label=="unset" else ("TRIAL_STATIC_WALL_TANGENT",))
+            run(label,plan,"p1_kick_custody",() if label=="unset" else ACTIVE+("TRIAL_STATIC_WALL_TANGENT",))
     score()
