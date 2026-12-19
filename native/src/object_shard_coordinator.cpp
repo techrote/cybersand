@@ -11,6 +11,7 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <limits>
 #include <stdexcept>
 #include <string_view>
@@ -21,6 +22,13 @@ using Clock = std::chrono::steady_clock;
 std::uint64_t now_ns() noexcept {
     return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
         Clock::now().time_since_epoch()).count());
+}
+bool single_cell_wall_tangent_trial() noexcept {
+    static const bool enabled=[] {
+        const char* value=std::getenv("CYBERSAND_P1_TRIAL_STATIC_WALL_TANGENT");
+        return value && std::string_view(value)=="1";
+    }();
+    return enabled;
 }
 struct ScopedTime {
     std::uint64_t& counter;
@@ -3751,13 +3759,86 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
             [](const auto& cell,const auto& key){return std::pair{cell.y,cell.x}<key;});
         return found!=cells.end()&&found->x==x&&found->y==y?found->body_id:std::uint16_t{0};
     };
+    // The narrow octant rule is needed for dynamic full/full spacer exchange.
+    // A separately witnessed *World Wall* is not such a recipient. In this
+    // scratch arm only, a stationary, already-arrested full body with a
+    // shallow resting contact may try the original one-cell finite-mass lateral
+    // relocation. The World transaction, exact clearances and impulse/energy
+    // adjudication are the ordinary stock implementation below.
+    const auto witnessed_wall=[&](std::int64_t x,std::int64_t y) {
+        if (!resident(x,y) || immutable_occupied(x,y) ||
+                world_->stored_material(x,y)!=Material::Wall) return false;
+        const auto wall_witness=world_->stored_mutation_witness(x,y);
+        const auto frontier=world_->stored_mutation_frontier();
+        if (!wall_witness.available() || !frontier.available() ||
+                wall_witness.watch_generation!=frontier.watch_generation ||
+                wall_witness.incarnation!=frontier.incarnation || wall_witness.revision>frontier.revision ||
+                initial.witness.watch_generation!=frontier.watch_generation ||
+                initial.witness.incarnation!=frontier.incarnation || initial.witness.revision>frontier.revision)
+            return false;
+        const auto index=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
+        if (proposed_mask_[index]) return false;
+        const auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+            std::pair{y,x},[](const auto& motion,const auto& key) {return std::pair{motion.y,motion.x}<key;});
+        return claim==protected_motion_claims_.end() || claim->x!=x || claim->y!=y;
+    };
+    bool wall_tangent=false;
+    if (single_cell_wall_tangent_trial() && attached_ && rubble_coupling_mode_ &&
+            contact_arrest_enabled_ && contact_arrest_count_>0 &&
+            owner.compact_slot==UINT32_MAX && hit.fraction==0 &&
+            owner.before.x==owner.after.x && owner.before.y==owner.after.y &&
+            owner.before.rotation==owner.after.rotation &&
+            owner.before.shard==owner.after.shard &&
+            owner.before.body_generation==owner.after.body_generation &&
+            owner.before.geometry_revision==owner.after.geometry_revision &&
+            hit.normal.y>.99 && std::abs(hit.normal.x)<.02 &&
+            initial.serial && initial.relocatable && initial.witness.available() &&
+            initial.velocity_qx==0 && initial.velocity_qy==0 && initial.velocity_residual==0 &&
+            initial.witness==world_->stored_mutation_witness(initial.x,initial.y) &&
+            inspect_world(initial.x,initial.y)==initial.payload &&
+            initial.payload.material==Material::RedBrick &&
+            MaterialRules::is_hard_surface(initial.payload.material) &&
+            !immutable_occupied(initial.x,initial.y) &&
+            world_->transient_composition_current(accepted_composition_) &&
+            world_->hard_surface_revision()==terrain_source_revision_ &&
+            terrain_claim_geometry_revision_==protected_claim_geometry_revision_ &&
+            witnessed_wall(initial.x,initial.y+1)) {
+        const bool arrested_to_wall=std::any_of(contact_arrests_.begin(),contact_arrests_.begin()+contact_arrest_count_,
+            [&](const auto& arrest) {
+                return arrest.compact_slot==UINT32_MAX && arrest.shard==owner.after.shard && !arrest.coupled &&
+                    arrest.source_x==initial.x && arrest.source_y==initial.y &&
+                    arrest.support.kind==SupportKind::Solid &&
+                    arrest.support.x==initial.x && arrest.support.y==initial.y+1;
+            });
+        if (arrested_to_wall) {
+            auto remaining=config_.relocation_probe_budget-probes;
+            const auto penetration=native_contact::embedded_contact(final_frame,owner.shapes,
+                {static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5},
+                kShallowContactDepth,remaining);
+            metrics_.relocation_probes+=(config_.relocation_probe_budget-probes)-remaining;
+            probes=config_.relocation_probe_budget-remaining;
+            if (penetration.exhausted) return refuse(Outcome::Capacity,"static_wall_tangent_probe_budget");
+            wall_tangent=penetration.admitted && penetration.shape_index==hit.shape_index;
+        }
+    }
     for (int distance=1;distance<=maximum_translation && !selected_count;++distance) {
         for (std::size_t direction=0;direction<directions.size();++direction) {
             const auto [dx,dy]=directions[direction];
-            if (dx*hit.normal.x+dy*hit.normal.y<=minimum_alignment) continue;
+            const double alignment=dx*hit.normal.x+dy*hit.normal.y;
+            // Confirm that this plan's highest-alignment ordinary probe really
+            // ended on the very same direct Wall, not on a reservation, a
+            // second owner, a stale claim, or a foreign body. The adjacent
+            // destination must have the same independent footing proof.
+            const bool extra=alignment<=minimum_alignment && wall_tangent && distance==1 && dx && !dy && alignment>0 &&
+                directions[0]==std::pair{0,1} && trace.chain_direction_reason[0]==8 &&
+                proofs[0].kind==SupportKind::Solid && proofs[0].x==initial.x &&
+                proofs[0].y==initial.y+1 && proofs[0].members==1 && trace.chain_direction_stop[0]==1 &&
+                witnessed_wall(initial.x+dx,initial.y+1);
+            if (alignment<=minimum_alignment && !extra) continue;
             std::size_t count=0;int empty_run=0;bool complete=false;std::uint8_t reason=9;std::size_t stop=0;
             SupportProof proof{};
             for (std::size_t position=0;position<maximum_chain+static_cast<std::size_t>(distance);++position) {
+                if (extra && position>1) break;
                 if(probes==config_.relocation_probe_budget) return refuse(Outcome::Capacity,"contact_chain_probe_budget");
                 ++probes;++metrics_.relocation_probes;stop=position;
                 const auto x=initial.x+static_cast<std::int64_t>(position)*dx;
@@ -3836,7 +3917,7 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
                     (static_cast<double>(initial.y+distance*dy)+.5-contact_center.y)*hit.normal.y-outward_support;
             };
             if(!complete) {record(reason);continue;}
-            if(!count) {record(10);continue;}
+            if(!count || (extra && count!=1)) {record(10);continue;}
             if(!beyond_contact(initial.x+distance*dx,initial.y+distance*dy)) {record(11);continue;}
             std::uint8_t member_block=13;
             for(std::size_t member=0;member<count && complete;++member) {
@@ -3848,7 +3929,10 @@ Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,s
                 if(reserved_destinations_[index]||ingress_exclusion_[index]) {complete=false;member_block=14;break;}
             }
             record(member_block);
-            if(complete){selected_count=count;selected_dx=distance*dx;selected_dy=distance*dy;break;}
+            if(complete) {
+                selected_count=count;selected_dx=distance*dx;selected_dy=distance*dy;
+                break;
+            }
         }
     }
     if(!selected_count) {
