@@ -9,15 +9,22 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
+      - name: Enable runner-local long paths
+        shell: pwsh
+        run: git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 5
+          sparse-checkout: |
+            native
+            tools/objectshard_m5/native_debris
+            tools/moving_release/stress16
       - name: Verify source and build stock plus opt-in V2
         shell: pwsh
         run: |
-          if ((git rev-parse 'HEAD~2') -ne '29fec9b60badf153fe39b5dfd50eeb0be7e8b819') { throw 'wrong candidate' }
-          git diff --exit-code 'HEAD~2' HEAD -- native godot tools/objectshard_m5
+          if ((git rev-parse 'HEAD~3') -ne '29fec9b60badf153fe39b5dfd50eeb0be7e8b819') { throw 'wrong candidate' }
+          git diff --exit-code 'HEAD~3' HEAD -- native godot tools/objectshard_m5
           if ($LASTEXITCODE) { throw 'native source changed' }
           cmd /d /c 'call tools\moving_release\stress16\hosted_build.cmd'
           if ($LASTEXITCODE) { throw 'build failed' }
