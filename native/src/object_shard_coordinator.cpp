@@ -30,6 +30,13 @@ bool p1_dilation_trial() noexcept {
     }();
     return enabled;
 }
+bool p1_seat_trial() noexcept {
+    static const bool enabled=[] {
+        const auto* opt=std::getenv("CYBERSAND_P1_SEAT");
+        return opt && std::string_view(opt)=="1";
+    }();
+    return enabled;
+}
 bool p1_column_trial() noexcept {
     static const bool enabled=[] {
         const auto* opt=std::getenv("CYBERSAND_P1_COLUMN");
@@ -4498,9 +4505,78 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 restart=true;break;
             }
         }
+        // A continuous flat face arriving at a row at precisely one time
+        // should not kick one end harder solely because x sorts first.
+        // Try a uniform compressive pressure only on centred straight hits.
+        // The ordinary chain pass already proved every move and capacity.
+        if(capture_contact && rubble_coupling_mode_ && !rubble_transit_ && p1_seat_trial() &&
+           !contact_arrest_count_ && protected_motion_response_count_==1) {
+            const auto seat=[&]() {
+                auto& r=protected_motion_responses_[0];
+                auto& moves=protected_motion_relocations_;
+                const auto n=moves.size();
+                if(n<4 || n>16 || n!=protected_contact_sweeps_.size() || r.compact_slot!=UINT32_MAX ||
+                   r.before.rotation!=0 || r.before.angular_velocity!=0 || r.before.vx!=0 ||
+                   r.before.vy<=0 || r.mass<=0 || r.mass<n)return;
+                const auto* physical=body(r.before.shard);
+                if(!physical || physical->previous_pose.rotation!=0 ||
+                   physical->previous_pose.x!=r.before.x || physical->previous_pose.y>=r.before.y)return;
+                const auto* shard=registry_.find(r.before.shard);
+                if(!shard || shard->geometry().shapes.size()!=1 ||
+                   shard->geometry().shapes.front().width<n ||
+                   r.before.x+shard->geometry().mass.com_x!=moves[0].claim.x+n*.5)return;
+                double fastest=0,slowest=480;
+                std::array<contact::Vec,16> initial{},final{};
+                for(std::size_t i=0;i<n;++i) {
+                    const auto& m=moves[i];
+                    const auto& g=m.claim;
+                    if(m.owner!=r.before.shard || m.normal_x!=0 || m.normal_y!=1 ||
+                       m.contact_fraction!=moves[0].contact_fraction || g.y!=moves[0].claim.y ||
+                       g.x!=moves[0].claim.x+static_cast<std::int64_t>(i) ||
+                       m.to_y!=g.y+1 || m.to_x!=g.x || g.velocity_qx!=0 ||
+                       g.payload.material!=moves[0].claim.payload.material ||
+                       !MaterialRules::is_hard_surface(g.payload.material))return;
+                    const double v=(15*g.velocity_qy+g.velocity_residual)/64.;
+                    if(v<0 || v>=r.before.vy)return;
+                    initial[i].y=v;slowest=std::min(slowest,v);fastest=std::max(fastest,v);
+                }
+                // Bound the spread to 1/16 of the closing speed. The least
+                // common impulse that leaves no carrier closing is rounded
+                // upward in the lane's signed 1/64 cell/s representation.
+                if(16*(fastest-slowest)>r.before.vy-fastest)return;
+                const auto ideal=(r.before.vy-slowest)/(1+n/r.mass);
+                if(ideal>480)return;
+                const double j=std::ceil(ideal*64)/64;
+                const double vy=r.before.vy-n*j/r.mass;
+                const auto out=static_cast<float>(vy);
+                if(out<0 || out>slowest+j || fastest+j>480)return;
+                for(std::size_t i=0;i<n;++i)final[i].y=initial[i].y+j;
+                const auto e=native_contact::energy_check({r.mass,0,0,r.inertia},
+                    {0,r.before.vy,0},{0,vy,0},{0,out,0},
+                    std::span(initial.data(),n),std::span(final.data(),n));
+                if(!e.admissible || e.after>e.before)return;
+                for(std::size_t i=0;i<n;++i) {
+                    auto& m=moves[i];
+                    const auto vy64=static_cast<int>(final[i].y*64);
+                    m.velocity_qy=(vy64+7)/15;
+                    m.velocity_residual=static_cast<std::int8_t>(vy64-15*m.velocity_qy);
+                    m.impulse_y=j;
+                }
+                // The equal increments act at opposite lever arms. Keep
+                // the incoming angular velocity exactly. No pair credit.
+                r.after.angular_velocity=r.before.angular_velocity;r.after.vy=out;
+                r.impulse_y=n*j;r.angular_impulse=0;
+                r.energy_before=e.before;r.energy_after=e.after;
+                r.quantization_error=j-ideal;
+                r.backend_rounding_energy_bound=e.backend_rounding_bound;
+                r.numerical_energy_bound=e.numerical_bound;
+            };
+            seat();
+        }
         // Optional unload dilation. One bilateral, horizontal packing step per
         // eighth of a cell of newly opened space. No change in height, velocity
-        // or rigid impulse. This is a discrete material rule, not a force.
+        // or rigid impulse. This discrete material rule changes the arms
+        // of carried momentum and gives no angular credit to either plate.
         // Use only a narrow, nearly flat, single-material bridge. No work on
         // ordinary contact chains or competing plans. Validate both exits before
         // reserving either, then use the existing witnessed tail-first commit.

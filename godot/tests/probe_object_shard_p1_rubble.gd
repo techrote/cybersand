@@ -345,6 +345,7 @@ func run() -> void:
 	workshop._owner.diagnostic_step_observer = _observe
 	var rows: Array = []
 	evidence["rows"] = rows
+	witness_on = bool(config.get("record_landing",false))
 	var prewake := int(config.get("prewake",0))
 	var fork_index: int = int(config.get("fork_index",18))
 	for i: int in range(fork_index + 1):
