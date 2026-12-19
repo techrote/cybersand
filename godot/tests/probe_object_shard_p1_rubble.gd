@@ -74,6 +74,11 @@ func _prepare_stack() -> bool:
 	target_id = cargo_id
 	if rest_paint and (not await _paint(1,_mx(Rect2i(235,170,1,54))) or not await _paint(1,floor)):
 		return false
+	# A side stop must be painted after promotion. Before promotion
+	# adjacency would anchor the plate as part of the wall.
+	for rect: Array in config.get("side_stop",[]):
+		if not await _paint(1,_mx(Rect2i(int(rect[0]),int(rect[1]),int(rect[2]),int(rect[3])))):
+			return false
 	var bw: int = int(config.get("brick_w",8))
 	if bw > 0 and not await _paint(43,_mx(Rect2i(int(config.get("brick_x",252)),166 if rest_paint else 165,bw,1))):
 		return false
