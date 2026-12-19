@@ -1,0 +1,453 @@
+extends "res://tests/probe_object_shard_p1_receiver.gd"
+
+# P1 rubble coupling qualification (2026-12-18). One process per arm.
+# Fixtures: bare receiver (no rubble, cargo parked), rubble-only (rubble on
+# the receiver, cargo parked), loaded (cargo on rubble on receiver), direct
+# (cargo directly on receiver). Witnesses are taken by an evidence-only
+# session observer after every solver step and every accepted native
+# segment: Rapier shape geometry of cargo and receiver, native occupancy of
+# the rubble cells between them, and actual Rapier contacts (direct bypass).
+# Exit 0 = recorded, not adjudicated.
+
+var witness: Array = []
+var witness_on: bool = false
+var chip_source_id: int = -1
+
+# Opt-in mirrored fixture (P1 mirrored torque): every local stack rectangle
+# is reflected about x = 256 (the receiver centre); the far cut dummy is not.
+func _mx(r: Rect2i) -> Rect2i:
+	if not bool(config.get("mirror",false)):
+		return r
+	return Rect2i(512 - r.position.x - r.size.x,r.position.y,r.size.x,r.size.y)
+
+func _prepare_stack() -> bool:
+	var loaded: bool = bool(config.get("loaded",true))
+	var floor := _mx(Rect2i(236,170,40,2))
+	# Opt-in rest_paint (P1 mirrored torque): the stack is authored already at
+	# rest (receiver on the floor, cargo on the grain row), so no landing impact
+	# chooses a tilt; the floor is painted after promotion so the receiver is
+	# not discovered as part of the anchored terrain.
+	var rest_paint: bool = bool(config.get("rest_paint",false))
+	if not rest_paint and (not await _paint(1,_mx(Rect2i(235,170,1,54))) or not await _paint(1,floor)):
+		return false
+	if not await _paint(7,_mx(Rect2i(248,167 if rest_paint else 166,16,3))):
+		return false
+	# Parked cargo rests on the floor beside the receiver, clear of its lift path.
+	var cx: int = int(config.get("cargo_x",252))
+	var cargo_rect := _mx((Rect2i(cx,162,8,4) if rest_paint else Rect2i(cx,157,8,4)) if loaded else Rect2i(266,165,8,4))
+	if not await _paint(7,cargo_rect):
+		return false
+	# Optional static Wall obstacle (P1 wall-blocked slide control): Wall
+	# rectangles that must connect to the anchored floor and touch no body.
+	for wr: Array in config.get("wall",[]):
+		if not await _paint(1,_mx(Rect2i(int(wr[0]),int(wr[1]),int(wr[2]),int(wr[3])))):
+			return false
+	# Opt-in joint test (P1 x fine rubble): a RedBrick source body resting on
+	# the cargo, later cut and released as native debris (chips when enabled).
+	# A cut needs a one-cell neck, as for the far dummy: rectangles list.
+	for cs: Array in config.get("chip_source",[]):
+		if not await _paint(43,_mx(Rect2i(int(cs[0]),int(cs[1]),int(cs[2]),int(cs[3])))):
+			return false
+	for r: Rect2i in [Rect2i(110,140,7,7),Rect2i(118,140,7,7),Rect2i(117,143,1,1)]:
+		if not await _paint(43,r):
+			return false
+	evidence["promotion"] = workshop._owner.synchronize_population()
+	var expected_bodies: int = 4 if config.has("chip_source") else 3
+	if not evidence.promotion.get("accepted",false) or workshop._owner._material_bodies.size()!=expected_bodies:
+		evidence["bodies"] = workshop._owner._material_bodies.size()
+		return false
+	var dummy := -1
+	for body: Dictionary in workshop._owner.material_snapshot().shards:
+		if not body.get("has_body",false):
+			continue
+		if float(body.position_x) < 200.0:
+			dummy = int(body.id)
+		elif int(body.mass) == 48:
+			receiver_id = int(body.id)
+		elif config.has("chip_source") and int(body.mass) != 32:
+			chip_source_id = int(body.id)
+		else:
+			cargo_id = int(body.id)
+	target_id = cargo_id
+	if rest_paint and (not await _paint(1,_mx(Rect2i(235,170,1,54))) or not await _paint(1,floor)):
+		return false
+	var bw: int = int(config.get("brick_w",8))
+	if bw > 0 and not await _paint(43,_mx(Rect2i(int(config.get("brick_x",252)),166 if rest_paint else 165,bw,1))):
+		return false
+	# Opt-in test-only support geometry (P1 mirrored torque apparatus): extra
+	# grain cells, reflected with the rest of the stack under "mirror".
+	for eg: Array in config.get("extra_grains",[]):
+		if not await _paint(43,_mx(Rect2i(int(eg[0]),int(eg[1]),1,1))):
+			return false
+	workshop._gallery_recipe = {"key":"p1-rubble","title":"P1 rubble","hold_sources":false,
+		"domain":"Qualification-only stacked plates.","instructions":"Scripted P1 fixture; no gameplay defaults changed.",
+		"support_groups":[{"name":"floor","rectangles":[floor]}]}
+	if receiver_id < 0 or cargo_id < 0 or dummy < 0:
+		var seen: Array = []
+		for body: Dictionary in workshop._owner.material_snapshot().shards:
+			seen.append([body.get("id"),body.get("has_body"),body.get("position_x"),body.get("mass")])
+		evidence["bodies_seen"] = seen
+	if receiver_id < 0 or cargo_id < 0 or dummy < 0 or not await cut_and_release(dummy,false):
+		evidence["route_refusal"] = report.get("route_refusal",{})
+		return false
+	# Joint test: native releases are admitted before stepping only, so the
+	# chip source above the stack is released right after the dummy; its
+	# fragments fall onto the stack and settle during setup.
+	if config.has("chip_source"):
+		var o: RefCounted = workshop._owner
+		var flags: Dictionary = {}
+		for key: String in ["inertial_chips","material_grip","release_kick"]:
+			if config.has(key):
+				if not (key in o):
+					evidence["chip_flags_unavailable"] = key
+					return false
+				o.set(key,config[key])
+			if key in o:
+				flags[key] = o.get(key)
+		evidence["chip_flags"] = flags
+		evidence["census_before_release"] = _census()
+		evidence["chip_release"] = await cut_and_release(chip_source_id,false)
+		evidence["census_after_release"] = _census()
+		if not evidence.chip_release:
+			evidence["chip_route_refusal"] = report.get("route_refusal",{})
+			return false
+	return true
+
+func _bounds(id: int) -> Dictionary:
+	if not workshop._owner._material_bodies.has(id):
+		return {}
+	var rid: RID = workshop._owner._material_bodies[id].node.get_rid()
+	var t: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var lo := Vector2(INF,INF)
+	var hi := Vector2(-INF,-INF)
+	for i: int in range(PhysicsServer2D.body_get_shape_count(rid)):
+		var shape: RID = PhysicsServer2D.body_get_shape(rid,i)
+		var h: Vector2 = PhysicsServer2D.shape_get_data(shape)
+		var st: Transform2D = t * PhysicsServer2D.body_get_shape_transform(rid,i)
+		for c: Vector2 in [Vector2(-h.x,-h.y),Vector2(-h.x,h.y),Vector2(h.x,-h.y),h]:
+			var q: Vector2 = st * c
+			lo = Vector2(minf(lo.x,q.x),minf(lo.y,q.y))
+			hi = Vector2(maxf(hi.x,q.x),maxf(hi.y,q.y))
+	return {"rid":rid,"lo":lo,"hi":hi}
+
+func _observe(phase: String) -> void:
+	if not witness_on or witness.size() >= 2048:
+		return
+	var o: RefCounted = workshop._owner
+	var w: Object = workshop._world
+	var c: Dictionary = _bounds(cargo_id)
+	var r: Dictionary = _bounds(receiver_id)
+	if c.is_empty() or r.is_empty():
+		witness.append({"phase":phase,"solver":o._manual_step_count,"missing":true})
+		return
+	var row: Dictionary = {"phase":phase,"solver":o._manual_step_count,"segment":o._completed_segments,
+		"interval":o._interval_id,"tick":w.get_tick_index(),
+		"c_bottom":c.hi.y,"r_top":r.lo.y,"gap":r.lo.y - c.hi.y,"c_x":[c.lo.x,c.hi.x],"r_x":[r.lo.x,r.hi.x]}
+	var cs: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(c.rid)
+	var rs: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(r.rid)
+	row["c_v"] = [cs.linear_velocity.x,cs.linear_velocity.y,cs.angular_velocity]
+	row["r_v"] = [rs.linear_velocity.x,rs.linear_velocity.y,rs.angular_velocity]
+	# Manifold points within the prediction distance are reported even across
+	# a full rubble cell, so only a non-zero solved impulse counts as contact.
+	var direct: int = 0
+	var direct_impulse := Vector2.ZERO
+	var near: int = 0
+	var other: Array = []
+	for i: int in range(cs.get_contact_count()):
+		var hit: RID = cs.get_contact_collider(i)
+		var imp: Vector2 = cs.get_contact_impulse(i)
+		if hit == r.rid:
+			near += 1
+			if imp.length() > 1.0e-6:
+				direct += 1
+				direct_impulse += imp
+		elif other.size() < 4:
+			other.append([str(hit.get_id()),imp.x,imp.y])
+	row["direct_contacts"] = direct
+	row["direct_impulse"] = [direct_impulse.x,direct_impulse.y]
+	row["near_manifold_points"] = near
+	row["cargo_other_contacts"] = other
+	if phase == "native":
+		var x0: int = floori(maxf(c.lo.x,r.lo.x))
+		var x1: int = ceili(minf(c.hi.x,r.hi.x))
+		var y0: int = floori(c.hi.y)
+		var y1: int = ceili(r.lo.y)
+		var cells: int = 0
+		var cols: Dictionary = {}
+		for y: int in range(y0,maxi(y1,y0+1)):
+			for x: int in range(x0,x1):
+				var q: Dictionary = w.object_shard_inspect_cell(Vector2i(x,y))
+				if int(q.get("material",0)) != 0 and w.rigid_body_id_at(x,y) == 0:
+					cells += 1
+					cols[x] = true
+		row["path_rect"] = [x0,y0,x1 - x0,maxi(y1,y0+1) - y0]
+		row["rubble_cells"] = cells
+		row["rubble_columns"] = cols.size()
+		row["arrests"] = int(w.object_shard_status().get("contact_arrests_total",-1))
+		row["reactions"] = int(w.object_shard_support_reaction_status(false).get("total",0))
+		# Diagnostic (opt-in): every M5 moving rubble cell near the stack, so a
+		# cell leaving the cargo-receiver path can be followed to where it went.
+		if bool(config.get("trace_rubble",false)):
+			var rubble_near: Array = []
+			var reg: Array = config.get("trace_rubble_region",[236,150,276,172])
+			for mc: Dictionary in workshop._owner.m5_status().get("motion",[]):
+				var mp: Array = mc.position
+				if float(mp[0]) >= float(reg[0]) and float(mp[0]) < float(reg[2]) and float(mp[1]) >= float(reg[1]) and float(mp[1]) < float(reg[3]):
+					var entry: Array = [int(mp[0]),int(mp[1]),mc.get("velocity_q",[]),str(mc.get("serial",""))]
+					# Opt-in: the rigid mask id in the cell directly below the grain.
+					if config.has("trace_rubble_region"):
+						entry.append(w.rigid_body_id_at(int(mp[0]),int(mp[1])+1))
+						entry.append(mc.get("subcell_position_q",[]))
+					rubble_near.append(entry)
+			row["rubble_motion"] = rubble_near
+		# Diagnostic (opt-in): this segment's native contact law decisions as
+		# the owner received them (no decision reads them): every chain
+		# relocation (claim, from, to, signed normal, fraction, impulse) and
+		# every owner response (rewind, pose, velocities, impulses).
+		if bool(config.get("trace_relocations",false)):
+			var rec: Dictionary = o._last_native_receipt
+			var rel: Array = []
+			for m: Dictionary in rec.get("claim_relocations",[]):
+				rel.append([int(m.get("claim_serial",-1)),int(m.get("from_x",0)),int(m.get("from_y",0)),
+					int(m.get("to_x",0)),int(m.get("to_y",0)),float(m.get("normal_x",0.0)),float(m.get("normal_y",0.0)),
+					float(m.get("contact_fraction",0.0)),float(m.get("impulse_x",0.0)),float(m.get("impulse_y",0.0)),
+					str(m.get("owner_representation",""))])
+			row["relocations"] = rel
+			var resp: Array = []
+			for q: Dictionary in rec.get("contact_responses",[]):
+				resp.append({"id":int(q.get("id",-1)),"rewind":bool(q.get("pose_rewind",false)),
+					"pose":[float(q.get("x",0.0)),float(q.get("y",0.0)),float(q.get("rotation",0.0))],
+					"before":[float(q.get("before_vx",0.0)),float(q.get("before_vy",0.0)),float(q.get("before_angular_velocity",0.0))],
+					"after":[float(q.get("vx",0.0)),float(q.get("vy",0.0)),float(q.get("angular_velocity",0.0))],
+					"impulse":[float(q.get("native_impulse_x",0.0)),float(q.get("native_impulse_y",0.0)),float(q.get("native_angular_impulse",0.0))],
+					"arrest_impulse":float(q.get("arrest_impulse",0.0)),
+					"arrest_source":[int(q.get("arrest_source_x",0)),int(q.get("arrest_source_y",0))]})
+			row["responses"] = resp
+			row["receipt_reason"] = str(rec.get("reason",""))
+			var ct: Transform2D = PhysicsServer2D.body_get_state(c.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var rt: Transform2D = PhysicsServer2D.body_get_state(r.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+			row["c_pose"] = [ct.origin.x,ct.origin.y,ct.get_rotation()]
+			row["r_pose"] = [rt.origin.x,rt.origin.y,rt.get_rotation()]
+		if w.has_method("object_shard_rubble_coupling_status"):
+			var cs_status: Dictionary = w.object_shard_rubble_coupling_status(false)
+			row["pairs"] = int(cs_status.get("total",0))
+			row["pair_separating"] = int(cs_status.get("separating",0))
+			row["pair_energy_refusals"] = int(cs_status.get("energy_refusals",0))
+	witness.append(row)
+
+# Joint-test custody evidence: RedBrick cells in a fixed window, by owner, and
+# the M5 motion population (serials, chip flags).
+func _census() -> Dictionary:
+	var world_cells := 0
+	var body_cells := 0
+	for y: int in range(100,240):
+		for x: int in range(200,320):
+			var q: Dictionary = workshop._world.object_shard_inspect_cell(Vector2i(x,y))
+			if int(q.get("material",-1)) == 43:
+				if str(q.get("owner","")) == "World":
+					world_cells += 1
+				else:
+					body_cells += 1
+	var serials: Array = []
+	var chips := 0
+	var grip := 0
+	for mc: Dictionary in workshop._owner.m5_status().get("motion",[]):
+		serials.append(str(mc.get("serial","")))
+		if bool(mc.get("inertial_chip",false)):
+			chips += 1
+		if bool(mc.get("material_grip",false)):
+			grip += 1
+	serials.sort()
+	return {"world_redbrick":world_cells,"body_redbrick":body_cells,"motion":serials.size(),
+		"motion_unique":serials.size() == _unique(serials),"chips":chips,"grip":grip}
+
+func _unique(a: Array) -> int:
+	var seen: Dictionary = {}
+	for v in a:
+		seen[v] = true
+	return seen.size()
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	var raw: Variant = JSON.parse_string(args[-1]) if not args.is_empty() else null
+	if raw is Dictionary:
+		config = raw
+	evidence = {"schema":"cybersand.p1-rubble-coupling.v1","config":config,
+		"engine":Engine.get_version_info(),"source":OS.get_environment("CYBERSAND_SOURCE"),
+		"native_sha":FileAccess.get_sha256("res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"),
+		"rapier_sha":FileAccess.get_sha256("res://addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"),
+		"probe_sha":FileAccess.get_sha256("res://tests/probe_object_shard_p1_rubble.gd"),
+		"base_probe_sha":FileAccess.get_sha256("res://tests/probe_object_shard_p1_receiver.gd")}
+	workshop = Workshop.instantiate()
+	root.add_child(workshop)
+	workshop.set_process(false)
+	workshop._scenario = 3
+	workshop._workers = int(config.get("workers",1))
+	workshop._jam_mode = int(config.get("jam",1))
+	workshop._debris_sleep = false
+	workshop._shared_acceleration_scene = bool(config.get("shared60",false))
+	workshop._replace_world()
+	workshop._segments = int(config.get("segments",8))
+	await process_frame
+	await process_frame
+	var w: Object = workshop._world
+	if workshop._stopped or not workshop._owner.has_method("set_supported_rest") \
+			or not w.has_method("object_shard_set_support_reaction") or not ("diagnostic_step_observer" in workshop._owner):
+		_finish("RUNTIME_OR_SCENE_REFUSED")
+		return
+	evidence["set_rest"] = workshop._owner.set_supported_rest(int(config.get("rest",0)))
+	evidence["set_mode_initial"] = w.object_shard_set_support_reaction(int(config.get("mode_initial",0)))
+	if config.has("pair"):
+		evidence["set_pair"] = w.object_shard_set_shared_wedge(int(config.pair))
+	if config.has("coupling") and w.has_method("object_shard_set_rubble_coupling"):
+		evidence["set_coupling"] = w.object_shard_set_rubble_coupling(int(config.coupling))
+	elif config.has("coupling"):
+		_finish("COUPLING_UNAVAILABLE")
+		return
+	if bool(config.get("rotation_slide",false)):
+		if not w.has_method("object_shard_set_rubble_rotation_slide"):
+			_finish("ROTATION_SLIDE_UNAVAILABLE")
+			return
+		evidence["set_rotation_slide"] = w.object_shard_set_rubble_rotation_slide(true)
+	if bool(config.get("subcell",false)):
+		if not w.has_method("object_shard_set_rubble_subcell"):
+			_finish("SUBCELL_UNAVAILABLE")
+			return
+		evidence["set_subcell"] = w.object_shard_set_rubble_subcell(true)
+	if not await _prepare_stack():
+		_finish("STACK_AUTHORING_REFUSED")
+		return
+	evidence["ids"] = {"receiver":receiver_id,"cargo":cargo_id}
+	var trace: Array[int] = [receiver_id,cargo_id]
+	workshop._owner.set_motion_trace(trace)
+	workshop._owner.diagnostic_step_observer = _observe
+	var rows: Array = []
+	evidence["rows"] = rows
+	var prewake := int(config.get("prewake",0))
+	var fork_index: int = int(config.get("fork_index",18))
+	for i: int in range(fork_index + 1):
+		if i == prewake:
+			evidence["prewake"] = workshop._wake_brick_region(Vector2i(248,160),Vector2i(263,166))
+		if not workshop._step(_none()):
+			rows.append(_row(0))
+			_finish("SETUP_HELD")
+			return
+		rows.append(_row(0))
+	evidence["fork"] = rows[-1].duplicate(true)
+	if config.has("chip_source"):
+		evidence["census_fork"] = _census()
+	var mode: int = int(config.get("mode",0))
+	evidence["mode_set"] = w.object_shard_set_support_reaction(mode)
+	evidence["mode_readback"] = int(w.object_shard_support_reaction_status(false).get("mode",-1))
+	if bool(config.get("drain",false)) and not evidence.mode_set.get("accepted",false):
+		evidence["drain_rest_off"] = workshop._owner.set_supported_rest(0)
+		evidence["drain_step"] = workshop._step(_none())
+		rows.append(_row(0))
+		evidence["mode_retry"] = w.object_shard_set_support_reaction(mode)
+		evidence["mode_readback"] = int(w.object_shard_support_reaction_status(false).get("mode",-1))
+	# Coupling switched on at the fork: refusal while a movable seal is live is
+	# evidence; with "drain", Rest off for one old-mode interval, then retry.
+	if config.has("coupling_at_fork"):
+		evidence["coupling_set"] = w.object_shard_set_rubble_coupling(int(config.coupling_at_fork))
+		evidence["coupling_readback"] = int(w.object_shard_rubble_coupling_status(false).get("mode",-1))
+		if bool(config.get("coupling_drain",false)) and not evidence.coupling_set.get("accepted",false):
+			evidence["coupling_drain_rest_off"] = workshop._owner.set_supported_rest(0)
+			evidence["coupling_drain_step"] = workshop._step(_none())
+			rows.append(_row(0))
+			evidence["coupling_retry"] = w.object_shard_set_rubble_coupling(int(config.coupling_at_fork))
+			evidence["coupling_readback"] = int(w.object_shard_rubble_coupling_status(false).get("mode",-1))
+	if config.has("post_segments"):
+		workshop._segments = int(config.post_segments)
+	evidence["post_segments"] = workshop._segments
+	evidence["fork_post_switch"] = _row(0)
+	var gnode: RigidBody2D = workshop._owner._material_bodies[receiver_id].node
+	var gdirect: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(gnode.get_rid())
+	evidence["gravity"] = [gdirect.total_gravity.x,gdirect.total_gravity.y]
+	var drive := Vector2(float(config.get("drive",[0.0,0.0])[0]),float(config.get("drive",[0.0,0.0])[1]))
+	var offset := Vector2(float(config.get("drive_offset",[0.0,0.0])[0]),float(config.get("drive_offset",[0.0,0.0])[1]))
+	var com_local: Vector2 = PhysicsServer2D.body_get_param(gnode.get_rid(),PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
+	var basis: Transform2D = PhysicsServer2D.body_get_state(gnode.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	evidence["receiver_com_offset"] = [basis.basis_xform(com_local).x,basis.basis_xform(com_local).y]
+	if offset != Vector2.ZERO:
+		offset += basis.basis_xform(com_local)
+	evidence["applied_offset"] = [offset.x,offset.y]
+	# Diagnostic interventions (opt-in, P1 relocation trace). A pose set here
+	# bypasses native custody: native still holds the previous accepted pose,
+	# so the next segment sees it as motion and may arrest/rewind it. The
+	# readback below and the first native row show whether it held.
+	var crid: RID = workshop._owner._material_bodies[cargo_id].node.get_rid()
+	if config.has("fork_cargo_pose"):
+		var fp: Array = config.fork_cargo_pose
+		PhysicsServer2D.body_set_state(crid,PhysicsServer2D.BODY_STATE_TRANSFORM,
+			Transform2D(float(fp[2]),Vector2(float(fp[0]),float(fp[1]))))
+		var got: Transform2D = PhysicsServer2D.body_get_state(crid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		evidence["fork_pose_set"] = [got.origin.x,got.origin.y,got.get_rotation()]
+	# Spin set through the session's own velocity command at the first
+	# post step; the cargo keeps its actual linear velocity.
+	var spin_command: Array[Dictionary] = []
+	if config.has("fork_cargo_angular"):
+		var lin: Vector2 = PhysicsServer2D.body_get_state(crid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		spin_command = [{"kind":"velocity","body_id":cargo_id,"linear":lin,"angular":float(config.fork_cargo_angular)}]
+		evidence["fork_spin_command"] = {"linear":[lin.x,lin.y],"angular":float(config.fork_cargo_angular),
+			"angular_before":float(PhysicsServer2D.body_get_state(crid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))}
+	witness_on = true
+	_observe("fork")
+	evidence["witness"] = witness
+	var post: Array = []
+	evidence["post"] = post
+	for i: int in range(int(config.get("post_intervals",12))):
+		# P1 support withdrawal (opt-in): at post interval withdraw_at, before
+		# stepping, remove the floor support group (0) or, for the sham, an
+		# equally sized remote ambient Wall strip, and scan the cells under the
+		# receiver. Both use the same owner-visible gallery removal command.
+		if config.has("withdraw_at") and i == int(config.withdraw_at):
+			var group: int = 0
+			if bool(config.get("withdraw_sham",false)):
+				workshop._gallery_recipe.support_groups.append({"name":"remote sham Wall","rectangles":[Rect2i(32,224,40,2)]})
+				group = workshop._gallery_recipe.support_groups.size() - 1
+			evidence["withdraw_solver"] = workshop._owner._manual_step_count
+			evidence["withdraw_ledger_total"] = int(w.object_shard_rubble_coupling_status(false).get("total",-1)) if w.has_method("object_shard_rubble_coupling_status") else -1
+			evidence["withdraw"] = await _withdraw(group)
+			evidence["withdraw_gap"] = _gap(Rect2i(248,170,16,2))
+			if not evidence.withdraw.get("committed",false):
+				_finish("WITHDRAWAL_REFUSED")
+				return
+		var commands: Array[Dictionary] = []
+		if drive != Vector2.ZERO and i >= int(config.get("drive_from",0)):
+			if offset == Vector2.ZERO:
+				commands = [{"kind":"force","body_id":receiver_id,"force":drive,"torque":0.0}]
+			else:
+				commands = [{"kind":"force_at","body_id":receiver_id,"force":drive,"offset":offset}]
+		if i >= int(config.get("drive_until",1000000)):
+			commands = []
+		if i == 0 and not spin_command.is_empty():
+			var merged: Array[Dictionary] = spin_command.duplicate()
+			merged.append_array(commands)
+			commands = merged
+		var ok: bool = workshop._step(commands)
+		post.append(_row(0))
+		post[-1]["commands"] = commands.duplicate(true)
+		if w.has_method("object_shard_rubble_coupling_status"):
+			post[-1]["coupling"] = w.object_shard_rubble_coupling_status(true)
+		if not ok:
+			_finish("POST_HELD")
+			return
+	# Remobilisation: after the drive stops and the stack settles, a gameplay
+	# impulse on the cargo must still move it (not stuck or sealed).
+	if config.has("kick_cargo"):
+		var mass_c: float = float(PhysicsServer2D.body_get_param(workshop._owner._material_bodies[cargo_id].node.get_rid(),PhysicsServer2D.BODY_PARAM_MASS))
+		var kick: Array[Dictionary] = [{"kind":"impulse","body_id":cargo_id,"impulse":Vector2(float(config.kick_cargo)*mass_c,0.0),"torque":0.0}]
+		evidence["kick_before"] = _row(0)
+		evidence["kick_accepted"] = workshop._step(kick)
+		var after: Array = []
+		evidence["kick_after"] = after
+		for i: int in range(4):
+			after.append(_row(0))
+			if i < 3 and not workshop._step(_none()):
+				break
+	witness_on = false
+	if config.has("chip_source"):
+		evidence["census_end"] = _census()
+	if w.has_method("object_shard_rubble_coupling_status"):
+		evidence["coupling_final"] = w.object_shard_rubble_coupling_status(true)
+	_finish("RECORDED_NOT_ADJUDICATED")

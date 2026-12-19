@@ -113,8 +113,69 @@ struct ProtectedMotionResponse {
     MicrofragmentObservation compact_submitted{}, compact_origin{};
     double arrest_impulse{}, arrest_energy_before{}, arrest_energy_after{};
     std::int64_t arrest_source_x{}, arrest_source_y{};
+    // OBJECTSHARD-SUPPORTED-REST-001 (opt-in). The selected backend wakes a
+    // body whose transform changed since its last step, so rest is two-phase:
+    // Arm = this zero-velocity arrest rewind also holds gravity for one step
+    // (the proven support carries it); Seal = velocity-only, restore gravity
+    // and sleep; Release = restore gravity, stay awake; Wake = clear sleeping.
+    enum class Rest : std::uint8_t { None, Arm, Seal, Release, Wake };
+    Rest rest{Rest::None};
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001 slide arrest (coupling only, full
+    // bodies): the accepted pose keeps the submitted translation along the
+    // proven support at the previous rotation instead of the previous pose.
+    bool slide{};
+};
+// OBJECTSHARD-RECIPROCAL-SUPPORT-001: what ended a proven chain direction and,
+// for each arrest, the reaction a movable support would receive through the
+// jammed rubble (treated as a rigid spacer along the contact normal).
+enum class SupportKind : std::uint8_t { None, Edge, Solid, FullBody, Compact, Shape, Destination };
+struct SupportProof {
+    SupportKind kind{SupportKind::None};
+    Handle shard{};
+    std::uint32_t compact_slot{UINT32_MAX};
+    std::int64_t x{},y{};
+    double alignment{};
+    // Evidence: the chain that proved it (first carrier, step, carriers).
+    std::int64_t origin_x{},origin_y{};std::int8_t dx{},dy{};std::uint8_t members{};
+};
+enum class SupportReactionOutcome : std::uint8_t {
+    Delivered, Shadow, Immovable, Ambiguous, Stale, Separating, SupportArrested, Energy, Capacity, NoSupport };
+struct SupportReaction {
+    std::uint64_t tick{};
+    std::uint32_t owner_compact_slot{UINT32_MAX};
+    std::uint64_t owner_id{};
+    SupportReactionOutcome outcome{SupportReactionOutcome::NoSupport};
+    SupportKind kind{SupportKind::None};
+    std::uint32_t support_compact_slot{UINT32_MAX};
+    std::uint64_t support_id{};
+    Handle support_shard{};
+    bool persistent{};
+    double normal_x{},normal_y{},alignment{},support_x{},support_y{};
+    double owner_approach{},support_approach{},owner_inverse_mass{},support_inverse_mass{};
+    double arrest_impulse{},impulse{},support_dvx{},support_dvy{},support_dw{},support_angular_impulse{};
+    // Evidence only (OBJECTSHARD-SHARED-WEDGE-001): poses and velocities at
+    // the proposal, the proving chain and the cohort's final disposition.
+    double owner_x{},owner_y{},owner_rotation{},owner_vx{},owner_vy{},owner_w{};
+    double support_pose_x{},support_pose_y{},support_rotation{},support_vx{},support_vy{},support_w{};
+    double contact_x{},contact_y{};
+    std::int64_t chain_x{},chain_y{};std::int8_t chain_dx{},chain_dy{};std::uint8_t chain_members{};
+    bool published{},reverted{};
+    double energy_before{},energy_after{},arrest_energy_after{};
 };
 // One bounded contact arrest of the last accepted motion segment.
+// OBJECTSHARD-P1-RUBBLE-COUPLING-001: one perfectly inelastic exchange between
+// two full-body owners that are arrested against each other through the same
+// rubble in one accepted cohort (evidence ledger; published with the cohort).
+struct RubblePairRecord {
+    std::uint64_t serial{}, tick{};
+    Handle a{}, b{};
+    std::uint64_t a_body_generation{}, b_body_generation{}, a_geometry_revision{}, b_geometry_revision{};
+    double normal_x{}, normal_y{}, approach{}, impulse{}, energy_before{}, energy_after{};
+    double a_dvx{}, a_dvy{}, a_dw{}, b_dvx{}, b_dvy{}, b_dw{};
+    std::int64_t chain_x{}, chain_y{};
+    std::uint8_t kind{}; // 1 one-sided against a moving support, 2 mutual pair
+    std::uint64_t call{}; // accepted motion-call serial (one solver substep)
+};
 struct ContactArrest {
     std::uint32_t compact_slot{UINT32_MAX};
     Handle shard{};
@@ -124,6 +185,48 @@ struct ContactArrest {
     double impulse{}, energy_before{}, energy_after{};
     std::int64_t source_x{}, source_y{};
     bool persistent{};
+    SupportProof support{}; // best-aligned proven support (evidence and rest)
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001: a two-body exchange with a full-body
+    // support replaced the one-sided stop (velocity of the support it saw).
+    bool coupled{};
+    double coupled_support_vx{}, coupled_support_vy{};
+    // Slide arrest: `arrested` holds the revalidated slide pose, not the
+    // previous pose; cleared when it falls back to the exact previous pose.
+    bool slid{};
+};
+// OBJECTSHARD-SUPPORTED-REST-001: a validated rest certificate. While it is
+// active its owner sleeps in the backend; it is checked at every motion call
+// against the owner's readback, the occupied material around its pose and its
+// supporting owner, and the owner is woken (or the certificate dropped) on any
+// change.
+struct RestCertificate {
+    bool active{};
+    bool sealed{};
+    std::uint64_t key{};
+    std::uint32_t compact_slot{UINT32_MAX};
+    Handle shard{};
+    double x{},y{},rotation{};
+    SupportProof support{};
+    double support_x{},support_y{},support_rotation{};
+    double normal_x{},normal_y{},contact_x{},contact_y{};
+    // Owner identity at certification (full: body generation, geometry
+    // revision; compact: resource id, transaction, reservation generation).
+    std::uint64_t identity_a{},identity_b{},identity_c{};
+    std::uint64_t digest{};
+    std::uint32_t cells{};
+    std::uint64_t since{};
+    // Deliver mode only: the reaction this owner gave its support per call
+    // while it was being certified (impulse units), held while it sleeps.
+    double load_x{},load_y{},load_angular{};std::uint32_t load_calls{};
+};
+struct RestStatus {
+    std::uint64_t issued{}, sealed{}, released{}, backend_wakes{}, chatter{}, native_wakes{}, wake_band{}, wake_support{}, wake_mode{},
+        dropped_identity{}, dropped_moved{}, refused_band{}, refused_support{}, held_owner_calls{}, validations{},
+        absorbed_contacts{}, absorb_refused{}, absorbed_zero{}, refused_load{};
+    double absorbed_impulse{};
+    std::array<double,7> last_refused{}; // dvx, dvy, dw, normal x, normal y, support kind, reason
+
+    std::uint32_t active{}, max_backoff{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
@@ -321,7 +424,10 @@ struct Metrics {
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
-        contact_cascade_arrests{}, chain_split_roundings{};
+        contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{},
+        shared_wedge_excitations{}, shared_wedge_retained{}, shared_wedge_compositions{}, shared_wedge_energy_refusals{},
+        rubble_pair_resolutions{}, rubble_pair_separating{}, rubble_pair_energy_refusals{},
+        coupled_slide_arrests{}, coupled_slide_fallbacks{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
@@ -455,6 +561,62 @@ public:
     [[nodiscard]] std::uint16_t body_occupancy_id(Handle handle) const noexcept;
     [[nodiscard]] std::span<const ProtectedMotionRelocation> protected_motion_relocations() const noexcept {
         return protected_motion_relocations_;
+    }
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow (record only), 2 deliver.
+    // A mode change must happen before a solver segment. Deliver cannot
+    // inherit movable Rest certificates or unacknowledged boundary actions.
+    bool set_support_reaction_mode(std::uint8_t mode) noexcept;
+    // OBJECTSHARD-SHARED-WEDGE-001 (research, default 0 off). 1: a persistent
+    // (resting) arrest keeps a genuine excitation, a velocity jump beyond
+    // kWedgeExcitation since the velocity it was last given, as an inelastic
+    // normal stop with bounded friction, under a budget that decays by
+    // kWedgeDecay per consecutive arrest (gravity alone never re-arms it); and,
+    // with support reaction delivery, a reaction to a support that is itself
+    // at persistent rest in the same cohort is composed into that support's
+    // arrest instead of being reverted, under a whole-cohort energy check.
+    static constexpr double kWedgeExcitation=2.0, kWedgeRest=0.5, kWedgeDecay=0.8;
+    void set_shared_wedge_mode(std::uint8_t mode) noexcept {shared_wedge_mode_=mode<=1?mode:0;}
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001 (research, default 0 off; needs contact
+    // arrest). 1: two full-body owners arrested against each other through the
+    // same rubble chain in one cohort share one inelastic normal impulse
+    // instead of two one-sided stops. Poses stay rewound; velocity only.
+    // Enabling refuses (false) while a movable-support rest action or seal is
+    // live, exactly like Deliver: a sleeping owner would withhold its load.
+    bool set_rubble_coupling_mode(std::uint8_t mode) noexcept;
+    // Owner normal speed above which a full-body support counts as receding.
+    static constexpr double kCouplingRecede=0.05;
+    // With coupling on, a contact chain moves only along the lattice
+    // components of the octant nearest its contact normal: a cardinal
+    // direction is admissible when its alignment with the normal exceeds
+    // sin(pi/8). Off, the incumbent rule (any positive alignment) is unchanged.
+    static constexpr double kCouplingChainAlignment=0.38268343236508984;
+    [[nodiscard]] std::uint8_t rubble_coupling_mode() const noexcept {return rubble_coupling_mode_;}
+    [[nodiscard]] std::uint64_t rubble_pair_total() const noexcept {return rubble_pair_total_;}
+    [[nodiscard]] std::span<const RubblePairRecord> rubble_pair_records() const noexcept {
+        return {rubble_pairs_.data(),static_cast<std::size_t>(std::min<std::uint64_t>(rubble_pair_total_,rubble_pairs_.size()))};
+    }
+    // OBJECTSHARD-SUPPORTED-REST-001 (research, default 0 off; needs contact
+    // arrest). After kRestCalls consecutive persistent arrests at one exact
+    // pose with zero arrested velocity, a gravity-scale submission and a
+    // grounded or static support, the arrest response also asks the backend
+    // to sleep the owner. Re-certification after a backend wake within
+    // kRestChatterCalls doubles the requirement (bounded backoff).
+    static constexpr std::uint32_t kRestCalls=6, kRestChatterCalls=24, kRestBandCells=1024, kRestMaxBackoff=4;
+    static constexpr double kRestSubmission=2.0, kRestPoseTolerance=1e-4, kRestSupportDrift=1e-2, kRestSupportStill=2e-3;
+    // A sealed owner on immovable matter absorbs a native debris contact that
+    // only presses it into that support (inside the friction cone, little
+    // turning): the support carries it and the owner stays asleep. Returns
+    // false (wake as usual) otherwise.
+    [[nodiscard]] bool absorb_rest_contact(std::uint32_t compact_slot,const Handle& shard,double dvx,double dvy,double dw) noexcept;
+    void set_supported_rest_mode(std::uint8_t mode) noexcept {supported_rest_mode_=mode<=1?mode:0;}
+    [[nodiscard]] std::uint8_t supported_rest_mode() const noexcept {return supported_rest_mode_;}
+    [[nodiscard]] const RestStatus& supported_rest_status() const noexcept {return rest_status_;}
+    [[nodiscard]] std::span<const RestCertificate> rest_certificates() const noexcept {return rest_certificates_;}
+    [[nodiscard]] std::uint8_t shared_wedge_mode() const noexcept {return shared_wedge_mode_;}
+    [[nodiscard]] std::uint8_t support_reaction_mode() const noexcept {return support_reaction_mode_;}
+    [[nodiscard]] std::uint64_t support_reaction_total() const noexcept {return support_reaction_total_;}
+    [[nodiscard]] std::span<const SupportReaction> support_reactions() const noexcept {
+        return {support_reactions_.data(),static_cast<std::size_t>(std::min<std::uint64_t>(support_reaction_total_,support_reactions_.size()))};
     }
     [[nodiscard]] std::span<const ProtectedMotionResponse> protected_motion_responses() const noexcept {
         return {protected_motion_responses_.data(),protected_motion_response_count_};
@@ -931,7 +1093,68 @@ private:
         Handle shard{};
         double normal_x{},normal_y{},contact_x{},contact_y{};
         std::int64_t source_x{},source_y{};
+        std::array<SupportProof,4> supports{};
     };
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001 sidecar (default off).
+    std::uint8_t support_reaction_mode_{0};
+    std::uint8_t shared_wedge_mode_{0};
+    std::uint8_t rubble_coupling_mode_{0};
+    std::array<RubblePairRecord,64> rubble_pairs_{};
+    struct PendingCoupling {
+        Handle owner{}, support{};double dvx{},dvy{},jx{},jy{},j{},energy_before{},energy_after{};
+        std::uint64_t owner_body_generation{},support_body_generation{},owner_geometry_revision{},support_geometry_revision{};
+        bool resolved{};
+    };
+    std::array<PendingCoupling,OwnerReadback::kBodySlots+kMicrofragmentSlots> pending_couplings_{};
+    std::uint32_t pending_coupling_count_{};
+    std::uint64_t rubble_pair_total_{};
+    void resolve_rubble_pairs() noexcept;
+    std::uint8_t supported_rest_mode_{0};
+    std::array<RestCertificate,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_certificates_{};
+    struct RestMemory {double x{},y{},rotation{};std::uint32_t count{};};
+    std::array<RestMemory,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_rest_{},arrest_current_rest_{};
+    struct RestBackoff {std::uint64_t key{};std::uint32_t level{};std::uint64_t since{};};
+    std::array<RestBackoff,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_backoff_{};
+    struct RestWake {std::uint32_t compact_slot{UINT32_MAX};Handle shard{};ProtectedMotionResponse::Rest action{};};
+    std::array<RestWake,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_wakes_{};
+    std::uint32_t rest_wake_count_{};
+    RestStatus rest_status_{};
+    std::uint64_t rest_call_{};
+    enum class RestDropReason : std::uint8_t { Identity, BackendWake, Moved };
+    struct RestDrop { RestCertificate* certificate; RestDropReason reason; };
+    void validate_rest_certificates(std::span<RestDrop> drops,std::size_t& drop_count) noexcept;
+    void accept_rest_drops(std::span<const RestDrop> drops) noexcept;
+    void certify_rest_and_publish_wakes() noexcept;
+    [[nodiscard]] bool rest_band_digest(std::uint32_t compact_slot,const Handle& shard,const PoseSample& pose,
+        std::uint64_t& digest,std::uint32_t& cells) const noexcept;
+    [[nodiscard]] RestBackoff& rest_backoff(std::uint64_t key) noexcept;
+    struct WedgeMemory {double vx{},vy{},w{},budget{};};
+    std::array<WedgeMemory,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_memory_{},arrest_current_memory_{};
+    void remember_arrest_velocity(std::uint64_t key,double vx,double vy,double w,double budget) noexcept;
+    std::array<SupportReaction,64> support_reactions_{};
+    std::uint64_t support_reaction_total_{};
+    struct PendingSupportReaction {
+        SupportKind kind{};Handle shard{};std::uint32_t compact_slot{UINT32_MAX};
+        double dvx{},dvy{},dw{},impulse_x{},impulse_y{},angular_impulse{};
+        // The owner's incumbent one-sided arrest, restored exactly when the
+        // support is itself arrested in the same cohort (no half exchange).
+        std::uint32_t owner_compact_slot{UINT32_MAX};Handle owner{};std::uint64_t reaction_index{};
+        float fallback_vx{},fallback_vy{},fallback_w{};double fallback_impulse{},fallback_energy{};
+        float delivered_vx{},delivered_vy{},delivered_w{};
+        bool composed{};
+    };
+    std::array<PendingSupportReaction,OwnerReadback::kBodySlots+kMicrofragmentSlots> pending_support_reactions_{};
+    std::uint32_t pending_support_reaction_count_{};
+    void record_support_reaction(const SupportReaction& reaction) noexcept;
+    [[nodiscard]] SupportReaction propose_support_reaction(const ArrestCandidate& candidate,const PoseSample& owner_now,
+        const PoseSample& owner_origin,const MassProperties& owner_mass,double arrest_impulse,bool persistent) noexcept;
+    void deliver_support_reactions() noexcept;
+    [[nodiscard]] bool support_arrested(SupportKind kind,const Handle& shard,std::uint32_t compact_slot) const noexcept;
+    void revert_unpaired_support_reactions() noexcept;
+    // Sets an arrested owner's velocity everywhere it is held: the arrest, the
+    // live pose or compact observation and, by the same delta, its published
+    // response (which may already carry a replanned chain response).
+    void apply_arrest_velocity(ContactArrest& arrest,double vx,double vy,double w) noexcept;
     ArrestCandidate arrest_candidate_{};
     std::array<ContactArrest,kContactArrestLimit> contact_arrests_{};
     std::uint32_t contact_arrest_count_{};
@@ -950,6 +1173,8 @@ private:
     [[nodiscard]] Outcome arrest_jammed_owner() noexcept;
     [[nodiscard]] Outcome arrest_owner(const ArrestCandidate& candidate) noexcept;
     [[nodiscard]] Outcome close_arrest_overlaps() noexcept;
+    void revert_slide(ContactArrest& arrest) noexcept;
+    [[nodiscard]] bool revert_slides() noexcept;
     void publish_contact_arrests() noexcept;
     void restore_contact_arrests() noexcept;
     void automatic_ingress(bool transfer = true);

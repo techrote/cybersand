@@ -393,6 +393,21 @@ bool CyberNativeCellWorld::object_shard_m5_apply_native_contacts() {
     std::array<os::PoseSample,os::OwnerReadback::kBodySlots> before{},after{};
     std::array<os::MicrofragmentObservation,os::kMicrofragmentSlots> micro_before{},micro_after{};
     std::size_t full_count=0,micro_count=0;
+    // OBJECTSHARD-SUPPORTED-REST-001 (opt-in): a sealed owner on immovable
+    // matter absorbs a contact that only presses it into that support; it
+    // stays asleep and the support carries the reaction. Debris custody is
+    // unchanged; the receipt keeps its decided velocity as evidence.
+    if(shard_lab_->coordinator_->supported_rest_mode()) {
+        for(std::size_t i=0;i<boundary.owner_count;++i) {
+            auto& owner=boundary.owners[i];if(!owner.changed)continue;
+            const double bx=owner.compact_slot==UINT32_MAX?owner.full_before.vx:owner.compact_before.vx;
+            const double by=owner.compact_slot==UINT32_MAX?owner.full_before.vy:owner.compact_before.vy;
+            const double bw=owner.compact_slot==UINT32_MAX?owner.full_before.angular_velocity:owner.compact_before.angular_velocity;
+            const bool asleep=owner.compact_slot==UINT32_MAX?owner.full_before.sleeping:owner.compact_before.sleeping;
+            if(asleep && shard_lab_->coordinator_->absorb_rest_contact(owner.compact_slot,owner.full_before.shard,
+                owner.velocity.x-bx,owner.velocity.y-by,owner.velocity.angular-bw)) owner.changed=false;
+        }
+    }
     // Validate the whole response cohort before its first velocity mutation.
     for(std::size_t i=0;i<boundary.owner_count;++i) {
         auto& owner=boundary.owners[i];if(!owner.changed)continue;
@@ -539,5 +554,80 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
         }
         result["receipts"]=rows;
     }
+    return result;
+}
+// Opt-in diagnostic proof only: bound, full-body pair at one prepared segment.
+// No load, contact response, seal, counter, or other native state is changed.
+Dictionary CyberNativeCellWorld::object_shard_sealed_weight_shadow_pair(
+        const Dictionary& identity,std::int64_t cargo_id,std::int64_t receiver_id) const {
+    using namespace m5_bridge;
+    namespace os=cybersand::object_shard;
+    const auto refuse=[](const char* reason) {
+        Dictionary d;d["accepted"]=false;d["reason"]=reason;return d;
+    };
+    if (!shard_owner() || !mechanical_owner() || mechanical_.phase!=MechanicalPhase::Prepared ||
+        !mechanical_world_matches() || !mechanical_interval_detail::same_dictionary(identity,mechanical_identity(true)))
+        return refuse("stale_prepared_segment");
+    if (cargo_id<=0 || receiver_id<=0 || cargo_id==receiver_id)
+        return refuse("invalid_distinct_pair");
+    const auto& coordinator=*shard_lab_->coordinator_;
+    if (coordinator.support_reaction_mode()!=1)
+        return refuse("shadow_mode_required");
+    if (!object_shard_m5_) return refuse("unbound_native_pair");
+    const auto& boundary=object_shard_m5_->native_boundary;
+    const auto proof=coordinator.m4_owner_readback();
+    if (!boundary.bound || boundary.held || !boundary.space.is_valid() || !proof.world_available ||
+        proof.paused || proof.quarantined || proof.truncated || proof.promotion_pending ||
+        boundary.bound_tick!=proof.tick || proof.tick!=mechanical_.native_tick ||
+        boundary.generation!=mechanical_.generation || boundary.native_generation!=mechanical_.native_generation ||
+        boundary.world_incarnation!=proof.world_incarnation || proof.session!=mechanical_.shard_session)
+        return refuse("unbound_native_pair");
+    const os::RestCertificate* cert=nullptr;
+    for (const auto& existing:coordinator.rest_certificates()) {
+        if (!existing.active || !existing.sealed || existing.compact_slot!=UINT32_MAX ||
+            existing.shard.id!=static_cast<std::uint64_t>(cargo_id)) continue;
+        if (cert) return refuse("ambiguous_seal");
+        cert=&existing;
+    }
+    if (!cert || cert->support.kind!=os::SupportKind::FullBody)
+        return refuse("full_body_seal_required");
+    if (cert->support.shard.id!=static_cast<std::uint64_t>(receiver_id))
+        return refuse("support_identity");
+    const auto witness=[&](const os::Handle& handle,bool cargo) -> Dictionary {
+        for (std::size_t i=0;i<proof.copied_count;++i) {
+            const auto& current=proof.bodies[i];
+            if (!current.has_body || current.geometry_pending || current.shard!=handle) continue;
+            if (cargo && (!current.pose.sleeping || cert->identity_a!=current.body_generation ||
+                cert->identity_b!=current.pose.geometry_revision || cert->x!=current.pose.x ||
+                cert->y!=current.pose.y || cert->rotation!=current.pose.rotation ||
+                current.pose.vx!=0 || current.pose.vy!=0 || current.pose.angular_velocity!=0)) return {};
+            const auto* shard=coordinator.registry().find(current.shard);
+            if (!shard) return {};
+            for (std::size_t j=0;j<boundary.binding_count;++j) {
+                const auto& bind=boundary.bindings[j];
+                if (bind.shard!=handle || bind.body_generation!=current.body_generation) continue;
+                auto* node=Object::cast_to<RigidBody2D>(ObjectDB::get_instance(bind.object));
+                if (!node || node->get_rid()!=bind.resource ||
+                    !bool(body(node,*shard,current.pose,false,boundary.space).get("verified",false))) return {};
+                Dictionary row;row["id"]=number(handle.id);row["session"]=number(handle.session);
+                row["generation"]=number(handle.generation);row["body_generation"]=number(current.body_generation);
+                row["geometry_revision"]=number(current.pose.geometry_revision);row["pose_serial"]=number(current.pose.pose_serial);
+                row["object"]=number(bind.object);row["rid"]=number(bind.resource.get_id());
+                row["space"]=number(boundary.space.get_id());row["mask"]=int(coordinator.body_occupancy_id(handle));
+                row["mass"]=shard->geometry().mass.mass;row["sleeping"]=current.pose.sleeping;
+                return row;
+            }
+        }
+        return {};
+    };
+    const Dictionary cargo=witness(cert->shard,true),receiver=witness(cert->support.shard,false);
+    if (cargo.is_empty() || receiver.is_empty() || cargo["rid"]==receiver["rid"] ||
+        static_cast<int>(cargo["mask"])==0 || static_cast<int>(receiver["mask"])==0 ||
+        cargo["mask"]==receiver["mask"])
+        return refuse("full_body_binding_unverified");
+    Dictionary result;result["accepted"]=true;result["diagnostic_only"]=true;
+    result["identity"]=identity.duplicate();result["tick"]=number(proof.tick);
+    result["seal_since"]=number(cert->since);result["cargo"]=cargo;result["receiver"]=receiver;
+    result["contact"]=values({cert->contact_x,cert->contact_y,cert->normal_x,cert->normal_y});
     return result;
 }
