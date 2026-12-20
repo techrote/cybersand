@@ -10,6 +10,9 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+[Workbench interoperability](architecture/workbench-interoperability.md) covers the permanent shared-world requirement and current feature gaps.
+
+
 
 ## PixelFlyers post-976 recovery — Draft/HOLD
 

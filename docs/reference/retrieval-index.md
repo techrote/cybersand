@@ -10,6 +10,11 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Can PixelBoats, PixelTanks, PixelFlyers and ObjectShard share one editable World?
+
+Use [Workbench interoperability](../architecture/workbench-interoperability.md) for the approved requirement, current limits and how to verify a mixed session.
+
+
 
 ## PixelFlyers post-976 atmospheric recovery
 
