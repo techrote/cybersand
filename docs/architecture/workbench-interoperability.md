@@ -41,17 +41,17 @@ under `godot/scripts/`. A launcher tile alone says nothing about compatibility.
 
 ## 3. Shared lifetime and step ownership
 
-**Planned.** Preserve the Workbench prepared transaction for placement. Bound
+**Approved.** Preserve the Workbench prepared transaction for placement. Bound
 the number of bodies, parts, projections and edits before replacing a session.
 An accepted retained edit may deliberately rebuild actor membership while
 keeping cells. Normal pilot handoff, camera, tools and HUD must leave the active
 World and physical session intact. Release input at handoff. Keep one advancing
 owner, one presentation clock and the existing pause, failure and teardown fences.
 
-For Structures start with a passive actor and a coherent body. The native
+The first Structures gate starts with a passive actor and a coherent body. The native
 `godot/native_extension/mechanical_native_interval.inc` segment commit accepts
-coherent poses and a Workbench sample. `object_shard_owned_session.gd` currently
-sends an empty sample and reconciles material members. Extend registration and
+coherent poses and a Workbench sample. `object_shard_owned_session.gd` originally
+sent an empty sample while reconciling material members. Extend registration and
 observation together. Prove disjoint IDs, contact, force response, material
 custody, pause and teardown before replacing the exclusive lease. Resolve the
 M5 and Structures gravity assumptions explicitly. Never delete a refusal to
@@ -444,3 +444,49 @@ worker ticks before requesting either window. It retains the full
 19,008-cell check and does not retry a rejected capture. Two headless
 runs with that test change passed all 68 checks each. Both returned
 0 then 1,284 Sand cells. The production readback guard is unchanged.
+
+## Shared Structures — Windows, 20 December 2026
+
+**Current experimental desktop path.** In Workbench open Structures → Transfer
+Quay · vehicles → Load, then Share actor space → Enable while paused. Play or
+Step. Use Actors to switch between Wisp, Inlet Runner and Scout. The ordinary
+first step supplies the native frontier. Restore start ends the lease. Saves
+still reconstruct the authored start. The switch starts off. No new native API.
+
+The existing prepared roster keeps the same World2D, session, RIDs and epoch.
+The material owner replaces the bridge terrain and exclusively steps Rapier at
+four 1/240 s segments per accepted 1/60 s turn. The actor bridge still samples
+immutable occupants. The final sample alone drains commands. Pre-recomposition
+native response and actor observations publish once. An invalid frontier holds.
+The gravity setting is the Structures 156 cells/s² with the ordinary actor
+profiles. Group membership and layering still require leaving the lease.
+Ordinary native displaced volume and wet drive operate here. This interval
+does not run the optional swept Water/wake policy. Unsupported equipment,
+emitter and effect commands refuse. These limits matter when comparing scenes.
+
+**Reproduction.** Base b7d7c185148e plus this checkpoint's scripts and tests.
+Windows 11, Godot 4.7 stable 5b4e0cb0f, Rapier2D 0.35.2, native SHA-256
+`da9ebcc6c89403a07cdf45cfb893c13473ec6658af5b84ba35afbe29809e5e14`.
+Run Godot with `--headless --path godot --script res://tests/<name>.gd`,
+isolated profiles, 150 s per test. Local assessment PixelBoats-20/integration.
+
+* test_workbench_session_lifetime (life04, 58 checks) covers leases, failed
+  edits and replacement. test_workbench_mechanical_shared (dry05, 19) covers
+  one paused step, no second stepper, real Scout contact, 2,304 timber cells
+  and a fresh return. First single-segment attempts held on translation
+  4.0155 > 4 at interval 101. Four segments preserved the guard and found
+  a nonzero contact at interval 105, solver step 419.
+* test_workbench_mechanical_wet (wet04, 30) compares 120 neutral and 120
+  powered turns each on stock and shared Water. Shared completed 960 segments
+  with the same 256 timber cells. test_workbench_mechanical_shared_retirement
+  (mixret02, 14) closes the scene inside contact, retains through query
+  return and checks idempotent final release. test_workbench_mechanical_shared_exit
+  (mixexit01, 7) released the shared viewport on ordinary scene exit.
+* test_workbench_transfer_quay (quay05, 27) ran windowed at 1600 × 900,
+  Compatibility, one native worker. Pilot Wisp up, drive the Runner, then
+  drive the Scout. The same eight-cell body rode on the Scout for about 25
+  cells after impact. The 64-cell control moved 0.008 cells in 95 drive ticks
+  with near-total slip. The 576-cell overload (`-- --overload`, quay06)
+  checks custody separately. Mobility failed under those larger loads.
+  Rendered driving achieved 47.7 accepted Hz, with only 6 FPS displayed at
+  pause. Retain this as a busy-scene performance shortfall.

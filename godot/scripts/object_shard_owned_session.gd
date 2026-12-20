@@ -42,6 +42,68 @@ var _m5_motion_contract: String = "shared_uniform60"
 
 var _compact_capacity: int = 4
 
+const ActorBinding = preload("res://scripts/object_shard_actor_binding.gd")
+var _shared_actors: RefCounted
+var shared_sample: Dictionary = {}
+var shared_result: Dictionary = {}
+var shared_refusal: Dictionary = {}
+var shared_contact_trace_enabled := false
+
+
+func bind_workbench_actors(session: Node) -> Dictionary:
+	# The caller has handed off the existing actor space and removed its
+	# old static terrain. Seed the immutable masks before first discovery.
+	if not _material_boundary() or _interval_phase != "idle" or _interval_id != 0 \
+			or _shared_actors != null or not _material_bodies.is_empty() or _m5_enabled:
+		return {"accepted":false, "reason":"shared_initial_boundary"}
+	if not _same_time(_material_gravity, MATERIAL_GRAVITY) or _m5_motion_contract != "shared_uniform60":
+		return {"accepted":false, "reason":"shared_structures_gravity"}
+	var candidate := ActorBinding.new()
+	var failure := candidate.bind(self, session)
+	if not failure.is_empty():
+		return {"accepted":false, "reason":failure}
+	var sample: Dictionary = candidate.seed(self)
+	if sample.is_empty():
+		return _material_hold("shared_initial_occupancy")
+	_shared_actors = candidate
+	shared_sample = sample
+	return {"accepted":true, "reason":"shared_actors_bound", "session":sample.session,
+		"epoch":sample.epoch, "actor_parts":sample.bodies.size(), "proxies":sample.states.size() / 17}
+
+
+func shared_contact_trace() -> Array:
+	if not _on_owner_thread() or _shared_actors == null: return []
+	return _shared_actors.trace.duplicate(true)
+
+
+func advance_segment(full_evidence: bool = true) -> Dictionary:
+	if _shared_actors != null and _on_owner_thread() and _interval_phase == "prepared":
+		var issue: String = _shared_actors.ready(self, _completed_segments == 0)
+		if not issue.is_empty(): return _interval_refuse(issue)
+	return super.advance_segment(full_evidence)
+
+
+func complete_interval() -> Dictionary:
+	var result: Dictionary = super.complete_interval()
+	if not result.get("accepted",false) or _shared_actors == null: return result
+	# A geometry continuation or a fresh discovery can change occupancy.
+	# Freeze Workbench response at the completed native tick, before either
+	# continuation or rig callback, and keep it paired with that last sample.
+	var response: Dictionary = _native_world.workbench_coupling_results()
+	shared_sample = _shared_actors.complete(self)
+	if shared_sample.is_empty():
+		return _interval_quarantine("shared_actor_completion")
+	if not response.get("valid",false) or response.get("sample_tick",-1) != _native_tick_before \
+			or response.get("session") != shared_sample.session or response.get("epoch") != shared_sample.epoch:
+		return _interval_quarantine("shared_actor_response_frontier")
+	shared_result = response
+	if shared_refusal.get("interval",-1) == _interval_id:
+		result["unsupported_requests"] = shared_refusal.counts.duplicate()
+	result["actor_step"] = _shared_actors.session.tick
+	result["actor_session"] = shared_sample.session
+	result["actor_epoch"] = shared_sample.epoch
+	return result
+
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60", compact_capacity: int = 4) -> Dictionary:
@@ -204,6 +266,11 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 
 
 func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> Dictionary:
+	if _shared_actors != null and _on_owner_thread():
+		if not _same_time(interval_delta, ActorBinding.DELTA):
+			return _interval_refuse("shared_actors_require_60hz_interval")
+		var issue: String = _shared_actors.ready(self)
+		if not issue.is_empty(): return _interval_refuse(issue)
 	if _m5_enabled and _m5_motion_contract == "shared_uniform60" and int(m5_status().get("motion_active",0)) > 0:
 		var contract: Dictionary = m5_motion_contract()
 		if not contract.get("accepted",false):
@@ -513,6 +580,8 @@ func _trace_motion(phase: String) -> void:
 
 
 func _after_native_segment() -> void:
+	if shared_contact_trace_enabled and _shared_actors != null:
+		_shared_actors.record_segment_contacts(self)
 	_trace_motion("native")
 	if diagnostic_step_observer.is_valid():
 		diagnostic_step_observer.call("native")
@@ -591,6 +660,10 @@ func _after_mechanical_step() -> void:
 
 
 func _before_mechanical_segment() -> void:
+	if _shared_actors != null:
+		shared_sample = {}
+		shared_result = {}
+		_shared_actors.prepare(_completed_segments == 0)
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_step")
 	if _supported_rest_enabled:
@@ -953,7 +1026,12 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 			"pose_serial":_material_pose_serial,"x":values[offset],"y":values[offset + 1],
 			"rotation":rotation,"vx":values[offset + 3],"vy":values[offset + 4],
 			"angular_velocity":values[offset + 5],"sleeping":values[offset + 9] != 0.0})
-	return {"poses":poses,"workbench_sample":{}}
+	var immutable: Dictionary = {}
+	if _shared_actors != null:
+		immutable = _shared_actors.sample(self)
+		if immutable.is_empty():
+			return {} # A step was consumed. Quarantine instead of silently dropping occupancy.
+	return {"poses":poses,"workbench_sample":immutable}
 
 
 # Owner-side witness for a refused commit: every body whose rectangles leave the
@@ -2006,6 +2084,11 @@ func _finish_material_retirement() -> void:
 	if (not _material_retirement_pending or _initialized or _stepping or _interval_dispatch
 		or _native_retirement_pending or _native_world != null):
 		return
+	# Base shutdown restores automatic integration. The shared Workbench
+	# graph can outlive us until the next retirement retry. Never give
+	# those actors an automatic step between manual retirement and release.
+	if _shared_actors != null and _material_world_custody != null:
+		PhysicsServer2D.space_set_active(_material_world_custody.space,false)
 	if _m5_micro_destination != null:
 		var retired: Dictionary = _m5_micro_destination.close_after_owner_retirement()
 		if not retired.get("resources_retired",false):
@@ -2023,6 +2106,10 @@ func _finish_material_retirement() -> void:
 	_material_frame.clear()
 	_material_host = null
 	_material_world_custody = null
+	_shared_actors = null
+	shared_sample = {}
+	shared_result = {}
+	shared_refusal = {}
 	_material_retirement_pending = false
 
 

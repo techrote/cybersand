@@ -29,6 +29,8 @@ var _scenario: OptionButton
 var _workers: OptionButton
 var _segments: OptionButton
 var _enable: Button
+var _mixed: CheckButton
+var _actors: Node
 var _disable: Button
 var _inspector: Label
 var _status: Label
@@ -111,7 +113,11 @@ func _build_panel() -> void:
 	column.add_theme_constant_override("separation",10)
 	scroll.add_child(column)
 	_label(column,"STRUCTURES · EXPERIMENTAL / DRAFT HOLD")
-	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Enable on a paused, actor-free canvas up to 1024 × 1024. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
+	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Pause on a canvas up to 1024 × 1024. For existing actors, opt into the shared space. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
+	_mixed = CheckButton.new()
+	_mixed.text = "Share actor space · experimental · 4 segments"
+	_mixed.tooltip_text = "Keep the paused actor roster. Structures takes over terrain and physics. Restore start to leave."
+	column.add_child(_mixed)
 	var row := _row(column)
 	_enable = _button(row,"Enable Structures in this World",enable)
 	_disable = _button(row,"End mechanics / Restore start…",request_disable)
@@ -136,6 +142,7 @@ func _build_panel() -> void:
 	row = _row(column)
 	_scenario = OptionButton.new()
 	for item: Dictionary in Scenarios.SCENES: _scenario.add_item(item.label)
+	_scenario.add_item(Scenarios.TRANSFER.label)
 	_scenario.item_selected.connect(func(_index: int) -> void: _refresh_scenario_help())
 	row.add_child(_scenario)
 	_button(row,"Load scene · Structures off",load_selected_scene)
@@ -176,7 +183,7 @@ func _build_panel() -> void:
 
 func _refresh_scenario_help() -> void:
 	if _help != null and _scenario != null:
-		_help.text = Scenarios.SCENES[_scenario.selected].help
+		_help.text = _selected_scene().help
 
 func _refuse(reason: String) -> Dictionary:
 	bench.refuse(reason)
@@ -188,8 +195,9 @@ func enable() -> Dictionary:
 	if owns_world(): return _refuse("Structures already owns this World. Restore start to create another session.")
 	if not host.paused: return _refuse("Pause before enabling Structures.")
 	if bench.applied.is_empty() or bench.busy(): return _refuse("Wait for the installed Workbench and all native edits.")
-	if not bench.applied.get("actors",[]).is_empty():
-		return _refuse("This Structures route requires an actor-free canvas. Remove the existing actor roster or load a mechanical scene.")
+	var mixed: bool = not bench.applied.get("actors",[]).is_empty()
+	if mixed and (_mixed == null or not _mixed.button_pressed):
+		return _refuse("This Structures route requires an actor-free canvas. Choose Share actor space or load a mechanical scene.")
 	if is_instance_valid(bench.strata) and bench.strata.has_document():
 		return _refuse("Layered Strata ownership has not been admitted with Structures. Use an ordinary single-plane canvas.")
 	var extent: Vector2i = Setup.extent_of(bench.applied)
@@ -204,16 +212,34 @@ func enable() -> Dictionary:
 		bench.message = "Preparing Structures: completing one ordinary native interval before the ownership handoff."
 		return {"accepted":false,"pending":true,"reason":"ordinary_native_frontier_preparation"}
 	var expected: int = int(host.latest_snapshot.render_world_generation) if host.latest_snapshot != null else -1
-	var acquired: Dictionary = host.simulation_worker.workbench_mechanical_acquire(expected)
+	var identity := {}
+	var actors: Node = host.physical_actor_session
+	if mixed:
+		if actors == null or not actors.active() or not actors._suspended or not host._physical_terrain_ready \
+				or actors.bridge != host.rapier_bridge or not actors.bridge.has_method("transfer_identity") \
+				or not host._workbench_frame_error.is_empty() or host._pending_physical_candidate != null:
+			return _refuse("Wait for the paused actor roster and terrain to settle.")
+		identity = actors.bridge.transfer_identity()
+		if identity.is_empty(): return _refuse("Actor space, roster or terrain is still changing.")
+	var acquired: Dictionary = host.simulation_worker.workbench_mechanical_acquire(expected,identity)
 	if not acquired.get("accepted",false):
 		return _refuse("Native ownership handoff refused: " + str(acquired.get("reason","unavailable")))
 	lease_id = int(acquired.lease_id)
 	generation = int(acquired.generation)
-	host._close_physical_actors()
-	host._close_prepared_reference_bodies()
-	host.rapier_bridge.shutdown()
+	if mixed:
+		_actors = actors
+		if not actors.bridge.transfer_to_structures(identity):
+			_hold("Could not transfer the actor terrain lease")
+			return {"accepted":false,"reason":fault}
+		segment_count = 4
+		_segments.select(SEGMENTS.find(segment_count))
+		_segments.disabled = true
+	else:
+		host._close_physical_actors()
+		host._close_prepared_reference_bodies()
+		host.rapier_bridge.shutdown()
 	material = MaterialComponent.new()
-	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent))
+	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors)
 	if not installed.get("accepted",false):
 		_hold("Material admission refused: " + str(installed.get("reason","unavailable")))
 		return installed
@@ -275,8 +301,13 @@ func _pump() -> bool:
 func physics_tick() -> void:
 	if not active(): return
 	var single: bool = host.paused and bench.step_requested
-	if host.paused and not single: return
+	if host.paused and not single:
+		if _actors != null: _actors.set_suspended(true)
+		return
 	if not _pump(): return
+	if _actors != null:
+		_actors.set_suspended(false)
+		host.publish_actor_keyboard_input()
 	var started: int = Time.get_ticks_usec()
 	var lifetime: WeakRef = weakref(self)
 	var interval: Dictionary = material.advance(segment_count)
@@ -292,14 +323,39 @@ func physics_tick() -> void:
 		return
 	completed_intervals += int(last_interval.get("native_ticks_advanced",1))
 	completed_segments += int(last_interval.get("completed_segments",segment_count))
-	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0)
+	var sample: Dictionary = {}
+	if _actors != null:
+		sample = material._owner.shared_sample
+		host._workbench_completed_step = _actors.tick
+		host._workbench_completed_step_usec = Time.get_ticks_usec()
+		if host.workbench_actor_authority() == "physical_owner":
+			host._capture_workbench_actor_frame(host.latest_snapshot)
+		host._record_workbench_presentation_sample(sample)
+	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
+		sample,material._owner.shared_result if _actors!=null else {})
 	if not published.get("accepted",false):
 		_hold("Completed interval publication held: " + str(published.get("reason","unavailable")))
 		return
+	if _actors != null:
+		_actors.apply_workbench_results(published.snapshot_serial,host.simulation_worker._workbench_result)
+		if not _actors.bridge.last_application.get("accepted",false):
+			_hold("Actor response refused " + str(_actors.bridge.last_application.get("refusal","")))
+			return
+		for response: Dictionary in _actors.bridge.last_application.bodies:
+			if not str(response.get("refusal","")).is_empty():
+				_hold("Actor "+str(response.id)+" response refused "+str(response.refusal))
+				return
+		if not sample.get("pixelflyers",[]).is_empty():
+			_actors.ingest_pixelflyers_payload(host.simulation_worker._pixelflyers_payloads.receipt())
+		if interval.has("unsupported_requests"):
+			bench.refuse("Structures cannot receive equipment or emitter requests. Restore the start to use them.")
+		bench.record_pixelboat_experiment_step(host.latest_snapshot)
+		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true
 
 func _hold(reason: String) -> void:
+	if is_instance_valid(_actors): _actors.set_suspended(true)
 	fault = reason
 	host.paused = true
 	bench.step_requested = false
@@ -413,6 +469,8 @@ func withdraw_support() -> Dictionary:
 	return _publish_action()
 
 func action(kind: String) -> Dictionary:
+	if _actors != null and kind == "pulse":
+		return _refuse("Pulse is unavailable on a shared vehicle step.")
 	if not active(): return _refuse("Enable Structures before a material operation.")
 	if not _pump(): return {"accepted":false,"reason":fault}
 	if selected_id == 0: select_first()
@@ -478,9 +536,12 @@ func apply_workers() -> bool:
 	host.workbench_water_options["workbench_worker_threads"] = _workers.get_selected_id()
 	return bench.apply(bench.applied,false,0,false,false,bench._generated_active,bench._material_baseline,true)
 
+func _selected_scene() -> Dictionary:
+	return Scenarios.TRANSFER if _scenario.selected == Scenarios.SCENES.size() else Scenarios.SCENES[_scenario.selected]
+
 func load_selected_scene() -> bool:
 	if _scenario == null: return false
-	return load_scene(str(Scenarios.SCENES[_scenario.selected].id))
+	return load_scene(str(_selected_scene().id))
 
 func load_scene(id: String) -> bool:
 	if bench.applied.is_empty() or (not owns_world() and bench.busy()): return false
@@ -497,6 +558,7 @@ func load_scene(id: String) -> bool:
 func _refresh_controls() -> void:
 	if not is_instance_valid(_panel) or not is_instance_valid(bench): return
 	var replacement_required: bool = host.workbench_mechanical_replacement_required()
+	_mixed.disabled = owns_world() or _enable_pending or replacement_required
 	_enable.disabled = owns_world() or _enable_pending or replacement_required
 	_disable.disabled = not owns_world() and not replacement_required
 	_workers.disabled = owns_world() or replacement_required

@@ -55,7 +55,7 @@ var _retirement_requires_replacement: bool = false
 
 
 func initialize(parent: Node, world: Object, bounds: Rect2i,
-		gravity: float = 156.0) -> Dictionary:
+		gravity: float = 156.0, actors: Node = null) -> Dictionary:
 	if not _on_main_thread():
 		return _refuse("main_thread_required")
 	if _lifetime_started:
@@ -83,22 +83,30 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 	_world_instance = world.get_instance_id()
 	_world_generation = int(world.get_liquid_policy_session_generation())
 	_bounds = bounds
-	_viewport = SubViewport.new()
-	_viewport.name = "WorkbenchStructuresPhysics"
-	_viewport.world_2d = World2D.new()
-	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	# This is an explicitly owned physics resource, not part of the caller's
-	# presentation scene. A contact callback may close that scene while the sole
-	# owner still owes consumed time and native retirement. Root it independently
-	# from admission so no unsafe query-time reparent is required.
-	parent.get_tree().root.add_child(_viewport)
-	PhysicsServer2D.space_set_active(_viewport.world_2d.space,false)
 	_host = Node2D.new()
 	_host.name = "NativeMaterialRepresentation"
-	_viewport.add_child(_host)
+	if actors != null:
+		# Use the accepted graph's actual space. No viewport, second step
+		# or duplicate terrain. Actors remain rooted with their current owner.
+		var first: RigidBody2D = actors.bodies().front()
+		first.get_viewport().add_child(_host)
+	else:
+		_viewport = SubViewport.new()
+		_viewport.name = "WorkbenchStructuresPhysics"
+		_viewport.world_2d = World2D.new()
+		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		# This is an explicitly owned physics resource, not part of the caller's
+		# presentation scene. A contact callback may close that scene while the sole
+		# owner still owes consumed time and native retirement. Root it independently
+		# from admission so no unsafe query-time reparent is required.
+		parent.get_tree().root.add_child(_viewport)
+		PhysicsServer2D.space_set_active(_viewport.world_2d.space,false)
+		_viewport.add_child(_host)
 	_owner = MaterialOwner.new()
 	_lifetime_started = true
 	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,_bounds,gravity)
+	if actors != null and admitted.get("accepted",false):
+		admitted = _owner.bind_workbench_actors(actors)
 	if not admitted.get("accepted",false):
 		var reason: String = str(admitted.get("reason","material_owner_refused"))
 		var retirement: Dictionary = stop()
@@ -548,6 +556,8 @@ func stop(defer_viewport_free: bool = false) -> Dictionary:
 			return _record({"accepted":false,"reason":"material_viewport_retirement_pending",
 				"deferred":true,"requires_world_replacement":_retirement_requires_replacement})
 		_viewport.free()
+	elif is_instance_valid(_host):
+		_host.queue_free()
 	_viewport = null
 	_world = null
 	_host = null

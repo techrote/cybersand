@@ -1062,11 +1062,37 @@ func refuse(reason: String) -> bool:
 	return false
 
 func busy() -> bool:
+	# A retained aircraft Apply already owns presentation intents and the
+	# temporary pause while it waits for the native acknowledgement.
+	if pixel_flight.pending.get("operation","") == "apply": return true
 	return (host.has_method(&"persistent_operation_allowed") and not str(host.call(&"persistent_operation_allowed","authoring",{})).is_empty()) \
 		or not host.pending_microscenario_apply.is_empty() or step_pending or host.simulation_worker.has_failed() \
 		or is_flatten_pending() or (paint_editor != null and paint_editor.busy()) \
 		or (reciprocal_panel != null and reciprocal_panel.busy()) \
 		or (pixelboats != null and pixelboats.persistence.busy())
+
+func flight_apply_intent() -> Dictionary:
+	return {"epoch":host._physical_epoch,"generation":host.last_uploaded_world_generation,
+		"session":host.physical_actor_session.get_instance_id() if host.physical_actor_session != null else 0,
+		"pilot":_pending_pilot_id,"action":_actor_action,"liquid":_liquid_action,"view":_saved_view.duplicate()}
+
+func flight_apply_current(prior: Dictionary) -> bool:
+	return _pending_request_serial == 0 and host.pending_microscenario_apply.is_empty() \
+		and prior.epoch == host._physical_epoch and prior.generation == host.last_uploaded_world_generation \
+		and host.physical_actor_session != null and prior.session == host.physical_actor_session.get_instance_id()
+
+func rollback_flight_apply(prior: Dictionary, resume: bool) -> void:
+	# No prepared serial was assigned. The normal completion/refusal path
+	# cannot retire the command's labels, selection and reserved Pilot ID.
+	if not flight_apply_current(prior): return
+	_pending_pilot_id = prior.pilot
+	_actor_action = prior.action
+	_liquid_action = prior.liquid
+	_saved_view = prior.view
+	if resume and host.paused and not busy() and host._workbench_frame_error.is_empty() \
+			and str(host.tower_context.get("workbench_refusal","")).is_empty() \
+			and (pixel_flight.weather == null or not pixel_flight.weather.quarantined):
+		toggle_pause()
 
 func persistent_stage_authoring(authoring: Dictionary) -> void:
 	_pending_generated = authoring.get("generated_packet",{}).duplicate(true)
@@ -1845,10 +1871,10 @@ func pilot_model(model: String) -> bool:
 	if not ActorCatalog.supports(model,"human"): return refuse("Unknown or unpiloted model.")
 	for other: Dictionary in applied.actors:
 		if other.model == model: return pilot_instance(int(other.id))
-	_pending_pilot_id = int(applied.next_id)
+	var requested_id := int(applied.next_id)
 	var current := actor(applied,selected_id())
 	var ok: bool = _replace_actor(model) if not current.is_empty() and current.model != Setup.BARREL else place(model,entered_position())
-	if not ok: _pending_pilot_id = -1
+	if ok: _pending_pilot_id = requested_id
 	return ok
 
 
@@ -2730,7 +2756,7 @@ func _process(_delta: float) -> void:
 		_saved_view.clear()
 		_sync_roster()
 		refuse(host.microscenario_error if not host.microscenario_error.is_empty() else "The requested change was not installed.")
-	if not _reload_rollback.is_empty() and host.pending_microscenario_apply.is_empty():
+	if not _reload_rollback.is_empty() and host.pending_microscenario_apply.is_empty() and pixel_flight.pending.is_empty():
 		Fleet.restore_registry(_reload_rollback)
 		_reload_rollback.clear()
 	if Time.get_ticks_msec()-_last_status_ms < 150: return

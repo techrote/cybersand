@@ -1372,7 +1372,13 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 				definitions = player_configuration.workbench_actors
 			if _owner_gameplay != null and staged is PreparedPhysical:
 				staged.diagnostic_observer = _owner_gameplay.spawn_phase.bind(_microscenario_request_serial+1,self)
-			if not staged.prepare(self,definitions,_physical_epoch+1):
+			# Structures can borrow this exact graph after admission. Root it
+			# independently now, before any body enters the space. Reparenting
+			# a live session on transfer would call its destructive _exit_tree.
+			var physics_parent: Node = self
+			if checked.definition.id == CyberMicroScenarioContract.WORKBENCH_ID and staged is PreparedPhysical:
+				physics_parent = get_tree().root
+			if not staged.prepare(physics_parent,definitions,_physical_epoch+1):
 				microscenario_error = staged.last_error
 				staged.close()
 				_retain_physics_custody(staged.retirement_custody())
@@ -2739,6 +2745,14 @@ func _exit_tree() -> void:
 		if not retirement.get("closed",false):
 			var custody: RefCounted = workbench_mechanics.retirement_custody()
 			if custody != null:
+				if _accepted_physical_candidate != null and rapier_bridge is WorkbenchBridge and rapier_bridge._shared_space:
+					# The borrower is still inside the material owner's query.
+					# Relinquish all three ordinary teardown paths together.
+					custody.retain_shared_actors(_accepted_physical_candidate)
+					_accepted_physical_candidate = null
+					physical_actor_session = null
+					rigid_bodies.clear()
+					rapier_bridge = CyberRapierPhysicsBridge.new()
 				_retain_physics_custody(custody)
 				mechanical_retirement_pending = true
 	if _owner_gameplay != null:
@@ -2755,6 +2769,10 @@ func _exit_tree() -> void:
 	if gameplay_recorder.is_active():
 		var stopped: Dictionary = gameplay_recorder.stop_recording()
 		print("REC-001 recording finalized at exit: ", JSON.stringify(stopped))
+	# SceneTree.root can still be removing Main while we retire a sibling.
+	for candidate: RefCounted in [_pending_physical_candidate,_accepted_physical_candidate]:
+		if candidate is PreparedPhysical and is_instance_valid(candidate.viewport) and candidate.viewport.get_parent() == get_tree().root:
+			candidate.defer_viewport_removal = true
 	_close_pending_physical_candidate()
 	_close_prepared_reference_bodies()
 	_close_physical_actors()
@@ -7228,6 +7246,8 @@ func _activate_articulated_actor_rigs(spawn: Vector2) -> bool:
 
 
 func _close_physical_actors() -> void:
+	if workbench_mechanical_active() and rapier_bridge is WorkbenchBridge and rapier_bridge._shared_space:
+		return # The material owner must complete its last query first.
 	_production_physics_owner = 0
 	_production_physics_fault = ""
 	production_physics_turn = {}

@@ -55,7 +55,52 @@ func production_owner_active() -> bool:
 	return production_owned_requested and is_initialized()
 
 
+# Retain the original body and sample identities during a paused handoff.
+# The native material participant becomes the sole stepper and terrain owner.
+var _shared_space: bool = false
+var _shared_step: int = 0
+var _shared_generation: int = 0
+
+func transfer_identity() -> Dictionary:
+	if not _on_owner_thread() or _stepping or not _initialized or _shared_space \
+			or not _space.is_valid() or _lease_space_id != _space.get_id() or not _live_members() \
+			or _members.is_empty() or _members.size() != _body_rids.size() or not _terrain_unreleased.is_empty() \
+			or pending_hard_surface_chunks() != 0 or not _hard_surface_install_failure.is_empty() \
+			or int(Engine.get_main_loop().get_meta(LEASES_META,{}).get(_lease_space_id,-1)) != _generation:
+		return {}
+	return {"session":_session,"epoch":_epoch,"members":_members.size(),"serial":_serial,
+		"space":_space.get_id(),"proxies":_geometry.size()/4}
+
+func transfer_to_structures(identity: Dictionary) -> bool:
+	if identity.is_empty() or transfer_identity()!=identity: return false
+	_destroy_hard_surface_collider()
+	if not _terrain_unreleased.is_empty(): return false
+	_release_space_lease_if_retired()
+	_shared_space = true
+	return true
+
+func observe_shared_step(owner: RefCounted, final: bool = true) -> bool:
+	if not _on_owner_thread() or not _initialized or not _shared_space or _stepping or not _live_members() \
+			or owner._space != _space or owner._lease_space_id != _space.get_id() \
+			or owner.manual_step_count()!=_shared_step+1 \
+			or int(Engine.get_main_loop().get_meta(LEASES_META,{}).get(_space.get_id(),-1)) != owner.generation() \
+			or (_shared_generation!=0 and owner.generation()!=_shared_generation): return false
+	_shared_generation = owner.generation()
+	_shared_step += 1
+	if final: _manual_step_count += 1
+	refresh_all_states()
+	return true
+
+func can_advance() -> Dictionary:
+	if _shared_space: return {"accepted":false,"reason":"material_owner_active"}
+	return super.can_advance()
+
+func step_compatibility() -> Dictionary:
+	if _shared_space: return {"accepted":false,"reason":"material_owner_active"}
+	return super.step_compatibility()
+
 func step() -> void:
+	if _shared_space: return
 	if production_owned_requested:
 		super.step()
 	else:
@@ -520,7 +565,17 @@ func _apply(slot: int, action: Dictionary) -> void:
 		_last_results_applied += 1
 
 
+func shutdown_compatibility() -> void:
+	if not _shared_space: super.shutdown_compatibility()
+
 func shutdown() -> void:
+	if not _on_owner_thread(): return
+	if _shared_space:
+		# The owner alone may reactivate the space on shutdown.
+		_initialized = false
+		_shared_space = false
+		_shared_step = 0
+		_shared_generation = 0
 	_session = 0
 	_history.clear()
 	_members.clear()

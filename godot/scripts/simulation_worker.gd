@@ -1990,7 +1990,7 @@ func _activate_sampled_character(
 	)
 
 
-func _mechanical_admission_error_locked(expected_generation: int) -> String:
+func _mechanical_admission_error_locked(expected_generation: int, mixed: bool) -> String:
 	if not _material_primitives.pending.is_empty():
 		return "Wait for the native material-configuration receipt before transferring ownership."
 	if _mechanical_lease_active or _mechanical_replacement_required:
@@ -2014,21 +2014,35 @@ func _mechanical_admission_error_locked(expected_generation: int) -> String:
 			or not _prepared_physical_publication.is_empty():
 		return "Wait for the current World replacement before enabling structures."
 	if not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
-			or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
+			or not _workbench_emitters.is_empty() \
+			or (not _workbench_source_commands.is_empty() and (not mixed or _workbench_source_commands.size()!=1 \
+				or _workbench_source_commands[0].command!="stop")) \
 			or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
 			or not _water_driver_requests.is_empty() \
 			or not _pending_player_environment_profile.is_empty():
-		return "Wait for the admitted actor or equipment commands to complete."
+		return "Wait for pending commands (effects %d, uses %d, emitters %d, sources %d, equipment %d, spray %d, waves %d, profile %d)." % [
+			_pending_physical_effects.size(), _pending_physical_usables.size(), _workbench_emitters.size(),
+			_workbench_source_commands.size(), _workbench_equipment_commands.size(), _water_spray_requests.size(),
+			_water_driver_requests.size(), _pending_player_environment_profile.size()]
 	return ""
 
 
-func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
+var _mechanical_actor_identity: Dictionary = {}
+
+func _mixed_sample_matches(identity: Dictionary, sample: Dictionary) -> bool:
+	return not identity.is_empty() and identity.get("session",-1)==sample.get("session",-2) \
+		and identity.get("epoch",-1)==sample.get("epoch",-2) \
+		and int(identity.get("members",0))>0 and identity.members==sample.get("bodies",[]).size() \
+		and int(identity.get("proxies",0))>0 and identity.proxies<=4064 \
+		and sample.get("states",PackedFloat64Array()).size()==identity.proxies*CyberRigidBodyCoupling.GCR_INPUT_STRIDE
+
+func workbench_mechanical_acquire(expected_generation: int = -1, roster: Dictionary = {}) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id():
 		return {"accepted":false,"reason":"Mechanical custody belongs to the main thread."}
 	if not _thread.is_started():
 		return {"accepted":false,"reason":"Mechanical enablement requires a running desktop native owner to join."}
 	_mutex.lock()
-	var reason: String = _mechanical_admission_error_locked(expected_generation)
+	var reason: String = _mechanical_admission_error_locked(expected_generation,not roster.is_empty())
 	if not reason.is_empty():
 		_mutex.unlock()
 		return {"accepted":false,"reason":reason}
@@ -2039,13 +2053,25 @@ func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
 	if _thread.is_started(): _thread.wait_to_finish()
 	_mutex.lock()
 	_running = true # Logical owner stays available to the existing edit mailboxes.
-	reason = _mechanical_admission_error_locked(expected_generation)
+	reason = _mechanical_admission_error_locked(expected_generation,not roster.is_empty())
 	if reason.is_empty() and (_actor_session.active() or _sampled_character_enabled \
-			or not _rigid_body_states.is_empty() or not _workbench_sample.get("states",PackedFloat64Array()).is_empty() \
-			or not _workbench_sample.get("bodies",[]).is_empty()):
+			or (roster.is_empty() and (not _rigid_body_states.is_empty() or not _workbench_sample.get("states",PackedFloat64Array()).is_empty() \
+			or not _workbench_sample.get("bodies",[]).is_empty()))):
 		reason = "Remove ordinary actors and controllers before enabling coherent structures (actors=%s, sampled=%s, generic=%d, Workbench=%d, states=%d)." % [
 			_actor_session.active(),_sampled_character_enabled,_rigid_body_states.size(),
 			_workbench_sample.get("bodies",[]).size(),_workbench_sample.get("states",PackedFloat64Array()).size()]
+	if reason.is_empty() and not roster.is_empty():
+		# Opening the panel cancels input. The only queued command allowed
+		# across this handoff is that cancellation. Consume it after joining.
+		if not _workbench_source_commands.is_empty():
+			_workbench_source.command(_workbench_source_commands.pop_front())
+		# The prepared actor graph retains a copy of its initial bodies.
+		# Generic producers are fenced by set_rigid_body_states while this
+		# roster is installed. Accept only that roster's own initial packet.
+		if not _mixed_sample_matches(roster,_workbench_sample) or int(_workbench_sample.states[10])!=roster.serial \
+				or _rigid_body_epoch!=roster.epoch or _rigid_body_states.size()!=roster.members*CyberRigidBodyCoupling.INPUT_STRIDE \
+				or not _prepared_physical_frame_hold.is_empty():
+			reason = "The paused Workbench roster or sample changed. Wait for the last actor step."
 	if reason.is_empty() and (_water_lab_active or (_micro_active and _scenario_host.fixed_execution())):
 		reason = "Registered experiments retain their own execution owner."
 	if reason.is_empty() and (bool(_workbench_source.receipt().get("armed",false)) or _workbench_equipment.configured):
@@ -2072,6 +2098,7 @@ func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
 		return {"accepted":false,"reason":reason,"native_owner_resumed":resumed == OK}
 	_mechanical_lease_id += 1
 	_mechanical_lease_active = true
+	_mechanical_actor_identity = roster.duplicate()
 	_mechanical_replacement_required = true
 	_mechanical_lease_generation = _world_generation
 	_mechanical_native_generation = int(_world.get_liquid_policy_session_generation())
@@ -2163,7 +2190,7 @@ func workbench_mechanical_pump(lease_id: int, paused: bool = true) -> Dictionary
 		"native_tick":before_tick,"lease_id":lease_id}
 
 
-func workbench_mechanical_publish(lease_id: int, step_serial: int = 0) -> Dictionary:
+func workbench_mechanical_publish(lease_id: int, step_serial: int = 0, sample: Dictionary = {}, response: Dictionary = {}) -> Dictionary:
 	var reason: String = _mechanical_frontier_error(lease_id)
 	if not reason.is_empty(): return {"accepted":false,"reason":reason}
 	var tick: int = int(_world.tick_index)
@@ -2172,12 +2199,31 @@ func workbench_mechanical_publish(lease_id: int, step_serial: int = 0) -> Dictio
 		return {"accepted":false,"reason":"A native mechanical publication skipped its semantic frontier."}
 	if step_serial > _workbench_step_serial and not advanced:
 		return {"accepted":false,"reason":"Single-step publication requires one completed native interval."}
+	if advanced and not _mechanical_actor_identity.is_empty():
+		if not _mixed_sample_matches(_mechanical_actor_identity,sample):
+			return {"accepted":false,"reason":"mechanical_actor_sample_missing"}
+		_workbench_consumed_sample = sample
+		_workbench_sample = sample
+		_workbench_completed_sample = int(sample.states[10])
+		_workbench_prepared_sample = _workbench_completed_sample
+		if response.is_empty() or response.get("sample_tick",-1)!=tick-1:
+			return {"accepted":false,"reason":"missing_shared_response"}
+		_capture_workbench_result(response)
+		if _workbench_display.is_empty():
+			return {"accepted":false,"reason":"mechanical_actor_response_missing"}
+		# Payloads use the same inventory and verified sample as ordinary
+		# Workbench. This is a completed frontier, outside Rapier callbacks.
+		if not sample.get("pixelflyers",[]).is_empty():
+			var transfer: Dictionary = _pixelflyers_payloads.consume(_world,_workbench_extent,sample,
+				not _mechanical_lease_pause,not _mechanical_lease_pause)
+			if transfer.get("halt_required",false) or _world.has_failed() or not str(transfer.get("refusal","")).is_empty():
+				return {"accepted":false,"reason":"mechanical_aircraft_transfer "+str(transfer.get("refusal",""))}
 	if advanced:
 		# The native binding times its actual tick; the host pump is not a native start.
 		_last_native_tick_started_usec = -1
 		_last_native_tick_completed_usec = Time.get_ticks_usec()
 		_last_native_tick_world_generation = _world_generation
-		_last_native_tick_body_sample = -1
+		_last_native_tick_body_sample = -1 if _mechanical_actor_identity.is_empty() else _workbench_completed_sample
 		_last_native_tick_body_publication = -1
 		_last_native_tick_lateness_usec = 0
 		_mechanical_published_tick = tick
@@ -2185,7 +2231,8 @@ func workbench_mechanical_publish(lease_id: int, step_serial: int = 0) -> Dictio
 	var elapsed_ms: float = float(Time.get_ticks_usec() - _mechanical_pump_started_usec) / 1000.0 \
 		if _mechanical_pump_started_usec > 0 else 0.0
 	_publish_snapshot(elapsed_ms,_mechanical_lease_pause,_render_snapshot_interval_usec,
-		_mechanical_publication_pending)
+		_mechanical_publication_pending,PackedFloat32Array(),
+		0 if _mechanical_actor_identity.is_empty() else _rigid_body_epoch)
 	_mechanical_publication_pending = false
 	_mechanical_status_publication_pending = false
 	return {"accepted":not _simulation_failed,"reason":"published" if not _simulation_failed else "native_world_failed",
@@ -2782,8 +2829,8 @@ static func _workbench_sample_inside(states: PackedFloat64Array, extent: Vector2
 # Private owner builds immutable display poses from the *consumed* mask
 # sample and the native receipt. A newer pending main-thread sample may
 # already exist. Rendering never reads it or grants it application authority.
-func _capture_workbench_result() -> void:
-	_workbench_result = _world.workbench_coupling_results()
+func _capture_workbench_result(frozen: Dictionary = {}) -> void:
+	_workbench_result = _world.workbench_coupling_results() if frozen.is_empty() else frozen
 	_workbench_display = {}
 	var packet := _workbench_result
 	var sample := _workbench_consumed_sample

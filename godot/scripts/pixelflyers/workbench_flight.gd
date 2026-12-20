@@ -344,7 +344,15 @@ func edit(operation: String, values: Dictionary = {}) -> bool:
 	return queue(operation,values)
 
 func queue_apply(arguments: Array) -> bool:
-	return queue("apply",{"arguments":arguments})
+	return queue("apply",{"arguments":arguments,"prior":workbench.flight_apply_intent()})
+
+func _cancel_wait(reason: String) -> void:
+	var request := pending
+	pending = {}
+	if request.operation == "apply":
+		# No acknowledged pause means we cannot safely resume play.
+		workbench.rollback_flight_apply(request.values.prior,false)
+	workbench.refuse(reason)
 
 func poll() -> void:
 	_present_weather()
@@ -367,14 +375,15 @@ func poll() -> void:
 		return
 	var host = workbench.host
 	if host.simulation_worker.has_failed():
-		pending = {}
-		workbench.refuse("The native owner stopped; aircraft edit was not applied.")
+		_cancel_wait("The native owner stopped; aircraft edit was not applied.")
 		return
 	var latest = host.latest_snapshot
 	if latest==null or not latest.paused or int(latest.lab_context.get("workbench_pause_ack_serial",-1))<int(pending.pause_serial):
 		if Time.get_ticks_usec()-int(pending.started_usec)>15000000:
-			pending = {}
-			workbench.refuse("Native pause acknowledgement timed out; aircraft state retained.")
+			_cancel_wait("Native pause acknowledgement timed out; aircraft state retained.")
+		return
+	if pending.operation == "apply" and (not host.paused or not workbench.flight_apply_current(pending.values.prior)):
+		_cancel_wait("The paused actor session changed. Request the edit again.")
 		return
 	host.apply_latest_rigid_body_results(latest)
 	var request := pending
@@ -390,7 +399,12 @@ func poll() -> void:
 		var candidate: Dictionary = arguments[0].duplicate(true)
 		_capture_all(candidate,false)
 		arguments[0] = candidate
-		workbench.callv("apply",arguments)
+		if not workbench.callv("apply",arguments):
+			workbench.rollback_flight_apply(request.values.prior,request.resume)
+		elif request.resume and workbench._pending_request_serial == host.pending_microscenario_apply.get("serial",-1):
+			# A later worker refusal restores the state at request time.
+			# The aircraft pause belongs to this operation.
+			host.pending_microscenario_apply.previous_paused = false
 	else:
 		_commit_edit(str(request.operation),request.values,bool(request.resume))
 	applying = false
