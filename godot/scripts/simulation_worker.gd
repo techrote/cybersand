@@ -114,6 +114,8 @@ var _simulation_window_enabled: bool = true
 var _scope_generation := -1
 var _scope_request := Rect2i()
 var _frontier: RefCounted
+const FrontierQueue = preload("res://scripts/workbench_frontier_queue.gd")
+
 var _frontier_generation := -1
 
 var _scope_reply := {}
@@ -2531,10 +2533,14 @@ func set_frame_state(
 
 func bind_frontier(generation: int) -> RefCounted:
 	_mutex.lock()
-	var allowed: bool = _paused and _running and _backend_name=="native-phased" and _workbench_extent==Vector2i(4096,512) and generation==_world_generation and not _persistent_mode and not _mechanical_lease_active and not _world_change_inflight and _workbench_sample.get("states",[]).is_empty() and _frontier == null and not _paint_holds_slot_locked() and not _legacy_edits_pending_locked() and not _art_holds_slot_locked()
+	var allowed: bool = _paused and _running and _backend_name=="native-phased" \
+		and _workbench_extent==FrontierQueue.SIZE and generation==_world_generation \
+		and not _persistent_mode and not _mechanical_lease_active and not _world_change_inflight \
+		and _workbench_sample.get("states",[]).is_empty() and _frontier == null \
+		and not _paint_holds_slot_locked() and not _legacy_edits_pending_locked() and not _art_holds_slot_locked()
 	allowed = allowed and generation != _frontier_generation
 	if allowed:
-		_frontier = preload("res://scripts/workbench_frontier_queue.gd").new(generation)
+		_frontier = FrontierQueue.new(generation)
 		_frontier_generation = generation
 	var result: RefCounted = _frontier if allowed else null
 	_mutex.unlock()
@@ -5441,7 +5447,7 @@ func _worker_loop() -> void:
 		# Failure must still retire a queued author operation with a receipt.
 		if _simulation_failed: _consume_art()
 		if frontier != null:
-			frontier.owner_pump(_world,_world_generation,_micro_active and not _simulation_failed and not _persistent_mode and not _mechanical_lease_active and _workbench_extent==Vector2i(4096,512) and local_workbench_sample.get("states",[]).is_empty())
+			frontier.owner_pump(_world,_world_generation,_micro_active and not _simulation_failed and not _persistent_mode and not _mechanical_lease_active and _workbench_extent==FrontierQueue.SIZE and local_workbench_sample.get("states",[]).is_empty())
 			if frontier.state().retired:
 				_mutex.lock()
 				if _frontier == frontier: _frontier = null

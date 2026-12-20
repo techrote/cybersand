@@ -2,7 +2,8 @@ extends RefCounted
 # One producer packet in transit. The writer and native state are touched
 # exclusively by the worker. Main may request cancellation between slices.
 const Writer = preload("res://scripts/workbench_frontier_writer.gd")
-const SIZE := Vector2i(4096,512)
+const Format = preload("res://scripts/workbench_frontier_format.gd")
+const SIZE := Format.EXTENT
 var _mutex := Mutex.new()
 var _generation := -1
 var _writer: RefCounted
@@ -21,7 +22,7 @@ func _init(generation: int) -> void:
 
 func offer(index: int, runs: Array) -> bool:
 	_mutex.lock()
-	var ready := _stop.is_empty() and not _retired and not _working and _mail.is_empty() and index>=0 and index<32 and runs.size()<=192
+	var ready := _stop.is_empty() and not _retired and not _working and _mail.is_empty() and index>=0 and index<Format.COUNT and runs.size()<=Format.LIMIT
 	if ready: _mail = {"index":index,"runs":runs.duplicate(true)}
 	_mutex.unlock()
 	return ready
@@ -69,7 +70,7 @@ func owner_pump(world: Object, generation: int, permitted: bool) -> void:
 	if not command.is_empty() and result.get("ok",true):
 		_peak_us = 0
 		_turns = 0
-		result = _writer.begin(Rect2i(_index*128,0,128,512),command.runs)
+		result = _writer.begin(Rect2i(Vector2i(_index*Format.WIDTH,0),Format.TILE),command.runs)
 	# Fixed slice cap and a soft elapsed budget. Preserve one publication
 	# boundary and stop between slices when a manual edit is queued.
 	for slice: int in 4:

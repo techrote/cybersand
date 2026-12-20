@@ -804,3 +804,41 @@ three verified exact static cells and 1,440 grains after motion. Live hashes
 differed because delivery and the time of each local fall depend on pacing.
 No deterministic cross-source live replay is claimed. No evidence here
 that this inexpensive generator benefits from file access.
+
+### Extending the terrain producer
+
+**Current format CSF2.** The bake and runtime share
+`workbench_frontier_format.gd`. A page is little-endian int32 magic,
+content version, seed, page index, width, height, count and payload word
+count, followed by ordered absolute x,y,width,height,material runs. A
+32-byte SHA-256 of the header and payload detects accidental corruption.
+A packed map starts with one uint32 absolute offset per page. Decode only
+the requested bounded span. The checksum supplies integrity, not publisher
+identity. Re-bake earlier unversioned assets. Do not encode objects or
+executable scripts in these files.
+
+1. Add a pure data provider at `workbench_frontier_source.gd::produce`.
+   Return the requested index, ordered disjoint runs, payload digest, byte
+   count and producer microseconds. Keep file access or calculation on the
+   producer. Use absolute shared boundary samples so page order cannot
+   create seams. Increment the content version when changing the generator.
+2. Keep one pending request and one outstanding packet. Main may publish
+   another only after a complete receipt. Only the joined desktop worker
+   can call `workbench_frontier_writer.gd`. It checks generation, instance,
+   applied native session, alignment, counts, material allowlist and
+   old occupancy. Build support before releasing loose material.
+3. Preserve a partial receipt on cancellation. Do not replay its prefix.
+   A future concurrent editor must protect intentional erasures and
+   changed cells **before** admission. Today an edit retires the stream.
+   An actor-capable successor needs predictive loading and explicit closed
+   boundaries before admitting travel through an unbuilt tile.
+4. Re-run the format, landscape, writer and four-source checks. Include
+   out-of-order edges, partial and stale requests, a cold file path and a
+   running route with an independent census. Report CPU per producer and
+   owner turn separately from total arrival latency, tick progression and
+   presentation gaps. Never assume a small procedural generator represents
+   a detailed STRATA generator.
+
+The CSF2 bake in integration/bake02 compared every page. The format gate
+checks truncation and individual byte corruption, wrong identity, incomplete
+runs, trailing data, the single-mailbox limit, early Stop and stale generation.

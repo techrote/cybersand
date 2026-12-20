@@ -2,6 +2,7 @@ extends Node
 
 const Source = preload("res://scripts/workbench_frontier_source.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Format = preload("res://scripts/workbench_frontier_format.gd")
 const MODES := ["procedural","canvas","tiles","whole"]
 const DESCRIPTIONS := ["Generate ahead","Read canvas","Read tiles","Install all"]
 var wb: Control
@@ -10,7 +11,6 @@ var pending := 0
 var queue: RefCounted
 var seen := {}
 var records: Array[Dictionary] = []
-var building := false
 var raw := false
 var retired := ""
 var row: HFlowContainer
@@ -35,7 +35,7 @@ func create(value: String) -> bool:
 	# Only used as an explicit new map launcher, never a command on a loaded save.
 	if value not in MODES or not wb.applied.is_empty(): return false
 	mode = value
-	var data := Setup.fresh(wb._liquids.bridge.default_liquid_policy(),Vector2i(4096,512))
+	var data := Setup.fresh(wb._liquids.bridge.default_liquid_policy(),Format.EXTENT)
 	if not wb.apply(data,false,0,false,false,{},{},false): return false
 	pending = wb._pending_request_serial
 	return true
@@ -76,7 +76,7 @@ func _bar() -> void:
 	wb._button(row,"Flatten…",wb._flatten_pressed)
 
 func move(direction: int) -> void:
-	var x := clampi(int(wb.host.camera_origin.x)+512*direction,0,4096-512)
+	var x := clampi(int(wb.host.camera_origin.x)+512*direction,0,Format.EXTENT.x-512)
 	wb.camera_navigation._restore({"origin":Vector2(x,88),"size":Vector2i(512,320)})
 
 func _say(text: String) -> void:
@@ -87,7 +87,9 @@ func _say(text: String) -> void:
 	progress.value = seen.size()
 
 func finish() -> void:
-	if queue!=null: queue.stop("Finished by player")
+	if queue!=null:
+		queue.stop("Finished by player")
+		wb.message = "Streaming stopped. Pause and use Flatten to keep the current material plane."
 	if is_instance_valid(row) and not raw: row.hide()
 
 func close() -> void:
@@ -131,7 +133,8 @@ func _process(_delta: float) -> void:
 	var state: Dictionary = queue.state()
 	if state.retired:
 		retired = str(state.reason_closed)
-		_say("%s · %d/32 · flatten before saving" % [retired,seen.size()])
+		var partial := " · partial tile %02d (%d writes)" % [state.index+1,int(state.get("written",0))] if state.get("status","") in ["writing","partial"] else ""
+		_say("%s%s · %d/%d · flatten before saving" % [retired,partial,seen.size(),Source.COUNT])
 		close()
 		return
 	if waiting>=0:
@@ -151,7 +154,7 @@ func _process(_delta: float) -> void:
 		if thread.is_alive(): return
 		page = thread.wait_to_finish()
 		thread = null
-		if page.is_empty() or not queue.offer(in_flight,page.runs):
+		if page.get("index",-1)!=in_flight or not queue.offer(in_flight,page.runs):
 			queue.stop("Page missing or refused at %d" % in_flight)
 			return
 		waiting = in_flight

@@ -4,8 +4,9 @@ extends RefCounted
 ## A page owns exactly its columns. Only the heights at the two abutments
 ## depend on the adjoining span. No mutable generation state or scene access.
 const S = preload("res://scripts/workbench_setup.gd")
-const WIDTH := 128
-const COUNT := 32
+const Format = preload("res://scripts/workbench_frontier_format.gd")
+const WIDTH := Format.WIDTH
+const COUNT := Format.COUNT
 const FLOOR_Y := 496
 const DISTRICTS := ["Copperhead", "Lumen Grove", "Dry Sluices", "Glacier Teeth",
 	"Mirror Works", "Ash Exchange", "Signal Forest", "Last Light"]

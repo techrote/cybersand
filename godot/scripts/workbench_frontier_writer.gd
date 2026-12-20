@@ -5,9 +5,10 @@ extends RefCounted
 ## edits with these slices. Each claimed tile gets exactly one pass, even if
 ## gravity subsequently empties it. No resident cells are evicted or restored.
 const Setup = preload("res://scripts/workbench_setup.gd")
-const TILE := Vector2i(128, 512)
-const MAX_RUNS := 192
-const MAX_CELLS := 8192
+const Format = preload("res://scripts/workbench_frontier_format.gd")
+const TILE := Format.TILE
+const MAX_RUNS := Format.LIMIT
+const MAX_CELLS := Format.MAX_CELLS
 const MAX_STEP_CELLS := 512
 # A cooperative yield target. The destination count is the hard pump bound.
 const STEP_USEC := 1000

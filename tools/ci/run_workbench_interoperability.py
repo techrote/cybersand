@@ -74,6 +74,8 @@ CASES = {
     "scope-whole": Case(8, "WB_SCOPE_DRIVE", "test_workbench_scope_drive", ("--whole",)),
     "scope-tiles": Case(8, "WB_SCOPE_DRIVE", "test_workbench_scope_drive", ("--tiles",)),
     "frontier-writer": Case(8, "WB_FRONTIER_WRITER"),
+    "frontier-format": Case(8, "WB_FRONTIER_FORMAT"),
+
     "frontier-landscape": Case(8, "WB_FRONTIER_LANDSCAPE"),
     **{f"frontier-{arm}": Case(8, "WB_FRONTIER", "test_workbench_frontier", (f"--frontier={arm}",))
        for arm in ("procedural", "tiles", "canvas", "whole")},
