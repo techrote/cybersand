@@ -8,6 +8,7 @@ const MAX_WORLD_SIDE: int = 1024
 const MAX_WORLD_CELLS: int = 1048576
 const MAX_SEGMENTS: int = 16
 const MAX_EDIT_CELLS: int = 4096
+const MAX_SUPPORT_CELLS: int = 256
 const COHERENT_MATERIAL_IDS: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
 
 # Main's existing retirement collector can retain this value after its scene
@@ -247,6 +248,41 @@ func body_summary(id: int) -> Dictionary:
 		"rotation":float(shard.rotation),"vx":float(shard.vx),"vy":float(shard.vy),
 		"sleeping":bool(shard.sleeping),"native_tick":int(_frame.get("tick",-1)),
 		"native_generation":_world_generation}
+
+
+func remove_wall_support(region: Rect2i, source: Dictionary) -> Dictionary:
+	# Match the paused PAINT selection against the real frontier *after* the
+	# worker pump. The native coordinator authenticates all ambient Wall cells,
+	# rejects mixed custody before writing and installs the resulting terrain.
+	if not _boundary(): return _refuse("material_boundary")
+	if not region.has_area() or region.size.x > MAX_SUPPORT_CELLS or region.size.y > MAX_SUPPORT_CELLS \
+			or not _bounds.has_point(region.position) or not _bounds.encloses(region) or region.get_area() > MAX_SUPPORT_CELLS:
+		return _refuse("support_region", "Select 1–256 Wall cells inside this canvas.")
+	var before: int = int(_world.get_tick_index())
+	if int(source.get("tick",-1)) != before or int(source.get("revision",-1)) != int(_world.revision):
+		return _refuse("support_stale", "The World changed. Select the support again.")
+	var cells: Array[Vector2i] = []
+	for y: int in range(region.position.y,region.end.y):
+		for x: int in range(region.position.x,region.end.x):
+			cells.append(Vector2i(x,y))
+	_busy = true
+	var result: Dictionary = _owner.request_world_support_removal(cells)
+	_busy = false
+	result["region"] = region
+	if result.get("requires_world_replacement",false):
+		return _hold(str(result.get("reason","support_installation")),result)
+	if not result.get("accepted",false):
+		if int(result.get("changed_cells",0)) != 0:
+			return _hold("support_partial_change",result)
+		return _record(result)
+	if not result.get("committed",false) or int(result.get("removed_cells",0)) != cells.size() \
+			or int(result.get("changed_cells",0)) != cells.size() or int(_world.get_tick_index()) != before:
+		return _hold("support_receipt_disagreement",result)
+	for cell: Vector2i in cells:
+		if int(_world.stored_material_at(cell.x,cell.y)) != 0:
+			return _hold("support_occupancy_disagreement",result)
+	if not _refresh_frame(): return _hold("support_readback",result)
+	return _record(result)
 
 
 func brush_admission(center: Vector2i, radius: int) -> Dictionary:

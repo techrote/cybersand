@@ -35,6 +35,12 @@ var _status: Label
 var _help: Label
 var _pick: CheckButton
 var _diagnostics: CheckButton
+var _select_support: Button
+var _withdraw: Button
+var _support_status: Label
+var _support_region := Rect2i()
+var _support_source: Dictionary = {}
+var _support_notice: String = ""
 var _replace_confirmation: ConfirmationDialog
 var _presentation_dirty: bool = false
 var _last_status_msec: int = -1000
@@ -50,6 +56,7 @@ func bind(main: Control, workbench: Control) -> void:
 	_overlay = Overlay.new()
 	_overlay.host = host
 	host.world_view.add_child(_overlay)
+	bench.paint_editor.selection_changed.connect(_support_selected)
 
 func owns_world() -> bool:
 	return lease_id > 0
@@ -144,6 +151,12 @@ func _build_panel() -> void:
 	_button(row,"Ignite Wood",func() -> void: action("ignite"))
 	_button(row,"Return selected to native",func() -> void: action("return"))
 	_label(column,"Return requires a supported settled pose and empty native destinations. Use the palette to place Acid, Lava, Water and Sand. Split and ignition are live operations; they are not saved construction steps.")
+	row = _row(column)
+	_select_support = _button(row,"Select support…",select_support)
+	_withdraw = _button(row,"Withdraw Wall",withdraw_support)
+	_withdraw.tooltip_text = "Removes only the current PAINT selection. Clears Undo. Restore start to recover the authored map."
+	_label(row,"Paused · live only · clears Undo")
+	_support_status = _label(column,"")
 	row = _row(column)
 	_button(row,"Capture simulation state",capture)
 	_button(row,"Save authored start",save_start)
@@ -337,6 +350,68 @@ func brush_admission(center: Vector2i, radius: int) -> Dictionary:
 			"message":"Structures holds this World. Restore the authored start before further painting."}
 	return material.brush_admission(center,radius)
 
+func select_support() -> void:
+	if not active() or not host.paused or bench.busy():
+		_refuse("Enable Structures and pause before selecting a support.")
+		return
+	_pick.button_pressed = false
+	_support_region = Rect2i()
+	_support_source.clear()
+	_support_notice = ""
+	bench.paint_editor.select_tool("Select")
+	_panel.hide()
+	bench.message = "Zoom in for individual cells. Drag up to 256 ambient Wall cells, then Structures → Withdraw Wall."
+
+func _support_selected(region: Rect2i) -> void:
+	# Borrow PAINT's existing gesture, preview, camera mapping and source.
+	# Selection alone never edits terrain or transfers physical ownership.
+	if not active() or not host.paused: return
+	_support_region = region
+	_support_source = bench.paint_editor.art_context_state().source
+	_support_notice = ""
+
+func _support_guard() -> String:
+	if not active() or not host.paused: return "Enable Structures and pause to withdraw a loaded Wall support."
+	if not _support_region.has_area(): return "Use PAINT Select on 1–256 ambient Wall cells. Reopen Structures to withdraw."
+	if _support_region.get_area() > MaterialComponent.MAX_SUPPORT_CELLS:
+		return "Selected %d cells. Reduce the rectangle to 256 or fewer." % _support_region.get_area()
+	var state: Dictionary = bench.paint_editor.art_context_state()
+	if state.busy or bench.busy() or bench.step_requested or bench.paint_editor.dragging:
+		return "Finish the current edit or step first."
+	if _support_region != state.selection or _support_source != state.source:
+		return "The selection or World changed. Select the support again."
+	return ""
+
+func withdraw_support() -> Dictionary:
+	var guard := _support_guard()
+	if not guard.is_empty(): return _refuse(guard)
+	if not bench.paint_editor._ready_to_author():
+		_support_notice = "Withdrawal refused · " + bench.message
+		return _refuse(bench.message)
+	if not _pump(): return {"accepted":false,"reason":fault}
+	var lifetime: WeakRef = weakref(self)
+	var result: Dictionary = material.remove_wall_support(_support_region,_support_source)
+	if lifetime.get_ref() == null: return result
+	if _closing or not is_inside_tree(): return result
+	last_action = result
+	if result.get("requires_world_replacement",false):
+		_hold("Support withdrawal held · " + str(result.reason))
+		return result.duplicate(true)
+	if not result.get("accepted",false):
+		var reason := str(result.get("message",""))
+		if reason.is_empty(): reason = str(result.get("reason","native refusal"))
+		_support_notice = "Withdrawal refused · " + reason
+		bench.message = _support_notice
+		_refresh_controls()
+		return result.duplicate(true)
+	bench.paint_editor.invalidate_history("Wall support withdrawn")
+	_support_notice = "Removed %d Wall cells at (%d, %d) · Play or step to observe movement." % [
+		result.removed_cells,_support_region.position.x,_support_region.position.y]
+	_support_region = Rect2i()
+	_support_source.clear()
+	bench.message = _support_notice
+	return _publish_action()
+
 func action(kind: String) -> Dictionary:
 	if not active(): return _refuse("Enable Structures before a material operation.")
 	if not _pump(): return {"accepted":false,"reason":fault}
@@ -363,6 +438,9 @@ func action(kind: String) -> Dictionary:
 			bench.message = "Split · %s · %d cells cut" % [words.get(outcome,outcome), int(last_action.get("committed_cells",0))]
 		elif not str(last_action.get("message","")).is_empty():
 			bench.message = "Split refused · " + str(last_action.message)
+	return _publish_action()
+
+func _publish_action() -> Dictionary:
 	var publication: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id)
 	last_action["publication"] = publication.duplicate(true)
 	if not publication.get("accepted",false):
@@ -422,6 +500,15 @@ func _refresh_controls() -> void:
 	_enable.disabled = owns_world() or _enable_pending or replacement_required
 	_disable.disabled = not owns_world() and not replacement_required
 	_workers.disabled = owns_world() or replacement_required
+	_select_support.disabled = not active() or not host.paused or bench.busy()
+	var support_guard := _support_guard()
+	_withdraw.disabled = not support_guard.is_empty()
+	_support_status.text = support_guard
+	if support_guard.is_empty():
+		_support_status.text = "PAINT selection at (%d, %d) · %d × %d · ambient Wall only" % [
+			_support_region.position.x,_support_region.position.y,_support_region.size.x,_support_region.size.y]
+	if not _support_notice.is_empty() and active() and host.paused and (_support_region == Rect2i() or support_guard.is_empty()):
+		_support_status.text = _support_notice
 	var held: bool = not fault.is_empty() or _closing
 	var state: String = "OFF · ordinary native Workbench"
 	if owns_world(): state = ("HELD · " + fault if held else "ON · " + ("paused" if host.paused else "playing"))

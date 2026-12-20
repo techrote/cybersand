@@ -246,3 +246,23 @@ Wisp rose, the boat applied thrust and Scout drove about 36 cells over 90
 steps before braking and reversing. Handoffs retained the session, space,
 worker and World generation. Invalid placement preserved the previous roster.
 The authored start reopened in the same process with all three actors.
+
+## Loaded support checkpoint — Windows, 20 December 2026
+
+**Current on this candidate.** Structures / Mechanics… → Mechanical authoring
+canvas → Load scene → Enable. Settle, pause, then Select support… and zoom
+before dragging a PAINT selection. Reopen Structures, check the origin and
+size and choose Withdraw Wall. Select up to 256 ordinary World Wall cells.
+The native owner checks the paused source and full region before removing
+support. A successful live edit clears undo history and leaves the authored
+start unchanged. The existing actor-free, single-plane lease still applies.
+
+**Evidence.** On the tracked checkpoint plus the support change, using the
+Windows runtime above, headless `test_workbench_mechanical_support.gd` passed
+47 checks. The cumulative Workbench and repeat-split tests passed 124 and
+552 checks. At tick 182, withdrawal of 64 × 4 at (56,464) did not advance the
+World. All four blocks woke. The loaded block descended four cells by tick 214,
+its neighbour zero. Removing the next four rows opened the floor. By tick 246
+the first block fell another 21.84 cells, with 512 Wall cells removed and no
+timber lost. An overview rendered 422 pixels high cannot address every one
+of 512 rows at that scale.
