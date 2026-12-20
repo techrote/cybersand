@@ -216,6 +216,12 @@ class Interoperability(unittest.TestCase):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 parse({**row, key: value})
 
+    def test_test_play_windowed_guest_is_explicit(self):
+        self.fixture("test_play")
+        code, _ = self.invoke("--graphical", "--cases", "test-play")
+        self.assertEqual(0, code)
+        self.assertEqual(["--", "--visible-return-test"], self.calls[0][0][-2:])
+
     def test_authoring_and_aviary_reopen(self):
         expected = ["layer-stamp", "art-inspector", "test-play", "transparent-paste", "material-study", "aviary", "aviary-reopen"]
         self.assertEqual(expected, runner.select(["phase10", "authoring"]))
@@ -227,6 +233,8 @@ class Interoperability(unittest.TestCase):
         self.assertEqual(0, code)
         self.assertEqual(expected, list(rows))
         self.assertNotIn("PAINT_CAPTURE_DIR", self.calls[3][1])
+        self.assertNotIn("--visible-return-test", self.calls[2][0])
+
         (author, first), (reopen, second) = self.calls[-2:]
         self.assertEqual(author + ["--", "--reopen"], reopen)
         self.assertEqual(first["APPDATA"], second["APPDATA"])

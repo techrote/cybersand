@@ -943,7 +943,7 @@ func set_ambient_overlay(id: int, enabled: bool) -> void:
 
 
 func load_ambient_example(example_id: String) -> bool:
-	if not _editable(): return false
+	if not _editable(true): return false
 	var candidate: Dictionary = preload("res://scripts/ambient/ambient_examples.gd").make(example_id, PackedInt32Array(applied.liquid_policy))
 	if candidate.is_empty(): return refuse("Unknown ambient example.")
 	if not apply(candidate, false, 0, false, false, {}, {}, false): return false
@@ -1091,7 +1091,7 @@ func submit_actor_policy(id: int, command: Dictionary) -> bool:
 
 
 func load_mixed_actor_workshop() -> bool:
-	if not _editable(): return false
+	if not _editable(true): return false
 	var candidate := Setup.builtin(Setup.MIXED_ACTOR_LABEL,PackedInt32Array(applied.liquid_policy))
 	if candidate.is_empty(): return refuse("Mixed Actor Workshop is unavailable.")
 	if not apply(candidate,false,0,false,false,{},{},false): return false
@@ -1539,7 +1539,7 @@ func install_generated_start(candidate: Dictionary, packet: Dictionary) -> bool:
 
 func new_canvas() -> bool:
 	if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
-	if not applied.is_empty() and not host.simulation_worker.has_failed() and not _editable(): return false
+	if not applied.is_empty() and not host.simulation_worker.has_failed() and not _editable(true): return false
 	var size := Vector2i(int(_extent[0].value),int(_extent[1].value))
 	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy() if applied.is_empty() else PackedInt32Array(applied.liquid_policy)
 	if applied.is_empty(): policy = _owner_test_policy(policy)
@@ -1562,7 +1562,7 @@ func _owner_test_policy(base: PackedInt32Array) -> PackedInt32Array:
 	return base
 
 func load_water_comparison(scene_id: String) -> bool:
-	if not _editable(): return false
+	if not _editable(true): return false
 	if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
 	var policy: PackedInt32Array = _liquids.requested_policy
 	if policy.is_empty(): policy = PackedInt32Array(applied.liquid_policy)
@@ -2249,7 +2249,7 @@ func _authored_load_feedback(accepted: bool) -> bool:
 	return true
 
 func import_pixelboats_predecessor() -> bool:
-	if not host.simulation_worker.has_failed() and not _editable(): return false
+	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	var result := LegacyPixelboats.read_named(_name.text)
 	if result.has("error"): return refuse(result.error)
 	var accepted: bool = host.workbench_restart(result.setup) if host.simulation_worker.has_failed() else apply(result.setup)
@@ -2335,7 +2335,7 @@ func load_liquid_lab(ballistic: bool = true, preset_label: String = "") -> bool:
 func load_equipment_start(label: String, ballistic: bool = true, preset_label: String = "") -> bool:
 	if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
 	if label not in Setup.EQUIPMENT_LABELS: return refuse("Unknown equipment start.")
-	if not host.simulation_worker.has_failed() and not _editable(): return false
+	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	if preset_label.is_empty(): preset_label = EQUIPMENT_PRESETS[label]
 	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy()
 	var note := ""

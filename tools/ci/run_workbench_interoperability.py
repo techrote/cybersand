@@ -28,6 +28,8 @@ class Case:
     script: str = ""
     args: tuple[str, ...] = ()
     captures: tuple[str, ...] = ()
+    graphical_args: tuple[str, ...] = ()
+
 
 
 MECHANICS = "CUMULATIVE_MECHANICAL_WORKBENCH"
@@ -107,7 +109,7 @@ CASES = {
     "maintenance-professional": Case(9, "WB_WORKSPACE"),
     "layer-stamp": Case(10, "STUDIO_RESULT"),
     "art-inspector": Case(10, "WB_ART_INSPECTOR"),
-    "test-play": Case(10, "STUDIO_RESULT"),
+    "test-play": Case(10, "STUDIO_RESULT", graphical_args=("--visible-return-test",)),
     "transparent-paste": Case(10, "PAINT_EDITOR_WORKBENCH", "test_paint_transparent_paste"),
     "material-study": Case(10),
     "aviary": Case(10, AVIARY),
@@ -400,8 +402,9 @@ def execute(args, name, profile, binaries):
              "--windowed", "--single-window", "--resolution", "1280x720",
              "--audio-driver", "Dummy"] if args.graphical else ["--headless"]
     command = [str(args.godot), "--path", str(args.project), *flags, "--script", "res://" + resource]
-    if case.args:
-        command.extend(["--", *case.args])
+    user_args = case.args + (case.graphical_args if args.graphical else ())
+    if user_args:
+        command.extend(["--", *user_args])
     row = {"name": name, "profile": profile.name, "command": command, "marker": case.marker,
            "status": "failed", "exit_code": None, "timeout_seconds": args.timeout}
     start = time.monotonic()
