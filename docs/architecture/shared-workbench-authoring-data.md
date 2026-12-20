@@ -4,13 +4,22 @@ status: Current
 document-kind: contract
 scope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation
 canonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-20
 related-documents: [../systems/explore001-generated-playable-maps.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, data-ownership-and-lifetimes.md, liquid-prepared-setup-and-receipts.md, ../operations/github-development-and-release.md]
 ---
 
 # Shared workbench authoring data and convergence
 
 ## Approval and current boundary
+
+**Local integration candidate, 20 December 2026.** See the
+[interoperability contract](workbench-interoperability.md) for the tracked
+model and optional Setup v2 field `finish_region`. It stores [x,y,width,height]
+in whole cells within the map. Progress is transient. Preserve the field
+through named start reconstruction. It is absent from legacy starts and
+older strict readers reject it. Studio layout and the Wideworld tour are
+presentation state. The map itself is a normal editable start.
+
 
 **Approved, 2026-11-08:** the owner directs incremental convergence of exploratory
 authoring implementations into the ordinary main Shared Workbench. Desktop,

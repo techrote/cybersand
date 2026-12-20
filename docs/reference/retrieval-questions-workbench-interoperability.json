@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-20",
+  "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
+  "questions": [
+    {
+      "id": "WB-WIDEWORLD-001",
+      "query": "How does Wideworld put Scout Wisp and Inlet Runner on one 8192 × 512 Workbench map and what do the finish region and camera stops measure?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "The eight stops move the camera within one native World.",
+        "The finish rectangle is authored. Scoring uses consecutive physical steps by the active pilot.",
+        "Scout covers solid ground. The Structures lease still requires an actor-free map."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_wideworld_tour.gd::create",
+        "../godot/scripts/workbench_goal.gd::completed_step",
+        "../godot/tests/test_workbench_wideworld.gd"
+      ]
+    },
+    {
+      "id": "WB-STUDIO-001",
+      "query": "Where do I select a secondary material, use transparent paste on Play, and check STRATA layer locks in the Studio workspace?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Studio uses A and B material slots. Creative exposes transparent Play paste.",
+        "Only the Play plane has physical authority."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_studio.gd::mount",
+        "../godot/scripts/workbench_paint_editor_controller.gd::paste_at",
+        "../godot/scripts/depth/workbench_strata_controller.gd::tool_layers"
+      ]
+    }
+  ]
+}

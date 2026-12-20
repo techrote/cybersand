@@ -4,13 +4,22 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-20
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
 
 ## Continuous Workbench integration — 20 December 2026
+
+**Local candidate at 5b4fd56201877965df5e01af2fca023c59371813.**
+[Wideworld](../architecture/workbench-interoperability.md)
+places a sampled PixelTanks Scout, Wisp and Inlet Runner on one 8,192 × 512
+World. Studio adds a reversible editor layout, layer target, material search
+and access to finish regions. Structures supports paused withdrawal on its
+own actor-free canvas. Its exclusive lease, fleet parity, granular support,
+agent editing of decorative planes and sustained 60 Hz remain open.
+
 
 **Approved direction.** PixelBoats, PixelTanks, PixelFlyers and ObjectShard must compose in one editable pixel World. Full integration remains open. The [current boundaries and ordered work](../architecture/workbench-interoperability.md) distinguish ordinary actor placement from dedicated workshops, exclusive leases and separate save formats.
 
