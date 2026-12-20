@@ -27,6 +27,11 @@ through the ordinary palette, World shaders and actor composition. Auxiliary
 effects, bounded approximations and optional assists can enhance play while
 respecting these boundaries. A drawn wave cannot substitute for Water contact.
 
+The opening sections record the baseline and the ordered design. For local
+Windows behavior, use the implementation checkpoints below and the final
+Wideworld section. No phase 11 was specified. Published platform binaries
+have separate admission and provenance requirements.
+
 ## 2. Source audit
 
 **Current at 7f34f8d926275ec1faac59af2bec31ccf77c2829.** Follow these paths
@@ -375,8 +380,8 @@ Alt+Left.
 | Prism Hollow | Empty the glacial pool into the cavern. |
 | The Orrery | Catch the falling dust below the brass rings. |
 
-These are proposed interventions. Only the route below has a live material
-and motion result. There are 5,642 stamps and 8,625 compiled rectangles
+The original route below exercised the hopper. The later paired sluice
+test also exercises Highwater and Prism. The other edits are suggestions. There are 5,642 stamps and 8,625 compiled rectangles
 against a capacity of 32,768. The recipe contains 132,180 Water cells. It
 does not install a separate simulation, an infinite water source or a new
 Water law. The eight stops have one lifetime, even off camera.
@@ -817,7 +822,8 @@ the requested bounded span. The checksum supplies integrity, not publisher
 identity. Re-bake earlier unversioned assets. Do not encode objects or
 executable scripts in these files.
 
-1. Add a pure data provider at `workbench_frontier_source.gd::produce`.
+1. Register launch key, title, provider and demand policy in
+   `workbench_frontier_source.gd::PROFILES`. Bind the provider inside `produce`.
    Return the requested index, ordered disjoint runs, payload digest, byte
    count and producer microseconds. Keep file access or calculation on the
    producer. Use absolute shared boundary samples so page order cannot
@@ -978,3 +984,69 @@ Both measured Play SHA-256
 The miss ended at (485.35,387.77). Space from x383.73 reached the finish at
 step 184 twice and ended at (517.35,284.43). These runs qualify this
 crossing. They do not establish new player success rates.
+
+## Wideworld and Ridgeline • integrated desktop candidate, 20 December 2026
+
+From `5321e80330` plus this change. Same private Windows DLL as the fleet
+test. Ryzen 5600X, TITAN RTX, Godot 4.7 OpenGL Compatibility at 1600×900,
+default worker request. Repeat with `--cases showcase streaming track-refusal`
+in the serial runner. Allow 300 s per process. For rendered Wideworld use
+the test command in §12, then add `--wideworld-buffered` to the test args.
+For interactive play put either `--wideworld` or `--wideworld-buffered` after
+the engine separator. Only the latter requests tiles with a 256×128 border.
+Hover **Area** for current information. Open it to adjust the scope, then
+pause and Apply area. A single rectangle includes the actors. Visiting the
+east with a western Scout can approach full cost. Retained terrain changes
+rebind the scope to the acknowledged generation. New loads start at Whole.
+The Ready log now records the installed generation before renderer adoption.
+A tracked read failure retains response identity, reports the missing terrain
+and discards force rows. No motion credit follows a missing crop.
+
+* Rendered wide12tiles passed 105 including a retained pilot replacement.
+  Scout and Runner progressed 186 and 180 native ticks at 59.71 and 59.65 Hz.
+  Their end areas were 3648×512 and 4160×512. Runner advanced 42.37 cells,
+  and 1,272 Sand cells reached the spill crop. The earlier whole run took
+  about 50 Hz during the drive and 60 Hz at sea. These single runs establish
+  playability only. The later runner measures wall gaps between frames.
+* In locks01, 91 checks, opening both amber gates retained initial Water
+  occupancy. Highwater kept draining while visiting Beacon, where a 1088×512
+  camera request expanded to 3712×512. At Prism the complete 44,000-cell
+  crop held its digest from ticks 57 to 227. Return advanced the number of
+  Water cells below the gate from 1,565 to 3,436 by tick 324. These are
+  sampled material IDs. No fractional mass or causality claim. The short
+  two-gate window dipped to 44.6 Hz. This is not a sustained 60 Hz guarantee.
+* The [ACAC compact diptych](https://github.com/techrote/ACAC/tree/59ac35da9fa8a7c44f0792b47ba2a65772970fef/research/2026-12-20-three-canvas-masterpieces/supermaterial-diptych)
+  adds a useful paired exercise for Studio. Save the live authored start,
+  run and pause, then **Save material study** at the displayed tick.
+  Compare the stored arrangement at the same framing. A visible change can
+  persist while memory signals or actor motion have no such guarantee.
+  These external examples were reviewed separately from the local fixtures.
+
+### Ridgeline, Wideworld and GEN006 time debt on re-entry
+
+The [persistent Areas controller](../systems/persistent-area-residency.md)
+pays debt by stepping separate complete Worlds. It credits each actual
+interval once against its owning checkpoint. On this DLL the concurrency
+test passed 72 checks. A advanced 4→14 while B reached 1 with 13 ticks owed.
+The background and foreground clock tests passed 1,524 and 346 checks.
+Reproduce with `--headless --path godot --script res://tests/test_persistent_area_prefetch_concurrency.gd`
+and the companion `test_persistent_area_background_clock.gd` and
+`test_persistent_area_clock.gd` scripts. Evidence in integration/genp12,
+genb12 and genc12.
+
+A buffered source in the same World resumes without replaying elapsed ticks.
+Cross-boundary effects, actor motion and due interaction deadlines share the
+one clock. Extra region ticks could repeat interactions or change neighbors.
+Never charge time to unavailable geometry or restore a material study as a
+native continuation. A future independent canvas loader needs full checkpoint,
+clock and save admission through the existing persistent owner.
+
+Ridgeline uses the predictive preparation principle at the page boundary.
+`workbench_frontier_interest.gd` selects visible gaps first, then nearest
+margins with motion as tie-breaker. Fractional edge cells count. Only private
+producer values outside the new demand may be discarded before offer.
+A reversal never retracts a submitted page. Stop waits for the owner's
+receipt. The worker alone credits installation. Geometry stays resident.
+Tests cover a reversal before offer, partial writes on retirement, a retained
+settings change and byte-identical paused material from four launch profiles.
+The selection algorithm shares no Area graph, mutable World or cache handle.

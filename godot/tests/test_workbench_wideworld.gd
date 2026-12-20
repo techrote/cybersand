@@ -6,9 +6,24 @@ var peer_hits := 0
 var peak_impulse := 0.0
 var runner_start := -1
 var propulsion_samples: Array[Dictionary] = []
+var buffered := false
+var timing := false
+var timed_tick := -1
+var native_ms: Array[float] = []
+var frames_ms: Array[float] = []
+var frame_clock := 0
+
 
 func _process(delta: float) -> bool:
 	super._process(delta)
+	if timing and host.latest_snapshot != null:
+		var now := Time.get_ticks_usec()
+		if frame_clock>0: frames_ms.append(float(now-frame_clock)/1000.0)
+		frame_clock = now
+		if native_tick() != timed_tick:
+			timed_tick = native_tick()
+			native_ms.append(host.latest_snapshot.simulation_time_ms)
+
 	if not observe or physical_tick()==last: return false
 	last = physical_tick()
 	var session: Node = host.physical_actor_session
@@ -53,12 +68,30 @@ func run() -> void:
 			if reopen: await verify_reopen()
 			else: await tour()
 	check(completed,"finished Wideworld route")
-	print("WIDEWORLD_RESULT ",JSON.stringify({"checks":checks,"failures":failures}))
+	print("WIDEWORLD_RESULT ",JSON.stringify({"checks":checks,"failures":failures,"buffered":buffered}))
 	await finish()
 
 func pace(label: String, steps: int) -> bool:
-	if not await phase(label,steps): return false
+	native_ms.clear()
+	frames_ms.clear()
+	frame_clock = 0
+	timed_tick = native_tick()
+	timing = true
+	var ok := await phase(label,steps)
+	timing = false
+	if not ok: return false
 	var r: Dictionary = phases[-1]
+	var area: Dictionary = host.simulation_worker.workbench_scope_status()
+	var rect: Rect2i = area.get("region",Rect2i())
+	var covered := int(area.get("generation",-1)) == int(host.latest_snapshot.physics_world_generation)
+	if not check(covered and rect.has_area()==buffered,label+" · requested simulation mode reached worker"): return false
+	frames_ms.sort()
+	r.scope = area
+	r.native_samples = native_ms.size()
+	r.native_mean_ms = native_ms.reduce(func(a: float,v: float) -> float: return a+v,0.0)/maxi(1,native_ms.size())
+	r.frame_gap_p95_ms = frames_ms[floori(frames_ms.size()*0.95)] if not frames_ms.is_empty() else -1
+	print("WIDEWORLD_TIMING ",label," ",area," sampled ms ",r.native_mean_ms," p95 frame ",r.frame_gap_p95_ms)
+
 	print("WIDEWORLD_SAMPLE ",label," native/physical ",r.native_steps,"/",r.physical_steps," Hz ",r.semantic_steps_per_second," fps ",r.render_fps,
 		" Scout ",ui.body_state(1).position," Wisp ",ui.body_state(2).position," Runner ",ui.body_state(3).position)
 	return true
@@ -87,6 +120,11 @@ func hopper_sand() -> int:
 
 func tour() -> void:
 	var guide: Node = ui.wideworld
+	await process_frame
+	buffered = ui.simulation_scope.mode=="tiles"
+	if not check(buffered==("--wideworld-buffered" in OS.get_cmdline_user_args()),"correct startup area / "+ui.message): return
+	check(guide.area.is_visible_in_tree(),"simulation area accessible in guide")
+
 	print("WIDEWORLD_RENDER ",RenderingServer.get_current_rendering_driver_name()," ",host.material_publication_status().backend," ",host.material_publication_status().fallback_reason)
 
 	if not check(Setup.extent_of(ui.applied)==Map.EXTENT and ui.applied.actors.size()==3,"eight districts and three actors"): return
@@ -188,6 +226,14 @@ func tour() -> void:
 	if not check(ui.load_setup(),"reopen edited start / "+str(ui.message)): return
 	if not await until(installed,"reopen"): return
 	check(JSON.parse_string(doc)==JSON.parse_string(JSON.stringify(ui.applied,"",true,true)),"full authored start and finish survive")
+	check(ui.simulation_scope.mode=="whole" and not guide.row.visible,"fresh load discards temporary scope and tour")
+	if not check(ui.actions.invoke("wideworld.route") and ui.set_simulation_scope("tiles",Vector2i(321,96)),"tour and custom area"): return
+	var prior := int(host.latest_snapshot.physics_world_generation)
+	if not check(ui.pilot_model("pixeltank_scout_virtual"),"replace pilot on same terrain / "+ui.message): return
+	if not await until(func() -> bool: return installed() and host.latest_snapshot.physics_world_generation!=prior,"retained owner replacement"): return
+	check(guide.row.visible and ui.simulation_scope.mode=="tiles" and ui.simulation_scope.margin==Vector2i(321,96) and
+			ui.simulation_scope.generation==host.latest_snapshot.physics_world_generation,"tour and area rebound to retained terrain")
+
 	completed = true
 
 func verify_reopen() -> void:

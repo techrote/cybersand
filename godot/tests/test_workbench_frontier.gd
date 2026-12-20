@@ -39,6 +39,9 @@ func run() -> void:
 		"revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"headless":DisplayServer.get_name()=="headless"}
 	print("WB_FRONTIER ",JSON.stringify(result))
 	result["records"] = flow.records
+	result["discarded"] = flow.discarded_pages
+	result["discarded_producer_usec"] = flow.discarded_usec
+
 	result["terminal"] = flow.terminal_receipt
 	result["frame_usec"] = gaps
 	if not output.is_empty():
@@ -73,6 +76,23 @@ func _retirement_cases() -> void:
 				and not probe.queue.state().retired,"refusal drains without relaunching")
 	probe.close()
 	check(probe.terminal_receipt.get("status")=="cancelled" and probe.seen.is_empty(),"no receipt credit on producer failure")
+	probe.free()
+
+	# The producer has finished on the opposite shore. The camera is back at
+	# the west end before offer. Nothing can be credited, queued or retired.
+	probe = Frontier.new()
+	probe.wb = ui
+	probe.mode = "procedural"
+	probe.queue = FrontierQueue.new(host.last_uploaded_world_generation)
+	probe.in_flight = Source.COUNT-1
+	probe.thread = Thread.new()
+	if check(probe.thread.start(Source.produce.bind(probe.mode,probe.in_flight)) == OK,"launch private east page"):
+		if await until(func() -> bool: return not probe.thread.is_alive(),"private page ready"):
+			probe._process(0.0)
+			check(probe.discarded_pages==1 and probe.page.is_empty() and probe.waiting==-1
+				and probe.seen.is_empty() and probe.records.is_empty() and not probe.queue.state().busy
+				and probe.queue.state().reason_closed.is_empty() and probe._next()==0,"discard unoffered page after reversal")
+	probe.close()
 	probe.free()
 
 	# Replay a real installation reply with the stop racing receipt consumption,
@@ -142,6 +162,9 @@ func exercise_strip() -> bool:
 		if not check(ui.apply_settings(),"apply settings to streamed cells / "+str(ui.message)): return false
 		if not await until(func() -> bool: return not ui.busy() and host.last_uploaded_world_generation!=gen,
 				"retained terrain installed in new owner"): return false
+		if not check(ui.simulation_scope.mode=="tiles" and ui.simulation_scope.generation==host.last_uploaded_world_generation,
+				"rebind buffered tiles to retained terrain"): return false
+
 		if not check(flow.raw and flow.queue==null and flow.row.is_visible_in_tree() and "Flatten" in ui._save_block_reason(),
 				"retained owner keeps Flatten action and blocks bare start"): return false
 		var path := Setup._path(ui._name.text)

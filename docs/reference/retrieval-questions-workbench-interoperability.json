@@ -85,6 +85,22 @@
       ]
     },
     {
+      "id": "WB-INTEREST-008",
+      "query": "Does Ridgeline or Wideworld repay GEN006 time debt on re-entry, and when may a page be discarded?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Buffered sources resume without replaying elapsed ticks of the shared World.",
+        "Private producer values can be discarded before offer. Only the worker credits installation.",
+        "GEN006 pays debt by stepping separate complete Worlds."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_frontier_interest.gd::select",
+        "../godot/scripts/persistent_area_clock.gd::plan_background"
+      ]
+    },
+    {
       "id": "WB-SURFACES-001",
       "query": "How can I find controls in the Workbench Studio workspace, hide Pilot instruments and get back after Canvas focus?",
       "canonical": [

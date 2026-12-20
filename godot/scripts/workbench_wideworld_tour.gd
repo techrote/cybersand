@@ -10,6 +10,8 @@ const CREW := [
 ]
 var wb: Control
 var pending := 0
+var _buffered := false
+var area: Button
 var row: HFlowContainer
 var menu: OptionButton
 var info: Label
@@ -53,7 +55,7 @@ func _confirmed() -> void:
 		return
 	create()
 
-func create() -> bool:
+func create(buffered: bool = false) -> bool:
 	if wb.host.has_method(&"persistent_operation_allowed") and not str(wb.host.call(&"persistent_operation_allowed","strata",{})).is_empty():
 		return wb.refuse("Leave the persistent profile before loading Wideworld.")
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
@@ -65,16 +67,18 @@ func create() -> bool:
 	data[Setup.FINISH_REGION] = [342,268,32,52]
 	if not wb.apply(data,false,0,false,false,{},{},false): return false
 	pending = wb._pending_request_serial
+	_buffered = buffered
 	wb.message = "Building eight districts on one 8,192 × 512 canvas…"
 	return true
 
-func installed(serial: int) -> void:
+func installed(serial: int, retained: bool) -> void:
 	var fresh := pending > 0 and pending == serial
 	pending = 0
 	if Setup.extent_of(wb.applied) != Recipe.EXTENT:
 		if is_instance_valid(row): row.hide()
 		return
 	if not fresh:
+		if retained: return
 		if is_instance_valid(row):
 			row.hide()
 			_visited = false
@@ -85,8 +89,21 @@ func installed(serial: int) -> void:
 	row.show()
 	visit(0)
 	wb.message = "Wideworld · P to play. Choose a vehicle to pilot or a district to inspect. Edit the same World with PAINT."
+	var generation := int(wb.host.latest_snapshot.physics_world_generation)
+	if _buffered: _select_buffer.call_deferred(generation)
 	print("WIDEWORLD_READY ",JSON.stringify({"serial":serial,"actors":wb.applied.actors.size(),"extent":wb.applied.extent,
-		"generation":wb.host.last_uploaded_world_generation,"pilot":wb.pilot_id(),"preset":wb.workspace_layout.preset}))
+		"generation":generation,"pilot":wb.pilot_id(),"preset":wb.workspace_layout.preset}))
+
+func _select_buffer(generation: int) -> void:
+	# Wait until the install callback releases the authoring fence.
+	if wb.host.latest_snapshot == null or wb.host.latest_snapshot.physics_world_generation != generation: return
+	if wb.set_simulation_scope("tiles",Vector2i(256,128)):
+		wb.message = "Buffered tiles · distant rules can pause. P to play. Area shows the live bounds."
+
+func _area_hint() -> void:
+	area.tooltip_text = wb.simulation_scope.describe(wb)+"\nPause to change the border. The camera and all actors share one active rectangle."
+
+
 
 func _build_bar() -> void:
 	if is_instance_valid(row): return
@@ -109,6 +126,9 @@ func _build_bar() -> void:
 		var button: Button = wb._button(row,CREW[i][0],pilot.bind(i))
 		button.tooltip_text = CREW[i][3]
 		button.focus_mode = Control.FOCUS_NONE
+	area = wb._button(row,"Area…",wb.workspace_layout.show_simulation_area)
+	area.mouse_entered.connect(_area_hint)
+	_area_hint()
 	wb._button(row,"Hide",row.hide).tooltip_text = "Ctrl+K → Wideworld → Show or hide stops"
 	info = Label.new()
 	info.clip_text = true

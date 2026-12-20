@@ -599,7 +599,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		Aviary.open.call_deferred(self)
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
 		get_tree().remove_meta("cybersand_wideworld")
-		wideworld.create.call_deferred()
+		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args())
 	elif recovery.is_empty(): new_canvas.call_deferred()
 	else:
 		get_tree().remove_meta("cybersand_pixelboats_start")
@@ -1581,8 +1581,9 @@ func set_simulation_scope(mode: String, margin: Vector2i = Vector2i(128,128)) ->
 	return simulation_scope.select(self,mode,margin)
 
 func installed(candidate: Dictionary) -> void:
-	simulation_scope.reset()
 	var installed_request_serial := int(host.pending_microscenario_apply.get("serial",0))
+	var retained_cells := _pending_retain_generated and _pending_request_serial > 0 and _pending_request_serial == installed_request_serial
+	simulation_scope.installed(host,retained_cells)
 	var retained_flight_view := not _saved_view.is_empty()
 	var selected_material: int = int(candidate.material)
 	# Retained-cell settings replace the native owner, not the user's paint
@@ -1618,7 +1619,6 @@ func installed(candidate: Dictionary) -> void:
 		_material_baseline = _pending_material_baseline.duplicate(false)
 	_pending_generated.clear()
 	_pending_material_baseline.clear()
-	var retained_cells := _pending_retain_generated
 	_pending_retain_generated = false
 	applied = candidate.duplicate(true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
@@ -1771,7 +1771,7 @@ func installed(candidate: Dictionary) -> void:
 	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	pixelboats.installed()
-	wideworld.installed(installed_request_serial)
+	wideworld.installed(installed_request_serial,retained_cells)
 	frontier.installed(installed_request_serial,retained_cells)
 
 	yard.installed(installed_request_serial)
@@ -2923,6 +2923,9 @@ func _process(_delta: float) -> void:
 	# Show a current fault separately. Completed request errors are consumed
 	# once above; an old rejection must not follow later successful actions.
 	var owner_error: String = context.get("workbench_refusal","")
+	if owner_error.is_empty() and gcr.get("valid") == false and gcr.get("reason") == "tracked_surface_unavailable":
+		owner_error = "Tracked terrain unavailable · no body response applied."
+
 	if host.latest_snapshot != null and host.latest_snapshot.simulation_failed:
 		owner_error = host.latest_snapshot.last_tick_error
 	if not owner_error.is_empty() and not reason.contains(owner_error):

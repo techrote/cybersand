@@ -3,8 +3,10 @@ extends Node
 const Source = preload("res://scripts/workbench_frontier_source.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Format = preload("res://scripts/workbench_frontier_format.gd")
-const MODES := ["procedural","canvas","tiles","whole"]
-const DESCRIPTIONS := ["Generate ahead","Read canvas","Read tiles","Install all"]
+const MODES := Source.PROFILES
+var interest := preload("res://scripts/workbench_frontier_interest.gd").new()
+var discarded_pages := 0
+var discarded_usec := 0
 const STOPPING := "Stopping after this slice. Wait for the worker before flattening."
 var wb: Control
 var mode := ""
@@ -61,7 +63,7 @@ func _bar() -> void:
 	row = wb._row(wb)
 	row.name = "Frontier"
 	var badge := Label.new()
-	badge.text = "RIDGELINE    "+DESCRIPTIONS[MODES.find(mode)]
+	badge.text = "RIDGELINE    "+MODES[mode].title
 	badge.add_theme_color_override("font_color",Color("79e5d0"))
 	row.add_child(badge)
 	wb._button(row,"‹",move.bind(-1)).tooltip_text = "West 512 cells"
@@ -69,7 +71,7 @@ func _bar() -> void:
 	var pad := SpinBox.new()
 	wb._spin(row,"Ahead ±",pad,0,1024,64,256)
 	pad.value_changed.connect(func(v: float) -> void: _prefetch = int(v))
-	pad.editable = mode!="whole"
+	pad.editable = not MODES[mode].all_pages
 	progress = ProgressBar.new()
 	progress.max_value = Source.COUNT
 	progress.custom_minimum_size.x = 80
@@ -147,15 +149,11 @@ func _exit_tree() -> void:
 	close()
 
 func _next() -> int:
-	var lo := 0
-	var hi := Source.COUNT-1
-	if mode!="whole":
-		var x := floori(wb.host.camera_origin.x)
-		lo = maxi(0,floori(float(x-_prefetch)/Source.WIDTH))
-		hi = mini(Source.COUNT-1,floori(float(x+wb.host.current_view_size.x+_prefetch-1)/Source.WIDTH))
-	for i: int in range(lo,hi+1):
-		if not seen.has(i): return i
-	return -1
+	_observe_view()
+	return interest.select(seen)
+
+func _observe_view() -> void:
+	interest.observe(wb.host.camera_origin.x,wb.host.current_view_size.x,_prefetch,MODES[mode].all_pages)
 
 func _process(_delta: float) -> void:
 	if _installed:
@@ -180,7 +178,7 @@ func _process(_delta: float) -> void:
 		var partial := ""
 		if terminal_receipt.get("status","")=="partial":
 			partial = " · partial tile %02d (%d writes)" % [terminal_receipt.index+1,terminal_receipt.written]
-		_say("%s%s · %d/%d · flatten before saving" % [retired,partial,seen.size(),Source.COUNT])
+		_say("%s%s · %d/%d · Flatten before saving" % [retired,partial,seen.size(),Source.COUNT])
 		if retired == "Finished by player" and wb.message == STOPPING:
 			wb.message = "Streaming stopped. Pause and use Flatten to keep the current material plane."
 		return
@@ -195,15 +193,26 @@ func _process(_delta: float) -> void:
 	if in_flight>=0:
 		if thread.is_alive(): return
 		_join_producer()
-		if page.get("index",-1)!=waiting or not page.get("runs") is Array or not queue.offer(waiting,page.runs):
+		if page.get("index",-1)!=waiting or not page.get("runs") is Array:
 			queue.stop("Page missing or refused at %d" % waiting)
+			return
+		_observe_view()
+		if not interest.wants(waiting):
+			# As with a cancelled private GEN006 preparation, only unadopted
+			# values can be discarded. No native tick or resident-page credit.
+			discarded_pages += 1
+			discarded_usec += int(page.producer_usec)
+			waiting = -1
+			page = {}
+		elif not queue.offer(waiting,page.runs):
+			queue.stop("Page refused at %d" % waiting)
 			return
 		return
 	in_flight = _next()
 	if in_flight<0:
-		_say("%d/32 ready · %s" % [seen.size(),"pan for more" if seen.size()<32 else "all resident"])
+		_say("%d/%d ready · %s" % [seen.size(),Source.COUNT,"pan for more" if seen.size()<Source.COUNT else "all resident"])
 		return
-	_say("%d/32 · preparing %02d" % [seen.size(),in_flight+1])
+	_say("%d/%d · preparing %02d" % [seen.size(),Source.COUNT,in_flight+1])
 	begin_usec = Time.get_ticks_usec()
 	thread = Thread.new()
 	if thread.start(Source.produce.bind(mode,in_flight))!=OK:

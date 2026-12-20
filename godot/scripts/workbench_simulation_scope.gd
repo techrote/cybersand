@@ -37,6 +37,21 @@ func _stage() -> void:
 	horizontal.editable = picker.selected >= 2
 	vertical.editable = horizontal.editable
 
+# Apply with retained cells can create a new owner for the same document.
+# Rebind the applied preference only on the exact acknowledgement, discarding
+# the old camera cache. A fresh document always starts at Whole.
+func installed(host: Control, retained: bool) -> void:
+	if retained and mode != "whole" and _can_limit(host):
+		generation = int(host.latest_snapshot.physics_world_generation)
+		region = Rect2i()
+	else:
+		reset()
+
+func _can_limit(host: Control) -> bool:
+	return host.latest_snapshot != null and host.latest_snapshot.backend_name == "native-phased" \
+		and not host.workbench_mechanical_active() and not host.workbench_mechanical_replacement_required() \
+		and not host.has_method("persistent_operation_allowed")
+
 func reset() -> void:
 	mode = "whole"
 	generation = -1
@@ -51,7 +66,7 @@ func select(wb: Control, value: String, border: Vector2i) -> bool:
 	var host: Control = wb.host
 	if not host.paused or wb.applied.is_empty() or wb.busy() or host.latest_snapshot == null:
 		return wb.refuse("Pause and finish any edits before changing the area.")
-	if value != "whole" and (host.workbench_mechanical_active() or host.workbench_mechanical_replacement_required() or host.has_method("persistent_operation_allowed") or host.latest_snapshot.backend_name != "native-phased"):
+	if value != "whole" and not _can_limit(host):
 		return wb.refuse("Limited simulation needs ordinary phased Workbench play outside Structures and persistent areas.")
 	mode = value
 	margin = border

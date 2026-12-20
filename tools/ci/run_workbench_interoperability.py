@@ -33,6 +33,9 @@ MECHANICS = "CUMULATIVE_MECHANICAL_WORKBENCH"
 GOAL = "WORKBENCH_GOAL_RESULT"
 TRAVEL = "pixeltanks/test_travel_kit"
 AVIARY = "WB_AVIARY"
+TRACK_REFUSAL = "WORKBENCH_TRACK_REFUSAL"
+WIDEWORLD = "WIDEWORLD_RESULT"
+LOCKS = "WB_WIDEWORLD_LOCKS"
 # One clean profile per source case. A reader gets its own process and log
 # directory but needs the source profile and a successful write receipt.
 REOPEN = {"mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
@@ -52,6 +55,7 @@ CASES = {
     "fleet-trial": Case(4, script="test_workbench_track_fleet", args=("--drive", "--trial")),
     "track-recovery": Case(4),
     "track-tools": Case(4),
+    "track-refusal": Case(4, TRACK_REFUSAL),
     "pause-transfer": Case(4, script="test_workbench_track_tools", args=("--pause-transfer",)),
     "tracks-sand": Case(4),
     "tracks-water": Case(4),
@@ -96,6 +100,9 @@ CASES = {
     "material-study": Case(10),
     "aviary": Case(10, AVIARY),
     "aviary-reopen": Case(10, AVIARY, "test_workbench_aviary", ("--reopen",)),
+    "wideworld": Case(12, WIDEWORLD),
+    "wideworld-tiles": Case(12, WIDEWORLD, "test_workbench_wideworld", ("--wideworld-buffered",)),
+    "wideworld-locks": Case(12, LOCKS),
 }
 GROUPS = {
     "all": list(CASES),
@@ -103,7 +110,8 @@ GROUPS = {
     "saves": ["mixed-inlet", "tracked", "mixed-document", "mixed-reopen", "goal", "route-codec", "course-authoring",
               "aviary", "aviary-reopen"],
     "controls": ["session-lifetime", "track-course", "track-fleet", "fleet-trial", "track-recovery",
-                 "track-tools", "pause-transfer", "tracks-water", "air-deck", "ferry", "lift-dock", "route", "relay"],
+                 "track-tools", "track-refusal", "pause-transfer", "tracks-water", "air-deck", "ferry", "lift-dock",
+                 "route", "relay"],
     "scope": ["mechanical-shared", "mechanical-shared-exit", "mechanical-shared-retirement", "quay-overload",
               "pause-transfer", "mixed-document", "structure-authoring", "route-codec", "route", "relay-miss"],
     "mixed": ["mixed-inlet", "transfer-quay", "mixed-document", "mixed-yard", "air-deck",
@@ -112,9 +120,11 @@ GROUPS = {
     "window": ["sim-window", "scope-whole", "scope-tiles"],
     "streaming": [name for name in CASES if name.startswith("frontier-")],
 
-    **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i] for i in range(3, 11)},
+    **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i]
+       for i in sorted({case.phase for case in CASES.values()})},
 }
 GROUPS["authoring"] = GROUPS["phase10"]
+GROUPS["showcase"] = GROUPS["phase12"]
 
 
 def select(names):
@@ -241,23 +251,33 @@ def parse_result(folder, marker, native, revision, name=""):
         row = json.loads(payload, object_pairs_hook=unique)
     except (ValueError, RecursionError) as exc:
         raise ValueError("invalid JSON footer") from exc
-    if marker == "WB_WORKSPACE":
-        if (not isinstance(row, dict) or type(row.get("failures")) is not int
-                or row["failures"] != 0 or row.get("errors") != []):
+    if marker in ("WB_WORKSPACE", TRACK_REFUSAL):
+        if not isinstance(row, dict) or type(row.get("failures")) is not int or row["failures"] != 0:
+            raise ValueError("invalid failure count")
+        if marker == "WB_WORKSPACE" and row.get("errors") != []:
             raise ValueError("invalid workspace verdict")
+        if marker == TRACK_REFUSAL and (row.get("reason") != "tracked_surface_unavailable"
+                                      or row.get("stale") != "owner_or_response"
+                                      or row.get("generic") != "native_refusal"):
+            raise ValueError("incorrect tracked refusal control")
         row["failures"] = []
     if (not isinstance(row, dict) or type(row.get("checks")) is not int or row["checks"] <= 0
             or row.get("failures") != [] or row.get("ok", True) is not True or row.get("passed", True) is not True):
         raise ValueError("missing checks or failed assertions")
-    if marker in ("WB_LIFETIME", GOAL, "WB_TRACKED", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER", AVIARY) and row.get("native") != native:
+    pinned = ("WB_LIFETIME", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER", AVIARY, LOCKS)
+    if marker in (*pinned, GOAL, "WB_TRACKED") and row.get("native") != native:
         raise ValueError("native hash differs or missing")
     if marker == MECHANICS and (row.get("native_sha256") != native or row.get("ok") is not True):
         raise ValueError("mechanics native hash differs or missing")
-    if marker in ("WB_LIFETIME", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER", AVIARY) and row.get("revision") != revision:
+    if marker in pinned and row.get("revision") != revision:
         raise ValueError("source label differs or missing")
-    if marker in ("MIXED_INLET_RESULT", GOAL, "WB_MIX_PACING", AVIARY) and row.get("passed") is not True:
+    if marker in ("MIXED_INLET_RESULT", GOAL, "WB_MIX_PACING", AVIARY, LOCKS, TRACK_REFUSAL) and row.get("passed") is not True:
         raise ValueError("missing completion flag")
     result = {"checks": row["checks"]}
+    if marker == WIDEWORLD:
+        if row.get("buffered") is not (name == "wideworld-tiles"):
+            raise ValueError("incorrect Wideworld simulation area")
+        result["buffered"] = row["buffered"]
     if marker == "WB_ART_INSPECTOR" and (type(row.get("http_requests")) is not int or row["http_requests"] != 0):
         raise ValueError("missing or nonzero provider request count")
     if marker == "PAINT_EDITOR_WORKBENCH" and row.get("reopen") != "":

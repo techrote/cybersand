@@ -2237,6 +2237,8 @@ func workbench_mechanical_publish(lease_id: int, step_serial: int = 0, sample: D
 			return {"accepted":false,"reason":"missing_shared_response"}
 		_capture_workbench_result(response)
 		if _workbench_display.is_empty():
+			if _workbench_result.get("reason","") == "tracked_surface_unavailable":
+				return {"accepted":false,"reason":"tracked_surface_unavailable"}
 			return {"accepted":false,"reason":"mechanical_actor_response_missing"}
 		# Payloads use the same inventory and verified sample as ordinary
 		# Workbench. This is a completed frontier, outside Rapier callbacks.
@@ -2944,7 +2946,11 @@ func _capture_workbench_result(frozen: Dictionary = {}) -> void:
 		# terrain. Never add fields to a frozen ObjectShard response in place.
 		var surfaces := TrackEnvironment.capture(_world,_workbench_extent,sample,_world_generation,_mechanical_lease_active)
 		if surfaces.is_empty():
-			_workbench_result = {"valid":false,"reason":"tracked_surface_unavailable"}
+			# Keep the verified envelope for the bridge's ownership check. No
+			# native wrenches or old surface rows may cross a failed read.
+			_workbench_result = {"valid":false,"reason":"tracked_surface_unavailable",
+				"session":packet.session,"epoch":packet.epoch,"response":packet.get("response",""),
+				"sample_tick":packet.get("sample_tick",-1),"rows":[]}
 			return
 		_workbench_result = packet.duplicate()
 		_workbench_result["track_surfaces"] = surfaces
@@ -4196,7 +4202,6 @@ func art_queue(points: PackedInt32Array, material: int, scope: Rect2i, protected
 					break
 	if reason.is_empty():
 		if _frontier != null: _frontier.stop("Art command")
-		if _frontier != null: _frontier.stop("Art edit")
 		_art_pending = {"points":points.duplicate(),"material":material,"scope":scope,"protected":protected.duplicate(),"epoch":epoch,
 			"generation":_world_generation,"settings_revision":_construction_settings_revision,"approval":approval.duplicate(true)}
 	_mutex.unlock()

@@ -10,6 +10,28 @@ func check(value: bool,label: String) -> void:
 	if not value: failures.append(label)
 
 func _initialize() -> void:
+	var interest := preload("res://scripts/workbench_frontier_interest.gd").new()
+	interest.observe(512.25,512,0,false)
+	check(interest.first==4 and interest.last==8 and interest.wants(8) and not interest.wants(9),"partial east cell")
+	interest.observe(512,512,256,false)
+	check(interest.low==2 and interest.high==9 and interest.select({})==4,"visible before speculative")
+	var visible := {4:true,5:true,6:true,7:true}
+	interest.observe(0,512,256,false)
+	interest.observe(512,512,256,false)
+	check(interest.select(visible)==8,"eastward preference")
+	interest.observe(2048,512,256,false)
+	interest.observe(512,512,256,false)
+	check(interest.select(visible)==3,"westward reversal")
+	interest.observe(3584,512,256,false)
+	check(not interest.wants(3) and interest.select({})==28,"jump to opposite edge")
+	interest.observe(3584,512,0,true)
+	var installed := {}
+	for pass_index: int in Format.COUNT:
+		var index := interest.select(installed)
+		if index<0 or index>=Format.COUNT: break
+		installed[index]=true
+	check(installed.size()==Format.COUNT and interest.select(installed)==-1,"whole is finite and resident")
+
 	var raw := PackedInt32Array([128,124,24,12,58])
 	var bytes := Format.encode(1,raw)
 	check(Format.decode(1,bytes)==raw,"round trip")

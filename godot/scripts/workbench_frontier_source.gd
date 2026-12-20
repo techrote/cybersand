@@ -9,6 +9,17 @@ const SEED := Format.SEED
 const LIMIT := Format.LIMIT
 const PATH := "res://frontier/"
 
+# One catalogue for CLI admission, presentation, scheduling and I/O.
+# "whole" changes demand, never the byte format or the cellular tick policy.
+enum Provider { GENERATE, ATLAS, TILE }
+const PROFILES := {
+	"procedural":{"title":"Generate ahead","provider":Provider.GENERATE,"all_pages":false},
+	"canvas":{"title":"Read canvas","provider":Provider.ATLAS,"all_pages":false},
+	"tiles":{"title":"Read tiles","provider":Provider.TILE,"all_pages":false},
+	"whole":{"title":"Install all","provider":Provider.ATLAS,"all_pages":true},
+}
+
+
 static func generate(index: int) -> PackedInt32Array:
 	var values := PackedInt32Array()
 	for run: Array in Landscape.tile(index,SEED): values.append_array(PackedInt32Array(run))
@@ -18,14 +29,17 @@ static func write_page(file: FileAccess,index: int,values: PackedInt32Array) -> 
 	file.store_buffer(Format.encode(index,values))
 
 static func read_page(mode: String, index: int) -> PackedInt32Array:
-	var atlas := mode in ["canvas","whole"]
+	if mode not in PROFILES or index<0 or index>=COUNT: return PackedInt32Array()
+	var provider: int = PROFILES[mode].provider
+	if provider not in [Provider.ATLAS,Provider.TILE]: return PackedInt32Array()
+	var atlas := provider==Provider.ATLAS
 	var file := FileAccess.open(PATH+("ridge.csf" if atlas else "ridge-%02d.csf" % index),FileAccess.READ)
 	return Format.read_one(file,index,atlas)
 
 static func produce(mode: String,index: int) -> Dictionary:
 	var start := Time.get_ticks_usec()
-	if index < 0 or index >= COUNT or mode not in ["procedural","canvas","tiles","whole"]: return {}
-	var data := generate(index) if mode=="procedural" else read_page(mode,index)
+	if index < 0 or index >= COUNT or mode not in PROFILES: return {}
+	var data := generate(index) if PROFILES[mode].provider==Provider.GENERATE else read_page(mode,index)
 	if data.is_empty() or data.size()%5 != 0 or data.size()>5*LIMIT: return {}
 	var runs: Array = []
 	for i: int in range(0,data.size(),5):

@@ -434,7 +434,10 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		_clear_track_observations()
 	if not _live_members(): return _refuse("retired_body")
 	if packet.get("epoch") != _epoch or packet.get("session") != _session or packet.get("response") != _response: return _refuse("owner_or_response")
-	if not packet.get("valid",false): return _refuse("native_refusal")
+	if not packet.get("valid",false):
+		if not _track_sections.is_empty() and packet.get("reason","") == "tracked_surface_unavailable":
+			return _refuse("tracked_surface_unavailable")
+		return _refuse("native_refusal")
 	if snapshot_serial <= _last_snapshot: return _refuse("duplicate_snapshot")
 	var rows: Variant = packet.get("rows")
 	if not rows is Array or rows.size() != _members.size(): return _refuse("layout")

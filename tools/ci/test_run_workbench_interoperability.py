@@ -53,6 +53,10 @@ class Interoperability(unittest.TestCase):
             report["http_requests"] = 0
         if marker == "PAINT_EDITOR_WORKBENCH":
             report["reopen"] = env.get("PAINT_REOPEN", "")
+        if marker == runner.WIDEWORLD:
+            report = {"checks": 12, "failures": [], "buffered": "--wideworld-buffered" in command}
+        if marker == runner.LOCKS:
+            report["passed"] = True
         (folder / "session.log").write_bytes(f"{marker} {json.dumps(report)}\n".encode())
         (folder / "errors.log").touch()
         return 1 if folder.name == "ferry" else 0
@@ -67,7 +71,7 @@ class Interoperability(unittest.TestCase):
         self.assertIn("mixed-reopen", runner.select(["quick"]))
         self.assertIn("pause-transfer", runner.select(["phase4,phase6"]))
         self.assertTrue({"mixed-document", "mixed-reopen", "route-codec", "goal"} <= set(runner.select(["saves"])))
-        self.assertTrue({"track-tools", "ferry", "route"} <= set(runner.select(["controls"])))
+        self.assertTrue({"track-tools", "track-refusal", "ferry", "route"} <= set(runner.select(["controls"])))
         self.assertTrue({"quay-overload", "relay-miss", "pause-transfer"} <= set(runner.select(["scope"])))
         with self.assertRaises(ValueError):
             runner.select(["unknown-case"])
@@ -86,6 +90,39 @@ class Interoperability(unittest.TestCase):
             self.assertNotEqual(first[key], third[key])
         with self.assertRaises(SystemExit):
             self.invoke("--quick")
+
+    def test_showcase_has_independent_profiles_and_no_reopen(self):
+        self.fixture("wideworld", "wideworld_locks")
+        expected = ["wideworld", "wideworld-tiles", "wideworld-locks"]
+        self.assertEqual(expected, runner.select(["phase12", "showcase"]))
+        code, rows = self.invoke("--cases", "showcase")
+        self.assertEqual(0, code)
+        self.assertEqual(expected, list(rows))
+        self.assertIs(rows["wideworld"]["buffered"], False)
+        self.assertIs(rows["wideworld-tiles"]["buffered"], True)
+        (whole, _), (tiles, _), (locks, _) = self.calls
+        self.assertEqual(whole[-1], "res://tests/test_workbench_wideworld.gd")
+        self.assertNotIn("--", whole)
+        self.assertEqual(tiles, whole + ["--", "--wideworld-buffered"])
+        self.assertEqual(locks[-1], "res://tests/test_workbench_wideworld_locks.gd")
+        self.assertEqual(3, len({env["APPDATA"] for _, env in self.calls}))
+        with self.assertRaisesRegex(ValueError, "incorrect Wideworld"):
+            self.parse(b'WIDEWORLD_RESULT {"checks":12,"failures":[],"buffered":false}',
+                       marker=runner.WIDEWORLD, name="wideworld-tiles")
+
+    def test_track_refusal_discriminates_stale_and_generic_controls(self):
+        row = {"checks": 3, "failures": 0, "passed": True, "reason": "tracked_surface_unavailable",
+               "stale": "owner_or_response", "generic": "native_refusal"}
+
+        def parse(receipt):
+            return self.parse(b"WORKBENCH_TRACK_REFUSAL " + json.dumps(receipt).encode(),
+                              marker=runner.CASES["track-refusal"].marker, name="track-refusal")
+
+        self.assertEqual({"checks": 3}, parse(row))
+        for key, value in (("failures", False), ("failures", 1), ("passed", False), ("reason", "native_refusal"),
+                           ("stale", row["reason"]), ("generic", row["reason"])):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                parse({**row, key: value})
 
     def test_authoring_and_aviary_reopen(self):
         expected = ["layer-stamp", "art-inspector", "test-play", "transparent-paste", "material-study", "aviary", "aviary-reopen"]

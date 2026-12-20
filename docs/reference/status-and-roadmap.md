@@ -12,14 +12,17 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## Continuous Workbench integration — 20 December 2026
 
-**Current on the isolated desktop candidate through phase 8.**
+**Current on the isolated desktop candidate through Wideworld (phase 12).**
 [One World and its regression ladder](../architecture/workbench-interoperability.md)
 cover the shared Structures lease, tracked roster, mixed authored starts,
 ferry, flight deck, crane, fracture and chemical cascade, ordered course
 actions and a serial regression runner. A shared mechanical session on
 a bounded single-plane canvas has different constraints from the ordinary
-worker. Equipment, scale and pacing still have documented limits. Earlier
-Wideworld and Studio previews are separate from final authoring acceptance.
+worker. Equipment, scale and pacing still have documented limits. Studio adds reversible layer inspection, decorative stamps, an isolated
+playtest and separate material studies. Wideworld tests the eight-stop
+canvas with a shared camera and actor simulation region. Ridgeline tests
+off-thread generation and prepared reads on an actor-free strip. Independent
+GEN006 areas retain their existing catch-up clock. Desktop proof only.
 
 **Approved direction.** PixelBoats, PixelTanks, PixelFlyers and ObjectShard must compose in one editable pixel World. Full integration remains open. The [current boundaries and ordered work](../architecture/workbench-interoperability.md) distinguish ordinary actor placement from dedicated workshops, exclusive leases and separate save formats.
 
