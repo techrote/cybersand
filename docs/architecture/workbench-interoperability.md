@@ -62,6 +62,29 @@ custody, pause and teardown before replacing the exclusive lease. Resolve the
 M5 and Structures gravity assumptions explicitly. Never delete a refusal to
 make a fixture appear to load.
 
+### Phase 3 closure criteria • 20 December 2026
+
+Local integration base `d82290476d58` descends from `b4b230d48a7e` via
+`32318f3e84f1`. It adds only evidence to that Windows player. Shared
+Structures remains opt-in. Signal Reach keeps its existing explicit switch.
+The ordinary threaded owner and exclusive main-thread lease are alternatives.
+A physics callback, command, provisional substep or completed native call
+alone cannot acknowledge a public turn.
+
+| Obligation | Observable desktop acceptance |
+| --- | --- |
+| Ordinary lifetime | Session lifetime, pause-transfer and Step suites. Check unique World, space, IDs, input release and one new accepted turn on Step. Inject an incomplete physics callback. It must pause without consuming further turns and expose recovery. |
+| Shared Structures | Existing dry, wet, overload, exit, retirement and lease tests. Check disjoint actor and material owners, contact impulse, conserved cells, four solver segments to one accepted tick and no second stepper. A refused final response must leave the last accepted frontier and presentation credit intact, then allow replacement. |
+| Publication | Failed World, tick, recovery, image ring and material completion cases. A failure during copy or late acknowledgement must never supply success or a new healthy visible snapshot. |
+| Replacement | Exercise retained placement, cancel and stale completion across a new generation. Compare live roster, terrain, inputs and visible receipt before and after. Verify restart and disposal. |
+| Persistence | Save an authored mixed start, reopen in another process, verify actors and cells and drive again. Retain separate GEN006 ownership and time-debt rules. |
+| Regression | Run the integrated interoperability and failure suites against identified inputs. Render interactive paths, compare all 180 Signal Reach samples to Studio20b Whole, jump and freeze/resume. Record actual native and display rates separately. |
+
+These are experimental desktop gates. A supported refusal must preserve
+custody and a route back to play. Raw Rapier or native motion past a failed
+frontier must be disclosed and quarantined. No rollback, runtime publication,
+automatic default promotion or live simulation save is implied.
+
 ## 4. Reusable actor capabilities
 
 **Planned.** Extend the existing catalogue and physical session. Keep model IDs,
