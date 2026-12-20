@@ -10,6 +10,12 @@ const Tracked = preload("res://scripts/pixeltanks/workbench_tracked_profile.gd")
 func run() -> void:
 	root.size = Vector2i(1600,900)
 	var baseline := Catalog.ids()
+	var rig := {"model":"pixeltank_excavator_virtual"}
+	var too_late := [rig,{"model":Tracked.ID},{"model":Tracked.ID},{"model":Tracked.ID},rig]
+	check("first four" in Catalog.capacity_error(too_late),"material tool limit also applies to a repeated model")
+	too_late.pop_back()
+	check(Catalog.capacity_error(too_late).is_empty(),"four actors with an excavator first fit")
+
 	check(Tracked.ID not in baseline and Catalog.ids(true).slice(0,baseline.size()) == baseline,
 		"opt-in composition preserves the original ordered catalogue")
 	check(Catalog.has_model("scout") and Catalog.has_model(Tracked.ID) \

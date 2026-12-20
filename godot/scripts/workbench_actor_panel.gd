@@ -55,6 +55,15 @@ var capacity_limit_info := Label.new()
 var diagnostics := TextEdit.new()
 var tuning: Dictionary = {}
 var track_trial := CheckButton.new()
+var support_friction := SpinBox.new()
+var _support_row: Control
+var _copy_button: Button
+var _equipment_apply: Button
+var _inspected_controls: Label
+var _equipment_note: Label
+var _shown_model := ""
+var _shown_owner := ""
+var _copied_position := {}
 const TrackCourse = preload("res://scripts/pixeltanks/workbench_track_course.gd")
 var _tracks: Control
 var _courses := OptionButton.new()
@@ -229,7 +238,7 @@ func _build_actors(column: Control) -> void:
 	wb._button(row,"Focus",wb.focus_selected)
 	wb._button(row,"Reset",wb.reset_selected)
 	wb._button(row,"Remove",wb.remove_selected)
-	_note(column,"Inspection keeps the current pilot and NPC sources. Reset, replacement, equipment Apply and authored placement prepare a new owner before changing the applied composition.")
+	_inspected_controls = _note(column,"")
 	row = wb._row(column)
 	wb._spin(row,"Spawn X",placement_x,0,16384,0.25,0)
 	wb._spin(row,"Y",placement_y,0,16384,0.25,0)
@@ -239,6 +248,8 @@ func _build_actors(column: Control) -> void:
 	row = wb._row(column)
 	wb._button(row,"Apply authored placement (paused)",_apply_placement)
 	wb._button(row,"Read current pose",_read_current_pose)
+	_copy_button = wb._button(row,"Duplicate at X/Y",_duplicate)
+	_copy_button.tooltip_text = "Pause and edit Spawn X and Y. Duplicate uses the inspected actor’s saved angle, applied tuning, controller and starting equipment. Live motion and cargo stay with their owners."
 	_note(column,"Pause and choose Place whole actor to drag on the canvas. Q/E rotate, Shift uses fine steps, Escape cancels. Release commits once. Save start stores authored position and orientation, not live momentum or ragdoll deformation.")
 
 
@@ -292,11 +303,13 @@ func _build_equipment(column: Control) -> void:
 	_note(column,"Starting loadout belongs to the saved composition. Applying it prepares a replacement session and restarts controller/resource state; live source handoff preserves the current item.")
 	var row: Control = wb._row(column)
 	wb._label(row,"Mounted equipment")
-	usable.add_item("None",-1)
-	for index: int in Usables.count(): usable.add_item(Usables.name_for(index),index)
+	# OptionButton assigns an automatic ID to -1. Keep the None row distinct
+	# from usable zero and map the selected position back to a catalogue index.
+	usable.add_item("None")
+	for index: int in Usables.count(): usable.add_item(Usables.name_for(index))
 	row.add_child(usable)
-	wb._button(row,"Apply equipment / restart",func() -> void: wb.apply_actor_equipment(wb.selected_id(),usable.get_selected_id()))
-	_note(column,"Human equipment: M / Alt use, N drop, U attach. The pointer remains reserved for the chosen canvas tool. A released equipment body retains its actual body/proxy allocation. Unsupported mounts refuse instead of inventing an attachment.")
+	_equipment_apply = wb._button(row,"Apply equipment / restart",_apply_equipment)
+	_equipment_note = _note(column,"")
 
 
 func _build_physics(column: Control) -> void:
@@ -338,6 +351,12 @@ func _build_physics(column: Control) -> void:
 	track_trial.visible = false
 	row.add_child(track_trial)
 	wb._button(row,"Apply actor tuning / restart",_apply_tuning)
+	_support_row = wb._row(column)
+	wb._spin(_support_row,"Support friction",support_friction,0.0,1.0,0.01,0.85)
+	support_friction.tooltip_text = "Friction of deployed outrigger feet. Apply actor tuning to restart with the new value."
+	support_friction.value_changed.connect(func(_value: float) -> void: _mark_dirty("tuning"))
+	wb._label(_support_row,"G · extend or retract feet")
+	_support_row.hide()
 	_note(column,"Live Paint retains the existing Brush, Eraser and right-button erasing. Pause for Line, Rectangle, Fill, selection, Paste and Undo/Redo. Grab and Place own the pointer exclusively; close this window to interact with the canvas.")
 
 
@@ -393,6 +412,7 @@ func _apply_capacity() -> void:
 
 
 func _apply_tuning() -> void:
+	if not _inspection_current(): return
 	var id: int = wb.selected_id()
 	var values := _staged_values("tuning")
 	_begin_apply("tuning",values,id)
@@ -401,6 +421,7 @@ func _apply_tuning() -> void:
 
 
 func _apply_placement() -> void:
+	if not _inspection_current(): return
 	var id: int = wb.selected_id()
 	var values := _staged_values("placement")
 	_begin_apply("placement",values,id)
@@ -451,6 +472,7 @@ func _staged_values(kind: String) -> Dictionary:
 			var options: Dictionary = wb.actor(wb.applied,wb.selected_id()).get("options",{}).duplicate(true)
 			for key: String in tuning: options[key] = tuning[key].value
 			if track_trial.visible: options.track_trial = track_trial.button_pressed
+			if _support_row.visible: options.support_friction = support_friction.value
 			return options
 		"placement":
 			return {"x":placement_x.value,"y":placement_y.value,"angle":placement_angle.value}
@@ -528,7 +550,7 @@ func _focused_apply(kind: String) -> bool:
 	match kind:
 		"settings": return _editing([stiffness,damping,max_force,grid_size,rotation_step,fine_step])
 		"capacity": return _editing([logical_limit,body_limit,proxy_limit])
-		"tuning": return _editing(tuning.values())
+		"tuning": return _editing(tuning.values()) or _editing([support_friction])
 		"placement": return _editing([placement_x,placement_y,placement_angle])
 	return false
 
@@ -678,10 +700,63 @@ func _place() -> void:
 
 
 func _replace() -> void:
-	if model.selected >= 0 and wb.selected_id() > 0: wb._replace_actor(_models[model.selected])
+	if model.selected >= 0 and _inspection_current(): wb._replace_actor(_models[model.selected])
+
+
+func _inspection_current() -> bool:
+	var actor: Dictionary = wb.actor(wb.applied,wb.selected_id())
+	if actor.is_empty() or wb.selected_id() != _shown_id or actor.model != _shown_model \
+			or _owner_run_id() != _shown_owner or Catalog.control_for(actor) != _shown_control:
+		wb.refuse("The inspected actor or its controller changed. Check the refreshed fields and try again.")
+		refresh(true)
+		return false
+	return true
+
+
+func _duplicate() -> void:
+	if not _inspection_current(): return
+	if _tuning_dirty:
+		wb.refuse("Apply the inspected actor’s tuning before duplicating it.")
+		return
+	var target := Vector2(placement_x.value,placement_y.value)
+	var id := int(wb.applied.next_id)
+	if wb.duplicate_selected(target):
+		_copied_position = {"id":id,"target":target,"version":_edit_versions.placement}
+	refresh()
+
+
+func _apply_equipment() -> void:
+	if not _inspection_current() or usable.disabled or usable.selected < 0: return
+	wb.apply_actor_equipment(wb.selected_id(),usable.selected - 1)
+
+
+func _show_inspection(actor: Dictionary) -> void:
+	var empty := actor.is_empty()
+	var entry := {} if empty else Catalog.entry(str(actor.model))
+	usable.disabled = not bool(entry.get("equipment",false))
+	_equipment_apply.disabled = usable.disabled
+	source.disabled = empty
+	enabled.disabled = empty
+	cadence.editable = not empty
+	_inspected_controls.visible = not empty
+	if empty:
+		_equipment_note.text = "Inspect an actor under Actors to see its equipment."
+		usable.select(0)
+		policy.visible = false
+		return
+	_inspected_controls.text = "#%d · %s" % [actor.id,entry.controls]
+	_inspected_controls.tooltip_text = "%s · %d bodies · %d masks\n%s" % [entry.name,
+		entry.parts,Catalog.proxy_count(str(actor.model),actor.get("pixelflyers",{})),"\n".join(entry.limitations)]
+	if Catalog.Tracked.has_model(str(actor.model)):
+		_equipment_note.text = "This chassis uses its fitted equipment. " + str(entry.controls)
+	elif usable.disabled:
+		_equipment_note.text = "%s has no interchangeable equipment mount." % entry.name
+	else:
+		_equipment_note.text = "M / Alt to use, N to drop, U to attach. A released body still occupies its allocated slot."
 
 
 func _apply_control() -> void:
+	if not _inspection_current(): return
 	var a: Dictionary = wb.actor(wb.applied,wb.selected_id())
 	if a.is_empty() or source.selected < 0: return
 	var config := Catalog.control_for(a)
@@ -709,18 +784,29 @@ func refresh(force: bool = false) -> void:
 			instances.add_item("#%d · %s" % [a.id,Catalog.entry(a.model).get("name",a.model)],a.id)
 	instances.select(maxi(0,instances.get_item_index(inspected)))
 	var a: Dictionary = wb.actor(wb.applied,inspected)
+	var inspected_model := str(a.get("model",""))
+	var changed := _shown_id != inspected or inspected_model != _shown_model
+	var owner := _owner_run_id()
+	_copy_button.disabled = a.is_empty() or not wb.host.paused
+	if not _copied_position.is_empty() and inspected == _copied_position.id and not a.is_empty():
+		if _edit_versions.placement == _copied_position.version and Setup.point(a.spawn) == _copied_position.target:
+			_placement_dirty = false
+		_copied_position.clear()
 	if _tuning_id > 0 and _tuning_id != inspected and _tuning_dirty:
 		_last_apply_kind = "tuning"
 		_apply_feedback("tuning","Unapplied tuning for #%d was discarded when inspecting #%d." % [_tuning_id,inspected])
 	if _placement_id > 0 and _placement_id != inspected and _placement_dirty:
 		_last_apply_kind = "placement"
 		_apply_feedback("placement","Unapplied placement for #%d was discarded when inspecting #%d." % [_placement_id,inspected])
-	if _tuning_id != inspected or (not _tuning_dirty and not _editing(tuning.values())):
+	if changed or (not _tuning_dirty and not _focused_apply("tuning")):
 		_tuning_id = inspected
 		var options: Dictionary = a.get("options",Setup.DEFAULT_OPTIONS)
-		var model := str(a.get("model",""))
-		track_trial.visible = Catalog.Tracked.has_model(model) and model.ends_with("_virtual")
+		track_trial.visible = Catalog.Tracked.has_model(inspected_model) and inspected_model.ends_with("_virtual")
 		track_trial.set_pressed_no_signal(bool(options.get("track_trial",false)))
+		var gear: Dictionary = Catalog.Tracked.definition(inspected_model).get("tracked_equipment",{}) if track_trial.visible else {}
+		_support_row.visible = bool(gear.get("outriggers",false))
+		support_friction.visible = _support_row.visible
+		support_friction.set_value_no_signal(float(options.get("support_friction",gear.get("support_friction",0.85))))
 
 		var fleet_tuning := Catalog.Fleet.index_for_id(str(a.get("model",""))) >= 0
 		var flight_plant := str(a.get("model","")) in Catalog.Flight.IDS
@@ -728,7 +814,7 @@ func refresh(force: bool = false) -> void:
 			tuning[option_key].set_value_no_signal(float(options.get(option_key,Setup.DEFAULT_OPTIONS[option_key])))
 			tuning[option_key].editable = not a.is_empty() and (fleet_tuning or option_key == "budget" or (not flight_plant and option_key in ["mass_multiplier","inertia_multiplier"]))
 		_tuning_dirty = false
-	if _placement_id != inspected or (not _placement_dirty and not _editing([placement_x,placement_y,placement_angle])):
+	if changed or (not _placement_dirty and not _editing([placement_x,placement_y,placement_angle])):
 		_placement_id = inspected
 		if not a.is_empty():
 			placement_x.set_value_no_signal(float(a.spawn[0]))
@@ -739,13 +825,16 @@ func refresh(force: bool = false) -> void:
 		set_sandbox_state(wb.call("actor_sandbox_state"))
 	_observe_apply("tuning",_sandbox_state)
 	_observe_apply("placement",_sandbox_state)
-	if _shown_id != inspected:
+	if changed or owner != _shown_owner:
 		_issued.clear()
 		observation.text = "No inspected actor." if a.is_empty() else ""
 	var config: Dictionary = {} if a.is_empty() else Catalog.control_for(a)
-	if force or _shown_id != inspected or config != _shown_control:
+	if force or changed or owner != _shown_owner or config != _shown_control:
 		_shown_id = inspected
+		_shown_model = inspected_model
+		_shown_owner = owner
 		_shown_control = config.duplicate(true)
+		_show_inspection(a)
 		source.clear()
 		if not a.is_empty():
 			for mode: String in Catalog.entry(a.model).controllers:
@@ -760,8 +849,7 @@ func refresh(force: bool = false) -> void:
 			cadence.set_value_no_signal(config.decision_ticks)
 			policy.select(0 if config.policy == "fixture" else 1)
 			policy.visible = config.source == "policy" and config.policy != "ambient"
-			usable.select(maxi(0,usable.get_item_index(int(config.usable_index))))
-			usable.disabled = not bool(Catalog.entry(a.model).equipment)
+			usable.select(int(config.usable_index)+1)
 	pilot_info.text = "Pilot: %s · Inspecting: %s" % [wb.pilot_description(),"none" if a.is_empty() else "#%d %s" % [inspected,a.model]]
 	status.text = wb.message
 	if not a.is_empty() and wb.host.physical_actor_session != null:

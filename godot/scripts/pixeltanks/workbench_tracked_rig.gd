@@ -69,6 +69,11 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		for mount: Vector2 in section._mounts:
 			rollers.append(mount + Vector2.DOWN * float(section.definition.suspension_travel))
 		_rollers.append(rollers)
+	if review_options.has("support_friction"):
+		if not _definition.get("tracked_equipment",{}).get("outriggers",false):
+			close()
+			return ERR_INVALID_DATA
+		_definition.tracked_equipment.support_friction = float(review_options.support_friction)
 	if _definition.has("tracked_equipment"):
 		_equipment = TrackedEquipment.new()
 		_equipment.visible = false

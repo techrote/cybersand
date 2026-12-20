@@ -999,7 +999,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		"reason": str(constrained.get("reason", "contact_response_refused")),
 		"native_receipt": constrained, "observation": corrected}
 
-func _native_segment_payload(observation: Dictionary) -> Dictionary:
+func _material_motion_payload(observation: Dictionary) -> Dictionary:
 	var poses: Array = []
 	if (int(observation.get("generation",0)) != _generation
 		or int(observation.get("roster_revision",0)) != _roster_revision
@@ -1026,12 +1026,19 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 			"pose_serial":_material_pose_serial,"x":values[offset],"y":values[offset + 1],
 			"rotation":rotation,"vx":values[offset + 3],"vy":values[offset + 4],
 			"angular_velocity":values[offset + 5],"sleeping":values[offset + 9] != 0.0})
+	return {"poses":poses}
+
+
+func _native_segment_payload(observation: Dictionary) -> Dictionary:
+	var payload := _material_motion_payload(observation)
+	if payload.is_empty(): return {}
 	var immutable: Dictionary = {}
 	if _shared_actors != null:
 		immutable = _shared_actors.sample(self)
 		if immutable.is_empty():
 			return {} # A step was consumed. Quarantine instead of silently dropping occupancy.
-	return {"poses":poses,"workbench_sample":immutable}
+	payload["workbench_sample"] = immutable
+	return payload
 
 
 # Owner-side witness for a refused commit: every body whose rectangles leave the
@@ -1945,6 +1952,9 @@ func continue_m5_micro_retirement(stop_after: String = "", max_operations: int =
 
 
 func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
+	if _shared_actors != null and not _shared_actors.current(self):
+		return {"accepted":false,"reason":"world_support_stale_shared_session"}
+
 	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size()>256:
 		return {"accepted":false,"reason":"world_support_completed_owner_boundary_required"}
 	if _m5_enabled and int(m5_status().get("microfragment_count",0))>0:
@@ -1984,7 +1994,13 @@ func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
 			woken.append(int(id))
 	refresh_dynamic_states()
 	_publish()
-	var payload: Dictionary = _native_segment_payload(observe())
+	# A paused removal publishes the material wake, without consuming an actor
+	# segment. Sampling the actor bridge here would require a real Rapier step
+	# and can drain controller requests or invalidate the complete pose list.
+	if _shared_actors != null and not _shared_actors.current(self):
+		return _material_hold("world_support_lost_shared_session",receipt)
+	var payload := _material_motion_payload(observe())
+	if payload.is_empty(): return _material_hold("world_support_pose_publication",receipt)
 	var acknowledged: Dictionary = _native_world.object_shard_accept_motion(payload.get("poses",[]))
 	if not acknowledged.get("ok",false):
 		return _material_hold("world_support_wake_publication",{"removal":receipt,"wake":acknowledged})

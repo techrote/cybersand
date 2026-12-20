@@ -528,11 +528,17 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 			+ (["hydromechanics"] if a.options.has("hydromechanics") else []) \
 			+ (["flotation_damping"] if a.options.has("flotation_damping") else []) \
 			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else []) \
+			+ (["support_friction"] if a.options.has("support_friction") else []) \
 			+ (["track_trial"] if a.options.has("track_trial") else [])):
 		return "Missing or unknown body settings."
 	if a.options.has("track_trial") and (not a.options.track_trial is bool \
 			or not ActorCatalog.Tracked.has_model(model) or not model.ends_with("_virtual")):
 		return "Travel kit requires a virtual-track PixelTank and a boolean setting."
+	if a.options.has("support_friction"):
+		if not ActorCatalog.Tracked.has_model(model) or not _number(a.options.support_friction,0.0,1.0) \
+				or not ActorCatalog.Tracked.definition(model).get("tracked_equipment",{}).get("outriggers",false):
+			return "Support friction requires physical outriggers and a value from 0 to 1."
+
 
 	for calm_key: String in ["flotation_damping","flotation_pitch_damping"]:
 		if not a.options.has(calm_key): continue

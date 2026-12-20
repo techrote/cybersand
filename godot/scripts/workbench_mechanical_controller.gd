@@ -8,6 +8,7 @@ const Scenarios = preload("res://scripts/workbench_mechanical_scenarios.gd")
 const Overlay = preload("res://scripts/workbench_mechanical_overlay.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
+const Span = preload("res://scripts/workbench_structure_span.gd")
 const WORKERS: Array[int] = [1,2,4,6]
 const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
@@ -50,6 +51,8 @@ var _closing: bool = false
 var _retirement: RefCounted
 var _enable_pending: bool = false
 var _enable_generation: int = -1
+var span: Span
+var _span_toggle: Button
 
 func bind(main: Control, workbench: Control) -> void:
 	host = main
@@ -114,6 +117,12 @@ func _build_panel() -> void:
 	scroll.add_child(column)
 	_label(column,"STRUCTURES · EXPERIMENTAL / DRAFT HOLD")
 	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Pause on a canvas up to 1024 × 1024. For existing actors, opt into the shared space. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
+	_span_toggle = _button(_row(column),"Timber span…",_toggle_span)
+	_span_toggle.toggle_mode = true
+	span = Span.new()
+	column.add_child(span)
+	span.mount(self)
+	span.hide()
 	_mixed = CheckButton.new()
 	_mixed.text = "Share actor space · experimental · 4 segments"
 	_mixed.tooltip_text = "Keep the paused actor roster. Structures takes over terrain and physics. Restore start to leave."
@@ -180,6 +189,10 @@ func _build_panel() -> void:
 	_replace_confirmation.ok_button_text = "Restore start / Structures off"
 	_replace_confirmation.confirmed.connect(restore_start)
 	add_child(_replace_confirmation)
+
+func _toggle_span() -> void:
+	span.visible = _span_toggle.button_pressed
+	if not span.visible: span.cancel()
 
 func _refresh_scenario_help() -> void:
 	if _help != null and _scenario != null:
@@ -564,6 +577,10 @@ func _refresh_controls() -> void:
 	if not is_instance_valid(_panel) or not is_instance_valid(bench): return
 	var replacement_required: bool = host.workbench_mechanical_replacement_required()
 	_mixed.disabled = owns_world() or _enable_pending or replacement_required
+	_span_toggle.disabled = _mixed.disabled
+	if _span_toggle.disabled and span.visible:
+		_span_toggle.set_pressed_no_signal(false)
+		_toggle_span()
 	_enable.disabled = owns_world() or _enable_pending or replacement_required
 	_disable.disabled = not owns_world() and not replacement_required
 	_workers.disabled = owns_world() or replacement_required

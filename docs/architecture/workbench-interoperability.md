@@ -574,3 +574,39 @@ fixed anchor, release and support stroke. The private build changes compiled
 inputs. The repository checker correctly blocks both retained production
 runtimes on source provenance. Keep this branch and evaluator experimental.
 No production manifest or runtime is replaced.
+
+## 5 implementation · mixed authored starts
+
+**Current on the local desktop branch after 554eff6ba5, 2026-12-20.**
+Pause, inspect under Configuration → Actors, apply tuning, then Duplicate
+at X/Y. The new ID takes the authored angle, settings and controller, excluding
+flight velocity. Checks cover saved and live footprints, owner identity and
+capacity. Outrigger rigs expose support friction. Bucket and blade carriers
+need one of the first four slots. Save start keeps the design and edits.
+Live fractures and motion stay outside the authored start.
+
+Before enabling mechanics, open Structures → Timber span… on a paused
+single-plane canvas up to 1024 × 1024. Enter the beam's top left, width
+24–72 and pier height 8–48. Preview, View on canvas, reopen and Place span.
+One PAINT action builds a six-cell Wood beam one clear row above two four-cell
+Wall piers. Share actor space, Enable, play to seat and pause to withdraw each
+pier. Restore start for another run.
+
+**Windows evidence.** Same tools and second private DLL as §4. Run the
+scripts under godot/tests as above with a 150 s timeout. In one isolated
+profile run test_workbench_mixed_document twice, adding -- --reopen only in
+the second process. mixed01 passed 44 and 27 with rendered reopen. Pause
+initially displayed a lagging tick. mixed02 waited for publication and observed
+both clocks at 43, 168 segments, one 256-cell body from y=143 to 180.40.
+After an incomplete panel edit failed to parse, actor_configuration passed
+51, configuration_native 61, manipulation 78, equipment_extent 29, topology
+19, interaction 100, capacity 4742 and test_workbench_tracked 52.
+
+test_workbench_structure_authoring first read stale field text (span01),
+then withdrew 96 cells but held on complete_body_roster (span02). A paused
+wake had tried to observe a nonexistent actor step. Only real steps now
+sample controllers. Paused removal validates the lease and publishes the
+complete material cohort alone. span03 at 1280 × 720 passed 39 checks,
+including Undo/Redo, withdrawal of 192 Wall cells, a 24.001-cell fall
+and 288 Wood cells retained at tick 124 with the same crawler and feet.
+test_workbench_mechanical_support passed 47 in the ordinary control.

@@ -1929,12 +1929,18 @@ func _replace_actor(model: String) -> bool:
 	# Independent placement and the explicit Defaults action still use defaults.
 	for key: String in old.options:
 		if key == "budget" or (key in ["mass_multiplier","inertia_multiplier"] and model not in ActorCatalog.Flight.IDS) \
-				or Fleet.index_for_id(model) >= 0:
+				or (Fleet.index_for_id(model) >= 0 and key in Setup.DEFAULT_OPTIONS):
+			replacement.options[key] = old.options[key]
+		elif old.model == model:
 			replacement.options[key] = old.options[key]
 	next.actors[next.actors.find(old)] = replacement
 	next.selected = next.next_id
 	next.next_id = int(next.next_id)+1
 	return _change_actor(next,int(next.selected),"Switched to")
+
+func duplicate_selected(pos: Vector2) -> bool:
+	return preload("res://scripts/workbench_actor_copy.gd").duplicate_selected(self,pos)
+
 
 func remove_selected() -> bool:
 	if not _editable(): return false

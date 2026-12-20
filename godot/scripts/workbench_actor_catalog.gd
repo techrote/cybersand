@@ -177,7 +177,8 @@ static func control_error(model: String, value: Variant) -> String:
 static func resource_usage(actors: Array) -> Dictionary:
 	var result := {"actors":actors.size(), "ambient_controllers":0, "bodies":0, "proxies":0, "joints":0, "authored_links":0, "error":""}
 	var counts := {}
-	for actor: Variant in actors:
+	for slot: int in actors.size():
+		var actor: Variant = actors[slot]
 		if not actor is Dictionary or not actor.get("model") is String:
 			result.error = "Invalid actor definition."
 			return result
@@ -197,7 +198,11 @@ static func resource_usage(actors: Array) -> Dictionary:
 			for joint: Dictionary in data.get("joints", []):
 				joints += 3 if joint.type == "spring" else (2 if joint.type == "slide" else 1)
 			counts[model] = {"bodies":count, "proxies":proxy_count(model,actor.get("pixelflyers",{})),  "joints":joints,
-				"authored_links":data.get("joints", []).size()}
+				"authored_links":data.get("joints", []).size(),
+				"material_tool":data.get("tracked_equipment",{}).get("kind","") in ["blade","excavator"]}
+		if slot >= Tracked.TrackedEquipment.MAX_OWNERS and counts[model].material_tool:
+			result.error = "Blade and bucket carriers need a slot among the first four actors. Place them before the other vehicles."
+			return result
 		for key: String in ["bodies", "proxies", "joints", "authored_links"]:
 			result[key] += int(counts[model][key])
 	return result
