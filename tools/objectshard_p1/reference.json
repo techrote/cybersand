@@ -1,0 +1,196 @@
+{
+  "settled": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 40,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        152,
+        4,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "slim": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        255,
+        144,
+        2,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "flat": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        253,
+        152,
+        6,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "levelLoad": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        152,
+        4,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "bound": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "chip_source": [
+      [
+        251,
+        144,
+        3,
+        3
+      ],
+      [
+        255,
+        144,
+        3,
+        3
+      ],
+      [
+        254,
+        145,
+        1,
+        1
+      ]
+    ],
+    "post_intervals": 40,
+    "drive": [
+      0.0,
+      -22464.0
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "record_weight": true,
+    "record_landing": true
+  },
+  "fork28": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 28,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        152,
+        4,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "fork32": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 32,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        253,
+        152,
+        6,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  }
+}

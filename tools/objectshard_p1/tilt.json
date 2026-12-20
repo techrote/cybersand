@@ -1,0 +1,56 @@
+{
+  "jam": 1,
+  "segments": 8,
+  "post_intervals": 166,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "drive": [
+    0,
+    0
+  ],
+  "drive_from": 4,
+  "trace_rubble_region": [
+    236,
+    140,
+    276,
+    240
+  ],
+  "support_schedule": [
+    [
+      4,
+      236,
+      170,
+      40,
+      2
+    ]
+  ],
+  "egress_hold_until": 118,
+  "egress_actuation": [
+    [
+      4,
+      16,
+      0,
+      10000,
+      6,
+      0
+    ],
+    [
+      16,
+      28,
+      0,
+      10000,
+      -6,
+      0
+    ]
+  ],
+  "egress_return": [
+    66,
+    247
+  ],
+  "operator_mode": true
+}

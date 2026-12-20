@@ -34,6 +34,7 @@ occupied cells, reports whether it separated and refuses honestly when too small
 Native debris uses [exact settlement shortcuts](operations/m5-tower-continuation-006.md#exact-settlement-shortcuts-default-on) by default.
 [Debris sleep](operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default)
 trades load fidelity for less processing on resting native rubble. It starts off.
+The [P1 contact trials](operations/objectshard-p1-contact-trials.md) cover opt-in level carriage, signed kick, mirrored torque, guided withdrawal and the straight packing comparison. Ordinary coupling remains off.
 Its optional [Sleeping weight](operations/objectshard-sleep-load-001.md) (Draft,
 2026-12-17) keeps sleeping rubble's weight and moment on the body holding it.
 [Rocking lever holds](operations/objectshard-lever-holds-001.md) (Draft, 2026-12-17)

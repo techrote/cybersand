@@ -1,0 +1,561 @@
+{
+  "ordinary": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0.0,
+      -22464.0
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "record_landing": true
+  },
+  "centre": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        144,
+        4,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "wide": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        253,
+        144,
+        6,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "levelLoad": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        152,
+        4,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "settled": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 40,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        152,
+        4,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "flat": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        253,
+        152,
+        6,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "slim": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        255,
+        144,
+        2,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "stowed": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        152,
+        4,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "thinMid": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        255,
+        149,
+        2,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "offset": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0.0,
+      -22464.0
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "cargo_x": 254,
+    "record_landing": true
+  },
+  "offsetM": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0.0,
+      -22464.0
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "cargo_x": 254,
+    "mirror": true,
+    "record_landing": true
+  },
+  "left": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        252,
+        144,
+        3,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "right": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -22464
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        257,
+        144,
+        3,
+        3
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "bound": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "chip_source": [
+      [
+        251,
+        144,
+        3,
+        3
+      ],
+      [
+        255,
+        144,
+        3,
+        3
+      ],
+      [
+        254,
+        145,
+        1,
+        1
+      ]
+    ],
+    "post_intervals": 40,
+    "drive": [
+      0.0,
+      -22464.0
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "record_weight": true,
+    "record_landing": true
+  },
+  "fork28": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 28,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        254,
+        152,
+        4,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "fork32": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 32,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "post_intervals": 40,
+    "drive": [
+      0,
+      -18720
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true,
+    "ballast": [
+      [
+        253,
+        152,
+        6,
+        2
+      ]
+    ],
+    "record_weight": true,
+    "record_landing": true
+  },
+  "stopper": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 16,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "withdraw_at": 4,
+    "coupling": 1,
+    "drive": [
+      0.0,
+      14976.0
+    ],
+    "drive_from": 4,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ],
+    "side_stop": [
+      [
+        247,
+        166,
+        1,
+        4
+      ]
+    ]
+  },
+  "opposite": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 16,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "withdraw_at": 4,
+    "coupling": 1,
+    "drive": [
+      0.0,
+      14976.0
+    ],
+    "drive_from": 4,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ],
+    "side_stop": [
+      [
+        264,
+        166,
+        1,
+        4
+      ]
+    ]
+  },
+  "slow": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 16,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "withdraw_at": 4,
+    "coupling": 1,
+    "drive": [
+      0,
+      9984
+    ],
+    "drive_from": 4,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ]
+  },
+  "fast": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 16,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "withdraw_at": 4,
+    "coupling": 1,
+    "drive": [
+      0,
+      18720
+    ],
+    "drive_from": 4,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ]
+  },
+  "shallow": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 16,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "withdraw_at": 4,
+    "coupling": 1,
+    "drive": [
+      0,
+      7488
+    ],
+    "drive_from": 4,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ]
+  },
+  "loose": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 16,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 6,
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "withdraw_at": 4,
+    "coupling": 1,
+    "drive": [
+      0.0,
+      14976.0
+    ],
+    "drive_from": 4,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ],
+    "brick_x": 253
+  }
+}

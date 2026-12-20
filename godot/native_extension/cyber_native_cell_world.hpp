@@ -123,6 +123,21 @@ public:
     [[nodiscard]] Dictionary object_shard_set_debris_sleep_load(int mode);
     [[nodiscard]] Dictionary object_shard_debris_sleep_load_status(bool full = false) const;
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow, 2 deliver (default 0).
+    [[nodiscard]] Dictionary object_shard_set_support_reaction(int mode);
+    [[nodiscard]] Dictionary object_shard_support_reaction_status(bool full = false) const;
+    // OBJECTSHARD-SHARED-WEDGE-001: 0 off (default), 1 on.
+    [[nodiscard]] Dictionary object_shard_set_shared_wedge(int mode);
+    // OBJECTSHARD-SUPPORTED-REST-001: 0 off (default), 1 rest certificates.
+    [[nodiscard]] Dictionary object_shard_set_supported_rest(int mode);
+    [[nodiscard]] Dictionary object_shard_supported_rest_status(bool full = false) const;
+    [[nodiscard]] Dictionary object_shard_sealed_weight_shadow_pair(const Dictionary& identity, std::int64_t cargo, std::int64_t receiver) const;
+    [[nodiscard]] Dictionary object_shard_shared_wedge_status() const;
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001: 0 off (default), 1 rubble pair exchange.
+    [[nodiscard]] Dictionary object_shard_set_rubble_coupling(int mode);
+    [[nodiscard]] Dictionary object_shard_rubble_coupling_status(bool full = false) const;
+    [[nodiscard]] Dictionary object_shard_set_rubble_transit(int mode, double segment_seconds);
+    [[nodiscard]] Dictionary object_shard_rubble_transit_status(bool full = false) const;
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.
     void object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only = false);
