@@ -140,6 +140,8 @@ var _runtime_label := ""
 var _processor_label := ""
 var workspace_layout: Node
 var goal: Control
+var wideworld: Node
+
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
@@ -525,6 +527,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.mount(self)
 	goal = preload("res://scripts/workbench_goal.gd").new()
 	goal.mount(self)
+	wideworld = preload("res://scripts/workbench_wideworld_tour.gd").new()
+	wideworld.mount(self)
 	actions.register_action("tools.pixelflyers","Flight & Wind Lab","Select aircraft, weather and environments; inspect the running flight.",pixel_flight.open)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
@@ -544,6 +548,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		get_tree().remove_meta("cybersand_pixelboats_start")
 		get_tree().remove_meta("cybersand_pixelboats_start_model")
 		pixelboats.load_scene.call_deferred(boating_scene,{},Vector2i.ZERO,boating_model)
+	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
+		get_tree().remove_meta("cybersand_wideworld")
+		wideworld.create.call_deferred()
 	elif recovery.is_empty(): new_canvas.call_deferred()
 	else:
 		get_tree().remove_meta("cybersand_pixelboats_start")
@@ -1626,6 +1633,7 @@ func installed(candidate: Dictionary) -> void:
 	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	pixelboats.installed()
+	wideworld.installed(installed_request_serial)
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():
 		preload("res://tests/support/material_audition_launcher_witness.gd").attach(self)
 	_report_launch_admission()

@@ -350,3 +350,85 @@ Windows headless test `test_paint_transparent_paste.gd` passed 47 checks.
 A four by two stamp over Metal verified both paths by reading native cells,
 including Undo and Redo. The test compares preview spans and checks the
 unchanged Flip H path. It does not score the visual quality of the preview.
+
+## 12. Wideworld — Windows, 20 December 2026
+
+**Current candidate.** Run `godot --path godot -- --wideworld` or pause in
+the ordinary Workbench and search **Wideworld** in Ctrl+K. Creating the map
+from a current scene requires confirmation. The launch goes through the
+feature launcher, shared setup, actor catalogue and native installation.
+`workbench_wideworld.gd` supplies the ordinary rectangular edit recipe.
+`workbench_wideworld_tour.gd` binds the eight stops to the existing camera
+and pilot controls. Show or hide stops restores the tour on a reloaded
+8,192 × 512 start. These are fixed map positions. The artwork can be changed
+independently of the prompts. The previous camera view is available through
+Alt+Left.
+
+| Stop | Try this |
+| --- | --- |
+| Beacon Field | Press P and drive the Scout right with D through the finish. Brake with S or reverse with A. Pilot Wisp with W and A/D. |
+| Ochre Exchange | Pause, choose Eraser at radius 12 and click (1370,333). Play. Try the matching rust hopper. |
+| Highwater Arcade | Cut the amber sluice under the raised Water channel. |
+| Signal Reach | Pilot Runner. W applies throttle, S reverses and A/D change pitch. |
+| Leviathan Strand | Release the sand in the fossil's jaw. |
+| Cinder Kilns | Ignite timber and try cutting a firebreak. |
+| Prism Hollow | Empty the glacial pool into the cavern. |
+| The Orrery | Catch the falling dust below the brass rings. |
+
+These are proposed interventions. Only the route below has a live material
+and motion result. There are 5,642 stamps and 8,625 compiled rectangles
+against a capacity of 32,768. The recipe contains 132,180 Water cells. It
+does not install a separate simulation, an infinite water source or a new
+Water law. The eight stops have one lifetime, even off camera.
+
+**Reproduction.** Use the Windows runtime and DLL pair recorded above.
+Source is `69cd113d141b7fc07832a4c8d07e727fdd2d51f7` plus the Wideworld
+change in this commit. With an empty disposable profile, run the following
+commands from the root. Set `CYBERSAND_PIXELBOATS_OUTPUT` to an empty
+writable directory and reuse it and the profile for the second process.
+Allow 150 seconds per run. The camera tour captures actual Godot viewports
+only when running with a display. The regression uses scripted Workbench
+actions, keys and pointer input. It does not qualify physical input feel.
+
+```sh
+godot --rendering-driver opengl3 --path godot --script res://tests/test_workbench_wideworld.gd -- --retain-for-reopen
+godot --headless --path godot --script res://tests/test_workbench_wideworld.gd -- --verify-reopen
+```
+
+**Observed.** On Windows 11, Ryzen 5 5600X and TITAN RTX at 1600 × 900,
+the same Wave Flow start passed 92 checks per rendered run. Wisp climbed
+from Y 66.22 to 58.91 in 32 steps. Scout passed the finish at step 210.
+The Wisp body reported a matching Scout chassis RID at step 246 with zero
+initial impulse. Subsequent samples reached a peak impulse magnitude of
+59.64 and Wisp moved from X 410 to 424.52. This is a direct actor contact.
+It establishes neither vehicle boarding nor coupled ObjectShard custody.
+
+During 180 propulsion steps Runner advanced 56.22 cells. The initial
+last-step-only work check failed. Sampling every available distinct physical
+step showed positive wet forward work on 170 of 180 observations. At step
+426 the throttle was 1, hull wet area 277.44, propulsor wetness 0 and force
+0. The last sample remains a loss of propulsion. After the hopper edit the
+native Sand count in [1336,340,192,99] rose from 0 to 1,284 in 80 physical
+steps. A fresh process passed 17 checks including whole-document equality
+and a 46.90-cell drive after loading the edited start. One retained save
+had SHA-256 `55a6c75242c35653270cd815069b117c80a1b837b4b480b0808898a0e42ef61a`.
+
+**Timing.** Alternating the existing display modes via process-local
+`CYBERSAND_MATERIAL_PUBLICATION` on the same scene produced these readings.
+Hz counts native ticks completed per wall second. Upload is the mean
+elapsed call time observed during propulsion and can include waiting.
+GPU utilisation before each process was 79–87 percent. These are loaded
+desktop observations. There is no general 60 Hz or renderer superiority claim.
+
+| Mode in run order | Scout Hz | Runner Hz | Spill Hz | Upload ms | Native tick ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| full | 49.43 | 33.93 | 35.21 | 18.91 | 6.91 |
+| blit | 48.29 | 55.66 | 53.98 | 4.92 | 7.52 |
+| blit | 48.93 | 57.12 | 55.67 | 4.87 | 7.11 |
+| full | 48.11 | 33.69 | 54.47 | 18.87 | 7.24 |
+
+The engine default remains unchanged. The tiled launcher is an optional
+performance comparison. Earlier full-upload trials under other loads
+reached only 17.65 Hz on OpenGL and 22.02 Hz on ANGLE during propulsion.
+Track the completed native ticks alongside GPU and CPU timing. Neither
+load, driver nor Water cost was isolated by those earlier runs.

@@ -77,8 +77,7 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 		layout.tabs.current_tab = 0
 		wb._name.grab_focus()
 		wb._name.select_all()).tooltip_text = "Name, save or load a start"
-	if wb.get("wideworld") != null:
-		_button(left,"Wideworld…",_action.bind("wideworld.open")).tooltip_text = "Open the eight-district map"
+	_button(left,"Wideworld…",_action.bind("wideworld.open")).tooltip_text = "Open the eight-district map"
 
 	dock = VBoxContainer.new()
 	right.add_child(dock)
