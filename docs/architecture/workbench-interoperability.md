@@ -1084,3 +1084,118 @@ receipt. The worker alone credits installation. Geometry stays resident.
 Tests cover a reversal before offer, partial writes on retirement, a retained
 settings change and byte-identical paused material from four launch profiles.
 The selection algorithm shares no Area graph, mutable World or cache handle.
+
+## Signal Reach • Main PC evidence, 20 December 2026
+
+Experimental only, branch `codex/signal-reach20`, implementation and player
+`32318f3e84f1df435c978179e30368e924d3ef1a` on Studio20b
+`b4b230d48a7e647563d528963d7965839d2e4c19`. No defaults changed.
+The private DLL SHA-256 is
+`bb12e591b0b9165c4e39fa64730ff8ff81bb2c64d6cfe5f30ad55eebf9a7fe4d`.
+The Windows ZIP SHA-256 is
+`c9ab01571c90cfa5ed180ef1c7da3c02a852fdc6e4350485143205cbdc405687`.
+Verified 585 build inputs against Git and 4,239 extracted files including the
+pin. LLVM MinGW 20260826 x64, Godot 4.7 stable 5b4e0cb0f, Rapier2D 0.35.2.
+Main PC Windows 11 Ryzen 5600X and TITAN RTX driver 581.80. OpenGL
+Compatibility, 1600 × 900, blit, default worker request 0 and capacity hint 6.
+Each run received an isolated profile and the full eight-stop Workbench tour.
+Allow 300 seconds per case. No production library refresh. Repository
+production provenance fails on both platforms by design for this private build.
+
+### Reproduction and scoring
+
+Re-extracted Studio20b and ran Whole, current Buffer, then its original
+external 3328 border fixture. Each matched both respective archived traces
+(A/D, B/C, E/F). To repeat on the new extracted evaluator run
+
+```text
+python -B run-signal.py A=whole B=buffer C=border D=basin E=tight F=tight G=whole H=tight J=whole K=tight L=jump M=wholeJump gap
+python -B run-signal.py wakewholeN wakewholeP wakebasinN wakebasinP wakeclipN wakeclipP
+```
+
+A/G/J Whole and E/F/H/K tight include the alternating G/H/J/K pair.
+Per-mode medians of per-run measurements follow. Buffer, 3328 and
+Basin256 are single controls. The physical step and all six quantities
+at steps 247–426 were compared exactly in each run to the archived Whole
+trace. Applied native Hz uses 186 and 180 successive completion intervals
+ending at ticks 238 and 426. FPS uses drawn frame deltas over each timed
+leg. Frame gaps are process intervals, not monitor scanout. Native cost
+uses the worker's simulation call timestamps. The published snapshot rate
+can lag by one step. It is also recorded in the receipts.
+
+| Area | Leg | Accepted Hz | Drawn FPS | Frame p95 / p99 ms | Native ms | Eligible cells | Mean scanned |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Whole | Scout | 49.23 | 59.73 | 19.68 / 32.71 | 7.98 | 4194304 | 9357 |
+| Whole | Runner | 59.28 | 60.00 | 18.09 / 33.94 | 6.31 | 4194304 | 10696 |
+| Buffer ±256 | Scout | 59.48 | 60.06 | 17.92 / 19.74 | 4.05 | 1867776–1900544 | 453 |
+| Buffer ±256 | Runner | 59.93 | 60.02 | 17.52 / 18.13 | 5.03 | 2129920 | 1792 |
+| Buffer ±3328 | Scout | 59.05 | 59.97 | 17.96 / 33.03 | 5.82 | 2260992 | 453 |
+| Buffer ±3328 | Runner | 58.70 | 60.03 | 17.64 / 19.64 | 6.66 | 3833856 | 1900 |
+| Basin ±256 | Scout | 59.35 | 59.68 | 18.03 / 20.55 | 5.42 | 1343488 | 453 |
+| Basin ±256 | Runner | 59.30 | 60.03 | 18.05 / 20.34 | 5.60 | 950272 | 1792 |
+| Basin ±0 | Scout | 59.95 | 60.00 | 17.39 / 17.95 | 5.38 | 1212416 | 453 |
+| Basin ±0 | Runner | 59.56 | 60.00 | 17.50 / 18.41 | 5.44 | 819200 | 1792 |
+
+Eligible cells count source blocks including dormant terrain. Scanned is the
+native visited-cell counter and excludes other work such as Water strip
+processing. Regions do not promise proportional savings. No performance
+case fell back to Whole. In the separate 98-check spill test, applying
+32-cell Fine cores deliberately chose Whole and displayed the reason.
+Reinstating 64-cell cores restored the split. Both survived an accepted Step.
+
+**Behaviour.** Tight had 180/180 matches in all four runs, as did Basin256,
+3328 and both jump runs. Runner travelled 56.223876953125 cells. Whole and
+tight at pilot change (step 238) had wetness 0.073203 and wet area 125.4054.
+Before thrust (step 246) these were 0.994771 and 148.9180. Current Buffer
+was already different at step 238, then 0 and 144.7370 before thrust,
+0/180 matches starting at 247 and 45.17333984375 cells. Jumping away and
+back at steps 291 and 351 kept Runner piloted. Native source coverage
+included the Orrery at ticks 293–352. Both banks stayed included throughout.
+
+**Gap.** All tight Scout ticks used only [0,1088) and [3136,4416) in x,
+full height. The 2,048-cell gap had no scheduled sources. A 176 × 250
+Highwater crop including a moving spill kept the same digest from ticks 38
+to 111, while the Reach brush sampler regained 149 empty cells. On re-entry
+the Highwater lower witness rose from 864 Water cells to 2,921 at tick 208.
+Edge writes within the normal rule radius remain possible.
+
+**Performance limitation.** Tight ranged from 59.64 to 59.98 accepted Hz
+on Scout and 58.94 to 59.95 on Runner. Run K had a 33.62 ms Runner frame
+p99. No timed tight native call exceeded 9.06 ms. In F the 40.7 ms completion
+interval ending at native tick 247 included only 5.4 ms inside simulation.
+Separate foundation-counter runs with the identical boat trace recorded
+40 Scout holds waiting for the native sample on Whole, then one and two
+on tight. Runner had one and zero in those tight runs. The remaining constraint
+is frame and sample handoff pacing. No single cause for all stalls or
+guaranteed sustained 60 Hz is established.
+
+**Wake.** After a shared Whole lead-in, 220 neutral steps and 72 reverse
+or neutral steps, pause and compare the frontier at tick 293 plus 224
+accepted Steps. Inspect the 176 × 96 material mask at (3584,288).
+Under Whole the powered-minus-idle difference first reaches x=3712
+at tick 382, x=3720 at 390 and x=3744 at 407. The camera alone ends at
+3712. With Basin the camera edge is interior to the union. Both powered and
+idle matched their respective Whole occupancy strips and recorded Runner
+values at all 225 observations. With coverage clipped there, both strips
+first differ from Whole at tick 294. Recorded Runner state first differs
+at 380 powered and 383 idle. The powered-minus-idle signal reaches 3711 at
+376 but never reaches 3712 through tick 517. This is Water occupancy, with
+no claim of identical hidden fill, flux or later behaviour.
+
+The complete native WaveFlow suite passed 36/36 on local WSL Linux.
+`make build/test_wave_flow && ./build/test_wave_flow` used the same native
+inputs as Windows. Documentation and M11 checks passed. All nine focused
+Workbench retrieval queries hit their canonical route at rank one.
+No interactive DevRig session was connected, so results apply only to Main.
+
+For the secondary rendered regression use
+`python tools/ci/run_workbench_interoperability.py --graphical --cases ferry relay relay-miss window`
+with the extracted Godot executable, project, empty output, source revision
+and a 300 s per-case timeout. On Harbour Relay the same Scout moved from
+x=268.1225 to 329.3183 while the hull reached 335.9006 at step 447.
+Missing the brake left the Scout overboard (y=378.98) and progress at two
+despite the hull reaching x=394.20. Separately, the boarded Scout recorded
+deck support on 90/90 final ticks and cleared the pier. The pier control
+had 0/90 deck ticks. During sailing the hull and load advanced 38.54 and
+36.91 cells respectively. These are secondary controls on the ordinary
+Workbench route, independent of the Wideworld timing comparison.
