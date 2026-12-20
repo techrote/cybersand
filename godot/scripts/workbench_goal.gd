@@ -38,7 +38,7 @@ func mount(workbench: Control) -> void:
 func _missing() -> String:
 	return "" if wb.applied.has(Setup.FINISH_REGION) else "Set a finish region first."
 
-func _edit_reason(create: bool) -> String:
+func edit_guard() -> String:
 	if wb.applied.is_empty() or not wb.host.paused: return "Pause on an installed map first."
 	if wb._mechanical_owner_retired(): return "Restore the authored start before editing the retired World."
 	if wb.busy() or wb._camera_gesture_active(): return "Finish the current edit or step first."
@@ -47,6 +47,11 @@ func _edit_reason(create: bool) -> String:
 	reason = wb.authored_world_change_block_reason()
 	if not reason.is_empty(): return reason
 	reason = wb._save_block_reason()
+	if not reason.is_empty(): return reason
+	return ""
+
+func _edit_reason(create: bool) -> String:
+	var reason := edit_guard()
 	if not reason.is_empty(): return reason
 	if not create: return _missing()
 	var rect: Rect2i = wb.paint_editor.selection
@@ -107,20 +112,23 @@ func _process(_delta: float) -> void:
 	if visible: queue_redraw()
 
 func _root_pose() -> Variant:
+	return accepted_root(pilot)
+
+func accepted_root(actor: int) -> Variant:
 	var host: Control = wb.host
 	var session: Node = host.physical_actor_session
 	var frame: Dictionary = host._workbench_actor_frame
 	if not host.workbench_physical_frame_owned(frame) or frame.step <= 0 or frame.step != session.tick \
 			or frame.step != host._workbench_completed_step or frame.step != session.bridge.manual_step_count() \
 			or frame.completed_usec != host._workbench_completed_step_usec: return null
-	var slot: int = session.slot_for_instance(pilot)
+	var slot: int = session.slot_for_instance(actor)
 	if slot < 0 or not str(session._rigs[slot].fault).is_empty(): return null
 	var bridge: RefCounted = session.bridge
 	var root: int = bridge.actor_body_index(slot)
 	if root < 0 or root >= bridge._members.size(): return null
 	var member: Dictionary = bridge._members[root]
 	var row: Dictionary = frame.instances.get(member.instance_id,{})
-	if member.actor_instance_id != pilot or member.part_index != 0 or row.get("generation",-1) != member.generation \
+	if member.actor_instance_id != actor or member.part_index != 0 or row.get("generation",-1) != member.generation \
 			or row.get("slot",-1) != root or row.get("rid",-1) != bridge._body_rids[root].get_id(): return null
 	return row.pose.origin
 

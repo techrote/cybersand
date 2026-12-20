@@ -170,6 +170,7 @@ static func _canonical_setup(setup: Dictionary) -> Dictionary:
 	for index: int in setup.edits.size():
 		setup.edits[index] = Array(PackedInt32Array(setup.edits[index]))
 	for actor: Dictionary in setup.actors: Setup.canonical_actor_numbers(actor)
+	Setup.canonical_route_numbers(setup)
 	if setup.has(Setup.EQUIPMENT_KEY):
 		setup[Setup.EQUIPMENT_KEY] = Setup.Equipment.canonical(setup[Setup.EQUIPMENT_KEY])
 	return setup

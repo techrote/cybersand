@@ -31,6 +31,14 @@ const DEFAULT_OPTIONS := {"budget":20.0,"mass_multiplier":1.0,"inertia_multiplie
 	"thrust_multiplier":1.0,"torque_multiplier":1.0,"boost_multiplier":2.0}
 # Optional authored Play rectangle [x,y,width,height]. Never stores pilot progress.
 const FINISH_REGION := "finish_region"
+# Only the ordered recipe is authored. Progress, possession and pending
+# actions are always local to a live play session.
+const ROUTE_EVENTS := "route_events"
+const MAX_ROUTE_EVENTS := 16
+const ROUTE_ACTIONS := ["mark","pause","pilot","release","together"]
+const ROUTE_KEYS := ["label","actor","region","action","target"]
+# Reject control/format characters, line separators and padded labels.
+static var _invalid_route_text := RegEx.create_from_string("[\\p{C}\\p{Zl}\\p{Zp}]|\\A\\p{Zs}|\\p{Zs}\\z")
 const ROOT_KEYS := ["version","extent","actors","next_id","selected","edits","response","liquid_policy",
 	"normalize","rule_radius","source","material","brush","fire"]
 
@@ -619,9 +627,41 @@ static func valid_finish_region(region: Variant, size: Vector2i) -> bool:
 		and _integer(region[0],0,size.x-1) and _integer(region[1],0,size.y-1) \
 		and _integer(region[2],1,size.x-int(region[0])) and _integer(region[3],1,size.y-int(region[1]))
 
+static func valid_route_label(label: Variant) -> bool:
+	return label is String and label.length() >= 1 and label.length() <= 40 \
+		and _invalid_route_text.search(label) == null
+
+# Called after validating the entire roster. References are stable instance
+# IDs, never a roster offset, model, or transient physics body number.
+static func _route_error(events: Variant, actors: Array, size: Vector2i) -> String:
+	if not events is Array or events.is_empty() or events.size() > MAX_ROUTE_EVENTS:
+		return "Route events require 1–16 ordered steps. Remove the field to clear the route."
+	var pilots := {}
+	for actor: Dictionary in actors:
+		if ActorCatalog.supports(actor.model,"human"): pilots[int(actor.id)] = true
+	for index: int in events.size():
+		var row: Variant = events[index]
+		var prefix := "Route step %d · " % (index+1)
+		if not _keys(row,ROUTE_KEYS): return prefix+"Missing or unknown fields."
+		if not valid_route_label(row.label):
+			return prefix+"Use 1–40 printable characters without padding or line breaks."
+		if not valid_finish_region(row.region,size):
+			return prefix+"Choose a non-empty rectangle of whole cells inside the canvas."
+		if not _integer(row.actor,0,2147483646) or (row.actor != 0 and not pilots.has(int(row.actor))):
+			return prefix+"Choose the current pilot or an existing pilotable actor."
+		if not row.action is String or row.action not in ROUTE_ACTIONS:
+			return prefix+"Unknown action."
+		if not _integer(row.target,0,2147483646): return prefix+"Invalid target ID."
+		if row.action in ["pilot","together"]:
+			if row.action == "together" and row.actor == row.target: return prefix+"Choose two different actors."
+			if not pilots.has(int(row.target)): return prefix+"Choose an existing pilotable target."
+		elif row.target != 0: return prefix+"Only Pilot and Together take a target."
+	return ""
+
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
+			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -663,6 +703,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		if not error.is_empty(): return error
 		if ids.has(int(a.id)) or a.id >= value.next_id: return "Duplicate or retired instance ID."
 		ids[int(a.id)] = true
+	if value.has(ROUTE_EVENTS):
+		var route_error := _route_error(value[ROUTE_EVENTS],value.actors,size)
+		if not route_error.is_empty(): return route_error
 	var capacity_error := ActorCatalog.capacity_error(value.actors,capacity)
 	if not capacity_error.is_empty(): return capacity_error
 	if not _integer(value.selected,0,2147483646) or (value.selected != 0 and not ids.has(int(value.selected))):
@@ -912,6 +955,16 @@ static func canonical_actor_numbers(actor: Dictionary) -> void:
 			actor.control.ambient = ActorCatalog.AmbientProfile.canonicalize(actor.control.ambient)
 
 
+static func canonical_route_numbers(setup: Dictionary) -> void:
+	# Call only after validation. JSON decodes whole numbers as floats.
+	if setup.has(FINISH_REGION):
+		setup[FINISH_REGION] = Array(PackedInt32Array(setup[FINISH_REGION]))
+	for event: Dictionary in setup.get(ROUTE_EVENTS,[]):
+		event.actor = int(event.actor)
+		event.target = int(event.target)
+		event.region = Array(PackedInt32Array(event.region))
+
+
 static func read_named(label: String) -> Dictionary:
 	var path := _path(label)
 	if path.is_empty():
@@ -939,8 +992,7 @@ static func read_path(path: String) -> Dictionary:
 		setup_data[key] = int(setup_data[key])
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
-	if setup_data.has(FINISH_REGION):
-		setup_data[FINISH_REGION] = Array(PackedInt32Array(setup_data[FINISH_REGION]))
+	canonical_route_numbers(setup_data)
 	for i: int in setup_data.edits.size():
 		setup_data.edits[i] = Array(PackedInt32Array(setup_data.edits[i]))
 	for a: Dictionary in setup_data.actors:

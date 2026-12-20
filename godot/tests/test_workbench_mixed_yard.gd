@@ -7,7 +7,7 @@ func exercise() -> bool:
 	if not check(yard.request("atlas"),"request confirmed replacement"): return false
 	yard._prompt.hide()
 	if not check(identity()==before and not ui.busy(),"cancel leaves existing map"): return false
-	for route: String in ["deck","ferry","atlas","spillway","quay"]:
+	for route: String in ["deck","ferry","relay","atlas","spillway","quay"]:
 		if not check(yard.request(route),"request "+route+" / "+str(ui.message)): return false
 		yard._prompt.hide()
 		yard._prompt.confirmed.emit()

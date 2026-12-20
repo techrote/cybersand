@@ -187,4 +187,5 @@ static func read_path(path: String) -> Dictionary:
 		setup.edits[index] = Array(PackedInt32Array(setup.edits[index]))
 	for actor: Dictionary in setup.actors:
 		Setup.canonical_actor_numbers(actor)
+	Setup.canonical_route_numbers(setup)
 	return {"generated":true,"setup":setup,"generation":generation}

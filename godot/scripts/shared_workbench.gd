@@ -144,6 +144,8 @@ var workspace_layout: Node
 var goal: Control
 var wideworld: Node
 var yard: Node
+var route: Control
+
 
 
 # WCX/BW-001 experimental Water spray controls (separate owner script).
@@ -535,6 +537,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	wideworld.mount(self)
 	yard = preload("res://scripts/workbench_mixed_yard.gd").new()
 	yard.mount(self)
+	route = preload("res://scripts/workbench_route.gd").new()
+	route.mount(self)
+
 
 	actions.register_action("tools.pixelflyers","Flight & Wind Lab","Select aircraft, weather and environments; inspect the running flight.",pixel_flight.open)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
@@ -1264,6 +1269,8 @@ func _poll_flatten() -> void:
 func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void:
 	pixelboats.laboratory.record_completed_step(snapshot)
 	if is_instance_valid(goal): goal.completed_step()
+	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS): route.completed_step()
+
 
 func _exit_tree() -> void:
 	pixelboats.shutdown()
@@ -1700,6 +1707,8 @@ func installed(candidate: Dictionary) -> void:
 	pixelboats.installed()
 	wideworld.installed(installed_request_serial)
 	yard.installed(installed_request_serial)
+	route.installed()
+
 
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():
 		preload("res://tests/support/material_audition_launcher_witness.gd").attach(self)

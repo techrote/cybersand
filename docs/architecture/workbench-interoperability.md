@@ -653,3 +653,42 @@ uses Compatibility, headless supplies OS focus only.
   starts and Transfer Quay. These are individual physical interactions.
   The spillway is a breakable structural tank. The catalogue boat's own
   collision mask has no arbitrary editable hull-fracture contract.
+
+## 7 implementation · player-authored courses
+
+**Current local desktop delta after 9e86ec91f0, 2026-12-20.** Pause,
+drag with PAINT → Select on Play, open Commands → Course → Edit checkpoints.
+Set the actor or use the current pilot. Add takes the current selection.
+Update retains geometry unless Use selection is pressed. Reorder and Save
+start. The optional route_events field holds 1–16 ordered records, each with
+a 1–40 character label, actor ID (0 means current), cell rectangle, action
+and target. An invalid or missing reference refuses the edit. Clear the
+affected reference before retiring an actor. Routes are data, never scripts.
+
+Mark advances progress. Pause, Pilot another and Release pilot use ordinary
+controls after the completed step, with an explicit hold on refusal. Pilot
+has the same effect on the selected controller as manual handoff. Arrive
+together pauses on joint entry when both named actors are inside. This
+tests position, independent of how they reached the area. The pilot must
+be outside first on the preceding accepted step, or the pair must not yet
+be together. Manipulation, missing pose identity and skipped steps disarm
+entry. Reset while paused clears receipts without moving the cast. A new
+owner, including reload, starts at zero. Hide the overlay without losing
+progress. Restore start to restore the physical level.
+
+Try Mixed yard → Harbour relay (`--mixed-yard=relay`). Let the platform
+settle, drive D across the gap, tap H about ten cells before deck centre
+and release D. Once the helm transfers, motor W to the east pier.
+
+**Same desktop profile as §6.** test_workbench_route_codec passed 105 checks
+on setup, generated, baseline and layered starts. test_workbench_goal retained
+66 checks. test_workbench_course_authoring passed 18 at 1280 × 720 after
+widening the selector (edit03). The first two relay trials found the previous
+image generation still displayed at installation. The course now binds
+session and epoch at install and generation on the first authenticated
+completed pose. relay03 lost Scout yet the single-actor finish counted.
+The new Together action avoids that false success. Rendered relay05 passed
+12 checks with trigger steps 164, 259, 447. Scout ended at (329.32,268.16),
+ferry at (335.90,287.13). Headless relay06 with -- --miss left Scout on
+the bottom at y=378.98, ferry x=394.20 and progress 2/3. No automatic
+attachment or rescue is performed.

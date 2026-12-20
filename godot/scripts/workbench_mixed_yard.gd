@@ -6,6 +6,7 @@ const Breach = preload("res://scripts/workbench_breach.gd")
 const Maps := {
 	"quay":["Transfer Quay","Share actor space in Structures and enable it. Catch the falling load on Scout. Switch pilots for the boat or Wisp."],
 	"deck":["Flight deck","Pilot #1. Hold W for half a second. Switch to #2 and tap W to ease down. Back on #1, ferry Wisp or launch again."],
+	"relay":["Harbour relay","Let the deck settle. Drive right with D. Tap H just before deck centre and let go of D. After handoff, W ferries Scout to the east pier."],
 	"ferry":["Roll on, roll off","Let the platform settle. Drive right with D, latch H near the centre. Pilot the platform with W."],
 	"atlas":["Atlas freight","Deploy feet and brake with G and H. Once steady use M to hook the barrel, K to lift and N to release."],
 	"spillway":[Breach.LABEL,Breach.HELP]
@@ -59,7 +60,13 @@ func create(id: String) -> bool:
 	var doc := {}
 	match id:
 		"deck": doc = preload("res://scripts/workbench_air_deck.gd").build(policy)
-		"ferry": doc = preload("res://scripts/workbench_ferry.gd").build(policy)
+		"ferry","relay":
+			doc = preload("res://scripts/workbench_ferry.gd").build(policy)
+			if id == "relay":
+				doc.route_events = [
+					{"label":"Leave the pier · D","actor":2,"region":[205,244,25,44],"action":"mark","target":0},
+					{"label":"Brake near centre · H","actor":2,"region":[268,248,24,40],"action":"pilot","target":1},
+					{"label":"Ferry Scout east · W","actor":1,"region":[329,250,74,56],"action":"together","target":2}]
 		"atlas": doc = preload("res://scripts/workbench_lift_dock.gd").build(policy)
 		"spillway": doc = Breach.build(policy)
 		"quay": doc = preload("res://scripts/workbench_mechanical_scenarios.gd").transfer_quay(policy)
@@ -81,5 +88,5 @@ func installed(serial: int) -> void:
 		"atlas": wb._set_view(Vector2(96,205),Vector2i(352,240))
 		"spillway": wb._set_view(Vector2(Breach.VIEW.position),Breach.VIEW.size)
 		"deck": wb._set_view(Vector2(64,164),Vector2i(344,210))
-		"ferry": wb._set_view(Vector2(88,196),Vector2i(336,194))
+		"ferry","relay": wb._set_view(Vector2(88,196),Vector2i(336,194))
 	print("WB_YARD_READY ",_id," serial=",serial," actors=",wb.applied.actors.size())
