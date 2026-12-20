@@ -68,6 +68,22 @@ func shared() -> void:
 	var turns:int=controller.completed_intervals
 	check(session.tick-initial==turns and world.get_tick_index()-origin==turns and bridge.manual_step_count()-previous==turns and owner.manual_step_count()==turns*4,"one step per turn")
 	check(bridge.last_application.accepted and not worker._workbench_display.is_empty(),"native actor packet")
+	var strata: Node = bench.ensure_strata()
+	var layers: Dictionary = preload("res://scripts/depth/workbench_layer_document.gd").default_document(Setup.extent_of(bench.applied))
+	check(not strata.load_document({"setup":bench.applied,"document":layers}) and not strata.borrows_play_palette() \
+		and not host._playable_recovery_queued and controller.active(),"layered load cannot restart with Play alone")
+	# Inject the same hold used for a refused interval. No solver failure is
+	# required to test input admission and recovery after the lease stops.
+	var serial: int = bench.step_serial
+	controller._hold("Test interval held")
+	check(controller.owns_world() and not controller.active(),"held owner retains custody")
+	check(not bench.toggle_pause() and host.paused and session._suspended \
+		and bench.message.contains(controller.fault),"Play preserves fault and suspended actors")
+	check(not bench.step_once() and not bench.step_requested and not bench.step_pending \
+		and bench.step_serial==serial and bench.message.contains(controller.fault),"held Step cannot leave a pending request")
+	for i: int in 3: await physics_frame
+	check(host.paused and session._suspended and not bench.busy() and world.get_tick_index()==origin+turns \
+		and session.tick==initial+turns,"held native and actor frontiers remain paused and recoverable")
 	var old: WeakRef=weakref(session)
 	host=null
 	if not check(controller.restore_start(),"restore ordinary start"):return

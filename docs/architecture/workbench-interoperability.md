@@ -471,7 +471,7 @@ Run Godot with `--headless --path godot --script res://tests/<name>.gd`,
 isolated profiles, 150 s per test. Local assessment PixelBoats-20/integration.
 
 * test_workbench_session_lifetime (life04, 58 checks) covers leases, failed
-  edits and replacement. test_workbench_mechanical_shared (dry05, 19) covers
+  edits and replacement. test_workbench_mechanical_shared (dry05, 19, extended to 24 in dry07 with held-owner and pending-layer refusals) covers
   one paused step, no second stepper, real Scout contact, 2,304 timber cells
   and a fresh return. First single-segment attempts held on translation
   4.0155 > 4 at interval 101. Four segments preserved the guard and found

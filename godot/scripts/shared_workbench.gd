@@ -1121,6 +1121,14 @@ func _mechanical_owner_retired() -> bool:
 	return host.has_method("workbench_mechanical_replacement_required") \
 		and not host.workbench_mechanical_active() and host.workbench_mechanical_replacement_required()
 
+func _mechanical_can_advance() -> bool:
+	# A held lease retains custody for Restore start. Its owner no longer
+	# pumps intervals, so even a single accepted Step would never complete.
+	if not host.has_method("workbench_mechanical_active") or not host.workbench_mechanical_active(): return true
+	if host.workbench_mechanics.active(): return true
+	var reason: String = host.workbench_mechanics.fault
+	return refuse((reason if not reason.is_empty() else "Structures is stopping") + ". Restore start before continuing.")
+
 func _flatten_pressed() -> void:
 	if is_flatten_pending():
 		cancel_flatten()
@@ -1259,6 +1267,10 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		restore_accepted_water: bool = false) -> bool:
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
+		# A mechanical restart carries Play only. Prepared decorative Worlds
+		# belong to the current Main and cannot be adopted after its teardown.
+		if is_instance_valid(strata) and strata.borrows_play_palette():
+			return refuse("End mechanics / Restore start before opening a layered Strata document.")
 		if not checkpoint.is_empty() or not saved_bodies.is_empty():
 			return refuse("End mechanics / Restore start before opening a voyage. The saved Water and vessel state have not been replaced.")
 		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water)
@@ -2210,6 +2222,7 @@ func cancel_stroke() -> void:
 
 func toggle_pause() -> bool:
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
+	if not _mechanical_can_advance(): return false
 	if applied.is_empty() or busy(): return refuse("Wait for the session.")
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
 	_cancel()
@@ -2224,6 +2237,7 @@ func toggle_pause() -> bool:
 
 func step_once() -> bool:
 	if not _editable(): return false
+	if not _mechanical_can_advance(): return false
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
 	if not host.paused: return refuse("Pause before requesting one step.")
 	var stopped: String = host.tower_context.get("workbench_refusal","")
