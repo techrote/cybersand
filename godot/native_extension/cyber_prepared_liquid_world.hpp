@@ -141,6 +141,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         error_ = "Healthy native World required for prepared replacement";
         return 0;
     }
+    // A diagnostic MechanicalTerrain can also precede an ordinary Workbench
+    // on the same adapter. Neither inventory belongs to the new World.
+    if (adapter->mechanical_terrain_ && !adapter->mechanical_terrain_->empty()) {
+        error_ = "Deposit tracked equipment cargo before reconstructing a Workbench World";
+        return 0;
+    }
     // A newer preparation always retires the preceding token, including when
     // the new request refuses. There is exactly one construction candidate.
     adapter->pending_liquid_world_.reset();
@@ -1008,6 +1014,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
                 identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.x)));
                 identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.y)));
+                // Retain all historical digests when no tracked component exists.
+                if (owner.tracked_bucket || owner.tracked_foot)
+                    identity.text(owner.tracked_bucket ? "tracked-bucket-v1" : "tracked-foot-v1");
             }
             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
             pending->workbench->sample = initial;
@@ -1355,6 +1364,12 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         error_ = refusal;
         return false;
     }
+    // A diagnostic owner can collect after preparation. Preserve the source
+    // and its token if that happened before the commit fence.
+    if (adapter->mechanical_terrain_ && !adapter->mechanical_terrain_->empty()) {
+        error_ = "Deposit equipment cargo before committing the prepared World";
+        return false;
+    }
     // Native reservoir adjuncts are not part of the World physical hash.
     // Recheck them at commit: a direct caller may restore compartments after
     // preparing a retained-cell candidate. Preserve both ownership and token.
@@ -1428,13 +1443,19 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     // still alive. Refused preparation/commit above leaves it untouched.
     adapter->retire_shard_for_world_replacement();
     resident_take_active(*adapter.ptr(),std::move(resident_departure));
+    adapter->retire_tracked_terrain();
     adapter->terramechanics_.reset(); // Retire the borrowed terrain World before replacement.
     adapter->world_.swap(pending->world);
     adapter->worker_threads_ = adapter->world_->config().worker_threads;
     adapter->workbench_.swap(pending->workbench);
+    if (adapter->workbench_) adapter->workbench_->owner_thread = std::this_thread::get_id();
     adapter->extent_ = pending->extent;
     adapter->default_demo_recipe_active_ = pending->reset_demo_coupling;
-    if (pending->reset_demo_coupling) adapter->reset_demo_coupling_parameters();
+    // A surviving store here is diagnostic, since retire_tracked_terrain()
+    // already retired any ordinary tracked owner. Retire its tool capability,
+    // request sequence and diagnostic coupling before exposing the new World.
+    if (pending->reset_demo_coupling || adapter->mechanical_terrain_)
+        adapter->reset_demo_coupling_parameters();
     adapter->render_exchange_.swap(pending->exchange);
     adapter->applied_liquid_setup_ = pending->setup;
     std::swap(adapter->applied_liquid_construction_receipt_, pending->receipt);

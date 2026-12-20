@@ -310,10 +310,11 @@ static func valid_action(action: Dictionary) -> bool:
 
 static func valid_review_options(options: Dictionary) -> bool:
 	if options.is_empty(): return true # Retained RFT reference authoring.
-	if options.size()<4 or options.size()>11: return false
+	if options.size()<4 or options.size()>12: return false
 	for key: Variant in options:
 		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier","boat","hydromechanics",
-				"flotation_damping","flotation_pitch_damping"]: return false
+				"flotation_damping","flotation_pitch_damping","track_trial"]: return false
+	if options.has("track_trial") and not options.track_trial is bool: return false
 	for key: String in ["flotation_damping","flotation_pitch_damping"]:
 		if options.has(key) and not FlotationDamping.valid_tau(options[key]): return false
 	if options.has("boat") and not BoatProfile.validate_boat(options.boat).is_empty(): return false
@@ -346,7 +347,7 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	# Developer overrides apply only to the exact retained single-hull fleet.
 	# Validate ordinary authored mass first; never widen catalogue admission.
 	var passive: bool = definition.get("id") == &"reference_barrel"
-	if not valid_review_options(review_options) or (not review_options.is_empty() and review_fleet_index==-1 and not passive and not workbench_physical):
+	if review_options.has("track_trial") or not valid_review_options(review_options) or (not review_options.is_empty() and review_fleet_index==-1 and not passive and not workbench_physical):
 		return ERR_INVALID_DATA
 	if review_options.has("boat") and StringName(str(definition.get("id",""))) not in BoatProfile.IDS:
 		return ERR_INVALID_DATA

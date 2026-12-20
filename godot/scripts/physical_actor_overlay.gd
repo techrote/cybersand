@@ -102,6 +102,10 @@ func polygon(part: Dictionary) -> PackedVector2Array:
 	if str(part.get("shape", "rectangle")) == "circle":
 		for index: int in range(24):
 			corners.append(Vector2.from_angle(float(index) * TAU / 24.0) * half.x)
+	elif float(part.get("bevel",0.0)) > 0.0:
+		var b := float(part.bevel)
+		corners = PackedVector2Array([Vector2(-half.x,-half.y), Vector2(half.x,-half.y),
+			Vector2(half.x,half.y-b),Vector2(half.x-b,half.y),Vector2(-half.x+b,half.y),Vector2(-half.x,half.y-b)])
 	else:
 		corners = PackedVector2Array([Vector2(-half.x, -half.y), Vector2(half.x, -half.y),
 			Vector2(half.x, half.y), Vector2(-half.x, half.y)])
@@ -192,6 +196,14 @@ func _draw_tracked(part: Dictionary) -> void:
 	var ring := Color("527470")
 	var pale := Color("b8edce")
 	var tick := Vector2.from_angle(part.phase) * float(part.radius) * 0.63
+	if part.has("winch_line"):
+		var line: Array = part.winch_line
+		draw_line(_point(hull*line[0]),_point(line[1]),Color("ff9e49") if line[2]>0.1 else pale,maxf(scale_px,1.0),true)
+		draw_circle(_point(line[1]),maxf(scale_px*1.6,2.0),pale)
+	if part.has("support_legs"):
+		var legs: PackedVector2Array = part.support_legs
+		for i: int in range(0,legs.size(),2):
+			draw_line(_point(hull*legs[i]),_point(hull*legs[i+1]),pale,maxf(1.0,scale_px*2.0))
 	var belt := PackedVector2Array()
 	for roller: Vector2 in rollers:
 		var centre := _point(hull * roller)
@@ -204,6 +216,18 @@ func _draw_tracked(part: Dictionary) -> void:
 		draw_circle(centre,radius*0.73,ring)
 		draw_line(centre,_point(hull * (roller+tick)),pale,maxf(1.0,scale_px),false)
 		draw_circle(centre,radius*0.26,dark)
+	if part.get("model","").ends_with("_virtual") and rollers.size()>1:
+		var treads = preload("res://scripts/pixeltanks/pixeltanks_virtual_treads.gd")
+		var path: PackedVector2Array = treads.wrap_path(rollers,Vector2.RIGHT,float(part.radius)-1.05)
+		var outline := PackedVector2Array()
+		for p: Vector2 in path: outline.append(_point(hull*p))
+		draw_polyline(outline,Color("121f2c"),maxf(1.5,2.4*scale_px),false)
+		draw_polyline(outline,Color("526573"),maxf(1.0,scale_px),false)
+		if scale_px>0.72:
+			for stroke: Vector4 in treads.marks(path,part.tread_phase):
+				var outside := Vector2(stroke.x,stroke.y)
+				var inside := Vector2(stroke.z,stroke.w)
+				draw_line(_point(hull*outside.lerp(inside,0.15)),_point(hull*inside.lerp(outside,0.15)),Color("abc3c7"),maxf(1.0,scale_px*0.8))
 	# A recessed visor, intake and unequal fore/aft lights show orientation
 	# even before the first throttle input. All markings lie inside the hull.
 	draw_line(_point(hull*Vector2(-18,3)),_point(hull*Vector2(18,3)),ring,maxf(1.0,2.0*scale_px),false)
@@ -267,6 +291,10 @@ func _draw() -> void:
 		var vertices: PackedVector2Array = polygon(part)
 		var color: Color = part.color
 		draw_colored_polygon(vertices, color.darkened(0.18))
+		if part.get("held_grains",0)>0:
+			# A simple cargo indicator, not additional material.
+			draw_circle(_point(part.transform.origin),maxf(2.0,size.x/_view_size.x*1.5),Color("ffbd56"))
+
 		if outlines:
 			vertices.append(vertices[0])
 			draw_polyline(vertices, color.lightened(0.35), 1.0, false)
@@ -298,7 +326,10 @@ func _draw() -> void:
 		# the full model/source label. This changes presentation only.
 		if actor_labels.size() > 16 and not label.selected and not caption.ends_with(" · PILOT"):
 			caption = caption.get_slice(" ",0)
-		var anchor: Vector2 = _point(part.transform.origin) + Vector2(0,-14)
+		var rise := 14.0
+		if part.has("support_legs"): rise += 26.0 * size.y/_view_size.y
+		elif part.has("rollers"): rise += 8.0 * size.y/_view_size.y
+		var anchor: Vector2 = _point(part.transform.origin) + Vector2(0,-rise)
 		if anchor.x < 0 or anchor.x > size.x or anchor.y < 0 or anchor.y > size.y: continue
 		var text_size := font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12)
 		anchor.x = clampf(anchor.x-text_size.x*0.5,3,maxf(3,size.x-text_size.x-3))

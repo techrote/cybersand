@@ -54,6 +54,15 @@ var capacity_info := Label.new()
 var capacity_limit_info := Label.new()
 var diagnostics := TextEdit.new()
 var tuning: Dictionary = {}
+var track_trial := CheckButton.new()
+const TrackCourse = preload("res://scripts/pixeltanks/workbench_track_course.gd")
+var _tracks: Control
+var _courses := OptionButton.new()
+var _kit := CheckButton.new()
+var _replace_course := ConfirmationDialog.new()
+var _proposal := {}
+
+
 var _tuning_id := -1
 var _tuning_dirty := false
 var _sandbox_state: Dictionary = {}
@@ -192,6 +201,21 @@ func _build_actors(column: Control) -> void:
 	wb._button(row,"Replace inspected",_replace)
 	catalogue_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(catalogue_info)
+	_tracks = wb._row(column)
+	for id: String in TrackCourse.COURSES:
+		_courses.add_item(TrackCourse.COURSES[id])
+		_courses.set_item_metadata(_courses.item_count-1,id)
+	_tracks.add_child(_courses)
+	_kit.text = "Travel kit"
+	_tracks.add_child(_kit)
+	wb._button(_tracks,"Load course…",_propose_course)
+	add_child(_replace_course)
+	_replace_course.title = "Replace Workbench start?"
+	_replace_course.ok_button_text = "Load course"
+	_replace_course.confirmed.connect(_load_course)
+	_replace_course.canceled.connect(func() -> void: _proposal.clear())
+	_tracks.hide()
+
 	row = wb._row(column)
 	wb._label(row,"Inspect")
 	instances.custom_minimum_size.x = 280
@@ -308,6 +332,11 @@ func _build_physics(column: Control) -> void:
 		wb._spin(row,key.replace("_multiplier"," ×").capitalize(),field,low,high,1.0 if key == "budget" else 0.01,Setup.DEFAULT_OPTIONS[key])
 		field.value_changed.connect(func(_value: float) -> void: _mark_dirty("tuning"))
 	row = wb._row(column)
+	track_trial.text = "Travel kit · experimental"
+	track_trial.tooltip_text = "Virtual tracks only. Changes approach, slip control and model-specific track geometry on restart."
+	track_trial.toggled.connect(func(_pressed: bool) -> void: _mark_dirty("tuning"))
+	track_trial.visible = false
+	row.add_child(track_trial)
 	wb._button(row,"Apply actor tuning / restart",_apply_tuning)
 	_note(column,"Live Paint retains the existing Brush, Eraser and right-button erasing. Pause for Line, Rectangle, Fill, selection, Paste and Undo/Redo. Grab and Place own the pointer exclusively; close this window to interact with the canvas.")
 
@@ -418,8 +447,10 @@ func _staged_values(kind: String) -> Dictionary:
 			return {"version":1,"logical_limit":int(logical_limit.value),"body_limit":int(body_limit.value),
 				"proxy_limit":int(proxy_limit.value)}
 		"tuning":
-			var options: Dictionary = {}
+			# Keep model-specific settings (hydro, propulsion, etc.) outside the numeric inspector.
+			var options: Dictionary = wb.actor(wb.applied,wb.selected_id()).get("options",{}).duplicate(true)
 			for key: String in tuning: options[key] = tuning[key].value
+			if track_trial.visible: options.track_trial = track_trial.button_pressed
 			return options
 		"placement":
 			return {"x":placement_x.value,"y":placement_y.value,"angle":placement_angle.value}
@@ -613,7 +644,28 @@ func _fill_models() -> void:
 	_model_info()
 
 
+func _propose_course() -> void:
+	if model.selected < 0 or wb.busy() or wb.applied.is_empty(): return
+	var id: String = _courses.get_item_metadata(_courses.selected)
+	var vehicle := str(_models[model.selected])
+	_proposal = TrackCourse.create(id,vehicle,wb.applied.liquid_policy,_kit.button_pressed)
+	if _proposal.is_empty(): return
+	_replace_course.dialog_text = "Load %s with %s? Unsaved changes and current motion will be lost." % [TrackCourse.COURSES[id],Catalog.entry(vehicle).name]
+	_replace_course.popup_centered()
+
+
+func _load_course() -> void:
+	var doc := _proposal
+	_proposal = {}
+	if not doc.is_empty() and wb.apply(doc):
+		wb._pending_track_course = "tracks-" + str(_courses.get_item_metadata(_courses.selected)).replace("_","-")
+		hide()
+
+
 func _model_info() -> void:
+	if is_instance_valid(_tracks):
+		_tracks.visible = model.selected >= 0 and Catalog.Tracked.has_model(_models[model.selected])
+		_kit.visible = _tracks.visible and str(_models[model.selected]).ends_with("_virtual")
 	if model.selected < 0: return
 	var entry := Catalog.entry(_models[model.selected])
 	catalogue_info.text = "%s · %s\n%s\n%d physical parts / %d native masks · %s" % [entry.name,entry.family,
@@ -666,6 +718,10 @@ func refresh(force: bool = false) -> void:
 	if _tuning_id != inspected or (not _tuning_dirty and not _editing(tuning.values())):
 		_tuning_id = inspected
 		var options: Dictionary = a.get("options",Setup.DEFAULT_OPTIONS)
+		var model := str(a.get("model",""))
+		track_trial.visible = Catalog.Tracked.has_model(model) and model.ends_with("_virtual")
+		track_trial.set_pressed_no_signal(bool(options.get("track_trial",false)))
+
 		var fleet_tuning := Catalog.Fleet.index_for_id(str(a.get("model",""))) >= 0
 		var flight_plant := str(a.get("model","")) in Catalog.Flight.IDS
 		for option_key: String in tuning:

@@ -40,19 +40,19 @@ static func ids(include_tracked: bool = false) -> Array[String]:
 	for model: StringName in Boats.IDS: result.append(str(model))
 	result.append_array(PixelFlyers.ids())
 	# Keep the original catalogue order and opt in through actor composition.
-	if include_tracked: result.append(Tracked.ID)
+	if include_tracked: result.append_array(Tracked.ids())
 	return result
 
 
 static func has_model(model: String) -> bool:
-	return model == Tracked.ID or PixelFlyers.has_model(model) or Fleet.index_for_id(model) >= 0 or Physical.has_rig(StringName(model))
+	return Tracked.has_model(model) or PixelFlyers.has_model(model) or Fleet.index_for_id(model) >= 0 or Physical.has_rig(StringName(model))
 
 
 # Prepared topology includes the permanent equipment chassis. Released equipment
 # keeps this same part and mask slot; admission never assumes dropping it frees a
 # slot. The fleet's rectangle-union proxies are counted separately below.
 static func definition(model: String, aircraft_state: Dictionary = {}) -> Dictionary:
-	if model == Tracked.ID: return Tracked.definition()
+	if Tracked.has_model(model): return Tracked.definition(model)
 	if PixelFlyers.has_model(model): return PixelFlyers.definition(model,aircraft_state)
 	var index := Fleet.index_for_id(model)
 	if index >= 0: return Equipment.definition(Fleet.definition(index))
@@ -109,7 +109,7 @@ static func proxy_count(model: String, aircraft_state: Dictionary = {}) -> int:
 static func supports(model: String, source: String) -> bool:
 	if not has_model(model) or source not in SOURCES: return false
 	if model == BARREL or model == PixelFlyers.FRAGMENT: return source == "passive"
-	if model == Tracked.ID: return source in ["human","passive"]
+	if Tracked.has_model(model): return source in ["human","passive"]
 	if PixelFlyers.has_model(model): return source in ["human","passive","policy"]
 	return not definition(model).is_empty()
 
@@ -125,7 +125,7 @@ static func supports_producer(model: String, producer: String) -> bool:
 static func default_control(model: String) -> Dictionary:
 	var source := "scripted"
 	if model == BARREL or model == PixelFlyers.FRAGMENT: source = "passive"
-	elif model == Tracked.ID or PixelFlyers.has_model(model): source = "human"
+	elif Tracked.has_model(model) or PixelFlyers.has_model(model): source = "human"
 	elif Fleet.index_for_id(model) >= 0 or Player.has_rig(StringName(model)) or StringName(model) in Boats.IDS: source = "human"
 	return {"version":VERSION, "source":source, "enabled":true, "decision_ticks":6,
 		"policy":"fixture", "usable_index":int(Loadouts.entry(StringName(model)).get("usable_index", -1))}
@@ -223,7 +223,7 @@ static func entry(model: String) -> Dictionary:
 	var index := Fleet.index_for_id(model)
 	var family := "Workbench flyers" if index >= 0 else str(FAMILY_NAMES.get(str(Physical.set_for(StringName(model))), "Passive bodies"))
 	if model == BARREL: family = "Passive bodies"
-	if model == Tracked.ID: family = "PixelTanks"
+	if Tracked.has_model(model): family = "PixelTanks"
 	if PixelFlyers.has_model(model): family = "PixelFlyers"
 	var controllers: Array[String] = []
 	for source: String in SOURCES:

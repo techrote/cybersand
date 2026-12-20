@@ -276,6 +276,10 @@ public:
     [[nodiscard]] Dictionary get_liquid_construction_attempt() const;
     // Isolated fresh-world experiment API. Called only by the exclusive owner.
     bool diagnostic_reset(const Dictionary& options);
+    // Ordinary Workbench, at a completed boundary on its exclusive owner.
+    // Uses the existing cell authority; no diagnostic reset or second World.
+    [[nodiscard]] bool prepare_workbench_tracked_terrain();
+    [[nodiscard]] PackedByteArray workbench_track_surface_crop(Vector2i origin, Vector2i size) const;
     [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
     [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
     [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
@@ -413,6 +417,9 @@ private:
 
     std::unique_ptr<cybersand::World> world_;
     std::unique_ptr<cybersand::MechanicalTerrain> mechanical_terrain_;
+    [[nodiscard]] bool tracked_terrain_access(bool write) const noexcept;
+    [[nodiscard]] bool tracked_cargo_loaded() const noexcept;
+    void retire_tracked_terrain() noexcept;
     std::unique_ptr<cybersand::terramechanics::TerrainLab> terramechanics_;
     std::uint64_t terramechanics_world_id_ = 0;
     std::int64_t terramechanics_last_tick_ = -1;
@@ -618,6 +625,8 @@ private:
         PixelboatFloodConfig flood{};
         // Aircraft cargo/COM changes are separate from boat-owned flooding.
         bool material_geometry = false;
+        // Workbench tools borrow neither the boat nor the aircraft mass law.
+        bool tracked_bucket = false, tracked_foot = false;
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -649,6 +658,10 @@ private:
         }
     };
     struct Workbench {
+        // The commit caller publishes the native owner. A shared Structures
+        // lease can later borrow the read-only support crop on its own thread.
+        std::thread::id owner_thread{};
+        bool tracked_terrain = false;
         String response;
         bool pressure_voyages = false;
         WorkbenchSample sample;

@@ -1,6 +1,8 @@
 class_name CyberSimulationWorker
 extends RefCounted
 
+const TrackEnvironment = preload("res://scripts/pixeltanks/workbench_track_environment.gd")
+
 # Observers connect deferred. Only the immutable mailbox carries physical authority.
 signal workbench_sample_completed
 var _notify_sample_completion := OS.get_environment("CYBERSAND_WORKBENCH_FLIGHT_PACING") == "1"
@@ -580,6 +582,9 @@ var _workbench_step_serial: int = 0
 var _completed_workbench_step_publication: bool = false # Worker-exclusive, consumed once.
 var _workbench_completed_sample: int = -1
 var _workbench_result: Dictionary = {}
+var _track_cargo := preload("res://scripts/pixeltanks/workbench_tracked_cargo.gd").new()
+var _track_delivery := {}
+
 var _workbench_consumed_sample: Dictionary = {}
 # Payload inventories remain with the same exclusive native World owner.
 var _pixelflyers_payloads := preload("res://scripts/pixelflyers/payload_owner.gd").new()
@@ -1023,6 +1028,13 @@ func _prepared_liquid_continuation_token(command: Dictionary) -> int:
 	return int(_pending_physical_liquid.token)
 
 func _retire_workbench_world_locked() -> void:
+	# Successful commit already requires zero carried material.
+	if not _track_cargo.reset():
+		_simulation_failed = true
+		_lab_status = "Refused retirement of unresolved tracked inventory."
+		return
+	_track_delivery = {}
+
 	# The existing successful prepared-commit retirement, shared by legacy
 	# Water replacement only after its native World was accepted.
 	_pending_emissions.clear()
@@ -2868,6 +2880,15 @@ func _capture_workbench_result(frozen: Dictionary = {}) -> void:
 					or pose * local_com != row.com \
 					or row.com != Vector2(states[offset+12],states[offset+13]): return
 		poses[int(row.instance_id)] = {"pose":pose,"sample":int(row.sample),"generation":int(row.generation)}
+	if sample.has("track_sections"):
+		# The same owner that just validated the consumed mask reads native
+		# terrain. Never add fields to a frozen ObjectShard response in place.
+		var surfaces := TrackEnvironment.capture(_world,_workbench_extent,sample,_world_generation,_mechanical_lease_active)
+		if surfaces.is_empty():
+			_workbench_result = {"valid":false,"reason":"tracked_surface_unavailable"}
+			return
+		_workbench_result = packet.duplicate()
+		_workbench_result["track_surfaces"] = surfaces
 	_workbench_display = {"session":int(packet.session),"epoch":int(packet.epoch),"sample_tick":int(packet.sample_tick),
 		"tick":int(_world.tick_index),"revision":int(_world.revision),"world_generation":_world_generation,"instances":poses,
 		"native_completed_usec":_last_native_tick_completed_usec
@@ -5152,6 +5173,7 @@ func _worker_loop() -> void:
 						and (_workbench_result.is_empty() or not local_paused):
 					var prepare_started_usec: int = Time.get_ticks_usec() if trace_physics else 0
 					var pre_coupling_revision: int = int(_world.revision) if _independent_coupling else -1
+					var accepted_mask := false
 					if not _workbench_sample_inside(sample.states,_workbench_extent,sample.get("bodies",[])):
 						_workbench_refusal = "A body reached the finite canvas edge. Move, reset or remove it while paused."
 					elif not _world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,
@@ -5164,7 +5186,23 @@ func _worker_loop() -> void:
 						_workbench_retired_response = {}
 						_workbench_prepared_sample = workbench_serial
 						_workbench_consumed_sample = sample
-						if _independent_coupling and not local_paused and not local_pause_request \
+						accepted_mask = true
+						# The main owner fences outgoing samples until receipt consumption.
+						# A newer accepted pose therefore retires the prior delivery.
+						if _track_delivery.get("sample",-1) != workbench_serial: _track_delivery = {}
+						var tool_transfer := false
+						if sample.has("track_tools"):
+							var delivery: Dictionary = _track_cargo.consume(_world,_workbench_extent,sample,
+								not local_paused and not local_pause_request)
+							if delivery.get("halt_required",false) or _world.has_failed():
+								_workbench_refusal = "Tracked material transfer held. "+str(delivery.get("refusal",""))
+								if _world.has_failed(): _simulation_failed = true
+							if not delivery.get("receipts",[]).is_empty() or delivery.get("halt_required",false):
+								tool_transfer = true
+								_track_delivery = {"sample":workbench_serial,"session":sample.session,
+									"epoch":sample.epoch,"halt_required":delivery.get("halt_required",false),
+									"receipts":delivery.get("receipts",[]).duplicate(true)}
+						if _independent_coupling and not tool_transfer and not local_paused and not local_pause_request \
 								and local_lab.is_empty() and not _simulation_failed and not _actor_session.active() \
 								and pre_coupling_revision == int(_world.revision) and pre_coupling_revision == _last_material_tick_revision \
 								and int(_world.tick_index) == _last_material_tick_index \
@@ -5183,6 +5221,8 @@ func _worker_loop() -> void:
 							coupling_only = _interstitial_workbench_response(workbench_serial)
 							if coupling_only: coupling_prepared_usec = Time.get_ticks_usec()
 						elif _workbench_result.is_empty(): _capture_workbench_result()
+					if not accepted_mask and _track_cargo.pending(sample):
+						_track_delivery = _track_cargo.refused_before_dispatch(sample,"body_mask_refused")
 					if prepare_started_usec > 0:
 						_append_render_cadence_event(_workbench_phase_event("coupling_prepare",
 							prepare_started_usec,Time.get_ticks_usec(),sample,
@@ -5525,6 +5565,8 @@ func _publish_workbench_physics_snapshot(source: CyberSimulationSnapshot,
 		snapshot.last_native_tick_lateness_usec = _last_native_tick_lateness_usec
 	snapshot.lab_context = {
 		"workbench_gcr":_workbench_result.duplicate(true),
+		"track_cargo":_track_delivery,
+
 		"pixelflyers_payload":_pixelflyers_payloads.receipt(),
 		"coupling_only_completions":_coupling_only_count,
 		"coupling_response_usec":_coupling_response_time(snapshot),
@@ -5955,6 +5997,8 @@ func _publish_snapshot(
 			snapshot.lab_context["workbench_retired_response"] = _workbench_retired_response.duplicate()
 		snapshot.lab_context["coupling_response_usec"] = response_usec
 		snapshot.lab_context["workbench_gcr"] = _workbench_result
+		snapshot.lab_context["track_cargo"] = _track_delivery
+
 		snapshot.lab_context["pixelflyers_payload"] = _pixelflyers_payloads.receipt()
 		snapshot.lab_context["workbench_display"] = _workbench_display
 		# The immutable geometry packet is throttled; this revision identifies

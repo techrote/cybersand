@@ -196,6 +196,9 @@ func enable() -> Dictionary:
 	if not host.paused: return _refuse("Pause before enabling Structures.")
 	if bench.applied.is_empty() or bench.busy(): return _refuse("Wait for the installed Workbench and all native edits.")
 	var mixed: bool = not bench.applied.get("actors",[]).is_empty()
+	if mixed and is_instance_valid(host.physical_actor_session) and host.physical_actor_session.has_tracked_cargo():
+		return _refuse("Empty the tool and finish the transfer before enabling Structures.")
+
 	if mixed and (_mixed == null or not _mixed.button_pressed):
 		return _refuse("This Structures route requires an actor-free canvas. Choose Share actor space or load a mechanical scene.")
 	if is_instance_valid(bench.strata) and bench.strata.borrows_play_palette():
@@ -228,6 +231,8 @@ func enable() -> Dictionary:
 	generation = int(acquired.generation)
 	if mixed:
 		_actors = actors
+		actors.hand_over_tracks()
+
 		if not actors.bridge.transfer_to_structures(identity):
 			_hold("Could not transfer the actor terrain lease")
 			return {"accepted":false,"reason":fault}

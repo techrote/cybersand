@@ -527,8 +527,13 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 			+ (["boat"] if a.options.has("boat") else []) \
 			+ (["hydromechanics"] if a.options.has("hydromechanics") else []) \
 			+ (["flotation_damping"] if a.options.has("flotation_damping") else []) \
-			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else [])):
+			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else []) \
+			+ (["track_trial"] if a.options.has("track_trial") else [])):
 		return "Missing or unknown body settings."
+	if a.options.has("track_trial") and (not a.options.track_trial is bool \
+			or not ActorCatalog.Tracked.has_model(model) or not model.ends_with("_virtual")):
+		return "Travel kit requires a virtual-track PixelTank and a boolean setting."
+
 	for calm_key: String in ["flotation_damping","flotation_pitch_damping"]:
 		if not a.options.has(calm_key): continue
 		if not a.options.has("hydromechanics") and StringName(model) not in BoatProfile.IDS:

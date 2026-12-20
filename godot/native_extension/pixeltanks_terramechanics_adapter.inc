@@ -1,7 +1,7 @@
 // Included inside namespace godot. No RID, second material plane or force
 // application: the mechanical World owns the bounded conservative soil history.
 bool CyberNativeCellWorld::terramechanics_ready() const noexcept {
-    return !mechanical_mutation_fenced() && mechanical_terrain_ && terramechanics_ && world_ && !world_->has_failed() &&
+    return tracked_terrain_access(true) && !mechanical_mutation_fenced() && mechanical_terrain_ && terramechanics_ && world_ && !world_->has_failed() &&
            !world_->is_tick_in_progress() &&
            world_->material_audition_world_id() == terramechanics_world_id_;
 }
@@ -19,7 +19,7 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure_pressure_profiles
     return mechanical_terramechanics_configure_bearing_profile(origin,size,consolidated_shear,pressure_consolidation,distributed_pressure,gravity_bounded_berms,false);
 }
 bool CyberNativeCellWorld::mechanical_terramechanics_configure_bearing_profile(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms, bool bearing_redistribution) try {
-    if (mechanical_mutation_fenced() || !mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
+    if (!tracked_terrain_access(true) || mechanical_mutation_fenced() || !mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
         terramechanics_ready() || size.x < 1 || size.y < 1 ||
         static_cast<std::int64_t>(size.x) * size.y > 8'388'608 ||
         !in_bounds(origin.x, origin.y) ||

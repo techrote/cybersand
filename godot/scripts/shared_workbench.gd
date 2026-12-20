@@ -38,6 +38,8 @@ var input_policy: Node
 var camera_navigation: Node
 var actions: Node
 var _pending_sandbox_demo := ""
+var _pending_track_course := ""
+
 var _generated_dialog := preload("res://scripts/workbench_generator_dialog.gd").new()
 var _materials_lab_window: Window
 var _materials_lab_panel: Control
@@ -916,6 +918,10 @@ func pilot_id() -> int:
 	return _pilot_instance_id
 
 
+func tracked_pilot() -> bool:
+	return pilot_slot >= 0 and preload("res://scripts/pixeltanks/workbench_tracked_profile.gd").has_model(str(actor(applied,pilot_id()).get("model","")))
+
+
 func pilot_description() -> String:
 	var a := actor(applied,pilot_id())
 	return "Observer" if a.is_empty() else "#%d %s" % [pilot_id(),a.model]
@@ -1265,6 +1271,9 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {},
 		restore_accepted_water: bool = false) -> bool:
+	if host.get("physical_actor_session") != null and host.physical_actor_session.has_tracked_cargo():
+		return refuse("Empty the bucket and wait for the material transfer before changing actors or maps.")
+
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
 		# A mechanical restart carries Play only. Prepared decorative Worlds
@@ -1574,7 +1583,8 @@ func installed(candidate: Dictionary) -> void:
 		water_spray._update_wave_controls()
 		water_spray._sync_studio_solver()
 	_liquids._refresh_choices()
-	if not _saved_view.is_empty():
+	var had_view := not _saved_view.is_empty()
+	if had_view:
 		host.camera_origin = _saved_view.origin
 		host.current_view_size = _saved_view.size
 		_saved_view.clear()
@@ -1601,6 +1611,9 @@ func installed(candidate: Dictionary) -> void:
 	select_instance(selected_id(),true)
 	if not applied.source.is_empty():
 		host.workbench_source(Vector2i(applied.source[0],applied.source[1]),int(applied.source[2]),"configure")
+	if not had_view and applied.actors.any(func(a:Dictionary)->bool:return str(a.model).begins_with("pixeltank_")):
+		set_camera(2)
+
 	if not _pending_water_comparison.is_empty():
 		_name.text = "water-" + _pending_water_comparison
 		_select_camera_mode(2)
@@ -1629,7 +1642,7 @@ func installed(candidate: Dictionary) -> void:
 	else:
 		message = ("Generated native terrain installed. Place a flyer to explore; save the authored start when ready."
 			if not _generated_active.is_empty() else
-			"Choose a flyer to pilot, or use Place model to add an independent body.")
+			"Select an actor to pilot, or use Place model to add one.")
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{}).get("workbench_conversion",{})
 	message += _inventory_report(receipt,rounded_on_apply)
 	if not _pending_water_comparison.is_empty():
@@ -1643,6 +1656,11 @@ func installed(candidate: Dictionary) -> void:
 		_select_camera_mode(2)
 		set_camera(2)
 		message = "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available."
+	if not _pending_track_course.is_empty():
+		_name.text = _pending_track_course
+		_pending_track_course = ""
+		set_camera(2)
+		message = "Track course ready. Pilot the selected crawler or edit the terrain."
 	if not _pending_sandbox_demo.is_empty():
 		_name.text = "actor-sandbox-" + _pending_sandbox_demo
 		_select_camera_mode(2)
@@ -2227,6 +2245,8 @@ func toggle_pause() -> bool:
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
 	_cancel()
 	host.paused = not host.paused
+	if not host.paused: message = message.trim_suffix(" Press Play / Pause [P] to enable movement.")
+
 	# Worker cancellation is immediate. Mirror both edges in the session now,
 	# even when Pause and Play occur between two physics callbacks.
 	if host.physical_actor_session != null:
@@ -2763,6 +2783,7 @@ func _process(_delta: float) -> void:
 		_pending_material_demo = ""
 		_pending_pilot_id = -1
 		_pending_actor_workshop = false
+		_pending_track_course = ""
 		_pending_sandbox_demo = ""
 		_pending_ambient_example = ""
 		_actor_action = ""
@@ -2805,6 +2826,15 @@ func _process(_delta: float) -> void:
 	_status.text = "%s · cell %s · %s · %s   |   source %d inserted / %d blocked" % [
 		state,cursor,str(applied.get("extent","")),reason,int(source.get("inserted",0)),int(source.get("blocked",0))]
 	_status.text += " · pilot " + pilot_description()
+	if tracked_pilot():
+		var drive: Dictionary = actor_observation(pilot_id()).get("pixeltanks",{})
+		var gear: Dictionary = drive.get("equipment",{})
+		_status.text += " · %d contacts · %.1f cells/s · %s" % [drive.get("contact_count",0),drive.get("chassis_speed",0.0),
+			"BRAKE LATCHED [H]" if drive.get("brake_latched",false) else "S brake · H latch"]
+		if not gear.is_empty():
+			_status.text += " · %s · %d cells%s · feet %s" % [gear.kind,gear.get("bucket_cells",0),
+				" pending" if gear.get("material_pending",false) else "", "down" if gear.get("outriggers_deployed",false) else "up"]
+
 	_status.text += " · granular %s · active Water %s" % [gcr.get("response","pending"),_water_identity(context)]
 	_status.tooltip_text = _status.text
 	_flight_status.text = pixel_flight.hud()

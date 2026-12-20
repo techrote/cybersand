@@ -490,3 +490,87 @@ isolated profiles, 150 s per test. Local assessment PixelBoats-20/integration.
   checks custody separately. Mobility failed under those larger loads.
   Rendered driving achieved 47.7 accepted Hz, with only 6 FPS displayed at
   pause. Retain this as a busy-scene performance shortfall.
+
+## Reusable tracked fleet — Windows, 20 December 2026
+
+**Experimental Workbench path.** In Actors choose PixelTanks. The original
+Scout crawler uses sampled suspension. Twelve additional entries use virtual
+tracks. Place one on the active canvas or choose Workyard, Step bank, Ascent,
+Loose bed or Inlet crossing and confirm **Load course**. The resulting setup
+uses ordinary Workbench edits, actor placement and liquid policy. No .pxt
+state or separate machinery runtime is required. Controls for the selected
+actor are on its catalogue tooltip. Travel kit is off initially. Set it
+before loading a course or on the Actors → Physics page and apply tuning.
+The model and travel setting are part of the authored start.
+
+* A/D drive, S brake, H latch/release. Q/E change ride height. Space, U,
+  Shift and T request pump, unweight, brace and terrain assist where supported.
+* I/K, L/J and O/Y move the three tool axes. M works the tool, N dumps,
+  G toggles support feet. V/B request a winch/anchor and X/Z adjust cable.
+  A switch cannot add equipment to an unequipped chassis. An empty Bucket
+  reading is distinct from an acknowledged transfer. Deposit the load before
+  replacing the roster or capturing material. Ordinary close discards live state.
+* The assembled rig borrows the same bridge, registered joints, body masks
+  and actor leases as other Workbench models. Rapier bevels use conservative
+  rectangular native masks. The roller wrap uses suspension and belt travel
+  for display. No independent driven collision chain is implied.
+* The exclusive worker samples up to 16 virtual chassis sections, each with
+  a clipped 160 × 160 maximum support crop and at most 80 bounded line
+  queries. Frames expire after use and are checked against the current
+  sample. Suspension samples can support the machine on Sand. This route
+  does not run the specialist distributed rut model.
+* Only the first four roster positions can own a native bucket/blade.
+  The post-step tool pose and identity determine the command. Physical steps
+  wait for the matching receipt. A loaded bucket blocks replacement and
+  flattening. The shared Structures lease reads terrain but deliberately
+  leaves powered material transfer with the ordinary worker. Restore the
+  start to return to digging. A changed capability requires a matching
+  private evaluator library. Installing scripts over the old DLL is unsupported.
+
+**Local evidence.** Source 6b896f50fe plus this checkpoint. Four handling
+files imported from 2dc36d456aa91c66e44574057368c80427ca6abe. The dense track
+study and .pxt persistence remain separate. The original Windows library
+passed the 50-check sampled Scout and 147-check stock travel control. Private
+Windows cross-build using LLVM-MinGW 20260826, unchanged Godot 4.7 and
+Rapier2D as above. Windows 11 Ryzen 5 5600X, TITAN RTX, Compatibility.
+Native SHA-256 `6a06747bdc8b411b7ff6fa81eb0c74b19281a3e51780ca7949ca08f484412faa`
+for the initial fleet runs. The successor
+`4fa778611d3f4af853a4eb8f70f391d34a5174cd3ea57691493d006021e01d60`
+also fences diagnostic cargo across adapter reuse. These binaries are
+isolated from the repository runtime.
+
+Use the same command and evidence directory as the preceding section.
+Tests use the test_workbench_ prefix. Desktop runs omit --headless and
+use --resolution 1600x900 --rendering-method gl_compatibility.
+
+* track_fleet (fleet02, -- --drive, 141 checks; fleet03 windowed,
+  -- --drive --trial, 147). All twelve models drove and braked on the same
+  platform. The first camera framing missed the machines. Explicit overview
+  showed the articulated rigs in fleet04. The first shutdown passed an
+  untyped empty array to the equipment adapter. This was corrected before
+  the drive runs.
+* track_course (bank02 windowed, 23). Centipede ran from x 84 to 328.2 on
+  the stepped bank, then back to 130.9. 470 steps in 7.84 s out, 450 in
+  7.48 s back. The shorter first reverse stopped partway down the slope.
+* tracks_water (shore01, 37). Amphibian travelled 26.72 cells in 90 wet
+  drive ticks with zero ground contacts. The beached control had zero
+  propulsor thrust. tracks_sand (sand02, 28) compared real bearing contacts
+  against the same height of hard terrain. One worker can own successive
+  World generations, correcting an earlier invalid test assumption.
+* tracked_terrain (terrain02, 29) includes occupied destination, cross-thread
+  and loaded replacement refusals. track_tools (dig06 windowed, 75) verified
+  the loaded mass change 0.9 → 1.7, actuator motion, feet, brake latch,
+  32 collected and returned, and 3,024 Sand cells before and after.
+  Early tests retained the bad extent and refused capture. The first lift
+  exposed a key type mismatch. It returned only 16 grains and correctly
+  refused replacement. The corrected input test retained the refusal check.
+
+**Successor checks.** With the second DLL, catalogue (catalog4, 532),
+quay07 (23), wet05 (30), fleet05 (141), shore02 (37) and sand03 (28)
+passed. The scaled bucket also survived same-frame Pause/Play in
+track_tools -- --pause-transfer (dig07, 68). track_recovery (rig02,
+60 windowed) tested contact with real bay walls, tension, paying out,
+fixed anchor, release and support stroke. The private build changes compiled
+inputs. The repository checker correctly blocks both retained production
+runtimes on source provenance. Keep this branch and evaluator experimental.
+No production manifest or runtime is replaced.

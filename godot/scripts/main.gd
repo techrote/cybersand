@@ -3141,6 +3141,9 @@ func _physics_process(_delta: float) -> void:
 		if physics_snapshot == null or physics_snapshot.simulation_failed or physics_snapshot.rigid_body_epoch != _body_owner_epoch():
 			_cadence_physics_hold("missing_failed_or_wrong_epoch",physics_snapshot)
 			return
+		if physical_actor_session._track_wait >= 0 and not physical_actor_session.accept_track_results(physics_snapshot.lab_context.get("track_cargo",{})):
+			_fault_workbench_frame("Tracked cargo receipt identity or mass mismatch.")
+			return
 		if not str(physics_snapshot.lab_context.get("workbench_refusal","")).is_empty():
 			_cadence_physics_hold("native_refusal",physics_snapshot)
 			return
@@ -3148,6 +3151,10 @@ func _physics_process(_delta: float) -> void:
 			_cadence_physics_hold("terrain_installation",physics_snapshot)
 			return
 		physical_actor_session.ingest_ambient_snapshot(physics_snapshot)
+		if physical_actor_session._track_wait >= 0:
+			_cadence_physics_hold("tracked_cargo_pending",physics_snapshot)
+			return
+
 		if paused and not single_step:
 			_workbench_wait_sample = -1
 			_cadence_physics_hold("paused",physics_snapshot)
@@ -3694,6 +3701,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				and not shared_workbench.modal_input_blocked():
 			if event.keycode == KEY_F9 and event.pressed and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed):
 				shared_workbench.pixelboats.open_lab()
+				get_viewport().set_input_as_handled()
+				return
+			if event.keycode in [KEY_H,KEY_G,KEY_J,KEY_K,KEY_B,KEY_V] and shared_workbench.tracked_pilot() \
+					and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed):
+				_publish_workbench_keyboard()
 				get_viewport().set_input_as_handled()
 				return
 			if _workbench_boat_piloted() and event.keycode in PixelboatsInput.KEYS and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed):
@@ -4577,6 +4589,9 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 	if shared_workbench != null:
 		if physical_actor_session != null:
 			physical_actor_session.apply_workbench_results(snapshot.serial,snapshot.lab_context.get("workbench_gcr",{}))
+			if not physical_actor_session.accept_track_results(snapshot.lab_context.get("track_cargo",{})):
+				_fault_workbench_frame("Tracked material receipt refused.")
+
 			physical_actor_session.ingest_pixelflyers_payload(snapshot.lab_context.get("pixelflyers_payload",{}))
 			physical_actor_session.accept_equipment_feedback(snapshot.physical_usables)
 		return
@@ -7327,6 +7342,7 @@ func _publish_physical_body_state() -> void:
 	if workbench_mechanical_active() or not pending_water_apply.is_empty(): return
 	if shared_workbench != null and microscenario_definition.get("id","") == CyberMicroScenarioContract.WORKBENCH_ID:
 		if physical_actor_session != null:
+			if physical_actor_session._track_wait >= 0: return
 			var sample: Dictionary = physical_actor_session.pack_workbench_sample()
 			if not sample.is_empty() and not sample.states.is_empty():
 				if _flight_pacing and not paused and Time.get_ticks_usec() - _last_flight_sample_hold_usec <= 100000:
@@ -7338,6 +7354,9 @@ func _publish_physical_body_state() -> void:
 				if str(admission.get("status","")) == "refused":
 					physical_actor_session.reject_equipment_requests(sample.get("equipment_requests",[]),str(admission.get("reason","admission")))
 				if not admission.get("accepted",false):
+					if physical_actor_session._track_wait >= 0:
+						var cargo = preload("res://scripts/pixeltanks/workbench_tracked_cargo.gd")
+						physical_actor_session.accept_track_results(cargo.refused_before_dispatch(sample,"worker_admission"))
 					_fault_workbench_frame(str(admission.get("reason","identity")))
 			else:
 				_fault_workbench_frame("missing_body_sample")
@@ -8004,6 +8023,9 @@ func _publish_workbench_keyboard() -> void:
 		alternate = alternate or Input.get_joy_axis(pad,JOY_AXIS_TRIGGER_LEFT) > 0.3
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
+	if preload("res://scripts/pixeltanks/workbench_tracked_profile.gd").has_model(model):
+		action.tracks = preload("res://scripts/pixeltanks/workbench_tracked_input.gd").sample(_workbench_key)
+		if _actor_input_rearm and not action.tracks.is_empty(): return
 	if _actor_input_rearm:
 		if preload("res://scripts/pixelflyers/input.gd").active() or PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false

@@ -5,7 +5,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     // observation and quadrature contract (771226f295f8da89fc684d952dd79e2947ed6698).
     // Pump/Unweight change vehicle loading, never this displaced-fluid gravity.
     // Ordinary Workbench boats use the CP13 adapter below in the same World.
-    if (mechanical_terrain_ != nullptr) {
+    if (mechanical_terrain_ != nullptr && !workbench_->tracked_terrain) {
         const auto& owner=workbench_->sample.owners[id];
         if (!owner.hydro.enabled) return {};
         const auto& body=current_bodies_[owner.first];

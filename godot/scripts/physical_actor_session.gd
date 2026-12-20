@@ -37,7 +37,7 @@ const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
 const Boats = preload("res://scripts/pixelboat_profile.gd")
 const BoatInput = preload("res://scripts/pixelboats_input.gd")
 const BoatTowing = preload("res://scripts/pixelboat_towing.gd")
-const ACTION_KEYS: Array[String] = ["pixelflyers", "boat", "move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
+const ACTION_KEYS: Array[String] = ["pixelflyers", "boat", "tracks", "move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
 const COMMAND_KEYS: Array[String] = ["version", "kind", "run_id", "actor_id", "epoch", "sequence", "observed_tick", "observation_id", "lease_ticks", "action"]
 
 # A caller retains this value owner when close() cannot release every raw RID.
@@ -87,6 +87,12 @@ var _catalogue: Array = []
 var _workbench_ports: Dictionary = {}
 var _workbench_emitted_at: Dictionary = {}
 var _rigs: Array = []
+var _track_slots: Array[int] = []
+var _track_wait := -1
+var _track_pending := {}
+var _track_material_allowed := true
+var last_track_result := {}
+
 var _scripts: Array = []
 var _workbench_decision_ticks := PackedInt64Array()
 var _decision_cost_usec := PackedInt64Array()
@@ -364,7 +370,7 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 		var rig_started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
 		var rig: Rig
 		if Aircraft.has_model(str(definition.model)): rig = AircraftRig.new()
-		elif str(definition.model) == WorkbenchCatalog.Tracked.ID: rig = TrackedRig.new()
+		elif WorkbenchCatalog.Tracked.has_model(str(definition.model)): rig = TrackedRig.new()
 		else: rig = Rig.new()
 		add_child(rig)
 		_body_offsets.append(all_bodies.size())
@@ -443,9 +449,30 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 		close()
 		return false
 	if bridge is WorkbenchBridge:
+		# Only authored passive single barrels can be borrowed by a crane.
+		# Each stays registered under its own identity and retains its mass.
+		var cargo: Array[RigidBody2D] = []
+		for slot: int in _definitions.size():
+			if _definitions[slot].model == WorkbenchCatalog.BARREL and _rigs[slot].bodies().size()==1:
+				cargo.append(_rigs[slot].bodies()[0])
 		for index: int in range(_equipment.size()):
 			if _equipment[index].body_id > 0:
 				_equipment[index].body_id = bridge.proxy_for_body(_equipment[index].body_id - 1)
+			if _rigs[index] is TrackedRig:
+				_rigs[index].material_probe = Callable(bridge,"track_probe").bind(index)
+				var gear = _rigs[index]._equipment
+				if gear != null:
+					gear.set_grapple_targets(cargo)
+
+					var binding: Dictionary = gear.material_identity()
+					if not binding.is_empty() and ClassDB.class_has_method(&"CyberNativeCellWorld",&"prepare_workbench_tracked_terrain"):
+						if gear.material_part() < 0 or not gear.enable_material_tools(binding.bucket_id,epoch):
+							last_error = "Tracked equipment identity refused."
+							close()
+							return false
+						_track_slots.append(index)
+
+
 	if diagnostic_observer.is_valid():
 		diagnostic_observer.call("physical_bridge",bridge_started,{"bodies":all_bodies.size(),"actors":_rigs.size()})
 	_sequences.resize(_rigs.size())
@@ -970,6 +997,58 @@ func adopt_retained_motion() -> void:
 	for rig in _rigs: rig.refresh_observation()
 
 
+func has_tracked_cargo() -> bool:
+	for slot: int in _track_slots:
+		if _rigs[slot]._equipment.has_cargo(): return true
+	return _track_wait >= 0
+
+
+func hand_over_tracks() -> void:
+	# The shared lease may read contact, but has no ordinary worker to
+	# transact collection. Never leave a live request in a drained adapter.
+	_track_material_allowed = false
+	for slot: int in _track_slots:
+		_rigs[slot]._equipment._material_enabled = false
+
+
+func _pack_track_tools(packet: Dictionary) -> void:
+	if _track_slots.is_empty() or not _track_material_allowed: return
+	var rows: Array[Dictionary] = []
+	for slot: int in _track_slots:
+		var gear = _rigs[slot]._equipment
+		var row: Dictionary = gear.material_identity()
+		row.slot = slot
+		row.instance_id = _definitions[slot].instance_id
+		row.body_index = _body_offsets[slot]+gear.material_part()
+		row.requests = gear.material_requests()
+		if not row.requests.is_empty():
+			_track_wait = int(packet.states[10])
+			_track_pending[slot] = row
+		rows.append(row)
+	packet["track_tools"] = rows
+
+
+func accept_track_results(packet: Dictionary) -> bool:
+	if _track_wait < 0 or packet.get("epoch") != epoch or packet.get("session") != bridge._session \
+			or packet.get("sample") != _track_wait: return true
+	if packet.get("halt_required",false) or packet.receipts.size() != _track_pending.size(): return false
+	var seen := {}
+	for row: Dictionary in packet.receipts:
+		var slot: int = row.slot
+		if not _track_pending.has(slot) or seen.has(slot): return false
+		seen[slot] = true
+		for key: String in ["slot","instance_id","bucket_id","assembly_generation","body_index"]:
+			if row.get(key)!=_track_pending[slot][key]: return false
+		if row.equipment_request_id != _track_pending[slot].requests[0].request_id: return false
+	for row: Dictionary in packet.receipts:
+		var rig: TrackedRig = _rigs[row.slot]
+		if not rig._equipment.accept_material_receipt(row): return false
+	last_track_result = packet
+	_track_pending.clear()
+	_track_wait = -1
+	return true
+
+
 func pack_workbench_sample() -> Dictionary:
 	if not _active or not bridge is WorkbenchBridge: return {}
 	var drives: Array[bool] = []
@@ -989,6 +1068,8 @@ func pack_workbench_sample() -> Dictionary:
 	packet["emitters"] = []
 	packet["equipment_frame"] = equipment_frame()
 	packet["equipment_requests"] = drain_equipment_requests()
+	_pack_track_tools(packet)
+
 	packet["physical_effects"] = drain_effects()
 	if _suspended or tick % WorkbenchEmitter.CADENCE_TICKS != 0: return packet
 	for slot: int in _workbench_ports:
@@ -1144,7 +1225,10 @@ static func normalized_action(value: Variant, boat_axes: bool = false) -> Dictio
 		if name not in ACTION_KEYS:
 			return {}
 		var item: Variant = value[key]
-		if name == "pixelflyers":
+		if name == "tracks":
+			if not preload("res://scripts/pixeltanks/workbench_tracked_input.gd").valid(item): return {}
+			result[name] = item.duplicate(true)
+		elif name == "pixelflyers":
 			if not Aircraft.input_valid(item): return {}
 			result[name] = item.duplicate(true)
 		elif name == "boat":
@@ -1233,6 +1317,9 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		return _reject("action", actor_id)
 	if action.has("boat") and str(_definitions[actor_id].model) not in Boats.IDS:
 		return _reject("boat_action_requires_vessel", actor_id)
+	if action.has("tracks") and not _rigs[actor_id] is TrackedRig:
+		return _reject("tracks_require_crawler", actor_id)
+
 	var equipment_action: Dictionary = action.get("equipment", {})
 	if not equipment_action.is_empty():
 		if not _equipment[actor_id].matches(action.equipment):
@@ -1462,6 +1549,10 @@ func advance(delta: float) -> void:
 				for button: String in Equipment.BUTTON_KEYS:
 					command.equipment[button] = bool(_applied_buttons[index].get("equipment_" + button, false))
 		_equipment[index].pre_advance(command.get("equipment", {}), command.get("aim", Vector2.ZERO), not command.is_empty())
+		if command.has("tracks") and _rigs[index] is TrackedRig:
+			command = command.duplicate()
+			command.merge(command.tracks, true)
+			command.erase("tracks")
 		_rigs[index].advance(command, delta, not command.is_empty())
 		if _boat_towing != null and StringName(str(_definitions[index].model)) in Boats.IDS:
 			var source := int(_definitions[index].instance_id)
@@ -1685,7 +1776,7 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 					shape_index+=1
 				continue
 			var shape: Shape2D = body.get_child(0).shape
-			var dimensions: Vector2 = Vector2(shape.radius * 2.0, shape.radius * 2.0) if shape is CircleShape2D else shape.size
+			var dimensions: Vector2 = parts[part_index].size if _rigs[index] is TrackedRig else (Vector2(shape.radius * 2.0, shape.radius * 2.0) if shape is CircleShape2D else shape.size)
 			var presented: Dictionary = {"actor_id": index, "part_id": str(parts[part_index].id),
 				# Preserve the direct-geometry branch's historical metadata. The
 				# explicit association below serves only Water layer composition.
@@ -1699,7 +1790,7 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 				presented["flight_force"] = controller.get("applied_force", Vector2.ZERO)
 				presented["flight_intent"] = controller.get("desired_velocity", Vector2.ZERO)
 				presented["flight_live"] = bool(flight.get("command_live", false))
-			if _rigs[index] is TrackedRig: _rigs[index].decorate_chassis(presented)
+			if _rigs[index] is TrackedRig: _rigs[index].decorate_chassis(presented,part_index)
 			result.append(presented)
 	return result
 
@@ -1746,6 +1837,12 @@ func close() -> void:
 			rig.close()
 			rig.free()
 	_rigs.clear()
+	_track_slots.clear()
+	_track_pending.clear()
+	_track_wait = -1
+	_track_material_allowed = true
+	last_track_result = {}
+
 	_scripts.clear()
 	_workbench_decision_ticks.clear()
 	_decision_cost_usec.clear()

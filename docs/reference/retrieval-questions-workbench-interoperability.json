@@ -12,7 +12,7 @@
       "facts": [
         "The eight stops move the camera within one native World.",
         "The finish rectangle is authored. Scoring uses consecutive physical steps by the active pilot.",
-        "Scout covers solid ground. The Structures lease still requires an actor-free map."
+        "The sampled Scout covers solid ground. Wideworld exceeds the 1024 per-side Structures limit."
       ],
       "sources": [
         "../godot/scripts/workbench_wideworld_tour.gd::create",
@@ -34,6 +34,38 @@
         "../godot/scripts/workbench_studio.gd::mount",
         "../godot/scripts/workbench_paint_editor_controller.gd::paste_at",
         "../godot/scripts/depth/workbench_strata_controller.gd::tool_layers"
+      ]
+    },
+    {
+      "id": "WB-LEASE-003",
+      "query": "How does Share actor space keep one Rapier stepper while timber falls on the Scout at Transfer Quay?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "The opt-in mixed lease keeps the same prepared actor graph.",
+        "Four solver segments share one native turn.",
+        "Restore start ends the lease."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_mechanical_controller.gd::enable",
+        "../godot/scripts/object_shard_actor_binding.gd::sample"
+      ]
+    },
+    {
+      "id": "WB-TRACK-004",
+      "query": "Where can I drive a PixelTank with the travel kit and use a tracked bucket to move material in Workbench?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Choose PixelTanks in Actors.",
+        "The travel kit is optional on virtual tracks.",
+        "Empty the bucket before rebuilding the roster."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_actor_panel.gd::_propose_course",
+        "../godot/scripts/pixeltanks/workbench_tracked_cargo.gd::consume"
       ]
     }
   ]

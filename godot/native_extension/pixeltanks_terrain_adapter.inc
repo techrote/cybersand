@@ -1,11 +1,81 @@
 // Included inside namespace godot by cyber_native_cell_world.cpp.
 // All methods require the adapter's exclusive owner between native ticks.
 
+bool CyberNativeCellWorld::tracked_cargo_loaded() const noexcept {
+    return workbench_ && workbench_->tracked_terrain &&
+        mechanical_terrain_ && !mechanical_terrain_->empty();
+}
+
+void CyberNativeCellWorld::retire_tracked_terrain() noexcept {
+    if (!workbench_ || !workbench_->tracked_terrain) return;
+    mechanical_terrain_.reset();
+    mechanical_last_request_ = 0;
+    mechanical_cargo_import_allowed_ = false;
+    workbench_->tracked_terrain = false;
+}
+
+bool CyberNativeCellWorld::tracked_terrain_access(bool write) const noexcept {
+    // Preserve the existing diagnostic MechanicalTerrain capability. Only a
+    // Workbench owner published at prepared commit has the opt-in capability.
+    if (!workbench_ || !workbench_->tracked_terrain) return true;
+    if (mechanical_.bound || shard_lab_.is_valid()) {
+        // A stopped worker can transfer the World to Structures. That lease
+        // needs support queries, never permission to collect or deposit.
+        if (write || !mechanical_.bound || !mechanical_owner() || !shard_owner()) return false;
+    } else if (workbench_->owner_thread != std::this_thread::get_id()) return false;
+    return !pending_liquid_world_ && !active_resident_handle_ && world_ && !world_->has_failed() &&
+        !world_->is_tick_in_progress() && world_->tick_index() == world_->completed_tick_index();
+}
+
+bool CyberNativeCellWorld::prepare_workbench_tracked_terrain() {
+    // Idempotent presence check for the joined Structures owner. A new
+    // store may only be allocated by the ordinary owner before handover.
+    if (workbench_ && workbench_->tracked_terrain && mechanical_terrain_)
+        return tracked_terrain_access(false);
+    if (!workbench_ || workbench_->owner_thread != std::this_thread::get_id() ||
+        mechanical_.bound || shard_lab_.is_valid() || mechanical_mutation_fenced() ||
+        active_resident_handle_ || pending_liquid_world_ || !world_ || world_->has_failed() ||
+        world_->is_tick_in_progress() || world_->tick_index() != world_->completed_tick_index())
+        return false;
+    if (mechanical_terrain_) return workbench_->tracked_terrain;
+    try {
+        // One finite bucket store, created outside the simulation tick. No
+        // transient mask changes or new cadence, generation, or terrain plane.
+        mechanical_terrain_ = std::make_unique<cybersand::MechanicalTerrain>();
+    } catch (const std::bad_alloc&) {
+        return false;
+    }
+    mechanical_last_request_ = 0;
+    mechanical_cargo_import_allowed_ = false;
+    workbench_->tracked_terrain = true;
+    return true;
+}
+
+PackedByteArray CyberNativeCellWorld::workbench_track_surface_crop(Vector2i origin, Vector2i size) const {
+    PackedByteArray result;
+    if (!workbench_ || !workbench_->tracked_terrain || !tracked_terrain_access(false) ||
+        size.x < 1 || size.y < 1 || size.x > 160 || size.y > 160 ||
+        origin.x < 0 || origin.y < 0 || origin.x > extent_.x-size.x || origin.y > extent_.y-size.y ||
+        result.resize(static_cast<std::int64_t>(size.x)*size.y) != OK) return {};
+    auto* out = result.ptrw();
+    for (int row=0; row<size.y; ++row) for (int col=0; col<size.x; ++col) {
+        const auto x=origin.x+col, y=origin.y+row;
+        // A body-covered stored cell must not supply a second road surface.
+        const auto material=world_->stored_material(x,y);
+        const bool support=!world_->transient_obstacle_at(x,y) &&
+            (cybersand::MaterialRules::is_hard_surface(material) ||
+             world_->granular_support_at(x,y,false,false));
+        out[row*size.x+col]=support ? static_cast<std::uint8_t>(material) : 0;
+    }
+    return result;
+}
+
 Dictionary CyberNativeCellWorld::mechanical_terrain_command(const Dictionary& request) try {
     Dictionary result;
     result["ok"] = false;
     result["accepted"] = false;
     result["reason"] = "mechanical_world_required";
+    if (!tracked_terrain_access(true)) { result["reason"]="tracked_terrain_owner_or_transition"; return result; }
     if (mechanical_mutation_fenced()) { result["reason"]="native_interval_prepared"; return result; }
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress()) return result;
     const auto integer = [&request](const char* key, std::int64_t fallback) {
@@ -97,7 +167,7 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_command(const Dictionary& re
 
 Dictionary CyberNativeCellWorld::mechanical_terrain_snapshot(Vector2i origin, Vector2i size) const try {
     Dictionary out; out["ok"] = false;
-    if (!mechanical_terrain_ || !world_ || world_->has_failed() ||
+    if (!tracked_terrain_access(false) || !mechanical_terrain_ || !world_ || world_->has_failed() ||
         size.x < 1 || size.y < 1 || size.x > 1024 || size.y > 768 ||
         !in_bounds(origin.x,origin.y) ||
         !in_bounds(static_cast<std::int64_t>(origin.x)+size.x-1,
@@ -128,7 +198,7 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_snapshot(Vector2i origin, Ve
 Dictionary CyberNativeCellWorld::mechanical_terrain_probe(Vector2 from, Vector2 to) const {
     Dictionary out; out["hit"] = false; out["support"] = 0.0;
     out["native_granular_bearing"] = false;
-    if (!mechanical_terrain_ || !world_ || world_->has_failed() ||
+    if (!tracked_terrain_access(false) || !mechanical_terrain_ || !world_ || world_->has_failed() ||
         !std::isfinite(from.x) || !std::isfinite(from.y) ||
         !std::isfinite(to.x) || !std::isfinite(to.y) ||
         from.x < -192 || from.y < -192 || to.x < -192 || to.y < -192 ||
@@ -139,7 +209,7 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_probe(Vector2 from, Vector2 
     if (length <= 0 || length > 192) return out;
     const auto steps=std::max(1,static_cast<int>(std::ceil(length*2.0)));
     const auto supports=[this](std::int64_t x,std::int64_t y) {
-        if (!in_bounds(x,y)) return false;
+        if (!in_bounds(x,y) || (workbench_ && workbench_->tracked_terrain && world_->transient_obstacle_at(x,y))) return false;
         const auto material=world_->stored_material(x,y);
         return cybersand::MaterialRules::is_hard_surface(material) ||
             world_->granular_support_at(x,y,false,false);
@@ -185,7 +255,7 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_probe(Vector2 from, Vector2 
 
 Dictionary CyberNativeCellWorld::mechanical_cargo_state() const {
     Dictionary out; out["ok"]=false;
-    if (!mechanical_terrain_ || !world_ || world_->has_failed()) return out;
+    if (!tracked_terrain_access(false) || !mechanical_terrain_ || !world_ || world_->has_failed()) return out;
     PackedInt32Array values;
     Array buckets;
     for (std::size_t id=0;id<cybersand::MechanicalTerrain::kBuckets;++id) {
@@ -210,7 +280,7 @@ Dictionary CyberNativeCellWorld::mechanical_cargo_state() const {
 }
 
 bool CyberNativeCellWorld::mechanical_restore_cargo(const Dictionary& state) try {
-    if (mechanical_mutation_fenced()) return false;
+    if ((workbench_ && workbench_->tracked_terrain) || mechanical_mutation_fenced()) return false;
     if (!mechanical_terrain_ || !world_ || world_->has_failed() ||
         !mechanical_cargo_import_allowed_ || !mechanical_terrain_->empty() ||
         state.get("schema",Variant{}).get_type()!=Variant::INT ||
@@ -242,7 +312,7 @@ bool CyberNativeCellWorld::mechanical_restore_cargo(const Dictionary& state) try
 
 
 bool CyberNativeCellWorld::mechanical_refresh_coupling() try {
-    if (mechanical_mutation_fenced() || mechanical_.bound) return false;
+    if ((workbench_ && workbench_->tracked_terrain) || mechanical_mutation_fenced() || mechanical_.bound) return false;
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress()) return false;
     // CYPS persists material authority, not live Rapier occupancy. Restore a
     // fresh overlay without touching a single stored cell, then let the host
@@ -270,7 +340,7 @@ bool CyberNativeCellWorld::mechanical_refresh_coupling() try {
 bool CyberNativeCellWorld::mechanical_prepare_occupancy(const PackedFloat64Array& states,
         const PackedFloat64Array& geometry, const Array& owners, std::int64_t session,
         std::int64_t epoch) try {
-    if (mechanical_mutation_fenced()) return false;
+    if (!tracked_terrain_access(true) || mechanical_mutation_fenced()) return false;
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || !workbench_ ||
         world_->is_tick_in_progress()) return false;
     // Publish only the current mask before tool transfers. Do not reconcile
@@ -279,7 +349,7 @@ bool CyberNativeCellWorld::mechanical_prepare_occupancy(const PackedFloat64Array
     if (workbench_->valid && workbench_->sampled &&
         workbench_->prepared_tick == world_->completed_tick_index()) return false;
     auto& next=workbench_->pending;
-    if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch,true)) return false;
+    if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch,!workbench_->tracked_terrain)) return false;
     workbench_->valid=false;
     replace_body_states(next.proxies, next.proxy_high_water);
     world_->clear_transient_obstacles();

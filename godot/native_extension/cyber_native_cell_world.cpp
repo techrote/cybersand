@@ -192,6 +192,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_interval_status", "include_readback"), &CyberNativeCellWorld::mechanical_interval_status, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("get_material_audition_state"), &CyberNativeCellWorld::get_material_audition_state);
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
+    ClassDB::bind_method(D_METHOD("prepare_workbench_tracked_terrain"), &CyberNativeCellWorld::prepare_workbench_tracked_terrain);
+    ClassDB::bind_method(D_METHOD("workbench_track_surface_crop","origin","size"), &CyberNativeCellWorld::workbench_track_surface_crop);
     ClassDB::bind_method(D_METHOD("mechanical_terrain_command","request"), &CyberNativeCellWorld::mechanical_terrain_command);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure","origin","size"), &CyberNativeCellWorld::mechanical_terramechanics_configure);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_profile","origin","size","consolidated_shear"), &CyberNativeCellWorld::mechanical_terramechanics_configure_profile);
@@ -740,6 +742,8 @@ const char* CyberNativeCellWorld::mechanical_world_replacement_refusal() const n
         (shard_lab_.is_valid() && shard_owner_thread_ != std::thread::id{} &&
          shard_owner_thread_ != std::this_thread::get_id()))
         return "World replacement requires its exclusive native owner";
+    if (tracked_cargo_loaded())
+        return "Deposit tracked equipment cargo before replacing the Workbench World";
     if (object_shard_m5_ && object_shard_m5_->pending())
         return "M5 pending transfer requires forward completion before World replacement";
     if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
@@ -815,6 +819,10 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
     if (mechanical_mutation_fenced() || mechanical_.phase == MechanicalPhase::Ready) return refused;
     if (active_resident_handle_ != 0) {
         refused["detail"] = "Persistent Areas requires a structural-body-free World";
+        return refused;
+    }
+    if (tracked_cargo_loaded()) {
+        refused["detail"] = "Deposit tracked equipment cargo before attaching shared Structures";
         return refused;
     }
     if (world_ == nullptr || world_->has_failed() || world_->is_tick_in_progress() ||
@@ -4242,7 +4250,7 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     out["physical_save_supported"] = world_->physical_state_format_version()!=0U &&
         !config.settled_discovery_enabled;
     out["legacy_owner_save_supported"] = !world_->wave_flow_enabled();
-    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && !world_->has_failed() &&
+    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && !world_->has_failed() && !tracked_cargo_loaded() &&
         !mechanical_.bound && !shard_lab_.is_valid() && !object_shard_m5_ &&
         world_->tick_index()==world_->completed_tick_index() &&
         ((world_->wave_flow_enabled() && world_->physical_state_format_version()==6U) ||
