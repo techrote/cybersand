@@ -3031,7 +3031,7 @@ func _write_launcher_ready_receipt() -> void:
 			"applied":shared_workbench.applied.pixelboats.duplicate(true),
 			"native_solver":shared_workbench.pixelboats._accepted_solver(tower_context)}
 	if "--pixelboats" in OS.get_cmdline_user_args():
-		var expected_scene := "inlet"
+		var expected_scene := "flotation" if "--boat-harbour" in OS.get_cmdline_user_args() else "inlet"
 		var arguments := OS.get_cmdline_user_args()
 		var expedition := arguments.find("--pixelboats-expedition")
 		if expedition >= 0 and expedition+1 < arguments.size(): expected_scene = arguments[expedition+1]

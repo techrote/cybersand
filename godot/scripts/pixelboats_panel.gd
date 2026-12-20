@@ -3,6 +3,7 @@ extends RefCounted
 # Presentation and authored controls only. The existing Shared Workbench owns
 # the World, Rapier session, painting, camera and prepared replacements.
 const Config = preload("res://scripts/pixelboats_config.gd")
+const Inlet = preload("res://scripts/pixelboat_inlet.gd")
 const Scenes = preload("res://scripts/pixelboats_scenes.gd")
 const Boat = preload("res://scripts/pixelboat_profile.gd")
 const Maritime = preload("res://scripts/pixelboat_maritime_profile.gd")
@@ -63,6 +64,8 @@ var _spray_queued := false
 var _status := "Choose an inlet or spawn Inlet Runner from the ordinary Pilot / Place model selectors."
 var _installed_scene := ""
 var _launch_scene := ""
+var _inlet_trial := false
+var _inlet_label := ""
 var _last_measure_usec := 0
 var _last_native_tick := -1
 var _steps_per_second := 0.0
@@ -349,6 +352,16 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}, chosen_e
 	if wb._liquids == null or wb._liquids.bridge == null: return wb.refuse("Native liquid policy interface unavailable.")
 	if not ClassDB.class_has_method(&"CyberNativeCellWorld",&"set_water_driver"):
 		return wb.refuse("Pixelboats needs its source-matched native runtime; this build has no Water driver.")
+	# Only a direct, empty Workbench launch can request the review. Existing
+	# voyages and expeditions do not acquire the trial by opening the panel.
+	var launch := {}
+	if scene_id == "inlet" and wb.applied.is_empty() and requested.is_empty():
+		launch = Inlet.launch(OS.get_cmdline_user_args(),OS.get_environment("CYBERSAND_BOAT_TRIAL") == "1")
+		if launch.has("error"): return wb.refuse(str(launch.error))
+		if not launch.is_empty():
+			if launch.harbour: scene_id = "flotation"
+			chosen_extent = Canvas.extent(Canvas.DEFAULT)
+			if launch.model != &"": model = launch.model
 	var settings := Config.defaults(scene_id) if requested.is_empty() else requested.duplicate(true)
 	settings.scene = scene_id
 	var error := Config.validate(settings)
@@ -368,7 +381,9 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}, chosen_e
 		actor.model = str(model)
 		actor.hash = Setup.ActorCatalog.definition_hash(str(model))
 		actor.control = Setup.ActorCatalog.default_control(str(model))
-	actor.options = _profile_options(str(settings.feel),StringName(str(actor.model)))
+	var trial := bool(launch.get("trial",_inlet_trial))
+	var surface: bool = scene_id in Inlet.SURFACE and settings.solver == "wave"
+	actor.options = Inlet.options(str(settings.feel),StringName(str(actor.model)),trial and surface)
 	if scene_id in MaritimeWorlds.ROUTES:
 		actor.options.hydromechanics = Maritime.hydro(StringName(str(actor.model)))
 		actor.options.boat["shaft_power"] = float(Boat.vessel_parameters(StringName(str(actor.model))).thrust)*40.0
@@ -382,7 +397,23 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}, chosen_e
 	if not _spray_owned:
 		_spray_restore = wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
 		_spray_requested_restore = wb.water_spray._requested.duplicate(true)
-	if not wb.apply(candidate,false,0,false,false,{},{},false): return false
+	# Match the displayed Wave control. Apply this only to the first start.
+	# Subsequent scene loads retain the user's acknowledged Water tuning.
+	var stage_push: bool = not launch.is_empty() and trial and surface
+	var old_push: Variant = wb.host.workbench_water_options.get(Inlet.PUSH)
+	if stage_push: wb.host.workbench_water_options[Inlet.PUSH] = 0
+	if not wb.apply(candidate,false,0,false,false,{},{},false):
+		if stage_push:
+			if old_push == null: wb.host.workbench_water_options.erase(Inlet.PUSH)
+			else: wb.host.workbench_water_options[Inlet.PUSH] = old_push
+		return false
+	if stage_push and wb.water_spray._wave_fields.has(Inlet.PUSH):
+		wb.water_spray._wave_fields[Inlet.PUSH].set_value_no_signal(0)
+	if not launch.is_empty():
+		_inlet_trial = trial
+		_inlet_label = "Trial" if trial else "Stock"
+		_preferred_canvas = Canvas.DEFAULT
+		_preferred_vessel = str(actor.model)
 	_launch_scene = scene_id
 	_status = "Preparing %s in the shared Workbench…" % Config.item(Config.SCENES,scene_id).label
 	wb.message = _status
@@ -438,6 +469,8 @@ func installed() -> void:
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
 		wb.message = "%s ready · P to play. Water Lab opens solver and tuning. W/S thrust, A/D pitch, T tow, Z/Y winch, V bilge. F9 opens machinery and ballast. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		if _inlet_trial and _installed_scene in Inlet.SURFACE and settings.solver == "wave":
+			wb.message += "\nTrial hull · Push by amount is a whole-World Wave setting. Adjust it in Water Lab."
 		if _installed_scene in MaritimeWorlds.ROUTES:
 			wb.message += "\n"+MaritimeWorlds.guidance(_installed_scene,wb.host.world_extent)
 		var admitted_actor: Dictionary = wb.actor(wb.applied,_first_boat())
@@ -484,16 +517,8 @@ func apply_wave_fields() -> bool:
 	return _submit_driver(next,false,true)
 
 func _profile_options(id: String, model: StringName = Boat.ID) -> Dictionary:
-	var profile := Config.item(Config.FEELS,id)
-	var options := Setup.DEFAULT_OPTIONS.duplicate(true)
-	options.mass_multiplier = profile.get("mass",1.0)
-	options.inertia_multiplier = profile.get("inertia",1.0)
-	options["hydromechanics"] = Boat.hydro_defaults(model)
-	options.hydromechanics.drag = profile.get("drag",1.0)
-	options.hydromechanics.slam = profile.get("slam",1.0)
-	options["boat"] = Boat.definition(model).get("boat",Boat.boat_defaults()).duplicate(true)
-	options.boat.thrust_multiplier = profile.get("thrust",1.0)
-	return options
+	var surface: bool = _inlet_trial and str(wb.applied.get(Config.KEY,{}).get("scene","")) in Inlet.SURFACE
+	return Inlet.options(id,model,surface and _accepted_solver(wb.host.tower_context) == "wave")
 
 func change_feel(id: String) -> bool:
 	if Config.item(Config.FEELS,id).is_empty(): return wb.refuse("Unknown physical-feel profile.")
@@ -649,6 +674,8 @@ func refresh(context: Dictionary) -> void:
 	metrics.text = "%s · %.1f cells/s · pitch %+.0f° · sim %.1f steps/s · render %.0f fps" % [
 		"Paused" if wb.host.paused else "W/S thrust · A/D pitch · T tow · Z/Y winch · F9 machinery",
 		velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),0.0 if wb.host.paused else _steps_per_second,Engine.get_frames_per_second()]
+	if not _inlet_label.is_empty() and _installed_scene in Inlet.SURFACE and actual_solver == "wave":
+		metrics.text = _inlet_label + " start · " + metrics.text
 	var water: Dictionary = context.get("wave_flow",{})
 	metrics.text += " · Water %s · pool %d" % [wb._water_identity(context),int(water.get("workers_requested",0))]
 	if bool(water.get("enabled",false)): metrics.text += " · %d rounds/tick" % int(water.get("substeps",1))
