@@ -7974,7 +7974,7 @@ func _publish_workbench_keyboard() -> void:
 				cancel_playable_course_input()
 		return
 	var slot: int = shared_workbench.pilot_slot
-	var observed: Dictionary = physical_actor_session._view(slot,false)
+	var observed: Dictionary = physical_actor_session.workbench_input_view(slot)
 	var model: String = str(observed.get("model",""))
 	if preload("res://scripts/pixelflyers/catalogue.gd").has_model(model):
 		var input = preload("res://scripts/pixelflyers/input.gd")
@@ -8295,10 +8295,12 @@ func _world_cell_from_screen_point(physical: Vector2, input_screen: Transform2D,
 
 func update_worker_frame_state() -> void:
 	if shared_workbench != null:
-		# The bounded canvas remains active independently of pan/zoom. The
-		# fixed region has one writer; LOD cadence never suspends remote piles.
+		# Retain the authored envelope. Camera interest is transient and
+		# applies exclusively to the installed ordinary Workbench generation.
+		var scope: RefCounted = shared_workbench.simulation_scope
 		simulation_worker.set_frame_state(0.0,false,paused,world_extent/2,Vector2i.ZERO,
-			world_extent,0,0,true,false,liquid_surface_adhesion_enabled)
+			world_extent,0,0,true,false,liquid_surface_adhesion_enabled,
+			scope.generation,scope.follow(self))
 		return
 	var view_origin: Vector2i = Vector2i(floori(camera_origin.x), floori(camera_origin.y))
 	var interest: Vector2i = view_origin + Vector2i(

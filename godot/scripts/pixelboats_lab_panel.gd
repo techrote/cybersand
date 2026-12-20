@@ -549,7 +549,7 @@ func record_completed_step(snapshot: CyberSimulationSnapshot) -> void:
 	laboratory.observe(state,{"physics_tick":tick,"native_tick":snapshot.tick_index,"physics_delta":session.bridge.fixed_delta(),
 		"render_fps":Engine.get_frames_per_second(),"simulation_ms":snapshot.simulation_time_ms})
 
-func refresh(context: Dictionary) -> void:
+func refresh(_context: Dictionary) -> void:
 	var rig: Variant = _rig()
 	if rig == null or owner == null or owner.wb == null: return
 	if is_instance_valid(window):
@@ -582,10 +582,11 @@ func refresh(context: Dictionary) -> void:
 		if rig._boat_state.has(key): state[key]=rig._boat_state[key]
 	state.depth = float(Vector2(state.get("position",Vector2.ZERO)).y)-float(round(host.world_extent.y*0.58))
 	state.physics_delta = session.bridge.fixed_delta()
-	state.body_count = session.bodies().size()
+	var bodies: Array = session.bodies()
+	state.body_count = bodies.size()
 	var bridge: Variant = session.bridge
 	var dynamic_shapes := 0
-	for body: RigidBody2D in session.bodies(): dynamic_shapes += PhysicsServer2D.body_get_shape_count(body.get_rid())
+	for body: RigidBody2D in bodies: dynamic_shapes += PhysicsServer2D.body_get_shape_count(body.get_rid())
 	state.collision_shapes = dynamic_shapes+bridge.hard_surface_shape_count()
 	state.terrain_bodies = bridge._hard_surface_chunk_bodies.size()+(1 if bridge._hard_surface_body.is_valid() else 0)
 	state.owned_bodies = int(state.body_count)+int(state.terrain_bodies)
@@ -606,7 +607,7 @@ func refresh(context: Dictionary) -> void:
 	_last_report = state
 	if physics_tick != _last_observed_tick:
 		_last_observed_tick = physics_tick
-		var sample_context := context.duplicate(true)
+		var sample_context := {}
 		sample_context.physics_tick = physics_tick
 		sample_context.native_tick = native_tick
 		sample_context.physics_delta = state.physics_delta

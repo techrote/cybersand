@@ -67,6 +67,22 @@
         "../godot/scripts/workbench_actor_panel.gd::_propose_course",
         "../godot/scripts/pixeltanks/workbench_tracked_cargo.gd::consume"
       ]
+    },
+    {
+      "id": "WB-AREA-005",
+      "query": "How do I pause distant sand, adjust the simulation border, and compare procedural Ridgeline to reading prebuilt tiles in Workbench?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Apply area in Details while paused. Whole canvas is the default.",
+        "Actor envelopes expand the selected rectangle. Structures requires whole.",
+        "Ridgeline stores visited material in one finite World."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_simulation_scope.gd::follow",
+        "../godot/scripts/workbench_frontier.gd::create"
+      ]
     }
   ]
 }

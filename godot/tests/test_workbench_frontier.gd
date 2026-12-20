@@ -1,0 +1,116 @@
+extends "res://tests/test_pixelboats_workbench.gd"
+
+# --live streams into a running map. Paused arms also verify the complete
+# stored plane byte-for-byte against the source rather than a render hash.
+const Source = preload("res://scripts/workbench_frontier_source.gd")
+var mode := "procedural"
+var live := false
+var flow: Node
+var run_begin := 0
+var digest := ""
+var census := {}
+
+var gaps: Array[int] = []
+var last := 0
+var started := 0
+var elapsed := 0
+var ticks := 0
+
+func run() -> void:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--frontier="): mode = arg.trim_prefix("--frontier=")
+		if arg=="--live": live = true
+	root.size = Vector2i(1600,900)
+	set_meta("cybersand_feature","shared_workbench")
+	set_meta("cybersand_frontier",mode)
+	host = load("res://main.tscn").instantiate()
+	root.add_child(host)
+	var ok := false
+	if await until(func() -> bool: return host.shared_workbench!=null,"Workbench opens"):
+		ui = host.shared_workbench
+		flow = ui.frontier
+		if await until(func() -> bool: return flow.raw or flow.queue!=null,"Ridgeline activates"): ok = await exercise_strip()
+	check(ok,"Frontier completed / "+str(ui.message if ui!=null else "no host"))
+	var result := {"mode":mode,"live":live,"checks":checks,"failures":failures,"passed":failures.is_empty(),
+		"started":started,"elapsed":elapsed,"ticks":ticks,"digest":digest,"census":census,"phases":phases,"screenshots":screenshots,
+		"native":_native_sha256,"godot":Engine.get_version_info().hash,"platform":OS.get_name(),
+		"revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"headless":DisplayServer.get_name()=="headless"}
+	print("WB_FRONTIER ",JSON.stringify(result))
+	result["records"] = flow.records
+	result["frame_usec"] = gaps
+	if not output.is_empty():
+		var file := FileAccess.open(output.path_join("frontier.json"),FileAccess.WRITE)
+		file.store_string(JSON.stringify(result))
+		file.close()
+	host.queue_free()
+	await process_frame
+	await process_frame
+	quit(0 if failures.is_empty() else 1)
+
+func _all() -> bool:
+	return flow.queue==null or (flow.waiting<0 and flow.in_flight<0 and flow._next()<0)
+
+func _frame() -> void:
+	var now := Time.get_ticks_usec()
+	if last>0: gaps.append(now-last)
+	last = now
+
+func exercise_strip() -> bool:
+	if not check(ui.applied.actors.is_empty() and ui.simulation_scope.mode=="tiles","fresh actor-free tile mode"): return false
+	var gen: int = host.last_uploaded_world_generation
+	if live and not ui.toggle_pause(): return false
+	started = Time.get_ticks_usec()
+	process_frame.connect(_frame)
+	for i: int in 8:
+		if i>0: flow.move(1)
+		var begin := Time.get_ticks_usec()
+		if not await until(_all,"install district "+str(i)): return false
+		if not check(flow.queue!=null and flow.seen.size()==(32 if mode=="whole" else mini(32,i*4+6)),
+				"visit "+str(i)+" / "+str(flow.retired)+" n="+str(flow.seen.size())+" / "+str(host.camera_origin)): return false
+		phases.append({"district":i,"usec":Time.get_ticks_usec()-begin,"tick":native_tick(),"seen":flow.seen.size()})
+	elapsed = Time.get_ticks_usec()-started
+	ticks = native_tick()
+	process_frame.disconnect(_frame)
+	if live and not ui.toggle_pause(): return false
+	if not await until(func()->bool: return host.latest_snapshot.paused and not ui.busy(),"paused"): return false
+	if not check((ticks>0)==live and flow.records.size()==32,"all tiles in one generation"): return false
+	for r: Dictionary in flow.records:
+		if not check(r.install.requested==r.install.written+r.install.skipped and r.install.checked==r.install.requested and (live or r.install.skipped==0),"tile receipt "+str(r.index)): return false
+	var previous := 7
+	for index: int in [3,1,7,0]:
+		flow.move(index-previous)
+		previous = index
+		for frame: int in 4: await process_frame
+		if not check(_all() and flow.records.size()==32 and host.last_uploaded_world_generation==gen,"revisit retains installation"): return false
+		await capture("district-"+str(index))
+	flow.finish()
+	if not await until(func() -> bool: return flow.queue==null,"producer stopped"): return false
+	if not check("Flatten" in ui._save_block_reason(),"no empty authored save"): return false
+	var requested: Dictionary = ui.request_flatten()
+	if not check(requested.get("status")!="refused","adopt captured plane / "+str(requested)): return false
+	if not await until(func()->bool: return not ui.is_flatten_pending(),"capture completes"): return false
+	if not check(not flow.raw and not ui._material_baseline.is_empty(),"flatten completed / "+str(ui.get_flatten_status())): return false
+	digest = ui._material_baseline.sha256
+	var cells := PackedByteArray()
+	cells.resize(4096*512*2)
+	for i: int in 32:
+		for r: Array in Source.produce("procedural",i).runs:
+			for y: int in range(r[1],r[1]+r[3]):
+				for x: int in range(r[0],r[0]+r[2]): cells.encode_u16(2*(4096*y+x),r[4])
+	var actual: PackedByteArray = ui._material_baseline.cells
+	if not check(actual.size()==cells.size(),"complete native plane"): return false
+	if not live and not check(cells==actual,"exact stored material plane"): return false
+	var displaced := 0
+	var mismatch := 0
+	var before := 0
+	for p: int in range(0,actual.size(),2):
+		var original := cells.decode_u16(p)
+		var stored := actual.decode_u16(p)
+		if original==2: before+=1
+		if stored>0: census[stored] = int(census.get(stored,0))+1
+		if original!=stored:
+			if original in [0,2] and stored in [0,2]: displaced+=1
+			else: mismatch+=1
+	if not check(mismatch==0 and before==int(census.get(2,0)), "all structural cells exact and every grain accounted for"): return false
+	if live and not check(displaced>0,"live sand moved"): return false
+	return check(ui._save_block_reason().is_empty() and not host.simulation_worker.has_failed(),"ordinary map available for edits and saving")

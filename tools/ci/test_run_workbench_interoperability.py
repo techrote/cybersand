@@ -1,0 +1,175 @@
+"""Runner policy tests. All process results are synthetic and never run Godot."""
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import run_workbench_interoperability as runner
+else:
+    import run_workbench_interoperability as runner
+
+
+class Interoperability(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.out = self.base / "report"
+        self.project = self.base / "project"
+        (self.project / "tests").mkdir(parents=True)
+        (self.project / "project.godot").touch()
+        self.binary = self.base / "engine"
+        self.binary.write_bytes(b"test fixture")
+        self.calls = []
+
+    def invoke(self, *extra):
+        argv = ["--godot", str(self.binary), "--project", str(self.project), "--output", str(self.out),
+                "--source-revision", "trial-build", *extra]
+        with patch.object(runner, "libraries", return_value={"cybersand_native": {"sha256": "test-native"}}), \
+                patch.object(runner, "launch", side_effect=self.stub), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            status = runner.main(argv)
+        return status, json.loads((self.out / "summary.json").read_text(encoding="utf-8"))["results"]
+
+    def stub(self, command, project, folder, env, timeout):
+        self.calls.append((command, env))
+        if folder.name == "mixed-document" and timeout == 1:
+            raise subprocess.TimeoutExpired(command, timeout)
+        marker = runner.CASES[folder.name].marker
+        report = {"checks": 12, "failures": [], "native": "test-native", "revision": "trial-build"}
+        if folder.name in ("mixed-document", "mixed-reopen"):
+            report["receipts"] = [{"operation": "reopen" if "--reopen" in command else "author",
+                                   "pid": len(self.calls)}, {"phase": "saved", "sha256": "a" * 64}]
+        (folder / "session.log").write_bytes(f"{marker} {json.dumps(report)}\n".encode())
+        (folder / "errors.log").touch()
+        return 1 if folder.name == "ferry" else 0
+
+    def fixture(self, *scripts):
+        for suffix in scripts:
+            (self.project / "tests" / f"test_workbench_{suffix}.gd").touch()
+
+    def test_select(self):
+        self.assertEqual(runner.select(["mixed-reopen"]), ["mixed-document", "mixed-reopen"])
+        self.assertEqual(runner.select(["pace", "pace-shared"]), ["pace-stock", "pace-shared"])
+        self.assertIn("mixed-reopen", runner.select(["quick"]))
+        self.assertIn("pause-transfer", runner.select(["phase4,phase6"]))
+        self.assertTrue({"mixed-document", "mixed-reopen", "route-codec", "goal"} <= set(runner.select(["saves"])))
+        self.assertTrue({"track-tools", "ferry", "route"} <= set(runner.select(["controls"])))
+        self.assertTrue({"quay-overload", "relay-miss", "pause-transfer"} <= set(runner.select(["scope"])))
+        with self.assertRaises(ValueError):
+            runner.select(["unknown-case"])
+
+    def test_document_pair_in_fresh_profile(self):
+        self.fixture("mixed_document", "route")
+        code, rows = self.invoke("--cases", "mixed-document", "route", "--graphical")
+        self.assertEqual(0, code)
+        self.assertEqual([12, 12, 12], [row["checks"] for row in rows.values()])
+        (cmd, first), (reopen, second), (_, third) = self.calls
+        self.assertIn("gl_compatibility", cmd)
+        self.assertEqual(reopen, cmd + ["--", "--reopen"])
+        self.assertNotEqual(first["CYBERSAND_PIXELBOATS_OUTPUT"], second["CYBERSAND_PIXELBOATS_OUTPUT"])
+        for key in ("APPDATA", "XDG_DATA_HOME"):
+            self.assertEqual(first[key], second[key])
+            self.assertNotEqual(first[key], third[key])
+        with self.assertRaises(SystemExit):
+            self.invoke("--quick")
+
+    def test_timeout_blocks_only_dependent_read_and_nonzero_is_preserved(self):
+        self.fixture("mixed_document", "ferry", "route")
+        code, rows = self.invoke("--timeout", "1", "--cases", "mixed-reopen,ferry,route")
+        self.assertEqual(1, code)
+        self.assertEqual(["timeout", "blocked", "failed", "passed"], [r["status"] for r in rows.values()])
+        self.assertEqual(1, rows["ferry"]["exit_code"])
+        self.assertEqual(3, len(self.calls))
+        self.assertIn("--headless", self.calls[0][0])
+
+    def test_success_exit_with_engine_error_or_script_error_fails_closed(self):
+        self.fixture("mixed_document", "route")
+        stub = self.stub
+
+        def faulty(command, project, folder, env, timeout):
+            code = stub(command, project, folder, env, timeout)
+            if folder.name == "route":
+                with (folder / "session.log").open("ab") as file:
+                    file.write(b"\x1b[31mSCRIPT ERROR\x1b[0m: arbitrary text\n")
+            else:
+                (folder / "errors.log").write_bytes(b"WARNING: existing warning\nERROR: private text\n")
+            return code
+
+        self.stub = faulty
+        code, rows = self.invoke("--cases", "route", "mixed-document")
+        self.assertEqual(1, code)
+        self.assertEqual(0, rows["mixed-document"]["exit_code"])
+        self.assertEqual("engine diagnostic in errors.log line 2", rows["mixed-document"]["reason"])
+        self.assertEqual("blocked", rows["mixed-reopen"]["status"])
+        self.assertEqual(0, rows["route"]["exit_code"])
+        self.assertEqual("script diagnostic in session.log line 2", rows["route"]["reason"])
+        self.assertNotIn("private text", str(rows))
+
+    def test_mismatched_reopen_receipt_cannot_pass(self):
+        self.fixture("mixed_document")
+        stub = self.stub
+
+        def changed(command, project, folder, env, timeout):
+            code = stub(command, project, folder, env, timeout)
+            if "--reopen" in command:
+                log = folder / "session.log"
+                log.write_bytes(log.read_bytes().replace(b"a" * 64, b"b" * 64))
+            return code
+
+        self.stub = changed
+        code, rows = self.invoke("--cases", "mixed-document")
+        self.assertEqual(1, code)
+        self.assertEqual("passed", rows["mixed-document"]["status"])
+        self.assertEqual("failed", rows["mixed-reopen"]["status"])
+
+    def parse(self, stdout, stderr=b"", marker="WB_LIFETIME", name=""):
+        (self.base / "session.log").write_bytes(stdout)
+        (self.base / "errors.log").write_bytes(stderr)
+        return runner.parse_result(self.base, marker, "abc", "ref", name)
+
+    def test_refuse_untrusted_output(self):
+        valid = b'WB_LIFETIME {"checks":1,"failures":[],"native":"abc","revision":"ref"}\n'
+        self.assertEqual({"checks": 1}, self.parse(valid))
+        for text in (b"", b"WB_LIFETIME -\n", valid * 2, valid.replace(b'1,', b'1,"checks":2,'),
+                     valid.replace(b"1", b"true"), valid.replace(b"[]", b'["failure"]'),
+                     valid.replace(b"abc", b"other"), valid.replace(b"ref", b"other"),
+                     valid + b"SCRIPT ERROR: failure after footer\n"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.parse(text)
+        with self.assertRaisesRegex(ValueError, "^engine diagnostic in errors.log line 1$"):
+            self.parse(valid, b"ERROR: \xff\n" + b"x" * 100_000)
+        for text in (b"Parse Error: invalid", b"Failed to load script", b"Invalid call. Nonexistent function"):
+            with self.assertRaisesRegex(ValueError, "^script diagnostic"):
+                self.parse(valid, text)
+        self.assertEqual(13, self.parse(b"TRACK_CHECK 13 failures 0", marker="TRACK_CHECK")["checks"])
+
+    def test_pacing_pair_validates_arm_and_bounds_summary(self):
+        row = {"checks": 9, "passed": True, "native": "abc", "revision": "ref", "failures": [],
+               "recipe_sha256": "f" * 64, "headless": True, "arm": "stock",
+               "phases": [{"label": label, "actor_hz": 60, "native_hz": 60, "process_fps": 100,
+                           "drawn_fps": None, "begin": {"unneeded": "x" * 1024}} for label in ("idle", "drive")]}
+        text = b"WB_MIX_PACING " + json.dumps(row).encode()
+        result = self.parse(text, marker="WB_MIX_PACING", name="pace-stock")
+        self.assertNotIn("begin", result["drive"])
+        self.assertEqual(60, result["idle"]["actor_hz"])
+        with self.assertRaises(ValueError):
+            self.parse(text, marker="WB_MIX_PACING", name="pace-shared")
+
+    def test_binary_pointer_is_not_a_runtime(self):
+        with patch.object(sys, "platform", "win32"):
+            path = self.project / "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+            path.parent.mkdir(parents=True)
+            path.write_text("version https://git-lfs.github.com/spec/v1", encoding="ascii")
+            with self.assertRaisesRegex(ValueError, "LFS pointer"):
+                runner.libraries(self.project)
+
+
+if __name__ == "__main__":
+    unittest.main()

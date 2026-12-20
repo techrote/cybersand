@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Run desktop Workbench routes serially against an already prepared Godot project.
+
+Use --list for case names. A source revision labels the selected project. It
+does not certify the build provenance of its two measured runtime libraries.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+
+
+@dataclass(frozen=True)
+class Case:
+    phase: int
+    marker: str = "WB_LIFETIME"
+    script: str = ""
+    args: tuple[str, ...] = ()
+
+
+MECHANICS = "CUMULATIVE_MECHANICAL_WORKBENCH"
+GOAL = "WORKBENCH_GOAL_RESULT"
+TRAVEL = "pixeltanks/test_travel_kit"
+CASES = {
+    "session-lifetime": Case(3),
+    "mixed-inlet": Case(3, "MIXED_INLET_RESULT"),
+    "mechanical-support": Case(3, MECHANICS),
+    "mechanical-shared": Case(3, MECHANICS),
+    "mechanical-shared-exit": Case(3, MECHANICS),
+    "mechanical-shared-retirement": Case(3, MECHANICS),
+    "mechanical-wet": Case(3, "WB_MECHANICAL_WET"),
+    "transfer-quay": Case(3),
+    "quay-overload": Case(3, script="test_workbench_transfer_quay", args=("--overload",)),
+    "tracked-terrain": Case(4, "WORKBENCH_TRACKED_TERRAIN"),
+    "track-course": Case(4),
+    "track-fleet": Case(4, args=("--drive",)),
+    "fleet-trial": Case(4, script="test_workbench_track_fleet", args=("--drive", "--trial")),
+    "track-recovery": Case(4),
+    "track-tools": Case(4),
+    "pause-transfer": Case(4, script="test_workbench_track_tools", args=("--pause-transfer",)),
+    "tracks-sand": Case(4),
+    "tracks-water": Case(4),
+    "travel-kit": Case(4, "TRACK_CHECK", TRAVEL),
+    "travel-trial": Case(4, "TRACK_CHECK", TRAVEL),
+    "tracked": Case(5, "WB_TRACKED"),
+    "structure-authoring": Case(5, MECHANICS),
+    "mixed-document": Case(5),
+    "mixed-reopen": Case(5, script="test_workbench_mixed_document", args=("--reopen",)),
+    "mixed-yard": Case(6),
+    "air-deck": Case(6),
+    "ferry": Case(6),
+    "lift-dock": Case(6),
+    "breach": Case(6, MECHANICS),
+    "goal": Case(7, GOAL),
+    "route-codec": Case(7, "WB_ROUTE_CODEC"),
+    "course-authoring": Case(7, GOAL),
+    "route": Case(7),
+    "relay": Case(7),
+    "relay-miss": Case(7, script="test_workbench_relay", args=("--miss",)),
+    "pace-stock": Case(8, "WB_MIX_PACING", "test_workbench_mix_pacing", ("--stock",)),
+    "pace-shared": Case(8, "WB_MIX_PACING", "test_workbench_mix_pacing", ("--shared",)),
+    "sim-window": Case(8, "WB_SIM_WINDOW"),
+    "scope-whole": Case(8, "WB_SCOPE_DRIVE", "test_workbench_scope_drive", ("--whole",)),
+    "scope-tiles": Case(8, "WB_SCOPE_DRIVE", "test_workbench_scope_drive", ("--tiles",)),
+    "frontier-writer": Case(8, "WB_FRONTIER_WRITER"),
+    "frontier-landscape": Case(8, "WB_FRONTIER_LANDSCAPE"),
+    **{f"frontier-{arm}": Case(8, "WB_FRONTIER", "test_workbench_frontier", (f"--frontier={arm}",))
+       for arm in ("procedural", "tiles", "canvas", "whole")},
+
+}
+GROUPS = {
+    "all": list(CASES),
+    "quick": ["session-lifetime", "tracked-terrain", "mixed-document", "ferry", "route-codec"],
+    "saves": ["mixed-inlet", "tracked", "mixed-document", "mixed-reopen", "goal", "route-codec", "course-authoring"],
+    "controls": ["session-lifetime", "track-course", "track-fleet", "fleet-trial", "track-recovery",
+                 "track-tools", "pause-transfer", "tracks-water", "air-deck", "ferry", "lift-dock", "route", "relay"],
+    "scope": ["mechanical-shared", "mechanical-shared-exit", "mechanical-shared-retirement", "quay-overload",
+              "pause-transfer", "mixed-document", "structure-authoring", "route-codec", "route", "relay-miss"],
+    "mixed": ["mixed-inlet", "transfer-quay", "mixed-document", "mixed-yard", "air-deck",
+              "ferry", "lift-dock", "breach", "route", "relay", "relay-miss"],
+    "pace": ["pace-stock", "pace-shared"],
+    "window": ["sim-window", "scope-whole", "scope-tiles"],
+    "streaming": [name for name in CASES if name.startswith("frontier-")],
+
+    **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i] for i in range(3, 9)},
+}
+
+
+def select(names):
+    wanted = set()
+    for name in names:
+        for key in name.split(","):
+            if key not in CASES and key not in GROUPS:
+                raise ValueError(f"unknown case or group {key!r}")
+            wanted.update(GROUPS.get(key, [key]))
+    if wanted.intersection({"mixed-document", "mixed-reopen"}):
+        wanted.update(("mixed-document", "mixed-reopen"))
+    return [key for key in CASES if key in wanted]
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def libraries(project):
+    if sys.platform == "win32":
+        names = ("cybersand_native.windows.x86_64.dll", "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll")
+        signature = b"MZ"
+    elif sys.platform.startswith("linux"):
+        names = ("libcybersand_native.linux.x86_64.so", "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so")
+        signature = b"\x7fELF"
+    else:
+        raise ValueError("Requires a Windows or Linux desktop build")
+    result = {}
+    for addon, name in zip(("cybersand_native", "godot-rapier2d"), names):
+        path = project / "addons" / addon / "bin" / name
+        with path.open("rb") as stream:
+            if stream.read(len(signature)) != signature:
+                raise ValueError(f"Missing binary or unresolved LFS pointer at {path}")
+        result[addon] = {"file": str(path), "sha256": digest(path)}
+    return result
+
+
+def environment(profile, folder, revision, name):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CYBERSAND_") or k == "CYBERSAND_CI_WATCHDOG_SCALE"}
+    for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "TMP", "TEMP", "TMPDIR"):
+        directory = profile / key.lower()
+        directory.mkdir(parents=True, exist_ok=True)
+        env[key] = str(directory)
+    env.update(CYBERSAND_PIXELBOATS_OUTPUT=str(folder), CYBERSAND_CUMULATIVE_CAPTURE=str(folder),
+               CYBERSAND_SOURCE_REVISION=revision, CYBERSAND_TRACK_TRIAL=str(int(name == "travel-trial")))
+    return env
+
+
+def launch(command, project, folder, env, timeout):
+    with (folder / "session.log").open("xb") as out, (folder / "errors.log").open("xb") as err:
+        if sys.platform == "win32" and Path(command[0]).name.lower().endswith(".console.exe"):
+            # This editor wrapper creates a child. Keep it in an owned Job.
+            from godot_case_process import WindowsCaseProcess
+            job = WindowsCaseProcess()
+            try:
+                return job.launch(command, project, stdout=out, stderr=err, env=env).wait(timeout)
+            finally:
+                cleanup = job.retire()
+                if not cleanup["retired"] or cleanup["parent_left_live_descendants"]:
+                    raise RuntimeError("Godot child retirement failed")
+        with subprocess.Popen(command, cwd=project, stdout=out, stderr=err, env=env,
+                              start_new_session=os.name == "posix") as process:
+            try:
+                return process.wait(timeout)
+            except BaseException:
+                if os.name == "posix":
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    process.kill()
+                raise
+
+
+def unique(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return record
+
+
+ANSI = re.compile(rb"\x1b\[[0-9;]*m")
+DIAGNOSTIC = re.compile(
+    rb"\b(?:(?P<script>SCRIPT ERROR\b|(?:Parse|Compile) Error:|Failed to load script|Invalid (?:call|access)\b)"
+    rb"|(?P<engine>ERROR:|Failed loading resource:)|(?P<fatal>FATAL:|Program crashed|Segmentation fault))", re.I)
+
+
+def parse_result(folder, marker, native, revision, name=""):
+    # Leave raw process output on disk. Do not echo engine errors, render
+    # arbitrary log content, or permit a last matching line to hide a failure.
+    prefix = marker.encode() + b" "
+    payload = None
+    for filename in ("session.log", "errors.log"):
+        with (folder / filename).open("rb") as log:
+            if os.fstat(log.fileno()).st_size > 64 * 1024 * 1024:
+                raise ValueError("process log exceeds 64 MiB")
+            for number, line in enumerate(log, 1):
+                if b"\x1b" in line:
+                    line = ANSI.sub(b"", line)
+                fault = DIAGNOSTIC.search(line)
+                if fault:
+                    raise ValueError(f"{fault.lastgroup} diagnostic in {filename} line {number}")
+                if line.startswith(prefix):
+                    if payload is not None or filename != "session.log":
+                        raise ValueError("duplicate or misplaced footer")
+                    payload = line[len(prefix):].strip()
+    if not payload:
+        raise ValueError("missing result footer")
+    if marker == "TRACK_CHECK":
+        match = re.fullmatch(rb"([1-9][0-9]{0,8}) failures 0", payload)
+        if not match:
+            raise ValueError("failed travel controls")
+        return {"checks": int(match[1])}
+    try:
+        row = json.loads(payload, object_pairs_hook=unique)
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("invalid JSON footer") from exc
+    if (not isinstance(row, dict) or type(row.get("checks")) is not int or row["checks"] <= 0
+            or row.get("failures") != [] or row.get("ok", True) is not True or row.get("passed", True) is not True):
+        raise ValueError("missing checks or failed assertions")
+    if marker in ("WB_LIFETIME", GOAL, "WB_TRACKED", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER") and row.get("native") != native:
+        raise ValueError("native hash differs or missing")
+    if marker == MECHANICS and (row.get("native_sha256") != native or row.get("ok") is not True):
+        raise ValueError("mechanics native hash differs or missing")
+    if marker in ("WB_LIFETIME", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER") and row.get("revision") != revision:
+        raise ValueError("source label differs or missing")
+    if marker in ("MIXED_INLET_RESULT", GOAL, "WB_MIX_PACING") and row.get("passed") is not True:
+        raise ValueError("missing completion flag")
+    result = {"checks": row["checks"]}
+    if name in ("mixed-document", "mixed-reopen"):
+        receipt = row.get("receipts")
+        if not isinstance(receipt, list) or not receipt or not all(isinstance(item, dict) for item in receipt):
+            raise ValueError("missing save receipts")
+        saved = [item.get("sha256") for item in receipt if item.get("phase") == "saved"]
+        operation = "author" if name == "mixed-document" else "reopen"
+        if (receipt[0].get("operation") != operation or type(receipt[0].get("pid")) is not int
+                or len(saved) != 1 or not isinstance(saved[0], str) or not re.fullmatch("[0-9a-f]{64}", saved[0])):
+            raise ValueError("missing save digest or wrong process receipt")
+        result.update(save_sha256=saved[0], pid=receipt[0]["pid"])
+    if marker == "WB_FRONTIER":
+        if row.get("mode") != name.removeprefix("frontier-") or row.get("live") is not False or not re.fullmatch("[a-f0-9]{64}", str(row.get("digest", ""))):
+            raise ValueError("missing or mismatched paused Frontier result")
+        result["plane_sha256"] = row["digest"]
+    if marker == "WB_SCOPE_DRIVE":
+        if row.get("arm") != name.removeprefix("scope-") or not re.fullmatch("[a-f0-9]{64}", str(row.get("recipe_sha256", ""))):
+            raise ValueError("incorrect area or missing recipe")
+        result["recipe_sha256"] = row["recipe_sha256"]
+    if marker == "WB_MIX_PACING":
+        phases, recipe = row.get("phases"), row.get("recipe_sha256")
+        if (not isinstance(phases, list) or len(phases) != 2 or row.get("arm") != name.removeprefix("pace-")
+                or not isinstance(recipe, str) or not re.fullmatch("[0-9a-f]{64}", recipe)):
+            raise ValueError("invalid pacing arm or recipe")
+        result["recipe_sha256"] = recipe
+        for label, item in zip(("idle", "drive"), phases):
+            if not isinstance(item, dict) or item.get("label") != label:
+                raise ValueError("invalid pacing window")
+            rates = {key: item.get(key) for key in ("actor_hz", "native_hz", "process_fps", "drawn_fps")}
+            if any(type(v) not in (float, int) or not math.isfinite(v) or v < 0 for k, v in rates.items()
+                   if not (k == "drawn_fps" and v is None and row.get("headless") is True)):
+                raise ValueError("invalid rates")
+            result[label] = rates
+    return result
+
+
+def execute(args, name, profile, binaries):
+    case = CASES[name]
+    script = case.script or "test_workbench_" + name.replace("-", "_")
+    resource = f"tests/{script}.gd"
+    folder = args.output / name
+    folder.mkdir()
+    flags = ["--rendering-method", "gl_compatibility", "--rendering-driver", "opengl3",
+             "--windowed", "--single-window", "--resolution", "1280x720",
+             "--audio-driver", "Dummy"] if args.graphical else ["--headless"]
+    command = [str(args.godot), "--path", str(args.project), *flags, "--script", "res://" + resource]
+    if case.args:
+        command.extend(["--", *case.args])
+    row = {"name": name, "profile": profile.name, "command": command, "marker": case.marker,
+           "status": "failed", "exit_code": None, "timeout_seconds": args.timeout}
+    start = time.monotonic()
+    try:
+        row["script_sha256"] = digest(args.project / resource)
+        env = environment(profile, folder, args.source_revision, name)
+        row["exit_code"] = launch(command, args.project, folder, env, args.timeout)
+        row.update(parse_result(folder, case.marker, binaries["cybersand_native"]["sha256"], args.source_revision, name))
+        if row["exit_code"] != 0:
+            raise ValueError("nonzero engine exit")
+        if libraries(args.project) != binaries:
+            raise ValueError("library changed during suite")
+        row["status"] = "passed"
+    except subprocess.TimeoutExpired:
+        row["status"] = "timeout"
+    except (OSError, RuntimeError, ValueError, ImportError, OverflowError) as exc:
+        row["reason"] = str(exc)[:240]
+    row["elapsed_seconds"] = round(time.monotonic() - start, 3)
+    return row
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list", action="store_true")
+    parser.add_argument("--godot", type=Path, help="Desktop editor executable, without the console wrapper for standalone use")
+    parser.add_argument("--project", type=Path, help="Prepared Godot project directory")
+    parser.add_argument("--output", type=Path, help="New or empty evidence directory")
+    parser.add_argument("--source-revision", help="Declared build revision, recorded verbatim")
+    parser.add_argument("--graphical", action="store_true", help="Use OpenGL Compatibility on a real display")
+    parser.add_argument("--timeout", type=int, default=1200, help="Per-process watchdog in seconds")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--quick", action="store_true")
+    group.add_argument("--cases", nargs="+", default=["all"], help="Cases or groups separated by spaces or commas")
+    args = parser.parse_args(argv)
+    if args.list:
+        for key, names in GROUPS.items():
+            print(key, " ".join(names))
+        return 0
+    if not all((args.source_revision, args.project, args.godot, args.output)) or args.timeout <= 0:
+        parser.error("supply --source-revision, --project, --godot, --output and a positive timeout")
+    args.godot, args.project, args.output = (p.resolve() for p in (args.godot, args.project, args.output))
+    try:
+        names = select(["quick"] if args.quick else args.cases)
+        if not (args.project / "project.godot").is_file():
+            raise ValueError("--project must contain project.godot")
+        binaries = libraries(args.project)
+        report = {"source_revision": args.source_revision, "project": str(args.project),
+                  "godot": str(args.godot), "godot_sha256": digest(args.godot), "libraries": binaries,
+                  "started": datetime.now(timezone.utc).isoformat(), "graphical": args.graphical,
+                  "requested": names, "results": {}, "status": "running"}
+        args.output.mkdir(parents=True, exist_ok=True)
+        if any(args.output.iterdir()):
+            raise ValueError("output must be empty")
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+    results = report["results"]
+    for name in names:
+        profile = args.output / "profiles" / ("mixed-document" if name == "mixed-reopen" else name)
+        if name == "mixed-reopen" and results["mixed-document"]["status"] != "passed":
+            row = {"status": "blocked", "reason": "mixed-document failed"}
+        else:
+            row = execute(args, name, profile, binaries)
+        if name == "mixed-reopen" and row["status"] == "passed":
+            source = results["mixed-document"]
+            if row["save_sha256"] != source["save_sha256"] or row["pid"] == source["pid"]:
+                row.update(status="failed", reason="different save or same process on reopen")
+        if name == "pace-shared" and row["status"] == "passed" and results.get("pace-stock", {}).get("status") == "passed":
+            if row["recipe_sha256"] != results["pace-stock"]["recipe_sha256"]:
+                row.update(status="failed", reason="pacing arms used different recipes")
+        if row["status"] == "passed" and row.get("plane_sha256"):
+            planes = {r["plane_sha256"] for r in results.values() if r.get("plane_sha256")}
+            if planes and planes != {row["plane_sha256"]}:
+                row.update(status="failed", reason="different material plane across source modes")
+        if name == "scope-tiles" and row["status"] == "passed" and results.get("scope-whole", {}).get("status") == "passed":
+            if row["recipe_sha256"] != results["scope-whole"]["recipe_sha256"]:
+                row.update(status="failed", reason="different driving fixture across scope modes")
+        results[name] = row
+        print(name, row["status"], row.get("checks", "-"), row.get("reason", ""), flush=True)
+        if len(results) == len(names):
+            report["status"] = "passed" if all(r["status"] == "passed" for r in results.values()) else "failed"
+        temp = args.output / "summary.tmp"
+        temp.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        temp.replace(args.output / "summary.json")
+    return int(report["status"] != "passed")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

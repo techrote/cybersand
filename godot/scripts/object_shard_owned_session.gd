@@ -231,7 +231,9 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				_:
 					return _material_hold("unknown_promotion_phase",promotion)
 			continue
-		var terrain: Dictionary = _install_material_terrain()
+		# Normal reconciliation uses the complete live shape validation,
+		# but only a promotion or repair needs per-chunk receipts.
+		var terrain: Dictionary = _install_material_terrain(false)
 		if not terrain.get("accepted",false):
 			return terrain
 		var retained: Dictionary = {}
@@ -1384,16 +1386,16 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	return reconciled
 
 
-func _install_material_terrain() -> Dictionary:
+func _install_material_terrain(receipts: bool = true) -> Dictionary:
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_terrain")
-	var result: Dictionary = _install_material_terrain_inner()
+	var result: Dictionary = _install_material_terrain_inner(receipts)
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("terrain_install")
 	return result
 
 
-func _install_material_terrain_inner() -> Dictionary:
+func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	var started: int = Time.get_ticks_usec()
 	var chunks: Array = _material_frame.get("terrain_chunks",[])
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
@@ -1413,15 +1415,16 @@ func _install_material_terrain_inner() -> Dictionary:
 				"rectangle_count":total_rectangles,"rectangle_capacity":MAX_HARD_SURFACE_RECTANGLES})
 	var receipts: Array = []
 	var present: Dictionary = {}
+	var missing := {}
 	for chunk: Dictionary in chunks:
 		var id: int = int(chunk.id)
 		if present.has(id):
 			return _material_hold("material_terrain_duplicate")
 		present[id] = true
+		# Every rectangle was validated in the complete preflight above.
+		# Always retain the subsequent live PhysicsServer shape comparison.
 		var rectangles: PackedInt32Array = chunk.rectangles
-		if not _valid_material_rectangles(rectangles,4096):
-			return _material_hold("material_terrain_shapes")
-		var previous: Dictionary = _material_terrain.get(id,{})
+		var previous: Dictionary = _material_terrain.get(id,missing)
 		if not previous.is_empty() and (int(chunk.revision) < int(previous.revision)
 			or (int(chunk.revision) == int(previous.revision) and str(chunk.digest) != str(previous.digest))):
 			return _material_hold("material_terrain_stale")
@@ -1450,7 +1453,7 @@ func _install_material_terrain_inner() -> Dictionary:
 		var installed: Dictionary = _material_terrain[id]
 		if not _material_shapes_match(installed.node.get_rid(),rectangles):
 			return _material_hold("material_terrain_current_readback")
-		receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
+		if want_receipts: receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
 	# Native snapshot() is the complete fixed grid, including empty chunks.
 	# Empty rows replace the old shape set above; absent IDs retire their node.
 	for old_id: Variant in _material_terrain.keys():

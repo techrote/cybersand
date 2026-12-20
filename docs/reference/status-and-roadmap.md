@@ -12,14 +12,14 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## Continuous Workbench integration — 20 December 2026
 
-**Local candidate at 5b4fd56201877965df5e01af2fca023c59371813.**
-[Wideworld](../architecture/workbench-interoperability.md)
-places a sampled PixelTanks Scout, Wisp and Inlet Runner on one 8,192 × 512
-World. Studio adds a reversible editor layout, layer target, material search
-and access to finish regions. Structures supports paused withdrawal on its
-own actor-free canvas. Its exclusive lease, fleet parity, granular support,
-agent editing of decorative planes and sustained 60 Hz remain open.
-
+**Current on the isolated desktop candidate through phase 8.**
+[One World and its regression ladder](../architecture/workbench-interoperability.md)
+cover the shared Structures lease, tracked roster, mixed authored starts,
+ferry, flight deck, crane, fracture and chemical cascade, ordered course
+actions and a serial regression runner. A shared mechanical session on
+a bounded single-plane canvas has different constraints from the ordinary
+worker. Equipment, scale and pacing still have documented limits. Earlier
+Wideworld and Studio previews are separate from final authoring acceptance.
 
 **Approved direction.** PixelBoats, PixelTanks, PixelFlyers and ObjectShard must compose in one editable pixel World. Full integration remains open. The [current boundaries and ordered work](../architecture/workbench-interoperability.md) distinguish ordinary actor placement from dedicated workshops, exclusive leases and separate save formats.
 

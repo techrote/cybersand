@@ -111,6 +111,16 @@ var _view_size: Vector2i = Vector2i(320, 180)
 var _horizontal_buffer: int = 32
 var _vertical_buffer: int = 36
 var _simulation_window_enabled: bool = true
+var _scope_generation := -1
+var _scope_request := Rect2i()
+var _frontier: RefCounted
+var _frontier_generation := -1
+
+var _scope_reply := {}
+var _scope_selected := Rect2i()
+var _scope_selected_generation := -1
+const Scope = preload("res://scripts/workbench_simulation_scope.gd")
+
 var _cadence_lod_enabled: bool = true
 var _liquid_surface_adhesion_enabled: bool = true
 var _render_snapshot_interval_usec: int = DEFAULT_RENDER_SNAPSHOT_INTERVAL_USEC
@@ -2003,6 +2013,9 @@ func _activate_sampled_character(
 
 
 func _mechanical_admission_error_locked(expected_generation: int, mixed: bool) -> String:
+	if not _whole_scope_locked():
+		return "Select Whole canvas in Details and wait for the area change before enabling Structures."
+
 	if not _material_primitives.pending.is_empty():
 		return "Wait for the native material-configuration receipt before transferring ownership."
 	if _mechanical_lease_active or _mechanical_replacement_required:
@@ -2148,7 +2161,7 @@ func _mechanical_frontier_error(lease_id: int) -> String:
 			or int(_world.get_liquid_policy_session_generation()) != _mechanical_native_generation:
 		return "native_world_replaced"
 	if _world.has_failed(): return "native_world_failed"
-	var boundary: Dictionary = _world.mechanical_interval_status()
+	var boundary: Dictionary = _world.mechanical_interval_status(false)
 	if str(boundary.get("phase","")) not in ["idle","complete","cancelled"]:
 		return "Complete the native mechanical interval before authoring or publication."
 	return ""
@@ -2476,7 +2489,8 @@ func set_frame_state(
 		vertical_buffer: int,
 		simulation_window_enabled: bool,
 		cadence_lod_enabled: bool,
-		liquid_surface_adhesion_enabled: bool
+		liquid_surface_adhesion_enabled: bool,
+		scope_generation: int = -1, scope_request: Rect2i = Rect2i()
 ) -> void:
 	_mutex.lock()
 	if _persistent_lease:
@@ -2502,6 +2516,8 @@ func set_frame_state(
 			or _liquid_surface_adhesion_enabled != liquid_surface_adhesion_enabled \
 			or _horizontal_buffer != horizontal_buffer or _vertical_buffer != vertical_buffer:
 			_construction_settings_revision += 1
+		_scope_generation = scope_generation
+		_scope_request = scope_request
 		_interest_center = interest_center
 		_view_origin = view_origin
 		_view_size = view_size
@@ -2512,6 +2528,43 @@ func set_frame_state(
 		_liquid_surface_adhesion_enabled = liquid_surface_adhesion_enabled
 	_mutex.unlock()
 
+
+func bind_frontier(generation: int) -> RefCounted:
+	_mutex.lock()
+	var allowed: bool = _paused and _running and _backend_name=="native-phased" and _workbench_extent==Vector2i(4096,512) and generation==_world_generation and not _persistent_mode and not _mechanical_lease_active and not _world_change_inflight and _workbench_sample.get("states",[]).is_empty() and _frontier == null and not _paint_holds_slot_locked() and not _legacy_edits_pending_locked() and not _art_holds_slot_locked()
+	allowed = allowed and generation != _frontier_generation
+	if allowed:
+		_frontier = preload("res://scripts/workbench_frontier_queue.gd").new(generation)
+		_frontier_generation = generation
+	var result: RefCounted = _frontier if allowed else null
+	_mutex.unlock()
+	return result
+
+func workbench_scope_status() -> Dictionary:
+	_mutex.lock()
+	var row := _scope_reply.duplicate()
+	_mutex.unlock()
+	return row
+
+func workbench_scope_whole() -> bool:
+	_mutex.lock()
+	var ready := _whole_scope_locked()
+	_mutex.unlock()
+	return ready
+
+func _whole_scope_locked() -> bool:
+	return not (_scope_generation == _world_generation and _scope_request.has_area()) and not (
+		_scope_reply.get("generation",-1) == _world_generation and _scope_reply.get("region",Rect2i()).has_area())
+
+func _select_scope(generation: int, request: Rect2i, sample: Dictionary) -> Rect2i:
+	if generation != _world_generation or not request.has_area() or _persistent_mode or _mechanical_lease_active or _backend_name != "native-phased":
+		return Rect2i()
+	var bounds := Rect2i(Vector2i.ZERO,_workbench_extent)
+	if not bounds.encloses(request): return Rect2i()
+	var active: Rect2i = Scope.include_actors(request,sample,bounds)
+	if not _workbench_consumed_sample.is_empty():
+		active = Scope.include_actors(active,_workbench_consumed_sample,bounds)
+	return active
 
 func workbench_pause_request_serial() -> int:
 	# Main-thread readback of a requested transition, never an acknowledgement.
@@ -4136,6 +4189,8 @@ func art_queue(points: PackedInt32Array, material: int, scope: Rect2i, protected
 					reason = "Approved native source changed; inspect and approve a fresh preview."
 					break
 	if reason.is_empty():
+		if _frontier != null: _frontier.stop("Art command")
+		if _frontier != null: _frontier.stop("Art edit")
 		_art_pending = {"points":points.duplicate(),"material":material,"scope":scope,"protected":protected.duplicate(),"epoch":epoch,
 			"generation":_world_generation,"settings_revision":_construction_settings_revision,"approval":approval.duplicate(true)}
 	_mutex.unlock()
@@ -4339,6 +4394,8 @@ func paint_queue(request: Dictionary) -> Dictionary:
 		candidate._epoch = _paint_epoch
 		candidate._settings_revision = _construction_settings_revision
 		_paint_pending = candidate
+		if _frontier != null: _frontier.stop("Drawing or selection")
+
 		_paint_busy = true
 		_paint_progress = {"status":"queued","operation_id":_paint_sequence,"checked":0,"applied":0}
 	var operation_id: int = _paint_sequence
@@ -4855,6 +4912,11 @@ func _worker_loop() -> void:
 		var local_physical_usables: Array = []
 		var local_physical_usable_frame: Dictionary = {}
 		var local_workbench_sample: Dictionary = {}
+		var scope_generation: int
+		var scope_request: Rect2i
+		var frontier: RefCounted
+
+
 		var local_emissions: Array[Vector4i] = []
 		var local_cell_emissions: Array[Dictionary] = []
 		var local_reset_requested: bool = false
@@ -4904,6 +4966,8 @@ func _worker_loop() -> void:
 			_pending_physical_effects = []
 		local_physical_usable_frame = _physical_usable_frame.duplicate(true)
 		local_workbench_sample = _workbench_sample
+		scope_generation = _scope_generation
+		scope_request = _scope_request
 		if not physical_wait:
 			local_physical_usables = _pending_physical_usables
 			_pending_physical_usables = []
@@ -4934,6 +4998,10 @@ func _worker_loop() -> void:
 		_lab_request = {}
 		if not persistent_command.is_empty(): local_lab = persistent_command
 		_legacy_edit_inflight = not local_emissions.is_empty() or not local_cell_emissions.is_empty()
+		frontier = _frontier
+		if frontier != null and (_legacy_edit_inflight or _art_holds_slot_locked() or _material_capture_holds_slot_locked() or _paint_holds_slot_locked()):
+			frontier.stop("Manual edit or capture")
+
 		_world_change_inflight = local_reset_requested or not local_lab.is_empty() or not _pending_physical_liquid.is_empty()
 		var trace_physics: bool = _physics_causal_trace and local_trace_generation > 0
 		if trace_physics and not local_workbench_sample.is_empty():
@@ -5030,6 +5098,8 @@ func _worker_loop() -> void:
 			_physical_usable_frame.clear()
 			local_physical_usable_frame.clear()
 			local_workbench_sample = _workbench_sample
+			scope_generation = _scope_generation
+			scope_request = _scope_request
 			_mutex.unlock()
 			if local_actor_prototype_request:
 				_actor_prototype_result_serial = local_actor_prototype_serial
@@ -5076,6 +5146,10 @@ func _worker_loop() -> void:
 		if _water_lab_active:
 			local_emissions.clear()
 			local_cell_emissions.clear()
+		var selected_scope := Rect2i()
+		if _micro_active and _workbench_extent != Vector2i.ZERO:
+			selected_scope = _select_scope(scope_generation,scope_request,local_workbench_sample)
+			_scenario_host.set_workbench_interest(selected_scope)
 		if _micro_active:
 			for i: int in range(local_emissions.size() - 1, -1, -1):
 				var tool: String = "erase" if (local_emissions[i].w & EMISSION_MATERIAL_MASK) == 0 else "paint"
@@ -5107,6 +5181,13 @@ func _worker_loop() -> void:
 			local_horizontal_buffer, local_vertical_buffer)
 
 		if _micro_active: _scenario_host.apply_interest()
+		if _workbench_extent != Vector2i.ZERO and (_scope_selected_generation != _world_generation or _scope_selected != selected_scope or _scope_reply.get("requested",Rect2i()) != scope_request):
+			_scope_selected_generation = _world_generation
+			_scope_selected = selected_scope
+			_mutex.lock()
+			_scope_reply = {"generation":_world_generation,"requested":scope_request,"region":selected_scope,
+				"expanded":selected_scope.has_area() and selected_scope != scope_request}
+			_mutex.unlock()
 
 		if (
 			local_reset_requested and local_actor_prototype_request
@@ -5359,6 +5440,13 @@ func _worker_loop() -> void:
 			_finish_paused_step(local_lab,native_ticked_this_turn)
 		# Failure must still retire a queued author operation with a receipt.
 		if _simulation_failed: _consume_art()
+		if frontier != null:
+			frontier.owner_pump(_world,_world_generation,_micro_active and not _simulation_failed and not _persistent_mode and not _mechanical_lease_active and _workbench_extent==Vector2i(4096,512) and local_workbench_sample.get("states",[]).is_empty())
+			if frontier.state().retired:
+				_mutex.lock()
+				if _frontier == frontier: _frontier = null
+				_mutex.unlock()
+
 		_consume_paint(local_paused)
 		if local_paused and not _simulation_failed:
 			_service_paused_capture_before(next_tick_usec + local_pixel_interval_usec)

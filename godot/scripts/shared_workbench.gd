@@ -100,6 +100,8 @@ var _instances := OptionButton.new()
 var _material := OptionButton.new()
 var _response := OptionButton.new()
 var _camera := OptionButton.new()
+var simulation_scope := preload("res://scripts/workbench_simulation_scope.gd").new()
+
 var _applied_camera_mode := 0
 var _focus_pending: bool = false
 var _brush := SpinBox.new()
@@ -143,6 +145,8 @@ var _processor_label := ""
 var workspace_layout: Node
 var goal: Control
 var wideworld: Node
+var frontier: Node
+
 var yard: Node
 var route: Control
 
@@ -430,6 +434,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_details_scroll.add_child(_details)
 	_details.visibility_changed.connect(_details_visibility_changed)
 	_details.hide()
+	simulation_scope.mount(self,_row(_details))
 	row = _row(_details)
 	for key: String in Setup.DEFAULT_OPTIONS:
 		var low := 5.0 if key == "budget" else (1.0 if key == "boost_multiplier" else (0.01 if key in ["mass_multiplier","inertia_multiplier"] else 0.0))
@@ -535,6 +540,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	goal.mount(self)
 	wideworld = preload("res://scripts/workbench_wideworld_tour.gd").new()
 	wideworld.mount(self)
+	frontier = preload("res://scripts/workbench_frontier.gd").new()
+	frontier.mount(self)
+
 	yard = preload("res://scripts/workbench_mixed_yard.gd").new()
 	yard.mount(self)
 	route = preload("res://scripts/workbench_route.gd").new()
@@ -560,6 +568,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		get_tree().remove_meta("cybersand_pixelboats_start")
 		get_tree().remove_meta("cybersand_pixelboats_start_model")
 		pixelboats.load_scene.call_deferred(boating_scene,{},Vector2i.ZERO,boating_model)
+	elif recovery.is_empty() and get_tree().has_meta("cybersand_frontier"):
+		var source := str(get_tree().get_meta("cybersand_frontier"))
+		get_tree().remove_meta("cybersand_frontier")
+		frontier.create.call_deferred(source)
 	elif recovery.is_empty() and get_tree().has_meta("cybersand_mixed_yard"):
 		var course := str(get_tree().get_meta("cybersand_mixed_yard"))
 		get_tree().remove_meta("cybersand_mixed_yard")
@@ -1172,6 +1184,9 @@ func _refuse_flatten(reason: String) -> Dictionary:
 	return {"ok":false,"reason":reason}
 
 func request_flatten(capacity_bytes: int = Setup.CanvasLimits.MATERIAL_BYTES) -> Dictionary:
+	if is_instance_valid(frontier) and frontier.queue!=null:
+		return _refuse_flatten("Finish Ridgeline and wait for the producer to close before flattening.")
+
 	if host != null and host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
 		return _refuse_flatten("Flatten cannot capture native coherent-material inventory. Save the authored start or restore it to turn Structures off.")
 	if actor_interaction != null: actor_interaction.cancel("flatten")
@@ -1245,6 +1260,10 @@ func _poll_flatten() -> void:
 	# The complete validated plane already exists. Only authoring references and
 	# history change here; no prepared World, actor API, pause or simulation call.
 	_material_baseline = staged.baseline
+	if is_instance_valid(frontier) and frontier.raw:
+		frontier.raw = false
+		if is_instance_valid(frontier.row): frontier.row.hide()
+
 	_generated_active = {}
 	applied = candidate
 	if paint_editor != null: paint_editor.flattened()
@@ -1287,6 +1306,9 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {},
 		restore_accepted_water: bool = false) -> bool:
+	if not authoring_patch.is_empty() and not host.simulation_worker.workbench_scope_whole():
+		return refuse("Select Whole canvas in Details before a retained authoring patch.")
+
 	if host.get("physical_actor_session") != null and host.physical_actor_session.has_tracked_cargo():
 		return refuse("Empty the bucket and wait for the material transfer before changing actors or maps.")
 
@@ -1516,7 +1538,11 @@ func load_material_audition_demo(scene_id: String) -> Dictionary:
 	message = "Installing material audition scene. Previous scene and its session profile are replaced."
 	return {"ok":true,"status":"pending","scene_id":scene_id}
 
+func set_simulation_scope(mode: String, margin: Vector2i = Vector2i(128,128)) -> bool:
+	return simulation_scope.select(self,mode,margin)
+
 func installed(candidate: Dictionary) -> void:
+	simulation_scope.reset()
 	var installed_request_serial := int(host.pending_microscenario_apply.get("serial",0))
 	var retained_flight_view := not _saved_view.is_empty()
 	var selected_material: int = int(candidate.material)
@@ -1706,6 +1732,8 @@ func installed(candidate: Dictionary) -> void:
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	pixelboats.installed()
 	wideworld.installed(installed_request_serial)
+	frontier.installed(installed_request_serial)
+
 	yard.installed(installed_request_serial)
 	route.installed()
 
@@ -1838,6 +1866,9 @@ func _refresh_performance(context: Dictionary) -> void:
 	_performance.text = "FPS %.0f · frame %.2f ms · %s %s · tick %.2f ms · worker step %.2f ms · Water %s\nRender exchange %.2f ms · snapshot copy %.2f ms · upload %.2f ms · workers %s" % [
 		Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,snapshot.worker_step_time_ms,_water_identity(context),
 		snapshot.render_exchange_time_ms,snapshot.snapshot_copy_time_ms,host.upload_time_ms,workers]
+	if simulation_scope.mode != "whole" or _details.visible:
+		var area := simulation_scope.describe(self)
+		if simulation_scope.mode != "whole": _performance.text = area+" · "+_performance.text
 	_performance.tooltip_text = _performance.text + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
 
 
@@ -2074,6 +2105,9 @@ func apply_liquids() -> bool:
 	return true
 
 func _save_block_reason() -> String:
+	if is_instance_valid(frontier) and frontier.raw:
+		return "Finish Ridgeline, then Flatten to retain the visited material plane before saving."
+
 	if host == null or host.simulation_worker == null or applied.is_empty():
 		return "No acknowledged authored start is available to save."
 	if not host.pending_microscenario_apply.is_empty() or step_pending or is_flatten_pending():
@@ -2450,8 +2484,8 @@ func _set_view(origin: Vector2, size: Vector2i) -> void:
 	var extent := Setup.extent_of(applied)
 	host.current_view_size = size.min(extent)
 	host.camera_origin = origin.clamp(Vector2.ZERO,Vector2(extent-host.current_view_size))
-	# Panning/zooming only changes presentation. The Workbench's native active
-	# region is the fixed authored canvas, published once by Main each frame.
+	# Main submits this camera to the optional simulation window each frame.
+	# Whole canvas remains independent of presentation by default.
 
 func focus_selected(presentation: Dictionary = {}) -> void:
 	if presentation.is_empty() and host != null:

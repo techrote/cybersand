@@ -109,6 +109,13 @@ changes the installer guard nor adds optional simulation field storage.
 
 ## Interest filtering and re-entry
 
+**Current local desktop Workbench candidate, 20 December 2026.**
+[Simulation controls and measurements](../architecture/workbench-interoperability.md)
+describe opt-in camera filtering, buffered tiles, the actor safety envelope
+and the separate Ridgeline content producer. The finite native canvas stays
+allocated. This changes no registered scientific fixture or kernel.
+
+
 **Current, phased native backend:** `gather_active_cores` includes a 64×64 core
 when it intersects `simulation_region_`. It scans the selected core, with the
 scheduler's declared write reach; exact per-cell clipping to the interest

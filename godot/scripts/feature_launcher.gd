@@ -67,6 +67,11 @@ func _ready() -> void:
 		return
 	if first_launch:
 		for option: String in OS.get_cmdline_user_args():
+			if option.begins_with("--frontier=") and option.trim_prefix("--frontier=") in preload("res://scripts/workbench_frontier.gd").MODES:
+				get_tree().set_meta("cybersand_frontier",option.trim_prefix("--frontier="))
+				launch.call_deferred("shared_workbench")
+				return
+
 			if option.begins_with("--mixed-yard=") and option.trim_prefix("--mixed-yard=") in preload("res://scripts/workbench_mixed_yard.gd").Maps:
 				get_tree().set_meta("cybersand_mixed_yard",option.trim_prefix("--mixed-yard="))
 				launch.call_deferred("shared_workbench")

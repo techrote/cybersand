@@ -1428,8 +1428,21 @@ func _reject(reason: String, actor_id: int = -1) -> bool:
 	return false
 
 
+# Local command encoding consumes only identity, aim and equipment. Preserve
+# observation issuance, control generation and all submit() checks without
+# copying the full per-part telemetry for each input poll.
+func workbench_input_view(actor_id: int, issue: bool = false) -> Dictionary:
+	if not _active or not bridge is WorkbenchBridge or actor_id < 0 or actor_id >= _rigs.size(): return {}
+	var rig: Node = _rigs[actor_id]
+	if issue and not _suspended and str(rig.fault).is_empty() and bool(_workbench_configuration(actor_id).enabled):
+		_issued[actor_id][tick % (MAX_LEASE+1)] = tick
+	return {"run_id":run_id,"actor_id":actor_id,"epoch":epoch,"tick":tick,
+		"observation_id":_observation_id(actor_id,tick),"model":str(_definitions[actor_id].model),
+		"aim":rig._observation.get("aim",Vector2.RIGHT),"equipment":_equipment[actor_id].observation()}
+
+
 func submit_local(actor_id: int, action: Dictionary, producer: StringName, lease: int = 6) -> bool:
-	var view: Dictionary = observation(actor_id)
+	var view: Dictionary = workbench_input_view(actor_id,true) if bridge is WorkbenchBridge else observation(actor_id)
 	if view.is_empty():
 		return false
 	return submit(make_command(view, _sequences[actor_id] + 1, action, lease), producer)
@@ -1725,10 +1738,12 @@ func equipment_frame() -> Dictionary:
 	if _active:
 		for index: int in range(_rigs.size()):
 			var parts: Array = []
-			for part: Dictionary in _rigs[index].observation().get("parts", []):
-				parts.append({"body_id": _body_offsets[index] + int(part.index) + 1,
-					"position": part.position, "rotation": part.rotation, "half_extents": Vector2(part.size) * 0.5})
-			if bridge is WorkbenchBridge: parts = bridge.equipment_parts(index)
+			if bridge is WorkbenchBridge:
+				parts = bridge.equipment_parts(index)
+			else:
+				for part: Dictionary in _rigs[index].observation().get("parts", []):
+					parts.append({"body_id": _body_offsets[index] + int(part.index) + 1,
+						"position": part.position, "rotation": part.rotation, "half_extents": Vector2(part.size) * 0.5})
 			var frame: Dictionary = _equipment[index].frame(_generations[index], tick, _deadlines[index],
 				not _suspended and str(_rigs[index].fault).is_empty(), parts)
 			if not frame.is_empty():

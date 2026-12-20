@@ -692,3 +692,115 @@ The new Together action avoids that false success. Rendered relay05 passed
 ferry at (335.90,287.13). Headless relay06 with -- --miss left Scout on
 the bottom at y=378.98, ferry x=394.20 and progress 2/3. No automatic
 attachment or rescue is performed.
+
+## Phase 8 • Desktop pacing and interest, 20 December 2026
+
+**Current on the candidate after 1dd6d83cfd.** Run
+`python tools/ci/run_workbench_interoperability.py --list`. Supply
+`--project <prepared godot> --godot <4.7 editor> --source-revision <commit> --output <new folder>`
+with `--quick`, `--cases saves controls scope` or `--graphical --cases pace window`.
+Run after import against one staged project. The runner adds argument variants
+and cross-process checks to the ordinary desktop script suite. It rejects
+diagnostic errors on either stream and records the executable, both libraries,
+scripts and declared source identity. A supplied revision label alone is
+insufficient provenance. Allow the Godot window to keep focus for the drive.
+For streaming prepare data once using `--headless --path <prepared godot>
+--script res://tests/bake_workbench_frontier.gd` in a writable project
+copy without a frontier subdirectory. The bake checks the 32 file pairs.
+`--cases streaming` includes both packed readers and an ordinary generation pass.
+
+Use **Tools & settings → Details → Simulation** while paused. Select
+**Whole canvas** (default), **Visible**, **Visible + border** (independent
+X and Y margins of 0–8192 cells per side), or **Buffered tiles** and
+**Apply area**. The latter rounds out to the 64×64 scheduler grid with
+one spare block on each side, recentring only after crossing the interior
+or resizing. See [interest and re-entry](../systems/world-storage-and-interest-region.md).
+The worker selects one contiguous area. Its union includes the old and
+new rigid-mask envelopes plus 64 cells. Distant actors can therefore
+cancel much of the saving. Unloaded source cores retain pending activity.
+Neighbour writes, tools, external sources and Rapier can still act. Regions
+return without catching up omitted ticks. No change to the Water solvers.
+The area is transient and resets on installation. Apply Whole before
+retained patches, voyage capture or Structures. Persistent areas and
+scientific fixtures retain their own rules.
+
+Structures now preserves a requested pool on opening. Inherit means no
+new override. It keeps an already constructed pool and does not promise
+an automatic reconfiguration. Responsive shared play allows two catch-up
+turns per process frame. Additional callback opportunities are skipped
+before admission. Paused Step, headless and other play routes are unaffected.
+Uncheck for full catch-up. Keep all four contact segments, installed terrain
+validation and external observation checks. The narrower local input envelope
+does not publish or amend external control observations.
+
+**Windows evidence.** Same private native DLL as phase 4. Under
+PixelBoats-20, suite08d passed 18 cases including a save and fresh-process
+digest comparison. Runner unit checks passed 8/8. The first graphical suite
+lost stock D input (zero accepted commands), retained in suite08b.
+Windowed single-window suite08c at 1600×900 passed both 240-turn windows
+per arm. Stock drive reached 59.96 Hz and 59.96 FPS. With Structures the
+rate was 58.51 Hz and 31.21 FPS. The 1-worker full catch-up drive in
+integration/pace06 achieved 43.5 Hz and 5.4 FPS. The pre-optimisation
+pause, worker and overload results remain adverse evidence. The two arms
+differ in physics segmentation and mechanical ownership. There is no
+claim of exact trajectories or a general 60 FPS shared result.
+
+### Window and terrain sources
+
+**Windows experiment, 20 December 2026.** The four-patch 512² paused
+sequence passed 120 headless and 140 rendered checks (scope01/02).
+All 384 Sand cells survived. Excluded patches retained identical indices,
+including on individual X or Y expansion and return from a pan.
+The first Scout fixture inherited a follow camera instead of an upper-left
+view. adr02 did not establish coverage. Using an explicit free-camera start,
+adr04–07 drove the Scout over the same wall on 1024² for 240 measured
+intervals after 30 warm-up turns, with 131,072 distant and 2,400 nearby
+Sand cells. The 240×135 view excludes Scout. Its initial 320×256 request
+expanded to 512×320 for the body and followed its movement. Zoom out,
+restore zoom, switch to Whole, enable Structures and refuse narrowing again.
+
+| Order | Native mean / p95 ms | Actor Hz | Draw FPS | Scout Δx |
+|---|---|---|---|---|
+| Whole | 5.15 / 6.28 | 59.97 | 59.97 | 161.65 |
+| Buffered tiles | 1.01 / 1.35 | 59.97 | 59.97 | 161.65 |
+| Buffered tiles | 0.91 / 1.28 | 59.96 | 59.96 | 161.65 |
+| Whole | 4.90 / 6.33 | 59.96 | 59.96 | 161.65 |
+
+Native milliseconds measure elapsed work per tick, not OS CPU occupancy.
+Both narrow arms held the remote source box exactly. The full arms
+processed its avalanche. This is an explicit gameplay tradeoff.
+
+**Ridgeline proof of concept.** Launch Workbench with one argument after
+the engine separator. `--frontier=procedural` generates ahead.
+`--frontier=canvas` seeks within one prepared canvas. `--frontier=tiles`
+reads independent files. `--frontier=whole` requests the complete prepared
+canvas regardless of camera. These files are authored rectangle data,
+not a live-state checkpoint. Pan or use the arrows. Ahead ± is an independent
+0–1024 cell content margin. P runs the same World. Finish, then Flatten to
+capture the current material plane before editing, placing actors or saving.
+An edit or capture stops the producer, including future unvisited tiles.
+Closing or replacing does not finish a partial tile. A new canvas retires
+delivery. The save guard avoids silently saving an empty starting map.
+
+The actor-free 4096×512 strip has 32 pages. The producer thread handles one
+128×512 page at a time, with no scene or simulation access. The worker
+checks generation, owner, session and tile uniqueness. It validates at most
+192 disjoint rectangles and 8,192 addressed cells, checks prior occupancy
+and uses the normal zero-radius emitter. A turn has up to four 512-cell
+slices with a soft 1.8 ms start budget. Resident pages remain editable.
+There is no eviction, infinite domain or motion across separate Worlds.
+
+**Evidence** in integration/frontland01 and write01 includes structural
+checks over five seeds and a native 8,192-cell trial with two occupied and
+ten protected addresses. Bake01 compared all pages. Rendered front02–05
+all produced the same exact paused material plane
+`3df392eede60056eb6e343169f159286250210f2e6a2256944bca62dd2d1d1a6`.
+The original one-slice live traversal took 6.79 s. Rendered front09–11 at
+1600×900 with the revised budget traversed all eight districts. Procedural,
+tiles and single-canvas sources took 2.35, 2.43 and 2.42 s over 140, 145
+and 144 ticks. Mean producer work per page was 114, 396 and 383 µs.
+Mean owner construction work was 5.90, 5.56 and 5.55 ms per page. All
+three verified exact static cells and 1,440 grains after motion. Live hashes
+differed because delivery and the time of each local fall depend on pacing.
+No deterministic cross-source live replay is claimed. No evidence here
+that this inexpensive generator benefits from file access.

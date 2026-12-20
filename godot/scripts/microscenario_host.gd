@@ -32,6 +32,8 @@ var last_liquid_policy_refusal: Dictionary = {}
 var admission_marks: Dictionary = {}
 var _world: Variant
 var _definition: Dictionary = {}
+var _workbench_interest := Rect2i()
+
 var _definition_hash: String = ""
 var _transport_hash: String = ""
 var _mode: String = "Inspect"
@@ -267,6 +269,8 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 		"specialized_authority":_interaction_profile.get("specialized_authority","unavailable"),
 		"specialized_migration_state":_interaction_profile.get("specialized_migration_state","unavailable")})
 	_definition = candidate.duplicate(true)
+	_workbench_interest = Rect2i()
+
 	_definition_hash = str(checked.hash)
 	_transport_hash = str(checked.transport.hash)
 	_mode = mode
@@ -450,6 +454,8 @@ func clear() -> void:
 	_interaction_inspection = []
 	_interaction_profile_summary = {}
 	_definition.clear()
+	_workbench_interest = Rect2i()
+
 	_history.clear()
 	_samples.clear()
 	_observations.clear()
@@ -482,6 +488,10 @@ func cadence_enabled() -> bool:
 func adhesion_enabled() -> bool:
 	return bool(_definition.execution.liquid_surface_adhesion_enabled)
 
+# Worker-only override. Registered scientific fixtures retain fixed interest.
+func set_workbench_interest(region: Rect2i) -> void:
+	_workbench_interest = region if _definition.get("id","") == Contract.WORKBENCH_ID else Rect2i()
+
 func apply_interest() -> void:
 	if fixed_execution():
 		_world.set_cadence_lod_enabled(cadence_enabled())
@@ -489,7 +499,10 @@ func apply_interest() -> void:
 	if not fixed_interest(): return
 	var region: Array = _definition.interest.region
 	_world.set_simulation_window_enabled(true)
-	_world.set_simulation_window(Vector2i(region[0], region[1]), Vector2i(region[2], region[3]), 0, 0)
+	if _workbench_interest.has_area():
+		_world.set_simulation_window(_workbench_interest.position,_workbench_interest.size,0,0)
+	else:
+		_world.set_simulation_window(Vector2i(region[0], region[1]), Vector2i(region[2], region[3]), 0, 0)
 
 func before_tick() -> bool:
 	var start: int = Time.get_ticks_usec() if _instrumentation else 0

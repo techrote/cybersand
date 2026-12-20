@@ -28,6 +28,10 @@ var _overlay: Control
 var _panel: PopupPanel
 var _scenario: OptionButton
 var _workers: OptionButton
+var _draw_budget: CheckBox
+var _last_frame := -1
+var _opportunities := 0
+var throttled_callbacks := 0
 var _segments: OptionButton
 var _enable: Button
 var _mixed: CheckButton
@@ -72,6 +76,9 @@ func active() -> bool:
 func open_panel() -> void:
 	bench._cancel()
 	if _panel == null: _build_panel()
+	var requested: int = int(host.workbench_water_options.get("workbench_worker_threads",0))
+	if requested > 0 and _workers.get_item_index(requested) < 0: _workers.add_item(str(requested),requested)
+	_workers.select(maxi(0,_workers.get_item_index(requested)))
 	_refresh_controls()
 	_panel.popup_centered_clamped(Vector2i(780,620),0.9)
 
@@ -142,11 +149,16 @@ func _build_panel() -> void:
 	row = _row(column)
 	_label(row,"Native workers for next start")
 	_workers = OptionButton.new()
+	_workers.add_item("Inherit",0)
+	_workers.tooltip_text = "Leave the current pool unchanged. A new session without an override uses engine defaults."
 	for value: int in WORKERS: _workers.add_item(str(value),value)
-	var requested: int = int(host.workbench_water_options.get("workbench_worker_threads",1))
-	_workers.select(maxi(0,WORKERS.find(requested)))
 	row.add_child(_workers)
 	_button(row,"Apply workers / Restore start",apply_workers)
+	_draw_budget = CheckBox.new()
+	_draw_budget.text = "Responsive shared play"
+	_draw_budget.tooltip_text = "Allow at most two shared physics turns per process frame. Under overload the simulation can slow down. Uncheck for full catch-up."
+	_draw_budget.button_pressed = true
+	row.add_child(_draw_budget)
 	_label(column,"One completed interval advances native chemistry, growth and transport once by 1/60 second. Segments subdivide mechanics. Worker changes require a fresh start; they do not mutate the live pool.")
 	row = _row(column)
 	_scenario = OptionButton.new()
@@ -322,6 +334,17 @@ func physics_tick() -> void:
 	if host.paused and not single:
 		if _actors != null: _actors.set_suspended(true)
 		return
+	# Bound catch-up locally, before admitting a turn. Never drop an
+	# accepted interval, a single Step or an intermediate Rapier segment.
+	if not single and _actors != null and _draw_budget != null and _draw_budget.button_pressed and DisplayServer.get_name() != "headless":
+		var frame := Engine.get_process_frames()
+		if _last_frame != frame:
+			_last_frame = frame
+			_opportunities = 0
+		if _opportunities >= 2:
+			throttled_callbacks += 1
+			return
+		_opportunities += 1
 	if not _pump(): return
 	if _actors != null:
 		_actors.set_suspended(false)
@@ -546,12 +569,19 @@ func restore_start() -> bool:
 	if bench.applied.is_empty(): return false
 	return host.workbench_restart(bench.applied,bench._generated_active,bench._material_baseline,true)
 
+func _stage_workers() -> void:
+	if _workers.get_selected_id() == 0:
+		host.workbench_water_options.erase("workbench_worker_threads")
+	else:
+		host.workbench_water_options["workbench_worker_threads"] = _workers.get_selected_id()
+
+
 func apply_workers() -> bool:
 	if owns_world():
 		_refuse("End mechanics / Restore start before changing the native worker count.")
 		return false
 	if _workers == null or bench.applied.is_empty(): return false
-	host.workbench_water_options["workbench_worker_threads"] = _workers.get_selected_id()
+	_stage_workers()
 	return bench.apply(bench.applied,false,0,false,false,bench._generated_active,bench._material_baseline,true)
 
 func _selected_scene() -> Dictionary:
@@ -566,7 +596,7 @@ func load_scene(id: String) -> bool:
 	var candidate: Dictionary = Scenarios.create(id,PackedInt32Array(bench.applied.liquid_policy))
 	if candidate.is_empty(): return false
 	candidate.rule_radius = int(bench.applied.rule_radius)
-	if _workers != null: host.workbench_water_options["workbench_worker_threads"] = _workers.get_selected_id()
+	if _workers != null and _panel.visible: _stage_workers()
 	var result: bool = host.workbench_restart(candidate) if owns_world() else bench.apply(candidate)
 	if result:
 		bench.message = "Loading ordinary mechanical scene. Structures stays off until Enable is selected."
@@ -615,6 +645,7 @@ func _refresh_controls() -> void:
 			selected.id,selected.get("structural",0),selected.get("mass",0.0),selected.get("inertia",0.0),
 			selected.get("geometry_revision",0),selected.get("applied_physics_revision",0),"sleeping" if selected.get("sleeping",false) else "awake"]
 	if _diagnostics != null and _diagnostics.button_pressed:
+		_inspector.text += "\nShared catch-up callbacks skipped %d" % throttled_callbacks
 		_inspector.text += "\nWorld generation %d · lease %d · native workers %s\nLast interval %s µs · last outcome %s" % [
 			generation,lease_id,host.latest_snapshot.native_worker_request if host.latest_snapshot != null else "pending",
 			last_interval.get("public_turn_usec",0),last_interval.get("reason","none")]
