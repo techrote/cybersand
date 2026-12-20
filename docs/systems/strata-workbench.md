@@ -140,8 +140,11 @@ Play uses the existing paint editor and native execution path. The three static
 planes reuse its shape rasterizers and `workbench_paint_editor_executor.gd` for
 native validation, authoritative before/after material readback and bounded
 application. Supported tools are Brush, Eraser, Line, Rectangle, Outline and
-Select/Copy/Paste. Fill remains a Play tool and is explicitly refused on a
-decorative plane. Paste includes Empty and is refused as a whole if out of
+Select/Copy/Paste. In the local [Workbench candidate](../architecture/workbench-interoperability.md)
+Studio also offers Flip H/V, Rotate 90, and Repeat Stamp on the selected
+decorative target with the same explicit Skip Empty option as ordinary paste.
+Fill remains a Play tool and is explicitly refused on a decorative plane.
+Paste includes Empty by default and is refused as a whole if out of
 bounds. Each decorative gesture/copy/paste admits at most 16,384 cells; each
 brush gesture admits at most 1,024 sampled points and radius 0–24. Existing
 native protected-boundary and material-ID checks remain authoritative.

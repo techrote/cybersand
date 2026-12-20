@@ -99,6 +99,23 @@
         "../godot/scripts/workbench_control_index.gd::collect",
         "../godot/scripts/workbench_workspace_layout.gd::toggle_canvas"
       ]
+    },
+    {
+      "id": "WB-AUTHOR-007",
+      "query": "How do Test play and Save material study differ in Studio, and how do I compare the Brass Heron Aviary landing with scenery disabled?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Test play opens a separate disposable Workbench from the authored start.",
+        "Save material study writes material IDs at an acknowledged native tick to a fresh name.",
+        "Use Play only for inspection and Show layers to return."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_test_play.gd::request",
+        "../godot/scripts/workbench_material_study.gd::complete",
+        "../godot/scripts/depth/workbench_strata_controller.gd::set_play_preview"
+      ]
     }
   ]
 }

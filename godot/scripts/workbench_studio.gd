@@ -3,7 +3,7 @@ extends Control
 # An optional frame around the Workbench. No additional painter or input route.
 const Rulers = preload("res://scripts/workbench_studio_rulers.gd")
 const PLANES := ["play","scripted","effects","background"]
-const DECORATIVE := ["Brush","Eraser","Line","Rectangle","Outline","Select","Paste"]
+const DECORATIVE := ["Brush","Eraser","Line","Rectangle","Outline","Select","Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
 const GROUPS := [
 	["Draw","Brush","Eraser","Line","Curve","Rectangle","Outline","Taper Line","Mirror Line"],
 	["Edit","Select","Fill","Copy","Paste","Undo","Redo","Flip H","Flip V","Rotate 90","Repeat Stamp"],
@@ -73,6 +73,9 @@ var _tabs: GridContainer
 var _aside: VBoxContainer
 var _operations: VBoxContainer
 var _grid_button: Button
+var compare: Button
+var play_button: Button
+
 var _palette_first := false
 var _single := false
 var _zoom: Label
@@ -124,12 +127,27 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 			item.toggle_mode = caption in wb.paint_editor.TOOLS
 			item.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_title(_operations,"Workbench")
+	var skip := _button(_operations,"Skip Empty on paste",func() -> void:
+		var original: CheckBox = wb.paint_editor._transparent_paste
+		original.button_pressed = not original.button_pressed)
+	skip.toggle_mode = true
+	skip.tooltip_text = wb.paint_editor._transparent_paste.tooltip_text
+	skip.set_pressed_no_signal(wb.paint_editor._transparent_paste.button_pressed)
+	wb.paint_editor._transparent_paste.toggled.connect(skip.set_pressed_no_signal)
+
 	var controls := _grid(_operations)
 	for caption: String in COMMANDS:
 		var item := _button(controls,caption,_action.bind("tools."+COMMANDS[caption]))
 		item.tooltip_text = caption
 		group_buttons[caption] = item
 	var mark := _button(controls,"Finish",_action.bind("goal.set"))
+	play_button = _button(controls,"Test play",func() -> void:
+		_action("play.return" if wb.test_play.child else "play.test"))
+	play_button.tooltip_text = "Try a disposable copy of the paused authored start. Close it to resume editing."
+	compare = _button(controls,"Play only",_action.bind("studio.isolate"))
+	compare.toggle_mode = true
+	compare.tooltip_text = "Compare this same view without scenery. Preserves camera, visibility, current layer and history."
+
 	mark.tooltip_text = "Set a finish from the current Play selection. Search Finish in Commands for retry, visibility and removal."
 	_button(controls,"Save…",func() -> void:
 		layout.set_collapsed(false)
@@ -469,6 +487,13 @@ func _process(delta: float) -> void:
 	var planes: Array = wb.strata.tool_layers() if is_instance_valid(wb.strata) else []
 	var active: String = wb.strata.active_layer() if not planes.is_empty() else "play"
 	var physical := active == "play"
+	play_button.text = "Return" if wb.test_play.child else "Testing…" if wb.test_play.running() else "Test play"
+	play_button.disabled = not wb.test_play.child and wb.test_play.running()
+	var comparing: bool = not planes.is_empty() and wb.strata.presenter.play_preview
+	compare.disabled = planes.is_empty()
+	compare.set_pressed_no_signal(comparing)
+	compare.text = "Show layers" if comparing else "Play only"
+
 	_grid_button.disabled = not planes.is_empty()
 	_grid_button.set_pressed_no_signal(layout.blueprint.enabled and planes.is_empty())
 	for id: String in PLANES: layers[id][0].get_parent().visible = not planes.is_empty()
@@ -487,6 +512,9 @@ func _process(delta: float) -> void:
 			blocked = not plane.shown or plane.locked
 			if blocked:
 				target.text = active.capitalize()+(" · hidden" if not plane.shown else "")+(" · locked" if plane.locked else "")
+	if comparing:
+		target.text = "Play only · inspect"
+		blocked = true
 	target.modulate = ALERT if blocked else Color.WHITE
 	target.tooltip_text = target.text
 	for caption: String in buttons:

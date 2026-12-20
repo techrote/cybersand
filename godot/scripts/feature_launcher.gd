@@ -24,6 +24,8 @@ var launch_error := ""
 var _launch_status: Label
 
 func _ready() -> void:
+	# Validate a disposable test launch before reading player preferences.
+	if preload("res://scripts/workbench_test_play.gd").route(self): return
 	# Read before Main constructs the next session's SimulationWorker, including
 	# an ordinary return to this launcher. An already constructed worker keeps
 	# its request; saving the preference never changes the active native pool.
@@ -76,6 +78,10 @@ func _ready() -> void:
 				get_tree().set_meta("cybersand_mixed_yard",option.trim_prefix("--mixed-yard="))
 				launch.call_deferred("shared_workbench")
 				return
+	if first_launch and "--aviary" in OS.get_cmdline_user_args():
+		get_tree().set_meta("cybersand_aviary",true)
+		launch.call_deferred("shared_workbench")
+		return
 	if first_launch and "--wideworld" in OS.get_cmdline_user_args():
 		get_tree().set_meta("cybersand_wideworld",true)
 		launch.call_deferred("shared_workbench")

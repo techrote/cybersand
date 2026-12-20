@@ -32,6 +32,10 @@ class Case:
 MECHANICS = "CUMULATIVE_MECHANICAL_WORKBENCH"
 GOAL = "WORKBENCH_GOAL_RESULT"
 TRAVEL = "pixeltanks/test_travel_kit"
+AVIARY = "WB_AVIARY"
+# One clean profile per source case. A reader gets its own process and log
+# directory but needs the source profile and a successful write receipt.
+REOPEN = {"mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
 CASES = {
     "session-lifetime": Case(3),
     "mixed-inlet": Case(3, "MIXED_INLET_RESULT"),
@@ -85,12 +89,19 @@ CASES = {
     "maintenance-input": Case(9, "WB_INPUT_ERGONOMICS"),
     "maintenance-commands": Case(9, "WB_COMMANDS"),
     "maintenance-professional": Case(9, "WB_WORKSPACE"),
-
+    "layer-stamp": Case(10, "STUDIO_RESULT"),
+    "art-inspector": Case(10, "WB_ART_INSPECTOR"),
+    "test-play": Case(10, "STUDIO_RESULT"),
+    "transparent-paste": Case(10, "PAINT_EDITOR_WORKBENCH", "test_paint_transparent_paste"),
+    "material-study": Case(10),
+    "aviary": Case(10, AVIARY),
+    "aviary-reopen": Case(10, AVIARY, "test_workbench_aviary", ("--reopen",)),
 }
 GROUPS = {
     "all": list(CASES),
     "quick": ["session-lifetime", "tracked-terrain", "mixed-document", "ferry", "route-codec"],
-    "saves": ["mixed-inlet", "tracked", "mixed-document", "mixed-reopen", "goal", "route-codec", "course-authoring"],
+    "saves": ["mixed-inlet", "tracked", "mixed-document", "mixed-reopen", "goal", "route-codec", "course-authoring",
+              "aviary", "aviary-reopen"],
     "controls": ["session-lifetime", "track-course", "track-fleet", "fleet-trial", "track-recovery",
                  "track-tools", "pause-transfer", "tracks-water", "air-deck", "ferry", "lift-dock", "route", "relay"],
     "scope": ["mechanical-shared", "mechanical-shared-exit", "mechanical-shared-retirement", "quay-overload",
@@ -101,8 +112,9 @@ GROUPS = {
     "window": ["sim-window", "scope-whole", "scope-tiles"],
     "streaming": [name for name in CASES if name.startswith("frontier-")],
 
-    **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i] for i in range(3, 10)},
+    **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i] for i in range(3, 11)},
 }
+GROUPS["authoring"] = GROUPS["phase10"]
 
 
 def select(names):
@@ -112,8 +124,9 @@ def select(names):
             if key not in CASES and key not in GROUPS:
                 raise ValueError(f"unknown case or group {key!r}")
             wanted.update(GROUPS.get(key, [key]))
-    if wanted.intersection({"mixed-document", "mixed-reopen"}):
-        wanted.update(("mixed-document", "mixed-reopen"))
+    for reader, writer in REOPEN.items():
+        if reader in wanted or writer in wanted:
+            wanted.update((reader, writer))
     return [key for key in CASES if key in wanted]
 
 
@@ -146,6 +159,9 @@ def libraries(project):
 
 def environment(profile, folder, revision, name):
     env = {k: v for k, v in os.environ.items() if not k.startswith("CYBERSAND_") or k == "CYBERSAND_CI_WATCHDOG_SCALE"}
+    if name == "transparent-paste":
+        for key in ("PAINT_REOPEN", "PAINT_STARTUP_OUTPUT", "PAINT_OPERATION_OUTPUT", "PAINT_CAPTURE_DIR"):
+            env.pop(key, None)
     for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "TMP", "TEMP", "TMPDIR"):
         directory = profile / key.lower()
         directory.mkdir(parents=True, exist_ok=True)
@@ -233,15 +249,19 @@ def parse_result(folder, marker, native, revision, name=""):
     if (not isinstance(row, dict) or type(row.get("checks")) is not int or row["checks"] <= 0
             or row.get("failures") != [] or row.get("ok", True) is not True or row.get("passed", True) is not True):
         raise ValueError("missing checks or failed assertions")
-    if marker in ("WB_LIFETIME", GOAL, "WB_TRACKED", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER") and row.get("native") != native:
+    if marker in ("WB_LIFETIME", GOAL, "WB_TRACKED", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER", AVIARY) and row.get("native") != native:
         raise ValueError("native hash differs or missing")
     if marker == MECHANICS and (row.get("native_sha256") != native or row.get("ok") is not True):
         raise ValueError("mechanics native hash differs or missing")
-    if marker in ("WB_LIFETIME", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER") and row.get("revision") != revision:
+    if marker in ("WB_LIFETIME", "WB_MIX_PACING", "WB_SIM_WINDOW", "WB_SCOPE_DRIVE", "WB_FRONTIER", AVIARY) and row.get("revision") != revision:
         raise ValueError("source label differs or missing")
-    if marker in ("MIXED_INLET_RESULT", GOAL, "WB_MIX_PACING") and row.get("passed") is not True:
+    if marker in ("MIXED_INLET_RESULT", GOAL, "WB_MIX_PACING", AVIARY) and row.get("passed") is not True:
         raise ValueError("missing completion flag")
     result = {"checks": row["checks"]}
+    if marker == "WB_ART_INSPECTOR" and (type(row.get("http_requests")) is not int or row["http_requests"] != 0):
+        raise ValueError("missing or nonzero provider request count")
+    if marker == "PAINT_EDITOR_WORKBENCH" and row.get("reopen") != "":
+        raise ValueError("transparent paste did not run the author route")
     if name in ("mixed-document", "mixed-reopen"):
         receipt = row.get("receipts")
         if not isinstance(receipt, list) or not receipt or not all(isinstance(item, dict) for item in receipt):
@@ -252,6 +272,12 @@ def parse_result(folder, marker, native, revision, name=""):
                 or len(saved) != 1 or not isinstance(saved[0], str) or not re.fullmatch("[0-9a-f]{64}", saved[0])):
             raise ValueError("missing save digest or wrong process receipt")
         result.update(save_sha256=saved[0], pid=receipt[0]["pid"])
+    if marker == AVIARY:
+        if (row.get("reopen") is not (name in REOPEN) or type(row.get("pid")) is not int or row["pid"] <= 0
+                or any(not isinstance(row.get(key), str) or not re.fullmatch("[0-9a-f]{64}", row[key])
+                       for key in ("saved_sha256", "play_sha256"))):
+            raise ValueError("invalid Aviary start, Play plane or process receipt")
+        result.update(save_sha256=row["saved_sha256"], play_sha256=row["play_sha256"], pid=row["pid"])
     if marker == "WB_FRONTIER":
         if row.get("mode") != name.removeprefix("frontier-") or row.get("live") is not False or not re.fullmatch("[a-f0-9]{64}", str(row.get("digest", ""))):
             raise ValueError("missing or mismatched paused Frontier result")
@@ -346,15 +372,18 @@ def main(argv=None):
         parser.error(str(exc))
     results = report["results"]
     for name in names:
-        profile = args.output / "profiles" / ("mixed-document" if name == "mixed-reopen" else name)
-        if name == "mixed-reopen" and results["mixed-document"]["status"] != "passed":
-            row = {"status": "blocked", "reason": "mixed-document failed"}
+        writer = REOPEN.get(name)
+        profile = args.output / "profiles" / (writer or name)
+        if writer and results[writer]["status"] != "passed":
+            row = {"status": "blocked", "reason": f"{writer} failed"}
         else:
             row = execute(args, name, profile, binaries)
-        if name == "mixed-reopen" and row["status"] == "passed":
-            source = results["mixed-document"]
+        if writer and row["status"] == "passed":
+            source = results[writer]
             if row["save_sha256"] != source["save_sha256"] or row["pid"] == source["pid"]:
                 row.update(status="failed", reason="different save or same process on reopen")
+            elif row.get("play_sha256") != source.get("play_sha256"):
+                row.update(status="failed", reason="different Play plane on reopen")
         if name == "pace-shared" and row["status"] == "passed" and results.get("pace-stock", {}).get("status") == "passed":
             if row["recipe_sha256"] != results["pace-stock"]["recipe_sha256"]:
                 row.update(status="failed", reason="pacing arms used different recipes")

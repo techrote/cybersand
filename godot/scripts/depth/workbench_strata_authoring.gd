@@ -83,6 +83,8 @@ func authoring_plane_state(id: String) -> Dictionary:
 	else:
 		error = controller.layer_owner.edit_error(id)
 		if controller._publication_errors.has(id): error = "The committed plane has stale pixels; save and reopen before another edit."
+	if controller.enabled() and controller.presenter.play_preview:
+		error = "Restore layers before construction."
 	allowed = allowed and error.is_empty()
 	var permission := {"plane":id, "visible":visible, "locked":row.locked,
 		"paint":allowed and bool(worker.get("paint_allowed", true)) if id == "play" else allowed,

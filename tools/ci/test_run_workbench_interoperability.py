@@ -46,6 +46,13 @@ class Interoperability(unittest.TestCase):
         if folder.name in ("mixed-document", "mixed-reopen"):
             report["receipts"] = [{"operation": "reopen" if "--reopen" in command else "author",
                                    "pid": len(self.calls)}, {"phase": "saved", "sha256": "a" * 64}]
+        if marker == runner.AVIARY:
+            report.update(passed=True, pid=len(self.calls), reopen="--reopen" in command,
+                          saved_sha256="a" * 64, play_sha256="c" * 64)
+        if marker == "WB_ART_INSPECTOR":
+            report["http_requests"] = 0
+        if marker == "PAINT_EDITOR_WORKBENCH":
+            report["reopen"] = env.get("PAINT_REOPEN", "")
         (folder / "session.log").write_bytes(f"{marker} {json.dumps(report)}\n".encode())
         (folder / "errors.log").touch()
         return 1 if folder.name == "ferry" else 0
@@ -79,6 +86,39 @@ class Interoperability(unittest.TestCase):
             self.assertNotEqual(first[key], third[key])
         with self.assertRaises(SystemExit):
             self.invoke("--quick")
+
+    def test_authoring_and_aviary_reopen(self):
+        expected = ["layer-stamp", "art-inspector", "test-play", "transparent-paste", "material-study", "aviary", "aviary-reopen"]
+        self.assertEqual(expected, runner.select(["phase10", "authoring"]))
+        self.assertEqual(expected[-2:], runner.select(["aviary-reopen"]))
+        self.fixture("layer_stamp", "art_inspector", "test_play", "material_study", "aviary")
+        (self.project / "tests" / "test_paint_transparent_paste.gd").touch()
+        with patch.dict(runner.os.environ, PAINT_REOPEN="1", PAINT_CAPTURE_DIR="other-run"):
+            code, rows = self.invoke("--cases", "authoring")
+        self.assertEqual(0, code)
+        self.assertEqual(expected, list(rows))
+        self.assertNotIn("PAINT_CAPTURE_DIR", self.calls[3][1])
+        (author, first), (reopen, second) = self.calls[-2:]
+        self.assertEqual(author + ["--", "--reopen"], reopen)
+        self.assertEqual(first["APPDATA"], second["APPDATA"])
+        self.assertNotEqual(first["CYBERSAND_PIXELBOATS_OUTPUT"], second["CYBERSAND_PIXELBOATS_OUTPUT"])
+        self.assertEqual("c" * 64, rows["aviary-reopen"]["play_sha256"])
+
+    def test_aviary_requires_the_same_play_plane(self):
+        self.fixture("aviary")
+        stub = self.stub
+
+        def changed(command, project, folder, env, timeout):
+            code = stub(command, project, folder, env, timeout)
+            if "--reopen" in command:
+                log = folder / "session.log"
+                log.write_bytes(log.read_bytes().replace(b"c" * 64, b"d" * 64))
+            return code
+
+        self.stub = changed
+        code, rows = self.invoke("--cases", "aviary")
+        self.assertEqual(1, code)
+        self.assertEqual("different Play plane on reopen", rows["aviary-reopen"]["reason"])
 
     def test_timeout_blocks_only_dependent_read_and_nonzero_is_preserved(self):
         self.fixture("mixed_document", "ferry", "route")

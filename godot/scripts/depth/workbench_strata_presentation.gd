@@ -49,6 +49,8 @@ var _prepared_glow_shader: Shader
 var _original_modulate: Color = Color.WHITE
 var _overlay_modulates: Dictionary = {}
 var _enabled: bool = false
+var play_preview := false # Session-only inspection. Never written into the document.
+
 var _prepared: bool = false
 var _content := Rect2()
 var _origin := Vector2.ZERO
@@ -336,7 +338,14 @@ func layer_to_screen(point: Vector2, id: String) -> Vector2:
 	if id not in IDS or not point.is_finite() or not _content.has_area(): return Vector2(-1, -1)
 	return _content.position + _logical_for_layer(point, id) / _view_size * _content.size
 
+func isolate_play(value: bool) -> void:
+	play_preview = value
+	_apply_visibility()
+	sync_view()
+
+
 func effective_visible(id: String) -> bool:
+	if play_preview: return id == "play"
 	if id not in IDS: return false
 	var presentation: Dictionary = _document.get("presentation", {})
 	if not bool(presentation.get("enabled", false)): return id == "play"
@@ -395,6 +404,8 @@ func _apply_visibility() -> void:
 	if not is_instance_valid(_view): return
 	_capture_overlays()
 	var play_opacity: float = float(_plane("play").get("opacity", 1.0)) if _enabled and effective_visible("play") else (0.0 if _enabled else 1.0)
+	if play_preview: play_opacity = 1.0
+
 	_private_shader.set_shader_parameter(PLAY_OPACITY_UNIFORM, play_opacity)
 	_private_glow_shader.set_shader_parameter(PLAY_OPACITY_UNIFORM, play_opacity)
 	_view.self_modulate = _original_modulate * Color(1.0, 1.0, 1.0, play_opacity)

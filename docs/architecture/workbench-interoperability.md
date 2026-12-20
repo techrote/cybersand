@@ -312,8 +312,8 @@ preset → Studio. The same preset can be retained through Save interface
 preferences. Hide studio restores the horizontal space. Instruments shows the
 performance and available boating and flight readouts. Switch to Classic to
 leave. Studio uses the normal World viewport, material menu, brush, control
-shelf and input guards. On narrow windows the material and layer inspector
-moves below the tools. Scroll to reach it. Type a material name or exact ID.
+shelf and input guards. On narrow windows switch between Tools and Palette.
+Scroll the chosen panel to reach lower controls. Type a material name or exact ID.
 A selects the paint material. B selects the secondary material used by
 Creative… operations such as Replace. Swatches show base colours only.
 All existing PAINT tools are searchable by name in Commands.
@@ -338,12 +338,12 @@ passed 139 command, 79 input, 71 layout and 203 professional UI checks.
 ## Transparent Play paste — Windows, 20 December 2026
 
 **Current candidate.** Select and Copy. Under Creative… enable Transparent
-paste · skip Empty on Play. Paste now leaves the destination under copied
+paste · skip Empty. Paste now leaves the destination under copied
 Empty cells intact. Disable the option to paste Empty again. The preview
 skips the same cells. The entire source footprint must fit, even if the
 clipped portion would contain only Empty. An all-Empty transparent stamp
-is refused. Right drag remains an eraser. Flip, repeat, other transforms and
-STRATA decorative layers preserve their existing treatment of Empty.
+is refused. Right drag remains an eraser. Play transforms still include Empty.
+Decorative STRATA transforms honour Skip Empty as described in section 10.
 
 **Evidence.** On the Studio checkpoint plus the PAINT change, the
 Windows headless test `test_paint_transparent_paste.gd` passed 47 checks.
@@ -894,3 +894,87 @@ map discards the old stream. Earlier code could clear this safeguard while
 keeping terrain in memory. The paused procedural test now applies settings,
 checks refusal of Save and compares all cells after Flatten. It also exercises
 a missing page, a delayed stop and terminal receipt ordering.
+
+### Rendered Ridgeline repeat with CSF2
+
+TITAN RTX, Compatibility OpenGL, 1600×900, local branch after 90bad3f1f1.
+The desktop writer and CSF2 format matched that commit. Repeat with
+`--script res://tests/test_workbench_frontier.gd -- --frontier=procedural --live`
+then substitute `canvas` and `tiles`. Rows are single traversals with 32
+pages per source. Producer and installer are separate elapsed timers per
+page. These are not measurements of exclusive CPU cycles.
+
+| Capture | Mode | Producer mean µs | Writer mean ms | Wall s | Native ticks | Frame p95 ms |
+|---|---|---:|---:|---:|---:|---:|
+| front12 | generated | 161 | 7.03 | 2.72 | 162 | 16.77 |
+| front13 | canvas | 435 | 6.10 | 2.37 | 141 | 16.78 |
+| front14 | tiles | 466 | 5.81 | 2.48 | 147 | 16.82 |
+
+All three passed 62 checks apiece. Counts matched for every material. Live
+digests differed as Sand moved for different tick counts. Compare bytes at
+the paused boundary. In these small samples installation takes substantially
+longer than obtaining the runs. Reserve separate producer time for richer
+generation. For throughput, measure native submission and the cost of
+revalidating each slice before changing the page format.
+
+## 10 implementation · map authoring, Windows 20 December 2026
+
+The newer ACAC [Fieldwork](https://github.com/techrote/ACAC/tree/c7eb60ab7b6652914b4eb440caec95cb4b33ff36/research/2026-12-20-three-canvas-masterpieces/fieldwork-trio),
+[Terraces](https://github.com/techrote/ACAC/tree/c7eb60ab7b6652914b4eb440caec95cb4b33ff36/research/2026-12-20-three-canvas-masterpieces/strata-terraces)
+and [Matter Engine](https://github.com/techrote/ACAC/tree/2f3b1bb600cff42500a9a354756a610b37209a22/research/2026-12-20-three-canvas-masterpieces/matter-engine)
+inform the split between visual composition, native material identity and
+successful navigation. The following checks use this Workbench's own maps.
+
+* Open Brass Heron Aviary with Ctrl+K or `--aviary`. This is a four-plane
+  editable STRATA scene. D alone drops the Acrobat below the broken arch.
+  Hold Space at the brass inlay to reach the turquoise bank. The finish checks
+  actual pilot positions. In Studio choose Play only to temporarily hide
+  scenery, then Show layers to restore the previous view. Inspection keeps
+  camera, authored visibility, locks, composition and selection. Restore
+  layers before editing. Play is the only plane with collision.
+* In a decorative layer select a region, Copy then choose Paste, Flip H/V,
+  Rotate or Repeat. The overlay caches the transformed stamp. Red indicates
+  invalid bounds. Up to 16,384 cells including Empty must fit. Skip Empty
+  leaves the backing intact. No implicit fallback from a Play-only tool to a
+  decorative brush. Play and decorative clipboards and undo stacks stay separate.
+* In Art batches → Collaborate → Proposal, Inspect operations compares the
+  original, predicted and ordered native changes. Frame an operation or
+  jump to a cell. A partial ledger has no new approval authority. Switching
+  to a decorative plane or to Structures blocks Play proposals.
+* Pause and use Test play on a supported authored start. A separate
+  Workbench process opens the authored data in a disposable profile. Close
+  it or use Return to editor. Changes are discarded, with no write-back.
+  The paused editor retains history, tools, layer and camera. Only the
+  bounded authored record and its identity cross this boundary. No runtime
+  motion or live material phase is copied. The desktop project and its
+  codecs must be present. An unconfirmed shutdown can leave a private
+  scratch profile. A forced ANGLE guest hung during layered preparation.
+  Cause unconfirmed. The tested guest uses OpenGL.
+* For a later material arrangement, pause with visible unlocked Play and
+  choose **Save material study**. A fresh name includes the acknowledged
+  native tick. The existing capture lease finishes without adopting the
+  result. Use **Show last study name**, then Paint & save → Load start.
+  The study stores Play material IDs, authored actor starts and any STRATA
+  document. It omits charge, quantity, heat, live poses and other dynamic
+  state. Structures, carried cargo and unsupported inventories can refuse.
+  Save location can be hidden and recalled through Commands.
+
+**Results.** Local 90bad3f1f1 plus authoring delta on the private fleet DLL.
+Use `--cases authoring` with the serial runner. For windowed Test play use
+`--script res://tests/test_workbench_test_play.gd -- --visible-return-test`.
+In the isolated Windows profile, play05 passed 34 including a drawn Windows
+guest, return and early cancellation. play06 passed 30 headless including
+editor shutdown. study01 passed 67 including cancellation, stale-name refusal
+and ordinary and layered native readback. stamps01 passed 33 including exact
+rotation, undo, transparency and rejected bounds. inspect03 passed 82 with
+zero provider requests. 108 protected cells stayed intact. Stop after 4,096
+of 20,000 requested changes left the next cell (116,70) uncredited. The first
+serial-count assertion was inaccurate because cancelling an idle provider
+increments that count. Dispatch is measured separately now.
+
+avi02 passed 51 and avire02 passed 35 in another process, both drawn.
+Both measured Play SHA-256
+`3d76db8b880e4797fc98dd4e5cf92d18372c8ca00bc9a3d85db15eb5c9619408`.
+The miss ended at (485.35,387.77). Space from x383.73 reached the finish at
+step 184 twice and ended at (517.35,284.43). These runs qualify this
+crossing. They do not establish new player success rates.

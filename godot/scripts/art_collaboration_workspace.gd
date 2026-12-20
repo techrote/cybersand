@@ -111,6 +111,7 @@ var cell_next: Button
 var cell_number := SpinBox.new()
 var cell_jump: Button
 var cell_details := Label.new()
+var operation_inspector := preload("res://scripts/art_batch_operation_inspector.gd").new()
 var _cell_count := 0
 var full_plan_toggle := CheckButton.new()
 var questions_label := Label.new()
@@ -489,6 +490,8 @@ func _build_proposal() -> void:
 	revision_history.clip_text = true
 	revision_history.item_selected.connect(_show_revision)
 	body.add_child(revision_history)
+	body.add_child(operation_inspector)
+	operation_inspector.mount(_material_label)
 	plan_review_button.text = "Review remaining plan…"
 	plan_review_button.tooltip_text = "Review exact remaining stages and bounds, then separately approve this finite sequence. Each stage still requires fresh native validation and actual readback."
 	plan_review_button.disabled = true
@@ -896,6 +899,7 @@ func set_proposal(value: Dictionary, lineage: Array = []) -> void:
 		if not historical_key.is_empty() and _revision_key(item) == historical_key:
 			retained_revision = revision_history.item_count-1
 	revision_history.select(retained_revision)
+	operation_inspector.set_history(retained_revision > 0)
 	_show_proposal(value if retained_revision == 0 else _revision_values[retained_revision-1].get("snapshot",_revision_values[retained_revision-1]))
 	set_preview_inspection(str(value.get("preview_inspection","Prediction is available after complete preview.")) if retained_revision == 0 else "Earlier revision: read-only geometry; no current-source overlay or native approval.")
 	proposal_navigation.disabled = false
@@ -985,6 +989,7 @@ func _show_proposal(value: Dictionary) -> void:
 	proposal_summary.scroll_vertical = old_scroll
 
 func _show_revision(index: int) -> void:
+	operation_inspector.set_history(index > 0)
 	_selected_stage_id = ""
 	if index <= 0:
 		_show_proposal(_proposal)

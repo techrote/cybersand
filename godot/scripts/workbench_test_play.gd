@@ -1,0 +1,465 @@
+extends Node
+
+## Keep the actual editor and both history owners paused. Test play is an
+## ordinary fresh Workbench in a disposable profile. Only the bounded authored
+## document crosses this boundary, never runtime cells, leases or preferences.
+const Setup = preload("res://scripts/workbench_setup.gd")
+const Baseline = preload("res://scripts/workbench_material_baseline.gd")
+const Layers = preload("res://scripts/depth/workbench_layer_document.gd")
+const META := &"cybersand_test_play"
+const BOOT := "--workbench-test-boot="
+const GAME := "--workbench-test-child="
+const FOLDER := "workbench-test-play"
+const KINDS := ["ordinary","layered","generated","baseline"]
+const START := "authored.start"
+const ACK := "accepted.json"
+const CLOSE := "return.request"
+const PROGRESS := "startup.json"
+const MAX_START := 20 * 1024 * 1024
+
+var wb: Control
+var child := false
+var last_result := {}
+var _pid := -1
+var _root := ""
+var _identity := ""
+var _hold: AcceptDialog
+var _return_button: Button
+var _next_poll := 0
+var _accepted := false
+var _probe := false
+var _deadline := 0
+var _record := {}
+var _serial := 0
+var _next_report := 0
+
+
+static func _project() -> String:
+	return ProjectSettings.globalize_path("res://").trim_suffix("/")
+
+
+static func _folder(token: String) -> String:
+	return OS.get_user_data_dir().path_join(FOLDER).path_join(token)
+
+
+static func _match(path: String, digest: String) -> bool:
+	var file := FileAccess.open(path,FileAccess.READ)
+	if file == null or file.get_length() <= 0 or file.get_length() > MAX_START: return false
+	file.close()
+	return FileAccess.get_sha256(path) == digest
+
+
+static func _valid(parts: PackedStringArray) -> bool:
+	return parts.size() == 4 and _hex(parts[0],32) and _hex(parts[1],64) \
+		and parts[2] in KINDS and parts[3] in ["play","verify"]
+
+
+static func _hex(value: String, length: int) -> bool:
+	if value.length() != length: return false
+	for digit: String in value:
+		if digit not in "0123456789abcdef": return false
+	return true
+
+
+static func _guest_folder(token: String) -> String:
+	# Verify where this engine actually resolved user:// before any Workbench
+	# settings are opened. Reject platforms ignoring the private profile.
+	var path := OS.get_user_data_dir().replace("\\","/").simplify_path()
+	for depth: int in 6:
+		if path.get_file() == "profile":
+			var session := path.get_base_dir()
+			if session.get_file() == token and session.get_base_dir().get_file() == FOLDER:
+				return session
+		path = path.get_base_dir()
+	return ""
+
+
+static func _boot(key: String, parts: PackedStringArray) -> int:
+	# Only this short-lived, headless launcher changes its own environment.
+	# The editor has other live workers and must never redirect their files.
+	if DisplayServer.get_name() != "headless": return 2
+	var root := _folder(parts[0])
+	if not _match(root.path_join(START),parts[1]) or FileAccess.file_exists(root.path_join(CLOSE)): return 2
+	var profile := root.path_join("profile")
+	if DirAccess.make_dir_absolute(profile) != OK: return 2
+	for variable: String in ["APPDATA","LOCALAPPDATA","XDG_DATA_HOME","XDG_CONFIG_HOME","XDG_CACHE_HOME"]:
+		OS.set_environment(variable,profile)
+		if OS.get_environment(variable) != profile: return 2
+	# A launch being recorded must never let its test guest overwrite the
+	# original application's ready or qualification receipt.
+	for variable: String in ["CYBERSAND_PLAYABILITY_OWNER_RECEIPT","CYBERSAND_LAUNCH_READY_RECEIPT",
+			"CYBERSAND_LAUNCH_QUIT_AFTER_READY","MAT_AUDITION_LAUNCHER_RECEIPT"]:
+		OS.unset_environment(variable)
+	var args := PackedStringArray(["--path",_project(),"--log-file",root.path_join("play.log")])
+	if parts[3] == "verify": args.append("--headless")
+	else:
+		args.append_array(PackedStringArray(["--rendering-method","gl_compatibility","--rendering-driver","opengl3",
+			"--windowed","--resolution","1280x720","--single-window"]))
+	args.append_array(PackedStringArray(["--",GAME+key]))
+	# Wait here, never on the editor's UI or simulation owner. The parent can
+	# retire the profile only once the guest has released its runtime handles.
+	return OS.execute(OS.get_executable_path(),args)
+
+
+static func route(launcher: Control) -> bool:
+	var tree := launcher.get_tree()
+	if tree.has_meta(META):
+		tree.quit()
+		return true
+	var args := OS.get_cmdline_user_args()
+	if args.is_empty() or not (args[0].begins_with(BOOT) or args[0].begins_with(GAME)): return false
+	var boot := args[0].begins_with(BOOT)
+	var key := args[0].trim_prefix(BOOT if boot else GAME)
+	var parts := key.split(".")
+	if args.size() != 1 or not _valid(parts):
+		tree.quit(2)
+	elif boot:
+		tree.quit(_boot(key,parts))
+	else:
+		var root := _guest_folder(parts[0])
+		if root.is_empty() or (DisplayServer.get_name() == "headless") != (parts[3] == "verify") \
+				or FileAccess.file_exists(root.path_join(CLOSE)) or not _match(root.path_join(START),parts[1]):
+			tree.quit(2)
+			return true
+		tree.set_meta(META,key)
+		print("WORKBENCH_TEST_PLAY_STAGE isolated")
+		launcher.launch.call_deferred("shared_workbench")
+	return true
+
+
+func mount(bench: Control) -> void:
+	wb = bench
+	name = "WorkbenchTestPlay"
+	wb.add_child(self)
+	set_process(false)
+	child = get_tree().has_meta(META)
+	if child:
+		wb.actions.register_action("play.return","Return to editor","Discard this test copy and keep the original editor.",return_to_editor)
+	else:
+		wb.actions.register_action("play.test","Test authored start…",
+			"Open a disposable Workbench. Close it to resume painting. Uses saved-start settings, not live state.",request,reason)
+
+
+func running() -> bool:
+	return _pid > 0
+
+
+func reason() -> String:
+	if child or running(): return "A test is already open."
+	if OS.get_name() not in ["Windows","Linux"] or not FileAccess.file_exists(_project().path_join("project.godot")):
+		return "Test play needs the desktop project or its portable evaluator."
+	if wb.busy() or wb.applied.is_empty() or wb.host.latest_snapshot == null:
+		return "Wait for an installed, idle Workbench."
+	if not wb.host.paused or not wb.host.latest_snapshot.paused:
+		return "Pause the editor and wait for its acknowledgement."
+	if wb._camera_gesture_active() or wb._pan or wb._stream.button_pressed:
+		return "Finish the gesture or stop the source first."
+	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
+		return "Test play starts from a map without a Structures lease."
+	if wb.host.physical_actor_session != null and wb.host.physical_actor_session.has_tracked_cargo():
+		return "Deposit the tracked cargo before test play."
+	if wb.paint_editor.recovery_required(): return "Undo the partial edit or Restore start first."
+	if is_instance_valid(wb.strata) and (wb.strata.authoring_busy() or not wb.strata._pending.is_empty() or wb.strata._apply_serial > 0):
+		return "Finish the current layer operation first."
+	var blocked: String = wb._save_block_reason()
+	return wb.authored_world_change_block_reason() if blocked.is_empty() else blocked
+
+
+func _stage(token: String) -> String:
+	var label := "test-" + token
+	var path := ProjectSettings.globalize_path(Setup._path(label))
+	if FileAccess.file_exists(path): return "Temporary name is already in use."
+	var kind := "ordinary"
+	var error := ""
+	if is_instance_valid(wb.strata) and wb.strata.has_document():
+		kind = "layered"
+		error = Layers.write_named(label,wb.applied,wb._generated_active,wb._material_baseline,wb.strata.layer_owner.document())
+	elif not wb._generated_active.is_empty():
+		# The ordinary generator save recipe can require regeneration. Use
+		# the verified packet envelope to transport its exact authored bytes.
+		kind = "generated"
+		error = Layers.write_named(label,wb.applied,wb._generated_active,{},Layers.default_document(Setup.extent_of(wb.applied)))
+	elif not wb._material_baseline.is_empty():
+		kind = "baseline"
+		error = Baseline.write_named(label,wb.applied,wb._material_baseline)
+	else:
+		error = Setup.write_named(label,wb.applied)
+	if not error.is_empty(): return error
+	var destination := _root.path_join(START)
+	if DirAccess.rename_absolute(path,destination) != OK:
+		DirAccess.remove_absolute(path)
+		return "Could not transfer the isolated authored document."
+	var digest := FileAccess.get_sha256(destination)
+	if digest.length() != 64: return "Could not verify the test copy."
+	_identity = ".".join([token,digest,kind,"verify" if _probe else "play"])
+	return ""
+
+
+func request() -> bool:
+	var blocked := reason()
+	if not blocked.is_empty(): return wb.refuse(blocked)
+	if wb.modal_input_blocked(): return wb.refuse("Close the current dialog first.")
+	if not wb.paint_editor.save_allowed(): return false
+	var token := Crypto.new().generate_random_bytes(16).hex_encode()
+	if token.length() != 32: return wb.refuse("Cannot reserve a unique test profile.")
+	_root = _folder(token)
+	if DirAccess.make_dir_recursive_absolute(_root.get_base_dir()) != OK or DirAccess.make_dir_absolute(_root) != OK:
+		_root = ""
+		return wb.refuse("Cannot create an isolated test profile.")
+	last_result = {}
+	_probe = DisplayServer.get_name() == "headless"
+	var failure := _stage(token)
+	if failure.is_empty():
+		_pid = OS.create_process(OS.get_executable_path(),PackedStringArray(["--headless","--path",_project(),
+			"--log-file",_root.path_join("boot.log"),"--",BOOT+_identity]))
+		if _pid <= 0: failure = "Test process could not start."
+	if not failure.is_empty():
+		_cleanup()
+		return wb.refuse(failure)
+	_hold = AcceptDialog.new()
+	_hold.title = "Test play"
+	_hold.dialog_text = "Your editor is paused. Close the test window to return.\nOnly the authored start is copied. Changes in the test are discarded."
+	_hold.ok_button_text = "Return to editor"
+	_hold.exclusive = true
+	_hold.dialog_hide_on_ok = false
+	_hold.confirmed.connect(_stop_guest)
+	_hold.canceled.connect(_stop_guest)
+	add_child(_hold)
+	_hold.popup_centered()
+	_next_poll = 0
+	set_process(true)
+	return true
+
+
+func _stop_guest() -> void:
+	if not running(): return
+	var sent := _signal_close()
+	_hold.dialog_text = "Returning to your editor…" if sent else "Close the test window to return. The return request could not be written."
+	_hold.get_ok_button().disabled = sent
+	_retain_modal.call_deferred()
+
+
+func _retain_modal() -> void:
+	# The title-bar close and Escape both hide AcceptDialog. Keep it modal
+	# until the independent World has actually retired.
+	if running() and is_instance_valid(_hold) and not _hold.visible:
+		_hold.popup_centered()
+
+
+func _signal_close() -> bool:
+	if FileAccess.file_exists(_root.path_join(CLOSE)): return true
+	var file := FileAccess.open(_root.path_join(CLOSE),FileAccess.WRITE)
+	if file == null: return false
+	file.close()
+	return true
+
+
+func _exit_tree() -> void:
+	if child or not running(): return
+	# No UI polling after the editor retires. Request a normal exit and allow
+	# a bounded join here only. Never delete a live profile or kill a process.
+	_signal_close()
+	var until := Time.get_ticks_msec()+4000
+	while OS.is_process_running(_pid) and Time.get_ticks_msec()<until:
+		OS.delay_msec(25)
+	if OS.is_process_running(_pid):
+		push_warning("Test copy still closing. Its private profile was retained.")
+		return
+	OS.get_process_exit_code(_pid)
+	_pid = -1
+	if not _cleanup(): push_warning("Private test files could not all be removed.")
+
+
+func _receipt() -> Dictionary:
+	if _root.is_empty(): return {}
+	var file := FileAccess.open(_root.path_join(ACK),FileAccess.READ)
+	if file == null or file.get_length() > 2048: return {}
+	var data: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if data is Dictionary and data.get("identity") == _identity: return data
+	return {}
+
+
+func _process(_delta: float) -> void:
+	if child:
+		_update_guest()
+		return
+	var now := Time.get_ticks_msec()
+	if now < _next_poll: return
+	_next_poll = now + 150
+	if not running() or OS.is_process_running(_pid): return
+	var code := OS.get_process_exit_code(_pid)
+	_pid = -1
+	set_process(false)
+	_hold.hide()
+	_hold.queue_free()
+	last_result = _receipt()
+	last_result["exit"] = code
+	last_result["ok"] = code == 0 and last_result.get("accepted",false) == true
+	if not last_result.ok:
+		var report := FileAccess.open(_root.path_join(PROGRESS),FileAccess.READ)
+		if report != null and report.get_length() <= 2048:
+			last_result["startup"] = JSON.parse_string(report.get_as_text())
+			report.close()
+	last_result["cleaned"] = _cleanup()
+	wb.message = "Editor resumed · test copy discarded." if last_result.ok else "Test copy closed before verified play. Your editor is unchanged."
+	if not last_result.cleaned: wb.message += " Private test files could not all be removed."
+
+
+# Delete only the scratch directory created by this launch. Never follow links
+# or enumerate sibling saves. A busy or unexpected tree is left in place.
+static func _remove(path: String, remaining: Array[int], depth: int) -> bool:
+	if depth > 12 or remaining[0] <= 0: return false
+	var directory := DirAccess.open(path)
+	if directory == null: return false
+	directory.include_hidden = true
+	if directory.list_dir_begin() != OK: return false
+	var name := directory.get_next()
+	while not name.is_empty():
+		if directory.is_link(name) or remaining[0] <= 0: return false
+		remaining[0] -= 1
+		var item := path.path_join(name)
+		if directory.current_is_dir():
+			if not _remove(item,remaining,depth+1): return false
+		elif DirAccess.remove_absolute(item) != OK: return false
+		name = directory.get_next()
+	directory.list_dir_end()
+	return DirAccess.remove_absolute(path) == OK
+
+
+func _cleanup() -> bool:
+	var token := _root.get_file()
+	var parent := DirAccess.open(_root.get_base_dir())
+	if not _hex(token,32) or _folder(token) != _root \
+			or parent == null or parent.is_link(token): return false
+	var remaining: Array[int] = [4096]
+	var cleaned := _remove(_root,remaining,0)
+	_root = ""
+	return cleaned
+
+
+func start_child() -> bool:
+	if not child: return false
+	_identity = str(get_tree().get_meta(META))
+	var parts := _identity.split(".")
+	if not _valid(parts):
+		get_tree().quit(2)
+		return true
+	_root = _guest_folder(parts[0])
+	_probe = parts[3] == "verify"
+	if _root.is_empty() or FileAccess.file_exists(_root.path_join(CLOSE)) or not _match(_root.path_join(START),parts[1]):
+		get_tree().quit(2)
+		return true
+	match parts[2]:
+		"layered","generated": _record = Layers.read_path(_root.path_join(START))
+		"baseline": _record = Baseline.read_path(_root.path_join(START))
+		"ordinary": _record = Setup.read_path(_root.path_join(START))
+	if not _record.has("setup") or _record.has("error"):
+		get_tree().quit(2)
+		return true
+	wb._name.text = "disposable-test"
+	print("WORKBENCH_TEST_PLAY_STAGE decoded ",parts[2])
+	get_window().title = "CyberSand · Test play"
+	var row: HFlowContainer = wb.workspace_layout.quick_actions
+	_return_button = wb._button(row,"Return to editor",return_to_editor)
+	_return_button.tooltip_text = "Discard this test copy"
+	row.move_child(_return_button,0)
+	_open.call_deferred()
+	return true
+
+
+func _open() -> void:
+	var accepted := false
+	if _identity.get_slice(".",2) == "layered":
+		accepted = wb.ensure_strata().load_document(_record)
+	else:
+		accepted = wb.apply(_record.setup,false,0,false,false,_record.get("generated",{}),_record.get("baseline",{}))
+	if not accepted:
+		get_tree().quit(3)
+		return
+	_serial = wb._pending_request_serial
+	_deadline = Time.get_ticks_msec() + 90000
+	print("WORKBENCH_TEST_PLAY_STAGE submitted ",_serial)
+	_report_startup(wb.host,Time.get_ticks_msec())
+	set_process(true)
+
+
+func _report_startup(host: Control, now: int) -> void:
+	# Bounded, temporary diagnosis of a stalled child. No map contents, paths
+	# or settings are collected. Successful play discards the whole scratch.
+	if now < _next_report: return
+	_next_report = now+5000
+	var file := FileAccess.open(_root.path_join(PROGRESS),FileAccess.WRITE)
+	if file == null: return
+	var snapshot: Variant = host.latest_snapshot
+	file.store_string(JSON.stringify({"serial":_serial,"elapsed_ms":now+90000-_deadline,
+		"frames":Engine.get_frames_drawn(),"installed":not wb.applied.is_empty(),
+		"busy":wb.busy(),"paused":host.paused,"drawn":host._initial_workbench_world_drawn,
+		"starting":not _record.is_empty(),"generation":host.last_uploaded_world_generation,
+		"physics":snapshot.physics_world_generation if snapshot != null else -1,
+		"tick":snapshot.tick_index if snapshot != null else -1,
+		"snapshot_paused":snapshot.paused if snapshot != null else false,
+		"worker_error":host.simulation_worker.has_failed(),"frame_error":not host._workbench_frame_error.is_empty()}))
+	file.close()
+
+
+func _update_guest() -> void:
+	var now := Time.get_ticks_msec()
+	if now >= _next_poll:
+		_next_poll = now + 150
+		if FileAccess.file_exists(_root.path_join(CLOSE)):
+			return_to_editor()
+			return
+	if _accepted: return
+	var host: Control = wb.host
+	_report_startup(host,now)
+	if now >= _deadline or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty():
+		get_tree().quit(4)
+		return
+	if _serial <= 0 or host._microscenario_request_serial != _serial:
+		get_tree().quit(5)
+		return
+	if not _record.is_empty():
+		if not host.pending_microscenario_apply.is_empty() or wb.busy(): return
+		if wb.applied != _record.setup or (_identity.get_slice(".",2) == "layered" and not wb.strata.has_document()):
+			get_tree().quit(5)
+			return
+		if host.latest_snapshot == null or not host.latest_snapshot.paused \
+				or host.last_uploaded_world_generation != host.latest_snapshot.physics_world_generation: return
+		# A rendered title or loading label is insufficient. Wait for Main's
+		# actual submission and return of the requested World before unpausing.
+		if not _probe and (not host._initial_workbench_world_drawn \
+				or host._initial_workbench_draw_generation != host.last_uploaded_world_generation): return
+		print("WORKBENCH_TEST_PLAY_STAGE installed ",host.last_uploaded_world_generation)
+		if not wb.workspace_layout.apply_preset("Play"):
+			get_tree().quit(6)
+			return
+		wb.set_camera(2)
+		_record = {}
+		if not wb.toggle_pause(): get_tree().quit(6)
+		return
+	if host.latest_snapshot == null or host.latest_snapshot.tick_index < 3: return
+	var temporary := _root.path_join(ACK+".writing")
+	var file := FileAccess.open(temporary,FileAccess.WRITE)
+	if file == null:
+		get_tree().quit(7)
+		return
+	file.store_string(JSON.stringify({"identity":_identity,"accepted":true,"tick":host.latest_snapshot.tick_index,
+		"generation":host.last_uploaded_world_generation,"actors":wb.applied.actors.size(),
+		"edits":wb.applied.edits.size(),"layered":is_instance_valid(wb.strata) and wb.strata.has_document(),
+		"display":DisplayServer.get_name(),"frames":Engine.get_frames_drawn(),"drawn":host._initial_workbench_world_drawn,
+		"overview":wb._camera.selected == 2 and host.current_view_size == Setup.extent_of(wb.applied),
+		"collapsed":wb.workspace_layout.collapsed and wb.workspace_layout.preset == "Play",
+		"can_return":_return_button.is_visible_in_tree() and not _return_button.disabled,
+		"isolated":true,"pid":OS.get_process_id()}))
+	file.close()
+	if DirAccess.rename_absolute(temporary,_root.path_join(ACK)) != OK:
+		get_tree().quit(7)
+		return
+	_accepted = true
+	print("WORKBENCH_TEST_PLAY_STAGE tick ",host.latest_snapshot.tick_index)
+	if _probe: return_to_editor()
+
+
+func return_to_editor() -> void:
+	if child: get_tree().quit()

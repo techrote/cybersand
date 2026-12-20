@@ -144,11 +144,11 @@ func _mount_creative_options() -> void:
 		select_gallery(_gallery_select.selected)
 		_creative_popup.hide())
 	panel.add_child(gallery_button)
-	_transparent_paste.text = "Transparent paste · skip Empty on Play"
-	_transparent_paste.tooltip_text = "Ordinary Play Paste only. Keep destination material under copied Empty cells. Transforms, Repeat Stamp and decorative STRATA layers still include Empty."
+	_transparent_paste.text = "Transparent paste · skip Empty"
+	_transparent_paste.tooltip_text = "Keep material beneath Empty on Paste and decorative STRATA transforms. Transformed Play stamps still include Empty."
 	_transparent_paste.toggled.connect(func(enabled: bool) -> void:
 		cancel_preview()
-		_paste.tooltip_text = "Ctrl+V · Play skips Empty. Decorative layers include Empty." if enabled else "Ctrl+V · drag a multi-material stamp; Empty is included")
+		_paste.tooltip_text = "Ctrl+V · Skip Empty on the selected plane." if enabled else "Ctrl+V · drag a multi-material stamp; Empty is included")
 	panel.add_child(_transparent_paste)
 	var slots := OptionButton.new()
 	for index: int in range(4): slots.add_item("Stamp %d" % (index+1))
@@ -293,7 +293,10 @@ func select_tool(tool: String) -> void:
 	cancel_preview()
 	_tools.select(index)
 	if bench != null: bench._tool.select(0)
-	if (tool == "Paste" or (tool in Procedural.STAMP_TOOLS and tool!="Gallery Stamp")) and clipboard.is_empty():
+	var source := clipboard
+	if is_instance_valid(bench) and is_instance_valid(bench.get("strata")) and bench.strata.active_layer() != "play":
+		source = bench.strata.clipboard
+	if (tool == "Paste" or (tool in Procedural.STAMP_TOOLS and tool!="Gallery Stamp")) and source.is_empty():
 		_say("Select a region, then Copy before pasting or transforming.")
 	elif tool=="Gallery Stamp": _say("Choose a specimen under Creative… then click to place.")
 	elif tool=="Replace Material": _say("Drag a region; replace only the secondary material with the selected material.")

@@ -97,6 +97,8 @@ func bind(owner: Window, workspace: Control) -> void:
 	view.plan_review_cancelled.connect(cancel_plan_review)
 	view.stage_preview_requested.connect(show_stage_prediction)
 	view.inspection_requested.connect(_inspect_cell)
+	preview.review_operations = true
+	view.operation_inspector.jump_requested.connect(_jump_operation)
 	view.stage_preview_cleared.connect(func() -> void:
 		_clear_prediction("Prediction hidden. Choose a current-stage or whole-plan preview to restore it.")
 		_publish())
@@ -170,7 +172,28 @@ func _construction_current() -> bool:
 	var current := _construction_policy()
 	return not compiled.is_empty() and not execution_context.is_empty() and not current.has("error") \
 		and Context.policy_digest(current) == compiled.get("policy_digest","") \
-		and _state().get("source",{}) == execution_context.get("source",{}) and bool(_state().get("paused",false))
+		and _state().get("source",{}) == execution_context.get("source",{}) and bool(_state().get("paused",false)) \
+		and _play_obstruction().is_empty()
+
+# A plane or lease change need not change the native material revision.
+# Retire the old approval even if the owner subsequently returns to Play.
+func _play_obstruction() -> String:
+	var wb: Node = panel.wb
+	if not is_instance_valid(wb): return "Workbench is unavailable."
+	if wb.has_method("strata_play_edit_reason"):
+		var reason: String = wb.strata_play_edit_reason()
+		if not reason.is_empty(): return "Art proposals target Play. "+reason
+	if wb.host.has_method("workbench_mechanical_active") and wb.host.workbench_mechanical_active():
+		return "Structures owns Play. End mechanics before requesting new construction."
+	return ""
+
+func _retire_wrong_target() -> bool:
+	var reason := _play_obstruction()
+	if reason.is_empty(): return false
+	stale = true
+	_clear_prediction(reason)
+	_refuse("approval_play_target_changed",reason+" Inspect fresh context and revalidate before approving.")
+	return true
 
 func _history(kind: String) -> void:
 	if busy() or _direct_pending(): return
@@ -203,6 +226,7 @@ func _publish() -> void:
 	view.set_request_state({"message":status,"busy":busy(),"can_stop":busy(),
 		"workflow":Workflow.presentation(workflow_state,facts),"model_request_count":model_request_count})
 	if compiled.is_empty():
+		view.operation_inspector.update_review(null,proposal_generation,{},false)
 		view.set_cell_review(0)
 		return
 	var display := compiled.duplicate(true)
@@ -234,6 +258,10 @@ func _publish() -> void:
 		and preview.result.get("context_digest","") == compiled.get("context_digest","") and _construction_current()
 	display.can_skip = not busy() and not stale and stage_index < compiled.get("stages",[]).size()
 	view.set_proposal(display,lineage)
+	var complete: bool = not preview.active and projection_current and preview.result == preview_result \
+		and preview_result.get("status","") in ["ready","needs_decision","refused"]
+	view.operation_inspector.update_review(preview.ledger if complete else null,proposal_generation,
+		stage_status,complete and not busy() and source_current)
 	if not busy() and projection_current and source_current and preview.result == preview_result:
 		_sync_cell_review()
 	else:
@@ -740,6 +768,7 @@ func approve_next(from_plan: bool = false) -> void:
 	if stage_index >= compiled.stages.size():
 		if from_plan: _revoke_sequence("No remaining stage belongs to this finite approval.")
 		return
+	if _retire_wrong_target(): return
 	if not _admitted_geometry_current() or not preview.matches_compiled(compiled):
 		stale = true
 		_clear_prediction("Executable geometry changed after its preview.")
@@ -826,6 +855,7 @@ func approve_next(from_plan: bool = false) -> void:
 
 func _native_receipt(receipt: Dictionary) -> void:
 	if running_batch < 0 or int(panel.executor.batch_sequence) != running_batch: return
+	if preview.ledger != null: preview.ledger.acknowledge(stage_index,receipt)
 	panel.provider.log_event("collaboration_native_receipt",{"batch_sequence":running_batch,
 		"proposal_digest":compiled.proposal_digest,"stage":compiled.stages[stage_index].id,"receipt":receipt})
 
@@ -991,6 +1021,8 @@ func poll() -> void:
 				if _inspect_conflicts:
 					_preview_inspection = "Placement blocked. Inspect the recorded conflicts before revising. No native writes."
 				_refuse("preview_native_conflict",str(preview_result.get("error","Preview refused.")))
+	if not busy() and not stale and not execution_context.is_empty() and stage_index < compiled.get("stages",[]).size():
+		if _retire_wrong_target(): return
 	if not busy() and not execution_context.is_empty() and _state().get("source",{}) != execution_context.get("source",{}):
 		if not stale:
 			stale = true
@@ -1196,6 +1228,36 @@ func _sync_cell_review(jump: bool = false) -> void:
 			nav.remember_view()
 			nav._restore({"origin":Vector2(point)+Vector2(0.5,0.5)-Vector2(size)*0.5, "size":size})
 	view.describe_cell(cell, problem)
+
+func _jump_operation(revision: int, index: int, ordinal: int, whole: bool) -> void:
+	if overlay == null or revision != proposal_generation or view.revision_history.selected != 0: return
+	if busy() or stale or not _construction_current() or not _admitted_geometry_current() \
+			or not preview.matches_compiled(compiled) or preview.result != preview_result:
+		_clear_prediction("Review retained for reference. Inspect the active Play source before navigating.")
+		view.operation_inspector.update_review(preview.ledger,proposal_generation,stage_status,false)
+		return
+	var ledger: RefCounted = preview.ledger
+	if ledger == null or index < 0 or index >= ledger.operations.size(): return
+	var wb: Control = panel.wb
+	var nav: Node = wb.camera_navigation
+	var reason: String = nav.unavailable()
+	if reason.is_empty(): reason = wb.strata_play_edit_reason()
+	if not reason.is_empty():
+		wb.refuse(reason)
+		return
+	var bounds: Rect2i = ledger.operations[index].bounds
+	var point := Vector2i(-1,-1)
+	var size: Vector2i = wb.host.current_view_size
+	if whole:
+		size = (bounds.size + Vector2i(12,12)).max(Vector2i(32,18)).min(wb.Setup.extent_of(wb.applied))
+	else:
+		var cell: Dictionary = ledger.cell(index,ordinal)
+		if cell.is_empty(): return
+		point = cell.point
+		bounds = Rect2i(point,Vector2i.ONE)
+	nav.remember_view()
+	nav._restore({"origin":Vector2(bounds.position)+Vector2(bounds.size-size)*0.5,"size":size})
+	overlay.mark_cell(point)
 
 func _inspect_cell(ordinal: int, expected_generation: int, jump: bool) -> void:
 	if overlay == null or expected_generation != proposal_generation or view.revision_history.selected != 0: return

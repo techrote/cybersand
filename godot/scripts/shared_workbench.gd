@@ -146,6 +146,12 @@ var workspace_layout: Node
 var goal: Control
 var wideworld: Node
 var frontier: Node
+var test_play: Node
+var study := preload("res://scripts/workbench_material_study.gd").new()
+
+const Aviary = preload("res://scripts/depth/workbench_aviary.gd")
+
+
 
 var yard: Node
 var route: Control
@@ -538,6 +544,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions = preload("res://scripts/workbench_actions.gd").new()
 	add_child(actions)
 	actions.mount(self)
+	study.mount(self)
+
+	actions.register_action("save.receipt","Last save · show or hide location","Select the path, copy it or open its folder after saving.",toggle_save_location)
+
 	goal = preload("res://scripts/workbench_goal.gd").new()
 	goal.mount(self)
 	wideworld = preload("res://scripts/workbench_wideworld_tour.gd").new()
@@ -552,7 +562,13 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 
 
 	actions.register_action("tools.pixelflyers","Flight & Wind Lab","Select aircraft, weather and environments; inspect the running flight.",pixel_flight.open)
+	test_play = preload("res://scripts/workbench_test_play.gd").new()
+	test_play.mount(self)
+	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
+
+	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
+	if recovery.is_empty() and test_play.start_child(): return
 	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
 		var environment := "aerolab"
 		var aircraft := "pxf_wisp"
@@ -578,6 +594,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		var course := str(get_tree().get_meta("cybersand_mixed_yard"))
 		get_tree().remove_meta("cybersand_mixed_yard")
 		yard.create.call_deferred(course)
+	elif recovery.is_empty() and get_tree().get_meta("cybersand_aviary",false):
+		get_tree().remove_meta("cybersand_aviary")
+		Aviary.open.call_deferred(self)
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
 		get_tree().remove_meta("cybersand_wideworld")
 		wideworld.create.call_deferred()
@@ -633,6 +652,20 @@ func open_architecture_lab() -> void:
 		architecture_lab.hide()
 		add_child(architecture_lab)
 	architecture_lab.popup_centered_clamped(Vector2i(1160,780),0.92)
+
+
+func toggle_save_location() -> bool:
+	var meta := preload("res://scripts/export_path_actions.gd").META
+	var receipt: Control = _status.get_meta(meta,null) if _status.has_meta(meta) else null
+	if not is_instance_valid(receipt): return refuse("Save a start first.")
+	receipt.visible = not receipt.visible
+	return true
+
+
+func compare_play() -> bool:
+	if not is_instance_valid(strata) or not strata.enabled():
+		return refuse("Enable a STRATA layer stack before comparing its Play plane.")
+	return strata.set_play_preview(not strata.presenter.play_preview)
 
 
 func ensure_strata() -> Node:
@@ -1221,6 +1254,7 @@ func request_flatten(capacity_bytes: int = Setup.CanvasLimits.MATERIAL_BYTES) ->
 
 func cancel_flatten(reason: String = "Flatten cancelled; previous authoring history retained.") -> void:
 	if not is_flatten_pending(): return
+	if _flatten_request.get("study",false): study.cancelled(reason)
 	if host != null and is_instance_valid(host) and host.simulation_worker != null:
 		host.simulation_worker.material_capture_cancel(int(_flatten_request.token))
 	_flatten_request = {}
@@ -1252,6 +1286,9 @@ func _poll_flatten() -> void:
 	var error := Setup.validate(candidate)
 	if not error.is_empty():
 		cancel_flatten("Flatten refused · "+error)
+		return
+	if _flatten_request.get("study",false):
+		study.complete(captured,staged.baseline,candidate)
 		return
 	stage_usec = Time.get_ticks_usec()-stage_usec
 	var adoption_usec := Time.get_ticks_usec()
@@ -1687,7 +1724,7 @@ func installed(candidate: Dictionary) -> void:
 	else:
 		message = ("Generated native terrain installed. Place a flyer to explore; save the authored start when ready."
 			if not _generated_active.is_empty() else
-			"Select an actor to pilot, or use Place model to add one.")
+			"Use Pilot to switch control." if pilot_id()>0 else "Select an actor to pilot, or use Place model to add one.")
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{}).get("workbench_conversion",{})
 	message += _inventory_report(receipt,rounded_on_apply)
 	if not _pending_water_comparison.is_empty():
