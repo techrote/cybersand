@@ -166,6 +166,8 @@ func _may_draw_part(part: Dictionary) -> bool:
 	var pose: Transform2D = part.transform
 	var half: Vector2 = Vector2(part.size).abs() * 0.5
 	if str(part.get("shape","rectangle")) == "circle": half = Vector2.ONE * half.x
+	if part.get("markings","") == "pixeltank_scout":
+		for roller: Vector2 in part.rollers: half = half.max(roller.abs() + Vector2.ONE * float(part.radius))
 	var scale_px := size / _view_size
 	var centre := _point(pose.origin)
 	var radius := (pose.x.abs() * half.x + pose.y.abs() * half.y) * scale_px
@@ -179,10 +181,45 @@ func _may_draw_part(part: Dictionary) -> bool:
 	return Rect2(centre - radius, 2.0 * radius).intersects(Rect2(Vector2.ZERO, size), true)
 
 
+# Sampled stations follow the authenticated hull pose, including under
+# Water composition. Their phase is the existing belt's rotation, never time.
+func _draw_tracked(part: Dictionary) -> void:
+	var hull: Transform2D = part.transform
+	var rollers: PackedVector2Array = part.rollers
+	var scale_px := size.x / _view_size.x
+	var radius := float(part.radius) * scale_px
+	var dark := Color("162332")
+	var ring := Color("527470")
+	var pale := Color("b8edce")
+	var tick := Vector2.from_angle(part.phase) * float(part.radius) * 0.63
+	var belt := PackedVector2Array()
+	for roller: Vector2 in rollers:
+		var centre := _point(hull * roller)
+		belt.append(centre)
+		draw_line(_point(hull * Vector2(roller.x,3.0)), centre, dark, maxf(1.0,scale_px*2.0), false)
+	if belt.size() > 1: draw_polyline(belt,dark,maxf(1.0,2.0*radius),false)
+	for roller: Vector2 in rollers:
+		var centre := _point(hull * roller)
+		draw_circle(centre,radius,dark)
+		draw_circle(centre,radius*0.73,ring)
+		draw_line(centre,_point(hull * (roller+tick)),pale,maxf(1.0,scale_px),false)
+		draw_circle(centre,radius*0.26,dark)
+	# A recessed visor, intake and unequal fore/aft lights show orientation
+	# even before the first throttle input. All markings lie inside the hull.
+	draw_line(_point(hull*Vector2(-18,3)),_point(hull*Vector2(18,3)),ring,maxf(1.0,2.0*scale_px),false)
+	draw_line(_point(hull*Vector2(0,-1)),_point(hull*Vector2(12,-1)),dark,maxf(1.0,4.0*scale_px),false)
+	draw_line(_point(hull*Vector2(6,-2)),_point(hull*Vector2(11,-2)),Color("77daf9"),maxf(1.0,scale_px),false)
+	for x: int in [-13,-10,-7]:
+		draw_line(_point(hull*Vector2(x,-3)),_point(hull*Vector2(x,0)),dark,maxf(1.0,scale_px),false)
+	draw_line(_point(hull*Vector2(-19,-1)),_point(hull*Vector2(-17,-1)),Color("ff7259"),maxf(1.0,scale_px*2.0),false)
+	draw_line(_point(hull*Vector2(16,-1)),_point(hull*Vector2(19,-1)),Color("ffdf7f"),maxf(1.0,scale_px*2.0),false)
+
+
 func _draw_markings(part: Dictionary) -> void:
 	var pose: Transform2D = part.transform
 	var half: Vector2 = Vector2(part.size)*0.5
 	match part.markings:
+		"pixeltank_scout": _draw_tracked(part)
 		"pixelboat":
 			# Readable pixel livery follows each actual admitted hull rectangle.
 			# These paint bands add no physical geometry, water or independent pose.

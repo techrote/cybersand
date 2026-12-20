@@ -947,7 +947,9 @@ func hand_back_pilot() -> bool:
 	if a.is_empty(): return refuse("No human pilot to hand back.")
 	pixel_flight.cancel_experiment()
 	var control: Dictionary = _pilot_returns.get(id,ActorCatalog.default_control(str(a.model))).duplicate(true)
-	if control.source == "human": control.source = "scripted"
+	if control.source == "human":
+		# Models without a scripted driver can still coast and be reclaimed.
+		control.source = "scripted" if ActorCatalog.supports(str(a.model),"scripted") else "passive"
 	control.enabled = true
 	# A fallback hand-back changes producer, never the authored starting item.
 	control.usable_index = ActorCatalog.control_for(a).usable_index

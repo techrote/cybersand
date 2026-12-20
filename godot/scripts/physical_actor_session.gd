@@ -15,6 +15,7 @@ const WorkbenchEmitter = preload("res://scripts/workbench_emitter.gd")
 const Manipulator = preload("res://scripts/workbench_actor_manipulator.gd")
 const Catalog = preload("res://scripts/physical_actor_catalog.gd")
 const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
+const TrackedRig = preload("res://scripts/pixeltanks/workbench_tracked_rig.gd")
 const AircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
 const AircraftMassSync = preload("res://scripts/pixelflyers/mass_properties_sync.gd")
 const Rig = preload("res://scripts/physical_actor_rig.gd")
@@ -361,7 +362,10 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 		if diagnostic_observer.is_valid():
 			diagnostic_observer.call("actor_definition",actor_started,{"slot":index,"model":str(definition.model)})
 		var rig_started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
-		var rig = AircraftRig.new() if Aircraft.has_model(str(definition.model)) else Rig.new()
+		var rig: Rig
+		if Aircraft.has_model(str(definition.model)): rig = AircraftRig.new()
+		elif str(definition.model) == WorkbenchCatalog.Tracked.ID: rig = TrackedRig.new()
+		else: rig = Rig.new()
 		add_child(rig)
 		_body_offsets.append(all_bodies.size())
 		_rigs.append(rig)
@@ -1695,6 +1699,7 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 				presented["flight_force"] = controller.get("applied_force", Vector2.ZERO)
 				presented["flight_intent"] = controller.get("desired_velocity", Vector2.ZERO)
 				presented["flight_live"] = bool(flight.get("command_live", false))
+			if _rigs[index] is TrackedRig: _rigs[index].decorate_chassis(presented)
 			result.append(presented)
 	return result
 

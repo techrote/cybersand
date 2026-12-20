@@ -173,7 +173,7 @@ func _build_actors(column: Control) -> void:
 	row = wb._row(column)
 	wb._label(row,"Family")
 	family.add_item("All physical actors")
-	for id: String in Catalog.ids():
+	for id: String in Catalog.ids(true):
 		var label: String = Catalog.entry(id).get("family","")
 		var found := false
 		for i: int in family.item_count:
@@ -605,7 +605,7 @@ func set_sandbox_state(state: Dictionary) -> void:
 func _fill_models() -> void:
 	_models.clear()
 	model.clear()
-	for id: String in Catalog.ids():
+	for id: String in Catalog.ids(true):
 		var entry := Catalog.entry(id)
 		if family.selected > 0 and entry.family != family.get_item_text(family.selected): continue
 		_models.append(id)

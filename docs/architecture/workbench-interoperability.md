@@ -223,3 +223,26 @@ The headless full Workbench tests passed 280 boat checks (360 seconds allowed)
 and 277 flight checks (900 seconds allowed). The flight panel passed 79 and
 weather presentation passed 90 checks. No native implementation, dependency
 or storage schema changed in this checkpoint.
+
+## Tracked checkpoint — Windows, 20 December 2026
+
+**Current on this candidate.** In Actors & sources → Configuration… choose
+PixelTanks → Scout crawler, Place at Workbench X/Y, then Pilot inspected.
+Use A/D to drive and S to brake. Create hard ground first. The optional
+`pixeltank_scout` model uses the existing sampled PixelTanks suspension and
+drive through one shared Rapier chassis and one matching World proxy. Rollers
+and belt markings show the sampled track, without an additional collision
+owner. Human handback uses the scripted driver if supported and otherwise
+the passive controller. The 78-entry default roster and legacy `scout`
+remain distinct. This adapter does not provide granular bearing, the Track
+Runs traction experiment, articulated fleet, attachments or amphibious drive.
+
+**Evidence.** Use the Windows runtime and command above with
+`test_workbench_tracked.gd` and `test_workbench_actor_catalog.gd`. On the mixed
+inlet checkpoint with the tracked files in this change, the headless tests
+passed 50 and 532 checks. The hard platform was at (240,218), 470 × 8, with
+Scout at (348,180), Wisp at (405,120) and Inlet Runner in native Water.
+Wisp rose, the boat applied thrust and Scout drove about 36 cells over 90
+steps before braking and reversing. Handoffs retained the session, space,
+worker and World generation. Invalid placement preserved the previous roster.
+The authored start reopened in the same process with all three actors.
