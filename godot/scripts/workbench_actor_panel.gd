@@ -181,6 +181,19 @@ func _build_actors(column: Control) -> void:
 		demo_requested.emit(str(demo.get_item_metadata(demo.selected)),int(demo_count.value)))
 	wb._button(row,"Mixed Actor Workshop",func() -> void: wb.load_mixed_actor_workshop())
 	row = wb._row(column)
+	wb._label(row,"Mixed yard")
+	var routes := OptionButton.new()
+	for id: String in preload("res://scripts/workbench_mixed_yard.gd").Maps:
+		var spec: Array = preload("res://scripts/workbench_mixed_yard.gd").Maps[id]
+		routes.add_item(spec[0])
+		routes.set_item_tooltip(routes.item_count-1,spec[1])
+		routes.set_item_metadata(routes.item_count-1,id)
+	row.add_child(routes)
+	wb._button(row,"Open route…",func() -> void:
+		hide()
+		wb.yard.request(str(routes.get_item_metadata(routes.selected))))
+
+	row = wb._row(column)
 	wb._label(row, "Ambient examples")
 	for example: Dictionary in AmbientExamples.entries():
 		_ambient_examples.add_item(str(example.name))

@@ -87,6 +87,12 @@ var _catalogue: Array = []
 var _workbench_ports: Dictionary = {}
 var _workbench_emitted_at: Dictionary = {}
 var _rigs: Array = []
+# Optional read-only observation, bounded to the current Workbench epoch.
+const CONTACT_LIMIT := 4096
+var _watch_rids := {}
+var _watch_rows: Array[Dictionary] = []
+var _watch_overflow := false
+
 var _track_slots: Array[int] = []
 var _track_wait := -1
 var _track_pending := {}
@@ -1129,6 +1135,53 @@ func apply_workbench_results(snapshot_serial: int, packet: Dictionary) -> int:
 	return bridge.apply_packet(snapshot_serial, packet)
 
 
+func watch_contacts(enabled: bool = true) -> bool:
+	_watch_rids.clear()
+	_watch_rows.clear()
+	_watch_overflow = false
+	if not enabled: return true
+	if not _active or not bridge is WorkbenchBridge: return false
+	for slot: int in _rigs.size():
+		var parts: Array = _rigs[slot].bodies()
+		for tag: int in parts.size():
+			_watch_rids[parts[tag].get_rid()] = {"id":int(_definitions[slot].instance_id),"part":tag}
+	return true
+
+
+func contact_receipts() -> Array[Dictionary]:
+	return _watch_rows.duplicate(true)
+
+
+func contacts_truncated() -> bool:
+	return _watch_overflow
+
+
+func _observe_workbench_contacts(step: int) -> void:
+	# One direction per cross-owner contact point. PhysicsServer2D is read
+	# only at successful integration, after the suspension / duplicate guards.
+	for rid: RID in _watch_rids:
+		var a: Dictionary = _watch_rids[rid]
+		var state := PhysicsServer2D.body_get_direct_state(rid)
+		if state == null: continue
+		for i: int in state.get_contact_count():
+			var other := state.get_contact_collider(i)
+			if not _watch_rids.has(other): continue
+			var b: Dictionary = _watch_rids[other]
+			if int(a.id) >= int(b.id): continue
+			if _watch_rows.size() == CONTACT_LIMIT:
+				_watch_overflow = true
+				return
+			var peer := PhysicsServer2D.body_get_direct_state(other)
+			if peer == null: continue
+			_watch_rows.append({"tick":tick,"step":step,"epoch":epoch,
+				"a":a.id,"b":b.id,"a_part":a.part,"b_part":b.part,
+				"a_rid":rid.get_id(),"b_rid":other.get_id(),
+				"a_position":state.transform.origin,"b_position":peer.transform.origin,
+				"a_velocity":state.linear_velocity,"b_velocity":peer.linear_velocity,
+				"point":state.get_contact_local_position(i),"normal":state.get_contact_local_normal(i),
+				"impulse":state.get_contact_impulse(i)})
+
+
 func bodies() -> Array[RigidBody2D]:
 	var result: Array[RigidBody2D] = []
 	for rig in _rigs:
@@ -1634,6 +1687,8 @@ func complete_step() -> void:
 	if _active:
 		tick += 1
 		var completed_physics_step: int = bridge.manual_step_count()
+		if not _watch_rids.is_empty() and not _watch_overflow: _observe_workbench_contacts(completed_physics_step)
+
 		# Actual completed fixed Rapier steps, never requested delta or wall time.
 		var completed_delta: float = maxi(0, completed_physics_step - _ambient_completed_physics_step) * bridge.fixed_delta()
 		_completed_time_seconds += completed_delta
@@ -1807,6 +1862,8 @@ func snapshot() -> Dictionary:
 
 
 func close() -> void:
+	watch_contacts(false)
+
 	pixelflyers_weather = null
 	_weather_focus_instance = 0
 	if _manipulator != null: _manipulator.end_grab("session_closed")

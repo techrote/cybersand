@@ -79,7 +79,7 @@ func _status(status: String, message: String) -> void:
 func _changed(_value: float) -> void:
 	if _token != 0 or _capture != 0: return
 	plan = {}
-	_status("idle","X/Y is the top left of the 6-cell Wood beam. Leave the footprint empty, plus one cell above and either side. Pier base ends at Y %d (exclusive)." % (
+	_status("idle","X/Y is the top left of the 6-cell Wood beam. Keep one cell clear above and either side. For fixed piers build on edge-connected Wall. Pier base ends at Y %d (exclusive)." % (
 		int(_fields[1].value) + DEPTH + CLEARANCE + int(_fields[3].value)))
 
 func setup(origin: Vector2i, width: int, height: int) -> void:

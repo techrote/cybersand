@@ -65,6 +65,12 @@ func _ready() -> void:
 	if first_launch and "--persistent-areas" in OS.get_cmdline_user_args():
 		launch.call_deferred("persistent_areas")
 		return
+	if first_launch:
+		for option: String in OS.get_cmdline_user_args():
+			if option.begins_with("--mixed-yard=") and option.trim_prefix("--mixed-yard=") in preload("res://scripts/workbench_mixed_yard.gd").Maps:
+				get_tree().set_meta("cybersand_mixed_yard",option.trim_prefix("--mixed-yard="))
+				launch.call_deferred("shared_workbench")
+				return
 	if first_launch and "--wideworld" in OS.get_cmdline_user_args():
 		get_tree().set_meta("cybersand_wideworld",true)
 		launch.call_deferred("shared_workbench")

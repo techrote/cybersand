@@ -610,3 +610,46 @@ complete material cohort alone. span03 at 1280 × 720 passed 39 checks,
 including Undo/Redo, withdrawal of 192 Wall cells, a 24.001-cell fall
 and 288 Wood cells retained at tick 124 with the same crawler and feet.
 test_workbench_mechanical_support passed 47 in the ordinary control.
+
+## 6 implementation · Mixed yard
+
+**Current local desktop delta after 9d3132684f, 2026-12-20.** Open
+Configuration → Actors → Mixed yard or search Commands for the route.
+Confirm replacement after saving. Each route creates ordinary editable
+materials and registered bodies. A fresh Workbench also accepts one of
+`--mixed-yard=deck`, `ferry`, `atlas`, `spillway` or `quay` with that prefix.
+A diagnostic-only switch records up to 4,096 cross-actor solver contact
+points per epoch after completed steps, reporting truncation. The suspension
+instead measures bearing and applied reaction against the loaded hull RID.
+
+Repeat with test_workbench_ followed by these names and .gd under the same
+Windows profile as §5, one process per trial, 150 s per process. Rendered
+uses Compatibility, headless supplies OS focus only.
+
+* air_deck. Motor with W for half a second, switch to Wisp, tap W to ease
+  the landing, switch back and motor. At 1.2× thrust relative slip reached
+  4.56 cells (deck01). At the course's 0.8× setting deck02 observed a load
+  impulse at step 92 and 101/101 supported ticks. deck03 passed 35 windowed.
+* ferry. Let the platform settle, D onto the deck, H to latch. Pilot the
+  platform and press W. ferry01 wrongly required sleeping pier impulses.
+  ferry02 passed 38 windowed. ferry04 saw no drive while two graphical
+  checks overlapped. The isolated ferry05 passed 43. The powered hull
+  travelled 38.54 cells with Scout travelling 36.91. Before sailing,
+  90/90 loaded ticks gave 701.81 downward impulse against 702 expected.
+  Mean draft increased from 5.05 to 6.43 cells on matching Water inventory.
+* lift_dock. On Atlas, G and H for feet and brake, M to grapple, K to lift,
+  N to release. Early cases missed the barrel or trapped it between side
+  stops. A raised open loading shelf passed 19 checks in atlas07 and 23 in
+  atlas08 windowed. Atlas06 had a concurrent staging read error and is excluded.
+* breach. Use Share actor space, Enable and Play. Pause, inspect the timber
+  under the upper Water at (232,212), Split selected, resume. Paint Acid
+  over the small timber in the separate left tray. The first unsupported
+  shelves fell, the next two starts leaked. Narrowing the initial Water
+  charge let the tank seat. breach04 observed zero downstream before the
+  four-cell cut, two separating halves, then 223,469 of 285,600 Water
+  quanta downstream with the total unchanged. Acid consumed another 205
+  Wood. breach05 passed 43 windowed. No flotation claim in that shallow spill.
+* mixed_yard passed 13 cancellation, install and pilot checks across these
+  starts and Transfer Quay. These are individual physical interactions.
+  The spillway is a breakable structural tank. The catalogue boat's own
+  collision mask has no arbitrary editable hull-fracture contract.
