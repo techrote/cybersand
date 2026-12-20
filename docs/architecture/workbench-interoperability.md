@@ -432,3 +432,15 @@ performance comparison. Earlier full-upload trials under other loads
 reached only 17.65 Hz on OpenGL and 22.02 Hz on ANGLE during propulsion.
 Track the completed native ticks alongside GPU and CPU timing. Neither
 load, driver nor Water cost was isolated by those earlier runs.
+
+**Paused readback.** A Windows headless rerun at
+`1883911319ad62613b5636f8dcb9cf43cdf1948b` failed the two spill checks.
+The instrumented follow-up saw the native World move from tick 507,
+revision 5290 to tick 508, revision 5292 while the request was in flight.
+The reader correctly invalidated the result. Pausing actor input does
+not prove that the worker has published the last native tick. The test
+now waits for both pause acknowledgements and matching snapshot and
+worker ticks before requesting either window. It retains the full
+19,008-cell check and does not retry a rejected capture. Two headless
+runs with that test change passed all 68 checks each. Both returned
+0 then 1,284 Sand cells. The production readback guard is unchanged.

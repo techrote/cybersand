@@ -63,12 +63,25 @@ func pace(label: String, steps: int) -> bool:
 		" Scout ",ui.body_state(1).position," Wisp ",ui.body_state(2).position," Runner ",ui.body_state(3).position)
 	return true
 
+# The UI can suspend the actors while the last native step is still in flight.
+func capture_ready() -> bool:
+	var state: Dictionary = host.simulation_worker.paint_state()
+	var snap: CyberSimulationSnapshot = host.latest_snapshot
+	return host.paused and snap != null and snap.paused and bool(state.get("paused", false)) \
+		and int(state.get("tick", -1)) == int(snap.tick_index) and not ui.paint_editor.art_context_state().busy
+
 func hopper_sand() -> int:
+	if not await until(capture_ready, "worker confirms paused tick for readback"): return -1
+	var source: Dictionary = ui.paint_editor.art_context_state().source
+	print("WIDEWORLD_CAPTURE_BEGIN ",source," native ",native_tick()," physical ",physical_tick())
+
 	var receipt := {}
 	var answer: Dictionary = ui.paint_editor.art_context_capture(Rect2i(1336,340,192,99),func(frozen: Dictionary) -> void: receipt.merge(frozen))
 	if not check(answer.ok,"borrow native readback / "+str(answer.get("error",""))): return -1
 	if not await until(func() -> bool: return not receipt.is_empty(),"readback"): return -1
 	var values: PackedInt32Array = receipt.get("materials",PackedInt32Array())
+	print("WIDEWORLD_CAPTURE_END ",receipt.status," ",receipt.get("reason","")," ",receipt.get("source",{})," size ",values.size()," live ",ui.paint_editor.art_context_state().source," published ",native_tick()," physical ",physical_tick())
+
 	if not check(receipt.status=="completed" and values.size()==192*99,"entire spill window returned"): return -1
 	return values.count(Setup.SAND)
 
